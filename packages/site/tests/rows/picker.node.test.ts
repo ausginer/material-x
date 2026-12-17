@@ -10,6 +10,7 @@ import type { Browser, BrowserContextOptions, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
 import {
   schemeKey,
@@ -28,7 +29,7 @@ import {
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
-import { readAnimations } from '../support/snapshot.ts';
+import { readAnimations, refuseOtherOrigins } from '../support/snapshot.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -297,7 +298,7 @@ async function listClientFiles(dir: string): Promise<string[]> {
   return entries.filter((entry) => /\.(?:js|html|css)$/u.test(entry));
 }
 
-/** The elements that only the picker's module defines. */
+/** The elements that the picker's module defines and the chrome doesn't. */
 const PICKER_ELEMENTS = [
   'mx-connected-button-group',
   'mx-switch',
@@ -323,24 +324,35 @@ describe('PK2: nothing before use', () => {
     expect(found).toEqual([]);
   });
 
-  it("should request neither the picker's script nor the schemes before a press", async () => {
-    const start = server.requests.length;
+  // `/components/` shares the picker's elements, and `/roadmap/` doesn't.
+  it.each(['components/', 'roadmap/'])(
+    "should request neither the picker's script nor the schemes on /%s before a press",
+    async (path) => {
+      const start = server.requests.length;
 
-    await withPage(await open(), async (page) => {
+      await withPage(await open({ path }), async (page) => {
+        await page.waitForLoadState('networkidle');
+
+        const requests = server.requests.slice(start);
+
+        expect(
+          requests.filter((request) => request.startsWith('_astro/')),
+        ).not.toEqual([]);
+        expect(
+          requests.filter(
+            (request) =>
+              request === 'schemes.json' ||
+              /\/picker\.[^/]*\.js$/u.test(request),
+          ),
+        ).toEqual([]);
+      });
+    },
+  );
+
+  // `/components/` defines these elements for its own controls.
+  it("should leave the picker's elements undefined before a press on a page that draws none", async () => {
+    await withPage(await open({ path: 'roadmap/' }), async (page) => {
       await page.waitForLoadState('networkidle');
-
-      const requests = server.requests.slice(start);
-
-      expect(requests.filter((path) => path.startsWith('_astro/'))).not.toEqual(
-        [],
-      );
-      expect(
-        requests.filter(
-          (path) =>
-            path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path),
-        ),
-      ).toEqual([]);
-      // The elements that only the picker uses are undefined.
       await expect(
         page.evaluate(
           (names) => names.filter((name) => customElements.get(name)),
@@ -444,10 +456,12 @@ describe('PK3: the popover', () => {
     });
   });
 
+  // The introduction is plain text, so the press does nothing but close the
+  // popover. A press on a link also opens another page.
   it('should close on a press outside it', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
-      await page.mouse.click(400, 600);
+      await page.locator('.components-intro').click();
 
       await expect(isOpen(page)).resolves.toBe(false);
     });
@@ -888,7 +902,7 @@ describe('PK10: swatches', () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.keyboard.press('ArrowRight');
-      await page.mouse.click(400, 600);
+      await page.locator('.components-intro').click();
       await expect(isOpen(page)).resolves.toBe(false);
       await openPicker(page);
 
@@ -991,8 +1005,10 @@ function readControlsOf(page: Page, root: string): Promise<Controls> {
 
 const BAR = '.recolour';
 
-/** What Home's bar shows as a frame begins, and what runs on the page. */
+/** What Home's bar shows as a frame begins, and what runs in it. */
 type Frame = Readonly<{
+  /** Whether each element of the bar's controls is defined. */
+  isDefined: boolean;
   seeds: readonly string[];
   variants: readonly string[];
   schemes: readonly string[];
@@ -1112,6 +1128,83 @@ describe("PK12: Home's bar", () => {
     return page;
   };
 
+  /** Records each frame that displays the bar's controls, from the first. */
+  const recordFrames = async (page: Page): Promise<void> => {
+    await page.addInitScript(
+      `window.__readAnimations = ${readAnimations.toString()}`,
+    );
+    await page.addInitScript((selector) => {
+      const frames: Frame[] = [];
+      window.__frames = frames;
+      window.__undisplayed = 0;
+
+      const read = () => {
+        const bar = document.querySelector(selector);
+        const controls = bar?.querySelector('.controls');
+
+        if (controls && !controls.checkVisibility()) {
+          window.__undisplayed! += 1;
+        } else if (bar && controls) {
+          frames.push({
+            isDefined: !controls.querySelector(':not(:defined)'),
+            seeds: [
+              ...controls.querySelectorAll<HTMLInputElement>(
+                '.seeds input:checked',
+              ),
+            ].map(({ value }) => value),
+            variants: [
+              ...controls.querySelectorAll('mx-switch-button[checked]'),
+            ].map((member) => member.getAttribute('value')!),
+            schemes: [...controls.querySelectorAll('mx-switch')].map((scheme) =>
+              scheme.hasAttribute('checked') ? 'dark' : 'light',
+            ),
+            texts: [...controls.querySelectorAll('.selection')].map(
+              ({ textContent }) => textContent.trim(),
+            ),
+            animations: window.__readAnimations!(bar),
+          });
+        }
+
+        requestAnimationFrame(read);
+      };
+
+      requestAnimationFrame(read);
+    }, BAR);
+  };
+
+  /** The frames recorded so far that differ, in the order of their first. */
+  const readFrames = async (page: Page): Promise<readonly Frame[]> => {
+    const frames = await page.evaluate(() =>
+      window.__frames!.map((frame) => JSON.stringify(frame)),
+    );
+
+    return [...new Set(frames)].map((frame) => JSON.parse(frame) as Frame);
+  };
+
+  /** The seeds that the recorded frames mark, in order, without repeats. */
+  const readMarks = async (
+    page: Page,
+  ): Promise<ReadonlyArray<Pick<Frame, 'isDefined' | 'seeds'>>> => {
+    const marks = await page.evaluate(() =>
+      window.__frames!.map(({ isDefined, seeds }) =>
+        JSON.stringify({ isDefined, seeds }),
+      ),
+    );
+
+    return marks
+      .filter((mark, index) => mark !== marks[index - 1])
+      .map((mark) => JSON.parse(mark) as Frame);
+  };
+
+  /** A frame that draws the stored selection, whole and at rest. */
+  const STORED_FRAME: Omit<Frame, 'isDefined'> = {
+    seeds: ['violet'],
+    variants: ['vibrant'],
+    schemes: ['dark'],
+    texts: ['#8A4DFF · Vibrant'],
+    animations: [],
+  };
+
   it("should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined", async () => {
     const readBar = async (isHeld: boolean): Promise<Buffer> => {
       const page = await openStored(server.url, isHeld);
@@ -1159,67 +1252,17 @@ describe("PK12: Home's bar", () => {
     });
 
     try {
-      const page = await openStored(arriving.url, true, async (opened) => {
-        await opened.addInitScript(
-          `window.__readAnimations = ${readAnimations.toString()}`,
-        );
-        await opened.addInitScript((selector) => {
-          const frames: Frame[] = [];
-          window.__frames = frames;
-          window.__undisplayed = 0;
-
-          const read = () => {
-            const bar = document.querySelector(`${selector} .controls`);
-
-            if (bar && !bar.checkVisibility()) {
-              window.__undisplayed! += 1;
-            } else if (bar) {
-              frames.push({
-                seeds: [
-                  ...bar.querySelectorAll<HTMLInputElement>(
-                    '.seeds input:checked',
-                  ),
-                ].map(({ value }) => value),
-                variants: [
-                  ...bar.querySelectorAll('mx-switch-button[checked]'),
-                ].map((member) => member.getAttribute('value')!),
-                schemes: [...bar.querySelectorAll('mx-switch')].map((control) =>
-                  control.hasAttribute('checked') ? 'dark' : 'light',
-                ),
-                texts: [...bar.querySelectorAll('.selection')].map(
-                  ({ textContent }) => textContent.trim(),
-                ),
-                animations: window.__readAnimations!(),
-              });
-            }
-
-            requestAnimationFrame(read);
-          };
-
-          requestAnimationFrame(read);
-        }, BAR);
-      });
+      const page = await openStored(arriving.url, true, recordFrames);
 
       try {
         await page.waitForFunction(() => window.__frames!.length > 0);
-        const [frames, undisplayed] = await page.evaluate(
-          () => [window.__frames!, window.__undisplayed!] as const,
-        );
-        const shown = [
-          ...new Set(frames.map((frame) => JSON.stringify(frame))),
-        ].map((frame) => JSON.parse(frame) as Frame);
-
         // The engine drew frames while it had only a part of the controls.
-        expect(undisplayed).toBeGreaterThan(0);
+        await expect(
+          page.evaluate(() => window.__undisplayed),
+        ).resolves.toBeGreaterThan(0);
         // Each frame has the whole selection, so none has only a part of it.
-        expect(shown).toEqual([
-          {
-            seeds: ['violet'],
-            variants: ['vibrant'],
-            schemes: ['dark'],
-            texts: ['#8A4DFF · Vibrant'],
-            animations: [],
-          },
+        await expect(readFrames(page)).resolves.toEqual([
+          { isDefined: false, ...STORED_FRAME },
         ]);
       } finally {
         await page.context().close();
@@ -1228,6 +1271,302 @@ describe("PK12: Home's bar", () => {
       await arriving.close();
     }
   });
+
+  it('should show them in each frame that draws a control, with no transition, while its elements upgrade', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      await recordFrames(opened);
+      // No module arrives until a frame has drawn the controls.
+      await opened.route('**/*.js', async (route) => {
+        await opened.waitForFunction(() => window.__frames!.length > 0);
+        await route.fallback();
+      });
+    });
+
+    try {
+      await waitForChrome(page);
+      // Past the transitions that a change in the upgrade would start.
+      await page.waitForTimeout(500);
+
+      // Both kinds of frame, so the row read the upgrade from before it to
+      // after it.
+      await expect(readFrames(page)).resolves.toEqual([
+        { isDefined: false, ...STORED_FRAME },
+        { isDefined: true, ...STORED_FRAME },
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      await recordFrames(opened);
+
+      const press = async () => {
+        await opened.waitForFunction(() => window.__frames!.length > 0);
+        await opened.locator(`${BAR} input[value="blue"]`).click();
+        await opened.waitForFunction(() =>
+          window.__frames!.some(({ seeds }) => seeds.includes('blue')),
+        );
+      };
+      let pressed: Promise<void> | undefined;
+
+      // No module arrives until a frame has drawn the press.
+      await opened.route('**/*.js', async (route) => {
+        pressed ??= press();
+        await pressed;
+        await route.fallback();
+      });
+    });
+
+    try {
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', 'vibrant'), 'dark'));
+      await page.waitForTimeout(500);
+
+      await expect(readMarks(page)).resolves.toEqual([
+        { isDefined: false, seeds: ['violet'] },
+        { isDefined: false, seeds: ['blue'] },
+        { isDefined: true, seeds: ['blue'] },
+      ]);
+
+      const expected = {
+        seed: 'blue',
+        variant: 'vibrant',
+        dark: true,
+        text: '#2F6BFF · Vibrant',
+      };
+
+      await expect(readControlsOf(page, BAR)).resolves.toEqual(expected);
+      await expect(readEntry(page)).resolves.toBe(entryOf('blue', 'vibrant'));
+      await openPicker(page);
+      await expect(readControlsOf(page, '#picker')).resolves.toEqual(expected);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  /**
+   * Picks Blue in Home's bar and then `seed` on another page, and reads the
+   * bar once Home is back by `way`. Blue is the state that the browser could
+   * restore.
+   */
+  const expectPageSeed = async (
+    way: 'a step back' | 'a reload',
+    seed: string,
+  ): Promise<void> => {
+    const home = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+      colorScheme: 'light',
+    });
+
+    await withPage(home, async (page) => {
+      const blue = page.locator(`${BAR} input[value="blue"]`);
+      const blueEntry = entryOf('blue', STARTING_VARIANT);
+      const entry =
+        seed === STARTING_SEED ? null : entryOf(seed, STARTING_VARIANT);
+
+      await refuseOtherOrigins(page.context(), server.url);
+      await recordFrames(page);
+      await page.goto(server.url);
+      await waitForChrome(page);
+      await blue.click();
+      await expect.poll(() => readEntry(page)).toBe(blueEntry);
+
+      const elsewhere =
+        way === 'a step back' ? page : await page.context().newPage();
+
+      await elsewhere.goto(`${server.url}components/`);
+      await waitForChrome(elsewhere);
+      await openPicker(elsewhere);
+      await chooseSeed(elsewhere, seed);
+      await expect.poll(() => readEntry(elsewhere)).toBe(entry);
+
+      // No module arrives until a frame has drawn the controls.
+      await page.route('**/*.js', async (route) => {
+        await page.waitForFunction(() => window.__frames!.length > 0);
+        await route.fallback();
+      });
+
+      // Each resolves after the page's `load` event.
+      if (way === 'a step back') {
+        await page.goBack();
+      } else {
+        await elsewhere.close();
+        await page.reload();
+      }
+
+      await waitForChrome(page);
+      // An engine can restore a control's state after the page has loaded.
+      await page.waitForTimeout(500);
+
+      await expect(readMarks(page)).resolves.toEqual([
+        { isDefined: false, seeds: [seed] },
+        { isDefined: true, seeds: [seed] },
+      ]);
+      await expect(readEntry(page)).resolves.toBe(entry);
+
+      await blue.click();
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'));
+      await expect(readEntry(page)).resolves.toBe(blueEntry);
+    });
+  };
+
+  for (const way of ['a step back', 'a reload'] as const) {
+    for (const [name, seed] of [
+      ['another seed', 'coral'],
+      ['the starting seed', STARTING_SEED],
+    ] as const) {
+      it(`should mark the page's seed alone after ${way} when ${name} was picked elsewhere, and pick the earlier one with one press`, async () => {
+        await expectPageSeed(way, seed);
+      });
+    }
+  }
+
+  /**
+   * Loads Home with `stored`, or with no theme, while another tab stores
+   * Coral with `otherVariant` and the dark choice. The other tab stores them
+   * between the head's script and the bar's, so the modules run later too.
+   */
+  const expectPageSelection = async (
+    stored: readonly [seed: string, variant: string] | null,
+    otherVariant: string,
+  ): Promise<void> => {
+    const [seed, variant] = stored ?? [STARTING_SEED, STARTING_VARIANT];
+    const otherEntry = entryOf('coral', otherVariant);
+    const isOtherStored = Promise.withResolvers<null>();
+    const held = await serveSite(DIST, undefined, {
+      splitPage: (html) => [html.indexOf('<section class="recolour"')],
+      pause: async (part) => {
+        if (part === 0) {
+          await isOtherStored.promise;
+        }
+      },
+    });
+
+    try {
+      const home = await openPage(browser, {
+        viewport: { width: 1280, height: 900 },
+        colorScheme: 'light',
+      });
+
+      await withPage(home, async (page) => {
+        await refuseOtherOrigins(page.context(), held.url);
+        await recordFrames(page);
+
+        if (stored) {
+          await page.addInitScript(
+            ([key, value]) => {
+              localStorage.setItem(key, value);
+            },
+            [THEME_KEY, entryOf(seed, variant)] as const,
+          );
+        }
+
+        // No module arrives until a frame has drawn the controls.
+        await page.route('**/*.js', async (route) => {
+          await page.waitForFunction(() => window.__frames!.length > 0);
+          await route.fallback();
+        });
+        await page.goto(held.url, { waitUntil: 'commit' });
+        await page.waitForFunction(() => document.querySelector('main'));
+        await expect(page.locator(BAR).count()).resolves.toBe(0);
+
+        const other = await page.context().newPage();
+
+        // Any document of the origin shares the storage, and this one makes no
+        // request that the row counts.
+        await other.goto(`${held.url}llms.txt`);
+        await other.evaluate(
+          ([themeKey, theirTheme, schemeKeyName]) => {
+            localStorage.setItem(themeKey, theirTheme);
+            localStorage.setItem(schemeKeyName, 'dark');
+          },
+          [THEME_KEY, otherEntry, SCHEME_KEY] as const,
+        );
+        await other.close();
+        isOtherStored.resolve(null);
+
+        await waitForChrome(page);
+        await page.waitForFunction(() =>
+          window.__frames!.some(({ isDefined }) => isDefined),
+        );
+        await page.waitForTimeout(500);
+
+        const frame: Omit<Frame, 'isDefined'> = {
+          seeds: [seed],
+          variants: [variant],
+          schemes: ['light'],
+          texts: [
+            `${SEEDS.find(({ id }) => id === seed)!.hex} · ${VARIANTS.find(({ id }) => id === variant)!.label}`,
+          ],
+          animations: [],
+        };
+
+        await expect(readFrames(page)).resolves.toEqual([
+          { isDefined: false, ...frame },
+          { isDefined: true, ...frame },
+        ]);
+        await expect(readColors(page)).resolves.toEqual(
+          expectedColors(schemeOf(seed, variant), 'light'),
+        );
+        await expect(readEntry(page)).resolves.toBe(otherEntry);
+        await expect(
+          page.evaluate((key) => localStorage.getItem(key), SCHEME_KEY),
+        ).resolves.toBe('dark');
+        expect(held.requests.filter(isPickerFile)).toEqual([]);
+
+        // The page is light, so this press changes its scheme, and nothing else.
+        await page.locator(`${BAR} mx-switch`).click();
+        await page.waitForTimeout(500);
+
+        const drawn = (await page.evaluate(() => window.__frames!)).map(
+          ({ seeds, variants, texts }) => ({ seeds, variants, texts }),
+        );
+
+        expect([...new Set(drawn.map((each) => JSON.stringify(each)))]).toEqual(
+          [
+            JSON.stringify({
+              seeds: frame.seeds,
+              variants: frame.variants,
+              texts: frame.texts,
+            }),
+          ],
+        );
+        await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+          dark: true,
+        });
+        await expect(readColors(page)).resolves.toEqual(
+          expectedColors(schemeOf(seed, variant), 'dark'),
+        );
+        await expect(readEntry(page)).resolves.toBe(otherEntry);
+        await expect(
+          page.evaluate((key) => localStorage.getItem(key), SCHEME_KEY),
+        ).resolves.toBe('dark');
+        expect(held.requests.filter(isPickerFile)).toEqual([]);
+
+        await page.locator(`${BAR} input[value="coral"]`).click();
+        await expect
+          .poll(() => readColors(page))
+          .toEqual(expectedColors(schemeOf('coral', variant), 'dark'));
+        await expect(readEntry(page)).resolves.toBe(entryOf('coral', variant));
+      });
+    } finally {
+      await held.close();
+    }
+  };
+
+  for (const [name, stored, otherVariant] of [
+    ['a stored theme', ['violet', 'vibrant'], 'expressive'],
+    ['no stored theme', null, STARTING_VARIANT],
+  ] as const) {
+    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async () => {
+      await expectPageSelection(stored, otherVariant);
+    });
+  }
 
   it('should draw the check on the selected swatch alone', async () => {
     await withPage(await open({ path: '' }), async (page) => {
@@ -1254,8 +1593,13 @@ describe("PK12: Home's bar", () => {
   });
 });
 
-describe('HM9: the recolour bar loads nothing before its first change', () => {
-  it("should request neither the picker's script nor the schemes, and then both", async () => {
+describe('HM9: the recolour bar loads nothing before its first pick', () => {
+  /** Presses the switch, and then `control`, which picks `seed` and `variant`. */
+  const expectFirstPick = async (
+    control: string,
+    seed: string,
+    variant: string,
+  ): Promise<void> => {
     const start = server.requests.length;
     const readRequests = () =>
       server.requests.slice(start).filter(isPickerFile).length;
@@ -1264,11 +1608,46 @@ describe('HM9: the recolour bar loads nothing before its first change', () => {
       await page.waitForLoadState('networkidle');
       expect(readRequests()).toBe(0);
 
-      await page.locator(`${BAR} input[value="blue"]`).click();
+      await page.locator(`${BAR} mx-switch`).click();
       await expect
         .poll(() => readColors(page))
-        .toEqual(expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'));
+        .toEqual(
+          expectedColors(schemeOf(STARTING_SEED, STARTING_VARIANT), 'dark'),
+        );
+      await page.waitForTimeout(500);
+      expect(readRequests()).toBe(0);
+
+      await page.locator(`${BAR} ${control}`).click();
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf(seed, variant), 'dark'));
       expect(readRequests()).toBe(2);
     });
+  };
+
+  for (const [name, control, seed, variant] of [
+    ['seed', 'input[value="blue"]', 'blue', STARTING_VARIANT],
+    ['variant', 'mx-switch-button[value="vibrant"]', STARTING_SEED, 'vibrant'],
+  ] as const) {
+    it(`should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a ${name}`, async () => {
+      await expectFirstPick(control, seed, variant);
+    });
+  }
+
+  it('should request neither with a stored theme', async () => {
+    const start = server.requests.length;
+
+    await withPage(
+      await open({ path: '', entry: entryOf('violet', 'vibrant') }),
+      async (page) => {
+        await page.waitForLoadState('networkidle');
+
+        await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+          seed: 'violet',
+          variant: 'vibrant',
+        });
+        expect(server.requests.slice(start).filter(isPickerFile)).toEqual([]);
+      },
+    );
   });
 });

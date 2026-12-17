@@ -1,0 +1,52 @@
+// Probe of #809's third open point: a page's own show() and close() on the
+// tooltips and the snackbar while another popover opens or closes, and from
+// its toggle or a task after it. Copied into packages/material-x/tests/ to
+// run, and removed after.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/snackbar/snackbar.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const settle = async () => { await nextFrame(); await new Promise((r) => { setTimeout(r, 30); }); };
+const TIP = (tag: string, a = '') => '<' + tag + ' id="t" ' + a + '><button>B</button><span slot="supporting-text">Text</span></' + tag + '>';
+const THINGS: Record<string, string> = {
+  'mx-tooltip': TIP('mx-tooltip'),
+  'mx-rich-tooltip': TIP('mx-rich-tooltip'),
+  'mx-rich-tooltip persistent': TIP('mx-rich-tooltip', 'persistent'),
+  'mx-snackbar': '<mx-snackbar id="t">Saved</mx-snackbar>',
+};
+type Thing = HTMLElement & { open: boolean; show: () => void; close: () => void };
+
+it('reads', async () => {
+  const lines: string[] = [];
+  for (const [name, html] of Object.entries(THINGS)) {
+    for (const other of ['auto', 'manual']) {
+      for (const state of ['open', 'closed']) {
+        for (const how of ['beforetoggle', 'beforetoggle+task', 'toggle', 'close in beforetoggle']) {
+          const seen = new Map<string, number>();
+          for (let i = 0; i < 3; i++) {
+            document.body.innerHTML = '<button>F</button>' + html + '<div id="p" popover="' + other + '">P</div>';
+            await settle();
+            const t = document.querySelector<Thing>('#t')!;
+            const p = document.querySelector<HTMLElement>('#p')!;
+            if (state === 'closed') { p.showPopover(); await settle(); }
+            if (how.startsWith('close')) { t.show(); await settle(); }
+            const before = t.open;
+            let result = 'not called';
+            const call = () => { try { if (how.startsWith('close')) t.close(); else t.show(); result = 'no error'; } catch (e) { result = 'throws ' + (e as Error).name; } result += ', open then ' + t.open; };
+            p.addEventListener(how === 'toggle' ? 'toggle' : 'beforetoggle', () => { if (how.endsWith('task')) setTimeout(call); else call(); }, { once: true });
+            let outer = '';
+            try { if (state === 'open') p.showPopover(); else p.hidePopover(); } catch (e) { outer = ' | the other throws ' + (e as Error).name; }
+            await settle();
+            const line = 'before ' + before + ', ' + result + ' | after: ' + t.open + ', other open ' + p.matches(':popover-open') + outer;
+            seen.set(line, (seen.get(line) ?? 0) + 1);
+          }
+          lines.push(name + ' | other ' + other + ' goes ' + state + ' | ' + how + ': ' + [...seen].map(([l, n]) => n + 'x ' + l).join(' || '));
+        }
+      }
+    }
+  }
+  console.log('== ' + server.browser + '\n' + lines.join('\n'));
+}, 300_000);

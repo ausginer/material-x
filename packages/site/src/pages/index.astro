@@ -5,20 +5,23 @@
  */
 import CodeCard from '../code/CodeCard.astro';
 import { HERO_SNIPPETS } from '../code/snippets.ts';
+import ComponentTile from '../components/ComponentTile.astro';
+import { formatSize } from '../components/sizes.ts';
 import { readThirdPartyImports } from '../home/dependencies.ts';
 import { readExcerpt } from '../home/excerpt.ts';
-import { formatSize, readSizes } from '../home/sizes.ts';
+import { readHomeSizes } from '../home/sizes.ts';
+import { readHomeTiles } from '../home/tiles.ts';
 import Page from '../layouts/Page.astro';
 import { readMaterialX, readPackages } from '../packages/packages.ts';
 import { readPreReleaseCopy } from '../packages/pre-release.ts';
-import { showStoredSelection } from '../picker/show-stored-selection.ts';
+import { showPageSelection } from '../picker/show-page-selection.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
 import CoverageGlyphs from '../roadmap/CoverageGlyphs.astro';
 import { readRoadmap, type Column } from '../roadmap/roadmap.ts';
 import { GET_STARTED, REPOSITORY_URL, url } from '../site.ts';
 import { MARKER } from '../snapshot/page.ts';
 import { pagePath, releaseDay } from '../spec/copy.ts';
-import { SEEDS, THEME_KEY, VARIANTS } from '../theme/seeds.ts';
+import { SEEDS, VARIANTS } from '../theme/seeds.ts';
 import '@ydinjs/material-x/shape/cookie-4-sided.css';
 import '@ydinjs/material-x/shape/cookie-6-sided.css';
 import '@ydinjs/material-x/shape/cookie-9-sided.css';
@@ -36,6 +39,7 @@ const [
   packages,
   thirdParty,
   sizes,
+  tiles,
   excerpt,
   { columns },
 ] = await Promise.all([
@@ -43,7 +47,8 @@ const [
   readMaterialX(),
   readPackages(),
   readThirdPartyImports(),
-  readSizes(),
+  readHomeSizes(),
+  readHomeTiles(),
   readExcerpt(),
   readRoadmap(),
 ]);
@@ -52,8 +57,7 @@ const reach =
     ? 'Works in any framework, with no third-party runtime dependencies.'
     : 'Works in any framework.';
 const largest = Math.max(...sizes.elements.map(({ size }) => size));
-const selectionScript = `(${showStoredSelection.toString()})(${[
-  THEME_KEY,
+const selectionScript = `(${showPageSelection.toString()})(${[
   MARKER,
   Object.fromEntries(SEEDS.map(({ id, hex }) => [id, hex])),
   Object.fromEntries(VARIANTS.map(({ id, label }) => [id, label])),
@@ -194,6 +198,13 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
     <div class="coverage">
       <CoverageGlyphs />
     </div>
+    <ul class="home-tiles">
+      {tiles.map((tile) => (
+        <li>
+          <ComponentTile tile={tile} />
+        </li>
+      ))}
+    </ul>
     <div class="home-buttons">
       <mx-link-button size="medium" color="tonal" href={url('components/')}>
         Open the map

@@ -1,0 +1,122 @@
+/*
+ * Reviewer's probe for #814 r0, properties 1 and 2. It repeats the steps of
+ * PK3's and PK10's rows on the built Components page, with the press of the
+ * rows at the reviewed head and, as a control, with the press that they had on
+ * main. For each run it records what the press hit, whether the document that
+ * opened the picker is still the page's document 500 ms later, and each main
+ * frame navigation after the picker opened.
+ *
+ * Copy it to packages/site/ after the site's build, then:
+ *   node zz-review-press.ts <engine> <runs>
+ */
+import { chromium, firefox, webkit, type Page } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { waitForChrome } from './tests/support/site.ts';
+
+const [name = 'chromium', runs = '20'] = process.argv.slice(2);
+const server = await serveSite(`${import.meta.dirname}/dist`);
+const browser = await { chromium, firefox, webkit }[name as 'firefox'].launch(
+  name === 'chromium' ? { channel: 'chromium' } : {},
+);
+
+const PRESSES: Record<string, (page: Page) => Promise<void>> = {
+  "locator('.components-intro').click()": (page) =>
+    page.locator('.components-intro').click(),
+  'mouse.click(400, 600), the control': (page) => page.mouse.click(400, 600),
+};
+
+async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
+}
+
+console.log(name, browser.version(), `${runs} runs of each case`);
+
+for (const [press, click] of Object.entries(PRESSES)) {
+  for (const row of ['PK3', 'PK10']) {
+    const tally: Record<string, number> = {};
+
+    for (let run = 0; run < Number(runs); run += 1) {
+      const context = await browser.newContext({
+        deviceScaleFactor: 1,
+        viewport: { width: 1280, height: 800 },
+        colorScheme: 'light',
+      });
+      const page = await context.newPage();
+      await page.goto(`${server.url}components/`);
+      await waitForChrome(page);
+      await openPicker(page);
+      if (row === 'PK10') {
+        await page.keyboard.press('ArrowRight');
+      }
+
+      let navigations = 0;
+      page.on('framenavigated', (frame) => {
+        navigations += frame === page.mainFrame() ? 1 : 0;
+      });
+      const hits: string[] = [];
+      await page.exposeFunction('reportHit', (hit: string) => hits.push(hit));
+      await page.evaluate(() => {
+        Object.assign(window, { openedHere: true });
+        addEventListener(
+          'pointerdown',
+          (event) => {
+            const path = event.composedPath().filter((n) => n instanceof Element);
+            const active = path.find((element) =>
+              element.matches(
+                'a, [href], button, input, label, summary, [role], [tabindex], #picker',
+              ),
+            );
+            const of = (element: Element | undefined) =>
+              element
+                ? `${element.localName}.${element.getAttribute('class') ?? ''}`
+                : 'none';
+            void (window as any).reportHit(
+              `hit ${of(path[0])}, link or control in its path: ${of(active)}`,
+            );
+          },
+          { capture: true, once: true },
+        );
+      });
+
+      let result: string;
+      try {
+        await click(page);
+        const closed = await page
+          .locator('#picker')
+          .evaluate((popover) => !popover.matches(':popover-open'));
+        result = closed ? 'closed' : 'open';
+        if (row === 'PK10') {
+          await openPicker(page);
+          const swatch = await page
+            .locator('#picker input[value="blue"]')
+            .evaluate((radio) => ({
+              focused: document.activeElement === radio,
+              focusVisible: radio.matches(':focus-visible'),
+              outline: getComputedStyle(radio.closest('label')!).outlineStyle,
+            }));
+          result += `, reopened ${JSON.stringify(swatch)}`;
+        }
+      } catch (error) {
+        result = `throws ${String(error).split('\n')[0]!.slice(0, 110)}`;
+      }
+      await new Promise((resolve) => {
+        setTimeout(resolve, 500);
+      });
+      const same = await page.evaluate(() => 'openedHere' in window);
+      const key = `${hits[0] ?? 'no hit reported'}; ${result}; ${same ? 'same' : 'ANOTHER'} document, ${navigations} navigations, on ${new URL(page.url()).pathname}`;
+      tally[key] = (tally[key] ?? 0) + 1;
+      await context.close();
+    }
+
+    console.log(`  ${press} | ${row}`);
+    for (const [key, count] of Object.entries(tally)) {
+      console.log(`    ${count} x ${key}`);
+    }
+  }
+}
+
+await browser.close();
+await server.close();

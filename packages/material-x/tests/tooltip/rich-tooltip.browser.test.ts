@@ -5,7 +5,9 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, slotChanged } from '../browser.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import { nextFrame, pressFocuses, slotChanged } from '../browser.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
@@ -15,9 +17,13 @@ import {
   centreOf,
   click,
   countCloses,
+  countErrors,
+  createAutofocusAnchor,
+  createMenuAnchor,
   createRichTooltip,
   createTooltip,
   focusedHost,
+  frameAndTask,
   HIDE_DELAY,
   hover,
   HOVER_DELAY,
@@ -26,6 +32,7 @@ import {
   LONG_PRESS,
   NATIVE_BUTTON,
   popoverOf,
+  queuedTogglesFired,
   whenToggledClosed,
   tab,
   tabOnto,
@@ -205,6 +212,55 @@ describe('mx-tooltip on a long press (T10)', () => {
   });
 });
 
+describe('mx-rich-tooltip on focus that another popover moves (#799)', () => {
+  let listeners: AbortController;
+
+  beforeEach(() => {
+    listeners = new AbortController();
+  });
+
+  afterEach(() => {
+    listeners.abort();
+  });
+
+  it('should show when a menu closes on Escape and returns focus to the anchor, with no error', async () => {
+    const { host, menu } = await createMenuAnchor('mx-rich-tooltip');
+    const errors = countErrors(listeners.signal);
+    await tabOnto(host);
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    const opened = menu.matches(':popover-open');
+    await userEvent.keyboard('{Escape}');
+    await frameAndTask();
+
+    expect({
+      menu: [opened, menu.matches(':popover-open')],
+      focused: document.activeElement,
+      open: host.open,
+      errors: errors.count,
+    }).toEqual({
+      menu: [true, false],
+      focused: anchorOf(host),
+      open: true,
+      errors: 0,
+    });
+  });
+
+  it('should show when a popover opens with its autofocus on the anchor, with no error', async () => {
+    const { host, opener } = await createAutofocusAnchor('mx-rich-tooltip');
+    const errors = countErrors(listeners.signal);
+    await tabOnto(opener);
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+
+    expect({
+      focused: document.activeElement,
+      open: host.open,
+      errors: errors.count,
+    }).toEqual({ focused: anchorOf(host), open: true, errors: 0 });
+  });
+});
+
 describe('mx-rich-tooltip, persistent (T12)', () => {
   beforeEach(fakeTimers);
 
@@ -245,7 +301,7 @@ describe('mx-rich-tooltip, persistent (T12)', () => {
     await click(anchorOf(host));
     await click(outside);
     vi.useRealTimers();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([host.open, closes.count, clicks]).toEqual([false, 1, 1]);
   });
@@ -367,7 +423,8 @@ describe('mx-rich-tooltip focus order (T14)', () => {
     ]);
   });
 
-  it('should leave focus on a page button whose click closes a persistent tooltip with focus on an action', async () => {
+  it('should leave focus where the click puts it on a page button that closes a persistent tooltip with focus on an action', async () => {
+    const isFocused = await pressFocuses(NATIVE_BUTTON);
     const host = await createRichTooltip({
       persistent: true,
       actions: ['First'],
@@ -380,7 +437,10 @@ describe('mx-rich-tooltip focus order (T14)', () => {
     actionsOf(host)[0]!.focus();
     await click(outside);
 
-    expect([host.open, focusedHost()]).toEqual([false, outside]);
+    expect([host.open, focusedHost()]).toEqual([
+      false,
+      isFocused ? outside : document.body,
+    ]);
   });
 });
 

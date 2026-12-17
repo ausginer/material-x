@@ -1,5 +1,5 @@
 /**
- * The rows of Home and Get started, HM1 to HM7, HM10, HM11, GS1, SR1 and SR2
+ * The rows of Home and Get started, HM1 to HM8, HM10, HM11, GS1, SR1 and SR2
  * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`). The code card's are
  * in `code-card.node.test.ts`, HM9 in `picker.node.test.ts` and SR3 in
  * `search.node.test.ts`.
@@ -48,17 +48,31 @@ import {
   readCopyPage,
   textOf,
 } from '../support/spec.ts';
+import { findCutPreviews, readTiles } from '../support/tiles.ts';
 
 const PACKAGES = resolve(import.meta.dirname, '../../..');
 const MATERIAL_X = resolve(PACKAGES, 'material-x');
 const REPOSITORY = 'https://github.com/ausginer/material-x';
 
+/** The eight tiles of Home, as each one's name and link. */
+const HOME_TILES = [
+  ['Buttons', '/material-x/components/buttons/'],
+  ['Switch', '/material-x/components/switch/'],
+  ['Sliders', '/material-x/components/sliders/'],
+  ['Split buttons', '/material-x/components/split-button/'],
+  ['Loading indicator', '/material-x/components/loading-indicator/'],
+  ['Text fields', '/material-x/components/text-fields/'],
+  ['Navigation bar', '/material-x/components/navigation-bar/'],
+  ['Badges', '/material-x/components/badges/'],
+] as const;
+
 let browser: Browser;
 let server: SiteServer;
 
-const [home, getStarted, fixtureHome] = await Promise.all([
+const [home, getStarted, components, fixtureHome] = await Promise.all([
   readPage(''),
   readPage('get-started/'),
+  readPage('components/'),
   readPage('', PACKAGES_DIST),
 ]);
 
@@ -633,6 +647,95 @@ describe('HM7: the spec excerpt', () => {
   });
 });
 
+describe('HM8: the tiles', () => {
+  const [section] = byClass(home, 'home-coverage');
+
+  it('should have the eight components in order, between the map and Open the map', () => {
+    expect(
+      readTiles(byClass(section!, 'home-tiles')[0]!).map(({ name, href }) => [
+        name,
+        href,
+      ]),
+    ).toEqual(HOME_TILES);
+    expect(
+      section!.childNodes
+        .flatMap((node) =>
+          'tagName' in node ? [attribute(node, 'class') ?? node.tagName] : [],
+        )
+        .slice(-3),
+    ).toEqual(['coverage', 'home-tiles', 'home-buttons']);
+  });
+
+  it("should draw each component's tile of /components/", () => {
+    const read = (page: typeof home) =>
+      new Map(
+        readTiles(page).map(({ preview, ...tile }) => [
+          tile.name,
+          { ...tile, preview: serialize(preview) },
+        ]),
+      );
+    const there = read(components);
+
+    expect([...read(home).values()]).toEqual(
+      HOME_TILES.map(([name]) => there.get(name)),
+    );
+  });
+
+  /**
+   * Home at `width`, with its tiles' elements defined. It has no icon font, as
+   * the row that reads the previews of `/components/` has none.
+   */
+  const openTiles = async (width: number): Promise<Page> => {
+    const page = await openPage(browser, { viewport: { width, height: 900 } });
+    await refuseOtherOrigins(page.context(), server.url);
+    await page.goto(server.url);
+    await page.waitForFunction(
+      () => !document.querySelector('.home-tiles :not(:defined)'),
+    );
+    await waitForFonts(page);
+    return page;
+  };
+
+  for (const [width, columns] of [
+    [320, 1],
+    [599, 2],
+    [840, 2],
+    [1280, 4],
+  ] as const) {
+    it(`should fill each row of tiles, ${columns} in a row, and draw each preview whole at ${width}px`, async () => {
+      const page = await openTiles(width);
+
+      try {
+        const boxes = await page
+          .locator('.home-tiles .tile')
+          .evaluateAll((tiles) =>
+            tiles.map((tile) => {
+              const { top, width: inline } = tile.getBoundingClientRect();
+              return { top: Math.round(top), width: inline };
+            }),
+          );
+        const rows = [...Map.groupBy(boxes, ({ top }) => top).values()];
+
+        expect(rows.map(({ length }) => length)).toEqual(
+          Array.from({ length: 8 / columns }, () => columns),
+        );
+        expect(Math.min(...boxes.map((box) => box.width))).toBeGreaterThan(
+          199.5,
+        );
+        await expect(findCutPreviews(page, '.home-tiles')).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it("should fail the build of a component that isn't available, naming it", () => {
+    expect(inject('tilesFailOutput')).toContain(
+      "Home shows components/carousel, which isn't available",
+    );
+  });
+});
+
 describe('HM10: nothing overflows', () => {
   for (const path of CONTENT_PAGES) {
     for (const width of [320, 599, 840, 1280]) {
@@ -902,13 +1005,21 @@ describe('SR1: links before the script', () => {
             // A material-x link's content is its host's.
             const root = anchor.getRootNode();
             const content = root instanceof ShadowRoot ? root.host : anchor;
-            const text = [...content.childNodes]
-              .filter(({ nodeName }) => nodeName !== 'MX-ICON')
-              .map(({ textContent }) => textContent)
-              .join('');
+            const copy = content.cloneNode(true) as Element;
+
+            // An icon's name, and what a tile hides from its link's name.
+            for (const hidden of copy.querySelectorAll(
+              'mx-icon, [aria-hidden="true"]',
+            )) {
+              hidden.remove();
+            }
 
             return [
-              text.replaceAll(/\s+/gu, ' ').trim(),
+              [...copy.childNodes]
+                .map(({ textContent }) => textContent)
+                .join(' ')
+                .replaceAll(/\s+/gu, ' ')
+                .trim(),
               anchor.getAttribute('href')!,
             ];
           }),
@@ -938,6 +1049,10 @@ describe('SR1: links before the script', () => {
         ["v0.x What's new", `${REPOSITORY}/releases`],
         ['Get started', '/material-x/get-started/'],
         ['Browse components', '/material-x/components/'],
+        ...HOME_TILES.map(([name, href]): [string, string] => [
+          `${name} Available`,
+          href,
+        ]),
         ['Open the map', '/material-x/components/'],
         ['Browse the spec', '/material-x/spec/'],
         ['llms.txt', '/material-x/llms.txt'],
@@ -974,7 +1089,7 @@ describe('SR2: no jump, no flash', () => {
   // The chrome is the rows G5's and PL-3's. A browser can draw the edge of a
   // button in the top app bar in two ways over a page that scrolls.
   const HIDE_CHROME =
-    'mx-top-app-bar, mx-navigation-rail, mx-navigation-bar { visibility: hidden; }';
+    'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
   const compare = (path: string, state: 'off' | 'held', width: number) =>
     compareWithUpgraded(
       browser,

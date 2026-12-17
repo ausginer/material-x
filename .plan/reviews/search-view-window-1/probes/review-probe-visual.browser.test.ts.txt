@@ -1,0 +1,25 @@
+// Review probe for #770, at f8ff7ca4f: why CI's two docked visual rows differ. Copied to packages/material-x/tests/search/ and run in Chromium.
+// The page is the visual row's: the window is 1200x800, the body has a 24px padding, and the frame is 100vh tall, so the page is taller than the window.
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+it('reads', async () => {
+  const lines: string[] = [];
+  for (const tall of ['100vh', '50vh']) {
+    await page.viewport(1200, 800);
+    document.body.style.cssText = 'margin: 0; padding: 24px';
+    document.body.innerHTML = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: 300px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div data-testid="frame" style="block-size: ' + tall + '"><div style="margin-inline-start: 700px; padding-top: 4px"><mx-search-bar>Search</mx-search-bar></div><mx-search-view layout="docked" placeholder="Search"></mx-search-view></div>';
+    const view = document.querySelector('mx-search-view')!;
+    const at = (h: Element) => h.shadowRoot!.querySelector('.host')!.getBoundingClientRect().top;
+    const read = () => 'page at ' + scrollY + ', bar top ' + at(document.querySelector('mx-search-bar')!) + ', view top ' + at(view);
+    await nextPaint(); view.showModal(); await nextPaint();
+    const before = read();
+    await page.getByTestId('frame').screenshot({ save: false });
+    lines.push('frame ' + tall + ' | before the screenshot: ' + before + ' | after it: ' + read());
+    view.close(); scrollTo(0, 0);
+  }
+  document.body.innerHTML = ''; document.body.removeAttribute('style');
+  console.log('@@' + lines.join('\n') + '@@');
+}, 30_000);

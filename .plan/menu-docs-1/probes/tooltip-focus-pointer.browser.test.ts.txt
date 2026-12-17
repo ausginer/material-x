@@ -1,0 +1,46 @@
+// Second probe of the same error: whether it depends on where the pointer is.
+// Copied into packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const settle = async () => { await nextFrame(); await nextFrame(); await new Promise((r) => { setTimeout(r, 80); }); };
+const MENU = '<mx-menu id="m" aria-label="Menu"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>';
+
+it('reads Escape and Enter in a menu, ten times each', async () => {
+  const lines: string[] = [];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+    for (const pointer of ['away', 'on the anchor']) {
+      for (const how of ['Enter', 'a press'].slice(0, pointer === 'away' ? 1 : 2)) {
+        for (const key of ['{Escape}', '{Enter}']) {
+          const seen = new Map<string, number>();
+          for (let i = 0; i < 10; i++) {
+            document.body.innerHTML = '<div style="padding: 150px"><' + tag + '><button id="b" popovertarget="m">B</button><span slot="supporting-text">Text</span></' + tag + '></div>' + MENU;
+            const popover = document.querySelector(tag)!.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+            const b = document.querySelector<HTMLElement>('#b')!;
+            const r = b.getBoundingClientRect();
+            await commands.pointerMove(pointer === 'away' ? 900 : r.x + r.width / 2, pointer === 'away' ? 600 : r.y + r.height / 2, 2);
+            await settle();
+            let errors = 0;
+            const onError = (e: ErrorEvent) => { e.preventDefault(); e.stopImmediatePropagation(); errors++; };
+            window.addEventListener('error', onError, true);
+            if (how === 'Enter') { b.focus(); await userEvent.keyboard('{Enter}'); }
+            else { await commands.pointerPress(r.x + r.width / 2, r.y + r.height / 2); await commands.pointerRelease(); }
+            await settle();
+            const opened = document.querySelector('#m')!.matches(':popover-open');
+            await userEvent.keyboard(key); await settle();
+            window.removeEventListener('error', onError, true);
+            const line = 'menu ' + (opened ? 'opened' : 'NOT opened') + ', then uncaught ' + errors + ', tooltip ' + (popover.matches(':popover-open') ? 'open' : 'closed') + ', focus on the anchor ' + b.matches(':focus');
+            seen.set(line, (seen.get(line) ?? 0) + 1);
+          }
+          lines.push(tag + ' | pointer ' + pointer + ', opened by ' + how + ' | ' + key + ' | ' + [...seen].map(([l, n]) => n + ' of 10: ' + l).join(' | '));
+        }
+      }
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);

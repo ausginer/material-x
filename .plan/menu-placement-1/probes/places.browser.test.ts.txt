@@ -1,0 +1,88 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const box = (e: Element) => { const b = e.getBoundingClientRect(); return 'x ' + n(b.left) + ' to ' + n(b.right) + ', y ' + n(b.top) + ' to ' + n(b.bottom); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const ITEMS = ['Mark as read', 'Archive', 'Delete'];
+const many = (count: number, first: string) => [first, ...Array.from({ length: count - 1 }, (_, i) => 'Item ' + (i + 1))];
+const LONG = 'A label of nine hundred pixels '.repeat(4).trim();
+const ENDLESS = 'A label wider than the window '.repeat(12).trim();
+async function mount(html: string, root: string) {
+  document.body.innerHTML = ''; document.body.style.cssText = 'margin: 0; padding: 0'; scrollTo(0, 0);
+  document.documentElement.dir = root; document.body.innerHTML = html;
+  await nextFrame(); await nextFrame();
+}
+function report(name: string, anchor: Element, menu: Element, items: Element[]) {
+  const m = menu.getBoundingClientRect(); const a = anchor.getBoundingClientRect();
+  const [w, h] = [document.documentElement.clientWidth, window.innerHeight];
+  const cut = items.filter((i) => { const l = i.shadowRoot!.querySelector('.label')!; return l.scrollWidth > l.clientWidth; }).length;
+  const e = 0.6;
+  const inside = m.left >= -e && m.right <= w + e && m.top >= -e && m.bottom <= h + e;
+  const off = m.bottom <= a.top + e || m.top >= a.bottom - e || m.right <= a.left + e || m.left >= a.right - e;
+  const whole = items.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= Math.max(m.top, 0) - e && b.bottom <= Math.min(m.bottom, h) + e; }).length;
+  const edge = [Math.abs(m.left - a.left) < e ? 'left' : '', Math.abs(m.right - a.right) < e ? 'right' : ''].filter(Boolean).join('+') || 'none';
+  const side = m.top >= a.bottom - e ? 'below' : m.bottom <= a.top + e ? 'above' : 'over';
+  lines.push(name + ': ' + side + ', shared edge ' + edge + ', width ' + n(m.width) + ', height ' + n(m.height) + ', labels cut ' + cut + ', whole items ' + whole + ', in the window ' + inside + ', off the anchor ' + off + ' | anchor ' + box(anchor) + ' | menu ' + box(menu));
+}
+interface Case { name: string; labels: string[]; place: string; root?: string; part?: string; rule?: string; attrs?: string; support?: string; free?: boolean; }
+async function menu(c: Case) {
+  const items = c.labels.map((l, i) => '<mx-menu-item>' + l + (c.support && i === 0 ? '<span slot="support">' + c.support + '</span>' : '') + '</mx-menu-item>').join('');
+  await mount('<style>#m { ' + (c.rule ?? '') + ' }</style><div ' + (c.part ? 'dir="' + c.part + '"' : '') + '><button popovertarget="m" style="position: fixed; box-sizing: border-box; padding: 0; inline-size: 60px; block-size: 24px; ' + c.place + '">More</button><mx-menu id="m">' + items + '</mx-menu></div>', c.root ?? 'ltr');
+  if (c.free) $('#m').showPopover(); else await userEvent.click($('button'));
+  await wait(1500); report('menu, ' + c.name, $('button'), $('#m'), [...document.querySelectorAll('mx-menu-item')]);
+}
+async function select(c: Case) {
+  await mount('<div ' + (c.part ? 'dir="' + c.part + '"' : '') + '><mx-select style="position: fixed; inline-size: 200px; ' + c.place + '"><span slot="label">F</span>' + c.labels.map((l, i) => '<mx-option value="' + i + '">' + l + '</mx-option>').join('') + '</mx-select></div>', c.root ?? 'ltr');
+  $('mx-select').focus(); await userEvent.keyboard('{Enter}'); await wait(1500);
+  const r = $('mx-select').shadowRoot; report('select, ' + c.name, r.querySelector('.notched-outline'), r.querySelector('.menu'), [...document.querySelectorAll('mx-option')]);
+}
+it('places', async () => {
+  await page.viewport(1280, 720);
+  lines.push('# places ' + navigator.userAgent);
+  for (const root of ['ltr', 'rtl']) {
+    const end = root === 'ltr' ? 'right' : 'left'; const start = root === 'ltr' ? 'left' : 'right';
+    for (const gap of [4, 60]) await menu({ name: root + ', ' + gap + 'px to the inline end', labels: ITEMS, root, place: 'top: 40px; ' + end + ': ' + gap + 'px' });
+    await select({ name: root + ', 10px to the inline end, an option of 342px', labels: many(3, 'An option whose label is much wider than its field'), root, place: 'top: 40px; ' + end + ': 10px' });
+    for (const make of [menu, select]) {
+      await make({ name: root + ', room at the start', labels: ITEMS, root, place: 'top: 40px; ' + start + ': 300px' });
+      await make({ name: root + ', a label wider than the window', labels: many(3, ENDLESS), root, place: 'top: 40px; ' + start + ': 300px' });
+      for (const at of [300, 800]) {
+        await make({ name: root + ', the long label, ' + at + 'px from the inline start, room below only', labels: many(15, LONG + LONG), root, place: 'top: 10px; ' + start + ': ' + at + 'px' });
+        await make({ name: root + ', the long label, ' + at + 'px from the inline start, room above only', labels: many(15, LONG + LONG), root, place: 'bottom: 40px; ' + start + ': ' + at + 'px' });
+      }
+      for (const at of [make === menu ? 610 : 540, make === menu ? 620 : 550]) await make({ name: root + ', the long label, ' + at + 'px from the inline start, the two sides nearly equal, room above only', labels: many(15, LONG + LONG), root, place: 'bottom: 40px; ' + start + ': ' + at + 'px' });
+    }
+  }
+  for (const [root, part] of [['rtl', 'ltr'], ['ltr', 'rtl']] as const) {
+    await menu({ name: part + ' in a page that is ' + root, labels: ITEMS, root, part, place: 'top: 40px; left: 600px' });
+    await select({ name: part + ' in a page that is ' + root, labels: many(3, 'An option whose label is much wider than its field'), root, part, place: 'top: 40px; left: 600px' });
+  }
+  await menu({ name: 'a width of 280px by the page, 4px to the end', labels: ITEMS, place: 'top: 40px; right: 4px', rule: 'inline-size: 280px' });
+  await menu({ name: 'a width of 280px by the page, room', labels: ITEMS, place: 'top: 40px; left: 300px', rule: 'inline-size: 280px' });
+  await menu({ name: 'showPopover() with no button', labels: ITEMS, place: 'top: 40px; left: 300px', free: true });
+  await menu({ name: 'showPopover() with no button, a label wider than the window', labels: many(3, ENDLESS), place: 'top: 40px; left: 300px', free: true });
+  const support = 'A supporting text that is a whole sentence and that wraps onto a second line where its menu is not wide enough for it, as a long one does.';
+  await menu({ name: 'a long supporting text, 700px from the start', labels: ITEMS, support, place: 'top: 40px; left: 700px' });
+  await menu({ name: 'a long supporting text, 300px from the start', labels: ITEMS, support, place: 'top: 40px; left: 300px' });
+  for (const [what, labels] of [['short labels', ITEMS], ['a label wider than the window', many(3, ENDLESS)]] as const) await menu({ name: 'the page puts it beside its button, ' + what, labels, place: 'top: 40px; left: 600px', rule: 'position-area: right span-bottom' });
+  await menu({ name: 'the page puts it beside its button with max-inline-size: 100%, a label wider than the window', labels: many(3, ENDLESS), place: 'top: 40px; left: 600px', rule: 'position-area: right span-bottom; max-inline-size: 100%' });
+  await page.viewport(1280, 260);
+  for (const make of [menu, select]) {
+    for (const at of [300, 800]) await make({ name: 'window 260 high, the long label, ' + at + 'px from the inline start, room on neither side', labels: many(15, LONG + LONG), place: 'top: 100px; left: ' + at + 'px' });
+    await make({ name: 'window 260 high, 10px to the inline end, room on neither side', labels: many(15, 'An option whose label is much wider than its field'), place: 'top: 100px; right: 10px' });
+  }
+  await page.viewport(360, 640);
+  for (const make of [menu, select]) for (const at of [16, 100]) await make({ name: 'window 360 wide, ' + at + 'px from the inline start, a label of 342px, room above only', labels: many(15, 'An option whose label is much wider than its field'), place: 'bottom: 40px; left: ' + at + 'px' });
+  await page.viewport(1280, 720);
+  document.documentElement.style.overflowY = 'scroll';
+  const bar = window.innerWidth - document.documentElement.clientWidth;
+  for (const at of [300, 595, 600, 605, 610, 620, 800]) await menu({ name: 'a scrollbar of ' + bar + 'px, the long label, ' + at + 'px from the inline start, room above only', labels: many(15, LONG + LONG), place: 'bottom: 40px; left: ' + at + 'px' });
+  document.documentElement.style.overflowY = ''; document.documentElement.dir = ''; document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+}, 500_000);

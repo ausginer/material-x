@@ -1,0 +1,83 @@
+// Probe for recheck-2 of #798: the size and the place of a card that a page
+// centres, by the transform and by the centrings that could replace it, and the
+// place of both tooltips in it. Copied into packages/material-x/tests/ to run,
+// and removed after.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+type Tip = HTMLElement & { show(): void; close(): void };
+const TAGS = ['mx-tooltip', 'mx-rich-tooltip'] as const;
+const round = (value: number) => Math.round(value);
+
+async function settled(popover: HTMLElement): Promise<void> {
+  for (let frame = 0; frame < 600; frame++) {
+    await nextFrame();
+    const { scale, opacity } = getComputedStyle(popover);
+    if (scale === '1' && opacity === '1' && popover.matches(':popover-open')) {
+      return;
+    }
+  }
+  throw new Error('the popover did not settle');
+}
+
+const SHORT = 'A card';
+const LONG = 'A card with a long text. '.repeat(16);
+const CARDS: ReadonlyArray<readonly [name: string, style: string, text: string]> = [
+  ['400x200', 'width: 400px; height: 200px', SHORT],
+  ['width 400, short text', 'width: 400px', SHORT],
+  ['width 400, long text', 'width: 400px', LONG],
+  ['no size, short text', '', SHORT],
+  ['no size, long text', '', LONG],
+  ['max-width 400, long text', 'max-width: 400px', LONG],
+  ['max-width 400, short text', 'max-width: 400px', SHORT],
+  ['width 400, max-height 300, long text', 'width: 400px; max-height: 300px; overflow: auto', LONG],
+];
+const WAYS: ReadonlyArray<readonly [name: string, style: string]> = [
+  ['translate(-50%, -50%)', 'top: 50%; left: 50%; transform: translate(-50%, -50%)'],
+  ['inset: 0; margin: auto', 'inset: 0; margin: auto'],
+  ['inset: 0; margin: auto; height: fit-content', 'height: fit-content; inset: 0; margin: auto'],
+  ['inset: 0; margin: auto; width and height: fit-content', 'width: fit-content; height: fit-content; inset: 0; margin: auto'],
+];
+
+it('reads a centred card', async () => {
+  const lines: string[] = ['window ' + innerWidth + 'x' + innerHeight];
+  for (const position of ['fixed', 'absolute']) {
+    for (const [card, size, text] of CARDS) {
+      for (const [way, centring] of WAYS) {
+        const places: string[] = [];
+        let box = '';
+        for (const tag of TAGS) {
+          // The absolute card's container is 1000px by 600px. The card's own size
+          // comes last, so it wins over the centring's fit-content.
+          document.body.innerHTML =
+            '<div style="position: relative; width: 1000px; height: 600px"><div id="card" style="box-sizing: border-box; padding: 24px; border: 1px solid; position: ' +
+            position + '; ' + centring + '; ' + size + '"><' + tag +
+            '><button>Anchor</button><span slot="supporting-text">Text</span></' + tag + '> ' + text + '</div></div>';
+          const element = document.querySelector<HTMLElement>('#card')!;
+          const tip = document.querySelector<Tip>(tag)!;
+          await nextFrame();
+          tip.show();
+          const popover = tip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+          await settled(popover);
+          const c = element.getBoundingClientRect();
+          const o = position === 'fixed'
+            ? new DOMRect(0, 0, document.documentElement.clientWidth, innerHeight)
+            : element.parentElement!.getBoundingClientRect();
+          const centred = Math.abs(c.x + c.width / 2 - o.x - o.width / 2) <= 1 && Math.abs(c.y + c.height / 2 - o.y - o.height / 2) <= 1;
+          box = round(c.width) + 'x' + round(c.height) + (centred ? ' centred' : ' NOT centred');
+          const a = tip.firstElementChild!.getBoundingClientRect();
+          const p = popover.getBoundingClientRect();
+          places.push(tag === 'mx-tooltip'
+            ? 'plain: above ' + round(a.top - p.bottom) + ', off centre ' + round(p.x + p.width / 2 - a.x - a.width / 2)
+            : 'rich: below ' + round(p.top - a.bottom) + ', right of its end ' + round(p.left - a.right));
+          tip.close();
+        }
+        lines.push([position, card, way, box, ...places].join(' | '));
+      }
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);

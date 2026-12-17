@@ -7,7 +7,7 @@
  * motion takes the scale's time and keeps the fade's.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { setReducedMotion, settleAnimations } from '../browser.ts';
 import {
   createRichTooltip,
@@ -91,13 +91,6 @@ function scaleAndFade(): Transition[] {
       easing: easing(SPATIAL),
     },
   ];
-}
-
-async function reduceMotion(): Promise<void> {
-  await setReducedMotion(true);
-  onTestFinished(async () => {
-    await setReducedMotion(false);
-  });
 }
 
 /**
@@ -196,21 +189,25 @@ describe.each([
     },
   );
 
-  it('should take no time to scale under reduced motion, and keep the fade’s', async () => {
-    await reduceMotion();
-    const host = await create();
-    host.show();
-    // A transition of no time runs no animation, so the computed style is read.
-    const style = getComputedStyle(popoverOf(host));
-    const durations = style.transitionDuration.split(', ');
-    const durationOf = (property: string): string =>
-      durations[style.transitionProperty.split(', ').indexOf(property)]!;
+  it(
+    'should take no time to scale under reduced motion, and keep the fade’s',
+    { tags: ['playwright'] },
+    async () => {
+      await setReducedMotion(true);
+      const host = await create();
+      host.show();
+      // A transition of no time runs no animation, so the computed style is read.
+      const style = getComputedStyle(popoverOf(host));
+      const durations = style.transitionDuration.split(', ');
+      const durationOf = (property: string): string =>
+        durations[style.transitionProperty.split(', ').indexOf(property)]!;
 
-    expect([durationOf('opacity'), durationOf('scale')]).toEqual([
-      `${duration(EFFECTS) / 1000}s`,
-      '0s',
-    ]);
-  });
+      expect([durationOf('opacity'), durationOf('scale')]).toEqual([
+        `${duration(EFFECTS) / 1000}s`,
+        '0s',
+      ]);
+    },
+  );
 });
 
 describe.runIf(TRANSITIONS_OVERLAY)('mx-tooltip exit (T17)', () => {

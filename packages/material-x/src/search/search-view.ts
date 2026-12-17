@@ -1,12 +1,10 @@
 import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
-import {
-  transfer,
-  useAttributes,
-} from '@ydinjs/core/controllers/useAttributes.js';
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
+  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import {
@@ -72,8 +70,8 @@ const SearchViewConstructor: Composed<
  * The page opens the view with `showModal()`, from a `mx-search-bar`'s `click`
  * or any other entry point. Opening focuses the field and makes the page
  * outside the view inert. Escape and `close()` close the view, and so does a
- * click on the scrim of a docked view. Closing returns focus to the element
- * that had it when the view opened, and fires `close`.
+ * click on the scrim of a docked view (in Safari, from 27.3). Closing returns
+ * focus to the element that had it when the view opened, and fires `close`.
  *
  * The view holds no index and no ranking. The page puts its results, such as
  * `mx-list` elements, in the default slot, and announces a change of results
@@ -88,7 +86,11 @@ const SearchViewConstructor: Composed<
  *
  * A docked view sits on an anchor that the page names: `anchor-name` on the
  * bar's part `impl`, and the same name as `position-anchor` on the view's part
- * `impl`. A docked view without an anchor isn't supported.
+ * `impl`. A docked view without an anchor isn't supported. The view covers the
+ * anchor's top, centred on it, and moves to stay whole in the window where the
+ * anchor is at an edge or scrolled away. It takes that place when it opens,
+ * when `layout` docks it and when the window's size changes, and stays there
+ * while the page scrolls under it.
  *
  * @tag mx-search-view
  *
@@ -115,6 +117,7 @@ const SearchViewConstructor: Composed<
 export default class SearchView extends SearchViewConstructor {
   readonly #dialog: HTMLDialogElement;
   readonly #field: HTMLInputElement;
+  readonly #place: () => void;
   readonly #resolveReferences: () => void;
 
   constructor() {
@@ -125,6 +128,7 @@ export default class SearchView extends SearchViewConstructor {
 
     const dialog = root.querySelector<HTMLDialogElement>('.host')!;
     const field = root.querySelector<HTMLInputElement>('.field')!;
+    const anchor = root.querySelector<HTMLElement>('.anchor')!;
 
     this.#dialog = dialog;
     this.#field = field;
@@ -139,10 +143,90 @@ export default class SearchView extends SearchViewConstructor {
     useFocusForwarding(this, field);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
+    // Takes the docked dialog's place from the page's anchor, as two lengths,
+    // which the sheet bounds by the window. With `anchor()` itself, Chromium and
+    // Firefox move the dialog with the page's scroll, past any bound (RD-113).
+    //
+    // The lengths are read from an element that has a box only during the read.
+    // An anchored element keeps the scroll offset that its anchor had when its
+    // box began, so in Chromium an open dialog gives the anchor's place from
+    // before the page scrolled.
+    //
+    // The element is a popover, because the top layer places it in the window.
+    // Otherwise a transform, a filter or containment that the page gives the
+    // dialog makes the dialog its containing block, and a transform also moves
+    // and scales its box.
+    const readPlace = () => {
+      // A closed view, a removed one and one under the host's `hidden` have no
+      // box, and the dialog keeps the place it had.
+      if (this.layout !== 'docked' || !dialog.checkVisibility()) {
+        return;
+      }
+
+      // The browser refuses to show a popover, with an error, while another one
+      // opens or closes. So the element is given a box whether it is shown or
+      // not. A box in the dialog is at the same place, unless the page has an
+      // effect on the dialog, and then the reads of the next frames correct it.
+      anchor.style.display = 'block';
+      try {
+        anchor.showPopover();
+      } catch {}
+      const { top, left, width } = anchor.getBoundingClientRect();
+      anchor.hidePopover();
+      anchor.style.display = '';
+
+      // The read is in the window's pixels, and a CSS `zoom` multiplies the
+      // dialog's lengths. The sheet makes the element 100px wide, so its width
+      // in the window gives the zoom.
+      const zoom = width / 100;
+      dialog.style.setProperty('--_anchor-top', `${top / zoom}px`);
+      dialog.style.setProperty('--_anchor-center', `${left / zoom}px`);
+    };
+
+    // The page may move the anchor after the view's listener, in the same
+    // change. The next frame's callbacks run after the page's listeners. The
+    // frame after that also follows a `ResizeObserver` and a framework that
+    // renders in a task of its own.
+    const readPlaceInNextFrames = () => {
+      requestAnimationFrame(() => {
+        readPlace();
+        requestAnimationFrame(readPlace);
+      });
+    };
+
+    const place = () => {
+      readPlace();
+      readPlaceInNextFrames();
+    };
+
+    this.#place = place;
+
+    let resizing = new AbortController();
+
+    use(this, {
+      connected: () => {
+        // Nothing is painted between the event and the next frame's callbacks,
+        // so the event itself needs no read.
+        this.ownerDocument.defaultView?.addEventListener(
+          'resize',
+          readPlaceInNextFrames,
+          { signal: resizing.signal },
+        );
+      },
+      disconnected() {
+        resizing.abort();
+        resizing = new AbortController();
+      },
+    });
+
     useAttributes(this, {
-      layout: transfer(dialog, 'closedby', (value) =>
-        value === 'docked' ? 'any' : 'closerequest',
-      ),
+      layout: (_, value) => {
+        dialog.setAttribute(
+          'closedby',
+          value === 'docked' ? 'any' : 'closerequest',
+        );
+        place();
+      },
       placeholder: (_, value) => {
         field.placeholder = value ?? '';
         setOwnARIA(field, 'aria-label', value);
@@ -216,7 +300,16 @@ export default class SearchView extends SearchViewConstructor {
   showModal(): void {
     // The page may have added a referenced element since the last change.
     this.#resolveReferences();
+    const wasOpen = this.#dialog.open;
     this.#dialog.showModal();
+
+    // A closed dialog has no box to read the place from. The sheet's bounds
+    // apply while `showModal()` focuses the field, because Chromium and WebKit
+    // scroll the page to a field outside the window. An open view stays where
+    // it is.
+    if (!wasOpen) {
+      this.#place();
+    }
   }
 
   /** Closes the view. */

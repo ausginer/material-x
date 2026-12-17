@@ -87,53 +87,53 @@
   td:first-child {
     white-space: nowrap;
   }
+}
 
-  /* A token's copy button, with the state layer and focus ring of the
-   * design's States board (`repo:RD-110` property 5). */
-  .copy-token {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    inline-size: 32px;
-    block-size: 32px;
-    margin-inline-start: 4px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: var(--md-sys-color-on-surface-variant);
-    vertical-align: middle;
-    cursor: default;
+/* A token's copy button, on a spec page and a component page, with the state layer and focus ring of the
+ * design's States board (`repo:RD-110` property 5). */
+.copy-token {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-inline-start: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  vertical-align: middle;
+  cursor: default;
 
-    &::before {
-      content: 'content_copy';
-      font-family: 'Material Symbols Outlined';
-      font-size: 18px;
-      line-height: 1;
-      font-feature-settings: 'liga';
-    }
+  &::before {
+    content: 'content_copy';
+    font-family: 'Material Symbols Outlined';
+    font-size: 18px;
+    line-height: 1;
+    font-feature-settings: 'liga';
+  }
 
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-color: currentcolor;
-      opacity: 0;
-    }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentcolor;
+    opacity: 0;
+  }
 
-    &:hover::after {
-      opacity: 0.08;
-    }
+  &:hover::after {
+    opacity: 0.08;
+  }
 
-    &:active::after {
-      opacity: 0.1;
-    }
+  &:active::after {
+    opacity: 0.1;
+  }
 
-    &:focus-visible {
-      outline: 3px solid var(--md-sys-color-secondary);
-      outline-offset: 2px;
-    }
+  &:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
   }
 }
 

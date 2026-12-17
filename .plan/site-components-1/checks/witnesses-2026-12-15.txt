@@ -1,0 +1,217 @@
+Read on 2026-12-15 in Chromium, on repo/site-components-1 at ca60c6857, by checks/witnesses.ts in two scratch
+worktrees of that commit: CP1 to CC10 in one, the rest in the other.
+
+== CP1: Carousel's tile left out
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:142 > CP1: tiles > should draw a tile for each of the 36 components in the copy's order, with its glyph, name, status and first element
+AssertionError: expected [ …(35) ] to deeply equal [ …(36) ]
+== CP1: a group's count from all its components
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:127 > CP1: tiles > should draw the copy's groups in order, each with its count of available components
+AssertionError: expected [ 'Buttons 8 of 8 available', …(5) ] to deeply equal [ 'Buttons 7 of 8 available', …(5) ]
+== CP2: Segmented buttons leads to its Material page
+exit 1; Tests  2 failed | 1 passed | 457 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:165 > CP2: where a tile leads > should lead each tile of a component with a page to that page, and each other one to its spec page, which exist
+AssertionError: expected [ …(36) ] to deeply equal [ …(36) ]
+-   "/material-x/components/button-groups/",
+-   "/material-x/components/navigation-rail/",
+FAIL  |rows| tests/rows/components.node.test.ts:176 > CP2: where a tile leads > should lead Segmented buttons to /components/button-groups/
+AssertionError: expected 'https://m3.material.io/components/seg…' to be '/material-x/components/button-groups/' // Object.is equality
+== CP3: a preview without inert
+exit 1; Tests  2 failed | 1 passed | 457 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:224 > CP3: previews > should hold each page's entry's preview in its tile, inert, and the placeholder with its icon in each other tile
+AssertionError: expected [ { inert: false, …(1) }, …(35) ] to deeply equal [ { inert: true, …(1) }, …(35) ]
+FAIL  |rows| tests/rows/components.node.test.ts:246 > CP3: previews > should keep each preview's elements out of the tab order and each tile's name to its component's name and status
+AssertionError: expected [ 'mx-switch-button', …(38) ] to deeply equal []
+== CP4: the filter hides tiles and not their empty groups
+exit 1; Tests  1 failed | 3 passed | 456 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:342 > CP4: the filter > should show only the tiles that are not started and their groups, then every tile again
+AssertionError: expected { Object (tiles, groups) } to deeply equal { Object (tiles, groups) }
+== CP4: the choice is stored
+exit 1; Tests  1 failed | 3 passed | 456 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:375 > CP4: the filter > should show All again after a reload
+AssertionError: expected { Object (tiles, groups) } to match object { tiles: [ 'available', …(35) ] }
+== CP5: the real reading's date written in the page
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:414 > CP5: the sources' line > should give the fixture reading's date
+AssertionError: expected [ '2026-12-13', 'December 13, 2026' ] to deeply equal [ '2025-03-04', 'March 4, 2025' ]
+== CC1: a page for Carousel, which has no elements
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:420 > CC1: routes > should build a page for each component with a page, and no other route under /components/
+AssertionError: expected [ 'components', …(28) ] to deeply equal [ 'components', …(27) ]
+== CC2: the import line without .js
+exit 1; Tests  1 failed | 459 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:471 > CC2: the header card > should list Buttons' elements with their imports, its status, and its links
+AssertionError: expected [ [ 'mx-button', …(1) ], …(2) ] to deeply equal [ [ 'mx-button', …(1) ], …(2) ]
+== CC3: gzip in place of Brotli
+exit 1; Tests  1 failed | 459 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:500 > CC3: sizes > should give each element's size on each page as size-limit gives its row, in kB to one decimal
+AssertionError: expected [ [ …(3) ], [ …(3) ], [ …(3) ], …(54) ] to deeply equal [ [ …(3) ], [ …(3) ], [ …(3) ], …(54) ]
+== CC4: the scroll's selection removed
+exit 1; Tests  1 failed | 2 passed | 457 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:561 > CC4: the section bar > should select Tokens once the page scrolls to it
+AssertionError: expected [ [ 'Playground', 'true' ] ] to deeply equal [ [ 'Tokens', 'true' ] ]
+== CC5: color's values listed in the site, not read from the manifest
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:675 > CC5: controls from the manifest > should give the control a value that a fixture manifest adds to color
+AssertionError: expected [ null, 'outlined', 'elevated', …(2) ] to deeply equal [ null, 'outlined', 'elevated', …(3) ]
+== CC6: the code not updated on a change
+exit 1; Tests  2 failed | 1 passed | 457 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:720 > CC6: a control changes the subject > should set color="tonal", remove it, and set disabled on the subject and in the code
+AssertionError: expected { color: 'tonal', …(2) } to deeply equal { color: 'tonal', …(2) }
+FAIL  |rows| tests/rows/components.node.test.ts:751 > CC6: a control changes the subject > should copy the code as shown
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+== CC7: the absence left out of a variant row
+exit 1; Tests  1 failed | 459 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:795 > CC7: variants > should draw a row for each controlled attribute with a choice, one labelled instance for each choice, its absence included
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+== CC8: a swatch drawn from the store's light value
+exit 1; Tests  1 failed | 2 passed | 457 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:858 > CC8: tokens > should draw a colour's swatch in its role's colour, in the light and the dark scheme
+AssertionError: expected [ [ 'rgb(73, 69, 79)', …(1) ], …(16) ] to deeply equal []
+== CC9: previous and next reversed
+exit 1; Tests  1 failed | 459 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:936 > CC9: previous and next > should lead each page's previous and next to its neighbours in the copy's order, and the ends to /components/
+AssertionError: expected [ [ …(2) ], [ …(2) ], [ …(2) ], …(24) ] to deeply equal [ [ …(2) ], [ …(2) ], [ …(2) ], …(24) ]
++     "/material-x/components/buttons/",
+-     "/material-x/components/buttons/",
+-     "/material-x/components/button-groups/",
++     "/material-x/components/button-groups/",
++     "/material-x/components/icon-buttons/",
+-     "/material-x/components/icon-buttons/",
+-     "/material-x/components/floating-action-button/",
++     "/material-x/components/floating-action-button/",
++     "/material-x/components/loading-indicator/",
+-     "/material-x/components/loading-indicator/",
++     "/material-x/components/progress-indicators/",
+-     "/material-x/components/progress-indicators/",
++     "/material-x/components/navigation-rail/",
+-     "/material-x/components/navigation-rail/",
++     "/material-x/components/app-bars/",
+-     "/material-x/components/app-bars/",
++     "/material-x/components/cards/",
+-     "/material-x/components/cards/",
+-     "/material-x/components/badges/",
++     "/material-x/components/badges/",
+-     "/material-x/components/checkbox/",
++     "/material-x/components/checkbox/",
++     "/material-x/components/divider/",
+-     "/material-x/components/divider/",
++     "/material-x/components/lists/",
+-     "/material-x/components/lists/",
++     "/material-x/components/radio-button/",
+-     "/material-x/components/radio-button/",
+-     "/material-x/components/menus/",
++     "/material-x/components/menus/",
++     "/material-x/components/snackbar/",
+-     "/material-x/components/snackbar/",
+-     "/material-x/components/sliders/",
++     "/material-x/components/sliders/",
++     "/material-x/components/text-fields/",
+-     "/material-x/components/text-fields/",
++     "/material-x/components/tooltips/",
+-     "/material-x/components/tooltips/",
++     "/material-x/components/",
+-     "/material-x/components/",
+== CC10: aria-current left out
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:951 > CC10: the tree > should list the components with a page under their groups, the current one current in an open group
+AssertionError: components/button-groups: expected [ { group: 'Buttons', …(2) }, …(3) ] to deeply equal [ { group: 'Buttons', …(2) }, …(3) ]
+== CC11: the check of a component with a page and no entry is a no-op
+exit 1; Tests  2 failed | 6 passed | 452 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1029 > CC11: the build refuses a mismatch > should fail the build without the entries, naming the component and the file
+AssertionError: expected 'aube exec -- astro build --outDir tes…' to contain 'components/button-groups has a page a…'
+FAIL  |rows| tests/rows/components.node.test.ts:1041 > CC11: the build refuses a mismatch > should refuse a component with a page and no entry
+AssertionError: expected [Function] to throw an error
+== CC11: the check of an entry of a component without a page is a no-op
+exit 1; Tests  1 failed | 7 passed | 452 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1049 > CC11: the build refuses a mismatch > should refuse an entry of a component without a page
+AssertionError: expected [Function] to throw an error
+== CC11: the check of the playground's subject is a no-op
+exit 1; Tests  1 failed | 7 passed | 452 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1069 > CC11: the build refuses a mismatch > should refuse a subject that isn't one of the component's elements
+AssertionError: expected [Function] to throw error including 'components/buttons\'s playground has …' but got 'components/buttons\'s content entry n…'
+== CC11: the check of an attribute that the subject doesn't declare is a no-op
+exit 1; Tests  1 failed | 7 passed | 452 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1082 > CC11: the build refuses a mismatch > should refuse an attribute that the subject doesn't declare
+AssertionError: expected [Function] to throw an error
+== CC11: the check of a token set that the store doesn't hold is a no-op
+exit 1; Tests  1 failed | 7 passed | 452 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1090 > CC11: the build refuses a mismatch > should refuse a token set that tproc's store doesn't hold
+AssertionError: expected [Function] to throw an error
+== CC11: the check of a component without an icon is a no-op
+exit 1; Tests  1 failed | 7 passed | 452 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1098 > CC11: the build refuses a mismatch > should refuse a component without an icon
+AssertionError: expected [Function] to throw an error
+== CC12: the 840px query removed
+exit 1; Tests  4 failed | 8 passed | 448 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1149 > CC12: columns > should lay out /components/buttons/ beside at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:1149 > CC12: columns > should lay out /components/buttons/ beside at 1280px
+FAIL  |rows| tests/rows/components.node.test.ts:1149 > CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+FAIL  |rows| tests/rows/components.node.test.ts:1149 > CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+AssertionError: expected 'above, closed' to be 'beside' // Object.is equality
+== CS1: the fact's link on every component
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1202 > CS1: the status fact > should give Carousel's status as text with no link
+AssertionError: expected [ 'Not started', …(1) ] to deeply equal [ 'Not started', null ]
++   "/material-x/components/carousel/",
+== CG1: the previews' elements left out of the serialization
+exit 1; Tests  4 failed | 5 passed | 451 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1272 > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, off, as upgraded
+FAIL  |rows| tests/rows/components.node.test.ts:1272 > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, held, as upgraded
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+FAIL  |rows| tests/rows/components.node.test.ts:1272 > CG1: no jump, no flash, no runtime > should draw /components/ at 1280px, off, as upgraded
+FAIL  |rows| tests/rows/components.node.test.ts:1272 > CG1: no jump, no flash, no runtime > should draw /components/ at 1280px, held, as upgraded
+== CG2: the page's code outside data-pagefind-ignore
+exit 1; Tests  1 failed | 1 passed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1495 > CG2: search > should find no component page by a word of its code or its token tables
+AssertionError: expected [ [ …(2) ], [ …(2) ], [ …(2) ], …(7) ] to deeply equal []
++     "/material-x/components/app-bars/",
++     "/material-x/components/tooltips/",
++     "/material-x/components/lists/",
++     "/material-x/components/chips/",
++     "/material-x/components/buttons/",
++     "/material-x/components/navigation-bar/",
++     "/material-x/components/navigation-rail/",
++     "/material-x/components/floating-action-button/",
++     "/material-x/components/search/",
++     "/material-x/components/split-button/",
+== CG3: #741's repair reverted in material-x's source
+exit 1; Tests  2 failed | 458 skipped (460)
+FAIL  |rows| tests/rows/components.node.test.ts:1449 > CG3: no finite animation on load > should run no animation but a sheet's infinite one on any page's load, scripts off
+AssertionError: expected [ …(3) ] to deeply equal []
++   "/components/: mx-checkbox > mx-icon: check-reveal",
++   "/components/: mx-checkbox > mx-icon: indeterminate-reveal",
++   "/components/checkbox/: mx-checkbox > mx-icon: check-reveal",
+FAIL  |rows| tests/rows/components.node.test.ts:1449 > CG3: no finite animation on load > should run no animation but a sheet's infinite one on any page's load, scripts on
+AssertionError: expected [ …(6) ] to deeply equal []
+== PK2: the picker's module imported at the top of the chrome's entry
+exit 1; Tests  2 failed | 3 passed | 455 skipped (460)
+FAIL  |rows| tests/rows/picker.node.test.ts:349 > PK2: nothing before use > should leave the picker's elements undefined before a press on a page that draws none
+AssertionError: expected [ 'mx-connected-button-group', …(2) ] to deeply equal []
+FAIL  |rows| tests/rows/picker.node.test.ts:361 > PK2: nothing before use > should load the picker's script and the schemes on the first press
+AssertionError: expected false to be true // Object.is equality
+== CR1: the rest check's exemption removed
+exit 1; Tests  no tests; the build failed
+Error: aube exec -- astro build exited with 1
+Error: The snapshot failed:
+components/index.html: mx-loading-indicator: CSSAnimation still runs
+components/loading-indicator/index.html: mx-loading-indicator: CSSAnimation still runs
+components/progress-indicators/index.html: div.indicator: CSSAnimation still runs
+components/progress-indicators/index.html: svg.indicator: CSSAnimation still runs
+components/progress-indicators/index.html: g: CSSAnimation still runs
+== CR4: #744's repair reverted in material-x's source
+exit 1; Tests  2 failed | 1 passed | 457 skipped (460)
+FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+AssertionError: expected +0 to be 3 // Object.is equality
+FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+AssertionError: expected +0 to be 4 // Object.is equality
+
+CP3 again at e33b9e544, with its row of the tab stops and the names split in two:
+
+== CP3: a preview without inert
+exit 1; Tests  2 failed | 2 passed | 457 skipped (461)
+FAIL  |rows| tests/rows/components.node.test.ts:245 > CP3: previews > should hold each page's entry's preview in its tile, inert, and the placeholder with its icon in each other tile
+AssertionError: expected [ { inert: false, …(1) }, …(35) ] to deeply equal [ { inert: true, …(1) }, …(35) ]
+FAIL  |rows| tests/rows/components.node.test.ts:267 > CP3: previews > should keep each preview's elements out of the tab order
+AssertionError: expected [ 'mx-switch-button', …(38) ] to deeply equal []

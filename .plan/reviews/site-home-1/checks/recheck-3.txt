@@ -1,0 +1,294 @@
+# The third recheck's readings, on a2556b841, 2026-12-17
+
+## 1. Unmutated, in Chromium: home, picker, components and code-card.node.test.ts
+
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 614ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 846ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 641ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 995ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 662ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 626ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 586ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 1303ms
+ Test Files  4 passed (4)
+      Tests  242 passed (242)
+
+## 2. HM10 with the rule removed, in the three engines, one file at a time
+
+diff --git a/packages/site/src/picker/controls.styles.css b/packages/site/src/picker/controls.styles.css
+index 8592ffc5a..838052fd0 100644
+--- a/packages/site/src/picker/controls.styles.css
++++ b/packages/site/src/picker/controls.styles.css
+@@ -14,18 +14,6 @@
+   gap: 8px;
+ }
+ 
+-/*
+- * The narrowest windows leave Home's bar too little room for the three
+- * variants' buttons with their default spaces of 16px, because a button's label
+- * stays on one line.
+- */
+-@media (width < 360px) {
+-  .controls mx-switch-button {
+-    --md-button-leading-space: 8px;
+-    --md-button-trailing-space: 8px;
+-  }
+-}
+-
+ /*
+  * A swatch is its label, which isn't clipped and draws the focus ring. The
+  * radio covers it and is transparent. The shape is clipped, and draws the
+
+ × |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 572ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 425ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 462ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 637ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 451ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 424ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 468ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 596ms
+ × |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 1886ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 625ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 700ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 670ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 640ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 621ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 626ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 608ms
+ × |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 1439ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 1132ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 1142ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 1188ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 534ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 599ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 550ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 533ms
+AssertionError: expected [ 'div > div.controls', …(1) ] to deeply equal []
++   "div > div.controls",
++   "mx-connected-button-group > mx-connected-button-group.",
+AssertionError: expected [ 'div > div.controls', …(1) ] to deeply equal []
++   "div > div.controls",
++   "mx-connected-button-group > mx-connected-button-group.",
+AssertionError: expected [ 'div > div.controls', …(1) ] to deeply equal []
++   "div > div.controls",
++   "mx-connected-button-group > mx-connected-button-group.",
+ Test Files  3 failed (3)
+      Tests  3 failed | 21 passed | 156 skipped (180)
+
+## 3. The recolour controls with the rule and without it (probes/recheck-3-probe.ts.txt)
+
+Each button: its width, height, side spaces, text size and lines. g is the group's width, and p is how far the last
+button's end is past the box's padding: negative is inside. "web" has Google's fonts, and "fallback" refuses them.
+Chromium's popover images from 360px differ here after the probe's chain of resizes. On fresh pages they don't: section 4.
+
+chromium fallback fonts loaded: none | menus and selects on Home: 0
+chromium fallback bar 320px vibrant held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+chromium fallback bar 320px expressive held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+chromium fallback bar 320px tonal-spot held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+chromium fallback popover 320px vibrant held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+chromium fallback popover 320px expressive held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+chromium fallback popover 320px tonal-spot held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+chromium web fonts loaded: Roboto,Roboto Flex,Roboto Mono,Material Symbols Outlined | menus and selects on Home: 0
+chromium web bar 320px vibrant held true : group 233 past the padding -15 | selected true : group 233 past the padding -15 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+chromium web bar 320px expressive held true : group 233 past the padding -15 | selected true : group 233 past the padding -15 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+chromium web bar 320px tonal-spot held true : group 233 past the padding -15 | selected true : group 233 past the padding -15 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+chromium web popover 320px vibrant held true : group 233 past the padding -39 | selected true : group 233 past the padding -39 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+chromium web popover 320px expressive held true : group 233 past the padding -39 | selected true : group 233 past the padding -39 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+chromium web popover 320px tonal-spot held true : group 233 past the padding -39 | selected true : group 233 past the padding -39 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+chromium fallback bar 320px g231.1 p-16.9 box 16,288,240 side0 | g279.1 p31.1 box 16,288,204 | the other controls MOVED | image differs
+chromium fallback bar 340px g231.1 p-36.9 box 16,308,204 side0 | g279.1 p11.1 box 16,308,204 | the other controls the same | image differs
+chromium fallback bar 359px g231.1 p-55.9 box 16,327,204 side0 | g279.1 p-7.9 box 16,327,204 | the other controls the same | image differs
+chromium fallback bar 360px g279.1 p-8.9 box 16,328,204 side0 | same boxes | the other controls the same | image the same
+chromium fallback bar 375px g279.1 p-23.9 box 16,343,204 side0 | same boxes | the other controls the same | image the same
+chromium fallback bar 599px g279.1 p-98.1 box 16,567,168 side0 | same boxes | the other controls the same | image the same
+chromium fallback bar 600px g279.1 p-136.9 box 120,456,196 side0 | same boxes | the other controls the same | image the same
+chromium fallback bar 1280px g279.1 p-411.1 box 128,1120,72 side0 | same boxes | the other controls the same | image the same
+chromium fallback popover 320px g231.1 p-40.9 box 0,320,232 side0 | g279.1 p7.1 box 0,320,232 | the other controls the same | image differs
+chromium fallback popover 340px g231.1 p-60.9 box 0,340,232 side0 | g279.1 p-12.9 box 0,340,232 | the other controls the same | image differs
+chromium fallback popover 359px g231.1 p-79.9 box 0,359,232 side0 | g279.1 p-31.9 box 0,359,232 | the other controls the same | image differs
+chromium fallback popover 360px g279.1 p-32.9 box 0,360,232 side0 | same boxes | the other controls the same | image differs
+chromium fallback popover 375px g279.1 p-47.9 box 0,375,232 side0 | same boxes | the other controls the same | image differs
+chromium fallback popover 599px g279.1 p-271.9 box 0,599,232 side0 | same boxes | the other controls the same | image differs
+chromium fallback popover 600px g279.1 p0 box 256.9,327.1,232 side0 | same boxes | the other controls the same | image differs
+chromium fallback popover 1280px g279.1 p0 box 936.9,327.1,232 side0 | same boxes | the other controls the same | image differs
+chromium web bar 320px g233 p-15 box 16,288,240 side0 | g281 p33 box 16,288,240 | the other controls the same | image differs
+chromium web bar 340px g233 p-35 box 16,308,240 side0 | g281 p13 box 16,308,240 | the other controls the same | image differs
+chromium web bar 359px g233 p-54 box 16,327,240 side0 | g281 p-6 box 16,327,240 | the other controls the same | image differs
+chromium web bar 360px g281 p-7 box 16,328,240 side0 | same boxes | the other controls the same | image the same
+chromium web bar 375px g281 p-22 box 16,343,204 side0 | same boxes | the other controls the same | image the same
+chromium web bar 599px g281 p-96.2 box 16,567,168 side0 | same boxes | the other controls the same | image the same
+chromium web bar 600px g281 p-135 box 120,456,196 side0 | same boxes | the other controls the same | image the same
+chromium web bar 1280px g281 p-409.2 box 128,1120,72 side0 | same boxes | the other controls the same | image the same
+chromium web popover 320px g233 p-39 box 0,320,232 side0 | g281 p9 box 0,320,232 | the other controls the same | image differs
+chromium web popover 340px g233 p-59 box 0,340,232 side0 | g281 p-11 box 0,340,232 | the other controls the same | image differs
+chromium web popover 359px g233 p-78 box 0,359,232 side0 | g281 p-30 box 0,359,232 | the other controls the same | image differs
+chromium web popover 360px g281 p-31 box 0,360,232 side0 | same boxes | the other controls the same | image differs
+chromium web popover 375px g281 p-46 box 0,375,232 side0 | same boxes | the other controls the same | image differs
+chromium web popover 599px g281 p-270 box 0,599,232 side0 | same boxes | the other controls the same | image differs
+chromium web popover 600px g281 p0 box 255,329,232 side0 | same boxes | the other controls the same | image differs
+chromium web popover 1280px g281 p0 box 935,329,232 side0 | same boxes | the other controls the same | image differs
+chromium menus page 320px select 0 {"open":true,"field":[104.4,454,215.6,510],"menu":[104.4,510,215.6,646],"inWindow":true,"sideways":0}
+chromium menus page 320px select 1 {"open":true,"field":[32,454,143.3,510],"menu":[32,510,143.3,646],"inWindow":true,"sideways":0}
+chromium menus page 320px select 2 {"open":true,"field":[32,454,143.3,510],"menu":[32,510,143.3,646],"inWindow":true,"sideways":0}
+chromium menus page 1280px select 0 {"open":true,"field":[768.4,454,879.6,510],"menu":[768.4,510,879.6,646],"inWindow":true,"sideways":0}
+chromium menus page 1280px select 1 {"open":true,"field":[400,454,511.3,510],"menu":[400,510,511.3,646],"inWindow":true,"sideways":0}
+chromium menus page 1280px select 2 {"open":true,"field":[551.3,454,662.6,510],"menu":[551.3,510,662.6,646],"inWindow":true,"sideways":0}
+
+firefox fallback fonts loaded: none | menus and selects on Home: 0
+firefox fallback bar 320px vibrant held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+firefox fallback bar 320px expressive held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+firefox fallback bar 320px tonal-spot held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+firefox fallback popover 320px vibrant held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+firefox fallback popover 320px expressive held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+firefox fallback popover 320px tonal-spot held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+firefox web fonts loaded: Roboto,Roboto Flex,Roboto Mono,Material Symbols Outlined | menus and selects on Home: 0
+firefox web bar 320px vibrant held true : group 232.9 past the padding -15.1 | selected true : group 232.9 past the padding -15.1 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.4 40 8px/8px 14px 1 line 
+firefox web bar 320px expressive held true : group 232.9 past the padding -15.1 | selected true : group 232.9 past the padding -15.1 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.4 40 8px/8px 14px 1 line 
+firefox web bar 320px tonal-spot held true : group 232.9 past the padding -15.1 | selected true : group 232.9 past the padding -15.1 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.4 40 8px/8px 14px 1 line 
+firefox web popover 320px vibrant held true : group 232.9 past the padding -39.1 | selected true : group 232.9 past the padding -39.1 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.4 40 8px/8px 14px 1 line 
+firefox web popover 320px expressive held true : group 232.9 past the padding -39.1 | selected true : group 232.9 past the padding -39.1 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.4 40 8px/8px 14px 1 line 
+firefox web popover 320px tonal-spot held true : group 232.9 past the padding -39.1 | selected true : group 232.9 past the padding -39.1 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.4 40 8px/8px 14px 1 line 
+firefox fallback bar 320px g231.1 p-16.9 box 16,288,240 side0 | g279.1 p31.1 box 16,288,204 | the other controls MOVED | image differs
+firefox fallback bar 340px g231.1 p-36.9 box 16,308,204 side0 | g279.1 p11.1 box 16,308,204 | the other controls the same | image differs
+firefox fallback bar 359px g231.1 p-55.9 box 16,327,204 side0 | g279.1 p-7.9 box 16,327,204 | the other controls the same | image differs
+firefox fallback bar 360px g279.1 p-8.9 box 16,328,204 side0 | same boxes | the other controls the same | image the same
+firefox fallback bar 375px g279.1 p-23.9 box 16,343,204 side0 | same boxes | the other controls the same | image the same
+firefox fallback bar 599px g279.1 p-98.2 box 16,567,168 side0 | same boxes | the other controls the same | image the same
+firefox fallback bar 600px g279.1 p-136.9 box 120,456,196 side0 | same boxes | the other controls the same | image the same
+firefox fallback bar 1280px g279.1 p-411.2 box 128,1120,72 side0 | same boxes | the other controls the same | image the same
+firefox fallback popover 320px g231.1 p-40.9 box 0,320,232 side0 | g279.1 p7.1 box 0,320,232 | the other controls the same | image differs
+firefox fallback popover 340px g231.1 p-60.9 box 0,340,232 side0 | g279.1 p-12.9 box 0,340,232 | the other controls the same | image differs
+firefox fallback popover 359px g231.1 p-79.9 box 0,359,232 side0 | g279.1 p-31.9 box 0,359,232 | the other controls the same | image differs
+firefox fallback popover 360px g279.1 p-32.9 box 0,360,232 side0 | same boxes | the other controls the same | image the same
+firefox fallback popover 375px g279.1 p-47.9 box 0,375,232 side0 | same boxes | the other controls the same | image the same
+firefox fallback popover 599px g279.1 p-271.9 box 0,599,232 side0 | same boxes | the other controls the same | image the same
+firefox fallback popover 600px g279.1 p0 box 256.9,327.1,232 side0 | same boxes | the other controls the same | image the same
+firefox fallback popover 1280px g279.1 p0 box 936.9,327.1,232 side0 | same boxes | the other controls the same | image the same
+firefox web bar 320px g232.9 p-15.1 box 16,288,240 side0 | g280.9 p32.9 box 16,288,240 | the other controls the same | image differs
+firefox web bar 340px g232.9 p-35.1 box 16,308,240 side0 | g280.9 p12.9 box 16,308,240 | the other controls the same | image differs
+firefox web bar 359px g232.9 p-54.1 box 16,327,240 side0 | g280.9 p-6.1 box 16,327,240 | the other controls the same | image differs
+firefox web bar 360px g280.9 p-7.1 box 16,328,240 side0 | same boxes | the other controls the same | image the same
+firefox web bar 375px g280.9 p-22.1 box 16,343,204 side0 | same boxes | the other controls the same | image the same
+firefox web bar 599px g280.9 p-96.2 box 16,567,168 side0 | same boxes | the other controls the same | image the same
+firefox web bar 600px g280.9 p-135.1 box 120,456,196 side0 | same boxes | the other controls the same | image the same
+firefox web bar 1280px g280.9 p-409.2 box 128,1120,72 side0 | same boxes | the other controls the same | image the same
+firefox web popover 320px g232.9 p-39.1 box 0,320,232 side0 | g280.9 p8.9 box 0,320,232 | the other controls the same | image differs
+firefox web popover 340px g232.9 p-59.1 box 0,340,232 side0 | g280.9 p-11.1 box 0,340,232 | the other controls the same | image differs
+firefox web popover 359px g232.9 p-78.1 box 0,359,232 side0 | g280.9 p-30.1 box 0,359,232 | the other controls the same | image differs
+firefox web popover 360px g280.9 p-31.1 box 0,360,232 side0 | same boxes | the other controls the same | image the same
+firefox web popover 375px g280.9 p-46.1 box 0,375,232 side0 | same boxes | the other controls the same | image the same
+firefox web popover 599px g280.9 p-270.1 box 0,599,232 side0 | same boxes | the other controls the same | image the same
+firefox web popover 600px g280.9 p0 box 255.1,329,232 side0 | same boxes | the other controls the same | image the same
+firefox web popover 1280px g281 p0 box 935,329,232 side0 | same boxes | the other controls the same | image the same
+firefox menus page 320px select 0 {"open":true,"field":[104.4,454,215.6,510],"menu":[104.4,510,215.6,646],"inWindow":true,"sideways":0}
+firefox menus page 320px select 1 {"open":true,"field":[32,454,143.3,510],"menu":[32,510,143.3,646],"inWindow":true,"sideways":0}
+firefox menus page 320px select 2 {"open":true,"field":[32,454,143.3,510],"menu":[32,510,143.3,646],"inWindow":true,"sideways":0}
+firefox menus page 1280px select 0 {"open":true,"field":[768.4,454,879.6,510],"menu":[768.4,510,879.6,646],"inWindow":true,"sideways":0}
+firefox menus page 1280px select 1 {"open":true,"field":[400,454,511.3,510],"menu":[400,510,511.3,646],"inWindow":true,"sideways":0}
+firefox menus page 1280px select 2 {"open":true,"field":[551.3,454,662.5,510],"menu":[551.3,510,662.5,646],"inWindow":true,"sideways":0}
+
+webkit fallback fonts loaded: none | menus and selects on Home: 0
+webkit fallback bar 320px vibrant held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+webkit fallback bar 320px expressive held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+webkit fallback bar 320px tonal-spot held true : group 231.1 past the padding -16.9 | selected true : group 231.1 past the padding -16.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+webkit fallback popover 320px vibrant held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+webkit fallback popover 320px expressive held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+webkit fallback popover 320px tonal-spot held true : group 231.1 past the padding -40.9 | selected true : group 231.1 past the padding -40.9 80.8 40 8px/8px 14px 1 line; 60.8 40 8px/8px 14px 1 line; 85.5 40 8px/8px 14px 1 line 
+webkit web fonts loaded: Roboto,Roboto Flex,Roboto Mono,Material Symbols Outlined | menus and selects on Home: 0
+webkit web bar 320px vibrant held true : group 233 past the padding -15 | selected true : group 233 past the padding -15 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+webkit web bar 320px expressive held true : group 233 past the padding -15 | selected true : group 233 past the padding -15 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+webkit web bar 320px tonal-spot held true : group 233 past the padding -15 | selected true : group 233 past the padding -15 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+webkit web popover 320px vibrant held true : group 233 past the padding -39 | selected true : group 233 past the padding -39 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+webkit web popover 320px expressive held true : group 233 past the padding -39 | selected true : group 233 past the padding -39 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+webkit web popover 320px tonal-spot held true : group 233 past the padding -39 | selected true : group 233 past the padding -39 82.6 40 8px/8px 14px 1 line; 61.9 40 8px/8px 14px 1 line; 84.5 40 8px/8px 14px 1 line 
+webkit fallback bar 320px g231.1 p-16.9 box 16,288,240 side0 | g279.1 p31.1 box 16,288,204 | the other controls MOVED | image differs
+webkit fallback bar 340px g231.1 p-36.9 box 16,308,204 side0 | g279.1 p11.1 box 16,308,204 | the other controls the same | image differs
+webkit fallback bar 359px g231.1 p-55.9 box 16,327,204 side0 | g279.1 p-7.9 box 16,327,204 | the other controls the same | image differs
+webkit fallback bar 360px g279.1 p-8.9 box 16,328,204 side0 | same boxes | the other controls the same | image the same
+webkit fallback bar 375px g279.1 p-23.9 box 16,343,204 side0 | same boxes | the other controls the same | image the same
+webkit fallback bar 599px g279.1 p-98.1 box 16,567,168 side0 | same boxes | the other controls the same | image the same
+webkit fallback bar 600px g279.1 p-136.9 box 120,456,196 side0 | same boxes | the other controls the same | image the same
+webkit fallback bar 1280px g279.1 p-411.1 box 128,1120,72 side0 | same boxes | the other controls the same | image the same
+webkit fallback popover 320px g231.1 p-40.9 box 0,320,232 side0 | g279.1 p7.1 box 0,320,232 | the other controls the same | image differs
+webkit fallback popover 340px g231.1 p-60.9 box 0,340,232 side0 | g279.1 p-12.9 box 0,340,232 | the other controls the same | image differs
+webkit fallback popover 359px g231.1 p-79.9 box 0,359,232 side0 | g279.1 p-31.9 box 0,359,232 | the other controls the same | image differs
+webkit fallback popover 360px g279.1 p-32.9 box 0,360,232 side0 | same boxes | the other controls the same | image the same
+webkit fallback popover 375px g279.1 p-47.9 box 0,375,232 side0 | same boxes | the other controls the same | image the same
+webkit fallback popover 599px g279.1 p-271.9 box 0,599,232 side0 | same boxes | the other controls the same | image the same
+webkit fallback popover 600px g279.1 p0 box 256.9,327.1,232 side0 | same boxes | the other controls the same | image the same
+webkit fallback popover 1280px g279.1 p0 box 936.9,327.1,232 side0 | same boxes | the other controls the same | image the same
+webkit web bar 320px g233 p-15 box 16,288,240 side0 | g281 p33 box 16,288,240 | the other controls the same | image differs
+webkit web bar 340px g233 p-35 box 16,308,240 side0 | g281 p13 box 16,308,240 | the other controls the same | image differs
+webkit web bar 359px g233 p-54 box 16,327,240 side0 | g281 p-6 box 16,327,240 | the other controls the same | image differs
+webkit web bar 360px g281 p-7 box 16,328,240 side0 | same boxes | the other controls the same | image the same
+webkit web bar 375px g281 p-22 box 16,343,204 side0 | same boxes | the other controls the same | image the same
+webkit web bar 599px g281 p-96.2 box 16,567,168 side0 | same boxes | the other controls the same | image the same
+webkit web bar 600px g281 p-135 box 120,456,196 side0 | same boxes | the other controls the same | image the same
+webkit web bar 1280px g281 p-409.2 box 128,1120,72 side0 | same boxes | the other controls the same | image the same
+webkit web popover 320px g233 p-39 box 0,320,232 side0 | g281 p9 box 0,320,232 | the other controls the same | image differs
+webkit web popover 340px g233 p-59 box 0,340,232 side0 | g281 p-11 box 0,340,232 | the other controls the same | image differs
+webkit web popover 359px g233 p-78 box 0,359,232 side0 | g281 p-30 box 0,359,232 | the other controls the same | image differs
+webkit web popover 360px g281 p-31 box 0,360,232 side0 | same boxes | the other controls the same | image the same
+webkit web popover 375px g281 p-46 box 0,375,232 side0 | same boxes | the other controls the same | image the same
+webkit web popover 599px g281 p-270 box 0,599,232 side0 | same boxes | the other controls the same | image the same
+webkit web popover 600px g281 p0 box 255,329,232 side0 | same boxes | the other controls the same | image the same
+webkit web popover 1280px g281 p0 box 935,329,232 side0 | same boxes | the other controls the same | image the same
+webkit menus page 320px select 0 {"open":true,"field":[104.4,454,215.6,510],"menu":[104.4,510,215.6,646],"inWindow":true,"sideways":0}
+webkit menus page 320px select 1 {"open":true,"field":[32,454,143.3,510],"menu":[32,510,143.3,646],"inWindow":true,"sideways":0}
+webkit menus page 320px select 2 {"open":true,"field":[32,454,143.3,510],"menu":[32,510,143.3,646],"inWindow":true,"sideways":0}
+webkit menus page 1280px select 0 {"open":true,"field":[768.4,454,879.6,510],"menu":[768.4,510,879.6,646],"inWindow":true,"sideways":0}
+webkit menus page 1280px select 1 {"open":true,"field":[400,454,511.3,510],"menu":[400,510,511.3,646],"inWindow":true,"sideways":0}
+webkit menus page 1280px select 2 {"open":true,"field":[551.3,454,662.6,510],"menu":[551.3,510,662.6,646],"inWindow":true,"sideways":0}
+
+## 4. The popover's pixels in Chromium, on fresh pages (probes/recheck-3-popover-pixels.ts.txt)
+
+chromium 360px, opened at 360px: with the rule and without it: no pixel | with it, twice: no pixel | without it, twice: no pixel
+chromium 375px, opened at 375px: with the rule and without it: no pixel | with it, twice: no pixel | without it, twice: no pixel
+chromium 1280px, opened at 1280px: with the rule and without it: no pixel | with it, twice: no pixel | without it, twice: no pixel
+chromium 360px, opened at 359px: with the rule and without it: no pixel | with it, twice: no pixel | without it, twice: no pixel
+chromium 360px, opened at 1280px: with the rule and without it: no pixel | with it, twice: no pixel | without it, twice: no pixel
+
+## 5. What the description's figures are in the head's build
+
+Home's numeral: 54.9 kB, every element, Brotli. CI's size report has 54,912 bytes for material-x's row "complete".
+/             HTML 719,387 raw, 54,828 gzipped; JavaScript 187,254 raw, 57,252 gzipped
+/get-started/ HTML 483,268 raw, 33,423 gzipped; JavaScript 117,021 raw, 35,514 gzipped
+
+## 6. verify, run 50064814975 on a2556b841
+
+a2556b841d7f3af9a732e0e21ecca867352019f8 completed success
+scope: success 2026-12-17T13:32:48Z 2026-12-17T13:33:01Z 154344668028
+static: success 2026-12-17T13:33:04Z 2026-12-17T13:36:09Z 154344846481
+system-deps (chromium): success 2026-12-17T13:33:04Z 2026-12-17T13:33:17Z 154344846628
+system-deps (webkit): success 2026-12-17T13:33:04Z 2026-12-17T13:33:15Z 154344846665
+system-deps (firefox): success 2026-12-17T13:33:04Z 2026-12-17T13:33:11Z 154344846715
+records: skipped 2026-12-17T13:33:01Z 2026-12-17T13:33:01Z 154344849519
+docs: success 2026-12-17T13:33:20Z 2026-12-17T13:36:01Z 154345021204
+measurements: success 2026-12-17T13:33:19Z 2026-12-17T13:37:32Z 154345021208
+firefox: success 2026-12-17T13:33:20Z 2026-12-17T14:03:35Z 154345021227
+chromium: success 2026-12-17T13:33:20Z 2026-12-17T13:55:52Z 154345021376
+webkit: success 2026-12-17T13:33:20Z 2026-12-17T13:54:18Z 154345021437
+deploy: skipped 2026-12-17T13:36:02Z 2026-12-17T13:36:01Z 154346878298
+verify: success 2026-12-17T14:03:37Z 2026-12-17T14:03:41Z 154365569644
+
+chromium
+ ✓  rows/site  tests/rows/picker.node.test.ts (58 tests) 47247ms
+ ✓  rows/site  tests/rows/home.node.test.ts (60 tests) 27671ms
+ ✓  rows/site  tests/rows/components.node.test.ts (110 tests) 163234ms
+ ✓  rows/site  tests/rows/code-card.node.test.ts (14 tests) 4060ms
+ Test Files  382 passed (382)
+      Tests  13641 passed | 33 skipped (13674)
+firefox
+ ✓  rows/site/firefox  tests/rows/picker.node.test.ts (58 tests) 69416ms
+ ✓  rows/site/firefox  tests/rows/home.node.test.ts (60 tests) 37334ms
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (110 tests) 260848ms
+ ✓  rows/site/firefox  tests/rows/code-card.node.test.ts (14 tests) 8751ms
+ Test Files  273 passed | 1 skipped (274)
+      Tests  10794 passed | 12 expected fail | 449 skipped (11255)
+webkit
+ ✓  rows/site/webkit  tests/rows/picker.node.test.ts (58 tests) 109592ms
+ ✓  rows/site/webkit  tests/rows/home.node.test.ts (60 tests) 56417ms
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (110 tests) 369240ms
+ ✓  rows/site/webkit  tests/rows/code-card.node.test.ts (14 tests) 12620ms
+ Test Files  272 passed | 2 skipped (274)
+      Tests  10551 passed | 704 skipped (11255)

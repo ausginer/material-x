@@ -1,0 +1,19 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/g/packages/site/package.json'); const pw=require('playwright');
+const { serveSite } = await import('/workspaces/worktrees/g/packages/site/tests/support/serve.ts');
+const S = await import('/workspaces/worktrees/g/packages/site/tests/support/snapshot.ts');
+const s=await serveSite('/workspaces/worktrees/g/packages/site/dist');
+for (const engine of ['chromium','firefox','webkit']) { const b=await pw[engine].launch();
+  for (const path of ['components/','components/menus/']) {
+  const p=await S.openState(b,s.url+path,'held',{width:800,height:900});
+  const r=await Promise.race([p.evaluate(async()=>{
+    const e:any=document.querySelector('mx-text-field[outlined]')??document.querySelector('mx-select'); if(!e)return null;
+    const read=()=>{const r=e.shadowRoot;const g=r.querySelector('.notched-outline').children[1].getBoundingClientRect().width;return [e.localName,e.getBoundingClientRect().width,g]};
+    const out:any={before:read()}; (window as any).__release('containers'); for(let i=0;i<100;i++)await Promise.resolve(); out.micro=read();
+    await new Promise<void>(ok=>requestAnimationFrame(()=>{out.raf1=read();const c=new MessageChannel();c.port1.onmessage=()=>{out.afterFrame1=read();ok()};c.port2.postMessage(0)}));
+    await new Promise<void>(ok=>requestAnimationFrame(()=>{out.raf2=read();ok()})); return out;
+  }), new Promise(r=>setTimeout(()=>r('timeout'),40000))]);
+  console.log(engine,path,JSON.stringify(r)); await p.context().close().catch(()=>{}); }
+  await b.close(); }
+await s.close(); process.exit(0);

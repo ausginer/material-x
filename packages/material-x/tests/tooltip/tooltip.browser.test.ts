@@ -20,8 +20,12 @@ import {
   boxOf,
   click,
   countCloses,
+  countErrors,
+  createAutofocusAnchor,
+  createMenuAnchor,
   createRichTooltip,
   createTooltip,
+  frameAndTask,
   HIDE_DELAY,
   hover,
   HOVER_DELAY,
@@ -29,6 +33,7 @@ import {
   ICON_BUTTON,
   NATIVE_BUTTON,
   popoverOf,
+  queuedTogglesFired,
   tab,
   tabOnto,
   type TooltipElement,
@@ -147,7 +152,7 @@ describe('mx-tooltip on hover (T8, T20)', () => {
     const before = host.open;
     vi.advanceTimersByTime(1);
     vi.useRealTimers();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([before, host.open, closes.count]).toEqual([true, false, 1]);
   });
@@ -233,6 +238,88 @@ describe('mx-tooltip on focus (T9, T20)', () => {
   });
 });
 
+describe('mx-tooltip on focus that another popover moves (#799)', () => {
+  let listeners: AbortController;
+
+  beforeEach(() => {
+    listeners = new AbortController();
+  });
+
+  afterEach(() => {
+    listeners.abort();
+  });
+
+  it('should show when a menu closes on Escape and returns focus to the anchor, with no error', async () => {
+    const { host, menu } = await createMenuAnchor('mx-tooltip');
+    const errors = countErrors(listeners.signal);
+    await tabOnto(host);
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+    const opened = menu.matches(':popover-open');
+    await userEvent.keyboard('{Escape}');
+    await frameAndTask();
+
+    expect({
+      menu: [opened, menu.matches(':popover-open')],
+      focused: document.activeElement,
+      open: host.open,
+      errors: errors.count,
+    }).toEqual({
+      menu: [true, false],
+      focused: anchorOf(host),
+      open: true,
+      errors: 0,
+    });
+  });
+
+  it('should show when a popover opens with its autofocus on the anchor, with no error', async () => {
+    const { host, opener } = await createAutofocusAnchor('mx-tooltip');
+    const errors = countErrors(listeners.signal);
+    await tabOnto(opener);
+    await userEvent.keyboard('{Enter}');
+    await frameAndTask();
+
+    expect({
+      focused: document.activeElement,
+      open: host.open,
+      errors: errors.count,
+    }).toEqual({ focused: anchorOf(host), open: true, errors: 0 });
+  });
+
+  it('should stay closed when the anchor loses the returned focus in the same task, with no error', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    const other = document.createElement('div');
+    other.popover = 'auto';
+    other.innerHTML = '<button autofocus>Inside</button>';
+    document.body.append(other);
+    const errors = countErrors(listeners.signal);
+    await tabOnto(host);
+    other.showPopover();
+    await frameAndTask();
+    const before = [document.activeElement, host.open];
+    let returned: Element | null = null;
+    anchor.addEventListener('focus', () => {
+      returned = document.activeElement;
+    });
+    other.hidePopover();
+    anchor.blur();
+    await frameAndTask();
+
+    expect({
+      before,
+      returned,
+      open: host.open,
+      errors: errors.count,
+    }).toEqual({
+      before: [other.firstElementChild, false],
+      returned: anchor,
+      open: false,
+      errors: 0,
+    });
+  });
+});
+
 describe('mx-tooltip, one at a time (T11)', () => {
   beforeEach(fakeTimers);
 
@@ -246,7 +333,7 @@ describe('mx-tooltip, one at a time (T11)', () => {
     await hover(anchorOf(second));
     vi.advanceTimersByTime(HOVER_DELAY);
     vi.useRealTimers();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([first.open, second.open, closes.count]).toEqual([false, true, 1]);
   });
@@ -323,7 +410,7 @@ describe('mx-tooltip open state (T13)', () => {
     const closes = countCloses(host);
     host.show();
     host.close();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([host.open, closes.count]).toEqual([false, 1]);
   });
@@ -332,7 +419,7 @@ describe('mx-tooltip open state (T13)', () => {
     const host = await createTooltip();
     const closes = countCloses(host);
     host.close();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect(closes.count).toBe(0);
   });
@@ -342,7 +429,7 @@ describe('mx-tooltip open state (T13)', () => {
     const closes = countCloses(host);
     host.show();
     host.remove();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([host.open, closes.count]).toEqual([false, 0]);
   });

@@ -1,0 +1,2544 @@
+/**
+ * The Components page and the component pages (`repo:RD-172`): rows CP1 to
+ * CP6, CC1 to CC16, CS1 and CG1 to CG4 of
+ * `.plan/site-components-1/site-components-plan.md`, read from the built
+ * site, from the site built with the roadmap's fixture and from functions of
+ * the build, in the engine of the project.
+ */
+import { execFileSync } from 'node:child_process';
+import { access, readdir, readFile } from 'node:fs/promises';
+import { relative, resolve } from 'node:path';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import type { Browser, Locator, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import {
+  checkContent,
+  readContentEntries,
+  type ContentFacts,
+  type ContentFile,
+} from '../../src/components/content.ts';
+import {
+  readControls,
+  readDeclarations,
+  type Declaration,
+} from '../../src/components/declarations.ts';
+import { COMPONENT_ELEMENTS } from '../../src/components/elements.ts';
+import { COMPONENT_ICONS } from '../../src/components/icons.ts';
+import { hasPage, tilePath, tileTarget } from '../../src/components/pages.ts';
+import {
+  readDeclaredElements,
+  readStatuses,
+} from '../../src/components/status.ts';
+import {
+  joinRoadmap,
+  readEntries,
+  readReading,
+} from '../../src/roadmap/roadmap.ts';
+import { readCopy } from '../../src/spec/copy.ts';
+import '../support/require-build.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  attribute,
+  COPY,
+  type Element as Element5,
+  find,
+  findAll,
+  hasClass,
+  textOf,
+} from '../support/spec.ts';
+import { findCutPreviews, readTiles } from '../support/tiles.ts';
+
+const SITE = resolve(import.meta.dirname, '../..');
+const MATERIAL_X = resolve(SITE, '../material-x');
+const MANIFEST = resolve(MATERIAL_X, 'custom-elements.json');
+const FIXTURE_DIST = resolve(SITE, 'tests/fixture/dist/roadmap');
+const REPOSITORY = 'https://github.com/ausginer/material-x';
+const BASE = '/material-x/';
+const BUTTONS = 'components/buttons';
+
+type Document5 = DefaultTreeAdapterMap['document'];
+
+let browser: Browser;
+let server: SiteServer;
+
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+async function readPage(path: string, dist: string = DIST): Promise<Document5> {
+  return parse(await readFile(resolve(dist, path, 'index.html'), 'utf8'));
+}
+
+// The run's directory is the repository's root or the site's, so each reader
+// is given its path.
+const [copy, planned, reading, declared, declarations, content] =
+  await Promise.all([
+    readCopy(COPY),
+    readEntries(SITE),
+    readReading(SITE),
+    readDeclaredElements(MANIFEST),
+    readDeclarations(MANIFEST),
+    readContentEntries(resolve(SITE, 'src/components/content')),
+  ]);
+const roadmap = joinRoadmap(
+  planned,
+  reading,
+  new Set(copy.pages.map(({ address }) => address)),
+);
+// Each entry's file is relative to the site's root, as in the build.
+const entries = new Map(
+  [...content].map(([name, { file, entry }]) => [
+    name,
+    { file: relative(SITE, resolve(file)), entry },
+  ]),
+);
+const states = readStatuses(copy.components, roadmap, declared);
+const withPage = states.filter(hasPage);
+const nameOf = (address: string) => address.slice(address.lastIndexOf('/') + 1);
+const [index, fixtureIndex, buttons] = await Promise.all([
+  readPage('components'),
+  readPage('components', FIXTURE_DIST),
+  readPage(BUTTONS),
+]);
+const pages = new Map(
+  await Promise.all(
+    withPage.map(
+      async ({ address }) => [address, await readPage(address)] as const,
+    ),
+  ),
+);
+
+const text = (node: Element5) => textOf(node).replaceAll(/\s+/gu, ' ').trim();
+const byClass = (node: DefaultTreeAdapterMap['parentNode'], name: string) =>
+  findAll(node, (element) => hasClass(element, name));
+
+/** The names of the sections of `address`'s page, in order. */
+const ids = (address: string) =>
+  byClass(pages.get(address)!, 'component-section').map((section) =>
+    attribute(section, 'id')!,
+  );
+
+const STATUS_TITLES = {
+  available: 'Available',
+  'in-progress': 'In progress',
+  planned: 'Planned',
+  'not-started': 'Not started',
+} as const;
+
+describe('CP1: tiles', () => {
+  it("should draw the copy's groups in order, each with its count of available components", () => {
+    const groups = [...Map.groupBy(states, ({ group }) => group)];
+
+    expect(
+      byClass(index, 'components-group').map((section) =>
+        text(find(section, ({ tagName }) => tagName === 'h2')!),
+      ),
+    ).toEqual(
+      groups.map(
+        ([group, members]) =>
+          `${group} ${members.filter(({ status }) => status === 'available').length} of ${members.length} available`,
+      ),
+    );
+  });
+
+  it("should draw a tile for each of the 36 components in the copy's order, with its glyph, name, status and first element", () => {
+    expect(states).toHaveLength(36);
+    expect(
+      readTiles(index).map(({ name, status, tag, glyph }) => ({
+        name,
+        status,
+        tag,
+        glyph,
+      })),
+    ).toEqual(
+      states.map(({ title, status, elements }) => ({
+        name: title,
+        status: STATUS_TITLES[status],
+        tag: elements[0] ?? null,
+        glyph: status,
+      })),
+    );
+  });
+});
+
+describe('CP2: where a tile leads', () => {
+  const tiles = readTiles(index);
+
+  it('should lead each tile of a component with a page to that page, and each other one to its spec page, which exist', async () => {
+    expect(tiles.map(({ href }) => href)).toEqual(
+      states.map((state) => `${BASE}${tilePath(state, states)}`),
+    );
+    await Promise.all(
+      tiles.map(({ href }) =>
+        access(resolve(DIST, href!.slice(BASE.length), 'index.html')),
+      ),
+    );
+  });
+
+  it('should lead Segmented buttons to /components/button-groups/', () => {
+    expect(tiles.find(({ name }) => name === 'Segmented buttons')?.href).toBe(
+      `${BASE}components/button-groups/`,
+    );
+  });
+
+  it('should hold each tile as a link with its href, with scripts disabled', async () => {
+    const page = await openComponents(1280, { javaScriptEnabled: false });
+
+    try {
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('mx-link-card.tile')].map(
+          (card) =>
+            card.shadowRoot?.querySelector('a')?.getAttribute('href') ?? null,
+        ),
+      );
+
+      expect(links).toEqual(tiles.map(({ href }) => href));
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+/** Loads `path` in `page`, and waits until its elements are defined. */
+async function load(page: Page, path: string): Promise<void> {
+  await page.goto(`${server.url}${path}`);
+  await page.waitForFunction(
+    () =>
+      customElements.get('mx-link-card') &&
+      customElements.get('mx-connected-button-group') &&
+      customElements.get('mx-link-tabs'),
+  );
+}
+
+/**
+ * `/components/` at `width`, with its elements defined. It sends no request to
+ * another origin, so a load never waits for the fonts' host.
+ */
+async function openComponents(
+  width: number,
+  { javaScriptEnabled = true, hasTouch = false, path = 'components/' } = {},
+): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport: { width, height: 900 },
+    javaScriptEnabled,
+    hasTouch,
+  });
+  await page.context().route(
+    ({ origin }) => origin !== new URL(server.url).origin,
+    (route) => route.abort(),
+  );
+
+  if (javaScriptEnabled) {
+    await load(page, path);
+  } else {
+    await page.goto(`${server.url}${path}`);
+  }
+
+  return page;
+}
+
+/** The choices of the filter and of the playground's controls. */
+const CHOICES =
+  '.status-filter mx-switch-button, .control mx-switch-button, .control mx-switch';
+
+/**
+ * Scrolls `choice` to the middle of the window and of each area around it that
+ * a visitor can scroll, and reads whether it is then whole in the window and in
+ * each area that clips it. It leaves an `overflow: hidden` area as it is,
+ * because only a script scrolls one.
+ */
+function bringIntoView(choice: Locator): Promise<boolean> {
+  return choice.evaluate((element) => {
+    // A choice's host may have no box of its own.
+    const box = element.shadowRoot!.querySelector('.host') ?? element;
+    const page = document.documentElement;
+    const clips: Element[] = [];
+
+    for (
+      let area: Element = element;
+      area !== document.body;
+      area =
+        area.assignedSlot ??
+        area.parentElement ??
+        (area.getRootNode() as ShadowRoot).host
+    ) {
+      const { display, overflowX, overflowY } = getComputedStyle(area);
+
+      if (
+        display !== 'contents' &&
+        (overflowX !== 'visible' || overflowY !== 'visible')
+      ) {
+        clips.push(area);
+      }
+    }
+
+    const middle = ({ left, right, top, bottom }: DOMRect) =>
+      [(left + right) / 2, (top + bottom) / 2] as const;
+
+    for (const area of clips) {
+      const { overflowX, overflowY } = getComputedStyle(area);
+      const [x, y] = middle(box.getBoundingClientRect());
+      const [areaX, areaY] = middle(area.getBoundingClientRect());
+
+      area.scrollBy({
+        left: /auto|scroll/u.test(overflowX) ? x - areaX : 0,
+        top: /auto|scroll/u.test(overflowY) ? y - areaY : 0,
+        behavior: 'instant',
+      });
+    }
+
+    const [x, y] = middle(box.getBoundingClientRect());
+
+    page.scrollBy({
+      left: x - page.clientWidth / 2,
+      top: y - page.clientHeight / 2,
+      behavior: 'instant',
+    });
+
+    const { left, right, top, bottom } = box.getBoundingClientRect();
+
+    return [
+      new DOMRect(0, 0, page.clientWidth, page.clientHeight),
+      ...clips.map((area) => area.getBoundingClientRect()),
+    ].every(
+      (area) =>
+        left >= area.left - 0.5 &&
+        right <= area.right + 0.5 &&
+        top >= area.top - 0.5 &&
+        bottom <= area.bottom + 0.5,
+    );
+  });
+}
+
+/**
+ * Scrolls to each choice of the filter or of the playground's controls as a
+ * visitor can, and presses it, the last of a group first, so that each press
+ * changes it.
+ */
+async function pressChoices(page: Page): Promise<void> {
+  const choices = page.locator(CHOICES);
+
+  for (let at = (await choices.count()) - 1; at >= 0; at -= 1) {
+    const choice = choices.nth(at);
+    const isChecked = () =>
+      choice.evaluate(
+        (element) => (element as HTMLElement & { checked: boolean }).checked,
+      );
+    // oxlint-disable-next-line no-await-in-loop -- one press at a time
+    const before = await isChecked();
+
+    expect(
+      // oxlint-disable-next-line no-await-in-loop -- one choice at a time
+      await bringIntoView(choice),
+      // oxlint-disable-next-line no-await-in-loop -- one choice at a time
+      `${page.url()}: ${await choice.textContent()} in view`,
+    ).toBe(true);
+    // oxlint-disable-next-line no-await-in-loop -- one press at a time
+    await choice.click();
+    // oxlint-disable-next-line no-await-in-loop -- read after the press
+    const isSwitch = await choice.evaluate(
+      ({ localName }) => localName === 'mx-switch',
+    );
+    // oxlint-disable-next-line no-await-in-loop -- read after the press
+    expect(await isChecked()).toBe(isSwitch ? !before : true);
+  }
+}
+
+describe('CP3: previews', () => {
+  it("should hold each page's entry's preview in its tile, inert, and the placeholder with its icon in each other tile", () => {
+    const tiles = readTiles(index);
+
+    expect(
+      tiles.map(({ preview }) => ({
+        inert: attribute(preview, 'inert') !== undefined,
+        placeholder: attribute(
+          byClass(preview, 'tile-placeholder')[0] ?? preview,
+          'data-icon',
+        ),
+      })),
+    ).toEqual(
+      states.map((state) => {
+        const target = tileTarget(state, states);
+
+        return hasPage(target)
+          ? { inert: true, placeholder: undefined }
+          : { inert: false, placeholder: COMPONENT_ICONS[state.address] };
+      }),
+    );
+  });
+
+  it("should keep each preview's elements out of the tab order", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      // An element that takes focus is a tab stop unless it is inert.
+      const stops = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.tile-preview *')]
+          .filter((element) => {
+            element.focus();
+            return document.activeElement === element;
+          })
+          .map(({ localName }) => localName),
+      );
+
+      expect(stops).toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should keep each tile's name to its component's name and status", async () => {
+    const page = await openComponents(1280);
+    const expected = states.map(
+      ({ title, status }) => `${title} ${STATUS_TITLES[status]}`,
+    );
+
+    try {
+      // Only Chromium gives its own tree. Playwright computes the names in the
+      // others, and doesn't read `inert`.
+      if (ENGINE === 'chromium') {
+        const session = await page.context().newCDPSession(page);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
+
+        expect(
+          nodes
+            .filter(({ role }) => role?.value === 'link')
+            .map(({ name }) => String(name?.value)),
+        ).toEqual(expect.arrayContaining(expected));
+      } else {
+        const counts = await Promise.all(
+          expected.map((name) =>
+            page.getByRole('link', { name, exact: true }).count(),
+          ),
+        );
+
+        expect(expected.filter((_, at) => counts[at] !== 1)).toEqual([]);
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should follow the tile's link on a click on its preview", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      // An inert element takes no pointer event, so the press is at its
+      // place and reaches the card.
+      const box = (await page
+        .locator(`.tile[href="${BASE}${BUTTONS}/"] .tile-preview`)
+        .boundingBox())!;
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await page.waitForURL(`${server.url}components/buttons/`);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('CP4: the filter', () => {
+  /** The shown tiles' names and the shown groups' count. */
+  function readShown(page: Page) {
+    return page.evaluate(() => ({
+      tiles: [...document.querySelectorAll<HTMLElement>('.tiles > li')]
+        .filter((item) => item.checkVisibility())
+        .map((item) => item.dataset['status']),
+      groups: [
+        ...document.querySelectorAll<HTMLElement>('.components-group'),
+      ].filter((group) => group.checkVisibility()).length,
+    }));
+  }
+
+  it("should choose All on load, with each choice's count its tiles' count", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      const choices = await page.evaluate(() => ({
+        value: document.querySelector<HTMLElement & { value: string }>(
+          '.status-filter',
+        )!.value,
+        counts: [
+          ...document.querySelectorAll('.status-filter mx-switch-button'),
+        ].map((button) => [
+          button.getAttribute('value'),
+          Number(button.querySelector('.filter-count')!.textContent),
+        ]),
+      }));
+      const count = (status: string) =>
+        states.filter((state) => state.status === status).length;
+
+      expect(choices).toEqual({
+        value: 'all',
+        counts: [
+          ['all', 36],
+          ...Object.keys(STATUS_TITLES).map((status) => [
+            status,
+            count(status),
+          ]),
+        ],
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should show only the tiles that are not started and their groups, then every tile again', async () => {
+    const page = await openComponents(1280);
+    const notStarted = states.filter(({ status }) => status === 'not-started');
+
+    try {
+      await page.getByRole('switch', { name: /^Not started/u }).click();
+      await expect(readShown(page)).resolves.toEqual({
+        tiles: notStarted.map(() => 'not-started'),
+        groups: new Set(notStarted.map(({ group }) => group)).size,
+      });
+
+      await page.getByRole('switch', { name: /^All/u }).click();
+      await expect(readShown(page)).resolves.toEqual({
+        tiles: states.map(({ status }) => status),
+        groups: new Set(states.map(({ group }) => group)).size,
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should show every tile with scripts disabled', async () => {
+    const page = await openComponents(1280, { javaScriptEnabled: false });
+
+    try {
+      await expect(readShown(page)).resolves.toMatchObject({
+        tiles: states.map(({ status }) => status),
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should show All again after a reload', async () => {
+    const page = await openComponents(1280);
+
+    try {
+      await page.getByRole('switch', { name: /^Not started/u }).click();
+      await page.reload();
+      await page.waitForFunction(() =>
+        customElements.get('mx-connected-button-group'),
+      );
+      await expect(readShown(page)).resolves.toMatchObject({
+        tiles: states.map(({ status }) => status),
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('CP6: whole previews', () => {
+  for (const width of [360, 599, 840, 1280]) {
+    it(`should draw each tile in its column and each preview whole at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        const cut = await findCutPreviews(page, '.tiles');
+
+        expect(cut).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe("CP5: the sources' line", () => {
+  const readDate = (document: Document5) => {
+    const time = find(
+      byClass(document, 'components-sources')[0]!,
+      ({ tagName }) => tagName === 'time',
+    )!;
+    return [attribute(time, 'datetime'), text(time)];
+  };
+
+  it("should give the real reading's date", async () => {
+    const { date } = await readReading(SITE);
+
+    expect(readDate(index)).toEqual([
+      date,
+      new Date(`${date}T00:00:00Z`).toLocaleDateString('en', {
+        dateStyle: 'long',
+        timeZone: 'UTC',
+      }),
+    ]);
+  });
+
+  it("should give the fixture reading's date", () => {
+    expect(readDate(fixtureIndex)).toEqual(['2025-03-04', 'March 4, 2025']);
+  });
+});
+
+describe('CC1: routes', () => {
+  it('should build a page for each component with a page, and no other route under /components/', async () => {
+    const files = await readdir(resolve(DIST, 'components'), {
+      recursive: true,
+    });
+    const built = files
+      .filter((file) => file.endsWith('index.html'))
+      .map((file) => `components/${file}`.replace(/\/?index\.html$/u, ''))
+      .sort();
+
+    expect(built).toEqual(
+      ['components', ...withPage.map(({ address }) => address)].sort(),
+    );
+    expect(withPage).toHaveLength(27);
+  });
+
+  it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
+    const { [BUTTONS]: _, ...mapping } = COMPONENT_ELEMENTS;
+    const fixture = readStatuses(copy.components, roadmap, declared, mapping);
+    const fixtureButtons = fixture.find(({ address }) => address === BUTTONS)!;
+
+    expect(hasPage(fixtureButtons)).toBe(false);
+    expect(tilePath(fixtureButtons, fixture)).toBe(`spec/${BUTTONS}/`);
+  });
+});
+
+/** The header card's rows: each element, its import and its size. */
+function readHeader(document: Document5) {
+  const card = byClass(document, 'component-header')[0]!;
+  const rows = findAll(
+    find(card, ({ tagName }) => tagName === 'tbody')!,
+    ({ tagName }) => tagName === 'tr',
+  );
+
+  return {
+    elements: rows.map((row) =>
+      findAll(row, ({ tagName }) => tagName === 'td').map(text),
+    ),
+    status: text(findAll(card, ({ tagName }) => tagName === 'dd')[0]!),
+    links: Object.fromEntries(
+      [
+        'spec-link',
+        'spec-markdown-link',
+        'storybook-link',
+        'source-link',
+        'original-link',
+      ].map((name) => [name, attribute(byClass(card, name)[0]!, 'href')]),
+    ),
+  };
+}
+
+describe('CC2: the header card', () => {
+  it("should list Buttons' elements with their imports, its status, and its links", async () => {
+    const stories = await readFile(
+      resolve(MATERIAL_X, 'src/button/button.stories.tsx'),
+      'utf8',
+    );
+    const title = /title: '(?<title>[^']+)'/u.exec(stories)!.groups!['title']!;
+    const { elements, status, links } = readHeader(buttons);
+
+    expect(elements.map(([tag, line]) => [tag, line])).toEqual([
+      ['mx-button', "import '@ydinjs/material-x/button/button.js';"],
+      ['mx-link-button', "import '@ydinjs/material-x/button/link-button.js';"],
+      [
+        'mx-switch-button',
+        "import '@ydinjs/material-x/button/switch-button.js';",
+      ],
+    ]);
+    expect(status).toBe('Available');
+    expect(links).toEqual({
+      'spec-link': `${BASE}spec/components/buttons/`,
+      'spec-markdown-link': `${BASE}spec/components/buttons.md`,
+      'storybook-link': `${BASE}storybook/?path=/docs/${title.toLowerCase().replaceAll(/[^a-z0-9]+/gu, '-')}--docs`,
+      'source-link': `${REPOSITORY}/tree/main/packages/material-x/src/button/`,
+      'original-link': copy.pages.find(({ address }) => address === BUTTONS)!
+        .tabs[0]!.url,
+    });
+  });
+});
+
+describe('CC3: sizes', () => {
+  it("should give each element's size on each page as size-limit gives its row, in kB to one decimal", () => {
+    const stdout = execFileSync(
+      resolve(MATERIAL_X, 'node_modules/.bin/size-limit'),
+      ['--json'],
+      { cwd: MATERIAL_X, encoding: 'utf8' },
+    );
+    const sizes = new Map(
+      (JSON.parse(stdout) as Array<{ name: string; size: number }>).map(
+        ({ name, size }) => [name, size],
+      ),
+    );
+    const read = [...pages].flatMap(([address, document]) =>
+      readHeader(document).elements.map(([tag, , size]) => [
+        address,
+        tag,
+        size,
+      ]),
+    );
+
+    expect(read).toEqual(
+      withPage.flatMap(({ address, elements }) =>
+        elements.map((tag) => {
+          const row = declarations
+            .get(tag)!
+            .path.replace(/^src\//u, '')
+            .replace(/\.ts$/u, '');
+
+          return [address, tag, `${(sizes.get(row)! / 1000).toFixed(1)} kB`];
+        }),
+      ),
+    );
+  });
+});
+
+describe('CC4: the section bar', () => {
+  it("should link its tabs to the page's sections in order, without tabs for sections a page leaves out", () => {
+    for (const [address, document] of pages) {
+      const tabs = findAll(
+        document,
+        ({ tagName }) => tagName === 'mx-link-tab',
+      );
+      const sections = byClass(document, 'component-section').map(
+        (section) => `#${attribute(section, 'id')}`,
+      );
+
+      expect(
+        tabs.map((tab) => attribute(tab, 'href')),
+        address,
+      ).toEqual(sections);
+      expect(sections.slice(0, 1), address).toEqual(['#playground']);
+      expect(sections.at(-1), address).toBe('#accessibility');
+    }
+
+    expect(
+      findAll(
+        pages.get('components/app-bars')!,
+        ({ tagName }) => tagName === 'mx-link-tab',
+      ).map(text),
+    ).toEqual(['Playground', 'Tokens', 'Accessibility']);
+  });
+
+  /** The sections of the selected tabs and of the current ones. */
+  async function readSection(page: Page) {
+    return await page.evaluate(async () => {
+      // The page's scroll event comes with a frame.
+      for (let frame = 0; frame < 3; frame += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one frame after another
+        await new Promise((resolve) => {
+          requestAnimationFrame(resolve);
+        });
+      }
+
+      const tabs = [
+        ...document.querySelectorAll<HTMLElement & { selected: boolean }>(
+          '.section-bar mx-link-tab',
+        ),
+      ];
+      const href = (tab: Element) => tab.getAttribute('href');
+
+      return {
+        selected: tabs.filter(({ selected }) => selected).map(href),
+        current: tabs
+          .filter((tab) => tab.getAttribute('aria-current') === 'true')
+          .map(href),
+        marked: tabs.filter((tab) => tab.hasAttribute('aria-current')).length,
+      };
+    });
+  }
+
+  const only = (id: string) => ({
+    selected: [`#${id}`],
+    current: [`#${id}`],
+    marked: 1,
+  });
+
+  const scroll = (page: Page, top: number) =>
+    page.evaluate((y) => {
+      scrollTo(0, y);
+    }, top);
+
+  /**
+   * Loads the page at `id`, and returns where its link puts the page and how
+   * far below that place the section stays.
+   */
+  async function loadAt(page: Page, path: string, id: string) {
+    await page.goto('about:blank');
+    await load(page, `${path}#${id}`);
+    const section = await readSection(page);
+    const place = await page.evaluate(
+      (name) => [
+        scrollY,
+        document.querySelector(`#${name}`)!.getBoundingClientRect().top,
+      ],
+      id,
+    );
+
+    return { section, top: place[0]!, box: place[1]! };
+  }
+
+  // On Divider, the last two sections can't reach the window's top.
+  for (const path of [BUTTONS, 'components/divider']) {
+    it(`should select the section that /${path}/'s address names, and the one of a pressed tab, until a scroll`, async () => {
+      const page = await openComponents(1280, { path: `${path}/` });
+
+      try {
+        for (const id of ids(path)) {
+          // oxlint-disable-next-line no-await-in-loop -- one load at a time
+          const { section } = await loadAt(page, `${path}/`, id);
+          expect(section, `loaded at ${id}`).toEqual(only(id));
+        }
+
+        await load(page, `${path}/`);
+
+        for (const id of ids(path)) {
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await page.locator(`.section-bar mx-link-tab[href="#${id}"]`).click();
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          expect(await readSection(page), `pressed ${id}`).toEqual(only(id));
+        }
+
+        await scroll(page, 0);
+        await expect(readSection(page)).resolves.toEqual(only('playground'));
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should select the last section that has reached its place after a scroll on /${path}/, and the last of all at the end`, async () => {
+      const page = await openComponents(1280, { path: `${path}/` });
+
+      try {
+        const places = new Map<string, number>();
+        const end = await page.evaluate(
+          () => document.documentElement.scrollHeight - innerHeight,
+        );
+        let line = 0;
+
+        for (const id of ids(path)) {
+          // oxlint-disable-next-line no-await-in-loop -- one load at a time
+          const { top, box } = await loadAt(page, `${path}/`, id);
+
+          // The first section's place is every one's.
+          line ||= box;
+
+          if (Math.abs(box - line) < 1 && top < end - 2) {
+            places.set(id, top);
+          }
+        }
+
+        expect(
+          ids(path)
+            .slice(-2)
+            .some((id) => places.has(id)),
+        ).toBe(path === BUTTONS);
+
+        await scroll(page, 0);
+        await expect(readSection(page)).resolves.toEqual(only('playground'));
+
+        const reached = [...places];
+
+        // Down to each place, and back to just before it.
+        for (const [at, [id, top]] of reached.entries()) {
+          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
+          await scroll(page, top);
+          // oxlint-disable-next-line no-await-in-loop -- read after the scroll
+          expect(await readSection(page), `down to ${id}`).toEqual(only(id));
+          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
+          await scroll(page, top - 4);
+          // oxlint-disable-next-line no-await-in-loop -- read after the scroll
+          expect(await readSection(page), `back from ${id}`).toEqual(
+            only(reached[at - 1]?.[0] ?? 'playground'),
+          );
+        }
+
+        await scroll(page, end + 100);
+        await expect(readSection(page)).resolves.toEqual(only('accessibility'));
+        await scroll(page, end - 4);
+        await expect(readSection(page)).resolves.toEqual(
+          only(reached.at(-1)?.[0] ?? 'playground'),
+        );
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should hold each tab as a link with its href, with scripts disabled', async () => {
+    const page = await openComponents(1280, {
+      path: `${BUTTONS}/`,
+      javaScriptEnabled: false,
+    });
+
+    try {
+      await expect(
+        page.evaluate(() =>
+          [...document.querySelectorAll('.section-bar mx-link-tab')].map(
+            (tab) => tab.shadowRoot?.querySelector('a')?.getAttribute('href'),
+          ),
+        ),
+      ).resolves.toEqual([
+        '#playground',
+        '#variants',
+        '#tokens',
+        '#accessibility',
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+/** Each control of the playground: its attribute and its choices' labels. */
+function readControlsOf(document: Document5) {
+  return byClass(document, 'control').map((control) => {
+    const group = find(
+      control,
+      ({ tagName }) => tagName === 'mx-connected-button-group',
+    );
+
+    return group
+      ? [
+          attribute(group, 'data-attribute'),
+          findAll(group, ({ tagName }) => tagName === 'mx-switch-button').map(
+            text,
+          ),
+        ]
+      : [
+          attribute(
+            find(control, ({ tagName }) => tagName === 'mx-switch')!,
+            'data-attribute',
+          ),
+          null,
+        ];
+  });
+}
+
+describe('CC5: controls from the manifest', () => {
+  const button = declarations.get('mx-button')!;
+  const { entry } = entries.get('buttons')!;
+
+  it("should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, the absence first", () => {
+    const expected = button.attributes
+      .filter(
+        ({ name, type }) =>
+          !entry.omitted?.includes(name) &&
+          (type === 'boolean' || type.startsWith('"')),
+      )
+      .map(({ name, type }) => [
+        name,
+        type === 'boolean'
+          ? null
+          : [
+              entry.absences?.[name] ?? 'Default',
+              ...type
+                .split('|')
+                .map(
+                  (literal) =>
+                    literal.slice(1, 2).toUpperCase() + literal.slice(2, -1),
+                ),
+            ],
+      ]);
+
+    expect(readControlsOf(buttons)).toEqual(expected);
+    expect(expected.map(([name]) => name)).toEqual([
+      'color',
+      'size',
+      'shape',
+      'disabled',
+    ]);
+  });
+
+  it('should give the control a value that a fixture manifest adds to color', () => {
+    const fixture: Declaration = {
+      ...button,
+      attributes: button.attributes.map((declared) =>
+        declared.name === 'color'
+          ? { ...declared, type: `${declared.type}|"fixture"` }
+          : declared,
+      ),
+    };
+    const color = readControls(fixture, entry.omitted, entry.absences).find(
+      ({ attribute: name }) => name === 'color',
+    )!;
+
+    expect(color.choices!.map(({ value }) => value)).toEqual([
+      null,
+      'outlined',
+      'elevated',
+      'text',
+      'tonal',
+      'fixture',
+    ]);
+  });
+});
+
+describe('CC6: a control changes the subject', () => {
+  /** The subject's attributes and the code's start tag. */
+  function readSubject(page: Page) {
+    return page.evaluate(() => {
+      const subject = document.querySelector('.playground-instance mx-button')!;
+
+      return {
+        color: subject.getAttribute('color'),
+        disabled: subject.hasAttribute('disabled'),
+        code: document.querySelector('.playground-tag')!.textContent,
+      };
+    });
+  }
+
+  // Playwright's roles don't read ElementInternals, so the controls are found
+  // by their attribute.
+  const choice = (page: Page, attribute: string, label: string) =>
+    page
+      .locator(`.control [data-attribute="${attribute}"] mx-switch-button`)
+      .filter({ hasText: label });
+
+  it('should set color="tonal", remove it, and set disabled on the subject and in the code', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+
+    try {
+      await choice(page, 'color', 'Tonal').click();
+      await expect(readSubject(page)).resolves.toEqual({
+        color: 'tonal',
+        disabled: false,
+        code: '<mx-button size="medium" color="tonal">',
+      });
+
+      await choice(page, 'color', 'Filled').click();
+      await expect(readSubject(page)).resolves.toEqual({
+        color: null,
+        disabled: false,
+        code: '<mx-button size="medium">',
+      });
+
+      await page
+        .locator('.control mx-switch[data-attribute="disabled"]')
+        .click();
+      await expect(readSubject(page)).resolves.toEqual({
+        color: null,
+        disabled: true,
+        code: '<mx-button size="medium" disabled>',
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should copy the code as shown', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+
+    try {
+      await page.evaluate(() => {
+        const copied: string[] = [];
+        Object.defineProperty(window, '__copied', { value: copied });
+        navigator.clipboard.writeText = (value: string) => {
+          copied.push(value);
+          return Promise.resolve();
+        };
+      });
+      await choice(page, 'color', 'Tonal').click();
+      await page.getByRole('button', { name: 'Copy the code' }).click();
+
+      await expect(
+        page.evaluate(
+          () => (window as unknown as { __copied: string[] }).__copied,
+        ),
+      ).resolves.toEqual([
+        '<mx-button size="medium" color="tonal">\n  <mx-icon slot="icon">send</mx-icon>\n  Send\n</mx-button>',
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should show the entry's markup as the code with scripts disabled", async () => {
+    const page = await openComponents(1280, {
+      path: `${BUTTONS}/`,
+      javaScriptEnabled: false,
+    });
+
+    try {
+      await expect(
+        page.evaluate(() => document.querySelector('.code-block')!.textContent),
+      ).resolves.toBe(entries.get('buttons')!.entry.playground.markup);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('CC7: variants', () => {
+  it('should draw a row for each controlled attribute with a choice, one labelled instance for each choice, its absence included', () => {
+    const rows = byClass(buttons, 'variant').map((variant) => ({
+      label: text(find(variant, ({ tagName }) => tagName === 'h3')!),
+      instances: findAll(variant, ({ tagName }) => tagName === 'li').map(
+        (item) => ({
+          label: text(byClass(item, 'variant-label')[0]!),
+          attribute: (() => {
+            const subject = find(
+              item,
+              ({ tagName }) => tagName === 'mx-button',
+            )!;
+            // The snapshot's marker is the build's, not the entry's.
+            return subject.attrs
+              .filter(({ name }) => !name.startsWith('data-snapshot'))
+              .map(({ name, value }) => `${name}=${value}`);
+          })(),
+        }),
+      ),
+    }));
+
+    expect(
+      rows.map(({ label, instances }) => [
+        label,
+        instances.map((i) => i.label),
+      ]),
+    ).toEqual([
+      ['Color', ['Filled', 'Outlined', 'Elevated', 'Text', 'Tonal']],
+      ['Size', ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge']],
+      ['Shape', ['Default', 'Round', 'Square']],
+    ]);
+    expect(rows[0]!.instances.map(({ attribute: attrs }) => attrs)).toEqual([
+      ['size=medium'],
+      ['size=medium', 'color=outlined'],
+      ['size=medium', 'color=elevated'],
+      ['size=medium', 'color=text'],
+      ['size=medium', 'color=tonal'],
+    ]);
+    expect(rows[1]!.instances[0]!.attribute).toEqual([]);
+  });
+
+  it("should draw each variant instance's subject on every component page", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      for (const { address } of withPage) {
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await load(page, `${address}/`);
+        // oxlint-disable-next-line no-await-in-loop -- read after the load
+        const empty = await page.evaluate(() => {
+          const { subject: tag } =
+            document.querySelector<HTMLElement>('.playground')!.dataset;
+
+          return [...document.querySelectorAll('.variant-instance')]
+            .filter((instance) => {
+              const subject = instance.querySelector(tag!)!;
+
+              return ![
+                subject,
+                ...(subject.shadowRoot?.querySelectorAll('*') ?? []),
+              ].some((element) => {
+                const { width, height } = element.getBoundingClientRect();
+                return width > 0 && height > 0;
+              });
+            })
+            .map(({ outerHTML }) => outerHTML);
+        });
+
+        expect(empty, address).toEqual([]);
+      }
+    } finally {
+      await page.context().close();
+    }
+  }, 180_000);
+
+  it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
+    for (const name of ['dialogs', 'snackbar']) {
+      expect(ids(`components/${name}`), name).toEqual([
+        'playground',
+        'tokens',
+        'accessibility',
+      ]);
+      expect(
+        findAll(
+          pages.get(`components/${name}`)!,
+          ({ tagName }) => tagName === 'mx-link-tab',
+        ).map(text),
+        name,
+      ).toEqual(['Playground', 'Tokens', 'Accessibility']);
+    }
+  });
+
+  it('should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747)', () => {
+    expect(ids('components/text-fields')).toEqual([
+      'playground',
+      'tokens',
+      'accessibility',
+    ]);
+    expect(
+      findAll(
+        pages.get('components/text-fields')!,
+        ({ tagName }) => tagName === 'mx-link-tab',
+      ).map(text),
+    ).toEqual(['Playground', 'Tokens', 'Accessibility']);
+  });
+});
+
+describe('CC8: tokens', () => {
+  it("should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role", async () => {
+    const [{ default: store }, { toCSSValue }] = await Promise.all([
+      import('@ydinjs/tproc/store/index.js'),
+      import('@ydinjs/tproc/processToken.js'),
+    ]);
+
+    type Value = ReturnType<typeof toCSSValue>;
+    type Selected = ReturnType<typeof store.select>;
+    type Tree = NonNullable<NonNullable<Selected>['entry']>['referenceTree'];
+
+    const write = (value: Value): string => {
+      if (value === null) {
+        return 'no CSS value';
+      }
+
+      return typeof value === 'object'
+        ? Object.entries(value)
+            .map(([key, part]) => `${key}: ${write(part)}`)
+            .join(', ')
+        : String(value);
+    };
+    const css = (value: unknown) =>
+      write(toCSSValue(value as Parameters<typeof toCSSValue>[0]));
+    const namesOf = ({ tokenName, childNodes = [] }: Tree): string[] => [
+      tokenName,
+      ...childNodes.flatMap(namesOf),
+    ];
+    const none = 'no value in the rendered context';
+    const resolvedOf = (type: string | undefined, selected: Selected) => {
+      const entry = selected?.entry;
+      const role =
+        type === 'COLOR' && entry
+          ? namesOf(entry.referenceTree).find((name) =>
+              name.startsWith('md.sys.color.'),
+            )
+          : undefined;
+
+      if (role) {
+        return role;
+      }
+
+      if (entry?.resolvedCustomCompositeValue) {
+        return Object.entries(entry.resolvedCustomCompositeValue.properties)
+          .map(([key, { resolvedValue }]) => `${key}: ${css(resolvedValue)}`)
+          .join(', ');
+      }
+
+      return entry?.resolvedValue ? css(entry.resolvedValue) : none;
+    };
+
+    for (const { address } of withPage) {
+      const tables = byClass(pages.get(address)!, 'token-set').map((table) => ({
+        set: text(
+          find(
+            find(table, ({ tagName }) => tagName === 'h3')!,
+            ({ tagName }) => tagName === 'code',
+          )!,
+        ),
+        rows: findAll(
+          find(table, ({ tagName }) => tagName === 'tbody')!,
+          ({ tagName }) => tagName === 'tr',
+        ).map((row) => {
+          const [swatch] = byClass(row, 'swatch');
+
+          return [
+            ...findAll(row, ({ tagName }) => tagName === 'td').map(text),
+            swatch ? attribute(swatch, 'style') : null,
+          ];
+        }),
+      }));
+
+      expect(tables, address).toEqual(
+        entries.get(nameOf(address))!.entry.tokenSets.map((set) => ({
+          set,
+          rows: store.getSet(set)!.tokens.map((token) => {
+            const selected = store.select(token);
+            const value = selected ? css(selected.value) : none;
+            const resolved = resolvedOf(token.tokenValueType, selected);
+
+            return [
+              token.tokenName,
+              store.isTokenDeprecated(token) ? `deprecated, ${value}` : value,
+              resolved,
+              resolved.startsWith('md.sys.color.')
+                ? `--swatch: var(--${resolved.replaceAll('.', '-')})`
+                : null,
+            ].map((cell) => cell?.replaceAll(/\s+/gu, ' ').trim() ?? null);
+          }),
+        })),
+      );
+    }
+  });
+
+  it("should draw a colour's swatch in its role's colour, in the light and the dark scheme", async () => {
+    async function readSwatches(scheme: 'light' | 'dark') {
+      const page = await openPage(browser, {
+        viewport: { width: 1280, height: 900 },
+        colorScheme: scheme,
+      });
+
+      try {
+        await page.goto(`${server.url}${BUTTONS}/`);
+        const swatches = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.swatch')].map(
+            (swatch) => {
+              const role = swatch.nextElementSibling!.textContent.trim();
+              const probe = document.createElement('span');
+              probe.style.color = `var(--${role.replaceAll('.', '-')})`;
+              document.body.append(probe);
+              const expected = getComputedStyle(probe).color;
+              probe.remove();
+
+              return [getComputedStyle(swatch).backgroundColor, expected];
+            },
+          ),
+        );
+
+        return swatches;
+      } finally {
+        await page.context().close();
+      }
+    }
+
+    for (const swatches of await Promise.all([
+      readSwatches('light'),
+      readSwatches('dark'),
+    ])) {
+      expect(swatches.length).toBeGreaterThan(0);
+      expect(
+        swatches.filter(([drawn, expected]) => drawn !== expected),
+      ).toEqual([]);
+    }
+  });
+
+  it("should copy each row's token's full name", async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+
+    try {
+      await page.evaluate(() => {
+        const copied: string[] = [];
+        Object.defineProperty(window, '__copied', { value: copied });
+        navigator.clipboard.writeText = (value: string) => {
+          copied.push(value);
+          return Promise.resolve();
+        };
+      });
+      const names = await page.evaluate(() =>
+        [...document.querySelectorAll('.token-table tbody tr')]
+          .slice(0, 3)
+          .map((row) => row.querySelector('code')!.textContent),
+      );
+
+      for (const name of names) {
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await page
+          .getByRole('button', { name: `Copy ${name}`, exact: true })
+          .click();
+      }
+
+      await expect(
+        page.evaluate(
+          () => (window as unknown as { __copied: string[] }).__copied,
+        ),
+      ).resolves.toEqual(names);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('CC9: previous and next', () => {
+  it("should lead each page's previous and next to its neighbours in the copy's order, and the ends to /components/", () => {
+    const read = [...pages].map(([, document]) => [
+      attribute(byClass(document, 'previous')[0]!, 'href'),
+      attribute(byClass(document, 'next')[0]!, 'href'),
+    ]);
+    const path = (index: number) =>
+      withPage[index]
+        ? `${BASE}components/${nameOf(withPage[index].address)}/`
+        : `${BASE}components/`;
+
+    expect(read).toEqual(withPage.map((_, at) => [path(at - 1), path(at + 1)]));
+  });
+});
+
+describe('CC10: the tree', () => {
+  it('should list the components with a page under their groups, the current one current in an open group', () => {
+    for (const [address, document] of pages) {
+      const tree = byClass(document, 'component-tree')[0]!;
+      const groups = byClass(tree, 'tree-group').map((group) => ({
+        group: text(byClass(group, 'tree-group-title')[0]!),
+        open: attribute(group, 'open') !== undefined,
+        links: findAll(group, ({ tagName }) => tagName === 'a').map((link) => [
+          attribute(link, 'href'),
+          attribute(link, 'aria-current') ?? null,
+        ]),
+      }));
+
+      expect(groups, address).toEqual(
+        [...Map.groupBy(withPage, ({ group }) => group)].map(
+          ([group, members]) => ({
+            group,
+            open: members.some((member) => member.address === address),
+            links: members.map((member) => [
+              `${BASE}components/${nameOf(member.address)}/`,
+              member.address === address ? 'page' : null,
+            ]),
+          }),
+        ),
+      );
+    }
+  });
+
+  it("should hold each of the tree's links as an <a> with its href, with scripts disabled", async () => {
+    const page = await openComponents(1280, {
+      path: `${BUTTONS}/`,
+      javaScriptEnabled: false,
+    });
+
+    try {
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('.component-tree li > *')].map((link) => [
+          link.localName,
+          link.getAttribute('href'),
+        ]),
+      );
+
+      expect(links).toHaveLength(withPage.length);
+      expect(links.filter(([name, href]) => name !== 'a' || !href)).toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('CC11: the build refuses a mismatch', () => {
+  const facts: ContentFacts = {
+    pages: withPage,
+    addresses: states.map(({ address }) => address),
+    attributes: new Map(
+      [...declarations].map(([tag, { attributes }]) => [
+        tag,
+        attributes.map(({ name }) => name),
+      ]),
+    ),
+    hasTokenSet: (name) => name.startsWith('md.comp.'),
+    icons: COMPONENT_ICONS,
+    dir: 'src/components/content',
+    iconsFile: 'src/components/icons.ts',
+  };
+  const without = (name: string) =>
+    new Map([...entries].filter(([each]) => each !== name));
+  const changed = (entry: Partial<ContentFile['entry']>) =>
+    new Map([
+      ...entries,
+      [
+        'buttons',
+        {
+          ...entries.get('buttons')!,
+          entry: { ...entries.get('buttons')!.entry, ...entry },
+        },
+      ],
+    ]);
+
+  it('should fail the build without the entries, naming the component and the file', () => {
+    expect(inject('contentFailOutput')).toContain(
+      'components/button-groups has a page and no content entry: write packages/site/tests/fixture/content-fail/button-groups.ts',
+    );
+  });
+
+  it('should pass the real entries', () => {
+    expect(() => {
+      checkContent(entries, facts);
+    }).not.toThrow();
+  });
+
+  it('should refuse a component with a page and no entry', () => {
+    expect(() => {
+      checkContent(without('buttons'), facts);
+    }).toThrow(
+      'components/buttons has a page and no content entry: write packages/site/src/components/content/buttons.ts',
+    );
+  });
+
+  it('should refuse an entry of a component without a page', () => {
+    expect(() => {
+      checkContent(
+        new Map([
+          ...entries,
+          [
+            'carousel',
+            {
+              ...entries.get('buttons')!,
+              file: 'src/components/content/carousel.ts',
+            },
+          ],
+        ]),
+        facts,
+      );
+    }).toThrow(
+      'components/carousel has no page, and packages/site/src/components/content/carousel.ts is its content entry: remove it',
+    );
+  });
+
+  it("should refuse a subject that isn't one of the component's elements", () => {
+    expect(() => {
+      checkContent(
+        changed({
+          playground: { subject: 'mx-fab', markup: '<mx-fab></mx-fab>' },
+        }),
+        facts,
+      );
+    }).toThrow(
+      "components/buttons's playground has the subject mx-fab, which isn't one of its elements: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it("should refuse an attribute that the subject doesn't declare", () => {
+    expect(() => {
+      checkContent(changed({ omitted: ['fixture'] }), facts);
+    }).toThrow(
+      "components/buttons's content entry names the attribute fixture, which mx-button doesn't declare: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it("should refuse a token set that tproc's store doesn't hold", () => {
+    expect(() => {
+      checkContent(changed({ tokenSets: ['fixture.set'] }), facts);
+    }).toThrow(
+      "components/buttons's content entry names the token set fixture.set, which tproc's store doesn't hold: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it('should refuse a component without an icon', () => {
+    const { 'components/carousel': _, ...icons } = COMPONENT_ICONS;
+
+    expect(() => {
+      checkContent(entries, { ...facts, icons });
+    }).toThrow(
+      'components/carousel has no icon: add it in packages/site/src/components/icons.ts',
+    );
+  });
+});
+
+describe('CC12: columns', () => {
+  const PAGES = [
+    'components/',
+    ...withPage.map(({ address }) => `${address}/`),
+  ];
+
+  /** Whether the tree is beside the article, or a closed disclosure above it. */
+  function readComponentLayout(page: Page) {
+    return page.evaluate(() => {
+      const tree =
+        document.querySelector<HTMLDetailsElement>('.component-tree')!;
+      const body = document
+        .querySelector('.component-body')!
+        .getBoundingClientRect();
+      const box = tree.getBoundingClientRect();
+
+      if (box.right <= body.left && box.top <= body.top) {
+        return 'beside';
+      }
+
+      return box.bottom <= body.top && !tree.open ? 'above, closed' : 'neither';
+    });
+  }
+
+  /** The count of the tiles' columns in the first group. */
+  function readTileColumns(page: Page) {
+    return page.evaluate(
+      () =>
+        new Set(
+          [...document.querySelectorAll('.tiles')[0]!.children].map(
+            (item) => item.getBoundingClientRect().left,
+          ),
+        ).size,
+    );
+  }
+
+  for (const javaScriptEnabled of [true, false]) {
+    const off = javaScriptEnabled ? '' : ', scripts off';
+
+    for (const [width, layout] of [
+      [599, 'above, closed'],
+      [700, 'above, closed'],
+      [840, 'beside'],
+      [1280, 'beside'],
+    ] as const) {
+      it(`should lay out /components/buttons/ ${layout} at ${width}px${off}`, async () => {
+        const page = await openComponents(width, {
+          path: `${BUTTONS}/`,
+          javaScriptEnabled,
+        });
+
+        try {
+          await expect(readComponentLayout(page)).resolves.toBe(layout);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+
+    for (const [width, many] of [
+      [360, false],
+      [600, true],
+    ] as const) {
+      it(`should lay out the tiles in ${many ? 'more than one column' : 'one column'} at ${width}px${off}`, async () => {
+        const page = await openComponents(width, { javaScriptEnabled });
+
+        try {
+          const columns = await readTileColumns(page);
+
+          expect(many ? columns > 1 : columns === 1).toBe(true);
+          expect(
+            await page.evaluate(() =>
+              Math.min(
+                ...[...document.querySelectorAll('.tile')].map(
+                  (tile) => tile.getBoundingClientRect().width,
+                ),
+              ),
+            ),
+          ).toBeGreaterThanOrEqual(200);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+
+  for (const width of [360, 412, 599]) {
+    it(`should keep each page as wide as a ${width}px window, with every choice in reach`, async () => {
+      const page = await openComponents(width);
+      const overflow = () =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+
+      try {
+        for (const path of PAGES) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, path);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          expect(await overflow(), path).toBe(0);
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await pressChoices(page);
+          // oxlint-disable-next-line no-await-in-loop -- read after the presses
+          expect(await overflow(), `${path} after its choices`).toBe(0);
+        }
+      } finally {
+        await page.context().close();
+      }
+    }, 300_000);
+
+    it(`should keep each choice's label, its count included, on one line at ${width}px`, async () => {
+      const page = await openComponents(width);
+      const broken: string[] = [];
+
+      try {
+        for (const path of PAGES) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, path);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          const labels = await page.evaluate(() =>
+            [...document.querySelectorAll('.choices mx-switch-button')]
+              .filter((choice) => {
+                const label = document.createRange();
+                label.selectNodeContents(choice);
+                const boxes = [...label.getClientRects()].filter(
+                  (box) => box.width > 1,
+                );
+
+                // Boxes of one line overlap, whatever their fonts.
+                return (
+                  Math.max(...boxes.map(({ top }) => top)) >=
+                  Math.min(...boxes.map(({ bottom }) => bottom))
+                );
+              })
+              .map((choice) => choice.textContent.trim()),
+          );
+          broken.push(...labels.map((label) => `/${path}: ${label}`));
+        }
+
+        expect(broken).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    }, 120_000);
+  }
+
+  for (const path of ['components/', `${BUTTONS}/`]) {
+    it(`should show the last choice's focus indicator whole at the end of each row of choices on /${path} at 360px`, async () => {
+      const page = await openComponents(360, { path });
+
+      try {
+        const rows = page.locator('.choices');
+
+        expect(await rows.count()).toBeGreaterThan(0);
+
+        for (const row of await rows.all()) {
+          // oxlint-disable-next-line no-await-in-loop -- one focus at a time
+          await row.locator('mx-switch-button').first().click();
+          // oxlint-disable-next-line no-await-in-loop -- one focus at a time
+          await page.keyboard.press('End');
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          const { isLast, indicator, room } = await row.evaluate(
+            async (area) => {
+              const last = [...area.querySelectorAll('mx-switch-button')].at(
+                -1,
+              )!;
+              const button = last.shadowRoot!.querySelector('.host')!;
+              await Promise.allSettled(
+                button.getAnimations().map(({ finished }) => finished),
+              );
+              area.scrollTo({ left: area.scrollWidth, behavior: 'instant' });
+
+              const { outlineOffset, outlineStyle, outlineWidth } =
+                getComputedStyle(button);
+              const outer = area.getBoundingClientRect();
+              const inner = button.getBoundingClientRect();
+
+              return {
+                isLast: document.activeElement === last,
+                indicator:
+                  outlineStyle === 'none'
+                    ? 0
+                    : Number.parseFloat(outlineWidth) +
+                      Number.parseFloat(outlineOffset),
+                room: Math.min(
+                  inner.left - outer.left,
+                  outer.right - inner.right,
+                  inner.top - outer.top,
+                  outer.bottom - inner.bottom,
+                ),
+              };
+            },
+          );
+
+          expect(isLast).toBe(true);
+          expect(indicator).toBeGreaterThan(0);
+          expect(room).toBeGreaterThanOrEqual(indicator);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+/** A button of the open subject, in its markup or in its own root. */
+const SUBJECT_BUTTONS = 'button:visible';
+
+describe('CC13: opening and closing', () => {
+  type Press = (page: Page, target: Locator) => Promise<void>;
+
+  const ways: Readonly<Record<string, Press>> = {
+    'a mouse': (_, target) => target.click(),
+    touch: (_, target) => target.tap(),
+    'a keyboard': (_, target) => target.press('Enter'),
+  };
+
+  for (const [way, press] of Object.entries(ways)) {
+    for (const [name, tag, layout] of [
+      ['dialogs', 'mx-dialog', null],
+      ['dialogs', 'mx-dialog', 'full-screen'],
+      ['snackbar', 'mx-snackbar', null],
+    ] as const) {
+      it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
+        const page = await openComponents(1280, {
+          path: `components/${name}/`,
+          hasTouch: way === 'touch',
+        });
+
+        try {
+          const subject = page.locator(`.playground-instance ${tag}`);
+          // The native button in the element's root, which takes the focus.
+          const show = page.locator('.playground-show button');
+          const isOpen = () =>
+            subject.evaluate(
+              (element) => (element as HTMLElement & { open: boolean }).open,
+            );
+          const buttons = subject.locator(SUBJECT_BUTTONS);
+
+          if (layout) {
+            await page
+              .locator(`.control mx-switch-button[value="${layout}"]`)
+              .click();
+          }
+
+          await expect(isOpen()).resolves.toBe(false);
+          await press(page, show);
+          await expect.poll(isOpen).toBe(true);
+          const count = await buttons.count();
+          expect(count).toBe(tag === 'mx-dialog' ? 2 : 1);
+
+          for (let at = 0; at < count; at += 1) {
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await press(page, buttons.nth(at));
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            await expect.poll(isOpen).toBe(false);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await press(page, show);
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            await expect.poll(isOpen).toBe(true);
+          }
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+
+  it('should draw Show on those two pages alone', () => {
+    expect(
+      [...pages]
+        .filter(
+          ([, document]) => byClass(document, 'playground-show').length > 0,
+        )
+        .map(([address]) => address)
+        .sort(),
+    ).toEqual(['components/dialogs', 'components/snackbar']);
+  });
+});
+
+/**
+ * Presses on an instance's elements, in order, each with the markup that the
+ * instance and the code have after it: `changes` are the entry's start tags
+ * and what each has become.
+ */
+type InstancePress = Readonly<{
+  press: (page: Page) => Promise<void>;
+  changes: ReadonlyArray<readonly [tag: string, changed: string]>;
+}>;
+
+const pressOn =
+  (selector: string, at = 0, options?: Parameters<Locator['click']>[0]) =>
+  (page: Page): Promise<void> =>
+    page.locator(`.playground-instance ${selector}`).nth(at).click(options);
+
+const item = (selected: boolean) =>
+  `<mx-navigation-item href="#playground"${selected ? ' selected' : ''}>`;
+const navigation: readonly InstancePress[] = [
+  {
+    press: pressOn('mx-navigation-item', 1),
+    changes: [
+      [item(true), item(false)],
+      [item(false), item(true)],
+    ],
+  },
+];
+const pressControl =
+  (attribute: string) =>
+  (page: Page): Promise<void> =>
+    page.locator(`.control [data-attribute="${attribute}"]`).click();
+const secondRadio: InstancePress = {
+  press: pressOn('mx-radio', 1),
+  changes: [
+    ['value="small" checked>', 'value="small">'],
+    ['value="large">', 'value="large" checked>'],
+  ],
+};
+const CHECKED = '<mx-checkbox tabindex="0" checked>';
+const UNCHECKED = '<mx-checkbox tabindex="0">';
+
+const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
+  checkbox: [
+    { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
+    { press: pressOn('mx-checkbox'), changes: [[CHECKED, CHECKED]] },
+    {
+      press: pressControl('indeterminate'),
+      changes: [[CHECKED, '<mx-checkbox tabindex="0" checked indeterminate>']],
+    },
+    { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
+  ],
+  switch: [
+    {
+      press: pressOn('mx-switch'),
+      changes: [
+        ['<mx-switch tabindex="0" checked>', '<mx-switch tabindex="0">'],
+      ],
+    },
+    { press: pressOn('mx-switch'), changes: [] },
+  ],
+  'radio-button': [
+    secondRadio,
+    { press: pressOn('mx-radio', 0), changes: [] },
+    secondRadio,
+    { press: pressControl('checked'), changes: [] },
+    {
+      press: pressControl('checked'),
+      changes: [['value="small" checked>', 'value="small">']],
+    },
+  ],
+  menus: [
+    {
+      press: async (page) => {
+        await pressOn('mx-select')(page);
+        // The option is in the window, and its menu is still growing. Playwright
+        // scrolls the page when it tries such a press again, and Chromium moves
+        // the menu a frame later, so the press would miss the option (#826).
+        await pressOn('mx-option', 1, { scroll: 'none' })(page);
+      },
+      changes: [
+        [
+          '<mx-select tabindex="0" value="apple">',
+          '<mx-select tabindex="0" value="pear">',
+        ],
+      ],
+    },
+  ],
+  tabs: [
+    {
+      press: pressOn('mx-tab', 1),
+      changes: [
+        ['<mx-tab selected>', '<mx-tab>'],
+        ['<mx-tab>pnpm', '<mx-tab selected>pnpm'],
+      ],
+    },
+  ],
+  'navigation-bar': navigation,
+  'navigation-rail': navigation,
+};
+
+describe("CC14: the instance's state", () => {
+  /** The playground's code, instance, and subject's controls. */
+  function readState(page: Page) {
+    return page.evaluate(() => {
+      const playground = document.querySelector<HTMLElement>('.playground')!;
+      const code = playground.querySelector('.code-block')!.textContent;
+      const template = document.createElement('template');
+      template.innerHTML = code;
+      const elements = playground.querySelectorAll('.playground-instance *');
+      const subject = playground.querySelector(
+        `.playground-instance ${playground.dataset['subject']}`,
+      )!;
+
+      return {
+        code,
+        // Each attribute that the code has and the instance hasn't, and each
+        // boolean one of a state that the instance alone has.
+        differences: [...template.content.querySelectorAll('*')].flatMap(
+          (shown, at) =>
+            [
+              ...shown.getAttributeNames(),
+              'checked',
+              'selected',
+              'indeterminate',
+            ]
+              .filter(
+                (name) =>
+                  shown.getAttribute(name) !== elements[at]!.getAttribute(name),
+              )
+              .map((name) => `${shown.localName} ${name}`),
+        ),
+        controls: [
+          ...playground.querySelectorAll<HTMLElement & { checked: boolean }>(
+            '.control mx-switch[data-attribute]',
+          ),
+        ]
+          .filter(
+            ({ checked, dataset }) =>
+              checked !== subject.hasAttribute(dataset['attribute']!),
+          )
+          .map(({ dataset }) => dataset['attribute']),
+      };
+    });
+  }
+
+  for (const [name, presses] of Object.entries(INSTANCE_PRESSES)) {
+    it(`should keep the state of each press in /components/${name}/'s playground, in its code and in its controls`, async () => {
+      const page = await openComponents(1280, { path: `components/${name}/` });
+      const { markup } = entries.get(name)!.entry.playground;
+
+      try {
+        const address = page.url();
+        await page.locator('.playground-instance').scrollIntoViewIfNeeded();
+
+        for (const [at, { press, changes }] of presses.entries()) {
+          // oxlint-disable-next-line no-await-in-loop -- read before the press
+          const before = await page.evaluate(() => scrollY);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await press(page);
+          // Each change is at a place of its own, the last of two equal tags.
+          let expected = markup;
+
+          for (const [tag, changed] of changes) {
+            const start = expected.lastIndexOf(tag);
+            expect(start, tag).not.toBe(-1);
+            expected = `${expected.slice(0, start)}${changed}${expected.slice(start + tag.length)}`;
+          }
+
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          expect(await readState(page), `press ${at + 1}`).toEqual({
+            code: expected,
+            differences: [],
+            controls: [],
+          });
+          expect(page.url()).toBe(address);
+
+          if (name.startsWith('navigation')) {
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            expect(await page.evaluate(() => scrollY)).toBe(before);
+          }
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it("should show the pressed tab's panel, and select in the pressed variant instance alone", async () => {
+    const page = await openComponents(1280, { path: 'components/tabs/' });
+    const readSelected = () =>
+      page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.playground-instance, .variant-instance',
+          ),
+        ].map((instance) =>
+          [...instance.querySelectorAll('mx-tab')].findIndex((tab) =>
+            tab.hasAttribute('selected'),
+          ),
+        ),
+      );
+    const panels = page.locator('.playground-instance mx-tab-panel pre');
+
+    try {
+      const count = (await readSelected()).length;
+      expect(count).toBeGreaterThan(2);
+
+      await pressOn('mx-tab', 1)(page);
+      await expect.poll(() => panels.nth(1).isVisible()).toBe(true);
+      await expect(panels.nth(0).isVisible()).resolves.toBe(false);
+
+      await page
+        .locator('.variant-instance')
+        .nth(1)
+        .locator('mx-tab')
+        .nth(1)
+        .click();
+      await expect(readSelected()).resolves.toEqual(
+        Array.from({ length: count }, (_, at) =>
+          at === 0 || at === 2 ? 1 : 0,
+        ),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe("CC15: the tooltip's description", () => {
+  const TOOLTIPS = 'components/tooltips';
+
+  it("should describe the playground's anchor with the tooltip's text", async () => {
+    const page = await openComponents(1280, { path: `${TOOLTIPS}/` });
+
+    try {
+      await expect(
+        page.evaluate(() =>
+          document
+            .querySelector('.playground-instance mx-icon-button')!
+            .ariaDescribedByElements?.map(({ textContent, shadowRoot }) => {
+              const slots = [...(shadowRoot?.querySelectorAll('slot') ?? [])];
+              return (
+                textContent.trim() ||
+                slots
+                  .flatMap((slot) => slot.assignedElements())
+                  .map((each) => each.textContent)
+                  .join('')
+              );
+            }),
+        ),
+      ).resolves.toEqual(['Settings']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should have no aria-describedby on the anchor, in the HTML and in the code', () => {
+    const document = pages.get(TOOLTIPS)!;
+    const anchor = find(
+      byClass(document, 'playground-instance')[0]!,
+      ({ tagName }) => tagName === 'mx-icon-button',
+    )!;
+
+    expect(attribute(anchor, 'aria-describedby')).toBeUndefined();
+    expect(textOf(byClass(document, 'code-block')[0]!)).not.toContain(
+      'aria-describedby',
+    );
+  });
+});
+
+describe('CC16: width', () => {
+  for (const width of [360, 1280]) {
+    it(`should draw each slider and linear progress indicator at least 120px wide at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        for (const [path, count] of [
+          ['components/', 2],
+          ['components/sliders/', 6],
+          ['components/progress-indicators/', 1],
+        ] as const) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, path);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          const widths = await page.evaluate(() =>
+            [
+              ...document.querySelectorAll(
+                ':is(.tile-preview, .playground-instance, .variant-instance) :is(mx-slider, mx-linear-progress-indicator)',
+              ),
+            ].map((element) => element.getBoundingClientRect().width),
+          );
+
+          expect(widths.length, path).toBeGreaterThanOrEqual(count);
+          expect(Math.min(...widths), path).toBeGreaterThanOrEqual(120);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe('CS1: the status fact', () => {
+  /** The spec page's _Material X_ fact: its text and its link. */
+  async function readFact(address: string) {
+    const document = await readPage(`spec/${address}`);
+    const fact = byClass(document, 'fact-status')[0]!;
+    const link = find(fact, ({ tagName }) => tagName === 'a');
+
+    return [
+      text(find(fact, ({ tagName }) => tagName === 'dd')!),
+      link ? attribute(link, 'href') : null,
+    ];
+  }
+
+  it("should say available on Buttons' spec page and link its component page", async () => {
+    await expect(readFact(BUTTONS)).resolves.toEqual([
+      'Available',
+      `${BASE}components/buttons/`,
+    ]);
+  });
+
+  it("should give Carousel's status as text with no link", async () => {
+    const carousel = states.find(
+      ({ address }) => address === 'components/carousel',
+    )!;
+
+    expect(carousel.status).not.toBe('available');
+    await expect(readFact('components/carousel')).resolves.toEqual([
+      STATUS_TITLES[carousel.status],
+      null,
+    ]);
+  });
+});
+
+describe('CG1: no jump, no flash, no runtime', () => {
+  /**
+   * The keys that `readBoxes` gives the page's own elements, those in
+   * `main`. The chrome is G5's and PL-3's.
+   */
+  async function readPageKeys(path: string): Promise<readonly string[]> {
+    const page = await openComponents(1280, { path, javaScriptEnabled: false });
+
+    try {
+      return await page.evaluate(() => {
+        const counts = new Map<string, number>();
+        const keys: string[] = [];
+
+        for (const host of document.querySelectorAll('*')) {
+          if (host.shadowRoot) {
+            const index = counts.get(host.localName) ?? 0;
+            counts.set(host.localName, index + 1);
+
+            if (host.closest('main')) {
+              keys.push(`${host.localName} #${index}`);
+            }
+          }
+        }
+
+        return keys;
+      });
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  /** The differences of the page's own elements from the upgraded page. */
+  async function comparePage(
+    path: string,
+    width: number,
+    state: 'off' | 'held',
+  ) {
+    const [keys, { animations, boxes, images }] = await Promise.all([
+      readPageKeys(path),
+      compareWithUpgraded(browser, `${server.url}${path}`, state, {
+        width,
+        height: 900,
+      }),
+    ]);
+    // A key is the host's, or one of the anchors in its root.
+    const isPage = (key: string) => keys.includes(/^\S+ #\d+/u.exec(key)![0]);
+
+    return {
+      animations,
+      boxes: boxes.filter(isPage),
+      images: images.filter(isPage),
+    };
+  }
+
+  for (const path of ['components/', `${BUTTONS}/`]) {
+    for (const width of [599, 1280]) {
+      for (const state of ['off', 'held'] as const) {
+        it(`should draw /${path} at ${width}px, ${state}, as upgraded`, async () => {
+          await expect(comparePage(path, width, state)).resolves.toEqual({
+            animations: [],
+            boxes: [],
+            images: [],
+          });
+        }, 180_000);
+      }
+    }
+  }
+
+  it('should carry no script but the chrome and the components entry', async () => {
+    const pages = await Promise.all(
+      ['components', BUTTONS].map(
+        async (path) =>
+          [
+            path,
+            await readFile(resolve(DIST, path, 'index.html'), 'utf8'),
+          ] as const,
+      ),
+    );
+
+    for (const [path, html] of pages) {
+      const scripts = [
+        ...html.matchAll(/<script\b[^>]*\bsrc="(?<src>[^"]+)"/gu),
+      ].map(({ groups }) => groups!['src']!.replace(/\.[\w-]+\.js$/u, ''));
+
+      expect(html, path).not.toContain('astro-island');
+      expect(
+        scripts.every((src) => src.includes('_astro/')),
+        path,
+      ).toBe(true);
+    }
+  });
+});
+
+describe('CG3: no finite animation on load', () => {
+  /**
+   * Records, as an init script, each animation of the document and of every
+   * shadow root from the page's first frame, but a sheet's infinite CSS
+   * animation (`repo:RD-175` property 1), as its host, target and name. It
+   * reads every frame and at each animation's or transition's start, so one
+   * that starts and ends between two reads still counts.
+   */
+  function recordAnimations(): void {
+    const seen = new WeakSet<Animation>();
+    const found: string[] = [];
+    const roots = () => {
+      const all: Array<Document | ShadowRoot> = [document];
+
+      for (const root of all) {
+        for (const element of root.querySelectorAll('*')) {
+          if (element.shadowRoot) {
+            all.push(element.shadowRoot);
+          }
+        }
+      }
+
+      return all;
+    };
+    const record = () => {
+      for (const animation of roots().flatMap((root) => root.getAnimations())) {
+        if (
+          !seen.has(animation) &&
+          !(
+            animation instanceof CSSAnimation &&
+            animation.effect?.getComputedTiming().iterations === Infinity
+          )
+        ) {
+          seen.add(animation);
+          const target = (animation.effect as KeyframeEffect | null)?.target;
+          const root = target?.getRootNode();
+          const host = root instanceof ShadowRoot ? root.host : target;
+          const name =
+            animation instanceof CSSTransition
+              ? animation.transitionProperty
+              : animation instanceof CSSAnimation
+                ? animation.animationName
+                : animation.constructor.name;
+          found.push(
+            `${host?.localName ?? '?'} > ${target?.localName ?? '?'}: ${name}`,
+          );
+        }
+      }
+    };
+    const loop = () => {
+      record();
+      requestAnimationFrame(loop);
+    };
+
+    requestAnimationFrame(loop);
+
+    for (const type of ['animationstart', 'transitionrun']) {
+      addEventListener(type, record, true);
+    }
+
+    Object.defineProperty(window, '__animations', { value: found });
+  }
+
+  /** Every page that the build writes, by its path under the base. */
+  async function readPaths(): Promise<string[]> {
+    const files = await readdir(DIST, { recursive: true });
+
+    return files
+      .filter((file) => file.endsWith('.html'))
+      .map((file) =>
+        file.endsWith('index.html')
+          ? file.slice(0, -'index.html'.length)
+          : file,
+      )
+      .sort();
+  }
+
+  /**
+   * The animations that each page in `state` runs from its first frame until
+   * two frames after its load event and, with scripts on, after every
+   * material-x element is defined.
+   */
+  async function readLoads(state: 'held' | 'on'): Promise<string[]> {
+    const paths = await readPaths();
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+    const found: string[] = [];
+
+    try {
+      await page.addInitScript(recordAnimations);
+
+      if (state === 'held') {
+        await page.addInitScript(() => {
+          customElements.define = () => undefined;
+        });
+      }
+
+      for (const path of paths) {
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await page.goto(`${server.url}${path}`);
+        // oxlint-disable-next-line no-await-in-loop -- read after the load
+        const animations = await page.evaluate(async (held) => {
+          const frame = () =>
+            new Promise((resolve) => {
+              requestAnimationFrame(resolve);
+            });
+          const isUndefined = (root: Document | ShadowRoot): boolean =>
+            [...root.querySelectorAll('*')].some(
+              (element) =>
+                (element.localName.startsWith('mx-') &&
+                  !element.matches(':defined')) ||
+                (element.shadowRoot !== null &&
+                  isUndefined(element.shadowRoot)),
+            );
+
+          if (!held) {
+            while (isUndefined(document)) {
+              // oxlint-disable-next-line no-await-in-loop -- each frame reads again
+              await frame();
+            }
+          }
+
+          await frame();
+          await frame();
+
+          return (window as unknown as { __animations: string[] }).__animations;
+        }, state === 'held');
+
+        found.push(...animations.map((animation) => `/${path}: ${animation}`));
+      }
+    } finally {
+      await page.context().close();
+    }
+
+    return found;
+  }
+
+  // Scripts off are read with the definitions held back, as a reader without
+  // scripts sees the elements, so that the row's script reads the first frame.
+  for (const state of ['held', 'on'] as const) {
+    it(`should run no animation but a sheet's infinite one on any page's load, ${state === 'held' ? 'scripts off' : 'scripts on'}`, async () => {
+      await expect(readLoads(state)).resolves.toEqual([]);
+    }, 600_000);
+  }
+});
+
+describe('CG4: every icon', () => {
+  /**
+   * The icons that the page draws and its font request doesn't name, now or,
+   * with `choices`, after each of them too, pressed the last first.
+   */
+  function readMissing(page: Page, choices = '') {
+    return page.evaluate(async (selector) => {
+      const requested = new URL(
+        document.querySelector<HTMLLinkElement>('link[href*="icon_names="]')!
+          .href,
+      ).searchParams
+        .get('icon_names')!
+        .split(',');
+      const drawn = new Set<string>();
+      const read = (root: Document | ShadowRoot) => {
+        for (const element of root.querySelectorAll('*')) {
+          if (element.localName === 'mx-icon') {
+            drawn.add(element.textContent.trim());
+          } else if (
+            getComputedStyle(element).fontFamily.includes('Material Symbols')
+          ) {
+            for (const node of element.childNodes) {
+              if (node instanceof Text) {
+                drawn.add(node.data.trim());
+              }
+            }
+          }
+
+          for (const pseudo of ['::before', '::after']) {
+            const { content, fontFamily } = getComputedStyle(element, pseudo);
+
+            if (fontFamily.includes('Material Symbols')) {
+              const { groups } =
+                /^(?:"(?<name>[^"]*)"|attr\((?<from>[\w-]+)\))$/u.exec(
+                  content,
+                ) ?? {};
+              drawn.add(
+                groups?.['name'] ??
+                  element.getAttribute(groups?.['from'] ?? '') ??
+                  (content === 'none' ? '' : content),
+              );
+            }
+          }
+
+          if (element.shadowRoot) {
+            read(element.shadowRoot);
+          }
+        }
+      };
+
+      read(document);
+
+      if (selector) {
+        for (const choice of [
+          ...document.querySelectorAll<HTMLElement>(selector),
+        ].reverse()) {
+          choice.click();
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          await new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+          read(document);
+        }
+      }
+
+      drawn.delete('');
+
+      return {
+        missing: [...drawn].filter((name) => !requested.includes(name)),
+        count: drawn.size,
+      };
+    }, choices);
+  }
+
+  it("should name every icon in each page's font request, on load, after each choice and after each press on an instance", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      for (const path of [
+        'components/',
+        ...withPage.map(({ address }) => `${address}/`),
+      ]) {
+        const check = async (choices?: string) => {
+          const { missing, count } = await readMissing(page, choices);
+          expect(missing, path).toEqual([]);
+          expect(count, path).toBeGreaterThan(5);
+        };
+
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await load(page, path);
+        // oxlint-disable-next-line no-await-in-loop -- read after the load
+        await check();
+
+        const presses = INSTANCE_PRESSES[path.split('/').at(-2) ?? ''] ?? [];
+
+        for (const { press } of presses) {
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await press(page);
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          await check();
+        }
+
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await check(CHOICES);
+      }
+    } finally {
+      await page.context().close();
+    }
+  }, 300_000);
+});
+
+describe('CG2: search', () => {
+  async function search(word: string) {
+    const page = await openComponents(1280);
+
+    try {
+      await page.keyboard.press('Control+K');
+      await page.keyboard.type(word);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.querySelector('mx-search-view [role="status"]')!
+                .textContent,
+          ),
+        )
+        .toMatch(/result/u);
+
+      return await page.evaluate(() =>
+        [...document.querySelectorAll('mx-search-view mx-list-link-item')].map(
+          (item) => [
+            item.getAttribute('href'),
+            item.querySelector('[slot="overline"]')?.textContent.trim(),
+          ],
+        ),
+      );
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  // _morph_ is only in Buttons' summary, among the site's own text.
+  it('should find /components/buttons/ by a word of its summary, in the section Components', async () => {
+    await expect(search('morph')).resolves.toContainEqual([
+      `${BASE}components/buttons/`,
+      'Components',
+    ]);
+  });
+
+  // _md.comp.button.filled.container.color_ is in its token table and on the
+  // spec pages.
+  it('should find no component page by a word of its code or its token tables', async () => {
+    const results = [
+      ...(await search('mx-icon slot')),
+      ...(await search('md.comp.button.filled.container.color')),
+    ];
+
+    expect(
+      results.filter(([href]) => href?.startsWith(`${BASE}components/`)),
+    ).toEqual([]);
+  });
+});

@@ -354,6 +354,8 @@ describe('G12: excerpt as text', () => {
     try {
       await search(page, 'mx-button');
       await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+      // `/components/`'s introduction and the code cards hold `<mx-button>` as
+      // text, and the component pages name `mx-button` without its brackets.
       const excerpts = (await readResults(page)).map(({ excerpt }) => excerpt);
 
       expect(excerpts).toContainEqual(expect.stringContaining('<mx-button>'));

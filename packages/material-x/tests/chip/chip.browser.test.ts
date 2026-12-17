@@ -17,12 +17,29 @@ import '../../src/chip/suggestion-chip.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
 import {
+  centreOf,
+  clickCentre,
   nextFrame,
+  pressFocuses,
   setReducedMotion,
   settleAnimations,
   slotChanged,
 } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import {
+  addMenuListeners,
+  ANCHOR_RULE,
+  AWAY,
+  cornerOf,
+  isOpen,
+  lowerCornerOf,
+  MENU,
+  openAfterClicks,
+  openAfterPresses,
+  press,
+  pressAndLeave,
+  pressEnter,
+} from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
 const BUTTON_CHIPS = [
@@ -116,13 +133,6 @@ async function pressAt(x: number, y: number): Promise<void> {
   await commands.pointerPress(x, y);
   await commands.pointerRelease();
   await nextFrame();
-}
-
-/** The centre of an element's box in the viewport. */
-function centreOf(element: Element): readonly [number, number] {
-  const { left, top, width, height } = element.getBoundingClientRect();
-
-  return [left + width / 2, top + height / 2];
 }
 
 /** The box that draws the chip: its button, or the input chip's host. */
@@ -262,7 +272,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
     const chip = await createChip(tag);
     const log = recordEvents(chip);
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(log).toEqual(expected);
   });
@@ -298,7 +308,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
       { signal: listeners.signal },
     );
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(targets).toEqual([chip]);
   });
@@ -390,15 +400,19 @@ describe('mx-filter-chip activation', () => {
         'mx-filter-chip',
         selected ? 'selected' : '',
       );
+      const log = recordEvents(chip);
 
       if (input === 'a real click') {
-        await userEvent.click(buttonOf(chip));
+        await clickCentre(buttonOf(chip));
       } else {
         chip.focus();
         await userEvent.keyboard(input === 'Enter' ? '{Enter}' : ' ');
       }
 
-      expect(chip.selected).toBe(selected);
+      expect({ log, selected: chip.selected }).toEqual({
+        log: ['click', 'input', 'change'],
+        selected,
+      });
     },
   );
 
@@ -413,7 +427,7 @@ describe('mx-filter-chip activation', () => {
       { signal: listeners.signal },
     );
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(log).toEqual(['click']);
   });
@@ -442,7 +456,7 @@ describe('mx-input-chip removal', () => {
     const chip = await createChip('mx-input-chip');
     const removes = recordRemoves(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(removes).toEqual([
       { target: chip, bubbles: true, cancelable: false },
@@ -453,7 +467,7 @@ describe('mx-input-chip removal', () => {
     const chip = await createChip('mx-input-chip');
     const log = recordEvents(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(log).toEqual(['remove']);
   });
@@ -514,10 +528,14 @@ describe('mx-input-chip removal', () => {
 
   it('should leave the chip in the document after remove', async () => {
     const chip = await createChip('mx-input-chip');
+    const log = recordEvents(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
-    expect(chip.isConnected).toBe(true);
+    expect({ log, isConnected: chip.isConnected }).toEqual({
+      log: ['remove'],
+      isConnected: true,
+    });
   });
 
   it('should give the remove button removelabel as its name', async () => {
@@ -679,13 +697,10 @@ function timedMotion(chip: HTMLElement): string[] {
   });
 }
 
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   'elevated chips under reduced motion',
+  { tags: ['playwright'] },
   () => {
-    afterEach(async () => {
-      await setReducedMotion(false);
-    });
-
     it.each(BUTTON_CHIPS)(
       "should draw %s's hovered level at once",
       async (tag) => {
@@ -717,17 +732,19 @@ describe.skipIf(server.provider !== 'playwright')(
         expect(timedMotion(chip)).toEqual([]);
       },
     );
-
-    it('should run the ripple in time while a chip is pressed without the preference', async () => {
-      const chip = await createChip('mx-assist-chip', 'elevated');
-
-      await commands.pointerPress(...centreOf(buttonOf(chip)));
-      await nextFrame();
-
-      expect(timedMotion(chip)).not.toEqual([]);
-    });
   },
 );
+
+describe('elevated chips without reduced motion', () => {
+  it('should run the ripple in time while a chip is pressed', async () => {
+    const chip = await createChip('mx-assist-chip', 'elevated');
+
+    await commands.pointerPress(...centreOf(buttonOf(chip)));
+    await nextFrame();
+
+    expect(timedMotion(chip)).not.toEqual([]);
+  });
+});
 
 describe('mx-input-chip removeonly', () => {
   async function createRemoveOnly(label = 'Ping Qiang'): Promise<InputChip> {
@@ -876,42 +893,113 @@ describe('mx-input-chip removeonly', () => {
 });
 
 describe('mx-assist-chip menu', () => {
-  // The page's rule and listener of the chip page's section "Opening a menu"
-  // (#733): the chip's host has no box, so the anchor is its part `impl`. The
-  // set is away from the menu's place in the flow, where a menu without an
-  // anchor opens in Firefox and WebKit.
-  it("should open the menu at the lower edge of the chip's part impl, at its inline start", async () => {
-    const fixture = mount(`<style>
-        #remind-me::part(impl) { anchor-name: --remind-me; }
-        #remind-me-menu { position-anchor: --remind-me; }
-      </style>
-      <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
-        <mx-assist-chip id="remind-me">Remind me</mx-assist-chip>
+  // The page's rule and listeners of the chip page's section "Opening a menu"
+  // (#428): the chip's host has no box, so the anchor is its part `impl`.
+  async function createWithMenu() {
+    const fixture = mount(`${ANCHOR_RULE}
+      <mx-chip-set aria-label="Event actions" style="${AWAY}">
+        <mx-assist-chip id="opener">Remind me</mx-assist-chip>
       </mx-chip-set>
-      <mx-menu id="remind-me-menu" aria-label="Remind me">
-        <mx-menu-item>In 1 hour</mx-menu-item>
-        <mx-menu-item>Tomorrow</mx-menu-item>
-      </mx-menu>`);
-    const chip = fixture.querySelector<HTMLElement>('#remind-me')!;
-    const menu = fixture.querySelector<HTMLElement>('#remind-me-menu')!;
-    chip.addEventListener(
-      'click',
-      () => {
-        menu.showPopover({ source: chip });
-      },
-      { signal: listeners.signal },
-    );
+      ${MENU}`);
+    const chip = fixture.querySelector<HTMLElement>('#opener')!;
+    const menu = fixture.querySelector<HTMLElement>('#menu')!;
+    addMenuListeners(chip, menu, 'click');
     await slotChanged();
     await nextFrame();
 
-    await userEvent.click(buttonOf(chip));
+    return { chip, menu };
+  }
+
+  it("should open at a press, at the lower edge of the chip's part impl and its inline start", async () => {
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+
+    expect({ open: isOpen(menu), ...cornerOf(menu) }).toEqual({
+      open: true,
+      ...lowerCornerOf(buttonOf(chip)),
+    });
+  });
+
+  it('should return focus into the chip at Escape', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    await pressEnter(buttonOf(chip));
+    const focusedWhileOpen = focused() === buttonOf(chip);
+    await userEvent.keyboard('{Escape}');
     await nextFrame();
 
-    const anchor = buttonOf(chip).getBoundingClientRect();
-    const { top, left } = menu.getBoundingClientRect();
-    expect({ top: Math.round(top), left: Math.round(left) }).toEqual({
-      top: Math.round(anchor.bottom),
-      left: Math.round(anchor.left),
+    expect({
+      focusedWhileOpen,
+      open: isOpen(menu),
+      focused: focused(),
+    }).toEqual({
+      focusedWhileOpen: false,
+      open: false,
+      focused: buttonOf(chip),
+    });
+  });
+
+  it('should return focus into the chip at Escape after a press, where a press focuses a native button', async () => {
+    const isFocused = await pressFocuses('<button>Native</button>');
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+    const whileOpen = {
+      open: isOpen(menu),
+      focused: focused() === buttonOf(chip),
+    };
+    await userEvent.keyboard('{Escape}');
+    await nextFrame();
+
+    expect({
+      whileOpen,
+      open: isOpen(menu),
+      focused: focused() === buttonOf(chip),
+    }).toEqual({
+      whileOpen: { open: true, focused: false },
+      open: false,
+      focused: isFocused,
+    });
+  });
+
+  it('should close the menu at a second press, and open it at a third', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    expect(await openAfterPresses(buttonOf(chip), menu, 3)).toEqual([
+      true,
+      false,
+      true,
+    ]);
+  });
+
+  it('should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+    const before = isOpen(menu);
+    await pressAndLeave(buttonOf(chip));
+    const after = isOpen(menu);
+    chip.focus();
+    await userEvent.keyboard('{Enter}');
+    await nextFrame();
+
+    expect({ before, after, atEnter: isOpen(menu) }).toEqual({
+      before: true,
+      after: false,
+      atEnter: true,
+    });
+  });
+
+  it('should open the menu at a click() after a second press, and close it at the next click()', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    const presses = await openAfterPresses(buttonOf(chip), menu, 2);
+    const clicks = await openAfterClicks(buttonOf(chip), menu, 2);
+
+    expect({ presses, clicks }).toEqual({
+      presses: [true, false],
+      clicks: [true, false],
     });
   });
 });

@@ -1,0 +1,36 @@
+# Run 2026-12-17 at 69d081abc, from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/text-field/field-rtl.spec.browser.test.ts
+# M0 to M6 are the implementer's (.plan/field-rtl-1/checks/mutations.txt). R1 to R3 are the review's. R2 also ran tests/private-properties.browser.test.ts.
+# R3 uses :host-context(), which only Chromium has.
+
+== as committed, chromium: tests/text-field, tests/select and tests/forced-colors without their visual files, private-properties, reduced-motion and core/parts.node
+Tests  1430 passed | 1 skipped (1431)
+
+chromium | M0 the three sheets as at 3b6e73927 | Tests  69 failed | 45 passed (114) | label's place 48, label inside the gap 12, corners 6, gap half way, rtl 3
+chromium | M1 the label scales from the left in both directions | Tests  72 failed | 42 passed (114) | label's place 48, label inside the gap 24
+chromium | M2 the label moves as in left-to-right text | Tests  48 failed | 66 passed (114) | label's place 24, label inside the gap 24
+chromium | M3 the start section drops its right corners | Tests  6 failed | 108 passed (114) | corners 6
+chromium | M4 the end section drops its left corners | Tests  6 failed | 108 passed (114) | corners 6
+chromium | M5 the halves at logical sides | Tests  3 failed | 111 passed (114) | gap half way, rtl 3
+chromium | M6 [dir=rtl] on the host in place of :dir(rtl) | Tests  30 failed | 84 passed (114) | label's place 24, label inside the gap 6
+chromium | R1 the halves shrink toward the middle in both directions | Tests  6 failed | 108 passed (114) | gap half way, ltr 3, gap half way, rtl 3
+chromium | R2 the layer does not unset the sign | Tests  3 failed | 174 passed (177) | private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally 1, private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally 1, private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally 1
+chromium | R3 the label rule reads an rtl ancestor, not the field direction | Tests  6 failed | 108 passed (114) | ltr field in rtl ancestor 6
+firefox | M0 the three sheets as at 3b6e73927 | Tests  69 failed | 45 passed (114) | label's place 48, label inside the gap 12, corners 6, gap half way, rtl 3
+firefox | M1 the label scales from the left in both directions | Tests  72 failed | 42 passed (114) | label's place 48, label inside the gap 24
+firefox | M2 the label moves as in left-to-right text | Tests  48 failed | 66 passed (114) | label's place 24, label inside the gap 24
+firefox | M3 the start section drops its right corners | Tests  6 failed | 108 passed (114) | corners 6
+firefox | M4 the end section drops its left corners | Tests  6 failed | 108 passed (114) | corners 6
+firefox | M5 the halves at logical sides | Tests  3 failed | 111 passed (114) | gap half way, rtl 3
+firefox | M6 [dir=rtl] on the host in place of :dir(rtl) | Tests  30 failed | 84 passed (114) | label's place 24, label inside the gap 6
+firefox | R1 the halves shrink toward the middle in both directions | Tests  6 failed | 108 passed (114) | gap half way, ltr 3, gap half way, rtl 3
+firefox | R2 the layer does not unset the sign | Tests  3 failed | 174 passed (177) | private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally 1, private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally 1, private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally 1
+webkit | M0 the three sheets as at 3b6e73927 | Tests  69 failed | 45 passed (114) | label's place 48, label inside the gap 12, corners 6, gap half way, rtl 3
+webkit | M1 the label scales from the left in both directions | Tests  72 failed | 42 passed (114) | label's place 48, label inside the gap 24
+webkit | M2 the label moves as in left-to-right text | Tests  48 failed | 66 passed (114) | label's place 24, label inside the gap 24
+webkit | M3 the start section drops its right corners | Tests  6 failed | 108 passed (114) | corners 6
+webkit | M4 the end section drops its left corners | Tests  6 failed | 108 passed (114) | corners 6
+webkit | M5 the halves at logical sides | Tests  3 failed | 111 passed (114) | gap half way, rtl 3
+webkit | M6 [dir=rtl] on the host in place of :dir(rtl) | Tests  30 failed | 84 passed (114) | label's place 24, label inside the gap 6
+webkit | R1 the halves shrink toward the middle in both directions | Tests  6 failed | 108 passed (114) | gap half way, ltr 3, gap half way, rtl 3
+webkit | R2 the layer does not unset the sign | Tests  3 failed | 174 passed (177) | private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally 1, private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally 1, private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally 1

@@ -85,13 +85,13 @@ describe('G1: text before script', () => {
 
       it("should have each rail item's label and href", async () => {
         await expect(
-          readLinks(page, 'mx-navigation-rail > mx-navigation-item'),
+          readLinks(page, '.frame > mx-navigation-rail > mx-navigation-item'),
         ).resolves.toEqual(ITEMS);
       });
 
       it("should have each bar item's label and href", async () => {
         await expect(
-          readLinks(page, 'mx-navigation-bar > mx-navigation-item'),
+          readLinks(page, 'body > mx-navigation-bar > mx-navigation-item'),
         ).resolves.toEqual(ITEMS);
       });
 
@@ -102,7 +102,10 @@ describe('G1: text before script', () => {
       });
 
       it("should have the top bar's link buttons' labels and hrefs", async () => {
-        const links = await readLinks(page, 'mx-top-app-bar > mx-link-button');
+        const links = await readLinks(
+          page,
+          'body > mx-top-app-bar > mx-link-button',
+        );
 
         expect(
           links.map(({ label }) => label.replace(/ [\d,]+$/u, '')),
@@ -169,14 +172,14 @@ function readDrawnWidth(element: Element): number {
 
 async function readNavigation(page: Page): Promise<Navigation> {
   const [rail, bar] = await Promise.all([
-    page.locator('mx-navigation-rail').isVisible(),
-    page.locator('mx-navigation-bar').isVisible(),
+    page.locator('.frame > mx-navigation-rail').isVisible(),
+    page.locator('body > mx-navigation-bar').isVisible(),
   ]);
   const [railWidth, fabWidth] = rail
     ? await Promise.all([
-        page.locator('mx-navigation-rail').evaluate(readDrawnWidth),
+        page.locator('.frame > mx-navigation-rail').evaluate(readDrawnWidth),
         page
-          .locator('mx-navigation-rail > mx-link-fab')
+          .locator('.frame > mx-navigation-rail > mx-link-fab')
           .evaluate(readDrawnWidth),
       ])
     : [null, null];
@@ -222,7 +225,9 @@ describe('G3: navigation by window class', () => {
             await expect(
               page
                 .locator(
-                  expected.bar ? 'mx-navigation-rail' : 'mx-navigation-bar',
+                  expected.bar
+                    ? '.frame > mx-navigation-rail'
+                    : 'body > mx-navigation-bar',
                 )
                 .evaluate((element) => getComputedStyle(element).display),
             ).resolves.toBe('none');
@@ -247,12 +252,13 @@ describe('G4: selected destination', () => {
 
       try {
         const selectedHrefs = await Promise.all(
-          ['mx-navigation-rail', 'mx-navigation-bar'].map((navigation) =>
-            page
-              .locator(`${navigation} > mx-navigation-item[selected]`)
-              .evaluateAll((items) =>
-                items.map((item) => item.getAttribute('href')),
-              ),
+          ['.frame > mx-navigation-rail', 'body > mx-navigation-bar'].map(
+            (navigation) =>
+              page
+                .locator(`${navigation} > mx-navigation-item[selected]`)
+                .evaluateAll((items) =>
+                  items.map((item) => item.getAttribute('href')),
+                ),
           ),
         );
 
@@ -269,7 +275,7 @@ describe('G4: selected destination', () => {
 
       try {
         const current = await page
-          .locator('mx-navigation-rail > mx-navigation-item')
+          .locator('.frame > mx-navigation-rail > mx-navigation-item')
           .evaluateAll((items) =>
             items
               .filter(
@@ -283,7 +289,7 @@ describe('G4: selected destination', () => {
         // The selected item's label is bold (`components/navigation-bar`,
         // "Accessibility": "Use a filled icon with a bold label").
         const weights = await page
-          .locator('mx-navigation-rail > mx-navigation-item')
+          .locator('.frame > mx-navigation-rail > mx-navigation-item')
           .evaluateAll((items) =>
             items.map((item) =>
               Number(
@@ -323,13 +329,13 @@ describe('G4: selected destination', () => {
  */
 const CHROME_PARTS = [
   'main',
-  'mx-top-app-bar',
-  'mx-top-app-bar > .logo',
-  'mx-top-app-bar > [slot="trail"]',
-  'mx-navigation-rail',
-  'mx-navigation-rail > *',
-  'mx-navigation-bar',
-  'mx-navigation-bar > *',
+  'body > mx-top-app-bar',
+  'body > mx-top-app-bar > .logo',
+  'body > mx-top-app-bar > [slot="trail"]',
+  '.frame > mx-navigation-rail',
+  '.frame > mx-navigation-rail > *',
+  'body > mx-navigation-bar',
+  'body > mx-navigation-bar > *',
 ];
 
 /** `[left, top, right, bottom]`, or null for an element with no box. */

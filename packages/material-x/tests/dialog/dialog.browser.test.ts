@@ -5,7 +5,7 @@
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   createDialog,
@@ -197,7 +197,11 @@ describe('mx-dialog closing (D13)', () => {
       const dialog = await createDialog();
       const events = recordEvents(dialog);
       dialog.host.addEventListener('cancel', (event) => event.preventDefault());
-      await open(dialog);
+      // In Safari, Escape closes a dialog that opened without a user's press,
+      // whatever the page's listener does. A native dialog does the same.
+      dialog.opener.addEventListener('click', () => dialog.host.showModal());
+      await userEvent.click(dialog.opener);
+      await nextFrame();
       await request(dialog);
       await nextFrame();
 
@@ -534,7 +538,7 @@ describe('mx-dialog Tab (D15)', () => {
 
     for (let step = 0; step < 2; step += 1) {
       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+      await userEvent.keyboard(SHIFT_TAB);
       order.push(focusedHost());
     }
 

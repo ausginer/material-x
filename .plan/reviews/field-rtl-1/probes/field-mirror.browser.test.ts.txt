@@ -1,0 +1,131 @@
+// Probe for the review of #820 (#766): are the painted pixels of a field in right-to-left text the mirror image of the
+// field's in left-to-right text, and does the left-to-right field paint what it paints without the repair?
+// Every text is a solid box, so a mirror image is exact. Readings: ../checks/mirror.txt.
+// Run: copy to packages/material-x/tests/text-field/field-mirror.browser.test.ts, then, in packages/material-x:
+// MX_TEST_ENGINES=firefox aube exec just test tests/text-field/field-mirror.browser.test.ts
+// It writes field-mirror.<engine>.txt in packages/material-x. The hashes are compared between two trees.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { capture, nextFrame, settleAnimations } from '../browser.ts';
+
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'];
+const box = (slot: string, width: number, color: string): string =>
+  `<span slot="${slot}" style="display: inline-block; inline-size: ${width}px; block-size: 16px; background: ${color}"></span>`;
+const LEAD = box('lead', 24, 'red');
+const ALL = LEAD + box('prefix', 12, 'green') + box('suffix', 20, 'blue') + box('support', 80, 'purple') + box('counter', 24, 'teal') + box('trail', 24, 'orange');
+
+type Init = { tag: string; outlined: boolean; state: string; slots: string; label?: number; style?: string; text?: boolean; mode?: string; hold?: boolean };
+
+async function paint(init: Init, dir: string): Promise<ImageData> {
+  const frame = document.createElement('div');
+  frame.style.cssText = 'box-sizing: border-box; inline-size: 340px; block-size: 140px; padding: 20px; background: white; caret-color: transparent';
+  const field = document.createElement(init.tag) as any;
+  field.toggleAttribute('outlined', init.outlined);
+  field.style.cssText = 'inline-size: 300px; ' + (init.style ?? '');
+  field.innerHTML = (init.text ? '<span slot="label">Label</span>' : box('label', init.label ?? 40, 'black')) + init.slots +
+    (init.tag === 'mx-select' ? '<mx-option value="a">' + (init.text ? 'Apple' : '&nbsp;') + '</mx-option>' : '');
+  if (init.mode === 'shadow host') {
+    const host = document.createElement('div');
+    host.dir = dir;
+    host.attachShadow({ mode: 'open' }).append(field);
+    frame.append(host);
+  } else if (init.mode === 'flipped') {
+    field.dir = dir === 'rtl' ? 'ltr' : 'rtl';
+    frame.append(field);
+  } else if (init.mode === 'nested in the other direction') {
+    const outer = document.createElement('div');
+    outer.dir = dir === 'rtl' ? 'ltr' : 'rtl';
+    field.dir = dir;
+    outer.append(field);
+    frame.append(outer);
+  } else {
+    field.dir = dir;
+    frame.append(field);
+  }
+  document.body.append(frame);
+  if (init.mode === 'disabled') field.disabled = true;
+  if (init.mode === 'error') field.setCustomValidity?.('x');
+  await nextFrame();
+  for (const part of field.shadowRoot.querySelector('.notched-outline').children) {
+    getComputedStyle(part, '::before').transform;
+    getComputedStyle(part, '::after').transform;
+  }
+  if (init.state === 'value') field.value = init.tag === 'mx-select' ? 'a' : init.text ? 'Apple' : ' ';
+  if (init.state === 'focus') field.focus();
+  await nextFrame();
+  if (init.mode === 'flipped') {
+    field.dir = dir;
+    await nextFrame();
+  }
+  if (init.hold) {
+    const all = [...field.shadowRoot.getAnimations(), ...field.getAnimations({ subtree: true })];
+    for (const animation of new Set(all)) {
+      animation.pause();
+      animation.currentTime = Number(animation.effect.getComputedTiming().duration) / 2;
+    }
+  } else {
+    await settleAnimations(field);
+  }
+  const image = await capture(frame);
+  field.blur?.();
+  frame.remove();
+  return image;
+}
+
+function mirror(a: ImageData, b: ImageData): string {
+  let count = 0;
+  let worst = 0;
+  const xs: number[] = [];
+  for (let y = 0; y < a.height; y++) {
+    for (let x = 0; x < a.width; x++) {
+      const i = 4 * (y * a.width + x);
+      const j = 4 * (y * a.width + a.width - 1 - x);
+      const delta = Math.max(...[0, 1, 2].map((c) => Math.abs(a.data[i + c]! - b.data[j + c]!)));
+      worst = Math.max(worst, delta);
+      if (delta > 48) {
+        count++;
+        xs.push(x);
+      }
+    }
+  }
+  return `${count} px differ` + (count ? `, x ${Math.min(...xs)} to ${Math.max(...xs)}` : '') + `, largest ${worst}`;
+}
+
+function hash(image: ImageData): string {
+  let h = 0x811c9dc5;
+  for (const byte of image.data) h = Math.imul(h ^ byte, 0x01000193) >>> 0;
+  return h.toString(16);
+}
+
+it('should read', async () => {
+  const lines = ['== ' + server.browser + ' ' + server.version];
+  const inits: [string, Init][] = [];
+  for (const tag of TAGS) {
+    for (const outlined of [false, true]) {
+      const name = tag + (outlined ? ' outlined' : ' filled');
+      for (const state of ['rest', 'value', 'focus']) {
+        for (const [slotsName, slots] of [['no slot', ''], ['lead', LEAD], ['every slot', ALL]]) {
+          inits.push([`${name}, ${state}, ${slotsName}`, { tag, outlined, state: state!, slots: slots! }]);
+        }
+      }
+      const value = { tag, outlined, state: 'value', slots: LEAD };
+      for (const mode of ['shadow host', 'flipped', 'nested in the other direction', 'disabled', 'error']) inits.push([`${name}, value, lead, ${mode}`, { ...value, mode }]);
+      inits.push([`${name}, value, lead, held half way`, { ...value, hold: true }]);
+      inits.push([`${name}, value, no slot, held half way`, { ...value, slots: '', hold: true }]);
+      inits.push([`${name}, value, lead, label of 200px`, { ...value, label: 200 }]);
+      inits.push([`${name}, value, lead, label of 500px`, { ...value, label: 500 }]);
+      inits.push([`${name}, value, lead, icon size 40px`, { ...value, style: '--md-text-field-leading-icon-size: 40px' }]);
+      inits.push([`${name}, value, lead, text`, { ...value, text: true }]);
+      inits.push([`${name}, rest, lead, text`, { ...value, state: 'rest', text: true }]);
+    }
+  }
+  for (const [name, init] of inits) {
+    const ltr = await paint(init, 'ltr');
+    const line = init.text ? 'text, no mirror read' : mirror(ltr, await paint(init, 'rtl'));
+    lines.push(`${name}: ${line} | ltr ${hash(ltr)}`);
+  }
+  await commands.writeFile('field-mirror.' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 600_000);

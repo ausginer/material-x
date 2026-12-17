@@ -1,0 +1,152 @@
+// Architect's probe for #770, proof-2 to proof-4: candidate repairs, chosen by globalThis.__mode in a scratch patch of search-view.ts.
+import { expect, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/navigation/navigation-rail.ts';
+
+const g = globalThis as any;
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+const settle = async () => { for (let i = 0; i < 5; i += 1) await frame(); };
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const MODES = ['event', 'settle'];
+
+function build({ bar = 'position: absolute; top: 100px; left: 400px', width = 400, css = '', layout = true, results = 3 } = {}) {
+  document.body.innerHTML = '<style>body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; } mx-search-view::part(impl) { position-anchor: --s; } ' + css + '</style><div class="bar" style="' + bar + '"><mx-search-bar>Search</mx-search-bar></div><div style="height: 4000px"></div><mx-search-view' + (layout ? ' layout="docked"' : '') + ' placeholder="Search">' + '<p style="margin: 0; height: 56px">Result</p>'.repeat(results) + '</mx-search-view>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), bar: part(document.querySelector('mx-search-bar')!), host: document.querySelector<HTMLElement>('.bar')! };
+}
+async function clean() {
+  document.querySelector('mx-search-view')?.close();
+  document.body.innerHTML = ''; document.documentElement.removeAttribute('dir'); document.documentElement.removeAttribute('style'); document.body.removeAttribute('style');
+  scrollTo(0, 0); g.__keep = false;
+  if (innerWidth !== 1280 || innerHeight !== 720) await page.viewport(1280, 720);
+  await settle();
+}
+const c = (e: Element) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
+const t = (e: Element) => e.getBoundingClientRect().top;
+
+it('Z zoom', async () => {
+  g.__mode = 'settle';
+  for (const where of ['html', 'body', 'view', 'bar', 'html and view']) for (const zoom of [0.67, 1.1, 1.5, 2]) {
+    let bad = 0; let cases = 0; const faults: string[] = [];
+    for (const dir of ['ltr', 'rtl']) for (const scroll of [0, 300]) for (const top of [8, 100, 640, -200]) for (const left of [8, 400, 900]) for (const results of [0, 30]) {
+      if (top + scroll < 0) continue;
+      const on = where === 'html' || where === 'html and view' ? zoom : where === 'body' ? zoom : 1;
+      document.documentElement.dir = dir;
+      const b = build({ bar: 'position: absolute; top: ' + (top + scroll) / on + 'px; left: ' + left / on + 'px', width: 300, results, css: 'html { overflow-x: clip; }' });
+      if (where.startsWith('html')) document.documentElement.style.setProperty('zoom', String(zoom));
+      if (where === 'body') document.body.style.setProperty('zoom', String(zoom));
+      if (where.endsWith('view')) b.view.style.setProperty('zoom', where === 'view' ? String(zoom) : '0.8');
+      if (where === 'bar') b.host.style.setProperty('zoom', String(zoom));
+      scrollTo(0, scroll); await frame();
+      b.view.showModal(); await frame(); await frame();
+      const d = b.dialog.getBoundingClientRect(); const a = b.bar.getBoundingClientRect(); const h = b.header.getBoundingClientRect();
+      const z = (where === 'html' || where === 'body' || where === 'view' ? zoom : where === 'html and view' ? zoom * 0.8 : 1); const least = 240 * z;
+      const wantTop = Math.max(0, Math.min(a.top, 720 - least)); const wantLeft = Math.max(0, Math.min(a.left + a.width / 2 - d.width / 2, 1280 - d.width));
+      const f = [];
+      if (Math.abs(h.top - wantTop) > 0.6 || Math.abs(h.left - wantLeft) > 0.6) f.push('AT ' + n(h.left) + ',' + n(h.top) + ' not ' + n(wantLeft) + ',' + n(wantTop));
+      if (d.left < -0.6 || d.top < -0.6 || d.right > 1280.6 || d.bottom > 720.6) f.push('NOT WHOLE ' + [d.left, d.top, d.right, d.bottom].map(n).join(','));
+      if (d.height > Math.max(480, least) + 0.6) f.push('TALLER THAN TWO THIRDS ' + n(d.height));
+      cases += 1; if (f.length) { bad += 1; if (faults.length < 4) faults.push([dir, 'scroll ' + scroll, 'bar ' + n(a.left) + ',' + n(a.top), results + ' results', 'zoom read ' + z].join(' ') + ': ' + f.join('; ')); }
+      b.view.close(); document.documentElement.removeAttribute('style'); document.body.removeAttribute('style'); scrollTo(0, 0);
+    }
+    lines.push('Z | ' + zoom + ' on ' + where + ' | ' + cases + ' cases, ' + bad + ' with a fault' + (faults.length ? '\n    ' + faults.join('\n    ') : ''));
+    await clean();
+  }
+}, 600_000);
+
+it('P the page moves the bar in the change of the window', async () => {
+  for (const mode of MODES) for (const way of ['matchMedia', 'resize', 'a microtask of matchMedia', 'a frame callback of matchMedia', 'ResizeObserver', 'a message after matchMedia', 'a timer of 0 after matchMedia', 'a timer of 100 after matchMedia']) {
+    g.__mode = mode;
+    const { view, header, bar, host } = build();
+    const stop = new AbortController(); const signal = stop.signal; const seen: string[] = []; let done = false;
+    const look = () => { seen.push(c(bar) === 400 ? n(c(header) - c(bar)) : 'bar not moved'); };
+    const watch = () => { requestAnimationFrame(() => { if (done) return; look(); watch(); }); };
+    const move = () => { if (innerWidth < 1000 && host.style.left !== '200px') { host.style.left = '200px'; } };
+    const media = matchMedia('(width < 1000px)'); const ro = new ResizeObserver(move);
+    const on = (f: () => void) => media.addEventListener('change', f, { signal });
+    if (way === 'matchMedia') on(move);
+    if (way === 'resize') addEventListener('resize', move, { signal });
+    if (way.startsWith('a microtask')) on(() => queueMicrotask(move));
+    if (way.startsWith('a frame')) on(() => requestAnimationFrame(move));
+    if (way === 'ResizeObserver') ro.observe(document.documentElement);
+    if (way.startsWith('a message')) on(() => { const m = new MessageChannel(); m.port1.onmessage = move; m.port2.postMessage(0); });
+    if (way.startsWith('a timer of 0')) on(() => setTimeout(move));
+    if (way.startsWith('a timer of 100')) on(() => setTimeout(move, 100));
+    addEventListener('resize', () => { if (!seen.length) watch(); }, { signal, once: true });
+    media.addEventListener('change', () => { if (!way.startsWith('a')) requestAnimationFrame(look); }, { signal });
+    await settle(); view.showModal(); await settle();
+    await page.viewport(900, 720); await new Promise((r) => setTimeout(r, 250)); done = true;
+    lines.push('P | ' + mode + ' | ' + way + ' | in the frames: ' + seen.slice(0, 5).join(', ') + ' | at the end: ' + n(c(header) - c(bar)));
+    stop.abort(); ro.disconnect(); await clean();
+  }
+}, 300_000);
+
+it('S the documented snippets', async () => {
+  for (const mode of MODES) for (const first of ['the rail first', 'the view first']) {
+    g.__mode = mode;
+    await page.viewport(500, 720);
+    document.body.innerHTML = '<style>body { margin: 0; padding: 0; } .page { display: flex; } mx-navigation-rail { position: sticky; inset-block-start: 0; flex: none; block-size: 100dvh; } main { flex: 1; min-inline-size: 0; } mx-search-bar::part(impl) { anchor-name: --s; } mx-search-view::part(impl) { position-anchor: --s; }</style><div class="page"><mx-navigation-rail></mx-navigation-rail><main><mx-search-bar>Search</mx-search-bar></main></div><mx-search-view placeholder="Search"></mx-search-view>';
+    const view = document.querySelector('mx-search-view')!; const rail = document.querySelector<HTMLElement>('mx-navigation-rail')!;
+    const medium = matchMedia('(width >= 600px)'); const stop = new AbortController();
+    const updates = [() => { rail.hidden = !medium.matches; }, () => { if (medium.matches) view.setAttribute('layout', 'docked'); else view.removeAttribute('layout'); }];
+    if (first === 'the view first') updates.reverse();
+    for (const update of updates) { medium.addEventListener('change', update, { signal: stop.signal }); update(); }
+    const bar = part(document.querySelector('mx-search-bar')!); const header = part(view, '.header'); const seen: string[] = [];
+    medium.addEventListener('change', () => requestAnimationFrame(() => { seen.push(n(c(header) - c(bar))); requestAnimationFrame(() => seen.push(n(c(header) - c(bar)))); }), { signal: stop.signal });
+    await settle(); view.showModal(); await settle();
+    await page.viewport(800, 720); await settle();
+    lines.push('S | ' + mode + ' | ' + first + ' | in the frames: ' + seen.join(', ') + ' | at the end: ' + n(c(header) - c(bar)));
+    stop.abort(); await clean();
+  }
+}, 60_000);
+
+it('K the box kept between reads', async () => {
+  for (const mode of MODES) for (const way of ['layout off and on', 'a resize event', 'closed, scrolled and opened again']) for (const keep of [false, true]) {
+    g.__mode = mode;
+    const { view, header } = build({ bar: 'position: absolute; top: 400px; left: 400px' });
+    await settle(); g.__keep = keep; view.showModal(); await settle();
+    if (way.startsWith('closed')) view.close();
+    scrollTo(0, 250);
+    if (way.startsWith('layout')) { view.removeAttribute('layout'); view.setAttribute('layout', 'docked'); }
+    else if (way.startsWith('closed')) view.showModal(); else dispatchEvent(new Event('resize'));
+    const at = t(header); await settle();
+    lines.push('K | ' + mode + ' | ' + way + ' | ' + (keep ? 'box kept' : 'as shipped') + ' | in the task ' + n(at) + ' | at the end ' + n(t(header)) + ' | the bar 150');
+    await clean();
+  }
+}, 120_000);
+
+it('O the page moves the bar as it opens the view', async () => {
+  for (const mode of MODES) for (const way of ['in the task, after showModal()', 'in a microtask', 'in a message', 'a scroll lock, with scrollbars that take room']) {
+    g.__mode = mode;
+    const lock = way.startsWith('a scroll');
+    const { view, header, bar, host } = build({ bar: 'position: absolute; top: 100px; left: calc(50% - 200px)', css: 'html::-webkit-scrollbar { width: 20px; background: gray; }' });
+    await settle(); const before = c(bar);
+    view.showModal();
+    const move = () => { if (lock) document.documentElement.style.overflow = 'hidden'; else host.style.left = '300px'; };
+    if (way.includes('micro')) queueMicrotask(move); else if (way.includes('message')) { const m = new MessageChannel(); m.port1.onmessage = move; m.port2.postMessage(0); } else move();
+    await settle();
+    lines.push('O | ' + mode + ' | ' + way + ' | the bar moved by ' + n(c(bar) - before) + ' | at the end: ' + n(c(header) - c(bar)));
+    await clean();
+  }
+}, 60_000);
+
+it('V the visual rows around a screenshot', async () => {
+  for (const padding of ['24px', '0 24px']) {
+    await page.viewport(1200, 800);
+    document.body.style.cssText = 'margin: 0; padding: ' + padding;
+    document.body.innerHTML = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: 300px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div data-testid="frame" style="block-size: 100vh"><div style="margin-inline-start: 700px; padding-top: 4px"><mx-search-bar>Search</mx-search-bar></div><mx-search-view layout="docked" placeholder="Search"></mx-search-view></div>';
+    const view = document.querySelector('mx-search-view')!; const f = document.querySelector<HTMLElement>('[data-testid]')!;
+    const read = () => { const o = f.getBoundingClientRect(); const b = part(document.querySelector('mx-search-bar')!).getBoundingClientRect(); const h = part(view, '.header').getBoundingClientRect(); return 'page ' + scrollY + ', in the frame: bar ' + n(b.left - o.left) + ',' + n(b.top - o.top) + ' header ' + n(h.left - o.left) + ',' + n(h.top - o.top) + ', frame ' + n(o.width) + 'x' + n(o.height); };
+    await settle(); view.showModal(); await settle(); const before = read();
+    await page.getByTestId('frame').screenshot({ save: false });
+    lines.push('V | body padding ' + padding + ' | before: ' + before + ' | after: ' + read());
+    await clean();
+  }
+}, 60_000);
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

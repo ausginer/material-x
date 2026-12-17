@@ -1,0 +1,198 @@
+Read on 2026-12-16 at 9868a57db, in slot c, one engine at a time, with Vitest 5.1.0.
+The first block is the seven affected files, unmutated. Each other block is:
+MX_TEST_ENGINES=<engine> aube exec just test tests/menu/menu-anchor.browser.test.ts tests/chip/chip.browser.test.ts tests/button/split-button.browser.test.ts -t menu
+M1 to M3 are the implementer's. M4 to M7 are the reviewer's. M1 to M5 edit tests/menu/menu-opener.ts, M6 and M7 edit tests/button/split-button.browser.test.ts. Each file was restored after its run.
+Repeated messages of an assertion are listed once for each block.
+
+== chromium, no mutation, seven affected files
+Test Files  7 passed (7)
+Tests  327 passed (327)
+
+== chromium, M1 without the page rule
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:908 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 132, left: 200 }
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 136, left: 200 }
+Test Files  3 failed (3)
+Tests  4 failed | 14 passed | 166 skipped (184)
+
+== chromium, M2 without the pointerdown listener
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ true, true, true ] to deeply equal [ true, false, true ]
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'true', 'true' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:938 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+Test Files  3 failed (3)
+Tests  5 failed | 13 passed | 166 skipped (184)
+
+== chromium, M3 without the keydown listener
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: true, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:948 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+Test Files  3 failed (3)
+Tests  4 failed | 14 passed | 166 skipped (184)
+
+== chromium, M4 showPopover in place of togglePopover
+Test Files  3 passed (3)
+Tests  18 passed | 166 skipped (184)
+
+== chromium, M5 without the reset of the note
+Test Files  3 passed (3)
+Tests  18 passed | 166 skipped (184)
+
+== chromium, M6 without the toggle listener that sets open
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'false', 'false' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:712 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+AssertionError: expected { Object (expanded, focused) } to deeply equal { expanded: [ 'true', 'false' ], …(1) }
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 16 passed | 166 skipped (184)
+
+== chromium, M7 listener on click in place of secondaryaction
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:651 > mx-split-button menu > should open nothing at a press on the leading button
+AssertionError: expected true to be false // Object.is equality
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: false, top: +0, left: +0 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ false, false, false ] to deeply equal [ true, false, true ]
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: false, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'false', 'false' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:712 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+AssertionError: expected { Object (expanded, focused) } to deeply equal { expanded: [ 'true', 'false' ], …(1) }
+Test Files  1 failed | 2 passed (3)
+Tests  6 failed | 12 passed | 166 skipped (184)
+
+== firefox, M1 without the page rule
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: true, top: 24, left: 24 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:908 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+AssertionError: expected { open: true, top: 24, left: 24 } to deeply equal { open: true, top: 132, left: 200 }
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+AssertionError: expected { open: true, top: 24, left: 24 } to deeply equal { open: true, top: 136, left: 200 }
+Test Files  3 failed (3)
+Tests  4 failed | 14 passed | 166 skipped (184)
+
+== firefox, M2 without the pointerdown listener
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ true, true, true ] to deeply equal [ true, false, true ]
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'true', 'true' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:938 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+Test Files  3 failed (3)
+Tests  5 failed | 13 passed | 166 skipped (184)
+
+== firefox, M3 without the keydown listener
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: true, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:948 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+Test Files  3 failed (3)
+Tests  4 failed | 14 passed | 166 skipped (184)
+
+== firefox, M4 showPopover in place of togglePopover
+Test Files  3 passed (3)
+Tests  18 passed | 166 skipped (184)
+
+== firefox, M5 without the reset of the note
+Test Files  3 passed (3)
+Tests  18 passed | 166 skipped (184)
+
+== firefox, M6 without the toggle listener that sets open
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'false', 'false' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:712 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+AssertionError: expected { Object (expanded, focused) } to deeply equal { expanded: [ 'true', 'false' ], …(1) }
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 16 passed | 166 skipped (184)
+
+== firefox, M7 listener on click in place of secondaryaction
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:651 > mx-split-button menu > should open nothing at a press on the leading button
+AssertionError: expected true to be false // Object.is equality
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: false, top: +0, left: +0 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ false, false, false ] to deeply equal [ true, false, true ]
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: false, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'false', 'false' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:712 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+AssertionError: expected { Object (expanded, focused) } to deeply equal { expanded: [ 'true', 'false' ], …(1) }
+Test Files  1 failed | 2 passed (3)
+Tests  6 failed | 12 passed | 166 skipped (184)
+
+== webkit, M1 without the page rule
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: true, top: 24, left: 24 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:908 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+AssertionError: expected { open: true, top: 24, left: 24 } to deeply equal { open: true, top: 132, left: 200 }
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+AssertionError: expected { open: true, top: 24, left: 24 } to deeply equal { open: true, top: 136, left: 200 }
+Test Files  3 failed (3)
+Tests  4 failed | 14 passed | 166 skipped (184)
+
+== webkit, M2 without the pointerdown listener
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ true, true, true ] to deeply equal [ true, false, true ]
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'true', 'true' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:938 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+Test Files  3 failed (3)
+Tests  5 failed | 13 passed | 166 skipped (184)
+
+== webkit, M3 without the keydown listener
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: true, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:948 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+Test Files  3 failed (3)
+Tests  4 failed | 14 passed | 166 skipped (184)
+
+== webkit, M4 showPopover in place of togglePopover
+Test Files  3 passed (3)
+Tests  18 passed | 166 skipped (184)
+
+== webkit, M5 without the reset of the note
+Test Files  3 passed (3)
+Tests  18 passed | 166 skipped (184)
+
+== webkit, M6 without the toggle listener that sets open
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'false', 'false' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:712 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+AssertionError: expected { Object (expanded, focused) } to deeply equal { expanded: [ 'true', 'false' ], …(1) }
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 16 passed | 166 skipped (184)
+
+== webkit, M7 listener on click in place of secondaryaction
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:651 > mx-split-button menu > should open nothing at a press on the leading button
+AssertionError: expected true to be false // Object.is equality
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: false, top: +0, left: +0 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ false, false, false ] to deeply equal [ true, false, true ]
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: false, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'false', 'false' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:712 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+AssertionError: expected { Object (expanded, focused) } to deeply equal { expanded: [ 'true', 'false' ], …(1) }
+Test Files  1 failed | 2 passed (3)
+Tests  6 failed | 12 passed | 166 skipped (184)

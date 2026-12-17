@@ -98,6 +98,17 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "CC5: white-space: pre on each snippet but a card's first",
+    rows: 'CC5:',
+    edits: [
+      [
+        'src/styles/code-card.styles.css',
+        '  mx-tab-panel pre {\n',
+        '  mx-tab-panel ~ mx-tab-panel pre {\n    white-space: pre;\n  }\n\n  mx-tab-panel pre {\n',
+      ],
+    ],
+  },
+  {
     name: "HM1: the shape row's room placed by its order, with no row kept for it",
     rows: 'HM1:',
     edits: [
@@ -184,6 +195,56 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "HM8: the check of the eight tiles' availability removed",
+    rows: 'HM8:',
+    edits: [
+      [
+        'src/home/tiles.ts',
+        "if (tile?.status !== 'available') {",
+        'if (!tile) {',
+      ],
+    ],
+  },
+  {
+    name: 'HM8: two of the eight in the other order',
+    rows: 'HM8:',
+    edits: [
+      [
+        'src/components/home-components.ts',
+        "  'components/switch',\n  'components/sliders',\n",
+        "  'components/sliders',\n  'components/switch',\n",
+      ],
+    ],
+  },
+  {
+    name: 'HM8: the tiles in as many columns as the width holds, as /components/ has them',
+    rows: 'HM8:',
+    edits: [
+      [
+        'src/styles/home.styles.css',
+        '  grid-template-columns: minmax(0, 1fr);\n  gap: 12px;',
+        '  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n  gap: 12px;',
+      ],
+      [
+        'src/styles/home.styles.css',
+        '    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  @container',
+        '  }\n\n  @container',
+      ],
+      [
+        'src/styles/home.styles.css',
+        '    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n}',
+        '  }\n}',
+      ],
+    ],
+  },
+  {
+    name: "HM8 and CP6: a preview's area lower than what it holds",
+    rows: 'HM8:|CP6:',
+    edits: [
+      ['src/styles/tile.styles.css', 'block-size: 136px;', 'block-size: 40px;'],
+    ],
+  },
+  {
     name: "HM9: the picker's module imported at the top of Home's entry",
     rows: 'HM9:',
     edits: [
@@ -221,7 +282,7 @@ const MUTATIONS: readonly Mutation[] = [
     rows: 'PK12:',
     edits: [
       [
-        'src/picker/show-stored-selection.ts',
+        'src/picker/show-page-selection.ts',
         "    control.setAttribute(marker, [...states].join(' '));\n",
         '',
       ],
@@ -235,6 +296,139 @@ const MUTATIONS: readonly Mutation[] = [
         'src/picker/controls.ts',
         "  bindSchemeControl(root.querySelector('mx-switch')!);",
         "  if (!root.matches('.recolour')) {\n    bindSchemeControl(root.querySelector('mx-switch')!);\n  }",
+      ],
+    ],
+  },
+  {
+    name: "PK12: the module that binds the bar's controls showing the starting selection for two frames",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/controls.ts',
+        'export const selection: Signal<Selection> = signal(initialSelection);\n',
+        'export const selection: Signal<Selection> = signal(STARTING_SELECTION);\n\nrequestAnimationFrame(() => {\n  requestAnimationFrame(() => {\n    selection.value = initialSelection;\n  });\n});\n',
+      ],
+    ],
+  },
+  {
+    name: "PK12: the module that binds the bar's controls not reading the pressed seed",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'if (seed !== initialSelection.seed) {',
+        'if (!bar) {',
+      ],
+    ],
+  },
+  {
+    name: 'PK12: the pressed seed shown, but the picker not loaded for it',
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'bindControls(bar);\n',
+        'bindControls(bar);\n\nconst early = selection.value;\n',
+      ],
+      [
+        'src/home/home-entry.ts',
+        'if (selection.value !== initialSelection) {',
+        'if (selection.value !== early) {',
+      ],
+    ],
+  },
+  {
+    name: "PK12: the state that the browser restores to the bar's radios let through",
+    rows: 'PK12:',
+    edits: [
+      ['src/picker/ThemeControls.astro', '          autocomplete="off"\n', ''],
+    ],
+  },
+  {
+    name: "PK12: the bar's inline script reading the stored theme",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/show-page-selection.ts',
+        'const { scheme, seed, variant } = document.documentElement.dataset;',
+        "const { scheme } = document.documentElement.dataset;\n  const { seed, variant } = JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}');",
+      ],
+    ],
+  },
+  {
+    name: 'PK12: the modules reading the stored theme',
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/controls.ts',
+        'const { seed: pageSeed, variant: pageVariant } =\n  document.documentElement.dataset;',
+        "const { seed: pageSeed, variant: pageVariant } =\n  JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}');",
+      ],
+    ],
+  },
+  {
+    name: 'PK12: a checked seed taken for a pick when it differs from the stored one',
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'if (seed !== initialSelection.seed) {',
+        "if (seed !== (JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}').seed ?? 'green')) {",
+      ],
+    ],
+  },
+  {
+    name: "PK12: the bar's inline script reading the stored light or dark choice",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/show-page-selection.ts',
+        'const { scheme, seed, variant } = document.documentElement.dataset;',
+        "const { seed, variant } = document.documentElement.dataset;\n  const scheme = localStorage.getItem('mx-site-scheme');",
+      ],
+    ],
+  },
+  {
+    name: "PK12: each change in the bar loading the picker, the Dark switch's included",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'bindControls(bar);\n',
+        "bindControls(bar);\nbar.addEventListener('change', () => void loadPicker());\n",
+      ],
+    ],
+  },
+  {
+    name: "HM9: each change in the bar loading the picker, the Dark switch's included",
+    rows: 'HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'bindControls(bar);\n',
+        "bindControls(bar);\nbar.addEventListener('change', () => void loadPicker());\n",
+      ],
+    ],
+  },
+  {
+    name: 'HM9: the picker loaded by the pick of a seed alone',
+    rows: 'HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'if (selection.value !== initialSelection) {',
+        'if (selection.value.seed !== initialSelection.seed) {',
+      ],
+    ],
+  },
+  {
+    name: 'HM9: a stored seed that the inline script marks taken for a pick',
+    rows: 'HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'if (seed !== initialSelection.seed) {',
+        "if (bar.querySelector('.seeds input:checked:not([checked])')) {",
       ],
     ],
   },
@@ -344,7 +538,7 @@ async function test(rows: string): Promise<string> {
 const [only] = process.argv.slice(2);
 
 for (const { name, rows, edits } of MUTATIONS) {
-  if (only && !name.startsWith(only)) {
+  if (only && !new RegExp(only, 'u').test(name)) {
     continue;
   }
 

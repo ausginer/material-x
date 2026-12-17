@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# #770 second recheck: the mutations of src/search in one engine. run-recheck-2-mutations.sh <engine> [names], from slot d at 234d0e9b5.
+# Each mutation runs the window rows and the spec rows of the view, and src/search is restored after it.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+ts="${pkg:?}/src/search/search-view.ts"
+css="${pkg:?}/src/search/styles/view/main.styles.css"
+html="${pkg:?}/src/search/search-view.tpl.html"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; }
+trap restore EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$1" "$2" "$3" || echo "MUTATION NOT APPLIED"; }
+clean() { sed -E 's/\x1b\[[0-9;]*m//g'; }
+rows() { MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts --reporter=verbose tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts 2>&1 | clean | grep -E '^ +Test Files |^ +Tests |^ +Errors |^ +× |Unhandled' | sed -E 's/ [0-9]+ms$//; s/^( +×) .*(tests\/search)/\1 \2/'; restore; }
+only=${2:-}
+want() { [ -z "$only" ] || [[ " $only " == *" $1 "* ]]; }
+if want M0; then echo "### $e M0 unmutated"; rows; fi
+if want B3; then echo "### $e B3 (proof-5): src/search as at c12cc75a8"
+git -C "${W:?}" checkout -q c12cc75a8 -- packages/material-x/src/search; rows; fi
+if want P1; then echo "### $e P1 (proof-5): the element is hidden between reads, and not a popover"
+replace "$html" 'class="anchor" popover="manual"' 'class="anchor" hidden'
+replace "$ts" 'anchor.showPopover();' 'anchor.hidden = false;'
+replace "$ts" 'anchor.hidePopover();' 'anchor.hidden = true;'; rows; fi
+if want P2; then echo "### $e P2: an auto popover"
+replace "$html" 'popover="manual"' 'popover'; rows; fi
+if want P3; then echo "### $e P3 (a removed view): an open view is read, removed or not"
+replace "$ts" '!dialog.checkVisibility()' '!dialog.open || (dialog.isConnected && !dialog.checkVisibility())'; rows; fi
+if want P4; then echo "### $e P4 (a hidden view): a view without a box is read"
+replace "$ts" '!dialog.checkVisibility()' '!dialog.open || !dialog.isConnected'; rows; fi
+if want P5; then echo "### $e P5: the browser's insets of a popover are kept"
+replace "$css" '    position-anchor: inherit;
+    inset: auto;' '    position-anchor: inherit;'; rows; fi
+if want P6; then echo "### $e P6: the browser's margin of a popover is kept"
+replace "$css" '    margin: 0;
+    padding: 0;
+    border: 0;
+  }' '    padding: 0;
+    border: 0;
+  }'; rows; fi
+if want P7; then echo "### $e P7: the browser's padding and border of a popover are kept"
+replace "$css" '    margin: 0;
+    padding: 0;
+    border: 0;
+  }' '    margin: 0;
+  }'; rows; fi
+if want M7; then echo "### $e M7 (a fresh read): the element keeps its box between reads"
+replace "$ts" '      anchor.hidePopover();
+' ''
+replace "$ts" 'anchor.showPopover();' 'if (!anchor.matches(":popover-open")) { anchor.showPopover(); }'; rows; fi
+if want R1; then echo "### $e R1 (zoom): the lengths not divided by the zoom"
+replace "$ts" 'const zoom = width / 100;' 'const zoom = width / width;'; rows; fi
+if want R4; then echo "### $e R4 (two frames): one later read, in the next frame alone"
+replace "$ts" '        requestAnimationFrame(readPlace);
+' ''; rows; fi
+if want R6; then echo "### $e R6: no read in the next frames at an opening or a docking"
+replace "$ts" '      readPlace();
+      readPlaceInNextFrames();' '      readPlace();'; rows; fi
+if want R7; then echo "### $e R7 (at once): no read at once at a docking"
+replace "$ts" '        );
+        place();' '        );
+        readPlaceInNextFrames();'; rows; fi
+if want R8; then echo "### $e R8 (proof-6): no read at once at an opening"
+replace "$ts" '    this.#place = place;' '    this.#place = readPlaceInNextFrames;'; rows; fi
+if want R9; then echo "### $e R9: no listener for the resize"
+replace "$ts" "          'resize',
+          readPlaceInNextFrames," "          'resize',
+          () => {},"; rows; fi
+if want M6; then echo "### $e M6 (in place): showModal() on an open view reads"
+replace "$ts" 'if (!wasOpen) {' 'if (wasOpen || !wasOpen) {'; rows; fi
+if want M12; then echo "### $e M12 (a removed view): the listener stays"
+replace "$ts" '        resizing.abort();
+' ''; rows; fi
+if want M13; then echo "### $e M13 (proof-7): the division inside min()"
+replace "$css" '      min(
+          200%,
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
+            3
+        ) /
+        3
+    );' '      min(
+          100% * 2 / 3,
+          100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))
+        )
+    );'; rows; fi
+git -C "${W:?}" status --short

@@ -540,31 +540,27 @@ describe('mx-sortable-list pointer', () => {
     expect(durations).toEqual([0, 0]);
   });
 
-  it.skipIf(server.provider !== 'playwright')(
+  it(
     'should land with zero duration under reduced motion',
+    { tags: ['playwright'] },
     async () => {
       await commands.emulateReducedMotion(true);
+      const [list, [a, b]] = await createList(['A', 'B', 'C'], {
+        tokenLanding: true,
+      });
+      commitOnReorder(list);
+      const visual = visualOf(a!);
+      const durations: unknown[] = [];
+      const animate = visual.animate.bind(visual);
+      visual.animate = (keyframes, options) => {
+        durations.push((options as KeyframeAnimationOptions).duration);
+        return animate(keyframes, options);
+      };
 
-      try {
-        const [list, [a, b]] = await createList(['A', 'B', 'C'], {
-          tokenLanding: true,
-        });
-        commitOnReorder(list);
-        const visual = visualOf(a!);
-        const durations: unknown[] = [];
-        const animate = visual.animate.bind(visual);
-        visual.animate = (keyframes, options) => {
-          durations.push((options as KeyframeAnimationOptions).duration);
-          return animate(keyframes, options);
-        };
+      await dragOnto(visual, visualOf(b!));
+      await whenSettled(list, a!);
 
-        await dragOnto(visual, visualOf(b!));
-        await whenSettled(list, a!);
-
-        expect(durations).toEqual([0]);
-      } finally {
-        await commands.emulateReducedMotion(false);
-      }
+      expect(durations).toEqual([0]);
     },
   );
 });
@@ -657,8 +653,11 @@ describe('mx-list-link-item native drag outside mx-sortable-list', () => {
     ],
   ] as const;
 
-  // WebKit's driver starts no native drag of a link, inside the list or out.
-  it.skipIf(server.browser === 'webkit').each(PLACES)(
+  // Neither WebKit's driver nor safaridriver starts a native drag of a link,
+  // inside the list or out.
+  it
+    .skipIf(server.browser === 'webkit' || server.browser === 'safari')
+    .each(PLACES)(
     "should start the browser's own drag of a link item %s",
     async (_, place) => {
       const anchor = await place();
@@ -2262,8 +2261,8 @@ describe('mx-list-item focus', () => {
     const a = await createStatic('mx-sortable-list');
     const [, after] = surround(a);
 
-    await userEvent.tab();
-    await userEvent.tab();
+    await userEvent.keyboard(TAB);
+    await userEvent.keyboard(TAB);
 
     expect(document.activeElement).toBe(after);
   });
@@ -2291,7 +2290,7 @@ describe('mx-list-item focus', () => {
     const a = await createStatic('mx-list');
     const [, after] = surround(a);
 
-    await userEvent.tab();
+    await userEvent.keyboard(TAB);
 
     expect(document.activeElement).toBe(after);
   });
@@ -2961,18 +2960,22 @@ describe('mx-sortable-list text selection', () => {
     });
   });
 
-  it('should still select text by a mouse press that moves less than the threshold', async () => {
-    const [, [a]] = await createList(LABELS);
-    document.getSelection()!.removeAllRanges();
-    const { left, top, height } = textBoxOf(a!);
-    const y = top + height / 2;
-    await commands.pointerPress(left + 1, y);
-    await commands.pointerMove(left + 7, y, 3);
-    await commands.pointerRelease();
+  // A mouse drag from safaridriver selects no text.
+  it.skipIf(server.browser === 'safari')(
+    'should still select text by a mouse press that moves less than the threshold',
+    async () => {
+      const [, [a]] = await createList(LABELS);
+      document.getSelection()!.removeAllRanges();
+      const { left, top, height } = textBoxOf(a!);
+      const y = top + height / 2;
+      await commands.pointerPress(left + 1, y);
+      await commands.pointerMove(left + 7, y, 3);
+      await commands.pointerRelease();
 
-    expect(isDragged(a!)).toBe(false);
-    expect(selectedText()).not.toBe('');
-  });
+      expect(isDragged(a!)).toBe(false);
+      expect(selectedText()).not.toBe('');
+    },
+  );
 
   it('should select no text when the held mouse leaves the list over page text', async () => {
     const [list, [, b, c]] = await createList(LABELS);
@@ -3245,16 +3248,9 @@ describe('mx-sortable-list neighbors', () => {
     );
   });
 
-  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
-    async function emulate(reduced: boolean): Promise<void> {
-      await commands.emulateReducedMotion(reduced);
-      onTestFinished(async () => {
-        await commands.emulateReducedMotion(false);
-      });
-    }
-
+  describe('reduced motion', { tags: ['playwright'] }, () => {
     it('should place the neighbor of a key move in the next frame', async () => {
-      await emulate(true);
+      await commands.emulateReducedMotion(true);
       const [list, [a, b], [slotA]] = await createSlow();
       commitOnReorder(list);
 
@@ -3264,7 +3260,7 @@ describe('mx-sortable-list neighbors', () => {
     });
 
     it('should place the neighbor of a pointer drag in the next frame', async () => {
-      await emulate(true);
+      await commands.emulateReducedMotion(true);
       const [list, [a, b], [slotA]] = await createSlow();
       commitOnReorder(list);
 
@@ -3282,7 +3278,7 @@ describe('mx-sortable-list neighbors', () => {
     ] as const)(
       'should follow the preference turned %s between two moves',
       async (_, reduced, first, second) => {
-        await emulate(reduced);
+        await commands.emulateReducedMotion(reduced);
         const [list, [a, b, c], [slotA, slotB, slotC]] = await createSlow();
         commitOnReorder(list);
 

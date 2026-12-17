@@ -1,0 +1,341 @@
+# The architect's readings for repo:RD-187, 2026-12-16: the first press on the Dark switch of Home's
+# recolour bar, when another tab has stored a theme while Home loads, or once Home has loaded.
+# Script: ../probes/dark-switch.ts.txt, run from packages/site for each engine and build:
+#   SITE_ENGINE=<engine> node ../../.plan/site-home-1/probes/dark-switch.ts <build> <variant's name>
+# base:   a copy of packages/site/dist, built at 5f8ac3820.
+# switch: the same copy, in which a change of the bar's Dark switch doesn't load the picker. One
+#         condition in Home's entry.
+# Each block has every state that a frame drew so far, in order, so a block repeats the one before it.
+# "E" is the engine. In the last state of each block, the stored entries and the requests, Firefox and
+# WebKit have what Chromium has, in all 37 blocks of both builds.
+
+== Chromium, base
+E base nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+E base    then .recolour mx-switch-button[value="vibrant"] -> stored coral/vibrant, no scheme ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+E base       after  | coral | #F0553C · Vibrant | switch light | page light-dark(#bc1500, #ffb4a6) | light dark
+E base nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then mx-switch-icon-button.scheme -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then mx-icon-button.palette -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then .recolour input[value="coral"] -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then reload -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base Violet Vibrant stored, Coral stored before the bar -> stored coral/vibrant, no scheme ; picker and schemes requested: 0
+E base       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base    then .recolour mx-switch -> stored coral/vibrant, dark ; picker and schemes requested: 2
+E base       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base       after  | violet | #8A4DFF · Vibrant | switch dark | page light-dark(#750cff, #d2bcff) | dark
+E base       after  | coral | #F0553C · Vibrant | switch dark | page light-dark(#bc1500, #ffb4a6) | dark
+E base nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+E base    then .recolour mx-switch-button[value="vibrant"] -> stored coral/vibrant, no scheme ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+E base       after  | coral | #F0553C · Vibrant | switch light | page light-dark(#bc1500, #ffb4a6) | light dark
+E base nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then mx-switch-icon-button.scheme -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then mx-icon-button.palette -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then .recolour input[value="coral"] -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base    then reload -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E base Violet Vibrant stored, Coral stored once Home has loaded -> stored coral/vibrant, no scheme ; picker and schemes requested: 0
+E base       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base    then .recolour mx-switch -> stored coral/vibrant, dark ; picker and schemes requested: 2
+E base       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E base       after  | violet | #8A4DFF · Vibrant | switch dark | page light-dark(#750cff, #d2bcff) | dark
+E base       after  | coral | #F0553C · Vibrant | switch dark | page light-dark(#bc1500, #ffb4a6) | dark
+E base nothing stored, no other tab -> stored no theme, no scheme ; picker and schemes requested: 0
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base    then .recolour mx-switch -> stored no theme, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base    then .recolour input[value="blue"] -> stored blue/tonal-spot, dark ; picker and schemes requested: 2
+E base       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E base       after  | blue | #2F6BFF · Tonal spot | switch dark | page light-dark(#4c5c92, #b5c4ff) | dark
+
+== Chromium, switch
+E switch nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch-button[value="vibrant"] -> stored green/vibrant, no scheme ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Vibrant | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Vibrant | switch light | page light-dark(#3f6900, #8adc00) | light dark
+E switch nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then mx-switch-icon-button.scheme -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then mx-icon-button.palette -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then .recolour input[value="coral"] -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then reload -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch Violet Vibrant stored, Coral stored before the bar -> stored coral/vibrant, no scheme ; picker and schemes requested: 0
+E switch       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch    then .recolour mx-switch -> stored coral/vibrant, dark ; picker and schemes requested: 0
+E switch       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch       after  | violet | #8A4DFF · Vibrant | switch dark | page light-dark(#750cff, #d2bcff) | dark
+E switch nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch-button[value="vibrant"] -> stored green/vibrant, no scheme ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Vibrant | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Vibrant | switch light | page light-dark(#3f6900, #8adc00) | light dark
+E switch nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then mx-switch-icon-button.scheme -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then mx-icon-button.palette -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then .recolour input[value="coral"] -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch nothing stored, Coral stored once Home has loaded -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then reload -> stored coral/tonal-spot, dark ; picker and schemes requested: 0
+E switch       before | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+E switch Violet Vibrant stored, Coral stored once Home has loaded -> stored coral/vibrant, no scheme ; picker and schemes requested: 0
+E switch       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch    then .recolour mx-switch -> stored coral/vibrant, dark ; picker and schemes requested: 0
+E switch       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+E switch       after  | violet | #8A4DFF · Vibrant | switch dark | page light-dark(#750cff, #d2bcff) | dark
+E switch nothing stored, no other tab -> stored no theme, no scheme ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch    then .recolour mx-switch -> stored no theme, dark ; picker and schemes requested: 0
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch    then .recolour input[value="blue"] -> stored blue/tonal-spot, dark ; picker and schemes requested: 2
+E switch       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+E switch       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | blue | #2F6BFF · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+E switch       after  | blue | #2F6BFF · Tonal spot | switch dark | page light-dark(#4c5c92, #b5c4ff) | dark
+
+== Firefox's differences from Chromium's, base
+35d34
+< E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+40d38
+< E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+145d142
+< E base       after  | violet | #8A4DFF · Vibrant | switch dark | page light-dark(#750cff, #d2bcff) | dark
+
+== WebKit's differences from Chromium's, base
+108d107
+< E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+113d111
+< E base       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+
+== Firefox's differences from Chromium's, switch
+(none)
+
+== WebKit's differences from Chromium's, switch
+(none)

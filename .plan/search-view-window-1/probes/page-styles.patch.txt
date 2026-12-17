@@ -1,0 +1,56 @@
+diff --git a/packages/material-x/src/search/search-view.tpl.html b/packages/material-x/src/search/search-view.tpl.html
+index 01bf1d9ec..e24b0a8b4 100644
+--- a/packages/material-x/src/search/search-view.tpl.html
++++ b/packages/material-x/src/search/search-view.tpl.html
+@@ -13,5 +13,5 @@
+     <slot class="trail" name="trail"></slot>
+   </div>
+   <slot class="results"></slot>
+-  <div class="anchor" hidden></div>
++  <div class="anchor" popover="manual"></div>
+ </dialog>
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index b83e778de..3006e06c1 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -152,17 +152,15 @@ export default class SearchView extends SearchViewConstructor {
+     // box began, so in Chromium an open dialog gives the anchor's place from
+     // before the page scrolled.
+     const readPlace = () => {
+-      if (!dialog.open || this.layout !== 'docked') {
++      if (this.layout !== 'docked' || !dialog.checkVisibility()) {
+         return;
+       }
+ 
+-      anchor.hidden = false;
++      anchor.showPopover();
+       const { top, left, width } = anchor.getBoundingClientRect();
+-      anchor.hidden = true;
++      anchor.hidePopover();
+ 
+-      // Under the host's `hidden` nothing has a box, and the dialog keeps the
+-      // place it had.
+-      if (width > 0) {
++      {
+         // The read is in the window's pixels, and a CSS `zoom` multiplies the
+         // dialog's lengths. The sheet makes the element 100px wide, so its
+         // width in the window gives the zoom. WebKit's `currentCSSZoom`
+diff --git a/packages/material-x/src/search/styles/view/main.styles.css b/packages/material-x/src/search/styles/view/main.styles.css
+index 882cb5334..745b410fa 100644
+--- a/packages/material-x/src/search/styles/view/main.styles.css
++++ b/packages/material-x/src/search/styles/view/main.styles.css
+@@ -196,10 +196,14 @@
+   .anchor {
+     position: fixed;
+     position-anchor: inherit;
++    inset: auto;
+     top: anchor(top);
+     left: anchor(center);
+     inline-size: 100px;
+     block-size: 1px;
++    margin: 0;
++    padding: 0;
++    border: 0;
+   }
+ 
+   .host::backdrop {

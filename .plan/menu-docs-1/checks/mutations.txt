@@ -1,0 +1,44 @@
+Read on 2026-12-16 with the rows of a0c896830, in Chromium, with Vitest 5.1.0:
+just test-behavior tests/menu/menu-anchor.browser.test.ts tests/chip/chip.browser.test.ts tests/button/split-button.browser.test.ts --browser chromium
+Each mutation edits tests/menu/menu-opener.ts, which holds the page's rule and listeners for the three files.
+After these runs, one comment of src/menu/menu.ts was reworded. Each block has the lines of failures and counts.
+
+== no mutation
+Test Files  3 passed (3)
+Tests  184 passed (184)
+
+== without the page's rule
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:659 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:908 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 132, left: 200 }
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 140, left: 200 }
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:50 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+AssertionError: expected { open: true, top: +0, left: +0 } to deeply equal { open: true, top: 136, left: 200 }
+Test Files  3 failed (3)
+Tests  4 failed | 180 passed (184)
+
+== without the pointerdown listener
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:672 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+AssertionError: expected [ true, true, true ] to deeply equal [ true, false, true ]
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:700 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+AssertionError: expected [ 'false', 'true', 'true' ] to deeply equal [ 'false', 'true', 'false' ]
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:938 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+AssertionError: expected [ true, true, true ] to deeply equal [ true, false, true ]
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:76 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+AssertionError: expected [ true, true, true ] to deeply equal [ true, false, true ]
+Test Files  3 failed (3)
+Tests  5 failed | 179 passed (184)
+
+== without the keydown listener
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:682 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+AssertionError: expected { before: true, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:948 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+AssertionError: expected { before: true, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:82 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+AssertionError: expected { before: true, after: false, …(1) } to deeply equal { before: true, after: false, …(1) }
+Test Files  3 failed (3)
+Tests  4 failed | 180 passed (184)

@@ -1,0 +1,246 @@
+# ../probes/second-press.browser.test.ts.txt, run 2026-12-15 on material-x/menu-docs-1 at 98a52abcc (origin/main), with the package's own mx-menu.
+# The probe copied into packages/material-x/tests/ as zz-second-press.browser.test.ts, and run from packages/material-x:
+#   MX_TEST_ENGINES=<engines> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-second-press.browser.test.ts --silent=false
+# Playwright 1.65.0's Chromium, Firefox and WebKit, headless, on Linux. Node 26.13.1.
+# Each line has the anchor, the way of opening and the input. "popovertarget" and "commandfor" are the native button's attributes.
+# The other ways are listeners of the page, with the anchor's host as the source.
+# "during press 2" lists the events in order: the anchor's, and the menu's beforetoggle as "menu open" or "menu closed".
+# "candidate" is RD-179's pattern: pointerdown and keydown note whether the menu is open, and the activation toggles the menu when it wasn't.
+# "press dragged off" begins on the anchor with the menu open and ends 900 600; "then Enter" follows it, on the anchor.
+# The touch readings are Chromium's alone, because the test command for touch is.
+# Each engine ran alone. Chromium's first run ended with no test, because the runner lost the browser's connection. The run below is the next one.
+
+== chromium
+native button | popovertarget | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | popovertarget | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | popovertarget | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | commandfor | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | commandfor | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | commandfor | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | showPopover | click() while open: open | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | togglePopover | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click | focus after 2: button
+native button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click | focus after 2: button
+native button | candidate | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | showPopover | click() while open: open | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | togglePopover | click() while open: closed | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click | focus after 2: mx-assist-chip>button
+mx-assist-chip | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click | focus after 2: mx-assist-chip>button
+mx-assist-chip | candidate | click() while open: closed | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | showPopover | click() while open: open | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | togglePopover | click() while open: closed | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click | focus after 2: mx-button>button
+mx-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click | focus after 2: mx-button>button
+mx-button | candidate | click() while open: closed | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | showPopover | click() while open: open | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | togglePopover | click() while open: closed | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click | focus after 2: mx-icon-button>button
+mx-icon-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click | focus after 2: mx-icon-button>button
+mx-icon-button | candidate | click() while open: closed | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | showPopover | click() while open: open | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | togglePopover | click() while open: closed | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction | focus after 2: mx-split-button>mx-icon-button>button | aria-expanded after 2: false
+mx-split-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction | focus after 2: mx-split-button>mx-icon-button>button | aria-expanded after 2: false
+mx-split-button | candidate | click() while open: closed | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+native button, a plain popover in place of the menu | popovertarget | after press 2 closed | pointerdown, mousedown, pointerup, click, menu closed
+native button, a plain popover in place of the menu | showPopover | after press 2 open | pointerdown, mousedown, pointerup, menu closed, click, menu open
+native button, a plain popover in place of the menu | togglePopover | after press 2 open | pointerdown, mousedown, pointerup, menu closed, click, menu open
+native button, a plain popover in place of the menu | candidate | after press 2 closed | pointerdown, mousedown, pointerup, menu closed, click
+
+== chromium repeats
+native button | popovertarget | 25 of 25 | open then open: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button
+native button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button
+native button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related button, menu closed, pointerup, click
+mx-assist-chip | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip
+mx-assist-chip | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click
+mx-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button
+mx-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click
+mx-icon-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button
+mx-icon-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click
+mx-split-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button
+mx-split-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction
+
+== chromium touch
+native button | popovertarget | after taps 1, 2, 3: open, closed, open
+native button | showPopover | after taps 1, 2, 3: open, closed, open
+native button | candidate | after taps 1, 2, 3: open, closed, open
+mx-assist-chip | showPopover | after taps 1, 2, 3: open, closed, open
+mx-assist-chip | candidate | after taps 1, 2, 3: open, closed, open
+mx-button | showPopover | after taps 1, 2, 3: open, closed, open
+mx-button | candidate | after taps 1, 2, 3: open, closed, open
+mx-icon-button | showPopover | after taps 1, 2, 3: open, closed, open
+mx-icon-button | candidate | after taps 1, 2, 3: open, closed, open
+mx-split-button | showPopover | after taps 1, 2, 3: open, closed, open
+mx-split-button | candidate | after taps 1, 2, 3: open, closed, open
+
+== chromium split button
+with the page rule | leading press: closed | menu top - part bottom 0, menu left - part left 0, trailing left - part left 61 | aria-expanded false, open true, after Escape false | focus mx-split-button>mx-icon-button>button, on the trailing button true
+without the page rule | leading press: closed | menu top - part bottom -140, menu left - part left -200, trailing left - part left 61 | aria-expanded false, open true, after Escape false | focus mx-split-button>mx-icon-button>button, on the trailing button true
+
+== firefox
+native button | popovertarget | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | popovertarget | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | popovertarget | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | commandfor | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | commandfor | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | commandfor | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | showPopover | click() while open: open | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | togglePopover | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click | focus after 2: button
+native button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click | focus after 2: button
+native button | candidate | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | showPopover | click() while open: open | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | togglePopover | click() while open: closed | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click | focus after 2: mx-assist-chip>button
+mx-assist-chip | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click | focus after 2: mx-assist-chip>button
+mx-assist-chip | candidate | click() while open: closed | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | showPopover | click() while open: open | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | togglePopover | click() while open: closed | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click | focus after 2: mx-button>button
+mx-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click | focus after 2: mx-button>button
+mx-button | candidate | click() while open: closed | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | showPopover | click() while open: open | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | togglePopover | click() while open: closed | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click | focus after 2: mx-icon-button>button
+mx-icon-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click | focus after 2: mx-icon-button>button
+mx-icon-button | candidate | click() while open: closed | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | showPopover | click() while open: open | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | togglePopover | click() while open: closed | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction | focus after 2: mx-split-button>mx-icon-button>button | aria-expanded after 2: false
+mx-split-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction | focus after 2: mx-split-button>mx-icon-button>button | aria-expanded after 2: false
+mx-split-button | candidate | click() while open: closed | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+native button, a plain popover in place of the menu | popovertarget | after press 2 closed | pointerdown, mousedown, pointerup, click, menu closed
+native button, a plain popover in place of the menu | showPopover | after press 2 open | pointerdown, mousedown, menu closed, pointerup, click, menu open
+native button, a plain popover in place of the menu | togglePopover | after press 2 open | pointerdown, mousedown, menu closed, pointerup, click, menu open
+native button, a plain popover in place of the menu | candidate | after press 2 closed | pointerdown, mousedown, menu closed, pointerup, click
+
+== firefox repeats
+native button | popovertarget | 25 of 25 | open then open: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button
+native button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button
+native button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related button, menu closed, pointerup, click
+mx-assist-chip | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip
+mx-assist-chip | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click
+mx-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button
+mx-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click
+mx-icon-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button
+mx-icon-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click
+mx-split-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button
+mx-split-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction
+
+== firefox split button
+with the page rule | leading press: closed | menu top - part bottom 0, menu left - part left 0, trailing left - part left 61 | aria-expanded false, open true, after Escape false | focus mx-split-button>mx-icon-button>button, on the trailing button true
+without the page rule | leading press: closed | menu top - part bottom -116, menu left - part left -176, trailing left - part left 61 | aria-expanded false, open true, after Escape false | focus mx-split-button>mx-icon-button>button, on the trailing button true
+
+== webkit
+native button | popovertarget | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | popovertarget | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | popovertarget | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | commandfor | held 0ms | after press 1 open, 2 open, 3 closed | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | commandfor | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | commandfor | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | showPopover | click() while open: open | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button | focus after 2: mx-menu-item
+native button | togglePopover | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+native button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click | focus after 2: button
+native button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related button, menu closed, pointerup, click | focus after 2: button
+native button | candidate | click() while open: closed | Escape: focus button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | showPopover | click() while open: open | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip | focus after 2: mx-menu-item
+mx-assist-chip | togglePopover | click() while open: closed | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-assist-chip | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click | focus after 2: mx-assist-chip>button
+mx-assist-chip | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click | focus after 2: mx-assist-chip>button
+mx-assist-chip | candidate | click() while open: closed | Escape: focus mx-assist-chip>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | showPopover | click() while open: open | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button | focus after 2: mx-menu-item
+mx-button | togglePopover | click() while open: closed | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click | focus after 2: mx-button>button
+mx-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click | focus after 2: mx-button>button
+mx-button | candidate | click() while open: closed | Escape: focus mx-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | showPopover | click() while open: open | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button | focus after 2: mx-menu-item
+mx-icon-button | togglePopover | click() while open: closed | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-icon-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click | focus after 2: mx-icon-button>button
+mx-icon-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click | focus after 2: mx-icon-button>button
+mx-icon-button | candidate | click() while open: closed | Escape: focus mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | showPopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | showPopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | showPopover | click() while open: open | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | togglePopover | held 0ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | togglePopover | held 300ms | after press 1 open, 2 open, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button | focus after 2: mx-menu-item | aria-expanded after 2: true
+mx-split-button | togglePopover | click() while open: closed | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+mx-split-button | candidate | held 0ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction | focus after 2: mx-split-button>mx-icon-button>button | aria-expanded after 2: false
+mx-split-button | candidate | held 300ms | after press 1 open, 2 closed, 3 open | during press 2: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction | focus after 2: mx-split-button>mx-icon-button>button | aria-expanded after 2: false
+mx-split-button | candidate | click() while open: closed | Escape: focus mx-split-button>mx-icon-button>button, then Enter: open | press dragged off: closed, then Enter: open
+native button, a plain popover in place of the menu | popovertarget | after press 2 closed | pointerdown, mousedown, pointerup, click, menu closed
+native button, a plain popover in place of the menu | showPopover | after press 2 open | pointerdown, mousedown, menu closed, pointerup, click, menu open
+native button, a plain popover in place of the menu | togglePopover | after press 2 open | pointerdown, mousedown, menu closed, pointerup, click, menu open
+native button, a plain popover in place of the menu | candidate | after press 2 closed | pointerdown, mousedown, menu closed, pointerup, click
+
+== webkit repeats
+native button | popovertarget | 25 of 25 | open then open: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button
+native button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related button, menu closed, pointerup, click, menu open, focusin related button
+native button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related button, menu closed, pointerup, click
+mx-assist-chip | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click, menu open, focusin related mx-assist-chip
+mx-assist-chip | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-assist-chip, menu closed, pointerup, click
+mx-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click, menu open, focusin related mx-button
+mx-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-button, menu closed, pointerup, click
+mx-icon-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click, menu open, focusin related mx-icon-button
+mx-icon-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-icon-button, menu closed, pointerup, click
+mx-split-button | showPopover | 25 of 25 | open then open: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction, menu open, focusin related mx-split-button
+mx-split-button | candidate | 25 of 25 | open then closed: pointerdown, mousedown, focusout related mx-split-button, menu closed, pointerup, secondaryaction
+
+== webkit split button
+with the page rule | leading press: closed | menu top - part bottom 0, menu left - part left 0, trailing left - part left 61 | aria-expanded false, open true, after Escape false | focus mx-split-button>mx-icon-button>button, on the trailing button true
+without the page rule | leading press: closed | menu top - part bottom -116, menu left - part left -176, trailing left - part left 61 | aria-expanded false, open true, after Escape false | focus mx-split-button>mx-icon-button>button, on the trailing button true

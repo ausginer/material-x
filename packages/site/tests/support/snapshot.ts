@@ -37,7 +37,7 @@ declare global {
     /** Defines the held elements in one task. Returns their names. */
     __release?: (order: Order) => string[];
     __readBoxes?: () => Boxes;
-    __readAnimations?: () => string[];
+    __readAnimations?: typeof readAnimations;
     /** What `recordAnimations` has found so far. */
     __recorded?: Set<string>;
   }
@@ -95,18 +95,15 @@ export async function settle(page: Page): Promise<void> {
     return !isUndefined(document);
   });
   await waitForFonts(page);
+  // `readAnimations` leaves out a sheet's infinite CSS animation, such as a
+  // loading indicator's, which is the page's steady state (`repo:RD-175`
+  // property 1). The predicate polls on each frame.
+  await page.waitForFunction(`(${readAnimations.toString()})().length === 0`);
   await page.evaluate(async () => {
     const frame = () =>
       new Promise((resolve) => {
         requestAnimationFrame(resolve);
       });
-
-    while (
-      document.getAnimations().some(({ playState }) => playState === 'running')
-    ) {
-      // oxlint-disable-next-line no-await-in-loop -- each frame reads again
-      await frame();
-    }
 
     await frame();
     await frame();
@@ -190,13 +187,14 @@ export async function openState(
 }
 
 /**
- * Each animation that runs or is pending in the document or in any shadow
- * root, as its host, its target and its property, such as
- * `mx-link-fab > a: box-shadow`. `document.getAnimations()` alone lists none
- * of a root's.
+ * Each animation that runs or is pending in `scope`, the document by default,
+ * or in any shadow root below it, but a sheet's infinite CSS animation
+ * (`repo:RD-175` property 1), as its host, its target and its property, such
+ * as `mx-link-fab > a: box-shadow`. `getAnimations()` alone lists none of a
+ * root's.
  */
-export function readAnimations(): string[] {
-  const roots: Array<Document | ShadowRoot> = [document];
+export function readAnimations(scope: Document | Element = document): string[] {
+  const roots: Array<Document | Element | ShadowRoot> = [scope];
 
   for (const root of roots) {
     for (const element of root.querySelectorAll('*')) {
@@ -207,9 +205,14 @@ export function readAnimations(): string[] {
   }
 
   return roots
-    .flatMap((root) => root.getAnimations())
+    .flatMap((root) => root.getAnimations({ subtree: true }))
     .filter(
-      (animation) => animation.playState === 'running' || animation.pending,
+      (animation) =>
+        (animation.playState === 'running' || animation.pending) &&
+        !(
+          animation instanceof CSSAnimation &&
+          animation.effect?.getComputedTiming().iterations === Infinity
+        ),
     )
     .map((animation) => {
       const target = (animation.effect as KeyframeEffect | null)?.target;
@@ -318,6 +321,39 @@ export function readBoxes(): Boxes {
   return boxes;
 }
 
+/**
+ * The keys of `readBoxes`'s hosts that hold a sheet's infinite CSS
+ * animation, on the host, in its light tree or in a root under it, such as a
+ * loading indicator or a card around one. Each draws another frame in each
+ * image, so it is compared by its box alone (`repo:RD-175`).
+ */
+export function readEndless(): string[] {
+  const keys: string[] = [];
+  const counts = new Map<string, number>();
+  const isEndless = (element: Element) =>
+    [
+      ...element.getAnimations({ subtree: true }),
+      ...(element.shadowRoot?.getAnimations() ?? []),
+    ].some(
+      (animation) =>
+        animation instanceof CSSAnimation &&
+        animation.effect?.getComputedTiming().iterations === Infinity,
+    );
+
+  for (const host of document.querySelectorAll('*')) {
+    if (host.shadowRoot) {
+      const index = counts.get(host.localName) ?? 0;
+      counts.set(host.localName, index + 1);
+
+      if ([host, ...host.querySelectorAll('*')].some(isEndless)) {
+        keys.push(`${host.localName} #${index}`);
+      }
+    }
+  }
+
+  return keys;
+}
+
 /** The keys whose boxes differ by more than half a pixel, or are in one only. */
 export function compareBoxes(before: Boxes, after: Boxes): string[] {
   return [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(
@@ -418,7 +454,7 @@ export type Difference = Readonly<{
 /**
  * Compares `state` with the upgraded page: the animations that run before the
  * upgrade, which are none on a page that is at rest, the boxes, and the image
- * inside each box. An image that differs counts only when it differs again in
+ * inside each box but those of `readEndless`. An image that differs counts only when it differs again in
  * a second pair of pages. The upgraded page waits for its document's
  * animations; the page in `state` waits for none.
  */
@@ -436,19 +472,26 @@ export async function compareWithUpgraded(
     ]);
 
     try {
-      const animations = await before.evaluate(readAnimations);
-      const [boxesBefore, boxesAfter, imageBefore, imageAfter] =
+      const animations = await before.evaluate(readAnimations, undefined);
+      const [boxesBefore, boxesAfter, endless, imageBefore, imageAfter] =
         await Promise.all([
           before.evaluate(readBoxes),
           after.evaluate(readBoxes),
+          after.evaluate(readEndless),
           before.screenshot({ fullPage: true }),
           after.screenshot({ fullPage: true }),
         ]);
+      // A key is the host's, or one of the anchors in its root.
+      const drawn = Object.fromEntries(
+        Object.entries(boxesAfter).filter(
+          ([key]) => !endless.includes(/^\S+ #\d+/u.exec(key)![0]),
+        ),
+      );
 
       return {
         animations,
         boxes: compareBoxes(boxesBefore, boxesAfter),
-        images: compareImages(imageBefore, imageAfter, boxesAfter),
+        images: compareImages(imageBefore, imageAfter, drawn),
       };
     } finally {
       await Promise.all([before.context().close(), after.context().close()]);
@@ -553,7 +596,7 @@ export async function readArrivalAnimations(
       // Before the document exists, a read fails, and the next one is made.
       // oxlint-disable-next-line no-await-in-loop -- one read every 25 ms
       const read = await Promise.all([
-        page.evaluate(readAnimations),
+        page.evaluate(readAnimations, undefined),
         page.evaluate(() => document.readyState),
       ]).catch(() => null);
 

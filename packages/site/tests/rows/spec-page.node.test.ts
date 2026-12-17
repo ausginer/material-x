@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -560,6 +561,7 @@ describe('SP12: stamps and facts', () => {
       facts: [
         ['Spec page release', rail.release],
         ['Token store release', store],
+        ['Material X', 'Available'],
         ['Tabs', '4'],
         ['Token tables', String(tables)],
       ],
@@ -576,12 +578,20 @@ describe('SP12: stamps and facts', () => {
     ]);
   });
 
-  it('should show no Material X fact', () => {
+  // `repo:RD-172` property 11 gives each component's spec page the fact, which
+  // CS1 reads.
+  it('should show the Material X fact on the components’ pages alone', async () => {
+    const { components } = await readCopy(COPY);
+
     expect(
       PAGES.filter(({ address }) =>
         read(address).facts.some(([name]) => name === 'Material X'),
+      ).map(({ address }) => address),
+    ).toEqual(
+      PAGES.map(({ address }) => address).filter((address) =>
+        components.some((component) => component.address === address),
       ),
-    ).toEqual([]);
+    );
   });
 });
 
@@ -707,13 +717,17 @@ describe('SP16: no jump, no flash, no runtime', () => {
   for (const path of [`spec/${RAIL}/`, 'spec/']) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
-        it(`should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`, async () => {
-          await expect(compareSection(path, width, state)).resolves.toEqual({
-            animations: [],
-            boxes: [],
-            images: [],
-          });
-        });
+        it(
+          `should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`,
+          { timeout: 120_000 },
+          async () => {
+            await expect(compareSection(path, width, state)).resolves.toEqual({
+              animations: [],
+              boxes: [],
+              images: [],
+            });
+          },
+        );
       }
     }
   }

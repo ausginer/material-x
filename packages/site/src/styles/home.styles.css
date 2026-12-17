@@ -158,7 +158,7 @@
 }
 
 /*
- * The script after the bar gives its controls the stored selection
+ * The script after the bar gives its controls the page's selection
  * (`repo:RD-170` property 9). An engine can draw the page before it parses that
  * script, so the controls are displayed only once the parser has passed it.
  * Nothing after the bar is parsed until then, so nothing moves, and controls
@@ -306,8 +306,34 @@
   margin-block: 64px;
 }
 
-.home-coverage > p {
-  max-inline-size: 70ch;
+.home-coverage {
+  container-type: inline-size;
+
+  > p {
+    max-inline-size: 70ch;
+  }
+}
+
+/*
+ * One, two or four columns, each at least 200px wide, so that eight tiles fill
+ * every row. A query's width is the columns' and their gaps'.
+ */
+.home-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+
+  > li {
+    display: grid;
+  }
+
+  @container (inline-size >= 412px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (inline-size >= 836px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* The spec band */

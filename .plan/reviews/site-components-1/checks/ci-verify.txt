@@ -1,0 +1,30 @@
+run 49568765342, head 94b52b6ef
+2026-12-15T15:20:17.8928087Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/picker.node.test.ts ^[[2m(^[[22m^[[2m41 tests^[[22m^[[2m)^[[22m^[[33m 43707^[[2mms^[[22m^[[39m
+2026-12-15T15:21:00.6998749Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/spec-page.node.test.ts ^[[2m(^[[22m^[[2m39 tests^[[22m^[[2m)^[[22m^[[33m 40453^[[2mms^[[22m^[[39m
+2026-12-15T15:21:08.6054683Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/components.node.test.ts ^[[2m(^[[22m^[[2m69 tests^[[22m^[[2m)^[[22m^[[33m 92727^[[2mms^[[22m^[[39m
+2026-12-15T15:21:17.9197202Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/roadmap.node.test.ts ^[[2m(^[[22m^[[2m34 tests^[[22m^[[2m)^[[22m^[[33m 16662^[[2mms^[[22m^[[39m
+2026-12-15T15:21:23.7443890Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/spec-rendering.node.test.ts ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[33m 3567^[[2mms^[[22m^[[3
+2026-12-15T15:21:48.2478601Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/snapshot-fixture.node.test.ts ^[[2m(^[[22m^[[2m45 tests^[[22m^[[2m)^[[22m^[[33m 39207^[[2mms^[[22m^
+2026-12-15T15:22:19.3138335Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/snapshot.node.test.ts ^[[2m(^[[22m^[[2m63 tests^[[22m^[[2m)^[[22m^[[33m 55085^[[2mms^[[22m^[[39m
+2026-12-15T15:22:22.4134998Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/chrome.node.test.ts ^[[2m(^[[22m^[[2m76 tests^[[22m^[[2m)^[[22m^[[33m 33649^[[2mms^[[22m^[[39m
+2026-12-15T15:22:29.8168100Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/snapshot-rest.node.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 10052^[[2mms^[[22m^[[3
+2026-12-15T15:22:30.3832682Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/spec-files.node.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 134^[[2mms^[[22m^[[39m
+2026-12-15T15:22:35.0333247Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/search.node.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[33m 12150^[[2mms^[[22m^[[39m
+2026-12-15T15:22:35.6151925Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/output.node.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 154^[[2mms^[[22m^[[39m
+2026-12-15T15:22:37.6229957Z  ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/scheme.node.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 6786^[[2mms^[[22m^[[39m
+2026-12-15T15:22:37.6417412Z ^[[2m Test Files ^[[22m ^[[1m^[[32m267 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[90m (268)^[[39m
+
+2026-12-15T15:08:06.6926795Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/picker.node.test.ts ^[[2m(^[[22m^[[2m41 tests^[[22m^[[2m)^[[22m^[[33m 45627^[[2mms^[[22m^[[39m
+2026-12-15T15:08:35.8300355Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/spec-page.node.test.ts ^[[2m(^[[22m^[[2m39 tests^[[22m^[[2m)^[[22m^[[33m 27776^[[2mms^[[22m^[[39m
+2026-12-15T15:08:45.1095353Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/roadmap.node.test.ts ^[[2m(^[[22m^[[2m34 tests^[[22m^[[2m)^[[22m^[[33m 8827^[[2mms^[[22m^[[39m
+2026-12-15T15:09:07.8256012Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/components.node.test.ts ^[[2m(^[[22m^[[2m69 tests^[[22m^[[2m)^[[22m^[[33m 105501^[[2mms^[[22m^[[39m
+2026-12-15T15:09:09.1174386Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/snapshot-fixture.node.test.ts ^[[2m(^[[22m^[[2m45 tests^[[22m^[[2m)^[[22m^[[33m 23636^[[2mms^[[22m^[
+2026-12-15T15:09:11.2849643Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/spec-rendering.node.test.ts ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[33m 1944^[[2mms^[[22m^[[39
+2026-12-15T15:09:36.9538047Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/chrome.node.test.ts ^[[2m(^[[22m^[[2m76 tests^[[22m^[[2m)^[[22m^[[33m 25152^[[2mms^[[22m^[[39m
+2026-12-15T15:09:44.3219096Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/snapshot-rest.node.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 6868^[[2mms^[[22m^[[39m
+2026-12-15T15:09:53.0493467Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/snapshot.node.test.ts ^[[2m(^[[22m^[[2m63 tests^[[22m^[[2m)^[[22m^[[33m 43565^[[2mms^[[22m^[[39m
+2026-12-15T15:09:53.3086537Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/search.node.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[33m 8692^[[2mms^[[22m^[[39m
+2026-12-15T15:09:53.4582873Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/spec-files.node.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 92^[[2mms^[[22m^[[39m
+2026-12-15T15:09:53.9827704Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/output.node.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 162^[[2mms^[[22m^[[39m
+2026-12-15T15:09:58.8636732Z  ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/scheme.node.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 5235^[[2mms^[[22m^[[39m
+2026-12-15T15:09:58.8805286Z ^[[2m Test Files ^[[22m ^[[1m^[[32m266 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m2 skipped^[[39m^[[90m (268)^[[39m

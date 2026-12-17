@@ -1,0 +1,15 @@
+The two docked visual rows against their committed images, for proof-1 of #779.
+Read 2026-12-15 on material-x/search-view-window-1, with the implementation over 39a29e7ae, in Playwright's Chromium, headless, on Linux, on this
+machine and not on GitHub's runner. Each pixel that isn't equal is counted, with no threshold, so the machine's own rendering of text counts too.
+Probe: ../probes/docked-visual-rows.browser.test.ts.txt.
+The ruled fixture: no padding of the body above and below the frame. Scrolled before opening: the padding stays, and the page is scrolled to its end
+before the view opens.
+
+the ruled fixture | search-view-docked.png | size 1152,800 committed 1152,800 | pixels that differ 53874 in rows 0 to 264 | page 0 | bar top in the frame 4, header 4
+the ruled fixture | search-view-docked-forced-colors.png | size 1152,800 committed 1152,800 | pixels that differ 1743 in rows 4 to 268 | page 0 | bar top in the frame 4, header 4
+scrolled before opening | search-view-docked-forced-colors.png | size 1152,800 committed 1152,800 | pixels that differ 1713 in rows 22 to 41 | page 24 | bar top in the frame 4, header 4
+
+The top app bar at 300,20 in the docked row, as drawn under the scrim, and the host's own colour:
+the ruled fixture            page 0    169,169,162    rgb(249, 250, 239)
+the body's padding of 24px   page 24   169,169,162    rgb(245, 246, 234), during its transition
+the committed image                    161,162,154

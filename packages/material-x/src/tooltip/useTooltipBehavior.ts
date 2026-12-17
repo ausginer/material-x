@@ -23,11 +23,12 @@ const HIDE_DELAY = 1500;
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes focus and its native element, or the anchor
- * when it registers none, matches `:focus-visible`, and 500 ms into a touch
- * held on the anchor. That touch's `touchend` is cancelled, so its release
- * neither clicks the anchor nor closes the tooltip. It hides 1500 ms after
- * the pointer has left the anchor and the tooltip, focus has left them, and
- * the touch has ended.
+ * when it registers none, matches `:focus-visible`, or in a task after another
+ * popover's opening or closing gave the anchor that focus, and 500 ms into a
+ * touch held on the anchor. That touch's `touchend` is cancelled, so its
+ * release neither clicks the anchor nor closes the tooltip. It hides 1500 ms
+ * after the pointer has left the anchor and the tooltip, focus has left them,
+ * and the touch has ended.
  * Escape, a press outside and another transient tooltip that opens close it,
  * because its popover is a `hint` popover.
  *
@@ -207,7 +208,17 @@ export function useTooltipBehavior(
     update();
 
     if (focused) {
-      show();
+      // The platform refuses to show a popover while another popover's opening
+      // or closing moves focus here, and the tooltip then shows in a task.
+      try {
+        show();
+      } catch {
+        setTimeout(() => {
+          if (focused) {
+            show();
+          }
+        });
+      }
     }
   });
   host.addEventListener('focusout', ({ relatedTarget }) => {

@@ -5,7 +5,7 @@
 import { access, readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseFragment, serializeOuter } from 'parse5';
-import type { Browser, Page } from 'playwright';
+import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
 import { HERO_SNIPPETS, snippetText } from '../../src/code/snippets.ts';
@@ -297,31 +297,58 @@ describe("CC4: the code is the library's", () => {
 
 describe('CC5: long lines', () => {
   for (const path of CONTENT_PAGES) {
-    it(`should wrap each card's longest line inside the card on /${path} at 320px`, async () => {
+    it(`should wrap the longest line of each card's snippets inside the card on /${path} at 320px`, async () => {
       const page = await open(path, { width: 320 });
 
-      try {
-        const cards = await page.locator('.code-card').evaluateAll((elements) =>
-          elements.map((card) => {
-            const pre = card.querySelector('pre')!;
-            const range = document.createRange();
-            range.selectNodeContents(pre);
-            const box = card.getBoundingClientRect();
-            const right = Math.max(
-              ...[...range.getClientRects()].map((rect) => rect.right),
-            );
+      /** Reads the snippet that `card` shows. */
+      const readShown = (card: Locator) =>
+        card.evaluate((element) => {
+          const snippets = [...element.querySelectorAll('pre')];
+          const shown = snippets.filter((pre) => pre.checkVisibility());
+          const box = element.getBoundingClientRect();
 
-            return {
-              inWindow: box.left >= 0 && box.right <= innerWidth,
-              inCard: right <= box.right && pre.scrollWidth <= pre.clientWidth,
-            };
-          }),
-        );
+          return {
+            shown: shown.map((pre) => snippets.indexOf(pre)),
+            inWindow: box.left >= 0 && box.right <= innerWidth,
+            inCard: shown.every((pre) => {
+              const range = document.createRange();
+              range.selectNodeContents(pre);
+
+              return (
+                pre.scrollWidth <= pre.clientWidth &&
+                [...range.getClientRects()].every(
+                  ({ right }) => right <= box.right,
+                )
+              );
+            }),
+          };
+        });
+
+      try {
+        const cards = await page.locator('.code-card').all();
 
         expect(cards).not.toEqual([]);
-        expect(cards).toEqual(
-          cards.map(() => ({ inWindow: true, inCard: true })),
-        );
+
+        for (const card of cards) {
+          // oxlint-disable-next-line no-await-in-loop -- one page
+          const tabs = await card.locator('mx-tab').all();
+
+          // A card without tabs shows its one snippet. A script selects the
+          // tab, because the window's fixed navigation bar can cover it where
+          // it is, and Playwright doesn't scroll to an element in the window.
+          for (const [index, tab] of (tabs.length ? tabs : [null]).entries()) {
+            // oxlint-disable-next-line no-await-in-loop -- a press at a time
+            await tab?.evaluate((element: HTMLElement) => {
+              element.click();
+            });
+            // oxlint-disable-next-line no-await-in-loop -- the tab just pressed
+            await expect(readShown(card)).resolves.toEqual({
+              shown: [index],
+              inWindow: true,
+              inCard: true,
+            });
+          }
+        }
       } finally {
         await page.context().close();
       }

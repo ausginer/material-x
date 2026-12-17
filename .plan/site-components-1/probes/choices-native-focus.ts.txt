@@ -1,0 +1,9 @@
+const W=process.cwd();
+const { launchBrowser, DIST, ENGINE } = await import(W+'/packages/site/tests/support/site.ts');const { serveSite } = await import(W+'/packages/site/tests/support/serve.ts');
+const b=await launchBrowser();const s=await serveSite(DIST);console.log('engine',ENGINE);
+const p=await (await b.newContext({viewport:{width:412,height:900}})).newPage();
+await p.setContent('<div id=a style="width:300px;overflow-x:auto;padding:8px;white-space:nowrap;display:flex">'+Array.from({length:6},(_,i)=>'<button style="flex:none;width:110px">'+i+'</button>').join('')+'</div>');
+console.log('native tab order',JSON.stringify(await p.evaluate(()=>{const a=document.querySelector('#a')!;return [...a.children].map(x=>{(x as HTMLElement).focus();const q=x.getBoundingClientRect(),r=a.getBoundingClientRect();return Math.round(Math.min(q.left-r.left,r.right-q.right))})})));
+for(const path of ['components/','components/sliders/']){await p.goto(s.url+path);await p.waitForFunction(()=>customElements.get('mx-connected-button-group'));await p.waitForTimeout(500);const row=p.locator('.choices').first();await row.locator('mx-switch-button').first().click();
+ const out:any[]=[];for(const k of ['ArrowRight','ArrowRight','ArrowRight','ArrowRight','ArrowLeft','ArrowLeft','ArrowLeft','ArrowLeft']){await p.keyboard.press(k);const f=()=>row.evaluate(e=>{const x=(document.activeElement!.shadowRoot!.querySelector('.host')!).getBoundingClientRect(),a=e.getBoundingClientRect();return [Math.round(x.left-a.left),Math.round(a.right-x.right),Math.round(e.scrollLeft)]});const now=await f();await p.waitForTimeout(700);out.push([now,await f()])}console.log(path,JSON.stringify(out))}
+await b.close();await s.close();

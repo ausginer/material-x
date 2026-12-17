@@ -1,0 +1,309 @@
+# The recolour bar at 320px, read on 2026-12-17
+
+Read on repo/site-home-1 at c2910eb4a, of a fresh build of core, material-x and the site.
+The probe is probes/bar-320.ts.txt. `before` is the page with the two declarations of #818
+undone on each button's part (white-space: normal; min-inline-size: auto), `after` is the page as built.
+
+## 1. The bar and the popover by window width
+
+group: from the first button's start to the last one's end. room: the box without its padding.
+pastEdge: the last button's end past the box's edge (negative: inside). pastWindow: the same, past the window.
+
+### chromium
+chromium pages 111
+fonts Roboto400,Roboto500,Roboto700,Roboto Flex1000,Roboto Mono400,Material Symbols Outlined400
+320 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":248,"pastEdge":12.97,"pastWindow":-3.03,"boxH":240,"scroll":13},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":272,"pastEdge":-15.03,"pastWindow":-15.03,"boxH":232,"scroll":0},"doc":0}
+330 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":258,"pastEdge":2.97,"pastWindow":-13.03,"boxH":240,"scroll":3},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":282,"pastEdge":-25.03,"pastWindow":-25.03,"boxH":232,"scroll":0},"doc":0}
+340 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":268,"pastEdge":-7.03,"pastWindow":-23.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":292,"pastEdge":-35.03,"pastWindow":-35.03,"boxH":232,"scroll":0},"doc":0}
+344 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":272,"pastEdge":-11.03,"pastWindow":-27.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":296,"pastEdge":-39.03,"pastWindow":-39.03,"boxH":232,"scroll":0},"doc":0}
+350 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":278,"pastEdge":-17.03,"pastWindow":-33.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":302,"pastEdge":-45.03,"pastWindow":-45.03,"boxH":232,"scroll":0},"doc":0}
+360 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":288,"pastEdge":-27.03,"pastWindow":-43.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":312,"pastEdge":-55.03,"pastWindow":-55.03,"boxH":232,"scroll":0},"doc":0}
+362 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":290,"pastEdge":-29.03,"pastWindow":-45.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":314,"pastEdge":-57.03,"pastWindow":-57.03,"boxH":232,"scroll":0},"doc":0}
+364 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":292,"pastEdge":-31.03,"pastWindow":-47.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":316,"pastEdge":-59.03,"pastWindow":-59.03,"boxH":232,"scroll":0},"doc":0}
+366 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":294,"pastEdge":-33.03,"pastWindow":-49.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":318,"pastEdge":-61.03,"pastWindow":-61.03,"boxH":232,"scroll":0},"doc":0}
+370 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":298,"pastEdge":-37.03,"pastWindow":-53.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":322,"pastEdge":-65.03,"pastWindow":-65.03,"boxH":232,"scroll":0},"doc":0}
+375 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":303,"pastEdge":-42.03,"pastWindow":-58.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":327,"pastEdge":-70.03,"pastWindow":-70.03,"boxH":232,"scroll":0},"doc":0}
+390 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":318,"pastEdge":-57.03,"pastWindow":-73.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":342,"pastEdge":-85.03,"pastWindow":-85.03,"boxH":232,"scroll":0},"doc":0}
+412 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":340,"pastEdge":-79.03,"pastWindow":-95.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":364,"pastEdge":-107.03,"pastWindow":-107.03,"boxH":232,"scroll":0},"doc":0}
+599 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":527,"pastEdge":-116.19,"pastWindow":-132.19,"boxH":168,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":551,"pastEdge":-294.03,"pastWindow":-294.03,"boxH":232,"scroll":0},"doc":0}
+600 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":416,"pastEdge":-155.03,"pastWindow":-179.03,"boxH":196,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+700 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":516,"pastEdge":-105.19,"pastWindow":-129.19,"boxH":168,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+840 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":656,"pastEdge":-245.19,"pastWindow":-269.19,"boxH":160,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+1280 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":1080,"pastEdge":-429.19,"pastWindow":-461.19,"boxH":72,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+
+### firefox
+firefox pages 8
+fonts Roboto400,Roboto500,Roboto700,Roboto Flex1000,Roboto Mono400,Material Symbols Outlined400
+320 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":248,"pastEdge":12.95,"pastWindow":-3.05,"boxH":240,"scroll":33},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":272,"pastEdge":-15.05,"pastWindow":-15.05,"boxH":232,"scroll":0},"doc":0}
+330 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":258,"pastEdge":2.95,"pastWindow":-13.05,"boxH":240,"scroll":23},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":282,"pastEdge":-25.05,"pastWindow":-25.05,"boxH":232,"scroll":0},"doc":0}
+340 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":268,"pastEdge":-7.05,"pastWindow":-23.05,"boxH":240,"scroll":13},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":292,"pastEdge":-35.05,"pastWindow":-35.05,"boxH":232,"scroll":0},"doc":0}
+344 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":272,"pastEdge":-11.05,"pastWindow":-27.05,"boxH":240,"scroll":9},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":296,"pastEdge":-39.05,"pastWindow":-39.05,"boxH":232,"scroll":0},"doc":0}
+350 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":278,"pastEdge":-17.05,"pastWindow":-33.05,"boxH":240,"scroll":3},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":302,"pastEdge":-45.05,"pastWindow":-45.05,"boxH":232,"scroll":0},"doc":0}
+360 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":288,"pastEdge":-27.05,"pastWindow":-43.05,"boxH":240,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":312,"pastEdge":-55.05,"pastWindow":-55.05,"boxH":232,"scroll":0},"doc":0}
+362 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":290,"pastEdge":-29.05,"pastWindow":-45.05,"boxH":240,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":314,"pastEdge":-57.05,"pastWindow":-57.05,"boxH":232,"scroll":0},"doc":0}
+364 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":292,"pastEdge":-31.05,"pastWindow":-47.05,"boxH":240,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":316,"pastEdge":-59.05,"pastWindow":-59.05,"boxH":232,"scroll":0},"doc":0}
+366 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":294,"pastEdge":-33.05,"pastWindow":-49.05,"boxH":240,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":318,"pastEdge":-61.05,"pastWindow":-61.05,"boxH":232,"scroll":0},"doc":0}
+370 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":298,"pastEdge":-37.05,"pastWindow":-53.05,"boxH":204,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":322,"pastEdge":-65.05,"pastWindow":-65.05,"boxH":232,"scroll":0},"doc":0}
+375 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":303,"pastEdge":-42.05,"pastWindow":-58.05,"boxH":204,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":327,"pastEdge":-70.05,"pastWindow":-70.05,"boxH":232,"scroll":0},"doc":0}
+390 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":318,"pastEdge":-57.05,"pastWindow":-73.05,"boxH":204,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":342,"pastEdge":-85.05,"pastWindow":-85.05,"boxH":232,"scroll":0},"doc":0}
+412 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":340,"pastEdge":-79.05,"pastWindow":-95.05,"boxH":204,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":364,"pastEdge":-107.05,"pastWindow":-107.05,"boxH":232,"scroll":0},"doc":0}
+599 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":527,"pastEdge":-116.2,"pastWindow":-132.2,"boxH":168,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":551,"pastEdge":-294.05,"pastWindow":-294.05,"boxH":232,"scroll":0},"doc":0}
+600 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":416,"pastEdge":-155.05,"pastWindow":-179.05,"boxH":196,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+700 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":516,"pastEdge":-105.2,"pastWindow":-129.2,"boxH":168,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+840 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":656,"pastEdge":-245.2,"pastWindow":-269.2,"boxH":160,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+1280 {"bar":{"group":280.95,"widths":"98.62/77.88/100.45","room":1080,"pastEdge":-429.2,"pastWindow":-461.2,"boxH":72,"scroll":0},"popover":{"group":280.95,"widths":"98.62/77.88/100.45","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+
+### webkit
+webkit pages 8
+fonts Roboto400,Roboto500,Roboto700,Roboto Flex1000,Roboto Mono400,Material Symbols Outlined400
+320 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":248,"pastEdge":12.97,"pastWindow":-3.03,"boxH":240,"scroll":13},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":272,"pastEdge":-15.03,"pastWindow":-15.03,"boxH":232,"scroll":0},"doc":0}
+330 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":258,"pastEdge":2.97,"pastWindow":-13.03,"boxH":240,"scroll":3},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":282,"pastEdge":-25.03,"pastWindow":-25.03,"boxH":232,"scroll":0},"doc":0}
+340 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":268,"pastEdge":-7.03,"pastWindow":-23.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":292,"pastEdge":-35.03,"pastWindow":-35.03,"boxH":232,"scroll":0},"doc":0}
+344 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":272,"pastEdge":-11.03,"pastWindow":-27.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":296,"pastEdge":-39.03,"pastWindow":-39.03,"boxH":232,"scroll":0},"doc":0}
+350 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":278,"pastEdge":-17.03,"pastWindow":-33.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":302,"pastEdge":-45.03,"pastWindow":-45.03,"boxH":232,"scroll":0},"doc":0}
+360 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":288,"pastEdge":-27.03,"pastWindow":-43.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":312,"pastEdge":-55.03,"pastWindow":-55.03,"boxH":232,"scroll":0},"doc":0}
+362 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":290,"pastEdge":-29.03,"pastWindow":-45.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":314,"pastEdge":-57.03,"pastWindow":-57.03,"boxH":232,"scroll":0},"doc":0}
+364 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":292,"pastEdge":-31.03,"pastWindow":-47.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":316,"pastEdge":-59.03,"pastWindow":-59.03,"boxH":232,"scroll":0},"doc":0}
+366 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":294,"pastEdge":-33.03,"pastWindow":-49.03,"boxH":240,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":318,"pastEdge":-61.03,"pastWindow":-61.03,"boxH":232,"scroll":0},"doc":0}
+370 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":298,"pastEdge":-37.03,"pastWindow":-53.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":322,"pastEdge":-65.03,"pastWindow":-65.03,"boxH":232,"scroll":0},"doc":0}
+375 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":303,"pastEdge":-42.03,"pastWindow":-58.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":327,"pastEdge":-70.03,"pastWindow":-70.03,"boxH":232,"scroll":0},"doc":0}
+390 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":318,"pastEdge":-57.03,"pastWindow":-73.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":342,"pastEdge":-85.03,"pastWindow":-85.03,"boxH":232,"scroll":0},"doc":0}
+412 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":340,"pastEdge":-79.03,"pastWindow":-95.03,"boxH":204,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":364,"pastEdge":-107.03,"pastWindow":-107.03,"boxH":232,"scroll":0},"doc":0}
+599 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":527,"pastEdge":-116.19,"pastWindow":-132.19,"boxH":168,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":551,"pastEdge":-294.03,"pastWindow":-294.03,"boxH":232,"scroll":0},"doc":0}
+600 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":416,"pastEdge":-155.03,"pastWindow":-179.03,"boxH":196,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+700 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":516,"pastEdge":-105.19,"pastWindow":-129.19,"boxH":168,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+840 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":656,"pastEdge":-245.19,"pastWindow":-269.19,"boxH":160,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+1280 {"bar":{"group":280.97,"widths":"98.59/77.89/100.48","room":1080,"pastEdge":-429.19,"pastWindow":-461.19,"boxH":72,"scroll":0},"popover":{"group":280.97,"widths":"98.59/77.89/100.48","room":281,"pastEdge":-24,"pastWindow":-40,"boxH":232,"scroll":0},"doc":0}
+
+## 2. Every button whose width or place #818 changes
+
+Chromium: the 111 pages. Firefox and WebKit: 8 pages. 16 widths from 320px to 1280px.
+Each line: page@width before->after [what it was outside of -> what it is outside of].
+
+### chromium
+CHANGED mx-link-button:open_in_new Original on m3.mat@component-links#1
+    components/app-bars/@320 224->224.9 [ -> ]
+    components/badges/@320 224->224.9 [ -> ]
+    components/button-groups/@320 224->224.9 [ -> ]
+    components/buttons/@320 224->224.9 [ -> ]
+    components/cards/@320 224->224.9 [ -> ]
+    components/checkbox/@320 224->224.9 [ -> ]
+    components/chips/@320 224->224.9 [ -> ]
+    components/dialogs/@320 224->224.9 [ -> ]
+    +19
+CHANGED mx-link-button:starGitHub 8@mx-top-app-bar#1
+    components/app-bars/@840 106->117.6 [ -> ]
+    components/app-bars/@1024 106->117.6 [ -> ]
+    components/app-bars/@1199 106->117.6 [ -> ]
+    components/app-bars/@1280 106->117.6 [ -> ]
+    components/badges/@840 106->117.6 [ -> ]
+    components/badges/@1024 106->117.6 [ -> ]
+    components/badges/@1199 106->117.6 [ -> ]
+    components/badges/@1280 106->117.6 [ -> ]
+    +436
+same mx-icon-button:keyboard_arrow_down@host#10
+    components/split-button/@320 96->96 [WINDOW -> WINDOW]
+same mx-icon-button:keyboard_arrow_down@host#11
+    components/split-button/@320 136->136 [WINDOW -> WINDOW]
+    components/split-button/@340 136->136 [WINDOW -> WINDOW]
+    components/split-button/@360 136->136 [WINDOW -> WINDOW]
+    components/split-button/@364 136->136 [WINDOW -> WINDOW]
+    components/split-button/@375 136->136 [WINDOW -> WINDOW]
+    components/split-button/@390 136->136 [WINDOW -> WINDOW]
+    components/split-button/@412 136->136 [WINDOW -> WINDOW]
+CHANGED mx-switch-button:Tonal spot@mx-connected-button-group#1
+    @320 66.9->98.6 [ -> ]
+    @340 85.6->98.6 [ -> ]
+    @480 75.8->98.6 [ -> ]
+    @600 83.8->98.6 [ -> ]
+CHANGED mx-switch-button:Expressive@mx-connected-button-group#1
+    @320 100.5->100.5 [ -> outside recolour by 13.0;]
+
+### firefox
+CHANGED mx-link-button:open_in_new Original on m3.mat@component-links#1
+    components/buttons/@320 224->224.9 [ -> ]
+    components/sliders/@320 224->224.9 [ -> ]
+CHANGED mx-link-button:starGitHub 8@mx-top-app-bar#1
+    components/buttons/@840 105.9->117.6 [ -> ]
+    components/buttons/@1024 105.9->117.6 [ -> ]
+    components/buttons/@1199 105.9->117.6 [ -> ]
+    components/buttons/@1280 105.9->117.6 [ -> ]
+    components/@840 105.9->117.6 [ -> ]
+    components/@1024 105.9->117.6 [ -> ]
+    components/@1199 105.9->117.6 [ -> ]
+    components/@1280 105.9->117.6 [ -> ]
+    +24
+CHANGED mx-switch-button:Tonal spot@mx-connected-button-group#1
+    @320 66.9->98.6 [ -> ]
+    @340 85.7->98.6 [ -> ]
+    @480 75.8->98.6 [ -> ]
+    @600 83.8->98.6 [ -> ]
+CHANGED mx-switch-button:Expressive@mx-connected-button-group#1
+    @320 100.5->100.4 [ -> outside recolour by 12.9;]
+
+### webkit
+CHANGED mx-link-button:open_in_new Original on m3.mat@component-links#1
+    components/buttons/@320 224->224.9 [ -> ]
+    components/sliders/@320 224->224.9 [ -> ]
+CHANGED mx-link-button:starGitHub 8@mx-top-app-bar#1
+    components/buttons/@840 106->117.6 [ -> ]
+    components/buttons/@1024 106->117.6 [ -> ]
+    components/buttons/@1199 106->117.6 [ -> ]
+    components/buttons/@1280 106->117.6 [ -> ]
+    components/@840 106->117.6 [ -> ]
+    components/@1024 106->117.6 [ -> ]
+    components/@1199 106->117.6 [ -> ]
+    components/@1280 106->117.6 [ -> ]
+    +24
+CHANGED mx-switch-button:Tonal spot@mx-connected-button-group#1
+    @320 66.9->98.6 [ -> ]
+    @340 85.6->98.6 [ -> ]
+    @480 75.8->98.6 [ -> ]
+    @600 83.8->98.6 [ -> ]
+CHANGED mx-switch-button:Expressive@mx-connected-button-group#1
+    @320 100.5->100.5 [ -> outside recolour by 13.0;]
+
+No page's document is wider than the window because of #818: each width past the window is the same before and after.
+
+## 3. The trial: the spaces of the variants' buttons below 360px
+
+pastContent: the last button's end past the box's padding edge. `fallback`: Google's fonts blocked.
+
+chromium web fonts space 16 window 320 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":33,"pastBox":13},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":9,"pastBox":-15}}
+chromium web fonts space 16 window 340 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":13,"pastBox":-7},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-11,"pastBox":-35}}
+chromium web fonts space 16 window 359 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-6,"pastBox":-26},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-30,"pastBox":-54}}
+chromium web fonts space 16 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+chromium web fonts space 12 window 320 {".recolour":{"group":257,"minW":69.9,"h":40,"pastContent":9,"pastBox":-11},"#picker":{"group":257,"minW":69.9,"h":40,"pastContent":-15,"pastBox":-39}}
+chromium web fonts space 12 window 340 {".recolour":{"group":257,"minW":69.9,"h":40,"pastContent":-11,"pastBox":-31},"#picker":{"group":257,"minW":69.9,"h":40,"pastContent":-35,"pastBox":-59}}
+chromium web fonts space 12 window 359 {".recolour":{"group":257,"minW":69.9,"h":40,"pastContent":-30,"pastBox":-50},"#picker":{"group":257,"minW":69.9,"h":40,"pastContent":-54,"pastBox":-78}}
+chromium web fonts space 12 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+chromium web fonts space 10 window 320 {".recolour":{"group":245,"minW":65.9,"h":40,"pastContent":-3,"pastBox":-23},"#picker":{"group":245,"minW":65.9,"h":40,"pastContent":-27,"pastBox":-51}}
+chromium web fonts space 10 window 340 {".recolour":{"group":245,"minW":65.9,"h":40,"pastContent":-23,"pastBox":-43},"#picker":{"group":245,"minW":65.9,"h":40,"pastContent":-47,"pastBox":-71}}
+chromium web fonts space 10 window 359 {".recolour":{"group":245,"minW":65.9,"h":40,"pastContent":-42,"pastBox":-62},"#picker":{"group":245,"minW":65.9,"h":40,"pastContent":-66,"pastBox":-90}}
+chromium web fonts space 10 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+chromium web fonts space 8 window 320 {".recolour":{"group":233,"minW":61.9,"h":40,"pastContent":-15,"pastBox":-35},"#picker":{"group":233,"minW":61.9,"h":40,"pastContent":-39,"pastBox":-63}}
+chromium web fonts space 8 window 340 {".recolour":{"group":233,"minW":61.9,"h":40,"pastContent":-35,"pastBox":-55},"#picker":{"group":233,"minW":61.9,"h":40,"pastContent":-59,"pastBox":-83}}
+chromium web fonts space 8 window 359 {".recolour":{"group":233,"minW":61.9,"h":40,"pastContent":-54,"pastBox":-74},"#picker":{"group":233,"minW":61.9,"h":40,"pastContent":-78,"pastBox":-102}}
+chromium web fonts space 8 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+chromium fallback space 16 window 320 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":31.1,"pastBox":11.1},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":7.1,"pastBox":-16.9}}
+chromium fallback space 16 window 340 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":11.1,"pastBox":-8.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-12.9,"pastBox":-36.9}}
+chromium fallback space 16 window 359 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-7.9,"pastBox":-27.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-31.9,"pastBox":-55.9}}
+chromium fallback space 16 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+chromium fallback space 12 window 320 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":7.1,"pastBox":-12.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-16.9,"pastBox":-40.9}}
+chromium fallback space 12 window 340 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":-12.9,"pastBox":-32.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-36.9,"pastBox":-60.9}}
+chromium fallback space 12 window 359 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":-31.9,"pastBox":-51.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-55.9,"pastBox":-79.9}}
+chromium fallback space 12 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+chromium fallback space 10 window 320 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-4.9,"pastBox":-24.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-28.9,"pastBox":-52.9}}
+chromium fallback space 10 window 340 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-24.9,"pastBox":-44.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-48.9,"pastBox":-72.9}}
+chromium fallback space 10 window 359 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-43.9,"pastBox":-63.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-67.9,"pastBox":-91.9}}
+chromium fallback space 10 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+chromium fallback space 8 window 320 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-16.9,"pastBox":-36.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-40.9,"pastBox":-64.9}}
+chromium fallback space 8 window 340 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-36.9,"pastBox":-56.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-60.9,"pastBox":-84.9}}
+chromium fallback space 8 window 359 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-55.9,"pastBox":-75.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-79.9,"pastBox":-103.9}}
+chromium fallback space 8 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+
+firefox web fonts space 16 window 320 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":32.9,"pastBox":12.9},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":8.9,"pastBox":-15.1}}
+firefox web fonts space 16 window 340 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":12.9,"pastBox":-7.1},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":-11.1,"pastBox":-35.1}}
+firefox web fonts space 16 window 359 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":-6.1,"pastBox":-26.1},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":-30.1,"pastBox":-54.1}}
+firefox web fonts space 16 window 360 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":-7.1,"pastBox":-27.1},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":-31.1,"pastBox":-55.1}}
+firefox web fonts space 12 window 320 {".recolour":{"group":256.9,"minW":69.9,"h":40,"pastContent":8.9,"pastBox":-11.1},"#picker":{"group":256.9,"minW":69.9,"h":40,"pastContent":-15.1,"pastBox":-39.1}}
+firefox web fonts space 12 window 340 {".recolour":{"group":256.9,"minW":69.9,"h":40,"pastContent":-11.1,"pastBox":-31.1},"#picker":{"group":256.9,"minW":69.9,"h":40,"pastContent":-35.1,"pastBox":-59.1}}
+firefox web fonts space 12 window 359 {".recolour":{"group":256.9,"minW":69.9,"h":40,"pastContent":-30.1,"pastBox":-50.1},"#picker":{"group":256.9,"minW":69.9,"h":40,"pastContent":-54.1,"pastBox":-78.1}}
+firefox web fonts space 12 window 360 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":-7.1,"pastBox":-27.1},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":-31.1,"pastBox":-55.1}}
+firefox web fonts space 10 window 320 {".recolour":{"group":244.9,"minW":65.9,"h":40,"pastContent":-3.1,"pastBox":-23.1},"#picker":{"group":244.9,"minW":65.9,"h":40,"pastContent":-27.1,"pastBox":-51.1}}
+firefox web fonts space 10 window 340 {".recolour":{"group":244.9,"minW":65.9,"h":40,"pastContent":-23.1,"pastBox":-43.1},"#picker":{"group":244.9,"minW":65.9,"h":40,"pastContent":-47.1,"pastBox":-71.1}}
+firefox web fonts space 10 window 359 {".recolour":{"group":244.9,"minW":65.9,"h":40,"pastContent":-42.1,"pastBox":-62.1},"#picker":{"group":244.9,"minW":65.9,"h":40,"pastContent":-66.1,"pastBox":-90.1}}
+firefox web fonts space 10 window 360 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":-7.1,"pastBox":-27.1},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":-31.1,"pastBox":-55.1}}
+firefox web fonts space 8 window 320 {".recolour":{"group":232.9,"minW":61.9,"h":40,"pastContent":-15.1,"pastBox":-35.1},"#picker":{"group":232.9,"minW":61.9,"h":40,"pastContent":-39.1,"pastBox":-63.1}}
+firefox web fonts space 8 window 340 {".recolour":{"group":232.9,"minW":61.9,"h":40,"pastContent":-35.1,"pastBox":-55.1},"#picker":{"group":232.9,"minW":61.9,"h":40,"pastContent":-59.1,"pastBox":-83.1}}
+firefox web fonts space 8 window 359 {".recolour":{"group":232.9,"minW":61.9,"h":40,"pastContent":-54.1,"pastBox":-74.1},"#picker":{"group":232.9,"minW":61.9,"h":40,"pastContent":-78.1,"pastBox":-102.1}}
+firefox web fonts space 8 window 360 {".recolour":{"group":280.9,"minW":77.9,"h":40,"pastContent":-7.1,"pastBox":-27.1},"#picker":{"group":280.9,"minW":77.9,"h":40,"pastContent":-31.1,"pastBox":-55.1}}
+firefox fallback space 16 window 320 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":31.1,"pastBox":11.1},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":7.1,"pastBox":-16.9}}
+firefox fallback space 16 window 340 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":11.1,"pastBox":-8.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-12.9,"pastBox":-36.9}}
+firefox fallback space 16 window 359 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-7.9,"pastBox":-27.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-31.9,"pastBox":-55.9}}
+firefox fallback space 16 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+firefox fallback space 12 window 320 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":7.1,"pastBox":-12.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-16.9,"pastBox":-40.9}}
+firefox fallback space 12 window 340 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":-12.9,"pastBox":-32.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-36.9,"pastBox":-60.9}}
+firefox fallback space 12 window 359 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":-31.9,"pastBox":-51.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-55.9,"pastBox":-79.9}}
+firefox fallback space 12 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+firefox fallback space 10 window 320 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-4.9,"pastBox":-24.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-28.9,"pastBox":-52.9}}
+firefox fallback space 10 window 340 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-24.9,"pastBox":-44.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-48.9,"pastBox":-72.9}}
+firefox fallback space 10 window 359 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-43.9,"pastBox":-63.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-67.9,"pastBox":-91.9}}
+firefox fallback space 10 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+firefox fallback space 8 window 320 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-16.9,"pastBox":-36.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-40.9,"pastBox":-64.9}}
+firefox fallback space 8 window 340 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-36.9,"pastBox":-56.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-60.9,"pastBox":-84.9}}
+firefox fallback space 8 window 359 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-55.9,"pastBox":-75.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-79.9,"pastBox":-103.9}}
+firefox fallback space 8 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+
+webkit web fonts space 16 window 320 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":33,"pastBox":13},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":9,"pastBox":-15}}
+webkit web fonts space 16 window 340 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":13,"pastBox":-7},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-11,"pastBox":-35}}
+webkit web fonts space 16 window 359 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-6,"pastBox":-26},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-30,"pastBox":-54}}
+webkit web fonts space 16 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+webkit web fonts space 12 window 320 {".recolour":{"group":257,"minW":69.9,"h":40,"pastContent":9,"pastBox":-11},"#picker":{"group":257,"minW":69.9,"h":40,"pastContent":-15,"pastBox":-39}}
+webkit web fonts space 12 window 340 {".recolour":{"group":257,"minW":69.9,"h":40,"pastContent":-11,"pastBox":-31},"#picker":{"group":257,"minW":69.9,"h":40,"pastContent":-35,"pastBox":-59}}
+webkit web fonts space 12 window 359 {".recolour":{"group":257,"minW":69.9,"h":40,"pastContent":-30,"pastBox":-50},"#picker":{"group":257,"minW":69.9,"h":40,"pastContent":-54,"pastBox":-78}}
+webkit web fonts space 12 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+webkit web fonts space 10 window 320 {".recolour":{"group":245,"minW":65.9,"h":40,"pastContent":-3,"pastBox":-23},"#picker":{"group":245,"minW":65.9,"h":40,"pastContent":-27,"pastBox":-51}}
+webkit web fonts space 10 window 340 {".recolour":{"group":245,"minW":65.9,"h":40,"pastContent":-23,"pastBox":-43},"#picker":{"group":245,"minW":65.9,"h":40,"pastContent":-47,"pastBox":-71}}
+webkit web fonts space 10 window 359 {".recolour":{"group":245,"minW":65.9,"h":40,"pastContent":-42,"pastBox":-62},"#picker":{"group":245,"minW":65.9,"h":40,"pastContent":-66,"pastBox":-90}}
+webkit web fonts space 10 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+webkit web fonts space 8 window 320 {".recolour":{"group":233,"minW":61.9,"h":40,"pastContent":-15,"pastBox":-35},"#picker":{"group":233,"minW":61.9,"h":40,"pastContent":-39,"pastBox":-63}}
+webkit web fonts space 8 window 340 {".recolour":{"group":233,"minW":61.9,"h":40,"pastContent":-35,"pastBox":-55},"#picker":{"group":233,"minW":61.9,"h":40,"pastContent":-59,"pastBox":-83}}
+webkit web fonts space 8 window 359 {".recolour":{"group":233,"minW":61.9,"h":40,"pastContent":-54,"pastBox":-74},"#picker":{"group":233,"minW":61.9,"h":40,"pastContent":-78,"pastBox":-102}}
+webkit web fonts space 8 window 360 {".recolour":{"group":281,"minW":77.9,"h":40,"pastContent":-7,"pastBox":-27},"#picker":{"group":281,"minW":77.9,"h":40,"pastContent":-31,"pastBox":-55}}
+webkit fallback space 16 window 320 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":31.1,"pastBox":11.1},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":7.1,"pastBox":-16.9}}
+webkit fallback space 16 window 340 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":11.1,"pastBox":-8.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-12.9,"pastBox":-36.9}}
+webkit fallback space 16 window 359 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-7.9,"pastBox":-27.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-31.9,"pastBox":-55.9}}
+webkit fallback space 16 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+webkit fallback space 12 window 320 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":7.1,"pastBox":-12.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-16.9,"pastBox":-40.9}}
+webkit fallback space 12 window 340 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":-12.9,"pastBox":-32.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-36.9,"pastBox":-60.9}}
+webkit fallback space 12 window 359 {".recolour":{"group":255.1,"minW":68.8,"h":40,"pastContent":-31.9,"pastBox":-51.9},"#picker":{"group":255.1,"minW":68.8,"h":40,"pastContent":-55.9,"pastBox":-79.9}}
+webkit fallback space 12 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+webkit fallback space 10 window 320 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-4.9,"pastBox":-24.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-28.9,"pastBox":-52.9}}
+webkit fallback space 10 window 340 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-24.9,"pastBox":-44.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-48.9,"pastBox":-72.9}}
+webkit fallback space 10 window 359 {".recolour":{"group":243.1,"minW":64.8,"h":40,"pastContent":-43.9,"pastBox":-63.9},"#picker":{"group":243.1,"minW":64.8,"h":40,"pastContent":-67.9,"pastBox":-91.9}}
+webkit fallback space 10 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+webkit fallback space 8 window 320 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-16.9,"pastBox":-36.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-40.9,"pastBox":-64.9}}
+webkit fallback space 8 window 340 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-36.9,"pastBox":-56.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-60.9,"pastBox":-84.9}}
+webkit fallback space 8 window 359 {".recolour":{"group":231.1,"minW":60.8,"h":40,"pastContent":-55.9,"pastBox":-75.9},"#picker":{"group":231.1,"minW":60.8,"h":40,"pastContent":-79.9,"pastBox":-103.9}}
+webkit fallback space 8 window 360 {".recolour":{"group":279.1,"minW":76.8,"h":40,"pastContent":-8.9,"pastBox":-28.9},"#picker":{"group":279.1,"minW":76.8,"h":40,"pastContent":-32.9,"pastBox":-56.9}}
+
+## 4. The rows with the trial of 8px in the style sheet
+
+Chromium: home, picker, code-card and components.node.test.ts: 242 passed (242).
+HM10 in the three engines, with the trial: 24 passed (24).
+HM10 in the three engines, without it: 3 failed, 21 passed. The three are / at 320px, one for each engine:
+  "div > div.controls", "mx-connected-button-group > mx-connected-button-group."
+
+## 5. Sideways scrolling of the spec pages, which #818 doesn't change
+
+over: the document's width past the window's. out: the first elements past the window outside a scroll area.
+
+chromium spec/components/cards/ 360 doc {"over":69,"scrolled":69,"out":["a. https://m3.material.io/components/cards/","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+chromium spec/components/cards/ 840 doc {"over":0,"scrolled":0,"out":[]}
+chromium spec/components/buttons/ 360 doc {"over":184,"scrolled":184,"out":["a. https://m3.material.io/components/button","code. md.comp.button.elevated.hovered.containe","code. md.comp.button.filled.hovered.container.","code. md.comp.button.tonal.hovered.container.e"]}
+chromium spec/components/buttons/ 840 doc {"over":72,"scrolled":72,"out":["code. md.comp.button.elevated.hovered.containe","code. md.comp.button.filled.hovered.container.","code. md.comp.button.tonal.hovered.container.e"]}
+chromium spec/foundations/layout/scaffold/ 360 doc {"over":507,"scrolled":500,"out":["a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+chromium spec/foundations/layout/scaffold/ 840 doc {"over":395,"scrolled":395,"out":["a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+firefox spec/components/cards/ 360 doc {"over":0,"scrolled":0,"out":[]}
+firefox spec/components/cards/ 840 doc {"over":0,"scrolled":0,"out":[]}
+firefox spec/components/buttons/ 360 doc {"over":184,"scrolled":183.81666564941406,"out":["code. md.comp.button.elevated.hovered.containe","code. md.comp.button.filled.hovered.container.","code. md.comp.button.tonal.hovered.container.e"]}
+firefox spec/components/buttons/ 840 doc {"over":72,"scrolled":71.81666564941406,"out":["code. md.comp.button.elevated.hovered.containe","code. md.comp.button.filled.hovered.container.","code. md.comp.button.tonal.hovered.container.e"]}
+firefox spec/foundations/layout/scaffold/ 360 doc {"over":507,"scrolled":500,"out":["a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+firefox spec/foundations/layout/scaffold/ 840 doc {"over":395,"scrolled":395.2833251953125,"out":["a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+webkit spec/components/cards/ 360 doc {"over":69,"scrolled":69,"out":["a. https://m3.material.io/components/cards/","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+webkit spec/components/cards/ 840 doc {"over":0,"scrolled":0,"out":[]}
+webkit spec/components/buttons/ 360 doc {"over":184,"scrolled":184,"out":["a. https://m3.material.io/components/button","code. md.comp.button.elevated.hovered.containe","code. md.comp.button.filled.hovered.container.","code. md.comp.button.tonal.hovered.container.e"]}
+webkit spec/components/buttons/ 840 doc {"over":72,"scrolled":72,"out":["code. md.comp.button.elevated.hovered.containe","code. md.comp.button.filled.hovered.container.","code. md.comp.button.tonal.hovered.container.e"]}
+webkit spec/foundations/layout/scaffold/ 360 doc {"over":507,"scrolled":500,"out":["a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+webkit spec/foundations/layout/scaffold/ 840 doc {"over":395,"scrolled":395,"out":["a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v","a. https://firebasestorage.googleapis.com/v"]}
+
+In Chromium, each page loaded at the width:
+spec pages wider than the window at 360px: 66 of 80, at most by 507px
+spec pages wider than the window at 840px: 18 of 80, at most by 395px
+spec pages wider than the window at 1280px: 0 of 80, at most by 0px
+
+## 6. Two widths that the ruling compares, in Chromium
+
+The bar's group with size="xsmall" on it and its buttons, at 320px: 257.0px wide, 32px high.
+The filter's row on /components/: 557.4px wide.

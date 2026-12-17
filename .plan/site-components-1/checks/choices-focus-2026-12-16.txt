@@ -1,0 +1,155 @@
+# The room for the focus indicator of a choice, in the same build as choices-labels-2026-12-16.txt. The indicator takes 5px beside the box.
+
+# 1. The last choice of the page's first row, after End. roomAtEnd: between its box and the row's edge once the row is scrolled to its end.
+# head: as built. nowrap: `.choices{white-space:nowrap}`. wide: the same, and the group as wide as its content (`inline-size:max-content`, at least the row).
+# In Firefox the script's press didn't focus the choice, so only roomAtEnd counts there.
+# Script: ../probes/choices-end.ts.txt
+
+engine chromium
+head 360 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.4,"roomAtEnd":-0.4,"over":0}
+head 599 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":8,"roomAtEnd":8,"over":0}
+head 360 components/buttons/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.2,"roomAtEnd":-0.2,"over":0}
+nowrap 360 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.4,"roomAtEnd":-0.4,"over":0}
+nowrap 599 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":1.6,"roomAtEnd":1.6,"over":0}
+nowrap 360 components/buttons/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.2,"roomAtEnd":-0.2,"over":0}
+wide 360 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":7.6,"roomAtEnd":7.6,"over":0}
+wide 599 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":1.6,"roomAtEnd":7.6,"over":0}
+wide 360 components/buttons/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":7.8,"roomAtEnd":7.8,"over":0}
+
+engine firefox
+head 360 components/ {"focused":false,"ring":3,"style":"none","roomAtFocus":-195.3,"roomAtEnd":0,"over":0}
+head 599 components/ {"focused":false,"ring":3,"style":"none","roomAtFocus":8,"roomAtEnd":8,"over":0}
+head 360 components/buttons/ {"focused":false,"ring":3,"style":"none","roomAtFocus":-100.2,"roomAtEnd":0,"over":0}
+nowrap 360 components/ {"focused":false,"ring":3,"style":"none","roomAtFocus":-237.3,"roomAtEnd":0,"over":0}
+nowrap 599 components/ {"focused":false,"ring":3,"style":"none","roomAtFocus":1.7,"roomAtEnd":1.7,"over":0}
+nowrap 360 components/buttons/ {"focused":false,"ring":3,"style":"none","roomAtFocus":-100.2,"roomAtEnd":0,"over":0}
+wide 360 components/ {"focused":false,"ring":3,"style":"none","roomAtFocus":-237.3,"roomAtEnd":8,"over":0}
+wide 599 components/ {"focused":false,"ring":3,"style":"none","roomAtFocus":1.8,"roomAtEnd":8,"over":0}
+wide 360 components/buttons/ {"focused":false,"ring":3,"style":"none","roomAtFocus":-100.2,"roomAtEnd":8,"over":0}
+
+engine webkit
+head 360 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.4,"roomAtEnd":-0.4,"over":0}
+head 599 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":8,"roomAtEnd":8,"over":0}
+head 360 components/buttons/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.2,"roomAtEnd":-0.2,"over":0}
+nowrap 360 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.4,"roomAtEnd":-0.4,"over":0}
+nowrap 599 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":1.6,"roomAtEnd":1.6,"over":0}
+nowrap 360 components/buttons/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":-0.2,"roomAtEnd":-0.2,"over":0}
+wide 360 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":7.6,"roomAtEnd":7.6,"over":0}
+wide 599 components/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":1.6,"roomAtEnd":7.6,"over":0}
+wide 360 components/buttons/ {"focused":true,"ring":5,"style":"solid","roomAtFocus":7.8,"roomAtEnd":7.8,"over":0}
+
+# 2. Every choice of every row, by the arrow keys, forward and back. least: the smallest room between a focused choice and the row's edge.
+# fonts: Google's fonts loaded. fallback: every request to another origin refused, as the rows do. lines: labels on more than one line.
+# all: `.choices{white-space:nowrap;scroll-padding-inline:8px}` and `.choices>*{inline-size:max-content}`.
+# Script: ../probes/choices-arrow-keys.ts.txt
+
+engine chromium
+fonts head 360 components/ 0 [{"least":-107.2,"ring":5,"seen":"5/5","lines":["In progress 0","Not started 6"]}]
+fonts head 360 components/buttons/ 0 [{"least":-31.2,"ring":5,"seen":"5/5"},{"least":-29,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts head 360 components/sliders/ 0 [{"least":-20.1,"ring":5,"seen":"5/5","lines":["Extra small"]}]
+fonts head 412 components/ 0 [{"least":-55.2,"ring":5,"seen":"5/5","lines":["In progress 0","Not started 6"]}]
+fonts head 412 components/buttons/ 0 [{"least":-48.2,"ring":5,"seen":"5/5"},{"least":-51.9,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts head 412 components/sliders/ 0 [{"least":-42.9,"ring":5,"seen":"5/5","lines":["Extra small"]}]
+fonts head 599 components/ 0 [{"least":8,"ring":5,"seen":"5/5","lines":["In progress 0","Not started 6"]}]
+fonts head 599 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts head 599 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts head 700 components/ 0 [{"least":8,"ring":5,"seen":"5/5","lines":["In progress 0","Not started 6"]}]
+fonts head 700 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts head 700 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts head 840 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts head 840 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts head 840 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5","lines":["Extra small"]}]
+fonts nowrap 360 components/ 0 [{"least":-14.4,"ring":5,"seen":"5/5"}]
+fonts nowrap 360 components/buttons/ 0 [{"least":-31.2,"ring":5,"seen":"5/5"},{"least":-29,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts nowrap 360 components/sliders/ 0 [{"least":-56,"ring":5,"seen":"5/5"}]
+fonts nowrap 412 components/ 0 [{"least":-97.2,"ring":5,"seen":"5/5"}]
+fonts nowrap 412 components/buttons/ 0 [{"least":-48.2,"ring":5,"seen":"5/5"},{"least":-51.9,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts nowrap 412 components/sliders/ 0 [{"least":-71,"ring":5,"seen":"5/5"}]
+fonts nowrap 599 components/ 0 [{"least":1.6,"ring":5,"seen":"5/5"}]
+fonts nowrap 599 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts nowrap 599 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts nowrap 700 components/ 0 [{"least":6.6,"ring":5,"seen":"5/5"}]
+fonts nowrap 700 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts nowrap 700 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts nowrap 840 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts nowrap 840 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts nowrap 840 components/sliders/ 0 [{"least":-18.9,"ring":5,"seen":"5/5"}]
+fonts all 360 components/ 0 [{"least":-14.4,"ring":5,"seen":"5/5"}]
+fonts all 360 components/buttons/ 0 [{"least":-31.6,"ring":5,"seen":"5/5"},{"least":-34.1,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts all 360 components/sliders/ 0 [{"least":-56,"ring":5,"seen":"5/5"}]
+fonts all 412 components/ 0 [{"least":-105.2,"ring":5,"seen":"5/5"}]
+fonts all 412 components/buttons/ 0 [{"least":-48.2,"ring":5,"seen":"5/5"},{"least":-51.9,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts all 412 components/sliders/ 0 [{"least":-79,"ring":5,"seen":"5/5"}]
+fonts all 599 components/ 0 [{"least":1.6,"ring":5,"seen":"5/5"}]
+fonts all 599 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts all 599 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts all 700 components/ 0 [{"least":6.6,"ring":5,"seen":"5/5"}]
+fonts all 700 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts all 700 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts all 840 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fonts all 840 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fonts all 840 components/sliders/ 0 [{"least":-18.9,"ring":5,"seen":"5/5"}]
+fallback head 360 components/ 0 [{"least":-97.9,"ring":5,"seen":"5/5","lines":["In progress 0","Not started 6"]}]
+fallback head 360 components/buttons/ 0 [{"least":-30.4,"ring":5,"seen":"5/5"},{"least":-26.8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback head 360 components/sliders/ 0 [{"least":-17.8,"ring":5,"seen":"5/5","lines":["Extra small"]}]
+fallback head 412 components/ 0 [{"least":-45.9,"ring":5,"seen":"5/5","lines":["In progress 0","Not started 6"]}]
+fallback head 412 components/buttons/ 0 [{"least":-46.4,"ring":5,"seen":"5/5"},{"least":-49.9,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback head 412 components/sliders/ 0 [{"least":-40.5,"ring":5,"seen":"5/5","lines":["Extra small"]}]
+fallback head 599 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback head 599 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback head 599 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback head 700 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback head 700 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback head 700 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback head 840 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback head 840 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback head 840 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5","lines":["Extra small"]}]
+fallback nowrap 360 components/ 0 [{"least":-101.2,"ring":5,"seen":"5/5"}]
+fallback nowrap 360 components/buttons/ 0 [{"least":-30.4,"ring":5,"seen":"5/5"},{"least":-26.8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback nowrap 360 components/sliders/ 0 [{"least":-54.6,"ring":5,"seen":"5/5"}]
+fallback nowrap 412 components/ 0 [{"least":-87.9,"ring":5,"seen":"5/5"}]
+fallback nowrap 412 components/buttons/ 0 [{"least":-46.4,"ring":5,"seen":"5/5"},{"least":-49.9,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback nowrap 412 components/sliders/ 0 [{"least":-70,"ring":5,"seen":"5/5"}]
+fallback nowrap 599 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback nowrap 599 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback nowrap 599 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback nowrap 700 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback nowrap 700 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback nowrap 700 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback nowrap 840 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback nowrap 840 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback nowrap 840 components/sliders/ 0 [{"least":-17.7,"ring":5,"seen":"5/5"}]
+fallback all 360 components/ 0 [{"least":-12.3,"ring":5,"seen":"5/5"}]
+fallback all 360 components/buttons/ 0 [{"least":-30.4,"ring":5,"seen":"5/5"},{"least":-32.5,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback all 360 components/sliders/ 0 [{"least":-54.6,"ring":5,"seen":"5/5"}]
+fallback all 412 components/ 0 [{"least":-95.9,"ring":5,"seen":"5/5"}]
+fallback all 412 components/buttons/ 0 [{"least":-46.4,"ring":5,"seen":"5/5"},{"least":-49.9,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback all 412 components/sliders/ 0 [{"least":-78,"ring":5,"seen":"5/5"}]
+fallback all 599 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback all 599 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback all 599 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback all 700 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback all 700 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback all 700 components/sliders/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback all 840 components/ 0 [{"least":8,"ring":5,"seen":"5/5"}]
+fallback all 840 components/buttons/ 0 [{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"5/5"},{"least":8,"ring":5,"seen":"3/3"}]
+fallback all 840 components/sliders/ 0 [{"least":-17.7,"ring":5,"seen":"5/5"}]
+
+# 3. A focused button that is partly outside its scroll area. First line: six native buttons of 110px in a 300px area, each focused in turn, the room left.
+# Then the site's rows by the arrow keys, at 412px: for each press [room before, room after, scroll], at once and 700ms later.
+# Script: ../probes/choices-native-focus.ts.txt
+
+engine chromium
+native tab order [8,88,-22,103,-7,8]
+components/ [[[88,173,0],[88,173,0]],[[209,63,0],[209,63,0]],[[319,-43,0],[319,-43,0]],[[282,0,143],[282,0,143]],[[176,100,143],[176,100,143]],[[66,206,143],[66,206,143]],[[-55,316,143],[-55,316,143]],[[8,294,0],[8,294,0]]]
+components/sliders/ [[[77,188,0],[77,188,0]],[[146,102,0],[146,102,0]],[[232,32,0],[232,32,0]],[[302,-43,0],[302,-43,0]],[[232,32,0],[232,32,0]],[[146,102,0],[146,102,0]],[[77,188,0],[77,188,0]],[[8,257,0],[8,257,0]]]
+
+engine firefox
+native tab order [8,88,-22,103,-7,8]
+components/ [[[88,173,0],[88,173,0]],[[209,63,0],[209,63,0]],[[319,-43,0],[319,-43,0]],[[282,0,143],[282,0,143]],[[176,100,143],[176,100,143]],[[65,206,143],[65,206,143]],[[-56,317,143],[-56,317,143]],[[8,294,0],[8,294,0]]]
+components/sliders/ [[[77,188,0],[77,188,0]],[[146,102,0],[146,102,0]],[[232,32,0],[232,32,0]],[[302,-43,0],[302,-43,0]],[[232,32,0],[232,32,0]],[[146,102,0],[146,102,0]],[[77,188,0],[77,188,0]],[[8,257,0],[8,257,0]]]
+
+engine webkit
+native tab order [8,88,-22,-132,-242,-352]
+components/ [[[88,173,0],[88,173,0]],[[209,63,0],[209,63,0]],[[319,-43,0],[319,-43,0]],[[282,0,143],[282,0,143]],[[176,100,143],[176,100,143]],[[66,206,143],[66,206,143]],[[-55,316,143],[-55,316,143]],[[8,294,0],[8,294,0]]]
+components/sliders/ [[[77,188,0],[77,188,0]],[[146,102,0],[146,102,0]],[[232,32,0],[232,32,0]],[[259,0,43],[259,0,43]],[[189,75,43],[189,75,43]],[[103,145,43],[103,145,43]],[[34,231,43],[34,231,43]],[[0,265,8],[0,265,8]]]

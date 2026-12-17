@@ -1,0 +1,651 @@
+# #770 third recheck: the probes at 5e688278d, and with src/search of c12cc75a8, of main at a1a4504b2 and of two mutations. Read 2026-12-16 in slot d, one engine at a time.
+# Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. T, U, V: recheck-3-probe. P, Q: recheck-3-surfaces. Each was run with run-recheck.sh, and a mutation with the plan's run-refused-read.sh.
+# A box is left, top, width, height. A case of T that is the same as the plain one has no line.
+
+## T | chromium | the head, 5e688278d
+T | in the window | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | in the window | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | in the window | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | a zoom of 1.5 on the root | opens | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 1.5 on the root | opens again | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 1.5 on the root | docks | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 0.8 on the view | opens | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | a zoom of 0.8 on the view | opens again | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | a zoom of 0.8 on the view | docks | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | scrolled out above | opens | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | scrolled out above | opens again | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | scrolled out above | docks | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | below the window | opens | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | below the window | opens again | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | below the window | docks | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | 300px, 8px from the left | opens | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 300px, 8px from the left | opens again | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 300px, 8px from the left | docks | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 30 results | opens | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | 30 results | opens again | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | 30 results | docks | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | a pane that the page scrolled | opens | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | a pane that the page scrolled | opens again | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | a pane that the page scrolled | docks | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | the view in a transformed, contained ancestor | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | the view in a transformed, contained ancestor | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | the view in a transformed, contained ancestor | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | both in an open modal dialog | opens | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | opens again | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | docks | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | docks | focus returned at Escape | DIFFERS | threw no, uncaught none | at once on [288,250,424,240] | drawn first off NOT WHOLE [0,0,0,0] | later off NOT WHOLE [0,0,0,0]
+T | 131 of 132 cases in such a moment are the same as the plain one
+
+## T | firefox | the head, 5e688278d
+T | in the window | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | in the window | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | in the window | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | a zoom of 1.5 on the root | opens | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 1.5 on the root | opens again | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 1.5 on the root | docks | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 0.8 on the view | opens | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | a zoom of 0.8 on the view | opens again | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | a zoom of 0.8 on the view | docks | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | scrolled out above | opens | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | scrolled out above | opens again | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | scrolled out above | docks | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | below the window | opens | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | below the window | opens again | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | below the window | docks | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | 300px, 8px from the left | opens | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 300px, 8px from the left | opens again | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 300px, 8px from the left | docks | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 30 results | opens | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | 30 results | opens again | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | 30 results | docks | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | a pane that the page scrolled | opens | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | a pane that the page scrolled | opens again | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | a pane that the page scrolled | docks | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | the view in a transformed, contained ancestor | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | the view in a transformed, contained ancestor | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | the view in a transformed, contained ancestor | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | both in an open modal dialog | opens | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | opens again | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | docks | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | docks | focus returned at Escape | DIFFERS | threw no, uncaught none | at once on [288,250,424,240] | drawn first off NOT WHOLE [0,0,0,0] | later off NOT WHOLE [0,0,0,0]
+T | 131 of 132 cases in such a moment are the same as the plain one
+
+## T | webkit | the head, 5e688278d
+T | in the window | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | in the window | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | in the window | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | right to left | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | a zoom of 1.5 on the root | opens | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 1.5 on the root | opens again | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 1.5 on the root | docks | plain | threw no, uncaught none | at once on [282,350,636,360] | drawn first on [282,350,636,360] | later on [282,350,636,360] | page at 250
+T | a zoom of 0.8 on the view | opens | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | a zoom of 0.8 on the view | opens again | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | a zoom of 0.8 on the view | docks | plain | threw no, uncaught none | at once on [390.4,150,419.2,192] | drawn first on [390.4,150,419.2,192] | later on [390.4,150,419.2,192] | page at 250
+T | scrolled out above | opens | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | scrolled out above | opens again | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | scrolled out above | docks | plain | threw no, uncaught none | at once off [388,0,424,240] | drawn first off [388,0,424,240] | later off [388,0,424,240] | page at 1500
+T | below the window | opens | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | below the window | opens again | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | below the window | docks | plain | threw no, uncaught none | at once off [388,480,424,240] | drawn first off [388,480,424,240] | later off [388,480,424,240] | page at 250
+T | 300px, 8px from the left | opens | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 300px, 8px from the left | opens again | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 300px, 8px from the left | docks | plain | threw no, uncaught none | at once off [0,150,360,240] | drawn first off [0,150,360,240] | later off [0,150,360,240] | page at 250
+T | 30 results | opens | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | 30 results | opens again | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | 30 results | docks | plain | threw no, uncaught none | at once on [388,150,424,480] | drawn first on [388,150,424,480] | later on [388,150,424,480] | page at 250
+T | a pane that the page scrolled | opens | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | a pane that the page scrolled | opens again | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | a pane that the page scrolled | docks | plain | threw no, uncaught none | at once on [488,300,424,240] | drawn first on [488,300,424,240] | later on [488,300,424,240] | page at 250
+T | the view in a transformed, contained ancestor | opens | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | the view in a transformed, contained ancestor | opens again | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | the view in a transformed, contained ancestor | docks | plain | threw no, uncaught none | at once on [388,150,424,240] | drawn first on [388,150,424,240] | later on [388,150,424,240] | page at 250
+T | both in an open modal dialog | opens | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | opens again | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | docks | plain | threw no, uncaught none | at once on [288,250,424,240] | drawn first on [288,250,424,240] | later on [288,250,424,240] | page at 0
+T | both in an open modal dialog | docks | focus returned at Escape | DIFFERS | threw no, uncaught none | at once on [288,250,424,240] | drawn first off NOT WHOLE [0,0,0,0] | later off NOT WHOLE [0,0,0,0]
+T | 131 of 132 cases in such a moment are the same as the plain one
+
+## U | chromium | the head, 5e688278d
+U | beforetoggle of a modal dialog that opens | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | beforetoggle of a modal dialog that closes | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | focus that a modal dialog returns at Escape | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | close of a modal dialog | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | blur in a popover that closes at Escape | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | a click outside that closes a popover, its beforetoggle | threw no, uncaught none | open false | at once on [388,150,424,240] | later off NOT WHOLE [0,0,0,0] | popover open false
+U | beforetoggle of a popover that another one closes | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | beforetoggle of a hint popover | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | beforetoggle of a manual popover | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | an open popover removed from the page, blur | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the opening view closes a popover whose beforetoggle moves the bar | threw no, uncaught none | open true | at once on [388,200,424,240] | later on [388,200,424,240] | popover open false
+U | the opening view closes a popover whose beforetoggle docks the view | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the page closes and opens the view in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | the page opens the view and scrolls in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,200,424,240] | popover open true
+U | the page opens and removes the view in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the bar in a page popover, manual, open | threw no, uncaught none | open true | at once on [188,200,424,240] | later on [188,200,424,240] | popover open false
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,200,215,240] | popover open false
+U | the bar in a page popover, manual, closing | threw no, uncaught none | open true | at once on [188,200,424,240] | later off [0,0,215,240] | popover open false
+U | the bar in a page popover, auto, open | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,0,215,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,200,215,240] | popover open false
+U | the bar in a page popover, auto, closing | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,0,215,240] | popover open false
+
+## U | firefox | the head, 5e688278d
+U | beforetoggle of a modal dialog that opens | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | beforetoggle of a modal dialog that closes | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | focus that a modal dialog returns at Escape | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | close of a modal dialog | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | blur in a popover that closes at Escape | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | a click outside that closes a popover, its beforetoggle | threw no, uncaught none | open false | at once on [388,150,424,240] | later off NOT WHOLE [0,0,0,0] | popover open false
+U | beforetoggle of a popover that another one closes | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | beforetoggle of a hint popover | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | beforetoggle of a manual popover | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | an open popover removed from the page, blur | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the opening view closes a popover whose beforetoggle moves the bar | threw no, uncaught none | open true | at once on [388,200,424,240] | later on [388,200,424,240] | popover open false
+U | the opening view closes a popover whose beforetoggle docks the view | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the page closes and opens the view in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | the page opens the view and scrolls in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,200,424,240] | popover open true
+U | the page opens and removes the view in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the bar in a page popover, manual, open | threw no, uncaught none | open true | at once on [188,200,424,240] | later on [188,200,424,240] | popover open false
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [24,47,234,240] | later off [24,47,234,240] | popover open false
+U | the bar in a page popover, manual, closing | threw no, uncaught none | open true | at once on [188,200,424,240] | later off [24,200,234,240] | popover open false
+U | the bar in a page popover, auto, open | threw no, uncaught none | open true | at once off [24,47,234,240] | later off [24,47,234,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [24,47,234,240] | later off [24,47,234,240] | popover open false
+U | the bar in a page popover, auto, closing | threw no, uncaught none | open true | at once off [24,47,234,240] | later off [24,47,234,240] | popover open false
+
+## U | webkit | the head, 5e688278d
+U | beforetoggle of a modal dialog that opens | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | beforetoggle of a modal dialog that closes | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | focus that a modal dialog returns at Escape | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | close of a modal dialog | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | blur in a popover that closes at Escape | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | a click outside that closes a popover, its beforetoggle | threw no, uncaught none | open false | at once on [388,150,424,240] | later off NOT WHOLE [0,0,0,0] | popover open false
+U | beforetoggle of a popover that another one closes | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | beforetoggle of a hint popover | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | beforetoggle of a manual popover | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | an open popover removed from the page, blur | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the opening view closes a popover whose beforetoggle moves the bar | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open false
+U | the opening view closes a popover whose beforetoggle docks the view | threw no, uncaught none | open true | at once off [0,0,1280,720] | later off [0,0,1280,720] | popover open false
+U | the page closes and opens the view in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,150,424,240] | popover open true
+U | the page opens the view and scrolls in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,200,424,240] | popover open true
+U | the page opens and removes the view in one beforetoggle | threw no, uncaught none | open true | at once on [388,150,424,240] | later on [388,346,424,240] | popover open false
+U | the bar in a page popover, manual, open | threw no, uncaught none | open true | at once on [188,200,424,240] | later on [188,200,424,240] | popover open false
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,200,219,240] | popover open false
+U | the bar in a page popover, manual, closing | threw no, uncaught none | open true | at once on [188,200,424,240] | later off [24,200,219,240] | popover open false
+U | the bar in a page popover, auto, open | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,54,219,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,200,219,240] | popover open false
+U | the bar in a page popover, auto, closing | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,54,219,240] | popover open false
+
+## V | chromium | the head, 5e688278d
+V | a resize, the field | the same | events none | uncaught none
+V | a resize, the results | the same | events none | uncaught none
+V | a resize, a button in an auto popover | the same | events none | uncaught none
+V | a docking, the field | the same | events none | uncaught none
+V | a docking, the results | the same | events none | uncaught none
+V | a docking, a button in an auto popover | the same | events none | uncaught none
+V | a refused docking, the field | the same | events none | uncaught none
+V | a refused docking, the results | the same | events none | uncaught none
+V | a refused docking, a button in an auto popover | the same | events none | uncaught none
+V | opened in a beforetoggle, then Escape | focus in the view true | open false, close events 1 | focus returned true
+V | opened in a beforetoggle, then the scrim | focus in the view true | open false, close events 1 | focus returned true
+V | opened in a beforetoggle, then close() | focus in the view true | open false, close events 1 | focus returned true
+
+## V | firefox | the head, 5e688278d
+V | a resize, the field | the same | events none | uncaught none
+V | a resize, the results | the same | events none | uncaught none
+V | a resize, a button in an auto popover | the same | events none | uncaught none
+V | a docking, the field | the same | events none | uncaught none
+V | a docking, the results | the same | events none | uncaught none
+V | a docking, a button in an auto popover | the same | events none | uncaught none
+V | a refused docking, the field | the same | events none | uncaught none
+V | a refused docking, the results | the same | events none | uncaught none
+V | a refused docking, a button in an auto popover | the same | events none | uncaught none
+V | opened in a beforetoggle, then Escape | focus in the view true | open false, close events 1 | focus returned true
+V | opened in a beforetoggle, then the scrim | focus in the view true | open false, close events 1 | focus returned true
+V | opened in a beforetoggle, then close() | focus in the view true | open false, close events 1 | focus returned true
+
+## V | webkit | the head, 5e688278d
+V | a resize, the field | the same | events none | uncaught none
+V | a resize, the results | the same | events none | uncaught none
+V | a resize, a button in an auto popover | the same | events pointerout, mouseover | uncaught none
+V | a docking, the field | the same | events none | uncaught none
+V | a docking, the results | the same | events none | uncaught none
+V | a docking, a button in an auto popover | the same | events pointerout, mouseover | uncaught none
+V | a refused docking, the field | the same | events none | uncaught none
+V | a refused docking, the results | the same | events none | uncaught none
+V | a refused docking, a button in an auto popover | the same | events pointerout, mouseover | uncaught none
+V | opened in a beforetoggle, then Escape | focus in the view true | open false, close events 1 | focus returned true
+V | opened in a beforetoggle, then the scrim | focus in the view true | open false, close events 1 | focus returned true
+V | opened in a beforetoggle, then close() | focus in the view true | open false, close events 1 | focus returned true
+
+## T | chromium | c12cc75a8, the cases that differ
+T | both in an open modal dialog | docks | focus returned at Escape | DIFFERS | threw no, uncaught none | at once on [288,250,424,240] | drawn first off NOT WHOLE [0,0,0,0] | later off NOT WHOLE [0,0,0,0]
+T | 131 of 132 cases in such a moment are the same as the plain one
+
+## U | chromium | c12, the lines that differ from the head's
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,0,215,240] | popover open false
+U | the bar in a page popover, manual, closing | threw no, uncaught none | open true | at once on [188,200,424,240] | later off [0,200,215,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,0,215,240] | popover open false
+none
+
+## U | chromium | main, the lines that differ from the head's
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,0,215,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [0,0,215,240] | later off [0,0,215,240] | popover open false
+none
+
+## T | firefox | c12cc75a8, the cases that differ
+T | both in an open modal dialog | docks | focus returned at Escape | DIFFERS | threw no, uncaught none | at once on [288,250,424,240] | drawn first off NOT WHOLE [0,0,0,0] | later off NOT WHOLE [0,0,0,0]
+T | 131 of 132 cases in such a moment are the same as the plain one
+
+## U | firefox | c12, the lines that differ from the head's
+none
+
+## U | firefox | main, the lines that differ from the head's
+U | the bar in a page popover, manual, closing | threw no, uncaught none | open true | at once on [188,200,424,240] | later off [24,47,234,240] | popover open false
+none
+
+## T | webkit | c12cc75a8, the cases that differ
+T | both in an open modal dialog | docks | focus returned at Escape | DIFFERS | threw no, uncaught none | at once on [288,250,424,240] | drawn first off NOT WHOLE [0,0,0,0] | later off NOT WHOLE [0,0,0,0]
+T | 131 of 132 cases in such a moment are the same as the plain one
+
+## U | webkit | c12, the lines that differ from the head's
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,54,219,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,54,219,240] | popover open false
+none
+
+## U | webkit | main, the lines that differ from the head's
+U | the bar in a page popover, manual, opening | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,54,219,240] | popover open false
+U | the bar in a page popover, manual, closing | threw no, uncaught none | open true | at once on [188,200,424,240] | later off [24,54,219,240] | popover open false
+U | the bar in a page popover, auto, opening | threw no, uncaught none | open true | at once off [24,54,219,240] | later off [24,54,219,240] | popover open false
+none
+
+## T and U | chromium | with mutation M7, the lines that differ from the head's
+none
+
+## T and U | firefox | with mutation M7, the lines that differ from the head's
+none
+
+## T and U | webkit | with mutation M7, the lines that differ from the head's
+none
+
+## P and Q | chromium | head
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, pointerover, mouseout, mouseover
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, pointerover, mouseout, mouseover
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 3. time | at once on its bar | later on its bar
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once on its bar | later on its bar
+Q | a popover, opened for the 3. time | at once on its bar | later on its bar
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## P and Q | chromium | m8
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, pointerover, mouseout, mouseover
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, pointerover, mouseout, mouseover
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once OFF (header 212,0, bar 500,250) | later OFF (header 212,0, bar 500,250)
+Q | a modal dialog, opened for the 3. time | at once OFF (header 212,0, bar 500,250) | later OFF (header 212,0, bar 500,250)
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once OFF (header 212,0, bar 500,250) | later OFF (header 212,0, bar 500,250)
+Q | a popover, opened for the 3. time | at once OFF (header 212,0, bar 500,250) | later OFF (header 212,0, bar 500,250)
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## P and Q | firefox | head
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, pointerleave, pointerleave, pointerover, pointerenter, mouseout, mouseleave, mouseleave, mouseover, mouseenter
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, pointerleave, pointerleave, pointerover, pointerenter, mouseout, mouseleave, mouseleave, mouseover, mouseenter
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 3. time | at once on its bar | later on its bar
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once on its bar | later on its bar
+Q | a popover, opened for the 3. time | at once on its bar | later on its bar
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## P and Q | firefox | m8
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, pointerleave, pointerleave, pointerover, pointerenter, mouseout, mouseleave, mouseleave, mouseover, mouseenter
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, pointerleave, pointerleave, pointerover, pointerenter, mouseout, mouseleave, mouseleave, mouseover, mouseenter
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once OFF (header 288,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | a modal dialog, opened for the 3. time | at once OFF (header 212,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once OFF (header 288,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | a popover, opened for the 3. time | at once OFF (header 212,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## P and Q | webkit | head
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, mouseout, pointerover, mouseover
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, mouseout, pointerover, mouseover
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 3. time | at once on its bar | later on its bar
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once on its bar | later on its bar
+Q | a popover, opened for the 3. time | at once on its bar | later on its bar
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## P and Q | webkit | m8
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, mouseout, pointerover, mouseover
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, mouseout, pointerover, mouseover
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once OFF (header 288,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | a modal dialog, opened for the 3. time | at once OFF (header 212,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once OFF (header 288,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | a popover, opened for the 3. time | at once OFF (header 212,250, bar 500,250) | later OFF (header 212,250, bar 500,250)
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## P and Q | webkit | main
+P | pointer over the header, where the bar is | 50ms before | nothing | events none
+P | pointer over the header, where the bar is | 50ms before | a resize | events none
+P | pointer over the header, where the bar is | 50ms before | a docking | events none
+P | pointer over the header, where the bar is | 50ms before | a refused docking | events none
+P | pointer over the header, where the bar is | 800ms before | nothing | events none
+P | pointer over the header, where the bar is | 800ms before | a resize | events none
+P | pointer over the header, where the bar is | 800ms before | a docking | events none
+P | pointer over the header, where the bar is | 800ms before | a refused docking | events none
+P | pointer over a button in an auto popover | 50ms before | nothing | events none
+P | pointer over a button in an auto popover | 50ms before | a resize | events none
+P | pointer over a button in an auto popover | 50ms before | a docking | events none
+P | pointer over a button in an auto popover | 50ms before | a refused docking | events pointerout, mouseout, pointerover, mouseover
+P | pointer over a button in an auto popover | 800ms before | nothing | events none
+P | pointer over a button in an auto popover | 800ms before | a resize | events none
+P | pointer over a button in an auto popover | 800ms before | a docking | events none
+P | pointer over a button in an auto popover | 800ms before | a refused docking | events pointerout, mouseout, pointerover, mouseover
+P | pointer away | 50ms before | nothing | events none
+P | pointer away | 50ms before | a resize | events none
+P | pointer away | 50ms before | a docking | events none
+P | pointer away | 50ms before | a refused docking | events none
+P | pointer away | 800ms before | nothing | events none
+P | pointer away | 800ms before | a resize | events none
+P | pointer away | 800ms before | a docking | events none
+P | pointer away | 800ms before | a refused docking | events none
+Q | a modal dialog, opened for the 1. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 2. time | at once on its bar | later on its bar
+Q | a modal dialog, opened for the 3. time | at once on its bar | later on its bar
+Q | a popover, opened for the 1. time | at once on its bar | later on its bar
+Q | a popover, opened for the 2. time | at once on its bar | later on its bar
+Q | a popover, opened for the 3. time | at once on its bar | later on its bar
+Q | opened in the page, then moved to a modal dialog that opens later | on its bar
+
+## The second recheck's probes, F, K and L | chromium | the head
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+
+## The second recheck's probes, F, K and L | firefox | the head
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+
+## The second recheck's probes, F, K and L | webkit | the head
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+
+## The first recheck's probe, the line of the zoom | chromium | the head
+A | 1740 cases, 0 with a fault, furthest off 0.016px
+
+## The first recheck's probe, the line of the zoom | firefox | the head
+A | 1740 cases, 0 with a fault, furthest off 0.017px
+
+## The first recheck's probe, the line of the zoom | webkit | the head
+A | 1740 cases, 0 with a fault, furthest off 0.016px
+
+## The architect's page-styles, its line of one Escape, in Firefox: three runs at the head, then three at 234d0e9b5
+S | one Escape after the reads: open false, host blur, host focusout, host close
+S | one Escape after the reads: open false, host close, host blur, host focusout
+S | one Escape after the reads: open false, host blur, host focusout, host close
+S | one Escape after the reads: open false, host blur, host focusout, host close
+S | one Escape after the reads: open false, host close, host blur, host focusout
+S | one Escape after the reads: open false, host close, host blur, host focusout
+
+## The earlier probes against their records, as the number of lines that differ
+== chromium The first recheck's probe recorded 47 now 47 different 0
+== chromium The architect's probe recorded 130 now 130 different 0
+== chromium L recorded 3 now 2 different 1
+== chromium K recorded 13 now 12 different 2
+== chromium F recorded 40 now 40 different 12
+== firefox The first recheck's probe recorded 47 now 47 different 0
+== firefox The architect's probe recorded 130 now 130 different 1
+== firefox L recorded 3 now 2 different 1
+== firefox K recorded 13 now 12 different 2
+== firefox F recorded 40 now 40 different 12
+== webkit The first recheck's probe recorded 47 now 47 different 0
+== webkit The architect's probe recorded 130 now 130 different 0
+== webkit L recorded 3 now 2 different 1
+== webkit K recorded 13 now 12 different 2
+== webkit F recorded 40 now 40 different 12
+chromium 118 lines, not in the record: 0
+firefox 118 lines, not in the record: 0
+webkit 118 lines, not in the record: 0
+
+## The affected files, unmutated, in Chromium: tests/search without the visual rows, core/hidden, private-properties, axe, traits-baseline
+ Test Files  7 passed (7)
+      Tests  704 passed (704)
+ Test Files  2 passed (2)
+      Tests  157 passed (157)

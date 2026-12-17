@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
@@ -7,7 +7,7 @@ import '../../src/button/link-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, pressFocuses } from '../browser.ts';
 import {
   coveredIndicator,
   type Edge,
@@ -112,11 +112,44 @@ async function click(box: Element): Promise<void> {
   await userEvent.click(page.elementLocator(box));
 }
 
-/** Clicks a member, and checks that it has focus, but not the keyboard's. */
+/** A native control of the kind that a press focuses or doesn't, as markup. */
+function nativeOf(name: string, hasTabindex: boolean): string {
+  const attributes = [
+    ...(name === 'a' ? ['href="#native"'] : []),
+    ...(hasTabindex ? ['tabindex="0"'] : []),
+  ];
+
+  return `<${[name, ...attributes].join(' ')}>Native</${name}>`;
+}
+
+/** Whether a press focuses a native control, by its markup. */
+const focusedByPress = new Map<string, boolean>();
+
+// Read before the rows, because a press on another control ends the focus in a
+// row's group.
+beforeAll(async () => {
+  for (const name of ['button', 'a']) {
+    for (const hasTabindex of [false, true]) {
+      const native = nativeOf(name, hasTabindex);
+      // oxlint-disable-next-line no-await-in-loop -- one press at a time
+      focusedByPress.set(native, await pressFocuses(native));
+    }
+  }
+});
+
+/**
+ * Clicks a member, and checks that it has focus where a native control of its
+ * kind does, but not the keyboard's.
+ */
 async function clickMember(member: HTMLElement): Promise<void> {
   const box = boxOf(member);
+  // Before the press, which takes the `tabindex` away from the item of a
+  // roving tab stop.
+  const isFocused = focusedByPress.get(
+    nativeOf(box.localName, box.hasAttribute('tabindex')),
+  );
   await click(box);
-  expect(box.matches(':focus')).toBe(true);
+  expect(box.matches(':focus')).toBe(isFocused);
   expect(box.matches(':focus-visible')).toBe(false);
 }
 

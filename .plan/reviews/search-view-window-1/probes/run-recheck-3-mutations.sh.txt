@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# #770 third recheck: the mutations of src/search in one engine. run-recheck-3-mutations.sh <engine> [names], from slot d at 5e688278d.
+# Each mutation runs the window rows and the spec rows of the view, and src/search is restored after it.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/d
+plan="${W:?}/.plan/search-view-window-1/probes"
+pkg="${W:?}/packages/material-x"
+ts="${pkg:?}/src/search/search-view.ts"
+html="${pkg:?}/src/search/search-view.tpl.html"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; }
+trap restore EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$1" "$2" "$3" || echo "MUTATION NOT APPLIED"; }
+before() { git -C "${W:?}" checkout -q 234d0e9b5 -- packages/material-x/src/search; }
+patched() { before; git -C "${W:?}" apply "$plan/$1" || echo "MUTATION NOT APPLIED"; }
+clean() { sed -E 's/\x1b\[[0-9;]*m//g'; }
+rows() { MX_TEST_ENGINES=$e timeout 240 aube exec vitest run -c vitest.config.ts --reporter=verbose tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts 2>&1 | clean | grep -E '^ +Test Files |^ +Tests |^ +Errors |^ +× |Unhandled|heartbeat|Failed to (connect|run)' | sed -E 's/ [0-9]+ms$//; s/^( +×) .*(tests\/search)/\1 \2/'; restore; }
+only=${2:-}
+want() { [ -z "$only" ] || [[ " $only " == *" $1 "* ]]; }
+SHOW='      try {
+        anchor.showPopover();
+      } catch {}
+'
+if want M0; then echo "### $e M0 unmutated"; rows; fi
+if want B4; then echo "### $e B4 (proof-8): src/search as at 234d0e9b5"; before; rows; fi
+if want C1; then echo "### $e C1 (proof-8): the refusal isn't passed over"; replace "$ts" "$SHOW" '      anchor.showPopover();
+'; rows; fi
+if want L; then echo "### $e L (proof-8): a refused read is left to the next frames"; patched refused-read-later.patch.txt; rows; fi
+if want D1; then echo "### $e D1 (proof-8): a refused element gets no box"; replace "$ts" "      anchor.style.display = 'block';
+" ''; rows; fi
+if want D2; then echo "### $e D2 (proof-5): the element has a box in the dialog, and isn't shown as a popover"; replace "$ts" "$SHOW" ''; rows; fi
+if want K; then echo "### $e K (a surface that opens later): the popover is kept shown"; patched refused-read-kept.patch.txt; rows; fi
+if want P2; then echo "### $e P2 (the gap): an auto popover"; replace "$html" 'popover="manual"' 'popover'; rows; fi
+if want M7; then echo "### $e M7 (a fresh read): the element keeps its box between reads, in the dialog"; replace "$ts" "      anchor.style.display = '';
+" ''; rows; fi
+if want M8; then echo "### $e M8 (a fresh read): the element isn't hidden after a read, and has no box between reads"; replace "$ts" "      anchor.hidePopover();
+      anchor.style.display = '';" "      anchor.style.display = 'none';"; rows; fi
+if want P3; then echo "### $e P3 (a removed view): an open view is read, removed or not"; replace "$ts" '!dialog.checkVisibility()' '!dialog.open || (dialog.isConnected && !dialog.checkVisibility())'; rows; fi
+if want P4; then echo "### $e P4 (a hidden view): a view without a box is read"; replace "$ts" '!dialog.checkVisibility()' '!dialog.open || !dialog.isConnected'; rows; fi
+if want R4; then echo "### $e R4 (two frames): one later read, in the next frame alone"; replace "$ts" '        requestAnimationFrame(readPlace);
+' ''; rows; fi
+if want R6; then echo "### $e R6 (the later reads): no read in the next frames at an opening or a docking"; replace "$ts" '      readPlace();
+      readPlaceInNextFrames();' '      readPlace();'; rows; fi
+if want R7; then echo "### $e R7 (at once): no read at once at a docking"; replace "$ts" '        );
+        place();' '        );
+        readPlaceInNextFrames();'; rows; fi
+if want R8; then echo "### $e R8 (at once): no read at once at an opening"; replace "$ts" '    this.#place = place;' '    this.#place = readPlaceInNextFrames;'; rows; fi
+git -C "${W:?}" status --short

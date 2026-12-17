@@ -1,0 +1,71 @@
+Read on 2026-12-15 on repo/site-components-1 at 97018f327.
+
+== The reads at the upgrade, probes/notch-frames.node.ts.txt, with the source unchanged: mx-text-field[outlined] on
+== /components/ at 800px, the host's width and the notch's, in px
+chromium components/ before 58.515625 41.515625 | microtasks 33 0 | first frame's callbacks 33 0 | after the first frame 58.515625 41.515625
+firefox components/ before 58.516663 41.516663 | microtasks 32 0 | first frame's callbacks 32 0 | after the first frame 58.516663 41.516663
+webkit components/ before 58.515625 41.515625 | microtasks 33 0 | first frame's callbacks 33 0 | after the first frame 58.515625 41.515625
+
+== The site's rows with checks/notch-prototype.patch.txt applied, MX_TEST_ENGINES=chromium,firefox,webkit
+== vitest run tests/snapshot.node.test.ts tests/rows/snapshot.node.test.ts tests/rows/snapshot-fixture.node.test.ts
+== The lines of the result, of each failure's title and of its difference
+     × should keep the layout of /components/ at 800px with the containers defined first 956ms
+     × should keep the layout of /components/ at 800px with the items defined first 786ms
+     × should keep the layout of /components/ at 1280px with the containers defined first 932ms
+     × should keep the layout of /components/ at 1280px with the items defined first 868ms
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the containers defined first
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the items defined first
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the containers defined first
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the items defined first
+-   "animations": [],
++   "animations": [
++     "mx-checkbox > mx-icon: check-reveal",
++     "mx-checkbox > mx-icon: indeterminate-reveal",
+    "frame": [],
+    "microtasks": [],
+ Test Files  1 failed | 6 passed (7)
+      Tests  4 failed | 317 passed (321)
+
+== An earlier version of the prototype, with tests/rows/snapshot-rest.node.test.ts (CR4 waits for #744's repair) and
+== without tests/rows/snapshot-fixture.node.test.ts. One of PL-4's four rows failed in Chromium
+     × should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 1190ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 1016ms
+     × should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 1360ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 3272ms
+     × should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 1447ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 1636ms
+     × should keep the layout of /components/ at 800px with the containers defined first 1100ms
+     × should keep the layout of /components/ at 800px with the containers defined first 830ms
+     × should keep the layout of /components/ at 800px with the items defined first 753ms
+     × should keep the layout of /components/ at 1280px with the containers defined first 821ms
+     × should keep the layout of /components/ at 1280px with the items defined first 793ms
+ FAIL  |rows/firefox| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows/firefox| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the containers defined first
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the items defined first
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the containers defined first
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the items defined first
+-   "animations": [],
++   "animations": [
++     "mx-checkbox > mx-icon: check-reveal",
++     "mx-checkbox > mx-icon: indeterminate-reveal",
+    "frame": [],
+    "microtasks": [],
+ FAIL  |rows/webkit| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows/webkit| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the containers defined first
+-   "animations": [],
++   "animations": [
++     "mx-checkbox > mx-icon: check-reveal",
++     "mx-checkbox > mx-icon: indeterminate-reveal",
+    "frame": [],
+    "microtasks": [],
+ Test Files  5 failed | 2 passed (7)
+      Tests  11 failed | 238 passed (249)
+
+== material-x's rows with the prototype applied, MX_TEST_ENGINES=chromium,firefox,webkit
+== vitest run tests/text-field tests/select tests/forced-colors
+ Test Files  26 passed | 1 skipped (27)
+      Tests  2850 passed | 3 expected fail | 264 skipped (3117)

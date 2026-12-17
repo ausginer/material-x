@@ -1,6 +1,6 @@
 import { internals } from '@ydinjs/core/element.js';
 import { describe, expect, it } from 'vitest';
-import { commands, server } from 'vitest/browser';
+import { commands } from 'vitest/browser';
 import '../src/button-group/button-group.ts';
 import type Button from '../src/button/button.ts';
 import '../src/button/button.ts';
@@ -39,8 +39,9 @@ async function collect(
   expect(control.deref()).toBeUndefined();
 }
 
-describe.skipIf(server.browser === 'safari')(
+describe(
   'custom states after the engine collects their set (#627)',
+  { tags: ['playwright'] },
   () => {
     it('should read a text field with a value as populated', async () => {
       const control = new WeakRef({});

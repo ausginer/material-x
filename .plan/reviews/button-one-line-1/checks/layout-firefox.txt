@@ -1,0 +1,62 @@
+probes/layout.ts.txt in firefox, at 1ab1927df
+
+# With the sheets of the head
+
+properties 1 and 2: 2640 cases
+and the groups: 2700 cases
+and property 7: 2970 cases
+and property 5: 3354 cases
+fits | mx-button | xsmall | 54.683x32 102.083x32 103.767x32 97.250x32 49.250x32 73.250x32 124.033x32
+fits | mx-button | small | 62.683x40 110.083x40 119.767x40 109.250x40 57.250x40 81.250x40 132.033x40
+fits | mx-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+fits | mx-link-button | xsmall | 54.683x32 102.083x32 103.767x32 97.250x32 49.250x32 73.250x32 124.033x32
+fits | mx-link-button | small | 62.683x40 110.083x40 119.767x40 109.250x40 57.250x40 81.250x40 132.033x40
+fits | mx-link-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-link-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-link-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+fits | mx-switch-button | xsmall | 54.683x32 102.083x32 103.767x32 97.250x32 49.250x32 73.250x32 124.033x32
+fits | mx-switch-button | small | 62.683x40 110.083x40 119.767x40 109.250x40 57.250x40 81.250x40 132.033x40
+fits | mx-switch-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-switch-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-switch-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+fits | mx-split-button | xsmall | 52.683x32 100.083x32 101.767x32 95.250x32 47.250x32 71.250x32 122.033x32
+fits | mx-split-button | small | 58.683x40 106.083x40 115.767x40 105.250x40 53.250x40 77.250x40 128.033x40
+fits | mx-split-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-split-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-split-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+broken: 0
+
+# With the two sheets of 3b6e73927 (the first broken cases only)
+
+properties 1 and 2: 2640 cases
+and the groups: 2700 cases
+and property 7: 2970 cases
+and property 5: 3354 cases
+fits | mx-button | xsmall | 54.683x32 102.083x32 103.767x32 97.250x32 49.250x32 73.250x32 124.033x32
+fits | mx-button | small | 62.683x40 110.083x40 119.767x40 109.250x40 57.250x40 81.250x40 132.033x40
+fits | mx-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+fits | mx-link-button | xsmall | 54.683x32 102.083x32 103.767x32 97.250x32 49.250x32 73.250x32 124.033x32
+fits | mx-link-button | small | 62.683x40 110.083x40 119.767x40 109.250x40 57.250x40 81.250x40 132.033x40
+fits | mx-link-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-link-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-link-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+fits | mx-switch-button | xsmall | 54.683x32 102.083x32 103.767x32 97.250x32 49.250x32 73.250x32 124.033x32
+fits | mx-switch-button | small | 62.683x40 110.083x40 119.767x40 109.250x40 57.250x40 81.250x40 132.033x40
+fits | mx-switch-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-switch-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-switch-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+fits | mx-split-button | xsmall | 52.683x32 100.083x32 101.767x32 95.250x32 47.250x32 71.250x32 122.033x32
+fits | mx-split-button | small | 58.683x40 106.083x40 115.767x40 105.250x40 53.250x40 77.250x40 128.033x40
+fits | mx-split-button | medium | 83.183x56 137.667x56 146.383x56 136.567x56 76.933x56 104.567x56 162.583x56
+fits | mx-split-button | large | 147.333x96 224.900x96 238.883x96 222.000x96 138.500x96 178.000x96 266.267x96
+fits | mx-split-button | xlarge | 196.433x136 299.850x136 318.467x136 293.333x136 184.650x136 237.333x136 355.000x136
+broken: 3171
+mx-button | xsmall |  | block | nothing | {"own":{"lines":1,"isInside":true,"width":186.1999969482422,"height":32},"now":{"lines":4,"isInside":false,"width":80,"height":32}}
+mx-button | xsmall |  | block | container anywhere | {"own":{"lines":1,"isInside":true,"width":186.1999969482422,"height":32},"now":{"lines":4,"isInside":false,"width":80,"height":32}}
+mx-button | xsmall |  | block | container break-all | {"own":{"lines":1,"isInside":true,"width":186.1999969482422,"height":32},"now":{"lines":3,"isInside":false,"width":80,"height":32}}
+mx-button | xsmall |  | block | container break-word | {"own":{"lines":1,"isInside":true,"width":186.1999969482422,"height":32},"now":{"lines":4,"isInside":false,"width":80,"height":32}}
+mx-button | xsmall |  | block | container line-break | {"own":{"lines":1,"isInside":true,"width":186.1999969482422,"height":32},"now":{"lines":3,"isInside":false,"width":80,"height":32}}

@@ -1,0 +1,258 @@
+The probe of ../probes/playwright-tag.txt, run by the architect on 2026-12-16 in Chromium, Vitest 5.1.0, at 613b005e8 with the probe's files added. Vitest's tree reporter, without colours.
+A row or describe whose name starts with X is meant to fail: it calls a command that needs Playwright with no tag, or in a hook outside a row.
+zz-probe2's afterAll fails its file, which the reporter marks with ❯ and lists under Failed Suites.
+
+== The tag without skip, as in Chromium, Firefox and WebKit
+
+RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ❯ |browser (chromium)| tests/zz-probe2.browser.test.ts (1 test) 103ms
+   ✓ a file whose afterAll resets 87ms
+ ❯ |browser (chromium)| tests/zz-probe.browser.test.ts (12 tests | 4 failed | 1 skipped) 734ms
+   ✓ tagged (2)
+     ✓ direct, reset by onTestFinished 130ms
+     ✓ was reset 51ms
+   ✓ tagged with condition (2)
+     ✓ each 1 52ms
+     ✓ each 2 49ms
+   ✓ row tag 50ms
+   × X untagged direct fails 95ms
+   × X untagged through the helper fails 58ms
+   ✓ plain passes 47ms
+   ❯ X afterEach fails in an untagged row (2)
+     × untagged 60ms
+     ✓ tagged passes 57ms
+   ❯ X onTestFinished fails in an untagged row (1)
+     × untagged 66ms
+   ❯ X beforeAll fails (1)
+     ↓ row
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:29 > X beforeAll fails
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: undefined
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:30:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe2.browser.test.ts [ tests/zz-probe2.browser.test.ts ]
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: undefined
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe2.browser.test.ts:4:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:18 > X untagged direct fails
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: X untagged direct fails
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:18:60
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      47ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:19 > X untagged through the helper fails
+Error: emulateReducedMotion needs Playwright: tag the row playwright. Row: X untagged through the helper fails
+ ❯ commands.<computed> [as emulateReducedMotion] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ setReducedMotion tests/browser.ts:38:18
+ ❯ tests/zz-probe.browser.test.ts:19:63
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      53ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:23 > X afterEach fails in an untagged row > untagged
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: untagged
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:22:42
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:27 > X onTestFinished fails in an untagged row > untagged
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: untagged
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:27:70
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 8 passed | 1 skipped (13)
+   Start at  06:28:54
+   Duration  1.57s (tests 48%, worker 47%, setup 4%, import 1%)
+
+== The tag with skip, as in a Safari project: PROBE_SKIP=1, zz-probe.browser.test.ts alone
+
+RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ❯ |browser (chromium)| tests/zz-probe.browser.test.ts (12 tests | 4 failed | 7 skipped) 379ms
+   ↓ tagged (2)
+     ↓ direct, reset by onTestFinished
+     ↓ was reset
+   ↓ tagged with condition (2)
+     ↓ each 1
+     ↓ each 2
+   ↓ row tag
+   × X untagged direct fails 153ms
+   × X untagged through the helper fails 68ms
+   ✓ plain passes 44ms
+   ❯ X afterEach fails in an untagged row (2)
+     × untagged 53ms
+     ↓ tagged passes
+   ❯ X onTestFinished fails in an untagged row (1)
+     × untagged 50ms
+   ❯ X beforeAll fails (1)
+     ↓ row
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:29 > X beforeAll fails
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: undefined
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:30:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:18 > X untagged direct fails
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: X untagged direct fails
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:18:60
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +3ms      95ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:19 > X untagged through the helper fails
+Error: emulateReducedMotion needs Playwright: tag the row playwright. Row: X untagged through the helper fails
+ ❯ commands.<computed> [as emulateReducedMotion] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ setReducedMotion tests/browser.ts:38:18
+ ❯ tests/zz-probe.browser.test.ts:19:63
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      45ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:23 > X afterEach fails in an untagged row > untagged
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: untagged
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:22:42
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |browser (chromium)| tests/zz-probe.browser.test.ts:27 > X onTestFinished fails in an untagged row > untagged
+Error: emulateForcedColors needs Playwright: tag the row playwright. Row: untagged
+ ❯ commands.<computed> [as emulateForcedColors] tests/zz-guard.ts:9:13
+      7|     const test = TestRunner.getCurrentTest();
+      8|     if (!test?.tags?.includes('playwright')) {
+      9|       throw new Error(name + ' needs Playwright: tag the row playwrigh…
+       |             ^
+     10|     }
+     11|     await original(on);
+ ❯ tests/zz-probe.browser.test.ts:27:70
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      45ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 7 skipped (12)
+   Start at  06:28:56
+   Duration  1.19s (worker 51%, tests 45%, setup 2%, import 1%)

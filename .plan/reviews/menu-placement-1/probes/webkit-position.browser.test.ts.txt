@@ -1,0 +1,72 @@
+import { it } from 'vitest';
+import { page, userEvent, commands } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); };
+const flush = () => { console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE'); lines.length = 0; };
+type Opt = { kind: 'menu' | 'select'; count: number; place: string; label?: string; css?: string; value?: string; pos?: string; dir?: string };
+function make({ kind, count, place, label, css = '', value, pos = 'fixed' }: Opt) {
+  const L = (i: number) => (i === 0 && label) || 'Item ' + i;
+  const A = Array.from({ length: count }, (_, i) => i);
+  document.body.innerHTML = kind === 'menu'
+    ? '<button popovertarget="m" style="position: ' + pos + '; block-size: 24px; inline-size: 48px; padding: 0; border: 0; margin: 0; ' + place + '">More</button><mx-menu id="m" style="' + css + '">' + A.map((i) => '<mx-menu-item>' + L(i) + '</mx-menu-item>').join('') + '</mx-menu>'
+    : '<mx-select style="position: ' + pos + '; inline-size: 200px; ' + place + ';' + css + '"' + (value ? ' value="' + value + '"' : '') + '><span slot="label">F</span>' + A.map((i) => '<mx-option value="' + i + '">' + L(i) + '</mx-option>').join('') + '</mx-select>';
+  const host = document.querySelector<HTMLElement>(kind === 'menu' ? 'mx-menu' : 'mx-select')!;
+  return { host, count, kind,
+    get menu() { return kind === 'menu' ? host : host.shadowRoot!.querySelector<HTMLElement>('.menu')!; },
+    get list() { return kind === 'menu' ? host.shadowRoot!.querySelector('slot')! : host.shadowRoot!.querySelector('.menu slot')! as HTMLElement; },
+    get anchor() { return kind === 'menu' ? document.querySelector('button')! : host.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!; },
+    get items() { return [...host.querySelectorAll<HTMLElement>(kind === 'menu' ? 'mx-menu-item' : 'mx-option')]; } };
+}
+type F = ReturnType<typeof make>;
+async function openIt(f: F, settle = true) {
+  if (f.kind === 'menu') await userEvent.click(f.anchor); else { f.host.focus(); await userEvent.keyboard('{ArrowDown}'); }
+  if (settle) await settleAnimations(f.host);
+  await nextFrame();
+}
+function box(f: F) {
+  const m = f.menu.getBoundingClientRect(); const a = f.anchor.getBoundingClientRect();
+  const side = m.top >= a.bottom - 1 ? 'below' : m.bottom <= a.top + 1 ? 'above' : 'OVER';
+  const edge = (Math.abs(m.left - a.left) < 1 ? 'L' : '') + (Math.abs(m.right - a.right) < 1 ? 'R' : '') || 'x';
+  const inWin = m.left >= -0.5 && m.top >= -0.5 && m.right <= innerWidth + 0.5 && m.bottom <= innerHeight + 0.5;
+  const whole = f.items.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= m.top - 0.5 && b.bottom <= m.bottom + 0.5; }).length;
+  return side + ' ' + edge + ' x ' + m.left.toFixed(1) + '-' + m.right.toFixed(1) + ' y ' + m.top.toFixed(1) + '-' + m.bottom.toFixed(1) + ' h ' + m.height.toFixed(1) + ' room ' + (innerHeight - a.bottom).toFixed(1) + '/' + a.top.toFixed(1) + ' whole ' + whole + (inWin ? '' : ' OUTSIDE');
+}
+it('probe', async () => {
+
+const places = { 'no room (vh 260/200)': { select: [260, 100], menu: [200, 80] }, 'room 60': { select: [216, 100], menu: [164, 80] }, 'room 135.5': { select: [291.5, 100], menu: [239.5, 80] }, 'low, above': { select: [720, 580], menu: [720, 656] }, 'middle, below': { select: [720, 332], menu: [720, 396] } } as const;
+for (const [name, p] of Object.entries(places)) for (const kind of ['select', 'menu'] as const) for (const dir of ['ltr', 'rtl'] as const)
+ for (const [how, pointer] of [['End', 'on'], ['End', 'away'], ['Arrow', 'on'], ['Arrow', 'away'], ['set max', 'on'], ['set 300', 'on'], ['set 300', 'away']] as const) {
+  if (dir === 'rtl' && how !== 'End') continue;
+  let maxLoss = 0, notWhole = 0, small = 0; const offs: number[] = [];
+  for (let run = 0; run < 4; run++) {
+    const [vh, top0] = p[kind]; const H = Math.ceil(vh); const top = top0 + (H - vh);
+    document.documentElement.dir = dir;
+    await page.viewport(1280, H); await commands.pointerMove(dir === 'ltr' ? 1270 : 5, 1, 1);
+    const f = make({ kind, count: kind === 'select' ? 60 : 30, place: 'top: ' + top + 'px; inset-inline-start: 20px' });
+    await nextFrame(); await openIt(f, run % 2 === 0);
+    if (run % 2) await wait(60 * (run % 5));
+    if (pointer === 'on') { const b = f.menu.getBoundingClientRect(); await commands.pointerMove(b.left + b.width / 2, b.top + b.height / 2, 2); }
+    if (how === 'End') await userEvent.keyboard('{End}');
+    else if (how === 'Arrow') await userEvent.keyboard('{ArrowDown}'.repeat(17));
+    else if (how === 'set max') f.list.scrollTop = 1e5; else f.list.scrollTop = 300;
+    const at = f.list.scrollTop; let low = at, end = at;
+    for (let t = 0; t < 12; t++) { await wait(50); end = f.list.scrollTop; low = Math.min(low, end); }
+    if (at === 0) small++;
+    maxLoss = Math.max(maxLoss, at - low);
+    if (how === 'End' || how === 'set max') { const m = f.menu.getBoundingClientRect(); const l = f.items.at(-1)!.getBoundingClientRect(); if (l.bottom > m.bottom + 0.01 || l.top < m.top) { notWhole++; offs.push(+(l.bottom - m.bottom).toFixed(2)); } }
+  }
+  say([name, kind, dir, how, 'pointer ' + pointer].join(', ') + ': max loss ' + maxLoss.toFixed(2) + ((how === 'End' || how === 'set max') ? ', last cut ' + notWhole + '/4 ' + offs.join(' ') : '') + (small ? ', at 0 in ' + small : ''));
+}
+for (const [name, p] of Object.entries(places)) { let out = 0; const [vh, top0] = p.select; const H = Math.ceil(vh);
+  for (let run = 0; run < 4; run++) { document.documentElement.dir = 'ltr'; await page.viewport(1280, H); await commands.pointerMove(1270, 1, 1);
+    const f = make({ kind: 'select', count: 60, value: '50', place: 'top: ' + (top0 + H - vh) + 'px; left: 20px' }); await nextFrame(); await openIt(f, run % 2 === 0); await wait(1200);
+    const l = f.list.getBoundingClientRect(), o = f.items[50]!.getBoundingClientRect(); if (o.top < l.top - 0.01 || o.bottom > l.bottom + 0.01) { out++; say('   option ' + o.top.toFixed(2) + '-' + o.bottom.toFixed(2) + ' list ' + l.top.toFixed(2) + '-' + l.bottom.toFixed(2)); } }
+  say('selected option 50 after the opening, ' + name + ': out of view ' + out + '/4'); }
+document.documentElement.removeAttribute('dir'); await page.viewport(1280, 720);
+
+flush();
+}, 500000);

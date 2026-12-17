@@ -198,7 +198,8 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @cssprop --md-text-field-supporting-text-row-gap - Overrides gap above
  * supporting text.
  * @cssprop --md-select-menu-max-block-size - Bounds the menu's block size
- * below the space available. Defaults to none.
+ * below the space available. A length, not a percentage: the menu is never
+ * higher than it. Defaults to none.
  *
  * @state populated - An option is selected.
  * @state open - The menu is open.

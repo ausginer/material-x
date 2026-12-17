@@ -49,8 +49,8 @@
     flex: 0 0 auto;
     inline-size: var(--_notched-outline-start-width, 0);
     max-inline-size: var(--_notched-outline-start-width, 0);
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
     border-inline-end: none;
   }
 
@@ -80,13 +80,18 @@
       transform: scaleX(calc(1 - var(--_notched-outline-notch-open, 0)));
     }
 
+    /*
+     * Each half shrinks toward its own end of the notch. The halves are alike,
+     * so their sides are physical, as `transform-origin` is, and the notch
+     * opens from its middle in either direction of text.
+     */
     &::before {
-      inset-inline-start: 0;
+      left: 0;
       transform-origin: left;
     }
 
     &::after {
-      inset-inline-end: 0;
+      right: 0;
       transform-origin: right;
     }
   }
@@ -97,8 +102,8 @@
           var(--_notch-gap-inline-size)
       )
       anchor(--field end);
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
     border-inline-start: none;
   }
 }

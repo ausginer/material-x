@@ -1,0 +1,23 @@
+---
+// Serializes: a script sets an ARIA element reference, and the platform writes
+// the empty attribute that reflects it.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reference</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <p>The description</p>
+    <script>
+      import '../../elements.ts';
+
+      document.querySelector('x-odd')!.ariaDescribedByElements = [
+        document.querySelector('p')!,
+      ];
+    </script>
+  </body>
+</html>
