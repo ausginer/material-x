@@ -1,0 +1,286 @@
+Where the menu and the select's menu open, and how wide they are. Read 2026-12-15 at 5e41003bf, as shipped and with ../probes/placement.patch.txt applied, the source restored after.
+The probe is ../probes/places.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+one engine at a time. The window is 1280x720 where a line doesn't say otherwise.
+A line has the block side, the physical edge that the menu shares with its anchor, the width, the height, how many labels are cut, how many items are whole, whether the menu is in the window, and whether it is off its anchor. Where the three engines agree, the line is given once.
+"The long label" is one label wider than the window, of 15 items. The runner hides the scrollbar, so the scrollbar lines read none, and scrollbar.txt reads one.
+In the window 260px high, the menu has exactly three items' room below its button, so "room on neither side" holds there for the select alone. witnesses.txt reads the menu in a window 200px high.
+
+menu, ltr, 4px to the inline end
+  shipped: below left w64 h136 cut3 whole3 in:true off:true
+  patched: below right w115 h136 cut0 whole3 in:true off:true
+menu, ltr, 60px to the inline end
+  shipped: below left w115 h136 cut0 whole3 in:true off:true
+  patched: below left w115 h136 cut0 whole3 in:true off:true
+select, ltr, 10px to the inline end, an option of 342px
+  shipped: below left w210 h136 cut1 whole3 in:true off:true
+  patched: below right w347 h136 cut0 whole3 in:true off:true
+menu, ltr, room at the start
+  shipped: below left w115 h136 cut0 whole3 in:true off:true
+  patched: below left w115 h136 cut0 whole3 in:true off:true
+menu, ltr, a label wider than the window
+  shipped: below left w980 h136 cut1 whole3 in:true off:true
+  patched: below left w980 h136 cut1 whole3 in:true off:true
+menu, ltr, the long label, 300px from the inline start, room below only
+  shipped: below left w980 h664 cut1 whole15 in:true off:true
+  patched: below left w980 h664 cut1 whole15 in:true off:true
+menu, ltr, the long label, 300px from the inline start, room above only
+  shipped: below left w980 h40 cut1 whole0 in:true off:true
+  patched: above left w980 h656 cut1 whole14 in:true off:true
+menu, ltr, the long label, 800px from the inline start, room below only
+  shipped: below left w480 h664 cut1 whole15 in:true off:true
+  patched: below right w860 h664 cut1 whole15 in:true off:true
+menu, ltr, the long label, 800px from the inline start, room above only
+  shipped: below left w480 h40 cut1 whole0 in:true off:true
+  patched: above right w860 h656 cut1 whole14 in:true off:true
+menu, ltr, the long label, 610px from the inline start, the two sides nearly equal, room above only
+  shipped: below left w670 h40 cut1 whole0 in:true off:true
+  patched: above left w670 h656 cut1 whole14 in:true off:true
+menu, ltr, the long label, 620px from the inline start, the two sides nearly equal, room above only
+  shipped: below left w660 h40 cut1 whole0 in:true off:true
+  patched: above left w660 h656 cut1 whole14 in:true off:true
+select, ltr, room at the start
+  shipped: below left+right w200 h136 cut0 whole3 in:true off:true
+  patched: below left+right w200 h136 cut0 whole3 in:true off:true
+select, ltr, a label wider than the window
+  shipped: below left w980 h136 cut1 whole3 in:true off:true
+  patched: below left w980 h136 cut1 whole3 in:true off:true
+select, ltr, the long label, 300px from the inline start, room below only
+  shipped: below left w980 h654 cut1 whole14 in:true off:true
+  patched: below left w980 h654 cut1 whole14 in:true off:true
+select, ltr, the long label, 300px from the inline start, room above only
+  shipped: chromium: over left w980 h664 cut1 whole15 in:true off:false | firefox: above left w980 h624 cut1 whole14 in:true off:true | webkit: above left w980 h624 cut1 whole14 in:true off:true
+  patched: above left w980 h624 cut1 whole14 in:true off:true
+select, ltr, the long label, 800px from the inline start, room below only
+  shipped: below left w480 h654 cut1 whole14 in:true off:true
+  patched: below right w1000 h654 cut1 whole14 in:true off:true
+select, ltr, the long label, 800px from the inline start, room above only
+  shipped: chromium: over left w480 h664 cut1 whole15 in:true off:false | firefox: above left w480 h624 cut1 whole14 in:true off:true | webkit: above left w480 h624 cut1 whole14 in:true off:true
+  patched: above right w1000 h624 cut1 whole14 in:true off:true
+select, ltr, the long label, 540px from the inline start, the two sides nearly equal, room above only
+  shipped: chromium: over left w740 h664 cut1 whole15 in:true off:false | firefox: above left w740 h624 cut1 whole14 in:true off:true | webkit: above left w740 h624 cut1 whole14 in:true off:true
+  patched: above left w740 h624 cut1 whole14 in:true off:true
+select, ltr, the long label, 550px from the inline start, the two sides nearly equal, room above only
+  shipped: chromium: over left w730 h664 cut1 whole15 in:true off:false | firefox: above left w730 h624 cut1 whole14 in:true off:true | webkit: above left w730 h624 cut1 whole14 in:true off:true
+  patched: above left w730 h624 cut1 whole14 in:true off:true
+menu, rtl, 4px to the inline end
+  shipped: below right w64 h136 cut3 whole3 in:true off:true
+  patched: below left w115 h136 cut0 whole3 in:true off:true
+menu, rtl, 60px to the inline end
+  shipped: below right w115 h136 cut0 whole3 in:true off:true
+  patched: below right w115 h136 cut0 whole3 in:true off:true
+select, rtl, 10px to the inline end, an option of 342px
+  shipped: below right w210 h136 cut1 whole3 in:true off:true
+  patched: below left w347 h136 cut0 whole3 in:true off:true
+menu, rtl, room at the start
+  shipped: below right w115 h136 cut0 whole3 in:true off:true
+  patched: below right w115 h136 cut0 whole3 in:true off:true
+menu, rtl, a label wider than the window
+  shipped: below right w980 h136 cut1 whole3 in:true off:true
+  patched: below right w980 h136 cut1 whole3 in:true off:true
+menu, rtl, the long label, 300px from the inline start, room below only
+  shipped: below right w980 h664 cut1 whole15 in:true off:true
+  patched: below right w980 h664 cut1 whole15 in:true off:true
+menu, rtl, the long label, 300px from the inline start, room above only
+  shipped: below right w980 h40 cut1 whole0 in:true off:true
+  patched: above right w980 h656 cut1 whole14 in:true off:true
+menu, rtl, the long label, 800px from the inline start, room below only
+  shipped: below right w480 h664 cut1 whole15 in:true off:true
+  patched: below left w860 h664 cut1 whole15 in:true off:true
+menu, rtl, the long label, 800px from the inline start, room above only
+  shipped: below right w480 h40 cut1 whole0 in:true off:true
+  patched: above left w860 h656 cut1 whole14 in:true off:true
+menu, rtl, the long label, 610px from the inline start, the two sides nearly equal, room above only
+  shipped: below right w670 h40 cut1 whole0 in:true off:true
+  patched: above right w670 h656 cut1 whole14 in:true off:true
+menu, rtl, the long label, 620px from the inline start, the two sides nearly equal, room above only
+  shipped: below right w660 h40 cut1 whole0 in:true off:true
+  patched: above right w660 h656 cut1 whole14 in:true off:true
+select, rtl, room at the start
+  shipped: below left+right w200 h136 cut0 whole3 in:true off:true
+  patched: below left+right w200 h136 cut0 whole3 in:true off:true
+select, rtl, a label wider than the window
+  shipped: below right w980 h136 cut1 whole3 in:true off:true
+  patched: below right w980 h136 cut1 whole3 in:true off:true
+select, rtl, the long label, 300px from the inline start, room below only
+  shipped: below right w980 h654 cut1 whole14 in:true off:true
+  patched: below right w980 h654 cut1 whole14 in:true off:true
+select, rtl, the long label, 300px from the inline start, room above only
+  shipped: chromium: over right w980 h664 cut1 whole15 in:true off:false | firefox: above right w980 h624 cut1 whole14 in:true off:true | webkit: above right w980 h624 cut1 whole14 in:true off:true
+  patched: above right w980 h624 cut1 whole14 in:true off:true
+select, rtl, the long label, 800px from the inline start, room below only
+  shipped: below right w480 h654 cut1 whole14 in:true off:true
+  patched: below left w1000 h654 cut1 whole14 in:true off:true
+select, rtl, the long label, 800px from the inline start, room above only
+  shipped: chromium: over right w480 h664 cut1 whole15 in:true off:false | firefox: above right w480 h624 cut1 whole14 in:true off:true | webkit: above right w480 h624 cut1 whole14 in:true off:true
+  patched: above left w1000 h624 cut1 whole14 in:true off:true
+select, rtl, the long label, 540px from the inline start, the two sides nearly equal, room above only
+  shipped: chromium: over right w740 h664 cut1 whole15 in:true off:false | firefox: above right w740 h624 cut1 whole14 in:true off:true | webkit: above right w740 h624 cut1 whole14 in:true off:true
+  patched: above right w740 h624 cut1 whole14 in:true off:true
+select, rtl, the long label, 550px from the inline start, the two sides nearly equal, room above only
+  shipped: chromium: over right w730 h664 cut1 whole15 in:true off:false | firefox: above right w730 h624 cut1 whole14 in:true off:true | webkit: above right w730 h624 cut1 whole14 in:true off:true
+  patched: above right w730 h624 cut1 whole14 in:true off:true
+menu, ltr in a page that is rtl
+  shipped: chromium: below right w115 h136 cut0 whole3 in:true off:true | firefox: below none w115 h136 cut0 whole3 in:true off:true | webkit: below right w115 h136 cut0 whole3 in:true off:true
+  patched: chromium: below left w115 h136 cut0 whole3 in:true off:true | firefox: below none w115 h136 cut0 whole3 in:true off:true | webkit: below left w115 h136 cut0 whole3 in:true off:true
+select, ltr in a page that is rtl
+  shipped: chromium: below right w347 h136 cut0 whole3 in:true off:true | firefox: below none w347 h136 cut0 whole3 in:true off:true | webkit: below right w347 h136 cut0 whole3 in:true off:true
+  patched: chromium: below left w347 h136 cut0 whole3 in:true off:true | firefox: below none w347 h136 cut0 whole3 in:true off:true | webkit: below left w347 h136 cut0 whole3 in:true off:true
+menu, rtl in a page that is ltr
+  shipped: chromium: below right w115 h136 cut0 whole3 in:true off:true | firefox: below none w115 h136 cut0 whole3 in:true off:true | webkit: below right w115 h136 cut0 whole3 in:true off:true
+  patched: chromium: below right w115 h136 cut0 whole3 in:true off:true | firefox: below none w115 h136 cut0 whole3 in:true off:true | webkit: below right w115 h136 cut0 whole3 in:true off:true
+select, rtl in a page that is ltr
+  shipped: chromium: below right w347 h136 cut0 whole3 in:true off:true | firefox: below none w347 h136 cut0 whole3 in:true off:true | webkit: below right w347 h136 cut0 whole3 in:true off:true
+  patched: chromium: below right w347 h136 cut0 whole3 in:true off:true | firefox: below none w347 h136 cut0 whole3 in:true off:true | webkit: below right w347 h136 cut0 whole3 in:true off:true
+menu, a width of 280px by the page, 4px to the end
+  shipped: below right w280 h136 cut0 whole3 in:true off:true
+  patched: below right w280 h136 cut0 whole3 in:true off:true
+menu, a width of 280px by the page, room
+  shipped: below left w280 h136 cut0 whole3 in:true off:true
+  patched: below left w280 h136 cut0 whole3 in:true off:true
+menu, showPopover() with no button
+  shipped: over none w115 h136 cut0 whole3 in:true off:true
+  patched: over none w115 h136 cut0 whole3 in:true off:true
+menu, showPopover() with no button, a label wider than the window
+  shipped: over none w1280 h136 cut1 whole3 in:true off:false
+  patched: over none w1280 h136 cut1 whole3 in:true off:false
+menu, a long supporting text, 700px from the start
+  shipped: below left w580 h160 cut0 whole3 in:true off:true
+  patched: below right w760 h160 cut0 whole3 in:true off:true
+menu, a long supporting text, 300px from the start
+  shipped: below left w818 h144 cut0 whole3 in:true off:true
+  patched: below left w818 h144 cut0 whole3 in:true off:true
+menu, the page puts it beside its button, short labels
+  shipped: over none w115 h136 cut0 whole3 in:true off:true
+  patched: over none w115 h136 cut0 whole3 in:true off:true
+menu, the page puts it beside its button, a label wider than the window
+  shipped: over none w620 h136 cut1 whole3 in:true off:true
+  patched: over none w700 h136 cut1 whole3 in:true off:false
+menu, the page puts it beside its button with max-inline-size: 100%, a label wider than the window
+  shipped: over none w620 h136 cut1 whole3 in:true off:true
+  patched: over none w620 h136 cut1 whole3 in:true off:true
+menu, window 260 high, the long label, 300px from the inline start, room on neither side
+  shipped: below left w980 h136 cut1 whole3 in:true off:true
+  patched: below left w980 h136 cut1 whole3 in:true off:true
+menu, window 260 high, the long label, 800px from the inline start, room on neither side
+  shipped: below left w480 h136 cut1 whole3 in:true off:true
+  patched: below right w860 h136 cut1 whole3 in:true off:true
+menu, window 260 high, 10px to the inline end, room on neither side
+  shipped: below left w70 h136 cut15 whole3 in:true off:true
+  patched: below right w347 h136 cut0 whole3 in:true off:true
+select, window 260 high, the long label, 300px from the inline start, room on neither side
+  shipped: chromium: over left w980 h664 cut1 whole5 in:false off:false | firefox: below left w980 h104 cut1 whole2 in:true off:true | webkit: below left w980 h104 cut1 whole2 in:true off:true
+  patched: below left w980 h104 cut1 whole2 in:true off:true
+select, window 260 high, the long label, 800px from the inline start, room on neither side
+  shipped: chromium: over left w480 h664 cut1 whole5 in:false off:false | firefox: below left w480 h104 cut1 whole2 in:true off:true | webkit: below left w480 h104 cut1 whole2 in:true off:true
+  patched: below right w1000 h104 cut1 whole2 in:true off:true
+select, window 260 high, 10px to the inline end, room on neither side
+  shipped: chromium: over left w210 h664 cut1 whole5 in:false off:false | firefox: below left w210 h104 cut1 whole2 in:true off:true | webkit: below left w210 h104 cut1 whole2 in:true off:true
+  patched: below right w347 h104 cut0 whole2 in:true off:true
+menu, window 360 wide, 16px from the inline start, a label of 342px, room above only
+  shipped: below left w344 h40 cut1 whole0 in:true off:true
+  patched: above left w344 h576 cut1 whole13 in:true off:true
+menu, window 360 wide, 100px from the inline start, a label of 342px, room above only
+  shipped: below left w260 h40 cut1 whole0 in:true off:true
+  patched: above left w260 h576 cut1 whole13 in:true off:true
+select, window 360 wide, 16px from the inline start, a label of 342px, room above only
+  shipped: chromium: over left w344 h664 cut1 whole14 in:false off:false | firefox: above left w344 h544 cut1 whole12 in:true off:true | webkit: above left w344 h544 cut1 whole12 in:true off:true
+  patched: above left w344 h544 cut1 whole12 in:true off:true
+select, window 360 wide, 100px from the inline start, a label of 342px, room above only
+  shipped: chromium: over left w260 h664 cut1 whole14 in:false off:false | firefox: above left w260 h544 cut1 whole12 in:true off:true | webkit: above left w260 h544 cut1 whole12 in:true off:true
+  patched: above right w300 h544 cut1 whole12 in:true off:true
+menu, a scrollbar of 0px, the long label, 300px from the inline start, room above only
+  shipped: below left w980 h40 cut1 whole0 in:true off:true
+  patched: above left w980 h656 cut1 whole14 in:true off:true
+menu, a scrollbar of 0px, the long label, 595px from the inline start, room above only
+  shipped: below left w685 h40 cut1 whole0 in:true off:true
+  patched: above left w685 h656 cut1 whole14 in:true off:true
+menu, a scrollbar of 0px, the long label, 600px from the inline start, room above only
+  shipped: below left w680 h40 cut1 whole0 in:true off:true
+  patched: above left w680 h656 cut1 whole14 in:true off:true
+menu, a scrollbar of 0px, the long label, 605px from the inline start, room above only
+  shipped: below left w675 h40 cut1 whole0 in:true off:true
+  patched: above left w675 h656 cut1 whole14 in:true off:true
+menu, a scrollbar of 0px, the long label, 610px from the inline start, room above only
+  shipped: below left w670 h40 cut1 whole0 in:true off:true
+  patched: above left w670 h656 cut1 whole14 in:true off:true
+menu, a scrollbar of 0px, the long label, 620px from the inline start, room above only
+  shipped: below left w660 h40 cut1 whole0 in:true off:true
+  patched: above left w660 h656 cut1 whole14 in:true off:true
+menu, a scrollbar of 0px, the long label, 800px from the inline start, room above only
+  shipped: below left w480 h40 cut1 whole0 in:true off:true
+  patched: above right w860 h656 cut1 whole14 in:true off:true
+
+== The simpler form, in Chromium: no largest width on the base place, and max-inline-size: 100% in the two shrunk places. Each line where it differs from the patch. This run waited 600ms after the opening, and the others 1500ms.
+menu, ltr, the long label, 300px from the inline start, room above only
+  simpler: below left w980 h40 cut1 whole0 in:true off:true
+menu, ltr, the long label, 800px from the inline start, room below only
+  simpler: below left w480 h664 cut1 whole15 in:true off:true
+menu, ltr, the long label, 800px from the inline start, room above only
+  simpler: below left w480 h40 cut1 whole0 in:true off:true
+menu, ltr, the long label, 610px from the inline start, the two sides nearly equal, room above only
+  simpler: below left w670 h40 cut1 whole0 in:true off:true
+menu, ltr, the long label, 620px from the inline start, the two sides nearly equal, room above only
+  simpler: below left w660 h40 cut1 whole0 in:true off:true
+select, ltr, the long label, 300px from the inline start, room above only
+  simpler: below left w980 h40 cut1 whole0 in:true off:true
+select, ltr, the long label, 800px from the inline start, room below only
+  simpler: below left w480 h654 cut1 whole14 in:true off:true
+select, ltr, the long label, 800px from the inline start, room above only
+  simpler: below left w480 h40 cut1 whole0 in:true off:true
+select, ltr, the long label, 540px from the inline start, the two sides nearly equal, room above only
+  simpler: below left w740 h40 cut1 whole0 in:true off:true
+select, ltr, the long label, 550px from the inline start, the two sides nearly equal, room above only
+  simpler: below left w730 h40 cut1 whole0 in:true off:true
+menu, rtl, the long label, 300px from the inline start, room above only
+  simpler: below right w980 h40 cut1 whole0 in:true off:true
+menu, rtl, the long label, 800px from the inline start, room below only
+  simpler: below right w480 h664 cut1 whole15 in:true off:true
+menu, rtl, the long label, 800px from the inline start, room above only
+  simpler: below right w480 h40 cut1 whole0 in:true off:true
+menu, rtl, the long label, 610px from the inline start, the two sides nearly equal, room above only
+  simpler: below right w670 h40 cut1 whole0 in:true off:true
+menu, rtl, the long label, 620px from the inline start, the two sides nearly equal, room above only
+  simpler: below right w660 h40 cut1 whole0 in:true off:true
+select, rtl, the long label, 300px from the inline start, room above only
+  simpler: below right w980 h40 cut1 whole0 in:true off:true
+select, rtl, the long label, 800px from the inline start, room below only
+  simpler: below right w480 h654 cut1 whole14 in:true off:true
+select, rtl, the long label, 800px from the inline start, room above only
+  simpler: below right w480 h40 cut1 whole0 in:true off:true
+select, rtl, the long label, 540px from the inline start, the two sides nearly equal, room above only
+  simpler: below right w740 h40 cut1 whole0 in:true off:true
+select, rtl, the long label, 550px from the inline start, the two sides nearly equal, room above only
+  simpler: below right w730 h40 cut1 whole0 in:true off:true
+menu, a long supporting text, 700px from the start
+  simpler: below left w580 h160 cut0 whole3 in:true off:true
+menu, the page puts it beside its button, a label wider than the window
+  simpler: over none w620 h136 cut1 whole3 in:true off:true
+menu, window 260 high, the long label, 800px from the inline start, room on neither side
+  simpler: below left w480 h136 cut1 whole3 in:true off:true
+select, window 260 high, the long label, 800px from the inline start, room on neither side
+  simpler: below left w480 h104 cut1 whole2 in:true off:true
+select, window 260 high, 10px to the inline end, room on neither side
+  simpler: below left w210 h104 cut1 whole2 in:true off:true
+menu, window 360 wide, 16px from the inline start, a label of 342px, room above only
+  simpler: below left w344 h40 cut1 whole0 in:true off:true
+menu, window 360 wide, 100px from the inline start, a label of 342px, room above only
+  simpler: below left w260 h40 cut1 whole0 in:true off:true
+select, window 360 wide, 16px from the inline start, a label of 342px, room above only
+  simpler: below left w344 h40 cut1 whole0 in:true off:true
+select, window 360 wide, 100px from the inline start, a label of 342px, room above only
+  simpler: below left w260 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 300px from the inline start, room above only
+  simpler: below left w980 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 595px from the inline start, room above only
+  simpler: below left w685 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 600px from the inline start, room above only
+  simpler: below left w680 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 605px from the inline start, room above only
+  simpler: below left w675 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 610px from the inline start, room above only
+  simpler: below left w670 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 620px from the inline start, room above only
+  simpler: below left w660 h40 cut1 whole0 in:true off:true
+menu, a scrollbar of 0px, the long label, 800px from the inline start, room above only
+  simpler: below left w480 h40 cut1 whole0 in:true off:true

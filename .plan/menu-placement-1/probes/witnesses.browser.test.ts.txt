@@ -1,0 +1,72 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+// The witnesses of the unit's plan that no earlier probe reads, each with PASS or FAIL.
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const near = (a: number, b: number) => Math.abs(a - b) < 1;
+const lines: string[] = [];
+const WIDE = 'A label wider than the window '.repeat(12).trim();
+const OPTION = 'An option whose label is much wider than its field';
+const many = (count: number, first: string) => [first, ...Array.from({ length: count - 1 }, (_, i) => 'Item ' + (i + 1))];
+interface Read { anchor: DOMRect; menu: DOMRect; cut: boolean[]; whole: number; }
+async function open(kind: 'menu' | 'select', root: string, part: string, place: string, labels: string[]): Promise<Read> {
+  document.body.innerHTML = ''; document.body.style.cssText = 'margin: 0; padding: 0'; scrollTo(0, 0); document.documentElement.dir = root;
+  const tag = kind === 'menu' ? 'mx-menu-item' : 'mx-option';
+  const items = labels.map((l, i) => '<' + tag + ' value="' + i + '">' + l + '</' + tag + '>').join('');
+  document.body.innerHTML = '<div' + (part ? ' dir="' + part + '"' : '') + '>' + (kind === 'menu'
+    ? '<button popovertarget="m" style="position: fixed; block-size: 24px; ' + place + '">More</button><mx-menu id="m">' + items + '</mx-menu>'
+    : '<mx-select style="position: fixed; inline-size: 200px; ' + place + '"><span slot="label">F</span>' + items + '</mx-select>') + '</div>';
+  await nextFrame(); await nextFrame();
+  if (kind === 'menu') await userEvent.click($('button')); else { $('mx-select').focus(); await userEvent.keyboard('{Enter}'); }
+  await wait(1500);
+  const r = kind === 'select' && $('mx-select').shadowRoot;
+  const menu = (r ? r.querySelector('.menu') : $('#m')).getBoundingClientRect();
+  const all = [...document.querySelectorAll(tag)];
+  return {
+    anchor: (r ? r.querySelector('.notched-outline') : $('button')).getBoundingClientRect(), menu,
+    cut: all.map((i) => { const l = i.shadowRoot!.querySelector('.label')!; return l.scrollWidth > l.clientWidth; }),
+    whole: all.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= Math.max(menu.top, 0) - 1 && b.bottom <= Math.min(menu.bottom, innerHeight) + 1; }).length,
+  };
+}
+function row(name: string, { anchor: a, menu: m, cut, whole }: Read, checks: Record<string, boolean>) {
+  const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([what]) => what);
+  lines.push((failed.length ? 'FAIL ' : 'PASS ') + name + (failed.length ? ' [' + failed.join('; ') + ']' : '') + ': anchor x ' + n(a.left) + ' to ' + n(a.right) + ', y ' + n(a.top) + ' to ' + n(a.bottom) + '; menu x ' + n(m.left) + ' to ' + n(m.right) + ', y ' + n(m.top) + ' to ' + n(m.bottom) + '; labels cut ' + cut.filter(Boolean).length + '; whole items ' + whole);
+}
+const inside = (m: DOMRect) => m.left > -1 && m.top > -1 && m.right < innerWidth + 1 && m.bottom < innerHeight + 1;
+it('witnesses', async () => {
+  await page.viewport(1280, 720);
+  lines.push('# menu placement witnesses ' + navigator.userAgent);
+  for (const dir of ['ltr', 'rtl']) {
+    const ltr = dir === 'ltr'; const [start, end] = ltr ? ['left', 'right'] : ['right', 'left'];
+    const atEnd = ({ anchor: a, menu: m }: Read) => (ltr ? near(a.right, m.right) : near(a.left, m.left));
+    const atStart = ({ anchor: a, menu: m }: Read) => (ltr ? near(a.left, m.left) : near(a.right, m.right));
+    for (const gap of [4, 60]) { const r = await open('menu', dir, '', 'top: 40px; ' + end + ': ' + gap + 'px', ['Mark as read', 'Archive', 'Delete']); row('one side has room, menu, ' + dir + ', ' + gap + 'px', r, { 'at the inline end': atEnd(r), 'no label cut': !r.cut.includes(true) }); }
+    { const r = await open('select', dir, '', 'top: 40px; ' + end + ': 10px', many(3, OPTION)); row('one side has room, select, ' + dir, r, { 'at the inline end': atEnd(r), 'no label cut': !r.cut.includes(true), 'as wide as the field': r.menu.width >= r.anchor.width - 1 }); }
+    for (const kind of ['menu', 'select'] as const) {
+      for (const at of [300, 800]) {
+        const room = (r: Read) => (at === 300 ? 1280 - 300 : 800 + r.anchor.width);
+        const wide = (r: Read) => ({ ['at the inline ' + (at === 300 ? 'start' : 'end')]: at === 300 ? atStart(r) : atEnd(r), 'as wide as the room there': near(r.menu.width, room(r)), 'the first label alone cut': r.cut[0]! && !r.cut.slice(1).includes(true), 'in the window': inside(r.menu) });
+        const r = await open(kind, dir, '', 'bottom: 40px; ' + start + ': ' + at + 'px', many(15, WIDE));
+        row('no side has the width, room above only, ' + kind + ', ' + dir + ', ' + at + 'px', r, { above: r.menu.bottom < r.anchor.top + 1, 'three whole items': r.whole >= 3, ...wide(r) });
+        await page.viewport(1280, 200);
+        const s = await open(kind, dir, '', 'top: 80px; ' + start + ': ' + at + 'px', many(15, WIDE));
+        row('no side has the width or the height, ' + kind + ', ' + dir + ', ' + at + 'px', s, { below: s.menu.top > s.anchor.bottom - 1, ...wide(s) });
+        await page.viewport(1280, 720);
+      }
+    }
+  }
+  for (const [root, part] of [['rtl', 'ltr'], ['ltr', 'rtl']] as const) for (const kind of ['menu', 'select'] as const) {
+    const r = await open(kind, root, part, 'top: 40px; left: 600px', many(3, kind === 'menu' ? 'Mark as read' : OPTION));
+    row(kind + ', ' + part + ' in a page that is ' + root, r, { 'at its own inline start': part === 'ltr' ? near(r.anchor.left, r.menu.left) : near(r.anchor.right, r.menu.right) });
+  }
+  { const r = await open('select', 'ltr', '', 'top: 580px; left: 20px', many(60, 'Item 0')); row('#775 property 1', r, { 'in the window': inside(r.menu), 'off the field': r.menu.bottom < r.anchor.top + 1 || r.menu.top > r.anchor.bottom - 1, 'three whole options': r.whole >= 3 }); }
+  document.documentElement.removeAttribute('dir'); document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+}, 400_000);

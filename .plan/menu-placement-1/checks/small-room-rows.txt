@@ -1,0 +1,34 @@
+The rows of a window where no side has room for three items, after the architect's ruling. Read 2026-12-16 in Playwright's builds on the working tree that follows f622d12f0, one run at a time. "The ruling's rows" are:
+menu: should stay within 1px of its list's end while the pointer rests on an item, in a window without room for three items (#365)
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+
+=== 91a9b024e's stylesheets, webkit, the rows of #365 and #775
+2 failed, 8 passed: both of the ruling's rows (menu: atEnd false; select: lastWhole false)
+
+=== With the 1px bound in both sheets, webkit
+the rows of #365 and #775: 10 passed
+the ruling's two rows, 20 runs: 2 passed in each
+
+=== The 1px bound removed from the menu's sheet alone, webkit
+1 failed, 9 passed: the menu's row (atEnd false)
+
+=== The 1px bound removed from the select's sheet alone, webkit
+1 failed, 9 passed: the select's row
+
+=== 6cda2cc2c's stylesheets, from before the unit, chromium, the rows of #775 and the ruling's
+2 failed, 1 passed: #775's rows low in the window and without room for three options. The menu's row passes.
+
+=== 6cda2cc2c's stylesheets, from before the unit, webkit, the rows of #365 and #775 and "should show at least three options when shrunk"
+9 failed, 2 passed:
+menu: the ArrowDown and End rows (#365), and the ruling's row
+select: the End row, the selected option, the ArrowDown with the pointer on an option, the set position (#365)
+select: #775's rows low in the window and without room for three options
+passed: "should show at least three options when shrunk", and the ArrowDown with the pointer away (#365)
+
+=== With the bound, chromium, the browser and spec rows of tests/menu/ and tests/select/
+10 files, 526 passed, 4 skipped
+
+=== Size, Brotli bytes from "just size": 6cda2cc2c's stylesheets, f622d12f0's, with the bound
+menu/menu 4544 4561 4614
+select/select 9326 9337 9331
+complete 54764 54658 54723
