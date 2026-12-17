@@ -1,0 +1,22 @@
+
+import { readFile, writeFile } from 'node:fs/promises';
+import * as fk from '<repository>/node_modules/fontkitten/dist/index.js';
+const create = fk.create ?? fk.default?.create;
+const round = (v) => String(Math.round(v * 100) / 100);
+const out = {}; let x = 0; const size = 88;
+for (const [file, text, ls] of [['ydin', 'ydin', -1.8], ['js', 'js', -1.8]]) {
+  const font = create(await readFile('<scratch>/outline/full.ttf')).getVariation({ opsz: 72, wdth: 112, wght: file === 'js' ? 380 : 680 });
+
+  console.error(file, Object.keys(font.directory?.tables ?? {}).join(' '), JSON.stringify(font.variationAxes ?? null), font.unitsPerEm);
+  const run = { glyphs: font.glyphsForString(text) }; const k = size / font.unitsPerEm; let d = ''; const x0 = x;
+  run.glyphs.forEach((glyph, i) => {
+    const p = { xOffset: 0, xAdvance: glyph.advanceWidth };
+    for (const { command, args } of glyph.path.commands) {
+      const a = args.map((v, j) => round(j % 2 ? -v * k : x + (v + p.xOffset) * k));
+      d += { moveTo: 'M', lineTo: 'L', quadraticCurveTo: 'Q', bezierCurveTo: 'C', closePath: 'Z' }[command] + a.join(' ');
+    }
+    x += p.xAdvance * k + ls;
+  });
+  out[file] = { width: x - x0, d };
+}
+console.log(JSON.stringify({ total: x, ...out }));

@@ -1,0 +1,13 @@
+
+// The HTML stops for 700 ms after the top bar: does the page draw before the rest has come?
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './serve.ts';
+const S = '<scratch>';
+for (const d of ['maindist', 'fdist', 'fdist-expect']) for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const server = await serveSite(S + '/' + d, '/material-x/', { splitPage: (h) => h.includes('</mx-top-app-bar>') ? [h.indexOf('</mx-top-app-bar>') + 17] : [], pause: 700 });
+  const b = await type.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+  const got: unknown[] = [];
+  for (const path of ['spec/', 'roadmap/', 'components/']) { await p.goto(server.url + path, { waitUntil: 'load' }); await p.waitForTimeout(400);
+    got.push(await p.evaluate(() => { const n = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming; return { fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? -1), response: [Math.round(n.responseStart), Math.round(n.responseEnd)] }; })); }
+  console.log(d, name, JSON.stringify(got)); await b.close(); await server.close();
+}

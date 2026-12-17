@@ -1,0 +1,70 @@
+# The owner's eight findings on the landing site: three decisions, eight issues and five units
+
+**Status: ready for an implementer, with one question for the owner that blocks nothing.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md) and [`RD-192`](../decisions/RD-192.md). This document holds the readings, the design and the order.
+
+## The eight points
+
+| Point | Cause or ruling | Contract | Size |
+| --- | --- | --- | --- |
+| 1. A component page's tabs jump to a heading | As `RD-172` decided it. The tabs now show one section in place | `RD-190` | Medium |
+| 2. _Not extended_ draws a label without room | The site's fault: the page offers a state in which `mx-fab` has no label | `RD-191` property 1 | Small |
+| 3. The page shows none of the FAB's directions | The playground animates, and nothing shows left or down | `RD-191` properties 2 and 3 | Small |
+| 4. `/spec/` has an empty area under its title | The card _For agents_ stretches the title's and the introduction's rows | The issue | Small |
+| 5. The logo is missing | The bar has plain text, and the site's icon is empty | `RD-192` | Small |
+| 6. The screen flashes between pages | Not View Transitions, which the site doesn't use. The first frame of the next page is incomplete | The issue | Small |
+| 7. Some tables scroll sideways | No cell of a token table may wrap | The issue | Small |
+| 8. The copy button shows nothing | The message is written about 1,600px above the window | The issue | Small |
+
+## Readings
+
+All at `16b3ec282`, in Chromium, Firefox and WebKit, from the build that the owner read. #804's build is slot f's of 2026-12-17, at `81754ef8f` with uncommitted work, so its figures are provisional.
+
+- **R1. Tabs** ([`tabs.txt`](checks/tabs.txt), [`tabs-held.txt`](checks/tabs-held.txt)). With a section alone on the page, Buttons scrolls 624px (_Playground_), 764px (_Variants_), 3,521px (_Tokens_) and 236px (_Accessibility_) at 1280 by 900 in Chromium, and its tabs begin at 663px. So a press on _Accessibility_ from a scrolled page would move the tabs, unless the sections' area keeps a height. CSS with `:target` switches the sections with the script held and with it failing. With the script held, a load of `#tokens` shows _Playground_ in Chromium and WebKit, and _Tokens_ in Firefox.
+- **R2. The extended FAB** ([`read.txt`](checks/read.txt)). Without `extended`, the FAB is 127px to 128px wide, has no gap, and its label has the page's text colour. In the playground, _Open_ to _Closed_ and back run transitions, from 133px to 56px. A change to or from _Not extended_ jumps.
+- **R3. Directions** ([`directions.txt`](checks/directions.txt)). The three FABs opened to the right, to the left and down, through 12 to 14 sizes, and the icon moved by 0px. A vertical Latin label had its full height in all three engines. A vertical Japanese label had none in this container's Chromium and Firefox, where a plain `<span>` has none either, so that is the container's font and not `mx-fab`.
+- **R4. `/spec/`** ([`spec.txt`](checks/spec.txt)). From 840px the card spans the two rows of the title and the introduction, and is about 800px high. It makes the title's box 324px to 391px high instead of 64px, and the groups begin at 900px to 937px. With the groups beside the card, the first one begins at 284px to 381px.
+- **R5. The flash** ([`flash.txt`](checks/flash.txt), [`parse.txt`](checks/parse.txt)). No frame between two pages was white or blank, also with style sheets held for up to 1,500ms. Two things do flash:
+  - text and icons that are missing from the first frames while their fonts load, which #804 removes for text;
+  - in Chromium, a page whose HTML has arrived in part: the bar stands over an empty surface. With the HTML held after the bar, Chromium draws at 44ms to 176ms on `main` and at 40ms to 52ms with #804, long before the rest. #804 doesn't change this.
+  - With `<link rel="expect" href="#…" blocking="render">` naming the end of the page, Chromium and WebKit draw only once the page is there (736ms to 812ms and 726ms to 869ms, with the rest held for 700ms). Firefox doesn't support it, and drew partial pages in this test.
+- **R6. A cross-fade.** `@view-transition { navigation: auto }` faded between the pages in Chromium and WebKit on presses in the rail. Firefox has none and changes at once. The fade alone leaves the half-empty page, because it fades to the next page's first frame.
+- **R7. The tables** ([`tables.txt`](checks/tables.txt)). On all 27 component pages, with 57 tables, breaks after the dots of a token's name and the slashes of an import path, and values that wrap at spaces, leave no table that scrolls from 600px up, in any engine. Before, 28 of the 57 scroll at 1280px. At 360px, 35 to 37 still scroll inside their area, by at most 82px. No page is wider than its window.
+- **R8. The copy button** ([`read.txt`](checks/read.txt)). After a press on Buttons, the status says what was copied, 1,612px to 1,614px above the window. The playground's code, _Copy as Markdown_ and the spec pages' token rows use the same status.
+
+## Design notes
+
+These aren't properties, and the implementer may do it another way.
+
+- **Tabs.** Hide the sections that aren't selected with CSS under `@media screen and (scripting: enabled)`, so print and a page without scripts need nothing. The build marks the first section. A few inline lines before the sections mark the addressed one on load, and the entry does the rest. Give the sections' area a minimum height of the window, less the tabs. The bar's indicator and the instances are measured when a hidden section is first shown: `RD-190` property 5 is the one to watch. CC4 in `components.node.test.ts` reads the section in view, and its rows are replaced.
+- **`/spec/`.** Put the groups in the first column and let the card span every row. In the same card, _Start from_ needs a space before `llms.txt`, and `.spec-index a` wins over the card's own link colour.
+- **The copy notice.** One `mx-snackbar` in the page can be `RD-162` property 3's one status element, because it is a status region. #845 makes `show()` throw in Firefox and Safari on an open snackbar while another popover opens or closes. A copy button opens no popover, so this unit doesn't wait for it.
+- **The tables.** `<wbr>` after each dot changes neither the copied name nor what a screen reader says. In the trial, the copy button sometimes stood alone on a line, so keep it with the name's last part.
+- **The first frame.** `parse.ts.txt` is the witness's shape: a server that holds the rest of the HTML, and the time of the first contentful paint.
+
+## The units, in the recommended order
+
+Each unit has its branch and its pull request. The first continues on this branch, and the later ones start from `main` once it has merged, so that they have the decisions.
+
+1. **Small repairs:** points 2, 4 and 8. Nothing holds it. It touches `spec.styles.css` beside #839's lines, and whichever merges second takes the other in.
+2. **Tables:** point 7.
+3. **Tabs:** point 1. It comes after _Tables_, because both change `[name].astro` and `components.styles.css`.
+4. **Directions:** point 3. It follows _Small repairs_, whose entry field it extends.
+5. **Logo and first frame:** points 5 and 6, after #804, whose lines in `Page.astro` and `chrome.styles.css` they change. The cross-fade joins it if the owner wants it.
+
+## The open work on the site
+
+**None of it should take a point.**
+
+| Item | The same lines | What to do |
+| --- | --- | --- |
+| #804 with #767 | `Page.astro`'s head and `chrome.styles.css`: points 5 and 6 | They wait for it. It already repairs the part of point 6 that is the fonts' |
+| #838 (#839) | `spec.styles.css`, not the same rules: point 4 | It is in review and keeps its scope |
+| #847 | The headings of the tables of point 7, through the theme's text styles | Independent, in either order |
+| #816, #824 | `components.styles.css`, other rules | Independent |
+| #831, #807 | None | Independent |
+
+**Point 7 and #838 property 3,** _"No word in a cell of a table breaks"_. That property is for the pages under `/spec/`, where a table's cells hold prose. It stays as it is, and #839 changes nothing for this. On a component's page, a token's name may break, but only after a dot, so each part is whole. The spec pages can follow later, if the owner wants the same there.
+
+## The owner's question
+
+It is in the issue on point 6: whether the pages should also cross-fade. The recommendation is yes.

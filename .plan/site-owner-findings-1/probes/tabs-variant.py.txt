@@ -1,0 +1,8 @@
+
+import os, re, shutil
+S='<scratch>'; d=S+'/tabsdist'; shutil.rmtree(d,ignore_errors=True); shutil.copytree(os.path.realpath(S+'/maindist'),d)
+css='''<style>@media screen and (scripting: enabled){.component-section{display:none}.component-body:not(:has(.component-section:target,.component-section :target)) .component-section[data-current],.component-body:not([data-chosen]) .component-section:is(:target,:has(:target)),.component-body[data-chosen] .component-section[data-chosen]{display:block}.component-body[data-chosen] .component-section:not([data-chosen]){display:none!important}}</style>'''
+for n in os.listdir(d+'/components'):
+    p=f'{d}/components/{n}/index.html'
+    if not os.path.isfile(p): continue
+    h=open(p).read(); h=h.replace('</head>',css+'</head>',1).replace('<section id="playground"','<section data-current id="playground"',1); open(p,'w').write(h)
