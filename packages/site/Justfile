@@ -28,6 +28,12 @@ preview *ARGS:
 roadmap:
     node src/roadmap/read-board.ts
 
+# Write `fonts/` from Google Fonts: the text fonts' files, an icon font with the
+# icons that the pages name, and `fonts.json` (`repo:RD-183` property 3). Run it
+# when a build names an icon that the font doesn't hold. Commit its diff.
+fonts:
+    node src/fonts/write-fonts.ts
+
 # Run the site's rows against a fresh build (`repo:RD-139` property 11)
 test *ARGS:
     vitest run -c vitest.config.ts {{ ARGS }}

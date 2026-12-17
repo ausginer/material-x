@@ -40,6 +40,29 @@ code {
   font-family: var(--site-code-font);
 }
 
+/*
+ * The wait for the fonts, which the root's `data-fonts` marks
+ * (`wait-for-text-fonts.ts`). `visibility` takes the page out of the Tab order
+ * and of the accessibility tree. `opacity` hides the parts whose own root makes
+ * them visible, such as a selected tab's bar.
+ */
+
+.page-loader {
+  display: none;
+}
+
+:root[data-fonts] body > :not(.page-loader) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+:root[data-fonts='late'] .page-loader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
 /* The top app bar */
 
 body > mx-top-app-bar {
