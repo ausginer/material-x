@@ -1,0 +1,211 @@
+# packages/material-x/tests/menu/menu.browser.test.ts at 5ad4d8977, with the unit's menu.ts and with each mutation of it: the rows that fail.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-17 in slot c, one engine at a time.
+# 78 rows, of which 2 are skipped in each engine. The mutations:
+#   main's menu.ts                                  the file of origin/main at 44c00a71a
+#   any move of focus closes (no note of Tab)       focusout closes the menu whatever moved the focus
+#   Tab never noted                                 the keydown listener notes no Tab
+#   focusin does not keep it open                   no focusin listener
+#   Tab noted at an item alone                      the keydown listener notes Tab only when an mx-menu-item is the key's target
+#   no keyup listener                               nothing forgets a Tab that moved no focus
+#   a cancelled Tab counts                          the close doesn't read defaultPrevented
+#   no keyup listener, and a cancelled Tab counts   both, which the architect's record says nobody ran
+#   the cancellation read at focusout               defaultPrevented is read in the focusout listener, and not in the close's task
+#   focusout keeps the note                         the focusout listener doesn't set "tab" to null
+
+# the unit
+## chromium
+every row passes (Tests 76 passed | 2 skipped (78))
+## firefox
+every row passes (Tests 76 passed | 2 skipped (78))
+## webkit
+every row passes (Tests 76 passed | 2 skipped (78))
+
+# main's menu.ts
+## chromium
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## firefox
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## webkit
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+
+# any move of focus closes (no note of Tab)
+## chromium
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## firefox
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## webkit
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+
+# Tab never noted
+## chromium
+× should close on Tab
+× should close on Shift+Tab to its button, which keeps focus
+× should close on Tab from slotted content to an element outside it
+## firefox
+× should close on Tab
+× should close on Shift+Tab to its button, which keeps focus
+× should close on Tab from slotted content to an element outside it
+## webkit
+× should close on Tab
+× should close on Shift+Tab to its button, which keeps focus
+× should close on Tab from slotted content to an element outside it
+
+# focusin does not keep it open
+## chromium
+× should stay open on Tab from an item to slotted content
+## firefox
+× should stay open on Tab from an item to slotted content
+## webkit
+× should stay open on Tab from an item to slotted content
+
+# Tab noted at an item alone
+## chromium
+× should close on Tab from slotted content to an element outside it
+## firefox
+× should close on Tab from slotted content to an element outside it
+## webkit
+× should close on Tab from slotted content to an element outside it
+
+# no keyup listener
+## chromium
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## firefox
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## webkit
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+
+# a cancelled Tab counts
+## chromium
+× should stay open when the page cancels Tab and moves focus out of it
+## firefox
+× should stay open when the page cancels Tab and moves focus out of it
+## webkit
+× should stay open when the page cancels Tab and moves focus out of it
+
+# no keyup listener, and a cancelled Tab counts
+## chromium
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## firefox
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## webkit
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+
+# the cancellation read at focusout
+## chromium
+every row passes (Tests 76 passed | 2 skipped (78))
+## firefox
+every row passes (Tests 76 passed | 2 skipped (78))
+## webkit
+every row passes (Tests 76 passed | 2 skipped (78))
+
+# focusout keeps the note
+## chromium
+every row passes (Tests 76 passed | 2 skipped (78))
+## firefox
+every row passes (Tests 76 passed | 2 skipped (78))
+## webkit
+every row passes (Tests 76 passed | 2 skipped (78))
+
+# The two mutations that no row fails with, read with ../probes/surviving-mutations.browser.test.ts.txt
+
+## the unit, chromium
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a listener on the menu moves focus out, then cancels the Tab: open at after
+  a listener on the document moves focus out, then cancels the Tab: open at after
+
+## the cancellation read at focusout, chromium
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a listener on the menu moves focus out, then cancels the Tab: closed at after
+  a listener on the document moves focus out, then cancels the Tab: closed at after
+
+## focusout keeps the note, chromium
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  a listener on the menu moves focus out, then cancels the Tab: open at after
+  a listener on the document moves focus out, then cancels the Tab: open at after
+
+## the unit, firefox
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a listener on the menu moves focus out, then cancels the Tab: open at after
+  a listener on the document moves focus out, then cancels the Tab: open at after
+
+## the cancellation read at focusout, firefox
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a listener on the menu moves focus out, then cancels the Tab: closed at after
+  a listener on the document moves focus out, then cancels the Tab: closed at after
+
+## focusout keeps the note, firefox
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  a listener on the menu moves focus out, then cancels the Tab: open at after
+  a listener on the document moves focus out, then cancels the Tab: open at after
+
+## the unit, webkit
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a listener on the menu moves focus out, then cancels the Tab: open at after
+  a listener on the document moves focus out, then cancels the Tab: open at after
+
+## the cancellation read at focusout, webkit
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a listener on the menu moves focus out, then cancels the Tab: closed at after
+  a listener on the document moves focus out, then cancels the Tab: closed at after
+
+## focusout keeps the note, webkit
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  a listener on the menu moves focus out, then cancels the Tab: open at after
+  a listener on the document moves focus out, then cancels the Tab: open at after

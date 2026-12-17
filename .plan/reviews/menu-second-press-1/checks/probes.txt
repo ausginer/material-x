@@ -1,0 +1,379 @@
+# The reviewer's probes of #841, with the menu.ts of 5ad4d8977 ("the unit") and with the one of origin/main at 44c00a71a ("main").
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-17 in slot c, one engine at a time.
+# Each probe was copied into packages/material-x/tests/menu/ as review-probe.browser.test.ts, and its one row fails on purpose, to print.
+# A state is the menu, open or closed, and the element that has focus: "b" is the menu's button, "one" its first item, "after" and "last"
+# are buttons outside the menu, "f" and "s" are in its slotted content.
+
+# 1. ../probes/ways-out-and-compositions.browser.test.ts.txt
+
+## the unit, chromium
+  popovertarget, 4 presses: open at one | closed at b | open at one | closed at b
+  popovertarget, 20 pairs: {"open,closed at b":20}
+  popovertarget, second held 600ms: closed at b
+  popovertarget, opened by Enter, then a press: open at one | closed at b
+  popovertarget, a plain div popover, 3 presses: open at b | closed at b | open at b
+  commandfor, 4 presses: open at one | closed at b | open at one | closed at b
+  commandfor, 20 pairs: {"open,closed at b":20}
+  commandfor, second held 600ms: closed at b
+  commandfor, opened by Enter, then a press: open at one | closed at b
+  commandfor, a plain div popover, 3 presses: open at b | closed at b | open at b
+  mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a commandfor button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip persistent around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around the button, Shift+Tab from an item: closed at b, tooltip true
+  mx-button, 4 presses: open at one | closed at b>button | open at one | closed at b>button
+  mx-button, Tab and Shift+Tab: closed at after | open at body
+  mx-assist-chip, 4 presses: open at one | closed at b>button | open at one | closed at b>button
+  mx-assist-chip, Tab and Shift+Tab: closed at after | open at body
+  mx-split-button, 4 presses: open at one | closed at b>mx-icon-button>button | open at one | closed at b>mx-icon-button>button
+  mx-split-button, Tab and Shift+Tab: closed at after | open at body
+  mx-split-button, a press on the leading button with the menu open: open at one | closed at b>mx-button>button
+  mx-select, 4 presses, Tab, press elsewhere, script focus: open, closed, open, closed, reopened open, Tab closed at after, reopened open, script closed, reopened open, elsewhere closed
+  mx-select slotted in a menu: open at one | press on the select: menu open at s, select open | press on an option: menu open at s, select closed | select open | Tab: menu closed at after, select closed
+  mx-search-view , a menu in its trail: open at one | closed at b | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  mx-search-view , a menu in its results: open at one | closed at b | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  mx-search-view layout="docked", a menu in its trail: open at one | closed at b | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  mx-search-view layout="docked", a menu in its results: open at one | closed at b | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  a menu in a menu, child: opened outer open, inner open at i1 | second press outer open, inner closed at more | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer closed, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  a menu in a menu, sibling: opened outer open, inner open at i1 | second press outer open, inner closed at more | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer open, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  two menus, a press on the other button: A open, B closed at one | A closed, B open at n1 | A closed, B closed at b2
+  two buttons of one menu: closed at b2
+  Tab through a text field in the menu: open at f>field | closed at after
+  Tab through a textarea in the menu: open at f | closed at after
+  Tab through a native select in the menu: open at f | closed at after
+  Tab through a button two levels deep in the menu: open at f | closed at after
+  Tab to a frame: open at frame
+  Tab with nothing after the button: open at body
+  Tab held, two repeats: closed at last
+  Tab whose keydown an item stops: open at after
+  Tab, then the page returns focus to the item: open at one
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a cancelled Tab, then a press on the button, and focus by a script: press closed at b | script open at after
+  Ctrl+Alt+Tab, then a press on the button, and focus by a script: press closed at b | script open at after
+  script focus out, then Escape | a press elsewhere | a press on the button: open at after, Escape closed at after | open at after, elsewhere closed at last | open at after, button closed at b
+  a press elsewhere, on a button | on the page: closed at after | closed at body
+  the right button, mx-menu: #after open at after | #b open at b
+  the right button, div popover: #after open at after | #b open at b
+  popover="manual": second press | press elsewhere | Escape | Tab: b closed at b | after open at after | Escape open at one | Tab closed at after
+  the button and the menu in a shadow tree: open at h>one | closed at h>sb | open at h>one | Tab closed at after | Shift+Tab closed at h>sb
+  touch, popovertarget, 4 times: open at one | closed at b | open at one | closed at b (touch,touch,touch,touch)
+  touch, commandfor, 4 times: open at one | closed at b | open at one | closed at b (touch,touch,touch,touch)
+  touch elsewhere: open at one | closed at after
+  touch on mx-button with the listeners, 3 times: open at one | closed at b>button | open at one
+  touch on a button in mx-tooltip, 4 times: open at one | closed at b | open at one | closed at b
+  touch on mx-select, 4 times: open | closed | open | closed
+  touch on a button in slotted content: open at f
+  pen, popovertarget, 4 times: open at one | closed at b | open at one | closed at b (pen,pen,pen,pen)
+  pen, commandfor, 4 times: open at one | closed at b | open at one | closed at b (pen,pen,pen,pen)
+  pen elsewhere: open at one | closed at after
+  pen on mx-button with the listeners, 3 times: open at one | closed at b>button | open at one
+  pen on a button in mx-tooltip, 4 times: open at one | closed at b | open at one | closed at b
+  pen on mx-select, 4 times: open | closed | open | closed
+  pen on a button in slotted content: open at f
+
+## the unit, firefox
+  popovertarget, 4 presses: open at one | closed at b | open at one | closed at b
+  popovertarget, 20 pairs: {"open,closed at b":20}
+  popovertarget, second held 600ms: closed at b
+  popovertarget, opened by Enter, then a press: open at one | closed at b
+  popovertarget, a plain div popover, 3 presses: open at b | closed at b | open at b
+  commandfor, 4 presses: open at one | closed at b | open at one | closed at b
+  commandfor, 20 pairs: {"open,closed at b":20}
+  commandfor, second held 600ms: closed at b
+  commandfor, opened by Enter, then a press: open at one | closed at b
+  commandfor, a plain div popover, 3 presses: open at b | closed at b | open at b
+  mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a commandfor button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip persistent around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around the button, Shift+Tab from an item: closed at b, tooltip true
+  mx-button, 4 presses: open at one | closed at b>button | open at one | closed at b>button
+  mx-button, Tab and Shift+Tab: closed at b>button | closed at after
+  mx-assist-chip, 4 presses: open at one | closed at b>button | open at one | closed at b>button
+  mx-assist-chip, Tab and Shift+Tab: closed at b>button | closed at after
+  mx-split-button, 4 presses: open at one | closed at b>mx-icon-button>button | open at one | closed at b>mx-icon-button>button
+  mx-split-button, Tab and Shift+Tab: closed at b>mx-button>button | closed at after
+  mx-split-button, a press on the leading button with the menu open: open at one | closed at b>mx-button>button
+  mx-select, 4 presses, Tab, press elsewhere, script focus: open, closed, open, closed, reopened open, Tab closed at after, reopened open, script closed, reopened open, elsewhere closed
+  mx-select slotted in a menu: open at one | press on the select: menu open at s, select open | press on an option: menu open at s, select closed | select open | Tab: menu closed at after, select closed
+  mx-search-view , a menu in its trail: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view , a menu in its results: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its trail: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its results: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  a menu in a menu, child: opened outer open, inner open at i1 | second press outer open, inner closed at more | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer closed, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  a menu in a menu, sibling: opened outer open, inner open at i1 | second press outer open, inner closed at more | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer open, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  two menus, a press on the other button: A open, B closed at one | A closed, B open at n1 | A closed, B closed at b2
+  two buttons of one menu: closed at b2
+  Tab through a text field in the menu: open at f>field | closed at after
+  Tab through a textarea in the menu: open at f | closed at after
+  Tab through a native select in the menu: open at f | closed at after
+  Tab through a button two levels deep in the menu: open at f | closed at after
+  Tab to a frame: open at frame
+  Tab with nothing after the button: open at body
+  Tab held, two repeats: closed at last
+  Tab whose keydown an item stops: open at after
+  Tab, then the page returns focus to the item: open at one
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a cancelled Tab, then a press on the button, and focus by a script: press closed at b | script open at after
+  Ctrl+Alt+Tab, then a press on the button, and focus by a script: press closed at b | script open at after
+  script focus out, then Escape | a press elsewhere | a press on the button: open at after, Escape closed at after | open at after, elsewhere closed at last | open at after, button closed at b
+  a press elsewhere, on a button | on the page: closed at after | closed at body
+  the right button, mx-menu: #after closed at after | #b open at b
+  the right button, div popover: #after closed at after | #b open at b
+  popover="manual": second press | press elsewhere | Escape | Tab: b closed at b | after open at after | Escape open at one | Tab closed at after
+  the button and the menu in a shadow tree: open at h>one | closed at h>sb | open at h>one | Tab closed at after | Shift+Tab closed at h>sb
+
+## the unit, webkit
+  popovertarget, 4 presses: open at one | closed at b | open at one | closed at b
+  popovertarget, 20 pairs: {"open,closed at b":20}
+  popovertarget, second held 600ms: closed at b
+  popovertarget, opened by Enter, then a press: open at one | closed at b
+  popovertarget, a plain div popover, 3 presses: open at b | closed at b | open at b
+  commandfor, 4 presses: open at one | closed at b | open at one | closed at b
+  commandfor, 20 pairs: {"open,closed at b":20}
+  commandfor, second held 600ms: closed at b
+  commandfor, opened by Enter, then a press: open at one | closed at b
+  commandfor, a plain div popover, 3 presses: open at b | closed at b | open at b
+  mx-tooltip around a popovertarget button, hover 0: open at one, tooltip open | closed at b, tooltip closed | open at one, tooltip open | closed at b, tooltip closed
+  mx-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-tooltip around a commandfor button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 450: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+  mx-rich-tooltip persistent around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip persistent around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around the button, Shift+Tab from an item: closed at b, tooltip true
+  mx-button, 4 presses: open at one | closed at b>button | open at one | closed at b>button
+  mx-button, Tab and Shift+Tab: closed at after | open at body
+  mx-assist-chip, 4 presses: open at one | closed at b>button | open at one | closed at b>button
+  mx-assist-chip, Tab and Shift+Tab: closed at after | open at body
+  mx-split-button, 4 presses: open at one | closed at b>mx-icon-button>button | open at one | closed at b>mx-icon-button>button
+  mx-split-button, Tab and Shift+Tab: closed at after | open at body
+  mx-split-button, a press on the leading button with the menu open: open at one | closed at b>mx-button>button
+  mx-select, 4 presses, Tab, press elsewhere, script focus: open, closed, open, closed, reopened open, Tab closed at after, reopened open, script closed, reopened open, elsewhere closed
+  mx-select slotted in a menu: open at one | press on the select: menu open at s, select open | press on an option: menu open at s, select closed | select open | Tab: menu closed at after, select closed
+  mx-search-view , a menu in its trail: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view , a menu in its results: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its trail: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its results: open at one | closed at b | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  a menu in a menu, child: opened outer open, inner open at i1 | second press outer open, inner closed at more | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer closed, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  a menu in a menu, sibling: opened outer open, inner open at i1 | second press outer open, inner closed at more | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer open, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  two menus, a press on the other button: A open, B closed at one | A closed, B open at n1 | A closed, B closed at b2
+  two buttons of one menu: closed at b2
+  Tab through a text field in the menu: open at f>field | closed at after
+  Tab through a textarea in the menu: open at f | closed at after
+  Tab through a native select in the menu: open at f | closed at after
+  Tab through a button two levels deep in the menu: open at f | closed at after
+  Tab to a frame: open at frame
+  Tab with nothing after the button: open at body
+  Tab held, two repeats: closed at last
+  Tab whose keydown an item stops: open at after
+  Tab, then the page returns focus to the item: open at one
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | closed at b | open at one
+  a cancelled Tab, then a press on the button, and focus by a script: press closed at b | script open at after
+  Ctrl+Alt+Tab, then a press on the button, and focus by a script: press closed at b | script open at after
+  script focus out, then Escape | a press elsewhere | a press on the button: open at after, Escape closed at after | open at after, elsewhere closed at last | open at after, button closed at b
+  a press elsewhere, on a button | on the page: closed at after | closed at body
+  the right button, mx-menu: #after closed at after | #b open at b
+  the right button, div popover: #after closed at after | #b open at b
+  popover="manual": second press | press elsewhere | Escape | Tab: b closed at b | after open at after | Escape open at one | Tab closed at after
+  the button and the menu in a shadow tree: open at h>one | closed at h>sb | open at h>one | Tab closed at after | Shift+Tab closed at h>sb
+
+## main, chromium: the lines that differ from the unit's
+  popovertarget, 4 presses: open at one | open at one | open at one | open at one
+  popovertarget, 20 pairs: {"open,open at one":20}
+  popovertarget, second held 600ms: open at one
+  popovertarget, opened by Enter, then a press: open at one | open at one
+  commandfor, 4 presses: open at one | open at one | open at one | open at one
+  commandfor, 20 pairs: {"open,open at one":20}
+  commandfor, second held 600ms: open at one
+  commandfor, opened by Enter, then a press: open at one | open at one
+  mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-search-view , a menu in its trail: open at one | open at one | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  mx-search-view , a menu in its results: open at one | open at one | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  mx-search-view layout="docked", a menu in its trail: open at one | open at one | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  mx-search-view layout="docked", a menu in its results: open at one | open at one | open at one | view open | Tab open at body, view open | Escape closed at body, view closed | press on the field closed at body, view closed
+  a menu in a menu, child: opened outer open, inner open at i1 | second press outer open, inner open at i1 | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer closed, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  a menu in a menu, sibling: opened outer closed, inner closed at body | second press outer closed, inner closed at body | Escape outer closed, inner closed at body | Shift+Tab outer closed, inner closed at after | Tab outer closed, inner closed at body | inner item outer closed, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at body
+  two menus, a press on the other button: A open, B closed at one | A closed, B open at n1 | A closed, B open at n1
+  two buttons of one menu: open at one
+  Tab whose keydown an item stops: closed at after
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  a cancelled Tab, then a press on the button, and focus by a script: press open at one | script closed at after
+  Ctrl+Alt+Tab, then a press on the button, and focus by a script: press open at one | script closed at after
+  script focus out, then Escape | a press elsewhere | a press on the button: closed at after, Escape closed at after | closed at after, elsewhere closed at last | closed at after, button open at one
+  the right button, mx-menu: #after closed at after | #b closed at b
+  popover="manual": second press | press elsewhere | Escape | Tab: b open at one | after closed at after | Escape open at one | Tab closed at after
+  the button and the menu in a shadow tree: open at h>one | open at h>one | open at h>one | Tab closed at after | Shift+Tab closed at h>sb
+  pen, popovertarget, 4 times: open at one | open at one | open at one | open at one (pen,pen,pen,pen)
+  pen, commandfor, 4 times: open at one | open at one | open at one | open at one (pen,pen,pen,pen)
+  pen on a button in mx-tooltip, 4 times: open at one | open at one | open at one | open at one
+
+## main, firefox: the lines that differ from the unit's
+  popovertarget, 4 presses: open at one | open at one | open at one | open at one
+  popovertarget, 20 pairs: {"open,open at one":20}
+  popovertarget, second held 600ms: open at one
+  popovertarget, opened by Enter, then a press: open at one | open at one
+  commandfor, 4 presses: open at one | open at one | open at one | open at one
+  commandfor, 20 pairs: {"open,open at one":20}
+  commandfor, second held 600ms: open at one
+  commandfor, opened by Enter, then a press: open at one | open at one
+  mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-search-view , a menu in its trail: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view , a menu in its results: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its trail: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its results: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  a menu in a menu, child: opened outer open, inner open at i1 | second press outer open, inner open at i1 | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer closed, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  a menu in a menu, sibling: opened outer closed, inner closed at body | second press outer closed, inner closed at body | Escape outer closed, inner closed at body | Shift+Tab outer closed, inner closed at after | Tab outer closed, inner closed at body | inner item outer closed, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at body
+  two menus, a press on the other button: A open, B closed at one | A closed, B open at n1 | A closed, B open at n1
+  two buttons of one menu: open at one
+  Tab whose keydown an item stops: closed at after
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  a cancelled Tab, then a press on the button, and focus by a script: press open at one | script closed at after
+  Ctrl+Alt+Tab, then a press on the button, and focus by a script: press open at one | script closed at after
+  script focus out, then Escape | a press elsewhere | a press on the button: closed at after, Escape closed at after | closed at after, elsewhere closed at last | closed at after, button open at one
+  the right button, mx-menu: #after closed at after | #b closed at b
+  popover="manual": second press | press elsewhere | Escape | Tab: b open at one | after closed at after | Escape open at one | Tab closed at after
+  the button and the menu in a shadow tree: open at h>one | open at h>one | open at h>one | Tab closed at after | Shift+Tab closed at h>sb
+
+## main, webkit: the lines that differ from the unit's
+  popovertarget, 4 presses: open at one | open at one | open at one | open at one
+  popovertarget, 20 pairs: {"open,open at one":20}
+  popovertarget, second held 600ms: open at one
+  popovertarget, opened by Enter, then a press: open at one | open at one
+  commandfor, 4 presses: open at one | open at one | open at one | open at one
+  commandfor, 20 pairs: {"open,open at one":20}
+  commandfor, second held 600ms: open at one
+  commandfor, opened by Enter, then a press: open at one | open at one
+  mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip open | open at one, tooltip closed | open at one, tooltip open
+  mx-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-tooltip around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip open
+  mx-tooltip around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a popovertarget button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-rich-tooltip around a commandfor button, hover 450: open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed | open at one, tooltip closed
+  mx-search-view , a menu in its trail: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view , a menu in its results: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its trail: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  mx-search-view layout="docked", a menu in its results: open at one | open at one | open at one | view open | Tab closed at after, view open | Escape closed at b, view open | press on the field closed at v>input, view open
+  a menu in a menu, child: opened outer open, inner open at i1 | second press outer open, inner open at i1 | Escape outer open, inner closed at body | Shift+Tab outer open, inner closed at more | Tab outer closed, inner closed at after | inner item outer open, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at b
+  a menu in a menu, sibling: opened outer closed, inner closed at body | second press outer closed, inner closed at body | Escape outer closed, inner closed at body | Shift+Tab outer closed, inner closed at after | Tab outer closed, inner closed at body | inner item outer closed, inner closed at body | press outside outer closed, inner closed at after | outer item outer closed, inner closed at body
+  two menus, a press on the other button: A open, B closed at one | A closed, B open at n1 | A closed, B open at n1
+  two buttons of one menu: open at one
+  Tab whose keydown an item stops: closed at after
+  popovertarget, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  commandfor, Tab out, then 3 presses: closed at after | open at one | open at one | open at one
+  a cancelled Tab, then a press on the button, and focus by a script: press open at one | script closed at after
+  Ctrl+Alt+Tab, then a press on the button, and focus by a script: press open at one | script closed at after
+  script focus out, then Escape | a press elsewhere | a press on the button: closed at after, Escape closed at after | closed at after, elsewhere closed at last | closed at after, button open at one
+  the right button, mx-menu: #after closed at after | #b closed at b
+  popover="manual": second press | press elsewhere | Escape | Tab: b open at one | after closed at after | Escape open at one | Tab closed at after
+  the button and the menu in a shadow tree: open at h>one | open at h>one | open at h>one | Tab closed at after | Shift+Tab closed at h>sb
+
+# 2. The same probe with ../probes/touch.config.ts.txt, a context with touch: the lines of a tap. The types are those of the pointerdown events.
+
+## the unit, firefox
+  tap, popovertarget, 4 times: open at one | closed at b | open at one | closed at b (touch,touch,touch,touch)
+  tap, commandfor, 4 times: open at one | closed at b | open at one | closed at b (touch,touch,touch,touch)
+  tap elsewhere: open at one | closed at after
+  tap on mx-button with the listeners, 3 times: open at one | closed at b>button | open at one
+  tap on a button in mx-tooltip, 4 times: open at one | closed at b | open at one | closed at b
+  tap on mx-select, 4 times: open | closed | open | closed
+  tap on a button in slotted content: open at f
+
+## the unit, webkit
+  tap, popovertarget, 4 times: open at one | closed at b | open at one | closed at b (touch,touch,touch,touch)
+  tap, commandfor, 4 times: open at one | closed at b | open at one | closed at b (touch,touch,touch,touch)
+  tap elsewhere: open at one | closed at after
+  tap on mx-button with the listeners, 3 times: open at one | closed at b>button | open at one
+  tap on a button in mx-tooltip, 4 times: open at one | closed at b | open at one | closed at b
+  tap on mx-select, 4 times: open | closed | open | closed
+  tap on a button in slotted content: open at f
+
+# 3. ../probes/frame-and-search-view.browser.test.ts.txt
+
+## the unit, chromium
+  mx-tooltip, whether it is open at each pointerdown, and the menu after: tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b | tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b
+  mx-rich-tooltip, whether it is open at each pointerdown, and the menu after: tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b | tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b
+  {Tab} to a frame, with the menu's focusout: relatedTarget null | open at frame, in the frame: button | another Tab open at after
+  {Shift>}{Tab}{/Shift} to a frame, with the menu's focusout: relatedTarget null | open at frame, in the frame: button | another Tab open at after
+  mx-search-view, mx-menu in its trail, Tab: open at one | open at body, view open
+  mx-search-view, mx-menu in its trail, Shift+Tab: open at one | closed at after, view open
+  mx-search-view, mx-menu in its trail, Escape: open at one | closed at b, view open
+  mx-search-view, mx-menu in its trail, field: open at one | closed at v>input, view open
+  mx-search-view, div popover in its trail, Tab: open at one | open at body, view open
+  mx-search-view, div popover in its trail, Shift+Tab: open at one | open at after, view open
+  mx-search-view, div popover in its trail, Escape: open at one | closed at b, view open
+  mx-search-view, div popover in its trail, field: open at one | closed at v>input, view open
+  a native dialog, mx-menu, Tab: open at one | closed at b | open at one | closed at after
+
+## the unit, firefox
+  mx-tooltip, whether it is open at each pointerdown, and the menu after: tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b | tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b
+  mx-rich-tooltip, whether it is open at each pointerdown, and the menu after: tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b | tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b
+  {Tab} to a frame, with the menu's focusout: relatedTarget null | open at frame, in the frame: button | another Tab open at after
+  {Shift>}{Tab}{/Shift} to a frame, with the menu's focusout: relatedTarget null | open at frame, in the frame: button | another Tab open at after
+  mx-search-view, mx-menu in its trail, Tab: open at one | closed at after, view open
+  mx-search-view, mx-menu in its trail, Shift+Tab: open at one | closed at b, view open
+  mx-search-view, mx-menu in its trail, Escape: open at one | closed at b, view open
+  mx-search-view, mx-menu in its trail, field: open at one | closed at v>input, view open
+  mx-search-view, div popover in its trail, Tab: open at one | open at after, view open
+  mx-search-view, div popover in its trail, Shift+Tab: open at one | open at b, view open
+  mx-search-view, div popover in its trail, Escape: open at one | closed at b, view open
+  mx-search-view, div popover in its trail, field: open at one | closed at v>input, view open
+  a native dialog, mx-menu, Tab: open at one | closed at b | open at one | closed at after
+
+## the unit, webkit
+  mx-tooltip, whether it is open at each pointerdown, and the menu after: tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b | tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b
+  mx-rich-tooltip, whether it is open at each pointerdown, and the menu after: tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b | tooltip open, menu closed | after open at one | tooltip open, menu open | after closed at b
+  {Tab} to a frame, with the menu's focusout: relatedTarget null | open at frame, in the frame: button | another Tab open at after
+  {Shift>}{Tab}{/Shift} to a frame, with the menu's focusout: relatedTarget null | open at frame, in the frame: button | another Tab open at after
+  mx-search-view, mx-menu in its trail, Tab: open at one | closed at after, view open
+  mx-search-view, mx-menu in its trail, Shift+Tab: open at one | closed at b, view open
+  mx-search-view, mx-menu in its trail, Escape: open at one | closed at b, view open
+  mx-search-view, mx-menu in its trail, field: open at one | closed at v>input, view open
+  mx-search-view, div popover in its trail, Tab: open at one | open at after, view open
+  mx-search-view, div popover in its trail, Shift+Tab: open at one | open at b, view open
+  mx-search-view, div popover in its trail, Escape: open at one | closed at b, view open
+  mx-search-view, div popover in its trail, field: open at one | closed at v>input, view open
+  a native dialog, mx-menu, Tab: open at one | closed at b | open at one | closed at after
