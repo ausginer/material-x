@@ -264,6 +264,33 @@ By the architect, on `repo/site-home-1` at `597c793ca`, on the coordinator's tas
 
 **No row and no code is owed by #794.** HM9's text in _Rows_ stands.
 
+## Ruling on the recolour bar at 320px, 2026-12-17
+
+By the architect, on `repo/site-home-1` at `c2910eb4a`, on the coordinator's task. `verify`'s run 50048668529 failed on one row, HM10 at 320px on Home, in the three engines. The readings here are in [`bar-320.txt`](checks/bar-320.txt).
+
+1. **The fault is the page's, and HM10 stands as it is.** `RD-173` property 1 asks that no content of a band overflows the band from 320px.
+   - **What happens.** The three variants' buttons take 281px on one line. At 320px the bar has room for 248px. _Expressive_ ends 13px past the bar's edge, and still inside the window. It passes the bar's edge up to 332px, and runs into the bar's padding up to 352px.
+   - **Why now.** Until #818 the label _Tonal spot_ broke onto two lines there, so the row passed. Since #818 a label stays on one line (#294), as Material asks, and the page has to make the room.
+2. **Below 360px, the variants' buttons have 8px of space on each side of their label, in place of 16px.** They are then 233px together at 320px, and all three are whole inside the bar's padding, in the three engines, with Google's fonts and with the fallback fonts.
+   - **The rule is for the controls' component,** in `picker/controls.styles.css`, so the bar and the popover draw the same controls (`RD-170` property 8). It sets `--md-button-leading-space` and `--md-button-trailing-space`, which are material-x's public properties.
+   - **Nothing else of the buttons changes:** their height, the text's size, the gaps between them and one line for each label. The narrowest button is 62px wide.
+   - **From 360px nothing changes,** so the pages stay as the recheck accepted them at `95aaec64e`. At 360px the bar has room for 288px.
+3. **Why this repair.** Material's Button groups page asks for one line, and says to consider smaller, narrower buttons in a compact window so that all of them fit. The visitor sees the three choices without a scroll, and no row changes.
+   - **Rejected: a row that scrolls in its own area,** as `RD-172` property 14 has for the filter and the playground's controls. Those rows can't all fit: the filter's is 557px wide. This one has three fixed labels that fit, and a scroll would hide part of _Expressive_, and need an exception in HM10 and rows for the scroll.
+   - **Rejected: `white-space: normal` on the part,** which #294 property 3 allows. It brings back the label on two lines, which fill the 40px button from edge to edge.
+   - **Rejected: the size `xsmall`.** The buttons take 257px, which is still more than 248px, and are lower than the bar's other controls.
+4. **No other page and no other width has this fault since #818.** The architect read every button of the 111 pages at 16 widths from 320px to 1280px in Chromium, and of 8 pages in Firefox and WebKit, with #818's two declarations and without them.
+   - Two other buttons get wider, and both stay inside their containers: _GitHub_ in the top app bar from 840px, by 12px, and a component page's link to the original at 320px, by 1px.
+   - In the popover at 320px the group runs 9px into the padding and stays 15px inside the popover. The same rule ends that.
+
+**What the implementer changes:** the rule of point 2, with a comment that says why the spaces are narrower there. No script, no markup and no row.
+
+**The row that witnesses it** is HM10 on Home at 320px, unedited, in each engine's job. Its witness is the rule removed: the row then fails in the three engines, as `c2910eb4a` does. With a trial of the rule, HM10 passed in the three engines, and all 242 rows of Home, the picker, the code card and the components passed in Chromium. No row is owed for a label on one line: material-x's rows of #294 hold it, and only `white-space: normal` on the part would undo it.
+
+**Next:** one implementer task on this branch, with the report's line on it and `verify` on the new head. Then a recheck limited to this rule, because the commit comes after the accepted head: it reads HM10 and its witness, and the drawing of the bar and the popover at 320px and at 360px.
+
+**Not this unit's, and not #818's.** In Chromium, 66 of the 80 pages under `/spec/` are wider than a 360px window, and 18 are wider than one of 840px, so the whole page scrolls sideways: on the Buttons page by 184px and by 72px. A long token name or a long link in the text doesn't break. It is proposed to the coordinator as a finding of its own.
+
 ## Measurement
 
 The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_). With the tiles, it gives Home's figures once more. _(Added 2026-12-16.)_
