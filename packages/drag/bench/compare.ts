@@ -13,13 +13,14 @@
  * `node bench/compare.ts --prove [--out file]` injects a known cost into a scratch
  * copy of production, and exits non-zero unless the comparison flags each one
  * expected to flag and flags none expected to stay quiet, or if the control flags
- * against itself. The one quiet injection, the step-list entry, is the bytes rule's
- * specificity witness: kernel code that runs on every frame and allocates no object
- * stays under the rule. Its quiet result counts only when an injection expected to
- * flag ran on its row in the same run. With `--only a|b`, only the injections whose
- * name contains one of the texts run, and the A/A pass runs in full. Every selected
- * injection is applied before a browser starts, and the first one whose text does
- * not occur exactly once, or whose patch leaves the bundle unchanged, ends the run.
+ * against itself. The one quiet injection, one empty pass per frame, is the bytes
+ * rule's specificity witness: kernel code that runs on every frame and allocates no
+ * object stays under the rule. Its quiet result counts only when an injection
+ * expected to flag ran on its row in the same run. With `--only a|b`, only the
+ * injections whose name contains one of the texts run, and the A/A pass runs in
+ * full. Every selected injection is applied before a browser starts, and the first
+ * one whose text does not occur exactly once, or whose patch leaves the bundle
+ * unchanged, ends the run.
  * `--prove --dry` stops after that check: it launches no browser, and exits 0 when
  * every selected injection applies.
  * `node bench/compare.ts --floors [--only a|b] [--out file]` runs the detection
@@ -1239,12 +1240,13 @@ const INJECTIONS: ReadonlyArray<
     expect: /FLAG/u,
   },
   {
-    // The quiet witness: the list reuses one array, so an entry allocates nothing,
-    // and kernel calls that allocate nothing must not flag the bytes rule.
-    name: 'one entry on the step list per frame',
+    // The quiet witness: a pass with no step and no request allocates nothing, and
+    // kernel calls that allocate nothing must not flag the bytes rule.
+    name: 'one empty pass per frame',
     file: 'kernel/gesture.ts',
-    find: 'this.enter(\n        step,\n        this.#session ? this.#session.stepTarget() : null,\n        receiver,\n      );',
-    replace: 'this.#steps.add(step, receiver);\n      this.enter();',
+    find: 'this.enter(step, this.#session ? this.#session.stepTarget() : null);',
+    replace:
+      'this.enter(step, this.#session ? this.#session.stepTarget() : null);\n      this.enter();',
     scenario: 'bytes per move by function, 20 items',
     expect: 'quiet',
   },
