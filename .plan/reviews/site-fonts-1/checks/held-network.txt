@@ -1,0 +1,177 @@
+# #767 property 1's witness at 415609e70: the implementer's patch of .plan/site-fonts-1/probes/held-network.txt, then
+# HELD_LOG=<log> MX_TEST_ENGINES=<engine> aube exec just test tests/rows, one engine at a time. The count of held requests is the log's lines.
+
+## chromium: held requests 0
+vitest run -c vitest.config.ts tests/rows
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/site
+ ❯ |rows| tests/rows/snapshot.node.test.ts (63 tests | 1 failed) 113578ms
+   ❯ PL-3: no jump and no flash (13)
+     × should draw / at 800px, held, as upgraded 8125ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+- Expected
++ Received
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++   ],
+  }
+ ❯ tests/rows/snapshot.node.test.ts:317:12
+    315|               height: 900,
+    316|             }),
+    317|           ).resolves.toEqual({ animations: [], boxes: [], images: [] }…
+       |            ^
+    318|         });
+    319|       }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 15 passed (16)
+      Tests  1 failed | 596 passed (597)
+   Start at  11:12:55
+   Duration  382.01s (tests 97%, import 3%)
+error: recipe `test` failed on line 39 with exit code 1
+## firefox: held requests 0
+vitest run -c vitest.config.ts tests/rows
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/site
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 1 failed) 117286ms
+   ❯ FN4: the wait (4)
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 3192ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/firefox| tests/rows/fonts.node.test.ts:547 > FN4: the wait > should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page
+AssertionError: expected [ …(3) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   {
++     "at": 350,
++     "indicator": {
++       "animations": {
++         "morph": 0,
++         "pulse": 0,
++         "rotation": 0,
++         "turn": 0,
++       },
++       "isDefined": false,
++       "isShown": true,
++     },
++     "isDrawn": false,
++   },
++   {
++     "at": 383,
++     "indicator": {
++       "animations": {
++         "morph": 33.32,
++         "pulse": 33.32,
++         "rotation": 33.32,
++         "turn": 33.32,
++       },
++       "isDefined": false,
++       "isShown": true,
++     },
++     "isDrawn": false,
++   },
++   {
++     "at": 418,
++     "indicator": {
++       "animations": {
++         "morph": 66.54,
++         "pulse": 66.54,
++         "rotation": 66.54,
++         "turn": 66.54,
++       },
++       "isDefined": false,
++       "isShown": true,
++     },
++     "isDrawn": false,
++   },
++ ]
+ ❯ tests/rows/fonts.node.test.ts:612:72
+    610|
+    611|           expect(second.some(({ isDrawn }) => isDrawn)).toBe(true);
+    612|           expect(second.filter(({ indicator }) => indicator?.isShown))…
+       |                                                                        ^
+    613|             [],
+    614|           );
+ ❯ withPage tests/rows/fonts.node.test.ts:193:5
+ ❯ tests/rows/fonts.node.test.ts:551:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 15 passed (16)
+      Tests  1 failed | 596 passed (597)
+   Start at  11:27:53
+   Duration  509.46s (tests 98%, import 2%)
+error: recipe `test` failed on line 39 with exit code 1
+## webkit: held requests 0
++         - row "@ydinjs/material-x Material 3 Expressive as custom elements. pre-release Source of @ydinjs/material-x":
++           - rowheader "@ydinjs/material-x":
++             - code: "@ydinjs/material-x"
++           - cell "Material 3 Expressive as custom elements."
++           - cell "pre-release"
++           - cell "Source of @ydinjs/material-x":
++             - link "Source of @ydinjs/material-x":
++               - /url: https://github.com/ausginer/material-x/tree/main/packages/material-x
++               - text: Source
++         - row "@ydinjs/core Controllers and traits for custom elements. pre-release Source of @ydinjs/core":
++           - rowheader "@ydinjs/core":
++             - code: "@ydinjs/core"
++           - cell "Controllers and traits for custom elements."
++           - cell "pre-release"
++           - cell "Source of @ydinjs/core":
++             - link "Source of @ydinjs/core":
++               - /url: https://github.com/ausginer/material-x/tree/main/packages/core
++               - text: Source
++         - row "@ydinjs/box-quad Border-box quads of transformed elements. on npm · 1.0.0 Source of @ydinjs/box-quad":
++           - rowheader "@ydinjs/box-quad":
++             - code: "@ydinjs/box-quad"
++           - cell "Border-box quads of transformed elements."
++           - cell "on npm · 1.0.0"
++           - cell "Source of @ydinjs/box-quad":
++             - link "Source of @ydinjs/box-quad":
++               - /url: https://github.com/ausginer/material-x/tree/main/packages/box-quad
++               - text: Source
++         - row "@ydinjs/drag Drag, sort and custom drag behaviours. private Source of @ydinjs/drag":
++           - rowheader "@ydinjs/drag":
++             - code: "@ydinjs/drag"
++           - cell "Drag, sort and custom drag behaviours."
++           - cell "private"
++           - cell "Source of @ydinjs/drag":
++             - link "Source of @ydinjs/drag":
++               - /url: https://github.com/ausginer/material-x/tree/main/packages/drag
++               - text: Source
++   - region "Ready when 0.1 is. Start reading now.":
++     - heading "Ready when 0.1 is. Start reading now." [level=2]
++     - link "Get started":
++       - /url: /material-x/get-started/
++     - link "Watch on GitHub":
++       - /url: https://github.com/ausginer/material-x
++ - contentinfo:
++   - paragraph: Apache-2.0. Material Design is a design system by Google; ydinjs isn't affiliated with, sponsored by or endorsed by Google. Material 3 content in /spec/ is by Google LLC, under CC BY 4.0, modified.
++   - navigation "Project":
++     - link "GitHub":
++       - /url: https://github.com/ausginer/material-x
++     - link "Issues":
++       - /url: https://github.com/ausginer/material-x/issues
++     - link "Changelog":
++       - /url: https://github.com/ausginer/material-x/releases
++     - link "Storybook":
++       - /url: /material-x/storybook/
++     - link "API":
++       - /url: /material-x/api/
+ ❯ tests/rows/fonts.node.test.ts:575:60
+    573|           );
+    574|           await page.waitForTimeout(300);
+    575|           await expect(page.locator('body').ariaSnapshot()).resolves.t…
+       |                                                            ^
+    576|           textFonts.resolve(null);
+    577|           await waitForFonts(page);
+ ❯ withPage tests/rows/fonts.node.test.ts:193:5
+ ❯ tests/rows/fonts.node.test.ts:551:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 15 passed (16)
+      Tests  1 failed | 590 passed | 6 skipped (597)
+   Start at  11:37:09
+   Duration  711.16s (tests 98%, import 1%)
+error: recipe `test` failed on line 39 with exit code 1

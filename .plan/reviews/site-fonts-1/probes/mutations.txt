@@ -1,0 +1,250 @@
+The review's mutations of #857 at 415609e70. Each is one edit: in the file, the first text becomes the second.
+A batch applies its edits together, builds the site once and runs the rows named in checks/mutations.txt, from packages/site:
+MX_TEST_ENGINES=<engines> aube exec just test <files> --no-file-parallelism -t <rows>
+With file parallelism off, one file runs at a time, so one engine runs at a time. F builds packages/core with its edit first, and again without it after.
+
+=== 1 | packages/site/src/layouts/Page.astro
+--- before
+    <link rel="stylesheet" href={url('theme.css')} />
+--- after
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" />
+    <link rel="stylesheet" href={url('theme.css')} />
+
+=== 2 | packages/site/src/layouts/Page.astro
+--- before
+  `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
+
+--- after
+
+
+=== 3 | packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+    rules.sheet!.disabled = true;
+
+--- after
+
+
+=== 4 | packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+  }, 3000);
+--- after
+  }, 3000000);
+
+=== 5 | packages/site/src/layouts/Page.astro
+--- before
+    <svg class="page-loader" width="48" height="48" aria-hidden="true"></svg>
+
+--- after
+
+
+=== 6 | packages/site/src/styles/chrome.styles.css
+--- before
+  visibility: hidden;
+  opacity: 0;
+
+--- after
+  visibility: hidden;
+
+
+=== 7 | packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+  }, 200);
+--- after
+  }, 0);
+
+=== 8 | packages/core/src/controllers/useShadowDOM.ts
+--- before
+  root.adoptedStyleSheets = styles as CSSStyleSheet[];
+
+--- after
+  void getComputedStyle(host).color;
+  root.adoptedStyleSheets = styles as CSSStyleSheet[];
+
+
+=== 9 | packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+  void Promise.allSettled(fonts.map((font) => document.fonts.load(font))).then(
+    end,
+  );
+--- after
+  void Promise.all(fonts.map((font) => document.fonts.load(font))).then(
+    end,
+    end,
+  );
+
+=== 10 | packages/site/src/fonts/fonts.ts
+--- before
+  if (missing.length > 0) {
+--- after
+  if (missing.length > 1000) {
+
+=== 11 | packages/site/fonts/fonts.json
+--- before
+"roboto-mono-latin.woff2"
+--- after
+"roboto-latin.woff2"
+
+=== 12 | packages/site/src/styles/chrome.styles.css
+--- before
+.page-loader {
+  display: none;
+}
+--- after
+.page-loader {
+  display: block;
+}
+
+=== 13 | packages/site/src/snapshot/snapshot.ts
+--- before
+, ...serialization.sheets]
+--- after
+]
+
+=== 14 | packages/site/src/layouts/Page.astro
+--- before
+      role="progressbar"
+
+--- after
+
+
+=== 15 | packages/site/src/styles/chrome.styles.css
+--- before
+  visibility: hidden;
+  opacity: 0;
+
+--- after
+  opacity: 0;
+
+
+=== 16 | packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+    delete root.dataset['fonts'];
+
+--- after
+    delete root.dataset['fonts'];
+    root.dataset['fontsEnded'] = '';
+
+
+=== 17 | packages/site/src/picker/ThemeControls.astro
+--- before
+<mx-icon aria-hidden="true">check</mx-icon>
+--- after
+<mx-icon aria-hidden="true">sailing</mx-icon>
+
+=== X1 | packages/site/tests/rows/fonts.node.test.ts
+--- before
+{ hold, maxAge: 600 }
+--- after
+{ hold }
+
+=== HM1 | packages/site/src/styles/home.styles.css
+--- before
+  .home-shapes {
+    grid-row: 3;
+
+--- after
+  .home-shapes {
+
+
+=== HM8 | packages/site/src/styles/home.styles.css
+--- before
+  @container (inline-size >= 412px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+--- after
+  @container (inline-size >= 412px) {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+
+=== PK12 | packages/site/src/styles/home.styles.css
+--- before
+.recolour:not(:has(+ script + *)) .controls {
+  display: none;
+--- after
+.recolour:not(:has(+ script + *)) .controls {
+  opacity: 1;
+
+=== CP6 | packages/site/src/styles/tile.styles.css
+--- before
+  zoom: 0.65;
+--- after
+  zoom: 1;
+
+=== CC12a | packages/site/src/styles/components.styles.css
+--- before
+  padding: 8px;
+  overflow-x: auto;
+  box-sizing: border-box;
+
+  /*
+--- after
+  padding: 8px;
+  box-sizing: border-box;
+
+  /*
+
+=== CC12b | packages/site/src/styles/components.styles.css
+--- before
+    inline-size: max-content;
+
+--- after
+    inline-size: 100%;
+
+
+=== CC12c | packages/site/src/styles/components.styles.css
+--- before
+    inline-size: max-content;
+
+--- after
+    inline-size: min-content;
+    white-space: normal;
+    max-inline-size: 60px;
+
+
+=== CC16 | packages/site/src/styles/tile.styles.css
+--- before
+  inline-size: 100%;
+
+--- after
+
+
+=== SP17 | packages/site/src/styles/spec.styles.css
+--- before
+    max-inline-size: 100%;
+    overflow-x: auto;
+
+--- after
+    max-inline-size: 100%;
+
+
+=== NOFONTS | packages/site/tests/support/site.ts
+--- before
+  await context.addInitScript(() => {
+    window.__isWaiting
+--- after
+  await context.route('**/*.woff2', (route) => route.abort());
+
+  await context.addInitScript(() => {
+    window.__isWaiting
+
+=== HM1b | packages/site/src/styles/home.styles.css
+--- before
+    grid-template-rows: auto auto calc(112px + 24px);
+--- after
+    grid-template-rows: auto auto auto;
+
+Batches:
+A: 3, 6, 9, 10, 11, 13
+B: 2, 12
+C: 4, 7, 14
+D: 1
+E: 3, 5
+G: 3, 15
+F: 8
+X1: X1
+L1: HM1, CC12a, CC16, SP17
+L1b: HM1
+L1c: HM1, NOFONTS
+L1d: HM1b
+L2: HM8, CC12b, CP6, PK12
+L3: CC12c
+build 16: 16
+build and rows 17: 17
