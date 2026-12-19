@@ -10,7 +10,7 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { Disableable } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { groupMembers } from '../button/ButtonCore.ts';
+import { groupMembers } from '../button/useGroupMember.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
