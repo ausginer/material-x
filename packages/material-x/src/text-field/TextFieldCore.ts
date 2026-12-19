@@ -43,6 +43,7 @@ import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { readEdit } from '../core/utils/readEdit.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
@@ -189,6 +190,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
   constructor(template: HTMLTemplateElement) {
     super();
 
+    const edit = readEdit(this);
     const root = useCore(
       this,
       [template, textFieldCoreTemplate],
@@ -203,6 +205,26 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     const innards = internals(this);
 
     this.#input = field;
+
+    // The user's edit in a prerendered field is a value that the user entered:
+    // it is dirty, and kept without an event.
+    if (edit) {
+      // The type is still the template's, so the write puts the caret at the
+      // end of the value, where an `email` or a `number`, which gives no
+      // selection, keeps it.
+      field.value = edit.value;
+
+      if (edit.selectionStart != null) {
+        field.setSelectionRange(
+          edit.selectionStart,
+          edit.selectionEnd,
+          edit.selectionDirection!,
+        );
+      }
+
+      this.#isDirty = true;
+    }
+
     this.#sync();
 
     useNameable(this, field);
@@ -220,6 +242,12 @@ export class TextFieldCore extends TextFieldCoreConstructor {
           field.value = newValue ?? '';
           this.#sync();
         }
+
+        // The default value carries the attribute into a serialized root. It
+        // is written after the value: written first, it would give a clean
+        // field the value with the caret at the start, and the value's write,
+        // which would then change nothing, would leave the caret there.
+        field.defaultValue = newValue ?? '';
       },
       outlined: via(Bool, (_, newValue) => {
         toggleState(innards, 'outlined', newValue);
@@ -232,12 +260,14 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     // Firefox can hand an element that upgrades after parsing another
     // element's state, and set the form value to it, so only a state that
     // names the element is its own, and the form value is written again either
-    // way. A field that the user didn't edit gives no state to restore.
+    // way. A field that the user didn't edit gives no state to restore. The
+    // state is from an earlier visit, so it doesn't replace an edit from this
+    // one.
     use(this, {
       formStateRestore: (state) => {
         const prefix = `${this.localName}:`;
 
-        if (typeof state === 'string' && state.startsWith(prefix)) {
+        if (!edit && typeof state === 'string' && state.startsWith(prefix)) {
           field.value = state.slice(prefix.length);
           this.#isDirty = true;
         }

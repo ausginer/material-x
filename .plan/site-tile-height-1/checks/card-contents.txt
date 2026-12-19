@@ -1,0 +1,93 @@
+# probes/card-contents.ts.txt, 2026-12-19, in Chromium, on the site built from
+# 7dffc70ea (main merged) with the styles of .tile and of the playground as they
+# are there ("before"), and with this unit's styles ("after").
+# Each line: a tile's children as "class left top width height", relative to its card.
+
+identical: true
+
+## after
+### Home, 1280px
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+
+### components/, 1280px
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 48 | tile-status 8 200 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+tile-preview 8 8 201.609375 136 | tile-name 8 152 201.609375 24 | tile-status 8 176 201.609375 16
+tile-preview 8 8 201.59375 136 | tile-name 8 152 201.59375 24 | tile-status 8 176 201.59375 16
+
+### components/, 360px
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16

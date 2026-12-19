@@ -126,6 +126,17 @@
   }
 }
 
+/*
+ * Before the upgrade, nothing holds back the press of a finger that scrolls the
+ * page from the range, so a prerendered slider takes no pointer where the
+ * primary one is coarse. The keyboard still moves it.
+ */
+@media (pointer: coarse) {
+  :host(:not(:defined)) .input {
+    pointer-events: none;
+  }
+}
+
 /* It shrinks to nothing as the handle comes to the end of the track. */
 .stop {
   position: absolute;

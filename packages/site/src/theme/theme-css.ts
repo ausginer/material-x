@@ -10,10 +10,12 @@ const TYPESCALE_STYLES = [
   'headline-medium',
   'title-large',
   'title-medium',
+  'title-small',
   'body-large',
   'body-medium',
   'body-small',
   'label-large',
+  'label-medium',
 ] as const;
 
 const TYPESCALE_PROPERTIES = [

@@ -1,0 +1,88 @@
+/**
+ * Feature proof probe for #778 (RD-189 properties 3 and 7): the form state of
+ * an edited prerendered element that has a value attribute, after a navigation
+ * away and back, and prerendered elements without an edit whose control's
+ * default value the engine sanitizes or the parser changes.
+ */
+import { describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/slider/slider.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import {
+  control,
+  openFrame,
+  serializePrerendered,
+  whenAt,
+  type FrameWindow,
+} from '../support/frame-page.ts';
+
+const MODULES = {
+  'mx-text-field': new URL('../../src/text-field/text-field.ts', import.meta.url).href,
+  'mx-multiline-text-field': new URL('../../src/text-field/multiline-text-field.ts', import.meta.url).href,
+  'mx-slider': new URL('../../src/slider/slider.ts', import.meta.url).href,
+} as const;
+type Tag = keyof typeof MODULES;
+type Element = HTMLElement & { value: unknown };
+
+function release(page: Document): Element {
+  (page.defaultView as Window as FrameWindow).release();
+  return page.querySelector<Element>('[name=element]')!;
+}
+
+describe.each([
+  ['mx-text-field', 'value="Ada"', '{End}bc', 'Adabc'],
+  ['mx-multiline-text-field', 'value="Ada"', '{End}bc', 'Adabc'],
+  ['mx-slider', 'value="30"', '{ArrowRight}{ArrowRight}', 32],
+] as const)('probe P1: %s %s, edited before its upgrade', (tag, attributes, keys, entered) => {
+  it('gives the browser the edit as its state, restored after a navigation away and back', async () => {
+    const { frame, url } = await openFrame({
+      markup: serializePrerendered(tag, `name=element ${attributes}`),
+      modules: [MODULES[tag as Tag]],
+      isHeld: true,
+    });
+    const before = frame.contentDocument!;
+    before.querySelector<HTMLInputElement>('[name=native]')!.focus();
+    await userEvent.keyboard('n');
+    control(before.querySelector('[name=element]')!).focus();
+    await userEvent.keyboard(keys);
+    const upgraded = release(before);
+    const atUpgrade = upgraded.value;
+    const other = URL.createObjectURL(new Blob(['other'], { type: 'text/html' }));
+    frame.contentWindow!.location.href = other;
+    await whenAt(frame, other, false);
+    frame.contentWindow!.history.back();
+    await whenAt(frame, url);
+    const restored = frame.contentDocument!;
+    const nativeValue = restored.querySelector<HTMLInputElement>('[name=native]')!.value;
+    const element = release(restored);
+    console.log('@@P1', tag, JSON.stringify({ atUpgrade, nativeValue, value: element.value }));
+
+    expect([atUpgrade, nativeValue, element.value, new FormData(restored.querySelector('form')!).get('element')])
+      .toEqual([entered, 'n', entered, String(entered)]);
+  });
+});
+
+describe.each([
+  ['mx-text-field', 'type=email value=" a@b.c "', 'x@y.z', ['a@b.c', 'x@y.z']],
+  ['mx-multiline-text-field', 'value="\nSecond"', 'later', ['\nSecond', 'later']],
+  ['mx-slider', '', '70', [50, 70]],
+  ['mx-slider', 'value="7" step="5"', '20', [5, 20]],
+] as const)('probe P2: %s %s, not edited', (tag, attributes, later, expected) => {
+  it('upgrades from its attribute and follows a later change of it', async () => {
+    const { frame } = await openFrame({
+      markup: serializePrerendered(tag, `name=element ${attributes}`),
+      modules: [MODULES[tag as Tag]],
+      isHeld: true,
+    });
+    const page = frame.contentDocument!;
+    const prerenderedControl = control(page.querySelector('[name=element]')!);
+    const state = { value: prerenderedControl.value, defaultValue: prerenderedControl.defaultValue };
+    const element = release(page);
+    const atUpgrade = element.value;
+    element.setAttribute('value', later);
+    console.log('@@P2', tag, attributes, JSON.stringify({ state, atUpgrade, after: element.value }));
+
+    expect([atUpgrade, element.value]).toEqual(expected);
+  });
+});

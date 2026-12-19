@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Feature proof of #862 (#847): each type role that a style reads, taken out of
+# TYPESCALE_STYLES one at a time; Astro's build; then #847's row against the
+# built theme, with a config that runs the row alone (no global setup).
+# Run from packages/site: bash mutations.sh <scratch dir holding row.vitest.config.mjs>
+set -u
+SP="${1:?}"
+F=src/theme/theme-css.ts
+ORIG="${SP:?}/theme-css.ts.orig"
+cp "$F" "$ORIG"
+build() { ASTRO_TELEMETRY_DISABLED=1 aube exec -- astro build > "${SP:?}/build.log" 2>&1 || { echo "BUILD FAILED"; tail -5 "${SP:?}/build.log"; }; }
+row() { aube exec -- vitest run -c "${SP:?}/row.vitest.config.mjs" 2>&1 | grep -E 'Tests |^\s+[-+] |"--md-sys' | head -30; }
+for role in display-large display-medium headline-large headline-medium title-large title-medium title-small body-large body-medium body-small label-large label-medium; do
+  echo "=== mutation: '${role}' taken out of TYPESCALE_STYLES"
+  sed "/^  '${role}',$/d" "$ORIG" > "$F"
+  echo "theme-css.ts lines naming it: $(grep -c "'${role}'" "$F")"
+  build
+  echo "dist/theme.css lines of it: $(grep -c -- "--md-sys-typescale-${role}-" dist/theme.css)"
+  row
+done
+echo "=== mutation: theme-css.ts as at 16b3ec282"
+git show 16b3ec282:packages/site/src/theme/theme-css.ts > "$F"
+build
+echo "dist/theme.css lines of title-small, label-medium: $(grep -cE -- '--md-sys-typescale-(title-small|label-medium)-' dist/theme.css)"
+row
+cp "$ORIG" "$F"
+git diff --exit-code -- "$F" && echo "theme-css.ts restored"

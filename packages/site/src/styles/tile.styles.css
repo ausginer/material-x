@@ -1,13 +1,10 @@
 /*
  * A component's tile (`repo:RD-172` property 5), which the Components page and
- * Home draw.
+ * Home draw. The element keeps its own display, so the card that its link draws
+ * fills the cell of the list (#816).
  */
 
 .tile {
-  display: grid;
-  grid-template-rows: auto auto auto;
-  align-content: start;
-  gap: 4px;
   --md-card-container-color: var(--md-sys-color-surface-container);
   --md-card-padding-block: 8px 12px;
   --md-card-padding-inline: 8px;

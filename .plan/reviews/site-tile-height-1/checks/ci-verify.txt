@@ -1,0 +1,22 @@
+# verify run 50483944524 on 174ec594e8a42c8b7ceefda7b84f8c49649fc377, read 2026-12-19 by the reviewer.
+# gh run view 50483944524: conclusion success; jobs scope, static, system-deps (3), chromium, firefox, webkit, docs, measurements, verify succeeded; records and deploy skipped.
+# Each job's log through gh api repos/ausginer/material-x/actions/jobs/<id>/logs, filtered to the affected files and the totals.
+
+## chromium (job 155771963780)
+ ✓  rows/site  tests/rows/home.node.test.ts (64 tests) 29527ms
+ ✓  rows/site  tests/rows/components.node.test.ts (117 tests) 169134ms
+ ✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests) 49326ms
+ Test Files  383 passed (383)
+      Tests  13763 passed | 36 skipped (13799)
+## firefox (job 155771963801)
+ ✓  rows/site/firefox  tests/rows/home.node.test.ts (64 tests) 37697ms
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (117 tests) 240859ms
+ ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 58507ms
+ Test Files  273 passed | 1 skipped (274)
+      Tests  10914 passed | 12 expected fail | 452 skipped (11378)
+## webkit (job 155771963759)
+ ✓  rows/site/webkit  tests/rows/home.node.test.ts (64 tests) 38190ms
+ ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 59815ms
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (117 tests) 250226ms
+ Test Files  272 passed | 2 skipped (274)
+      Tests  10671 passed | 707 skipped (11378)

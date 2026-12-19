@@ -45,7 +45,11 @@ import {
   readCopyPage,
   textOf,
 } from '../support/spec.ts';
-import { findCutPreviews, readTiles } from '../support/tiles.ts';
+import {
+  findCutPreviews,
+  readTileLayout,
+  readTiles,
+} from '../support/tiles.ts';
 
 const PACKAGES = resolve(import.meta.dirname, '../../..');
 const MATERIAL_X = resolve(PACKAGES, 'material-x');
@@ -725,6 +729,22 @@ describe('HM8: the tiles', () => {
           199.5,
         );
         await expect(findCutPreviews(page, '.home-tiles')).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should give each card its cell's box, 12px from the next card in both directions, at ${width}px (#816)`, async () => {
+      const page = await openTiles(width);
+
+      try {
+        const layout = await readTileLayout(page, '.home-tiles');
+
+        expect(layout.misfit).toEqual([]);
+        expect(layout.rows).toHaveLength(8 / columns - 1);
+        expect(new Set([...layout.columns, ...layout.rows])).toEqual(
+          new Set([12]),
+        );
       } finally {
         await page.context().close();
       }

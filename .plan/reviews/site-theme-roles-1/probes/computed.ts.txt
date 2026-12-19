@@ -1,0 +1,61 @@
+/**
+ * Feature proof of #862 (#847): the computed size, weight and line height of
+ * the texts that read title-small and label-medium, on a component page, a
+ * spec page and /components/, in one engine.
+ * Run: node computed.ts <engine> [<dist>]   (default dist: packages/site/dist)
+ */
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/d/packages/site/tests/support/serve.ts';
+
+const require = createRequire('/workspaces/worktrees/d/node_modules/playwright/index.js');
+const playwright = require('/workspaces/worktrees/d/node_modules/playwright/index.js');
+const engine = process.argv[2] ?? 'chromium';
+const dist = process.argv[3] ?? '/workspaces/worktrees/d/packages/site/dist';
+
+const PAGES = {
+  'components/buttons/': [
+    '.component-elements th',
+    '.token-table th',
+    '.component-facts dt',
+    '.neighbour-label',
+    '.spec-tree > summary',
+    ".spec-tree [aria-current='page']",
+    '.tree-group > summary',
+    '.stamps li',
+  ],
+  'spec/components/buttons/': [
+    'main table th',
+    '.spec-tree > summary',
+    ".spec-tree [aria-current='page']",
+    '.tree-group > summary',
+    '.stamps li',
+    '.agents-format',
+  ],
+  'components/': ['.filter-count'],
+};
+
+const server = await serveSite(dist);
+const browser = await playwright[engine].launch(
+  engine === 'chromium' ? { channel: 'chromium' } : {},
+);
+try {
+  for (const [path, selectors] of Object.entries(PAGES)) {
+    const page = await (await browser.newContext()).newPage();
+    await page.goto(server.url + path, { waitUntil: 'load' });
+    const rows = await page.evaluate((list) =>
+      list.map((selector) => {
+        const all = document.querySelectorAll(selector);
+        const el = all[0];
+        if (!el) return { selector, count: 0 };
+        const s = getComputedStyle(el);
+        return { selector, count: all.length, weight: s.fontWeight, size: s.fontSize, lineHeight: s.lineHeight };
+      }), selectors);
+    for (const r of rows) {
+      console.log([engine, path, r.selector, 'n=' + r.count, r.weight, r.size, r.lineHeight].join('\t'));
+    }
+    await page.context().close();
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}

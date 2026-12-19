@@ -85,7 +85,7 @@ Run on 2026-11-23 in Playwright's Chromium 158, Firefox 159 and WebKit 27.2, on 
 - The `value` attribute is the initial value. It is followed until the user moves the slider or a script sets `value`, as in `TextFieldCore`. The property doesn't reflect.
 - Setting `value` fires no event.
 - **The order in which `value`, `min`, `max` and `step` are set doesn't matter.** A native range clamps at each write, so `value = 200` followed by `max = 300` leaves 100, and the engines differ when the value is an attribute (Chromium and Firefox 100, WebKit 200). Frameworks set properties in the order that the markup names them. So the component keeps the number last asked for, by the consumer or the user, and writes it to the input again after each change of `min`, `max` or `step`.
-- The input's `value` **content attribute is never written,** because it would move the step base.
+- The input's `value` **content attribute is never written,** because it would move the step base. _(Superseded by [`repo:RD-189`](../decisions/RD-189.md) properties 1 and 2, from the merge of the pull request that implements it: the attribute is written, and a `min` on the input keeps the step base.)_
 
 ## SL-D3 — Events
 

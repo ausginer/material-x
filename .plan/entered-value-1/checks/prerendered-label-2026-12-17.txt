@@ -1,0 +1,161 @@
+Readings of a prerendered text field's label, 2026-12-17, by the architect.
+
+Source: `3b6e73927`. Probe: probes/prerendered-label.browser.test.ts.txt.
+Engines: chromium 158.0.8127.18, firefox 159.0, webkit 27.2. An engine is named
+where it differs from Chromium by more than its label's own font box.
+
+Each field is 300px wide, with a label and a prefix. The reader's keys are real,
+and then the focus goes to a button.
+
+before     the serialized root under a name that no definition has, with the
+           control's default value as #742 asks for it
+candidate  the same, with placeholder=" " on the control and each rule of the
+           populated state on the control's later siblings, behind
+           .input:not(:placeholder-shown); the outline's gap by
+           .notched-outline:has(~ .input:not(:placeholder-shown))
+moved      the candidate with the outline after the control in the tree, so the
+           gap is a sibling rule too
+upgraded   an upgraded field with the same attributes and keys
+
+The candidates are scratch. They show that styles alone can do it, and they
+aren't the design. How `moved` paints the outline wasn't read.
+
+label and line: top and bottom in px from the field's top; line is the value's.
+overlap: px of the label that lie on the line. gap: 1 when the outline's is open.
+An empty field's line lies under the resting label, and there is no text on it.
+
+typed
+  before     chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value "typed"
+  before     firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value "typed"
+  before     webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value "typed"
+  candidate  chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  candidate  firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  candidate  webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  moved      chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  moved      firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  moved      webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  upgraded   chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  upgraded   firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  upgraded   webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+typed, outlined
+  before     chromium  label 18-37   line 16-40  overlap 19  prefix hidden   gap -  value "typed"
+  before     firefox   label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value "typed"
+  before     webkit    label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value "typed"
+  candidate  chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  candidate  firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap -  value "typed"
+  candidate  webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  moved      chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  moved      firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  moved      webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  upgraded   chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  upgraded   firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  upgraded   webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+typed, multiline
+  before     chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value "typed"
+  before     firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value "typed"
+  before     webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value "typed"
+  candidate  chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  candidate  firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  candidate  webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  moved      chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  moved      firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  moved      webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  upgraded   chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  upgraded   firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+  upgraded   webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "typed"
+typed, multiline outlined
+  before     chromium  label 18-37   line 16-40  overlap 19  prefix hidden   gap -  value "typed"
+  before     firefox   label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value "typed"
+  before     webkit    label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value "typed"
+  candidate  chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  candidate  firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap -  value "typed"
+  candidate  webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  moved      chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  moved      firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  moved      webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  upgraded   chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  upgraded   firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+  upgraded   webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value "typed"
+untouched
+  before     chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  before     firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  before     webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  candidate  chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  candidate  firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  candidate  webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  moved      chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  moved      firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  moved      webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  upgraded   chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  upgraded   firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  upgraded   webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+untouched, value=Ada
+  before     chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  before     firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  before     webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  candidate  chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  candidate  firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  candidate  webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  moved      chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  moved      firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  moved      webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  upgraded   chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  upgraded   firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+  upgraded   webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "Ada"
+emptied, value=Ada
+  before     chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  before     firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  before     webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  candidate  chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  candidate  firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  candidate  webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  moved      chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  moved      firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  moved      webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  upgraded   chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  upgraded   firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  upgraded   webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+emptied, value=Ada, outlined
+  before     chromium  label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value ""
+  before     firefox   label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value ""
+  before     webkit    label -7-7    line 16-40  overlap 0   prefix visible  gap 1  value ""
+  candidate  chromium  label 18-37   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  candidate  firefox   label 19-38   line 16-40  overlap 19  prefix hidden   gap 1  value ""
+  candidate  webkit    label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  moved      chromium  label 18-37   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  moved      firefox   label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  moved      webkit    label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  upgraded   chromium  label 18-37   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  upgraded   firefox   label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value ""
+  upgraded   webkit    label 19-38   line 16-40  overlap 19  prefix hidden   gap -  value ""
+number, 12e
+  before     chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  before     firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  before     webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  candidate  chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  candidate  firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  candidate  webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  moved      chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  moved      firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  moved      webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value ""
+  upgraded   chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value ""
+  upgraded   firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+  upgraded   webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value ""
+number, 12
+  before     chromium  label 18-37   line 24-48  overlap 13  prefix hidden   gap -  value "12"
+  before     firefox   label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value "12"
+  before     webkit    label 19-38   line 24-48  overlap 14  prefix hidden   gap -  value "12"
+  candidate  chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  candidate  firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  candidate  webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  moved      chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  moved      firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  moved      webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  upgraded   chromium  label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  upgraded   firefox   label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+  upgraded   webkit    label 9-23    line 24-48  overlap 0   prefix visible  gap -  value "12"
+
+In Firefox, the gap of the first candidate doesn't follow the text: it stays as
+it was when the field was parsed, and a new style on the outline doesn't change
+that. Firefox has no `:host:has()` either, so the same rules on the host do
+nothing there (read in an earlier form of the probe).

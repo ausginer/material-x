@@ -123,3 +123,87 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
     return found;
   }, list);
 }
+
+export type TileLayout = Readonly<{
+  /** The tiles whose card hasn't the box of their list item. */
+  misfit: readonly string[];
+  /** The distances between the cards of two adjacent columns. */
+  columns: readonly number[];
+  /** The distances between the cards of two adjacent rows. */
+  rows: readonly number[];
+  /** The names that take more than one line. */
+  wrapped: readonly string[];
+}>;
+
+/**
+ * The boxes of the cards in each list of `page` that `list` selects, against
+ * their list items. A card is the native link that `mx-link-card` draws. Each
+ * distance is rounded to 0.1px.
+ */
+export function readTileLayout(page: Page, list: string): Promise<TileLayout> {
+  return page.evaluate((selector) => {
+    const misfit: string[] = [];
+    const columns: number[] = [];
+    const rows: number[] = [];
+    const wrapped: string[] = [];
+    const round = (value: number) => Math.round(value * 10) / 10;
+
+    for (const each of document.querySelectorAll(selector)) {
+      const cards = [...each.children].map((item) => {
+        const tile = item.querySelector('.tile')!;
+        const name = tile.querySelector('.tile-name')!;
+        const text = name.textContent.trim();
+        const card = tile
+          .shadowRoot!.querySelector('a')!
+          .getBoundingClientRect();
+        const cell = item.getBoundingClientRect();
+
+        if (
+          (['left', 'right', 'top', 'bottom'] as const).some(
+            (edge) => Math.abs(card[edge] - cell[edge]) > 0.5,
+          )
+        ) {
+          misfit.push(text);
+        }
+
+        if (
+          name.getBoundingClientRect().height >
+          1.5 * Number.parseFloat(getComputedStyle(name).lineHeight)
+        ) {
+          wrapped.push(text);
+        }
+
+        return card;
+      });
+      const tops = [...new Set(cards.map(({ top }) => Math.round(top)))];
+
+      for (const [index, card] of cards.entries()) {
+        const next = cards[index + 1];
+
+        if (next && Math.round(next.top) === Math.round(card.top)) {
+          columns.push(round(next.left - card.right));
+        }
+      }
+
+      for (const [index, top] of tops.entries()) {
+        const below = tops[index + 1];
+
+        if (below !== undefined) {
+          const bottom = Math.max(
+            ...cards
+              .filter((card) => Math.round(card.top) === top)
+              .map((card) => card.bottom),
+          );
+          const next = Math.min(
+            ...cards
+              .filter((card) => Math.round(card.top) === below)
+              .map((card) => card.top),
+          );
+          rows.push(round(next - bottom));
+        }
+      }
+    }
+
+    return { misfit, columns, rows, wrapped };
+  }, list);
+}

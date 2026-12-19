@@ -106,9 +106,14 @@
   }
 }
 
-/* Elements that take their width from their container. */
+/*
+ * Elements that take their width from their container, and the playground's
+ * text field, which takes it from its value: a width of its own keeps the field
+ * steady while a visitor types, and holds its label.
+ */
 :is(.playground-instance, .variant-instance)
-  > :is(mx-linear-progress-indicator, mx-slider) {
+  > :is(mx-linear-progress-indicator, mx-slider),
+.playground-instance > mx-text-field {
   inline-size: 240px;
   max-inline-size: 100%;
 }

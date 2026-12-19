@@ -1,0 +1,130 @@
+
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/slider/slider.ts';
+import '../../src/search/search-view.ts';
+
+const M = {
+  'mx-text-field': new URL('../../src/text-field/text-field.ts', import.meta.url).href,
+  'mx-multiline-text-field': new URL('../../src/text-field/multiline-text-field.ts', import.meta.url).href,
+  'mx-slider': new URL('../../src/slider/slider.ts', import.meta.url).href,
+  'mx-search-view': new URL('../../src/search/search-view.ts', import.meta.url).href,
+} as const;
+type Tag = keyof typeof M;
+const STATES = ['populated', 'indicator', 'outlined', 'error'];
+const frames = async (n = 3, w: Window = window) => { for (let i = 0; i < n; i += 1) await new Promise((r) => w.setTimeout(r, 30)); };
+const log = (name: string, value: unknown) => console.log('@@' + JSON.stringify({ engine: server.browser, name, value }));
+
+async function serialize(tag: Tag, attrs: string, withDefault: boolean, act?: (e: any) => void): Promise<string> {
+  const box = document.createElement('div');
+  box.innerHTML = '<' + tag + ' ' + attrs + '></' + tag + '>';
+  document.body.append(box);
+  await frames(2);
+  const el = box.firstElementChild as any;
+  act?.(el);
+  const root = el.shadowRoot as ShadowRoot;
+  if (withDefault) {
+    const c = root.querySelector('input,textarea') as HTMLInputElement;
+    c.defaultValue = el.getAttribute('value') ?? '';
+  }
+  const styles = root.adoptedStyleSheets.map((s) => '<style>' + [...s.cssRules].map((r) => r.cssText).join('').replaceAll(/:state\(([\w-]+)\)/gu, '[data-s~="$1"]') + '</style>').join('');
+  const states = STATES.filter((s) => el.matches(':state(' + s + ')')).join(' ');
+  const html = '<' + tag + ' ' + attrs + ' data-s="' + states + '"><template shadowrootmode=open' + (root.delegatesFocus ? ' shadowrootdelegatesfocus' : '') + '>' + styles + root.getHTML() + '</template></' + tag + '>';
+  box.remove();
+  return html;
+}
+
+const CARRY = `
+window.carried = [];
+const attach = Element.prototype.attachShadow;
+Element.prototype.attachShadow = function (init) {
+  const old = this.shadowRoot && this.shadowRoot.querySelector('input,textarea');
+  let keep = null;
+  if (old) {
+    const range = old.type === 'range';
+    keep = { value: old.value, focused: this.shadowRoot.activeElement === old, sel: range ? null : [old.selectionStart, old.selectionEnd, old.selectionDirection] };
+  }
+  const root = attach.call(this, init);
+  if (keep) queueMicrotask(() => {
+    const now = root.querySelector('input,textarea');
+    now.value = keep.value;
+    if (keep.sel) now.setSelectionRange(...keep.sel);
+    carried.push(keep);
+  });
+  return root;
+};`;
+
+function pageURL(markup: string, tags: readonly Tag[], carry = false): string {
+  const page = '<!doctype html><meta charset=utf-8><form>' + markup + '</form><script type=module>' +
+    'window.events=[];window.restores=[];for(const t of ["input","change"])document.addEventListener(t,(e)=>events.push(t+":"+e.target.localName),true);' +
+    'addEventListener("unload",()=>{});' +
+    'const def=customElements.define.bind(customElements);customElements.define=(n,c,o)=>{const p=c.prototype,f=p.formStateRestoreCallback;if(f)p.formStateRestoreCallback=function(s,m){restores.push([n,String(s),m,this.value]);f.call(this,s,m);restores.push(["after",this.value])};def(n,c,o)};' +
+    (carry ? CARRY : '') +
+    'window.go=async()=>{' + tags.map((t) => 'await import(' + JSON.stringify(M[t]) + ');').join('') + '};' +
+    'document.body.dataset.ready="";</script>';
+  return URL.createObjectURL(new Blob([page], { type: 'text/html' })) + '#form';
+}
+async function until(fn: () => boolean) { for (let i = 0; i < 400; i += 1) { try { if (fn()) return; } catch {} await new Promise((r) => setTimeout(r, 25)); } throw new Error('timeout'); }
+async function whenAt(f: HTMLIFrameElement, href: string, ready = true) {
+  await until(() => f.contentWindow!.location.href === href && f.contentDocument!.readyState === 'complete' && (!ready || f.contentDocument!.body.dataset['ready'] === ''));
+}
+async function open(url: string): Promise<HTMLIFrameElement> {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'inline-size:500px;block-size:500px';
+  document.body.append(f);
+  const start = URL.createObjectURL(new Blob(['<!doctype html><script>addEventListener("load",()=>setTimeout(()=>{document.body.dataset.ready=""}))</script>'], { type: 'text/html' }));
+  f.src = start;
+  await whenAt(f, start);
+  f.contentWindow!.location.href = url;
+  await whenAt(f, url);
+  return f;
+}
+const ctl = (e: Element) => e.shadowRoot!.querySelector<HTMLInputElement>('input,textarea')!;
+/** The dirty value flag, read on a clone, which copies the flag. */
+function isDirty(c: HTMLInputElement): boolean {
+  const k = c.cloneNode(true) as HTMLInputElement;
+  const was = k.value;
+  const other = c.type === 'range' ? (was === '7' ? '8' : '7') : was + 'x';
+  k.defaultValue = other;
+  return k.value !== other;
+}
+function read(e: any) {
+  const c = ctl(e);
+  const d = e.ownerDocument as Document;
+  return {
+    defined: e.matches(':defined'),
+    value: e.value, inner: c.value, def: c.defaultValue, dirty: isDirty(c),
+    form: new (d.defaultView as any).FormData(d.querySelector('form')!).get(e.getAttribute('name')),
+    populated: (() => { try { return e.matches(':state(populated)'); } catch { return null; } })(),
+    focus: d.activeElement === e && e.shadowRoot.activeElement === c,
+    sel: c.type === 'range' ? null : [c.selectionStart, c.selectionEnd, c.selectionDirection],
+    fraction: e.shadowRoot.querySelector('.track')?.style.getPropertyValue('--_fraction'),
+  };
+}
+
+
+it('dump', async () => {
+  log('html', { plain: await serialize('mx-slider', 'name=e', false) });
+  expect(1).toBe(1);
+});
+it('steps and caret', async () => {
+  const out: Record<string, unknown> = {};
+  for (const a of ['value=7 step=5','value=33 step=10','min=abc step=5 value=7']) {
+    const box = document.createElement('div'); document.body.append(box);
+    box.innerHTML = '<mx-slider ' + a + '></mx-slider>';
+    const e = box.firstElementChild as any; const first = e.value;
+    ctl(e).focus(); await userEvent.keyboard('{ArrowRight}');
+    out[a] = { first, right: e.value }; box.remove();
+  }
+  const box = document.createElement('div'); document.body.append(box);
+  box.innerHTML = '<mx-text-field value=Ada></mx-text-field>';
+  const e = box.firstElementChild as any;
+  out['caret after the upgrade'] = [ctl(e).selectionStart, ctl(e).selectionEnd];
+  e.setAttribute('value', 'Grace');
+  out['caret after the attribute'] = [ctl(e).selectionStart, ctl(e).selectionEnd];
+  out['html'] = ctl(e).outerHTML;
+  log('steps and caret', out);
+  expect(1).toBe(1);
+});

@@ -55,7 +55,11 @@ import {
   hasClass,
   textOf,
 } from '../support/spec.ts';
-import { findCutPreviews, readTiles } from '../support/tiles.ts';
+import {
+  findCutPreviews,
+  readTileLayout,
+  readTiles,
+} from '../support/tiles.ts';
 
 const SITE = resolve(import.meta.dirname, '../..');
 const MATERIAL_X = resolve(SITE, '../material-x');
@@ -552,6 +556,30 @@ describe('CP6: whole previews', () => {
         const cut = await findCutPreviews(page, '.tiles');
 
         expect(cut).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should give each card its cell's box, 12px from the next card in both directions, at ${width}px (#816)`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        const { misfit, columns, rows, wrapped } = await readTileLayout(
+          page,
+          '.tiles',
+        );
+
+        expect(misfit).toEqual([]);
+        expect(rows.length).toBeGreaterThan(0);
+        expect(new Set([...columns, ...rows])).toEqual(new Set([12]));
+
+        // A row of four with a name on two lines, whose other cards would
+        // otherwise end above it.
+        if (width === 1280) {
+          expect(wrapped.length).toBeGreaterThan(0);
+          expect(columns.length).toBeGreaterThan(0);
+        }
       } finally {
         await page.context().close();
       }
@@ -2103,6 +2131,121 @@ describe('CC16: width', () => {
 
           expect(widths.length, path).toBeGreaterThanOrEqual(count);
           expect(Math.min(...widths), path).toBeGreaterThanOrEqual(120);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe("#824: the playground's text field", () => {
+  const TEXT_FIELDS = 'components/text-fields';
+  const FIELD = '.playground-instance > mx-text-field';
+
+  it('should give the field no width in the markup or in the code', () => {
+    const document = pages.get(TEXT_FIELDS)!;
+    const field = find(
+      byClass(document, 'playground-instance')[0]!,
+      ({ tagName }) => tagName === 'mx-text-field',
+    )!;
+
+    expect(attribute(field, 'style')).toBeUndefined();
+    expect(textOf(byClass(document, 'code-block')[0]!)).not.toMatch(
+      /style|width/u,
+    );
+  });
+
+  for (const width of [360, 1280]) {
+    it(`should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at ${width}px`, async () => {
+      const page = await openComponents(width, { path: `${TEXT_FIELDS}/` });
+      const field = page.locator(FIELD);
+      const outlined = page.locator(
+        '.control mx-switch[data-attribute="outlined"]',
+      );
+      /**
+       * The field's width, its area's content width, and whether its label is
+       * inside it from side to side, once the label's transitions have ended.
+       * An outlined field's floating label sits on the top of its outline.
+       */
+      const read = async (state: string) => ({
+        state,
+        ...(await field.evaluate(async (element) => {
+          await new Promise((resolve) => {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(resolve);
+            });
+          });
+          await Promise.all(
+            document
+              .getAnimations()
+              .filter(
+                (animation) =>
+                  animation.effect?.getComputedTiming().endTime !== Infinity,
+              )
+              .map((animation) => animation.finished.catch(() => null)),
+          );
+
+          const area = element.parentElement!;
+          const { paddingLeft, paddingRight } = getComputedStyle(area);
+          const box = element.getBoundingClientRect();
+          const label = element
+            .querySelector('[slot="label"]')!
+            .getBoundingClientRect();
+
+          return {
+            width: box.width,
+            area:
+              area.clientWidth -
+              Number.parseFloat(paddingLeft) -
+              Number.parseFloat(paddingRight),
+            labelInside:
+              label.width > 0 &&
+              label.left >= box.left - 0.5 &&
+              label.right <= box.right + 0.5,
+          };
+        })),
+      });
+
+      try {
+        await page.waitForFunction(() =>
+          ['mx-text-field', 'mx-switch'].every((name) =>
+            customElements.get(name),
+          ),
+        );
+
+        const readings = [await read('filled, empty')];
+        await field.locator('input').focus();
+
+        for (const typed of ['a', 'nn@example.com']) {
+          // oxlint-disable-next-line no-await-in-loop -- one letter at a time
+          await page.keyboard.type(typed);
+          // oxlint-disable-next-line no-await-in-loop -- read after the typing
+          readings.push(await read(`filled, typed ${typed}`));
+        }
+
+        await outlined.click();
+        readings.push(await read('outlined, typed'));
+        await field.locator('input').fill('');
+        await field.locator('input').blur();
+        readings.push(await read('outlined, empty'));
+        await outlined.click();
+        readings.push(await read('filled again, empty'));
+
+        const [first] = readings;
+
+        expect(first!.width).toBeGreaterThanOrEqual(200);
+
+        for (const reading of readings) {
+          expect(reading).toEqual({
+            state: reading.state,
+            width: first!.width,
+            area: first!.area,
+            labelInside: true,
+          });
+          expect(reading.width, reading.state).toBeLessThanOrEqual(
+            reading.area + 0.5,
+          );
         }
       } finally {
         await page.context().close();

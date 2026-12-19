@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Review scratch: the site's rows project in Chromium, over and over, until /tmp/claude-1000/s/717011175899/scratchpad/load.stop exists.
+set -u
+mkdir -p /tmp/claude-1000/s/717011175899/scratchpad/load
+cd /workspaces/worktrees/h/packages/site
+i=0
+while [ ! -e /tmp/claude-1000/s/717011175899/scratchpad/load.stop ]; do
+  i=$((i+1))
+  VITE_CONFIG_NATIVE_IGNORE_WARNING=true MX_TEST_ENGINES=chromium aube exec -- vitest run -c /tmp/claude-1000/s/717011175899/scratchpad/nobuild.config.ts --project rows 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tail -6 > /tmp/claude-1000/s/717011175899/scratchpad/load/load-$i.txt
+done
+echo "load runs: $i"

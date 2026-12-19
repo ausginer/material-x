@@ -849,7 +849,11 @@ function createSiteTestProjects(root: URL, scope?: string): UserConfig[] {
             'tests/rows/**/*.node.test.ts',
             // The rows that read the builds, once.
             ...(engine === 'chromium'
-              ? ['tests/gates.node.test.ts', 'tests/snapshot.node.test.ts']
+              ? [
+                  'tests/gates.node.test.ts',
+                  'tests/snapshot.node.test.ts',
+                  'tests/theme.node.test.ts',
+                ]
               : []),
           ],
           env: { SITE_ENGINE: engine },

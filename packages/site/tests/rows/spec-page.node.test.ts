@@ -415,32 +415,66 @@ describe('SP10: the tree', () => {
     );
   }
 
+  /** The pages whose title contains `text`. */
+  const titled = (text: string) =>
+    PAGES.filter(({ title }) => title.toLowerCase().includes(text));
+
+  /** The tree that `readTree` reads while the filter holds `text`. */
+  const filteredTree = (text: string) =>
+    GROUPS.map((group) => {
+      const shown = titled(text).filter(({ address }) =>
+        address.startsWith(group),
+      );
+
+      return {
+        shown: shown.length > 0,
+        count: String(shown.length),
+        titles: shown.map(({ title }) => title),
+      };
+    });
+
   it('should leave the titles that contain the filter’s text, with the counts', async () => {
     const page = await openSpec(RAIL);
 
     try {
       await page.locator('.tree-filter input').fill('rail');
-      const titles = PAGES.filter(({ title }) =>
-        title.toLowerCase().includes('rail'),
+
+      await expect.poll(() => readTree(page)).toEqual(filteredTree('rail'));
+      expect(titled('rail').map(({ title }) => title)).toContain(
+        'Navigation rail',
       );
-
-      await expect
-        .poll(() => readTree(page))
-        .toEqual(
-          GROUPS.map((group) => {
-            const shown = titles.filter(({ address }) =>
-              address.startsWith(group),
-            );
-
-            return {
-              shown: shown.length > 0,
-              count: String(shown.length),
-              titles: shown.map(({ title }) => title),
-            };
-          }),
-        );
-      expect(titles.map(({ title }) => title)).toContain('Navigation rail');
     } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should apply the text typed in the prerendered filter before the page’s scripts ran (#778)', async () => {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+    let release!: () => void;
+    const released = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+
+    try {
+      await refuse(page.context(), new URL(server.url).origin);
+      // Registered last, so it runs first: the scripts wait for the release.
+      await page.context().route('**/*.js', async (route) => {
+        await released;
+        await route.fallback();
+      });
+      await page.goto(`${server.url}spec/${RAIL}/`, { waitUntil: 'commit' });
+      await page.locator('.tree-filter input').evaluate((input) => {
+        (input as HTMLInputElement).focus();
+      });
+      await page.keyboard.type('rail');
+      release();
+      await page.waitForFunction(() => customElements.get('mx-text-field'));
+
+      await expect.poll(() => readTree(page)).toEqual(filteredTree('rail'));
+    } finally {
+      release();
       await page.context().close();
     }
   });
