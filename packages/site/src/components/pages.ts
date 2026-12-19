@@ -16,6 +16,7 @@ import {
   readContentEntries,
   readIcons,
   type ContentEntry,
+  type VariantRow,
 } from './content.ts';
 import {
   entryOf,
@@ -42,10 +43,8 @@ export type PageElement = Readonly<{
   size: number;
 }>;
 
-export type Variant = Readonly<{
-  control: Control;
-  instances: ReadonlyArray<Readonly<{ label: string; markup: string }>>;
-}>;
+/** A row of _Variants_: an attribute's choices, or a row of the entry's. */
+export type Variant = VariantRow & Readonly<{ isEntryRow: boolean }>;
 
 export type Link = Readonly<{ title: string; href: string }>;
 
@@ -236,19 +235,23 @@ async function readComponents(): Promise<Components> {
         subject,
         isOpenedByScript,
         controls,
-        variants: controls.flatMap(({ choices, ...control }) =>
-          choices && !isOpenedByScript
-            ? [
-                {
-                  control: { ...control, choices },
-                  instances: choices.map(({ value, label }) => ({
-                    label,
-                    markup: withAttribute(subject, control.attribute, value),
-                  })),
-                },
-              ]
-            : [],
-        ),
+        variants: [
+          ...controls.flatMap(({ attribute, label: name, choices }) =>
+            choices && !isOpenedByScript
+              ? [
+                  {
+                    name,
+                    isEntryRow: false,
+                    instances: choices.map(({ value, label }) => ({
+                      label,
+                      markup: withAttribute(subject, attribute, value),
+                    })),
+                  },
+                ]
+              : [],
+          ),
+          ...(entry.rows ?? []).map((row) => ({ ...row, isEntryRow: true })),
+        ],
         tokenTables: entry.tokenSets.map(readTokenTable),
         previous: neighbour(withPage[index - 1]),
         next: neighbour(withPage[index + 1]),

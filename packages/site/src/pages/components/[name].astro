@@ -223,9 +223,9 @@ const valueOf = (attribute: string) =>
         aria-labelledby="variants-title"
       >
         <h2 id="variants-title">Variants</h2>
-        {variants.map(({ control, instances }) => (
-          <div class="variant">
-            <h3>{control.label}</h3>
+        {variants.map(({ name, instances, isEntryRow }) => (
+          <div class:list={['variant', { 'entry-row': isEntryRow }]}>
+            <h3>{name}</h3>
             <ul class="variant-row">
               {instances.map(({ label, markup }) => (
                 <li>

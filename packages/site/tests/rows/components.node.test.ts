@@ -2746,3 +2746,264 @@ describe('#848: the extended FAB offers only its open and closed forms', () => {
     ]);
   });
 });
+
+describe('#853: the extended FAB opens to the right, to the left and down', () => {
+  const fab = pages.get('components/extended-fab')!;
+  const ENTRY_FABS = '.entry-row mx-fab';
+
+  it('should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode', () => {
+    const rows = byClass(fab, 'entry-row');
+    const items = rows.flatMap((row) =>
+      findAll(row, ({ tagName }) => tagName === 'li'),
+    );
+
+    expect({
+      rows: rows.map((row) =>
+        text(find(row, ({ tagName }) => tagName === 'h3')!),
+      ),
+      instances: items.map((item) => {
+        const instance = byClass(item, 'variant-instance')[0]!;
+        const context = find(instance, () => true)!;
+        const element = find(item, ({ tagName }) => tagName === 'mx-fab')!;
+
+        return [
+          text(byClass(item, 'variant-label')[0]!),
+          attribute(context, 'dir') ?? attribute(context, 'style'),
+          attribute(element, 'extended'),
+          text(element),
+        ];
+      }),
+    }).toEqual({
+      rows: ['Directions'],
+      instances: [
+        ['Right', 'ltr', 'closed', 'edit Compose'],
+        ['Left', 'rtl', 'closed', 'edit Compose'],
+        ['Down', 'writing-mode: vertical-rl', 'closed', 'edit Compose'],
+      ],
+    });
+  });
+
+  type Box = readonly [
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ];
+
+  type Reading = Readonly<{
+    box: Box;
+    icon: Box;
+    label: Box;
+    /** The rows, their instances and labels, and the page's headings. */
+    others: readonly Box[];
+  }>;
+
+  /** Reads the FAB at `index` of the row, in the page's coordinates. */
+  const read = (page: Page, index: number) =>
+    page.evaluate(
+      ([selector, at]): Reading => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const boxOf = (node: Element): Box => {
+          const { left, top, width, height } = node.getBoundingClientRect();
+          return [left + scrollX, top + scrollY, width, height];
+        };
+
+        return {
+          box: boxOf(element.shadowRoot!.querySelector('[part="impl"]')!),
+          icon: boxOf(element.querySelector('mx-icon')!),
+          label: boxOf(element.shadowRoot!.querySelector('slot:not([name])')!),
+          others: [
+            ...document.querySelectorAll(
+              '.variant-row > li, .variant-instance, .variant-label, h1, h2, h3, .neighbours',
+            ),
+          ].map(boxOf),
+        };
+      },
+      [ENTRY_FABS, index] as const,
+    );
+
+  /**
+   * Reads the FAB at `index` at each frame until `stop` is called: the
+   * farthest that its icon moves from where it was, and its box at each frame.
+   */
+  const watch = async (page: Page, index: number) => {
+    await page.evaluate(
+      ([selector, at]) => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const box = element.shadowRoot!.querySelector('[part="impl"]')!;
+        const icon = element.querySelector('mx-icon')!;
+        const start = icon.getBoundingClientRect();
+        const frames: number[][] = [];
+        const record = () => {
+          const { left, top, right, bottom } = box.getBoundingClientRect();
+          const now = icon.getBoundingClientRect();
+          frames.push([
+            left + scrollX,
+            top + scrollY,
+            right + scrollX,
+            bottom + scrollY,
+            Math.hypot(now.left - start.left, now.top - start.top),
+          ]);
+          (window as unknown as { frame: number }).frame =
+            requestAnimationFrame(record);
+        };
+
+        (window as unknown as { frames: number[][] }).frames = frames;
+        record();
+      },
+      [ENTRY_FABS, index] as const,
+    );
+
+    return () =>
+      page.evaluate(() => {
+        const state = window as unknown as {
+          frame: number;
+          frames: number[][];
+        };
+        cancelAnimationFrame(state.frame);
+        return state.frames;
+      });
+  };
+
+  type Way = Readonly<{
+    hasTouch: boolean;
+    /** Prepares the FAB, before the first reading. */
+    prepare?: (page: Page, index: number) => Promise<void>;
+    open: (page: Page, target: Locator) => Promise<void>;
+    close: (page: Page, target: Locator) => Promise<void>;
+  }>;
+
+  const ways: Readonly<Record<string, Way>> = {
+    'a pointer that hovers': {
+      hasTouch: false,
+      open: (_, target) => target.hover(),
+      close: (page) => page.mouse.move(0, 0),
+    },
+    // The focus starts at the element before the FAB, and Tab moves it to the
+    // FAB, then on.
+    'the keyboard': {
+      hasTouch: false,
+      prepare: (page, index) =>
+        (index === 0
+          ? page.locator('.variant:not(.entry-row) mx-fab').last()
+          : page.locator(ENTRY_FABS).nth(index - 1)
+        ).evaluate((element) => {
+          (element as HTMLElement).focus();
+        }),
+      open: (page) => page.keyboard.press('Tab'),
+      close: (page) => page.keyboard.press('Tab'),
+    },
+    touch: {
+      hasTouch: true,
+      open: (_, target) => target.tap(),
+      close: (_, target) => target.tap(),
+    },
+  };
+
+  /** The edges that stay, by the side that the label opens to. */
+  const STAYING = {
+    right: { left: 0, top: 1 },
+    left: { right: 2, top: 1 },
+    down: { left: 0, top: 1 },
+  } as const;
+
+  for (const [way, { hasTouch, prepare, open, close }] of Object.entries(
+    ways,
+  )) {
+    it(`should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`, async () => {
+      const page = await openComponents(1280, {
+        path: 'components/extended-fab/',
+        hasTouch,
+      });
+
+      try {
+        await page.evaluate(() => document.fonts.ready);
+        await page.locator('.entry-row').scrollIntoViewIfNeeded();
+        const results = [];
+
+        for (const [index, side] of (
+          ['right', 'left', 'down'] as const
+        ).entries()) {
+          const target = page.locator(ENTRY_FABS).nth(index);
+          // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+          await prepare?.(page, index);
+          // oxlint-disable-next-line no-await-in-loop -- read after it settles
+          await page.waitForTimeout(800);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const before = await read(page, index);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const stop = await watch(page, index);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await open(page, target);
+          // oxlint-disable-next-line no-await-in-loop -- read after it settles
+          await page.waitForTimeout(800);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const frames = await stop();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const opened = await read(page, index);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await close(page, target);
+          // oxlint-disable-next-line no-await-in-loop -- read after it settles
+          await page.waitForTimeout(800);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const after = await read(page, index);
+          const edges = ([left, top, width, height]: Box) => [
+            left,
+            top,
+            left + width,
+            top + height,
+          ];
+          const isSame = (a: readonly number[], b: readonly number[]) =>
+            a.every((value, at) => Math.abs(value - b[at]!) <= 0.5);
+          const staying = Object.values(STAYING[side]);
+          const [width, height] = [2, 3].map(
+            (at) => opened.box[at]! - before.box[at]!,
+          );
+
+          results.push({
+            side,
+            grows:
+              side === 'down'
+                ? height! >= 24 && Math.abs(width!) <= 0.5
+                : width! >= 24 && Math.abs(height!) <= 0.5,
+            staysAtItsEdges: [opened.box, ...frames].every((box) => {
+              const at = box.length === 4 ? edges(box as Box) : box;
+              return staying.every(
+                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+              );
+            }),
+            iconDrift:
+              Math.max(
+                Math.hypot(
+                  opened.icon[0] - before.icon[0],
+                  opened.icon[1] - before.icon[1],
+                ),
+                ...frames.map((frame) => frame[4]!),
+              ) <= 0.5,
+            framesWhileOpening: frames.length > 2,
+            labelDrawn: opened.label[2] > 0 && opened.label[3] > 0,
+            othersStill:
+              isSame(before.others.flat(), opened.others.flat()) &&
+              isSame(before.others.flat(), after.others.flat()),
+            closesAgain: isSame(before.box, after.box),
+          });
+        }
+
+        expect(results).toEqual(
+          (['right', 'left', 'down'] as const).map((side) => ({
+            side,
+            grows: true,
+            staysAtItsEdges: true,
+            iconDrift: true,
+            framesWhileOpening: true,
+            labelDrawn: true,
+            othersStill: true,
+            closesAgain: true,
+          })),
+        );
+      } finally {
+        await page.context().close();
+      }
+    }, 60_000);
+  }
+});
