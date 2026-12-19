@@ -1,0 +1,29 @@
+Probe ../probes/ev-probe.browser.test.ts.txt at 9ae75706bacc2feba9053173366f84d41e2e3b52, 2026-12-19, copied to packages/material-x/tests/ev-probe/ and run with --silent=false. The multiline line of P2 is cut at its line break by the filter; its row passed.
+
+--- chromium
+@@P1 mx-text-field {"atUpgrade":"Adabc","nativeValue":"n","value":"Adabc"}
+@@P1 mx-multiline-text-field {"atUpgrade":"Adabc","nativeValue":"n","value":"Adabc"}
+@@P1 mx-slider {"atUpgrade":32,"nativeValue":"n","value":32}
+@@P2 mx-text-field type=email value=" a@b.c " {"state":{"value":"a@b.c","defaultValue":" a@b.c "},"atUpgrade":"a@b.c","after":"x@y.z"}
+@@P2 mx-multiline-text-field value="
+@@P2 mx-slider  {"state":{"value":"50","defaultValue":""},"atUpgrade":50,"after":70}
+@@P2 mx-slider value="7" step="5" {"state":{"value":"5","defaultValue":"7"},"atUpgrade":5,"after":20}
+      Tests  7 passed (7)
+--- firefox
+@@P1 mx-text-field {"atUpgrade":"Adabc","nativeValue":"n","value":"Adabc"}
+@@P1 mx-multiline-text-field {"atUpgrade":"Adabc","nativeValue":"n","value":"Adabc"}
+@@P1 mx-slider {"atUpgrade":32,"nativeValue":"n","value":32}
+@@P2 mx-text-field type=email value=" a@b.c " {"state":{"value":"a@b.c","defaultValue":" a@b.c "},"atUpgrade":"a@b.c","after":"x@y.z"}
+@@P2 mx-multiline-text-field value="
+@@P2 mx-slider  {"state":{"value":"50","defaultValue":""},"atUpgrade":50,"after":70}
+@@P2 mx-slider value="7" step="5" {"state":{"value":"5","defaultValue":"7"},"atUpgrade":5,"after":20}
+      Tests  7 passed (7)
+--- webkit
+@@P1 mx-text-field {"atUpgrade":"Adabc","nativeValue":"n","value":"Adabc"}
+@@P1 mx-multiline-text-field {"atUpgrade":"Adabc","nativeValue":"n","value":"Adabc"}
+@@P1 mx-slider {"atUpgrade":32,"nativeValue":"n","value":32}
+@@P2 mx-text-field type=email value=" a@b.c " {"state":{"value":"a@b.c","defaultValue":" a@b.c "},"atUpgrade":"a@b.c","after":"x@y.z"}
+@@P2 mx-multiline-text-field value="
+@@P2 mx-slider  {"state":{"value":"50","defaultValue":""},"atUpgrade":50,"after":70}
+@@P2 mx-slider value="7" step="5" {"state":{"value":"5","defaultValue":"7"},"atUpgrade":5,"after":20}
+      Tests  7 passed (7)
