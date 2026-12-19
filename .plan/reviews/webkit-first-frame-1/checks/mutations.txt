@@ -1,0 +1,195 @@
+# Mutations of the unit
+# Read by the reviewer on 2026-12-19 at c939bb0f003c2d0fabc6ea256b93b79ad2735e5f, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2,
+# one engine at a time, with MX_TEST_ENGINES=<engine> aube exec just test <files> --reporter=verbose in packages/material-x.
+# Mutations (each applied to the head's file, then restored with git checkout HEAD):
+#   M1  the six sheets of src/ that the unit changes, restored to origin/main (39354707a)   [implementer's]
+#   M2  menu: the closed state's "animation: menu-anchored 1s step-end infinite" removed    [implementer's]
+#   M3  tooltip: the closed state's "animation: tooltip-anchored 1s step-end infinite" removed [implementer's]
+#   M4  menu: the menu-anchored keyframes also set position-try-fallbacks (the five places)  [implementer's]
+#   M5  select: "--_menu-min-inline-size: anchor-size(width)" removed                       [this review's]
+#   M6  menu: ":host(:popover-open) { --_menu-anchored: ; }" removed, so the toggle is never on while open [this review's]
+#   M7  tooltip: "[popover]:popover-open { --_anchored: ; }" removed                         [this review's]
+# M2, M3 and M4 change only the closing state, which Firefox and WebKit don't draw (closing-frames.txt), and
+# tests/closing-place.browser.test.ts skips there; they were run in Chromium only.
+
+## M1-webkit: tests/first-paint.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed (1) |       Tests  5 failed | 7 passed (12)
+  × tests/first-paint.browser.test.ts:165 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, before the element's script has run
+  × tests/first-paint.browser.test.ts:165 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, before the element's script has run
+  × tests/first-paint.browser.test.ts:165 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  × tests/first-paint.browser.test.ts:165 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  × tests/first-paint.browser.test.ts:165 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, before the element's script has run
+
+## M1-chromium: tests/first-paint.browser.test.ts
+Test Files  1 passed (1) |       Tests  12 passed (12)
+
+
+## M1-firefox: tests/first-paint.browser.test.ts
+Test Files  1 passed (1) |       Tests  12 passed (12)
+
+
+## M2-chromium: tests/closing-place.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed (1) |       Tests  2 failed | 3 passed (5)
+  × tests/closing-place.browser.test.ts:77 > a closing element’s place (#858) > should keep a menu above its anchor at the window’s bottom while it closes
+  × tests/closing-place.browser.test.ts:131 > a closing element’s place (#858) > should keep a select’s menu above its field and as wide as the field while it closes
+
+## M3-chromium: tests/closing-place.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed (1) |       Tests  2 failed | 3 passed (5)
+  × tests/closing-place.browser.test.ts:159 > a closing element’s place (#858) > should keep a plain tooltip below its anchor at the window’s top while it closes
+  × tests/closing-place.browser.test.ts:179 > a closing element’s place (#858) > should keep a rich tooltip above and before its anchor at the window’s bottom-right corner while it closes
+
+## M4-chromium: tests/closing-place.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed (1) |       Tests  1 failed | 4 passed (5)
+  × tests/closing-place.browser.test.ts:105 > a closing element’s place (#858) > should keep a menu that the page gives no fallbacks below its anchor at the window’s bottom while it closes
+
+## M5-chromium: tests/closing-place.browser.test.ts tests/select/select.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  2 failed (2) |       Tests  2 failed | 156 passed | 3 skipped (161)
+  × tests/closing-place.browser.test.ts:131 > a closing element’s place (#858) > should keep a select’s menu above its field and as wide as the field while it closes
+  × tests/select/select.browser.test.ts:1461 > mx-select popup > should be at least as wide as the field
+
+## M5-webkit: tests/select/select.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed (1) |       Tests  1 failed | 152 passed | 3 skipped (156)
+  × tests/select/select.browser.test.ts:1461 > mx-select popup > should be at least as wide as the field
+
+## M5-firefox: tests/select/select.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed (1) |       Tests  1 failed | 152 passed | 3 skipped (156)
+  × tests/select/select.browser.test.ts:1461 > mx-select popup > should be at least as wide as the field
+
+## M6-chromium: tests/closing-place.browser.test.ts tests/menu/menu-anchor.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed | 1 passed (2) |       Tests  2 failed | 15 passed (17)
+  × tests/closing-place.browser.test.ts:77 > a closing element’s place (#858) > should keep a menu above its anchor at the window’s bottom while it closes
+  × tests/closing-place.browser.test.ts:131 > a closing element’s place (#858) > should keep a select’s menu above its field and as wide as the field while it closes
+
+## M6-chromium-all: tests/menu/menu-a11y.browser.test.ts tests/menu/menu-anchor.browser.test.ts tests/menu/menu.browser.test.ts tests/menu/menu.spec.browser.test.ts tests/select/select.browser.test.ts
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  2 failed | 3 passed (5) |       Tests  30 failed | 262 passed | 5 skipped (297)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is ltr > should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is ltr > should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:755 > mx-menu placement > in a page that is ltr > should open below a button near the window’s inline end, with room above it too (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is ltr > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is ltr > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:806 > mx-menu placement > in a page that is ltr > should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is rtl > should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is rtl > should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:755 > mx-menu placement > in a page that is rtl > should open below a button near the window’s inline end, with room above it too (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is rtl > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is rtl > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:806 > mx-menu placement > in a page that is rtl > should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/menu/menu.browser.test.ts:836 > mx-menu placement > should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+  × tests/menu/menu.browser.test.ts:836 > mx-menu placement > should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+  × tests/menu/menu.browser.test.ts:927 > mx-menu placement > should be no wider than the window without an anchor
+  × tests/select/select.browser.test.ts:1186 > mx-select popup > should open above the field at the viewport’s bottom
+  × tests/select/select.browser.test.ts:1213 > mx-select popup > should show at least three options when shrunk
+  × tests/select/select.browser.test.ts:1233 > mx-select popup > should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+  × tests/select/select.browser.test.ts:1233 > mx-select popup > should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+  × tests/select/select.browser.test.ts:1293 > mx-select popup > should open above a low field, as high as the room, with a bound of none (#775)
+  × tests/select/select.browser.test.ts:1304 > mx-select popup > in a page that is ltr > should open at the inline end of a field near the window’s, with its labels whole (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is ltr > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is ltr > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1352 > mx-select popup > in a page that is ltr > should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/select/select.browser.test.ts:1304 > mx-select popup > in a page that is rtl > should open at the inline end of a field near the window’s, with its labels whole (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is rtl > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is rtl > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1352 > mx-select popup > in a page that is rtl > should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/select/select.browser.test.ts:1461 > mx-select popup > should be at least as wide as the field
+  × tests/select/select.browser.test.ts:1480 > mx-select popup > should flip to the end edges at the inline end
+
+## M6-webkit: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  2 failed (2) |       Tests  30 failed | 188 passed | 5 skipped (223)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is ltr > should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is ltr > should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:755 > mx-menu placement > in a page that is ltr > should open below a button near the window’s inline end, with room above it too (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is ltr > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is ltr > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:806 > mx-menu placement > in a page that is ltr > should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is rtl > should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is rtl > should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:755 > mx-menu placement > in a page that is rtl > should open below a button near the window’s inline end, with room above it too (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is rtl > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is rtl > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:806 > mx-menu placement > in a page that is rtl > should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/menu/menu.browser.test.ts:836 > mx-menu placement > should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+  × tests/menu/menu.browser.test.ts:836 > mx-menu placement > should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+  × tests/menu/menu.browser.test.ts:927 > mx-menu placement > should be no wider than the window without an anchor
+  × tests/select/select.browser.test.ts:1186 > mx-select popup > should open above the field at the viewport’s bottom
+  × tests/select/select.browser.test.ts:1213 > mx-select popup > should show at least three options when shrunk
+  × tests/select/select.browser.test.ts:1233 > mx-select popup > should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+  × tests/select/select.browser.test.ts:1233 > mx-select popup > should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+  × tests/select/select.browser.test.ts:1293 > mx-select popup > should open above a low field, as high as the room, with a bound of none (#775)
+  × tests/select/select.browser.test.ts:1304 > mx-select popup > in a page that is ltr > should open at the inline end of a field near the window’s, with its labels whole (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is ltr > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is ltr > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1352 > mx-select popup > in a page that is ltr > should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/select/select.browser.test.ts:1304 > mx-select popup > in a page that is rtl > should open at the inline end of a field near the window’s, with its labels whole (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is rtl > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is rtl > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1352 > mx-select popup > in a page that is rtl > should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/select/select.browser.test.ts:1461 > mx-select popup > should be at least as wide as the field
+  × tests/select/select.browser.test.ts:1480 > mx-select popup > should flip to the end edges at the inline end
+
+## M6-firefox: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  2 failed (2) |       Tests  30 failed | 188 passed | 5 skipped (223)
+  × tests/select/select.browser.test.ts:1186 > mx-select popup > should open above the field at the viewport’s bottom
+  × tests/select/select.browser.test.ts:1213 > mx-select popup > should show at least three options when shrunk
+  × tests/select/select.browser.test.ts:1233 > mx-select popup > should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+  × tests/select/select.browser.test.ts:1233 > mx-select popup > should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+  × tests/select/select.browser.test.ts:1293 > mx-select popup > should open above a low field, as high as the room, with a bound of none (#775)
+  × tests/select/select.browser.test.ts:1304 > mx-select popup > in a page that is ltr > should open at the inline end of a field near the window’s, with its labels whole (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is ltr > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is ltr > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1352 > mx-select popup > in a page that is ltr > should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/select/select.browser.test.ts:1304 > mx-select popup > in a page that is rtl > should open at the inline end of a field near the window’s, with its labels whole (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is rtl > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1323 > mx-select popup > in a page that is rtl > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/select/select.browser.test.ts:1352 > mx-select popup > in a page that is rtl > should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/select/select.browser.test.ts:1461 > mx-select popup > should be at least as wide as the field
+  × tests/select/select.browser.test.ts:1480 > mx-select popup > should flip to the end edges at the inline end
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is ltr > should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is ltr > should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:755 > mx-menu placement > in a page that is ltr > should open below a button near the window’s inline end, with room above it too (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is ltr > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is ltr > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:806 > mx-menu placement > in a page that is ltr > should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is rtl > should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:737 > mx-menu placement > in a page that is rtl > should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+  × tests/menu/menu.browser.test.ts:755 > mx-menu placement > in a page that is rtl > should open below a button near the window’s inline end, with room above it too (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is rtl > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:775 > mx-menu placement > in a page that is rtl > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+  × tests/menu/menu.browser.test.ts:806 > mx-menu placement > in a page that is rtl > should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+  × tests/menu/menu.browser.test.ts:836 > mx-menu placement > should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+  × tests/menu/menu.browser.test.ts:836 > mx-menu placement > should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+  × tests/menu/menu.browser.test.ts:927 > mx-menu placement > should be no wider than the window without an anchor
+
+## M7-chromium: tests/closing-place.browser.test.ts tests/tooltip/tooltip.browser.test.ts tests/tooltip/rich-tooltip.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  1 failed | 2 passed (3) |       Tests  2 failed | 100 passed (102)
+  × tests/closing-place.browser.test.ts:159 > a closing element’s place (#858) > should keep a plain tooltip below its anchor at the window’s top while it closes
+  × tests/closing-place.browser.test.ts:179 > a closing element’s place (#858) > should keep a rich tooltip above and before its anchor at the window’s bottom-right corner while it closes
+
+## M7-chromium-all: tests/tooltip/rich-tooltip.browser.test.ts tests/tooltip/rich-tooltip.spec.browser.test.ts tests/tooltip/tooltip-motion.browser.test.ts tests/tooltip/tooltip.browser.test.ts tests/tooltip/tooltip.spec.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  3 failed | 2 passed (5) |       Tests  9 failed | 161 passed | 2 skipped (172)
+  × tests/tooltip/tooltip-motion.browser.test.ts:214 > mx-tooltip exit (T17) > should draw the container at its place, scaled between 0.8 and 1, partway through its exit
+  × tests/tooltip/tooltip.spec.browser.test.ts:238 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  × tests/tooltip/tooltip.spec.browser.test.ts:238 > mx-tooltip placement, rtl (T6) > should be below an anchor at the window’s top edge, the gap from it
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+
+## M7-webkit: tests/tooltip/tooltip.spec.browser.test.ts tests/tooltip/rich-tooltip.spec.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  2 failed (2) |       Tests  8 failed | 54 passed | 2 skipped (64)
+  × tests/tooltip/tooltip.spec.browser.test.ts:239 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  × tests/tooltip/tooltip.spec.browser.test.ts:239 > mx-tooltip placement, rtl (T6) > should be below an anchor at the window’s top edge, the gap from it
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+
+## M7-firefox: tests/tooltip/tooltip.spec.browser.test.ts tests/tooltip/rich-tooltip.spec.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯ |  Test Files  2 failed (2) |       Tests  4 failed | 49 passed | 11 expected fail (64)
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  × tests/tooltip/rich-tooltip.spec.browser.test.ts:484 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  × tests/tooltip/tooltip.spec.browser.test.ts:239 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it

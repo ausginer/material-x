@@ -1,0 +1,17 @@
+# Unmutated pass
+# Read by the reviewer on 2026-12-19 at c939bb0f003c2d0fabc6ea256b93b79ad2735e5f, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2,
+# one engine at a time, with MX_TEST_ENGINES=<engine> aube exec just test <files> --reporter=verbose in packages/material-x.
+
+## chromium: the 22 affected files (tests/first-paint, tests/closing-place, and the non-visual files of tests/menu, tests/select, tests/tooltip, tests/search)
+ Test Files  22 passed (22)
+      Tests  1034 passed | 7 skipped (1041)
+
+## ctl-webkit: tests/first-paint.browser.test.ts tests/closing-place.browser.test.ts
+Test Files  1 passed | 1 skipped (2) |       Tests  12 passed | 5 skipped (17)
+
+  (closing-place skips: CSS.supports('overlay', 'auto') is false)
+
+## ctl-firefox: tests/first-paint.browser.test.ts tests/closing-place.browser.test.ts
+Test Files  1 passed | 1 skipped (2) |       Tests  12 passed | 5 skipped (17)
+
+  (closing-place skips: CSS.supports('overlay', 'auto') is false)
