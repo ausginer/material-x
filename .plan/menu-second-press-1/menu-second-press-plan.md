@@ -19,7 +19,9 @@ The [candidate](probes/candidate.patch.txt) is a change of `packages/material-x/
 
 **Dated 2026-12-19, after the recheck:** [`repo:RD-188`](../decisions/RD-188.md) is amended on proof-4, and the unit changes once more. A move of focus that a listener makes in the `keydown` of <kbd>Tab</kbd> no longer uses up the note, and the note ends once the close's task has read it. The [readings](checks/listener-moves-focus-in.txt) ([probe](probes/listener-moves-focus-in.browser.test.ts.txt), [candidate](probes/listener-moves-focus-in.patch.txt)) have the cases. [The work after the recheck](#the-work-after-the-recheck) lists what changes.
 
-In the three engines, `focusout` comes in the same task as the `keydown` of <kbd>Tab</kbd>. The design doesn't depend on that.
+**Dated 2026-12-19, after the second recheck:** [`repo:RD-188`](../decisions/RD-188.md) is amended a second time, on proof-5 and proof-6 and on the owner's request to reconsider as a whole how the menu decides on <kbd>Tab</kbd>, and the design changes. The menu no longer notes the key or listens to focus. The `keydown` of <kbd>Tab</kbd> starts a task, and the task closes the menu when nobody cancelled the key and the menu doesn't match `:focus-within`. The [readings](checks/tab-task.txt) ([probe](probes/tab-task.browser.test.ts.txt), [Ctrl+Tab](probes/ctrl-tab.browser.test.ts.txt), [candidate](probes/tab-task.patch.txt)) have the cases. [The work after the second recheck](#the-work-after-the-second-recheck) lists what changes. **The owner discusses the ruling before the implementation starts.**
+
+In the three engines, `focusout` comes in the same task as the `keydown` of <kbd>Tab</kbd>. The designs before the second recheck don't depend on that. The design after it does, because the browser's move of focus has to come before the task: `RD-188` says why.
 
 ## Readings
 
@@ -75,3 +77,20 @@ The JSDoc and `menu.mdx` don't change: their sentences on <kbd>Tab</kbd> are tru
 The JSDoc and `menu.mdx` don't change: their sentences on <kbd>Tab</kbd> are true with the change. The pull request's description needn't name the case, because `main`'s `menu.ts` closes the menu there too.
 
 **For the rows:** the listener moves focus to the last element of the slotted content, because <kbd>Tab</kbd> from an earlier one moves focus inside the menu.
+
+## The work after the second recheck
+
+| Place | Change |
+| --- | --- |
+| `src/menu/menu.ts`, the constructor | The note of the key, `tab` and `leaving`, goes, with the `focusout`, `focusin` and `keyup` listeners. The `keydown` listener starts the task for every <kbd>Tab</kbd>, before the check of the modifiers, as `RD-188` properties 1 to 4 say. The [candidate](probes/tab-task.patch.txt) is one form |
+| `src/menu/menu.ts`, the comments | The comment above the `focusout` listener goes with it. Its sentence on light dismiss, which spares the button that names the menu, moves to the new code |
+| `tests/menu/menu.browser.test.ts` | The two rows that #786 adds in revision 6. No other row changes |
+| `RD-188`, the paragraph of the second amendment of 2026-12-19 | Its status |
+| The pull request's description | The cost on focus that a script moves out says _"except in the task of a <kbd>Tab</kbd> pressed in the menu that nobody cancels"_. A paragraph says what changed after the second recheck. The sentence on a `focusout` that doesn't forget the <kbd>Tab</kbd> was read at `3998fd234`, and the paragraph says that the note is gone |
+
+The JSDoc, `menu.mdx` and `tests/menu/menu-opener.ts` don't change: their sentences on <kbd>Tab</kbd> are true with the change. The menu closes a task after <kbd>Tab</kbd> moves focus out of it, as the comment of `frameAndTask` says. The candidate removes code, and the size of the built package wasn't measured.
+
+**For the rows:**
+
+- The listener of proof-5's row is on the item that has focus, and moves focus to the element after the menu's button. The listener on the document's capture takes the same path.
+- In proof-6's row, the `focusin` listener is on the button of the slotted content that the <kbd>Tab</kbd> focuses, and moves focus out synchronously. A listener there runs before the host's, which is the case that a flag of the focus events gets wrong.

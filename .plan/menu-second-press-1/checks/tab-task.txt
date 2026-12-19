@@ -1,0 +1,243 @@
+# The architect's readings for the ruling on proof-5 and proof-6 of #841's second recheck: Tab decided once, from the state when the key's
+# task has ended. The unit at 3913f13c9 (its menu.ts is b1d7fa658's), a candidate (../probes/tab-task.patch.txt), three other forms of it,
+# main's menu.ts (634b369b1, the merge base), with packages/material-x/tests/menu/menu.browser.test.ts and two probes:
+# ../probes/tab-task.browser.test.ts.txt and ../probes/ctrl-tab.browser.test.ts.txt.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-19 in slot c, one engine at a time. Other slots'
+# tests were running on the machine at the same time.
+#
+# The forms:
+#   the candidate          the keydown of Tab starts a task that closes the menu when the key wasn't cancelled and the menu doesn't match
+#                          :focus-within. No other listener of focus, and no note of the key
+#   the event flag         the same, but whether focus is in the menu is a flag that focusin at the host sets and focusout clears
+#   a microtask            the candidate, with queueMicrotask in place of the task
+#   the cancellation early the candidate, reading defaultPrevented at the menu's keydown listener and not in the task
+#   no focus check         the candidate, closing the menu after every Tab that nobody cancelled
+# Parts 1, 3 and 4 read the candidate as the patch has it. Parts 2 and 5 read the same condition in another order and with the head's
+# comments, which changes no behaviour.
+
+# 1. The probe ../probes/tab-task.browser.test.ts.txt. Its one row fails on purpose, to print.
+# The first ten lines are the reviewer's ../../reviews/menu-second-press-1/probes/listener-position.browser.test.ts.txt; the reviewer's
+# readings at the head and with main's menu.ts are in ../../reviews/menu-second-press-1/checks/recheck-2.txt, part 3. A state is the menu,
+# open or closed, and the element that has focus: "b" is the menu's button, "one" its first item, "s" and "s2" the two buttons of its slotted
+# content, "after" and "last" the buttons after "b". "f1" and "f2" are two buttons that a composing element slots into a menu in its shadow
+# tree through its own slot, and "after" is then the button after the composing element.
+
+## the candidate, chromium
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the document, bubbling, moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, bubbling, moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab from foreign content to foreign content, then Tab out of it: open at f1 | open at f2 | closed at after
+
+## the candidate, firefox
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the document, bubbling, moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, bubbling, moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab from foreign content to foreign content, then Tab out of it: open at f1 | open at f2 | closed at after
+
+## the candidate, webkit
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the document, bubbling, moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, bubbling, moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab from foreign content to foreign content, then Tab out of it: open at f1 | open at f2 | closed at after
+
+## the event flag, chromium
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside synchronously, then two presses on the button: open at one | open at after | closed at b | open at one
+  Tab moves focus inside, and a focusin listener there moves it outside in a microtask, then two presses on the button: open at one | open at after | closed at b | open at one
+  Tab moves focus inside, and a focusin listener on the menu moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the document, bubbling, moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, bubbling, moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab from foreign content to foreign content, then Tab out of it: open at f1 | open at f2 | closed at after
+
+## the event flag, firefox
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside synchronously, then two presses on the button: open at one | open at after | closed at b | open at one
+  Tab moves focus inside, and a focusin listener there moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the document, bubbling, moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, bubbling, moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab from foreign content to foreign content, then Tab out of it: open at f1 | open at f2 | closed at after
+
+## the event flag, webkit
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the item that has focus moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, capturing moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab moves focus inside, and a focusin listener there moves it outside synchronously, then two presses on the button: open at one | open at after | closed at b | open at one
+  Tab moves focus inside, and a focusin listener there moves it outside in a microtask, then two presses on the button: open at one | open at after | closed at b | open at one
+  Tab moves focus inside, and a focusin listener on the menu moves it outside synchronously, then two presses on the button: open at one | closed at after | open at one | closed at b
+  Tab moves focus inside, and a focusin listener on the menu moves it outside in a microtask, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the document, bubbling, moves focus to the last button in slotted content, not cancelled, then four presses on the button: open at one | closed at after | open at one | closed at b | open at one | closed at b
+  a listener on the document, bubbling, moves focus to a button outside, not cancelled, then four presses on the button: open at one | closed at last | open at one | closed at b | open at one | closed at b
+  Tab from foreign content to foreign content, then Tab out of it: open at f1 | open at f2 | closed at after
+
+# 2. tests/menu/menu.browser.test.ts. 84 rows, of which 2 are skipped in each engine.
+
+## the candidate, chromium, firefox, webkit
+  Tests  82 passed | 2 skipped (84)
+  (the same in each engine)
+
+## the event flag, chromium, firefox, webkit
+  Tests  82 passed | 2 skipped (84)
+  (the same in each engine)
+
+## no focus check, chromium
+  × should stay open on Tab from an item to slotted content
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  Tests  2 failed | 80 passed | 2 skipped (84)
+
+## no focus check, firefox
+  × should stay open on Tab from an item to slotted content
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  Tests  2 failed | 80 passed | 2 skipped (84)
+
+## no focus check, webkit
+  × should stay open on Tab from an item to slotted content
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  Tests  2 failed | 80 passed | 2 skipped (84)
+
+## a microtask, chromium
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  Tests  8 failed | 74 passed | 2 skipped (84)
+
+## a microtask, firefox
+  Tests  82 passed | 2 skipped (84)
+
+## a microtask, webkit
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  Tests  8 failed | 74 passed | 2 skipped (84)
+
+## the cancellation early, chromium
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+  Tests  2 failed | 80 passed | 2 skipped (84)
+
+## the cancellation early, firefox
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+  Tests  2 failed | 80 passed | 2 skipped (84)
+
+## the cancellation early, webkit
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+  Tests  2 failed | 80 passed | 2 skipped (84)
+
+## main's menu.ts (634b369b1), chromium
+  × should close on a second press on its popovertarget button, and open on a third
+  × should close on a second press on its commandfor button, and open on a third
+  × should leave focus on its popovertarget button after a second press
+  × should leave focus on its commandfor button after a second press
+  × should stay open when a script moves focus to an element outside it
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should close on a press on its button after a Tab that the page cancels
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should stay open when the page moves focus out of it and then cancels Tab
+  Tests  13 failed | 69 passed | 2 skipped (84)
+
+# 3. ../probes/ctrl-tab.browser.test.ts.txt: Ctrl+Tab, which RD-188's costs name. Its one row fails on purpose, to print.
+
+## the unit, chromium
+  Ctrl+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+  Ctrl+Shift+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+
+## the candidate, chromium
+  Ctrl+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+  Ctrl+Shift+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+
+## the unit, firefox
+  Ctrl+Tab from an item, then two presses on the button: open at one | closed at body (window unfocused) | open at one | closed at b
+  Ctrl+Shift+Tab from an item, then two presses on the button: open at one | closed at body (window unfocused) | open at one | closed at b
+
+## the candidate, firefox
+  Ctrl+Tab from an item, then two presses on the button: open at one | closed at body (window unfocused) | open at one | closed at b
+  Ctrl+Shift+Tab from an item, then two presses on the button: open at one | closed at body (window unfocused) | open at one | closed at b
+
+## the unit, webkit
+  Ctrl+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+  Ctrl+Shift+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+
+## the candidate, webkit
+  Ctrl+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+  Ctrl+Shift+Tab from an item, then two presses on the button: open at one | open at one | closed at b | open at one
+
+# 4. The candidate as the patch has it, against parts 1 and 2: menu.browser.test.ts passes 82 of 84 rows with 2 skipped, and the probe
+# prints the lines of part 1, in each engine. oxfmt's check and the package's lint pass on its menu.ts.
+
+# 5. The reviewer's earlier probes, at the unit and with the candidate, compared line by line: frame-and-search-view (13 lines),
+# ways-out-and-compositions (73 lines in Chromium, 59 in Firefox and WebKit) and listener-moves-focus (4 lines), from
+# ../../reviews/menu-second-press-1/probes/.
+## chromium, webkit
+  every line is the same
+## firefox
+  every line is the same in the menu's state and focus. Three lines of ways-out-and-compositions differ in a tooltip's state after the
+  pointer reaches its button with no hover time, which differs between runs of the unit too (../../reviews/menu-second-press-1/checks/probes.txt):
+    the unit:      mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip open | closed at b, tooltip closed
+    the candidate: mx-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+    the unit:      mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip open | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+    the candidate: mx-rich-tooltip around a popovertarget button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+    the unit:      mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip open | closed at b, tooltip closed
+    the candidate: mx-rich-tooltip around a commandfor button, hover 0: open at one, tooltip closed | closed at b, tooltip closed | open at one, tooltip closed | closed at b, tooltip closed
+
+# 6. The affected files in Chromium, with the candidate: the browser and spec files of tests/menu, tests/select, tests/chip, tests/button,
+# tests/tooltip and tests/search
+  Test Files  51 passed (51)
+  Tests  2649 passed | 6 skipped (2655)
