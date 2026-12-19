@@ -1,6 +1,6 @@
 # A button's own colour, size and shape win over its group's — plan
 
-**Planned 2026-12-19 by the architect, on `material-x/group-own-value-1`,** for #802 r1, decisions at `49d66c4c8`, requested by the coordinator. Read at `49d66c4c8`, which is `origin/main` `5c8e2e5b8` with the record commit of #802's registration. The finding's body is the contract, with `repo:RD-126` properties 4 and 5 as amended on this branch. This plan holds the readings, the design and the work list, and restates no property or witness. No decision is minted. The unit changes no public surface: `groupMembers`, `useChildren` and the receivers are package-internal (`RD-126` property 5), and the change of behaviour is what `RD-126` property 5 already requires. The design of the move and of the two classes is the proposal that the owner approved on 2026-12-16, with its second message of the same day. The coordinator relayed it from Mx Architect Explainer, and #802's properties 4 to 7 state it.
+**Planned 2026-12-19 by the architect, on `material-x/group-own-value-1`,** for #802 r1, decisions at `49d66c4c8`, requested by the coordinator. Read at `49d66c4c8`, which is `origin/main` `5c8e2e5b8` with the record commit of #802's registration. The finding's body is the contract, with `repo:RD-126` properties 4 and 5 as amended on this branch. This plan holds the readings, the design and the work list, and restates no property or witness. No decision is minted. The unit changes no public surface: `groupMembers`, `useChildren` and the receivers are package-internal (`RD-126` property 5), and the change of behaviour is what `RD-126` property 5 already requires. The design of the move and of the two classes is the proposal that the owner approved on 2026-12-16, with its second message of the same day. The coordinator relayed it from Mx Architect Explainer, and #802's properties 4 to 7 state it. _Amended 2026-12-19:_ since #802 r2, `repo:RD-194` is minted and the unit also changes the button family's public types, as [_The default keywords_](#the-default-keywords-amended-2026-12-19) says.
 
 ## Readings
 
@@ -71,11 +71,11 @@ If a build's `tests/parent-child.node.test.ts` fails because a published declara
 - **`GroupMember` as a plain object with `press` behind a setter.** The setter still lets any holder of the object write the press callback. The owner disagreed with keeping it a plain object, on 2026-12-16: `release` and `press` are writable from outside because their logic is in the wrong place.
 - **A generic receiver class for chips, options and list items.** They share only the holder, which `Holder` gives them by composition (`CONTRIBUTING.md` Part II §2.2).
 - **`DisposableStack` in place of `Holder`.** It can't be used again after `dispose()`, so each membership would need a new one in a writable field, and it has no direct way to forget a callback without running it.
-- **Typing `small`, `filled` and `round` as values, to lift the limit.** It changes the public surface of five elements, and is a decision of its own (reading 10).
+- **Typing `small`, `filled` and `round` as values, to lift the limit.** It changes the public surface of five elements, and is a decision of its own (reading 10). _Superseded 2026-12-19:_ `repo:RD-194` decides it, on the owner's proposal, and #802 r2 types the three values.
 
 ## Not in scope
 
-- The limit that no typed value names the default colour, size or shape. #802 accepts it, and the documentation states it. Reading 10's untyped values aren't documented, and no row covers them.
+- The limit that no typed value names the default colour, size or shape. #802 accepts it, and the documentation states it. Reading 10's untyped values aren't documented, and no row covers them. _Superseded 2026-12-19:_ #802 r2 lifts the limit under `repo:RD-194`.
 - `mx-split-button`'s inner buttons, whose group is in the split button's shadow root. They take the same code path and owe no row.
 - `TabPart`'s writable `onSelectedChange`, and the other writable fields of receivers other than the button family's. Only the holder changes in them.
 - A switch's `checked` when it leaves a group, as #413's plan left it.
@@ -106,6 +106,48 @@ Then a note on the unit in this directory, `repo:RD-126`'s status sentence of th
 - The mutations of _Checks_, run again, and the size readings checked against the build.
 - Firefox and WebKit, read from CI's run on the pull request's head.
 
+## The default keywords (amended 2026-12-19)
+
+**Amended 2026-12-19 by the architect,** for #802 r2, on the implementer's stop before the pages ([note](group-own-value-note.md), _Open_) and on the owner's proposal that `repo:RD-194` decides, relayed by the coordinator. Read at `810fec4da`. `RD-194` is the decision of its own that _Rejected_ and _Not in scope_ named. This section holds the readings, the design and the work, and restates no property and no witness.
+
+### Readings
+
+11. **The button family's documentation and stories already offer the defaults, and its types don't.** In `ButtonCore.ts`, `ButtonShape` is `'square'`, `ButtonColor` has no `filled` and `ButtonSize` no `small`. The `@attr` line of `shape` of every button element and of both groups names `"round"|"square"`, and the lines of `color` and `size` say that absence gives the filled style and the small size. The Playground stories of `mx-button`, `mx-icon-button`, `mx-link-button`, `mx-link-icon-button`, `mx-split-button`, `mx-switch-button`, `mx-switch-icon-button` and both groups offer `filled`, `small` and `round`, and pass each as no attribute, such as `color === 'filled' ? undefined : color`, with a story-local type such as `ButtonShape | 'round'`.
+12. **No runtime code changes.** `GroupMember.update` in `useGroupMember.ts` takes `this.#host[attr] ?? this.#groupValues[attr]`, so a button's own `filled`, `small` or `round` already wins over the group's, and the host has that state alone.
+13. **No style changes.** Each default's styles are on `:host`, and no style reads `:state(filled)`, `:state(small)` or `:state(round)`. `styles/shape/tokens.ts` reads `:state(square)` and `:state(checked)`, and the one negated selector of `styles/default/main.styles.css` names `text`, `outlined` and `standard`. A switch button with `shape="round"` takes the square shape while checked, as one without `shape` does.
+14. **The icon buttons' `width` isn't in this unit.** Its stories' `default` stays as it is, and #872 holds it.
+
+### Design
+
+- **The types.** `ButtonColor` gains `'filled'`, `ButtonSize` `'small'` and `ButtonShape` `'round'`. `IconButtonColor` and `SwitchButtonColor` derive from `ButtonColor`, so they gain `filled` with no edit of their own, and so does `IconButtonCore`'s `declare color`.
+- **The `@attr` lines** of `color`, `size` and `shape` in the nine elements of #802's property 8 list the default's keyword first, and say that the attribute's absence selects it, in place of _"Omit to use …"_. Their words are the implementer's.
+- **The stories** of reading 11 pass the chosen keyword as it is, and their story-local unions go, because the types name the keywords.
+- **The pages** are written once, under property 3 as amended. A page's example of the default in a group writes the keyword, such as an `mx-button` with `color="filled"` in a `tonal` group.
+- **The rows.** Property 1's pairs now include `filled` and `small`, and its shape rows include `round`. They go beside #802's other rows. Property 8's rows outside a group read each of its seven elements with each keyword against the same element without the attribute, in a file that the implementer chooses, such as one under `tests/button/`.
+
+### Work
+
+Two commits after `810fec4da`, in this order:
+
+1. **The keywords:** the types, the `@attr` lines, the stories, and the rows of property 1's new values and of property 8.
+2. **The pages,** the work list's item 3, under property 3 as amended.
+
+Then the note's _Open_ and _Verification_ are brought up to date, #868's description says `Closes #802`, and `RD-194`'s status sentence gets _"**Implemented** by #868"_ for the button family's part, in a commit of its own (`documentation.md` §6).
+
+### Checks
+
+- Each new row of property 1 fails at `5c8e2e5b8`'s code, or with the writer that gives the group's value priority over the button's own, which _Checks_ names. Each row of property 8 fails with a style that gives `:host(:state(filled))`, `:host(:state(small))` or `:host(:state(round))` a look other than the default's. The note records both readings.
+- The package's typecheck, the stories included, and the format and lint of each changed file.
+- No visual row changes what it draws (reading 13). If one does, the note says why, and the pull request takes the `record-baselines` label.
+- No size reading is owed: the change reaches types, documentation, stories, pages and rows, and no module that a bundle holds.
+
+### The review owes
+
+- #802 r2 and `repo:RD-194`, at the reviewed commit.
+- A reading of the types, the `@attr` lines and the stories of the nine elements, for #802's property 8, and of the seven pages, for its property 3.
+- The mutations of these _Checks_, run again.
+
 ## Revisions
 
 - **2026-12-19** — written.
+- **2026-12-19** — amended for #802 r2 and `repo:RD-194`: _The default keywords_, and a note in the introduction, in _Rejected_ and in _Not in scope_.
