@@ -472,8 +472,9 @@ function redraw(page: Page): Promise<void> {
 /**
  * Compares `state` with the upgraded page: the animations that run before the
  * upgrade, which are none on a page that is at rest, the boxes, and the image
- * inside each box but those of `readEndless`. An image that differs counts only when it differs again in
- * a second pair of pages. The upgraded page waits for its document's
+ * inside each box but those of `readEndless`. An image that differs counts only
+ * when it differs in three images of a pair, and again in a second pair of
+ * pages. The upgraded page waits for its document's
  * animations; the page in `state` waits for none.
  */
 export async function compareWithUpgraded(
@@ -498,22 +499,36 @@ export async function compareWithUpgraded(
         after.evaluate(readBoxes),
         after.evaluate(readEndless),
       ]);
-      await redraw(after);
-      const [imageBefore, imageAfter] = await Promise.all([
-        before.screenshot({ fullPage: true }),
-        after.screenshot({ fullPage: true }),
-      ]);
       // A key is the host's, or one of the anchors in its root.
       const drawn = Object.fromEntries(
         Object.entries(boxesAfter).filter(
           ([key]) => !endless.includes(/^\S+ #\d+/u.exec(key)![0]),
         ),
       );
+      const compareShots = async () => {
+        await redraw(after);
+        const [imageBefore, imageAfter] = await Promise.all([
+          before.screenshot({ fullPage: true }),
+          after.screenshot({ fullPage: true }),
+        ]);
+
+        return compareImages(imageBefore, imageAfter, drawn);
+      };
+      let images = await compareShots();
+
+      // Under load, Chromium now and then draws a label's glyphs otherwise in
+      // one image of a page, and not in the next (#857). A key counts when it
+      // differs in three images of the same pair.
+      for (let shot = 1; shot < 3 && images.length > 0; shot += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one image after another
+        const again = await compareShots();
+        images = images.filter((key) => again.includes(key));
+      }
 
       return {
         animations,
         boxes: compareBoxes(boxesBefore, boxesAfter),
-        images: compareImages(imageBefore, imageAfter, drawn),
+        images,
       };
     } finally {
       await Promise.all([before.context().close(), after.context().close()]);

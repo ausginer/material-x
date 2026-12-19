@@ -1,12 +1,10 @@
 ---
 import {
   AWAITED_FONTS,
-  checkIcons,
   ICON_FONT_RULES,
   PRELOADED_FONTS,
   TEXT_FONT_RULES,
 } from '../fonts/fonts.ts';
-import { readIconNames } from '../fonts/icons.ts';
 import { waitForTextFonts } from '../fonts/wait-for-text-fonts.ts';
 import { starCount } from '../github.ts';
 import {
@@ -42,8 +40,6 @@ type Props = {
 };
 
 const { title, section, indexMain = true, mainClass } = Astro.props;
-
-checkIcons(await readIconNames());
 
 /** The id of the style element with the text fonts' rules. */
 const TEXT_FONTS_ID = 'text-fonts';

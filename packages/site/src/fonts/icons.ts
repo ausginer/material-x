@@ -1,47 +1,18 @@
 /**
- * The icons that the site's pages name, which the icon font holds
- * (`repo:RD-183` property 3). Both the `fonts` recipe, in Node, and the build
- * read this list.
+ * The icons that the built pages name, which the icon font must hold
+ * (`repo:RD-183` property 3). The build's check and the `fonts` recipe read
+ * them with this code from the same build, so the two can't disagree.
  */
-import { readContentEntries, readIcons } from '../components/content.ts';
-import { readRoadmap } from '../roadmap/roadmap.ts';
+import { readdir, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
 
-/** The icons of the chrome, of the picker and of the pages. */
-const PAGE_ICONS = [
-  'arrow_back',
-  'arrow_forward',
-  'article',
-  'auto_stories',
-  'check',
-  'code',
-  'construction',
-  'content_copy',
-  'dark_mode',
-  'data_object',
-  'database',
-  'download',
-  'extension',
-  'filter_list',
-  'flag',
-  'home',
-  'info',
-  'menu_book',
-  'open_in_new',
-  'palette',
-  'rocket_launch',
-  'rule',
-  'search',
-  'smart_toy',
-  'speed',
-  'star',
-  'verified',
-  'visibility',
-  'widgets',
-];
+type Node5 = DefaultTreeAdapterMap['node'];
 
 /**
- * The icons that the components' elements draw in their own roots, in every
- * state.
+ * The icons that material-x's elements draw in their own roots, in states that
+ * a built page may not have, such as a checked checkbox's. The pages name every
+ * other icon themselves, so this is the one list kept by hand.
  */
 const ELEMENT_ICONS = [
   'check_indeterminate_small',
@@ -51,43 +22,102 @@ const ELEMENT_ICONS = [
   'radio_button_unchecked',
 ];
 
-async function readNames(): Promise<readonly string[]> {
-  const [{ columns, shipped }, componentIcons, entries] = await Promise.all([
-    readRoadmap(),
-    readIcons(),
-    readContentEntries(),
-  ]);
+/** What a build names in the icon font. */
+export type IconReading = Readonly<{
+  /** The icons, sorted. */
+  names: readonly string[];
+  /** Each `content` of a rule in the icon font that names no icon here. */
+  unread: readonly string[];
+}>;
 
-  return [
-    ...new Set([
-      ...PAGE_ICONS,
-      ...ELEMENT_ICONS,
-      ...[
-        ...columns.now,
-        ...columns.next,
-        ...columns.later,
-        ...shipped,
-      ].flatMap(({ icon }) => (icon ? [icon] : [])),
-      ...Object.values(componentIcons),
-      ...[...entries.values()].flatMap(({ entry }) => [
-        ...entry.accessibility.map(({ icon }) => icon),
-        // The icons that the previews and the playgrounds draw.
-        ...Array.from(
-          `${entry.preview}${entry.playground.markup}`.matchAll(
-            /<mx-icon\b[^>]*>\s*([a-z0-9_]+)\s*<\/mx-icon>/gu,
-          ),
-          (match) => match[1]!,
-        ),
-      ]),
-    ]),
-  ].sort();
+/** The text of `node` and of its descendants. */
+function textOf(node: Node5): string {
+  if (node.nodeName === '#text') {
+    return (node as DefaultTreeAdapterMap['textNode']).value;
+  }
+
+  return 'childNodes' in node ? node.childNodes.map(textOf).join('') : '';
 }
 
-let names: Promise<readonly string[]> | undefined;
+/**
+ * Reads the names of the icons that the pages and the style sheets of the
+ * build in `dir` give the icon font, in each way that the site has:
+ * - the text of an `mx-icon`;
+ * - a `data-icon` value, which the site's styles draw with
+ *   `content: attr(data-icon)`;
+ * - a string in the `content` of a style rule whose own declarations set the
+ *   icon font.
+ *
+ * A change that adds another way reads it here. A rule in the icon font whose
+ * `content` is neither of the last two is in `unread`, so a new way in a style
+ * sheet fails the check until this reads it.
+ */
+export async function readIconNames(dir: string): Promise<IconReading> {
+  const files = await readdir(dir, { recursive: true });
+  const names = new Set(ELEMENT_ICONS);
+  const sheets: string[] = [];
+  const walk = (node: Node5) => {
+    if ('attrs' in node) {
+      for (const { name, value } of node.attrs) {
+        if (name === 'data-icon' && value) {
+          names.add(value);
+        }
+      }
 
-/** The names of the icons, sorted, read once per build. */
-export function readIconNames(): Promise<readonly string[]> {
-  names ??= readNames();
+      if (node.nodeName === 'mx-icon') {
+        names.add(textOf(node).trim());
+      } else if (node.nodeName === 'style') {
+        sheets.push(textOf(node));
+      }
+    }
 
-  return names;
+    if ('childNodes' in node) {
+      node.childNodes.forEach(walk);
+    }
+
+    if ('content' in node) {
+      walk(node.content);
+    }
+  };
+
+  if (!files.some((file) => file.endsWith('.html'))) {
+    throw new Error(`${dir} holds no built page`);
+  }
+
+  await Promise.all(
+    files.map(async (file) => {
+      if (file.endsWith('.html')) {
+        walk(parse(await readFile(resolve(dir, file), 'utf8')));
+      } else if (file.endsWith('.css')) {
+        sheets.push(await readFile(resolve(dir, file), 'utf8'));
+      }
+    }),
+  );
+
+  const unread = new Set<string>();
+  // A rule's own declarations are between braces that hold no other braces,
+  // also when the bundler nests the rule in another.
+  const contents = sheets.flatMap((sheet) =>
+    Array.from(sheet.matchAll(/\{([^{}]*)\}/gu), ([, block]) => block!)
+      .filter((block) => /font-family:[^;]*Material Symbols/u.test(block))
+      .flatMap((block) =>
+        Array.from(block.matchAll(/content:\s*([^;]+)/gu), ([, content]) =>
+          content!.trim(),
+        ),
+      ),
+  );
+
+  for (const content of contents) {
+    const string = /^(["'])([^"']*)\1$/u.exec(content);
+
+    if (string) {
+      names.add(string[2]!);
+    } else if (content !== 'attr(data-icon)') {
+      unread.add(content);
+    }
+  }
+
+  names.delete('');
+
+  return { names: [...names].sort(), unread: [...unread].sort() };
 }

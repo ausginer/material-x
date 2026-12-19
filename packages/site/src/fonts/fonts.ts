@@ -6,7 +6,7 @@
 import manifestFile from '../../fonts/fonts.json' with { type: 'json' };
 import type { FontFace, FontManifest } from './manifest.ts';
 
-const { icons, faces } = manifestFile as FontManifest;
+const { faces } = manifestFile as FontManifest;
 
 /** The address of each font file, with a hash of its content in its name. */
 const urls = import.meta.glob<string>('../../fonts/*.woff2', {
@@ -44,14 +44,3 @@ export const AWAITED_FONTS: readonly string[] = latinFaces.map(
   ({ family, descriptors }) =>
     `${descriptors['font-weight']!} 16px "${family}"`,
 );
-
-/** Throws when the pages name an icon that the committed font doesn't hold. */
-export function checkIcons(names: readonly string[]): void {
-  const missing = names.filter((name) => !icons.includes(name));
-
-  if (missing.length > 0) {
-    throw new Error(
-      `The icon font doesn't hold ${missing.join(', ')}: run \`just fonts\` in packages/site and commit its diff`,
-    );
-  }
-}

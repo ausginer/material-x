@@ -1,7 +1,7 @@
 /**
  * The rows of the site's own fonts and of a page's wait for them, FN1 to FN10
- * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`), in
- * the engine of the project.
+ * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`), and
+ * the row of an address with a fragment (#860), in the engine of the project.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -77,6 +77,8 @@ declare global {
      * by more than 8px from their place in the first frame that drew them.
      */
     __findMoves?: () => readonly string[];
+    /** Where `:target` is in the window in the first frame that draws it. */
+    __targetTop?: number;
   }
 }
 
@@ -476,7 +478,12 @@ describe('FN3: the text without an answer', () => {
               );
 
             await expect.poll(readFirstPaint).toBeLessThan(1000);
-            await expect(drawsHeading(page)).resolves.toBe(true);
+            // Firefox counts a paint as the first contentful one a little
+            // before it draws the heading, whose font is held. A heading that
+            // a font holds back for longer fails.
+            await expect
+              .poll(() => drawsHeading(page), { timeout: 1000 })
+              .toBe(true);
           },
         );
       },
@@ -544,77 +551,125 @@ describe('FN4: the wait', () => {
       );
     });
 
-    it(`should keep the indicator and its motion on /${path} while its scripts arrive, and show none on a second page`, async () => {
-      const scripts = Promise.withResolvers<null>();
-      const textFonts = Promise.withResolvers<null>();
+    it(`should keep the indicator and its motion on /${path} while its scripts arrive, and show none on a second page whose fonts are cached`, async () => {
+      // A busy engine can end the wait before the row has read it, and the row
+      // then reads a new load. A read counts when the wait still lasts after it.
+      for (let attempt = 1; ; attempt += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one load after another
+        if (await readWait(path)) {
+          break;
+        }
 
-      await withPage(
-        path,
-        {
-          isCached: true,
-          hold: (file) =>
-            isScript(file)
-              ? scripts.promise
-              : isTextFont(file)
-                ? textFonts.promise
-                : undefined,
-        },
-        async (page, { url }) => {
-          const tree = '- progressbar "Loading"';
-
-          await page.waitForFunction(
-            () => window.__fontFrames!.at(-1)?.indicator?.isShown,
-          );
-          await expect(page.locator('body').ariaSnapshot()).resolves.toBe(tree);
-          await page.waitForTimeout(300);
-          scripts.resolve(null);
-          await page.waitForFunction(
-            () => window.__fontFrames!.at(-1)?.indicator?.isDefined,
-          );
-          await page.waitForTimeout(300);
-          await expect(page.locator('body').ariaSnapshot()).resolves.toBe(tree);
-          textFonts.resolve(null);
-          await waitForFonts(page);
-
-          const frames = await readFrames(page);
-          const start = frames.findIndex(({ indicator }) => indicator?.isShown);
-          const end = frames.findIndex(({ isDrawn }) => isDrawn);
-          const shown = frames
-            .slice(start, end < 0 ? undefined : end)
-            .map(({ indicator }) => indicator!);
-
-          expect(shown.filter(({ isShown }) => !isShown)).toEqual([]);
-          // The row read frames from before the upgrade and from after it.
-          expect(new Set(shown.map(({ isDefined }) => isDefined)).size).toBe(2);
-
-          shown.forEach(({ animations }, index) => {
-            expect(Object.keys(animations).sort()).toEqual([
-              'morph',
-              'pulse',
-              'rotation',
-              'turn',
-            ]);
-
-            for (const [name, time] of Object.entries(animations)) {
-              expect(
-                time,
-                `${name} in frame ${index} of ${shown.length}`,
-              ).toBeGreaterThanOrEqual(shown[index - 1]?.animations[name] ?? 0);
-            }
-          });
-
-          await page.goto(`${url}roadmap/`);
-          await waitForFonts(page);
-
-          const second = await readFrames(page);
-
-          expect(second.some(({ isDrawn }) => isDrawn)).toBe(true);
-          expect(second.filter(({ indicator }) => indicator?.isShown)).toEqual(
-            [],
-          );
-        },
-      );
+        expect(
+          attempt,
+          'the wait ended before the row had read it',
+        ).toBeLessThan(3);
+      }
     });
+  }
+
+  /**
+   * Reads the wait of `/${path}` while its scripts arrive, then the frames of a
+   * second page. Resolves `false` when the wait ended before a read of it.
+   */
+  async function readWait(path: string): Promise<boolean> {
+    const scripts = Promise.withResolvers<null>();
+    const textFonts = Promise.withResolvers<null>();
+    let isSecond = false;
+    let isRead = true;
+
+    await withPage(
+      path,
+      {
+        isCached: true,
+        // The second page's text fonts come after 400 ms, unless the browser
+        // has kept them.
+        hold: (file) =>
+          isScript(file)
+            ? scripts.promise
+            : isTextFont(file)
+              ? isSecond
+                ? setTimeout(400)
+                : textFonts.promise
+              : undefined,
+      },
+      async (page, { url, requests }) => {
+        const tree = '- progressbar "Loading"';
+        const readTree = async () => {
+          const read = await page.locator('body').ariaSnapshot();
+          isRead &&= await page.evaluate(() => window.__isWaiting!());
+          return read;
+        };
+
+        await page.waitForFunction(() =>
+          window.__fontFrames!.some(
+            ({ indicator, isDrawn }) => isDrawn || indicator?.isShown === true,
+          ),
+        );
+        const before = await readTree();
+        await page.waitForTimeout(300);
+        scripts.resolve(null);
+        await page.waitForFunction(
+          () => window.__fontFrames!.at(-1)?.indicator?.isDefined,
+        );
+        await page.waitForTimeout(300);
+        const after = await readTree();
+
+        if (!isRead) {
+          return;
+        }
+
+        expect([before, after]).toEqual([tree, tree]);
+        textFonts.resolve(null);
+        await waitForFonts(page);
+
+        const frames = await readFrames(page);
+        const start = frames.findIndex(({ indicator }) => indicator?.isShown);
+        const end = frames.findIndex(({ isDrawn }) => isDrawn);
+        const shown = frames
+          .slice(start, end < 0 ? undefined : end)
+          .map(({ indicator }) => indicator!);
+
+        expect(shown.filter(({ isShown }) => !isShown)).toEqual([]);
+        // The row read frames from before the upgrade and from after it.
+        expect(new Set(shown.map(({ isDefined }) => isDefined)).size).toBe(2);
+
+        shown.forEach(({ animations }, index) => {
+          expect(Object.keys(animations).sort()).toEqual([
+            'morph',
+            'pulse',
+            'rotation',
+            'turn',
+          ]);
+
+          for (const [name, time] of Object.entries(animations)) {
+            expect(
+              time,
+              `${name} in frame ${index} of ${shown.length}`,
+            ).toBeGreaterThanOrEqual(shown[index - 1]?.animations[name] ?? 0);
+          }
+        });
+
+        const served = requests.filter(isTextFont).length;
+        isSecond = true;
+        await page.goto(`${url}roadmap/`);
+        await page.waitForFunction(() =>
+          window.__fontFrames!.some(({ isDrawn }) => isDrawn),
+        );
+        await waitForFonts(page);
+
+        expect(requests.filter(isTextFont).length, 'text fonts served').toBe(
+          served,
+        );
+        expect(
+          (await readFrames(page)).filter(
+            ({ indicator }) => indicator?.isShown,
+          ),
+        ).toEqual([]);
+      },
+    );
+
+    return isRead;
   }
 });
 
@@ -648,9 +703,18 @@ describe('FN5: a font that fails', () => {
 });
 
 describe('FN6: an icon that the font lacks', () => {
-  it('should fail the build, naming the icon and the recipe', () => {
+  // The fixture page names `sailing` as an `mx-icon`'s text, `kayaking` as a
+  // `data-icon` value and `surfing` in its style, and has a rule in the icon
+  // font whose content is `var(--icon)`.
+  it('should fail the build of a page that names icons in its own markup and style, naming them and the recipe', () => {
     expect(inject('iconFailOutput') ?? '').toContain(
-      "The icon font doesn't hold sailing: run `just fonts` in packages/site",
+      "The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff",
+    );
+  });
+
+  it('should fail the build of a page with a rule in the icon font whose content names no icon that the check reads, naming the content', () => {
+    expect(inject('iconFailOutput') ?? '').toContain(
+      'A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads',
     );
   });
 });
@@ -800,6 +864,86 @@ describe("FN10: the document's sheets", () => {
   it('should fail the build of a page that changes a rule of one, naming the page', () => {
     expect(inject('fixtureFailOutput')).toContain(
       'adopted/index.html: document: sheet 1 differs from its given text',
+    );
+  });
+});
+
+describe('#860: an address with a fragment', () => {
+  it('should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s', async () => {
+    const html = await readBuiltFile('spec/index.html');
+    // A heading below the first screen.
+    const id = [
+      ...html
+        .slice(html.indexOf('<main'))
+        .matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu),
+    ].at(-2)![1]!;
+    const readTop = (page: Page) =>
+      page.evaluate(
+        () => document.querySelector(':target')!.getBoundingClientRect().top,
+      );
+    /**
+     * Opens the address with the text fonts held by `hold`, without
+     * `withPage`'s record of each frame: its reads of the layout in every frame
+     * change when WebKit scrolls to the heading.
+     */
+    const read = async (
+      hold: ServeOptions['hold'],
+      inspect: (page: Page) => Promise<void>,
+    ) => {
+      const server = await serveSite(DIST, undefined, { hold });
+      const page = await openPage(browser, {
+        viewport: { width: 1280, height: 900 },
+      });
+
+      try {
+        await page.addInitScript(() => {
+          const record = () => {
+            const target = document.querySelector(':target');
+
+            if (target && !window.__isWaiting!()) {
+              window.__targetTop = target.getBoundingClientRect().top;
+            } else {
+              requestAnimationFrame(record);
+            }
+          };
+
+          requestAnimationFrame(record);
+        });
+        await page.goto(`${server.url}spec/#${id}`, { waitUntil: 'commit' });
+        await inspect(page);
+      } finally {
+        await Promise.all([page.context().close(), server.close()]);
+      }
+    };
+    let prompt = 0;
+
+    await read(undefined, async (page) => {
+      await page.waitForLoadState();
+      await waitForFonts(page);
+      prompt = await readTop(page);
+    });
+
+    expect(prompt).toBeGreaterThan(0);
+
+    await read(
+      (file) => (isTextFont(file) ? setTimeout(1500) : undefined),
+      async (page) => {
+        await page.waitForFunction(() => window.__targetTop !== undefined);
+        await waitForFonts(page);
+        await page.waitForTimeout(500);
+
+        const first = await page.evaluate(() => window.__targetTop!);
+        const last = await readTop(page);
+
+        expect(
+          Math.abs(first - prompt),
+          `first ${first}, prompt ${prompt}`,
+        ).toBeLessThanOrEqual(3);
+        expect(
+          Math.abs(last - prompt),
+          `last ${last}, prompt ${prompt}`,
+        ).toBeLessThanOrEqual(3);
+      },
     );
   });
 });

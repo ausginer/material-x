@@ -11,6 +11,12 @@
  *
  * After 3 s the rules stop applying, so a font that comes later doesn't move
  * the text.
+ *
+ * When the wait ends, the element that the address's fragment names is
+ * scrolled into view again, unless the visitor has scrolled, touched, clicked
+ * or pressed a key (#860). The browser scrolled to it while the page was laid out in the
+ * fallback fonts, and WebKit keeps that scroll when the fonts change the
+ * height of what is above it.
  */
 export function waitForTextFonts(
   rulesId: string,
@@ -21,13 +27,37 @@ export function waitForTextFonts(
 
   root.dataset['fonts'] = 'waiting';
 
+  const input = new AbortController();
+  let hasInput = false;
+  const onInput = () => {
+    hasInput = true;
+  };
+
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+    addEventListener(type, onInput, {
+      capture: true,
+      passive: true,
+      signal: input.signal,
+    });
+  }
+
   const indicator = setTimeout(() => {
     root.dataset['fonts'] = 'late';
   }, 200);
+  // The limit and the fonts each end the wait, and only the first counts.
   const end = () => {
+    if (input.signal.aborted) {
+      return;
+    }
+
+    input.abort();
     clearTimeout(indicator);
     clearTimeout(limit);
     delete root.dataset['fonts'];
+
+    if (!hasInput) {
+      document.querySelector(':target')?.scrollIntoView();
+    }
   };
   const limit = setTimeout(() => {
     rules.sheet!.disabled = true;
