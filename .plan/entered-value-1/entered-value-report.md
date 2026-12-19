@@ -17,7 +17,7 @@
 | `RD-189` 1 and 2, fields | `text-field.browser.test.ts`, _"%s default value in the root (#742)"_: 8 rows for each field |
 | `RD-189` 1 and 2, slider | `slider.browser.test.ts`, _"mx-slider default value in the root (#778)"_: 8 rows |
 | `RD-189` 3 and 6 | `entered-value.browser.test.ts`: 4 rows for each of six cases, the three elements with and without `value`, and _"should stay empty after the upgrade"_. The form state after a navigation is in `form-state-restore` |
-| `RD-189` 3 and 4 | `form-state-restore.browser.test.ts`, _"a restore of a prerendered element (#778)"_: 2 rows for each element |
+| `RD-189` 3 and 4 | `form-state-restore.browser.test.ts`, _"a restore of a prerendered element (#778)"_: 3 rows for each element. Two are without `value`. _"should give the browser the value entered in a prerendered %s with a value attribute before its upgrade as its state to restore"_ has `value="Ada"` edited to `Adabc`, or `value="30"` moved to 32 |
 | `RD-189` 5 | `entered-value.browser.test.ts`: a backward selection for each field, and `type=email` and `type=number` |
 | `RD-189` 7 | `entered-value.browser.test.ts`, _"a prerendered %s without an edit (#778)"_: a row for each element |
 | `RD-189` 8 | `snapshot-fixture.node.test.ts`, _"#778: a pointer on a prerendered slider"_, Chromium alone: a finger, then a key; a mouse |
@@ -30,6 +30,7 @@
 - No `defaultValue` write: the 12 serialization rows of the fields fail. With it written before the value, the two caret rows fail.
 - No `min` on the range: the step row fails. No `value` attribute on the range: 7 of the slider's 8 rows fail.
 - An upgrade that reads no declarative control: 29 rows of `entered-value` and `form-state-restore` fail, all of properties 3 to 5. The 3 rows of property 7 pass, as does every row from before the unit. The filter's row fails.
+- On the [review ruling](review-ruling.md), the 3 rows with a `value` attribute, [read](checks/value-attribute-restore.txt) in Chromium. An upgrade that reads no declarative control fails them, with the 6 other #778 rows of the file. An upgrade that counts the prerendered control's value as an edit whenever it isn't empty, and a slider's whenever it isn't 50, fails these 3 rows alone.
 - A restored state that replaces an edit: the 3 rows of property 4 fail.
 - No coarse-pointer rule, and the filter's query starting empty: the finger's row and the filter's row fail. The mouse's row passes.
 

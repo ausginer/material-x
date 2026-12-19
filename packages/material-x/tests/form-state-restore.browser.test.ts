@@ -202,6 +202,25 @@ const ENTERED_AGAIN: Readonly<
   'mx-slider': { keys: '{ArrowLeft}'.repeat(5), entered: 45 },
 };
 
+/**
+ * The `value` attribute of a prerendered element, what the user enters in its
+ * control before its upgrade, and the value that it gives.
+ */
+const ATTRIBUTE_EDITS: Readonly<
+  Record<
+    string,
+    Readonly<{ value: string; keys: string; entered: string | number }>
+  >
+> = {
+  'mx-text-field': { value: 'Ada', keys: '{End}bc', entered: 'Adabc' },
+  'mx-multiline-text-field': {
+    value: 'Ada',
+    keys: '{End}bc',
+    entered: 'Adabc',
+  },
+  'mx-slider': { value: '30', keys: '{ArrowRight}{ArrowRight}', entered: 32 },
+};
+
 /** Defines the held elements of `page`, and returns the one named `element`. */
 function release(page: Document): HTMLElement & { value: unknown } {
   (page.defaultView as Window as FrameWindow).release();
@@ -233,6 +252,31 @@ describe('a restore of a prerendered element (#778)', () => {
         element.value,
         new FormData(restored.querySelector('form')!).get('element'),
       ]).toEqual([typed, String(typed)]);
+    },
+  );
+
+  it.each(VALUE_CASES)(
+    'should give the browser the value entered in a prerendered $tag with a value attribute before its upgrade as its state to restore',
+    async ({ tag, module }) => {
+      const { value, keys, entered } = ATTRIBUTE_EDITS[tag]!;
+      const { document: restored } = await navigateAndBack(
+        {
+          markup: serializePrerendered(tag, `name=element value=${value}`),
+          modules: [module],
+          isHeld: true,
+        },
+        async (page) => {
+          control(page.querySelector('[name=element]')!).focus();
+          await userEvent.keyboard(keys);
+          release(page);
+        },
+      );
+      const element = release(restored);
+
+      expect([
+        element.value,
+        new FormData(restored.querySelector('form')!).get('element'),
+      ]).toEqual([entered, String(entered)]);
     },
   );
 
