@@ -1,0 +1,71 @@
+# The site's controls (#802 property 9, repo:RD-195) — mutation readings
+
+Source: 0ab3bfffe (material-x/group-own-value-1, slot i), with material-x's build of the same source.
+Engine: Chromium. Command, in packages/site: aube exec just test tests/rows/components.node.test.ts [-t <filter>].
+Each mutation was written into the tree, run, and reverted with git checkout.
+
+## Unmutated
+
+Tests  121 passed (121)
+
+## Mutation 1 — readControls ignores the entry's defaults
+
+declarations.ts: `const keyword = defaults[name];` -> `const keyword: string | undefined = undefined;`, so each union
+control has the absence first, as at 83d374cfa. checkContent's label check is also switched off
+(`if (repeated !== undefined && defaults === null)`): with it on, the build refuses the real entries and every row fails.
+Filter: -t 'CC[567]:'
+
+     × should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order 16ms
+     × should give the choices of filled, small and round no value 4ms
+     × should give the control a value that a fixture manifest adds to color 2ms
+     × should set color="tonal", remove it by Filled, and set disabled on the subject and in the code 748ms
+     × should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:959 > CC5: controls from the manifest > should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+ FAIL  |rows| tests/rows/components.node.test.ts:968 > CC5: controls from the manifest > should give the choices of filled, small and round no value
+AssertionError: expected [ [ [ 'Default', '(absent)' ] ], …(2) ] to deeply equal [ [ [ 'Filled', '(absent)' ] ], …(2) ]
+ FAIL  |rows| tests/rows/components.node.test.ts:983 > CC5: controls from the manifest > should give the control a value that a fixture manifest adds to color
+AssertionError: expected [ null, 'filled', 'outlined', …(4) ] to deeply equal [ null, 'outlined', 'elevated', …(3) ]
+ FAIL  |rows| tests/rows/components.node.test.ts:1028 > CC6: a control changes the subject > should set color="tonal", remove it by Filled, and set disabled on the subject and in the code
+AssertionError: expected { color: 'filled', …(2) } to deeply equal { color: null, disabled: false, …(1) }
+ FAIL  |rows| tests/rows/components.node.test.ts:1103 > CC7: variants > should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed | 111 skipped (121)
+
+## Mutation 2 — no check that a default is a literal of the attribute's type
+
+content.ts: `if (!type.split('|').includes(\`"${keyword}"\`))` -> `... && defaults === null`
+Filter: -t 'CC11:'
+
+     × should refuse a default of color outside mx-button's type 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1539 > CC11: the build refuses a mismatch > should refuse a default of color outside mx-button's type
+AssertionError: expected [Function] to throw an error
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed | 110 skipped (121)
+
+## Mutation 3 — no check of a default and a label for one attribute's absence
+
+content.ts: `if (attribute in absences)` -> `if (attribute in absences && defaults === null)`
+Filter: -t 'CC11:'
+
+     × should refuse a default and a label for the absence of color 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1555 > CC11: the build refuses a mismatch > should refuse a default and a label for the absence of color
+AssertionError: expected [Function] to throw an error
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed | 110 skipped (121)
+
+## Mutation 4 — no check of two choices with one label
+
+content.ts: `if (repeated !== undefined)` -> `if (repeated !== undefined && defaults === null)`
+Filter: -t 'CC11:'
+
+     × should refuse Filled as the label of color's absence with no default of color 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1563 > CC11: the build refuses a mismatch > should refuse Filled as the label of color's absence with no default of color
+AssertionError: expected [Function] to throw an error
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed | 110 skipped (121)
