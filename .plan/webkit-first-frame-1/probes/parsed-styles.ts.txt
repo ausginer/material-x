@@ -1,0 +1,21 @@
+
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+const require = createRequire(resolve('package.json'));
+const playwright = require('playwright');
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+const words = '<p>' + 'Some words of a page that a visitor reads. '.repeat(40) + '</p>';
+const CSS = '.h{top:anchor(top)}';
+const pages = {
+  'style element': '<!doctype html><style>'+CSS+'</style>'+words+'<div popover class="h"></div><img src="/late.png" width=50 height=50>',
+  'constructed sheet adopted by the document in head': '<!doctype html><script>const s=new CSSStyleSheet();s.replaceSync('+JSON.stringify(CSS)+');document.adoptedStyleSheets=[s]</script>'+words+'<div popover class="h"></div><img src="/late.png" width=50 height=50>',
+  'style element added by script after parse': '<!doctype html>'+words+'<div popover class="h"></div><img src="/late.png" width=50 height=50><script type=module>const e=document.createElement("style");e.textContent='+JSON.stringify(CSS)+';document.head.append(e)</script>',
+  'content and style element inserted by module': '<!doctype html><img src="/late.png" width=50 height=50><script type=module>document.body.insertAdjacentHTML("afterbegin", '+JSON.stringify('<style>'+CSS+'</style>'+words+'<div popover class="h"></div>')+')</script>',
+  'inline style in parsed html, then attribute style': '<!doctype html>'+words+'<div popover class="h" style="top:anchor(top)"></div><img src="/late.png" width=50 height=50>',
+};
+function serve(page) { const s = createServer(async (q, r) => { if (q.url === '/late.png') { return; } r.writeHead(200,{'content-type':'text/html'}).end(page); }); return new Promise(f => s.listen(0,'127.0.0.1',()=>f({url:'http://127.0.0.1:'+s.address().port+'/', close(){s.closeAllConnections();s.close();}}))); }
+async function fcp(browser, url) { const c = await browser.newContext(); const p = await c.newPage(); await p.goto(url,{waitUntil:'commit'}); await sleep(1500); const at = await p.evaluate(()=>[performance.getEntriesByName('first-contentful-paint')[0]?.startTime, getComputedStyle(document.querySelector('.h')).top]); await c.close(); return at[0]===undefined?'never':Math.round(at[0]); }
+const browser = await playwright.webkit.launch();
+for (const [n, page] of Object.entries(pages)) { const s = await serve(page); console.log(n.padEnd(55), await fcp(browser, s.url), await fcp(browser, s.url)); s.close(); }
+await browser.close();

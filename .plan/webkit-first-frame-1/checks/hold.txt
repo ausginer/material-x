@@ -1,0 +1,13 @@
+# probes/hold.ts.txt, read by the implementer on 2026-12-19 on material-x/webkit-first-frame-1
+# from 0372eddc7, in Playwright's WebKit 27.2 and Chromium 158. First lines: the first contentful
+# paint in ms, two loads, of a small page whose image is never answered. "closing": the menu's
+# top and width in each frame of its closing, against its open box.
+webkit 27.2
+  none                                     22 20
+  hold structure, closed                   17 46
+  old structure                            never never
+  closing with hold {"open":"446,194","closing":[],"frames":0,"after":0}
+  closing without hold {"open":"446,194","closing":[],"frames":0,"after":0}
+chromium 158.0.8127.18
+  closing with hold {"open":"455,194","closing":["455,194"],"frames":25,"after":0}
+  closing without hold {"open":"455,194","closing":["486,22"],"frames":26,"after":0}

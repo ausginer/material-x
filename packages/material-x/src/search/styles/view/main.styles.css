@@ -5,6 +5,10 @@
  * header covers the page's anchor, centred on it, and widens on each side by
  * the bar's margin less the view's. Where the window has no room there, the
  * view moves no further than it needs to be whole in the window.
+ *
+ * The rules that read the anchor match an open dialog alone. In WebKit, a
+ * closed element whose styles have `anchor()` or `anchor-size()` keeps the
+ * page from drawing anything until every image and font has loaded (#858).
  */
 :host {
   --_shape-full: calc(var(--_height) / 2);
@@ -137,7 +141,7 @@
 /* Docked */
 
 :host([layout='docked']) {
-  .host {
+  .host[open] {
     --_docked-inline-size: clamp(
       var(--_docked-container-min-width),
       anchor-size(width) + 2 *
@@ -190,13 +194,13 @@
 
   /*
    * Lies on the centre of the anchor's top, for the view to read. It has a box
-   * only during a read, so it is never painted. Its width in the window, over
+   * only during a read, which only an open view makes, so it is never painted. Its width in the window, over
    * the 100px here, is the dialog's CSS `zoom`. It is a popover, so it is in
    * the top layer, where the page's transform, filter or containment of the
    * dialog doesn't place it. The browser's insets, margin, padding and border
    * of a popover would move its box.
    */
-  .anchor {
+  .host[open] .anchor {
     position: fixed;
     position-anchor: inherit;
     inset: auto;

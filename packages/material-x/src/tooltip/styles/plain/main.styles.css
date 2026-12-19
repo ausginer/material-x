@@ -12,5 +12,5 @@
   max-block-size: var(--_max-height);
   overflow: hidden;
   position-area: top;
-  position-try-fallbacks: flip-block;
+  position-try-fallbacks: var(--_anchored) flip-block;
 }

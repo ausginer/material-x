@@ -22,7 +22,7 @@
   overflow: visible;
   position-area: bottom right;
   position-try-fallbacks:
-    flip-inline,
+    var(--_anchored) flip-inline,
     flip-block,
     flip-block flip-inline;
   box-shadow:

@@ -78,8 +78,11 @@
  * styles runs the select's rows, because the select draws through them.
  */
 .menu {
+  /* The menu's smallest width, which it applies only while it is open or
+   * closing (#858). */
+  --_menu-min-inline-size: anchor-size(width);
+
   position-anchor: --field;
-  min-inline-size: anchor-size(width);
 }
 
 /* The select's slot is the options' scroll container, inside the menu's own,
