@@ -6,11 +6,11 @@
 
 - **Property 2.** A content entry may name `rows`, each with a name and labelled instances, and _Variants_ draws them after the attributes' rows. `pages.ts`'s `Variant` is a name, its instances and whether the entry adds it, and the page marks such a row `entry-row`. The extended FAB's entry adds _Directions_: three closed FABs labelled _Compose_, in `<div dir="ltr">`, `<div dir="rtl">` and `<div style="writing-mode: vertical-rl">`, which the page labels _Right_, _Left_ and _Down_.
 - **Property 3.** `src/components/unfolding.ts` opens and closes each `mx-fab[extended]` of an entry's row, and the components' entry calls it:
-  - a pointer that isn't a touch opens it on `pointerenter`, and `pointerleave` ends that;
+  - a pointer that enters it with no button down hovers, whatever its type, and opens it from `pointerenter` to `pointerleave`;
   - the keyboard's focus opens it, which `focusin` reads as the native button of the FAB's root matching `:focus-visible`. In Chromium the host itself doesn't match it. A press's focus isn't visible, so it opens nothing;
-  - a `click` after a touch's `pointerdown` opens it, and the next one closes it. A keyboard's `click` has no `pointerdown` and changes nothing;
+  - a `click` after a `pointerdown` by a pointer that wasn't hovering opens it, and the next one closes it. A touch and a pen that can't hover enter with a button down, as they touch, so they don't hover. A keyboard's `click` has no `pointerdown` and changes nothing;
   - it is open while any of the three holds.
-- **The room.** In an entry's row, the first element of each instance is 160px long along its own inline axis: wide in left-to-right and right-to-left text, and high in the vertical writing mode. The FAB stands at the element's start and opens into the room, so its row and the rest of the page keep their places. In Chromium each open form is 133.4px long along that axis ([probe](probes/directions-row.ts.txt)'s reading of the three open FABs).
+- **The room.** In an entry's row, the first element of each instance is 160px long along its own inline axis: wide in left-to-right and right-to-left text, and high in the vertical writing mode. Its `text-align` is `start`, so the FAB stands at the element's start and opens into the room, so its row and the rest of the page keep their places. In Chromium each open form is 133.4px long along that axis ([probe](probes/directions-row.ts.txt)'s reading of the three open FABs).
 
 **Choices that the decision leaves to the implementer.**
 
@@ -25,7 +25,7 @@
 `#853`'s describe in `packages/site/tests/rows/components.node.test.ts`:
 
 - the built page has one entry row, _Directions_, with the three labelled instances, each one's direction or writing mode, `extended="closed"` and the label _Compose_;
-- by a pointer that hovers, by the keyboard and by touch, one row each: for each FAB in turn, a reading before, at each frame while it opens, open, and after it closes. The box grows by at least 24px to the right, to the left or down, and not across. Its edges on the other sides stay within 0.5px at every frame. The icon moves by at most 0.5px. The label has a width and a height when open. The rows, their instances and labels, the headings and the neighbours' cards stay within 0.5px, open and after. The box closes to its first size. The keyboard's row focuses the element before the FAB, presses Tab to open it, and Tab again to close it. The touch's row taps it twice.
+- by a pointer that hovers, by the keyboard and by touch, one row each, and in Chromium by a pen that hovers and by a pen that can't hover: for each FAB in turn, a reading before, at each frame while it opens, open, and after it closes. The box grows by at least 24px to the right, to the left or down, and not across. Its edges on the other sides stay within 0.5px at every frame. The icon moves by at most 0.5px. The label has a width and a height when open. The rows, their instances and labels, the headings and the neighbours' cards stay within 0.5px, open and after. The box closes to its first size. The keyboard's row focuses the element before the FAB, presses Tab to open it, and Tab again to close it. The touch's row taps it twice. The pen that hovers moves over the FAB and then to the window's corner. The pen that can't hover touches the FAB, lifts and moves to the corner, twice, and the FAB is read open after the first move.
 
 **Discrimination** ([transcript](checks/directions-mutations.txt), [config](probes/directions-mutations.config.ts.txt)). Each of six mutations fails the rows, in Chromium:
 
@@ -45,6 +45,34 @@
 
 ## Not read
 
-- A real touch screen, and a pen. A pen that touches the FAB without hovering first opens it on `pointerenter` and closes it on `pointerleave`.
+- A real touch screen, and a real pen.
 - Whether the host matches `:focus-visible` in Firefox and WebKit. The script reads the root's focused element, which doesn't depend on it.
 - The size of the components' script, which grows by the module of `unfolding.ts`.
+
+## Remediation of the feature proof
+
+**On 2026-12-19, by the implementer, on the coordinator's task,** from `5587e0c9e`: `#853 r1`, with decisions at `5587e0c9e`, and `RD-191` unchanged. The [proof](../reviews/site-owner-findings-1/directions-feature-proof-claude.md) at `09d02709d` and the architect's ruling in the [plan](site-owner-findings-plan.md)'s _The directions' proof_ set the boundary: `reviewer-1` as the proof's required property states it, and property 3 for a pen that can't hover, with #853 r1's row of the pens.
+
+- **`reviewer-1`.** In Firefox and WebKit, the list item around an instance computes `text-align` as `left`, the start of the left-to-right row, and Chromium computes it as `start`. The right-to-left element inherited `left` and placed the FAB at its left edge, so the FAB grew to the right. The rule of an entry's row now gives the instance's first element `text-align: start`, which each engine resolves against that element's own direction. In Firefox and WebKit the _Left_ FAB now stands at the inline start, opens to the left, and its icon moves by at most 0.5px: #853's three interaction rows pass in each engine.
+- **A pen that can't hover.** `unfolding.ts` reads whether the pointer hovers from the `buttons` of its `pointerenter`, and not from its `pointerType`. In the architect's [readings](checks/pen.txt), a touch and a pen that touches without a hover first enter with `buttons` 1, and a pen that hovers with 0. A `pointerdown` by a pointer that isn't hovering makes the next `click` toggle the FAB. The press decides, and not the `click`, because a touch leaves before its `click`, and in WebKit that `click`'s `pointerType` is `mouse`.
+- **The pens' rows,** in Chromium only, through `Input.dispatchMouseEvent` with `pointerType` `pen`, as above under _Rows_. In Firefox and WebKit they are skipped.
+
+**Discrimination** ([transcript](checks/directions-remediation.txt), [config](probes/directions-engine.config.ts.txt)), each with a fresh build:
+
+| Mutation | Engines | Rows that fail | Fields |
+| --- | --- | --- | --- |
+| P1: only a touch read as a pointer that can't hover, `unfolding.ts` as at `1c7e351c6` | Chromium | the pen that can't hover | `grows`, `labelDrawn` for the three FABs |
+| P2: every pen read as a pointer that can't hover | Chromium | the pen that hovers | `grows`, `labelDrawn` for the three FABs |
+| R1: no `text-align: start`, `reviewer-1`'s repair removed | Firefox, WebKit | the pointer that hovers, the keyboard, touch | `iconDrift`, `staysAtItsEdges` for _Left_ |
+| M4: a press toggles nothing | Chromium | touch, the pen that can't hover | `grows`, `labelDrawn` for the three FABs |
+| M4 | Firefox, WebKit | touch | the same |
+
+**Verification.**
+
+- `components.node.test.ts` whole in Chromium, through `just test` with a fresh build: 126 of 126 rows passed, before formatting.
+- #853's rows after formatting, on a fresh build: Chromium 6 of 6, Firefox 4 of 4 and WebKit 4 of 4, the pens' two rows skipped in the last two.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the three changed files: no error. ESLint ignores the `.css` file.
+- `just typecheck` in `packages/site`: 0 errors.
+- CI's `verify` on the new head is the recheck's to read.
+
+**Not read:** a real pen, and a mouse that enters a FAB with a button held. Such a mouse doesn't hover by this reading, so the FAB stays closed until the mouse enters again with no button held, or presses it.

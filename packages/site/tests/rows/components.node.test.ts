@@ -2865,8 +2865,54 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       });
   };
 
+  /**
+   * Moves a pen through Chromium's `Input.dispatchMouseEvent`, at the center of
+   * the FAB at `target`: `over` it without touching, `press` on it, lifting
+   * after, or `away` to the window's corner.
+   */
+  const movePen = async (
+    page: Page,
+    target: Locator,
+    steps: ReadonlyArray<'over' | 'press' | 'away'>,
+  ) => {
+    const session = await page.context().newCDPSession(page);
+    const { x, y, width, height } = (await target
+      .locator('[part="impl"]')
+      .boundingBox())!;
+    const center = { x: x + width / 2, y: y + height / 2 };
+    const send = (
+      type: 'mouseMoved' | 'mousePressed' | 'mouseReleased',
+      at: Readonly<{ x: number; y: number }>,
+    ) =>
+      session.send('Input.dispatchMouseEvent', {
+        type,
+        ...at,
+        pointerType: 'pen',
+        button: type === 'mouseMoved' ? 'none' : 'left',
+        buttons: type === 'mousePressed' ? 1 : 0,
+        ...(type === 'mouseMoved' ? {} : { clickCount: 1 }),
+        ...(type === 'mousePressed' ? { force: 0.5 } : {}),
+      });
+
+    for (const step of steps) {
+      if (step === 'press') {
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mousePressed', center);
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mouseReleased', center);
+      } else {
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mouseMoved', step === 'over' ? center : { x: 0, y: 0 });
+      }
+    }
+
+    await session.detach();
+  };
+
   type Way = Readonly<{
     hasTouch: boolean;
+    /** The one engine whose automation has the way's pointer. */
+    onlyIn?: typeof ENGINE;
     /** Prepares the FAB, before the first reading. */
     prepare?: (page: Page, index: number) => Promise<void>;
     open: (page: Page, target: Locator) => Promise<void>;
@@ -2898,6 +2944,20 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       open: (_, target) => target.tap(),
       close: (_, target) => target.tap(),
     },
+    'a pen that hovers': {
+      hasTouch: false,
+      onlyIn: 'chromium',
+      open: (page, target) => movePen(page, target, ['over']),
+      close: (page, target) => movePen(page, target, ['away']),
+    },
+    // Chromium's pen doesn't leave after it lifts, so it moves away, as a pen
+    // that can't hover leaves.
+    "a pen that can't hover": {
+      hasTouch: false,
+      onlyIn: 'chromium',
+      open: (page, target) => movePen(page, target, ['press', 'away']),
+      close: (page, target) => movePen(page, target, ['press', 'away']),
+    },
   };
 
   /** The edges that stay, by the side that the label opens to. */
@@ -2907,103 +2967,109 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
     down: { left: 0, top: 1 },
   } as const;
 
-  for (const [way, { hasTouch, prepare, open, close }] of Object.entries(
-    ways,
-  )) {
-    it(`should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`, async () => {
-      const page = await openComponents(1280, {
-        path: 'components/extended-fab/',
-        hasTouch,
-      });
+  for (const [
+    way,
+    { hasTouch, onlyIn, prepare, open, close },
+  ] of Object.entries(ways)) {
+    it.runIf(!onlyIn || onlyIn === ENGINE)(
+      `should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`,
+      async () => {
+        const page = await openComponents(1280, {
+          path: 'components/extended-fab/',
+          hasTouch,
+        });
 
-      try {
-        await page.evaluate(() => document.fonts.ready);
-        await page.locator('.entry-row').scrollIntoViewIfNeeded();
-        const results = [];
+        try {
+          await page.evaluate(() => document.fonts.ready);
+          await page.locator('.entry-row').scrollIntoViewIfNeeded();
+          const results = [];
 
-        for (const [index, side] of (
-          ['right', 'left', 'down'] as const
-        ).entries()) {
-          const target = page.locator(ENTRY_FABS).nth(index);
-          // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
-          await prepare?.(page, index);
-          // oxlint-disable-next-line no-await-in-loop -- read after it settles
-          await page.waitForTimeout(800);
-          // oxlint-disable-next-line no-await-in-loop -- read in order
-          const before = await read(page, index);
-          // oxlint-disable-next-line no-await-in-loop -- read in order
-          const stop = await watch(page, index);
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await open(page, target);
-          // oxlint-disable-next-line no-await-in-loop -- read after it settles
-          await page.waitForTimeout(800);
-          // oxlint-disable-next-line no-await-in-loop -- read in order
-          const frames = await stop();
-          // oxlint-disable-next-line no-await-in-loop -- read in order
-          const opened = await read(page, index);
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await close(page, target);
-          // oxlint-disable-next-line no-await-in-loop -- read after it settles
-          await page.waitForTimeout(800);
-          // oxlint-disable-next-line no-await-in-loop -- read in order
-          const after = await read(page, index);
-          const edges = ([left, top, width, height]: Box) => [
-            left,
-            top,
-            left + width,
-            top + height,
-          ];
-          const isSame = (a: readonly number[], b: readonly number[]) =>
-            a.every((value, at) => Math.abs(value - b[at]!) <= 0.5);
-          const staying = Object.values(STAYING[side]);
-          const [width, height] = [2, 3].map(
-            (at) => opened.box[at]! - before.box[at]!,
+          for (const [index, side] of (
+            ['right', 'left', 'down'] as const
+          ).entries()) {
+            const target = page.locator(ENTRY_FABS).nth(index);
+            // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+            await prepare?.(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const before = await read(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const stop = await watch(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await open(page, target);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const frames = await stop();
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const opened = await read(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await close(page, target);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const after = await read(page, index);
+            const edges = ([left, top, width, height]: Box) => [
+              left,
+              top,
+              left + width,
+              top + height,
+            ];
+            const isSame = (a: readonly number[], b: readonly number[]) =>
+              a.every((value, at) => Math.abs(value - b[at]!) <= 0.5);
+            const staying = Object.values(STAYING[side]);
+            const [width, height] = [2, 3].map(
+              (at) => opened.box[at]! - before.box[at]!,
+            );
+
+            results.push({
+              side,
+              grows:
+                side === 'down'
+                  ? height! >= 24 && Math.abs(width!) <= 0.5
+                  : width! >= 24 && Math.abs(height!) <= 0.5,
+              staysAtItsEdges: [opened.box, ...frames].every((box) => {
+                const at = box.length === 4 ? edges(box as Box) : box;
+                return staying.every(
+                  (edge) =>
+                    Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+                );
+              }),
+              iconDrift:
+                Math.max(
+                  Math.hypot(
+                    opened.icon[0] - before.icon[0],
+                    opened.icon[1] - before.icon[1],
+                  ),
+                  ...frames.map((frame) => frame[4]!),
+                ) <= 0.5,
+              framesWhileOpening: frames.length > 2,
+              labelDrawn: opened.label[2] > 0 && opened.label[3] > 0,
+              othersStill:
+                isSame(before.others.flat(), opened.others.flat()) &&
+                isSame(before.others.flat(), after.others.flat()),
+              closesAgain: isSame(before.box, after.box),
+            });
+          }
+
+          expect(results).toEqual(
+            (['right', 'left', 'down'] as const).map((side) => ({
+              side,
+              grows: true,
+              staysAtItsEdges: true,
+              iconDrift: true,
+              framesWhileOpening: true,
+              labelDrawn: true,
+              othersStill: true,
+              closesAgain: true,
+            })),
           );
-
-          results.push({
-            side,
-            grows:
-              side === 'down'
-                ? height! >= 24 && Math.abs(width!) <= 0.5
-                : width! >= 24 && Math.abs(height!) <= 0.5,
-            staysAtItsEdges: [opened.box, ...frames].every((box) => {
-              const at = box.length === 4 ? edges(box as Box) : box;
-              return staying.every(
-                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
-              );
-            }),
-            iconDrift:
-              Math.max(
-                Math.hypot(
-                  opened.icon[0] - before.icon[0],
-                  opened.icon[1] - before.icon[1],
-                ),
-                ...frames.map((frame) => frame[4]!),
-              ) <= 0.5,
-            framesWhileOpening: frames.length > 2,
-            labelDrawn: opened.label[2] > 0 && opened.label[3] > 0,
-            othersStill:
-              isSame(before.others.flat(), opened.others.flat()) &&
-              isSame(before.others.flat(), after.others.flat()),
-            closesAgain: isSame(before.box, after.box),
-          });
+        } finally {
+          await page.context().close();
         }
-
-        expect(results).toEqual(
-          (['right', 'left', 'down'] as const).map((side) => ({
-            side,
-            grows: true,
-            staysAtItsEdges: true,
-            iconDrift: true,
-            framesWhileOpening: true,
-            labelDrawn: true,
-            othersStill: true,
-            closesAgain: true,
-          })),
-        );
-      } finally {
-        await page.context().close();
-      }
-    }, 60_000);
+      },
+      60_000,
+    );
   }
 });
