@@ -166,10 +166,12 @@ export default class Menu extends MenuConstructor {
       menuItemLabels.get(item)!(),
     );
     const innards = internals(this);
-    // The `keydown` of the Tab that is down in the menu, until focus moves.
+    // The `keydown` of the Tab that is down in the menu, until a move of focus
+    // after the event's dispatch, or the task of the close that a move during
+    // the dispatch started.
     let tab: KeyboardEvent | null = null;
-    // The same event, once focus has left an element of the menu with it, and
-    // until a `focusin` reaches the host.
+    // The same event, from a move of focus out of an element of the menu while
+    // `tab` holds it, until a `focusin` reaches the host.
     let leaving: KeyboardEvent | null = null;
 
     // The menu's own items: the `mx-menu-item` elements of its flat content.
@@ -272,10 +274,20 @@ export default class Menu extends MenuConstructor {
     // names it, whose `click` would open a closed menu again.
     this.addEventListener('focusout', () => {
       leaving = tab;
-      tab = null;
+
+      // A move of focus by a listener of the Tab's keydown leaves the note to
+      // the move that the Tab makes after the dispatch.
+      if (tab?.eventPhase === Event.NONE) {
+        tab = null;
+      }
 
       if (leaving) {
+        const note = leaving;
         setTimeout(() => {
+          if (tab === note) {
+            tab = null;
+          }
+
           // A script moved the focus when the page cancelled the Tab.
           if (
             leaving &&

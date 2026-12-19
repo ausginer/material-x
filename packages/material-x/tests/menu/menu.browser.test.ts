@@ -620,6 +620,37 @@ describe('mx-menu and focus that leaves an item', () => {
     ]);
   });
 
+  it('should close on Tab after a listener moves focus to the last button of its slotted content', async () => {
+    const { after, menu, nested } = await openWithNested();
+    menu.addEventListener('keydown', () => {
+      nested.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, after]);
+  });
+
+  it('should open on a press on its button after a listener moved focus out at Tab, and close on the next', async () => {
+    const { after, button, menu } = await openWithNested();
+    const last = document.createElement('button');
+    last.textContent = 'Last';
+    after.after(last);
+    menu.addEventListener('keydown', () => {
+      after.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const afterTab = [isOpen(menu), document.activeElement];
+
+    expect([afterTab, await openAfterPresses(button, menu, 2)]).toEqual([
+      [false, last],
+      [true, false],
+    ]);
+  });
+
   it('should stay open when the page moves focus out of it and then cancels Tab', async () => {
     const { after, menu } = await openWithNested();
     menu.addEventListener('keydown', (event) => {
