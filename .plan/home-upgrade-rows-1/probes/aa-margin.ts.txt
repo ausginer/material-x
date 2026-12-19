@@ -1,0 +1,108 @@
+/**
+ * #863's repair: the margin of `compareImages`'s antialiased ceiling. Opens
+ * the pairs of Home's rows of PL-3 and SR2 of `/` as `compareWithUpgraded`
+ * does, in a window as high as the upgraded page, and, for each box whose
+ * image holds a pixel that differs, counts the pixels that differ, those that
+ * `antialiased` finds on an edge in either image, and the largest difference
+ * of each kind, in levels of a channel.
+ *
+ * Copy it beside itself as `aa-margin.ts`, then, from the repository's root:
+ *
+ *   node .plan/home-upgrade-rows-1/probes/aa-margin.ts <rounds>
+ *
+ * It reads `packages/site/dist` as the rows project's build leaves it.
+ */
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+import { DIST, launchBrowser } from '../../../packages/site/tests/support/site.ts';
+import {
+  openState,
+  readBoxes,
+  readEndless,
+} from '../../../packages/site/tests/support/snapshot.ts';
+
+const require = createRequire(resolve(import.meta.dirname, '../../../packages/site/package.json'));
+const { PNG } = require('pngjs') as typeof import('pngjs');
+const { antialiased } = require('@blazediff/core') as typeof import('@blazediff/core');
+
+const rounds = Number(process.argv[2] ?? '5');
+const HIDE_CHROME =
+  'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
+const CASES = [
+  ...[412, 800, 1280].flatMap((width) =>
+    (['off', 'held'] as const).map((state) => ({ row: 'PL-3', width, state, style: undefined as string | undefined })),
+  ),
+  ...[599, 1280].flatMap((width) =>
+    (['off', 'held'] as const).map((state) => ({ row: 'SR2', width, state, style: HIDE_CHROME as string | undefined })),
+  ),
+];
+const loadavg = async () => (await readFile('/proc/loadavg', 'utf8')).split(' ').slice(0, 3).join(' ');
+
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+const totals = { pairs: 0, differing: 0, largestEdge: 0, largestOther: 0 };
+
+try {
+  for (let round = 1; round <= rounds; round += 1) {
+    for (const { row, width, state, style } of CASES) {
+      const upgraded = await openState(browser, server.url, 'on', { width, height: 900 }, { style });
+      const height = await upgraded.evaluate(() => document.documentElement.scrollHeight);
+      await upgraded.context().close();
+      const viewport = { width, height };
+      const [before, after] = await Promise.all([
+        openState(browser, server.url, state, viewport, { style }),
+        openState(browser, server.url, 'on', viewport, { style }),
+      ]);
+      totals.pairs += 1;
+      try {
+        const [boxes, endless, imageBefore, imageAfter] = await Promise.all([
+          after.evaluate(readBoxes),
+          after.evaluate(readEndless),
+          before.screenshot(),
+          after.screenshot(),
+        ]);
+        const one = PNG.sync.read(imageBefore);
+        const two = PNG.sync.read(imageAfter);
+        const one32 = new Uint32Array(one.data.buffer, one.data.byteOffset, one.width * one.height);
+        const two32 = new Uint32Array(two.data.buffer, two.data.byteOffset, two.width * two.height);
+        const lines: string[] = [];
+        for (const [key, [x, y, w, h]] of Object.entries(boxes)) {
+          if (endless.includes(/^\S+ #\d+/u.exec(key)![0])) continue;
+          let count = 0;
+          let edge = 0;
+          let largestEdge = 0;
+          let largestOther = 0;
+          for (let r = Math.max(Math.floor(y), 0); r < Math.min(Math.ceil(y + h), one.height); r += 1) {
+            for (let c = Math.max(Math.floor(x), 0); c < Math.min(Math.ceil(x + w), one.width); c += 1) {
+              const i = r * one.width + c;
+              if (one32[i] === two32[i]) continue;
+              let largest = 0;
+              for (let k = 0; k < 4; k += 1) largest = Math.max(largest, Math.abs(one.data[i * 4 + k]! - two.data[i * 4 + k]!));
+              count += 1;
+              if (antialiased(one.data, c, r, one.width, one.height, one32, two32) || antialiased(two.data, c, r, one.width, one.height, two32, one32)) {
+                edge += 1;
+                largestEdge = Math.max(largestEdge, largest);
+              } else {
+                largestOther = Math.max(largestOther, largest);
+              }
+            }
+          }
+          if (count > 0) {
+            lines.push(`  ${key}: ${count} differ, ${edge} on an edge up to ${largestEdge}, ${count - edge} elsewhere up to ${largestOther}`);
+            totals.largestEdge = Math.max(totals.largestEdge, largestEdge);
+            totals.largestOther = Math.max(totals.largestOther, largestOther);
+          }
+        }
+        if (lines.length > 0) totals.differing += 1;
+        console.log(`${round} ${row} ${width} ${state} (window ${height}px, load ${await loadavg()})${lines.length ? '\n' + lines.join('\n') : ': no pixel differs'}`);
+      } finally {
+        await Promise.all([before.context().close(), after.context().close()]);
+      }
+    }
+  }
+  console.log(`pairs ${totals.pairs}, with a differing pixel ${totals.differing}; largest on an edge ${totals.largestEdge}, largest elsewhere ${totals.largestOther}`);
+} finally {
+  await Promise.all([browser.close(), server.close()]);
+}
