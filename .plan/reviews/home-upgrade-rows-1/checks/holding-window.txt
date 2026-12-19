@@ -1,0 +1,127 @@
+# #863's feature proof: each page of a compareWithUpgraded row in the window that holds it
+
+Written on 2026-12-19 by probes/holding-window.ts.txt, at b09e5e378's build,
+with nothing else of this review running. Other sessions loaded the machine;
+the load average is printed before and after each engine. For each page and
+width of SR2, PL-3, CC's comparison, RM10 and SP16: the upgraded page's height in a window
+900px high, then the page on and off in a window of that height, its
+innerHeight and scrollHeight, and a screenshot of the window. The spec pages
+hide the article's images, as SP16 does.
+
+## chromium
+16.21 64.84 66.49 2/4799 3267370
+/ 412 on height 9148 inner 9148 scroll 9148 holds ok 515284B 168ms
+/ 412 off height 9148 inner 9148 scroll 9148 holds ok 515308B 192ms
+/ 599 on height 7246 inner 7246 scroll 7246 holds ok 518764B 191ms
+/ 599 off height 7246 inner 7246 scroll 7246 holds ok 518799B 229ms
+/ 800 on height 7005 inner 7005 scroll 7005 holds ok 537105B 251ms
+/ 800 off height 7005 inner 7005 scroll 7005 holds ok 537141B 200ms
+/ 1280 on height 4899 inner 4899 scroll 4899 holds ok 556648B 229ms
+/ 1280 off height 4899 inner 4899 scroll 4899 holds ok 556767B 251ms
+/components/ 412 on height 8817 inner 8817 scroll 8817 holds ok 363757B 175ms
+/components/ 412 off height 8817 inner 8817 scroll 8817 holds ok 363848B 229ms
+/components/ 599 on height 5089 inner 5089 scroll 5089 holds ok 332208B 204ms
+/components/ 599 off height 5089 inner 5089 scroll 5089 holds ok 332309B 220ms
+/components/ 800 on height 3917 inner 3917 scroll 3917 holds ok 334392B 227ms
+/components/ 800 off height 3917 inner 3917 scroll 3917 holds ok 334415B 191ms
+/components/ 1280 on height 3005 inner 3005 scroll 3005 holds ok 326994B 258ms
+/components/ 1280 off height 3005 inner 3005 scroll 3005 holds ok 327070B 313ms
+/components/buttons/ 599 on height 6521 inner 6521 scroll 6521 holds ok 527715B 249ms
+/components/buttons/ 599 off height 6521 inner 6521 scroll 6521 holds ok 527705B 284ms
+/components/buttons/ 1280 on height 5914 inner 5914 scroll 5914 holds ok 640791B 396ms
+/components/buttons/ 1280 off height 5914 inner 5914 scroll 5914 holds ok 640791B 325ms
+/get-started/ 599 on height 3651 inner 3651 scroll 3651 holds ok 255141B 122ms
+/get-started/ 599 off height 3651 inner 3651 scroll 3651 holds ok 255141B 117ms
+/get-started/ 1280 on height 2958 inner 2958 scroll 2958 holds ok 267565B 186ms
+/get-started/ 1280 off height 2958 inner 2958 scroll 2958 holds ok 267565B 196ms
+/roadmap/ 599 on height 3525 inner 3525 scroll 3525 holds ok 297937B 128ms
+/roadmap/ 599 off height 3525 inner 3525 scroll 3525 holds ok 297937B 118ms
+/roadmap/ 1280 on height 2125 inner 2125 scroll 2125 holds ok 303430B 146ms
+/roadmap/ 1280 off height 2125 inner 2125 scroll 2125 holds ok 303430B 166ms
+/spec/ 599 on height 2505 inner 2505 scroll 2505 holds ok 219352B 115ms
+/spec/ 599 off height 2505 inner 2505 scroll 2505 holds ok 219352B 166ms
+/spec/ 1280 on height 1757 inner 1757 scroll 1757 holds ok 229698B 131ms
+/spec/ 1280 off height 1757 inner 1757 scroll 1757 holds ok 229698B 144ms
+/spec/components/navigation-rail/ 599 on height 18455 inner 18455 scroll 18455 holds ok 2225239B 586ms
+/spec/components/navigation-rail/ 599 off height 18455 inner 18455 scroll 18455 holds ok 2225239B 624ms
+/spec/components/navigation-rail/ 1280 on height 16215 inner 16215 scroll 16215 holds ok 2317050B 1391ms
+/spec/components/navigation-rail/ 1280 off height 16215 inner 16215 scroll 16215 holds ok 2317050B 1014ms
+12.84 59.35 64.61 14/4691 3271628
+## firefox
+14.61 58.94 64.45 12/4695 3271813
+/ 412 on height 9148 inner 9148 scroll 9148 holds ok 643545B 214ms
+/ 412 off height 9148 inner 9148 scroll 9148 holds ok 643558B 221ms
+/ 599 on height 7246 inner 7246 scroll 7246 holds ok 637795B 198ms
+/ 599 off height 7246 inner 7246 scroll 7246 holds ok 637928B 169ms
+/ 800 on height 7005 inner 7005 scroll 7005 holds ok 669294B 219ms
+/ 800 off height 7005 inner 7005 scroll 7005 holds ok 669380B 186ms
+/ 1280 on height 4899 inner 4899 scroll 4899 holds ok 684342B 205ms
+/ 1280 off height 4899 inner 4899 scroll 4899 holds ok 684341B 297ms
+/components/ 412 on height 8820 inner 8820 scroll 8820 holds ok 461006B 183ms
+/components/ 412 off height 8820 inner 8820 scroll 8820 holds ok 461036B 209ms
+/components/ 599 on height 5092 inner 5092 scroll 5092 holds ok 440412B 201ms
+/components/ 599 off height 5092 inner 5092 scroll 5092 holds ok 440409B 244ms
+/components/ 800 on height 3920 inner 3920 scroll 3920 holds ok 439575B 214ms
+/components/ 800 off height 3920 inner 3920 scroll 3920 holds ok 439613B 217ms
+/components/ 1280 on height 3008 inner 3008 scroll 3008 holds ok 428742B 168ms
+/components/ 1280 off height 3008 inner 3008 scroll 3008 holds ok 428748B 267ms
+/components/buttons/ 599 on height 6520 inner 6520 scroll 6520 holds ok 730989B 165ms
+/components/buttons/ 599 off height 6520 inner 6520 scroll 6520 holds ok 730989B 135ms
+/components/buttons/ 1280 on height 5913 inner 5913 scroll 5913 holds ok 870615B 143ms
+/components/buttons/ 1280 off height 5913 inner 5913 scroll 5913 holds ok 870615B 237ms
+/get-started/ 599 on height 3651 inner 3651 scroll 3651 holds ok 321321B 96ms
+/get-started/ 599 off height 3651 inner 3651 scroll 3651 holds ok 321321B 85ms
+/get-started/ 1280 on height 2934 inner 2934 scroll 2934 holds ok 340789B 124ms
+/get-started/ 1280 off height 2934 inner 2934 scroll 2934 holds ok 340789B 129ms
+/roadmap/ 599 on height 3525 inner 3525 scroll 3525 holds ok 366702B 82ms
+/roadmap/ 599 off height 3525 inner 3525 scroll 3525 holds ok 366702B 91ms
+/roadmap/ 1280 on height 2125 inner 2125 scroll 2125 holds ok 379622B 88ms
+/roadmap/ 1280 off height 2125 inner 2125 scroll 2125 holds ok 379622B 98ms
+/spec/ 599 on height 2506 inner 2506 scroll 2506 holds ok 270679B 88ms
+/spec/ 599 off height 2506 inner 2506 scroll 2506 holds ok 270679B 99ms
+/spec/ 1280 on height 1758 inner 1758 scroll 1758 holds ok 282856B 131ms
+/spec/ 1280 off height 1758 inner 1758 scroll 1758 holds ok 282856B 91ms
+/spec/components/navigation-rail/ 599 on height 18467 inner 18467 scroll 18467 holds ok 2781828B 254ms
+/spec/components/navigation-rail/ 599 off height 18467 inner 18467 scroll 18467 holds ok 2781828B 393ms
+/spec/components/navigation-rail/ 1280 on height 16182 inner 16182 scroll 16182 holds ok 2906368B 468ms
+/spec/components/navigation-rail/ 1280 off height 16182 inner 16182 scroll 16182 holds ok 2906368B 478ms
+10.29 51.61 61.71 9/4815 3276401
+## webkit
+10.29 51.61 61.71 5/4762 3276416
+/ 412 on height 9148 inner 9148 scroll 9148 holds ok 624226B 333ms
+/ 412 off height 9148 inner 9148 scroll 9148 holds ok 624246B 252ms
+/ 599 on height 7246 inner 7246 scroll 7246 holds ok 613311B 394ms
+/ 599 off height 7246 inner 7246 scroll 7246 holds ok 613289B 433ms
+/ 800 on height 7005 inner 7005 scroll 7005 holds ok 629185B 468ms
+/ 800 off height 7005 inner 7005 scroll 7005 holds ok 629215B 392ms
+/ 1280 on height 4899 inner 4899 scroll 4899 holds ok 652077B 854ms
+/ 1280 off height 4899 inner 4899 scroll 4899 holds ok 652020B 621ms
+/components/ 412 on height 8821 inner 8821 scroll 8821 holds ok 431836B 452ms
+/components/ 412 off height 8821 inner 8821 scroll 8821 holds ok 431810B 447ms
+/components/ 599 on height 5093 inner 5093 scroll 5093 holds ok 397109B 317ms
+/components/ 599 off height 5093 inner 5093 scroll 5093 holds ok 397095B 335ms
+/components/ 800 on height 3921 inner 3921 scroll 3921 holds ok 392659B 431ms
+/components/ 800 off height 3921 inner 3921 scroll 3921 holds ok 392651B 329ms
+/components/ 1280 on height 3009 inner 3009 scroll 3009 holds ok 383652B 459ms
+/components/ 1280 off height 3009 inner 3009 scroll 3009 holds ok 383691B 371ms
+/components/buttons/ 599 on height 6522 inner 6522 scroll 6522 holds ok 663430B 388ms
+/components/buttons/ 599 off height 6522 inner 6522 scroll 6522 holds ok 663430B 405ms
+/components/buttons/ 1280 on height 5915 inner 5915 scroll 5915 holds ok 799938B 550ms
+/components/buttons/ 1280 off height 5915 inner 5915 scroll 5915 holds ok 799938B 595ms
+/get-started/ 599 on height 3651 inner 3651 scroll 3651 holds ok 306562B 166ms
+/get-started/ 599 off height 3651 inner 3651 scroll 3651 holds ok 306562B 191ms
+/get-started/ 1280 on height 2958 inner 2958 scroll 2958 holds ok 316856B 190ms
+/get-started/ 1280 off height 2958 inner 2958 scroll 2958 holds ok 316856B 223ms
+/roadmap/ 599 on height 3525 inner 3525 scroll 3525 holds ok 351654B 158ms
+/roadmap/ 599 off height 3525 inner 3525 scroll 3525 holds ok 351654B 212ms
+/roadmap/ 1280 on height 2125 inner 2125 scroll 2125 holds ok 356879B 291ms
+/roadmap/ 1280 off height 2125 inner 2125 scroll 2125 holds ok 356879B 256ms
+/spec/ 599 on height 2508 inner 2508 scroll 2508 holds ok 262347B 179ms
+/spec/ 599 off height 2508 inner 2508 scroll 2508 holds ok 262347B 130ms
+/spec/ 1280 on height 1760 inner 1760 scroll 1760 holds ok 270490B 189ms
+/spec/ 1280 off height 1760 inner 1760 scroll 1760 holds ok 270490B 218ms
+/spec/components/navigation-rail/ 599 on height 18461 inner 18461 scroll 18461 holds ok 2698082B 1075ms
+/spec/components/navigation-rail/ 599 off height 18461 inner 18461 scroll 18461 holds ok 2698082B 1121ms
+/spec/components/navigation-rail/ 1280 on height 16220 inner 16220 scroll 16220 holds ok 2783692B 1577ms
+/spec/components/navigation-rail/ 1280 off height 16220 inner 16220 scroll 16220 holds ok 2783692B 1640ms
+13.25 44.85 58.74 11/4696 3284651

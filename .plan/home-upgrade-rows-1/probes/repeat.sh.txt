@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# #863's repair: N consecutive runs of Home's rows of PL-3 and SR2 of / in
+# Chromium against packages/site/dist, without a build, with the rows
+# project's default number of workers. Run from packages/site. S is the
+# scratch directory that holds nobuild.config.ts and nobuild-setup.ts.
+set -u
+label="${1:?}"; n="${2:?}"
+out="${S:?}/repeat/${label:?}"
+mkdir -p "${out:?}"
+: > "${out:?}/summary.txt"
+for i in $(seq 1 "$n"); do
+  start=$(date +%T); load=$(cut -d' ' -f1-3 /proc/loadavg)
+  VITE_CONFIG_NATIVE_IGNORE_WARNING=true MX_TEST_ENGINES=chromium aube exec -- vitest run -c "${S:?}/nobuild.config.ts" --project rows --reporter=verbose \
+    tests/rows/snapshot.node.test.ts tests/rows/home.node.test.ts -t 'draw (the elements on )?/ at [0-9]+px, (off|held), as upgraded' 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > "${out:?}/run-$i.log"
+  code=${PIPESTATUS[0]}
+  passed=$(grep -cE '^ +✓' "${out:?}/run-$i.log"); failed=$(grep -cE '^ +×' "${out:?}/run-$i.log")
+  end_load=$(cut -d' ' -f1-3 /proc/loadavg)
+  echo "run $i start $start load $load end-load $end_load exit $code passed $passed failed $failed" >> "${out:?}/summary.txt"
+  if [ "$code" = 0 ] && [ "$failed" = 0 ]; then rm "${out:?}/run-$i.log"; fi
+done
+cat "${out:?}/summary.txt"

@@ -1,0 +1,11 @@
+# #863's feature proof: each row's time, alone, in Chromium
+
+Written on 2026-12-19, by the vitest verbose reporter, in ms, for Home's 10
+rows of SR2 and PL-3 of /, two runs of each instrument, post (b09e5e378) then
+pre (cce2f3982's snapshot.ts and home.node.test.ts), in a scratch worktree of
+b09e5e378, without a build. Other sessions loaded the machine. The load
+rose from about 10 to 26 over the four runs.
+
+post: [{"pass":10,"fail":0,"load":"10.49 17.03 33.14 → 13.73 17.45 33.02","d":[["/ at 412px, off",2338],["/ at 599px, off",2491],["/ at 412px, held",2458],["/ at 599px, held",2617],["/ at 800px, off",2497],["/ at 1280px, off",2584],["/ at 800px, held",2424],["/ at 1280px, held",2724],["/ at 1280px, off",2206],["/ at 1280px, held",2039]]},{"pass":10,"fail":0,"load":"13.73 17.45 33.02 → 17.35 18.08 32.98","d":[["/ at 412px, off",2314],["/ at 599px, off",2762],["/ at 412px, held",2692],["/ at 599px, held",2914],["/ at 800px, off",2619],["/ at 1280px, off",3038],["/ at 800px, held",2455],["/ at 1280px, held",2909],["/ at 1280px, off",2667],["/ at 1280px, held",2448]]}]
+
+pre: [{"pass":10,"fail":0,"load":"17.35 18.08 32.98 → 22.38 19.19 33.03","d":[["/ at 412px, off",2949],["/ at 599px, off",3220],["/ at 412px, held",2633],["/ at 599px, held",3057],["/ at 800px, off",3005],["/ at 1280px, off",3335],["/ at 800px, held",3081],["/ at 1280px, held",3128],["/ at 1280px, off",3264],["/ at 1280px, held",2750]]},{"pass":10,"fail":0,"load":"22.38 19.19 33.03 → 25.83 20.24 33.00","d":[["/ at 412px, off",3077],["/ at 599px, off",3213],["/ at 412px, held",2988],["/ at 599px, held",3229],["/ at 1280px, off",3515],["/ at 800px, off",6492],["/ at 1280px, held",3223],["/ at 800px, held",2608],["/ at 1280px, off",2476],["/ at 1280px, held",2306]]}]

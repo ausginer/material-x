@@ -1,0 +1,37 @@
+# #863's feature proof: verify at b09e5e378
+
+Read on 2026-12-19 with gh run view.
+Run 50517654464 (pull_request), head b09e5e37823813e2c47c24d12fb290e70eb9cdc0: conclusion success.
+Jobs: scope success, static success, system-deps (firefox) success, system-deps (chromium) success, system-deps (webkit) success, records skipped, firefox success, measurements success, docs success, webkit success, chromium success, deploy skipped, verify success.
+
+The six affected files in the browser jobs' logs:
+## chromium
+✓  rows/site  tests/rows/home.node.test.ts (64 tests) 39841ms
+✓  rows/site  tests/rows/spec-page.node.test.ts (49 tests) 61046ms
+✓  rows/site  tests/rows/components.node.test.ts (117 tests) 203585ms
+✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (54 tests) 32138ms
+✓  rows/site  tests/rows/roadmap.node.test.ts (34 tests) 12030ms
+✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests) 63228ms
+✓  rows/site  tests/snapshot.node.test.ts (32 tests) 208483ms
+## firefox
+✓  rows/site/firefox  tests/rows/home.node.test.ts (64 tests) 38068ms
+✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (49 tests) 44001ms
+✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (54 tests | 2 skipped)
+✓  rows/site/firefox  tests/rows/roadmap.node.test.ts (34 tests) 15345ms
+✓  rows/site/firefox  tests/rows/components.node.test.ts (117 tests) 232568ms
+✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 67363ms
+## webkit
+✓  rows/site/webkit  tests/rows/home.node.test.ts (64 tests) 52935ms
+✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (49 tests) 50882ms
+✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (54 tests | 2 skipped)
+✓  rows/site/webkit  tests/rows/roadmap.node.test.ts (34 tests) 13298ms
+✓  rows/site/webkit  tests/rows/components.node.test.ts (117 tests) 303176ms
+✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 83164ms
+
+firefox: Test Files  275 passed | 2 skipped (277)
+webkit: Test Files  274 passed | 3 skipped (277)
+chromium: Test Files  387 passed (387)
+
+The 2 tests skipped in snapshot-fixture.node.test.ts in firefox and webkit are
+the describe.runIf(ENGINE === 'chromium') block of #778 (a pointer on a
+prerendered slider), which calls no compareWithUpgraded.
