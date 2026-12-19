@@ -1,0 +1,52 @@
+import { appendFile } from 'node:fs/promises';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+for (const path of ['', 'components/', 'roadmap/']) {
+  it('reads /' + path, async () => {
+    for (let load = 0; load < 5; load += 1) {
+      const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+      await page.addInitScript(() => {
+        const w = window as unknown as { definedAt?: number };
+        const poll = () => {
+          if (document.readyState !== 'loading' && !document.querySelector(':not(:defined)')) {
+            w.definedAt ??= performance.now();
+          } else {
+            requestAnimationFrame(poll);
+          }
+        };
+        requestAnimationFrame(poll);
+      });
+      await page.goto(server.url + path);
+      await waitForChrome(page);
+      const reading = await page.evaluate(() => {
+        const w = window as unknown as { definedAt?: number };
+        const chromeAt = performance.now();
+        let undefinedInShadow: string[] = [];
+        const visit = (root: Document | ShadowRoot) => {
+          for (const element of root.querySelectorAll('*')) {
+            if (element.shadowRoot) {
+              undefinedInShadow.push(...[...element.shadowRoot.querySelectorAll(':not(:defined)')].map((e) => e.localName));
+              visit(element.shadowRoot);
+            }
+          }
+        };
+        visit(document);
+        return { definedAt: w.definedAt ?? null, chromeAt, lightUndefined: document.querySelectorAll(':not(:defined)').length, undefinedInShadow };
+      });
+      await appendFile(process.env['REVIEW_OUT']!, JSON.stringify({ engine: ENGINE, path, load, ...reading }) + '\n');
+      await page.context().close();
+    }
+  });
+}

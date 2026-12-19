@@ -1,0 +1,10 @@
+const [W, DIST, OUT] = process.argv.slice(2) as [string, string, string];
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { launchBrowser, openPage, waitForChrome } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+await page.goto(server.url + 'spec/'); await waitForChrome(page);
+await page.locator('.spec-notice > summary').click();
+await page.locator('.spec-notice').scrollIntoViewIfNeeded();
+await page.screenshot({ path: OUT });
+await browser.close(); await server.close();

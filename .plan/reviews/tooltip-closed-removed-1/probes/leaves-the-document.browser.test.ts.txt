@@ -1,0 +1,109 @@
+// What an open tooltip tells the page when it, or an element around or beside
+// it, leaves the document. `closes` counts the host's `close`, and `toggles`
+// the popover's `toggle`, old state to new. Copied into
+// packages/material-x/tests/tooltip/ to run, and removed after.
+import { afterEach, expect, it, vi } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/dialog/dialog.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+type Tip = HTMLElement & { open: boolean; show: () => void; close: () => void };
+const settled = async () => {
+  for (let i = 0; i < 4; i++) {
+    await nextFrame();
+    await new Promise((resolve) => { setTimeout(resolve, 20); });
+  }
+};
+const markup = (tag: string, attrs: string) =>
+  '<' + tag + ' id="t" ' + attrs + '><button>Save</button><span slot="supporting-text">Text</span></' + tag + '>';
+const tip = () => document.querySelector<Tip>('#t')!;
+const el = (id: string) => document.querySelector<HTMLElement>('#' + id)!;
+const move = (node: Element, to: Element) => {
+  if (!('moveBefore' in to)) { throw new Error('no moveBefore'); }
+  (to as any).moveBefore(node, null);
+};
+
+type Act = [string, (t: string) => string, (h: Tip) => void | Promise<void>, ((h: Tip) => void | Promise<void>)?];
+const box = (t: string) => '<div id="box" style="padding:120px">' + t + '</div><div id="other" style="padding:120px"></div>';
+const inside = (kind: string) => (t: string) => '<div id="p" popover="' + kind + '">' + t + '</div>';
+const beside = (kind: string) => (t: string) => '<div id="p" popover="' + kind + '">P</div>' + box(t);
+const openP = async (h: Tip) => { el('p').showPopover(); await settled(); h.show(); };
+const ACTS: Act[] = [
+  ['remove', box, (h) => { h.remove(); }],
+  ['remove the parent', box, () => { el('box').remove(); }],
+  ['innerHTML of the parent', box, () => { el('box').innerHTML = ''; }],
+  ['append elsewhere while open', box, (h) => { el('other').append(h); }],
+  ['append elsewhere while open, show', box, (h) => { el('other').append(h); h.show(); }],
+  ['append elsewhere while open, then close() in a later task', box, async (h) => { el('other').append(h); await settled(); h.close(); }],
+  ['moveBefore while open', box, (h) => { move(h, el('other')); }],
+  ['moveBefore while open, close', box, (h) => { move(h, el('other')); h.close(); }],
+  ['close, moveBefore', box, (h) => { h.close(); move(h, el('other')); }],
+  ['close, append elsewhere', box, (h) => { h.close(); el('other').append(h); }],
+  ['close, append elsewhere, show', box, (h) => { h.close(); el('other').append(h); h.show(); }],
+  ['close, adopt into another document', box, (h) => { h.close(); document.implementation.createHTMLDocument('').body.append(h); }],
+  ['adopt into another document while open', box, (h) => { document.implementation.createHTMLDocument('').body.append(h); }],
+  ['close, remove, twice', box, (h) => { h.close(); h.remove(); el('box').append(h); h.show(); h.close(); h.remove(); }],
+  ['show, remove, in one task', box, (h) => { h.show(); h.remove(); }, () => {}],
+  ['show, close, remove, in one task', box, (h) => { h.show(); h.close(); h.remove(); }, () => {}],
+  ['inside an auto popover, which is removed', inside('auto'), () => { el('p').remove(); }, openP],
+  ['inside an auto popover, which is hidden', inside('auto'), () => { el('p').hidePopover(); }, openP],
+  ['inside an auto popover, which is hidden and removed', inside('auto'), () => { const p = el('p'); p.hidePopover(); p.remove(); }, openP],
+  ['inside a manual popover, which is removed', inside('manual'), () => { el('p').remove(); }, openP],
+  ['inside a modal mx-dialog, which is removed', (t) => '<mx-dialog id="p" aria-label="D">' + t + '</mx-dialog>', () => { el('p').remove(); }, async (h) => { (el('p') as any).showModal(); await settled(); h.show(); }],
+  ['beside an open auto popover, which is removed', beside('auto'), () => { el('p').remove(); }, openP],
+  ['beside an open auto popover, which is hidden', beside('auto'), () => { el('p').hidePopover(); }, openP],
+  ['beside an open manual popover, which is removed', beside('manual'), () => { el('p').remove(); }, openP],
+  ['beside an open mx-menu, which is removed', (t) => '<mx-menu id="p" aria-label="M"><mx-menu-item>One</mx-menu-item></mx-menu>' + box(t), () => { el('p').remove(); }, openP],
+  ['beside an open persistent rich tooltip, which is removed', (t) => '<mx-rich-tooltip id="p" persistent><button>B</button><span slot="supporting-text">R</span></mx-rich-tooltip>' + box(t), () => { el('p').remove(); }, async (h) => { (el('p') as Tip).show(); await settled(); h.show(); }],
+];
+const KINDS = [['mx-tooltip', ''], ['mx-rich-tooltip', ''], ['mx-rich-tooltip', 'persistent']] as const;
+
+afterEach(() => { vi.useRealTimers(); document.body.replaceChildren(); });
+
+it.each(KINDS)('%s %s', async (tag, attrs) => {
+  const lines: string[] = [];
+  for (const [name, html, act, start = (h: Tip) => { h.show(); }] of ACTS) {
+    document.body.innerHTML = html(markup(tag, attrs));
+    await settled();
+    const h = tip();
+    await start(h);
+    await settled();
+    const before = h.open;
+    const read = { closes: 0, toggles: [] as string[] };
+    h.addEventListener('close', () => { read.closes += 1; });
+    h.shadowRoot!.querySelector('[popover]')!.addEventListener('toggle', (e) => {
+      read.toggles.push((e as ToggleEvent).oldState + '>' + (e as ToggleEvent).newState);
+    });
+    let error = '';
+    try { await act(h); } catch (e) { error = ' ERROR ' + String(e); }
+    const at = h.open;
+    await settled();
+    lines.push('READ ' + server.browser + ' ' + tag + ' ' + attrs + ' | ' + name + ' | open before ' + before + ', after the act ' + at + ', settled ' + h.open + ', connected ' + h.isConnected + ' | closes ' + read.closes + ' ' + JSON.stringify(read.toggles) + error);
+  }
+  console.log(lines.join('\n'));
+  expect(lines.length).toBe(ACTS.length);
+}, 120_000);
+
+it('the hide timer closes it, and the page removes it in that task', async () => {
+  document.body.innerHTML = box(markup('mx-tooltip', ''));
+  await settled();
+  const h = tip();
+  let closes = 0;
+  h.addEventListener('close', () => { closes += 1; });
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const over = (type: string, to: Element | null) => h.querySelector('button')!.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerType: 'mouse', relatedTarget: to }));
+  over('pointerover', document.body);
+  vi.advanceTimersByTime(250);
+  const opened = h.open;
+  over('pointerout', document.body);
+  vi.advanceTimersByTime(1500);
+  const closed = !h.open;
+  h.remove();
+  vi.useRealTimers();
+  await settled();
+  console.log('READ ' + server.browser + ' hide timer, remove | opened ' + opened + ', closed ' + closed + ' | closes ' + closes);
+});

@@ -1,0 +1,184 @@
+# Pages under /spec/ that are wider than the window, read on 2026-12-17
+#
+# Of a build of repo/site-home-1 at c2910eb4a, into which main at c71a1d9f7 is merged. The spec pages' style
+# sheets, spec.styles.css and chrome.styles.css, and material-x are main's at c71a1d9f7. [...address].astro
+# and spec/copy.ts differ in the name of a function that writes a release's day.
+# Probe: ../probes/spec-width.ts.txt. Each page is loaded once, and the window is then resized. The images of
+# the copy aren't loaded. A trial is a style that the probe adds to the page.
+
+# chromium, 80 pages
+as built at 320px: 67 pages wider than the window, by 1px to 547px; the widest: spec/foundations/layout/scaffold/ 547, spec/components/button-groups/ 355, spec/components/toolbars/ 354
+as built at 360px: 66 pages wider than the window, by 1px to 507px; the widest: spec/foundations/layout/scaffold/ 507, spec/components/button-groups/ 315, spec/components/toolbars/ 314
+as built at 412px: 62 pages wider than the window, by 1px to 455px; the widest: spec/foundations/layout/scaffold/ 455, spec/components/button-groups/ 263, spec/components/toolbars/ 262
+as built at 599px: 4 pages wider than the window, by 1px to 268px; the widest: spec/foundations/layout/scaffold/ 268, spec/components/button-groups/ 76, spec/components/toolbars/ 75
+as built at 600px: 13 pages wider than the window, by 1px to 363px; the widest: spec/foundations/layout/scaffold/ 363, spec/components/button-groups/ 171, spec/components/toolbars/ 170
+as built at 839px: 1 pages wider than the window, by 1px to 124px; the widest: spec/foundations/layout/scaffold/ 124
+as built at 840px: 18 pages wider than the window, by 1px to 395px; the widest: spec/foundations/layout/scaffold/ 395, spec/components/button-groups/ 203, spec/components/toolbars/ 202
+as built at 1024px: 3 pages wider than the window, by 1px to 211px; the widest: spec/foundations/layout/scaffold/ 211, spec/components/button-groups/ 19, spec/components/toolbars/ 18
+as built at 1199px: 1 pages wider than the window, by 1px to 36px; the widest: spec/foundations/layout/scaffold/ 36
+as built at 1280px: 0 pages wider than the window
+words break at 320px: 13 pages wider than the window, by 1px to 159px; the widest: spec/foundations/layout/bidirectionality-rtl/ 159, spec/styles/color/advanced/ 157, spec/foundations/content-design/notifications/ 81
+words break at 360px: 9 pages wider than the window, by 1px to 119px; the widest: spec/foundations/layout/bidirectionality-rtl/ 119, spec/styles/color/advanced/ 117, spec/foundations/content-design/notifications/ 41
+words break at 412px: 2 pages wider than the window, by 1px to 67px; the widest: spec/foundations/layout/bidirectionality-rtl/ 67, spec/styles/color/advanced/ 65
+words break at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, in tables too (anywhere) at 320px: 13 pages wider than the window, by 1px to 159px; the widest: spec/foundations/layout/bidirectionality-rtl/ 159, spec/styles/color/advanced/ 157, spec/foundations/content-design/notifications/ 81
+words break, in tables too (anywhere) at 360px: 9 pages wider than the window, by 1px to 119px; the widest: spec/foundations/layout/bidirectionality-rtl/ 119, spec/styles/color/advanced/ 117, spec/foundations/content-design/notifications/ 41
+words break, in tables too (anywhere) at 412px: 2 pages wider than the window, by 1px to 67px; the widest: spec/foundations/layout/bidirectionality-rtl/ 67, spec/styles/color/advanced/ 65
+words break, in tables too (anywhere) at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, titles display-medium under 600px at 320px: 2 pages wider than the window, by 1px to 59px; the widest: spec/foundations/layout/bidirectionality-rtl/ 59, spec/styles/color/advanced/ 58
+words break, titles display-medium under 600px at 360px: 2 pages wider than the window, by 1px to 19px; the widest: spec/foundations/layout/bidirectionality-rtl/ 19, spec/styles/color/advanced/ 18
+words break, titles display-medium under 600px at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, titles display-small under 600px at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, titles headline-large under 600px at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+what is past the window as built, with the number of pages:
+  60  an address
+  21  another word: .
+  20  a token name
+  13  a word of the title
+  10  another word: ,
+tables whose width a trial changes, over all pages and widths: {"words break":0,"words break, in tables too (anywhere)":1421,"words break, titles display-medium under 600px":0,"words break, titles display-small under 600px":0,"words break, titles headline-large under 600px":0,"words break, titles headline-large under 600px and display-medium under 1200px":0}
+pages still wider with a trial:
+  words break at 320px spec/components/ 71 a word of the title
+  words break at 360px spec/components/ 31 a word of the title
+  words break at 320px spec/components/navigation-bar/ 18 a word of the title
+  words break at 320px spec/components/navigation-rail/ 18 a word of the title
+  words break at 320px spec/components/progress-indicators/ 5 a word of the title
+  words break at 320px spec/foundations/ 65 a word of the title
+  words break at 360px spec/foundations/ 25 a word of the title
+  words break at 320px spec/foundations/content-design/notifications/ 81 a word of the title
+  words break at 360px spec/foundations/content-design/notifications/ 41 a word of the title
+  words break at 320px spec/foundations/customization/ 67 a word of the title
+  words break at 360px spec/foundations/customization/ 27 a word of the title
+  words break at 320px spec/foundations/layout/bidirectionality-rtl/ 159 a word of the title
+  words break at 360px spec/foundations/layout/bidirectionality-rtl/ 119 a word of the title
+  words break at 412px spec/foundations/layout/bidirectionality-rtl/ 67 a word of the title
+  words break at 840px spec/foundations/layout/bidirectionality-rtl/ 7 a word of the title
+  words break, titles headline-large under 600px at 840px spec/foundations/layout/bidirectionality-rtl/ 7 a word of the title
+  words break at 320px spec/foundations/layout/breakpoints/ 63 a word of the title
+  words break at 360px spec/foundations/layout/breakpoints/ 23 a word of the title
+  words break at 320px spec/foundations/xr/components/ 68 a word of the title
+  words break at 360px spec/foundations/xr/components/ 28 a word of the title
+  words break at 320px spec/foundations/xr/design/ 12 a word of the title
+  words break at 320px spec/styles/color/advanced/ 157 a word of the title
+  words break at 360px spec/styles/color/advanced/ 117 a word of the title
+  words break at 412px spec/styles/color/advanced/ 65 a word of the title
+  words break at 840px spec/styles/color/advanced/ 5 a word of the title
+  words break, titles headline-large under 600px at 840px spec/styles/color/advanced/ 5 a word of the title
+  words break at 320px spec/styles/typography/ 53 a word of the title
+  words break at 360px spec/styles/typography/ 13 a word of the title
+the widest words of titles at 320px, in px: Bidirectionality 455, customizations 453, Notifications 377, Components 367, components 364, Customizing 363, Foundations 361, Breakpoints 359, Typography 349, Navigation 314, Navigation 314, immersive 308, indicators 301, resources 295
+the title: 57px/64px, room 272px
+
+# firefox, 80 pages
+as built at 320px: 50 pages wider than the window, by 1px to 547px; the widest: spec/foundations/layout/scaffold/ 547, spec/components/button-groups/ 355, spec/components/toolbars/ 354
+as built at 360px: 36 pages wider than the window, by 1px to 507px; the widest: spec/foundations/layout/scaffold/ 507, spec/components/button-groups/ 315, spec/components/toolbars/ 314
+as built at 412px: 28 pages wider than the window, by 1px to 455px; the widest: spec/foundations/layout/scaffold/ 455, spec/components/button-groups/ 263, spec/components/toolbars/ 262
+as built at 599px: 4 pages wider than the window, by 1px to 268px; the widest: spec/foundations/layout/scaffold/ 268, spec/components/button-groups/ 76, spec/components/toolbars/ 75
+as built at 600px: 13 pages wider than the window, by 1px to 363px; the widest: spec/foundations/layout/scaffold/ 363, spec/components/button-groups/ 171, spec/components/toolbars/ 170
+as built at 839px: 1 pages wider than the window, by 1px to 124px; the widest: spec/foundations/layout/scaffold/ 124
+as built at 840px: 18 pages wider than the window, by 1px to 395px; the widest: spec/foundations/layout/scaffold/ 395, spec/components/button-groups/ 203, spec/components/toolbars/ 202
+as built at 1024px: 3 pages wider than the window, by 1px to 211px; the widest: spec/foundations/layout/scaffold/ 211, spec/components/button-groups/ 19, spec/components/toolbars/ 18
+as built at 1199px: 1 pages wider than the window, by 1px to 36px; the widest: spec/foundations/layout/scaffold/ 36
+as built at 1280px: 0 pages wider than the window
+words break at 320px: 13 pages wider than the window, by 1px to 159px; the widest: spec/foundations/layout/bidirectionality-rtl/ 159, spec/styles/color/advanced/ 157, spec/foundations/content-design/notifications/ 81
+words break at 360px: 9 pages wider than the window, by 1px to 119px; the widest: spec/foundations/layout/bidirectionality-rtl/ 119, spec/styles/color/advanced/ 117, spec/foundations/content-design/notifications/ 41
+words break at 412px: 2 pages wider than the window, by 1px to 67px; the widest: spec/foundations/layout/bidirectionality-rtl/ 67, spec/styles/color/advanced/ 65
+words break at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, in tables too (anywhere) at 320px: 13 pages wider than the window, by 1px to 159px; the widest: spec/foundations/layout/bidirectionality-rtl/ 159, spec/styles/color/advanced/ 157, spec/foundations/content-design/notifications/ 81
+words break, in tables too (anywhere) at 360px: 9 pages wider than the window, by 1px to 119px; the widest: spec/foundations/layout/bidirectionality-rtl/ 119, spec/styles/color/advanced/ 117, spec/foundations/content-design/notifications/ 41
+words break, in tables too (anywhere) at 412px: 2 pages wider than the window, by 1px to 67px; the widest: spec/foundations/layout/bidirectionality-rtl/ 67, spec/styles/color/advanced/ 65
+words break, in tables too (anywhere) at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, titles display-medium under 600px at 320px: 2 pages wider than the window, by 1px to 59px; the widest: spec/foundations/layout/bidirectionality-rtl/ 59, spec/styles/color/advanced/ 58
+words break, titles display-medium under 600px at 360px: 2 pages wider than the window, by 1px to 19px; the widest: spec/foundations/layout/bidirectionality-rtl/ 19, spec/styles/color/advanced/ 18
+words break, titles display-medium under 600px at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, titles display-small under 600px at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+words break, titles headline-large under 600px at 840px: 2 pages wider than the window, by 1px to 7px; the widest: spec/foundations/layout/bidirectionality-rtl/ 7, spec/styles/color/advanced/ 5
+what is past the window as built, with the number of pages:
+  32  an address
+  20  a token name
+  13  a word of the title
+  10  another word: ,
+  9  another word: .
+tables whose width a trial changes, over all pages and widths: {"words break":0,"words break, in tables too (anywhere)":1418,"words break, titles display-medium under 600px":0,"words break, titles display-small under 600px":0,"words break, titles headline-large under 600px":0,"words break, titles headline-large under 600px and display-medium under 1200px":0}
+pages still wider with a trial:
+  words break at 320px spec/components/ 71 a word of the title
+  words break at 360px spec/components/ 31 a word of the title
+  words break at 320px spec/components/navigation-bar/ 18 a word of the title
+  words break at 320px spec/components/navigation-rail/ 18 a word of the title
+  words break at 320px spec/components/progress-indicators/ 4 a word of the title
+  words break at 320px spec/foundations/ 65 a word of the title
+  words break at 360px spec/foundations/ 25 a word of the title
+  words break at 320px spec/foundations/content-design/notifications/ 81 a word of the title
+  words break at 360px spec/foundations/content-design/notifications/ 41 a word of the title
+  words break at 320px spec/foundations/customization/ 67 a word of the title
+  words break at 360px spec/foundations/customization/ 27 a word of the title
+  words break at 320px spec/foundations/layout/bidirectionality-rtl/ 159 a word of the title
+  words break at 360px spec/foundations/layout/bidirectionality-rtl/ 119 a word of the title
+  words break at 412px spec/foundations/layout/bidirectionality-rtl/ 67 a word of the title
+  words break at 840px spec/foundations/layout/bidirectionality-rtl/ 7 a word of the title
+  words break, titles headline-large under 600px at 840px spec/foundations/layout/bidirectionality-rtl/ 7 a word of the title
+  words break at 320px spec/foundations/layout/breakpoints/ 63 a word of the title
+  words break at 360px spec/foundations/layout/breakpoints/ 23 a word of the title
+  words break at 320px spec/foundations/xr/components/ 68 a word of the title
+  words break at 360px spec/foundations/xr/components/ 28 a word of the title
+  words break at 320px spec/foundations/xr/design/ 12 a word of the title
+  words break at 320px spec/styles/color/advanced/ 157 a word of the title
+  words break at 360px spec/styles/color/advanced/ 117 a word of the title
+  words break at 412px spec/styles/color/advanced/ 65 a word of the title
+  words break at 840px spec/styles/color/advanced/ 5 a word of the title
+  words break, titles headline-large under 600px at 840px spec/styles/color/advanced/ 5 a word of the title
+  words break at 320px spec/styles/typography/ 53 a word of the title
+  words break at 360px spec/styles/typography/ 13 a word of the title
+the widest words of titles at 320px, in px: Bidirectionality 455, customizations 453, Notifications 377, Components 367, components 364, Customizing 363, Foundations 361, Breakpoints 359, Typography 349, Navigation 314, Navigation 314, immersive 308, indicators 300, resources 295
+the title: 57px/64px, room 272px
+
+# webkit, 80 pages
+as built at 320px: 67 pages wider than the window, by 1px to 547px; the widest: spec/foundations/layout/scaffold/ 547, spec/components/button-groups/ 355, spec/components/toolbars/ 354
+as built at 360px: 66 pages wider than the window, by 1px to 507px; the widest: spec/foundations/layout/scaffold/ 507, spec/components/button-groups/ 315, spec/components/toolbars/ 314
+as built at 412px: 62 pages wider than the window, by 1px to 455px; the widest: spec/foundations/layout/scaffold/ 455, spec/components/button-groups/ 263, spec/components/toolbars/ 262
+as built at 599px: 4 pages wider than the window, by 1px to 268px; the widest: spec/foundations/layout/scaffold/ 268, spec/components/button-groups/ 76, spec/components/toolbars/ 75
+as built at 600px: 13 pages wider than the window, by 1px to 363px; the widest: spec/foundations/layout/scaffold/ 363, spec/components/button-groups/ 171, spec/components/toolbars/ 170
+as built at 839px: 1 pages wider than the window, by 1px to 124px; the widest: spec/foundations/layout/scaffold/ 124
+as built at 840px: 17 pages wider than the window, by 1px to 395px; the widest: spec/foundations/layout/scaffold/ 395, spec/components/button-groups/ 203, spec/components/toolbars/ 202
+as built at 1024px: 3 pages wider than the window, by 1px to 211px; the widest: spec/foundations/layout/scaffold/ 211, spec/components/button-groups/ 19, spec/components/toolbars/ 18
+as built at 1199px: 1 pages wider than the window, by 1px to 36px; the widest: spec/foundations/layout/scaffold/ 36
+as built at 1280px: 0 pages wider than the window
+words break at 320px: 11 pages wider than the window, by 1px to 137px; the widest: spec/styles/color/advanced/ 137, spec/foundations/layout/bidirectionality-rtl/ 133, spec/foundations/content-design/notifications/ 64
+words break at 360px: 8 pages wider than the window, by 1px to 97px; the widest: spec/styles/color/advanced/ 97, spec/foundations/layout/bidirectionality-rtl/ 93, spec/foundations/content-design/notifications/ 24
+words break at 412px: 2 pages wider than the window, by 1px to 45px; the widest: spec/styles/color/advanced/ 45, spec/foundations/layout/bidirectionality-rtl/ 41
+words break, in tables too (anywhere) at 320px: 11 pages wider than the window, by 1px to 137px; the widest: spec/styles/color/advanced/ 137, spec/foundations/layout/bidirectionality-rtl/ 133, spec/foundations/content-design/notifications/ 64
+words break, in tables too (anywhere) at 360px: 8 pages wider than the window, by 1px to 97px; the widest: spec/styles/color/advanced/ 97, spec/foundations/layout/bidirectionality-rtl/ 93, spec/foundations/content-design/notifications/ 24
+words break, in tables too (anywhere) at 412px: 2 pages wider than the window, by 1px to 45px; the widest: spec/styles/color/advanced/ 45, spec/foundations/layout/bidirectionality-rtl/ 41
+words break, titles display-medium under 600px at 320px: 2 pages wider than the window, by 1px to 45px; the widest: spec/styles/color/advanced/ 45, spec/foundations/layout/bidirectionality-rtl/ 42
+words break, titles display-medium under 600px at 360px: 2 pages wider than the window, by 1px to 5px; the widest: spec/styles/color/advanced/ 5, spec/foundations/layout/bidirectionality-rtl/ 2
+what is past the window as built, with the number of pages:
+  60  an address
+  21  another word: .
+  20  a token name
+  11  a word of the title
+  10  another word: ,
+tables whose width a trial changes, over all pages and widths: {"words break":0,"words break, in tables too (anywhere)":1421,"words break, titles display-medium under 600px":0,"words break, titles display-small under 600px":0,"words break, titles headline-large under 600px":0,"words break, titles headline-large under 600px and display-medium under 1200px":0}
+pages still wider with a trial:
+  words break at 320px spec/components/ 62 a word of the title
+  words break at 360px spec/components/ 22 a word of the title
+  words break at 320px spec/components/navigation-bar/ 10 a word of the title
+  words break at 320px spec/components/navigation-rail/ 10 a word of the title
+  words break at 320px spec/foundations/ 56 a word of the title
+  words break at 360px spec/foundations/ 16 a word of the title
+  words break at 320px spec/foundations/content-design/notifications/ 64 a word of the title
+  words break at 360px spec/foundations/content-design/notifications/ 24 a word of the title
+  words break at 320px spec/foundations/customization/ 56 a word of the title
+  words break at 360px spec/foundations/customization/ 16 a word of the title
+  words break at 320px spec/foundations/layout/bidirectionality-rtl/ 133 a word of the title
+  words break at 360px spec/foundations/layout/bidirectionality-rtl/ 93 a word of the title
+  words break at 412px spec/foundations/layout/bidirectionality-rtl/ 41 a word of the title
+  words break at 320px spec/foundations/layout/breakpoints/ 44 a word of the title
+  words break at 360px spec/foundations/layout/breakpoints/ 4 a word of the title
+  words break at 320px spec/foundations/xr/components/ 55 a word of the title
+  words break at 360px spec/foundations/xr/components/ 15 a word of the title
+  words break at 320px spec/styles/color/advanced/ 137 a word of the title
+  words break at 360px spec/styles/color/advanced/ 97 a word of the title
+  words break at 412px spec/styles/color/advanced/ 45 a word of the title
+  words break at 320px spec/styles/typography/ 38 a word of the title
+the widest words of titles at 320px, in px: customizations 433, Bidirectionality 429, Notifications 360, Components 358, Foundations 352, Customizing 352, components 351, Breakpoints 340, Typography 334, Navigation 306, Navigation 306, immersive 293, Canonical 285, Designing 285
+the title: 57px/64px, room 272px

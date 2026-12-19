@@ -1,0 +1,69 @@
+/*
+ * Tries the witnesses of the finding on a few pages of /spec/: whole and partial repairs, as styles that the probe adds.
+ * Run: node witnesses.ts <chromium|firefox|webkit> <a build of the site> <packages/site>
+ */
+import { readFile, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+
+const [engine, dist, site] = process.argv.slice(2) as [string, string, string];
+const playwright = createRequire(join(site, 'package.json'))('playwright');
+const BASE = '/material-x/';
+const TYPES: Record<string, string> = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+const server = createServer(async (request, response) => {
+  try {
+    let file = join(dist, decodeURIComponent(new URL(request.url!, 'http://x').pathname.slice(BASE.length)));
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    const body = await readFile(file);
+    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+const url = 'http://127.0.0.1:' + (server.address() as { port: number }).port + BASE;
+
+const BREAK = '.spec-article { overflow-wrap: break-word; }';
+const TITLES = '@media (width < 1200px) { .spec-page h1 { font-size: var(--md-sys-typescale-display-medium-size); line-height: var(--md-sys-typescale-display-medium-line-height); } } @media (width < 600px) { .spec-page h1 { font-size: var(--md-sys-typescale-headline-large-size); line-height: var(--md-sys-typescale-headline-large-line-height); } }';
+const CASES = {
+  'as built': '',
+  'both styles': BREAK + TITLES,
+  'the titles alone': TITLES,
+  'the breaks alone': BREAK,
+  'both, with anywhere in place of break-word': BREAK.replace('break-word', 'anywhere') + TITLES,
+  'the breaks on the title too, at its size today': BREAK + '.spec-page h1 { overflow-wrap: break-word; }',
+  'overflow-x: hidden on main': 'main { overflow-x: hidden; }',
+};
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const page = await browser.newPage({ viewport: { width: 320, height: 900 } });
+console.log('# ' + engine + '. over: the document past the window. text: words past the article column, outside a table. title: words of the title that break or pass the column. cells: words of table cells on more than one line.');
+for (const path of ['spec/components/cards/', 'spec/components/buttons/', 'spec/foundations/layout/scaffold/', 'spec/foundations/layout/bidirectionality-rtl/', 'spec/styles/color/advanced/']) {
+  await page.goto(url + path);
+  await page.waitForFunction(async () => { await document.fonts.ready; return customElements.get('mx-top-app-bar'); });
+  for (const width of [320, 600, 840]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [name, css] of Object.entries(CASES)) {
+      const read = await page.evaluate((text: string) => {
+        document.querySelector('#trial')?.remove();
+        const style = document.createElement('style'); style.id = 'trial'; style.textContent = text; document.head.append(style);
+        const end = document.querySelector('.spec-article')!.getBoundingClientRect().right + 0.5;
+        const count = { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, text: 0, title: 0, cells: 0 };
+        for (const root of document.querySelectorAll('main h1, .spec-article')) {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) for (const { 0: word, index } of node.textContent!.matchAll(/[\p{L}\p{N}_.]+/gu)) {
+            const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + word.length);
+            const boxes = [...range.getClientRects()].filter((box) => box.width > 0);
+            if (!boxes.length) continue;
+            const lines = new Set(boxes.map((box) => Math.round(box.top))).size;
+            const past = Math.max(...boxes.map((box) => box.right)) > end;
+            if (node.parentElement!.closest('h1')) count.title += Number(lines > 1 || past);
+            else if (node.parentElement!.closest('table')) count.cells += Number(lines > 1);
+            else count.text += Number(past);
+          }
+        }
+        return count;
+      }, css);
+      console.log(path + ' ' + width + 'px | ' + name + ' | ' + Object.entries(read).map(([k, v]) => k + ' ' + v).join(', '));
+    }
+  }
+}
+await browser.close(); server.close();

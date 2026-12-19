@@ -1,0 +1,51 @@
+# Run 2026-12-19 at 99691a7f0 in slot d, one engine at a time: ../probes/review-shadow.node.test.ts.txt.
+# Each line is one load, read where the rows call waitForEarlyLoads, after open() with its waitForChrome.
+# lightUndefined: the document's elements that match :not(:defined); undefinedInShadow: the elements of each shadow tree that match it.
+# definedAt: the first animation frame after parsing that found no undefined element in the document, and chromeAt: the read, in ms of performance.now().
+# definedAt is a late bound, because an engine may run its first frame later than the definitions.
+
+{"engine":"chromium","path":"","load":0,"definedAt":338,"chromeAt":498.30000001192093,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"","load":1,"definedAt":306.5,"chromeAt":424.2000000476837,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"","load":2,"definedAt":292.60000002384186,"chromeAt":439.9000000357628,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"","load":3,"definedAt":267.0999999642372,"chromeAt":366.5999999642372,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"","load":4,"definedAt":375.5,"chromeAt":514.4000000357628,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"components/","load":0,"definedAt":305.69999998807907,"chromeAt":441,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"components/","load":1,"definedAt":270.7999999523163,"chromeAt":463.0999999642372,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"components/","load":2,"definedAt":307.2000000476837,"chromeAt":469.5,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"components/","load":3,"definedAt":298.5,"chromeAt":438.89999997615814,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"components/","load":4,"definedAt":318.2999999523163,"chromeAt":469.89999997615814,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"roadmap/","load":0,"definedAt":203.70000004768372,"chromeAt":418.2000000476837,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"roadmap/","load":1,"definedAt":175.9000000357628,"chromeAt":402.10000002384186,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"roadmap/","load":2,"definedAt":190.39999997615814,"chromeAt":378.30000001192093,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"roadmap/","load":3,"definedAt":194.30000001192093,"chromeAt":362.30000001192093,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"chromium","path":"roadmap/","load":4,"definedAt":214.19999998807907,"chromeAt":461.10000002384186,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"","load":0,"definedAt":1054,"chromeAt":1297,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"","load":1,"definedAt":287,"chromeAt":505,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"","load":2,"definedAt":284,"chromeAt":1012,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"","load":3,"definedAt":282,"chromeAt":464,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"","load":4,"definedAt":260,"chromeAt":441,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"components/","load":0,"definedAt":447,"chromeAt":572,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"components/","load":1,"definedAt":376,"chromeAt":554,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"components/","load":2,"definedAt":342,"chromeAt":483,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"components/","load":3,"definedAt":317,"chromeAt":486,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"components/","load":4,"definedAt":379,"chromeAt":490,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"roadmap/","load":0,"definedAt":205,"chromeAt":421,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"roadmap/","load":1,"definedAt":193,"chromeAt":467,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"roadmap/","load":2,"definedAt":292,"chromeAt":515,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"roadmap/","load":3,"definedAt":188,"chromeAt":679,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"firefox","path":"roadmap/","load":4,"definedAt":225,"chromeAt":457,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"","load":0,"definedAt":749,"chromeAt":784,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"","load":1,"definedAt":755,"chromeAt":785,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"","load":2,"definedAt":789,"chromeAt":816,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"","load":3,"definedAt":734,"chromeAt":758,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"","load":4,"definedAt":811,"chromeAt":839,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"components/","load":0,"definedAt":447,"chromeAt":452,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"components/","load":1,"definedAt":442,"chromeAt":447,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"components/","load":2,"definedAt":592,"chromeAt":597,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"components/","load":3,"definedAt":578,"chromeAt":584,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"components/","load":4,"definedAt":432,"chromeAt":438,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"roadmap/","load":0,"definedAt":405,"chromeAt":408,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"roadmap/","load":1,"definedAt":362,"chromeAt":365,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"roadmap/","load":2,"definedAt":404,"chromeAt":407,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"roadmap/","load":3,"definedAt":374,"chromeAt":380,"lightUndefined":0,"undefinedInShadow":[]}
+{"engine":"webkit","path":"roadmap/","load":4,"definedAt":519,"chromeAt":521,"lightUndefined":0,"undefinedInShadow":[]}

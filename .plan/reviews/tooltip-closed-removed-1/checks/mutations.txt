@@ -1,0 +1,83 @@
+The mutations at 6c276289a, 2026-12-17, one at a time and one engine at a time, each restored after its run.
+Run from packages/material-x:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/tooltip.browser.test.ts tests/tooltip/rich-tooltip.browser.test.ts tests/snackbar/snackbar.browser.test.ts
+
+== M1, the toggle listener checks host.isConnected again
+-- chromium
+FAIL  |browser (chromium)| tests/tooltip/tooltip.browser.test.ts:427 > mx-tooltip open state (T13) > should fire one close once closed and removed from the document in the same task (#840)
+AssertionError: expected [ false, +0 ] to deeply equal [ false, 1 ]
+Tests  1 failed | 139 passed (140)
+-- firefox
+FAIL  |browser/firefox (firefox)| tests/tooltip/tooltip.browser.test.ts:427 > mx-tooltip open state (T13) > should fire one close once closed and removed from the document in the same task (#840)
+AssertionError: expected [ false, +0 ] to deeply equal [ false, 1 ]
+Tests  1 failed | 127 passed | 12 skipped (140)
+-- webkit
+FAIL  |browser/webkit (webkit)| tests/tooltip/tooltip.browser.test.ts:427 > mx-tooltip open state (T13) > should fire one close once closed and removed from the document in the same task (#840)
+AssertionError: expected [ false, +0 ] to deeply equal [ false, 1 ]
+Tests  1 failed | 127 passed | 12 skipped (140)
+
+== M2, show() calls showPopover() on an open snackbar too
+-- chromium
+Tests  140 passed (140)
+-- firefox
+FAIL  |browser/firefox (firefox)| tests/snackbar/snackbar.browser.test.ts:425 > mx-snackbar timeout (S18) > should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)
+AssertionError: expected [ DOMException{}, false, false, 1 ] to deeply equal [ undefined, true, false, 1 ]
+Tests  1 failed | 127 passed | 12 skipped (140)
+-- webkit
+FAIL  |browser/webkit (webkit)| tests/snackbar/snackbar.browser.test.ts:425 > mx-snackbar timeout (S18) > should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)
+AssertionError: expected [ …(4) ] to deeply equal [ undefined, true, false, 1 ]
+Tests  1 failed | 127 passed | 12 skipped (140)
+
+== M3, show() of an open snackbar returns before it starts the timer again
+-- chromium
+FAIL  |browser (chromium)| tests/snackbar/snackbar.browser.test.ts:412 > mx-snackbar timeout (S18) > should start the timer again on show() of an open snackbar
+AssertionError: expected [ false, false ] to deeply equal [ true, false ]
+FAIL  |browser (chromium)| tests/snackbar/snackbar.browser.test.ts:425 > mx-snackbar timeout (S18) > should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)
+AssertionError: expected [ undefined, false, false, 1 ] to deeply equal [ undefined, true, false, 1 ]
+Tests  2 failed | 138 passed (140)
+-- firefox
+FAIL  |browser/firefox (firefox)| tests/snackbar/snackbar.browser.test.ts:412 > mx-snackbar timeout (S18) > should start the timer again on show() of an open snackbar
+AssertionError: expected [ false, false ] to deeply equal [ true, false ]
+FAIL  |browser/firefox (firefox)| tests/snackbar/snackbar.browser.test.ts:425 > mx-snackbar timeout (S18) > should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)
+AssertionError: expected [ undefined, false, false, 1 ] to deeply equal [ undefined, true, false, 1 ]
+Tests  2 failed | 126 passed | 12 skipped (140)
+-- webkit
+FAIL  |browser/webkit (webkit)| tests/snackbar/snackbar.browser.test.ts:412 > mx-snackbar timeout (S18) > should start the timer again on show() of an open snackbar
+AssertionError: expected [ false, false ] to deeply equal [ true, false ]
+FAIL  |browser/webkit (webkit)| tests/snackbar/snackbar.browser.test.ts:425 > mx-snackbar timeout (S18) > should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)
+AssertionError: expected [ undefined, false, false, 1 ] to deeply equal [ undefined, true, false, 1 ]
+Tests  2 failed | 126 passed | 12 skipped (140)
+
+== M4, show() of a closed snackbar swallows the platform's refusal
+-- chromium
+FAIL  |browser (chromium)| tests/snackbar/snackbar.browser.test.ts:212 > mx-snackbar closing (S10) > should throw on show() outside the document, as showPopover() does
+AssertionError: expected function to throw an error, but it didn't
+Tests  1 failed | 139 passed (140)
+-- firefox
+FAIL  |browser/firefox (firefox)| tests/snackbar/snackbar.browser.test.ts:212 > mx-snackbar closing (S10) > should throw on show() outside the document, as showPopover() does
+AssertionError: expected function to throw an error, but it didn't
+Tests  1 failed | 127 passed | 12 skipped (140)
+-- webkit
+FAIL  |browser/webkit (webkit)| tests/snackbar/snackbar.browser.test.ts:212 > mx-snackbar closing (S10) > should throw on show() outside the document, as showPopover() does
+AssertionError: expected function to throw an error, but it didn't
+Tests  1 failed | 127 passed | 12 skipped (140)
+
+== M5, the tooltip fires close whenever it leaves the document
+-- chromium
+FAIL  |browser (chromium)| tests/tooltip/tooltip.browser.test.ts:427 > mx-tooltip open state (T13) > should fire one close once closed and removed from the document in the same task (#840)
+AssertionError: expected [ false, 2 ] to deeply equal [ false, 1 ]
+FAIL  |browser (chromium)| tests/tooltip/tooltip.browser.test.ts:439 > mx-tooltip open state (T13) > should be closed with no close once removed from the document while open
+AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+Tests  2 failed | 138 passed (140)
+-- firefox
+FAIL  |browser/firefox (firefox)| tests/tooltip/tooltip.browser.test.ts:427 > mx-tooltip open state (T13) > should fire one close once closed and removed from the document in the same task (#840)
+AssertionError: expected [ false, 2 ] to deeply equal [ false, 1 ]
+FAIL  |browser/firefox (firefox)| tests/tooltip/tooltip.browser.test.ts:439 > mx-tooltip open state (T13) > should be closed with no close once removed from the document while open
+AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+Tests  2 failed | 126 passed | 12 skipped (140)
+-- webkit
+FAIL  |browser/webkit (webkit)| tests/tooltip/tooltip.browser.test.ts:427 > mx-tooltip open state (T13) > should fire one close once closed and removed from the document in the same task (#840)
+AssertionError: expected [ false, 2 ] to deeply equal [ false, 1 ]
+FAIL  |browser/webkit (webkit)| tests/tooltip/tooltip.browser.test.ts:439 > mx-tooltip open state (T13) > should be closed with no close once removed from the document while open
+AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+Tests  2 failed | 126 passed | 12 skipped (140)

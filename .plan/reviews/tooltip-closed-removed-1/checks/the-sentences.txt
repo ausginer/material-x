@@ -1,0 +1,61 @@
+Readings of ../probes/the-sentences.browser.test.ts.txt at 6c276289a, 2026-12-17, one engine at a time.
+Run from packages/material-x, with the probe copied into tests/tooltip/:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/the-sentences.browser.test.ts --reporter=default --silent=false
+"no close" counts the runs in which the tooltip is open again and has fired no close 40 ms later.
+
+== chromium
+busy 0 ms after close() | show() in a frame requested in the task | no close in 0 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a frame requested before the task | no close in 30 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a timer set in the task | no close in 0 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a timer due before the close | no close in 100 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a message posted in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a frame requested in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a frame requested before the task | no close in 8 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a timer set in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a timer due before the close | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a message posted in the task | no close in 0 of 100, shown in the same task 0
+mx-tooltip shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+persistent mx-rich-tooltip shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+mx-snackbar shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+native popover, moveBefore while open | has moveBefore true, open true, toggles 0
+
+== firefox
+busy 0 ms after close() | show() in a frame requested in the task | no close in 0 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a frame requested before the task | no close in 6 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a timer set in the task | no close in 0 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a timer due before the close | no close in 100 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a message posted in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a frame requested in the task | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a frame requested before the task | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a timer set in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a timer due before the close | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a message posted in the task | no close in 0 of 100, shown in the same task 0
+mx-tooltip shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+persistent mx-rich-tooltip shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+mx-snackbar shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+native popover, moveBefore while open | has moveBefore true, open true, toggles 0
+
+== webkit
+busy 0 ms after close() | show() in a frame requested in the task | no close in 0 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a frame requested before the task | no close in 8 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a timer set in the task | no close in 0 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a timer due before the close | no close in 100 of 100, shown in the same task 0
+busy 0 ms after close() | show() in a message posted in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a frame requested in the task | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a frame requested before the task | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a timer set in the task | no close in 0 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a timer due before the close | no close in 100 of 100, shown in the same task 0
+busy 40 ms after close() | show() in a message posted in the task | no close in 0 of 100, shown in the same task 0
+mx-tooltip shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown in the toggle of a menu closed by a press on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+persistent mx-rich-tooltip shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+mx-snackbar shown in the toggle of a menu closed by a press on a <div> | 10x open while held false, open after the release true
+native popover, moveBefore while open | has moveBefore false, open true, toggles 0

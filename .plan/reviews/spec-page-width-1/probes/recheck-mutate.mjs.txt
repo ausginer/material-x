@@ -1,0 +1,6 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const CSS = 'src/styles/spec.styles.css';
+const css = readFileSync(CSS, 'utf8');
+const old = "  /* The notice's address is longer than a narrow window's line, and breaks. */\n  overflow-wrap: break-word;\n  display: grid;";
+if (css.split(old).length !== 2) throw new Error('not once');
+writeFileSync(CSS, css.replace(old, () => '  display: grid;'));

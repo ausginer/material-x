@@ -1,0 +1,38 @@
+# Run 2026-12-17 on 16b3ec282 with the unit's tests: ../probes/idle-before-held.ts, beside other sessions' runs.
+
+firefox, load 0: networkidle 1777 ms, the held request not sent
+firefox, load 1: networkidle not in 8 s, the held request 820 ms
+firefox, load 2: networkidle not in 8 s, the held request 1007 ms
+firefox, load 3: networkidle not in 8 s, the held request 862 ms
+firefox, load 4: networkidle not in 8 s, the held request 908 ms
+firefox, load 5: networkidle not in 8 s, the held request 957 ms
+firefox, load 6: networkidle not in 8 s, the held request 825 ms
+firefox, load 7: networkidle not in 8 s, the held request 963 ms
+firefox, load 8: networkidle not in 8 s, the held request 1210 ms
+firefox, load 9: networkidle not in 8 s, the held request 785 ms
+firefox, load 10: networkidle not in 8 s, the held request 828 ms
+firefox, load 11: networkidle not in 8 s, the held request 1382 ms
+chromium, load 0: networkidle not in 8 s, the held request 399 ms
+chromium, load 1: networkidle not in 8 s, the held request 314 ms
+chromium, load 2: networkidle not in 8 s, the held request 398 ms
+chromium, load 3: networkidle not in 8 s, the held request 371 ms
+chromium, load 4: networkidle not in 8 s, the held request 512 ms
+chromium, load 5: networkidle not in 8 s, the held request 444 ms
+chromium, load 6: networkidle not in 8 s, the held request 622 ms
+chromium, load 7: networkidle not in 8 s, the held request 377 ms
+chromium, load 8: networkidle not in 8 s, the held request 416 ms
+chromium, load 9: networkidle not in 8 s, the held request 551 ms
+chromium, load 10: networkidle not in 8 s, the held request 452 ms
+chromium, load 11: networkidle not in 8 s, the held request 1621 ms
+webkit, load 0: networkidle not in 8 s, the held request 179 ms
+webkit, load 1: networkidle not in 8 s, the held request 211 ms
+webkit, load 2: networkidle not in 8 s, the held request 198 ms
+webkit, load 3: networkidle not in 8 s, the held request 192 ms
+webkit, load 4: networkidle not in 8 s, the held request 174 ms
+webkit, load 5: networkidle not in 8 s, the held request 226 ms
+webkit, load 6: networkidle not in 8 s, the held request 1277 ms
+webkit, load 7: networkidle not in 8 s, the held request 128 ms
+webkit, load 8: networkidle not in 8 s, the held request 145 ms
+webkit, load 9: networkidle not in 8 s, the held request 973 ms
+webkit, load 10: networkidle not in 8 s, the held request 793 ms
+webkit, load 11: networkidle not in 8 s, the held request 239 ms

@@ -1,0 +1,187 @@
+# spec-page.node.test.ts whole in Chromium at a8e91a93e, its six new rows and the totals
+
+ ✓ |rows| tests/rows/spec-page.node.test.ts:866 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on components/buttons at 320px 761ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:866 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on components/buttons at 600px 771ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:866 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on components/buttons at 840px 739ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:866 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px 546ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:866 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px 604ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:866 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px 693ms
+ Test Files  1 passed (1)
+      Tests  45 passed (45)
+
+# CI: verify run 50083457273 on a8e91a93e, passed. spec-page.node.test.ts: 45 of 45 rows in each of the chromium,
+# firefox and webkit jobs, with the 6 rows of #838.
+
+# The partial repairs, one engine at a time. Scripts: ../probes/mutations.sh.txt, mutate.mjs.txt, rows.config.ts.txt
+# "before" is the styles of c71a1d9f7.
+
+## unmutated
+chromium exit 0       Tests  6 passed | 39 skipped (45)
+firefox exit 0       Tests  6 passed | 39 skipped (45)
+webkit exit 0       Tests  6 passed | 39 skipped (45)
+## before
+ 1 file changed, 18 deletions(-)
+chromium exit 1       Tests  6 failed | 39 skipped (45)
+firefox exit 1       Tests  6 failed | 39 skipped (45)
+webkit exit 1       Tests  6 failed | 39 skipped (45)
+## titles-alone
+ 1 file changed, 1 deletion(-)
+chromium exit 1       Tests  6 failed | 39 skipped (45)
+firefox exit 1       Tests  6 failed | 39 skipped (45)
+webkit exit 1       Tests  6 failed | 39 skipped (45)
+## breaks-alone
+ 1 file changed, 17 deletions(-)
+chromium exit 1       Tests  6 failed | 39 skipped (45)
+firefox exit 1       Tests  6 failed | 39 skipped (45)
+webkit exit 1       Tests  6 failed | 39 skipped (45)
+## title-words-broken
+ 1 file changed, 1 insertion(+), 17 deletions(-)
+chromium exit 1       Tests  6 failed | 39 skipped (45)
+firefox exit 1       Tests  6 failed | 39 skipped (45)
+webkit exit 1       Tests  6 failed | 39 skipped (45)
+## anywhere
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+chromium exit 1       Tests  3 failed | 3 passed | 39 skipped (45)
+firefox exit 1       Tests  3 failed | 3 passed | 39 skipped (45)
+webkit exit 1       Tests  3 failed | 3 passed | 39 skipped (45)
+## overflow-hidden
+ 1 file changed, 4 insertions(+), 18 deletions(-)
+chromium exit 1       Tests  6 failed | 39 skipped (45)
+firefox exit 1       Tests  6 failed | 39 skipped (45)
+webkit exit 1       Tests  6 failed | 39 skipped (45)
+## no-headline-large
+ 1 file changed, 1 deletion(-)
+chromium exit 1       Tests  2 failed | 4 passed | 39 skipped (45)
+firefox exit 1       Tests  2 failed | 4 passed | 39 skipped (45)
+webkit exit 1       Tests  2 failed | 4 passed | 39 skipped (45)
+finished
+
+# What each failed row reads otherwise than it expects. Vitest prints an equal difference once for
+# several rows, so some rows here point to another one.
+
+before chromium
+  buttons 320px: documentOverflow,text,titleSize
+  buttons 600px: documentOverflow,text,titleSize
+  buttons 840px: documentOverflow,text,titleSize
+  bidirectionality-rtl 320px: documentOverflow,text,title,titleSize
+  bidirectionality-rtl 600px: text,titleSize
+  bidirectionality-rtl 840px: documentOverflow,text,title,titleSize
+before firefox
+  buttons 320px: documentOverflow,text,titleSize
+  buttons 600px: documentOverflow,text,titleSize
+  buttons 840px: documentOverflow,text,titleSize
+  bidirectionality-rtl 320px: documentOverflow,text,title,titleSize
+  bidirectionality-rtl 600px: text,titleSize
+  bidirectionality-rtl 840px: documentOverflow,text,title,titleSize
+before webkit
+  buttons 320px: documentOverflow,text,titleSize
+  buttons 600px: documentOverflow,text,titleSize
+  buttons 840px: documentOverflow,text,titleSize
+  bidirectionality-rtl 320px: documentOverflow,text,title,titleSize
+  bidirectionality-rtl 600px: text,titleSize
+  bidirectionality-rtl 840px: documentOverflow,text,title,titleSize
+titles-alone chromium
+  buttons 320px: documentOverflow,text
+  buttons 600px: documentOverflow,text
+  buttons 840px: documentOverflow,text
+  bidirectionality-rtl 320px: documentOverflow,text
+  bidirectionality-rtl 600px: text
+  bidirectionality-rtl 840px: documentOverflow,text
+titles-alone firefox
+  buttons 320px: documentOverflow,text
+  buttons 600px: documentOverflow,text
+  buttons 840px: documentOverflow,text
+  bidirectionality-rtl 320px: documentOverflow,text
+  bidirectionality-rtl 600px: text
+  bidirectionality-rtl 840px: documentOverflow,text
+titles-alone webkit
+  buttons 320px: documentOverflow,text
+  buttons 600px: documentOverflow,text
+  buttons 840px: documentOverflow,text
+  bidirectionality-rtl 320px: documentOverflow,text
+  bidirectionality-rtl 600px: text
+  bidirectionality-rtl 840px: documentOverflow,text
+breaks-alone chromium
+  buttons 320px: titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: as another row of this list
+  bidirectionality-rtl 600px: titleSize
+  bidirectionality-rtl 320px: documentOverflow,title,titleSize
+  bidirectionality-rtl 840px: documentOverflow,title,titleSize
+breaks-alone firefox
+  buttons 320px: titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: as another row of this list
+  bidirectionality-rtl 600px: titleSize
+  bidirectionality-rtl 320px: documentOverflow,title,titleSize
+  bidirectionality-rtl 840px: documentOverflow,title,titleSize
+breaks-alone webkit
+  buttons 320px: titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: as another row of this list
+  bidirectionality-rtl 600px: titleSize
+  bidirectionality-rtl 320px: documentOverflow,title,titleSize
+  bidirectionality-rtl 840px: title,titleSize
+title-words-broken chromium
+  buttons 320px: titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: as another row of this list
+  bidirectionality-rtl 600px: titleSize
+  bidirectionality-rtl 320px: title,titleSize
+  bidirectionality-rtl 840px: title,titleSize
+title-words-broken firefox
+  buttons 320px: titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: as another row of this list
+  bidirectionality-rtl 600px: titleSize
+  bidirectionality-rtl 320px: title,titleSize
+  bidirectionality-rtl 840px: title,titleSize
+title-words-broken webkit
+  buttons 320px: titleSize
+  buttons 600px: titleSize
+  buttons 840px: as another row of this list
+  bidirectionality-rtl 600px: titleSize
+  bidirectionality-rtl 320px: title,titleSize
+  bidirectionality-rtl 840px: title,titleSize
+anywhere chromium
+  buttons 320px: cells
+  buttons 600px: cells
+  buttons 840px: cells
+anywhere firefox
+  buttons 320px: cells
+  buttons 600px: cells
+  buttons 840px: cells
+anywhere webkit
+  buttons 320px: cells
+  buttons 600px: cells
+  buttons 840px: cells
+overflow-hidden chromium
+  buttons 320px: text,titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: text,titleSize
+  bidirectionality-rtl 320px: text,title,titleSize
+  bidirectionality-rtl 600px: text,titleSize
+  bidirectionality-rtl 840px: text,title,titleSize
+overflow-hidden firefox
+  buttons 320px: text,titleSize
+  buttons 600px: as another row of this list
+  buttons 840px: text,titleSize
+  bidirectionality-rtl 320px: text,title,titleSize
+  bidirectionality-rtl 600px: text,titleSize
+  bidirectionality-rtl 840px: text,title,titleSize
+overflow-hidden webkit
+  buttons 320px: text,titleSize
+  buttons 600px: text,titleSize
+  buttons 840px: text,titleSize
+  bidirectionality-rtl 320px: text,title,titleSize
+  bidirectionality-rtl 600px: text,titleSize
+  bidirectionality-rtl 840px: text,title,titleSize
+no-headline-large chromium
+  buttons 320px: as another row of this list
+  bidirectionality-rtl 320px: titleSize
+no-headline-large firefox
+  buttons 320px: as another row of this list
+  bidirectionality-rtl 320px: titleSize
+no-headline-large webkit
+  buttons 320px: as another row of this list
+  bidirectionality-rtl 320px: titleSize
