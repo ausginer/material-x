@@ -1,6 +1,6 @@
 # A button's own colour, size and shape win over its group's — plan
 
-**Planned 2026-12-19 by the architect, on `material-x/group-own-value-1`,** for #802 r1, decisions at `49d66c4c8`, requested by the coordinator. Read at `49d66c4c8`, which is `origin/main` `5c8e2e5b8` with the record commit of #802's registration. The finding's body is the contract, with `repo:RD-126` properties 4 and 5 as amended on this branch. This plan holds the readings, the design and the work list, and restates no property or witness. No decision is minted. The unit changes no public surface: `groupMembers`, `useChildren` and the receivers are package-internal (`RD-126` property 5), and the change of behaviour is what `RD-126` property 5 already requires. The design of the move and of the two classes is the proposal that the owner approved on 2026-12-16, with its second message of the same day. The coordinator relayed it from Mx Architect Explainer, and #802's properties 4 to 7 state it. _Amended 2026-12-19:_ since #802 r2, `repo:RD-194` is minted and the unit also changes the button family's public types, as [_The default keywords_](#the-default-keywords-amended-2026-12-19) says.
+**Planned 2026-12-19 by the architect, on `material-x/group-own-value-1`,** for #802 r1, decisions at `49d66c4c8`, requested by the coordinator. Read at `49d66c4c8`, which is `origin/main` `5c8e2e5b8` with the record commit of #802's registration. The finding's body is the contract, with `repo:RD-126` properties 4 and 5 as amended on this branch. This plan holds the readings, the design and the work list, and restates no property or witness. No decision is minted. The unit changes no public surface: `groupMembers`, `useChildren` and the receivers are package-internal (`RD-126` property 5), and the change of behaviour is what `RD-126` property 5 already requires. The design of the move and of the two classes is the proposal that the owner approved on 2026-12-16, with its second message of the same day. The coordinator relayed it from Mx Architect Explainer, and #802's properties 4 to 7 state it. _Amended 2026-12-19:_ since #802 r2, `repo:RD-194` is minted and the unit also changes the button family's public types, as [_The default keywords_](#the-default-keywords-amended-2026-12-19) says. _Amended again 2026-12-19:_ since #802 r3, `repo:RD-195` is minted and the unit also changes what the site's controls of the button family offer, as [_The site's controls_](#the-sites-controls-amended-2026-12-19) says.
 
 ## Readings
 
@@ -147,7 +147,41 @@ Then the note's _Open_ and _Verification_ are brought up to date, #868's descrip
 - A reading of the types, the `@attr` lines and the stories of the nine elements, for #802's property 8, and of the seven pages, for its property 3.
 - The mutations of these _Checks_, run again.
 
+## The site's controls (amended 2026-12-19)
+
+**Amended 2026-12-19 by the architect,** for #802 r3, on finding `reviewer-1` of #868's [feature proof](../reviews/group-own-value-1/feature-proof-claude.md) at `83d374cfa`, relayed by the coordinator. Read at `a5141b300`. [`repo:RD-195`](../decisions/RD-195.md) decides what a control of a component page offers once a default has a keyword, and supersedes two clauses of `repo:RD-172`. This section holds the readings, the design and the work, and restates no property and no witness.
+
+### Readings
+
+15. **The site builds each control from the manifest.** `readControls` in `packages/site/src/components/declarations.ts` gives a union attribute the absence first, `{ value: null }` with the entry's label or _Default_, then one choice for each literal of the type. `pages.ts` passes it the entry's `absences`, and the variants and the playground's selection come from the same controls. `checkContent` in `content.ts` checks only that each attribute that `omitted` and `absences` name is declared, and `ContentFacts` gives it the attributes' names without their types.
+16. **The button family's entries.** `buttons.ts`, `icon-buttons.ts`, `split-button.ts` and `button-groups.ts` in `packages/site/src/components/content/` name `color`'s absence _Filled_ and `size`'s _Small_, and `icon-buttons.ts` names `width`'s _Default_. None names `shape`. Their subjects, `mx-button`, `mx-icon-button`, `mx-split-button` and `mx-button-group`, each declare `color`, `size` and `shape` with `filled`, `small` and `round` among the literals. No playground markup writes `filled`, `small` or `round`: `buttons.ts` and `button-groups.ts` write `size="medium"`.
+17. **The failure.** At `83d374cfa`, CC5's fixture row, CC6's first row and CC7's first row fail in the three engines (CI's `verify` `50509609012`), because each of the four pages offers _Filled_ and _Small_ twice. _Default_ and _Round_ for one shape were already on these pages at `5c8e2e5b8`, and CC7 expected them.
+18. **The other entries** name the absences of attributes that #872 lists, none of which has a default's keyword at `a5141b300`, so `RD-195` property 3 keeps their choices as they are.
+
+### Design
+
+- **The entry** names the default's keyword of each attribute that has one, in a field of `ContentEntry` that the implementer names. The four entries of reading 16 name `filled`, `small` and `round` for `color`, `size` and `shape`, and drop the labels of `color`'s and `size`'s absence. `icon-buttons.ts` keeps `width`'s.
+- **`readControls`** takes the entry's defaults. For an attribute with one, it gives one choice for each literal in the type's order, and the default's choice has the value `null`, so the playground's selection, its removal of the attribute and the variants follow from the choices as they do now. For any other attribute, the choices are as they are now.
+- **The build's checks** of `RD-195` property 6 go where the implementer chooses: `checkContent` with the attributes' types in `ContentFacts`, or the step that builds the controls. Each message names the component, the attribute and the entry's file, as `checkContent`'s other messages do.
+- **The rows** of #802's property 9 change CC5 to CC7 in place and add their cases to CC11.
+
+### Work
+
+One commit after `a5141b300`: the entries, `readControls`, the build's checks and the rows. Then `RD-195`'s status sentence gets _"**Implemented** by #868"_ for #802's part, in a commit of its own (`documentation.md` §6), and the note's _What the unit holds_, _Verification_ and _Open_ are brought up to date.
+
+### Checks
+
+- Each row of #802's property 9 that reads the controls or the variants fails with a `readControls` that ignores the entry's defaults, the absence first as at `83d374cfa`. Each new CC11 row fails with its check removed. The note records the readings.
+- The site's rows, its typecheck, and the format and lint of each changed file. No visual row of material-x changes.
+
+### The review owes
+
+- #802 r3 and `repo:RD-195`, at the reviewed commit.
+- A reading of the four entries and of `readControls` and the build's checks, for `RD-195` properties 1 to 4 and 6.
+- The mutations of these _Checks_, run again, and `verify` passing on the head in the three engines.
+
 ## Revisions
 
 - **2026-12-19** — written.
 - **2026-12-19** — amended for #802 r2 and `repo:RD-194`: _The default keywords_, and a note in the introduction, in _Rejected_ and in _Not in scope_.
+- **2026-12-19** — amended for #802 r3 and `repo:RD-195`: _The site's controls_, and a note in the introduction.
