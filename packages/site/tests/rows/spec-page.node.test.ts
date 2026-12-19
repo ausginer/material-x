@@ -1150,12 +1150,19 @@ describe('#850: the message of a copy is in the window', () => {
     }
   });
 
-  /** Whether the page's status is open, its message, and its close button. */
+  /**
+   * Whether the page's status is open, its message, and what its close button
+   * draws: its icon's name, whether the page's icon font request names it, and
+   * the fill of its container. The rows refuse the font, so the request is what
+   * says whether the icon draws its glyph.
+   */
   function readMessage(page: Page) {
     return page.evaluate(() => {
       const status = document.querySelector<HTMLElement & { open: boolean }>(
         '.copy-status',
       )!;
+      const close = status.querySelector<HTMLElement>('[slot="close"]');
+      const icon = close?.textContent.trim();
 
       return {
         open: status.open,
@@ -1163,11 +1170,32 @@ describe('#850: the message of a copy is in the window', () => {
           .filter(({ nodeType }) => nodeType === Node.TEXT_NODE)
           .map(({ textContent }) => textContent)
           .join(''),
-        closable: status.querySelector('[slot="close"]') !== null,
+        close: close && {
+          label: close.ariaLabel,
+          icon,
+          requested: new URL(
+            document.querySelector<HTMLLinkElement>(
+              'link[href*="icon_names="]',
+            )!.href,
+          ).searchParams
+            .get('icon_names')!
+            .split(',')
+            .includes(icon!),
+          container: getComputedStyle(
+            close.shadowRoot!.querySelector('[part="impl"]')!,
+          ).backgroundColor,
+        },
       };
     });
   }
 
+  /** Material's close icon, on a standard icon button, which has no fill. */
+  const CLOSE = {
+    label: 'Close',
+    icon: 'close',
+    requested: true,
+    container: 'rgba(0, 0, 0, 0)',
+  };
   const TOKEN = `[data-token="${RAIL_TOKEN}"]`;
   const FAILURES = [
     {
@@ -1208,7 +1236,7 @@ describe('#850: the message of a copy is in the window', () => {
         await expect(readMessage(page)).resolves.toEqual({
           message,
           open: true,
-          closable: true,
+          close: CLOSE,
         });
         await page.locator('.copy-status [slot="close"]').click();
         await expect(readMessage(page)).resolves.toMatchObject({ open: false });
@@ -1221,7 +1249,7 @@ describe('#850: the message of a copy is in the window', () => {
         await expect(readMessage(page)).resolves.toEqual({
           message: `Copied ${RAIL_TOKEN}`,
           open: true,
-          closable: false,
+          close: null,
         });
         await expect
           .poll(async () => (await readMessage(page)).open, { timeout: 8000 })

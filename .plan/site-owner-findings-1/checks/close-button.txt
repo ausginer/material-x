@@ -1,0 +1,101 @@
+recheck-1 of #861's feature-proof recheck: the close button of a failure's message, and the rows that read what it draws.
+Read on 2026-12-19 in slot e, on repo/site-owner-findings-1 at 96ed9ff24 with the repair in the working tree, in Chromium:
+  aube exec just build                                                     (packages/site)
+  MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts -t "should keep the message of"
+Each mutation was applied to packages/site/src, the site built again, and the two rows of #850 property 6 run.
+
+== The repair ==
+build exit 0
+      Tests  2 passed | 60 skipped (62)
+
+== Mutation 1: the head's sources (no color="standard", no close in the request) ==
+The diff from the head 96ed9ff24 in packages/site/src: none (the repair reverted).
+build exit 0
+ ❯ |rows| tests/rows/spec-page.node.test.ts (62 tests | 2 failed | 60 skipped)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+Each row, at spec-page.node.test.ts:1235:
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+    ...
+  }
+      Tests  2 failed | 60 skipped (62)
+
+== Mutation 2: the button has no color="standard" ==
+diff --git a/packages/site/src/layouts/Page.astro b/packages/site/src/layouts/Page.astro
+index e3fe8a98f..b9212de89 100644
+--- a/packages/site/src/layouts/Page.astro
++++ b/packages/site/src/layouts/Page.astro
+@@ -75,6 +75,8 @@ const icons = [
+     'verified',
+     'visibility',
+     'widgets',
++    // The close button of a failed copy's message, which a script adds.
++    'close',
+     ...[...columns.now, ...columns.next, ...columns.later, ...shipped].flatMap(
+       ({ icon }) => (icon ? [icon] : []),
+     ),
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5323ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5292ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1222 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1222 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      Tests  2 failed | 60 skipped (62)
+
+== Mutation 3: the request names no close icon ==
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..bc4adf490 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -49,6 +49,7 @@ export function announceFailure(document: Document, message: string): void {
+   const close = document.createElement('mx-icon-button');
+   const icon = document.createElement('mx-icon');
+   icon.textContent = 'close';
++  close.setAttribute('color', 'standard');
+   close.slot = 'close';
+   close.ariaLabel = 'Close';
+   close.append(icon);
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5496ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5470ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1222 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+-     "requested": true,
++     "requested": false,
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1222 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+-     "requested": true,
++     "requested": false,
+      Tests  2 failed | 60 skipped (62)
+
+== The repair: spec-page and components, whole files ==
+RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+
+ Test Files  2 passed (2)
+      Tests  175 passed (175)
+   Start at  15:18:57
+   Duration  344.69s (tests 98%, import 2%)
+
+== The repair's drawing, with the fonts (the recheck's probe recheck-close-zoom.ts, 3x) ==
+{"engine":"chromium","read":{"attrs":["color=standard","slot=close","aria-label=Close"],"iconFont":"\"Material Symbols Outlined\"","check":true,"ligatureWidth":{"close":24.515625,"check":24.515625}}}
+Screenshot: close-repaired-chromium.png

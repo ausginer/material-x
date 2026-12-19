@@ -67,6 +67,36 @@ The first run read the rows of property 6 in a form that pressed the close butto
 - `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the 7 changed files: no error. ESLint ignores the `.astro` files. `just typecheck` in `packages/site`: 0 errors.
 - Not run here: Firefox and WebKit, which CI runs. Property 5 needs #844's repair in those engines, which the merge brings.
 
+## Repair of the recheck's `recheck-1`
+
+**Implemented on 2026-12-19 by the implementer,** on the coordinator's task: `recheck-1` of the [recheck](../reviews/site-owner-findings-1/feature-proof-recheck-claude.md) at `848312908`, read at `96ed9ff24`, with #848 r0, #849 r0 and #850 r1 and decisions at `45b1ae626`.
+
+### What changed
+
+- **The button.** `announceFailure` in `src/spec/status.ts` gives the close button `color="standard"`, as `mx-snackbar`'s documentation draws it, so it has no filled container.
+- **The icon.** `close` is in the icons that `src/layouts/Page.astro` requests from Material Symbols. A script adds the button, so no built page has its `mx-icon`, and the list names it by hand. Without it, the font has no `close` glyph, and the icon draws the first letter of the word.
+- **The rows.** In `#850`'s describe, `readMessage` reads what the close button draws, where it read only that the button is there. It reads the button's `aria-label`, its icon's name, whether the page's `icon_names` request names that icon, and the background colour of the button's `impl` part. The rows refuse the font, so the request is what says whether the icon draws its glyph. Both rows of property 6 expect `{ label: 'Close', icon: 'close', requested: true, container: 'rgba(0, 0, 0, 0)' }`, and `null` for the message of a copy that worked.
+
+**Discrimination** in Chromium ([transcript](checks/close-button.txt)):
+
+| Mutation | Fails |
+| --- | --- |
+| The sources of `96ed9ff24` | both rows of property 6, on `container` (`rgb(177, 209, 138)`) and `requested` |
+| The button without `color="standard"` | both rows, on `container` |
+| The request without `close` | both rows, on `requested` |
+
+**The drawing** in Chromium, with the fonts, with the recheck's `recheck-close-zoom.ts`: the button has `color=standard`, `document.fonts.check` is true for `close`, and the text "close" is one glyph 24.5px wide, as "check" is. The [screenshot](checks/close-repaired-chromium.png) shows the close icon with no container.
+
+### Verification
+
+- `spec-page.node.test.ts` and `components.node.test.ts` in Chromium: 175 of 175 rows, CG4's check of every icon included.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the two changed `.ts` files: no error. ESLint ignores the `.astro` file. `just typecheck` in `packages/site`: 0 errors.
+- Not run here: Firefox and WebKit, which CI runs, and which the recheck reads next.
+
+### With #857
+
+#857, open, makes the site serve its own icon font and checks the icons from the built pages. The `icon_names` link that the rows read goes away there, and a built page has no close button. Whichever of #857 and #861 merges second moves `close` into #857's list and makes `readMessage` read whether the served font holds the icon.
+
 ## Not read
 
 - Firefox and WebKit, which CI runs.

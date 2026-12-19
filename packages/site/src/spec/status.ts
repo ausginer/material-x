@@ -49,6 +49,7 @@ export function announceFailure(document: Document, message: string): void {
   const close = document.createElement('mx-icon-button');
   const icon = document.createElement('mx-icon');
   icon.textContent = 'close';
+  close.setAttribute('color', 'standard');
   close.slot = 'close';
   close.ariaLabel = 'Close';
   close.append(icon);
