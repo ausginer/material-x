@@ -1,0 +1,37 @@
+The recheck's readings of V8 at 820ea3539, made on 2026-12-19.
+
+Row: tests/dialog/dialog.visual.browser.test.ts, "should match a scrolled
+full-screen dialog in forced colors (V8)". Image:
+dialog-full-screen-scrolled-forced-colors-chromium-linux.png.
+
+Images, by sha1:
+  baseline at 820ea3539                          2357f17433195362644b8fc36f13f2b7030f45a4
+  #874's image at 5d9419a57                      d6bf4818cc2f5ab53074e6cc9b13be0c14ae22a6
+  verify 50500348421 (f6ef3044d), chromium actual d6bf4818cc2f5ab53074e6cc9b13be0c14ae22a6
+  verify 50508399133 (820ea3539), chromium actual d6bf4818cc2f5ab53074e6cc9b13be0c14ae22a6
+  local, head, subpixel fontconfig, actual       d6bf4818cc2f5ab53074e6cc9b13be0c14ae22a6
+
+Pixel comparison (probes/png-compare.mjs.txt, split into png.mjs and cmp.mjs):
+  baseline against #874's image: 412x915 both; 782 pixels differ, box x 40..104,
+    y 65..148, the labels "Location" and "Starts". Read at 4x: the same glyphs at
+    the same place and in the same colour; #874's are drawn with coloured
+    (subpixel) edges, the baseline's grayscale.
+  local head against #874's image: 0 pixels differ.
+
+verify 50508399133 (pull_request, head 820ea3539):
+  chromium: failure. Test Files 1 failed | 386 passed (387); Tests 1 failed |
+    13891 passed | 36 skipped. The one failure is V8, "780 pixels (ratio 0.01)
+    differ".
+  firefox: success. Test Files 275 passed | 2 skipped (277).
+  webkit: success. Test Files 274 passed | 3 skipped (277).
+
+Local, Chromium alone, in a detached scratch worktree at 820ea3539 (removed after),
+with the built workspace packages copied from slot j, in packages/material-x:
+  MX_TEST_VISUAL=1 MX_TEST_ENGINES=chromium FONTCONFIG_FILE=<the implementer's
+  probes/subpixel-fonts.conf.txt> aube exec vitest run -c vitest.config.ts \
+    --project 'visual*' tests/dialog/dialog.visual.browser.test.ts -t V8
+  head 820ea3539: 1 failed | 7 skipped. The actual image is byte-identical to
+    #874's image and to CI's, and differs from the baseline in the 782 pixels above.
+  the four sheets at 66437f1e8 (field.styles.css, outlined.styles.css, the
+    select's main.styles.css, the text field's input.styles.css; restored after):
+    1 passed | 7 skipped, so the image matches the baseline.
