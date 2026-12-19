@@ -23,20 +23,46 @@ export const STARTING_SELECTION: Selection = {
   variant: STARTING_VARIANT,
 };
 
-const { seed: pageSeed, variant: pageVariant } =
-  document.documentElement.dataset;
+/** The selection of the theme that the head's script applied to the page. */
+function readPageSelection(): Selection {
+  const { seed, variant } = document.documentElement.dataset;
+
+  return SEEDS.some(({ id }) => id === seed) &&
+    VARIANTS.some(({ id }) => id === variant)
+    ? { seed: seed!, variant: variant! }
+    : STARTING_SELECTION;
+}
+
+let pageSelection = readPageSelection();
+
+export const selection: Signal<Selection> = signal(pageSelection);
 
 /**
- * The selection of the theme that the head's script applied to the page, until
- * `picker.ts` reads the stored one.
+ * Whether `value` is the selection of the theme that the head's script applied
+ * to the page as it loaded or was restored, which neither `picker.ts` nor the
+ * visitor has replaced.
  */
-export const initialSelection: Selection =
-  SEEDS.some(({ id }) => id === pageSeed) &&
-  VARIANTS.some(({ id }) => id === pageVariant)
-    ? { seed: pageSeed!, variant: pageVariant! }
-    : STARTING_SELECTION;
+export function isPageSelection(value: Selection): boolean {
+  return value === pageSelection;
+}
 
-export const selection: Signal<Selection> = signal(initialSelection);
+// A page that the browser restores from its back/forward cache takes the theme
+// that the head's script applied again (#807). It is the page's selection, so
+// Home's bar doesn't take it for a pick and load the picker, and an unchanged
+// one changes nothing.
+addEventListener('pageshow', ({ persisted }) => {
+  if (persisted) {
+    const restored = readPageSelection();
+
+    if (
+      restored.seed !== selection.value.seed ||
+      restored.variant !== selection.value.variant
+    ) {
+      pageSelection = restored;
+      selection.value = restored;
+    }
+  }
+});
 
 const seed = computed(() =>
   SEEDS.find(({ id }) => id === selection.value.seed)!,

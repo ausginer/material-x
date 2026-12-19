@@ -16,7 +16,7 @@ import {
 import controlsCSS from './controls.styles.css?inline';
 import {
   bindControls,
-  initialSelection,
+  isPageSelection,
   selection,
   STARTING_SELECTION,
   type Selection,
@@ -84,7 +84,7 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
   const { style } = document.documentElement;
 
   // A seed or a variant picked in Home's bar, which loads this module, stands.
-  if (selection.value === initialSelection) {
+  if (isPageSelection(selection.value)) {
     selection.value = readSelection(data);
   }
 

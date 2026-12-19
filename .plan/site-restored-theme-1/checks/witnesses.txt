@@ -1,0 +1,39 @@
+# The implementer's runs of tests/rows/back-forward-cache.node.test.ts, Chromium with its
+# back/forward cache on, 2026-12-19, on repo/site-restored-theme-1 from main at 5c8e2e5b8.
+
+## packages/site/src as on main at 5c8e2e5b8, the row in place
+❯ |rows| tests/rows/back-forward-cache.node.test.ts (6 tests | 4 failed) 17481ms
+     × should show a theme and a scheme picked on another page at / 5052ms
+     × should show the default theme and the system's scheme reset on another page at / 3102ms
+     × should show a theme and a scheme picked on another page at /roadmap/ 2586ms
+     × should show the default theme and the system's scheme reset on another page at /roadmap/ 2227ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+(The two failures not listed are the same two rows at /roadmap/; the passing two are the
+"request nothing" rows, which hold on main and guard the repair.)
+
+## This branch's packages/site/src
+✓ |rows| tests/rows/back-forward-cache.node.test.ts:245 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 2572ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:269 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 2292ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:296 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 2018ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:245 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 1819ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:269 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 1711ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:296 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 1316ms
+ Test Files  4 passed (4)
+      Tests  135 passed (135)
+(With tests/rows/picker.node.test.ts, home.node.test.ts and scheme.node.test.ts in the same run.)
+
+## Mutation: controls.ts's pageshow listener sets every restored selection, unchanged ones
+## included, and doesn't mark it as the page's
+✓ |rows| tests/rows/back-forward-cache.node.test.ts:245 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 1105ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:269 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 982ms
+ × |rows| tests/rows/back-forward-cache.node.test.ts:296 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 1049ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:245 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 809ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:269 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 782ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:296 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 915ms
+AssertionError: expected 2 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 2
