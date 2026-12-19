@@ -1,0 +1,338 @@
+Mutation readings, feature proof of #865 at 9ae75706bacc2feba9053173366f84d41e2e3b52, 2026-12-19.
+Run locally, one engine at a time: MX_TEST_ENGINES=<engine> aube exec just test <files> --reporter=json.
+Definitions: ../probes/mutations.md.txt
+
+=== M1/chromium: 178 passed, 12 failed
+  x mx-text-field default value in the root (#742) should serialize the value attribute as the inner field's default value at upgrade
+  x mx-text-field default value in the root (#742) should serialize a change of the value attribute while the value is clean
+  x mx-text-field default value in the root (#742) should serialize a change of the value attribute while the value is dirty
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root when a script sets the value
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root when the user edits the value
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root through a form reset
+  x mx-multiline-text-field default value in the root (#742) should serialize the value attribute as the inner field's default value at upgrade
+  x mx-multiline-text-field default value in the root (#742) should serialize a change of the value attribute while the value is clean
+  x mx-multiline-text-field default value in the root (#742) should serialize a change of the value attribute while the value is dirty
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root when a script sets the value
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root when the user edits the value
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root through a form reset
+
+=== M2/chromium: 188 passed, 2 failed
+  x mx-text-field default value in the root (#742) should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean
+  x mx-multiline-text-field default value in the root (#742) should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean
+
+=== M3/chromium: 299 passed, 1 failed
+  x mx-slider default value in the root (#778) should count its steps from min, not from the value attribute, also in its serialized root
+
+=== M4/chromium: 293 passed, 7 failed
+  x mx-slider default value in the root (#778) should serialize the value attribute as the range's at upgrade
+  x mx-slider default value in the root (#778) should serialize a change of the value attribute
+  x mx-slider default value in the root (#778) should keep the value attribute in the root when a script sets the value
+  x mx-slider default value in the root (#778) should keep the value attribute in the root when the user moves the handle
+  x mx-slider default value in the root (#778) should keep the value attribute in the root through a form reset
+  x mx-slider default value in the root (#778) should parse its serialized root to its value above 100 and within max
+  x mx-slider default value in the root (#778) should count its steps from min, not from the value attribute, also in its serialized root
+
+=== M5/chromium: 21 passed, 29 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-slider  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider value="30" (#778) should stay its value through a later change of the value attribute
+  x a prerendered text field emptied before its upgrade (#778) should stay empty after the upgrade
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=email field at the end of the value
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=number field at the end of the value
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-text-field before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-multiline-text-field before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+
+=== M6/chromium: 15 passed, 3 failed
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+
+=== M7/chromium: 30 passed, 2 failed
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+
+=== M8/chromium: 30 passed, 2 failed
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+
+=== M9/chromium: 25 passed, 7 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value in the task that defines it
+  x a prerendered text field emptied before its upgrade (#778) should stay empty after the upgrade
+
+=== M10/chromium: 26 passed, 6 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+
+=== M11/chromium: 49 passed, 1 failed
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+
+=== M12/chromium: 30 passed, 2 failed
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=email field at the end of the value
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=number field at the end of the value
+
+=== M1/firefox: 178 passed, 12 failed
+  x mx-text-field default value in the root (#742) should serialize the value attribute as the inner field's default value at upgrade
+  x mx-text-field default value in the root (#742) should serialize a change of the value attribute while the value is clean
+  x mx-text-field default value in the root (#742) should serialize a change of the value attribute while the value is dirty
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root when a script sets the value
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root when the user edits the value
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root through a form reset
+  x mx-multiline-text-field default value in the root (#742) should serialize the value attribute as the inner field's default value at upgrade
+  x mx-multiline-text-field default value in the root (#742) should serialize a change of the value attribute while the value is clean
+  x mx-multiline-text-field default value in the root (#742) should serialize a change of the value attribute while the value is dirty
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root when a script sets the value
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root when the user edits the value
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root through a form reset
+
+=== M2/firefox: 188 passed, 2 failed
+  x mx-text-field default value in the root (#742) should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean
+  x mx-multiline-text-field default value in the root (#742) should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean
+
+=== M3/firefox: 237 passed, 1 failed
+  x mx-slider default value in the root (#778) should count its steps from min, not from the value attribute, also in its serialized root
+
+=== M4/firefox: 231 passed, 7 failed
+  x mx-slider default value in the root (#778) should serialize the value attribute as the range's at upgrade
+  x mx-slider default value in the root (#778) should serialize a change of the value attribute
+  x mx-slider default value in the root (#778) should keep the value attribute in the root when a script sets the value
+  x mx-slider default value in the root (#778) should keep the value attribute in the root when the user moves the handle
+  x mx-slider default value in the root (#778) should keep the value attribute in the root through a form reset
+  x mx-slider default value in the root (#778) should parse its serialized root to its value above 100 and within max
+  x mx-slider default value in the root (#778) should count its steps from min, not from the value attribute, also in its serialized root
+
+=== M5/firefox: 21 passed, 29 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-slider  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider value="30" (#778) should stay its value through a later change of the value attribute
+  x a prerendered text field emptied before its upgrade (#778) should stay empty after the upgrade
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=email field at the end of the value
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=number field at the end of the value
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-text-field before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-multiline-text-field before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+
+=== M6/firefox: 15 passed, 3 failed
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+
+=== M7/firefox: 30 passed, 2 failed
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+
+=== M8/firefox: 30 passed, 2 failed
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+
+=== M9/firefox: 25 passed, 7 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value in the task that defines it
+  x a prerendered text field emptied before its upgrade (#778) should stay empty after the upgrade
+
+=== M10/firefox: 26 passed, 6 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+
+=== M11/firefox: 49 passed, 1 failed
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+
+=== M12/firefox: 30 passed, 2 failed
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=email field at the end of the value
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=number field at the end of the value
+
+=== M1/webkit: 178 passed, 12 failed
+  x mx-text-field default value in the root (#742) should serialize the value attribute as the inner field's default value at upgrade
+  x mx-text-field default value in the root (#742) should serialize a change of the value attribute while the value is clean
+  x mx-text-field default value in the root (#742) should serialize a change of the value attribute while the value is dirty
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root when a script sets the value
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root when the user edits the value
+  x mx-text-field default value in the root (#742) should keep the value attribute in the root through a form reset
+  x mx-multiline-text-field default value in the root (#742) should serialize the value attribute as the inner field's default value at upgrade
+  x mx-multiline-text-field default value in the root (#742) should serialize a change of the value attribute while the value is clean
+  x mx-multiline-text-field default value in the root (#742) should serialize a change of the value attribute while the value is dirty
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root when a script sets the value
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root when the user edits the value
+  x mx-multiline-text-field default value in the root (#742) should keep the value attribute in the root through a form reset
+
+=== M2/webkit: 188 passed, 2 failed
+  x mx-text-field default value in the root (#742) should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean
+  x mx-multiline-text-field default value in the root (#742) should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean
+
+=== M3/webkit: 237 passed, 1 failed
+  x mx-slider default value in the root (#778) should count its steps from min, not from the value attribute, also in its serialized root
+
+=== M4/webkit: 231 passed, 7 failed
+  x mx-slider default value in the root (#778) should serialize the value attribute as the range's at upgrade
+  x mx-slider default value in the root (#778) should serialize a change of the value attribute
+  x mx-slider default value in the root (#778) should keep the value attribute in the root when a script sets the value
+  x mx-slider default value in the root (#778) should keep the value attribute in the root when the user moves the handle
+  x mx-slider default value in the root (#778) should keep the value attribute in the root through a form reset
+  x mx-slider default value in the root (#778) should parse its serialized root to its value above 100 and within max
+  x mx-slider default value in the root (#778) should count its steps from min, not from the value attribute, also in its serialized root
+
+=== M5/webkit: 21 passed, 29 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-slider  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider  (#778) should stay its value through a later change of the value attribute
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider value="30" (#778) should stay its value through a later change of the value attribute
+  x a prerendered text field emptied before its upgrade (#778) should stay empty after the upgrade
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=email field at the end of the value
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=number field at the end of the value
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-text-field before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-multiline-text-field before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+
+=== M6/webkit: 15 passed, 3 failed
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+  x a restore of a prerendered element (#778) should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+
+=== M7/webkit: 30 passed, 2 failed
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+
+=== M8/webkit: 30 passed, 2 failed
+  x the selection in a prerendered mx-text-field (#778) should keep a backward selection and the focus through the upgrade
+  x the selection in a prerendered mx-multiline-text-field (#778) should keep a backward selection and the focus through the upgrade
+
+=== M9/webkit: 25 passed, 7 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider  (#778) should be its value in the task that defines it
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value in the task that defines it
+  x a prerendered text field emptied before its upgrade (#778) should stay empty after the upgrade
+
+=== M10/webkit: 26 passed, 6 failed
+  x a value entered in a prerendered mx-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider  (#778) should be its value, its form value and what it draws after the upgrade, with no event
+  x a value entered in a prerendered mx-slider value="30" (#778) should be its value, its form value and what it draws after the upgrade, with no event
+
+=== M11/webkit: 49 passed, 1 failed
+  x a restore of a prerendered element (#778) should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+
+=== M12/webkit: 30 passed, 2 failed
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=email field at the end of the value
+  x the caret in a prerendered mx-text-field without a selection (#778) should put the next key of a type=number field at the end of the value
+
+=== site:M1+M5+S1/chromium: 95 passed, 8 failed
+  x PL-3: no jump and no flash, on the fixture should draw /values/, off, as upgraded
+  x PL-3: no jump and no flash, on the fixture should draw /values/, held, as upgraded
+  x #742: the value of a text field before the upgrade, on the fixture should give each inner field its host's value attribute, off
+  x #742: the value of a text field before the upgrade, on the fixture should draw the multiline field's value on two lines, off
+  x #742: the value of a text field before the upgrade, on the fixture should give each inner field its host's value attribute, held
+  x #742: the value of a text field before the upgrade, on the fixture should draw the multiline field's value on two lines, held
+  x #778: a pointer on a prerendered slider, on the fixture should scroll the page under a finger from the range, keep its value, and take a key
+  x SP10: the tree should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+
+=== site:S2/chromium: 102 passed, 1 failed
+  x SP10: the tree should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+
+=== site:M1+M5/firefox: 94 passed, 7 failed, 2 skipped
+  x PL-3: no jump and no flash, on the fixture should draw /values/, off, as upgraded
+  x PL-3: no jump and no flash, on the fixture should draw /values/, held, as upgraded
+  x #742: the value of a text field before the upgrade, on the fixture should give each inner field its host's value attribute, off
+  x #742: the value of a text field before the upgrade, on the fixture should draw the multiline field's value on two lines, off
+  x #742: the value of a text field before the upgrade, on the fixture should give each inner field its host's value attribute, held
+  x #742: the value of a text field before the upgrade, on the fixture should draw the multiline field's value on two lines, held
+  x SP10: the tree should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+
+=== site:S2/firefox: 100 passed, 1 failed, 2 skipped
+  x SP10: the tree should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+
+=== site:M1+M5/webkit: 94 passed, 7 failed, 2 skipped
+  x PL-3: no jump and no flash, on the fixture should draw /values/, off, as upgraded
+  x PL-3: no jump and no flash, on the fixture should draw /values/, held, as upgraded
+  x #742: the value of a text field before the upgrade, on the fixture should give each inner field its host's value attribute, off
+  x #742: the value of a text field before the upgrade, on the fixture should draw the multiline field's value on two lines, off
+  x #742: the value of a text field before the upgrade, on the fixture should give each inner field its host's value attribute, held
+  x #742: the value of a text field before the upgrade, on the fixture should draw the multiline field's value on two lines, held
+  x SP10: the tree should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+
+=== site:S2/webkit: 100 passed, 1 failed, 2 skipped
+  x SP10: the tree should apply the text typed in the prerendered filter before the page’s scripts ran (#778)
+
+Unmutated, Chromium:
+  packages/material-x, 18 files (tests/press-target.browser.test.ts tests/aria-own-value.browser.test.ts tests/traits-baseline.browser.test.ts tests/validatable.browser.test.ts tests/slotted-content.browser.test.ts tests/fieldset-disabled.browser.test.ts tests/entered-value.browser.test.ts tests/core/polyfills/has-slotted.browser.test.ts tests/form-state-restore.browser.test.ts tests/text-field/text-field.browser.test.ts tests/reduced-motion.browser.test.ts tests/icon/icon.browser.test.ts tests/slider/slider.spec.browser.test.ts tests/text-field/field-rtl.spec.browser.test.ts tests/slider/slider.browser.test.ts tests/text-field/text-field.spec.browser.test.ts tests/forced-colors/forced-colors.spec.browser.test.ts tests/custom-states-collected.browser.test.ts): 2068 passed, 13 skipped.
+  packages/site, tests/rows/snapshot-fixture.node.test.ts tests/rows/spec-page.node.test.ts tests/rows/snapshot.node.test.ts: 166 passed.

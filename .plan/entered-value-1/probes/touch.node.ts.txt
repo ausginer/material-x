@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+import { readFile } from 'node:fs/promises';
+const cases = JSON.parse(await readFile(process.argv[2]!, 'utf8'));
+for (const [label, html] of Object.entries(cases) as [string, string][]) {
+  for (const [ctxName, options] of [['phone', { isMobile: true, hasTouch: true }], ['mouse', {}]] as const) {
+    const b = await chromium.launch({ channel: 'chromium' });
+    const p = await (await b.newContext({ viewport: { width: 400, height: 600 }, ...options })).newPage();
+    await p.route('http://x.test/', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><div style="height:200px"></div>' + html + '<div style="height:3000px"></div>' }));
+    await p.goto('http://x.test/');
+    const read = () => p.evaluate(() => { const e = document.querySelector('mx-slider')!; const c = e.shadowRoot!.querySelector('input')!; return { value: c.value, scroll: Math.round(scrollY), coarse: matchMedia('(pointer: coarse)').matches, pe: getComputedStyle(c).pointerEvents }; });
+    const before = await read();
+    const box = await p.evaluate(() => { const r = document.querySelector('mx-slider')!.shadowRoot!.querySelector('input')!.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+    const x = box[0]! + box[2]! * 0.21, y = box[1]! + box[3]! / 2;
+    const s = await p.context().newCDPSession(p);
+    const t = (type: string, ...pts: number[][]) => s.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: pts.map(([px, py]) => ({ x: px!, y: py! })) });
+    let result: unknown;
+    if (ctxName === 'phone') {
+      await t('touchStart', [x, y]);
+      for (let i = 1; i <= 12; i += 1) { await t('touchMove', [x, y - i * 10]); await p.waitForTimeout(16); }
+      await t('touchEnd'); await p.waitForTimeout(300);
+      const scrolled = await read();
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(100);
+      await p.locator('mx-slider').evaluate((e) => { e.shadowRoot!.querySelector('input')!.focus(); });
+      await p.keyboard.press('ArrowRight');
+      result = { scrolled, keyAfter: await read() };
+    } else {
+      await p.mouse.click(x, y);
+      result = await read();
+    }
+    console.log(label, ctxName, JSON.stringify({ before, result }));
+    await b.close();
+  }
+}

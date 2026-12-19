@@ -1,0 +1,271 @@
+# The mutations of the feature proof of #865 at 9ae75706b
+
+Each is a literal replacement that occurs once in the file, applied to the reviewed head, run, and reverted with `git checkout`. Site runs combine the mutations named together, whose target rows are disjoint.
+
+## M1: No defaultValue write in the value handler
+
+Files run: packages/material-x tests/text-field/text-field.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+        field.defaultValue = newValue ?? '';
+
+--- replace with
+
+
+## M2: defaultValue written before the value
+
+Files run: packages/material-x tests/text-field/text-field.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+        field.defaultValue = newValue ?? '';
+
+--- replace with
+
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+        if (!this.#isDirty) {
+          field.value = newValue ?? '';
+          this.#sync();
+        }
+
+--- replace with
+        field.defaultValue = newValue ?? '';
+        if (!this.#isDirty) {
+          field.value = newValue ?? '';
+          this.#sync();
+        }
+
+
+## M3: No min on the range (template and transfer)
+
+Files run: packages/material-x tests/slider/slider.browser.test.ts
+
+### packages/material-x/src/slider/slider.tpl.html
+
+--- find
+    min="0"
+
+--- replace with
+
+
+### packages/material-x/src/slider/slider.ts
+
+--- find
+transfer(input, 'min', (value) => Num.to(Num.from(value) ?? 0))
+--- replace with
+transfer(input, 'min')
+
+## M4: No value attribute on the range
+
+Files run: packages/material-x tests/slider/slider.browser.test.ts
+
+### packages/material-x/src/slider/slider.ts
+
+--- find
+      value: transfer(input, 'value', (value) => Num.to(Num.from(value))),
+
+--- replace with
+
+
+## M5: The upgrade reads no declarative control
+
+Files run: packages/material-x tests/entered-value.browser.test.ts tests/form-state-restore.browser.test.ts
+
+### packages/material-x/src/core/utils/readEdit.ts
+
+--- find
+  if (!control) {
+--- replace with
+  if (!control || true) {
+
+## M6: A restored state replaces an edit
+
+Files run: packages/material-x tests/form-state-restore.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+!edit && typeof state
+--- replace with
+typeof state
+
+### packages/material-x/src/slider/slider.ts
+
+--- find
+!edit && typeof state
+--- replace with
+typeof state
+
+## M7: No selection written to the new field
+
+Files run: packages/material-x tests/entered-value.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+      if (edit.selectionStart != null) {
+--- replace with
+      if (false) {
+
+## M8: The selection written without its direction
+
+Files run: packages/material-x tests/entered-value.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+          edit.selectionDirection!,
+
+--- replace with
+
+
+## M9: The edit applied in a microtask after the constructor
+
+Files run: packages/material-x tests/entered-value.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+    if (edit) {
+      // The type is still the template's, so the write puts the caret at the
+      // end of the value, where an `email` or a `number`, which gives no
+      // selection, keeps it.
+      field.value = edit.value;
+
+      if (edit.selectionStart != null) {
+        field.setSelectionRange(
+          edit.selectionStart,
+          edit.selectionEnd,
+          edit.selectionDirection!,
+        );
+      }
+
+      this.#isDirty = true;
+    }
+
+
+--- replace with
+    queueMicrotask(() => {
+    if (edit) {
+      // The type is still the template's, so the write puts the caret at the
+      // end of the value, where an `email` or a `number`, which gives no
+      // selection, keeps it.
+      field.value = edit.value;
+
+      if (edit.selectionStart != null) {
+        field.setSelectionRange(
+          edit.selectionStart,
+          edit.selectionEnd,
+          edit.selectionDirection!,
+        );
+      }
+
+      this.#isDirty = true;
+    }
+
+      this.#sync();
+    });
+
+
+### packages/material-x/src/slider/slider.ts
+
+--- find
+    this.#requested = edit && Number(edit.value);
+
+--- replace with
+    queueMicrotask(() => { if (edit) { this.#requested = Number(edit.value); this.#write(); } });
+
+
+## M10: An input event fired for the edit at the upgrade
+
+Files run: packages/material-x tests/entered-value.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+      this.#isDirty = true;
+    }
+
+    this.#sync();
+--- replace with
+      this.#isDirty = true;
+      this.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    this.#sync();
+
+### packages/material-x/src/slider/slider.ts
+
+--- find
+    this.#requested = edit && Number(edit.value);
+
+--- replace with
+    this.#requested = edit && Number(edit.value);
+    if (edit) this.dispatchEvent(new Event('input', { bubbles: true }));
+
+
+## M11: An edit told by a plain comparison with defaultValue
+
+Files run: packages/material-x tests/entered-value.browser.test.ts tests/form-state-restore.browser.test.ts
+
+### packages/material-x/src/core/utils/readEdit.ts
+
+--- find
+  control.value = control.defaultValue;
+
+  return control.value === value
+--- replace with
+  return control.defaultValue === value
+
+## M12: The edit written to the default value before the value (the prototype's first form)
+
+Files run: packages/material-x tests/entered-value.browser.test.ts
+
+### packages/material-x/src/text-field/TextFieldCore.ts
+
+--- find
+      field.value = edit.value;
+
+--- replace with
+      field.defaultValue = edit.value;
+      field.value = edit.value;
+
+
+## S1: No coarse-pointer rule
+
+Files run: packages/site tests/rows/snapshot-fixture.node.test.ts tests/rows/spec-page.node.test.ts
+
+### packages/material-x/src/slider/styles/default/main.styles.css
+
+--- find
+/*
+ * Before the upgrade, nothing holds back the press of a finger that scrolls the
+ * page from the range, so a prerendered slider takes no pointer where the
+ * primary one is coarse. The keyboard still moves it.
+ */
+@media (pointer: coarse) {
+  :host(:not(:defined)) .input {
+    pointer-events: none;
+  }
+}
+
+
+--- replace with
+
+
+## S2: The filter's query starts empty
+
+Files run: packages/site tests/rows/snapshot-fixture.node.test.ts tests/rows/spec-page.node.test.ts
+
+### packages/site/src/spec/tree-filter.ts
+
+--- find
+signal(field.value)
+--- replace with
+signal('')
