@@ -1,0 +1,19 @@
+Command, in packages/material-x, Chromium:
+aube exec just test-behavior tests/button-group/button-group-leave.browser.test.ts
+Mutation of 9641fe811: GroupMember.update adds the new state without deleting the state that it wrote last,
+`switchState(this.#innards, null, value);`.
+Lines of the run that name a failed row, and its summary:
+
+     × should have no colour, size or shape state without its own (#413) 173ms
+     × should have no colour, size or shape state without its own (#413) 54ms
+     × should have only the second group's colour once its values have reached it (#413) 54ms
+     × should have only the second group's colour once its values have reached it (#413) 59ms
+     × should have the state of its own size while it is set, and the group's while it isn't (#802) 54ms
+     × should have the state of its own color while it is set, and the group's while it isn't (#802) 49ms
+     × should keep the group's square shape once its own is removed, and lose it once the group's is (#802) 50ms
+     × should have the state of its own size while it is set, and the group's while it isn't (#802) 51ms
+     × should have the state of its own color while it is set, and the group's while it isn't (#802) 66ms
+     × should keep the group's square shape once its own is removed, and lose it once the group's is (#802) 55ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  10 failed | 90 passed (100)

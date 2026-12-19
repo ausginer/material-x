@@ -1,0 +1,41 @@
+// The probe of #802. Run it after building @ydinjs/core and @ydinjs/material-x
+// (saved as .txt: copy it to a .mjs file and run that with node from the repository root). It renders mx-button in
+// mx-button-group for every pair of the button's own size and the group's, and of
+// its own color and the group's, in headless Chromium, and prints the host's custom
+// states, the heights, and whether each color pair looks like one color alone.
+
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+const require = createRequire(process.cwd() + '/package.json');
+const { chromium } = require('playwright');
+const R=process.cwd() + '/packages/';
+const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1000,height:700}});
+p.on('console',m=>console.log('console',m.text())); p.on('pageerror',e=>console.log('pageerror',e.message));
+const sizes=['xsmall',null,'medium','large','xlarge'], colors=['elevated',null,'outlined','text','tonal'];
+const html='<!doctype html><script type="importmap">{"imports":{"@ydinjs/core/":"/core/","@ydinjs/material-x/":"/material-x/"}}</script><body></body>';
+await p.route('**/*', async r=>{ const u=new URL(r.request().url());
+  if(u.pathname==='/') return r.fulfill({contentType:'text/html',body:html});
+  const f=R+u.pathname.slice(1); if(!existsSync(f)){console.log('404',u.pathname);return r.fulfill({status:404,body:''});}
+  return r.fulfill({contentType:f.endsWith('.css')?'text/css':'text/javascript',body:await readFile(f)}); });
+await p.goto('http://probe.test/');
+const out=await p.evaluate(async({sizes,colors})=>{
+  await import('/material-x/button/button.js'); await import('/material-x/button-group/button-group.js');
+  const mk=(attr,g,o)=>{const G=document.createElement('mx-button-group'); if(g&&attr)G.setAttribute(attr,g); const B=document.createElement('mx-button'); B.textContent='x'; if(o)B.setAttribute(attr,o); G.append(B); document.body.append(G); return B;};
+  const ST=['xsmall','medium','large','xlarge','elevated','outlined','text','tonal','square'];
+  const read=(B)=>{const states=ST.filter(s=>B.matches(':state('+s+')')).join(',');const t=B.shadowRoot.querySelector('.host'); const c=getComputedStyle(t); return {h:t.getBoundingClientRect().height,bg:c.backgroundColor,fg:c.color,bw:c.borderTopWidth+' '+c.borderTopStyle, ow:c.outlineStyle, sh:c.boxShadow.slice(0,40), states}};
+  const tick=()=>new Promise(r=>setTimeout(r,600));
+  const R={size:{},color:{}};const els=[];
+  for(const o of sizes)for(const g of sizes)els.push(['size',o,g,mk('size',g,o)]);
+  for(const o of colors)for(const g of colors)els.push(['color',o,g,mk('color',g,o)]);
+  await tick();
+  for(const [a,o,g,B] of els)R[a]['own '+o+' / group '+g]=read(B);
+  return R;
+},{sizes,colors});
+const short={}; for(const [k,v] of Object.entries(out.size)) short[k]=v.h;
+const st={}; for(const [k,v] of Object.entries(out.size)) st[k]=v.states; console.log('SIZE STATES',JSON.stringify(st)); const cs={}; for(const [k,v] of Object.entries(out.color)) cs[k]=v.states; console.log('COLOR STATES',JSON.stringify(cs));
+console.log('HEIGHT',JSON.stringify(short,null,0));
+const same=(o,g)=>{const v=JSON.stringify(out.color['own '+o+' / group '+g]);const n=[];for(const c of colors){if(JSON.stringify(out.color['own '+c+' / group null'])===v)n.push(String(c));}return n.length?'looks '+n.join('='):'MIX '+v;};
+for(const o of colors)for(const g of colors)console.log('color own',o,'group',g,'->',same(o,g));
+console.log(JSON.stringify(Object.fromEntries(colors.map(c=>[c,out.color['own '+c+' / group null']]))));
+await b.close();

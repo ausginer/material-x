@@ -22,6 +22,7 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { Holder } from '../core/utils/Holder.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import mainStyles from './styles/main.css.ts' with { type: 'css' };
@@ -44,14 +45,9 @@ export type ChipActions = Readonly<{
   focusLast: () => void;
   /** Puts the chip's actions back in the tab order, when it leaves a set. */
   leave: () => void;
-}> & {
-  /**
-   * The release of the set that holds the chip, as `useChildren`'s `Held`
-   * keeps it. It isn't imported, because this module's declaration is
-   * published and would then import `useChildren`'s module.
-   */
-  release?: (() => void) | undefined;
-};
+  /** The holder of the release of the set that holds the chip. */
+  holder: Holder;
+}>;
 
 /**
  * The receiver of each chip, which a chip set finds its chips by. It maps an
@@ -82,9 +78,9 @@ export type ChipCoreProps = ChipLikeProps & DisableableProps;
  */
 export function useChipActions(
   host: ControlledElement,
-  actions: Omit<ChipActions, 'release'>,
+  actions: Omit<ChipActions, 'holder'>,
 ): void {
-  chipActions.set(host, { ...actions });
+  chipActions.set(host, { ...actions, holder: new Holder() });
   useConnectionAnnouncement(host);
 }
 

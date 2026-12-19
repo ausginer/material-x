@@ -1,0 +1,33 @@
+Mutation: Holder.hold keeps the new release without running the kept one
+(its body replaced by `this.#release = release;`), in packages/material-x/src/core/utils/Holder.ts.
+Command, in packages/material-x, Chromium:
+aube exec just test-behavior tests/parent-child-sequences.browser.test.ts tests/parent-child.browser.test.ts
+Lines of the run that name a failed row, and its summary:
+
+     × should take the values of the button group it moves to 155ms
+     × should take the button group's values 104ms
+     × should take the navigation bar's layout 105ms
+     × should take the tabs' variant, layout and tab stop 116ms
+     × should pair a panel by the second tabs' order 114ms
+     × should take the sortable list's semantics 102ms
+     × should have the select follow its label 117ms
+     × should have the values of the parent it is assigned to in the button groups and their members 1751ms
+     × should have the values of the parent it is assigned to in the navigation bar and its items 1011ms
+     × should have the values of the parent it is assigned to in the tabs and their tabs 4055ms
+     × should have the values of the parent it is assigned to in the sortable list and its items 1030ms
+     × should have the values of the parent it is assigned to in the select and its options 1473ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:327 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the button groups and their members
+ FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:327 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the navigation bar and its items
+ FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:327 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the tabs and their tabs
+ FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:327 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the sortable list and its items
+ FAIL  |browser (chromium)| tests/parent-child-sequences.browser.test.ts:327 > a child moved by every sequence of up to three operations in one task > should have the values of the parent it is assigned to in the select and its options
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:61 > a child that leaves its parent > should take the values of the button group it moves to
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:207 > a child moved into a parent that connects in the same task > should take the button group's values
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:221 > a child moved into a parent that connects in the same task > should take the navigation bar's layout
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:231 > a child moved into a parent that connects in the same task > should take the tabs' variant, layout and tab stop
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:245 > a child moved into a parent that connects in the same task > should pair a panel by the second tabs' order
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:259 > a child moved into a parent that connects in the same task > should take the sortable list's semantics
+ FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:269 > a child moved into a parent that connects in the same task > should have the select follow its label
+ Test Files  2 failed (2)
+      Tests  12 failed | 23 passed (35)

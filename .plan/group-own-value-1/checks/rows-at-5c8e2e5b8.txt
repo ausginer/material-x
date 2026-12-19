@@ -1,0 +1,70 @@
+Command, in packages/material-x, Chromium:
+aube exec just test-behavior tests/button-group/button-group-leave.browser.test.ts
+Source: packages/material-x/src of e12f2fd15, whose material-x source is 5c8e2e5b8's (git checkout e12f2fd15 -- packages/material-x/src), with the test file of 9641fe811.
+Lines of the run that name a failed row, and its summary:
+
+     × should have only the state of its own color outlined in a group with elevated (#802) 125ms
+     × should have only the state of its own color outlined in a group with text (#802) 61ms
+     × should have only the state of its own color outlined in a group with tonal (#802) 52ms
+     × should have only the state of its own color elevated in a group with outlined (#802) 66ms
+     × should have only the state of its own color elevated in a group with text (#802) 51ms
+     × should have only the state of its own color elevated in a group with tonal (#802) 65ms
+     × should have only the state of its own color text in a group with outlined (#802) 49ms
+     × should have only the state of its own color text in a group with elevated (#802) 65ms
+     × should have only the state of its own color text in a group with tonal (#802) 49ms
+     × should have only the state of its own color tonal in a group with outlined (#802) 54ms
+     × should have only the state of its own color tonal in a group with elevated (#802) 48ms
+     × should have only the state of its own color tonal in a group with text (#802) 58ms
+     × should have only the state of its own size xsmall in a group with medium (#802) 58ms
+     × should have only the state of its own size xsmall in a group with large (#802) 50ms
+     × should have only the state of its own size xsmall in a group with xlarge (#802) 49ms
+     × should have only the state of its own size medium in a group with xsmall (#802) 58ms
+     × should have only the state of its own size medium in a group with large (#802) 60ms
+     × should have only the state of its own size medium in a group with xlarge (#802) 49ms
+     × should have only the state of its own size large in a group with xsmall (#802) 53ms
+     × should have only the state of its own size large in a group with medium (#802) 51ms
+     × should have only the state of its own size large in a group with xlarge (#802) 48ms
+     × should have only the state of its own size xlarge in a group with xsmall (#802) 56ms
+     × should have only the state of its own size xlarge in a group with medium (#802) 61ms
+     × should have only the state of its own size xlarge in a group with large (#802) 65ms
+     × should have only the state of its own color outlined in a group with elevated (#802) 55ms
+     × should have only the state of its own color outlined in a group with text (#802) 62ms
+     × should have only the state of its own color outlined in a group with tonal (#802) 52ms
+     × should have only the state of its own color elevated in a group with outlined (#802) 64ms
+     × should have only the state of its own color elevated in a group with text (#802) 55ms
+     × should have only the state of its own color elevated in a group with tonal (#802) 49ms
+     × should have only the state of its own color text in a group with outlined (#802) 51ms
+     × should have only the state of its own color text in a group with elevated (#802) 68ms
+     × should have only the state of its own color text in a group with tonal (#802) 43ms
+     × should have only the state of its own color tonal in a group with outlined (#802) 53ms
+     × should have only the state of its own color tonal in a group with elevated (#802) 51ms
+     × should have only the state of its own color tonal in a group with text (#802) 63ms
+     × should have only the state of its own size xsmall in a group with medium (#802) 50ms
+     × should have only the state of its own size xsmall in a group with large (#802) 56ms
+     × should have only the state of its own size xsmall in a group with xlarge (#802) 48ms
+     × should have only the state of its own size medium in a group with xsmall (#802) 57ms
+     × should have only the state of its own size medium in a group with large (#802) 60ms
+     × should have only the state of its own size medium in a group with xlarge (#802) 68ms
+     × should have only the state of its own size large in a group with xsmall (#802) 69ms
+     × should have only the state of its own size large in a group with medium (#802) 66ms
+     × should have only the state of its own size large in a group with xlarge (#802) 63ms
+     × should have only the state of its own size xlarge in a group with xsmall (#802) 49ms
+     × should have only the state of its own size xlarge in a group with medium (#802) 55ms
+     × should have only the state of its own size xlarge in a group with large (#802) 61ms
+     × should have the state of its own size while it is set, and the group's while it isn't (#802) 51ms
+     × should have the state of its own color while it is set, and the group's while it isn't (#802) 50ms
+     × should have the state of its own size while it is set, and the group's while it isn't (#802) 51ms
+     × should have the state of its own color while it is set, and the group's while it isn't (#802) 53ms
+     × should have only the state of its own colour in both groups (#802) 58ms
+     × should have only the state of its own colour in both groups (#802) 45ms
+     × should give mx-icon-button with its own xsmall size in a large group only the xsmall state (#802) 50ms
+     × should give mx-switch-button with its own xsmall size in a large group only the xsmall state (#802) 49ms
+     × should give mx-switch-icon-button with its own xsmall size in a large group only the xsmall state (#802) 50ms
+     × should give mx-link-button with its own xsmall size in a large group only the xsmall state (#802) 61ms
+     × should give mx-icon-button with its own xsmall size in a large group only the xsmall state (#802) 60ms
+     × should give mx-switch-button with its own xsmall size in a large group only the xsmall state (#802) 47ms
+     × should give mx-switch-icon-button with its own xsmall size in a large group only the xsmall state (#802) 55ms
+     × should give mx-link-button with its own xsmall size in a large group only the xsmall state (#802) 65ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 62 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  62 failed | 38 passed (100)

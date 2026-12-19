@@ -1,5 +1,6 @@
 import { ControlledElement, internals } from '@ydinjs/core/element.js';
 import type { EmptyObject } from 'type-fest';
+import { Holder } from '../core/utils/Holder.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import panelStyles from './styles/panel/main.css.ts' with { type: 'css' };
@@ -31,6 +32,7 @@ export default class TabPanel extends ControlledElement {
     const innards = internals(this);
 
     panelParts.set(this, {
+      holder: new Holder(),
       setTab(tab) {
         innards.ariaLabelledByElements = tab ? [tab] : null;
       },
