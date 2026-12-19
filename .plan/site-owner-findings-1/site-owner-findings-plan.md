@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: ready for an implementer, with one question for the owner that blocks nothing.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md) and [`RD-192`](../decisions/RD-192.md). This document holds the readings, the design and the order.
+**Status: ready for an implementer. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -11,7 +11,7 @@
 | 3. The page shows none of the FAB's directions | #853 | The playground animates, and nothing shows left or down | `RD-191` properties 2 and 3 | Small |
 | 4. `/spec/` has an empty area under its title | #849 | The card _For agents_ stretches the title's and the introduction's rows | The issue | Small |
 | 5. The logo is missing | #854 | The bar has plain text, and the site's icon is empty | `RD-192` | Small |
-| 6. The screen flashes between pages | #855 | Not View Transitions, which the site doesn't use. The first frame of the next page is incomplete | The issue | Small |
+| 6. The screen flashes between pages | #855 | Not View Transitions, which the site doesn't use. The first frame of the next page is incomplete. The owner wants a cross-fade | The issue and `RD-193` | Small |
 | 7. Some tables scroll sideways | #851 | No cell of a token table may wrap | The issue | Small |
 | 8. The copy button shows nothing | #850 | The message is written about 1,600px above the window | The issue | Small |
 
@@ -49,7 +49,7 @@ Each unit has its branch and its pull request. The first continues on this branc
 2. **Tables:** point 7 (#851).
 3. **Tabs:** point 1 (#852). It comes after _Tables_, because both change `[name].astro` and `components.styles.css`.
 4. **Directions:** point 3 (#853). It follows _Small repairs_, whose entry field it extends.
-5. **Logo and first frame:** points 5 and 6 (#854, #855), after #804, whose lines in `Page.astro` and `chrome.styles.css` they change. The cross-fade joins it if the owner wants it.
+5. **Logo and first frame:** points 5 and 6 (#854, #855), after #804, whose lines in `Page.astro` and `chrome.styles.css` they change. It also implements the cross-fade, `RD-193`.
 
 ## The open work on the site
 
@@ -68,3 +68,5 @@ Each unit has its branch and its pull request. The first continues on this branc
 ## The owner's question
 
 It is Q1 of #855: whether the pages should also cross-fade. The recommendation is yes.
+
+**Answered on 2026-12-17 by the owner,** relayed by the coordinator: (a), a short cross-fade of the whole page, with none under reduced motion, in unit 5 with #854 and #855. [`RD-193`](../decisions/RD-193.md) records it. Before this answer, the status said _"ready for an implementer, with one question for the owner that blocks nothing"_, point 6's contract was _"The issue"_, and unit 5 said _"The cross-fade joins it if the owner wants it."_ The list of contracts didn't name `RD-193`.
