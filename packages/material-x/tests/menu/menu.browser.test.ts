@@ -576,6 +576,62 @@ describe('mx-menu and focus that leaves an item', () => {
       expect([afterTab, isOpen(menu)]).toEqual([[true, items[0]], false]);
     },
   );
+
+  it('should close on Tab from an item into a frame, which keeps focus', async () => {
+    const { button, menu } = createMenu();
+    button.style.cssText = AWAY;
+    const frame = document.createElement('iframe');
+    frame.srcdoc = '<button>In</button>';
+    const loaded = new Promise((resolve) => {
+      frame.addEventListener('load', resolve, { once: true });
+    });
+    button.after(frame);
+    await loaded;
+    await open(button, menu);
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, frame]);
+  });
+
+  it('should close on Tab from an item when nothing follows its button', async () => {
+    const { button, menu } = createMenu();
+    button.style.cssText = AWAY;
+    await open(button, menu);
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect(isOpen(menu)).toBe(false);
+  });
+
+  it('should open on a press on its button after Tab moved focus out, and close on the next', async () => {
+    const { after, button, menu, nested } = await openWithNested();
+    nested.focus();
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const afterTab = [isOpen(menu), document.activeElement];
+
+    expect([afterTab, await openAfterPresses(button, menu, 2)]).toEqual([
+      [false, after],
+      [true, false],
+    ]);
+  });
+
+  it('should stay open when the page moves focus out of it and then cancels Tab', async () => {
+    const { after, menu } = await openWithNested();
+    menu.addEventListener('keydown', (event) => {
+      after.focus();
+      event.preventDefault();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, after]);
+  });
 });
 
 /**

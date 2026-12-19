@@ -168,8 +168,8 @@ export default class Menu extends MenuConstructor {
     const innards = internals(this);
     // The `keydown` of the Tab that is down in the menu, until focus moves.
     let tab: KeyboardEvent | null = null;
-    // The same event, once focus has left an element of the menu for another
-    // element with it, and until a `focusin` reaches the host.
+    // The same event, once focus has left an element of the menu with it, and
+    // until a `focusin` reaches the host.
     let leaving: KeyboardEvent | null = null;
 
     // The menu's own items: the `mx-menu-item` elements of its flat content.
@@ -265,12 +265,13 @@ export default class Menu extends MenuConstructor {
     // Tab that moves focus out of the menu closes it a task later (RD-188).
     // Focus that moves to an element of the menu's flat tree, at any depth and
     // through a composing element's slot, fires `focusin` at the host in the
-    // same focus update, which keeps the menu open. No other move of focus
-    // closes the menu. The popover's light dismiss closes it on a press
-    // outside, and spares the button that names it, whose `click` would open a
-    // closed menu again.
-    this.addEventListener('focusout', ({ relatedTarget }) => {
-      leaving = relatedTarget && tab;
+    // same focus update, which keeps the menu open. The `focusout` names no
+    // element when focus goes into a frame or out of the page, and the menu
+    // closes there too. No other move of focus closes the menu. The popover's
+    // light dismiss closes it on a press outside, and spares the button that
+    // names it, whose `click` would open a closed menu again.
+    this.addEventListener('focusout', () => {
+      leaving = tab;
       tab = null;
 
       if (leaving) {
