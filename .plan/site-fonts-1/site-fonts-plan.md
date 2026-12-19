@@ -1,6 +1,6 @@
 # The site serves its own fonts, and a page waits for them
 
-**Status: decided as [`repo:RD-183`](../decisions/RD-183.md), on the owner's answer of 2026-12-16 to Q1 of #804, and amended that day on his answer to `RD-183`'s own Q1: the wait shows `mx-loading-indicator`. Ready for an implementer once #794 has merged.** Written by the architect on 2026-12-16, on `repo/site-fonts-1` from `6e0c49660`. The unit repairs #804 and, if its check passes, #767.
+**Status: decided as [`repo:RD-183`](../decisions/RD-183.md), on the owner's answer of 2026-12-16 to Q1 of #804, and amended that day on his answer to `RD-183`'s own Q1: the wait shows `mx-loading-indicator`. Ready for an implementer once #794 has merged.** **Amended 2026-12-19 by the architect** on `reviewer-5` of the feature proof: steps 1 and 2 and FN6 change, as [the ruling](#the-ruling-on-the-feature-proof) says. Written by the architect on 2026-12-16, on `repo/site-fonts-1` from `6e0c49660`. The unit repairs #804 and, if its check passes, #767.
 
 ## The answer in short
 
@@ -29,10 +29,13 @@ Each of these failed in a throwaway build, or would have failed unseen.
 
 ## What the unit builds
 
-1. **The files** (`RD-183` properties 1 to 3). A recipe of the site's `Justfile`, beside `roadmap`, asks Google for the two style sheets that `Page.astro` names today and writes the font files, their rules and the list of the icons. It takes the icons from the same list as the pages do, so that list moves out of `Page.astro` into a module that both read. The output is marked `linguist-generated` in `.gitattributes`. The licence texts, SIL OFL 1.1 for the three text families and Apache 2.0 for Material Symbols, are beside the files and reach the built site.
+1. **The files** (`RD-183` properties 1 to 3). A recipe of the site's `Justfile`, beside `roadmap`, asks Google for the two style sheets that `Page.astro` names today and writes the font files, their rules and the list of the icons. It asks for the icons that the check of step 2 reads, read by the same code from a build of the current sources, and for the icons that material-x's elements draw in their own roots _(amended 2026-12-19)_. The output is marked `linguist-generated` in `.gitattributes`. The licence texts, SIL OFL 1.1 for the three text families and Apache 2.0 for Material Symbols, are beside the files and reach the built site.
    - Google's 22 files are 556 kB together. The repository gains that once, and again for each file that a later run changes.
    - A browser keeps a file by its address, so a changed file needs a new one. The site's bundler already gives its assets a name with a hash.
-2. **The check of the icons.** The build compares the pages' list with the committed one, and fails as `RD-183` property 3 says. An icon that the font holds and no page names doesn't fail it.
+2. **The check of the icons** _(amended 2026-12-19)_. The build reads the HTML of each page that it writes, whatever source the page's text came from, and takes each name that the HTML gives the icon font: the text of each `mx-icon`, and each `data-icon` value, which the site's styles draw in the icon font with `content: attr(data-icon)`. It fails as `RD-183` property 3 says when the committed font lacks one. An icon that the font holds and no page names doesn't fail it.
+   - The recipe takes the names with the same code, so the two can't disagree: a build that fails the check passes once the recipe has run and its diff is committed. So the recipe can read a build that fails the check.
+   - No list kept by hand names an icon that a page names. The one list kept by hand is of the icons that material-x's elements draw in their own roots, in states that a built page may not have, such as a checked checkbox's. A comment at it says so, and the check reads it with the pages' names.
+   - A new way for a page to give the icon font a name is read by the check in the change that adds it. A comment at the code that reads the names says so.
 3. **The head.** The preloads of the four files, the rules, and the wait's script as a TypeScript module that joins the one inline script, as `applyStoredScheme` and `applyStoredTheme` do. The links to Google go.
 4. **The indicator and its place** (property 7), first in the page's body. The chrome's script imports the element's module, so that each page defines it and the snapshot writes its root. The site's styles place it, show it during the wait after 200 ms, and draw nothing of it themselves.
 5. **The document's sheets in the snapshot** (`RD-185`), for every page. The snapshot already records the text that each sheet is given.
@@ -56,7 +59,7 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 | FN3 | The text with the fonts never answered, scripts on and off | the six pages | the limit removed |
 | FN4 | Images during the wait, with the scripts held too. Then the scripts arrive during the wait: the animations' times in each frame around the upgrade. Then the frames of a second page | `/` and `/get-started/`, which has a selected tab | the `<svg>` removed; `opacity` removed; the 200 ms removed; a forced style read in core's `useShadowDOM`, which restarts the animations |
 | FN5 | Places, with one text font missing and another late | `/` at 412px | a wait for all to succeed |
-| FN6 | The output of a build that names an icon that the font lacks | a fixture | the check removed |
+| FN6 | The output of a build whose page names two icons that the font lacks | a fixture page that names one as an `mx-icon`'s text and one as a `data-icon` value, in its own markup | the check removed; the check reading a list in place of the pages |
 | FN7 | The loaded faces and the width of a line | `/` | a wrong file for a family |
 | FN8 | The indicator with scripts disabled | `/` | the indicator displayed by its own rule |
 | FN9 | The indicator's animations under `prefers-reduced-motion: reduce`, from its first frame until after its upgrade | `/` | the document's sheets left out of the snapshot |
@@ -67,7 +70,7 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 - **FN3 with scripts disabled leaves WebKit out** until material-x's repair of item 8 has merged, as #804 says. It reads the first contentful paint, because a screenshot has the text of a page that has drawn no frame.
 - **FN4 and FN9 hold the four Latin files and not every font.** The tests' server speaks HTTP/1.1, over which a browser opens six connections to a host. `/spec/components/navigation-rail/` asks for six font files in WebKit, and with all six held no script came until the fonts did. A row that expects the upgrade during the wait first checks that it was there.
 - **FN9 is the row for a page that draws such an element at rest too.** If #743 has merged, it also reads `/components/loading-indicator/` with scripts disabled.
-- **FN6** can use the fixture roadmaps, whose cards name icons. The existing ones have to name icons that the font holds.
+- **FN6** builds a fixture page whose own markup names two icons that the font lacks, one as an `mx-icon`'s text and one as a `data-icon` value, and no other file of the site names them. The message names both. The existing fixtures name icons that the font holds _(amended 2026-12-19)_.
 
 **Rows that change.** _A frame of the wait isn't a frame that draws the page._ The rows that record frames count such a frame today, so they need one shared way to leave it out:
 
@@ -96,6 +99,25 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 - **A conflict in the icon font's file** is resolved by running the recipe again, and never by choosing a side.
 - **The indicator doesn't depend on `RD-175`.** It isn't displayed at rest, so no animation of it runs when the build serializes a page. #743's row CR4 reads property 3 of `RD-175` on the components' pages, and FN4 reads the same during the wait.
 - **#743's pages gain from `RD-185`.** They draw the loading indicator and the progress indicators live, and before the upgrade, or with scripts disabled, these run their full motion under reduced motion. If #743 merges first, `main` has that until this unit merges.
+
+## The ruling on the feature proof
+
+**`reviewer-5` of the [feature proof](../reviews/site-fonts-1/feature-proof-claude.md),** which read `415609e70`: the build's check of the icons read a list kept by hand, and an icon that the font lacks, named in Home's markup, passed the build. Ruled by the architect on 2026-12-19, on the coordinator's task, at `0dc22cf42`.
+
+- **The implementation doesn't meet `RD-183` property 3, and the fault is this plan's.** The property says that a build fails when _the pages_ name an icon that the font lacks. The pages are what the build writes. A list beside them is a second record of them that nothing keeps true, and steps 1 and 2 told the implementer to build the check on it. They are amended above, and FN6 with them, whose fixture named its icon in roadmap data that the list read, so the row passed with the list.
+- **The decision doesn't change.** Its text already asks for the pages, and its message already names the recipe as the remedy, which works only when the recipe reads what the check reads. #804's witness of property 3 now asks for a page that names the icons in its own markup.
+- **Rejected: a list for the recipe and the pages for the check,** with a message that names both. Property 3 would hold, but each new icon would still be written twice, in the page and in the list, and the check would only make the missing second entry loud instead of silent. One reading for both costs the recipe a build of the site, and the recipe runs only when an icon changes.
+- **Rejected: the pages' sources, read as text.** A name in a template's expression, in `set:html` or in data such as the roadmap's is only in the rendered page.
+- **What the plan said before:**
+  - step 1: _"It takes the icons from the same list as the pages do, so that list moves out of `Page.astro` into a module that both read."_
+  - step 2: _"**The check of the icons.** The build compares the pages' list with the committed one, and fails as `RD-183` property 3 says. An icon that the font holds and no page names doesn't fail it."_
+  - FN6's row: _"The output of a build that names an icon that the font lacks | a fixture | the check removed"_;
+  - FN6's line: _"**FN6** can use the fixture roadmaps, whose cards name icons. The existing ones have to name icons that the font holds."_
+
+**What else the unit owes,** beside the review's other findings:
+
+- **#860,** whose body is the contract. The owner chose on 2026-12-19 that this unit repairs it.
+- **#767 property 3,** because #839 merged first: the row of #838 that _Rows that change_ names opens its pages as the other rows of its file do.
 
 ## Measures for the report
 
