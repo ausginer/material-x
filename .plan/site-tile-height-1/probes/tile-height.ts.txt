@@ -1,0 +1,106 @@
+/*
+ * The boxes of the component tiles of a page, of their cards (the native
+ * link that draws the container) and the distances between the cards, in each
+ * engine, as the page is and with a tile that declares no grid of its own.
+ *
+ * Copy it to packages/site/tile-height.ts after a build of material-x and the
+ * site, then: node tile-height.ts <page> <fonts | no-fonts> [dist]
+ */
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+
+const ENGINES = { chromium, firefox, webkit };
+const WIDTHS = [360, 599, 840, 1280];
+const NO_GRID =
+  '.tile { display: flow-root !important } .neighbours mx-link-card { display: flow-root !important }';
+const [path = 'components/', fonts = 'no-fonts', dist = `${import.meta.dirname}/dist`] =
+  process.argv.slice(2);
+const server = await serveSite(dist);
+
+/** Each distinct value with its count, rounded to 0.01px. */
+const tally = (values: readonly number[]): string =>
+  [
+    ...Map.groupBy(values, (value) => Math.round(value * 100) / 100).entries(),
+  ]
+    .toSorted(([a], [b]) => a - b)
+    .map(([value, same]) => `${value}px ×${same.length}`)
+    .join(', ') || 'none';
+
+for (const [name, engine] of Object.entries(ENGINES)) {
+  const browser = await engine.launch();
+  console.log(`\n== ${name} ${browser.version()}`);
+
+  for (const [form, css] of [['as it is', ''], ['no grid', NO_GRID]] as const) {
+    for (const width of WIDTHS) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      // Without the fonts' host, the fallback fonts, as the suite's rows read.
+      if (fonts === 'no-fonts')
+        await page.route(/^https?:\/\/(?!127\.0\.0\.1)/u, (route) => route.abort());
+      await page.goto(`${server.url}${path}`);
+      await page.waitForFunction(() => customElements.get('mx-link-card'));
+      if (css) await page.addStyleTag({ content: css });
+      const read = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const taller: string[] = [];
+        const excess: number[] = [];
+        const short: number[] = [];
+        const columns: number[] = [];
+        const rows: number[] = [];
+
+        for (const list of document.querySelectorAll('.tiles, .home-tiles')) {
+          const boxes = [...list.children].map((item) => {
+            const tile = item.querySelector('mx-link-card.tile')!;
+            const card = tile.shadowRoot!.querySelector('a')!;
+            const box = card.getBoundingClientRect();
+            const name = tile.querySelector('.tile-name')!;
+            if (name.getBoundingClientRect().height > 24) taller.push(name.textContent.trim());
+            excess.push(tile.getBoundingClientRect().height - box.height);
+            short.push(item.getBoundingClientRect().height - box.height);
+            return box;
+          });
+
+          for (const [index, box] of boxes.entries()) {
+            const next = boxes[index + 1];
+            if (next && next.top === box.top) columns.push(next.left - box.right);
+          }
+
+          const tops = [...new Set(boxes.map(({ top }) => top))];
+          for (const [index, top] of tops.entries()) {
+            const after = tops[index + 1];
+            if (after === undefined) continue;
+            rows.push(after - Math.max(...boxes.filter((box) => box.top === top).map(({ bottom }) => bottom)));
+          }
+        }
+        return { excess, short, columns, rows, taller, loaded: document.fonts.check('500 16px "Roboto"') && [...document.fonts].filter(({ status }) => status === 'loaded').length };
+      });
+      console.log(`${form}, ${width}px, ${read.loaded} web fonts loaded`);
+      console.log(`  names on two lines: ${read.taller.join(', ') || 'none'}`);
+      console.log(`  tile's height past its card's: ${tally(read.excess)}`);
+      console.log(`  cell's height past its card's: ${tally(read.short)}`);
+      console.log(`  between columns: ${tally(read.columns)}`);
+      console.log(`  between rows: ${tally(read.rows)}`);
+      await page.close();
+    }
+  }
+
+  if (path !== 'components/') {
+    await browser.close();
+    continue;
+  }
+
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/u, (route) => route.abort());
+  await page.goto(`${server.url}components/buttons/`);
+  await page.waitForFunction(() => customElements.get('mx-link-card'));
+  const neighbours = await page.evaluate(() =>
+    [...document.querySelectorAll('.neighbours mx-link-card')].map(
+      (tile) =>
+        tile.getBoundingClientRect().height -
+        tile.shadowRoot!.querySelector('a')!.getBoundingClientRect().height,
+    ),
+  );
+  console.log(`previous and next on /components/buttons/, past their cards: ${tally(neighbours)}`);
+  await browser.close();
+}
+
+await server.close();

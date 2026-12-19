@@ -1,0 +1,10 @@
+# The affected files, unmutated, in Chromium, at 174ec594e in slot h, 2026-12-19.
+# Fresh build by the rows project's global setup (material-x, then the site and its fixtures).
+# Other sessions ran test suites in slots c and e at the same time; load average at start 5.02, 10.61, 12.89 on 12 cores.
+$ cd packages/site && aube exec -- just test --project rows tests/rows/components.node.test.ts tests/rows/home.node.test.ts tests/rows/snapshot.node.test.ts
+vitest run -c vitest.config.ts --project rows tests/rows/components.node.test.ts tests/rows/home.node.test.ts tests/rows/snapshot.node.test.ts
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/site
+ Test Files  3 passed (3)
+      Tests  244 passed (244)
+   Start at  12:26:44
+   Duration  415.09s (tests 99%, import 1%)

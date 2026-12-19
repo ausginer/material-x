@@ -1,0 +1,46 @@
+# #816 property 3 in the three engines: each tile's children, as "class left top width height" against the card that its native link draws,
+# on the site built at 174ec594e ("head") and with main's two styles ("main", M-A), by probes/card-contents-3e.ts.txt, 2026-12-19.
+
+## chromium
+320 (Home): 8 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 272 136 | tile-name 8 152 272 24 | tile-status 8 176 272 16
+1280 (Home): 8 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+components/1280 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 201.59 136 | tile-name 8 152 201.59 24 | tile-status 8 176 201.59 16
+  tile-preview 8 8 201.61 136 | tile-name 8 152 201.61 24 | tile-status 8 176 201.61 16
+  tile-preview 8 8 201.61 136 | tile-name 8 152 201.61 48 | tile-status 8 200 201.61 16
+components/840 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 208 136 | tile-name 8 152 208 24 | tile-status 8 176 208 16
+  tile-preview 8 8 208 136 | tile-name 8 152 208 48 | tile-status 8 200 208 16
+components/360 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+
+## firefox
+320 (Home): 8 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 272 136 | tile-name 8 152 272 24 | tile-status 8 176 272 16
+1280 (Home): 8 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+components/1280 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 201.6 136 | tile-name 8 152 201.6 24 | tile-status 8 176 201.6 16
+  tile-preview 8 8 201.6 136 | tile-name 8 152 201.6 48 | tile-status 8 200 201.6 16
+components/840 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 208 136 | tile-name 8 152 208 24 | tile-status 8 176 208 16
+  tile-preview 8 8 208 136 | tile-name 8 152 208 48 | tile-status 8 200 208 16
+components/360 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16
+
+## webkit
+320 (Home): 8 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 272 136 | tile-name 8 152 272 24 | tile-status 8 176 272 16
+1280 (Home): 8 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 255 136 | tile-name 8 152 255 24 | tile-status 8 176 255 16
+components/1280 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 201.59 136 | tile-name 8 152 201.59 24 | tile-status 8 176 201.59 16
+  tile-preview 8 8 201.61 136 | tile-name 8 152 201.61 24 | tile-status 8 176 201.61 16
+  tile-preview 8 8 201.59 136 | tile-name 8 152 201.59 48 | tile-status 8 200 201.59 16
+components/840 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 208 136 | tile-name 8 152 208 24 | tile-status 8 176 208 16
+  tile-preview 8 8 208 136 | tile-name 8 152 208 48 | tile-status 8 200 208 16
+components/360 : 36 tiles, head identical to main: true; distinct layouts at head:
+  tile-preview 8 8 296 136 | tile-name 8 152 296 24 | tile-status 8 176 296 16

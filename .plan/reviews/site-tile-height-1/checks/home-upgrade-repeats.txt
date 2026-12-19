@@ -1,0 +1,264 @@
+# Home's PL-3 and SR2 rows, 30 consecutive runs per build, alone and beside the rows project, in Chromium, 2026-12-19, slot h.
+# The rows: -t 'draw (the elements on )?/ at [0-9]+px, (off|held), as upgraded' over tests/rows/snapshot.node.test.ts and
+# tests/rows/home.node.test.ts, which selects PL-3's six rows of / (412, 800, 1280px; off, held) and SR2's four of / (599, 1280px; off, held).
+# Each run: probes/repeat.sh.txt, by the scratch config probes/nobuild.config.ts.txt, with the rows project's default workers.
+# "head": the site built at 174ec594e. "main": the same tree built with main's two styles (M-A in checks/mutations.txt), whose site
+# sources equal main's at 10b79f598; PL-3, SR2 and support/snapshot.ts are the same on both.
+# "load": probes/load.sh.txt ran the whole rows project in Chromium over and over beside the runs (two full runs per phase).
+# Other sessions also ran suites on the machine during all four phases; each line gives /proc/loadavg at the run's start (12 cores).
+# A run's output was kept only when it failed; each failure's difference follows the summaries.
+
+## head-alone
+run 1 start 12:40:46 load 2.07 5.90 10.17 exit 0 passed 10 failed 0
+run 2 start 12:40:53 load 2.76 5.92 10.13 exit 0 passed 10 failed 0
+run 3 start 12:41:05 load 3.12 5.89 10.08 exit 0 passed 10 failed 0
+run 4 start 12:41:16 load 3.74 5.93 10.04 exit 0 passed 10 failed 0
+run 5 start 12:41:26 load 4.81 6.08 10.05 exit 0 passed 10 failed 0
+run 6 start 12:41:36 load 4.78 6.03 9.99 exit 0 passed 10 failed 0
+run 7 start 12:41:47 load 4.83 5.98 9.91 exit 0 passed 10 failed 0
+run 8 start 12:41:55 load 4.60 5.91 9.87 exit 0 passed 10 failed 0
+run 9 start 12:42:04 load 6.41 6.26 9.94 exit 0 passed 10 failed 0
+run 10 start 12:42:15 load 8.09 6.63 10.02 exit 0 passed 10 failed 0
+run 11 start 12:42:24 load 8.19 6.71 10.01 exit 0 passed 10 failed 0
+run 12 start 12:42:34 load 7.92 6.70 9.97 exit 0 passed 10 failed 0
+run 13 start 12:42:44 load 7.93 6.74 9.95 exit 0 passed 10 failed 0
+run 14 start 12:42:54 load 7.49 6.68 9.89 exit 0 passed 10 failed 0
+run 15 start 12:43:03 load 7.10 6.63 9.84 exit 0 passed 10 failed 0
+run 16 start 12:43:11 load 6.31 6.47 9.76 exit 0 passed 10 failed 0
+run 17 start 12:43:20 load 6.44 6.50 9.75 exit 0 passed 10 failed 0
+run 18 start 12:43:29 load 7.41 6.71 9.78 exit 0 passed 10 failed 0
+run 19 start 12:43:38 load 7.03 6.66 9.73 exit 0 passed 10 failed 0
+run 20 start 12:43:47 load 7.37 6.75 9.73 exit 0 passed 10 failed 0
+run 21 start 12:43:57 load 6.78 6.64 9.66 exit 0 passed 10 failed 0
+run 22 start 12:44:08 load 7.37 6.78 9.67 exit 0 passed 10 failed 0
+run 23 start 12:44:19 load 8.10 6.97 9.70 exit 0 passed 10 failed 0
+run 24 start 12:44:29 load 7.94 6.97 9.67 exit 0 passed 10 failed 0
+run 25 start 12:44:39 load 8.13 7.04 9.67 exit 0 passed 10 failed 0
+run 26 start 12:44:49 load 8.34 7.12 9.66 exit 0 passed 10 failed 0
+run 27 start 12:44:58 load 8.40 7.17 9.65 exit 0 passed 10 failed 0
+run 28 start 12:45:08 load 8.13 7.14 9.62 exit 0 passed 10 failed 0
+run 29 start 12:45:18 load 7.87 7.12 9.59 exit 0 passed 10 failed 0
+run 30 start 12:45:28 load 7.79 7.13 9.56 exit 0 passed 10 failed 0
+
+## main-alone
+run 1 start 12:45:39 load 7.59 7.11 9.53 exit 0 passed 10 failed 0
+run 2 start 12:45:50 load 8.95 7.41 9.60 exit 0 passed 10 failed 0
+run 3 start 12:45:59 load 9.37 7.56 9.62 exit 0 passed 10 failed 0
+run 4 start 12:46:10 load 9.01 7.54 9.60 exit 0 passed 10 failed 0
+run 5 start 12:46:20 load 9.89 7.78 9.65 exit 0 passed 10 failed 0
+run 6 start 12:46:29 load 12.01 8.32 9.81 exit 0 passed 10 failed 0
+run 7 start 12:46:40 load 11.99 8.44 9.83 exit 0 passed 10 failed 0
+run 8 start 12:46:49 load 11.50 8.45 9.82 exit 0 passed 10 failed 0
+run 9 start 12:46:59 load 11.99 8.67 9.88 exit 0 passed 10 failed 0
+run 10 start 12:47:08 load 10.53 8.46 9.80 exit 0 passed 10 failed 0
+run 11 start 12:47:18 load 10.53 8.55 9.81 exit 0 passed 10 failed 0
+run 12 start 12:47:26 load 10.97 8.67 9.84 exit 0 passed 10 failed 0
+run 13 start 12:47:35 load 10.23 8.58 9.80 exit 0 passed 10 failed 0
+run 14 start 12:47:45 load 10.74 8.75 9.84 exit 0 passed 10 failed 0
+run 15 start 12:47:54 load 12.29 9.15 9.96 exit 0 passed 10 failed 0
+run 16 start 12:48:04 load 12.24 9.24 9.99 exit 0 passed 10 failed 0
+run 17 start 12:48:14 load 11.04 9.09 9.93 exit 0 passed 10 failed 0
+run 18 start 12:48:24 load 10.34 9.00 9.89 exit 0 passed 10 failed 0
+run 19 start 12:48:35 load 12.88 9.59 10.07 exit 0 passed 10 failed 0
+run 20 start 12:48:45 load 11.89 9.49 10.03 exit 0 passed 10 failed 0
+run 21 start 12:48:55 load 11.65 9.51 10.03 exit 0 passed 10 failed 0
+run 22 start 12:49:06 load 10.54 9.34 9.97 exit 0 passed 10 failed 0
+run 23 start 12:49:15 load 9.54 9.17 9.91 exit 0 passed 10 failed 0
+run 24 start 12:49:24 load 12.56 9.83 10.12 exit 0 passed 10 failed 0
+run 25 start 12:49:34 load 11.25 9.64 10.05 exit 0 passed 10 failed 0
+run 26 start 12:49:46 load 10.29 9.49 10.00 exit 0 passed 10 failed 0
+run 27 start 12:49:56 load 9.07 9.25 9.91 exit 0 passed 10 failed 0
+run 28 start 12:50:05 load 8.82 9.20 9.89 exit 0 passed 10 failed 0
+run 29 start 12:50:14 load 9.66 9.37 9.94 exit 0 passed 10 failed 0
+run 30 start 12:50:23 load 9.01 9.24 9.89 exit 0 passed 10 failed 0
+
+## head-load
+run 1 start 12:50:53 load 13.74 10.29 10.22 exit 0 passed 10 failed 0
+run 2 start 12:51:26 load 19.93 12.14 10.84 exit 1 passed 9 failed 1
+run 3 start 12:52:01 load 28.00 14.97 11.83 exit 1 passed 9 failed 1
+run 4 start 12:52:38 load 29.13 17.03 12.66 exit 0 passed 10 failed 0
+run 5 start 12:53:03 load 29.98 18.25 13.19 exit 0 passed 10 failed 0
+run 6 start 12:53:20 load 31.24 19.13 13.56 exit 0 passed 10 failed 0
+run 7 start 12:53:33 load 26.75 18.74 13.52 exit 0 passed 10 failed 0
+run 8 start 12:53:46 load 24.23 18.47 13.49 exit 0 passed 10 failed 0
+run 9 start 12:54:01 load 22.35 18.32 13.52 exit 0 passed 10 failed 0
+run 10 start 12:54:16 load 20.35 18.08 13.52 exit 0 passed 10 failed 0
+run 11 start 12:54:33 load 19.06 17.90 13.55 exit 0 passed 10 failed 0
+run 12 start 12:54:48 load 19.20 17.99 13.65 exit 0 passed 10 failed 0
+run 13 start 12:55:02 load 18.53 17.89 13.69 exit 0 passed 10 failed 0
+run 14 start 12:55:16 load 17.14 17.61 13.64 exit 0 passed 10 failed 0
+run 15 start 12:55:28 load 14.99 17.11 13.54 exit 0 passed 10 failed 0
+run 16 start 12:55:41 load 14.11 16.86 13.50 exit 0 passed 10 failed 0
+run 17 start 12:55:54 load 12.75 16.41 13.41 exit 0 passed 10 failed 0
+run 18 start 12:56:06 load 11.96 16.12 13.34 exit 1 passed 9 failed 1
+run 19 start 12:56:27 load 17.80 17.08 13.73 exit 0 passed 10 failed 0
+run 20 start 12:56:57 load 25.46 18.96 14.46 exit 1 passed 9 failed 1
+run 21 start 12:57:34 load 28.56 20.45 15.13 exit 0 passed 10 failed 0
+run 22 start 12:58:05 load 31.67 21.98 15.80 exit 1 passed 9 failed 1
+run 23 start 12:58:35 load 31.71 22.93 16.32 exit 0 passed 10 failed 0
+run 24 start 12:59:00 load 29.33 23.12 16.56 exit 0 passed 10 failed 0
+run 25 start 12:59:13 load 26.61 22.84 16.58 exit 0 passed 10 failed 0
+run 26 start 12:59:31 load 27.81 23.27 16.82 exit 0 passed 10 failed 0
+run 27 start 12:59:51 load 28.32 23.63 17.07 exit 0 passed 10 failed 0
+run 28 start 13:00:05 load 26.26 23.41 17.10 exit 0 passed 10 failed 0
+run 29 start 13:00:18 load 23.54 22.95 17.05 exit 0 passed 10 failed 0
+run 30 start 13:00:32 load 20.40 22.29 16.93 exit 0 passed 10 failed 0
+
+## main-load
+run 1 start 13:01:48 load 15.07 19.72 16.42 exit 1 passed 8 failed 2
+run 2 start 13:02:21 load 24.20 21.56 17.14 exit 1 passed 9 failed 1
+run 3 start 13:03:00 load 30.37 23.52 17.99 exit 0 passed 10 failed 0
+run 4 start 13:03:28 load 32.74 24.72 18.57 exit 1 passed 9 failed 1
+run 5 start 13:03:56 load 32.21 25.24 18.90 exit 0 passed 10 failed 0
+run 6 start 13:04:18 load 29.18 25.08 19.02 exit 0 passed 10 failed 0
+run 7 start 13:04:32 load 26.92 24.81 19.03 exit 0 passed 10 failed 0
+run 8 start 13:04:46 load 24.39 24.34 18.94 exit 0 passed 10 failed 0
+run 9 start 13:04:58 load 21.49 23.70 18.82 exit 0 passed 10 failed 0
+run 10 start 13:05:12 load 18.80 23.00 18.66 exit 0 passed 10 failed 0
+run 11 start 13:05:26 load 17.28 22.53 18.56 exit 0 passed 10 failed 0
+run 12 start 13:05:41 load 17.30 22.27 18.53 exit 0 passed 10 failed 0
+run 13 start 13:05:58 load 15.01 21.42 18.34 exit 0 passed 10 failed 0
+run 14 start 13:06:14 load 16.57 21.44 18.39 exit 0 passed 10 failed 0
+run 15 start 13:06:31 load 19.89 21.94 18.60 exit 0 passed 10 failed 0
+run 16 start 13:06:47 load 20.26 21.93 18.67 exit 0 passed 10 failed 0
+run 17 start 13:07:00 load 18.75 21.56 18.59 exit 0 passed 10 failed 0
+run 18 start 13:07:12 load 17.92 21.29 18.53 exit 0 passed 10 failed 0
+run 19 start 13:07:22 load 14.76 20.43 18.29 exit 1 passed 9 failed 1
+run 20 start 13:07:50 load 21.57 21.58 18.73 exit 0 passed 10 failed 0
+run 21 start 13:08:21 load 25.05 22.38 19.09 exit 0 passed 10 failed 0
+run 22 start 13:08:53 load 25.91 22.93 19.40 exit 0 passed 10 failed 0
+run 23 start 13:09:28 load 33.58 25.35 20.34 exit 0 passed 10 failed 0
+run 24 start 13:09:54 load 37.68 27.05 21.05 exit 0 passed 10 failed 0
+run 25 start 13:10:17 load 37.93 27.79 21.42 exit 0 passed 10 failed 0
+run 26 start 13:10:31 load 31.66 26.91 21.23 exit 0 passed 10 failed 0
+run 27 start 13:10:47 load 26.02 25.92 21.03 exit 0 passed 10 failed 0
+run 28 start 13:11:02 load 23.47 25.37 20.93 exit 0 passed 10 failed 0
+run 29 start 13:11:19 load 23.71 25.32 20.98 exit 1 passed 9 failed 1
+run 30 start 13:11:38 load 22.60 25.01 20.97 exit 0 passed 10 failed 0
+
+## The failures
+### head-load/run-2.log
+ × |rows| tests/rows/home.node.test.ts:1125 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++     "mx-switch #0",
++   ],
+
+### head-load/run-3.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-top-app-bar #0",
++     "mx-link-button #2 a #0",
++   ],
+
+### head-load/run-18.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++   ],
+
+### head-load/run-20.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++   ],
+
+### head-load/run-22.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++     "mx-switch #0",
++   ],
+
+### main-load/run-1.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+ × |rows| tests/rows/home.node.test.ts:1125 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++   ],
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++     "mx-switch #0",
++   ],
+
+### main-load/run-2.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-top-app-bar #0",
++     "mx-link-button #2 a #0",
++   ],
+
+### main-load/run-4.log
+ × |rows| tests/rows/home.node.test.ts:1125 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++   ],
+
+### main-load/run-19.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-top-app-bar #0",
++     "mx-link-button #2 a #0",
++   ],
+
+### main-load/run-29.log
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+- Expected
++ Received
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
++     "mx-switch #0",
++   ],
