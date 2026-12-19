@@ -11,6 +11,7 @@ import { switchState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import { revealItem } from '../core/utils/revealItem.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
@@ -273,7 +274,13 @@ export default class Menu extends MenuConstructor {
       }
 
       event.preventDefault();
-      next?.focus();
+
+      if (next) {
+        next.focus();
+        // The slot is the menu's scroll container. A composing element's slot
+        // that scrolls in place of it isn't the menu's to scroll.
+        revealItem(slot, next);
+      }
     });
   }
 }

@@ -1,5 +1,13 @@
-import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
-import { commands, server, userEvent } from 'vitest/browser';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+  type Mock,
+} from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import { findRole } from './search.a11y.ts';
@@ -465,6 +473,76 @@ const POSITIONS = [
   { index: 0, position: 'the tab stop' },
   { index: 1, position: 'not the tab stop' },
 ] as const;
+
+describe('mx-search-view results that scroll (#780)', () => {
+  /** A docked view of 30 one-line button items in a 1280x760 window, open. */
+  async function openLong(): Promise<
+    Readonly<{ view: View; items: readonly HTMLElement[] }>
+  > {
+    await import('../../src/list/list-button-item.ts');
+    onTestFinished(async () => {
+      await page.viewport(1280, 720);
+    });
+    await page.viewport(1280, 760);
+    const view = await createView({ layout: 'docked' });
+    const list = document.createElement('mx-list');
+
+    for (let index = 0; index < 30; index += 1) {
+      const item = document.createElement('mx-list-button-item');
+      item.textContent = `Result ${index + 1}`;
+      list.append(item);
+    }
+
+    view.view.append(list);
+    await open(view);
+
+    return {
+      view,
+      items: [...list.querySelectorAll<HTMLElement>('mx-list-button-item')],
+    };
+  }
+
+  /** Whether the item's box is within the results' view, to within 1px. */
+  function isWithin(item: HTMLElement, { results }: View): boolean {
+    const { top, bottom } = item.getBoundingClientRect();
+    const box = results.getBoundingClientRect();
+    return top >= box.top - 1 && bottom <= box.bottom + 1;
+  }
+
+  it('should keep the whole item that each ArrowDown and ArrowUp focuses within the results', async () => {
+    const { view, items } = await openLong();
+    await userEvent.keyboard('{ArrowDown}');
+    const outside: string[] = [];
+
+    for (const key of ['ArrowDown', 'ArrowUp']) {
+      for (let step = 1; step < items.length; step += 1) {
+        // Each key moves from where the one before left focus.
+        // oxlint-disable-next-line no-await-in-loop
+        await userEvent.keyboard(`{${key}}`);
+        const item = focusedHost() as HTMLElement;
+
+        if (!isWithin(item, view)) {
+          outside.push(`${key} to ${item.textContent}`);
+        }
+      }
+    }
+
+    expect(outside).toEqual([]);
+  });
+
+  it('should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px', async () => {
+    const { view, items } = await openLong();
+    view.results.scrollTop = 30;
+    await nextFrame();
+
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect([focusedHost(), isWithin(items[0]!, view)]).toEqual([
+      items[0],
+      true,
+    ]);
+  });
+});
 
 describe('mx-search-view result items that leave the results (#594)', () => {
   describe.each(LEAVES)('by $way', ({ leave, show, tabs }) => {
