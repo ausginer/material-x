@@ -208,10 +208,19 @@
     color: var(--md-sys-color-on-surface-variant);
     font-weight: var(--md-sys-typescale-title-small-weight);
   }
+}
 
-  td:first-child {
-    white-space: nowrap;
-  }
+.component-elements td:first-child {
+  white-space: nowrap;
+}
+
+/*
+ * A segment of a token's name or an import path that holds a hyphen, or the
+ * last one with its copy button: a line breaks only between segments and at
+ * spaces (#851).
+ */
+.unbroken {
+  white-space: nowrap;
 }
 
 .table-scroll {
@@ -384,11 +393,6 @@
   margin-block: 0;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-medium-size);
-}
-
-/* A row is one line, and the table scrolls on its own when it is wider. */
-.token-table td {
-  white-space: nowrap;
 }
 
 .swatch-cell {

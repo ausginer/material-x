@@ -1,0 +1,29 @@
+// Where Chromium breaks a token's name in a narrow table cell, for the CSS that #851 could use
+// (`node wrap-break.ts`, run from packages/site). Each case reads the name's lines and whether
+// the copy button is on the line of the name's last part (btnTop near lastLineTop).
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chromium' });
+const p = await b.newPage();
+const name = 'md.<wbr>sys.<wbr>color.<wbr>on-surface-variant';
+const cases = {
+  normal: `<td><code>${name}</code><button></button></td>`,
+  keepAll: `<td style="word-break:keep-all"><code>${name}</code><button></button></td>`,
+  codeNowrap: `<td><code style="white-space:nowrap">${name}</code><button></button></td>`,
+  tdNowrapCodeNormal: `<td style="white-space:nowrap"><code style="white-space:normal">${name}</code><button></button></td>`,
+  tdNowrapCodeNormalSpan: `<td style="white-space:nowrap"><code style="white-space:normal">md.<wbr>sys.<wbr>color.<wbr><span style="white-space:nowrap">on-surface-variant</span></code><button></button></td>`,
+};
+const out = {};
+for (const [k, html] of Object.entries(cases)) {
+  for (const w of [60, 100, 140, 200, 250, 300]) {
+    await p.setContent(`<style>button{display:inline-grid;inline-size:32px;block-size:20px;padding:0;border:0;vertical-align:middle} code{font-family:monospace;font-size:14px}</style><table style="width:${w}px;table-layout:fixed"><tr>${html}</tr></table>`);
+    out[k + ' ' + w] = await p.evaluate(() => {
+      const code = document.querySelector('code');
+      const r = document.createRange(); const lines = []; const t = [...code.childNodes].flatMap(n => n.nodeType === 3 ? [n] : [...n.childNodes].filter(c => c.nodeType === 3));
+      for (const node of t) for (let i = 0; i < node.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); const y = Math.round(r.getBoundingClientRect().top); const last = lines.at(-1); if (!last || last[0] !== y) lines.push([y, node.data[i]]); else last[1] += node.data[i]; }
+      const by = Math.round(document.querySelector('button').getBoundingClientRect().top);
+      return lines.map(l => l[1]).join(' | ') + '  btnTop=' + by + ' lastLineTop=' + lines.at(-1)[0];
+    });
+  }
+}
+console.log(JSON.stringify(out, null, 1));
+await b.close();

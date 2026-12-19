@@ -1,0 +1,35 @@
+---
+/**
+ * A `<code>` of a component page's table, whose lines break only where
+ * `cutAtBreaks` puts a break (#851). The default slot, a token's copy button,
+ * keeps to the line of the last segment.
+ */
+import { cutAtBreaks } from './breaks.ts';
+
+type Props = { text: string; isPath?: boolean; class?: string };
+
+const { text, isPath = false, class: className } = Astro.props;
+const segments = cutAtBreaks(text, isPath);
+const last = segments.length - 1;
+const end = Astro.slots.has('default')
+  ? await Astro.slots.render('default')
+  : null;
+---
+
+<code class={className}>
+  {segments.map(({ text: run, whole, breakBefore }, index) => (
+    <Fragment>
+      {breakBefore && <wbr />}
+      {index === last && end ? (
+        <span class="unbroken">
+          {run}
+          <Fragment set:html={end} />
+        </span>
+      ) : whole ? (
+        <span class="unbroken">{run}</span>
+      ) : (
+        run
+      )}
+    </Fragment>
+  ))}
+</code>
