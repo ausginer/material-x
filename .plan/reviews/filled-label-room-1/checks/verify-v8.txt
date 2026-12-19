@@ -1,0 +1,34 @@
+verify's chromium job failed at f6ef3044d on one row outside the unit's files, read on 2026-12-19.
+
+Run 50500348421 (verify, pull_request, head f6ef3044d7a987222d0ead63240e7ec02f00cf39):
+  chromium: Test Files 1 failed | 383 passed (384); Tests 1 failed | 13800 passed | 36 skipped.
+    FAIL visual/material-x (chromium) tests/dialog/dialog.visual.browser.test.ts >
+      mx-dialog visual regression > should match a scrolled full-screen dialog in forced colors (V8)
+    "780 pixels (ratio 0.01) differ", "Matcher did not succeed in time".
+  firefox: success. Test Files 273 passed | 1 skipped; Tests 10951 passed | 12 expected fail | 452 skipped.
+  webkit: success. Test Files 272 passed | 2 skipped; Tests 10708 passed | 707 skipped.
+
+The run's "screenshots" artifact, the actual image against the committed baseline
+(probes/png-compare.mjs.txt, node cmp.mjs <reference> <actual>):
+  412x915 both; 782 pixels differ, all in the box x 40..104, y 65..148.
+  That box holds the labels "Location" and "Starts" of the first two text fields
+  under the dialog's header. In the actual image both labels are drawn with
+  subpixel (coloured) antialiasing; in the baseline, and in every other label of
+  the actual image, the text is grayscale. No other pixel differs.
+
+The fixture (dialog.visual.browser.test.ts, createForm) puts filled mx-text-field
+elements in a flex column, so each field takes the column's width: the case that
+#828 property 4 expects to be drawn as before.
+
+Local Chromium, MX_TEST_VISUAL=1, -t V8, in this container:
+  head, three runs: the three actual images are pixel-identical to each other.
+  the four sheets at 66437f1e8: the actual image is pixel-identical to head's.
+  head against the committed baseline: 1189 pixels differ, all in the header
+  (x 20..384, y 19..34), which differs locally in every dialog image, V1 to V3 and
+  V7 included, with or without the repair. The labels match the baseline.
+
+History: the chromium jobs of the 25 latest failed verify runs, other than this
+one, have no failure of this row.
+
+Not established: whether the subpixel antialiasing on CI follows from the repair
+or from the runner. The local environment doesn't reproduce CI's text rendering.

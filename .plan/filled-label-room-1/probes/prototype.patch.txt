@@ -1,0 +1,44 @@
+# A probe and not the repair: packages/material-x/src/core/styles/field/field.styles.css, against 6b1084fb8.
+--- a/field.styles.css
++++ b/field.styles.css
+@@ -125,7 +125,7 @@
+     var(--_padding-inline-start) /* a */
+     var(--_lead-column-size, 0) /* L */
+     var(--_prefix-column-size, 0) /* P */
+-    var(--_label-column-size, 0) /* I */
++    var(--_label-column-size, 0%) /* I */
+     var(--_input-column-size, auto) /* I */
+     var(--_input-column-size, auto) /* I */
+     var(--_suffix-column-size, 0) /* S */
+@@ -170,7 +170,7 @@
+ }
+ 
+ :host:has(.prefix:has-slotted) {
+-  --_prefix-column-size: min-content;
++  --_prefix-column-size: minmax(auto, 0px);
+ }
+ 
+ :host:has(.suffix:has-slotted) {
+@@ -294,6 +294,7 @@
+ }
+ 
+ .prefix {
++  min-inline-size: min-content;
+   grid-area: P;
+   color: var(--_input-text-prefix-color);
+   margin-inline-end: var(
+@@ -312,9 +313,11 @@
+ }
+ 
+ .label {
+-  position: absolute;
+-  grid-column: P / S; /* P I S */
+-  max-width: min-content;
++  position: relative;
++  grid-area: 1 / P-start / auto / span 2;
++  place-self: start;
++  min-inline-size: 0;
++  block-size: 0;
+ 
+   & :has-slotted {
+     transform-origin: bottom left;
