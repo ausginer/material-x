@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: unit 1 is proved and ruled on in [Feature proof's rulings](#feature-proofs-rulings), and its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md). This document holds the readings, the design and the order.
+**Status: unit 4, _Directions_, is proved and ruled on in [The directions' proof](#the-directions-proof), and its remediation is the implementer's. Unit 1 is implemented by #861. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -85,3 +85,16 @@ On the [proof](../reviews/site-owner-findings-1/feature-proof-claude.md) of #861
 **What the implementer owes:** properties 5 and 6 of #850 r1 and their witnesses, `reviewer-3`, and the merge of `main`, whose conflict in `spec-page.node.test.ts` is #839's. **What the recheck reads:** the three, in the three engines, with a mutation that removes each mechanism.
 
 Before these rulings, the status said _"ready for an implementer"_.
+
+## The directions' proof
+
+On the [proof](../reviews/site-owner-findings-1/directions-feature-proof-claude.md) of #878 at `09d02709d`, by the architect, 2026-12-19, on the coordinator's task. #853 is at revision 1 with it, and `RD-191` doesn't change. `reviewer-1` is the implementer's and isn't ruled on here: the proof's required property for it stands.
+
+- **`reviewer-2`, accepted: `RD-191` property 3 covers a pen that can't hover, and #853's witness adds a row of two pens.** The property names a pointer by what it can do, _"where the pointer can't hover"_, and not by its type. `unfolding.ts` reads only a touch as such a pointer. A pen that can't hover, such as the first Apple Pencil on an iPad, which Safari reports as `pen`, then opens the FAB while it touches it and closes it when it lifts, because the Pointer Events specification fires `pointerleave` after `pointerup` for such a device. A pen that hovers can hover, so it opens the FAB while it is over it, and reading every pen as one that can't hover would break the property's first case.
+  - **Why the decision doesn't change.** Its text already says it, and a list of pointer types in it would write down the reading that failed.
+  - **How a press tells the two apart is the implementer's.** In the [readings](checks/pen.txt) of the [probe](probes/pen.mjs.txt), a pen that touches without a hover first, and a touch in the three engines, send `pointerenter` with `buttons` 1 just before `pointerdown`, and a pen that hovers sends it with `buttons` 0. A touch's `pointerleave` comes before its `click`, and in WebKit that `click`'s `pointerType` is `mouse`.
+  - **Why Chromium alone runs the pens.** Playwright has a pen only through Chromium's `Input.dispatchMouseEvent`, as `material-x`'s slider rows use it, so the row is the exception that [the engines' rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review) allows. That pen doesn't fire the leave that follows a lift, so the row moves it away after each lift, as a pen that can't hover leaves.
+
+**What the implementer owes:** `reviewer-1`, as the proof's required property states it, and property 3 for a pen that can't hover, with #853 r1's row of the pens. Two mutations show that row's discrimination in Chromium: reading only a touch as a pointer that can't hover, as `1c7e351c6` does, fails it for the pen that can't hover, and reading every pen as such a pointer fails it for the pen that hovers. **What the recheck reads:** #853's rows, the pens' in Chromium and the others in the three engines, `verify` on the new head, the two mutations in Chromium, a mutation that removes `reviewer-1`'s repair in Firefox and WebKit, and mutation 4, the touch's, in the three engines, because the code that tells a touch apart changes.
+
+Before this ruling, the status said _"unit 1 is proved and ruled on in [Feature proof's rulings](#feature-proofs-rulings), and its remediation is the implementer's. The owner has answered the question."_
