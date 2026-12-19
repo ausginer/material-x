@@ -1582,6 +1582,34 @@ describe('CC11: the build refuses a mismatch', () => {
     );
   });
 
+  it("should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)", () => {
+    const fab = entries.get('extended-fab')!;
+
+    expect(() => {
+      checkContent(
+        new Map([
+          ...entries,
+          [
+            'extended-fab',
+            {
+              ...fab,
+              entry: {
+                ...fab.entry,
+                playground: {
+                  subject: 'mx-fab',
+                  markup: '<mx-fab>Compose</mx-fab>',
+                },
+              },
+            },
+          ],
+        ]),
+        facts,
+      );
+    }).toThrow(
+      "components/extended-fab's playground gives mx-fab no extended, whose absence the entry doesn't offer: change packages/site/src/components/content/extended-fab.ts",
+    );
+  });
+
   it('should refuse a component without an icon', () => {
     const { 'components/carousel': _, ...icons } = COMPONENT_ICONS;
 
@@ -2724,5 +2752,38 @@ describe('CG2: search', () => {
     expect(
       results.filter(([href]) => href?.startsWith(`${BASE}components/`)),
     ).toEqual([]);
+  });
+});
+
+describe('#848: the extended FAB offers only its open and closed forms', () => {
+  const fab = pages.get('components/extended-fab')!;
+
+  it("should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended", () => {
+    const row = byClass(fab, 'variant').find(
+      (variant) =>
+        text(find(variant, ({ tagName }) => tagName === 'h3')!) === 'Extended',
+    )!;
+    const fabs = findAll(fab, ({ tagName }) => tagName === 'mx-fab');
+
+    expect({
+      control: readControlsOf(fab).find(([name]) => name === 'extended'),
+      variants: byClass(row, 'variant-label').map(text),
+      fabs: fabs.length > 0,
+      withoutExtended: fabs.filter(
+        (element) => attribute(element, 'extended') === undefined,
+      ).length,
+    }).toEqual({
+      control: ['extended', ['Open', 'Closed']],
+      variants: ['Open', 'Closed'],
+      fabs: true,
+      withoutExtended: 0,
+    });
+  });
+
+  it("should still offer the absence of Buttons' size", () => {
+    expect(readControlsOf(buttons).find(([name]) => name === 'size')).toEqual([
+      'size',
+      ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge'],
+    ]);
   });
 });

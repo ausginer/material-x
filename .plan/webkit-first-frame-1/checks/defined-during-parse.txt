@@ -1,0 +1,19 @@
+# Read by the implementer on 2026-12-19 in Playwright's WebKit 27.2, with node <probe> in packages/material-x.
+# The first contentful paint in ms, two loads, of a small page with an image that is never answered and a closed element
+# of an x-view, which a classic script in the head defines: its shadow root adopts a sheet and holds the element.
+
+## probes/defined-during-parse.ts.txt: a closed dialog or popover with anchor-size() or anchor(), with and without a host attribute in the selector
+webkit 27.2
+dialog, .host { width: anchor-size(width) }                      never never
+dialog, :host([layout]) .host { width: anchor-size(width) }      never never
+popover div, .host { width: anchor-size(width) }                 never never
+popover div, :host([layout]) .host { width: anchor-size(width) } never never
+dialog, .host { top: anchor(top) }                               never never
+no definition                                                    20 13
+
+## probes/style-read.ts.txt: the dialog of :host([layout]) .host { width: anchor-size(width) }, and what x-view does when the parser adds layout
+webkit 27.2
+dialog, layout, no read                                          never never
+dialog, layout, checkVisibility at the attribute                 17 26
+dialog, layout, getComputedStyle width at the attribute          43 30
+dialog, layout, setAttribute closedby                            never never

@@ -1,0 +1,350 @@
+Unit A's remediation (#850 r1 properties 5 and 6, reviewer-3 of #861's feature proof): the witnesses' discrimination.
+Read on 2026-12-19 in slot e, on repo/site-owner-findings-1 at 00e2ebd2c (origin/main merged at 59c11bb9f) with the rows of the commit after it, with
+each mutation applied to packages/site/src, the site built with `aube exec just build`, and its rows run in Chromium with
+  MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts -t <filter>   (packages/site)
+Each run lists the mutation's diff and the rows that the filter selects which failed; the others passed.
+Runs B to D read the property-6 rows in their committed form, which asserts each step.
+
+== Run A: the grid of 45b1ae626 with a shorter card; showSnackbar closes no other snackbar; a failure closes itself ==
+The mutation:
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..33d4f64e1 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -18,12 +18,6 @@ const checkTimers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+  * snackbar is open at a time, the last one opened.
+  */
+ export function showSnackbar(document: Document, snackbar: Snackbar): void {
+-  for (const other of document.querySelectorAll('mx-snackbar')) {
+-    if (other !== snackbar) {
+-      other.close();
+-    }
+-  }
+-
+   snackbar.show();
+ }
+ 
+@@ -56,7 +50,7 @@ export function announceFailure(document: Document, message: string): void {
+     status.close();
+   });
+   status.replaceChildren(message, close);
+-  status.timeout = null;
++  status.timeout = MESSAGE_DURATION;
+   showSnackbar(document, status);
+ }
+ 
+diff --git a/packages/site/src/styles/spec.styles.css b/packages/site/src/styles/spec.styles.css
+index d93995cf8..a47bf523b 100644
+--- a/packages/site/src/styles/spec.styles.css
++++ b/packages/site/src/styles/spec.styles.css
+@@ -511,17 +511,26 @@
+ @media (width >= 840px) {
+   .spec-index {
+     grid-template-columns: minmax(0, 1fr) 320px;
+-    grid-template-rows: repeat(4, auto) 1fr;
+ 
+-    > * {
++    > h1,
++    > .spec-index-intro {
+       grid-column: 1;
+     }
+ 
+     > .agents-card {
+       grid-column: 2;
+-      grid-row: 1 / -1;
++      grid-row: 1 / span 2;
+       align-self: start;
+     }
++
++    > .spec-group {
++      grid-column: 1 / -1;
++    }
++  }
++
++  /* Only a shorter card. */
++  .agents-card pre {
++    display: none;
+   }
+ }
+The rows (exit 1):
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px 455ms
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px 378ms
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 680ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 30001ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 30000ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { afterCopy: [ …(2) ], …(1) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+Error: Test timed out in 30000ms.
+    1194|   for (const { what, button, message, fail } of FAILURES) {
+      Tests  5 failed | 9 passed | 48 skipped (62)
+
+(Run A's property-6 rows timed out at the close button. The rows were then changed to assert each step, and Run B repeats that mutation.)
+== Run B: the grid of 45b1ae626 with the card as built; the playground's Show closes no other snackbar; a failure closes itself ==
+The mutation:
+diff --git a/packages/site/src/components/playground.ts b/packages/site/src/components/playground.ts
+index cdefcb5e6..ea74a80ab 100644
+--- a/packages/site/src/components/playground.ts
++++ b/packages/site/src/components/playground.ts
+@@ -118,8 +118,7 @@ export function setUpPlayground(document: Document): void {
+       if (opened.showModal) {
+         opened.showModal();
+       } else {
+-        // The page's other snackbar, the copy's message, closes.
+-        showSnackbar(document, opened as Snackbar);
++        (opened as Snackbar).show();
+       }
+     });
+     opened.addEventListener('click', ({ target }) => {
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..8cda47e69 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -56,7 +56,7 @@ export function announceFailure(document: Document, message: string): void {
+     status.close();
+   });
+   status.replaceChildren(message, close);
+-  status.timeout = null;
++  status.timeout = MESSAGE_DURATION;
+   showSnackbar(document, status);
+ }
+ 
+diff --git a/packages/site/src/styles/spec.styles.css b/packages/site/src/styles/spec.styles.css
+index d93995cf8..85202f1e0 100644
+--- a/packages/site/src/styles/spec.styles.css
++++ b/packages/site/src/styles/spec.styles.css
+@@ -511,17 +511,21 @@
+ @media (width >= 840px) {
+   .spec-index {
+     grid-template-columns: minmax(0, 1fr) 320px;
+-    grid-template-rows: repeat(4, auto) 1fr;
+ 
+-    > * {
++    > h1,
++    > .spec-index-intro {
+       grid-column: 1;
+     }
+ 
+     > .agents-card {
+       grid-column: 2;
+-      grid-row: 1 / -1;
++      grid-row: 1 / span 2;
+       align-self: start;
+     }
++
++    > .spec-group {
++      grid-column: 1 / -1;
++    }
+   }
+ }
+ 
+diff --git a/packages/site/tests/rows/spec-page.node.test.ts b/packages/site/tests/rows/spec-page.node.test.ts
+index 56ca91ba1..21534b8c4 100644
+--- a/packages/site/tests/rows/spec-page.node.test.ts
++++ b/packages/site/tests/rows/spec-page.node.test.ts
+@@ -1197,26 +1197,30 @@ describe('#850: the message of a copy is in the window', () => {
+ 
+       try {
+         await fail(page);
+-        const failed = await press(page, button);
++        await expect(press(page, button)).resolves.toMatchObject({
++          message,
++          open: true,
++          focused: true,
++          regions: 1,
++        });
+         // Past the time in which the message of a copy that worked closes.
+         await page.waitForTimeout(4500);
+-        const later = await readMessage(page);
++        await expect(readMessage(page)).resolves.toEqual({
++          message,
++          open: true,
++          closable: true,
++        });
+         await page.locator('.copy-status [slot="close"]').click();
+-        const closed = await readMessage(page);
++        await expect(readMessage(page)).resolves.toMatchObject({ open: false });
+         await press(page, button);
+         // The prototype's `writeText` copies again.
+         await page.evaluate(() =>
+           Reflect.deleteProperty(navigator.clipboard, 'writeText'),
+         );
+-        const replaced = await press(page, TOKEN);
+-
+-        expect({ failed, later, closed, replaced }).toMatchObject({
+-          failed: { message, open: true, focused: true, regions: 1 },
+-          later: { message, open: true, closable: true },
+-          closed: { open: false },
+-          replaced: { message: `Copied ${RAIL_TOKEN}`, open: true },
+-        });
+-        await expect(readMessage(page)).resolves.toMatchObject({
++        await press(page, TOKEN);
++        await expect(readMessage(page)).resolves.toEqual({
++          message: `Copied ${RAIL_TOKEN}`,
++          open: true,
+           closable: false,
+         });
+         await expect
+The rows (exit 1):
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px 359ms
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px 296ms
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 578ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5329ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5497ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+      Tests  5 failed | 9 passed | 48 skipped (62)
+
+== Run C: a failure's message has no close button ==
+The mutation:
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..a08417059 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -55,7 +55,7 @@ export function announceFailure(document: Document, message: string): void {
+   close.addEventListener('click', () => {
+     status.close();
+   });
+-  status.replaceChildren(message, close);
++  status.replaceChildren(message);
+   status.timeout = null;
+   showSnackbar(document, status);
+ }
+diff --git a/packages/site/tests/rows/spec-page.node.test.ts b/packages/site/tests/rows/spec-page.node.test.ts
+index 56ca91ba1..21534b8c4 100644
+--- a/packages/site/tests/rows/spec-page.node.test.ts
++++ b/packages/site/tests/rows/spec-page.node.test.ts
+@@ -1197,26 +1197,30 @@ describe('#850: the message of a copy is in the window', () => {
+ 
+       try {
+         await fail(page);
+-        const failed = await press(page, button);
++        await expect(press(page, button)).resolves.toMatchObject({
++          message,
++          open: true,
++          focused: true,
++          regions: 1,
++        });
+         // Past the time in which the message of a copy that worked closes.
+         await page.waitForTimeout(4500);
+-        const later = await readMessage(page);
++        await expect(readMessage(page)).resolves.toEqual({
++          message,
++          open: true,
++          closable: true,
++        });
+         await page.locator('.copy-status [slot="close"]').click();
+-        const closed = await readMessage(page);
++        await expect(readMessage(page)).resolves.toMatchObject({ open: false });
+         await press(page, button);
+         // The prototype's `writeText` copies again.
+         await page.evaluate(() =>
+           Reflect.deleteProperty(navigator.clipboard, 'writeText'),
+         );
+-        const replaced = await press(page, TOKEN);
+-
+-        expect({ failed, later, closed, replaced }).toMatchObject({
+-          failed: { message, open: true, focused: true, regions: 1 },
+-          later: { message, open: true, closable: true },
+-          closed: { open: false },
+-          replaced: { message: `Copied ${RAIL_TOKEN}`, open: true },
+-        });
+-        await expect(readMessage(page)).resolves.toMatchObject({
++        await press(page, TOKEN);
++        await expect(readMessage(page)).resolves.toEqual({
++          message: `Copied ${RAIL_TOKEN}`,
++          open: true,
+           closable: false,
+         });
+         await expect
+The rows (exit 1):
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5692ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5594ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+      Tests  2 failed | 7 passed | 53 skipped (62)
+
+== Run D: packages/site/src as at c49d1bf58, the feature proof's head ==
+The mutation:
+diff --git a/packages/site/tests/rows/spec-page.node.test.ts b/packages/site/tests/rows/spec-page.node.test.ts
+index 56ca91ba1..21534b8c4 100644
+--- a/packages/site/tests/rows/spec-page.node.test.ts
++++ b/packages/site/tests/rows/spec-page.node.test.ts
+@@ -1197,26 +1197,30 @@ describe('#850: the message of a copy is in the window', () => {
+ 
+       try {
+         await fail(page);
+-        const failed = await press(page, button);
++        await expect(press(page, button)).resolves.toMatchObject({
++          message,
++          open: true,
++          focused: true,
++          regions: 1,
++        });
+         // Past the time in which the message of a copy that worked closes.
+         await page.waitForTimeout(4500);
+-        const later = await readMessage(page);
++        await expect(readMessage(page)).resolves.toEqual({
++          message,
++          open: true,
++          closable: true,
++        });
+         await page.locator('.copy-status [slot="close"]').click();
+-        const closed = await readMessage(page);
++        await expect(readMessage(page)).resolves.toMatchObject({ open: false });
+         await press(page, button);
+         // The prototype's `writeText` copies again.
+         await page.evaluate(() =>
+           Reflect.deleteProperty(navigator.clipboard, 'writeText'),
+         );
+-        const replaced = await press(page, TOKEN);
+-
+-        expect({ failed, later, closed, replaced }).toMatchObject({
+-          failed: { message, open: true, focused: true, regions: 1 },
+-          later: { message, open: true, closable: true },
+-          closed: { open: false },
+-          replaced: { message: `Copied ${RAIL_TOKEN}`, open: true },
+-        });
+-        await expect(readMessage(page)).resolves.toMatchObject({
++        await press(page, TOKEN);
++        await expect(readMessage(page)).resolves.toEqual({
++          message: `Copied ${RAIL_TOKEN}`,
++          open: true,
+           closable: false,
+         });
+         await expect
+The rows (exit 1):
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 403ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5173ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5454ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { afterCopy: [ …(2) ], …(1) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+      Tests  3 failed | 6 passed | 53 skipped (62)
+
+== The remediated state, unmutated ==
+The site's whole suite in Chromium:
+ Test Files  17 passed (17)
+      Tests  623 passed (623)

@@ -55,8 +55,8 @@ export function isOpen(menu: HTMLElement): boolean {
 }
 
 /**
- * Resolves a frame and a task later. The menu closes in a task after focus
- * leaves it.
+ * Resolves a frame and a task later. The menu closes in a task after Tab moves
+ * focus out of it.
  */
 export async function frameAndTask(): Promise<void> {
   await nextFrame();

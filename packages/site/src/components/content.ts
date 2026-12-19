@@ -13,6 +13,7 @@ import { readdir } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readControls, type DeclaredAttribute } from './declarations.ts';
+import { cutAtSubject } from './markup.ts';
 
 /** The content directory, relative to the site's root. */
 export const CONTENT_DIR: string =
@@ -63,6 +64,13 @@ export type ContentEntry = Readonly<{
    * `filled` for `color`. Its choice removes the attribute.
    */
   defaults?: Readonly<Record<string, string>>;
+  /**
+   * The subject's attributes whose absence the page doesn't offer, because
+   * without them the subject is another component. Their control and their
+   * row in _Variants_ have only their values, and the playground's markup gives
+   * the subject one of them.
+   */
+  alwaysPresent?: readonly string[];
   /** The names of the token sets in tproc's store, such as `md.comp.button`. */
   tokenSets: readonly string[];
   accessibility: readonly AccessibilityNote[];
@@ -125,7 +133,8 @@ export function nameOf(address: string): string {
  * that its subject's declaration doesn't have, when an entry names as an
  * attribute's default a value that isn't a literal of its type, when it names
  * both a default and a label for the absence of one attribute, when two
- * choices of one control have one label, when a token set isn't in tproc's
+ * choices of one control have one label, when the playground's markup lacks
+ * an attribute whose absence isn't offered, when a token set isn't in tproc's
  * store, or when a component has no icon.
  */
 export function checkContent(
@@ -167,12 +176,13 @@ export function checkContent(
     }
 
     const declared = attributes.get(subject) ?? [];
-    const { absences = {}, defaults = {} } = entry;
+    const { absences = {}, defaults = {}, alwaysPresent = [] } = entry;
 
     for (const attribute of [
       ...(entry.omitted ?? []),
       ...Object.keys(absences),
       ...Object.keys(defaults),
+      ...alwaysPresent,
     ]) {
       if (!declared.some(({ name: each }) => each === attribute)) {
         throw new Error(
@@ -209,6 +219,19 @@ export function checkContent(
       if (repeated !== undefined) {
         throw new Error(
           `${page.address}'s control of ${attribute} has two choices labelled ${repeated}: change packages/site/${file}`,
+        );
+      }
+    }
+
+    const { attributes: written } = cutAtSubject(
+      entry.playground.markup,
+      subject,
+    );
+
+    for (const attribute of alwaysPresent) {
+      if (!written.some(([name]) => name === attribute)) {
+        throw new Error(
+          `${page.address}'s playground gives ${subject} no ${attribute}, whose absence the entry doesn't offer: change packages/site/${file}`,
         );
       }
     }

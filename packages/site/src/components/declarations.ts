@@ -92,7 +92,8 @@ function capitalize(text: string): string {
  * entry's `omitted` names (`repo:RD-195`). A union attribute has one choice
  * for each literal of its type, in the type's order. The choice of the
  * default's keyword that `defaults` names is the attribute's absence. An
- * attribute without one gets a choice for its absence first, labelled as
+ * attribute that `alwaysPresent` names has no choice for its absence. Any
+ * other attribute gets a choice for its absence first, labelled as
  * `absences` names it, or _Default_.
  */
 export function readControls(
@@ -101,7 +102,11 @@ export function readControls(
     omitted = [],
     absences = {},
     defaults = {},
-  }: Pick<ContentEntry, 'omitted' | 'absences' | 'defaults'> = {},
+    alwaysPresent = [],
+  }: Pick<
+    ContentEntry,
+    'omitted' | 'absences' | 'defaults' | 'alwaysPresent'
+  > = {},
 ): Control[] {
   return attributes.flatMap(({ name, type }): Control[] => {
     if (omitted.includes(name)) {
@@ -131,7 +136,7 @@ export function readControls(
         attribute: name,
         label: capitalize(name),
         choices:
-          keyword === undefined
+          keyword === undefined && !alwaysPresent.includes(name)
             ? [{ value: null, label: absences[name] ?? 'Default' }, ...literals]
             : literals,
       },

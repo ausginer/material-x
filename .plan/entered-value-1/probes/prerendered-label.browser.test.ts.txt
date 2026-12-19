@@ -1,0 +1,117 @@
+/**
+ * The label, the prefix and the outline's gap of a text field whose text the
+ * reader entered, without the focus: before the definition loads, as the
+ * sheets are and with a candidate rule, and in an upgraded field.
+ */
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+
+type Tag = 'mx-text-field' | 'mx-multiline-text-field';
+type Host = HTMLElement & { value: string };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const SLOTS = '<span slot=label>Label</span><span slot=prefix>$</span>';
+const control = (e: Element) => e.shadowRoot!.querySelector<HTMLInputElement>('input,textarea')!;
+
+function mount(html: string): Host {
+  const box = document.createElement('div');
+  box.style.cssText = 'inline-size:300px;padding:20px';
+  (box as any).setHTMLUnsafe(html);
+  document.body.append(box);
+  return box.firstElementChild as Host;
+}
+
+/** The markup of an upgraded element, under a name that no definition has. */
+async function serialize(tag: Tag, attrs: string, candidate: boolean, isMoved = false): Promise<string> {
+  const e = mount('<' + tag + ' ' + attrs + '>' + SLOTS + '</' + tag + '>');
+  await wait(100);
+  const c = control(e);
+  c.defaultValue = e.getAttribute('value') ?? '';
+  if (candidate) c.placeholder = ' ';
+  if (isMoved) c.after(e.shadowRoot!.querySelector('.notched-outline')!);
+  const states = ['populated', 'outlined', 'error'].filter((s) => e.matches(':state(' + s + ')')).join(' ');
+  let styles = e.shadowRoot!.adoptedStyleSheets.map((s) => '<style>' + [...s.cssRules].map((r) => r.cssText).join('\n') + '</style>').join('');
+  if (candidate) {
+    // Each rule of the populated state, as a rule of the input's siblings. The
+    // outline comes before the input. Firefox has no `:host:has()`.
+    const filled = '.input:not(:placeholder-shown)';
+    let count = 0;
+    styles = e.shadowRoot!.adoptedStyleSheets.map((s) => '<style>' + [...s.cssRules].map((r) => {
+      if (!(r instanceof CSSStyleRule) || !r.selectorText.includes(':state(populated)')) return r.cssText;
+      const isOutlined = r.selectorText.includes('[outlined]');
+      const scope = isOutlined ? ':host([outlined]) ' : '';
+      const copies = [...r.cssRules].filter((n) => n instanceof CSSStyleRule).map((n) => {
+        count += 1;
+        const selector = n.selectorText.split(',').map((x) => scope + filled + ' ~ ' + x.trim().replace(/^& /u, '')).join(',');
+        return selector + '{' + n.style.cssText + '}';
+      });
+      if (r.style.length > 0) copies.push(scope + (isMoved ? filled + ' ~ .notched-outline' : '.notched-outline:has(~ ' + filled + ')') + '{' + r.style.cssText + '}');
+      return r.cssText.replaceAll(':state(populated)', ':state(never)') + copies.join('');
+    }).join('\n') + '</style>').join('');
+    if (count === 0) throw new Error('no rule replaced');
+  }
+  styles = styles.replaceAll(/:state\(([\w-]+)\)/gu, '[data-s~="$1"]');
+  const html = '<x-' + tag + ' ' + attrs + ' data-s="' + states + '"><template shadowrootmode=open shadowrootdelegatesfocus>' + styles + e.shadowRoot!.getHTML() + '</template>' + e.innerHTML + '</x-' + tag + '>';
+  e.parentElement!.remove();
+  return html;
+}
+
+function read(e: Host) {
+  const top = e.getBoundingClientRect().top;
+  const rect = (x: Element) => { const r = x.getBoundingClientRect(); return [Math.round(r.top - top), Math.round(r.bottom - top)]; };
+  const label = rect(e.querySelector('[slot=label]')!);
+  const c = control(e);
+  const s = getComputedStyle(c);
+  const box = rect(c);
+  const line = [box[0]! + parseFloat(s.paddingTop), box[0]! + parseFloat(s.lineHeight)].map(Math.round);
+  return {
+    label, line,
+    overlap: Math.max(0, Math.min(label[1]!, line[1]!) - Math.max(label[0]!, line[0]!)),
+    prefix: getComputedStyle(e.shadowRoot!.querySelector('.prefix')!).visibility,
+    open: getComputedStyle(e.shadowRoot!.querySelector('.notched-outline')!).getPropertyValue('--_notched-outline-notch-open'),
+    value: c.value,
+  };
+}
+
+const CASES: [string, Tag, string, string][] = [
+  ['typed', 'mx-text-field', '', 'typed'],
+  ['typed, outlined', 'mx-text-field', 'outlined', 'typed'],
+  ['typed, multiline', 'mx-multiline-text-field', '', 'typed'],
+  ['typed, multiline outlined', 'mx-multiline-text-field', 'outlined', 'typed'],
+  ['untouched', 'mx-text-field', '', ''],
+  ['untouched, value=Ada', 'mx-text-field', 'value=Ada', ''],
+  ['emptied, value=Ada', 'mx-text-field', 'value=Ada', '{Control>}a{/Control}{Backspace}'],
+  ['emptied, value=Ada, outlined', 'mx-text-field', 'outlined value=Ada', '{Control>}a{/Control}{Backspace}'],
+  ['number, 12e', 'mx-text-field', 'type=number', '12e'],
+  ['number, 12', 'mx-text-field', 'type=number', '12'],
+];
+
+for (const [name, tag, attrs, keys] of CASES) {
+  it(name, async () => {
+    const out: Record<string, unknown> = {};
+    const markups = {
+      before: await serialize(tag, attrs, false),
+      candidate: await serialize(tag, attrs, true),
+      moved: await serialize(tag, attrs, true, true),
+      upgraded: '<' + tag + ' ' + attrs + '>' + SLOTS + '</' + tag + '>',
+    };
+    for (const [how, html] of Object.entries(markups)) {
+      const e = mount(html);
+      await wait(100);
+      const button = document.createElement('button');
+      document.body.append(button);
+      if (keys) { control(e).focus(); await userEvent.keyboard(keys); }
+      button.focus();
+      await wait(500);
+      const first = read(e);
+      // A style of its own makes the engine match the outline's rules again.
+      e.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!.style.outline = '0px solid red';
+      out[how] = { ...first, openAgain: read(e).open };
+      button.remove();
+      e.parentElement!.remove();
+    }
+    console.log('@@' + JSON.stringify({ engine: server.browser, name, value: out }));
+    expect(1).toBe(1);
+  });
+}

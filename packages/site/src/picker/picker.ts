@@ -16,7 +16,7 @@ import {
 import controlsCSS from './controls.styles.css?inline';
 import {
   bindControls,
-  initialSelection,
+  isPageSelection,
   selection,
   STARTING_SELECTION,
   type Selection,
@@ -81,10 +81,10 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
   sheet.replaceSync(shapeCSS + controlsCSS + pickerCSS);
   document.adoptedStyleSheets.push(sheet);
 
-  const { style } = document.documentElement;
+  const { dataset, style } = document.documentElement;
 
   // A seed or a variant picked in Home's bar, which loads this module, stands.
-  if (selection.value === initialSelection) {
+  if (isPageSelection(selection.value)) {
     selection.value = readSelection(data);
   }
 
@@ -95,6 +95,15 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
     const current = selection.value;
     const colors = schemes[schemeKey(current.seed, current.variant)]!;
     const starting = isStarting(current);
+
+    // The root names the theme that it has, so a page restored without storage
+    // reads the visit's pick there (#807).
+    if (starting) {
+      delete dataset['seed'];
+      delete dataset['variant'];
+    } else {
+      Object.assign(dataset, current);
+    }
 
     roles.forEach((role, index) => {
       const property = `--md-sys-color-${role}`;

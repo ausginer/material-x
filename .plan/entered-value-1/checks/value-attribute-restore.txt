@@ -1,0 +1,80 @@
+# #778's restore rows with a value attribute, read in Chromium
+
+On 4ede4da102ea3e74dcfbd852769eaf715e2eee38 with the three rows added, in packages/material-x:
+aube exec just test --project browser tests/form-state-restore.browser.test.ts --reporter=verbose
+
+## Unmutated
+
+vitest run -c vitest.config.ts --project browser tests/form-state-restore.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  13:30:50
+   Duration  9.84s (tests 80%, import 12%, worker 7%, setup 2%)
+
+## The proof's M5, an upgrade that reads no declarative control
+
+src/core/utils/readEdit.ts: `if (!control) {` replaced with `if (!control || true) {`
+
+✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:147 > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:147 > a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:147 > a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:170 > a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:170 > a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:170 > a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:235 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:235 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:235 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-slider with a value attribute before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:284 > a restore of a prerendered element (#778) > should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:284 > a restore of a prerendered element (#778) > should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:284 > a restore of a prerendered element (#778) > should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-select and its form value
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  9 failed | 12 passed (21)
+
+## An upgrade that counts the prerendered control's value as an edit whenever it isn't empty, and a slider's whenever it isn't 50
+
+src/core/utils/readEdit.ts: `control.value = control.defaultValue;\n\n  return control.value === value` replaced with `return value === (control.type === 'range' ? '50' : '')`
+
+✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:147 > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:147 > a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:147 > a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:170 > a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:170 > a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:170 > a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:235 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field before its upgrade as its state to restore
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:235 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field before its upgrade as its state to restore
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:235 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-slider before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-slider with a value attribute before its upgrade as its state to restore
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:284 > a restore of a prerendered element (#778) > should keep the value entered in a prerendered mx-text-field over the state of an earlier visit
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:284 > a restore of a prerendered element (#778) > should keep the value entered in a prerendered mx-multiline-text-field over the state of an earlier visit
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:284 > a restore of a prerendered element (#778) > should keep the value entered in a prerendered mx-slider over the state of an earlier visit
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+ ✓ |browser (chromium)| tests/form-state-restore.browser.test.ts:368 > a restore of a controlled element (#214) > should keep the markup’s state of mx-select and its form value
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 18 passed (21)

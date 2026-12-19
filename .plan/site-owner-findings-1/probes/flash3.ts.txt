@@ -1,0 +1,75 @@
+
+// Records what a window shows while a visitor goes from one page to another, in the dark scheme.
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './serve.ts';
+import { createServer } from 'node:http';
+import { readFile, rm, mkdir } from 'node:fs/promises';
+const [dist, dir, mode = 'asis', runs = '3'] = process.argv.slice(2);
+const server = await serveSite(dist!);
+await mkdir(dir!, { recursive: true });
+const pages = ['spec/', 'roadmap/', 'components/', '', 'roadmap/', 'spec/', 'components/', 'roadmap/', ''];
+import { writeFile } from 'node:fs/promises';
+const decoder = await chromium.launch();
+const W = 320; const H = 225;
+// Each frame between two navigations, against the settled picture before it and after it.
+const read = async (file: string, marks: number[], label: string) => {
+  const bytes = (await readFile(file)).toString('base64');
+  const page = await decoder.newPage();
+  const result = await page.evaluate(async ([data, marks, W, H]) => {
+    const video = document.createElement('video'); video.muted = true; video.src = 'data:video/webm;base64,' + data;
+    await new Promise((r, j) => { video.onloadeddata = r; video.onerror = () => j(new Error('video')); });
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true })!;
+    const frames: { t: number; l: Uint8Array; url: string }[] = [];
+    const each = (_: number, m: { mediaTime: number }) => {
+      g.drawImage(video, 0, 0, W, H); const p = g.getImageData(0, 0, W, H).data; const l = new Uint8Array(W * H);
+      for (let i = 0; i < l.length; i += 1) l[i] = (p[4 * i]! + p[4 * i + 1]! + p[4 * i + 2]!) / 3;
+      frames.push({ t: Math.round(m.mediaTime * 1000), l, url: c.toDataURL('image/png') }); (video as any).requestVideoFrameCallback(each);
+    };
+    (video as any).requestVideoFrameCallback(each); await video.play(); await new Promise((r) => { video.onended = r; });
+    // The share of points that differ by more than 24 levels.
+    const diff = (a: Uint8Array, b: Uint8Array) => { let n = 0; for (let i = 0; i < a.length; i += 1) if (Math.abs(a[i]! - b[i]!) > 24) n += 1; return Math.round((1000 * n) / a.length) / 10; };
+    const at = (t: number) => frames.findLast((f) => f.t <= t) ?? frames[0]!;
+    return marks.slice(0, -1).map((m, i) => {
+      // The recording starts later than the clock, so each window is wide.
+      const from = at(m - 80); const to = at(marks[i + 1]! - 80); const seen: [number, number, number, string][] = [];
+      let last = from.l;
+      for (const f of frames) if (f.t > m - 80 && f.t <= marks[i + 1]! - 80 && diff(f.l, last) > 0.3) { last = f.l; seen.push([f.t - m, diff(f.l, from.l), diff(f.l, to.l), f.url]); }
+      return { seen };
+    });
+  }, [bytes, marks, W, H] as const);
+  await page.close();
+  return await Promise.all(result.map(async ({ seen }, nav) => {
+    const between = seen.filter(([, b, a]) => b > 3 && a > 3);
+    await Promise.all(between.map(([t, , , url], i) => writeFile(dir + '/' + label + '-nav' + nav + '-' + i + '-' + t + 'ms.png', Buffer.from(url.split(',')[1]!, 'base64'))));
+    return between.map(([t, b, a]) => [t, b, a]);
+  }));
+};
+await Promise.all(Object.entries({ chromium, firefox, webkit }).map(async ([name, type]) => {
+  for (const scheme of (process.argv[6] ?? 'dark,stored').split(',')) {
+    const summary: unknown[] = [];
+    for (let run = 0; run < Number(runs); run += 1) {
+      const browser = await type.launch();
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: scheme === 'dark' ? 'dark' : 'light', recordVideo: { dir: dir!, size: { width: 640, height: 450 } } });
+      if (scheme !== 'dark') await context.addInitScript(() => { try { localStorage.setItem('mx-site-scheme', 'dark'); } catch {} });
+      const slow = /-(\d+)/.exec(mode)?.[1];
+      if (slow) await context.route(mode.startsWith('google') ? /fonts\.googleapis/ : /\.css|fonts\.googleapis/, async (r) => { await new Promise((f) => setTimeout(f, Number(slow))); await r.continue(); });
+      if (/expect|vt/.test(mode)) await context.route((u) => u.pathname.startsWith('/material-x/') && u.pathname.endsWith('/'), async (r) => {
+        const res = await r.fetch(); let body = await res.text();
+        if (mode.includes('expect')) body = body.replace('<meta charset="utf-8">', '<meta charset="utf-8"><link rel="expect" href="#page-end" blocking="render">').replace('</footer>', '<i id="page-end"></i></footer>');
+        if (mode.includes('vt')) body = body.replace('<meta charset="utf-8">', '<meta charset="utf-8"><style>@view-transition{navigation:auto}</style>');
+        await r.fulfill({ response: res, body });
+      });
+      const page = await context.newPage();
+      const t0 = Date.now(); const marks: number[] = [];
+      await page.goto(server.url, { waitUntil: 'load' }); await page.waitForTimeout(700); const start = Date.now() - t0;
+      for (const path of pages) { marks.push(Date.now() - t0); const u = server.url + path; await page.locator(`mx-navigation-rail mx-navigation-item[href="${new URL(u).pathname}"]`).click(); await page.waitForURL(u, { waitUntil: 'load' }); await page.waitForTimeout(900); }
+      marks.push(Date.now() - t0 - 50); const video = page.video()!; await context.close(); const file = await video.path();
+      await browser.close(); void start;
+      summary.push(await read(file, marks, [name, mode, scheme, run].join('-')));
+      await rm(file);
+    }
+    const b3 = await type.launch(); const p3 = await b3.newPage(); const support = await p3.evaluate(() => ({ expect: 'blocking' in HTMLLinkElement.prototype && document.createElement('link').relList.supports('expect'), vt: 'CSSViewTransitionRule' in window, reveal: 'onpagereveal' in window })); const version = b3.version(); await b3.close();
+    console.log(JSON.stringify({ version, support, engine: name, mode, scheme, summary }));
+  }
+}));
+await decoder.close(); await server.close();

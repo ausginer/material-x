@@ -238,14 +238,6 @@ describe('mx-slider attributes and properties', () => {
     });
   });
 
-  it('should never write the value attribute of the input', () => {
-    const slider = createSlider({ value: '30' });
-
-    slider.value = 40;
-
-    expect(getInput(slider).hasAttribute('value')).toBe(false);
-  });
-
   it('should not reflect value', () => {
     const slider = createSlider({ value: '30' });
 
@@ -269,6 +261,93 @@ describe('mx-slider attributes and properties', () => {
     slider.value = 25;
 
     expect(drawnFraction(slider)).toBeCloseTo(0.25, 3);
+  });
+});
+
+/** The range of a serialization of the slider's root, parsed again. */
+function parseSerializedInput(slider: Slider): HTMLInputElement {
+  const template = document.createElement('template');
+  template.innerHTML = slider.shadowRoot!.getHTML();
+
+  return template.content.querySelector<HTMLInputElement>('.input')!;
+}
+
+describe('mx-slider default value in the root (#778)', () => {
+  it("should serialize the value attribute as the range's at upgrade", () => {
+    expect(
+      parseSerializedInput(createSlider({ value: '30' })).getAttribute('value'),
+    ).toBe('30');
+  });
+
+  it('should serialize no value attribute on the range without one on the host', () => {
+    expect(parseSerializedInput(createSlider()).hasAttribute('value')).toBe(
+      false,
+    );
+  });
+
+  it('should serialize a change of the value attribute', () => {
+    const slider = createSlider({ value: '30' });
+
+    slider.setAttribute('value', '60');
+    const changed = parseSerializedInput(slider).getAttribute('value');
+
+    slider.removeAttribute('value');
+
+    expect([
+      changed,
+      parseSerializedInput(slider).hasAttribute('value'),
+    ]).toEqual(['60', false]);
+  });
+
+  it('should keep the value attribute in the root when a script sets the value', () => {
+    const slider = createSlider({ value: '30' });
+
+    slider.value = 40;
+
+    expect(parseSerializedInput(slider).getAttribute('value')).toBe('30');
+  });
+
+  it('should keep the value attribute in the root when the user moves the handle', async () => {
+    const slider = createSlider({ value: '30' });
+
+    getInput(slider).focus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    expect([
+      slider.value,
+      parseSerializedInput(slider).getAttribute('value'),
+    ]).toEqual([31, '30']);
+  });
+
+  it('should keep the value attribute in the root through a form reset', () => {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const slider = createSlider({ value: '30' }, form);
+
+    slider.value = 40;
+    form.reset();
+
+    expect(parseSerializedInput(slider).getAttribute('value')).toBe('30');
+  });
+
+  it('should parse its serialized root to its value above 100 and within max', () => {
+    const slider = createSlider({ value: '150', max: '200' });
+
+    expect([slider.value, parseSerializedInput(slider).value]).toEqual([
+      150,
+      '150',
+    ]);
+  });
+
+  it('should count its steps from min, not from the value attribute, also in its serialized root', async () => {
+    const slider = createSlider({ value: '7', step: '5' });
+    const first = slider.value;
+    const parsed = parseSerializedInput(slider).value;
+
+    getInput(slider).focus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    expect([first, slider.value, parsed]).toEqual([5, 10, '5']);
   });
 });
 

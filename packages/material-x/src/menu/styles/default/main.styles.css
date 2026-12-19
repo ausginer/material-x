@@ -10,6 +10,8 @@
   /* The elevation's layers are computed where the level is set. */
   --_level: var(--_menu-container-elevation);
   --_shadow-color: var(--_menu-container-shadow-color);
+  /* Off: `initial` makes each declaration that reads it invalid. */
+  --_menu-anchored: initial;
 
   box-sizing: border-box;
   margin: 0;
@@ -23,22 +25,33 @@
    * The sizes below choose among the places: the menu overflows a place that is
    * too small, and the browser tries the next one. Chromium tries five
    * fallbacks and no more. A size on the base place, flipped or not, also keeps
-   * the list's scroll position in WebKit, which a size from a fallback loses. */
+   * the list's scroll position in WebKit, which a size from a fallback loses.
+   *
+   * The fallbacks and each size that reads the anchor apply only while
+   * `--_menu-anchored` is on, which it is from the menu's opening until the
+   * end of its closing. Off, the declarations are invalid, and their values
+   * are the initial ones. In WebKit, a closed element whose styles have
+   * `position-try-fallbacks`, `anchor()` or `anchor-size()` keeps the page from
+   * drawing anything until every image and font has loaded (#858). */
   position-area: bottom span-right;
   position-try-fallbacks:
-    flip-block,
+    var(--_menu-anchored) flip-block,
     flip-inline,
     flip-block flip-inline,
     --fit,
     --fit flip-inline;
   inline-size: max-content;
+  /* At least the size that a composing element gives, such as `mx-select`'s
+   * field's width. */
+  min-inline-size: var(--_menu-anchored) var(--_menu-min-inline-size, auto);
   /* The room on the roomier side of the anchor: `100%` is the room in this
    * place, and the rest is the room at the anchor's other inline edge. So a
    * menu wider than both sides overflows the narrower one and fits the other.
    * The 20px are for a classic scrollbar, which `100vw` includes and the room
    * doesn't. A menu without an anchor has no `anchor-size()`, and the
    * declaration would be invalid there without the `0px`. */
-  max-inline-size: max(100%, 100vw - 100% + anchor-size(width, 0px) - 20px);
+  max-inline-size: var(--_menu-anchored)
+    max(100%, 100vw - 100% + anchor-size(width, 0px) - 20px);
   /* The room on this side, or three items where it is lower, so that the menu
    * overflows a side without room for three. An overflow of 1px is enough for
    * that. The height is no more than 1px over the room, because WebKit lays an
@@ -86,6 +99,9 @@
  * shrinks, and scrolls in place of this one.
  */
 :host(:popover-open) {
+  /* On: the empty value leaves each declaration that reads it as written. */
+  --_menu-anchored: ;
+
   display: flex;
   flex-direction: column;
 }
@@ -109,9 +125,14 @@ slot {
   margin: var(--_menu-divider-space-block) var(--_menu-divider-space-inline);
 }
 
+/* A closing menu stays drawn until its exit ends, and the infinite step keeps
+ * `--_menu-anchored` on for as long as it is drawn. A closed menu has no box,
+ * so it runs no animation. An infinite animation also keeps its time under
+ * reduced motion. */
 :host(:not(:popover-open)) {
   opacity: 0;
   scale: 1 0.8;
+  animation: menu-anchored 1s step-end infinite;
 }
 
 /* The entry is an animation, because a transition from `@starting-style`
@@ -127,6 +148,12 @@ slot {
  * and WebKit don't. Only Chromium's `hidden` row fails without the rule. */
 :host([hidden]:not([hidden='until-found' i])) {
   transition: none;
+}
+
+@keyframes menu-anchored {
+  from {
+    --_menu-anchored: ;
+  }
 }
 
 @keyframes menu-fade {
@@ -147,5 +174,14 @@ slot {
   :host {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
+  }
+}
+
+/* The private property that this sheet reads and that the host doesn't always
+ * declare, unset so that no ancestor's value reaches it. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_menu-min-inline-size: initial;
   }
 }

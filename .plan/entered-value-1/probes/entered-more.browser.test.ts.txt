@@ -1,0 +1,275 @@
+
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/slider/slider.ts';
+import '../../src/search/search-view.ts';
+
+const M = {
+  'mx-text-field': new URL('../../src/text-field/text-field.ts', import.meta.url).href,
+  'mx-multiline-text-field': new URL('../../src/text-field/multiline-text-field.ts', import.meta.url).href,
+  'mx-slider': new URL('../../src/slider/slider.ts', import.meta.url).href,
+  'mx-search-view': new URL('../../src/search/search-view.ts', import.meta.url).href,
+} as const;
+type Tag = keyof typeof M;
+const STATES = ['populated', 'indicator', 'outlined', 'error'];
+const frames = async (n = 3, w: Window = window) => { for (let i = 0; i < n; i += 1) await new Promise((r) => w.setTimeout(r, 30)); };
+const log = (name: string, value: unknown) => console.log('@@' + JSON.stringify({ engine: server.browser, name, value }));
+
+async function serialize(tag: Tag, attrs: string, withDefault: boolean, act?: (e: any) => void): Promise<string> {
+  const box = document.createElement('div');
+  box.innerHTML = '<' + tag + ' ' + attrs + '></' + tag + '>';
+  document.body.append(box);
+  await frames(2);
+  const el = box.firstElementChild as any;
+  act?.(el);
+  const root = el.shadowRoot as ShadowRoot;
+  if (withDefault) {
+    const c = root.querySelector('input,textarea') as HTMLInputElement;
+    c.defaultValue = el.getAttribute('value') ?? '';
+  }
+  const styles = root.adoptedStyleSheets.map((s) => '<style>' + [...s.cssRules].map((r) => r.cssText).join('').replaceAll(/:state\(([\w-]+)\)/gu, '[data-s~="$1"]') + '</style>').join('');
+  const states = STATES.filter((s) => el.matches(':state(' + s + ')')).join(' ');
+  const html = '<' + tag + ' ' + attrs + ' data-s="' + states + '"><template shadowrootmode=open' + (root.delegatesFocus ? ' shadowrootdelegatesfocus' : '') + '>' + styles + root.getHTML() + '</template></' + tag + '>';
+  box.remove();
+  return html;
+}
+
+const CARRY = `
+window.carried = [];
+const attach = Element.prototype.attachShadow;
+Element.prototype.attachShadow = function (init) {
+  const old = this.shadowRoot && this.shadowRoot.querySelector('input,textarea');
+  let keep = null;
+  if (old) {
+    const range = old.type === 'range';
+    keep = { value: old.value, focused: this.shadowRoot.activeElement === old, sel: range ? null : [old.selectionStart, old.selectionEnd, old.selectionDirection] };
+  }
+  const root = attach.call(this, init);
+  if (keep) queueMicrotask(() => {
+    const now = root.querySelector('input,textarea');
+    now.value = keep.value;
+    if (keep.sel) now.setSelectionRange(...keep.sel);
+    carried.push(keep);
+  });
+  return root;
+};`;
+
+function pageURL(markup: string, tags: readonly Tag[], carry = false): string {
+  const page = '<!doctype html><meta charset=utf-8><form>' + markup + '</form><script type=module>' +
+    'window.events=[];window.restores=[];for(const t of ["input","change"])document.addEventListener(t,(e)=>events.push(t+":"+e.target.localName),true);' +
+    'addEventListener("unload",()=>{});' +
+    'const def=customElements.define.bind(customElements);customElements.define=(n,c,o)=>{const p=c.prototype,f=p.formStateRestoreCallback;if(f)p.formStateRestoreCallback=function(s,m){restores.push([n,String(s),m,this.value]);f.call(this,s,m);restores.push(["after",this.value])};def(n,c,o)};' +
+    (carry ? CARRY : '') +
+    'window.go=async()=>{' + tags.map((t) => 'await import(' + JSON.stringify(M[t]) + ');').join('') + '};' +
+    'document.body.dataset.ready="";</script>';
+  return URL.createObjectURL(new Blob([page], { type: 'text/html' })) + '#form';
+}
+async function until(fn: () => boolean) { for (let i = 0; i < 400; i += 1) { try { if (fn()) return; } catch {} await new Promise((r) => setTimeout(r, 25)); } throw new Error('timeout'); }
+async function whenAt(f: HTMLIFrameElement, href: string, ready = true) {
+  await until(() => f.contentWindow!.location.href === href && f.contentDocument!.readyState === 'complete' && (!ready || f.contentDocument!.body.dataset['ready'] === ''));
+}
+async function open(url: string): Promise<HTMLIFrameElement> {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'inline-size:500px;block-size:500px';
+  document.body.append(f);
+  const start = URL.createObjectURL(new Blob(['<!doctype html><script>addEventListener("load",()=>setTimeout(()=>{document.body.dataset.ready=""}))</script>'], { type: 'text/html' }));
+  f.src = start;
+  await whenAt(f, start);
+  f.contentWindow!.location.href = url;
+  await whenAt(f, url);
+  return f;
+}
+const ctl = (e: Element) => e.shadowRoot!.querySelector<HTMLInputElement>('input,textarea')!;
+/** The dirty value flag, read on a clone, which copies the flag. */
+function isDirty(c: HTMLInputElement): boolean {
+  const k = c.cloneNode(true) as HTMLInputElement;
+  const was = k.value;
+  const other = c.type === 'range' ? (was === '7' ? '8' : '7') : was + 'x';
+  k.defaultValue = other;
+  return k.value !== other;
+}
+function read(e: any) {
+  const c = ctl(e);
+  const d = e.ownerDocument as Document;
+  return {
+    defined: e.matches(':defined'),
+    value: e.value, inner: c.value, def: c.defaultValue, dirty: isDirty(c),
+    form: new (d.defaultView as any).FormData(d.querySelector('form')!).get(e.getAttribute('name')),
+    populated: (() => { try { return e.matches(':state(populated)'); } catch { return null; } })(),
+    focus: d.activeElement === e && e.shadowRoot.activeElement === c,
+    sel: c.type === 'range' ? null : [c.selectionStart, c.selectionEnd, c.selectionDirection],
+    fraction: e.shadowRoot.querySelector('.track')?.style.getPropertyValue('--_fraction'),
+  };
+}
+
+
+const LIVE: [string, string][] = [['value=7 step=5', '7'], ['value=33 step=10', '33'], ['step=5', '7'], ['min=1 step=5 value=7', '7'], ['min=abc step=5 value=7', '7']];
+it('slider steps', async () => {
+  const out: Record<string, unknown> = {};
+  for (const [a, set] of LIVE) {
+    const box = document.createElement('div');
+    document.body.append(box);
+    box.innerHTML = '<mx-slider ' + a + '></mx-slider>';
+    const e = box.firstElementChild as any;
+    const first = e.value;
+    ctl(e).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    const right = e.value;
+    e.value = Number(set);
+    out[a] = { first, right, set: e.value };
+    box.remove();
+  }
+  log('slider steps', out);
+  expect(1).toBe(1);
+});
+
+/** Parses `html` in a document of its own, as a page's parser does. */
+async function parsed(html: string): Promise<Document> {
+  const f = document.createElement('iframe');
+  f.src = URL.createObjectURL(new Blob(['<!doctype html><meta charset=utf-8>' + html], { type: 'text/html' }));
+  document.body.append(f);
+  await until(() => f.contentDocument!.readyState === 'complete' && f.contentDocument!.body.childElementCount > 0);
+  return f.contentDocument!;
+}
+
+it('range: the order of value and max', async () => {
+  const out: Record<string, unknown> = {};
+  for (const a of ['type=range value=150 max=200', 'type=range max=200 value=150', 'value=150 max=200 type=range', 'type=range value=-50 min=-100', 'type=range value=7 step=5', 'type=range value=0.25 max=1 step=0.01', 'type=range value=150 min=100 max=200']) {
+    const d = await parsed('<input ' + a + '>');
+    const i = d.querySelector('input')!;
+    const before = i.value;
+    i.value = i.defaultValue;
+    const t = document.createElement('div');
+    t.innerHTML = '<input ' + a + '>';
+    out[a] = [before, i.value, t.querySelector('input')!.value];
+  }
+  log('range order', out);
+  expect(1).toBe(1);
+});
+
+it('slider roots', async () => {
+  const out: Record<string, unknown> = {};
+  for (const a of ['value=150 max=200', 'max=200 value=150', 'value=-50 min=-100', 'value=7 step=5', 'value=0.25 max=1 step=0.01', 'value=0x10', '']) {
+    const html = await serialize('mx-slider', a, false);
+    const d = await parsed(html);
+    const c = ctl(d.querySelector('mx-slider')!);
+    out[a] = { html: c.outerHTML, value: c.value, fraction: d.querySelector('mx-slider')!.shadowRoot!.querySelector<HTMLElement>('.track')!.style.getPropertyValue('--_fraction') };
+  }
+  log('slider roots', out);
+  expect(1).toBe(1);
+});
+
+it('slider roots after a change of value and then max', async () => {
+  const box = document.createElement('div');
+  document.body.append(box);
+  box.innerHTML = '<mx-slider value=30></mx-slider>';
+  const e = box.firstElementChild as any;
+  e.setAttribute('value', '150'); e.setAttribute('max', '200');
+  const d = await parsed(ctl(e).outerHTML);
+  log('slider value then max', { live: e.value, html: ctl(e).outerHTML, parsed: d.querySelector('input')!.value });
+  expect(1).toBe(1);
+});
+
+it('textarea: line breaks in the default value', async () => {
+  const out: Record<string, unknown> = {};
+  for (const [name, v] of Object.entries({ inner: 'a\nb', leading: '\na', two: '\n\na', crlf: 'a\r\nb', markup: '</textarea><b>&amp;', trailing: 'a\n' })) {
+    const t = document.createElement('textarea');
+    t.defaultValue = v;
+    const d = await parsed('<div>' + (() => { const x = document.createElement('div'); x.append(t); return x.innerHTML; })() + '</div>');
+    const got = d.querySelector('textarea')!;
+    const value = got.value;
+    got.value = got.defaultValue;
+    out[name] = { live: t.value, html: t.outerHTML, parsed: value, edited: value !== got.value };
+  }
+  log('textarea breaks', out);
+  expect(1).toBe(1);
+});
+
+const TYPES: [string, string][] = [['text', 'ab'], ['password', 'ab'], ['search', 'ab'], ['url', 'ab'], ['tel', '12'], ['email', 'ab'], ['number', '12'], ['number', '12e']];
+for (const [type, keys] of TYPES) {
+  for (const how of ['end', 'left']) {
+    it('type ' + type + ' ' + keys + ' ' + how, async () => {
+      const f = await open(pageURL(await serialize('mx-text-field', 'name=e type=' + type, false), ['mx-text-field']));
+      const e = f.contentDocument!.querySelector('[name=e]') as any;
+      ctl(e).focus();
+      await userEvent.keyboard(keys + (how === 'left' ? '{ArrowLeft}' : ''));
+      const before = read(e);
+      let error: string | null = null;
+      f.contentWindow!.addEventListener('error', (x) => { error = String((x as ErrorEvent).message); });
+      await (f.contentWindow as any).go().catch((x: unknown) => { error = String(x); });
+      await frames();
+      const after = read(e);
+      await userEvent.keyboard('3');
+      log('type ' + type + ' ' + keys + ' ' + how, { before: { inner: before.inner, sel: before.sel }, after: { value: after.value, sel: after.sel, focus: after.focus, populated: after.populated, form: after.form }, typed3: e.value, error });
+      f.remove();
+      expect(1).toBe(1);
+    });
+  }
+}
+
+it('untouched email with spaces in its value', async () => {
+  const out: Record<string, unknown> = {};
+  for (const [tag, a] of [['mx-text-field', 'type=email value=" a@b.c "'], ['mx-text-field', 'type=number value=abc'], ['mx-text-field', 'type=url value=" x "'], ['mx-slider', 'value=7 step=5'], ['mx-slider', ''], ['mx-multiline-text-field', 'value="a&#10;b"'], ['mx-multiline-text-field', 'value="&#10;a"']] as [Tag, string][]) {
+    const f = await open(pageURL(await serialize(tag, 'name=e ' + a, false), [tag]));
+    const e = f.contentDocument!.querySelector('[name=e]') as any;
+    const before = read(e).inner;
+    await (f.contentWindow as any).go();
+    await frames();
+    const value = e.value;
+    e.setAttribute('value', tag === 'mx-slider' ? '70' : type(a) === 'number' ? '9' : 'z');
+    out[tag + ' ' + a] = { before, value, followed: e.value };
+    f.remove();
+  }
+  log('untouched follow', out);
+  expect(1).toBe(1);
+});
+function type(a: string) { return /type=(\w+)/u.exec(a)?.[1]; }
+
+it('attribute changed before the upgrade', async () => {
+  const out: Record<string, unknown> = {};
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-slider'] as Tag[]) {
+    const f = await open(pageURL(await serialize(tag, 'name=e value=30', false), [tag]));
+    const e = f.contentDocument!.querySelector('[name=e]') as any;
+    e.setAttribute('value', '40');
+    await (f.contentWindow as any).go();
+    await frames();
+    const value = e.value;
+    e.setAttribute('value', '60');
+    out[tag] = [value, e.value];
+    f.remove();
+  }
+  log('attribute before', out);
+  expect(1).toBe(1);
+});
+
+it('a label over a typed value, without the focus', async () => {
+  const out: Record<string, unknown> = {};
+  for (const a of ['', ' outlined']) {
+    const box = document.createElement('div');
+    box.innerHTML = '<mx-text-field name=e' + a + '><span slot=label>Label</span></mx-text-field>';
+    document.body.append(box);
+    await frames(5);
+    const el = box.firstElementChild as any;
+    const root = el.shadowRoot as ShadowRoot;
+    const styles = root.adoptedStyleSheets.map((s) => '<style>' + [...s.cssRules].map((r) => r.cssText).join('').replaceAll(/:state\(([\w-]+)\)/gu, '[data-s~="$1"]') + '</style>').join('');
+    const html = '<mx-text-field name=e' + a + ' data-s="' + STATES.filter((s) => el.matches(':state(' + s + ')')).join(' ') + '"><template shadowrootmode=open shadowrootdelegatesfocus>' + styles + root.getHTML() + '</template><span slot=label>Label</span></mx-text-field>';
+    box.remove();
+    const f = await open(pageURL(html + '<button type=button id=b>b</button>', ['mx-text-field']));
+    const d = f.contentDocument!;
+    const e = d.querySelector('[name=e]') as any;
+    ctl(e).focus();
+    await userEvent.keyboard('typed');
+    (d.querySelector('#b') as HTMLElement).focus();
+    await frames(15);
+    const rect = (x: Element) => { const r = x.getBoundingClientRect(); return [r.top, r.bottom, r.left, r.right].map(Math.round); };
+    const before = { label: rect(d.querySelector('[slot=label]')!), input: rect(ctl(e)), value: ctl(e).value };
+    await (f.contentWindow as any).go();
+    await frames(15);
+    out['field' + a] = { before, after: { label: rect(d.querySelector('[slot=label]')!), input: rect(ctl(e)), value: ctl(e).value } };
+    f.remove();
+  }
+  log('label over value (top, bottom, left, right)', out);
+  expect(1).toBe(1);
+});

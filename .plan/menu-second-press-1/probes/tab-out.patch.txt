@@ -1,0 +1,16 @@
+# The architect's candidate for RD-188's amendment, against f9e3b4594. The listener alone: the comments that it makes untrue are the unit's.
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index 2c9ca0669..2b45bb97d 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -269,8 +269,8 @@ export default class Menu extends MenuConstructor {
+     // closes the menu. The popover's light dismiss closes it on a press
+     // outside, and spares the button that names it, whose `click` would open a
+     // closed menu again.
+-    this.addEventListener('focusout', ({ relatedTarget }) => {
+-      leaving = relatedTarget && tab;
++    this.addEventListener('focusout', () => {
++      leaving = tab;
+       tab = null;
+
+       if (leaving) {

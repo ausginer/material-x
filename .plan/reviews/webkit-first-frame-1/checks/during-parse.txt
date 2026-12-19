@@ -1,0 +1,10 @@
+# probes/during-parse.ts.txt, read by the reviewer on 2026-12-19 in Playwright's WebKit 27.2.
+# The first contentful paint in ms, two loads, of a small page with a closed <x-menu popover> whose shadow root
+# adopts mx-menu's sheet (src/menu/styles/default/main.styles.css as written), and an image that is never answered.
+# The element is defined by a classic script that runs while the document parses: in the head, or after the element.
+# "old sheet": origin/main (39354707a). "new sheet": c939bb0f0.
+old sheet, defined in the head                     never never
+old sheet, defined by a script after the element   never never
+new sheet, defined in the head                     12 11
+new sheet, defined by a script after the element   13 7
+no definition                                      7 12

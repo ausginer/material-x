@@ -7,6 +7,7 @@ import type { BrowserCommand } from 'vitest/node';
 import { accessibilityBrowserCommands } from './accessibility-commands.node.ts';
 import { inputBrowserCommands } from './input-commands.node.ts';
 import { memoryBrowserCommands } from './memory-commands.node.ts';
+import { paintBrowserCommands } from './paint-commands.node.ts';
 import { tokenContractCommands } from './visual-contracts.node.ts';
 
 export const materialXBrowserCommands: Readonly<
@@ -16,4 +17,5 @@ export const materialXBrowserCommands: Readonly<
   ...inputBrowserCommands,
   ...accessibilityBrowserCommands,
   ...memoryBrowserCommands,
+  ...paintBrowserCommands,
 };

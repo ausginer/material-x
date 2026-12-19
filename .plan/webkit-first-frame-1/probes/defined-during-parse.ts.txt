@@ -1,0 +1,24 @@
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+const require = createRequire(resolve('package.json'));
+const playwright = require('playwright');
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+const words = '<p>' + 'Some words of a page that a visitor reads. '.repeat(40) + '</p>';
+const define = (css, tpl) => '<script>customElements.define("x-view", class extends HTMLElement { constructor() { super(); const r = this.attachShadow({mode:"open"}); const s = new CSSStyleSheet(); s.replaceSync(' + JSON.stringify(css) + '); r.adoptedStyleSheets = [s]; r.innerHTML = ' + JSON.stringify(tpl) + '; } });</script>';
+const page = (css, tpl, attr) => '<!doctype html><html><head><style>.a { anchor-name: --a; }</style>' + define(css, tpl) + '</head><body><div class="a">A</div>' + words + '<x-view' + attr + '></x-view><img src="/late.png" width=50 height=50></body></html>';
+const D = '<dialog class="host"></dialog>';
+const P = '<div class="host" popover></div>';
+const pages = {
+  'dialog, .host { width: anchor-size(width) }': page('.host { position-anchor: --a; width: anchor-size(width) }', D, ''),
+  'dialog, :host([layout]) .host { width: anchor-size(width) }': page(':host([layout]) .host { position-anchor: --a; width: anchor-size(width) }', D, ' layout="docked"'),
+  'popover div, .host { width: anchor-size(width) }': page('.host { position-anchor: --a; width: anchor-size(width) }', P, ''),
+  'popover div, :host([layout]) .host { width: anchor-size(width) }': page(':host([layout]) .host { position-anchor: --a; width: anchor-size(width) }', P, ' layout="docked"'),
+  'dialog, .host { top: anchor(top) }': page('.host { position-anchor: --a; top: anchor(top) }', D, ''),
+  'no definition': '<!doctype html><body>' + words + '<img src="/late.png" width=50 height=50></body>',
+};
+function serve(p) { const s = createServer((q, r) => { if (q.url === '/late.png') return; r.writeHead(200,{'content-type':'text/html'}).end(p); }); return new Promise(f => s.listen(0,'127.0.0.1',()=>f({url:'http://127.0.0.1:'+s.address().port+'/', close(){s.closeAllConnections();s.close();}}))); }
+async function fcp(b, url) { const c = await b.newContext(); const p = await c.newPage(); await p.goto(url,{waitUntil:'commit'}); await sleep(1500); const at = await p.evaluate(()=>performance.getEntriesByName('first-contentful-paint')[0]?.startTime); await c.close(); return at===undefined?'never':Math.round(at); }
+const b = await playwright.webkit.launch(); console.log('webkit', b.version());
+for (const [n, p] of Object.entries(pages)) { const s = await serve(p); console.log(n.padEnd(64), await fcp(b, s.url), await fcp(b, s.url)); s.close(); }
+await b.close();

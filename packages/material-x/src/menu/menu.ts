@@ -11,6 +11,7 @@ import { switchState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import { revealItem } from '../core/utils/revealItem.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
@@ -52,8 +53,9 @@ function isCharacter(key: string): boolean {
  * **Opening.** The menu is a popover: it writes `popover="auto"` when it
  * connects without a `popover`. A button with `popovertarget`, or with
  * `commandfor` and `command="toggle-popover"`, opens it, and so does
- * `showPopover()`. The popover's `beforetoggle` and `toggle` report the open
- * state, and no attribute or property of the menu sets it.
+ * `showPopover()`. A second press on the button closes the menu. The popover's
+ * `beforetoggle` and `toggle` report the open state, and no attribute or
+ * property of the menu sets it.
  *
  * ```html
  * <button popovertarget="actions">Actions</button>
@@ -165,10 +167,6 @@ export default class Menu extends MenuConstructor {
       menuItemLabels.get(item)!(),
     );
     const innards = internals(this);
-    // Whether focus has left an element of the menu for another element, and
-    // no `focusin` has reached the host since.
-    let leaving = false;
-
     // The menu's own items: the `mx-menu-item` elements of its flat content.
     const getItems = () =>
       slot
@@ -217,6 +215,29 @@ export default class Menu extends MenuConstructor {
     this.addEventListener('keydown', (event) => {
       const { key, altKey, ctrlKey, metaKey } = event;
 
+      // Tab pressed in the menu closes it when, once the key's task has ended,
+      // no element of the menu's flat tree has focus and nobody cancelled the
+      // key (RD-188). That task holds the browser's move of focus and every
+      // listener's move in it, wherever the listener is, and a microtask would
+      // run before the browser's move. The menu reads its own `:focus-within`
+      // and not the focus events that reached it, because their order depends
+      // on where the page's listeners are. No other move of focus closes the
+      // menu: the popover's light dismiss closes it on a press outside, and
+      // spares the button that names it, whose `click` would open a closed
+      // menu again. Before the check of the modifiers, because Safari moves
+      // focus with Alt+Tab.
+      if (key === 'Tab') {
+        setTimeout(() => {
+          if (
+            !event.defaultPrevented &&
+            !this.matches(':focus-within') &&
+            this.matches(':popover-open')
+          ) {
+            this.hidePopover();
+          }
+        });
+      }
+
       if (altKey || ctrlKey || metaKey) {
         return;
       }
@@ -253,26 +274,13 @@ export default class Menu extends MenuConstructor {
       }
 
       event.preventDefault();
-      next?.focus();
-    });
-    // Focus that moves to an element of the menu's flat tree, at any depth
-    // and through a composing element's slot, fires `focusin` at the host
-    // in the same focus update, which keeps the menu open. Focus that moves
-    // to an element outside it fires none, and the menu closes a task
-    // later. Focus that moves to no element leaves it open (RD-147).
-    this.addEventListener('focusout', ({ relatedTarget }) => {
-      leaving = relatedTarget !== null;
 
-      if (leaving) {
-        setTimeout(() => {
-          if (leaving && this.matches(':popover-open')) {
-            this.hidePopover();
-          }
-        });
+      if (next) {
+        next.focus();
+        // The slot is the menu's scroll container. A composing element's slot
+        // that scrolls in place of it isn't the menu's to scroll.
+        revealItem(slot, next);
       }
-    });
-    this.addEventListener('focusin', () => {
-      leaving = false;
     });
   }
 }

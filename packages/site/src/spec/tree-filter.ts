@@ -47,7 +47,9 @@ export function setUpTreeFilter(document: Document): void {
       title: item.textContent.trim().toLocaleLowerCase('en'),
     })),
   }));
-  const query = signal('');
+  // A reader may have typed in the prerendered field before this script ran,
+  // which fires no `input` (#778).
+  const query = signal(field.value);
   const matches = computed(() => {
     const text = query.value.trim().toLocaleLowerCase('en');
 

@@ -1,0 +1,209 @@
+# Mutations of 5641de88c, in Chromium, Firefox and WebKit
+
+Run one engine at a time in a scratch worktree at 5641de88cf97b33d1cc94984b4f1111e0d6181b2, from the repository root:
+
+    [MX_TEST_ENGINES=firefox|webkit] aube exec vitest run --project 'browser/material-x*' --project 'spec/material-x*' [-t '#780'] <files>
+
+Mm, Ms1, Ms2, Mup and M3 run the #780 rows (-t '#780'). Mc and Mk run the whole of tests/menu/menu.browser.test.ts and tests/search/search-view.browser.test.ts.
+
+## Mm: the menu's reveal removed (property 1)
+
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -279,7 +279,6 @@ export default class Menu extends MenuConstructor {
+         next.focus();
+         // The slot is the menu's scroll container. A composing element's slot
+         // that scrolls in place of it isn't the menu's to scroll.
+-        revealItem(slot, next);
+       }
+     });
+   }
+
+### chromium
+
+      Tests  1 passed | 86 skipped (87)
+
+### firefox
+
+     × should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780) 2620ms
+    "firstWithin": true,
+-   "lastWithin": true,
++   "lastWithin": false,
+    1147|       lastWithin,
+    1148|       firstWithin: isWithin(items[0]!),
+      Tests  1 failed | 86 skipped (87)
+
+### webkit
+
+      Tests  1 passed | 86 skipped (87)
+
+## Ms1: the search view's reveal in onKeyFocus removed (property 2, between items)
+
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -247,7 +247,6 @@ export default class SearchView extends SearchViewConstructor {
+       nested: true,
+       getAxis: () => 'vertical',
+       stopAtEnds: true,
+-      onKeyFocus: (item) => revealItem(results, item),
+       onEnd: (end, event) => {
+         if (end === 'first') {
+           event.preventDefault();
+
+### chromium
+
+      Tests  2 passed | 64 skipped (66)
+
+### firefox
+
+     × should keep the whole item that each ArrowDown and ArrowUp focuses within the results 5307ms
+      Tests  1 failed | 1 passed | 64 skipped (66)
+
+### webkit
+
+      Tests  2 passed | 64 skipped (66)
+
+## Ms2: the search view's reveal after the field's ArrowDown removed (property 2, from the field)
+
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -281,7 +281,6 @@ export default class SearchView extends SearchViewConstructor {
+       if (first) {
+         event.preventDefault();
+         first.focus();
+-        revealItem(results, first);
+       }
+     });
+
+### chromium
+
+      Tests  2 passed | 64 skipped (66)
+
+### firefox
+
+     × should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px 1779ms
+    540|     expect([focusedHost(), isWithin(items[0]!, view)]).toEqual([
+      Tests  1 failed | 1 passed | 64 skipped (66)
+
+### webkit
+
+      Tests  2 passed | 64 skipped (66)
+
+## Mup: the upward branch of revealItem removed (properties 1 and 2, Home and ArrowUp)
+
+--- a/packages/material-x/src/core/utils/revealItem.ts
++++ b/packages/material-x/src/core/utils/revealItem.ts
+@@ -30,9 +30,7 @@ export function revealItem(list: HTMLElement, item: Element): void {
+   const start = box.top + list.clientTop * scale;
+   const end = start + list.clientHeight * scale;
+ 
+-  if (top < start) {
+-    list.scrollTop -= Math.ceil((start - top) / scale);
+-  } else if (bottom > end) {
++  if (bottom > end) {
+     list.scrollTop += Math.ceil((bottom - end) / scale);
+   }
+ }
+
+### chromium
+
+      Tests  3 passed | 150 skipped (153)
+
+### firefox
+
+     × should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780) 462ms
+     × should keep the whole item that each ArrowDown and ArrowUp focuses within the results 1194ms
+     × should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px 447ms
+-   "firstWithin": true,
++   "firstWithin": false,
+    "lastWithin": true,
+    1147|       lastWithin,
+    1148|       firstWithin: isWithin(items[0]!),
+    540|     expect([focusedHost(), isWithin(items[0]!, view)]).toEqual([
+      Tests  3 failed | 150 skipped (153)
+
+### webkit
+
+      Tests  3 passed | 150 skipped (153)
+
+## Mc: Math.ceil removed: the distance is not rounded (layout rounding)
+
+--- a/packages/material-x/src/core/utils/revealItem.ts
++++ b/packages/material-x/src/core/utils/revealItem.ts
+@@ -31,8 +31,8 @@ export function revealItem(list: HTMLElement, item: Element): void {
+   const end = start + list.clientHeight * scale;
+ 
+   if (top < start) {
+-    list.scrollTop -= Math.ceil((start - top) / scale);
++    list.scrollTop -= ((start - top) / scale);
+   } else if (bottom > end) {
+-    list.scrollTop += Math.ceil((bottom - end) / scale);
++    list.scrollTop += ((bottom - end) / scale);
+   }
+ }
+
+### chromium
+
+      Tests  151 passed | 2 skipped (153)
+
+### firefox
+
+      Tests  148 passed | 5 skipped (153)
+
+### webkit
+
+      Tests  148 passed | 5 skipped (153)
+
+## Mk: the scale read as 1 (the menu's opening scale)
+
+--- a/packages/material-x/src/core/utils/revealItem.ts
++++ b/packages/material-x/src/core/utils/revealItem.ts
+@@ -20,7 +20,7 @@ export function revealItem(list: HTMLElement, item: Element): void {
+   const box = list.getBoundingClientRect();
+   // The rendered size over the layout size: a transform's scale. A list with
+   // no size shows nothing to scroll to.
+-  const scale = box.height / list.offsetHeight;
++  const scale = 1;
+ 
+   if (!scale) {
+     return;
+
+### chromium
+
+      Tests  151 passed | 2 skipped (153)
+
+### firefox
+
+      Tests  148 passed | 5 skipped (153)
+
+### webkit
+
+      Tests  148 passed | 5 skipped (153)
+
+## M3: revealItem replaced by item.scrollIntoView({ block: 'nearest' }) (property 3)
+
+--- a/packages/material-x/src/core/utils/revealItem.ts
++++ b/packages/material-x/src/core/utils/revealItem.ts
+@@ -16,7 +16,8 @@
+  * @param item - An element in the list's content.
+  */
+ export function revealItem(list: HTMLElement, item: Element): void {
+-  // What `focus()` leaves cut in Firefox (#780).
++  item.scrollIntoView({ block: 'nearest' });
++  return;
+   const box = list.getBoundingClientRect();
+   // The rendered size over the layout size: a transform's scale. A list with
+   // no size shows nothing to scroll to.
+
+### chromium
+
+      Tests  3 passed | 150 skipped (153)
+
+### firefox
+
+      Tests  3 passed | 150 skipped (153)
+
+### webkit
+
+      Tests  3 passed | 150 skipped (153)
+

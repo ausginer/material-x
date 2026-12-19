@@ -1,0 +1,183 @@
+Readings for #742 and #778, 2026-12-17, by the architect.
+
+Source: `3b6e73927`, called "main" here, and the same source with
+checks/prototype.patch.txt, called "prototype". The prototype is scratch code
+that was read and reverted. It is not the design.
+Engines, from the locked Playwright: chromium 158.0.8127.18, firefox 159.0, webkit 27.2.
+A line with no engine is the same in the three.
+
+1. The 45 cases of probes/entered-value.browser.test.ts.txt, prototype
+   (main's are in entered-value-2026-12-15.json.txt). The cases that carry the
+   value by the probe's own script, and the search view's two, are left out.
+   value, control, form value, populated, focus, selection, fraction, the value
+   after a later change of the attribute, events at the document.
+
+mx-text-field typed
+  {"v":"abcd","in":"abcd","f":"abcd","p":true,"foc":true,"sel":[2,3,"backward"],"fol":"abcd","ev":4}
+mx-text-field typed, value, root has default
+  {"v":"Adabc","in":"Adabc","f":"Adabc","p":true,"foc":true,"sel":[4,4,"forward"],"fol":"Adabc","ev":2}
+mx-multiline-text-field typed
+  {"v":"abcd","in":"abcd","f":"abcd","p":true,"foc":true,"sel":[2,3,"backward"],"fol":"abcd","ev":4}
+mx-multiline-text-field typed, value, root has default
+  {"v":"Adabc","in":"Adabc","f":"Adabc","p":true,"foc":true,"sel":[4,4,"forward"],"fol":"Adabc","ev":2}
+mx-slider keys
+  {"v":52,"in":"52","f":"52","p":false,"foc":true,"sel":null,"fr":"0.52","fol":52,"ev":2}
+mx-slider keys, value=30
+  {"v":32,"in":"32","f":"32","p":false,"foc":true,"sel":null,"fr":"0.32","fol":32,"ev":2}
+mx-slider keys, value=30, root has default
+  {"v":32,"in":"32","f":"32","p":false,"foc":true,"sel":null,"fr":"0.32","fol":32,"ev":2}
+mx-text-field untouched value, today
+  {"v":"Ada","in":"Ada","f":"Ada","p":true,"foc":false,"sel":[3,3,"forward"],"fol":"later","ev":0}
+mx-text-field untouched value, default
+  {"v":"Ada","in":"Ada","f":"Ada","p":true,"foc":false,"sel":[3,3,"forward"],"fol":"later","ev":0}
+mx-slider untouched value=30, today
+  {"v":30,"in":"30","f":"30","p":false,"foc":false,"sel":null,"fr":"0.3","fol":70,"ev":0}
+mx-slider untouched value=30, default
+  {"v":30,"in":"30","f":"30","p":false,"foc":false,"sel":null,"fr":"0.3","fol":70,"ev":0}
+mx-text-field typed back to the default
+  {"v":"Ada","in":"Ada","f":"Ada","p":true,"foc":true,"sel":[3,3,"forward"],"fol":"later","ev":2}
+back mx-text-field edited before, never upgraded
+  {"after":{"e":"","o":""},"rest":[],"typed":""}
+back mx-text-field edited before, never upgraded, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[],"typed":"NEW"}
+back mx-text-field edited after the upgrade
+  {"after":{"e":"old","o":""},"rest":[["mx-text-field","mx-text-field:old","restore",""],["after","old"]],"typed":""}
+back mx-text-field edited after the upgrade, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[["mx-text-field","mx-text-field:old","restore","NEW"],["after","NEW"]],"typed":"NEW"}
+back mx-multiline-text-field edited before, never upgraded
+  {"after":{"e":"","o":""},"rest":[],"typed":""}
+back mx-multiline-text-field edited before, never upgraded, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[],"typed":"NEW"}
+back mx-multiline-text-field edited after the upgrade
+  {"after":{"e":"old","o":""},"rest":[["mx-multiline-text-field","mx-multiline-text-field:old","restore",""],["after","old"]],"typed":""}
+back mx-multiline-text-field edited after the upgrade, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[["mx-multiline-text-field","mx-multiline-text-field:old","restore","NEW"],["after","NEW"]],"typed":"NEW"}
+back mx-slider edited before, never upgraded
+  {"after":{"e":50,"o":50},"rest":[],"typed":"50"}
+back mx-slider edited before, never upgraded, typed again before the upgrade
+  {"after":{"e":45,"o":50},"rest":[],"typed":"45"}
+back mx-slider edited after the upgrade
+  {"after":{"e":52,"o":50},"rest":[["mx-slider","mx-slider:52","restore",50],["after",52]],"typed":"50"}
+back mx-slider edited after the upgrade, typed again before the upgrade
+  {"after":{"e":45,"o":50},"rest":[["mx-slider","mx-slider:52","restore",45],["after",45]],"typed":"45"}
+reload mx-text-field edited before, never upgraded
+  {"after":{"e":"","o":""},"rest":[],"typed":""}
+reload mx-text-field edited before, never upgraded, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[],"typed":"NEW"}
+reload mx-text-field edited after the upgrade
+  {"after":{"e":"","o":""},"rest":[],"typed":""}
+  firefox: {"after":{"e":"old","o":""},"rest":[["mx-text-field","mx-text-field:old","restore",""],["after","old"]],"typed":""}
+reload mx-text-field edited after the upgrade, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[],"typed":"NEW"}
+  firefox: {"after":{"e":"NEW","o":""},"rest":[["mx-text-field","mx-text-field:old","restore","NEW"],["after","NEW"]],"typed":"NEW"}
+reload mx-multiline-text-field edited before, never upgraded
+  {"after":{"e":"","o":""},"rest":[],"typed":""}
+reload mx-multiline-text-field edited before, never upgraded, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[],"typed":"NEW"}
+reload mx-multiline-text-field edited after the upgrade
+  {"after":{"e":"","o":""},"rest":[],"typed":""}
+  firefox: {"after":{"e":"old","o":""},"rest":[["mx-multiline-text-field","mx-multiline-text-field:old","restore",""],["after","old"]],"typed":""}
+reload mx-multiline-text-field edited after the upgrade, typed again before the upgrade
+  {"after":{"e":"NEW","o":""},"rest":[],"typed":"NEW"}
+  firefox: {"after":{"e":"NEW","o":""},"rest":[["mx-multiline-text-field","mx-multiline-text-field:old","restore","NEW"],["after","NEW"]],"typed":"NEW"}
+reload mx-slider edited before, never upgraded
+  {"after":{"e":50,"o":50},"rest":[],"typed":"50"}
+reload mx-slider edited before, never upgraded, typed again before the upgrade
+  {"after":{"e":45,"o":50},"rest":[],"typed":"45"}
+reload mx-slider edited after the upgrade
+  {"after":{"e":50,"o":50},"rest":[],"typed":"50"}
+  firefox: {"after":{"e":52,"o":50},"rest":[["mx-slider","mx-slider:52","restore",50],["after",52]],"typed":"50"}
+reload mx-slider edited after the upgrade, typed again before the upgrade
+  {"after":{"e":45,"o":50},"rest":[],"typed":"45"}
+  firefox: {"after":{"e":45,"o":50},"rest":[["mx-slider","mx-slider:52","restore",45],["after",45]],"typed":"45"}
+
+2. probes/entered-more.browser.test.ts.txt, prototype.
+
+slider steps
+  {"value=7 step=5":{"first":5,"right":10,"set":5},"value=33 step=10":{"first":30,"right":40,"set":30},"step=5":{"first":50,"right":55,"set":5},"min=1 step=5 value=7":{"first":6,"right":11,"set":6},"min=abc step=5 value=7":{"first":5,"right":10,"set":5}}
+range order
+  {"type=range value=150 max=200":["150","150","150"],"type=range max=200 value=150":["150","150","150"],"value=150 max=200 type=range":["150","150","150"],"type=range value=-50 min=-100":["-50","-50","-50"],"type=range value=7 step=5":["7","7","7"],"type=range value=0.25 max=1 step=0.01":["0.25","0.25","0.25"],"type=range value=150 min=100 max=200":["150","150","150"]}
+slider roots
+  {"value=150 max=200":{"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\" value=\"150\" max=\"200\">","value":"150","fraction":"0.75"},"max=200 value=150":{"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\" max=\"200\" value=\"150\">","value":"150","fraction":"0.75"},"value=-50 min=-100":{"html":"<input class=\"input press-target\" id=\"input\" min=\"-100\" part=\"impl\" type=\"range\" value=\"-50\">","value":"-50","fraction":"0.25"},"value=7 step=5":{"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\" value=\"7\" step=\"5\">","value":"5","fraction":"0.05"},"value=0.25 max=1 step=0.01":{"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\" value=\"0.25\" max=\"1\" step=\"0.01\">","value":"0.25","fraction":"0.25"},"value=0x10":{"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\" value=\"16\">","value":"16","fraction":"0.16"},"":{"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\">","value":"50","fraction":"0.5"}}
+slider value then max
+  {"live":150,"html":"<input class=\"input press-target\" id=\"input\" min=\"0\" part=\"impl\" type=\"range\" value=\"150\" max=\"200\">","parsed":"150"}
+textarea breaks
+  {"inner":{"live":"a\nb","html":"<textarea>a\nb</textarea>","parsed":"a\nb","edited":false},"leading":{"live":"\na","html":"<textarea>\na</textarea>","parsed":"a","edited":false},"two":{"live":"\n\na","html":"<textarea>\n\na</textarea>","parsed":"\na","edited":false},"crlf":{"live":"a\nb","html":"<textarea>a\r\nb</textarea>","parsed":"a\nb","edited":false},"markup":{"live":"</textarea><b>&amp;","html":"<textarea>&lt;/textarea&gt;&lt;b&gt;&amp;amp;</textarea>","parsed":"</textarea><b>&amp;","edited":false},"trailing":{"live":"a\n","html":"<textarea>a\n</textarea>","parsed":"a\n","edited":false}}
+type text ab end
+  {"before":{"inner":"ab","sel":[2,2,"forward"]},"after":{"value":"ab","sel":[2,2,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"ab3","error":null}
+type text ab left
+  {"before":{"inner":"ab","sel":[1,1,"forward"]},"after":{"value":"ab","sel":[1,1,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"a3b","error":null}
+type password ab end
+  {"before":{"inner":"ab","sel":[2,2,"forward"]},"after":{"value":"ab","sel":[2,2,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"ab3","error":null}
+type password ab left
+  {"before":{"inner":"ab","sel":[1,1,"forward"]},"after":{"value":"ab","sel":[1,1,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"a3b","error":null}
+type search ab end
+  {"before":{"inner":"ab","sel":[2,2,"forward"]},"after":{"value":"ab","sel":[2,2,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"ab3","error":null}
+type search ab left
+  {"before":{"inner":"ab","sel":[1,1,"forward"]},"after":{"value":"ab","sel":[1,1,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"a3b","error":null}
+type url ab end
+  {"before":{"inner":"ab","sel":[2,2,"forward"]},"after":{"value":"ab","sel":[2,2,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"ab3","error":null}
+type url ab left
+  {"before":{"inner":"ab","sel":[1,1,"forward"]},"after":{"value":"ab","sel":[1,1,"forward"],"focus":true,"populated":true,"form":"ab"},"typed3":"a3b","error":null}
+type tel 12 end
+  {"before":{"inner":"12","sel":[2,2,"forward"]},"after":{"value":"12","sel":[2,2,"forward"],"focus":true,"populated":true,"form":"12"},"typed3":"123","error":null}
+type tel 12 left
+  {"before":{"inner":"12","sel":[1,1,"forward"]},"after":{"value":"12","sel":[1,1,"forward"],"focus":true,"populated":true,"form":"12"},"typed3":"132","error":null}
+type email ab end
+  {"before":{"inner":"ab","sel":[null,null,null]},"after":{"value":"ab","sel":[null,null,null],"focus":true,"populated":true,"form":"ab"},"typed3":"ab3","error":null}
+type email ab left
+  {"before":{"inner":"ab","sel":[null,null,null]},"after":{"value":"ab","sel":[null,null,null],"focus":true,"populated":true,"form":"ab"},"typed3":"ab3","error":null}
+type number 12 end
+  {"before":{"inner":"12","sel":[null,null,null]},"after":{"value":"12","sel":[null,null,null],"focus":true,"populated":true,"form":"12"},"typed3":"123","error":null}
+type number 12 left
+  {"before":{"inner":"12","sel":[null,null,null]},"after":{"value":"12","sel":[null,null,null],"focus":true,"populated":true,"form":"12"},"typed3":"123","error":null}
+type number 12e end
+  {"before":{"inner":"","sel":[null,null,null]},"after":{"value":"","sel":[null,null,null],"focus":true,"populated":false,"form":""},"typed3":"3","error":null}
+type number 12e left
+  {"before":{"inner":"","sel":[null,null,null]},"after":{"value":"","sel":[null,null,null],"focus":true,"populated":false,"form":""},"typed3":"3","error":null}
+untouched follow
+  {"mx-text-field type=email value=\" a@b.c \"":{"before":"a@b.c","value":"a@b.c","followed":"z"},"mx-text-field type=number value=abc":{"before":"","value":"","followed":"9"},"mx-text-field type=url value=\" x \"":{"before":"x","value":"x","followed":"z"},"mx-slider value=7 step=5":{"before":"5","value":5,"followed":70},"mx-slider ":{"before":"50","value":50,"followed":70},"mx-multiline-text-field value=\"a&#10;b\"":{"before":"a\nb","value":"a\nb","followed":"z"},"mx-multiline-text-field value=\"&#10;a\"":{"before":"a","value":"\na","followed":"z"}}
+attribute before
+  {"mx-text-field":["40","60"],"mx-multiline-text-field":["40","60"],"mx-slider":[40,60]}
+label over value (top, bottom, left, right)
+  {"field":{"before":{"label":[27,44,24,63],"input":[32,56,24,476],"value":"typed"},"after":{"label":[17,30,24,53],"input":[32,56,24,476],"value":"typed"}},"field outlined":{"before":{"label":[27,44,24,63],"input":[24,48,24,476],"value":"typed"},"after":{"label":[1,14,28,57],"input":[24,48,24,476],"value":"typed"}}}
+  firefox: {"field":{"before":{"label":[26,47,24,64],"input":[32,56,24,476],"value":"typed"},"after":{"label":[16,32,24,54],"input":[32,56,24,476],"value":"typed"}},"field outlined":{"before":{"label":[26,47,24,64],"input":[24,48,24,476],"value":"typed"},"after":{"label":[0,16,28,58],"input":[24,48,24,476],"value":"typed"}}}
+  webkit: {"field":{"before":{"label":[26,46,24,64],"input":[32,56,24,476],"value":"typed"},"after":{"label":[17,32,24,54],"input":[32,56,24,476],"value":"typed"}},"field outlined":{"before":{"label":[26,46,24,64],"input":[24,48,24,476],"value":"typed"},"after":{"label":[1,16,28,58],"input":[24,48,24,476],"value":"typed"}}}
+
+3. The slider's steps and the text field's caret, the second test of
+   probes/slider-page.browser.test.ts.txt. "right" is the value after one press
+   of the right arrow key. The three engines agree in each.
+
+main
+  {"value=7 step=5":{"first":5,"right":10},"value=33 step=10":{"first":30,"right":40},"min=abc step=5 value=7":{"first":5,"right":10},"caret after the upgrade":[3,3],"caret after the attribute":[5,5],"html":"<input class=\"input txt\" id=\"field\" part=\"field\">"}
+prototype
+  {"value=7 step=5":{"first":5,"right":10},"value=33 step=10":{"first":30,"right":40},"min=abc step=5 value=7":{"first":5,"right":10},"caret after the upgrade":[3,3],"caret after the attribute":[5,5],"html":"<input class=\"input txt\" id=\"field\" part=\"field\" value=\"Grace\">"}
+the first form of the prototype, in Chromium: the range had the host's `value`
+and no `min` of its own, and the default value was written before the value
+  a slider with value=7 step=5 read 7, and its serialized range parsed to 7
+  an unedited text field with value=Ada had its caret at 0, and at 3 on main
+  type=email and type=number, `ab` or `12` typed, upgraded, `3` typed: `3ab`, `312`
+
+4. probes/touch.node.ts.txt: a finger scrolls the page from a prerendered
+   slider that isn't defined, then the range takes the focus and the right arrow
+   key. Chromium alone, with emulated touch, on a context with `isMobile` and
+   `hasTouch` ("phone") and on one without ("mouse", a click at 21%).
+
+main
+  phone {"before":{"value":"50","scroll":0,"coarse":true,"pe":"auto"},"result":{"scrolled":{"value":"21","scroll":120,"coarse":true,"pe":"auto"},"keyAfter":{"value":"22","scroll":0,"coarse":true,"pe":"auto"}}}
+  mouse {"before":{"value":"50","scroll":0,"coarse":false,"pe":"auto"},"result":{"value":"21","scroll":0,"coarse":false,"pe":"auto"}}
+prototype, whose sheet stops the pointer where the primary one is coarse
+  phone {"before":{"value":"50","scroll":0,"coarse":true,"pe":"none"},"result":{"scrolled":{"value":"50","scroll":125,"coarse":true,"pe":"none"},"keyAfter":{"value":"51","scroll":0,"coarse":true,"pe":"none"}}}
+  mouse {"before":{"value":"50","scroll":0,"coarse":false,"pe":"auto"},"result":{"value":"21","scroll":0,"coarse":false,"pe":"auto"}}
+
+5. Existing tests with the prototype, in Chromium: tests/text-field,
+   tests/slider, form-state-restore and traits-baseline. 876 of 877 pass. The
+   one that fails is the slider's _should never write the value attribute of the
+   input_.
+
+6. Size, Brotli bytes, `just size`: main, then prototype. The other 52 rows
+   don't change.
+  slider/slider                     4465   4579   +114
+  text-field/multiline-text-field   5271   5390   +119
+  text-field/text-field            11453  11574   +121
+  complete                         54966  55110   +144

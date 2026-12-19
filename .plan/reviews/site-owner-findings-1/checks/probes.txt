@@ -1,0 +1,386 @@
+#861 feature proof: the probes' readings.
+Read on 2026-12-19 in slot e at c49d1bf58, of the site's build of that head
+(aube exec just build, or the build of the unmutated Chromium run), served at
+/material-x/ by tests/support/serve.ts. Each probe runs from packages/site as
+SITE_ENGINE=<engine> node <probe>.
+
+== places.ts (../probes/places.ts.txt): /spec/'s grid, the snackbar's place, two snackbars, a second copy ==
+{
+ "engine": "chromium",
+ "spec 839": {
+  "rows": "88px 84px 526px 641px 481px 257px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,284,120",
+   "mx-card.agents-card 308,834,120",
+   "section.spec-group 858,1499,120",
+   "section.spec-group 1523,2004,120",
+   "section.spec-group 2028,2285,120"
+  ]
+ },
+ "spec 840": {
+  "rows": "88px 156px 1217px 929px 481px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,356,120",
+   "mx-card.agents-card 88,913,496",
+   "section.spec-group 380,1597,120",
+   "section.spec-group 1621,2550,120",
+   "section.spec-group 2574,3055,120"
+  ]
+ },
+ "spec 1280": {
+  "rows": "88px 84px 641px 481px 257px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,284,120",
+   "mx-card.agents-card 88,913,936",
+   "section.spec-group 308,949,120",
+   "section.spec-group 973,1454,120",
+   "section.spec-group 1478,1735,120"
+  ]
+ },
+ "place 400": {
+  "open": true,
+  "snackbar": [
+   24,
+   752,
+   380,
+   820
+  ],
+  "rail": "hidden",
+  "bar": [
+   0,
+   836,
+   400,
+   900
+  ],
+  "window": [
+   400,
+   900
+  ]
+ },
+ "place 700": {
+  "open": true,
+  "snackbar": [
+   24,
+   828,
+   429,
+   876
+  ],
+  "rail": [
+   0,
+   64,
+   96,
+   900
+  ],
+  "bar": "hidden",
+  "window": [
+   700,
+   900
+  ]
+ },
+ "place 1280": {
+  "open": true,
+  "snackbar": [
+   24,
+   828,
+   429,
+   876
+  ],
+  "rail": [
+   0,
+   64,
+   96,
+   900
+  ],
+  "bar": "hidden",
+  "window": [
+   1280,
+   900
+  ]
+ },
+ "two snackbars": [
+  {
+   "status": true,
+   "text": "Copied the code",
+   "box": [
+    24,
+    828,
+    161,
+    876
+   ]
+  },
+  {
+   "status": false,
+   "text": "Email archived Undo",
+   "box": [
+    24,
+    828,
+    224,
+    876
+   ]
+  }
+ ],
+ "second copy, 2.5s later": {
+  "open": true,
+  "text": "Copied md.comp.button.filled.selected.label-text.color"
+ }
+}
+{
+ "engine": "firefox",
+ "spec 839": {
+  "rows": "88px 85px 519px 641.5px 481.5px 257.5px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,285,120",
+   "mx-card.agents-card 309,828,120",
+   "section.spec-group 852,1494,120",
+   "section.spec-group 1518,1999,120",
+   "section.spec-group 2023,2281,120"
+  ]
+ },
+ "spec 840": {
+  "rows": "88px 157px 1217.5px 929.5px 481.5px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,357,120",
+   "mx-card.agents-card 88,876,496",
+   "section.spec-group 381,1599,120",
+   "section.spec-group 1623,2552,120",
+   "section.spec-group 2576,3058,120"
+  ]
+ },
+ "spec 1280": {
+  "rows": "88px 85px 641.5px 481.5px 257.5px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,285,120",
+   "mx-card.agents-card 88,876,936",
+   "section.spec-group 309,951,120",
+   "section.spec-group 975,1456,120",
+   "section.spec-group 1480,1738,120"
+  ]
+ },
+ "place 400": {
+  "open": true,
+  "snackbar": [
+   24,
+   752,
+   380,
+   820
+  ],
+  "rail": "hidden",
+  "bar": [
+   0,
+   836,
+   400,
+   900
+  ],
+  "window": [
+   400,
+   900
+  ]
+ },
+ "place 700": {
+  "open": true,
+  "snackbar": [
+   24,
+   828,
+   429,
+   876
+  ],
+  "rail": [
+   0,
+   64,
+   96,
+   900
+  ],
+  "bar": "hidden",
+  "window": [
+   700,
+   900
+  ]
+ },
+ "place 1280": {
+  "open": true,
+  "snackbar": [
+   24,
+   828,
+   429,
+   876
+  ],
+  "rail": [
+   0,
+   64,
+   96,
+   900
+  ],
+  "bar": "hidden",
+  "window": [
+   1280,
+   900
+  ]
+ },
+ "two snackbars": [
+  {
+   "status": true,
+   "text": "Copied the code",
+   "box": [
+    24,
+    828,
+    161,
+    876
+   ]
+  },
+  {
+   "status": false,
+   "text": "Email archived Undo",
+   "box": [
+    24,
+    828,
+    224,
+    876
+   ]
+  }
+ ],
+ "second copy, 2.5s later": {
+  "open": true,
+  "text": "Copied md.comp.button.filled.selected.label-text.color"
+ }
+}
+{
+ "engine": "webkit",
+ "spec 839": {
+  "rows": "88px 84.5px 526px 641px 481px 257px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,285,120",
+   "mx-card.agents-card 309,835,120",
+   "section.spec-group 859,1500,120",
+   "section.spec-group 1524,2005,120",
+   "section.spec-group 2029,2286,120"
+  ]
+ },
+ "spec 840": {
+  "rows": "88px 156.5px 1217px 929px 481px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,357,120",
+   "mx-card.agents-card 88,913,496",
+   "section.spec-group 381,1598,120",
+   "section.spec-group 1622,2551,120",
+   "section.spec-group 2575,3056,120"
+  ]
+ },
+ "spec 1280": {
+  "rows": "88px 84.5px 641px 481px 257px",
+  "children": [
+   "h1. 112,176,120",
+   "div.spec-index-intro 200,285,120",
+   "mx-card.agents-card 88,913,936",
+   "section.spec-group 309,950,120",
+   "section.spec-group 974,1455,120",
+   "section.spec-group 1479,1736,120"
+  ]
+ },
+ "place 400": {
+  "open": true,
+  "snackbar": [
+   24,
+   752,
+   380,
+   820
+  ],
+  "rail": "hidden",
+  "bar": [
+   0,
+   836,
+   400,
+   900
+  ],
+  "window": [
+   400,
+   900
+  ]
+ },
+ "place 700": {
+  "open": true,
+  "snackbar": [
+   24,
+   828,
+   429,
+   876
+  ],
+  "rail": [
+   0,
+   64,
+   96,
+   900
+  ],
+  "bar": "hidden",
+  "window": [
+   700,
+   900
+  ]
+ },
+ "place 1280": {
+  "open": true,
+  "snackbar": [
+   24,
+   828,
+   429,
+   876
+  ],
+  "rail": [
+   0,
+   64,
+   96,
+   900
+  ],
+  "bar": "hidden",
+  "window": [
+   1280,
+   900
+  ]
+ },
+ "two snackbars": [
+  {
+   "status": true,
+   "text": "Copied the code",
+   "box": [
+    24,
+    828,
+    161,
+    876
+   ]
+  },
+  {
+   "status": false,
+   "text": "Email archived Undo",
+   "box": [
+    24,
+    828,
+    224,
+    876
+   ]
+  }
+ ],
+ "second copy, 2.5s later": {
+  "open": true,
+  "text": "Copied md.comp.button.filled.selected.label-text.color"
+ }
+}
+
+== rail.ts (../probes/rail.ts.txt): the snackbar beside the rail, at three window sizes ==
+(The rail's items read 0 by 0, because the probe reads the rail's children's own boxes; the
+screenshot rail-600-chromium.png shows the rail's last item, Roadmap, above the snackbar.)
+{"engine":"chromium","1280x900":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":828,\"width\":405.15625,\"height\":48,\"top\":828,\"right\":429.15625,\"bottom\":876,\"left\":24}","snackbar":[24,828,429,876],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]},"1280x600":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":528,\"width\":405.15625,\"height\":48,\"top\":528,\"right\":429.15625,\"bottom\":576,\"left\":24}","snackbar":[24,528,429,576],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]},"700x560":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":488,\"width\":405.15625,\"height\":48,\"top\":488,\"right\":429.15625,\"bottom\":536,\"left\":24}","snackbar":[24,488,429,536],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]}}
+{"engine":"firefox","1280x900":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":828,\"width\":405.1166687011719,\"height\":48,\"top\":828,\"right\":429.1166687011719,\"bottom\":876,\"left\":24}","snackbar":[24,828,429,876],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]},"1280x600":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":528,\"width\":405.1166687011719,\"height\":48,\"top\":528,\"right\":429.1166687011719,\"bottom\":576,\"left\":24}","snackbar":[24,528,429,576],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]},"700x560":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":488,\"width\":405.1166687011719,\"height\":48,\"top\":488,\"right\":429.1166687011719,\"bottom\":536,\"left\":24}","snackbar":[24,488,429,536],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]}}
+{"engine":"webkit","1280x900":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":828,\"width\":405.15625,\"height\":48,\"top\":828,\"right\":429.15625,\"bottom\":876,\"left\":24}","snackbar":[24,828,429,876],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]},"1280x600":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":528,\"width\":405.15625,\"height\":48,\"top\":528,\"right\":429.15625,\"bottom\":576,\"left\":24}","snackbar":[24,528,429,576],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]},"700x560":{"open":true,"text":"Copied md.comp.button.filled.hovered.container.elevation","raw":"{\"x\":24,\"y\":488,\"width\":405.15625,\"height\":48,\"top\":488,\"right\":429.15625,\"bottom\":536,\"left\":24}","snackbar":[24,488,429,536],"lastItem":{"item":"flagRoadmap","box":[0,0,0,0]},"covered":[]}}
+
+== shorter-card.ts (../probes/shorter-card.ts.txt): the sheet of 45b1ae626 and the card without its <pre> ==
+The reading of #849's box rows, with the card as it is then (160px) and with one line.
+{"840":{"shorterCardOldGrid":{"introduction":88,"group":180,"card":160},"oneLine":{"introduction":88,"group":180,"card":56}},"1280":{"shorterCardOldGrid":{"introduction":88,"group":108,"card":160},"oneLine":{"introduction":88,"group":108,"card":56}},"engine":"chromium"}
+{"840":{"shorterCardOldGrid":{"introduction":88,"group":181,"card":160},"oneLine":{"introduction":88,"group":181,"card":56}},"1280":{"shorterCardOldGrid":{"introduction":88,"group":109,"card":160},"oneLine":{"introduction":88,"group":109,"card":56}},"engine":"firefox"}
+{"840":{"shorterCardOldGrid":{"introduction":88,"group":180.5,"card":160},"oneLine":{"introduction":88,"group":180.5,"card":56}},"1280":{"shorterCardOldGrid":{"introduction":88,"group":108.5,"card":160},"oneLine":{"introduction":88,"group":108.5,"card":56}},"engine":"webkit"}

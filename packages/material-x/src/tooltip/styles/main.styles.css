@@ -9,8 +9,17 @@
  *
  * The container scales from its centre and fades in when it opens, and back
  * when it closes, through which it keeps its place in the top layer.
+ *
+ * Each tooltip's `position-try-fallbacks` applies only while `--_anchored` is
+ * on, which it is from the container's opening until the end of its closing.
+ * Off, the declaration is invalid, and its value is the initial one. In
+ * WebKit, a closed element whose styles have `position-try-fallbacks` keeps the
+ * page from drawing anything until every image and font has loaded (#858).
  */
 :host {
+  /* Off: `initial` makes each declaration that reads it invalid. */
+  --_anchored: initial;
+
   display: inline-grid;
   anchor-name: --mx-tooltip;
 }
@@ -39,8 +48,25 @@
 }
 
 [popover]:popover-open {
+  /* On: the empty value leaves each declaration that reads it as written. */
+  --_anchored: ;
+
   opacity: 1;
   scale: 1;
+}
+
+/* A closing container stays drawn until its exit ends, and the infinite step
+ * keeps `--_anchored` on for as long as it is drawn. A closed container has no
+ * box, so it runs no animation. An infinite animation also keeps its time
+ * under reduced motion. */
+[popover]:not(:popover-open) {
+  animation: tooltip-anchored 1s step-end infinite;
+}
+
+@keyframes tooltip-anchored {
+  from {
+    --_anchored: ;
+  }
 }
 
 @starting-style {

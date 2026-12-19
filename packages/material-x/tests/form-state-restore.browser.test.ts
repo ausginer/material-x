@@ -6,77 +6,21 @@
  * and its form value follows that state (#214). The form runs in an iframe
  * whose history the row walks.
  */
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import '../src/slider/slider.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import {
+  control,
+  openFrame,
+  serializePrerendered,
+  whenAt,
+  type FramePage,
+  type FrameWindow,
+} from './support/frame-page.ts';
 
 const CHECKBOX = new URL('../src/checkbox/checkbox.ts', import.meta.url).href;
-
-type FrameWindow = Window & Readonly<{ events: readonly string[] }>;
-
-type Page = Readonly<{
-  /** The form's markup after its native field. */
-  markup: string;
-  /** The modules that define the elements, in the order that they run. */
-  modules: readonly string[];
-}>;
-
-/**
- * A page with a form of a native field and `markup`. Its module script, after
- * the form, defines the elements, so they upgrade after the form is parsed.
- * The `unload` listener keeps the page out of the back/forward cache. The page
- * records each `input` and `change` that reaches its document.
- */
-function pageURL({ markup, modules }: Page): string {
-  const page = `<!doctype html><form><input name=native>${markup}</form>
-<script type=module>
-window.events = [];
-for (const type of ['input', 'change']) {
-  document.addEventListener(type, (event) => events.push(type + ':' + event.target.localName), true);
-}
-addEventListener('unload', () => {});
-${modules.map((module) => `await import(${JSON.stringify(module)});`).join('\n')}
-document.body.dataset.ready = '';
-</script>`;
-
-  return `${URL.createObjectURL(new Blob([page], { type: 'text/html' }))}#form`;
-}
-
-/**
- * A page of the row's own, which marks its body a task after its `load` event,
- * when the document is completely loaded.
- */
-function startURL(): string {
-  const page = `<!doctype html><script>
-addEventListener('load', () => setTimeout(() => { document.body.dataset.ready = ''; }));
-</script>`;
-
-  return URL.createObjectURL(new Blob([page], { type: 'text/html' }));
-}
-
-/** Waits until the frame shows `href`, and, if `isReady`, its body is marked. */
-async function whenAt(
-  frame: HTMLIFrameElement,
-  href: string,
-  isReady = true,
-): Promise<void> {
-  await expect
-    .poll(
-      () => {
-        try {
-          const { contentDocument, contentWindow } = frame;
-
-          return (
-            contentWindow!.location.href === href &&
-            (!isReady || contentDocument!.body.dataset['ready'] === '')
-          );
-        } catch {
-          return false;
-        }
-      },
-      { timeout: 10_000 },
-    )
-    .toBe(true);
-}
 
 type Restored = Readonly<{
   document: Document;
@@ -87,30 +31,16 @@ type Restored = Readonly<{
 /**
  * Opens `page`, types into its native field, runs `act`, navigates away and
  * back, and returns the restored document, its form's data and the events
- * that reached it. The frame's first navigation, from its initial
- * `about:blank`, replaces that entry, and WebKit sometimes records it so that
- * going back reaches the frame at `about:blank`. So the frame loads a page of
- * the row's own first, and the form page is a navigation from that completely
- * loaded document, which adds the entry that `history.back()` returns to.
+ * that reached it.
  */
 async function navigateAndBack(
-  page: Page,
+  page: FramePage,
   act: (document: Document) => Promise<void> | void,
 ): Promise<Restored> {
-  const formURL = pageURL(page);
+  const { frame, url } = await openFrame(page);
   const otherURL = URL.createObjectURL(
     new Blob(['other'], { type: 'text/html' }),
   );
-  const frame = document.createElement('iframe');
-  document.body.append(frame);
-  onTestFinished(() => {
-    frame.remove();
-  });
-  const start = startURL();
-  frame.src = start;
-  await whenAt(frame, start);
-  frame.contentWindow!.location.href = formURL;
-  await whenAt(frame, formURL);
 
   const before = frame.contentDocument!;
   before.querySelector<HTMLInputElement>('[name=native]')!.focus();
@@ -120,7 +50,7 @@ async function navigateAndBack(
   frame.contentWindow!.location.href = otherURL;
   await whenAt(frame, otherURL, false);
   frame.contentWindow!.history.back();
-  await whenAt(frame, formURL);
+  await whenAt(frame, url);
 
   const restored = frame.contentDocument!;
 
@@ -129,10 +59,6 @@ async function navigateAndBack(
     data: new FormData(restored.querySelector('form')!),
     events: [...(frame.contentWindow as FrameWindow).events],
   };
-}
-
-function control(element: Element): HTMLElement {
-  return element.shadowRoot!.querySelector<HTMLElement>('input, textarea')!;
 }
 
 type ValueCase = Readonly<{
@@ -260,6 +186,124 @@ describe('a restore after a navigation (#214)', () => {
         draws: true,
         events: [],
       });
+    },
+  );
+});
+
+/**
+ * What the user enters in a prerendered element on the visit after an edit,
+ * and the value that it gives.
+ */
+const ENTERED_AGAIN: Readonly<
+  Record<string, Readonly<{ keys: string; entered: string | number }>>
+> = {
+  'mx-text-field': { keys: 'again', entered: 'again' },
+  'mx-multiline-text-field': { keys: 'again', entered: 'again' },
+  'mx-slider': { keys: '{ArrowLeft}'.repeat(5), entered: 45 },
+};
+
+/**
+ * The `value` attribute of a prerendered element, what the user enters in its
+ * control before its upgrade, and the value that it gives.
+ */
+const ATTRIBUTE_EDITS: Readonly<
+  Record<
+    string,
+    Readonly<{ value: string; keys: string; entered: string | number }>
+  >
+> = {
+  'mx-text-field': { value: 'Ada', keys: '{End}bc', entered: 'Adabc' },
+  'mx-multiline-text-field': {
+    value: 'Ada',
+    keys: '{End}bc',
+    entered: 'Adabc',
+  },
+  'mx-slider': { value: '30', keys: '{ArrowRight}{ArrowRight}', entered: 32 },
+};
+
+/** Defines the held elements of `page`, and returns the one named `element`. */
+function release(page: Document): HTMLElement & { value: unknown } {
+  (page.defaultView as Window as FrameWindow).release();
+
+  return page.querySelector<HTMLElement & { value: unknown }>(
+    '[name=element]',
+  )!;
+}
+
+describe('a restore of a prerendered element (#778)', () => {
+  it.each(VALUE_CASES)(
+    'should give the browser the value entered in a prerendered $tag before its upgrade as its state to restore',
+    async ({ tag, module, keys, typed }) => {
+      const { document: restored } = await navigateAndBack(
+        {
+          markup: serializePrerendered(tag, 'name=element'),
+          modules: [module],
+          isHeld: true,
+        },
+        async (page) => {
+          control(page.querySelector('[name=element]')!).focus();
+          await userEvent.keyboard(keys);
+          release(page);
+        },
+      );
+      const element = release(restored);
+
+      expect([
+        element.value,
+        new FormData(restored.querySelector('form')!).get('element'),
+      ]).toEqual([typed, String(typed)]);
+    },
+  );
+
+  it.each(VALUE_CASES)(
+    'should give the browser the value entered in a prerendered $tag with a value attribute before its upgrade as its state to restore',
+    async ({ tag, module }) => {
+      const { value, keys, entered } = ATTRIBUTE_EDITS[tag]!;
+      const { document: restored } = await navigateAndBack(
+        {
+          markup: serializePrerendered(tag, `name=element value=${value}`),
+          modules: [module],
+          isHeld: true,
+        },
+        async (page) => {
+          control(page.querySelector('[name=element]')!).focus();
+          await userEvent.keyboard(keys);
+          release(page);
+        },
+      );
+      const element = release(restored);
+
+      expect([
+        element.value,
+        new FormData(restored.querySelector('form')!).get('element'),
+      ]).toEqual([entered, String(entered)]);
+    },
+  );
+
+  it.each(VALUE_CASES)(
+    'should keep the value entered in a prerendered $tag over the state of an earlier visit',
+    async ({ tag, module, keys }) => {
+      const again = ENTERED_AGAIN[tag]!;
+      const { document: restored } = await navigateAndBack(
+        {
+          markup: serializePrerendered(tag, 'name=element'),
+          modules: [module],
+          isHeld: true,
+        },
+        async (page) => {
+          control(release(page)).focus();
+          await userEvent.keyboard(keys);
+        },
+      );
+
+      control(restored.querySelector('[name=element]')!).focus();
+      await userEvent.keyboard(again.keys);
+      const element = release(restored);
+
+      expect([
+        element.value,
+        new FormData(restored.querySelector('form')!).get('element'),
+      ]).toEqual([again.entered, String(again.entered)]);
     },
   );
 });

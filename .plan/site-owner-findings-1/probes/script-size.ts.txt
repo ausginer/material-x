@@ -1,0 +1,21 @@
+
+import { readFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { brotliCompressSync, constants } from 'node:zlib';
+const dist = process.argv[2];
+const result = {};
+for (const page of ['spec/components/navigation-rail/index.html', 'components/buttons/index.html', 'spec/index.html']) {
+  const html = await readFile(resolve(dist, page), 'utf8');
+  const entries = [...html.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map(m => m[1]);
+  const seen = new Set<string>();
+  const visit = async (file: string) => {
+    if (seen.has(file)) return; seen.add(file);
+    const code = await readFile(file, 'utf8');
+    for (const m of code.matchAll(/(?:import|export)\s*(?:[^'"()]*?from\s*)?["'](\.{1,2}\/[^"']+)["']/g)) await visit(resolve(dirname(file), m[1]));
+  };
+  for (const src of entries) await visit(resolve(dist, src.replace(/^\/material-x\//, '')));
+  let raw = 0, br = 0;
+  for (const f of seen) { const b = await readFile(f); raw += b.length; br += brotliCompressSync(b, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length; }
+  result[page] = { modules: seen.size, raw, br };
+}
+console.log(JSON.stringify(result));

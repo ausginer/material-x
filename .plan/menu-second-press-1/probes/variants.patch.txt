@@ -1,0 +1,28 @@
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index f0548f95d..4324c5603 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -260,8 +260,22 @@ export default class Menu extends MenuConstructor {
+     // in the same focus update, which keeps the menu open. Focus that moves
+     // to an element outside it fires none, and the menu closes a task
+     // later. Focus that moves to no element leaves it open (RD-147).
++    // PROBE: the variants, chosen by a global.
++    let byTab = false;
++    let source: unknown = null;
++    this.addEventListener('beforetoggle', (event) => {
++      if (event.newState === 'open') source = (event as any).source;
++    });
++    this.addEventListener('keydown', ({ key }) => { byTab = key === 'Tab'; });
++    this.addEventListener('keyup', () => { if ((globalThis as any).VARIANT !== 'tab-no-keyup') byTab = false; });
+     this.addEventListener('focusout', ({ relatedTarget }) => {
+-      leaving = relatedTarget !== null;
++      const variant = (globalThis as any).VARIANT as string;
++      leaving = relatedTarget !== null && (variant === 'today' ? true
++        : variant === 'none' ? false
++        : variant === 'source' ? byTab || relatedTarget !== source
++        : variant === 'source-no-tab' ? relatedTarget !== source
++        : byTab);
++      byTab = false;
+ 
+       if (leaving) {
+         setTimeout(() => {

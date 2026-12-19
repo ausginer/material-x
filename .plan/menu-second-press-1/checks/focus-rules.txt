@@ -1,0 +1,845 @@
+# ../probes/focus-rules.browser.test.ts.txt, with ../probes/variants.patch.txt on packages/material-x/src/menu/menu.ts.
+# Playwright 1.65.0's Chromium, Firefox and WebKit, headless, on Linux. Read 2026-12-17 on material-x/menu-second-press-1 at 3b6e73927 (origin/main).
+# The probe copied into packages/material-x/tests/ and run from packages/material-x, the three engines at the same time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --silent=false --project browser --project 'browser*' <the probe>
+# The first column is the rule on focus that leaves the menu for another element:
+#   today          it closes the menu (RD-147 property 3)
+#   none           it never closes the menu
+#   tab            it closes the menu when Tab moved it; keyup in the menu clears the note of Tab
+#   tab-no-keyup   the same, and nothing but the next key or focus move clears the note
+#   source         it closes the menu unless it moves to the source of the menu's beforetoggle without Tab
+#   source-no-tab  it closes the menu unless it moves to that source
+# The button that opens the menu is "a": native with popovertarget or commandfor, or native ("listeners") or mx-button with RD-179's listeners.
+# "one" is the menu's first item, "nested" a button in slotted content, "before", "after", "field" and "frame" are elsewhere in the page.
+# The events are in order: the button's, in its capture phase, and the menu's beforetoggle as "menu open" or "menu closed".
+
+== chromium | second press
+today | popovertarget | held 0 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | popovertarget | held 300 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | commandfor | held 0 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | commandfor | held 300 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+none | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+none | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+none | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab-no-keyup | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab-no-keyup | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab-no-keyup | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+tab-no-keyup | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source-no-tab | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source-no-tab | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source-no-tab | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+source-no-tab | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, menu closed, click
+
+== chromium | 25 quick second presses
+today | popovertarget | {"open then open, focus one":25}
+today | commandfor | {"open then open, focus one":25}
+today | mx-button | {"open then closed, focus a":25}
+tab | popovertarget | {"open then closed, focus a":25}
+tab | commandfor | {"open then closed, focus a":25}
+tab | mx-button | {"open then closed, focus a":25}
+source | popovertarget | {"open then closed, focus a":25}
+source | commandfor | {"open then closed, focus a":25}
+source | mx-button | {"open then closed, focus a":25}
+
+== chromium | Tab
+today | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+today | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+today | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+today | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+none | popovertarget | items alone | Tab from one: open at after, again: open at field | Shift+Tab from one: open at a, again: open at before
+none | popovertarget | a slotted button | Tab from one: open at nested, again: open at after | Shift+Tab from one: open at a, again: open at before
+none | mx-button | items alone | Tab from one: open at after, again: open at field | Shift+Tab from one: open at before, again: open at body
+none | mx-button | a slotted button | Tab from one: open at nested, again: open at after | Shift+Tab from one: open at before, again: open at body
+tab | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+tab | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+tab | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+tab | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+tab-no-keyup | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+tab-no-keyup | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+tab-no-keyup | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+tab-no-keyup | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+source | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+source | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+source | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+source | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+source-no-tab | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: open at a, again: open at before
+source-no-tab | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: open at a, again: open at before
+source-no-tab | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+source-no-tab | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+
+== chromium | elsewhere
+today | auto | a press on #after: closed, focus after
+today | auto | a press on #field: closed, focus field
+today | auto | a press on #frame: open, focus frame
+today | auto | a press on #after, released elsewhere: closed, focus after
+today | auto | a second press on the button: open, focus one
+today | auto | a second press on mx-button with the documented listeners: closed, focus a
+today | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+today | auto | popovertarget, a.focus(): closed, then Enter: open, then Enter again: closed, focus a
+today | auto | popovertarget, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+today | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+today | auto | mx-button, a.focus(): closed, then Enter: open, then Enter again: closed, focus a
+today | auto | mx-button, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+today | popover="manual" | a press on #after: closed, focus after
+today | popover="manual" | a press on #field: closed, focus field
+today | popover="manual" | a press on #frame: open, focus frame
+today | popover="manual" | a press on #after, released elsewhere: closed, focus after
+today | popover="manual" | a second press on the button: open, focus one
+today | popover="manual" | a second press on mx-button with the documented listeners: closed, focus a
+today | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+today | popover="manual" | popovertarget, a.focus(): closed, then Enter: open, then Enter again: closed, focus body
+today | popover="manual" | popovertarget, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+today | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+today | popover="manual" | mx-button, a.focus(): closed, then Enter: open, then Enter again: closed, focus body
+today | popover="manual" | mx-button, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+none | auto | a press on #after: closed, focus after
+none | auto | a press on #field: closed, focus field
+none | auto | a press on #frame: open, focus frame
+none | auto | a press on #after, released elsewhere: closed, focus after
+none | auto | a second press on the button: closed, focus a
+none | auto | a second press on mx-button with the documented listeners: closed, focus a
+none | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+none | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+none | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+none | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+none | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+none | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+none | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+none | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+none | popover="manual" | a press on #after: open, focus after
+none | popover="manual" | a press on #field: open, focus field
+none | popover="manual" | a press on #frame: open, focus frame
+none | popover="manual" | a press on #after, released elsewhere: open, focus after
+none | popover="manual" | a second press on the button: closed, focus a
+none | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+none | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+none | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+none | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+none | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+none | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+none | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+none | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+none | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+tab | auto | a press on #after: closed, focus after
+tab | auto | a press on #field: closed, focus field
+tab | auto | a press on #frame: open, focus frame
+tab | auto | a press on #after, released elsewhere: closed, focus after
+tab | auto | a second press on the button: closed, focus a
+tab | auto | a second press on mx-button with the documented listeners: closed, focus a
+tab | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+tab | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+tab | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+tab | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | popover="manual" | a press on #after: open, focus after
+tab | popover="manual" | a press on #field: open, focus field
+tab | popover="manual" | a press on #frame: open, focus frame
+tab | popover="manual" | a press on #after, released elsewhere: open, focus after
+tab | popover="manual" | a second press on the button: closed, focus a
+tab | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+tab | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+tab | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+tab | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+tab | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | auto | a press on #after: closed, focus after
+tab-no-keyup | auto | a press on #field: closed, focus field
+tab-no-keyup | auto | a press on #frame: open, focus frame
+tab-no-keyup | auto | a press on #after, released elsewhere: closed, focus after
+tab-no-keyup | auto | a second press on the button: closed, focus a
+tab-no-keyup | auto | a second press on mx-button with the documented listeners: closed, focus a
+tab-no-keyup | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+tab-no-keyup | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab-no-keyup | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab-no-keyup | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+tab-no-keyup | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab-no-keyup | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+tab-no-keyup | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+tab-no-keyup | popover="manual" | a press on #after: open, focus after
+tab-no-keyup | popover="manual" | a press on #field: open, focus field
+tab-no-keyup | popover="manual" | a press on #frame: open, focus frame
+tab-no-keyup | popover="manual" | a press on #after, released elsewhere: open, focus after
+tab-no-keyup | popover="manual" | a second press on the button: closed, focus a
+tab-no-keyup | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+tab-no-keyup | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+tab-no-keyup | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab-no-keyup | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab-no-keyup | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+tab-no-keyup | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab-no-keyup | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+tab-no-keyup | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source | auto | a press on #after: closed, focus after
+source | auto | a press on #field: closed, focus field
+source | auto | a press on #frame: open, focus frame
+source | auto | a press on #after, released elsewhere: closed, focus after
+source | auto | a second press on the button: closed, focus a
+source | auto | a second press on mx-button with the documented listeners: closed, focus a
+source | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+source | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+source | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source | popover="manual" | a press on #after: closed, focus after
+source | popover="manual" | a press on #field: closed, focus field
+source | popover="manual" | a press on #frame: open, focus frame
+source | popover="manual" | a press on #after, released elsewhere: closed, focus after
+source | popover="manual" | a second press on the button: closed, focus a
+source | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+source | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+source | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+source | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+source-no-tab | auto | a press on #after: closed, focus after
+source-no-tab | auto | a press on #field: closed, focus field
+source-no-tab | auto | a press on #frame: open, focus frame
+source-no-tab | auto | a press on #after, released elsewhere: closed, focus after
+source-no-tab | auto | a second press on the button: closed, focus a
+source-no-tab | auto | a second press on mx-button with the documented listeners: closed, focus a
+source-no-tab | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source-no-tab | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source-no-tab | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source-no-tab | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+source-no-tab | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | popover="manual" | a press on #after: closed, focus after
+source-no-tab | popover="manual" | a press on #field: closed, focus field
+source-no-tab | popover="manual" | a press on #frame: open, focus frame
+source-no-tab | popover="manual" | a press on #after, released elsewhere: closed, focus after
+source-no-tab | popover="manual" | a second press on the button: closed, focus a
+source-no-tab | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+source-no-tab | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source-no-tab | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source-no-tab | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source-no-tab | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+source-no-tab | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+
+== chromium | source and tasks
+popovertarget | source in the event: true, a
+popovertarget | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 3
+commandfor | source in the event: true, a
+commandfor | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 3
+mx-button | source in the event: true, a
+mx-button | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 0
+
+== chromium | tap and pen
+today | popovertarget | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, click, menu closed), open at one
+today | popovertarget | pen | open at one, open at one, (pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a), open at one
+today | commandfor | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, click, menu closed), open at one
+today | commandfor | pen | open at one, open at one, (pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a), open at one
+today | mx-button | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, menu closed, click), open at one
+today | mx-button | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, menu closed, pointerup, click), open at one
+tab | popovertarget | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, click, menu closed), open at one
+tab | popovertarget | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, pointerup, click, menu closed), open at one
+tab | commandfor | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, click, menu closed), open at one
+tab | commandfor | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, pointerup, click, menu closed), open at one
+tab | mx-button | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, menu closed, click), open at one
+tab | mx-button | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, pointerup, menu closed, click), open at one
+source | popovertarget | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, click, menu closed), open at one
+source | popovertarget | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, pointerup, click, menu closed), open at one
+source | commandfor | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, click, menu closed), open at one
+source | commandfor | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, pointerup, click, menu closed), open at one
+source | mx-button | touch | open at one, closed at a, (pointerdown, pointerup, mousedown, focusout related a, menu closed, click), open at one
+source | mx-button | pen | open at one, closed at a, (pointerdown, mousedown, focusout related a, pointerup, menu closed, click), open at one
+
+== chromium | mx-select
+today | mouse | after 1, 2, 3: open, closed, open | Tab: closed at x
+today | touch | after 1, 2, 3: open, closed, open | Tab: closed at x
+today | pen | after 1, 2, 3: open, closed, open | Tab: closed at x
+tab | mouse | after 1, 2, 3: open, closed, open | Tab: closed at x
+tab | touch | after 1, 2, 3: open, closed, open | Tab: closed at x
+tab | pen | after 1, 2, 3: open, closed, open | Tab: closed at x
+
+== firefox | second press
+today | popovertarget | held 0 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | popovertarget | held 300 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | commandfor | held 0 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | commandfor | held 300 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+
+== firefox | 25 quick second presses
+today | popovertarget | {"open then open, focus one":25}
+today | commandfor | {"open then open, focus one":25}
+today | mx-button | {"open then closed, focus a":25}
+tab | popovertarget | {"open then closed, focus a":25}
+tab | commandfor | {"open then closed, focus a":25}
+tab | mx-button | {"open then closed, focus a":25}
+source | popovertarget | {"open then closed, focus a":25}
+source | commandfor | {"open then closed, focus a":25}
+source | mx-button | {"open then closed, focus a":25}
+
+== firefox | Tab
+today | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+today | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+today | mx-button | items alone | Tab from one: closed at a, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+today | mx-button | a slotted button | Tab from one: open at nested, again: closed at a | Shift+Tab from one: closed at before, again: closed at body
+none | popovertarget | items alone | Tab from one: open at after, again: open at field | Shift+Tab from one: open at a, again: open at before
+none | popovertarget | a slotted button | Tab from one: open at nested, again: open at after | Shift+Tab from one: open at a, again: open at before
+none | mx-button | items alone | Tab from one: open at a, again: open at after | Shift+Tab from one: open at before, again: open at body
+none | mx-button | a slotted button | Tab from one: open at nested, again: open at a | Shift+Tab from one: open at before, again: open at body
+tab | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+tab | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+tab | mx-button | items alone | Tab from one: closed at a, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+tab | mx-button | a slotted button | Tab from one: open at nested, again: closed at a | Shift+Tab from one: closed at before, again: closed at body
+tab-no-keyup | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+tab-no-keyup | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+tab-no-keyup | mx-button | items alone | Tab from one: closed at a, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+tab-no-keyup | mx-button | a slotted button | Tab from one: open at nested, again: closed at a | Shift+Tab from one: closed at before, again: closed at body
+source | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+source | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+source | mx-button | items alone | Tab from one: closed at a, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+source | mx-button | a slotted button | Tab from one: open at nested, again: closed at a | Shift+Tab from one: closed at before, again: closed at body
+source-no-tab | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: open at a, again: open at before
+source-no-tab | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: open at a, again: open at before
+source-no-tab | mx-button | items alone | Tab from one: open at a, again: open at after | Shift+Tab from one: closed at before, again: closed at body
+source-no-tab | mx-button | a slotted button | Tab from one: open at nested, again: open at a | Shift+Tab from one: closed at before, again: closed at body
+
+== firefox | elsewhere
+today | auto | a press on #after: closed, focus after
+today | auto | a press on #field: closed, focus field
+today | auto | a press on #frame: open, focus frame
+today | auto | a press on #after, released elsewhere: closed, focus after
+today | auto | a second press on the button: open, focus one
+today | auto | a second press on mx-button with the documented listeners: closed, focus a
+today | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+today | auto | popovertarget, a.focus(): closed, then Enter: open, then Enter again: closed, focus a
+today | auto | popovertarget, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+today | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+today | auto | mx-button, a.focus(): closed, then Enter: open, then Enter again: closed, focus a
+today | auto | mx-button, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+today | popover="manual" | a press on #after: closed, focus after
+today | popover="manual" | a press on #field: closed, focus field
+today | popover="manual" | a press on #frame: open, focus frame
+today | popover="manual" | a press on #after, released elsewhere: closed, focus after
+today | popover="manual" | a second press on the button: open, focus one
+today | popover="manual" | a second press on mx-button with the documented listeners: closed, focus a
+today | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+today | popover="manual" | popovertarget, a.focus(): closed, then Enter: open, then Enter again: closed, focus body
+today | popover="manual" | popovertarget, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+today | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+today | popover="manual" | mx-button, a.focus(): closed, then Enter: open, then Enter again: closed, focus body
+today | popover="manual" | mx-button, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+none | auto | a press on #after: closed, focus after
+none | auto | a press on #field: closed, focus field
+none | auto | a press on #frame: open, focus frame
+none | auto | a press on #after, released elsewhere: closed, focus after
+none | auto | a second press on the button: closed, focus a
+none | auto | a second press on mx-button with the documented listeners: closed, focus a
+none | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+none | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+none | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+none | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+none | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+none | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+none | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+none | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+none | popover="manual" | a press on #after: open, focus after
+none | popover="manual" | a press on #field: open, focus field
+none | popover="manual" | a press on #frame: open, focus frame
+none | popover="manual" | a press on #after, released elsewhere: open, focus after
+none | popover="manual" | a second press on the button: closed, focus a
+none | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+none | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+none | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+none | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+none | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+none | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+none | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+none | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+none | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+tab | auto | a press on #after: closed, focus after
+tab | auto | a press on #field: closed, focus field
+tab | auto | a press on #frame: open, focus frame
+tab | auto | a press on #after, released elsewhere: closed, focus after
+tab | auto | a second press on the button: closed, focus a
+tab | auto | a second press on mx-button with the documented listeners: closed, focus a
+tab | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+tab | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+tab | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+tab | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | popover="manual" | a press on #after: open, focus after
+tab | popover="manual" | a press on #field: open, focus field
+tab | popover="manual" | a press on #frame: open, focus frame
+tab | popover="manual" | a press on #after, released elsewhere: open, focus after
+tab | popover="manual" | a second press on the button: closed, focus a
+tab | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+tab | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+tab | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+tab | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+tab | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | auto | a press on #after: closed, focus after
+tab-no-keyup | auto | a press on #field: closed, focus field
+tab-no-keyup | auto | a press on #frame: open, focus frame
+tab-no-keyup | auto | a press on #after, released elsewhere: closed, focus after
+tab-no-keyup | auto | a second press on the button: closed, focus a
+tab-no-keyup | auto | a second press on mx-button with the documented listeners: closed, focus a
+tab-no-keyup | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+tab-no-keyup | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab-no-keyup | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab-no-keyup | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+tab-no-keyup | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab-no-keyup | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+tab-no-keyup | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+tab-no-keyup | popover="manual" | a press on #after: open, focus after
+tab-no-keyup | popover="manual" | a press on #field: open, focus field
+tab-no-keyup | popover="manual" | a press on #frame: open, focus frame
+tab-no-keyup | popover="manual" | a press on #after, released elsewhere: open, focus after
+tab-no-keyup | popover="manual" | a second press on the button: closed, focus a
+tab-no-keyup | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+tab-no-keyup | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+tab-no-keyup | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab-no-keyup | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab-no-keyup | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+tab-no-keyup | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab-no-keyup | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+tab-no-keyup | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source | auto | a press on #after: closed, focus after
+source | auto | a press on #field: closed, focus field
+source | auto | a press on #frame: open, focus frame
+source | auto | a press on #after, released elsewhere: closed, focus after
+source | auto | a second press on the button: closed, focus a
+source | auto | a second press on mx-button with the documented listeners: closed, focus a
+source | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+source | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+source | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source | popover="manual" | a press on #after: closed, focus after
+source | popover="manual" | a press on #field: closed, focus field
+source | popover="manual" | a press on #frame: open, focus frame
+source | popover="manual" | a press on #after, released elsewhere: closed, focus after
+source | popover="manual" | a second press on the button: closed, focus a
+source | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+source | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+source | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+source | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+source-no-tab | auto | a press on #after: closed, focus after
+source-no-tab | auto | a press on #field: closed, focus field
+source-no-tab | auto | a press on #frame: open, focus frame
+source-no-tab | auto | a press on #after, released elsewhere: closed, focus after
+source-no-tab | auto | a second press on the button: closed, focus a
+source-no-tab | auto | a second press on mx-button with the documented listeners: closed, focus a
+source-no-tab | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source-no-tab | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source-no-tab | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source-no-tab | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+source-no-tab | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | popover="manual" | a press on #after: closed, focus after
+source-no-tab | popover="manual" | a press on #field: closed, focus field
+source-no-tab | popover="manual" | a press on #frame: open, focus frame
+source-no-tab | popover="manual" | a press on #after, released elsewhere: closed, focus after
+source-no-tab | popover="manual" | a second press on the button: closed, focus a
+source-no-tab | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+source-no-tab | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source-no-tab | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source-no-tab | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source-no-tab | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+source-no-tab | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+
+== firefox | source and tasks
+popovertarget | source in the event: true, a
+popovertarget | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 3
+commandfor | source in the event: true, a
+commandfor | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 2
+mx-button | source in the event: true, a
+mx-button | keydown at one in task 0, focusout at one in task 0, focusin at a in task 0, keyup at a in task 3
+
+== firefox | mx-select
+today | mouse | after 1, 2, 3: open, closed, open | Tab: closed at x
+tab | mouse | after 1, 2, 3: open, closed, open | Tab: closed at x
+
+== webkit | second press
+today | popovertarget | held 0 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | popovertarget | held 300 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | commandfor | held 0 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | commandfor | held 300 | after 1, 2, 3: open, open, open | focus after 2: one | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click, menu open, focusin related a
+today | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+today | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+none | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+none | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+tab-no-keyup | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+tab-no-keyup | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | popovertarget | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | popovertarget | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | commandfor | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | commandfor | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, pointerup, click, menu closed
+source-no-tab | listeners | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | listeners | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | mx-button | held 0 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+source-no-tab | mx-button | held 300 | after 1, 2, 3: open, closed, open | focus after 2: a | focus after 3: one | pointerdown, mousedown, focusout related a, menu closed, pointerup, click
+
+== webkit | 25 quick second presses
+today | popovertarget | {"open then open, focus one":25}
+today | commandfor | {"open then open, focus one":25}
+today | mx-button | {"open then closed, focus a":25}
+tab | popovertarget | {"open then closed, focus a":25}
+tab | commandfor | {"open then closed, focus a":25}
+tab | mx-button | {"open then closed, focus a":25}
+source | popovertarget | {"open then closed, focus a":25}
+source | commandfor | {"open then closed, focus a":25}
+source | mx-button | {"open then closed, focus a":25}
+
+== webkit | Tab
+today | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+today | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+today | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+today | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+none | popovertarget | items alone | Tab from one: open at after, again: open at field | Shift+Tab from one: open at a, again: open at before
+none | popovertarget | a slotted button | Tab from one: open at nested, again: open at after | Shift+Tab from one: open at a, again: open at before
+none | mx-button | items alone | Tab from one: open at after, again: open at field | Shift+Tab from one: open at before, again: open at body
+none | mx-button | a slotted button | Tab from one: open at nested, again: open at after | Shift+Tab from one: open at before, again: open at body
+tab | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+tab | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+tab | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+tab | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+tab-no-keyup | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+tab-no-keyup | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+tab-no-keyup | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+tab-no-keyup | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+source | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at a, again: closed at before
+source | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at a, again: closed at before
+source | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+source | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+source-no-tab | popovertarget | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: open at a, again: open at before
+source-no-tab | popovertarget | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: open at a, again: open at before
+source-no-tab | mx-button | items alone | Tab from one: closed at after, again: closed at field | Shift+Tab from one: closed at before, again: closed at body
+source-no-tab | mx-button | a slotted button | Tab from one: open at nested, again: closed at after | Shift+Tab from one: closed at before, again: closed at body
+
+== webkit | elsewhere
+today | auto | a press on #after: closed, focus after
+today | auto | a press on #field: closed, focus field
+today | auto | a press on #frame: open, focus frame
+today | auto | a press on #after, released elsewhere: closed, focus after
+today | auto | a second press on the button: open, focus one
+today | auto | a second press on mx-button with the documented listeners: closed, focus a
+today | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+today | auto | popovertarget, a.focus(): closed, then Enter: open, then Enter again: closed, focus a
+today | auto | popovertarget, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+today | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+today | auto | mx-button, a.focus(): closed, then Enter: open, then Enter again: closed, focus a
+today | auto | mx-button, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+today | popover="manual" | a press on #after: closed, focus after
+today | popover="manual" | a press on #field: closed, focus field
+today | popover="manual" | a press on #frame: open, focus frame
+today | popover="manual" | a press on #after, released elsewhere: closed, focus after
+today | popover="manual" | a second press on the button: open, focus one
+today | popover="manual" | a second press on mx-button with the documented listeners: closed, focus a
+today | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+today | popover="manual" | popovertarget, a.focus(): closed, then Enter: open, then Enter again: closed, focus body
+today | popover="manual" | popovertarget, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+today | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+today | popover="manual" | mx-button, a.focus(): closed, then Enter: open, then Enter again: closed, focus body
+today | popover="manual" | mx-button, a press on the button: while held closed, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+today | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+none | auto | a press on #after: closed, focus after
+none | auto | a press on #field: closed, focus field
+none | auto | a press on #frame: open, focus frame
+none | auto | a press on #after, released elsewhere: closed, focus after
+none | auto | a second press on the button: closed, focus a
+none | auto | a second press on mx-button with the documented listeners: closed, focus a
+none | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+none | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+none | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+none | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+none | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+none | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+none | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+none | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+none | popover="manual" | a press on #after: open, focus after
+none | popover="manual" | a press on #field: open, focus field
+none | popover="manual" | a press on #frame: open, focus frame
+none | popover="manual" | a press on #after, released elsewhere: open, focus after
+none | popover="manual" | a second press on the button: closed, focus a
+none | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+none | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+none | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+none | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+none | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+none | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+none | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+none | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+none | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+tab | auto | a press on #after: closed, focus after
+tab | auto | a press on #field: closed, focus field
+tab | auto | a press on #frame: open, focus frame
+tab | auto | a press on #after, released elsewhere: closed, focus after
+tab | auto | a second press on the button: closed, focus a
+tab | auto | a second press on mx-button with the documented listeners: closed, focus a
+tab | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+tab | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+tab | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+tab | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | popover="manual" | a press on #after: open, focus after
+tab | popover="manual" | a press on #field: open, focus field
+tab | popover="manual" | a press on #frame: open, focus frame
+tab | popover="manual" | a press on #after, released elsewhere: open, focus after
+tab | popover="manual" | a second press on the button: closed, focus a
+tab | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+tab | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+tab | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+tab | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+tab | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+tab | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | auto | a press on #after: closed, focus after
+tab-no-keyup | auto | a press on #field: closed, focus field
+tab-no-keyup | auto | a press on #frame: open, focus frame
+tab-no-keyup | auto | a press on #after, released elsewhere: closed, focus after
+tab-no-keyup | auto | a second press on the button: closed, focus a
+tab-no-keyup | auto | a second press on mx-button with the documented listeners: closed, focus a
+tab-no-keyup | auto | popovertarget, after.focus(): open, then Escape: closed, focus after
+tab-no-keyup | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab-no-keyup | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab-no-keyup | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | auto | mx-button, after.focus(): open, then Escape: closed, focus after
+tab-no-keyup | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab-no-keyup | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+tab-no-keyup | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+tab-no-keyup | popover="manual" | a press on #after: open, focus after
+tab-no-keyup | popover="manual" | a press on #field: open, focus field
+tab-no-keyup | popover="manual" | a press on #frame: open, focus frame
+tab-no-keyup | popover="manual" | a press on #after, released elsewhere: open, focus after
+tab-no-keyup | popover="manual" | a second press on the button: closed, focus a
+tab-no-keyup | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+tab-no-keyup | popover="manual" | popovertarget, after.focus(): open, then Escape: open, focus after
+tab-no-keyup | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+tab-no-keyup | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+tab-no-keyup | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: open
+tab-no-keyup | popover="manual" | mx-button, after.focus(): open, then Escape: open, focus after
+tab-no-keyup | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+tab-no-keyup | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+tab-no-keyup | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source | auto | a press on #after: closed, focus after
+source | auto | a press on #field: closed, focus field
+source | auto | a press on #frame: open, focus frame
+source | auto | a press on #after, released elsewhere: closed, focus after
+source | auto | a second press on the button: closed, focus a
+source | auto | a second press on mx-button with the documented listeners: closed, focus a
+source | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+source | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+source | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source | popover="manual" | a press on #after: closed, focus after
+source | popover="manual" | a press on #field: closed, focus field
+source | popover="manual" | a press on #frame: open, focus frame
+source | popover="manual" | a press on #after, released elsewhere: closed, focus after
+source | popover="manual" | a second press on the button: closed, focus a
+source | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+source | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+source | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+source | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+source-no-tab | auto | a press on #after: closed, focus after
+source-no-tab | auto | a press on #field: closed, focus field
+source-no-tab | auto | a press on #frame: open, focus frame
+source-no-tab | auto | a press on #after, released elsewhere: closed, focus after
+source-no-tab | auto | a second press on the button: closed, focus a
+source-no-tab | auto | a second press on mx-button with the documented listeners: closed, focus a
+source-no-tab | auto | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | auto | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source-no-tab | auto | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source-no-tab | auto | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | auto | mx-button, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | auto | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source-no-tab | auto | mx-button, a press on the button: while held open, released elsewhere closed at a, then Tab: closed at after | or Enter: open at one
+source-no-tab | auto | mx-button, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | popover="manual" | a press on #after: closed, focus after
+source-no-tab | popover="manual" | a press on #field: closed, focus field
+source-no-tab | popover="manual" | a press on #frame: open, focus frame
+source-no-tab | popover="manual" | a press on #after, released elsewhere: closed, focus after
+source-no-tab | popover="manual" | a second press on the button: closed, focus a
+source-no-tab | popover="manual" | a second press on mx-button with the documented listeners: open, focus a
+source-no-tab | popover="manual" | popovertarget, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | popover="manual" | popovertarget, a.focus(): open, then Enter: closed, then Enter again: open, focus one
+source-no-tab | popover="manual" | popovertarget, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: closed at a
+source-no-tab | popover="manual" | popovertarget, a Tab that the page cancels: open at one, then a press on the button: closed
+source-no-tab | popover="manual" | mx-button, after.focus(): closed, then Escape: closed, focus after
+source-no-tab | popover="manual" | mx-button, a.focus(): open, then Enter: open, then Enter again: open, focus a
+source-no-tab | popover="manual" | mx-button, a press on the button: while held open, released elsewhere open at a, then Tab: open at after | or Enter: open at a
+source-no-tab | popover="manual" | mx-button, a Tab that the page cancels: open at one, then a press on the button: open
+
+== webkit | source and tasks
+popovertarget | source in the event: true, a
+popovertarget | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 0
+commandfor | source in the event: true, a
+commandfor | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 0
+mx-button | source in the event: true, a
+mx-button | keydown at one in task 0, focusout at one in task 0, focusin at after in task 0, keyup at after in task 0
+
+== webkit | mx-select
+today | mouse | after 1, 2, 3: open, closed, open | Tab: closed at x
+tab | mouse | after 1, 2, 3: open, closed, open | Tab: closed at x

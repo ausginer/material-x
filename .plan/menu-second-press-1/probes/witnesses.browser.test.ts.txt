@@ -1,0 +1,74 @@
+// Witness rows for #786, as a probe. Copied into packages/material-x/tests/menu/ to
+// run with candidate.patch.txt applied, and removed after.
+import { describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { AWAY, frameAndTask, isOpen, MENU, openAfterPresses, press } from './menu-opener.ts';
+
+const ALT = server.browser === 'safari' ? '{Alt>}' : '';
+const ALT_UP = ALT && '{/Alt}';
+const TAB = ALT + '{Tab}' + ALT_UP;
+const SHIFT_TAB = ALT + '{Shift>}{Tab}{/Shift}' + ALT_UP;
+const INVOKERS = {
+  popovertarget: 'popovertarget="menu"',
+  commandfor: 'commandfor="menu" command="toggle-popover"',
+} as const;
+
+function create(invoker: keyof typeof INVOKERS = 'popovertarget') {
+  document.body.innerHTML = '<div style="' + AWAY + '"><button id="opener" ' + INVOKERS[invoker] + '>Edit</button><button id="after">After</button></div>' + MENU;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const nested = document.createElement('button');
+  nested.textContent = 'Nested';
+  const wrapper = document.createElement('div');
+  wrapper.append(nested);
+  return { opener: document.querySelector<HTMLElement>('#opener')!, after: document.querySelector<HTMLElement>('#after')!, menu, nested, wrapper };
+}
+
+describe('#786', () => {
+  it.each(['popovertarget', 'commandfor'] as const)('should close on a second press on its %s button, and open on a third', async (invoker) => {
+    const { opener, menu } = create(invoker);
+    const states = await openAfterPresses(opener, menu, 2);
+    const focused = document.activeElement;
+    await press(opener);
+    expect([states, focused, isOpen(menu)]).toEqual([[true, false], opener, true]);
+  });
+
+  it('should close on Shift+Tab to its button', async () => {
+    const { opener, menu } = create();
+    await press(opener);
+    await userEvent.keyboard(SHIFT_TAB);
+    await frameAndTask();
+    expect([isOpen(menu), document.activeElement]).toEqual([false, opener]);
+  });
+
+  it('should stay open on a Tab to slotted content, and close on a Tab out of it', async () => {
+    const { opener, menu, nested, wrapper } = create();
+    menu.append(wrapper);
+    await press(opener);
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const inside = [isOpen(menu), document.activeElement];
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    expect([...inside, isOpen(menu)]).toEqual([true, nested, false]);
+  });
+
+  it('should stay open when a script moves focus out of it', async () => {
+    const { opener, after, menu } = create();
+    await press(opener);
+    after.focus();
+    await frameAndTask();
+    expect([isOpen(menu), document.activeElement]).toEqual([true, after]);
+  });
+
+  it('should close on a second press that follows a Tab that the page cancelled', async () => {
+    const { opener, menu } = create();
+    menu.addEventListener('keydown', (event) => { if (event.key === 'Tab') event.preventDefault(); });
+    await press(opener);
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const kept = isOpen(menu);
+    await press(opener);
+    expect([kept, isOpen(menu)]).toEqual([true, false]);
+  });
+});

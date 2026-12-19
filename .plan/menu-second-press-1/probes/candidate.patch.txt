@@ -1,0 +1,55 @@
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index f0548f95d..3c669797c 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -168,6 +168,8 @@ export default class Menu extends MenuConstructor {
+     // Whether focus has left an element of the menu for another element, and
+     // no `focusin` has reached the host since.
+     let leaving = false;
++    // Whether the last key pressed in the menu is a Tab that is still down.
++    let tabbing = false;
+ 
+     // The menu's own items: the `mx-menu-item` elements of its flat content.
+     const getItems = () =>
+@@ -217,6 +219,9 @@ export default class Menu extends MenuConstructor {
+     this.addEventListener('keydown', (event) => {
+       const { key, altKey, ctrlKey, metaKey } = event;
+ 
++      // Before the modifiers: Safari tabs with Alt.
++      tabbing = key === 'Tab';
++
+       if (altKey || ctrlKey || metaKey) {
+         return;
+       }
+@@ -255,13 +260,15 @@ export default class Menu extends MenuConstructor {
+       event.preventDefault();
+       next?.focus();
+     });
++    // A Tab that moves focus out of the menu closes it a task later.
+     // Focus that moves to an element of the menu's flat tree, at any depth
+-    // and through a composing element's slot, fires `focusin` at the host
+-    // in the same focus update, which keeps the menu open. Focus that moves
+-    // to an element outside it fires none, and the menu closes a task
+-    // later. Focus that moves to no element leaves it open (RD-147).
++    // and through a composing element's slot, fires `focusin` at the host in
++    // the same focus update, which keeps the menu open. Any other focus that
++    // leaves doesn't close it: a press elsewhere is the popover's light
++    // dismiss, which spares the button that names the menu.
+     this.addEventListener('focusout', ({ relatedTarget }) => {
+-      leaving = relatedTarget !== null;
++      leaving = tabbing && relatedTarget !== null;
++      tabbing = false;
+ 
+       if (leaving) {
+         setTimeout(() => {
+@@ -271,6 +278,10 @@ export default class Menu extends MenuConstructor {
+         });
+       }
+     });
++    // A Tab that moved no focus, as one that the page cancelled.
++    this.addEventListener('keyup', () => {
++      tabbing = false;
++    });
+     this.addEventListener('focusin', () => {
+       leaving = false;
+     });

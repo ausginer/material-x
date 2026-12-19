@@ -1,0 +1,139 @@
+#861 feature proof: the mutations, repeated in Chromium, Firefox and WebKit.
+Read on 2026-12-19 in slot e, at c49d1bf58 with the mutations below applied to
+packages/site/src and restored after each run (git checkout -- packages/site/src).
+Each run, from packages/site:
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts \
+    tests/rows/components.node.test.ts tests/rows/spec-page.node.test.ts -t '#8(48|49|50)'
+The global setup builds the site again for each run. The mutations' code is ../probes/mutations.js.txt.
+
+Run 1, together:
+  A  extended-fab.ts: absences { color: 'Tertiary', extended: 'Not extended' }, no alwaysPresent   (#848, RD-191 property 1)
+  B  spec.styles.css: the >= 840px block of .spec-index as at 45b1ae626                          (#849 property 1)
+  C  AgentsCard.astro without {' '}; .spec-index's link rule on every a again                     (#849 property 3)
+  D  token-copy.ts without showCopied(button)                                                     (#850 property 2)
+  E  announce() blurs the focused element after show()                                           (#850 property 3, focus)
+  H  a second <p role="status"> on both pages, which announce() also writes                       (#850 property 3, one region)
+  F  the spec page's snackbar without timeout                                                     (#850 property 1, goes away by itself)
+Run 2, together:
+  G  announce() without status.show()                                                             (#850 properties 1 and 4)
+  I  spec.styles.css without .copy-token.copied::before and without Copy as Markdown's icon rules (#850 property 2, the drawing)
+
+Each failing row, with the fields of its reading that differ (- expected, + received):
+
+== chromium, run1: Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+  x should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)
+      AssertionError: expected [Function] to throw an error
+  x should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+      -withoutExtended=0 +withoutExtended=1
+  x should place the introduction and the first group as with a card one line high, at 840px
+      -group=410 -introduction=318 +group=180 +introduction=88
+  x should place the introduction and the first group as with a card one line high, at 1280px
+      -group=374 -introduction=354 +group=108 +introduction=88
+  x should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/
+      -text="Every page is plain Markdown at a stable address. Start from llms.txt." +text="Every page is plain Markdown at a stable address. Start fromllms.txt."
+  x should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/components/navigation-rail
+      -text="Every page is plain Markdown at a stable address. Start from llms.txt." +text="Every page is plain Markdown at a stable address. Start fromllms.txt."
+  x should show the message of the last token of Buttons in the window, with the clipboard allowed
+      -focused=true -icon="check" +focused=false +icon="content_copy" -regions=1 +regions=2
+  x should show the message of a token of a spec page in the window, with the clipboard allowed
+      -focused=true -icon="check" +focused=false +icon="content_copy" -regions=1 +regions=2
+  x should show the message of the last token of Buttons in the window, with the clipboard refused
+      -focused=true +focused=false -regions=1 +regions=2
+  x should show the message of a token of a spec page in the window, with the clipboard refused
+      -focused=true +focused=false -regions=1 +regions=2
+  x should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+      AssertionError: expected [ true, 'block' ] to deeply equal [ false, 'block' ]
+
+== chromium, run2: Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+  x should show the message of the last token of Buttons in the window, with the clipboard allowed
+      -icon="check" -inWindow=true +icon="content_copy" +inWindow=false -open=true -regions=1 +open=false +regions=0
+  x should show the message of a token of a spec page in the window, with the clipboard allowed
+      -icon="check" -inWindow=true +icon="content_copy" +inWindow=false -open=true -regions=1 +open=false +regions=0
+  x should show the message of the last token of Buttons in the window, with the clipboard refused
+      -inWindow=true +inWindow=false -open=true -regions=1 +open=false +regions=0
+  x should show the message of a token of a spec page in the window, with the clipboard refused
+      -inWindow=true +inWindow=false -open=true -regions=1 +open=false +regions=0
+  x should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+      -icon="check" -inWindow=true +icon="content_copy,check" +inWindow=false
+  x should show in the window that the Markdown couldn’t be loaded
+      AssertionError: expected false to be true // Object.is equality
+
+== firefox, run1: Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+  x should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)
+      AssertionError: expected [Function] to throw an error
+  x should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+      -withoutExtended=0 +withoutExtended=1
+  x should place the introduction and the first group as with a card one line high, at 840px
+      -group=410.5 -introduction=318 +group=180.5 +introduction=88
+  x should place the introduction and the first group as with a card one line high, at 1280px
+      -group=374.5 -introduction=354 +group=108.5 +introduction=88
+  x should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/
+      -text="Every page is plain Markdown at a stable address. Start from llms.txt." +text="Every page is plain Markdown at a stable address. Start fromllms.txt."
+  x should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/components/navigation-rail
+      -text="Every page is plain Markdown at a stable address. Start from llms.txt." +text="Every page is plain Markdown at a stable address. Start fromllms.txt."
+  x should show the message of the last token of Buttons in the window, with the clipboard allowed
+      -focused=true -icon="check" +focused=false +icon="content_copy" -regions=1 +regions=2
+  x should show the message of a token of a spec page in the window, with the clipboard allowed
+      -focused=true -icon="check" +focused=false +icon="content_copy" -regions=1 +regions=2
+  x should show the message of the last token of Buttons in the window, with the clipboard refused
+      -focused=true +focused=false -regions=1 +regions=2
+  x should show the message of a token of a spec page in the window, with the clipboard refused
+      -focused=true +focused=false -regions=1 +regions=2
+  x should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+      AssertionError: expected [ true, 'block' ] to deeply equal [ false, 'block' ]
+
+== firefox, run2: Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+  x should show the message of the last token of Buttons in the window, with the clipboard allowed
+      -icon="check" -inWindow=true +icon="content_copy" +inWindow=false -open=true +open=false
+  x should show the message of a token of a spec page in the window, with the clipboard allowed
+      -icon="check" -inWindow=true +icon="content_copy" +inWindow=false -open=true +open=false
+  x should show the message of the last token of Buttons in the window, with the clipboard refused
+      -inWindow=true +inWindow=false -open=true +open=false
+  x should show the message of a token of a spec page in the window, with the clipboard refused
+      -inWindow=true +inWindow=false -open=true +open=false
+  x should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+      -icon="check" -inWindow=true +icon="content_copy,check" +inWindow=false
+  x should show in the window that the Markdown couldn’t be loaded
+      AssertionError: expected false to be true // Object.is equality
+
+== webkit, run1: Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+  x should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)
+      AssertionError: expected [Function] to throw an error
+  x should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+      -withoutExtended=0 +withoutExtended=1
+  x should place the introduction and the first group as with a card one line high, at 840px
+      -group=410.75 -introduction=318.25 +group=180.5 +introduction=88
+  x should place the introduction and the first group as with a card one line high, at 1280px
+      -group=374.75 -introduction=354.25 +group=108.5 +introduction=88
+  x should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/
+      -text="Every page is plain Markdown at a stable address. Start from llms.txt." +text="Every page is plain Markdown at a stable address. Start fromllms.txt."
+  x should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/components/navigation-rail
+      -text="Every page is plain Markdown at a stable address. Start from llms.txt." +text="Every page is plain Markdown at a stable address. Start fromllms.txt."
+  x should show the message of the last token of Buttons in the window, with the clipboard allowed
+      -focused=true -icon="check" +focused=false +icon="content_copy" -regions=1 +regions=2
+  x should show the message of a token of a spec page in the window, with the clipboard allowed
+      -focused=true -icon="check" +focused=false +icon="content_copy" -regions=1 +regions=2
+  x should show the message of the last token of Buttons in the window, with the clipboard refused
+      -focused=true +focused=false -regions=1 +regions=2
+  x should show the message of a token of a spec page in the window, with the clipboard refused
+      -focused=true +focused=false -regions=1 +regions=2
+  x should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+      AssertionError: expected [ true, 'block' ] to deeply equal [ false, 'block' ]
+
+== webkit, run2: Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+  x should show the message of the last token of Buttons in the window, with the clipboard allowed
+      -icon="check" -inWindow=true +icon="content_copy" +inWindow=false -open=true +open=false
+  x should show the message of a token of a spec page in the window, with the clipboard allowed
+      -icon="check" -inWindow=true +icon="content_copy" +inWindow=false -open=true +open=false
+  x should show the message of the last token of Buttons in the window, with the clipboard refused
+      -inWindow=true +inWindow=false -open=true +open=false
+  x should show the message of a token of a spec page in the window, with the clipboard refused
+      -inWindow=true +inWindow=false -open=true +open=false
+  x should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+      -icon="check" -inWindow=true +icon="content_copy,check" +inWindow=false
+  x should show in the window that the Markdown couldn’t be loaded
+      AssertionError: expected false to be true // Object.is equality
+
+The two rows of #849 property 3 also read links [false, false] for [true, true] on /spec/ in each engine (C).
+In run 2, Chromium's regions read 0, from its accessibility tree, and Firefox's and WebKit's 1, because there the row counts the elements (its comment says so). G fails each row in each engine through inWindow and open.
+The row of #848's Variants also reads "Not extended" first in the control's choices and in the Variants labels in each engine (A); the parser above shows only its one-line field.
