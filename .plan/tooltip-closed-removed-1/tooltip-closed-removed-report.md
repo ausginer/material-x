@@ -1,6 +1,6 @@
 # A tooltip that closes and is removed at once fires its `close`, and `show()` on an open snackbar never throws
 
-#840 r2, #812 r4 and #845 r0, decisions at `22f66383d`, on `material-x/tooltip-closed-removed-1`, with `main` at `8acce9fd8` merged in. #840's decision is `repo:RD-155` property 6, as its ninth amendment states it. #845's is `repo:RD-152` properties 4 and 10, which don't change. #812 names no decision.
+#840 r2, #812 r4 and #845 r0, decisions at `22f66383d`, on `material-x/tooltip-closed-removed-1`, with `main` at `8acce9fd8` merged in. #840's decision is `repo:RD-155` property 6, as its ninth amendment states it. #845's is `repo:RD-152` properties 4 and 10. At `22f66383d`, property 4 has its fourth amendment, Firefox's exception for `moveBefore()`, which owes no code and no documentation, and #845's repair doesn't touch it. #812 names no decision.
 
 **The repairs.**
 
