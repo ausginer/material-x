@@ -86,7 +86,7 @@ The JSDoc and `menu.mdx` don't change: their sentences on <kbd>Tab</kbd> are tru
 | `src/menu/menu.ts`, the comments | The comment above the `focusout` listener goes with it. Its sentence on light dismiss, which spares the button that names the menu, moves to the new code |
 | `tests/menu/menu.browser.test.ts` | The two rows that #786 adds in revision 6. No other row changes |
 | `RD-188`, the paragraph of the second amendment of 2026-12-19 | Its status |
-| The pull request's description | The cost on focus that a script moves out says _"except in the task of a <kbd>Tab</kbd> pressed in the menu that nobody cancels"_. A paragraph says what changed after the second recheck. The sentence on a `focusout` that doesn't forget the <kbd>Tab</kbd> was read at `3998fd234`, and the paragraph says that the note is gone |
+| The pull request's description | The cost on focus that a script moves out says _"except in the task of a <kbd>Tab</kbd> pressed in the menu that nobody cancels"_. Its costs gain `RD-188`'s cost on a move of focus in a task or an animation frame that the page queued before the menu's check, in the same words, marked as reasoned. A paragraph says what changed after the second recheck. The sentence on a `focusout` that doesn't forget the <kbd>Tab</kbd> was read at `3998fd234`, and the paragraph says that the note is gone |
 
 The JSDoc, `menu.mdx` and `tests/menu/menu-opener.ts` don't change: their sentences on <kbd>Tab</kbd> are true with the change. The menu closes a task after <kbd>Tab</kbd> moves focus out of it, as the comment of `frameAndTask` says. The candidate removes code, and the size of the built package wasn't measured.
 
