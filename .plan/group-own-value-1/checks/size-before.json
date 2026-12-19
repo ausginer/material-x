@@ -1,0 +1,226 @@
+[
+  {
+    "name": "badge/badge",
+    "size": 1532
+  },
+  {
+    "name": "button/button",
+    "size": 7542
+  },
+  {
+    "name": "button/icon-button",
+    "size": 7820
+  },
+  {
+    "name": "button/link-button",
+    "size": 7473
+  },
+  {
+    "name": "button/link-icon-button",
+    "size": 7830
+  },
+  {
+    "name": "button/switch-button",
+    "size": 8023
+  },
+  {
+    "name": "button/switch-icon-button",
+    "size": 8470
+  },
+  {
+    "name": "button/split-button",
+    "size": 11142
+  },
+  {
+    "name": "button-group/button-group",
+    "size": 5320
+  },
+  {
+    "name": "button-group/connected-button-group",
+    "size": 5730
+  },
+  {
+    "name": "card/card",
+    "size": 1570
+  },
+  {
+    "name": "card/link-card",
+    "size": 4088
+  },
+  {
+    "name": "card/button-card",
+    "size": 3989
+  },
+  {
+    "name": "checkbox/checkbox",
+    "size": 5531
+  },
+  {
+    "name": "chip/assist-chip",
+    "size": 4497
+  },
+  {
+    "name": "chip/chip-set",
+    "size": 3903
+  },
+  {
+    "name": "chip/filter-chip",
+    "size": 5031
+  },
+  {
+    "name": "chip/input-chip",
+    "size": 5442
+  },
+  {
+    "name": "chip/suggestion-chip",
+    "size": 4505
+  },
+  {
+    "name": "dialog/dialog",
+    "size": 3738
+  },
+  {
+    "name": "divider/divider",
+    "size": 1183
+  },
+  {
+    "name": "fab/fab",
+    "size": 5102
+  },
+  {
+    "name": "fab/link-fab",
+    "size": 5159
+  },
+  {
+    "name": "icon/icon",
+    "size": 925
+  },
+  {
+    "name": "loading-indicator/loading-indicator",
+    "size": 4411
+  },
+  {
+    "name": "menu/menu",
+    "size": 4605
+  },
+  {
+    "name": "menu/menu-item",
+    "size": 2217
+  },
+  {
+    "name": "navigation/navigation-bar",
+    "size": 1848
+  },
+  {
+    "name": "navigation/navigation-item",
+    "size": 4526
+  },
+  {
+    "name": "navigation/navigation-rail",
+    "size": 2706
+  },
+  {
+    "name": "progress-indicator/linear-progress-indicator",
+    "size": 3086
+  },
+  {
+    "name": "progress-indicator/circular-progress-indicator",
+    "size": 3664
+  },
+  {
+    "name": "list/list",
+    "size": 803
+  },
+  {
+    "name": "list/list-item",
+    "size": 3223
+  },
+  {
+    "name": "list/list-button-item",
+    "size": 7352
+  },
+  {
+    "name": "list/list-link-item",
+    "size": 7616
+  },
+  {
+    "name": "list/sortable-list",
+    "size": 10608
+  },
+  {
+    "name": "radio/radio",
+    "size": 4821
+  },
+  {
+    "name": "search/search-bar",
+    "size": 3783
+  },
+  {
+    "name": "search/search-view",
+    "size": 4444
+  },
+  {
+    "name": "select/option",
+    "size": 2377
+  },
+  {
+    "name": "select/select",
+    "size": 9409
+  },
+  {
+    "name": "slider/slider",
+    "size": 4436
+  },
+  {
+    "name": "snackbar/snackbar",
+    "size": 2580
+  },
+  {
+    "name": "switch/switch",
+    "size": 6836
+  },
+  {
+    "name": "tabs/tabs",
+    "size": 3917
+  },
+  {
+    "name": "tabs/tab",
+    "size": 4866
+  },
+  {
+    "name": "tabs/tab-panel",
+    "size": 848
+  },
+  {
+    "name": "tabs/link-tabs",
+    "size": 3484
+  },
+  {
+    "name": "tabs/link-tab",
+    "size": 4950
+  },
+  {
+    "name": "text-field/multiline-text-field",
+    "size": 5325
+  },
+  {
+    "name": "text-field/text-field",
+    "size": 11501
+  },
+  {
+    "name": "tooltip/rich-tooltip",
+    "size": 3148
+  },
+  {
+    "name": "tooltip/tooltip",
+    "size": 2426
+  },
+  {
+    "name": "top-app-bar/top-app-bar",
+    "size": 1797
+  },
+  {
+    "name": "complete",
+    "size": 54917
+  }
+]

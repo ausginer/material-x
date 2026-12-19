@@ -24,6 +24,7 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { Holder } from '../core/utils/Holder.ts';
 import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
@@ -75,13 +76,9 @@ export type GroupMember = Readonly<{
   setTabStop?: ((isTabStop: boolean) => void) | undefined;
   /** Drops the values and the tab stop of the group that the member left. */
   leave: () => void;
+  /** The holder of the release of the group that holds the member. */
+  holder: Holder;
 }> & {
-  /**
-   * The release of the group that holds the member, as `useChildren`'s `Held`
-   * keeps it. It isn't imported, because this module's declaration is
-   * published and would then import `useChildren`'s module.
-   */
-  release?: (() => void) | undefined;
   /**
    * Takes the member's press, `true` when it starts and `false` when it
    * ends, in the same task as the member's spring. A standard group gives it,
@@ -300,6 +297,7 @@ export function useButtonBehavior(
   groupMembers.set(host, {
     receive,
     setTabStop,
+    holder: new Holder(),
     leave() {
       receive('color', null);
       receive('size', null);
