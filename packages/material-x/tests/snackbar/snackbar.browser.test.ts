@@ -422,6 +422,36 @@ describe('mx-snackbar timeout (S18)', () => {
     expect([before, snackbar.host.open]).toEqual([true, false]);
   });
 
+  it('should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)', async () => {
+    const snackbar = await createSnackbar({ timeout: 4000 });
+    const closes = countCloses(snackbar);
+    const other = document.createElement('div');
+    other.popover = 'manual';
+    document.body.append(other);
+    let error: unknown;
+    other.addEventListener('beforetoggle', () => {
+      try {
+        snackbar.host.show();
+      } catch (thrown) {
+        error = thrown;
+      }
+    });
+    fakeTimers();
+    snackbar.host.show();
+    vi.advanceTimersByTime(3000);
+    other.showPopover();
+    vi.advanceTimersByTime(3999);
+    const before = snackbar.host.open;
+    vi.advanceTimersByTime(1);
+
+    expect([error, before, snackbar.host.open, closes.count]).toEqual([
+      undefined,
+      true,
+      false,
+      1,
+    ]);
+  });
+
   it('should fire one close on close() at 1000 ms, and none at 4000 ms', async () => {
     const snackbar = await createSnackbar({ timeout: 4000 });
     const closes = countCloses(snackbar);

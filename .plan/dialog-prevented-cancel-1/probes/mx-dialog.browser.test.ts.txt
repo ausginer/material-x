@@ -1,0 +1,74 @@
+// Probe: how often `mx-dialog` stays open when the page prevents `cancel`. Copy to
+// packages/material-x/tests/dialog/zz-prevented-cancel.browser.test.ts, and in packages/material-x run
+// MX_TEST_ENGINES=<engine> aube exec just test --reporter=default tests/dialog/zz-prevented-cancel.browser.test.ts
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createDialog, type Dialog } from './dialog.fixtures.ts';
+
+const state = ({ host }: Dialog) => (host.open ? 'open' : 'shut');
+
+type Answer = 'none' | 'Escape' | 'click';
+
+/** Each round types in the form, presses Escape, and answers the question, if the page asks one. */
+async function run(answer: Answer, isTyping: boolean, request: string): Promise<readonly string[]> {
+  const field = document.createElement('input');
+  const form = await createDialog({ layout: 'full-screen', content: field, actions: ['Save'] });
+  const question = await createDialog({ actions: ['Keep'] });
+  const log: string[] = [];
+  question.actions[0]!.addEventListener('click', () => question.host.close());
+  form.host.addEventListener('cancel', (event) => {
+    log.push(event.cancelable ? 'cancel' : 'cancel NOT cancelable');
+    event.preventDefault();
+
+    if (answer !== 'none') {
+      question.host.showModal();
+    }
+  });
+  form.opener.addEventListener('click', () => form.host.showModal());
+  await userEvent.click(form.opener);
+  await nextFrame();
+
+  for (let round = 1; round <= 5 && form.host.open; round += 1) {
+    if (isTyping) {
+      await userEvent.click(field);
+      await userEvent.keyboard('a');
+    }
+
+    if (request === 'Escape') {
+      await userEvent.keyboard('{Escape}');
+    } else {
+      form.host.requestClose();
+    }
+
+    await nextFrame();
+    log.push(`${round}: form ${state(form)}, question ${state(question)}`);
+
+    if (question.host.open && form.host.open) {
+      if (answer === 'Escape') {
+        await userEvent.keyboard('{Escape}');
+      } else {
+        await userEvent.click(question.actions[0]!);
+      }
+
+      await nextFrame();
+    }
+  }
+
+  form.host.close();
+  question.host.close();
+  return log;
+}
+
+it.each([
+  ['none', false, 'Escape'],
+  ['none', true, 'Escape'],
+  ['Escape', false, 'Escape'],
+  ['Escape', true, 'Escape'],
+  ['click', true, 'Escape'],
+  ['none', false, 'requestClose()'],
+] as const)('answer %s, typing %s, request %s', async (answer, isTyping, request) => {
+  const log = await run(answer, isTyping, request);
+  console.log(`PROBE answer ${answer}, typing ${isTyping}, request ${request} | ${log.join(' | ')}`);
+  expect(log.length).toBeGreaterThan(0);
+});

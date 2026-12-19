@@ -28,6 +28,13 @@
   white-space: nowrap;
 }
 
+/* The supporting text is alone in its row, so its part is the row's box and has
+ * the padding of both edges. */
+.support {
+  grid-template-columns: auto auto;
+  padding-inline: var(--_supporting-text-padding-inline);
+}
+
 /* The dropdown arrow: Material's `arrow_drop_down`, drawn in the trailing
  * column with the trailing icon's color, and turned over while the menu is
  * open. */
@@ -114,6 +121,7 @@
   :host {
     --_active-indicator-opacity: initial;
     --_container-opacity: initial;
+    --_input-column-size: initial;
     --_input-text-opacity: initial;
     --_input-text-prefix-color: initial;
     --_input-text-prefix-gap: initial;

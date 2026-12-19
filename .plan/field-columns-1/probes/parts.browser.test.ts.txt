@@ -1,0 +1,86 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import { nextPaint } from './browser.ts';
+
+// The architect's probe for #825's proof-1: can the parts `support` and `counter` carry the row's
+// inline padding and reach the element's edges, with every text where it is at 38c27be7c?
+// Ran as packages/material-x/tests/zz-parts.browser.test.ts. SHEET is scratch, and is adopted in each
+// field's shadow root; the repair may take another way.
+const SHEET = new CSSStyleSheet();
+SHEET.replaceSync(`
+  .texts { padding-inline: 0; }
+  .support { grid-column: 1; padding-inline-start: var(--_supporting-text-padding-inline); }
+  .counter { grid-column: 2; padding-inline-end: var(--_supporting-text-padding-inline); }
+`);
+const BOX = 'style="display:inline-block;width:24px;height:24px"';
+const EXTRA: Record<string, string> = {
+  none: '',
+  lead: '<span slot="lead" ' + BOX + '></span>',
+  trail: '<span slot="trail" ' + BOX + '></span>',
+};
+EXTRA['all'] = EXTRA['lead'] + '<span slot="prefix">USD</span><span slot="suffix">kg</span>' + EXTRA['trail'];
+const MODES: Record<string, string> = {
+  fit: 'width:1000px;display:flex;align-items:start',
+  flexp: 'width:600px;display:flex;align-items:start',
+  w300: 'width:300px',
+  w200: 'width:200px',
+  'w233.3': 'width:233.3px',
+};
+const SUPPORTS = ['', 'Supporting text', 'At least 8 characters', 'Zugangsberechtigungsnachweis', 'Use the address that you gave us in your first letter'];
+const COUNTERS = ['', '0/100', 'A counter of some words'];
+const VALUES = ['', 'Ann', 'Ann Smith-Jones of the Northern Department'];
+const TAGS = ['mx-text-field', 'mx-multiline-text-field'];
+const PARTS = ['label', 'support', 'counter', 'lead', 'prefix', 'suffix', 'trail'];
+const round = (x: number) => Math.round(x * 100) / 100;
+
+function markup(tag: string, variant: string, style: string, s: string, c: string, v: string, html: string): string {
+  return '<' + tag + (variant === 'outlined' ? ' outlined' : '') + (v ? ' value="' + v + '"' : '') + ' style="' + style + '"><span slot="label">Name</span>' +
+    (s ? '<span slot="support">' + s + '</span>' : '') + (c ? '<span slot="counter">' + c + '</span>' : '') + html + '</' + tag + '>';
+}
+function rel(e: HTMLElement, n: Element | null): number[] | null {
+  const h = e.getBoundingClientRect(); const b = n?.getBoundingClientRect();
+  if (!b) return null;
+  const rtl = getComputedStyle(e).direction === 'rtl';
+  return [...(rtl ? [h.right - b.right, h.right - b.left] : [b.left - h.left, b.right - h.left]), b.top - h.top, b.height].map(round);
+}
+function read(e: HTMLElement): number[] {
+  const h = e.getBoundingClientRect();
+  return [round(h.width), round(h.height), ...[e.shadowRoot!.querySelector('.input'), ...PARTS.map((p) => e.querySelector('[slot=' + p + ']'))].flatMap((n) => rel(e, n) ?? [-1, -1, -1, -1])];
+}
+async function states(read_: (e: HTMLElement) => unknown, tags = TAGS): Promise<[unknown[], unknown[]]> {
+  const all = [...document.querySelectorAll<HTMLElement>(tags.join(','))];
+  await nextPaint();
+  const finish = () => { for (const e of all) for (const a of e.shadowRoot!.getAnimations()) a.finish(); };
+  finish(); await nextPaint();
+  const now = all.map(read_);
+  for (const e of all) e.shadowRoot!.adoptedStyleSheets.push(SHEET);
+  await nextPaint(); finish(); await nextPaint();
+  return [now, all.map(read_)];
+}
+
+it('reads the parts', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  let n = 0; let worst = 0; const differ: string[] = [];
+  for (const dir of ['ltr', 'rtl']) for (const tag of TAGS) for (const variant of ['filled', 'outlined']) for (const [mode, css] of Object.entries(MODES)) for (const [extra, html] of Object.entries(EXTRA)) {
+    const keys: string[][] = [];
+    for (const s of SUPPORTS) for (const c of COUNTERS) for (const v of VALUES) keys.push([s, c, v]);
+    document.body.innerHTML = keys.map(([s, c, v]) => '<div dir="' + dir + '" style="' + css + '">' + markup(tag, variant, mode.startsWith('w') ? 'width:100%' : '', s!, c!, v!, html) + (mode === 'flexp' ? '<p style="margin:0">' + 'Some words of a paragraph beside the field. '.repeat(8) + '</p>' : '') + '</div>').join('');
+    const [now, cand] = (await states(read)) as [number[][], number[][]];
+    now.forEach((a, i) => { n++; const d = Math.max(...a.map((x, j) => Math.abs(x - cand[i]![j]!))); worst = Math.max(worst, d); if (d > 0.1) differ.push([dir, tag, variant, mode, extra, ...keys[i]!, d].join('|')); });
+  }
+  const lines = ['sweep: fields ' + n + ', fields whose size, first row or texts differ by more than 0.1px with SHEET: ' + differ.length + ', largest difference ' + worst + 'px', ...differ.slice(0, 8)];
+
+  for (const part of ['support', 'counter']) for (const rule of ['', 'padding-inline:0', 'padding-inline-start:0', 'padding-inline-start:40px', 'padding-inline-end:0', 'padding-inline-end:40px', 'text-align:end', 'display:none']) {
+    const seen = new Map<string, string[]>();
+    for (const tag of TAGS) for (const variant of ['filled', 'outlined']) {
+      document.body.innerHTML = '<style>' + tag + '::part(' + part + '){' + rule + '}</style>' + markup(tag, variant, 'width:300px', 'Supporting text', '0/100', 'Ann', '');
+      const r = await states((e) => JSON.stringify({ box: rel(e, e.shadowRoot!.querySelector('[part=' + part + ']')), support: rel(e, e.querySelector('[slot=support]'))!.slice(0, 2), counter: rel(e, e.querySelector('[slot=counter]'))!.slice(0, 2) }));
+      const key = 'now ' + String(r[0][0]) + '\n    with SHEET ' + String(r[1][0]);
+      seen.set(key, [...(seen.get(key) ?? []), tag + ' ' + variant]);
+    }
+    for (const [key, who] of seen) lines.push('::part(' + part + ') {' + rule + '} in ' + (who.length === 4 ? 'all four fields' : who.join(', ')) + '\n    ' + key);
+  }
+  await commands.writeFile('zz-out/parts-' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 600000);

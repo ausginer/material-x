@@ -1,0 +1,78 @@
+Read by the architect on 2026-12-17, with no code of the repository, Playwright 1.65.0 in the Linux devcontainer. Not Safari.
+node .plan/dialog-prevented-cancel-1/probes/native-dialog.ts
+
+== chromium 158.0.8127.18
+Escape
+  open after  Escape: form, Escape: form, Escape: none
+  events      form cancel, form cancel, form cancel NOT cancelable, form close
+type, Escape
+  open after  a: form, Escape: form, a: form, Escape: form, a: form, Escape: none
+  events      form cancel, form cancel, form cancel NOT cancelable, form close
+question, answered by Escape
+  open after  a: form, Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: question
+  events      form cancel, question cancel, question close, form cancel, question cancel NOT cancelable, question close, form cancel NOT cancelable, form close
+question, answered by a click
+  open after  a: form, Escape: form+question, keep: form, a: form, Escape: form+question, keep: form, a: form, Escape: form+question, keep: form, a: form, Escape: form+question
+  events      form cancel, question close, form cancel, question close, form cancel, question close, form cancel
+requestClose() from a button
+  open after  request: form, request: form, request: form, request: form, request: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+closedby="any", a click outside
+  open after  outside: form, outside: form, outside: form, outside: form, outside: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+Escape handled in keydown
+  open after  Escape: form, Escape: form, Escape: form, Escape: form, Escape: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+Escape handled in keydown, question
+  open after  Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: form+question
+  events      form cancel, question cancel, question close, form cancel, question cancel, question close, form cancel, question cancel, question close, form cancel
+== firefox 159.0
+Escape
+  open after  Escape: form, Escape: form, Escape: none
+  events      form cancel, form cancel, form cancel NOT cancelable, form close
+type, Escape
+  open after  a: form, Escape: form, a: form, Escape: form, a: form, Escape: none
+  events      form cancel, form cancel, form cancel NOT cancelable, form close
+question, answered by Escape
+  open after  a: form, Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: question
+  events      form cancel, question cancel, question close, form cancel, question cancel NOT cancelable, question close, form cancel NOT cancelable, form close
+question, answered by a click
+  open after  a: form, Escape: form+question, keep: form, a: form, Escape: form+question, keep: form, a: form, Escape: form+question, keep: form, a: form, Escape: form+question
+  events      form cancel, question close, form cancel, question close, form cancel, question close, form cancel
+requestClose() from a button
+  open after  request: form, request: form, request: form, request: form, request: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+closedby="any", a click outside
+  open after  outside: form, outside: form, outside: form, outside: form, outside: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+Escape handled in keydown
+  open after  Escape: form, Escape: form, Escape: form, Escape: form, Escape: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+Escape handled in keydown, question
+  open after  Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: form+question
+  events      form cancel, question cancel, question close, form cancel, question cancel, question close, form cancel, question cancel, question close, form cancel
+== webkit 27.2
+Escape
+  open after  Escape: form, Escape: form, Escape: none
+  events      form cancel, form cancel, form cancel NOT cancelable, form close
+type, Escape
+  open after  a: form, Escape: form, a: form, Escape: form, a: form, Escape: none
+  events      form cancel, form cancel, form cancel NOT cancelable, form close
+question, answered by Escape
+  open after  a: form, Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: question
+  events      form cancel, question cancel, question close, form cancel, question cancel NOT cancelable, question close, form cancel NOT cancelable, form close
+question, answered by a click
+  open after  a: form, Escape: form+question, keep: form, a: form, Escape: form+question, keep: form, a: form, Escape: form+question, keep: form, a: form, Escape: form+question
+  events      form cancel, question close, form cancel, question close, form cancel, question close, form cancel
+requestClose() from a button
+  open after  request: form, request: form, request: form, request: form, request: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+closedby="any", a click outside
+  open after  outside: form, outside: form, outside: form, outside: form, outside: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+Escape handled in keydown
+  open after  Escape: form, Escape: form, Escape: form, Escape: form, Escape: form
+  events      form cancel, form cancel, form cancel, form cancel, form cancel
+Escape handled in keydown, question
+  open after  Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: form+question, Escape: form, Escape: form+question
+  events      form cancel, question cancel, question close, form cancel, question cancel, question close, form cancel, question cancel, question close, form cancel

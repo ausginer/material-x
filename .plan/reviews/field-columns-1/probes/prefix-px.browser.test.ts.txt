@@ -1,0 +1,61 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { capture, nextFrame, settleAnimations } from '../browser.ts';
+
+const box = (slot: string, width: number, color: string): string =>
+  `<span slot="${slot}" style="display: inline-block; inline-size: ${width}px; block-size: 16px; background: ${color}"></span>`;
+const PARTS: Record<string, string> = {
+  lead: box('lead', 24, 'red'), prefix: box('prefix', 12, 'rgb(0,128,0)'), suffix: box('suffix', 20, 'blue'),
+  support: box('support', 80, 'purple'), counter: box('counter', 24, 'teal'), trail: box('trail', 24, 'orange'),
+};
+const SETS = [['prefix'], ['lead', 'prefix'], ['lead', 'prefix', 'suffix', 'trail'], ['prefix', 'support'], ['lead', 'prefix', 'support'], ['lead', 'prefix', 'counter'],
+  ['lead', 'prefix', 'suffix', 'support', 'counter', 'trail']];
+
+async function read(tag: string, outlined: boolean, state: string, set: string[], dir: string, inset: number): Promise<string> {
+  const frame = document.createElement('div');
+  frame.style.cssText = 'box-sizing: border-box; inline-size: 340px; block-size: 140px; padding: 20px; background: white; caret-color: transparent';
+  const field = document.createElement(tag) as any;
+  field.toggleAttribute('outlined', outlined);
+  field.style.cssText = 'inline-size: 300px;' + (inset ? `--md-text-field-container-padding-inline: ${inset}px` : '');
+  field.innerHTML = box('label', 40, 'black') + set.map((s) => PARTS[s]).join('');
+  field.dir = dir;
+  frame.append(field);
+  document.body.append(frame);
+  await nextFrame();
+  if (state === 'value') field.value = ' '; else field.focus();
+  await nextFrame();
+  await settleAnimations(field);
+  const f = frame.getBoundingClientRect();
+  const r = field.querySelector('[slot=prefix]').getBoundingClientRect();
+  const start = dir === 'ltr' ? r.left - f.left : f.right - r.right;
+  const image = await capture(frame);
+  const xs = new Set<number>();
+  for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) {
+    const i = 4 * (y * image.width + x);
+    const [a, b, c] = [image.data[i]!, image.data[i + 1]!, image.data[i + 2]!];
+    if (Math.abs(a) < 60 && Math.abs(b - 128) < 60 && Math.abs(c) < 60) xs.add(dir === 'ltr' ? x : image.width - 1 - x);
+  }
+  field.blur?.();
+  frame.remove();
+  return `laid out ${start.toFixed(3)} to ${(start + r.width).toFixed(3)}, painted ${Math.min(...xs)} to ${Math.max(...xs) + 1}`;
+}
+
+it('should read', async () => {
+  const lines = ['== ' + server.browser + ' ' + server.version];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field'])
+    for (const outlined of [false, true])
+      for (const state of ['value', 'focus'])
+        for (const set of SETS) {
+          const l = await read(tag, outlined, state, set, 'ltr', 0);
+          const r = await read(tag, outlined, state, set, 'rtl', 0);
+          lines.push(`${tag} ${outlined ? 'outlined' : 'filled'}, ${state}, ${set.join('+')}: ltr ${l} | rtl ${r}${l.split('painted')[1] === r.split('painted')[1] ? '' : ' | DIFFERS'}`);
+        }
+  for (const inset of [16.25, 16.5, 16.75]) {
+    const l = await read('mx-text-field', false, 'value', ['prefix'], 'ltr', inset);
+    const r = await read('mx-text-field', false, 'value', ['prefix'], 'rtl', inset);
+    lines.push(`control, no text, the field's padding ${inset}px: ltr ${l} | rtl ${r}${l.split('painted')[1] === r.split('painted')[1] ? '' : ' | DIFFERS'}`);
+  }
+  await commands.writeFile('prefix-px.' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 600_000);

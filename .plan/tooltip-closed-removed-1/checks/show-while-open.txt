@@ -1,0 +1,158 @@
+# Run 2026-12-17 at 4fcf9b60c with ../probes/show-while-open.browser.test.ts.txt, copied
+# into packages/material-x/tests/, from packages/material-x:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/<probe> --reporter=default --silent=false
+# Between 4fcf9b60c and a6b2220c0, snackbar.ts, tooltip.ts and rich-tooltip.ts differ only in JSDoc, and
+# useTooltipBehavior.ts only in its toggle listener and comments. Each case was read three times.
+#
+# "other": another, manual popover. "open then": whether the thing is open after the call.
+# The HTML standard, read the same day: "show popover" checks for another popover's
+# opening or closing before it checks whether the popover is showing already.
+
+# As shipped.
+== chromium
+native manual popover, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+native manual popover, closed | other goes open | show() in its toggle: 3x no error, open then true
+native manual popover, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+native manual popover, closed | other goes closed | show() in its toggle: 3x no error, open then true
+native manual popover, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+native manual popover, open | other goes open | show() in its toggle: 3x no error, open then true
+native manual popover, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+native manual popover, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-tooltip, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-tooltip, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-tooltip, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-tooltip, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-tooltip, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-tooltip, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-tooltip, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-tooltip, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-rich-tooltip persistent, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-rich-tooltip persistent, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar timeout=800, show() again at 400 ms, with no other popover: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the toggle of one that opens: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the beforetoggle of one that opens: 3x closes at the second show()'s time
+== firefox
+native manual popover, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+native manual popover, closed | other goes open | show() in its toggle: 3x no error, open then true
+native manual popover, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+native manual popover, closed | other goes closed | show() in its toggle: 3x no error, open then true
+native manual popover, open | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+native manual popover, open | other goes open | show() in its toggle: 3x no error, open then true
+native manual popover, open | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+native manual popover, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-tooltip, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-tooltip, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-tooltip, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-tooltip, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-tooltip, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-tooltip, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-tooltip, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-tooltip, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-rich-tooltip persistent, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-rich-tooltip persistent, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+mx-snackbar, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+mx-snackbar, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar timeout=800, show() again at 400 ms, with no other popover: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the toggle of one that opens: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the beforetoggle of one that opens: 3x closes at the first show()'s time
+== webkit
+native manual popover, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+native manual popover, closed | other goes open | show() in its toggle: 3x no error, open then true
+native manual popover, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+native manual popover, closed | other goes closed | show() in its toggle: 3x no error, open then true
+native manual popover, open | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+native manual popover, open | other goes open | show() in its toggle: 3x no error, open then true
+native manual popover, open | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+native manual popover, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-tooltip, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-tooltip, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-tooltip, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-tooltip, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-tooltip, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-tooltip, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-tooltip, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-tooltip, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-rich-tooltip persistent, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-rich-tooltip persistent, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-rich-tooltip persistent, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+mx-snackbar, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then true
+mx-snackbar, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar timeout=800, show() again at 400 ms, with no other popover: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the toggle of one that opens: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the beforetoggle of one that opens: 3x closes at the first show()'s time
+
+# With a trial guard in snackbar.ts, reverted after: show() calls showPopover() only on a
+# closed snackbar. The lines of mx-snackbar.
+== chromium
+mx-snackbar, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar timeout=800, show() again at 400 ms, with no other popover: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the toggle of one that opens: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the beforetoggle of one that opens: 3x closes at the second show()'s time
+== firefox
+mx-snackbar, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar timeout=800, show() again at 400 ms, with no other popover: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the toggle of one that opens: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the beforetoggle of one that opens: 3x closes at the second show()'s time
+== webkit
+mx-snackbar, closed | other goes open | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, closed | other goes closed | show() in its beforetoggle: 3x throws InvalidStateError, open then false
+mx-snackbar, closed | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes open | show() in its toggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its beforetoggle: 3x no error, open then true
+mx-snackbar, open | other goes closed | show() in its toggle: 3x no error, open then true
+mx-snackbar timeout=800, show() again at 400 ms, with no other popover: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the toggle of one that opens: 3x closes at the second show()'s time
+mx-snackbar timeout=800, show() again at 400 ms, in the beforetoggle of one that opens: 3x closes at the second show()'s time

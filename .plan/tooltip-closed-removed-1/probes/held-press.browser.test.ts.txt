@@ -1,0 +1,68 @@
+// Does a tooltip that shows while a press is held stay open after the release?
+// No menu or other popover takes part. And how many `close` fire for close(),
+// show(), close() before the first event? Copied into
+// packages/material-x/tests/tooltip/ to run, and removed after.
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/snackbar/snackbar.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+type Tip = HTMLElement & { open: boolean; show: () => void; close: () => void };
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settled = async () => { await nextFrame(); await wait(40); };
+const tip = (tag: string, attr = '') => '<' + tag + ' id="t"' + attr + '><button>Save</button><span slot="supporting-text">Text</span></' + tag + '>';
+const THINGS = [
+  ['mx-tooltip', tip('mx-tooltip')],
+  ['mx-rich-tooltip', tip('mx-rich-tooltip')],
+  ['persistent mx-rich-tooltip', tip('mx-rich-tooltip', ' persistent')],
+  ['mx-snackbar', '<mx-snackbar id="t">Saved</mx-snackbar>'],
+] as const;
+const AT = ' id="o" style="position:fixed;inset-block-start:0;inset-inline-end:0">Outside</';
+
+it('reads', async () => {
+  const lines: string[] = [];
+  for (const el of ['button', 'div']) {
+    for (const when of ['in pointerdown', '100 ms into the press']) {
+      for (const [name, markup] of THINGS) {
+        const seen = new Map<string, number>();
+        for (let i = 0; i < 10; i++) {
+          document.body.innerHTML = '<' + el + AT + el + '>' + markup;
+          await settled();
+          const t = document.querySelector<Tip>('#t')!;
+          const o = document.querySelector<HTMLElement>('#o')!;
+          if (when === 'in pointerdown') o.addEventListener('pointerdown', () => { t.show(); }, { once: true });
+          const { x, y, width, height } = o.getBoundingClientRect();
+          await commands.pointerPress(x + width / 2, y + height / 2);
+          await wait(100);
+          if (when !== 'in pointerdown') t.show();
+          await wait(60);
+          const held = t.open;
+          await commands.pointerRelease();
+          await wait(60);
+          const line = 'open while held ' + held + ', open after the release ' + t.open;
+          seen.set(line, (seen.get(line) ?? 0) + 1);
+        }
+        lines.push('READ ' + server.browser + ' ' + name + ' shown ' + when + ' on a <' + el + '> | ' + [...seen].map(([l, n]) => n + 'x ' + l).join(' || '));
+      }
+    }
+  }
+  for (const [name, markup] of THINGS.slice(0, 3)) {
+    document.body.innerHTML = markup;
+    await settled();
+    const t = document.querySelector<Tip>('#t')!;
+    t.show();
+    await settled();
+    let closes = 0;
+    t.addEventListener('close', () => { closes += 1; });
+    t.close();
+    t.show();
+    t.close();
+    await settled();
+    lines.push('READ ' + server.browser + ' ' + name + ' close(), show(), close() in one task | close fired ' + closes + ', open ' + t.open);
+  }
+  document.body.replaceChildren();
+  console.log(lines.join('\n'));
+  expect(true).toBe(true);
+}, 120_000);

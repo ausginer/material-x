@@ -1,0 +1,202 @@
+Readings of ../probes/show-again.browser.test.ts.txt at 6c276289a, 2026-12-17, one engine at a time.
+Run from packages/material-x, with the probe copied into tests/snackbar/:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/snackbar/show-again.browser.test.ts --reporter=default --silent=false
+The three engines read the same in every line. "later" is a frame and 40 ms after the call.
+
+== chromium
+open mx-snackbar | manual opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by Escape | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by Escape | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by a press outside | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by a press outside | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by Escape | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by Escape | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by a press outside | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by a press outside | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | timeout removed, show() in a beforetoggle | open after the first time: true
+closed mx-snackbar | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+closed mx-rich-tooltip | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+closed mx-rich-tooltip persistent | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+
+== firefox
+open mx-snackbar | manual opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by Escape | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by Escape | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by a press outside | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by a press outside | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by Escape | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by Escape | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by a press outside | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by a press outside | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | timeout removed, show() in a beforetoggle | open after the first time: true
+closed mx-snackbar | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+closed mx-rich-tooltip | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+closed mx-rich-tooltip persistent | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+
+== webkit
+open mx-snackbar | manual opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | manual closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by Escape | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by Escape | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by a press outside | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | auto closes by a press outside | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu opens by showPopover() | show() in its focusin: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by hidePopover() | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by hidePopover() | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by Escape | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by Escape | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by a press outside | show() in its beforetoggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | mx-menu closes by a press outside | show() in its toggle: no error, open true | closes at the second show()'s time, closes 1
+open mx-snackbar | timeout removed, show() in a beforetoggle | open after the first time: true
+closed mx-snackbar | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-snackbar | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-tooltip | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+closed mx-rich-tooltip | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false
+closed mx-rich-tooltip persistent | manual opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | manual closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | auto closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu opens by showPopover() | beforetoggle: InvalidStateError, open false, later false | focusin: no error, open true, later true | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by hidePopover() | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by Escape | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later true
+closed mx-rich-tooltip persistent | mx-menu closes by a press outside | beforetoggle: InvalidStateError, open false, later false | toggle: no error, open true, later false

@@ -1,0 +1,51 @@
+/*
+ * The address on /spec/ that ends past the column, and every page with its disclosures opened.
+ * SITE_ENGINE=<engine> node details.ts <packages/site> <dist> [shots directory]
+ */
+const [W, DIST, OUT] = process.argv.slice(2) as [string, string, string];
+const { readdir } = await import('node:fs/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { ENGINE, launchBrowser, openPage, waitForChrome } = await import(W + '/tests/support/site.ts');
+const paths = (await readdir(DIST + '/spec', { recursive: true })).filter((f: string) => f.endsWith('index.html')).map((f: string) => 'spec/' + f.slice(0, -10)).sort();
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+await page.route(/firebasestorage|googleusercontent/u, (r: any) => r.abort());
+const read = () => page.evaluate(() => {
+  const out: string[] = [];
+  const main = document.querySelector('main')!;
+  const root = document.documentElement;
+  const column = (document.querySelector('.spec-article') ?? document.querySelector('.spec-index'))!.getBoundingClientRect();
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode; const p = n.parentElement!;
+    if (p.closest('table') || p.closest('.spec-toolbar, script, style')) continue;
+    for (const { 0: word, index } of n.textContent!.matchAll(/\S+/gu)) {
+      const r = document.createRange(); r.setStart(n, index); r.setEnd(n, index + word.length);
+      const b = [...r.getClientRects()].filter((x) => x.width > 0); if (!b.length) continue;
+      const right = Math.max(...b.map((x) => x.right));
+      if (right > column.right + 0.5) out.push(word + ' ends ' + (right - column.right).toFixed(1) + 'px past the column, ' + (right - root.clientWidth).toFixed(1) + 'px from the window edge, in ' + p.localName + (p.className ? '.' + p.className : '') + ' < ' + p.parentElement!.localName + '.' + p.parentElement!.className + ', closed disclosure: ' + !!p.closest('details:not([open])') + ', visible: ' + p.checkVisibility({ contentVisibilityAuto: true }));
+    }
+  }
+  return { over: root.scrollWidth - root.clientWidth, column: [column.left, column.right], out: out.slice(0, 6), details: document.querySelectorAll('main details').length };
+});
+console.log('# ' + ENGINE);
+await page.goto(server.url + 'spec/'); await waitForChrome(page);
+for (const open of [false, true]) for (const width of [320, 330, 340, 360, 412, 600, 840]) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.evaluate((o: boolean) => document.querySelectorAll<HTMLDetailsElement>('main details').forEach((d) => { d.open = o; }), open);
+  console.log('/spec/ ' + width + 'px, disclosures ' + (open ? 'open' : 'closed') + ': ' + JSON.stringify(await read()));
+  if (OUT && open && width === 320) { await page.evaluate(() => document.querySelector('.spec-notice')!.scrollIntoView({ block: 'center' })); await page.screenshot({ path: OUT + '/notice-open-' + ENGINE + '.png' }); }
+}
+console.log(await page.evaluate(() => document.querySelector('.spec-notice')!.outerHTML.slice(0, 1500)));
+let count = 0;
+for (const path of paths) {
+  await page.goto(server.url + path); await waitForChrome(page);
+  await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>('main details').forEach((d) => { d.open = true; }));
+  for (const width of [320, 600, 840]) {
+    await page.setViewportSize({ width, height: 900 });
+    const r = await read(); count++;
+    if (r.over || r.out.length) console.log('open: ' + path + ' ' + width + 'px ' + JSON.stringify(r));
+  }
+}
+console.log(count + ' readings with every disclosure of main open');
+await browser.close(); await server.close();

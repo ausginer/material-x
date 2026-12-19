@@ -126,10 +126,17 @@ export default class Snackbar extends SnackbarConstructor {
 
   /**
    * Opens the snackbar, without moving focus, and starts its `timeout`. On an
-   * open snackbar, starts its `timeout` again.
+   * open snackbar, starts its `timeout` again. On a closed snackbar, throws an
+   * `InvalidStateError` while another popover is opening or closing, for
+   * example in that popover's `beforetoggle` listener.
    */
   show(): void {
-    this.#popover.showPopover();
+    // While another popover is opening or closing, the platform refuses
+    // `showPopover()` on an open popover too (#845).
+    if (!this.open) {
+      this.#popover.showPopover();
+    }
+
     clearTimeout(this.#timer);
 
     const { timeout } = this;

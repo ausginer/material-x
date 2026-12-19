@@ -4,6 +4,12 @@
  */
 
 .spec-article {
+  /*
+   * An address or a token's name that is longer than the line breaks.
+   * `anywhere` would also let a table's columns be narrower than their words.
+   */
+  overflow-wrap: break-word;
+
   /* The copy's head: the statement, the official pages and the attribution. */
   .copy-head {
     margin-block-end: 32px;
@@ -210,6 +216,23 @@
 
 .spec-page h1 {
   margin-block: 16px 24px;
+}
+
+/* A title's longest word is whole on one line in the window's column. */
+@media (width < 1200px) {
+  :is(.spec-page, .spec-index) > h1 {
+    font-size: var(--md-sys-typescale-display-medium-size);
+    line-height: var(--md-sys-typescale-display-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+  }
+}
+
+@media (width < 600px) {
+  :is(.spec-page, .spec-index) > h1 {
+    font-size: var(--md-sys-typescale-headline-large-size);
+    line-height: var(--md-sys-typescale-headline-large-line-height);
+    letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+  }
 }
 
 /* An icon before a label, from Material Symbols by its name. */
@@ -456,6 +479,8 @@
 /* `/spec/` itself: its purpose, the card, and the groups' lists */
 
 .spec-index {
+  /* The notice's address is longer than a narrow window's line, and breaks. */
+  overflow-wrap: break-word;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;

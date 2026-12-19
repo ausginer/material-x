@@ -1,0 +1,30 @@
+set -u
+S=/tmp/claude-1000/s/504343122090/scratchpad/r838b
+W=/workspaces/worktrees/g/packages/site
+cd "${W:?}"
+export MX_STAR_COUNT= NO_COLOR=1 ASTRO_TELEMETRY_DISABLED=1
+restore() { git checkout -q HEAD -- src/styles/spec.styles.css; }
+trap restore EXIT
+echo "# head: $(git rev-parse HEAD)"
+echo "## the whole file in Chromium, with the site's own build"
+aube exec just test tests/rows/spec-page.node.test.ts > "$S/whole-chromium.log" 2>&1
+echo "chromium exit $? $(grep -E '^ +Tests ' "$S/whole-chromium.log")"
+for e in chromium firefox webkit; do
+  SITE_ENGINE=$e node "$S/range.ts" "$W" "$W/dist" > "$S/range-$e.log" 2>&1; echo "range $e exit $?"
+done
+rows() { for e in chromium firefox webkit; do
+  MX_TEST_ENGINES=$e aube exec vitest run -c "$S/rows.config.ts" --root "$W" --reporter=verbose tests/rows/spec-page.node.test.ts -t 'with its notice open' > "$S/m-$1-$e.log" 2>&1
+  echo "$e exit $? $(grep -E '^ +Tests ' "$S/m-$1-$e.log")"
+done; }
+echo "## unmutated, the three rows of /spec/"; rows unmutated
+node "$S/mutate.mjs" || exit 1
+echo "## without the declaration on .spec-index"; git diff --shortstat
+aube exec -- astro build > "$S/build-mutated.log" 2>&1 || { echo "the build failed"; exit 1; }
+rows mutated
+for e in chromium webkit firefox; do
+  SITE_ENGINE=$e node "$S/range.ts" "$W" "$W/dist" > "$S/range-mutated-$e.log" 2>&1; echo "range mutated $e exit $?"
+done
+restore
+aube exec -- astro build > "$S/build-restored.log" 2>&1 && aube exec -- pagefind --site dist >> "$S/build-restored.log" 2>&1; echo "restored build exit $?"
+git status --short
+echo finished
