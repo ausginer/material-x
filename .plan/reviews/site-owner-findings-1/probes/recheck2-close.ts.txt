@@ -1,0 +1,30 @@
+import { serveSite } from './tests/support/serve.ts';
+import { CLIPBOARD_PERMISSIONS, DIST, ENGINE, launchBrowser, openPage } from './tests/support/site.ts';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const out: Record<string, unknown> = { engine: ENGINE };
+try {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, permissions: CLIPBOARD_PERMISSIONS, deviceScaleFactor: 3 } as never);
+  await page.goto(server.url + 'spec/components/navigation-rail/');
+  await page.waitForFunction(() => customElements.get('mx-snackbar'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('Refused', 'NotAllowedError')); });
+  await page.locator('.copy-token[data-token]').first().click();
+  await page.mouse.move(1200, 100);
+  await page.waitForTimeout(1000);
+  out.read = await page.evaluate(async () => {
+    const bb = document.querySelector<HTMLElement>('.copy-status [slot="close"]')!;
+    const container = getComputedStyle(bb.shadowRoot!.querySelector('[part="impl"]')!).backgroundColor;
+    const iconColor = getComputedStyle(bb.querySelector('mx-icon')!).color;
+    const rr = bb.shadowRoot!.querySelector('[part="impl"]')!.getBoundingClientRect();
+    (window as any).__box = [rr.left, rr.top, rr.width, rr.height];
+    const b = document.querySelector<HTMLElement>('.copy-status [slot="close"]')!;
+    const icon = b.querySelector('mx-icon')!;
+    const cs = getComputedStyle(icon);
+    return { container, iconColor, box: [rr.left, rr.top, rr.width, rr.height].map(Math.round), attrs: [...b.attributes].map((a) => a.name + '=' + a.value), iconFont: cs.fontFamily, check: document.fonts.check('24px "Material Symbols Outlined"', 'close'),
+      ligatureWidth: (() => { const c = document.createElement('span'); c.style.cssText = 'font:24px "Material Symbols Outlined";position:absolute'; c.textContent = 'close'; document.body.append(c); const w = c.getBoundingClientRect().width; c.textContent = 'check'; const w2 = c.getBoundingClientRect().width; c.remove(); return { close: w, check: w2 }; })() };
+  });
+  const [bx, by, bw, bh] = await page.evaluate(() => (window as any).__box);
+  await page.screenshot({ path: process.env.SHOT!, clip: { x: bx - 300, y: by - 16, width: bw + 316, height: bh + 32 } });
+} finally { await browser.close(); await server.close(); }
+console.log(JSON.stringify(out));

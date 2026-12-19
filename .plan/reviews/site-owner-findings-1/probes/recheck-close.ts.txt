@@ -1,0 +1,26 @@
+import { serveSite } from './tests/support/serve.ts';
+import { CLIPBOARD_PERMISSIONS, DIST, ENGINE, launchBrowser, openPage } from './tests/support/site.ts';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const out: Record<string, unknown> = { engine: ENGINE };
+try {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, permissions: CLIPBOARD_PERMISSIONS });
+  await page.goto(server.url + 'spec/components/navigation-rail/');
+  await page.waitForFunction(() => customElements.get('mx-snackbar'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('Refused', 'NotAllowedError')); });
+  await page.locator('.copy-token[data-token]').first().click();
+  const read = () => page.evaluate(() => {
+    const b = document.querySelector<HTMLElement>('.copy-status [slot="close"]')!;
+    const r = b.getBoundingClientRect();
+    const s = document.querySelector('.copy-status')!;
+    const impl = s.shadowRoot!.querySelector('[part="impl"]')!.getBoundingClientRect();
+    const slot = s.shadowRoot!.querySelector('slot[name="close"]') as HTMLElement | null;
+    return { defined: !!customElements.get('mx-icon-button'), display: getComputedStyle(b).display, box: [r.left, r.top, r.width, r.height].map(Math.round),
+      impl: [impl.left, impl.top, impl.width, impl.height].map(Math.round), slot: slot ? getComputedStyle(slot.parentElement!).display + ' / slot parent ' + slot.parentElement!.localName + '.' + slot.parentElement!.className : 'no close slot',
+      shadowSlots: [...s.shadowRoot!.querySelectorAll('slot')].map((x) => x.name || '(default)') };
+  });
+  for (const ms of [100, 400, 1000, 4500]) { await page.waitForTimeout(ms === 100 ? 100 : ms - (ms === 400 ? 100 : ms === 1000 ? 400 : 1000)); out[ms + 'ms'] = await read(); }
+  await page.screenshot({ path: process.env.SHOT!, clip: { x: 0, y: 760, width: 700, height: 140 } });
+} finally { await browser.close(); await server.close(); }
+console.log(JSON.stringify(out));

@@ -4,6 +4,7 @@
  * its attributes with their types as text.
  */
 import { readFile } from 'node:fs/promises';
+import type { ContentEntry } from './content.ts';
 import { MANIFEST_FILE } from './status.ts';
 
 export type DeclaredAttribute = Readonly<{ name: string; type: string }>;
@@ -73,7 +74,10 @@ export type Choice = Readonly<{ value: string | null; label: string }>;
 export type Control = Readonly<{
   attribute: string;
   label: string;
-  /** The choices, the absence first, or `null` for a switch. */
+  /**
+   * The choices, the absence first unless the entry doesn't offer it, or
+   * `null` for a switch.
+   */
   choices: readonly Choice[] | null;
 }>;
 
@@ -84,14 +88,18 @@ function capitalize(text: string): string {
 }
 
 /**
- * The controls of a subject's declaration, less the attributes that
- * `omitted` names. `absences` names an attribute's absence, which is
- * _Default_ otherwise.
+ * The controls of a subject's declaration, less the attributes that the
+ * entry's `omitted` names. The entry's `absences` names an attribute's
+ * absence, which is _Default_ otherwise, and an attribute that its
+ * `alwaysPresent` names has no absence among its choices.
  */
 export function readControls(
   { attributes }: Declaration,
-  omitted: readonly string[] = [],
-  absences: Readonly<Record<string, string>> = {},
+  {
+    omitted = [],
+    absences = {},
+    alwaysPresent = [],
+  }: Pick<ContentEntry, 'omitted' | 'absences' | 'alwaysPresent'> = {},
 ): Control[] {
   return attributes.flatMap(({ name, type }): Control[] => {
     if (omitted.includes(name)) {
@@ -111,7 +119,9 @@ export function readControls(
         attribute: name,
         label: capitalize(name),
         choices: [
-          { value: null, label: absences[name] ?? 'Default' },
+          ...(alwaysPresent.includes(name)
+            ? []
+            : [{ value: null, label: absences[name] ?? 'Default' }]),
           ...type.split('|').map((literal) => {
             const value = literal.slice(1, -1);
 

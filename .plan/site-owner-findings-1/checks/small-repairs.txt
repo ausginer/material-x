@@ -1,0 +1,99 @@
+Unit A, Small repairs (#848, #849, #850): the witnesses' discrimination and the sizes.
+Read on 2026-12-19 in slot e, on repo/site-owner-findings-1 from 45b1ae626 with the unit's
+uncommitted work, in Chromium (MX_TEST_ENGINES=chromium), with
+  aube exec vitest run -c vitest.config.ts -t '#8(48|49|50)'   (packages/site)
+
+== Run A: the unit's rows against the sources of 45b1ae626 (packages/site/src checked out at HEAD) ==
+     × should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848) 12ms
+     × should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended 19ms
+     × should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/ 272ms
+     × should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/components/navigation-rail 389ms
+     × should show the message of the last token of Buttons in the window, with the clipboard allowed 1367ms
+     × should show the message of a token of a spec page in the window, with the clipboard allowed 30004ms
+     × should show the message of the last token of Buttons in the window, with the clipboard refused 1483ms
+     × should show the message of a token of a spec page in the window, with the clipboard refused 30005ms
+     × should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself 30005ms
+     × should show in the window that the Markdown couldn’t be loaded 30004ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1516 > CC11: the build refuses a mismatch > should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)
+AssertionError: expected [Function] to throw an error
+ FAIL  |rows| tests/rows/components.node.test.ts:2577 > #848: the extended FAB offers only its open and closed forms > should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+AssertionError: expected { …(4) } to deeply equal { control: [ 'extended', …(1) ], …(3) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:849 > #849: the list on /spec/ begins under its introduction > should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:849 > #849: the list on /spec/ begins under its introduction > should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/components/navigation-rail
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:996 > #850: the message of a copy is in the window > should show the message of the last token of Buttons in the window, with the clipboard allowed
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:996 > #850: the message of a copy is in the window > should show the message of the last token of Buttons in the window, with the clipboard refused
+Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+Caused by: Error: Matcher did not succeed in time.
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1026 > #850: the message of a copy is in the window > should show the message of a token of a spec page in the window, with the clipboard allowed
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1026 > #850: the message of a copy is in the window > should show the message of a token of a spec page in the window, with the clipboard refused
+Error: Test timed out in 30000ms.
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1048 > #850: the message of a copy is in the window > should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+Error: Test timed out in 30000ms.
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1074 > #850: the message of a copy is in the window > should show in the window that the Markdown couldn’t be loaded
+Error: Test timed out in 30000ms.
+      Tests  10 failed | 4 passed | 597 skipped (611)
+The two rows of #849 that read the boxes passed in this run, with a reading of the
+distance from the title's bottom. A box stretches with its row, so the rows now read
+the distance between the boxes' tops, and run B fails them on the old sheet.
+
+== Run B: mutations together ==
+- spec.styles.css as at 45b1ae626 (the card spans two rows; no check mark, no snackbar rule)
+- a second <p role="status"> beside the snackbar, which announce() also writes
+- the Variants row of every attribute with an "Absent" instance first (the control repaired alone)
+     × should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended 27ms
+     × should place the introduction and the first group as with a card one line high, at 840px 471ms
+     × should place the introduction and the first group as with a card one line high, at 1280px 338ms
+     × should put a space before llms.txt in the card, and draw its links in its text's colour, on /spec/ 285ms
+     × should show the message of the last token of Buttons in the window, with the clipboard allowed 838ms
+     × should show the message of a token of a spec page in the window, with the clipboard allowed 781ms
+     × should show the message of the last token of Buttons in the window, with the clipboard refused 726ms
+     × should show the message of a token of a spec page in the window, with the clipboard refused 648ms
+     × should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself 692ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { control: [ 'extended', …(1) ], …(3) } to deeply equal { control: [ 'extended', …(1) ], …(3) }
+AssertionError: expected { introduction: 88, group: 180 } to deeply equal { introduction: 318, group: 410 }
+AssertionError: expected { introduction: 88, group: 108 } to deeply equal { introduction: 354, group: 374 }
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected { …(6) } to deeply equal { …(6) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected { …(6) } to deeply equal { …(6) }
+AssertionError: expected { …(6) } to match object { …(3) }
+      Tests  9 failed | 5 passed | 597 skipped (611)
+"should show in the window that the Markdown couldn't be loaded" reads no count of regions,
+and failed in run A.
+
+== Run C: only the second status region, with the unit's sheet ==
+     × should show the message of the last token of Buttons in the window, with the clipboard allowed 998ms
+     × should show the message of a token of a spec page in the window, with the clipboard allowed 782ms
+     × should show the message of the last token of Buttons in the window, with the clipboard refused 688ms
+     × should show the message of a token of a spec page in the window, with the clipboard refused 687ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+-   "regions": 1,
++   "regions": 2,
+-   "regions": 1,
++   "regions": 2,
+-   "regions": 1,
++   "regions": 2,
+-   "regions": 1,
++   "regions": 2,
+      Tests  4 failed | 2 passed | 605 skipped (611)
+== Sizes, from two builds of the site (probe: ../probes/script-size.ts.txt) ==
+The scripts that a page loads, each module once, raw bytes and Brotli at quality 11:
+before (45b1ae626): {"spec/components/navigation-rail/index.html":{"modules":14,"raw":125303,"br":33519},"components/buttons/index.html":{"modules":18,"raw":314178,"br":70025},"spec/index.html":{"modules":14,"raw":125303,"br":33519}}
+after:              {"spec/components/navigation-rail/index.html":{"modules":14,"raw":130597,"br":35271},"components/buttons/index.html":{"modules":18,"raw":314459,"br":71193},"spec/index.html":{"modules":14,"raw":130597,"br":35271}}
+So a spec page's scripts grow by 5,294 B raw and 1,752 B Brotli (mx-snackbar's module), and a
+component page's by 281 B raw and 1,168 B Brotli: it already imported mx-snackbar, and its
+chunks are split otherwise.
+
+The pages' HTML, raw bytes (mx-snackbar's serialized shadow root, and on a spec page the second
+icon of Copy as Markdown):
+before: spec/components/navigation-rail/index.html 396440
+spec/styles/typography/index.html 533222
+components/buttons/index.html 839913
+after:  spec/components/navigation-rail/index.html 401212
+spec/styles/typography/index.html 537994
+components/buttons/index.html 843898

@@ -1,0 +1,63 @@
+# fl: the first runs, f5 and f6: the runs on builds changed on disk. Each entry is a run of flash2.ts or flash3.ts.
+## asis
+{"engine":"chromium","mode":"asis","scheme":"dark","summary":[{"marks":[1218,2202,3089,3694,4332,5285],"white":[],"blank":[],"frames":163},{"marks":[1158,2032,2688,3308,3903,4519],"white":[],"blank":[],"frames":150}]}
+{"engine":"firefox","mode":"asis","scheme":"dark","summary":[{"marks":[1765,2906,3950,4774,5435,6228],"white":[[120,250],[160,250],[200,250],[240,250],[280,250],[320,250],[360,249],[400,249],[440,249],[480,249],[520,249],[560,249],[600,249],[640,249],[680,249],[720,249],[760,249],[800,249],[840,249],[880,249],[920,249],[960,249]],"blank":[],"frames":204},{"marks":[1517,2432,3233,3870,4548,5294],"white":[[40,250],[80,250],[120,250],[160,250],[200,250],[240,250],[280,249],[320,249],[360,249],[400,249],[440,249],[480,249],[520,249],[560,249],[600,249],[640,249],[680,249],[720,249]],"blank":[],"frames":181}]}
+{"engine":"webkit","mode":"asis","scheme":"dark","summary":[{"marks":[2430,4035,5551,6369,7098,8747],"white":[],"blank":[],"frames":263},{"marks":[2222,3515,4810,5461,6122,7524],"white":[],"blank":[],"frames":224}]}
+{"engine":"chromium","mode":"asis","scheme":"stored","summary":[{"marks":[1449,2362,3090,3707,4311,5053],"white":[],"blank":[],"frames":144},{"marks":[1165,1929,2702,3310,3915,4759],"white":[],"blank":[],"frames":142}]}
+{"engine":"firefox","mode":"asis","scheme":"stored","summary":[{"marks":[1661,2609,3361,4010,4652,5493],"white":[[40,250],[80,250],[120,250],[160,250],[200,250],[240,250],[280,250],[320,249],[360,249],[400,249],[440,249],[480,249],[520,249],[560,249],[600,249],[640,249],[680,249],[720,249]],"blank":[],"frames":182},{"marks":[1984,2919,3672,4371,5022,6024],"white":[[40,250],[80,250],[120,250],[160,250],[200,250],[240,250],[280,249],[320,249],[360,249],[400,249],[440,249],[480,249],[520,249],[560,249],[600,249],[640,249],[680,249],[720,249],[760,249],[800,249],[840,249]],"blank":[],"frames":196}]}
+{"engine":"webkit","mode":"asis","scheme":"stored","summary":[{"marks":[2304,3611,4505,5121,5733,6820],"white":[],"blank":[],"frames":201},{"marks":[2556,4061,5019,5712,6542,8321],"white":[],"blank":[],"frames":244}]}
+## css-150
+{"engine":"chromium","mode":"css-150","scheme":"dark","summary":[{"marks":[1868,3673,5303,6424,7400,8818],"white":[],"blank":[],"frames":246}]}
+{"engine":"firefox","mode":"css-150","scheme":"dark","summary":[{"marks":[3399,5400,7272,8390,9524,11151],"white":[],"blank":[],"frames":265}]}
+{"engine":"webkit","mode":"css-150","scheme":"dark","summary":[{"marks":[3500,7391,9657,10801,11570,14760],"white":[],"blank":[],"frames":362}]}
+## css-600
+{"engine":"chromium","mode":"css-600","scheme":"dark","summary":[{"marks":[2351,4276,6249,8045,9517,11238],"white":[],"blank":[],"frames":311}]}
+{"engine":"webkit","mode":"css-600","scheme":"dark","summary":[{"marks":[4233,5724,8598,9815,11031,14090],"white":[],"blank":[],"frames":278}]}
+{"engine":"firefox","mode":"css-600","scheme":"dark","summary":[{"marks":[3434,6150,8000,9463,11292,13290],"white":[],"blank":[],"frames":356}]}
+## google-1500
+{"engine":"chromium","mode":"google-1500","scheme":"dark","summary":[{"marks":[3696,6848,9640,11993,14452,17544],"white":[],"blank":[],"frames":459}]}
+{"engine":"webkit","mode":"google-1500","scheme":"dark","summary":[{"marks":[6363,8570,11316,13627,15822,20778],"white":[],"blank":[],"frames":364}]}
+{"engine":"firefox","mode":"google-1500","scheme":"dark","summary":[{"marks":[5483,8882,11611,14427,17856,20712],"white":[],"blank":[],"frames":486}]}
+## css-600-scheme
+{"engine":"chromium","mode":"css-600-scheme","scheme":"dark","summary":[{"marks":[1852,3337,4782,6101,7354,8779],"white":[],"blank":[],"frames":252}]}
+{"engine":"webkit","mode":"css-600-scheme","scheme":"dark","summary":[{"marks":[2722,3962,5213,6410,7599,10258],"white":[],"blank":[],"frames":253}]}
+{"engine":"firefox","mode":"css-600-scheme","scheme":"dark","summary":[{"marks":[2472,4042,5486,6821,8228,9749],"white":[],"blank":[],"frames":257}]}
+
+## maindist-expect
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[],[],[[-62,33.8,35.1]],[],[],[],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[[250,9.9,10]],[],[],[[38,5.7,9.6]],[[142,8.2,10.4]],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[],[],[],[]],[[],[],[],[],[[235,17,38.3]],[],[],[],[]]]}
+## fdist-expect
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[[-59,16.8,38.2]],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[],[],[[187,35.9,3.6]],[],[],[],[],[[141,11.8,5.5]]],[[],[[232,9.9,10]],[[246,31.1,4.1]],[[279,37.3,5.2]],[[193,8,8.6]],[[153,6.8,13.1]],[],[[-30,7.1,30.4]],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[[-62,17,34]],[],[[47,35.5,13.7]],[],[],[],[[3,34.9,14.4]],[]],[[],[],[],[],[],[],[],[],[]]]}
+## fdist-both
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[],[],[],[]],[[],[[-52,16.8,34]],[],[[-69,35,13.5]],[],[[-42,16.8,38.2]],[],[],[]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[],[],[[2,3.1,32.6]],[[-13,5.8,9.5]],[],[],[],[]],[[[124,17.2,4.1]],[],[],[],[],[],[],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[],[],[[25,35.5,13.7]],[],[],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+
+## maindist
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[[-54,35.7,38.2]],[],[],[],[]],[[],[],[],[[-49,17.2,35.7]],[],[[-45,38.1,18.5]],[],[],[]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[[192,4.9,38.5]],[[199,4,36.6]],[],[],[]],[[],[],[],[],[],[[597,35.1,4.1]],[],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[],[],[[-7,16,34.8]],[],[],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+7
+## fdist
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[],[],[[314,13.6,3.8]],[],[],[[411,14.9,6.1]],[],[[231,29,12.8]]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+3
+## fdist-expect
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[],[],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[],[[1029,38.1,6.3]],[],[],[[194,34.6,12]],[[154,4.2,15.5]],[],[]],[[[356,17.2,4.7]],[],[],[],[],[],[[152,5,13.8]],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[],[],[[208,16,34.9]],[],[],[[5,17.8,35.5]],[],[]],[[],[],[],[[-32,16.1,34.9]],[],[],[],[[-71,35.4,34.9]],[]]]}
+9
+## fdist-vt
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[[148,8.8,20.5],[188,18.8,10.7]],[[-69,3.1,20.3]],[[14,4.7,20.5],[54,19.6,5.7]],[[152,14.5,11.9],[192,16.5,5]],[[54,12,14.3],[134,30.7,6.3]],[[9,14.2,4.2]],[[34,7.7,12.5]],[[56,4.6,23.4]],[[-10,7.6,20.7],[30,12,14.1],[70,33.3,5.9]]],[[[115,16.1,10.5],[155,19.7,5.8]],[[82,6.6,10.2]],[[108,4.8,20.2],[148,19.8,5.7]],[[214,12.2,14.2],[254,16.2,7.5]],[[62,8.1,24.2],[102,14.5,11.8],[142,34.6,3.2]],[[131,3.5,15.7],[171,14.6,4.2]],[[122,4.3,16.6]],[[177,5.5,34.1],[257,35.9,7.2]],[[58,8.3,20.6],[98,20.1,9.2]]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[],[],[],[],[],[[744,37.8,3.8]],[],[],[]],[[],[],[[329,4.4,32.2]],[[240,13.9,4.4]],[],[],[],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[],[],[],[[489,15.9,5.2]],[],[[67,5.4,13],[107,32.2,4.1]],[[101,17.6,4.3]],[],[]],[[],[[174,12.8,5.8]],[],[],[],[],[],[[60,4.3,33.9],[100,10.7,8.3]],[[203,34.9,4.3]]]]}
+43
+## fdist-both
+{"version":"158.0.8127.18","support":{"expect":false,"vt":true,"reveal":true},"engine":"chromium","mode":"asis","scheme":"dark","summary":[[[[165,7.5,19.3],[205,19.8,5.7]],[[163,3.3,19.8],[203,12.2,15.3]],[[190,4.7,20.4]],[[297,9.1,15.6],[377,14.5,11.9],[417,15.9,9.6]],[[108,8.2,24],[148,19.3,9.2],[188,34.6,3.2]],[[178,14.7,4.2]],[[94,4.3,16.7],[134,13.2,7.6]],[],[[277,12.2,14],[317,20,9.2]]],[[[71,7.4,19.4],[111,15.6,10.5],[151,19.7,5.8]],[[-6,6.6,10.6],[34,14,4.5]],[[151,19.8,5.7]],[[207,12.3,14.1],[247,16.2,7.5]],[[108,14.6,11.8],[148,34.6,3.2]],[[37,3.4,15.6],[77,10.4,6.5]],[[131,13.6,7.5]],[[138,18.7,5.7]],[[150,14.5,11.8],[190,33.4,5.9]]]]}
+{"version":"159.0","support":{"expect":false,"vt":false,"reveal":false},"engine":"firefox","mode":"asis","scheme":"dark","summary":[[[[227,4.3,18.5],[427,12.8,10.1],[507,18.8,3.1]],[[274,11.4,38.3]],[[215,3.9,33.2]],[],[],[],[[310,16,4.2]],[],[]],[[],[],[],[],[],[],[],[],[]]]}
+{"version":"27.2","support":{"expect":true,"vt":true,"reveal":true},"engine":"webkit","mode":"asis","scheme":"dark","summary":[[[[95,19.6,38.1]],[],[],[],[[42,34.9,38.2],[1122,17.4,7.9]],[],[],[[31,20.6,3.3]],[]],[[],[],[],[[-11,15.9,34.1],[29,15.9,34.6]],[[1052,8.8,5.4]],[],[[1336,6.7,22.9],[1376,9.9,9.8]],[[826,13.8,11.8],[866,34,7],[946,34.9,3.8]],[]]]}
+50

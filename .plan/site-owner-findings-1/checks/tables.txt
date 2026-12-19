@@ -1,0 +1,21 @@
+chromium 360 {"pages":27,"tables":57,"before":57,"after":35,"worst":[69,"lists md.comp.list"],"page":0,"tall":837}
+chromium 412 {"pages":27,"tables":57,"before":57,"after":7,"worst":[17,"lists md.comp.list"],"page":0,"tall":837}
+chromium 600 {"pages":27,"tables":57,"before":44,"after":0,"worst":[0,""],"page":0,"tall":577}
+chromium 840 {"pages":27,"tables":57,"before":50,"after":0,"worst":[0,""],"page":0,"tall":697}
+chromium 1024 {"pages":27,"tables":57,"before":30,"after":0,"worst":[0,""],"page":0,"tall":317}
+chromium 1280 {"pages":27,"tables":57,"before":28,"after":0,"worst":[0,""],"page":0,"tall":197}
+chromium 1920 {"pages":27,"tables":57,"before":14,"after":0,"worst":[0,""],"page":0,"tall":117}
+firefox 360 {"pages":27,"tables":57,"before":57,"after":37,"worst":[82,"lists md.comp.list"],"page":0,"tall":878}
+firefox 412 {"pages":27,"tables":57,"before":50,"after":17,"worst":[30,"lists md.comp.list"],"page":0,"tall":878}
+firefox 600 {"pages":27,"tables":57,"before":35,"after":0,"worst":[0,""],"page":0,"tall":605}
+firefox 840 {"pages":27,"tables":57,"before":39,"after":0,"worst":[0,""],"page":0,"tall":773}
+firefox 1024 {"pages":27,"tables":57,"before":30,"after":0,"worst":[0,""],"page":0,"tall":353}
+firefox 1280 {"pages":27,"tables":57,"before":28,"after":0,"worst":[0,""],"page":0,"tall":227}
+firefox 1920 {"pages":27,"tables":57,"before":15,"after":0,"worst":[0,""],"page":0,"tall":122}
+webkit 360 {"pages":27,"tables":57,"before":57,"after":37,"worst":[82,"lists md.comp.list"],"page":0,"tall":858}
+webkit 412 {"pages":27,"tables":57,"before":57,"after":17,"worst":[30,"lists md.comp.list"],"page":0,"tall":858}
+webkit 600 {"pages":27,"tables":57,"before":49,"after":0,"worst":[0,""],"page":0,"tall":509}
+webkit 840 {"pages":27,"tables":57,"before":55,"after":0,"worst":[0,""],"page":0,"tall":612}
+webkit 1024 {"pages":27,"tables":57,"before":31,"after":0,"worst":[0,""],"page":0,"tall":304}
+webkit 1280 {"pages":27,"tables":57,"before":28,"after":0,"worst":[0,""],"page":0,"tall":234}
+webkit 1920 {"pages":27,"tables":57,"before":15,"after":0,"worst":[0,""],"page":0,"tall":152}
