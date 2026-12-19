@@ -92,3 +92,26 @@ every row passes
 # tests/axe.browser.test.ts tests/reduced-motion.browser.test.ts
 Test Files  32 passed (32)
 Tests  1428 passed | 6 skipped (1434)
+
+# RD-188's second amendment of 2026-12-19: the menu decides on Tab once the key's task has ended. Read 2026-12-19 in slot c, Playwright's
+# Chromium of the lockfile, headless, on Linux, project "browser", on 65877a284 with the plan's candidate (../probes/tab-task.patch.txt)
+# applied as it is. 86 rows, of which 2 are skipped. The two new rows are #786 r6's for proof-5 and proof-6. The mutations:
+#   the previous head's menu.ts      the file of b1d7fa658, which 65877a284 has
+#   the event flag                   whether focus is in the menu is a flag that focusin at the host sets and focusout clears, in place of
+#                                    :focus-within
+
+# the unit
+## chromium
+every row passes
+# the previous head's menu.ts
+## chromium
+× should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+× should close on Tab to slotted content whose focusin listener moves focus out of it
+# the event flag
+## chromium
+× should close on Tab to slotted content whose focusin listener moves focus out of it
+
+# The neighbouring suites in Chromium, project "browser", with the unit: tests/menu tests/select tests/chip tests/button tests/tooltip
+# tests/search
+Test Files  33 passed (33)
+Tests  1320 passed | 6 skipped (1326)

@@ -166,14 +166,6 @@ export default class Menu extends MenuConstructor {
       menuItemLabels.get(item)!(),
     );
     const innards = internals(this);
-    // The `keydown` of the Tab that is down in the menu, until a move of focus
-    // after the event's dispatch, or the task of the close that a move during
-    // the dispatch started.
-    let tab: KeyboardEvent | null = null;
-    // The same event, from a move of focus out of an element of the menu while
-    // `tab` holds it, until a `focusin` reaches the host.
-    let leaving: KeyboardEvent | null = null;
-
     // The menu's own items: the `mx-menu-item` elements of its flat content.
     const getItems = () =>
       slot
@@ -222,9 +214,28 @@ export default class Menu extends MenuConstructor {
     this.addEventListener('keydown', (event) => {
       const { key, altKey, ctrlKey, metaKey } = event;
 
-      // Before the check of the modifiers, because Safari moves focus with
-      // Alt+Tab.
-      tab = key === 'Tab' ? event : null;
+      // Tab pressed in the menu closes it when, once the key's task has ended,
+      // no element of the menu's flat tree has focus and nobody cancelled the
+      // key (RD-188). That task holds the browser's move of focus and every
+      // listener's move in it, wherever the listener is, and a microtask would
+      // run before the browser's move. The menu reads its own `:focus-within`
+      // and not the focus events that reached it, because their order depends
+      // on where the page's listeners are. No other move of focus closes the
+      // menu: the popover's light dismiss closes it on a press outside, and
+      // spares the button that names it, whose `click` would open a closed
+      // menu again. Before the check of the modifiers, because Safari moves
+      // focus with Alt+Tab.
+      if (key === 'Tab') {
+        setTimeout(() => {
+          if (
+            !event.defaultPrevented &&
+            !this.matches(':focus-within') &&
+            this.matches(':popover-open')
+          ) {
+            this.hidePopover();
+          }
+        });
+      }
 
       if (altKey || ctrlKey || metaKey) {
         return;
@@ -263,48 +274,6 @@ export default class Menu extends MenuConstructor {
 
       event.preventDefault();
       next?.focus();
-    });
-    // Tab that moves focus out of the menu closes it a task later (RD-188).
-    // Focus that moves to an element of the menu's flat tree, at any depth and
-    // through a composing element's slot, fires `focusin` at the host in the
-    // same focus update, which keeps the menu open. The `focusout` names no
-    // element when focus goes into a frame or out of the page, and the menu
-    // closes there too. No other move of focus closes the menu. The popover's
-    // light dismiss closes it on a press outside, and spares the button that
-    // names it, whose `click` would open a closed menu again.
-    this.addEventListener('focusout', () => {
-      leaving = tab;
-
-      // A move of focus by a listener of the Tab's keydown leaves the note to
-      // the move that the Tab makes after the dispatch.
-      if (tab?.eventPhase === Event.NONE) {
-        tab = null;
-      }
-
-      if (leaving) {
-        const note = leaving;
-        setTimeout(() => {
-          if (tab === note) {
-            tab = null;
-          }
-
-          // A script moved the focus when the page cancelled the Tab.
-          if (
-            leaving &&
-            !leaving.defaultPrevented &&
-            this.matches(':popover-open')
-          ) {
-            this.hidePopover();
-          }
-        });
-      }
-    });
-    // A Tab that moved no focus doesn't count for a later move.
-    this.addEventListener('keyup', () => {
-      tab = null;
-    });
-    this.addEventListener('focusin', () => {
-      leaving = null;
     });
   }
 }
