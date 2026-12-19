@@ -1,35 +1,37 @@
 ---
 /**
- * A `<code>` of a component page's table, whose lines break only where
- * `cutAtBreaks` puts a break (#851). The default slot, a token's copy button,
- * keeps to the line of the last segment.
+ * A `<code>` of a component page's table, with a `<wbr>` at each break of
+ * `cutAtBreaks` (#851). The default slot, a token's copy button, keeps to the
+ * line of the text after the last dot or hyphen.
  */
 import { cutAtBreaks } from './breaks.ts';
 
 type Props = { text: string; isPath?: boolean; class?: string };
 
 const { text, isPath = false, class: className } = Astro.props;
-const segments = cutAtBreaks(text, isPath);
-const last = segments.length - 1;
+const parts = cutAtBreaks(text, isPath);
 const end = Astro.slots.has('default')
   ? await Astro.slots.render('default')
   : null;
+const last = end ? parts.pop()! : '';
+const tailStart = last.lastIndexOf('-') + 1;
 ---
 
 <code class={className}>
-  {segments.map(({ text: run, whole, breakBefore }, index) => (
+  {parts.map((part, index) => (
     <Fragment>
-      {breakBefore && <wbr />}
-      {index === last && end ? (
-        <span class="unbroken">
-          {run}
-          <Fragment set:html={end} />
-        </span>
-      ) : whole ? (
-        <span class="unbroken">{run}</span>
-      ) : (
-        run
-      )}
+      {index > 0 && <wbr />}
+      {part}
     </Fragment>
   ))}
+  {end && (
+    <Fragment>
+      {parts.length > 0 && <wbr />}
+      {last.slice(0, tailStart)}
+      <span class="unbroken">
+        {last.slice(tailStart)}
+        <Fragment set:html={end} />
+      </span>
+    </Fragment>
+  )}
 </code>

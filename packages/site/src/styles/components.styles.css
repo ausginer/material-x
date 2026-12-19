@@ -210,14 +210,9 @@
   }
 }
 
-.component-elements td:first-child {
-  white-space: nowrap;
-}
-
 /*
- * A segment of a token's name or an import path that holds a hyphen, or the
- * last one with its copy button: a line breaks only between segments and at
- * spaces (#851).
+ * The text after a token's last dot or hyphen, with its copy button, which
+ * stays on that text's line (#851).
  */
 .unbroken {
   white-space: nowrap;

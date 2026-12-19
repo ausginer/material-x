@@ -1,7 +1,9 @@
 // #851: each component page's tables as built, at seven widths, in one engine
 // (`node tables-built.ts [chromium|firefox|webkit]`, run from packages/site
 // after `just build`). Per width: the tables that scroll sideways, the page's
-// overflow, the breaks at a place that #851 property 2 doesn't allow, the
+// overflow, the breaks at a place that #851 r1 property 2 doesn't allow (at a
+// space, after a hyphen, after a dot of a token's name or after a slash of an
+// import path are allowed), the
 // copied texts with an added character (property 3), and the copy buttons
 // that aren't on the line of their name's last part (property 4). With
 // `hyphens` after the engine, a hyphenated segment may also break after its
@@ -119,7 +121,7 @@ function READ() {
 
     for (const at of breaks) {
       const before = text[at - 1];
-      const allowed = before === ' ' || (isPath ? before === '/' : !isTag && before === '.' && NAME_END.test(text.slice(0, at)));
+      const allowed = before === ' ' || before === '-' || (isPath ? before === '/' : !isTag && before === '.' && NAME_END.test(text.slice(0, at)));
 
       if (!allowed) {
         out.badBreaks.push(JSON.stringify([text.slice(0, at), text.slice(at)]));
