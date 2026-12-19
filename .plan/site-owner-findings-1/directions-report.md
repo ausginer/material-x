@@ -1,6 +1,6 @@
 # Unit _Directions_: #853
 
-**Implemented on 2026-12-19 by the implementer, on `repo/site-fab-directions-1`,** from `origin/main` at `ac951dbd1`, on the coordinator's task: `#853 r0`, with decisions at `ac951dbd1`. The [plan](site-owner-findings-plan.md) sets the unit's boundary, as its unit 4. [`RD-191`](../decisions/RD-191.md) properties 2 and 3 are the decision that it implements.
+**Implemented on 2026-12-19 by the implementer, on `repo/site-fab-directions-1`,** from `origin/main` at `ac951dbd1`, on the coordinator's task: `#853 r0`, with decisions at `ac951dbd1`. The [plan](site-owner-findings-plan.md) sets the unit's boundary, as its unit 4. [`RD-191`](../decisions/RD-191.md) properties 2 and 3 are the decision that it implements. Its pull request is #878.
 
 ## What changed
 
