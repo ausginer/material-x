@@ -22,6 +22,11 @@ export type {
  * rather than `aria-invalid` and `aria-required` on the host. Put the error
  * message in the `support` slot.
  *
+ * **Prerendering.** A value that the user typed in a prerendered field before
+ * its script ran is kept with its selection, as the user's value, and no
+ * `input` or `change` fires for it. Read `value` when the page's own script
+ * starts.
+ *
  * @tag mx-text-field
  *
  * @summary Text fields let users enter and edit single-line text.

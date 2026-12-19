@@ -26,6 +26,7 @@ import {
 } from '@ydinjs/core/traits/validatable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
+import { readEdit } from '../core/utils/readEdit.ts';
 import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { SliderLike, SliderLikeProps } from './slider-like.ts';
@@ -101,6 +102,13 @@ const UNMIRRORED_ARIA: readonly string[] = [
  * `error` rather than `aria-invalid` on the host. A slider always has a value,
  * so `required` has no meaning for it.
  *
+ * **Prerendering.** A value that the user entered in a prerendered slider
+ * before its script ran is kept as the user's value, and no `input` or
+ * `change` fires for it. Read `value` when the page's own script starts.
+ * Before its script runs, a prerendered slider doesn't follow a finger: where
+ * the primary pointer is coarse, a finger scrolls the page, and the keyboard
+ * moves the handle.
+ *
  * @tag mx-slider
  *
  * @summary Sliders let users select a value from a range.
@@ -170,6 +178,7 @@ export default class Slider extends SliderConstructor {
   constructor() {
     super();
 
+    const edit = readEdit(this);
     const root = useCore(
       this,
       [sliderTemplate],
@@ -186,6 +195,9 @@ export default class Slider extends SliderConstructor {
     this.#input = input;
     this.#track = root.querySelector<HTMLElement>('.track')!;
     this.#text = root.querySelector<HTMLElement>('.text')!;
+    // The user's edit in a prerendered slider is the number that the user
+    // asked for, kept without an event.
+    this.#requested = edit && Number(edit.value);
     this.#write();
 
     useValidatable(this, input);
@@ -284,12 +296,14 @@ export default class Slider extends SliderConstructor {
     // Firefox can hand an element that upgrades after parsing another
     // element's state, and set the form value to it, so only a state that
     // names the element is its own, and the form value is written again either
-    // way. A value that follows the attribute gives no state to restore.
+    // way. A value that follows the attribute gives no state to restore. The
+    // state is from an earlier visit, so it doesn't replace an edit from this
+    // one.
     use(this, {
       formStateRestore: (state) => {
         const prefix = `${this.localName}:`;
 
-        if (typeof state === 'string' && state.startsWith(prefix)) {
+        if (!edit && typeof state === 'string' && state.startsWith(prefix)) {
           this.#requested = Number(state.slice(prefix.length));
         }
 

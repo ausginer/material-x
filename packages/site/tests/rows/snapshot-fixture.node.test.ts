@@ -10,7 +10,7 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { launchBrowser } from '../support/site.ts';
+import { ENGINE, launchBrowser, openPage } from '../support/site.ts';
 import {
   BUILDS,
   compareBoxes,
@@ -19,6 +19,7 @@ import {
   FIXTURE_BASE,
   openState,
   readArrivalAnimations,
+  refuseOtherOrigins,
   settle,
   type Difference,
   type LoadState,
@@ -468,6 +469,97 @@ describe('#742: the value of a text field before the upgrade, on the fixture', (
     });
   }
 });
+
+describe.runIf(ENGINE === 'chromium')(
+  '#778: a pointer on a prerendered slider, on the fixture',
+  () => {
+    /** The page with scripts off, and room below it to scroll. */
+    async function openValues(hasTouch: boolean): Promise<Page> {
+      const url = `${server.url}values/`;
+      const page = await openPage(browser, {
+        viewport: { width: 400, height: 600 },
+        isMobile: hasTouch,
+        hasTouch,
+        javaScriptEnabled: false,
+      });
+      await refuseOtherOrigins(page.context(), url);
+      await page.goto(url);
+      await page.evaluate(() => {
+        document.body.style.paddingBlockEnd = '3000px';
+      });
+
+      return page;
+    }
+
+    const readRange = (page: Page) =>
+      page
+        .locator('mx-slider')
+        .evaluate(
+          (element) => element.shadowRoot!.querySelector('input')!.value,
+        );
+
+    /** The point at 21% of the range, in the viewport. */
+    const pointOnRange = (page: Page) =>
+      page.locator('mx-slider').evaluate((element) => {
+        const { left, top, width, height } = element
+          .shadowRoot!.querySelector('input')!
+          .getBoundingClientRect();
+
+        return [left + width * 0.21, top + height / 2] as const;
+      });
+
+    it('should scroll the page under a finger from the range, keep its value, and take a key', async () => {
+      const page = await openValues(true);
+
+      try {
+        const [x, y] = await pointOnRange(page);
+        const session = await page.context().newCDPSession(page);
+        const touch = (
+          type: 'touchStart' | 'touchMove' | 'touchEnd',
+          points: ReadonlyArray<readonly [number, number]>,
+        ) =>
+          session.send('Input.dispatchTouchEvent', {
+            type,
+            touchPoints: points.map(([px, py]) => ({ x: px, y: py })),
+          });
+
+        await touch('touchStart', [[x, y]]);
+
+        for (let step = 1; step <= 12; step += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one move a turn
+          await touch('touchMove', [[x, y - step * 10]]);
+        }
+
+        await touch('touchEnd', []);
+        await page.waitForFunction(() => scrollY > 0);
+        const scrolled = await readRange(page);
+
+        await page.locator('mx-slider').evaluate((element) => {
+          element.shadowRoot!.querySelector('input')!.focus();
+        });
+        await page.keyboard.press('ArrowRight');
+
+        expect([scrolled, await readRange(page)]).toEqual(['30', '31']);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it('should take a press of a mouse, where the primary pointer is fine', async () => {
+      const page = await openValues(false);
+
+      try {
+        const [x, y] = await pointOnRange(page);
+
+        await page.mouse.click(x, y);
+
+        await expect(readRange(page)).resolves.not.toBe('30');
+      } finally {
+        await page.context().close();
+      }
+    });
+  },
+);
 
 describe('#741: the marks of a checked and an indeterminate checkbox, on the fixture', () => {
   /** The animations recorded so far, after `frames` more frames. */
