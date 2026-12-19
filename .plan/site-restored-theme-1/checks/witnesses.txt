@@ -10,8 +10,9 @@
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
  Test Files  1 failed (1)
       Tests  4 failed | 2 passed (6)
-(The two failures not listed are the same two rows at /roadmap/; the passing two are the
-"request nothing" rows, which hold on main and guard the repair.)
+(The passing two are the "request nothing" rows, which hold on main and guard the repair.
+This run had the row's first form, a loop of its for each page; the committed form groups
+them with describe.each, with the same steps and assertions.)
 
 ## This branch's packages/site/src
 ✓ |rows| tests/rows/back-forward-cache.node.test.ts:245 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 2572ms
