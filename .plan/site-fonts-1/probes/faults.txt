@@ -126,15 +126,12 @@ rows: FN10 | file: packages/site/src/snapshot/page.ts
 --- after
       if (owner !== 'document' && rulesOf(parsed) !== rulesOf(sheet)) {
 
-=== no row kept for the shape row's room
+=== no room kept for the shape row
 rows: HM1 | file: packages/site/src/styles/home.styles.css
 --- before
-  .home-shapes {
-    grid-row: 3;
-
+    grid-template-rows: auto auto calc(112px + 24px);
 --- after
-  .home-shapes {
-
+    grid-template-rows: auto auto auto;
 
 === a list of tiles with one column less
 rows: HM8 | file: packages/site/src/styles/home.styles.css
@@ -220,3 +217,81 @@ rows: CC12 | file: packages/site/src/styles/components.styles.css
     inline-size: min-content;
     white-space: normal;
     max-inline-size: 60px;
+
+=== the build's check of the icons removed
+rows: FN6 | file: packages/site/src/fonts/icon-check.ts
+--- before
+        if (faults) {
+          throw
+--- after
+        if (faults && false) {
+          throw
+
+=== the check reading the font's own list in place of the built pages
+rows: FN6 | file: packages/site/src/fonts/icon-check.ts
+--- before
+          await readIconNames(fileURLToPath(dir)),
+--- after
+          { names: icons, unread: [] },
+
+=== an mx-icon's text not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+      if (node.nodeName === 'mx-icon') {
+--- after
+      if (node.nodeName === 'mx-icon-unread') {
+
+=== a data-icon value not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+        if (name === 'data-icon' && value) {
+--- after
+        if (name === 'data-icon-unread' && value) {
+
+=== a style rule's string not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+      names.add(string[2]!);
+--- after
+      void string;
+
+=== a content that names no icon not reported
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+      unread.add(content);
+--- after
+      void content;
+
+=== the second page's server sends no cache header (X1)
+rows: FN4 | file: packages/site/tests/rows/fonts.node.test.ts
+--- before
+{ hold, maxAge: 600 }
+--- after
+{ hold }
+
+=== the text fonts block the text
+rows: FN3 | file: packages/site/src/fonts/fonts.ts
+--- before
+    ...face.descriptors,
+--- after
+    ...face.descriptors,
+    'font-display': 'block',
+
+=== the indicator without its role
+rows: FN4 | file: packages/site/src/layouts/Page.astro
+--- before
+      role="progressbar"
+--- after
+
+=== the spec's styles of c71a1d9f7, before #767 property 3's repair
+rows: #838 in spec-page.node.test.ts | file: packages/site/src/styles/spec.styles.css
+--- before
+the file at the head
+--- after
+git show c71a1d9f7:packages/site/src/styles/spec.styles.css
+
+=== the wait's end doesn't scroll to the fragment's target
+rows: #860 in fonts.node.test.ts, WebKit | file: packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+      document.querySelector(':target')?.scrollIntoView();
+--- after
