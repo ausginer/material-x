@@ -1,0 +1,47 @@
+# probes/doubts.sh.txt at 99702a359, dist built at the head.
+
+=== doubt: an .astro page's <style> reads --md-sys-typescale-label-small-size
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-label-small-size": [
++     "pages/components/index.astro",
+      Tests  1 failed (1)
+=== doubt: a style sheet reads --md-sys-color-not-a-role
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-color-not-a-role": [
++     "styles/chrome.styles.css",
+      Tests  1 failed (1)
+src restored
+=== unmutated
+      Tests  1 passed (1)
+
+# The token tables' swatches: each --md-sys- property that a --swatch of a built component page names, with its count, then those that dist/theme.css doesn't set.
+
+157 --md-sys-color-on-surface
+     78 --md-sys-color-primary
+     76 --md-sys-color-on-surface-variant
+     45 --md-sys-color-on-primary
+     32 --md-sys-color-on-tertiary-container
+     25 --md-sys-color-error
+     16 --md-sys-color-on-secondary-container
+     13 --md-sys-color-inverse-on-surface
+     11 --md-sys-color-surface-container-highest
+      9 --md-sys-color-secondary
+      8 --md-sys-color-shadow
+      8 --md-sys-color-outline
+      7 --md-sys-color-surface
+      7 --md-sys-color-secondary-container
+      7 --md-sys-color-inverse-primary
+      6 --md-sys-color-outline-variant
+      5 --md-sys-color-surface-tint
+      5 --md-sys-color-primary-container
+      5 --md-sys-color-on-error
+      4 --md-sys-color-surface-container-low
+      3 --md-sys-color-tertiary-container
+      3 --md-sys-color-surface-container
+      3 --md-sys-color-on-error-container
+      3 --md-sys-color-inverse-surface
+      2 --md-sys-color-surface-container-high
+      2 --md-sys-color-on-primary-container
+      1 --md-sys-color-surface-variant
+
+unset: (none)
