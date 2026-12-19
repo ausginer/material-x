@@ -5,23 +5,29 @@
 // copied texts with an added character (property 3), and the copy buttons
 // that aren't on the line of their name's last part (property 4). With
 // `hyphens` after the engine, a hyphenated segment may also break after its
-// hyphens, as in the trial of #851's evidence.
+// hyphens, as in the trial of #851's evidence. With `tags`, an element's tag in
+// the header's table also breaks after its hyphens, as #851 r1 allows. The
+// optional fourth argument is the built site's directory (default `dist`).
+// Each table that scrolls is listed as `page#table:overflow/areaWidth`, with H
+// for the header's table and T for a token table.
 import { readdir } from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright';
 import { serveSite } from './tests/support/serve.ts';
 
 const engine = process.argv[2] ?? 'chromium';
-const hyphens = process.argv[3] === 'hyphens';
+const mode = process.argv[3] ?? 'built';
+const hyphens = mode === 'hyphens' || mode === 'tags';
+const root = process.argv[4] ?? 'dist';
 const type = { chromium, firefox, webkit }[engine]!;
-const server = await serveSite('dist');
-const names = (await readdir('dist/components', { withFileTypes: true }))
+const server = await serveSite(root);
+const names = (await readdir(root + '/components', { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
   .map(({ name }) => name);
 const browser = await type.launch();
 const page = await browser.newPage();
 
 for (const width of [360, 412, 600, 840, 1024, 1280, 1920]) {
-  const sum = { pages: 0, tables: 0, scroll: 0, worst: 0, page: 0, breaks: 0, wrapped: 0, badBreaks: [] as string[], badCopies: [] as string[], buttonsOff: [] as string[] };
+  const sum = { pages: 0, tables: 0, scroll: 0, worst: 0, page: 0, breaks: 0, wrapped: 0, which: [] as string[], badBreaks: [] as string[], badCopies: [] as string[], buttonsOff: [] as string[] };
   await page.setViewportSize({ width, height: 900 });
 
   for (const name of names) {
@@ -29,13 +35,20 @@ for (const width of [360, 412, 600, 840, 1024, 1280, 1920]) {
     await page.evaluate(() => document.fonts.ready);
 
     if (hyphens) {
-      await page.addStyleTag({ content: '.component-page .unbroken { white-space: normal }' });
+      await page.addStyleTag({
+        content:
+          '.component-page .unbroken { white-space: normal }' +
+          (mode === 'tags' ? ' .component-elements td:first-child { white-space: normal }' : ''),
+      });
     }
 
     const r = await page.evaluate(READ);
     sum.pages += 1;
     sum.tables += r.tables.length;
     sum.scroll += r.tables.filter((x) => x > 0).length;
+    r.tables.forEach((x, index) => {
+      if (x > 0) sum.which.push(name + '#' + index + ':' + x + '/' + r.areas[index]);
+    });
     sum.worst = Math.max(sum.worst, ...r.tables);
     sum.page = Math.max(sum.page, r.page);
     sum.breaks += r.breaks;
@@ -45,7 +58,7 @@ for (const width of [360, 412, 600, 840, 1024, 1280, 1920]) {
     sum.buttonsOff.push(...r.buttonsOff.map((x) => name + ' ' + x));
   }
 
-  console.log(engine, hyphens ? 'hyphens' : 'as built', width, JSON.stringify({
+  console.log(engine, mode === 'built' ? 'as built' : mode, width, JSON.stringify({
     ...sum,
     badBreaks: sum.badBreaks.length,
     firstBadBreak: sum.badBreaks[0],
@@ -68,10 +81,11 @@ function READ() {
     range.setEnd(node, index + 1);
     return range.getClientRects()[0];
   };
-  const out = { tables: [] as number[], page: document.documentElement.scrollWidth - innerWidth, breaks: 0, wrapped: 0, badBreaks: [] as string[], badCopies: [] as string[], buttonsOff: [] as string[] };
+  const out = { areas: [] as string[], tables: [] as number[], page: document.documentElement.scrollWidth - innerWidth, breaks: 0, wrapped: 0, badBreaks: [] as string[], badCopies: [] as string[], buttonsOff: [] as string[] };
 
   for (const area of document.querySelectorAll<HTMLElement>('.component-page .table-scroll')) {
     out.tables.push(area.scrollWidth - area.clientWidth);
+    out.areas.push(area.clientWidth + (area.querySelector('.component-elements') ? 'H' : 'T'));
   }
 
   for (const code of document.querySelectorAll<HTMLElement>('.component-page .table-scroll td code')) {
