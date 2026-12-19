@@ -1,0 +1,59 @@
+Mutations of drag:DRD-82's mechanisms, by the feature proof, at e471c0479.
+Slot b, 2026-12-19, one engine at a time, nothing else of this review running.
+Each mutation was written into the file, run, and the file restored; git status was clean after.
+
+Command, per mutation and engine, in packages/drag:
+  MX_TEST_ENGINES=<engine> aube exec just test --project 'browser*' --reporter=json \
+    --outputFile=<scratch>/<mutation>-<engine>.json \
+    tests/callbacks.browser.test.ts tests/release.browser.test.ts tests/faults.browser.test.ts
+48 tests per run: callbacks 18, faults 14, release 16. Unmutated, all 48 pass in Chromium
+(the whole suite below) and in verify 50500266916's firefox and webkit jobs.
+
+M1 controller defers: src/kernel/gesture.ts, Gesture.use
+-    if (this.#destroyed && !this.#resolveDestroyed) {
++    if (false) {
+       run();
+M2 session defers: src/kernel/session.ts, the Drag's use
+-        if (this.#presentation.signal.aborted) {
++        if (false) {
+           run();
+M3 controller unwrapped: src/kernel/gesture.ts, Gesture.use
+-      this.#disposers.defer(run);
++      this.#disposers.defer(dispose);
+M4 session unwrapped: src/kernel/session.ts, the Drag's use
+-          this.#disposers.defer(run);
++          this.#disposers.defer(dispose);
+
+Results. The failing rows are the same in chromium, firefox and webkit for every mutation.
+
+M1 controller defers: 3 failed in each engine
+  callbacks: should run controller cleanup last in first out at teardown, once per call, and a late one at once
+    chromium: expected [ 'a', 'c', 'adder before', 'a' ] to deeply equal [ 'a', 'c', 'adder before', 'b', …(2) ]
+  callbacks: should call a late controller disposer with no receiver
+    chromium: ReferenceError: Cannot call DisposableStack.prototype.defer on an already-disposed DisposableStack
+    firefox: thrown at use (src/kernel/gesture.ts:172); webkit: thrown at defer@[native code]
+  release: should run a late use on a destroyed controller at once
+    same ReferenceError in each engine
+
+M2 session defers: 4 failed in each engine
+  callbacks: should run a late disposer at once, inside the walk that adds it
+    chromium: expected [ 'adder before', 'first registered' ] to deeply equal [ Array(4) ]
+  callbacks: should call a late disposer with no receiver
+  release: should run a late use at once with the outcome
+  release: should report a throw from a late use
+    chromium: ReferenceError: Cannot call DisposableStack.prototype.defer on an already-disposed DisposableStack
+    firefox: thrown at use (src/kernel/session.ts:156); webkit: thrown at defer@[native code]
+
+M3 controller unwrapped: 2 failed in each engine
+  callbacks: should continue the teardown walk past a throwing disposer, and call each with no receiver
+  faults: should report disposer throws during destruction once each
+    each: Test timed out in 15000ms (the throw leaves #teardown before resolveDestroyed())
+
+M4 session unwrapped: 2 failed in each engine
+  faults: should report two faults in one pass once each, and let the first decide
+    chromium: expected [] to deeply equal [ 'fault:true:true' ]
+  faults: should report disposer throws during destruction once each
+    each: Test timed out in 15000ms
+  Passed in each engine under M4:
+    release: should run disposers last in first out, past a throw
+    callbacks: should continue the walk past a throwing disposer

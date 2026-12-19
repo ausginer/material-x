@@ -1,0 +1,17 @@
+aube exec just size in packages/drag at e471c0479, 2026-12-19, by the feature proof:
+draggable alone                  6402 min   2337 gz   2092 br  5 modules
+draggable + lift                11687 min   4404 gz   3956 br  7 modules
+example: resize handle           9170 min   3521 gz   3167 br  7 modules
+example: drop zone              13303 min   5097 gz   4583 br  9 modules
+example: canvas group            9170 min   3492 gz   3152 br  7 modules
+freeDrag                        15286 min   5576 gz   5025 br  13 modules
+freeDrag + bounds + landing     16644 min   6092 gz   5491 br  15 modules
+sortable + y                    21358 min   7428 gz   6714 br  18 modules
+sortable + xy                   21049 min   7390 gz   6680 br  17 modules
+complete                        23869 min   8400 gz   7581 br  20 modules
+
+Chromium, unmutated, aube exec just test in packages/drag at e471c0479:
+ Test Files  74 passed (74)
+      Tests  1367 passed (1367)
+Type Errors  no errors
+aube exec just typecheck: tsrs -p tsconfig.json --noEmit, exit 0.
