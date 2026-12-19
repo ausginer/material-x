@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Feature proof of #862 (#847): a reader that no theme sets, added to a page and
+# to a style sheet; #847's row against the built dist at the head.
+# Run from packages/site: bash doubts.sh <scratch dir holding row.vitest.config.mjs>
+set -u
+SP="${1:?}"
+row() { aube exec -- vitest run -c "${SP:?}/row.vitest.config.mjs" 2>&1 | grep -E 'Tests |"--md-sys|"(styles|pages)/' | head -20; }
+P=src/pages/components/index.astro
+C=src/styles/chrome.styles.css
+echo "=== doubt: an .astro page's <style> reads --md-sys-typescale-label-small-size"
+printf '\n<style>\n  .probe { font-size: var( --md-sys-typescale-label-small-size, 11px); }\n</style>\n' >> "$P"
+row
+git checkout -- "$P"
+echo "=== doubt: a style sheet reads --md-sys-color-not-a-role"
+printf '\n.probe {\n  color: var(--md-sys-color-not-a-role);\n}\n' >> "$C"
+row
+git checkout -- "$C"
+git diff --exit-code -- src && echo "src restored"
+echo "=== unmutated"
+row

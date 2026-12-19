@@ -1,0 +1,35 @@
+# #847's row, unmutated, in its own project (MX_TEST_ENGINES=chromium aube exec just test tests/theme.node.test.ts), at 99702a359, slot d.
+
+## First run, 2026-12-19 11:54
+
+vitest run -c vitest.config.ts tests/theme.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:54:25
+   Duration  135.83s (import 85%, tests 5%, transform 4%, setup 4%, worker 2%)
+
+## After the mutations, with theme-css.ts restored, 2026-12-19 12:17
+
+RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:17:33
+   Duration  180.64s (import 86%, tests 6%, setup 4%, worker 2%, transform 2%)
+
+## CI: verify 50480859257 on 99702a359
+
+chromium job:
+2614:chromium	Run aube exec -- just test --coverage --tags-filter '!measurement'	2026-12-19T11:40:58.8805057Z  ✓  rows/site  tests/theme.node.test.ts (1 test) 17ms
+4153:chromium	Run aube exec -- just test --coverage --tags-filter '!measurement'	2026-12-19T11:41:05.0046307Z  Test Files  384 passed (384)
+
+firefox and webkit jobs (the row isn't in their projects, by .scripts/vitest-config.ts):
+== firefox 155762615364
+firefox	Run aube exec -- just test --project '*/firefox' --tags-filter '!measurement'	2026-12-19T11:51:11.5869344Z  Test Files  273 passed | 1 skipped (274)
+== webkit 155762615151
+webkit	Run aube exec -- just test --project '*/webkit' --tags-filter '!measurement'	2026-12-19T11:38:14.0365280Z  Test Files  272 passed | 2 skipped (274)

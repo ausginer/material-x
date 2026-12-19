@@ -1,0 +1,2 @@
+// Runs #847's row against the built dist without the global setup's builds.
+export default { test: { root: '/workspaces/worktrees/d/packages/site', include: ['tests/theme.node.test.ts'] } };

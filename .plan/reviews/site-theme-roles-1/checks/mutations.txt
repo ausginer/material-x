@@ -1,0 +1,150 @@
+# Mutations of TYPESCALE_STYLES at 99702a359, slot d, Chromium project's row (Node).
+# probes/mutations.sh.txt: Astro's build after each, then the row alone against dist (probes/row.vitest.config.mjs.txt).
+
+=== mutation: 'display-large' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-display-large-line-height": [
++   "--md-sys-typescale-display-large-size": [
++   "--md-sys-typescale-display-large-tracking": [
+      Tests  1 failed (1)
+=== mutation: 'display-medium' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-display-medium-line-height": [
++   "--md-sys-typescale-display-medium-size": [
+      Tests  1 failed (1)
+=== mutation: 'headline-large' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-headline-large-line-height": [
++   "--md-sys-typescale-headline-large-size": [
+      Tests  1 failed (1)
+=== mutation: 'headline-medium' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-headline-medium-line-height": [
++   "--md-sys-typescale-headline-medium-size": [
+      Tests  1 failed (1)
+=== mutation: 'title-large' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-title-large-line-height": [
++   "--md-sys-typescale-title-large-size": [
++   "--md-sys-typescale-title-large-weight": [
+      Tests  1 failed (1)
+=== mutation: 'title-medium' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-title-medium-line-height": [
++   "--md-sys-typescale-title-medium-size": [
++   "--md-sys-typescale-title-medium-weight": [
+      Tests  1 failed (1)
+=== mutation: 'title-small' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-title-small-size": [
++   "--md-sys-typescale-title-small-weight": [
+      Tests  1 failed (1)
+=== mutation: 'body-large' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-body-large-line-height": [
++   "--md-sys-typescale-body-large-size": [
++   "--md-sys-typescale-body-large-tracking": [
++   "--md-sys-typescale-body-large-weight": [
+      Tests  1 failed (1)
+=== mutation: 'body-medium' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-body-medium-line-height": [
++   "--md-sys-typescale-body-medium-size": [
++   "--md-sys-typescale-body-medium-tracking": [
+      Tests  1 failed (1)
+=== mutation: 'body-small' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-body-small-line-height": [
++   "--md-sys-typescale-body-small-size": [
++   "--md-sys-typescale-body-small-tracking": [
+      Tests  1 failed (1)
+=== mutation: 'label-large' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-label-large-line-height": [
++   "--md-sys-typescale-label-large-size": [
++   "--md-sys-typescale-label-large-weight": [
+      Tests  1 failed (1)
+=== mutation: 'label-medium' taken out of TYPESCALE_STYLES
+theme-css.ts lines naming it: 0
+dist/theme.css lines of it: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-label-medium-line-height": [
++   "--md-sys-typescale-label-medium-size": [
+      Tests  1 failed (1)
+=== mutation: theme-css.ts as at 16b3ec282
+dist/theme.css lines of title-small, label-medium: 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++   "--md-sys-typescale-label-medium-line-height": [
++   "--md-sys-typescale-label-medium-size": [
++   "--md-sys-typescale-title-small-size": [
++   "--md-sys-typescale-title-small-weight": [
+      Tests  1 failed (1)
+theme-css.ts restored
+
+[exited with code 0]
+
+# The last mutation again, in the row's own project with its global setup:
+# theme-css.ts as at 16b3ec282; MX_TEST_ENGINES=chromium aube exec just test tests/theme.node.test.ts
+
+vitest run -c vitest.config.ts tests/theme.node.test.ts
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+ ❯ |rows| tests/theme.node.test.ts (1 test | 1 failed) 113ms
+   ❯ #847: the theme sets every property that the styles read (1)
+     × should set each --md-sys- property that a style sheet or a page reads 110ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/theme.node.test.ts:35 > #847: the theme sets every property that the styles read > should set each --md-sys- property that a style sheet or a page reads
+AssertionError: expected { …(4) } to deeply equal {}
+- Expected
++ Received
+- {}
++ {
++   "--md-sys-typescale-label-medium-line-height": [
++     "styles/spec.styles.css",
++   ],
++   "--md-sys-typescale-label-medium-size": [
++     "styles/components.styles.css",
++     "styles/spec.styles.css",
++   ],
++   "--md-sys-typescale-title-small-size": [
++     "styles/spec.styles.css",
++   ],
++   "--md-sys-typescale-title-small-weight": [
++     "styles/components.styles.css",
++     "styles/spec.styles.css",
++   ],
++ }
+ ❯ tests/theme.node.test.ts:48:21
+     46|
+     47|     expect(readers.size).toBeGreaterThan(0);
+     48|     expect(missing).toEqual({});
+       |                     ^
+     49|   });
+     50| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  12:13:02
+   Duration  268.85s (import 78%, tests 15%, transform 3%, setup 3%, worker 1%)
+error: recipe `test` failed on line 33 with exit code 1
