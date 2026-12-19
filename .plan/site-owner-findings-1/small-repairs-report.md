@@ -1,6 +1,6 @@
 # Unit A, small repairs: #848, #849 and #850
 
-**Implemented on 2026-12-19 by the implementer, on `repo/site-owner-findings-1`,** from `45b1ae626`, on the coordinator's task: `#848 r0`, `#849 r0` and `#850 r0`, with decisions at `45b1ae626`. The [plan](site-owner-findings-plan.md) sets the unit's boundary. [`RD-191`](../decisions/RD-191.md) property 1 is the decision that it implements. `#849` also covers the two observations of #839's review.
+**Implemented on 2026-12-19 by the implementer, on `repo/site-owner-findings-1`,** from `45b1ae626`, on the coordinator's task: `#848 r0`, `#849 r0` and `#850 r0`, with decisions at `45b1ae626`. Its pull request is #861. The [plan](site-owner-findings-plan.md) sets the unit's boundary. [`RD-191`](../decisions/RD-191.md) property 1 is the decision that it implements. `#849` also covers the two observations of #839's review.
 
 ## What changed
 
