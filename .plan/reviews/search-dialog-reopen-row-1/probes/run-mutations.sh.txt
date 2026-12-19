@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# #808 r1 feature proof of #870: the mutations of src/search in one engine. run-mutations.sh <engine> [names], in slot k at 3a383204f.
+# Each mutation runs the window rows and the spec rows of the view, and src/search is restored after it.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/k
+pkg="${W:?}/packages/material-x"
+ts="${pkg:?}/src/search/search-view.ts"
+css="${pkg:?}/src/search/styles/view/main.styles.css"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; }
+trap restore EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$1" "$2" "$3" || echo "MUTATION NOT APPLIED"; }
+clean() { sed -E 's/\x1b\[[0-9;]*m//g'; }
+rows() { MX_TEST_ENGINES=$e timeout 600 aube exec vitest run -c vitest.config.ts --reporter=verbose tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts 2>&1 | clean | grep -E '^ +Test Files |^ +Tests |^ +Errors |^ +× |that the page opens later|Unhandled|heartbeat|Failed to (connect|run)' | sed -E 's/ [0-9]+ms$//; s/^( +[×✓↓]) .*(tests\/search)/\1 \2/'; restore; }
+only=${2:-}
+want() { [ -z "$only" ] || [[ " $only " == *" $1 "* ]]; }
+if want M0; then echo "### $e M0 unmutated"; rows; fi
+if want M8; then echo "### $e M8 (#808): the element isn't hidden after a read, and has no box between reads"; replace "$ts" "      anchor.hidePopover();
+      anchor.style.display = '';" "      anchor.style.display = 'none';"; rows; fi
+if want K; then echo "### $e K (#808, the row that stays): the element is shown when the view connects and kept shown, with a box only during a read"; replace "$css" "  .anchor {
+" "  .anchor {
+    display: none;
+"; replace "$ts" "      connected: () => {
+" "      connected: () => {
+        try {
+          anchor.showPopover();
+        } catch {}
+"; replace "$ts" "      anchor.hidePopover();
+" ""; rows; fi
+git -C "${W:?}" status --short

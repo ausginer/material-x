@@ -38,6 +38,12 @@ declare module 'vitest/browser' {
      * unreachable object. Playwright only.
      */
     requestGC(): Promise<void>;
+    /**
+     * Opens `html` as a page of its own, whose `never.png` is never answered,
+     * and gives the time from its `content` mark to its first contentful
+     * paint, or `null` when it has none 1.5 s after the mark. Playwright only.
+     */
+    readFirstContentfulPaint(html: string): Promise<number | null>;
     /** Emulates `forced-colors`. Playwright only. */
     emulateForcedColors(forced: boolean): Promise<void>;
     /**

@@ -1,0 +1,123 @@
+# The frames of a closing popover in Firefox and WebKit: tests/closing-place.browser.test.ts with its runIf removed, and the frame count added to each expectation (probes/closing-frames.browser.test.ts.txt)
+# Read by the reviewer on 2026-12-19 at c939bb0f003c2d0fabc6ea256b93b79ad2735e5f, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2,
+# one engine at a time, with MX_TEST_ENGINES=<engine> aube exec just test <files> --reporter=verbose in packages/material-x.
+
+## firefox
+     × should keep a menu above its anchor at the window’s bottom while it closes 197ms
+     × should keep a menu that the page gives no fallbacks below its anchor at the window’s bottom while it closes 119ms
+     × should keep a select’s menu above its field and as wide as the field while it closes 155ms
+     × should keep a plain tooltip below its anchor at the window’s top while it closes 151ms
+     × should keep a rich tooltip above and before its anchor at the window’s bottom-right corner while it closes 121ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/zz-review-closing-probe.browser.test.ts:78 > a closing element’s place (#858) > should keep a menu above its anchor at the window’s bottom while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "8,597,59,92",
+ FAIL  |browser/firefox (firefox)| tests/zz-review-closing-probe.browser.test.ts:106 > a closing element’s place (#858) > should keep a menu that the page gives no fallbacks below its anchor at the window’s bottom while it closes
+- Expected
++ Received
+-   "below": true,
++   "below": false,
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "8,711,59,9",
+ FAIL  |browser/firefox (firefox)| tests/zz-review-closing-probe.browser.test.ts:132 > a closing element’s place (#858) > should keep a select’s menu above its field and as wide as the field while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "8,564,320,92",
+ FAIL  |browser/firefox (firefox)| tests/zz-review-closing-probe.browser.test.ts:160 > a closing element’s place (#858) > should keep a plain tooltip below its anchor at the window’s top while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "188,44,63,24",
+ FAIL  |browser/firefox (firefox)| tests/zz-review-closing-probe.browser.test.ts:180 > a closing element’s place (#858) > should keep a rich tooltip above and before its anchor at the window’s bottom-right corner while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "942,560,269,116",
+      Tests  5 failed (5)
+
+## webkit
+     × should keep a menu above its anchor at the window’s bottom while it closes 202ms
+     × should keep a menu that the page gives no fallbacks below its anchor at the window’s bottom while it closes 64ms
+     × should keep a select’s menu above its field and as wide as the field while it closes 92ms
+     × should keep a plain tooltip below its anchor at the window’s top while it closes 87ms
+     × should keep a rich tooltip above and before its anchor at the window’s bottom-right corner while it closes 100ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/zz-review-closing-probe.browser.test.ts:78 > a closing element’s place (#858) > should keep a menu above its anchor at the window’s bottom while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "8,590,59,92",
+ FAIL  |browser/webkit (webkit)| tests/zz-review-closing-probe.browser.test.ts:106 > a closing element’s place (#858) > should keep a menu that the page gives no fallbacks below its anchor at the window’s bottom while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "8,712,59,9",
+ FAIL  |browser/webkit (webkit)| tests/zz-review-closing-probe.browser.test.ts:132 > a closing element’s place (#858) > should keep a select’s menu above its field and as wide as the field while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "8,564,320,92",
+ FAIL  |browser/webkit (webkit)| tests/zz-review-closing-probe.browser.test.ts:160 > a closing element’s place (#858) > should keep a plain tooltip below its anchor at the window’s top while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "188,44,63,24",
+ FAIL  |browser/webkit (webkit)| tests/zz-review-closing-probe.browser.test.ts:180 > a closing element’s place (#858) > should keep a rich tooltip above and before its anchor at the window’s bottom-right corner while it closes
+- Expected
++ Received
+    "distinct": "",
+-   "frames": -1,
+-   "kept": true,
+-   "open": "",
++   "frames": 0,
++   "kept": false,
++   "open": "942,560,269,116",
+      Tests  5 failed (5)

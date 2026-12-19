@@ -1,0 +1,123 @@
+# The architect's readings for the ruling on proof-4 of #841's recheck: a listener of the menu moves focus in the keydown of Tab.
+# The unit at 3998fd234 (the branch's head fe6268431 changes only .plan/), a candidate (../probes/listener-moves-focus-in.patch.txt) and one
+# mutation of it, with ../probes/listener-moves-focus-in.browser.test.ts.txt and packages/material-x/tests/menu/menu.browser.test.ts.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-19 in slot c, one engine at a time. Other slots'
+# tests were running on the machine at the same time.
+# The mutation:
+#   the note outlives a listener's move out    the candidate without the lines of the close's task that forget the note
+
+# 1. The probe. Its one row fails on purpose, to print.
+# A state is the menu, open or closed, and the element that has focus: "b" is the menu's button, "one" its first item, "s" and "s2" the two
+# buttons of its slotted content, "after" and "last" the buttons after "b". Each line has the state after the press that opens the menu, after
+# Tab, and after each later press on "b".
+
+## the unit, chromium
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | open at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | open at after | closed at b | open at one
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | closed at b
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the unit, firefox
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | open at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | open at after | closed at b | open at one
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | closed at b
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the unit, webkit
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | open at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | open at after | closed at b | open at one
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | closed at b
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the candidate, chromium
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | closed at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | closed at b
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the candidate, firefox
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | closed at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | closed at b
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the candidate, webkit
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | closed at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | closed at b
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the note outlives a listener's move out, chromium
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | closed at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | open at one
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the note outlives a listener's move out, firefox
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | closed at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | open at one
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+## the note outlives a listener's move out, webkit
+  a listener on the menu moves focus to the last button in slotted content, not cancelled: open at one | closed at after
+  a listener on the menu moves focus to the last button in slotted content, not cancelled, then two presses on the button: open at one | closed at after | open at one | closed at b
+  a listener on the menu moves focus to a button outside, not cancelled: open at one | closed at last
+  a listener on the menu moves focus to a button outside, not cancelled, then two presses on the button: open at one | closed at last | open at one | open at one
+  a listener on the menu moves focus to the menu's button, not cancelled: open at one | open at s
+  a listener on the menu moves focus to the last button in slotted content, cancelled: open at one | open at s2
+  a listener on the menu moves focus to the last button in slotted content, cancelled, then two presses on the button: open at one | open at s2 | closed at b | open at one
+  a listener on the menu moves focus nowhere, not cancelled: open at one | open at s
+  control: Tab from the last slotted button, with no listener: open at s2 | closed at after | open at one | closed at b
+
+# 2. tests/menu/menu.browser.test.ts. 82 rows, of which 2 are skipped in each engine.
+
+## the candidate, chromium, firefox, webkit
+   Test Files  1 passed (1)
+        Tests  80 passed | 2 skipped (82)
+  (the same in firefox and webkit)
+
+## the note outlives a listener's move out, chromium, firefox, webkit
+   Test Files  1 passed (1)
+        Tests  80 passed | 2 skipped (82)
+  (the same in firefox and webkit)

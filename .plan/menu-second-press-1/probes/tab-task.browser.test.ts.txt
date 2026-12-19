@@ -1,0 +1,92 @@
+// The architect's probe for the ruling on proof-5 and proof-6 of #841's second recheck, at 3913f13c9: the reviewer's
+// ../../reviews/menu-second-press-1/probes/listener-position.browser.test.ts.txt, with a listener on the document after the menu's, and
+// Tab through content that a composing element slots into the menu. Copied into packages/material-x/tests/menu/ to run, and removed
+// after. Its one row fails on purpose, to print.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+import { addMenuListeners } from './menu-opener.ts';
+
+const C = commands as any;
+const out: string[] = [];
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settle = async () => { await nextFrame(); await nextFrame(); await wait(60); };
+const $ = (s: string): any => document.querySelector(s);
+const open = (s: string) => ($(s).matches(':popover-open') ? 'open' : 'closed');
+const deep = (): string => { let a: any = document.activeElement; const names: string[] = []; while (a) { names.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return names.join('>'); };
+const fin = async () => { for (let i = 0; i < 3; i++) { for (const m of document.querySelectorAll('mx-menu')) m.getAnimations().forEach((a) => a.finish()); await nextFrame(); } };
+const boxOf = (e: any) => (e.shadowRoot?.querySelector('[part~="impl"]') ?? e).getBoundingClientRect();
+const at = (e: any): [number, number] => { const b = boxOf(e); return [b.x + b.width / 2, b.y + b.height / 2]; };
+const press = async (e: any, { button = 'left', hover = 0, hold = 0 } = {}) => {
+  const [x, y] = at(typeof e === 'string' ? $(e) : e);
+  await commands.pointerMove(x, y, 2); if (hover) await wait(hover);
+  await C.pointerPress(x, y, button); if (hold) await wait(hold);
+  await C.pointerRelease(button); await settle(); await fin();
+};
+const key = async (k: string) => { await userEvent.keyboard(k); await settle(); };
+const AWAY = 'position:absolute;top:100px;left:300px';
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+const INV = { popovertarget: 'popovertarget="m"', commandfor: 'commandfor="m" command="toggle-popover"' } as const;
+const mount = async (html: string) => { await commands.pointerMove(5, 700, 1); document.body.innerHTML = html; await settle(); };
+const basic = (inv = INV.popovertarget, { slotted = '', attrs = '', after = '<button id="after">After</button><button id="last">Last</button>' } = {}) =>
+  mount('<button id="before">Before</button><div style="' + AWAY + '"><button id="b" ' + inv + '>Edit</button>' + after + '</div><mx-menu id="m" ' + attrs + '>' + ITEMS + slotted + '</mx-menu>');
+const state = () => open('#m') + ' at ' + deep();
+const presses = async (e: any, n: number, opt = {}) => { const s: string[] = []; for (let i = 0; i < n; i++) { await press(e, opt); s.push(state()); } return s.join(' | '); };
+const read = async (name: string, act: () => Promise<string>) => { let r: string; try { r = await act(); } catch (error) { r = 'ERROR ' + String(error).slice(0, 200); } out.push(name + ': ' + r); };
+
+it('reads', { timeout: 600000 }, async () => {
+  const S = '<button id="s">S</button><button id="s2">S2</button>';
+  // Where the listener is: on the menu after its own listener, on the item that has focus (before the host's bubbling), and on the
+  // document's capture (before the host).
+  const where = {
+    'on the menu': (f: any, o: any) => $('#m').addEventListener('keydown', f, o),
+    'on the item that has focus': (f: any, o: any) => $('#one').addEventListener('keydown', f, o),
+    'on the document, capturing': (f: any, o: any) => document.addEventListener('keydown', f, { ...o, capture: true }),
+  } as const;
+  for (const [w, add] of Object.entries(where)) for (const [name, to] of [['to the last button in slotted content', '#s2'], ['to a button outside', '#after']] as const)
+    await read('a listener ' + w + ' moves focus ' + name + ', not cancelled, then four presses on the button', async () => {
+      await basic(INV.popovertarget, { slotted: S }); await press('#b'); const a = state();
+      const stop = new AbortController(); add(() => { $(to).focus(); }, { signal: stop.signal });
+      await key('{Tab}'); stop.abort(); await wait(100); const t = state();
+      return a + ' | ' + t + ' | ' + await presses('#b', 4);
+    });
+  // A move of focus after the Tab has moved it inside the menu, in the same task: a focusin listener on the element that takes it, or
+  // on the menu, after the menu's own.
+  for (const [w, sel] of [['there', '#s'], ['on the menu', '#m']] as const) for (const [name, how] of [['synchronously', (f: () => void) => f()], ['in a microtask', (f: () => void) => queueMicrotask(f)]] as const)
+    await read('Tab moves focus inside, and a focusin listener ' + w + ' moves it outside ' + name + ', then two presses on the button', async () => {
+      await basic(INV.popovertarget, { slotted: S }); await press('#b'); const a = state();
+      const stop = new AbortController(); $(sel).addEventListener('focusin', () => { how(() => $('#after').focus()); }, { signal: stop.signal, once: true });
+      await key('{Tab}'); stop.abort(); await wait(100); const t = state();
+      return a + ' | ' + t + ' | ' + await presses('#b', 2);
+    });
+  // A listener on the document, bubbling, after the menu's own.
+  for (const [name, to] of [['to the last button in slotted content', '#s2'], ['to a button outside', '#after']] as const)
+    await read('a listener on the document, bubbling, moves focus ' + name + ', not cancelled, then four presses on the button', async () => {
+      await basic(INV.popovertarget, { slotted: S }); await press('#b'); const a = state();
+      const stop = new AbortController(); document.addEventListener('keydown', () => { $(to).focus(); }, { signal: stop.signal });
+      await key('{Tab}'); stop.abort(); await wait(100); const t = state();
+      return a + ' | ' + t + ' | ' + await presses('#b', 4);
+    });
+  // Content that a composing element slots into the menu through its own slot: two buttons, and Tab from the first and then from the
+  // second. "f1" and "f2" are the buttons, and "after" the button after the composing element.
+  if (!customElements.get('probe-composing')) customElements.define('probe-composing', class extends HTMLElement {
+    constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<mx-menu id="cm"><slot></slot></mx-menu>'; }
+  });
+  await read('Tab from foreign content to foreign content, then Tab out of it', async () => {
+    await mount('<probe-composing id="pc"><button id="f1">F1</button><button id="f2">F2</button></probe-composing><button id="after">After</button>');
+    const menu = $('#pc').shadowRoot.querySelector('mx-menu'); menu.showPopover(); await settle(); await fin(); $('#f1').focus(); await settle();
+    const st = () => (menu.matches(':popover-open') ? 'open' : 'closed') + ' at ' + deep();
+    const a = st(); await key('{Tab}'); const b = st(); await key('{Tab}'); return a + ' | ' + b + ' | ' + st();
+  });
+  throw new Error('ALL@@' + JSON.stringify(out) + '@@END');
+});

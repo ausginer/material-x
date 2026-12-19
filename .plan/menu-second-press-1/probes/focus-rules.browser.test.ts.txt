@@ -1,0 +1,208 @@
+// Probe for #786: what closes an open mx-menu, for each rule on focus that leaves
+// it. Copied into packages/material-x/tests/ to run with variants.patch.txt
+// applied, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/menu/menu.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import { nextFrame } from './browser.ts';
+import { addMenuListeners } from './menu/menu-opener.ts';
+
+const VARIANTS = ['today', 'none', 'tab', 'tab-no-keyup', 'source', 'source-no-tab'];
+const out = (title: string, lines: readonly string[]) => console.log('\n== ' + server.browser + ' | ' + title + '\n' + lines.join('\n'));
+const settle = async () => { await nextFrame(); await nextFrame(); await new Promise((r) => { setTimeout(r, 80); }); };
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const name = (e: Element | null | undefined) => e ? (e.id || e.localName) : String(e);
+const active = () => name(document.activeElement);
+
+type Way = 'popovertarget' | 'commandfor' | 'listeners' | 'mx-button';
+const setUp = async (variant: string, way: Way = 'popovertarget', { popover = '', slotted = '' } = {}) => {
+  (globalThis as any).VARIANT = variant;
+  const attrs = way === 'popovertarget' ? 'popovertarget="m"' : way === 'commandfor' ? 'commandfor="m" command="toggle-popover"' : '';
+  const opener = way === 'mx-button' ? '<mx-button id="a">Open</mx-button>' : '<button id="a" ' + attrs + '><span id="inner">Open</span></button>';
+  document.body.innerHTML = '<style>#a::part(impl) { anchor-name: --p; } #a { anchor-name: --p; } mx-button#a { anchor-name: none; } #m { position-anchor: --p; }</style>'
+    + '<div style="position: absolute; top: 20px; left: 400px"><button id="before">Before</button></div>'
+    + '<div style="position: absolute; top: 100px; left: 200px">' + opener + '</div>'
+    + '<mx-menu id="m" aria-label="Menu" ' + popover + '><mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>' + slotted + '</mx-menu>'
+    + '<div style="position: absolute; top: 20px; left: 600px"><button id="after">After</button> <input id="field" size="5"> <iframe id="frame" srcdoc="<button>In the frame</button>" width="120" height="60"></iframe></div>';
+  const a = $('#a');
+  const m = $('#m');
+  if (way === 'mx-button' || way === 'listeners') addMenuListeners(a, m, 'click');
+  const log: string[] = [];
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'click']) a.addEventListener(type, () => log.push(type), { capture: true });
+  for (const type of ['focusin', 'focusout']) m.addEventListener(type, (e) => log.push(type + ' related ' + name((e as FocusEvent).relatedTarget as Element)));
+  m.addEventListener('beforetoggle', (e) => log.push('menu ' + (e as ToggleEvent).newState));
+  await settle();
+  return { a, m, log };
+};
+const word = () => ($('#m').matches(':popover-open') ? 'open' : 'closed');
+const down = async (s: string) => { const b = ($(s).shadowRoot?.querySelector('[part~="impl"]') ?? $(s)).getBoundingClientRect(); await commands.pointerPress(b.x + b.width / 2, b.y + b.height / 2); };
+const press = async (s: string, hold = 0) => { await down(s); if (hold) await new Promise((r) => { setTimeout(r, hold); }); await commands.pointerRelease(); await settle(); };
+
+it('reads a second press', async () => {
+  const lines: string[] = [];
+  for (const variant of VARIANTS) {
+    for (const way of ['popovertarget', 'commandfor', 'listeners', 'mx-button'] as const) {
+      for (const hold of [0, 300]) {
+        const { log } = await setUp(variant, way);
+        await press('#a');
+        const first = word();
+        log.length = 0;
+        await press('#a', hold);
+        const second = word();
+        const events = log.join(', ');
+        const focus = active();
+        await press('#a');
+        lines.push([variant, way, 'held ' + hold, 'after 1, 2, 3: ' + [first, second, word()].join(', '), 'focus after 2: ' + focus, 'focus after 3: ' + active(), events].join(' | '));
+      }
+    }
+  }
+  out('second press', lines);
+}, 300_000);
+
+it('reads a quick second press many times', async () => {
+  const lines: string[] = [];
+  for (const variant of ['today', 'tab', 'source']) for (const way of ['popovertarget', 'commandfor', 'mx-button'] as const) {
+    const seen: Record<string, number> = {};
+    for (let i = 0; i < 25; i++) {
+      await setUp(variant, way);
+      await press('#a');
+      const first = word();
+      await press('#a');
+      const key = first + ' then ' + word() + ', focus ' + active();
+      seen[key] = (seen[key] ?? 0) + 1;
+    }
+    lines.push(variant + ' | ' + way + ' | ' + JSON.stringify(seen));
+  }
+  out('25 quick second presses', lines);
+}, 300_000);
+
+it('reads Tab', async () => {
+  const lines: string[] = [];
+  const slotted = '<div><button id="nested">Nested</button></div>';
+  for (const variant of VARIANTS) for (const way of ['popovertarget', 'mx-button'] as const) for (const [label, html] of [['items alone', ''], ['a slotted button', slotted]] as const) {
+    const steps: string[] = [];
+    for (const keys of ['{Tab}', '{Shift>}{Tab}{/Shift}']) {
+      await setUp(variant, way, { slotted: html });
+      await press('#a');
+      const from = active();
+      await userEvent.keyboard(keys);
+      await settle();
+      const one = word() + ' at ' + active();
+      await userEvent.keyboard(keys);
+      await settle();
+      steps.push((keys === '{Tab}' ? 'Tab' : 'Shift+Tab') + ' from ' + from + ': ' + one + ', again: ' + word() + ' at ' + active());
+    }
+    lines.push([variant, way, label, ...steps].join(' | '));
+  }
+  out('Tab', lines);
+}, 300_000);
+
+it('reads focus and presses elsewhere', async () => {
+  const lines: string[] = [];
+  for (const variant of VARIANTS) for (const popover of ['', 'popover="manual"']) {
+    const say = (what: string) => lines.push([variant, popover || 'auto', what].join(' | '));
+    const start = async (way: Way = 'popovertarget') => { const s = await setUp(variant, way, { popover }); await press('#a'); return s; };
+    for (const target of ['#after', '#field', '#frame']) {
+      await start(); await press(target);
+      say('a press on ' + target + ': ' + word() + ', focus ' + active());
+    }
+    await start(); await down('#after'); await commands.pointerMove(900, 600, 4); await commands.pointerRelease(); await settle();
+    say('a press on #after, released elsewhere: ' + word() + ', focus ' + active());
+    await start(); await press('#a');
+    say('a second press on the button: ' + word() + ', focus ' + active());
+    await start('mx-button'); await press('#a');
+    say('a second press on mx-button with the documented listeners: ' + word() + ', focus ' + active());
+    for (const way of ['popovertarget', 'mx-button'] as const) {
+      await start(way); $('#after').focus(); await settle();
+      let text = way + ', after.focus(): ' + word();
+      await userEvent.keyboard('{Escape}'); await settle();
+      say(text + ', then Escape: ' + word() + ', focus ' + active());
+      await start(way); $('#a').focus(); await settle();
+      text = way + ', a.focus(): ' + word();
+      await userEvent.keyboard('{Enter}'); await settle();
+      text += ', then Enter: ' + word();
+      await userEvent.keyboard('{Enter}'); await settle();
+      say(text + ', then Enter again: ' + word() + ', focus ' + active());
+      await start(way); await down('#a'); await settle();
+      const held = word();
+      await commands.pointerMove(900, 600, 4); await commands.pointerRelease(); await settle();
+      text = way + ', a press on the button: while held ' + held + ', released elsewhere ' + word() + ' at ' + active();
+      await userEvent.keyboard('{Tab}'); await settle();
+      text += ', then Tab: ' + word() + ' at ' + active();
+      await start(way); await down('#a'); await commands.pointerMove(900, 600, 4); await commands.pointerRelease(); await settle();
+      await userEvent.keyboard('{Enter}'); await settle();
+      say(text + ' | or Enter: ' + word() + ' at ' + active());
+      // A page that keeps Tab, then a press on the button.
+      const { m } = await start(way);
+      m.addEventListener('keydown', (e) => { if (e.key === 'Tab') e.preventDefault(); });
+      await userEvent.keyboard('{Tab}'); await settle();
+      const kept = word() + ' at ' + active();
+      await press('#a');
+      say(way + ', a Tab that the page cancels: ' + kept + ', then a press on the button: ' + word());
+    }
+  }
+  out('elsewhere', lines);
+}, 600_000);
+
+it('reads the source and the tasks of Tab', async () => {
+  const lines: string[] = [];
+  for (const way of ['popovertarget', 'commandfor', 'mx-button'] as const) {
+    (globalThis as any).VARIANT = 'tab';
+    const { m } = await setUp('tab', way);
+    m.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'open') lines.push(way + ' | source in the event: ' + ('source' in e) + ', ' + name((e as any).source)); });
+    await press('#a');
+    let task = 0;
+    const bump = new MessageChannel();
+    bump.port1.onmessage = () => { task += 1; };
+    const seen: string[] = [];
+    for (const type of ['keydown', 'keypress', 'focusout', 'focusin', 'keyup']) document.addEventListener(type, (e) => { seen.push(type + ' at ' + name(e.target as Element) + ' in task ' + task); bump.port2.postMessage(0); }, { capture: true });
+    await userEvent.keyboard('{Tab}');
+    await settle();
+    lines.push(way + ' | ' + seen.join(', '));
+  }
+  out('source and tasks', lines);
+});
+
+it.runIf(server.browser === 'chromium')('reads a tap and a pen', async () => {
+  const lines: string[] = [];
+  for (const variant of ['today', 'tab', 'source']) for (const way of ['popovertarget', 'commandfor', 'mx-button'] as const) for (const kind of ['touch', 'pen'] as const) {
+    const { log } = await setUp(variant, way);
+    const states: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      const b = ($('#a').shadowRoot?.querySelector('[part~="impl"]') ?? $('#a')).getBoundingClientRect();
+      const x = b.x + b.width / 2; const y = b.y + b.height / 2;
+      if (i === 1) log.length = 0;
+      if (kind === 'touch') { await commands.touch('touchStart', [x, y]); await commands.touch('touchEnd'); } else { await commands.pen('down', x, y); await commands.pen('up', x, y); }
+      await new Promise((r) => { setTimeout(r, 400); });
+      states.push(word() + ' at ' + active());
+      if (i === 1) states.push('(' + log.join(', ') + ')');
+    }
+    lines.push([variant, way, kind, states.join(', ')].join(' | '));
+  }
+  out('tap and pen', lines);
+}, 120_000);
+
+it('reads a second press on mx-select', async () => {
+  const lines: string[] = [];
+  for (const variant of ['today', 'tab']) for (const kind of ['mouse', 'touch', 'pen'] as const) {
+    if (kind !== 'mouse' && server.browser !== 'chromium') continue;
+    (globalThis as any).VARIANT = variant;
+    document.body.innerHTML = '<div style="position: absolute; top: 100px; left: 200px"><mx-select id="s"><span slot="label">Pick</span><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select></div><button id="x">X</button>';
+    await settle();
+    const s = $('#s');
+    const isOpen = () => (s.matches(':state(open)') ? 'open' : 'closed');
+    const states: string[] = [];
+    const b = s.getBoundingClientRect(); const x = b.x + 40; const y = b.y + 20;
+    for (let i = 0; i < 3; i++) {
+      if (kind === 'mouse') { await commands.pointerPress(x, y); await commands.pointerRelease(); } else if (kind === 'touch') { await commands.touch('touchStart', [x, y]); await commands.touch('touchEnd'); } else { await commands.pen('down', x, y); await commands.pen('up', x, y); }
+      await new Promise((r) => { setTimeout(r, 400); });
+      states.push(isOpen());
+    }
+    await userEvent.keyboard('{Tab}'); await settle();
+    lines.push([variant, kind, 'after 1, 2, 3: ' + states.join(', '), 'Tab: ' + isOpen() + ' at ' + active()].join(' | '));
+  }
+  out('mx-select', lines);
+}, 120_000);

@@ -1,0 +1,67 @@
+// Reviewer's second probe of #841 for #786: what closes an open mx-menu, in compositions and by each way out. Copied into
+// packages/material-x/tests/menu/ to run, and removed after. Its one row fails on purpose, to print.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+import { addMenuListeners } from './menu-opener.ts';
+
+const C = commands as any;
+const out: string[] = [];
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settle = async () => { await nextFrame(); await nextFrame(); await wait(60); };
+const $ = (s: string): any => document.querySelector(s);
+const open = (s: string) => ($(s).matches(':popover-open') ? 'open' : 'closed');
+const deep = (): string => { let a: any = document.activeElement; const names: string[] = []; while (a) { names.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return names.join('>'); };
+const fin = async () => { for (let i = 0; i < 3; i++) { for (const m of document.querySelectorAll('mx-menu')) m.getAnimations().forEach((a) => a.finish()); await nextFrame(); } };
+const boxOf = (e: any) => (e.shadowRoot?.querySelector('[part~="impl"]') ?? e).getBoundingClientRect();
+const at = (e: any): [number, number] => { const b = boxOf(e); return [b.x + b.width / 2, b.y + b.height / 2]; };
+const press = async (e: any, { button = 'left', hover = 0, hold = 0 } = {}) => {
+  const [x, y] = at(typeof e === 'string' ? $(e) : e);
+  await commands.pointerMove(x, y, 2); if (hover) await wait(hover);
+  await C.pointerPress(x, y, button); if (hold) await wait(hold);
+  await C.pointerRelease(button); await settle(); await fin();
+};
+const key = async (k: string) => { await userEvent.keyboard(k); await settle(); };
+const AWAY = 'position:absolute;top:100px;left:300px';
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+const INV = { popovertarget: 'popovertarget="m"', commandfor: 'commandfor="m" command="toggle-popover"' } as const;
+const mount = async (html: string) => { await commands.pointerMove(5, 700, 1); document.body.innerHTML = html; await settle(); };
+const basic = (inv = INV.popovertarget, { slotted = '', attrs = '', after = '<button id="after">After</button><button id="last">Last</button>' } = {}) =>
+  mount('<button id="before">Before</button><div style="' + AWAY + '"><button id="b" ' + inv + '>Edit</button>' + after + '</div><mx-menu id="m" ' + attrs + '>' + ITEMS + slotted + '</mx-menu>');
+const state = () => open('#m') + ' at ' + deep();
+const presses = async (e: any, n: number, opt = {}) => { const s: string[] = []; for (let i = 0; i < n; i++) { await press(e, opt); s.push(state()); } return s.join(' | '); };
+const read = async (name: string, act: () => Promise<string>) => { let r: string; try { r = await act(); } catch (error) { r = 'ERROR ' + String(error).slice(0, 200); } out.push(name + ': ' + r); };
+
+it('reads', { timeout: 600000 }, async () => {
+  // The tooltip is open when the second press begins.
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) await read(tag + ', whether it is open at each pointerdown, and the menu after', async () => {
+    await mount('<div style="' + AWAY + '"><' + tag + '><button id="b" popovertarget="m">Edit</button><span slot="supporting-text">Text</span></' + tag + '></div><mx-menu id="m">' + ITEMS + '</mx-menu>');
+    const s: string[] = []; $('#b').addEventListener('pointerdown', () => { s.push('tooltip ' + ($(tag).open ? 'open' : 'closed') + ', menu ' + open('#m')); }, { capture: true });
+    for (let i = 0; i < 4; i++) { await press('#b', { hover: 700 }); s.push('after ' + state()); await commands.pointerMove(5, 700, 1); await wait(50); } return s.join(' | ');
+  });
+  // Tab to a frame, with the events.
+  for (const k of ['{Tab}', '{Shift>}{Tab}{/Shift}']) await read(k + ' to a frame, with the menu\'s focusout', async () => {
+    const frame = '<iframe id="frame" srcdoc="<button>In</button>" width="100" height="50"></iframe>';
+    await mount('<div style="' + AWAY + '">' + (k === '{Tab}' ? '' : frame) + '<button id="b" popovertarget="m" ' + (k === '{Tab}' ? '' : 'tabindex="-1"') + '>Edit</button>' + (k === '{Tab}' ? frame : '') + '<button id="after">After</button></div><mx-menu id="m">' + ITEMS + '</mx-menu>'); await wait(300);
+    await press('#b'); const s: string[] = []; $('#m').addEventListener('focusout', (e: FocusEvent) => s.push('relatedTarget ' + ((e.relatedTarget as any)?.id ?? e.relatedTarget))); await key(k); await wait(300); s.push(state() + ', in the frame: ' + $('#frame').contentDocument.activeElement.localName); await key('{Tab}'); s.push('another Tab ' + state()); return s.join(' | ');
+  });
+  // The search view, each way out from a new view, with mx-menu and with a plain popover.
+  for (const m of ['mx-menu', 'div popover']) for (const how of ['Tab', 'Shift+Tab', 'Escape', 'field']) await read('mx-search-view, ' + m + ' in its trail, ' + how, async () => {
+    const el = m === 'mx-menu' ? '<mx-menu id="m">' + ITEMS + '</mx-menu>' : '<div id="m" popover><button id="one" autofocus>One</button></div>';
+    await mount('<mx-search-view id="v" placeholder="Search"><div slot="trail"><button id="b" popovertarget="m">Edit</button><button id="after">After</button>' + el + '</div></mx-search-view>'); $('#v').showModal(); await wait(500);
+    await press('#b'); const a = state(); if (how === 'field') await press($('#v').shadowRoot.querySelector('input')); else await key(how === 'Tab' ? '{Tab}' : how === 'Escape' ? '{Escape}' : '{Shift>}{Tab}{/Shift}');
+    return a + ' | ' + state() + ', view ' + ($('#v').shadowRoot.querySelector('dialog').open ? 'open' : 'closed');
+  });
+  await read('a native dialog, mx-menu, Tab', async () => { await mount('<dialog id="v"><button id="b" popovertarget="m">Edit</button><button id="after">After</button><mx-menu id="m">' + ITEMS + '</mx-menu></dialog>'); $('#v').showModal(); await settle(); const s = [await presses('#b', 3)]; await key('{Tab}'); s.push(state()); return s.join(' | '); });
+  throw new Error('ALL@@' + JSON.stringify(out) + '@@END');
+});

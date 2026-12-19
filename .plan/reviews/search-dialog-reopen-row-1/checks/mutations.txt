@@ -1,0 +1,45 @@
+### chromium M0 unmutated
+ ✓ tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ ✓ tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  2 passed (2)
+      Tests  177 passed (177)
+### chromium M8 (#808): the element isn't hidden after a read, and has no box between reads
+ ✓ tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ × tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ FAIL  |browser (chromium)| tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 176 passed (177)
+### chromium K (#808, the row that stays): the element is shown when the view connects and kept shown, with a box only during a read
+ × tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ × tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ FAIL  |browser (chromium)| tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ FAIL  |browser (chromium)| tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 175 passed (177)
+?? .plan/reviews/search-dialog-reopen-row-1/### firefox M8 (#808): the element isn't hidden after a read, and has no box between reads
+ ✓ tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ × tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ FAIL  |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 176 passed (177)
+### firefox K (#808, the row that stays): the element is shown when the view connects and kept shown, with a box only during a read
+ × tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ × tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ FAIL  |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ FAIL  |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 175 passed (177)
+?? .plan/reviews/search-dialog-reopen-row-1/### webkit M8 (#808): the element isn't hidden after a read, and has no box between reads
+ ✓ tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ × tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ FAIL  |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed | 1 skipped (177)
+### webkit K (#808, the row that stays): the element is shown when the view connects and kept shown, with a box only during a read
+ × tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ × tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ FAIL  |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:652 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+ FAIL  |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:663 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it, when the dialog opens again
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 174 passed | 1 skipped (177)
+?? .plan/reviews/search-dialog-reopen-row-1/

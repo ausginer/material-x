@@ -1,0 +1,8 @@
+# probes/parsed-styles.ts.txt, read by the implementer on 2026-12-19, in Playwright's WebKit 27.2.
+# The first contentful paint in ms, two loads, of a page with a closed popover whose style has
+# anchor(), and an image that is never answered, by where the style and the popover come from.
+style element                                           never never
+constructed sheet adopted by the document in head       never never
+style element added by script after parse               7 5
+content and style element inserted by module            36 9
+inline style in parsed html, then attribute style       never never

@@ -1,0 +1,158 @@
+// Reviewer's probe of #841 for #786: what closes an open mx-menu, in compositions and by each way out. Copied into
+// packages/material-x/tests/menu/ to run, and removed after. Its one row fails on purpose, to print.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+import { addMenuListeners } from './menu-opener.ts';
+
+const C = commands as any;
+const out: string[] = [];
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settle = async () => { await nextFrame(); await nextFrame(); await wait(60); };
+const $ = (s: string): any => document.querySelector(s);
+const open = (s: string) => ($(s).matches(':popover-open') ? 'open' : 'closed');
+const deep = (): string => { let a: any = document.activeElement; const names: string[] = []; while (a) { names.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return names.join('>'); };
+const fin = async () => { for (let i = 0; i < 3; i++) { for (const m of document.querySelectorAll('mx-menu')) m.getAnimations().forEach((a) => a.finish()); await nextFrame(); } };
+const boxOf = (e: any) => (e.shadowRoot?.querySelector('[part~="impl"]') ?? e).getBoundingClientRect();
+const at = (e: any): [number, number] => { const b = boxOf(e); return [b.x + b.width / 2, b.y + b.height / 2]; };
+const press = async (e: any, { button = 'left', hover = 0, hold = 0 } = {}) => {
+  const [x, y] = at(typeof e === 'string' ? $(e) : e);
+  await commands.pointerMove(x, y, 2); if (hover) await wait(hover);
+  await C.pointerPress(x, y, button); if (hold) await wait(hold);
+  await C.pointerRelease(button); await settle(); await fin();
+};
+const key = async (k: string) => { await userEvent.keyboard(k); await settle(); };
+const AWAY = 'position:absolute;top:100px;left:300px';
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+const INV = { popovertarget: 'popovertarget="m"', commandfor: 'commandfor="m" command="toggle-popover"' } as const;
+const mount = async (html: string) => { await commands.pointerMove(5, 700, 1); document.body.innerHTML = html; await settle(); };
+const basic = (inv = INV.popovertarget, { slotted = '', attrs = '', after = '<button id="after">After</button><button id="last">Last</button>' } = {}) =>
+  mount('<button id="before">Before</button><div style="' + AWAY + '"><button id="b" ' + inv + '>Edit</button>' + after + '</div><mx-menu id="m" ' + attrs + '>' + ITEMS + slotted + '</mx-menu>');
+const state = () => open('#m') + ' at ' + deep();
+const presses = async (e: any, n: number, opt = {}) => { const s: string[] = []; for (let i = 0; i < n; i++) { await press(e, opt); s.push(state()); } return s.join(' | '); };
+const read = async (name: string, act: () => Promise<string>) => { let r: string; try { r = await act(); } catch (error) { r = 'ERROR ' + String(error).slice(0, 200); } out.push(name + ': ' + r); };
+
+it('reads', { timeout: 600000 }, async () => {
+  // 1. A second press.
+  for (const inv of ['popovertarget', 'commandfor'] as const) {
+    await read(inv + ', 4 presses', async () => { await basic(INV[inv]); return await presses('#b', 4); });
+    await read(inv + ', 20 pairs', async () => { const seen: any = {}; for (let i = 0; i < 20; i++) { await basic(INV[inv]); await press('#b'); const a = open('#m'); await press('#b'); const k = a + ',' + state(); seen[k] = (seen[k] ?? 0) + 1; } return JSON.stringify(seen); });
+    await read(inv + ', second held 600ms', async () => { await basic(INV[inv]); await press('#b'); await press('#b', { hold: 600 }); return state(); });
+    await read(inv + ', opened by Enter, then a press', async () => { await basic(INV[inv]); $('#b').focus(); await key('{Enter}'); await fin(); const a = state(); await press('#b'); return a + ' | ' + state(); });
+    await read(inv + ', a plain div popover, 3 presses', async () => { await mount('<div style="' + AWAY + '"><button id="b" ' + INV[inv] + '>Edit</button></div><div id="m" popover><button id="one">One</button></div>'); return await presses('#b', 3); });
+  }
+  // 2. Tooltips on the button.
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip', 'mx-rich-tooltip persistent']) for (const inv of ['popovertarget', 'commandfor'] as const) for (const hover of [0, 450]) {
+    await read(tag + ' around a ' + inv + ' button, hover ' + hover, async () => {
+      const name = tag.split(' ')[0];
+      await mount('<div style="' + AWAY + '"><' + tag + '><button id="b" ' + INV[inv] + '>Edit</button><span slot="supporting-text">Text</span></' + name + '></div><mx-menu id="m">' + ITEMS + '</mx-menu>');
+      const s: string[] = []; for (let i = 0; i < 4; i++) { await press('#b', { hover }); s.push(state() + ', tooltip ' + ($(name!).open ? 'open' : 'closed')); await commands.pointerMove(5, 700, 1); }
+      return s.join(' | ');
+    });
+  }
+  await read('mx-tooltip around the button, Shift+Tab from an item', async () => {
+    await mount('<div style="' + AWAY + '"><mx-tooltip><button id="b" popovertarget="m">Edit</button><span slot="supporting-text">Text</span></mx-tooltip></div><mx-menu id="m">' + ITEMS + '</mx-menu>');
+    await press('#b'); await key('{Shift>}{Tab}{/Shift}'); return state() + ', tooltip ' + $('mx-tooltip').open;
+  });
+  // 3. The package's openers with the documented listeners.
+  for (const [tag, action] of [['mx-button', 'click'], ['mx-assist-chip', 'click'], ['mx-split-button', 'secondaryaction']] as const) {
+    const setUp = async () => { await mount('<style>#b::part(impl){anchor-name:--o}#m{position-anchor:--o}</style><div style="' + AWAY + '"><' + tag + ' id="b">Save</' + tag + '><button id="after">After</button></div><mx-menu id="m">' + ITEMS + '</mx-menu>'); addMenuListeners($('#b'), $('#m'), action); };
+    const target = () => (tag === 'mx-split-button' ? $('#b').shadowRoot.querySelector('[part="trailing"]') : $('#b'));
+    await read(tag + ', 4 presses', async () => { await setUp(); return await presses(target(), 4); });
+    await read(tag + ', Tab and Shift+Tab', async () => { const s: string[] = []; for (const k of ['{Tab}', '{Shift>}{Tab}{/Shift}']) { await setUp(); await press(target()); await key(k); s.push(state()); } return s.join(' | '); });
+  }
+  await read('mx-split-button, a press on the leading button with the menu open', async () => { await mount('<div style="' + AWAY + '"><mx-split-button id="b">Save</mx-split-button></div><mx-menu id="m">' + ITEMS + '</mx-menu>'); addMenuListeners($('#b'), $('#m'), 'secondaryaction'); const r = $('#b').shadowRoot; await press(r.querySelector('[part="trailing"]')); const a = state(); await press(r.querySelector('[part="leading"]')); return a + ' | ' + state(); });
+  // 4. A select, alone and in a menu.
+  const SEL = '<mx-select id="s" style="inline-size:200px"><span slot="label">Pick</span><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select>';
+  const sel = () => ($('#s').matches(':state(open)') ? 'open' : 'closed');
+  const pressAt = async (e: any, dx: number, dy: number) => { const b = e.getBoundingClientRect(); await commands.pointerPress(b.x + dx, b.y + dy); await commands.pointerRelease(); await settle(); };
+  await read('mx-select, 4 presses, Tab, press elsewhere, script focus', async () => {
+    await mount('<div style="' + AWAY + '">' + SEL + '<button id="after">After</button></div>'); const s: string[] = [];
+    for (let i = 0; i < 4; i++) { await pressAt($('#s'), 40, 20); s.push(sel()); }
+    await pressAt($('#s'), 40, 20); s.push('reopened ' + sel()); await key('{Tab}'); s.push('Tab ' + sel() + ' at ' + deep());
+    await pressAt($('#s'), 40, 20); s.push('reopened ' + sel()); $('#after').focus(); await settle(); s.push('script ' + sel());
+    await pressAt($('#s'), 40, 20); s.push('reopened ' + sel()); await commands.pointerPress(900, 600); await commands.pointerRelease(); await settle(); s.push('elsewhere ' + sel()); return s.join(', ');
+  });
+  await read('mx-select slotted in a menu', async () => {
+    await basic(INV.popovertarget, { slotted: SEL }); await press('#b'); const s = [state()];
+    await pressAt($('#s'), 40, 20); await wait(300); s.push('press on the select: menu ' + state() + ', select ' + sel());
+    await pressAt(document.querySelectorAll('mx-option')[1], 20, 10); s.push('press on an option: menu ' + state() + ', select ' + sel());
+    await pressAt($('#s'), 40, 20); s.push('select ' + sel()); await key('{Tab}'); s.push('Tab: menu ' + state() + ', select ' + sel()); return s.join(' | ');
+  });
+  // 5. The search view.
+  for (const layout of ['', 'layout="docked"']) for (const where of ['trail', 'results']) {
+    const html = (w: string) => (w === where ? '<div ' + (w === 'trail' ? 'slot="trail"' : '') + '><button id="b" popovertarget="m">Edit</button><button id="after">After</button><mx-menu id="m">' + ITEMS + '</mx-menu></div>' : '');
+    const setUp = async () => { await mount('<div style="position:absolute;top:40px;left:400px;inline-size:300px;block-size:50px;anchor-name:--bar"></div><style>#v::part(impl){position-anchor:--bar}</style><mx-search-view id="v" placeholder="Search" ' + layout + '>' + html('trail') + html('results') + '</mx-search-view>'); $('#v').showModal(); await wait(500); };
+    const dialog = () => ($('#v').shadowRoot.querySelector('dialog').open ? 'view open' : 'view closed');
+    await read('mx-search-view ' + layout + ', a menu in its ' + where, async () => { const s: string[] = []; await setUp(); s.push(await presses('#b', 3)); s.push(dialog()); await key('{Tab}'); s.push('Tab ' + state() + ', ' + dialog()); await press('#b'); await key('{Escape}'); s.push('Escape ' + state() + ', ' + dialog()); await press('#b'); await press($('#v').shadowRoot.querySelector('input')); s.push('press on the field ' + state() + ', ' + dialog()); return s.join(' | '); });
+  }
+  // 6. Menus in menus.
+  const nested = async (place: 'child' | 'sibling') => {
+    const inner = '<mx-menu id="inner"><mx-menu-item id="i1">I1</mx-menu-item><mx-menu-item id="i2">I2</mx-menu-item></mx-menu>';
+    await mount('<div style="' + AWAY + '"><button id="b" popovertarget="m">Edit</button><button id="after">After</button></div><mx-menu id="m">' + ITEMS + '<div><button id="more" popovertarget="inner">More</button>' + (place === 'child' ? inner : '') + '</div></mx-menu>' + (place === 'sibling' ? inner : ''));
+    await press('#b'); await press('#more');
+  };
+  const both = () => 'outer ' + open('#m') + ', inner ' + open('#inner') + ' at ' + deep();
+  for (const place of ['child', 'sibling'] as const) {
+    await read('a menu in a menu, ' + place, async () => {
+      const s: string[] = []; await nested(place); s.push('opened ' + both()); await press('#more'); s.push('second press ' + both());
+      await nested(place); await key('{Escape}'); s.push('Escape ' + both());
+      await nested(place); await key('{Shift>}{Tab}{/Shift}'); s.push('Shift+Tab ' + both());
+      await nested(place); await key('{Tab}'); s.push('Tab ' + both());
+      await nested(place); await press('#i1'); s.push('inner item ' + both());
+      await nested(place); await press('#after'); s.push('press outside ' + both());
+      await nested(place); await press('#one'); s.push('outer item ' + both());
+      return s.join(' | ');
+    });
+  }
+  await read('two menus, a press on the other button', async () => { await mount('<div style="' + AWAY + '"><button id="b" popovertarget="m">A</button></div><div style="position:absolute;top:100px;left:600px"><button id="b2" popovertarget="n">B</button></div><mx-menu id="m">' + ITEMS + '</mx-menu><mx-menu id="n"><mx-menu-item id="n1">N</mx-menu-item></mx-menu>'); const s: string[] = []; const r = () => 'A ' + open('#m') + ', B ' + open('#n') + ' at ' + deep(); await press('#b'); s.push(r()); await press('#b2'); s.push(r()); await press('#b2'); s.push(r()); return s.join(' | '); });
+  await read('two buttons of one menu', async () => { await basic(INV.popovertarget, { after: '<button id="b2" popovertarget="m">B2</button>' }); await press('#b'); await press('#b2'); return state(); });
+  // 7. Tab.
+  const FIELD = '<mx-text-field id="f"></mx-text-field>';
+  for (const [name, slotted] of [['a text field', FIELD], ['a textarea', '<textarea id="f"></textarea>'], ['a native select', '<select id="f"><option>1</option></select>'], ['a button two levels deep', '<div><p><button id="f">F</button></p></div>']] as const)
+    await read('Tab through ' + name + ' in the menu', async () => { await basic(INV.popovertarget, { slotted }); await press('#b'); const s: string[] = []; await key('{Tab}'); s.push(state()); await key('{Tab}'); s.push(state()); return s.join(' | '); });
+  await read('Tab to a frame', async () => { await basic(INV.popovertarget, { after: '<iframe id="frame" srcdoc="<button>In</button>" width="100" height="50"></iframe>' }); await wait(200); await press('#b'); await key('{Tab}'); return state(); });
+  await read('Tab with nothing after the button', async () => { await basic(INV.popovertarget, { after: '' }); await press('#b'); await key('{Tab}'); return state(); });
+  await read('Tab held, two repeats', async () => { await basic(INV.popovertarget, { slotted: '<div><button id="f">F</button></div>' }); await press('#b'); await key('{Tab>3/}'); return state(); });
+  await read('Tab whose keydown an item stops', async () => { await basic(); await press('#b'); $('#one').addEventListener('keydown', (e: Event) => e.stopPropagation()); await key('{Tab}'); return state(); });
+  await read('Tab, then the page returns focus to the item', async () => { await basic(); await press('#b'); $('#after').addEventListener('focus', () => $('#one').focus(), { once: true }); await key('{Tab}'); return state(); });
+  for (const inv of ['popovertarget', 'commandfor'] as const) await read(inv + ', Tab out, then 3 presses', async () => { await basic(INV[inv]); await press('#b'); await key('{Tab}'); const a = state(); return a + ' | ' + await presses('#b', 3); });
+  for (const [name, k, cancel] of [['a cancelled Tab', '{Tab}', true], ['Ctrl+Alt+Tab', '{Control>}{Alt>}{Tab}{/Alt}{/Control}', false]] as const) await read(name + ', then a press on the button, and focus by a script', async () => {
+    const s: string[] = []; for (const how of ['press', 'script'] as const) { await basic(); await press('#b'); if (cancel) $('#m').addEventListener('keydown', (e: Event) => e.preventDefault()); await key(k); if (how === 'press') await press('#b'); else { $('#after').focus(); await settle(); } s.push(how + ' ' + state()); } return s.join(' | '); });
+  // 8. Other ways out.
+  await read('script focus out, then Escape | a press elsewhere | a press on the button', async () => { const s: string[] = []; for (const how of ['Escape', 'elsewhere', 'button'] as const) { await basic(); await press('#b'); $('#after').focus(); await settle(); const a = state(); if (how === 'Escape') await key('{Escape}'); else await press(how === 'elsewhere' ? '#last' : '#b'); s.push(a + ', ' + how + ' ' + state()); } return s.join(' | '); });
+  await read('a press elsewhere, on a button | on the page', async () => { const s: string[] = []; await basic(); await press('#b'); await press('#after'); s.push(state()); await basic(); await press('#b'); await commands.pointerPress(900, 600); await commands.pointerRelease(); await settle(); s.push(state()); return s.join(' | '); });
+  for (const m of ['mx-menu', 'div popover']) await read('the right button, ' + m, async () => { const s: string[] = []; for (const t of ['#after', '#b']) { if (m === 'mx-menu') await basic(); else await mount('<div style="' + AWAY + '"><button id="b" popovertarget="m">Edit</button><button id="after">After</button></div><div id="m" popover>x</div>'); await press('#b'); await press(t, { button: 'right' }); s.push(t + ' ' + state()); } return s.join(' | '); });
+  await read('popover="manual": second press | press elsewhere | Escape | Tab', async () => { const s: string[] = []; for (const how of ['b', 'after', 'Escape', 'Tab']) { await basic(INV.popovertarget, { attrs: 'popover="manual"' }); await press('#b'); if (how === 'b' || how === 'after') await press('#' + how); else await key('{' + how + '}'); s.push(how + ' ' + state()); } return s.join(' | '); });
+  // 9. In a shadow tree.
+  await read('the button and the menu in a shadow tree', async () => {
+    const s: string[] = []; const setUp = async () => { await mount('<div style="' + AWAY + '" id="h"></div><button id="after">After</button>'); const r = $('#h').attachShadow({ mode: 'open' }); r.innerHTML = '<button id="sb" popovertarget="sm">Edit</button><mx-menu id="sm">' + ITEMS + '</mx-menu>'; await settle(); return r; };
+    const st = (r: any) => (r.querySelector('#sm').matches(':popover-open') ? 'open' : 'closed') + ' at ' + deep();
+    let r = await setUp(); for (let i = 0; i < 3; i++) { await press(r.querySelector('#sb')); s.push(st(r)); }
+    await key('{Tab}'); s.push('Tab ' + st(r)); r = await setUp(); await press(r.querySelector('#sb')); await key('{Shift>}{Tab}{/Shift}'); s.push('Shift+Tab ' + st(r)); return s.join(' | ');
+  });
+  // 10. Touch and pen.
+  const kinds = server.browser === 'chromium' ? ['touch', 'pen'] : C.tap && (globalThis as any).TAP !== false && navigator.maxTouchPoints >= 0 ? ['tap'] : [];
+  for (const kind of kinds) {
+    const tap = async (e: any) => { const [x, y] = at(typeof e === 'string' ? $(e) : e); if (kind === 'touch') { await C.touch('touchStart', [x, y]); await C.touch('touchEnd'); } else if (kind === 'pen') { await C.pen('down', x, y); await C.pen('up', x, y); } else await C.tap(x, y); await wait(400); await fin(); };
+    const types: string[] = [];
+    document.addEventListener('pointerdown', (e) => { types.push(e.pointerType); }, { capture: true });
+    for (const inv of ['popovertarget', 'commandfor'] as const) await read(kind + ', ' + inv + ', 4 times', async () => { await basic(INV[inv]); types.length = 0; const s: string[] = []; for (let i = 0; i < 4; i++) { await tap('#b'); s.push(state()); } return s.join(' | ') + ' (' + types.join(',') + ')'; });
+    await read(kind + ' elsewhere', async () => { await basic(); await tap('#b'); const a = state(); await tap('#after'); return a + ' | ' + state(); });
+    await read(kind + ' on mx-button with the listeners, 3 times', async () => { await mount('<div style="' + AWAY + '"><mx-button id="b">Save</mx-button></div><mx-menu id="m">' + ITEMS + '</mx-menu>'); addMenuListeners($('#b'), $('#m'), 'click'); const s: string[] = []; for (let i = 0; i < 3; i++) { await tap('#b'); s.push(state()); } return s.join(' | '); });
+    await read(kind + ' on a button in mx-tooltip, 4 times', async () => { await mount('<div style="' + AWAY + '"><mx-tooltip><button id="b" popovertarget="m">Edit</button><span slot="supporting-text">Text</span></mx-tooltip></div><mx-menu id="m">' + ITEMS + '</mx-menu>'); const s: string[] = []; for (let i = 0; i < 4; i++) { await tap('#b'); s.push(state()); } return s.join(' | '); });
+    await read(kind + ' on mx-select, 4 times', async () => { await mount('<div style="' + AWAY + '">' + SEL + '</div>'); const s: string[] = []; for (let i = 0; i < 4; i++) { await tap('#s'); s.push(sel()); } return s.join(' | '); });
+    await read(kind + ' on a button in slotted content', async () => { await basic(INV.popovertarget, { slotted: '<div><button id="f">F</button></div>' }); await tap('#b'); await tap('#f'); return state(); });
+  }
+  throw new Error('ALL@@' + JSON.stringify(out) + '@@END');
+});
