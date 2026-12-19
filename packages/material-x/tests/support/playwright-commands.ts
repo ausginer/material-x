@@ -55,6 +55,11 @@ commands.emulateReducedMotion = async (reduced) => {
   await playwright.emulateReducedMotion(reduced);
 };
 
+commands.readFirstContentfulPaint = async (html) => {
+  requireTag('readFirstContentfulPaint');
+  return await playwright.readFirstContentfulPaint(html);
+};
+
 commands.requestGC = async () => {
   requireTag('requestGC');
   await playwright.requestGC();

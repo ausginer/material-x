@@ -1,0 +1,21 @@
+
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+const require = createRequire(resolve('package.json'));
+const playwright = require('playwright');
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+const words = '<p>' + 'Some words of a page that a visitor reads. '.repeat(40) + '</p>';
+const small = (body, css='') => '<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial}' + css + '</style></head><body>' + words + body + '<img src="/late.png" width="50" height="50" alt=""></body></html>';
+const HOLD = '.h{position-area:top;width:100px;height:50px}.h:popover-open{position-try-fallbacks:flip-block;min-inline-size:anchor-size(width)}.h:not(:popover-open){animation:hold 1s step-end infinite}@keyframes hold{from{position-try-fallbacks:flip-block;min-inline-size:anchor-size(width)}}';
+function serve(page) { const s = createServer(async (q, r) => { if (q.url === '/late.png') { return; } r.writeHead(200,{'content-type':'text/html'}).end(page); }); return new Promise(f => s.listen(0,'127.0.0.1',()=>f({url:'http://127.0.0.1:'+s.address().port+'/', close(){s.closeAllConnections();s.close();}}))); }
+async function fcp(browser, url) { const c = await browser.newContext(); const p = await c.newPage(); await p.goto(url,{waitUntil:'commit'}); await sleep(1500); const at = await p.evaluate(()=>performance.getEntriesByName('first-contentful-paint')[0]?.startTime); await c.close(); return at===undefined?'never':Math.round(at); }
+const CLOSE = (hold) => '<!doctype html><style>body{margin:0;height:100vh}button{position:absolute;bottom:10px;left:10px;width:180px;anchor-name:--b}.h{position-anchor:--b;position-area:bottom span-right;margin:0;inset:auto;width:max-content;height:100px;opacity:0;transition:opacity 400ms linear, display 400ms allow-discrete, overlay 400ms allow-discrete}.h:popover-open{opacity:1;position-try-fallbacks:flip-block;min-inline-size:anchor-size(width)}' + (hold ? '.h:not(:popover-open){animation:hold 1s step-end infinite}@keyframes hold{from{position-try-fallbacks:flip-block;min-inline-size:anchor-size(width)}}' : '') + '@starting-style{.h:popover-open{opacity:0}}</style><button>b</button><div popover class="h">x</div>';
+async function closing(browser, html) { const c = await browser.newContext({viewport:{width:600,height:600}}); const p = await c.newPage(); await p.setContent(html); return await p.evaluate(async () => { const h = document.querySelector('.h'); h.showPopover(); await new Promise(f=>setTimeout(f,600)); const r = h.getBoundingClientRect(); h.hidePopover(); const boxes=[]; while (h.checkVisibility()) { const b = h.getBoundingClientRect(); boxes.push(Math.round(b.top)+','+Math.round(b.width)); await new Promise(requestAnimationFrame);} await new Promise(f=>setTimeout(f,100)); return {open: Math.round(r.top)+','+Math.round(r.width), closing: [...new Set(boxes)], frames: boxes.length, after: h.getAnimations().length}; }).finally(()=>c.close()); }
+for (const engine of ['webkit','chromium']) {
+  const browser = await playwright[engine].launch(); console.log(engine, browser.version());
+  if (engine === 'webkit') for (const [n, page] of Object.entries({ none: small(''), 'hold structure, closed': small('<div popover class="h"></div>', HOLD), 'old structure': small('<div popover class="h"></div>', '.h{position-try-fallbacks:flip-block}') })) { const s = await serve(page); console.log('  '+n.padEnd(40), await fcp(browser, s.url), await fcp(browser, s.url)); s.close(); }
+  console.log('  closing with hold', JSON.stringify(await closing(browser, CLOSE(true))));
+  console.log('  closing without hold', JSON.stringify(await closing(browser, CLOSE(false))));
+  await browser.close();
+}

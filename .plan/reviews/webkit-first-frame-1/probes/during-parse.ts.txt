@@ -1,0 +1,18 @@
+
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+const require = createRequire(resolve('package.json'));
+const playwright = require('playwright');
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+const [oldCss, newCss] = [process.argv[2], process.argv[3]].map((p) => readFileSync(p, 'utf8'));
+const words = '<p>' + 'Some words of a page that a visitor reads. '.repeat(40) + '</p>';
+const define = (css) => '<script>customElements.define("x-menu", class extends HTMLElement { constructor() { super(); const r = this.attachShadow({mode:"open"}); const s = new CSSStyleSheet(); s.replaceSync(' + JSON.stringify(css) + '); r.adoptedStyleSheets = [s]; r.innerHTML = "<slot></slot>"; } });</script>';
+const page = (css, where) => '<!doctype html><html><head>' + (where === 'head' ? define(css) : '') + '</head><body>' + words + '<x-menu popover>Copy</x-menu><img src="/late.png" width=50 height=50>' + (where === 'end' ? define(css) : '') + '</body></html>';
+const pages = { 'old sheet, defined in the head': page(oldCss, 'head'), 'old sheet, defined by a script after the element': page(oldCss, 'end'), 'new sheet, defined in the head': page(newCss, 'head'), 'new sheet, defined by a script after the element': page(newCss, 'end'), 'no definition': page('', 'none') };
+function serve(p) { const s = createServer((q, r) => { if (q.url === '/late.png') return; r.writeHead(200,{'content-type':'text/html'}).end(p); }); return new Promise(f => s.listen(0,'127.0.0.1',()=>f({url:'http://127.0.0.1:'+s.address().port+'/', close(){s.closeAllConnections();s.close();}}))); }
+async function fcp(b, url) { const c = await b.newContext(); const p = await c.newPage(); await p.goto(url,{waitUntil:'commit'}); await sleep(1500); const at = await p.evaluate(()=>performance.getEntriesByName('first-contentful-paint')[0]?.startTime); await c.close(); return at===undefined?'never':Math.round(at); }
+const b = await playwright.webkit.launch(); console.log('webkit', b.version());
+for (const [n, p] of Object.entries(pages)) { const s = await serve(p); console.log(n.padEnd(50), await fcp(b, s.url), await fcp(b, s.url)); s.close(); }
+await b.close();
