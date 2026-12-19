@@ -47,9 +47,10 @@ export function isPageSelection(value: Selection): boolean {
 }
 
 // A page that the browser restores from its back/forward cache takes the theme
-// that the head's script applied again (#807). It is the page's selection, so
-// Home's bar doesn't take it for a pick and load the picker, and an unchanged
-// one changes nothing.
+// that the root names: the one that the head's script applied again, or without
+// storage the visit's pick (#807). It is the page's selection, so Home's bar
+// doesn't take it for a pick and load the picker, and an unchanged one changes
+// nothing.
 addEventListener('pageshow', ({ persisted }) => {
   if (persisted) {
     const restored = readPageSelection();

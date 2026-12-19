@@ -1,7 +1,8 @@
 /*
  * A page that the browser restores from its back/forward cache has the theme
  * and the scheme that a load of it would have, and so do its controls, and an
- * unchanged one requests nothing (#807). Playwright's Firefox and WebKit load
+ * unchanged one requests nothing (#807). Where reading `localStorage` throws,
+ * the restored page keeps the theme and the scheme picked on it. Playwright's Firefox and WebKit load
  * the page again on a step back, and Playwright turns Chromium's cache off, so
  * the rows run in Chromium alone, with the cache turned on.
  */
@@ -58,12 +59,24 @@ function entryOf(seed: string, variant: string): string {
 
 type Stored = Readonly<{ entry: string; scheme: string }>;
 
+/** Makes every access to `localStorage` throw, as a page without storage has. */
+function denyStorage(): void {
+  Object.defineProperty(window, 'localStorage', {
+    get() {
+      throw new DOMException('The storage is denied.', 'SecurityError');
+    },
+  });
+}
+
 /**
  * Opens `path` with the system light. `stored` is written once, before the
  * first page's scripts run, so the pages that follow read what the site
  * stored.
  */
-async function open(path: string, stored?: Stored): Promise<Page> {
+async function open(
+  path: string,
+  stored?: Stored | typeof denyStorage,
+): Promise<Page> {
   const context = await browser.newContext({
     deviceScaleFactor: 1,
     viewport: { width: 1280, height: 800 },
@@ -72,7 +85,9 @@ async function open(path: string, stored?: Stored): Promise<Page> {
   await refuseOtherOrigins(context, server.url);
   const page = await context.newPage();
 
-  if (stored) {
+  if (typeof stored === 'function') {
+    await page.addInitScript(stored);
+  } else if (stored) {
     await page.addInitScript(
       ([themeKey, entry, schemeKey, scheme]) => {
         if (!sessionStorage.getItem('stored')) {
@@ -321,6 +336,40 @@ describe.runIf(ENGINE === 'chromium')(
           await page.context().close();
         }
       });
+    });
+
+    it('should keep a theme and a scheme picked on it at / without storage', async () => {
+      const page = await open('', denyStorage);
+      let requests = 0;
+
+      try {
+        await openPicker(page);
+        await page.locator('#picker input[value="coral"]').click();
+        await page.locator('#picker mx-switch-button[value="vibrant"]').click();
+        await page.keyboard.press('Escape');
+        await page.locator('mx-switch-icon-button.scheme').click();
+        await leaveAndReturn(page, '', (second) => {
+          // From the step back on, each request of the context counts.
+          second.context().on('request', () => {
+            requests += 1;
+          });
+        });
+        // A module that the restore loaded would reach the server by now.
+        await page.waitForTimeout(500);
+        await expect(readRestored(page)).resolves.toEqual({
+          persisted: true,
+          surface: pickedSurface('coral', 'vibrant', true),
+          scheme: 'dark',
+          inlineRoles: data.roles.length,
+          topSwitch: true,
+        });
+        await expect(
+          readAllControls(page, ['#picker', '.recolour']),
+        ).resolves.toEqual([CORAL_DARK, CORAL_DARK]);
+        expect(requests).toBe(0);
+      } finally {
+        await page.context().close();
+      }
     });
   },
 );

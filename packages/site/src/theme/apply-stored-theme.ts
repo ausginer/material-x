@@ -16,8 +16,10 @@
  * storage the root keeps the theme that the page has.
  *
  * The root's `data-seed` and `data-variant` name the theme that the page loads
- * or is restored with. The picker's controls read them there, because another
- * tab can store another theme while the page loads (`repo:RD-186`).
+ * or is restored with, and `picker.ts` writes the visitor's pick there. The
+ * picker's controls read them there, because another tab can store another
+ * theme while the page loads (`repo:RD-186`), and because without storage the
+ * root is the only record of the visit's pick (#807).
  */
 export function applyStoredTheme(
   key: string,

@@ -38,3 +38,77 @@ AssertionError: expected 2 to be +0 // Object.is equality
 + Received
 - 0
 + 2
+
+# #807 r2, property 5: the row without storage, added on the architect's ruling
+# (.plan/site-restored-theme-1/review-ruling.md), 2026-12-19, in slot h from 952218a23.
+# Each run built the site afresh. Output lines filtered to results and assertions.
+
+## packages/site/src as at 2f7f1e201, the new row in place
+     × should keep a theme and a scheme picked on it at / without storage 1940ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+  {
+-   "inlineRoles": 49,
++   "inlineRoles": 0,
+    "persisted": true,
+    "scheme": "dark",
+-   "surface": "rgb(30, 16, 13)",
++   "surface": "rgb(18, 20, 14)",
+    "topSwitch": true,
+  }
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+(The theme goes back to the load's Green, and the visit's dark scheme stays.)
+
+## The repair: picker.ts writes the root's data-seed and data-variant with each pick
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 1899ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 1453ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 1283ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 1201ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 960ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 1007ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:341 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 1956ms
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+(With tests/rows/roadmap.node.test.ts and output.node.test.ts in the same run, 43 rows. An earlier
+run of the row with picker.node.test.ts, home.node.test.ts and scheme.node.test.ts passed 136 rows.)
+
+## Mutation: on a restore without storage, apply-stored-scheme.ts drops the visit's dark scheme
+## theme/apply-stored-scheme.ts, in its catch: "// Without storage the page follows the system, or
+## the visit's choice." -> "delete document.documentElement.dataset['scheme'];"
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 1292ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 1266ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 1108ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 972ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 894ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 924ms
+ × |rows| tests/rows/back-forward-cache.node.test.ts:341 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 1508ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+  {
+    "inlineRoles": 49,
+    "persisted": true,
+-   "scheme": "dark",
+-   "surface": "rgb(30, 16, 13)",
+-   "topSwitch": true,
++   "scheme": "light dark",
++   "surface": "rgb(255, 248, 246)",
++   "topSwitch": false,
+  }
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+## The committed row (its open() narrows the denied storage with typeof), the repair in place
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 2136ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 1943ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 1548ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 1143ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 1283ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 1200ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:341 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 1670ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
