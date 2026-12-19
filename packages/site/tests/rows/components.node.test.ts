@@ -2814,7 +2814,7 @@ describe("#851: a component page's tables fit from 600px", () => {
           for (let index = 0; index < node.length; index += 1) {
             range.setStart(node, index);
             range.setEnd(node, index + 1);
-            const rect = range.getClientRects()[0];
+            const [rect] = range.getClientRects();
 
             // A space at a break is collapsed to no width, at either line.
             if (rect && rect.width > 0) {
@@ -2822,7 +2822,7 @@ describe("#851: a component page's tables fit from 600px", () => {
                 breaks.push(text.length);
               }
 
-              top = rect.top;
+              ({ top } = rect);
               last = rect;
             }
 
