@@ -220,6 +220,12 @@ export class TextFieldCore extends TextFieldCoreConstructor {
           field.value = newValue ?? '';
           this.#sync();
         }
+
+        // The default value carries the attribute into a serialized root. It
+        // is written after the value: written first, it would give a clean
+        // field the value with the caret at the start, and the value's write,
+        // which would then change nothing, would leave the caret there.
+        field.defaultValue = newValue ?? '';
       },
       outlined: via(Bool, (_, newValue) => {
         toggleState(innards, 'outlined', newValue);

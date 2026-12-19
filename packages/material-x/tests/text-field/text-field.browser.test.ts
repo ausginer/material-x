@@ -637,6 +637,99 @@ describe.each(FIELD_TAGS)('%s default value', (tag) => {
   });
 });
 
+/** The inner field's default value in a serialization of the field's root. */
+function readSerializedDefault(field: HTMLElement): string {
+  const template = document.createElement('template');
+  template.innerHTML = field.shadowRoot!.getHTML();
+
+  return template.content.querySelector<InternalFieldElement>('.input')!
+    .defaultValue;
+}
+
+describe.each(FIELD_TAGS)('%s default value in the root (#742)', (tag) => {
+  it("should serialize the value attribute as the inner field's default value at upgrade", async () => {
+    const { field } = await createFieldInForm(tag, 'value="a"');
+
+    expect(readSerializedDefault(field)).toBe('a');
+  });
+
+  it('should serialize a change of the value attribute while the value is clean', async () => {
+    const { field } = await createFieldInForm(tag, 'value="a"');
+
+    field.setAttribute('value', 'b');
+
+    expect(readSerializedDefault(field)).toBe('b');
+  });
+
+  it('should serialize a change of the value attribute while the value is dirty', async () => {
+    const { field } = await createFieldInForm(tag, 'value="a"');
+
+    field.value = 'x';
+    field.setAttribute('value', 'b');
+
+    expect(readSerializedDefault(field)).toBe('b');
+  });
+
+  it('should keep the value attribute in the root when a script sets the value', async () => {
+    const { field } = await createFieldInForm(tag, 'value="a"');
+
+    field.value = 'x';
+
+    expect(readSerializedDefault(field)).toBe('a');
+  });
+
+  it('should keep the value attribute in the root when the user edits the value', async () => {
+    const { field } = await createFieldInForm(tag, 'value="a"');
+
+    await userEvent.click(getInput(field));
+    await userEvent.keyboard('typed');
+
+    expect([field.value, readSerializedDefault(field)]).toEqual([
+      'atyped',
+      'a',
+    ]);
+  });
+
+  it('should keep the value attribute in the root through a form reset', async () => {
+    const { form, field } = await createFieldInForm(tag, 'value="a"');
+
+    field.value = 'x';
+    form.reset();
+
+    expect(readSerializedDefault(field)).toBe('a');
+  });
+
+  it('should keep showing a dirty value when the value attribute changes, and take the attribute on a form reset', async () => {
+    const { form, field } = await createFieldInForm(tag, 'value="a"');
+
+    field.value = 'x';
+    field.setAttribute('value', 'b');
+    const shown = [field.value, getInput(field).value];
+
+    form.reset();
+
+    expect([...shown, field.value, getInput(field).value]).toEqual([
+      'x',
+      'x',
+      'b',
+      'b',
+    ]);
+  });
+
+  it('should have the caret at the end of the value after the upgrade and after a change of the attribute while the value is clean', async () => {
+    const { field } = await createFieldInForm(tag, 'value="Ada"');
+    const input = getInput(field);
+    const atUpgrade = [input.selectionStart, input.selectionEnd];
+
+    field.setAttribute('value', 'Grace');
+
+    expect([atUpgrade, [input.selectionStart, input.selectionEnd]]).toEqual([
+      [3, 3],
+      [5, 5],
+    ]);
+  });
+});
+
 describe('mx-multiline-text-field', () => {
   it('should grow the textarea by one line for each line typed', async () => {
     const field = createField('mx-multiline-text-field');

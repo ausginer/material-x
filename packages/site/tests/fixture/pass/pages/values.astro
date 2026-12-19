@@ -1,0 +1,39 @@
+---
+// #742's fields: an mx-text-field and an mx-multiline-text-field whose markup
+// gives each a value, the multiline one's with a line break inside it. It is a
+// page of its own, because #748's rows count the roots of fields.astro.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Values</title>
+    <style>
+      body {
+        margin: 8px;
+        font-family: sans-serif;
+      }
+      section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <mx-text-field value="Ada Lovelace">
+        <span slot="label">Name</span>
+      </mx-text-field>
+      <mx-multiline-text-field value={'First line\nSecond line'}>
+        <span slot="label">Address</span>
+      </mx-multiline-text-field>
+    </section>
+    <script>
+      import '@ydinjs/material-x/text-field/multiline-text-field.js';
+      import '@ydinjs/material-x/text-field/text-field.js';
+    </script>
+  </body>
+</html>

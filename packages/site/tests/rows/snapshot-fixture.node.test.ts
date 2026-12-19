@@ -257,7 +257,7 @@ describe('PL-1: a link before the upgrade, on the fixture', () => {
 });
 
 describe('PL-2: one tree, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/', 'fields/']) {
+  for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
     it(`should upgrade each root of /${path} to the root of the page without the snapshot`, async () => {
       const read = (page: Page) =>
         page.evaluate(() =>
@@ -286,7 +286,7 @@ describe('PL-2: one tree, on the fixture', () => {
 });
 
 describe('PL-3: no jump and no flash, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/', 'fields/']) {
+  for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
     for (const state of ['off', 'held'] as const) {
       it(`should draw /${path}, ${state}, as upgraded`, async () => {
         await expect(compare(path, state)).resolves.toEqual({
@@ -418,6 +418,55 @@ describe('#748: the notch of an outlined field, on the fixture', () => {
       { kind: 'mx-text-field', others: 1, isSame: true },
     ]);
   });
+});
+
+describe('#742: the value of a text field before the upgrade, on the fixture', () => {
+  for (const state of ['off', 'held'] as const) {
+    it(`should give each inner field its host's value attribute, ${state}`, async () => {
+      const page = await open('values/', state);
+
+      try {
+        await expect(
+          page.evaluate(() =>
+            [
+              ...document.querySelectorAll(
+                'mx-text-field, mx-multiline-text-field',
+              ),
+            ].map((host) => [
+              host.getAttribute('value'),
+              host.shadowRoot!.querySelector<
+                HTMLInputElement | HTMLTextAreaElement
+              >('.input')!.value,
+            ]),
+          ),
+        ).resolves.toEqual([
+          ['Ada Lovelace', 'Ada Lovelace'],
+          ['First line\nSecond line', 'First line\nSecond line'],
+        ]);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should draw the multiline field's value on two lines, ${state}`, async () => {
+      const page = await open('values/', state);
+
+      try {
+        await expect(
+          page.locator('mx-multiline-text-field').evaluate((host) => {
+            const textarea = host.shadowRoot!.querySelector('textarea')!;
+
+            return (
+              textarea.scrollHeight /
+              Number.parseFloat(getComputedStyle(textarea).lineHeight)
+            );
+          }),
+        ).resolves.toBe(2);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 });
 
 describe('#741: the marks of a checked and an indeterminate checkbox, on the fixture', () => {
