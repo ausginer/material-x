@@ -1,0 +1,317 @@
+#851 r1 feature proof: the witness's rows, unmutated and mutated, in Chromium, Firefox and WebKit.
+Read on 2026-12-19 in slot e, at d84cb1cec (repo/site-tables-1, the head of #879). Each mutation applied alone to
+packages/site/src and restored after its run (git checkout -- packages/site/src). Each run, from packages/site:
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t '#851'
+The global setup builds the site again for each run. The mutations' code is ../probes/tables-mutations.js.txt.
+The machine was shared with other slots' vitest runs throughout. No #851 row timed out, and each failure below is an
+assertion of the row's reading. Lines are the run's own output, filtered to failures and totals.
+
+== Chromium, unmutated: the site's whole suite (tests/rows, no filter) ==
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px 30005ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1377 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 618 passed (619)
+The one failure is a timeout of a #838 row in spec-page.node.test.ts, which this unit doesn't change. Run alone:
+  MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts -t '#838'
+ Test Files  1 passed (1)
+      Tests  9 passed | 54 skipped (63)
+
+== firefox, unmutated, -t '#851' ==
+ Test Files  1 passed (1)
+      Tests  12 passed | 120 skipped (132)
+
+== webkit, unmutated, -t '#851' ==
+ Test Files  1 passed (1)
+      Tests  12 passed | 120 skipped (132)
+
+== M1: components.styles.css as at 16b3ec282 (#851's witness, property 1) ==
+diff --git a/packages/site/src/styles/components.styles.css b/packages/site/src/styles/components.styles.css
+--- a/packages/site/src/styles/components.styles.css
++++ b/packages/site/src/styles/components.styles.css
+@@ -106,14 +106,9 @@
+   }
+ }
+ 
+-/*
+- * Elements that take their width from their container, and the playground's
+- * text field, which takes it from its value: a width of its own keeps the field
+- * steady while a visitor types, and holds its label.
+- */
++/* Elements that take their width from their container. */
+ :is(.playground-instance, .variant-instance)
+-  > :is(mx-linear-progress-indicator, mx-slider),
+-.playground-instance > mx-text-field {
++  > :is(mx-linear-progress-indicator, mx-slider) {
+   inline-size: 240px;
+   max-inline-size: 100%;
+ }
+@@ -174,6 +169,10 @@
+   margin: 0;
+ }
+ 
++.component-body > .spec-status {
++  margin: 0;
++}
++
+ .stamps .stamp-status {
+   border-color: transparent;
+   background-color: var(--md-sys-color-primary-container);
+@@ -208,14 +207,10 @@
+     color: var(--md-sys-color-on-surface-variant);
+     font-weight: var(--md-sys-typescale-title-small-weight);
+   }
+-}
+ 
+-/*
+- * The text after a token's last dot or hyphen, with its copy button, which
+- * stays on that text's line (#851).
+- */
+-.unbroken {
+-  white-space: nowrap;
++  td:first-child {
++    white-space: nowrap;
++  }
+ }
+ 
+ .table-scroll {
+@@ -390,6 +385,11 @@
+   font-size: var(--md-sys-typescale-body-medium-size);
+ }
+ 
++/* A row is one line, and the table scrolls on its own when it is wider. */
++.token-table td {
++  white-space: nowrap;
++}
++
+ .swatch-cell {
+   display: inline-flex;
+   align-items: center;
+@@ -473,4 +473,4 @@
+ .neighbour-title {
+   font-size: var(--md-sys-typescale-title-large-size);
+   line-height: var(--md-sys-typescale-title-large-line-height);
+-}
++}
+\ No newline at end of file
+-- chromium --
+     × should keep each table inside its area at 600px 1149ms
+     × should keep each table inside its area at 840px 1065ms
+     × should keep each table inside its area at 1280px 1215ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 840px
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 1280px
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed | 120 skipped (132)
+
+-- firefox --
+     × should keep each table inside its area at 600px 2747ms
+     × should copy each cell's text with no added character at 600px 1ms
+     × should keep each copy button on the line of its name's last part at 600px 1ms
+     × should keep each table inside its area at 840px 1597ms
+     × should copy each cell's text with no added character at 840px 1ms
+     × should keep each copy button on the line of its name's last part at 840px 1ms
+     × should keep each table inside its area at 1280px 1756ms
+     × should copy each cell's text with no added character at 1280px 1ms
+     × should keep each copy button on the line of its name's last part at 1280px 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(2) ] to deeply equal []
+AssertionError: expected null not to be null
+AssertionError: expected 0 to be greater than 0
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(2) ] to deeply equal []
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(1) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  9 failed | 3 passed | 120 skipped (132)
+
+-- webkit --
+     × should keep each table inside its area at 600px 4893ms
+     × should copy each cell's text with no added character at 600px 2ms
+     × should keep each copy button on the line of its name's last part at 600px 1ms
+     × should keep each table inside its area at 840px 5175ms
+     × should copy each cell's text with no added character at 840px 1ms
+     × should keep each copy button on the line of its name's last part at 840px 2ms
+     × should keep each table inside its area at 1280px 5089ms
+     × should copy each cell's text with no added character at 1280px 14ms
+     × should keep each copy button on the line of its name's last part at 1280px 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(2) ] to deeply equal []
+AssertionError: expected null not to be null
+AssertionError: expected 0 to be greater than 0
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(2) ] to deeply equal []
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(1) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  9 failed | 3 passed | 120 skipped (132)
+
+== M2: overflow-wrap: anywhere on the cells of both tables (#851's witness, property 2) ==
+diff --git a/packages/site/src/styles/components.styles.css b/packages/site/src/styles/components.styles.css
+--- a/packages/site/src/styles/components.styles.css
++++ b/packages/site/src/styles/components.styles.css
+@@ -218,6 +218,11 @@
+   white-space: nowrap;
+ }
+ 
++.component-elements td,
++.token-table td {
++  overflow-wrap: anywhere;
++}
++
+ .table-scroll {
+   max-inline-size: 100%;
+   overflow-x: auto;
+-- chromium --
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 600px 8ms
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 840px 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2950 > #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2950 > #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 840px
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+-- firefox --
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 600px 12ms
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 840px 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(5) ] to deeply equal []
+AssertionError: expected [ …(14) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+-- webkit --
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 600px 15ms
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 840px 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(35) ] to deeply equal []
+AssertionError: expected [ …(72) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+== M3: a space in place of each <wbr> in BreakableCode.astro (#851's witness, property 3) ==
+diff --git a/packages/site/src/components/BreakableCode.astro b/packages/site/src/components/BreakableCode.astro
+--- a/packages/site/src/components/BreakableCode.astro
++++ b/packages/site/src/components/BreakableCode.astro
+@@ -20,13 +20,13 @@ const tailStart = last.lastIndexOf('-') + 1;
+ <code class={className}>
+   {parts.map((part, index) => (
+     <Fragment>
+-      {index > 0 && <wbr />}
++      {index > 0 && ' '}
+       {part}
+     </Fragment>
+   ))}
+   {end && (
+     <Fragment>
+-      {parts.length > 0 && <wbr />}
++      {parts.length > 0 && ' '}
+       {last.slice(0, tailStart)}
+       <span class="unbroken">
+         {last.slice(tailStart)}
+-- chromium --
+     × should copy each cell's text with no added character at 600px 18ms
+     × should copy each cell's text with no added character at 840px 10ms
+     × should copy each cell's text with no added character at 1280px 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(567) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed | 120 skipped (132)
+
+-- firefox --
+     × should copy each cell's text with no added character at 600px 19ms
+     × should copy each cell's text with no added character at 840px 11ms
+     × should copy each cell's text with no added character at 1280px 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(567) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed | 120 skipped (132)
+
+-- webkit --
+     × should copy each cell's text with no added character at 600px 98ms
+     × should copy each cell's text with no added character at 840px 11ms
+     × should copy each cell's text with no added character at 1280px 26ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(567) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed | 120 skipped (132)
+
+== M4: the elements' tags kept on one line: white-space: nowrap on the header table's first cells (#851's witness, property 1) ==
+diff --git a/packages/site/src/styles/components.styles.css b/packages/site/src/styles/components.styles.css
+--- a/packages/site/src/styles/components.styles.css
++++ b/packages/site/src/styles/components.styles.css
+@@ -218,6 +218,10 @@
+   white-space: nowrap;
+ }
+ 
++.component-elements td:first-child {
++  white-space: nowrap;
++}
++
+ .table-scroll {
+   max-inline-size: 100%;
+   overflow-x: auto;
+-- chromium --
+     × should keep each table inside its area at 600px 1188ms
+     × should keep each table inside its area at 840px 1135ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 840px
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+-- firefox --
+     × should keep each table inside its area at 600px 3339ms
+     × should keep each table inside its area at 840px 2075ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { …(4) } ] to deeply equal []
+AssertionError: expected [ { …(4) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+-- webkit --
+     × should keep each table inside its area at 600px 1482ms
+     × should keep each table inside its area at 840px 1399ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { …(4) } ] to deeply equal []
+AssertionError: expected [ { …(4) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+== M5: the copy button's span loses white-space: nowrap (the reviewer's, property 4) ==
+diff --git a/packages/site/src/styles/components.styles.css b/packages/site/src/styles/components.styles.css
+--- a/packages/site/src/styles/components.styles.css
++++ b/packages/site/src/styles/components.styles.css
+@@ -215,7 +215,6 @@
+  * stays on that text's line (#851).
+  */
+ .unbroken {
+-  white-space: nowrap;
+ }
+ 
+ .table-scroll {
+-- chromium --
+     × should keep each copy button on the line of its name's last part at 600px 16ms
+     × should keep each copy button on the line of its name's last part at 840px 6ms
+     × should keep each copy button on the line of its name's last part at 1280px 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2989 > #851: a component page's tables fit from 600px > should keep each copy button on the line of its name's last part at 600px
+
+-- firefox --
+     × should keep each copy button on the line of its name's last part at 600px 38ms
+     × should keep each copy button on the line of its name's last part at 840px 19ms
+     × should keep each copy button on the line of its name's last part at 1280px 19ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(117) ] to deeply equal []
+AssertionError: expected [ Array(103) ] to deeply equal []
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(65) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed | 120 skipped (132)
+
+-- webkit --
+     × should keep each copy button on the line of its name's last part at 600px 12ms
+     × should keep each copy button on the line of its name's last part at 840px 5ms
+     × should keep each copy button on the line of its name's last part at 1280px 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(105) ] to deeply equal []
+AssertionError: expected [ Array(116) ] to deeply equal []
+AssertionError: expected [ { …(4) }, { …(4) }, { …(4) }, …(94) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed | 120 skipped (132)

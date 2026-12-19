@@ -1,0 +1,16 @@
+// The mutations of the feature proof of #851 r1, as run from the reviewer's REPL (JavaScript).
+// S is packages/site in slot e, E the worktree; each run applies one mutation, runs the rows, and restores
+// with `git checkout -- packages/site/src`.
+async function mutate(path, from, to) {
+  const p = `${S}/${path}`; const t = await file(p).text();
+  if (!t.includes(from)) throw new Error('pattern missing in ' + path + ': ' + from.slice(0, 80));
+  await write(p, t.split(from).join(to));
+}
+const UNBROKEN = ".unbroken {\n  white-space: nowrap;\n}\n";
+const MUT = {
+  M1: async () => write(`${S}/src/styles/components.styles.css`, await $`git -C ${E} show 16b3ec282:packages/site/src/styles/components.styles.css`.text()),
+  M2: () => mutate('src/styles/components.styles.css', UNBROKEN, UNBROKEN + "\n.component-elements td,\n.token-table td {\n  overflow-wrap: anywhere;\n}\n"),
+  M3: () => mutate('src/components/BreakableCode.astro', "<wbr />", "' '"),
+  M4: () => mutate('src/styles/components.styles.css', UNBROKEN, UNBROKEN + "\n.component-elements td:first-child {\n  white-space: nowrap;\n}\n"),
+  M5: () => mutate('src/styles/components.styles.css', UNBROKEN, ".unbroken {\n}\n"),
+};
