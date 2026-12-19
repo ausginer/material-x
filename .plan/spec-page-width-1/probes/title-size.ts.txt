@@ -1,0 +1,40 @@
+/*
+ * Reads the size of each page's title under /spec/ on both sides of the two widths where it changes.
+ * Run: node title-size.ts <chromium|firefox|webkit> <a build of the site> <packages/site>
+ */
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+
+const [engine, dist, site] = process.argv.slice(2) as [string, string, string];
+const playwright = createRequire(join(site, 'package.json'))('playwright');
+const BASE = '/material-x/';
+const TYPES: Record<string, string> = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+const server = createServer(async (request, response) => {
+  try {
+    let file = join(dist, decodeURIComponent(new URL(request.url!, 'http://x').pathname.slice(BASE.length)));
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    const body = await readFile(file);
+    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+const url = 'http://127.0.0.1:' + (server.address() as { port: number }).port + BASE;
+const paths = (await readdir(join(dist, 'spec'), { recursive: true })).filter((file) => file.endsWith('index.html')).map((file) => 'spec/' + file.slice(0, -'index.html'.length)).sort();
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.route(/firebasestorage|googleusercontent/u, (route: { abort(): void }) => route.abort());
+const sizes = new Map<string, number>();
+for (const path of paths) {
+  await page.goto(url + path);
+  for (const width of [599, 600, 1199, 1200, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const size = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('main h1')!); return s.fontSize + '/' + s.lineHeight + ', tracking ' + s.letterSpacing; });
+    const key = width + 'px: ' + size;
+    sizes.set(key, (sizes.get(key) ?? 0) + 1);
+  }
+}
+console.log('# ' + engine + ', ' + paths.length + ' pages');
+for (const [key, count] of sizes) console.log(key + ': ' + count + ' pages');
+await browser.close(); server.close();

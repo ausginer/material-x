@@ -1,0 +1,88 @@
+/*
+ * The reviewer's reading of every page under /spec/ for #838 (feature proof of #839).
+ * Run from packages/site, after a build: SITE_ENGINE=<engine> node pages.ts <packages/site> <dist>
+ * Each page is read as built, and with the styles of c71a1d9f7 restored by a style that the probe adds.
+ * words past: words outside a table that end past the column. cells: words of table cells on more than one line.
+ */
+const [W, DIST] = process.argv.slice(2) as [string, string];
+const { readdir } = await import('node:fs/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { ENGINE, launchBrowser, openPage, waitForChrome } = await import(W + '/tests/support/site.ts');
+const WIDTHS = [320, 340, 360, 412, 480, 599, 600, 700, 839, 840, 900, 1024, 1199, 1200, 1280, 1600];
+const BEFORE = '.spec-article { overflow-wrap: normal !important; } :is(.spec-page, .spec-index) > h1 { font-size: var(--md-sys-typescale-display-large-size) !important; line-height: var(--md-sys-typescale-display-large-line-height) !important; letter-spacing: var(--md-sys-typescale-display-large-tracking) !important; }';
+const paths = (await readdir(DIST + '/spec', { recursive: true })).filter((f: string) => f.endsWith('index.html')).map((f: string) => 'spec/' + f.slice(0, -10)).sort();
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+await page.route(/firebasestorage|googleusercontent/u, (route: any) => route.abort());
+const read = () => page.evaluate(() => {
+  const body = document.querySelector('.spec-article') ?? document.querySelector('.spec-index')!;
+  const box = body.getBoundingClientRect();
+  const words = (root: Node, pattern: RegExp) => {
+    const out: { word: string; table: boolean; past: boolean; lines: number; y: number }[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const { 0: word, index } of node.textContent!.matchAll(pattern)) {
+        const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + word.length);
+        const boxes = [...range.getClientRects()].filter((b) => b.width > 0);
+        if (boxes.length) out.push({ word, table: !!node.parentElement!.closest('table'), past: boxes.some((b) => b.right > box.right + 0.5 || b.left < box.left - 0.5), lines: new Set(boxes.map((b) => Math.round(b.top))).size, y: boxes[0]!.top });
+      }
+    }
+    return out;
+  };
+  const h1 = document.querySelector('main h1')!;
+  const h1Box = h1.getBoundingClientRect();
+  const s = getComputedStyle(h1);
+  const text = words(body, /\S+/gu);
+  const title = words(h1, /\S+/gu);
+  const root = document.documentElement;
+  return {
+    over: root.scrollWidth - root.clientWidth,
+    past: text.filter((w) => !w.table && w.past).map((w) => w.word),
+    brokenText: text.filter((w) => !w.table && w.lines > 1).map((w) => w.word),
+    title: title.filter((w) => w.lines > 1 || w.past).map((w) => w.word),
+    titleLines: new Set(title.map((w) => Math.round(w.y))).size,
+    titleOutsideColumn: h1Box.right > box.right + 0.5 || h1Box.left < box.left - 0.5,
+    style: [s.fontSize, s.lineHeight, s.letterSpacing, s.fontWeight].join(' '),
+    cells: words(body, /[\p{L}\p{N}_.]+/gu).filter((w) => w.table && w.lines > 1).length,
+    tables: [...body.querySelectorAll('table')].map((t) => Math.round(t.getBoundingClientRect().width * 10) / 10),
+    notOwnScroll: [...body.querySelectorAll('table')].filter((t) => { const p = t.parentElement!; return t.getBoundingClientRect().width > p.clientWidth + 0.5 && (getComputedStyle(p).overflowX !== 'auto' || p.scrollWidth <= p.clientWidth || p.getBoundingClientRect().right > box.right + 0.5); }).length,
+    wideTables: [...body.querySelectorAll('table')].filter((t) => t.getBoundingClientRect().width > t.parentElement!.clientWidth + 0.5).length,
+  };
+});
+const styles = new Map<string, number>();
+const totals = new Map<number, any>();
+const faults: string[] = [];
+const broken = new Map<string, Set<string>>();
+let fonts = new Map<string, number>();
+for (const path of paths) {
+  await page.goto(server.url + path);
+  await waitForChrome(page);
+  const loaded = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', '')))].sort().join(', ') + ' | ' + [...document.fonts].filter((f) => f.status === 'loading' || f.status === 'error').length + ' loading or failed');
+  fonts.set(loaded, (fonts.get(loaded) ?? 0) + 1);
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => { document.querySelector('#before')?.remove(); });
+    const now = await read();
+    await page.evaluate((css: string) => { const s = document.createElement('style'); s.id = 'before'; s.textContent = css; document.head.append(s); }, BEFORE);
+    const before = await read();
+    const t = totals.get(width) ?? { over: 0, past: 0, title: 0, cells: 0, cellsBefore: 0, tablesChanged: 0, wideTables: 0, overBefore: 0, pastBefore: 0, titleBefore: 0, lines: 0, linesBefore: 0 };
+    t.over += Number(now.over > 0); t.past += now.past.length; t.title += now.title.length; t.cells += now.cells; t.cellsBefore += before.cells;
+    t.tablesChanged += now.tables.filter((w, i) => Math.abs(w - before.tables[i]!) > 0.5).length; t.wideTables += now.wideTables;
+    t.overBefore += Number(before.over > 0); t.pastBefore += before.past.length; t.titleBefore += before.title.length;
+    t.lines = Math.max(t.lines, now.titleLines); t.linesBefore = Math.max(t.linesBefore, before.titleLines);
+    totals.set(width, t);
+    const key = width + 'px: ' + now.style; styles.set(key, (styles.get(key) ?? 0) + 1);
+    if (now.over || now.past.length || now.title.length || now.titleOutsideColumn || now.notOwnScroll) faults.push(path + ' ' + width + 'px ' + JSON.stringify({ over: now.over, past: now.past.slice(0, 5), title: now.title, titleOutsideColumn: now.titleOutsideColumn, notOwnScroll: now.notOwnScroll }));
+    if (path === 'spec/' ? false : true) for (const w of now.brokenText) if (!/[/_.]|-/u.test(w)) broken.set(w, (broken.get(w) ?? new Set()).add(path + '@' + width));
+  }
+}
+console.log('# ' + ENGINE + ', ' + paths.length + ' pages, /spec/ ' + (paths.includes('spec/') ? 'among them' : 'missing'));
+console.log('fonts at the reading: ' + JSON.stringify(Object.fromEntries(fonts)));
+console.log('width | pages over (before) | words past (before) | title words broken or past (before) | broken cell words (before) | tables with another width | tables that scroll | most lines of a title (before)');
+for (const [w, t] of totals) console.log([w, t.over + ' (' + t.overBefore + ')', t.past + ' (' + t.pastBefore + ')', t.title + ' (' + t.titleBefore + ')', t.cells + ' (' + t.cellsBefore + ')', t.tablesChanged, t.wideTables, t.lines + ' (' + t.linesBefore + ')'].join(' | '));
+console.log('title: size, line height, tracking, weight'); for (const [k, n] of styles) console.log('  ' + k + ': ' + n + ' pages');
+console.log('faults: ' + (faults.length || 'none')); for (const f of faults.slice(0, 60)) console.log('  ' + f);
+console.log('words that break though they have no / _ . or -: ' + (broken.size || 'none')); for (const [w, at] of [...broken].slice(0, 40)) console.log('  ' + w + ' ' + [...at].slice(0, 3).join(' ') + (at.size > 3 ? ' and ' + (at.size - 3) + ' more' : ''));
+await browser.close(); await server.close();
