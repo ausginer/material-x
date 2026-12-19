@@ -1815,6 +1815,159 @@ describe('mx-select outlined label and notch (#748)', () => {
   });
 });
 
+describe('mx-select filled label room (#828)', () => {
+  const LONG_LABEL = 'A label that is as long as the whole field and then some';
+
+  type RoomInit = Readonly<{
+    label: string;
+    value?: string;
+    isOutlined?: boolean;
+    hasIcon?: boolean;
+    support?: string;
+    /** The host's inline size, which the select takes from its content by default. */
+    inlineSize?: string;
+    /** The inline size of the flex container that holds the select. */
+    containerSize?: string;
+  }>;
+
+  function createRoomSelect({
+    label,
+    value,
+    isOutlined = false,
+    hasIcon = false,
+    support,
+    inlineSize = 'auto',
+    containerSize = '1000px',
+  }: RoomInit): Select {
+    const parent = document.createElement('div');
+    parent.style.cssText = `display: flex; align-items: start; inline-size: ${containerSize};`;
+    document.body.append(parent);
+
+    const select = createSelect({
+      label,
+      options: ['Ann', 'Ann Smith-Jones of the North'],
+      value,
+      parent,
+    });
+    select.toggleAttribute('outlined', isOutlined);
+    select.style.inlineSize = inlineSize;
+
+    if (hasIcon) {
+      const icon = document.createElement('span');
+      icon.slot = 'lead';
+      icon.style.cssText =
+        'display: inline-block; inline-size: 24px; block-size: 24px;';
+      select.append(icon);
+    }
+
+    if (support) {
+      const element = document.createElement('span');
+      element.slot = 'support';
+      element.textContent = support;
+      select.append(element);
+    }
+
+    return select;
+  }
+
+  it.each([
+    ['alone', false],
+    ['beside a leading icon', true],
+  ])(
+    "should end the label at rest %s in the value's cell when its content gives its width",
+    async (_, hasIcon) => {
+      const select = createRoomSelect({ label: 'Email address', hasIcon });
+      await nextPaint();
+
+      const label = select
+        .querySelector('[slot=label]')!
+        .getBoundingClientRect();
+
+      expect(label.width).toBeGreaterThan(0);
+      expect(label.right).toBeLessThanOrEqual(
+        fieldOf(select).getBoundingClientRect().right + 0.5,
+      );
+    },
+  );
+
+  const CONTENTS = [
+    ['a label alone', {}],
+    [
+      'a leading icon and a supporting text',
+      { hasIcon: true, support: 'Supporting text' },
+    ],
+  ] as const;
+
+  it.each(
+    CONTENTS.flatMap(([content, init]) =>
+      ['1000px', '100px'].map(
+        (containerSize) => [content, containerSize, init] as const,
+      ),
+    ),
+  )(
+    'should be as wide as the outlined select with %s in a container %s wide, without a value and with one shorter and one longer than its label',
+    async (_, containerSize, init) => {
+      const pairs = [undefined, 'Ann', 'Ann Smith-Jones of the North'].map(
+        (value) =>
+          [false, true].map((isOutlined) =>
+            createRoomSelect({
+              ...init,
+              label: 'Email address',
+              value,
+              isOutlined,
+              containerSize,
+            }),
+          ),
+      );
+      await nextPaint();
+
+      for (const [filled, outlined] of pairs) {
+        expect(filled!.getBoundingClientRect().width).toBeCloseTo(
+          outlined!.getBoundingClientRect().width,
+          1,
+        );
+      }
+    },
+  );
+
+  it('should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide', async () => {
+    const [short, long] = ['A', LONG_LABEL].map((label) =>
+      createRoomSelect({ label, inlineSize: '200px' }),
+    );
+    await nextPaint();
+
+    const getValueEnd = (select: Select) =>
+      select.getBoundingClientRect().right -
+      fieldOf(select).getBoundingClientRect().right;
+
+    expect(getValueEnd(long!)).toBeCloseTo(getValueEnd(short!), 1);
+  });
+
+  it.each([
+    ['the value', false],
+    ['the value after a leading icon', true],
+  ])(
+    'should place %s where a label of one letter does, with a label longer than a select 200px wide',
+    async (_, hasIcon) => {
+      const [short, long] = ['A', LONG_LABEL].map((label) =>
+        createRoomSelect({
+          label,
+          value: 'Ann',
+          hasIcon,
+          inlineSize: '200px',
+        }),
+      );
+      await nextPaint();
+
+      const getValueStart = (select: Select) =>
+        fieldOf(select).getBoundingClientRect().left -
+        select.getBoundingClientRect().left;
+
+      expect(getValueStart(long!)).toBeCloseTo(getValueStart(short!), 1);
+    },
+  );
+});
+
 describe.each(['filled', 'outlined'])(
   'mx-select %s supporting row (#784)',
   (variant) => {
