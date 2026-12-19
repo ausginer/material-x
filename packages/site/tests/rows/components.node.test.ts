@@ -25,6 +25,7 @@ import {
 import { COMPONENT_ELEMENTS } from '../../src/components/elements.ts';
 import { COMPONENT_ICONS } from '../../src/components/icons.ts';
 import { hasPage, tilePath, tileTarget } from '../../src/components/pages.ts';
+import { ABSENT } from '../../src/components/playground-values.ts';
 import {
   readDeclaredElements,
   readStatuses,
@@ -932,9 +933,7 @@ function readControlsOf(document: Document5) {
     return group
       ? [
           attribute(group, 'data-attribute'),
-          findAll(group, ({ tagName }) => tagName === 'mx-switch-button').map(
-            text,
-          ),
+          readChoices(group).map(([label]) => label),
         ]
       : [
           attribute(
@@ -946,39 +945,39 @@ function readControlsOf(document: Document5) {
   });
 }
 
+/** Each choice of a control's group: its label and its value. */
+function readChoices(group: Element5) {
+  return findAll(group, ({ tagName }) => tagName === 'mx-switch-button').map(
+    (choice) => [text(choice), attribute(choice, 'value')] as const,
+  );
+}
+
 describe('CC5: controls from the manifest', () => {
   const button = declarations.get('mx-button')!;
   const { entry } = entries.get('buttons')!;
 
-  it("should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, the absence first", () => {
-    const expected = button.attributes
-      .filter(
-        ({ name, type }) =>
-          !entry.omitted?.includes(name) &&
-          (type === 'boolean' || type.startsWith('"')),
-      )
-      .map(({ name, type }) => [
-        name,
-        type === 'boolean'
-          ? null
-          : [
-              entry.absences?.[name] ?? 'Default',
-              ...type
-                .split('|')
-                .map(
-                  (literal) =>
-                    literal.slice(1, 2).toUpperCase() + literal.slice(2, -1),
-                ),
-            ],
-      ]);
-
-    expect(readControlsOf(buttons)).toEqual(expected);
-    expect(expected.map(([name]) => name)).toEqual([
-      'color',
-      'size',
-      'shape',
-      'disabled',
+  it("should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order", () => {
+    expect(readControlsOf(buttons)).toEqual([
+      ['color', ['Filled', 'Outlined', 'Elevated', 'Text', 'Tonal']],
+      ['size', ['Xsmall', 'Small', 'Medium', 'Large', 'Xlarge']],
+      ['shape', ['Round', 'Square']],
+      ['disabled', null],
     ]);
+  });
+
+  it('should give the choices of filled, small and round no value', () => {
+    const groups = new Map(
+      findAll(
+        buttons,
+        ({ tagName }) => tagName === 'mx-connected-button-group',
+      ).map((group) => [attribute(group, 'data-attribute'), group]),
+    );
+
+    expect(
+      ['color', 'size', 'shape'].map((name) =>
+        readChoices(groups.get(name)!).filter(([, value]) => value === ABSENT),
+      ),
+    ).toEqual([[['Filled', ABSENT]], [['Small', ABSENT]], [['Round', ABSENT]]]);
   });
 
   it('should give the control a value that a fixture manifest adds to color', () => {
@@ -990,7 +989,7 @@ describe('CC5: controls from the manifest', () => {
           : declared,
       ),
     };
-    const color = readControls(fixture, entry.omitted, entry.absences).find(
+    const color = readControls(fixture, entry).find(
       ({ attribute: name }) => name === 'color',
     )!;
 
@@ -1026,7 +1025,7 @@ describe('CC6: a control changes the subject', () => {
       .locator(`.control [data-attribute="${attribute}"] mx-switch-button`)
       .filter({ hasText: label });
 
-  it('should set color="tonal", remove it, and set disabled on the subject and in the code', async () => {
+  it('should set color="tonal", remove it by Filled, and set disabled on the subject and in the code', async () => {
     const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
     try {
@@ -1101,7 +1100,7 @@ describe('CC6: a control changes the subject', () => {
 });
 
 describe('CC7: variants', () => {
-  it('should draw a row for each controlled attribute with a choice, one labelled instance for each choice, its absence included', () => {
+  it("should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute", () => {
     const rows = byClass(buttons, 'variant').map((variant) => ({
       label: text(find(variant, ({ tagName }) => tagName === 'h3')!),
       instances: findAll(variant, ({ tagName }) => tagName === 'li').map(
@@ -1128,17 +1127,24 @@ describe('CC7: variants', () => {
       ]),
     ).toEqual([
       ['Color', ['Filled', 'Outlined', 'Elevated', 'Text', 'Tonal']],
-      ['Size', ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge']],
-      ['Shape', ['Default', 'Round', 'Square']],
+      ['Size', ['Xsmall', 'Small', 'Medium', 'Large', 'Xlarge']],
+      ['Shape', ['Round', 'Square']],
     ]);
-    expect(rows[0]!.instances.map(({ attribute: attrs }) => attrs)).toEqual([
-      ['size=medium'],
-      ['size=medium', 'color=outlined'],
-      ['size=medium', 'color=elevated'],
-      ['size=medium', 'color=text'],
-      ['size=medium', 'color=tonal'],
+    expect(
+      rows.map(({ instances }) =>
+        instances.map(({ attribute: attrs }) => attrs),
+      ),
+    ).toEqual([
+      [
+        ['size=medium'],
+        ['size=medium', 'color=outlined'],
+        ['size=medium', 'color=elevated'],
+        ['size=medium', 'color=text'],
+        ['size=medium', 'color=tonal'],
+      ],
+      [['size=xsmall'], [], ['size=medium'], ['size=large'], ['size=xlarge']],
+      [['size=medium'], ['size=medium', 'shape=square']],
     ]);
-    expect(rows[1]!.instances[0]!.attribute).toEqual([]);
   });
 
   it("should draw each variant instance's subject on every component page", async () => {
@@ -1448,10 +1454,7 @@ describe('CC11: the build refuses a mismatch', () => {
     pages: withPage,
     addresses: states.map(({ address }) => address),
     attributes: new Map(
-      [...declarations].map(([tag, { attributes }]) => [
-        tag,
-        attributes.map(({ name }) => name),
-      ]),
+      [...declarations].map(([tag, { attributes }]) => [tag, attributes]),
     ),
     hasTokenSet: (name) => name.startsWith('md.comp.'),
     icons: COMPONENT_ICONS,
@@ -1530,6 +1533,44 @@ describe('CC11: the build refuses a mismatch', () => {
       checkContent(changed({ omitted: ['fixture'] }), facts);
     }).toThrow(
       "components/buttons's content entry names the attribute fixture, which mx-button doesn't declare: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it("should refuse a default of color outside mx-button's type", () => {
+    expect(() => {
+      checkContent(
+        changed({
+          defaults: {
+            ...entries.get('buttons')!.entry.defaults,
+            color: 'fixture',
+          },
+        }),
+        facts,
+      );
+    }).toThrow(
+      "components/buttons's content entry names fixture as the default of color, which isn't a literal of mx-button's color: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it('should refuse a default and a label for the absence of color', () => {
+    expect(() => {
+      checkContent(changed({ absences: { color: 'Filled' } }), facts);
+    }).toThrow(
+      "components/buttons's content entry names a default and a label for the absence of color: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it("should refuse Filled as the label of color's absence with no default of color", () => {
+    expect(() => {
+      checkContent(
+        changed({
+          absences: { color: 'Filled' },
+          defaults: { size: 'small', shape: 'round' },
+        }),
+        facts,
+      );
+    }).toThrow(
+      "components/buttons's control of color has two choices labelled Filled: change packages/site/src/components/content/buttons.ts",
     );
   });
 

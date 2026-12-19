@@ -4,6 +4,7 @@
  * its attributes with their types as text.
  */
 import { readFile } from 'node:fs/promises';
+import type { ContentEntry } from './content.ts';
 import { MANIFEST_FILE } from './status.ts';
 
 export type DeclaredAttribute = Readonly<{ name: string; type: string }>;
@@ -63,7 +64,10 @@ export function entryOf({ path }: Declaration): string {
   return path.replace(/^src\//u, '').replace(/\.ts$/u, '');
 }
 
-/** One choice of a control: an attribute's value, or `null` for its absence. */
+/**
+ * One choice of a control: an attribute's value, or `null` for its absence,
+ * which the default's keyword also stands for.
+ */
 export type Choice = Readonly<{ value: string | null; label: string }>;
 
 /**
@@ -73,7 +77,7 @@ export type Choice = Readonly<{ value: string | null; label: string }>;
 export type Control = Readonly<{
   attribute: string;
   label: string;
-  /** The choices, the absence first, or `null` for a switch. */
+  /** The choices, or `null` for a switch. */
   choices: readonly Choice[] | null;
 }>;
 
@@ -84,14 +88,20 @@ function capitalize(text: string): string {
 }
 
 /**
- * The controls of a subject's declaration, less the attributes that
- * `omitted` names. `absences` names an attribute's absence, which is
- * _Default_ otherwise.
+ * The controls of a subject's declaration, less the attributes that the
+ * entry's `omitted` names (`repo:RD-195`). A union attribute has one choice
+ * for each literal of its type, in the type's order. The choice of the
+ * default's keyword that `defaults` names is the attribute's absence. An
+ * attribute without one gets a choice for its absence first, labelled as
+ * `absences` names it, or _Default_.
  */
 export function readControls(
-  { attributes }: Declaration,
-  omitted: readonly string[] = [],
-  absences: Readonly<Record<string, string>> = {},
+  { attributes }: Pick<Declaration, 'attributes'>,
+  {
+    omitted = [],
+    absences = {},
+    defaults = {},
+  }: Pick<ContentEntry, 'omitted' | 'absences' | 'defaults'> = {},
 ): Control[] {
   return attributes.flatMap(({ name, type }): Control[] => {
     if (omitted.includes(name)) {
@@ -106,18 +116,24 @@ export function readControls(
       return [];
     }
 
+    const keyword = defaults[name];
+    const literals = type.split('|').map((literal) => {
+      const value = literal.slice(1, -1);
+
+      return {
+        value: value === keyword ? null : value,
+        label: capitalize(value),
+      };
+    });
+
     return [
       {
         attribute: name,
         label: capitalize(name),
-        choices: [
-          { value: null, label: absences[name] ?? 'Default' },
-          ...type.split('|').map((literal) => {
-            const value = literal.slice(1, -1);
-
-            return { value, label: capitalize(value) };
-          }),
-        ],
+        choices:
+          keyword === undefined
+            ? [{ value: null, label: absences[name] ?? 'Default' }, ...literals]
+            : literals,
       },
     ];
   });
