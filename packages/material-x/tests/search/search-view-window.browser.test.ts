@@ -634,20 +634,43 @@ describe('mx-search-view docked while a popover of the page opens or closes', ()
 });
 
 describe('mx-search-view docked in a modal dialog that the page opens later', () => {
-  it('should cover the anchor’s top, centred on it', async () => {
+  /** A closed modal dialog of the page that holds the view and its bar. */
+  async function createSurface(): Promise<[View, HTMLDialogElement]> {
     const view = await createPlaced({ anchor: 'top: 100px; left: 200px' });
     const surface = document.createElement('dialog');
     surface.style.cssText =
       'margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; inline-size: 900px; block-size: 600px;';
     document.body.append(surface);
     surface.append(view.view.parentElement!);
+    return [view, surface];
+  }
+
+  function placeOf({ header }: View): readonly number[] {
+    return [boxOf(header)['top']!, centreOf(header)];
+  }
+
+  it('should cover the anchor’s top, centred on it', async () => {
+    const [view, surface] = await createSurface();
     surface.showModal();
     await openByKey(view);
 
-    expect([boxOf(view.header)['top'], centreOf(view.header)]).toEqual([
-      150,
-      centreOf(view.opener),
-    ]);
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
+  });
+
+  // The view shows an element of its own as a popover to read its place. One
+  // that stays shown after a read is in the top layer when the dialog opens
+  // again, and is then no longer in the dialog's place.
+  it('should cover the anchor’s top, centred on it, when the dialog opens again', async () => {
+    const [view, surface] = await createSurface();
+    surface.showModal();
+    await openByKey(view);
+    view.view.close();
+    surface.close();
+    await nextPaint();
+    surface.showModal();
+    await openByKey(view);
+
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
   });
 });
 
