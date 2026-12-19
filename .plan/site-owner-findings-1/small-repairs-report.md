@@ -29,7 +29,46 @@ In `packages/site/tests/rows/`:
 
 What the plan's _Not read_ left open ([transcript](checks/small-repairs.txt), [probe](probes/script-size.ts.txt)). A spec page's scripts grow by 5,294 B raw and 1,752 B Brotli, `mx-snackbar`'s module. A component page already imported it, and its scripts grow by 281 B raw and 1,168 B Brotli, because its chunks are split otherwise. Each page's HTML grows by about 4.8 KB raw on a spec page and 4.0 KB on a component page, the snackbar's serialized shadow root.
 
+## Remediation of the feature proof
+
+**Implemented on 2026-12-19 by the implementer,** on the coordinator's task: #850 r1 properties 5 and 6, and `reviewer-3` of the [feature proof](../reviews/site-owner-findings-1/feature-proof-claude.md) at `c49d1bf58`, with decisions at `45b1ae626`. The architect's rulings are in the [plan](site-owner-findings-plan.md)'s _Feature proof's rulings_. `origin/main` is merged first, at `59c11bb9f`, for #844's snackbar repair. Its one conflict was in `spec-page.node.test.ts`, where #839's rows of #838 and this unit's rows were added at the same place, and both are kept.
+
+### What changed
+
+- **Property 5.** `showSnackbar` in `src/spec/status.ts` closes every other `mx-snackbar` of the page and then opens the one that it is given, so the snackbar opened last is the one that stays. The copy's message opens through it, and so does the playground's _Show_ for a snackbar.
+- **Property 6.** A failure's message opens with `announceFailure`, with no `timeout` and an `mx-icon-button` in the snackbar's `close` slot, which closes it. A copy that worked opens with `announce`, which gives the snackbar a `timeout` of 4000ms and removes the close button. The `timeout` is set at each message, so the pages' markup no longer has it. The chrome's entry defines `mx-icon-button` on every page. Each failure of the pages is such a failure: a token's or the code's copy refused, and the Markdown not loaded or not copied.
+- **`reviewer-3`.** Each of #849's two box rows now also reads the boxes with the card at least `200vh` high, taller than the title's and the introduction's rows at any width, and compares both readings with the card as built.
+
+### Rows
+
+In `tests/rows/spec-page.node.test.ts`, `#850`'s describe:
+
+- **Property 5** on `/components/snackbar/`: _Show_, then the code's copy button, reads the open snackbars' text, `['Copied the code']`. _Show_ again reads `['Email archived']`.
+- **Property 6**, twice on a spec page: a token's copy with the clipboard refused, and _Copy as Markdown_ with the Markdown failing to load. Each reads the message open, the pressed button focused and one status region, then the message still open with its close button 4.5 seconds later. A press on the close button closes it. After a second failure, a copy that works shows its own message with no close button, which closes by itself.
+- The rows read a message from the snackbar's text nodes, without the close button's icon.
+
+**Discrimination** in Chromium ([transcript](checks/remediation.txt)):
+
+| Mutation | Fails |
+| --- | --- |
+| The `>= 840px` grid of `45b1ae626`, with the card's `<pre>` hidden (only a shorter card) | both box rows of #849 |
+| The same grid, with the card as built | both box rows of #849 |
+| `showSnackbar` closes no other snackbar | the row of property 5, on `afterCopy` |
+| Only the playground's _Show_ opens its snackbar with `show()` | the row of property 5, on `afterShow` |
+| A failure's message has the `timeout` of 4000ms | both rows of property 6, `open: false` after 4.5 seconds |
+| A failure's message has no close button | both rows of property 6, `closable` |
+| `packages/site/src` as at `c49d1bf58` | the three rows of properties 5 and 6 |
+
+The first run read the rows of property 6 in a form that pressed the close button before it asserted anything, so with the `timeout` they timed out at the button. They now assert each step, and the next run repeats that mutation with a reading.
+
+### Verification
+
+- The site's whole suite in Chromium, on the merged and remediated state: 17 files, 623 of 623 rows.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the 7 changed files: no error. ESLint ignores the `.astro` files. `just typecheck` in `packages/site`: 0 errors.
+- Not run here: Firefox and WebKit, which CI runs. Property 5 needs #844's repair in those engines, which the merge brings.
+
 ## Not read
 
 - Firefox and WebKit, which CI runs.
 - A screen reader's announcement. The rows read Chromium's tree.
+- What the remediation adds to the pages' scripts. The merge of `main` changes the same chunks, so a difference from the sizes above wouldn't be the remediation's alone.

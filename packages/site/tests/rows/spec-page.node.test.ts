@@ -1197,26 +1197,30 @@ describe('#850: the message of a copy is in the window', () => {
 
       try {
         await fail(page);
-        const failed = await press(page, button);
+        await expect(press(page, button)).resolves.toMatchObject({
+          message,
+          open: true,
+          focused: true,
+          regions: 1,
+        });
         // Past the time in which the message of a copy that worked closes.
         await page.waitForTimeout(4500);
-        const later = await readMessage(page);
+        await expect(readMessage(page)).resolves.toEqual({
+          message,
+          open: true,
+          closable: true,
+        });
         await page.locator('.copy-status [slot="close"]').click();
-        const closed = await readMessage(page);
+        await expect(readMessage(page)).resolves.toMatchObject({ open: false });
         await press(page, button);
         // The prototype's `writeText` copies again.
         await page.evaluate(() =>
           Reflect.deleteProperty(navigator.clipboard, 'writeText'),
         );
-        const replaced = await press(page, TOKEN);
-
-        expect({ failed, later, closed, replaced }).toMatchObject({
-          failed: { message, open: true, focused: true, regions: 1 },
-          later: { message, open: true, closable: true },
-          closed: { open: false },
-          replaced: { message: `Copied ${RAIL_TOKEN}`, open: true },
-        });
-        await expect(readMessage(page)).resolves.toMatchObject({
+        await press(page, TOKEN);
+        await expect(readMessage(page)).resolves.toEqual({
+          message: `Copied ${RAIL_TOKEN}`,
+          open: true,
           closable: false,
         });
         await expect
