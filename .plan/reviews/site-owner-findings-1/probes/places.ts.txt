@@ -1,0 +1,112 @@
+/**
+ * Feature proof probe for #861 (#849, #850): /spec/'s grid, the copy
+ * snackbar's place against the rail and the navigation bar, two snackbars on
+ * the Snackbars page, and a second copy while the snackbar is open.
+ * Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>.
+ */
+import { serveSite } from './tests/support/serve.ts';
+import {
+  CLIPBOARD_PERMISSIONS,
+  DIST,
+  ENGINE,
+  launchBrowser,
+  openPage,
+} from './tests/support/site.ts';
+
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const out: Record<string, unknown> = { engine: ENGINE };
+
+async function open(path: string, width: number, height = 900) {
+  const page = await openPage(browser, {
+    viewport: { width, height },
+    permissions: CLIPBOARD_PERMISSIONS,
+  });
+  await page.goto(server.url + path);
+  await page.waitForFunction(() => customElements.get('mx-snackbar'));
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+
+try {
+  for (const width of [839, 840, 1280]) {
+    const page = await open('spec/', width);
+    out['spec ' + width] = await page.evaluate(() => {
+      const main = document.querySelector('main')!;
+      const r = (e: Element) => {
+        const b = e.getBoundingClientRect();
+        return [Math.round(b.top), Math.round(b.bottom), Math.round(b.left)];
+      };
+      return {
+        rows: getComputedStyle(main).gridTemplateRows,
+        children: [...main.children].map(
+          (e) => e.localName + '.' + e.className.split(' ')[0] + ' ' + r(e).join(','),
+        ),
+      };
+    });
+    await page.context().close();
+  }
+
+  for (const width of [400, 700, 1280]) {
+    const page = await open('components/buttons/', width);
+    await page.locator('.copy-token[data-token]').first().click();
+    await page.waitForTimeout(400);
+    out['place ' + width] = await page.evaluate(() => {
+      const box = (e: Element | null | undefined) => {
+        if (!e) return null;
+        const b = e.getBoundingClientRect();
+        if (b.width === 0) return 'hidden';
+        return [b.left, b.top, b.right, b.bottom].map(Math.round);
+      };
+      const status = document.querySelector('.copy-status') as HTMLElement & { open: boolean };
+      return {
+        open: status.open,
+        snackbar: box(status.shadowRoot!.querySelector('[part="impl"]')),
+        rail: box(document.querySelector('mx-navigation-rail')),
+        bar: box(document.querySelector('mx-navigation-bar')),
+        window: [innerWidth, innerHeight],
+      };
+    });
+    await page.context().close();
+  }
+
+  {
+    const page = await open('components/snackbar/', 1280);
+    await page.locator('.playground-show').click();
+    await page.waitForTimeout(400);
+    await page.locator('.copy-code').click();
+    await page.waitForTimeout(400);
+    out['two snackbars'] = await page.evaluate(() =>
+      [...document.querySelectorAll('mx-snackbar')]
+        .filter((s) => (s as HTMLElement & { open: boolean }).open)
+        .map((s) => {
+          const b = s.shadowRoot!.querySelector('[part="impl"]')!.getBoundingClientRect();
+          return {
+            status: s.classList.contains('copy-status'),
+            text: s.textContent!.replace(/\s+/g, ' ').trim(),
+            box: [b.left, b.top, b.right, b.bottom].map(Math.round),
+          };
+        }),
+    );
+    await page.context().close();
+  }
+
+  {
+    const page = await open('components/buttons/', 1280);
+    const tokens = page.locator('.copy-token[data-token]');
+    await tokens.nth(0).click();
+    await page.waitForTimeout(3000);
+    await tokens.nth(1).click();
+    await page.waitForTimeout(2500);
+    out['second copy, 2.5s later'] = await page.evaluate(() => {
+      const s = document.querySelector('.copy-status') as HTMLElement & { open: boolean };
+      return { open: s.open, text: s.textContent };
+    });
+    await page.context().close();
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}
+
+console.log(JSON.stringify(out, null, 1));

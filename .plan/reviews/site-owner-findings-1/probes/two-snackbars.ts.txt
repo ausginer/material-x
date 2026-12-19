@@ -1,0 +1,22 @@
+import { serveSite } from './tests/support/serve.ts';
+import { CLIPBOARD_PERMISSIONS, DIST, launchBrowser, openPage } from './tests/support/site.ts';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+try {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, permissions: CLIPBOARD_PERMISSIONS });
+  await page.goto(server.url + 'components/snackbar/');
+  await page.waitForFunction(() => customElements.get('mx-snackbar'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.playground-show').click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: process.argv[2] + '/snackbar-before.png', clip: { x: 0, y: 700, width: 640, height: 200 } });
+  await page.locator('.copy-code').click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: process.argv[2] + '/snackbar-after.png', clip: { x: 0, y: 700, width: 640, height: 200 } });
+  await page.goto(server.url + 'components/buttons/');
+  await page.waitForFunction(() => customElements.get('mx-snackbar'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.copy-token[data-token]').first().click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: process.argv[2] + '/rail.png', clip: { x: 0, y: 600, width: 640, height: 300 } });
+} finally { await browser.close(); await server.close(); }

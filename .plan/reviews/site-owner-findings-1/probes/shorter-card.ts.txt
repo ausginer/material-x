@@ -1,0 +1,28 @@
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from './tests/support/site.ts';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const out: Record<string, unknown> = { engine: ENGINE };
+const OLD = `@media (width >= 840px) { .spec-index { grid-template-rows: none !important; }
+  .spec-index > .agents-card { grid-row: 1 / span 2 !important; }
+  .spec-index > .spec-group { grid-column: 1 / -1 !important; } }
+  .agents-card pre { display: none; }`;
+try {
+  for (const width of [840, 1280]) {
+    const page = await openPage(browser, { viewport: { width, height: 900 } });
+    await page.goto(server.url + 'spec/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({ content: OLD });
+    const read = () => page.evaluate(() => {
+      const top = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;
+      const title = top('main > h1'); const intro = top('.spec-index-intro');
+      return { introduction: intro - title, group: top('.spec-group') - intro,
+        card: Math.round(document.querySelector('.agents-card')!.getBoundingClientRect().height) };
+    });
+    const built = await read();
+    await page.evaluate(() => { document.querySelector('.agents-card')!.textContent = 'For agents'; });
+    out[width] = { shorterCardOldGrid: built, oneLine: await read() };
+    await page.context().close();
+  }
+} finally { await browser.close(); await server.close(); }
+console.log(JSON.stringify(out));

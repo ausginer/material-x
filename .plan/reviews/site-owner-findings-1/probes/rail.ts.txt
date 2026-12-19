@@ -1,0 +1,25 @@
+import { serveSite } from './tests/support/serve.ts';
+import { CLIPBOARD_PERMISSIONS, DIST, ENGINE, launchBrowser, openPage } from './tests/support/site.ts';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const out: Record<string, unknown> = { engine: ENGINE };
+try {
+  for (const [w, h] of [[1280, 900], [1280, 600], [700, 560]]) {
+    const page = await openPage(browser, { viewport: { width: w, height: h }, permissions: CLIPBOARD_PERMISSIONS });
+    await page.goto(server.url + 'components/buttons/');
+    await page.waitForFunction(() => customElements.get('mx-snackbar'));
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.copy-token[data-token]').first().click();
+    await page.waitForTimeout(400);
+    out[w + 'x' + h] = await page.evaluate(() => {
+      const r = (e: Element) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(Math.round); };
+      const s = r(document.querySelector('.copy-status')!.shadowRoot!.querySelector('[part="impl"]')!);
+      const items = [...document.querySelectorAll('mx-navigation-rail > *')].map((e) => ({ item: (e.textContent ?? '').trim().replace(/\s+/g, ' '), box: r(e) }));
+      const covered = items.filter(({ box }) => box[0] < s[2] && box[2] > s[0] && box[1] < s[3] && box[3] > s[1]).map(({ item }) => item);
+      const st = document.querySelector('.copy-status') as any; return { open: st.open, text: st.textContent, raw: JSON.stringify(st.shadowRoot.querySelector('[part="impl"]').getBoundingClientRect()), snackbar: s, lastItem: items.at(-1), covered };
+    });
+    if (w === 1280 && h === 600) await page.screenshot({ path: process.argv[2] + '/rail-600-' + ENGINE + '.png', clip: { x: 0, y: 300, width: 500, height: 300 } });
+    await page.context().close();
+  }
+} finally { await browser.close(); await server.close(); }
+console.log(JSON.stringify(out));
