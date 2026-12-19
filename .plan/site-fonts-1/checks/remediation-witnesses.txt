@@ -30,6 +30,13 @@ A rule in the icon font has the content var(--icon), which names no icon that sr
 === a content that names no icon not reported
 The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
 
+## FN6 after the ruling on what the check reads: the rule with var(--icon) names the family in font
+=== no fault
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a rule that names the family in font not read
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+
 ## The recipe after a failed build: ThemeControls.astro names sailing in place of check
 astro build: exit 1, "The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff"
 just fonts: exit 0, fonts.json holds sailing and not check

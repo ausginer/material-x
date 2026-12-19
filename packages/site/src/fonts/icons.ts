@@ -45,12 +45,15 @@ function textOf(node: Node5): string {
  * - the text of an `mx-icon`;
  * - a `data-icon` value, which the site's styles draw with
  *   `content: attr(data-icon)`;
- * - a string in the `content` of a style rule whose own declarations set the
- *   icon font.
+ * - a string in the `content` of a style rule whose own declarations name the
+ *   icon font's family, in `font-family` or in the `font` shorthand.
  *
- * A change that adds another way reads it here. A rule in the icon font whose
- * `content` is neither of the last two is in `unread`, so a new way in a style
- * sheet fails the check until this reads it.
+ * A rule in the icon font whose `content` is neither of the last two is in
+ * `unread`, so a new way in a style sheet fails the check until this reads it.
+ * A new way in the HTML, and a rule that takes the family from a custom
+ * property or from an ancestor, are read here by the change that adds them:
+ * without a browser, nothing in the build's output says which text such an
+ * element or rule draws in the icon font.
  */
 export async function readIconNames(dir: string): Promise<IconReading> {
   const files = await readdir(dir, { recursive: true });
@@ -99,7 +102,9 @@ export async function readIconNames(dir: string): Promise<IconReading> {
   // also when the bundler nests the rule in another.
   const contents = sheets.flatMap((sheet) =>
     Array.from(sheet.matchAll(/\{([^{}]*)\}/gu), ([, block]) => block!)
-      .filter((block) => /font-family:[^;]*Material Symbols/u.test(block))
+      .filter((block) =>
+        /(?:^|;)\s*font(?:-family)?\s*:[^;]*Material Symbols/u.test(block),
+      )
       .flatMap((block) =>
         Array.from(block.matchAll(/content:\s*([^;]+)/gu), ([, content]) =>
           content!.trim(),

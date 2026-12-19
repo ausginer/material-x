@@ -262,6 +262,13 @@ rows: FN6 | file: packages/site/src/fonts/icons.ts
 --- after
       void content;
 
+=== a rule that names the family in font not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+        /(?:^|;)\s*font(?:-family)?\s*:[^;]*Material Symbols/u.test(block),
+--- after
+        /(?:^|;)\s*font-family\s*:[^;]*Material Symbols/u.test(block),
+
 === the second page's server sends no cache header (X1)
 rows: FN4 | file: packages/site/tests/rows/fonts.node.test.ts
 --- before

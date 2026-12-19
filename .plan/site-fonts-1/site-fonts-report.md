@@ -84,6 +84,11 @@ The [review](../reviews/site-fonts-1/feature-proof-claude.md) found six faults a
 
 The owner chose the check that reads the three ways to name an icon above, and that also fails when a rule in the icon font has a content that is neither a string nor `attr(data-icon)`. A new way to name an icon in CSS then fails the build instead of passing. Plan step 2 and FN6 don't say what the check does with such a content, and FN6 didn't name an icon through a CSS string. The architect rules on both in the recheck.
 
+**Answered** by [the ruling on what the check reads](site-fonts-plan.md#the-ruling-on-what-the-check-reads) at `c533acb53`, and implemented on #804 r8, #767 r4 and #860 r0. Step 2 reads the three ways, and a rule in the icon font whose `content` is neither a string nor `attr(data-icon)` fails the build. A rule in the icon font is one whose own declarations name the family in `font-family` or in the `font` shorthand. The check read `font-family` alone, so a rule that named the family in `font` escaped it. It reads both now. FN6's rule with `content: var(--icon)` names the family in `font`, and the comment at `readIconNames` says that a new way in the HTML, and a rule that takes the family from a custom property or from an ancestor, are read by the change that adds them.
+
+- **FN6 fails with the new fault,** _a rule that names the family in `font` not read_: the message names the three icons and not `var(--icon)` ([output](checks/remediation-witnesses.txt), [faults](probes/faults.txt)). `fonts.node.test.ts` passes in Chromium, 39 rows, on a fresh build of the site.
+- **FN3 is unchanged.** #866 (#858) hadn't merged when this started, so FN3 still leaves WebKit out with scripts disabled, as _What is open_ says.
+
 ## What is open
 
 - **WebKit with scripts disabled and the fonts held** draws no frame of some pages, until material-x's repair has merged. The pull request that merges second makes FN3 read it.

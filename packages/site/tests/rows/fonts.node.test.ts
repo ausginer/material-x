@@ -705,7 +705,7 @@ describe('FN5: a font that fails', () => {
 describe('FN6: an icon that the font lacks', () => {
   // The fixture page names `sailing` as an `mx-icon`'s text, `kayaking` as a
   // `data-icon` value and `surfing` in its style, and has a rule in the icon
-  // font whose content is `var(--icon)`.
+  // font, which names the family in `font`, whose content is `var(--icon)`.
   it('should fail the build of a page that names icons in its own markup and style, naming them and the recipe', () => {
     expect(inject('iconFailOutput') ?? '').toContain(
       "The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff",
