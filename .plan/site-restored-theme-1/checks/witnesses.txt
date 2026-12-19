@@ -112,3 +112,51 @@ AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted
  ✓ |rows| tests/rows/back-forward-cache.node.test.ts:341 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 1670ms
  Test Files  1 passed (1)
       Tests  7 passed (7)
+
+# #807 r3: the row without storage where the default theme is picked after Coral, added on
+# the architect's ruling (.plan/site-restored-theme-1/recheck-ruling.md), 2026-12-19, in
+# slot h from 2e618de21. Each run built the site afresh. Output lines filtered to results
+# and assertions.
+
+## This branch's packages/site/src, the new row in place (before a line was added to the
+## file's header comment, so the committed file's rows start a line lower)
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 5136ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 4245ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 2636ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 2130ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 3652ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 2144ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:341 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 4041ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:375 > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage 4120ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+## N2: picker.ts keeps data-seed and data-variant with the starting selection
+## picker/picker.ts, in the effect's branch for the starting selection: the two lines
+## "delete dataset['seed'];" and "delete dataset['variant'];" -> "// N2: the root keeps data-seed and data-variant."
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 3312ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 3196ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 2177ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:260 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 2315ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:284 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 2749ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:311 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 1925ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:341 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 3143ms
+ × |rows| tests/rows/back-forward-cache.node.test.ts:375 > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage 3156ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+  {
+-   "inlineRoles": 0,
++   "inlineRoles": 49,
+    "persisted": true,
+    "scheme": "light dark",
+-   "surface": "rgb(249, 250, 239)",
++   "surface": "rgb(255, 248, 246)",
+    "topSwitch": false,
+  }
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+(The root keeps data-seed="coral", so the restored page comes back in Coral's light colours.
+A first form of the mutation, which deleted the two lines and left the branch empty, ran
+no test in the file, and wasn't read further.)

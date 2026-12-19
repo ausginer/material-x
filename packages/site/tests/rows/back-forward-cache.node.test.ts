@@ -2,7 +2,8 @@
  * A page that the browser restores from its back/forward cache has the theme
  * and the scheme that a load of it would have, and so do its controls, and an
  * unchanged one requests nothing (#807). Where reading `localStorage` throws,
- * the restored page keeps the theme and the scheme picked on it. Playwright's Firefox and WebKit load
+ * the restored page keeps the theme and the scheme picked on it, the default
+ * theme included. Playwright's Firefox and WebKit load
  * the page again on a step back, and Playwright turns Chromium's cache off, so
  * the rows run in Chromium alone, with the cache turned on.
  */
@@ -366,6 +367,39 @@ describe.runIf(ENGINE === 'chromium')(
         await expect(
           readAllControls(page, ['#picker', '.recolour']),
         ).resolves.toEqual([CORAL_DARK, CORAL_DARK]);
+        expect(requests).toBe(0);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it('should keep the default theme picked on it after another at / without storage', async () => {
+      const page = await open('', denyStorage);
+      let requests = 0;
+
+      try {
+        await openPicker(page);
+        await page.locator('#picker input[value="coral"]').click();
+        await page.locator('#picker input[value="green"]').click();
+        await page.keyboard.press('Escape');
+        await leaveAndReturn(page, '', (second) => {
+          // From the step back on, each request of the context counts.
+          second.context().on('request', () => {
+            requests += 1;
+          });
+        });
+        // A module that the restore loaded would reach the server by now.
+        await page.waitForTimeout(500);
+        await expect(readRestored(page)).resolves.toEqual({
+          persisted: true,
+          surface: toRGB(theme.schemes.light.surface),
+          scheme: 'light dark',
+          inlineRoles: 0,
+          topSwitch: false,
+        });
+        await expect(
+          readAllControls(page, ['#picker', '.recolour']),
+        ).resolves.toEqual([STARTING, STARTING]);
         expect(requests).toBe(0);
       } finally {
         await page.context().close();
