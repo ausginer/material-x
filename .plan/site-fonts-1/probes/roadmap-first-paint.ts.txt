@@ -1,0 +1,160 @@
+// ===== part 1 of 4
+// Which part of /roadmap/ holds back WebKit's first frame with scripts disabled and the fonts held.
+// Run from packages/site after a build: SITE_ENGINE=webkit node <this file>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const takeOut = (text) => text.replace(/position-try-fallbacks:[^;}]*/g, 'position-try-fallbacks:none').replace(/anchor\((?:--[\w-]+ )?(?:top|center|start|end|bottom|left|right)\)/g, '0px').replace(/anchor-size\([^()]*\)/g, '0px');
+async function fcp(path, rewrite) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  if (rewrite) await page.route(/\.(html|css)$|\/$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: rewrite(await response.text(), route.request().url()) });
+  });
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await sleep(1500);
+  const at = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null);
+  await context.close(); await server.close();
+  return at === null ? 'none in 1.5 s' : Math.round(at) + ' ms';
+}
+const cut = (sel) => (text, url) => url.endsWith('.css') ? text : text.replace(sel, '');
+console.log(ENGINE, '/roadmap/ as built:', await fcp('roadmap/'));
+console.log(ENGINE, '/components/ as built:', await fcp('components/'));
+console.log(ENGINE, '/roadmap/ with anchor(), anchor-size() and position-try-fallbacks taken out:', await fcp('roadmap/', takeOut));
+const html = (await import('node:fs/promises')).readFile(DIST + '/roadmap/index.html', 'utf8');
+const t = await html;
+const tags = [...new Set([...t.matchAll(/<(mx-[a-z-]+)/g)].map((m) => m[1]))];
+console.log('elements of /roadmap/:', tags.join(' '));
+for (const tag of tags) {
+  const re = new RegExp('<' + tag + '[\\s>][\\s\\S]*?</' + tag + '>', 'g');
+  console.log(ENGINE, '/roadmap/ without each ' + tag + ':', await fcp('roadmap/', (text, url) => url.endsWith('.css') ? text : text.replace(re, '')));
+}
+await browser.close();
+
+// ===== part 2 of 4
+// Which part of /roadmap/ holds back WebKit's first frame with scripts disabled and the fonts held.
+// Run from packages/site after a build: SITE_ENGINE=webkit node <this file>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const takeOut = (text) => text.replace(/position-try-fallbacks:[^;}]*/g, 'position-try-fallbacks:none').replace(/anchor\((?:--[\w-]+ )?(?:top|center|start|end|bottom|left|right)\)/g, '0px').replace(/anchor-size\([^()]*\)/g, '0px');
+async function fcp(path, rewrite) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  if (rewrite) await page.route(/\.(html|css)$|\/$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: rewrite(await response.text(), route.request().url()) });
+  });
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await sleep(1500);
+  const at = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null);
+  await context.close(); await server.close();
+  return at === null ? 'none in 1.5 s' : Math.round(at) + ' ms';
+}
+const cut = (sel) => (text, url) => url.endsWith('.css') ? text : text.replace(sel, '');
+
+const t = await (await import('node:fs/promises')).readFile(DIST + '/roadmap/index.html', 'utf8');
+const onHtml = (fn) => (text, url) => (url.endsWith('.css') ? text : fn(text));
+const cases = {
+  'every style sheet emptied': (text, url) => (url.endsWith('.css') ? '' : text.replace(/<style[\s\S]*?<\/style>/g, '<style></style>')),
+  'the files\' style sheets emptied': (text, url) => (url.endsWith('.css') ? '' : text),
+  "the page's <style> elements emptied": onHtml((text) => text.replace(/(<style[^>]*>)[\s\S]*?<\/style>/g, '$1</style>')),
+  '<main> emptied': onHtml((text) => text.replace(/(<main[^>]*>)[\s\S]*<\/main>/, '$1<h1>x</h1></main>')),
+  'the body but <main> emptied': onHtml((text) => text.replace(/(<body[^>]*>)[\s\S]*?(<main[\s\S]*<\/main>)[\s\S]*<\/body>/, '$1$2</body>')),
+  'templates removed': onHtml((text) => text.replace(/<template[\s\S]*?<\/template>/g, '')),
+};
+for (const [name, fn] of Object.entries(cases)) console.log(ENGINE, '/roadmap/ with ' + name + ':', await fcp('roadmap/', fn));
+await browser.close();
+
+// ===== part 3 of 4
+// Which part of /roadmap/ holds back WebKit's first frame with scripts disabled and the fonts held.
+// Run from packages/site after a build: SITE_ENGINE=webkit node <this file>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const takeOut = (text) => text.replace(/position-try-fallbacks:[^;}]*/g, 'position-try-fallbacks:none').replace(/anchor\((?:--[\w-]+ )?(?:top|center|start|end|bottom|left|right)\)/g, '0px').replace(/anchor-size\([^()]*\)/g, '0px');
+async function fcp(path, rewrite) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  if (rewrite) await page.route(/\.(html|css)$|\/$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: rewrite(await response.text(), route.request().url()) });
+  });
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await sleep(1500);
+  const at = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null);
+  await context.close(); await server.close();
+  return at === null ? 'none in 1.5 s' : Math.round(at) + ' ms';
+}
+const cut = (sel) => (text, url) => url.endsWith('.css') ? text : text.replace(sel, '');
+
+const t = await (await import('node:fs/promises')).readFile(DIST + '/roadmap/index.html', 'utf8');
+const styles = [...t.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g)];
+console.log('style elements:', styles.length);
+// Outside templates first: the head's
+const outside = t.replace(/<template[\s\S]*?<\/template>/g, (m) => m.replace(/<style/g, '<STYLE'));
+const top = [...outside.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g)];
+console.log('outside templates:', top.length, top.map((m, i) => i + ':' + m[1] + ' ' + m[2].length + 'B ' + m[2].slice(0, 70).replace(/\n/g, ' ')).join('\n  '));
+for (let i = 0; i < top.length; i++) {
+  let n = -1;
+  const fn = (text, url) => url.endsWith('.css') ? text : text.replace(/<template[\s\S]*?<\/template>|<style([^>]*)>([\s\S]*?)<\/style>/g, (m, attrs) => m.startsWith('<template') ? m : (++n === i ? '<style' + attrs + '></style>' : m));
+  console.log(ENGINE, 'top style', i, 'emptied:', await fcp('roadmap/', fn));
+}
+console.log(ENGINE, 'every style in a template emptied:', await fcp('roadmap/', (text, url) => url.endsWith('.css') ? text : text.replace(/<template[\s\S]*?<\/template>/g, (m) => m.replace(/(<style[^>]*>)[\s\S]*?<\/style>/g, '$1</style>'))));
+await browser.close();
+
+// ===== part 4 of 4
+// Which part of /roadmap/ holds back WebKit's first frame with scripts disabled and the fonts held.
+// Run from packages/site after a build: SITE_ENGINE=webkit node <this file>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const takeOut = (text) => text.replace(/position-try-fallbacks:[^;}]*/g, 'position-try-fallbacks:none').replace(/anchor\((?:--[\w-]+ )?(?:top|center|start|end|bottom|left|right)\)/g, '0px').replace(/anchor-size\([^()]*\)/g, '0px');
+async function fcp(path, rewrite) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  if (rewrite) await page.route(/\.(html|css)$|\/$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: rewrite(await response.text(), route.request().url()) });
+  });
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await sleep(1500);
+  const at = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null);
+  await context.close(); await server.close();
+  return at === null ? 'none in 1.5 s' : Math.round(at) + ' ms';
+}
+const cut = (sel) => (text, url) => url.endsWith('.css') ? text : text.replace(sel, '');
+
+const t = await (await import('node:fs/promises')).readFile(DIST + '/roadmap/index.html', 'utf8');
+const outside = t.replace(/<template[\s\S]*?<\/template>/g, '');
+const target = [...outside.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g)][2][2];
+// Top-level rules
+const rules = []; let depth = 0, start = 0;
+for (let i = 0; i < target.length; i++) { const c = target[i]; if (c === '{') depth++; else if (c === '}') { depth--; if (depth === 0) { rules.push(target.slice(start, i + 1)); start = i + 1; } } }
+console.log('rules:', rules.length);
+const withRules = (keep) => (text, url) => url.endsWith('.css') ? text : text.replace(target, () => rules.filter((_, i) => keep(i)).join(''));
+let lo = 0, hi = rules.length; // find a minimal culprit by keeping all but a range
+const paints = async (keep) => !(await fcp('roadmap/', withRules(keep))).startsWith('none');
+console.log('all removed paints:', await paints(() => false));
+// Remove one rule at a time
+for (let i = 0; i < rules.length; i++) {
+  if (await paints((j) => j !== i)) console.log('removing rule', i, 'paints:', rules[i].slice(0, 200));
+}
+await browser.close();

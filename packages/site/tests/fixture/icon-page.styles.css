@@ -1,0 +1,5 @@
+/* The fourth icon of FN6, in a style sheet that `icon-page.astro`'s script imports as text. */
+.scripted::before {
+  content: 'rowing';
+  font-family: 'Material Symbols Outlined';
+}

@@ -37,7 +37,10 @@ import {
   openPage,
   waitForFonts,
 } from '../support/site.ts';
-import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  COMPARISON_TIMEOUT,
+  compareWithUpgraded,
+} from '../support/snapshot.ts';
 import {
   attribute,
   copyManifest,
@@ -1124,13 +1127,17 @@ describe('SR2: no jump, no flash', () => {
   for (const path of CONTENT_PAGES) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
-        it(`should draw the elements on /${path} at ${width}px, ${state}, as upgraded`, async () => {
-          await expect(compare(path, state, width)).resolves.toEqual({
-            animations: [],
-            boxes: [],
-            images: [],
-          });
-        });
+        it(
+          `should draw the elements on /${path} at ${width}px, ${state}, as upgraded`,
+          async () => {
+            await expect(compare(path, state, width)).resolves.toEqual({
+              animations: [],
+              boxes: [],
+              images: [],
+            });
+          },
+          COMPARISON_TIMEOUT,
+        );
       }
     }
   }

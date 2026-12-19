@@ -40,8 +40,88 @@ function textOf(node: Node5): string {
 }
 
 /**
+ * The `content` values among a rule's own `declarations`, if one of them
+ * names the icon font's family in `font-family` or in the `font` shorthand.
+ */
+function readRuleContents(declarations: readonly string[]): string[] {
+  const pairs = declarations.map((declaration) => {
+    const colon = declaration.indexOf(':');
+
+    return [
+      declaration.slice(0, colon).trim().toLowerCase(),
+      declaration.slice(colon + 1).trim(),
+    ] as const;
+  });
+
+  return pairs.some(
+    ([name, value]) =>
+      (name === 'font-family' || name === 'font') &&
+      value.includes('Material Symbols'),
+  )
+    ? pairs.flatMap(([name, value]) => (name === 'content' ? [value] : []))
+    : [];
+}
+
+/**
+ * The `content` of each rule of `sheet` whose own declarations name the icon
+ * font's family, in `font-family` or in the `font` shorthand. A rule's own
+ * declarations are those outside the rules nested in it, before and after
+ * them, as the bundler writes nested CSS.
+ */
+function readIconContents(sheet: string): string[] {
+  const contents: string[] = [];
+  // The declarations of each open block, the innermost last.
+  const blocks: string[][] = [[]];
+  // The text since the last `;`, `{` or `}`, without comments.
+  let segment = '';
+  let parens = 0;
+
+  for (let index = 0; index < sheet.length; index += 1) {
+    const char = sheet[index]!;
+
+    if (char === '"' || char === "'") {
+      const from = index;
+
+      // A string ends at its next quote that no backslash escapes.
+      for (
+        index += 1;
+        index < sheet.length && sheet[index] !== char;
+        index += 1
+      ) {
+        if (sheet[index] === '\\') {
+          index += 1;
+        }
+      }
+
+      segment += sheet.slice(from, index + 1);
+    } else if (char === '/' && sheet[index + 1] === '*') {
+      index = sheet.indexOf('*/', index + 2) + 1 || sheet.length;
+    } else if (parens > 0 || (char !== ';' && char !== '{' && char !== '}')) {
+      parens += char === '(' ? 1 : char === ')' ? -1 : 0;
+      segment += char;
+    } else {
+      if (char === '{') {
+        // The segment is a selector or an at-rule's prelude.
+        blocks.push([]);
+      } else {
+        blocks.at(-1)!.push(segment);
+      }
+
+      if (char === '}') {
+        contents.push(...readRuleContents(blocks.pop()!));
+      }
+
+      segment = '';
+    }
+  }
+
+  return contents;
+}
+
+/**
  * Reads the names of the icons that the pages and the style sheets of the
- * build in `dir` give the icon font, in each way that the site has:
+ * build in `dir`, and the style sheets `scriptSheets` that the build wrote
+ * into its scripts, give the icon font, in each way that the site has:
  * - the text of an `mx-icon`;
  * - a `data-icon` value, which the site's styles draw with
  *   `content: attr(data-icon)`;
@@ -55,7 +135,10 @@ function textOf(node: Node5): string {
  * without a browser, nothing in the build's output says which text such an
  * element or rule draws in the icon font.
  */
-export async function readIconNames(dir: string): Promise<IconReading> {
+export async function readIconNames(
+  dir: string,
+  scriptSheets: readonly string[],
+): Promise<IconReading> {
   const files = await readdir(dir, { recursive: true });
   const names = new Set(ELEMENT_ICONS);
   const sheets: string[] = [];
@@ -98,19 +181,7 @@ export async function readIconNames(dir: string): Promise<IconReading> {
   );
 
   const unread = new Set<string>();
-  // A rule's own declarations are between braces that hold no other braces,
-  // also when the bundler nests the rule in another.
-  const contents = sheets.flatMap((sheet) =>
-    Array.from(sheet.matchAll(/\{([^{}]*)\}/gu), ([, block]) => block!)
-      .filter((block) =>
-        /(?:^|;)\s*font(?:-family)?\s*:[^;]*Material Symbols/u.test(block),
-      )
-      .flatMap((block) =>
-        Array.from(block.matchAll(/content:\s*([^;]+)/gu), ([, content]) =>
-          content!.trim(),
-        ),
-      ),
-  );
+  const contents = [...sheets, ...scriptSheets].flatMap(readIconContents);
 
   for (const content of contents) {
     const string = /^(["'])([^"']*)\1$/u.exec(content);

@@ -1,0 +1,352 @@
+# The readings of the remediation of the recheck, on repo/site-fonts-1 after the merge of origin/main at dd67946eb,
+# in slot f, on 2026-12-19. Probes and edits are in ../probes/. Other slots ran builds and Vitest on the same
+# machine; the load average was from 2 to 34 on 12 cores, and each line that a time depends on names it.
+
+## recheck-3: probes/recheck-fragment.ts.txt, on the final build
+chromium heading group-foundations | prompt: top 353 scrollY 957
+chromium late | heading top after 353 scrollY 957
+chromium late | heading top after 353 scrollY 957
+chromium late | heading top after 353 scrollY 957
+chromium wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 1053
+chromium wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 1053
+chromium wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 1053
+chromium key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+chromium key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+chromium key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+chromium reload | scrollY before 457 after 457 | heading top after 853
+chromium reload | scrollY before 457 after 457 | heading top after 853
+chromium reload | scrollY before 457 after 457 | heading top after 853
+chromium back | scrollY before 457 after 457 | heading top after 853
+chromium back | scrollY before 457 after 457 | heading top after 853
+chromium back | scrollY before 457 after 457 | heading top after 853
+chromium reload late | scrollY before 457 after 456 | heading top after 854
+chromium reload late | scrollY before 457 after 456 | heading top after 854
+chromium reload late | scrollY before 457 after 456 | heading top after 854
+firefox heading group-foundations | prompt: top 352 scrollY 922
+firefox late | heading top after 355 scrollY 857
+firefox late | heading top after 355 scrollY 857
+firefox late | heading top after 355 scrollY 857
+firefox wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 955
+firefox wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 955
+firefox wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 955
+firefox key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1212
+firefox key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1212
+firefox key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1212
+firefox reload | scrollY before 422 after 422 | heading top after 852
+firefox reload | scrollY before 422 after 422 | heading top after 852
+firefox reload | scrollY before 422 after 422 | heading top after 852
+firefox back | scrollY before 422 after 422 | heading top after 852
+firefox back | scrollY before 422 after 422 | heading top after 852
+firefox back | scrollY before 422 after 422 | heading top after 852
+firefox reload late | scrollY before 422 after 422 | heading top after 852
+firefox reload late | scrollY before 422 after 422 | heading top after 852
+firefox reload late | scrollY before 422 after 422 | heading top after 852
+webkit heading group-foundations | prompt: top 353 scrollY 957
+webkit late | heading top after 353 scrollY 957
+webkit late | heading top after 353 scrollY 957
+webkit late | heading top after 353 scrollY 957
+webkit wheel at 500 ms | waiting true true | scrollY during 259 after 259 | heading top after 1051
+webkit wheel at 500 ms | waiting true true | scrollY during 259 after 259 | heading top after 1051
+webkit wheel at 500 ms | waiting true true | scrollY during 259 after 259 | heading top after 1051
+webkit key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+webkit key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+webkit key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+webkit reload | scrollY before 457 after 957 | heading top after 353
+webkit reload | scrollY before 457 after 957 | heading top after 353
+webkit reload | scrollY before 457 after 957 | heading top after 353
+webkit back | scrollY before 457 after 957 | heading top after 353
+webkit back | scrollY before 457 after 957 | heading top after 353
+webkit back | scrollY before 457 after 957 | heading top after 353
+webkit reload late | scrollY before 457 after 957 | heading top after 353
+webkit reload late | scrollY before 457 after 957 | heading top after 353
+webkit reload late | scrollY before 457 after 957 | heading top after 353
+
+## recheck-3: the first form of the repair, which put the heading back at its place of the last scroll event of the wait
+## without the check that nothing has scrolled since; the same probe
+chromium reload late | scrollY before 457 after 506 | heading top after 804
+chromium reload late | scrollY before 457 after 506 | heading top after 804
+chromium reload late | scrollY before 457 after 506 | heading top after 804
+
+## recheck-3: probes/recheck-reload-sequence.ts.txt, late reload. [time, event, scrollY, the heading's top, the wait]
+## The first form:
+chromium reload late as built | nav reload | text font requests held 3 | scrollY before 457 after 506
+   [[728,"scroll",408,804,"waiting"],[1872,"load",456],[1937,"scroll",506,804,"ended"]]
+chromium reload late without the end scroll | nav reload | text font requests held 3 | scrollY before 457 after 456
+   [[325,"scroll",408,null,"late"],[1629,"load",456],[1669,"scroll",456,854,"ended"],[1696,"scroll",456,854,"ended"]]
+## The final form:
+chromium reload late as built | nav reload | text font requests held 3 | scrollY before 457 after 456
+   [[321,"scroll",408,null,"waiting"],[1681,"load",456],[1792,"scroll",456,854,"ended"]]
+chromium reload late without the end scroll | nav reload | text font requests held 3 | scrollY before 457 after 456
+   [[246,"scroll",408,804,"waiting"],[1577,"load",456],[1596,"scroll",456,854,"late"],[1642,"scroll",456,854,"ended"]]
+firefox reload late as built | nav reload | text font requests held 3 | scrollY before 422 after 422
+   [[43,"fonts attr","waiting",0],[48,"fonts attr","ended",0],[86,"scroll",422,1105,"ended"],[160,"load",422]]
+firefox reload late without the end scroll | nav reload | text font requests held 3 | scrollY before 422 after 422
+   [[165,"fonts attr","waiting",0],[171,"fonts attr","ended",0],[212,"scroll",422,1105,"ended"],[293,"load",422]]
+# Firefox ended the wait at once: it had the reloaded page's fonts in memory although the server held their requests.
+# WebKit asked for no text font on the reload; its run without the end scroll timed out at page.goto under load.
+
+## recheck-3: #860's rows, fonts.node.test.ts -t '#860', with the end of the wait at ae9a82095 (OLD), Firefox
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:925 > #860: an address with a fragment > should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 3358ms
+ × |rows/firefox| tests/rows/fonts.node.test.ts:962 > #860: an address with a fragment > should keep the place that the browser restores when the page at that address is reloaded 1048ms
+   → after 921.5, before 421.5: expected 500 to be less than or equal to 3
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: after 921.5, before 421.5: expected 500 to be less than or equal to 3
+      Tests  1 failed | 1 passed | 38 skipped (40)
+
+## #860's first reading in WebKit with no end scroll (NONE)
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:920 > #860: an address with a fragment > should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 2755ms
+      Tests  1 passed | 39 skipped (40)
+
+## probes/recheck-fragment-control.ts.txt, WebKit: WebKit scrolls to the heading again at the load event
+webkit as built fonts after 0 ms | heading top 353 | scrolls [[209,957,353,"ended"]]
+webkit as built fonts after 1500 ms | heading top 353 | scrolls [[210,859,354,"late"],[1568,956,354,"late"],[1621,957,353,"ended"]]
+webkit without the end scroll fonts after 0 ms | heading top 353 | scrolls [[171,957,353,"ended"]]
+webkit without the end scroll fonts after 1500 ms | heading top 353 | scrolls [[217,859,354,"late"],[1581,858,355,"late"],[1620,955,355,"ended"],[1690,957,353,"ended"]]
+
+## #860's reload reading timed out once in the first full run in Chromium. probes/recheck-reload-steps.ts.txt,
+## four processes at once, 10 repeats each, before the row waited for the page to be at its heading:
+40 of 40 repeats ok, each 843 ms to 1,051 ms
+
+## FN3 in WebKit with scripts disabled, after the merge, three runs: /roadmap/ fails in each
+ × |rows/webkit| tests/rows/fonts.node.test.ts:461 > FN3: the text without an answer > should draw /roadmap/'s text within 1 s with scripts disabled 1126ms
+   → expected Infinity to be less than 1000
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed | 28 skipped (40)
+---
+ × |rows/webkit| tests/rows/fonts.node.test.ts:461 > FN3: the text without an answer > should draw /roadmap/'s text within 1 s with scripts disabled 1140ms
+   → expected Infinity to be less than 1000
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed | 28 skipped (40)
+
+## probes/roadmap-first-paint.ts.txt, WebKit, scripts disabled, fonts held, the first contentful paint within 1.5 s
+webkit /roadmap/ as built: none in 1.5 s
+webkit /components/ as built: 193 ms
+webkit /roadmap/ with anchor(), anchor-size() and position-try-fallbacks taken out: none in 1.5 s
+webkit /roadmap/ without each element of any one name (16 names): none in 1.5 s for each
+webkit /roadmap/ with every style sheet emptied: 51 ms
+webkit /roadmap/ with the files' style sheets emptied: none in 1.5 s
+webkit /roadmap/ with the page's <style> elements emptied: 44 ms
+webkit /roadmap/ with <main> emptied: none in 1.5 s
+webkit /roadmap/ with the body but <main> emptied: none in 1.5 s
+webkit /roadmap/ with templates removed: none in 1.5 s
+outside templates, 5 style elements: 0 the text fonts' rules, 1 the icon font's rule, 2 the page's and the chrome's styles, 3 and 4 the document's sheets
+webkit top style 0 emptied: 110 ms
+webkit top style 1 emptied: 87 ms
+webkit top style 2 emptied: 73 ms
+webkit top style 3 emptied: none in 1.5 s
+webkit top style 4 emptied: none in 1.5 s
+webkit every style in a template emptied: none in 1.5 s
+style 2, 59 top-level rules, each removed alone; the rules whose removal draws the page:
+  29 :root{--md-ref-typeface-brand:"Roboto", ...; --md-ref-typeface-plain:"Roboto", ...; --site-display-font:"Roboto Flex", ...; --site-code-font:"Roboto Mono", monospace; ...}
+  32 body{...font-family:var(--md-ref-typeface-plain);...}
+  33 code{font-family:var(--site-code-font)}
+  34 .page-loader{display:none}
+The six pages, WebKit, scripts disabled, fonts held, 1.5 s: / 205 ms, /get-started/ 89 ms, /components/ 179 ms,
+/roadmap/ none, /spec/ 88 ms, /spec/components/navigation-rail/ 121 ms
+
+## probes/candidate-svg.ts.txt: the empty svg displayed with scripts disabled, not committed
+webkit / | as built | scripts off, fonts held | first contentful paint 282 ms | (scripting: none) true | middle div.home-buttons | svg shown false | indicator shown false | 
+webkit / | media | scripts off, fonts held | first contentful paint 335 ms | (scripting: none) true | middle div.home-buttons | svg shown true | indicator shown false | same image
+webkit / | noscript | scripts off, fonts held | first contentful paint 270 ms | (scripting: none) true | middle div.home-buttons | svg shown true | indicator shown false | same image
+webkit /get-started/ | as built | scripts off, fonts held | first contentful paint 99 ms | (scripting: none) true | middle li | svg shown false | indicator shown false | 
+webkit /get-started/ | media | scripts off, fonts held | first contentful paint 143 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+webkit /get-started/ | noscript | scripts off, fonts held | first contentful paint 92 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+webkit /components/ | as built | scripts off, fonts held | first contentful paint 149 ms | (scripting: none) true | middle mx-link-card.tile | svg shown false | indicator shown false | 
+webkit /components/ | media | scripts off, fonts held | first contentful paint 166 ms | (scripting: none) true | middle mx-link-card.tile | svg shown true | indicator shown false | same image
+webkit /components/ | noscript | scripts off, fonts held | first contentful paint 185 ms | (scripting: none) true | middle mx-link-card.tile | svg shown true | indicator shown false | same image
+webkit /roadmap/ | as built | scripts off, fonts held | first contentful paint none | (scripting: none) true | middle mx-card.roadmap-card | svg shown false | indicator shown false | 
+webkit /roadmap/ | media | scripts off, fonts held | first contentful paint 83 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown true | indicator shown false | no image to compare
+webkit /roadmap/ | noscript | scripts off, fonts held | first contentful paint 83 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown true | indicator shown false | no image to compare
+webkit /spec/ | as built | scripts off, fonts held | first contentful paint 72 ms | (scripting: none) true | middle main.spec-index | svg shown false | indicator shown false | 
+webkit /spec/ | media | scripts off, fonts held | first contentful paint 75 ms | (scripting: none) true | middle main.spec-index | svg shown true | indicator shown false | same image
+webkit /spec/ | noscript | scripts off, fonts held | first contentful paint 85 ms | (scripting: none) true | middle main.spec-index | svg shown true | indicator shown false | same image
+webkit /spec/components/navigation-rail/ | as built | scripts off, fonts held | first contentful paint 153 ms | (scripting: none) true | middle li | svg shown false | indicator shown false | 
+webkit /spec/components/navigation-rail/ | media | scripts off, fonts held | first contentful paint 259 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+webkit /spec/components/navigation-rail/ | noscript | scripts off, fonts held | first contentful paint 224 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+webkit /roadmap/ | media | scripts on, fonts at once, after the wait | (scripting: none) false | svg shown false
+webkit /roadmap/ | noscript | scripts on, fonts at once, after the wait | (scripting: none) false | svg shown false
+chromium / | as built | scripts off, fonts held | first contentful paint 164 ms | (scripting: none) true | middle div.home-buttons | svg shown false | indicator shown false | 
+chromium / | media | scripts off, fonts held | first contentful paint 188 ms | (scripting: none) true | middle div.home-buttons | svg shown true | indicator shown false | same image
+chromium / | noscript | scripts off, fonts held | first contentful paint 188 ms | (scripting: none) true | middle div.home-buttons | svg shown true | indicator shown false | same image
+chromium /get-started/ | as built | scripts off, fonts held | first contentful paint 144 ms | (scripting: none) true | middle li | svg shown false | indicator shown false | 
+chromium /get-started/ | media | scripts off, fonts held | first contentful paint 156 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+chromium /get-started/ | noscript | scripts off, fonts held | first contentful paint 168 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+chromium /components/ | as built | scripts off, fonts held | first contentful paint 152 ms | (scripting: none) true | middle mx-link-card.tile | svg shown false | indicator shown false | 
+chromium /components/ | media | scripts off, fonts held | first contentful paint 188 ms | (scripting: none) true | middle mx-link-card.tile | svg shown true | indicator shown false | same image
+chromium /components/ | noscript | scripts off, fonts held | first contentful paint 188 ms | (scripting: none) true | middle mx-link-card.tile | svg shown true | indicator shown false | same image
+chromium /roadmap/ | as built | scripts off, fonts held | first contentful paint 144 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown false | indicator shown false | 
+chromium /roadmap/ | media | scripts off, fonts held | first contentful paint 164 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown true | indicator shown false | same image
+chromium /roadmap/ | noscript | scripts off, fonts held | first contentful paint 160 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown true | indicator shown false | same image
+chromium /spec/ | as built | scripts off, fonts held | first contentful paint 156 ms | (scripting: none) true | middle main.spec-index | svg shown false | indicator shown false | 
+chromium /spec/ | media | scripts off, fonts held | first contentful paint 188 ms | (scripting: none) true | middle main.spec-index | svg shown true | indicator shown false | same image
+chromium /spec/ | noscript | scripts off, fonts held | first contentful paint 176 ms | (scripting: none) true | middle main.spec-index | svg shown true | indicator shown false | same image
+chromium /spec/components/navigation-rail/ | as built | scripts off, fonts held | first contentful paint 164 ms | (scripting: none) true | middle li | svg shown false | indicator shown false | 
+chromium /spec/components/navigation-rail/ | media | scripts off, fonts held | first contentful paint 172 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+chromium /spec/components/navigation-rail/ | noscript | scripts off, fonts held | first contentful paint 160 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+chromium /roadmap/ | media | scripts on, fonts at once, after the wait | (scripting: none) false | svg shown false
+chromium /roadmap/ | noscript | scripts on, fonts at once, after the wait | (scripting: none) false | svg shown false
+firefox / | as built | scripts off, fonts held | first contentful paint 377 ms | (scripting: none) true | middle div.home-buttons | svg shown false | indicator shown false | 
+firefox / | media | scripts off, fonts held | first contentful paint 147 ms | (scripting: none) true | middle div.home-buttons | svg shown true | indicator shown false | same image
+firefox / | noscript | scripts off, fonts held | first contentful paint 106 ms | (scripting: none) true | middle div.home-buttons | svg shown true | indicator shown false | same image
+firefox /get-started/ | as built | scripts off, fonts held | first contentful paint 87 ms | (scripting: none) true | middle li | svg shown false | indicator shown false | 
+firefox /get-started/ | media | scripts off, fonts held | first contentful paint 86 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+firefox /get-started/ | noscript | scripts off, fonts held | first contentful paint 93 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+firefox /components/ | as built | scripts off, fonts held | first contentful paint 91 ms | (scripting: none) true | middle mx-link-card.tile | svg shown false | indicator shown false | 
+firefox /components/ | media | scripts off, fonts held | first contentful paint 129 ms | (scripting: none) true | middle mx-link-card.tile | svg shown true | indicator shown false | same image
+firefox /components/ | noscript | scripts off, fonts held | first contentful paint 101 ms | (scripting: none) true | middle mx-link-card.tile | svg shown true | indicator shown false | same image
+firefox /roadmap/ | as built | scripts off, fonts held | first contentful paint 48 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown false | indicator shown false | 
+firefox /roadmap/ | media | scripts off, fonts held | first contentful paint 64 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown true | indicator shown false | same image
+firefox /roadmap/ | noscript | scripts off, fonts held | first contentful paint 78 ms | (scripting: none) true | middle mx-card.roadmap-card | svg shown true | indicator shown false | same image
+firefox /spec/ | as built | scripts off, fonts held | first contentful paint 75 ms | (scripting: none) true | middle main.spec-index | svg shown false | indicator shown false | 
+firefox /spec/ | media | scripts off, fonts held | first contentful paint 94 ms | (scripting: none) true | middle main.spec-index | svg shown true | indicator shown false | same image
+firefox /spec/ | noscript | scripts off, fonts held | first contentful paint 85 ms | (scripting: none) true | middle main.spec-index | svg shown true | indicator shown false | same image
+firefox /spec/components/navigation-rail/ | as built | scripts off, fonts held | first contentful paint 110 ms | (scripting: none) true | middle li | svg shown false | indicator shown false | 
+firefox /spec/components/navigation-rail/ | media | scripts off, fonts held | first contentful paint 89 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+firefox /spec/components/navigation-rail/ | noscript | scripts off, fonts held | first contentful paint 138 ms | (scripting: none) true | middle li | svg shown true | indicator shown false | same image
+firefox /roadmap/ | media | scripts on, fonts at once, after the wait | (scripting: none) false | svg shown false
+firefox /roadmap/ | noscript | scripts on, fonts at once, after the wait | (scripting: none) false | svg shown false
+
+## recheck-1 and recheck-2: the review's edits, each with a build of the site of its own
+unmutated: passes
+O1a: fails: The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+O1b: fails: The icon font doesn't hold kayaking: run `just fonts` in packages/site and commit its diff
+O2: passes
+O3: fails: The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+O1b, after the reader's last change: not run again; O1a, O2 and the unmutated site after it:
+O1a: fails: The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+O2: passes
+unmutated: passes
+
+## FN6's faults, each with a build of the fixture page of its own (probes/recheck-check-edits.txt)
+unmutated: build fails | FN6 row 1 passes | row 2 passes | The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+the check removed: build passes | FN6 row 1 FAILS | row 2 FAILS | (no message)
+the check reading the font's own list: build fails | FN6 row 1 FAILS | row 2 passes | A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+an mx-icon's text not read: build fails | FN6 row 1 FAILS | row 2 passes | The icon font doesn't hold kayaking, rowing, surfing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+a data-icon value not read: build fails | FN6 row 1 FAILS | row 2 passes | The icon font doesn't hold rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+a rule's string not read: build fails | FN6 row 1 FAILS | row 2 passes | The icon font doesn't hold kayaking, sailing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+a style sheet in a script not read: build fails | FN6 row 1 FAILS | row 2 passes | The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+a rule that names the family in font not read: build fails | FN6 row 1 passes | row 2 FAILS | The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff
+the content that the check cannot read not reported: build fails | FN6 row 1 passes | row 2 FAILS | The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff
+a rule's declarations before a nested rule lost: build fails | FN6 row 1 FAILS | row 2 passes | The icon font doesn't hold kayaking, rowing, sailing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+a property whose name ends in content read as content: build fails | FN6 row 1 passes | row 2 FAILS | The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content center, which names no icon that src/fonts/icons.ts reads / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+after the reader's last change, unmutated: build fails | FN6 row 1 passes | row 2 passes | The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff / A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+
+## The recipe
+at the head: exit 0 | 19:24:24 [build] Complete! | node src/fonts/write-fonts.ts .astro/icon-reading.json | fonts: 22 files and 85 icons written into /workspaces/worktrees/f/packages/site/fonts
+with O3's sailing in picker.styles.css: the build fails: The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+then just fonts: exit 0 | node src/fonts/write-fonts.ts .astro/icon-reading.json | fonts: 22 files and 86 icons written into /workspaces/worktrees/f/packages/site/fonts | 1 |  M packages/site/fonts/fonts.json |  M packages/site/fonts/material-symbols-outlined.woff2
+then the build passes; fonts/ and picker.styles.css were restored after.
+
+## recheck-4: SR2 with RED, the old comparison and the committed one, WebKit, one after another, load 28.75 then 22.55
+## the old comparison, three and three images:
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 27542ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 25072ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 21325ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 21824ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded 5660ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded 6307ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded 7200ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded 8663ms
+## with one image in the second pair, not committed:
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 12428ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 13138ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 15363ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 14794ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded 3944ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded 4650ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded 5779ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded 5976ms
+
+## recheck-4: the committed comparison, three and three images, each later image comparing only the keys left,
+## and COMPARISON_TIMEOUT; SR2 with RED, load about 2 to 7
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 5383ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 5510ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 6470ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 6625ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded 2260ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded 2334ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded 2762ms
+ × |rows/webkit| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded 2888ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 4510ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 3413ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 4202ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 3885ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded 2809ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded 2218ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded 2616ms
+ × |rows/firefox| tests/rows/home.node.test.ts:1130 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded 3213ms
+
+## recheck-4: probes/comparison-trace.txt, with one image in the second pair, Chromium, 5 processes x 288 comparisons
+chromium / off 1280px | 0 of 72 rows differ
+chromium / held 1280px | 0 of 72 rows differ
+chromium / off 599px | 0 of 72 rows differ
+chromium / held 599px | 0 of 72 rows differ
+chromium / off 1280px | 0 of 72 rows differ
+chromium / held 1280px | 0 of 72 rows differ
+chromium / off 599px | 0 of 72 rows differ
+chromium / held 599px | 0 of 72 rows differ
+chromium / off 1280px | 0 of 72 rows differ
+chromium / held 1280px | 0 of 72 rows differ
+chromium / off 599px | 0 of 72 rows differ
+chromium / held 599px | 0 of 72 rows differ
+chromium / off 1280px | 0 of 72 rows differ
+chromium / held 1280px | 0 of 72 rows differ
+chromium / off 599px | 0 of 72 rows differ
+chromium / held 599px | 0 of 72 rows differ
+chromium / off 1280px | 0 of 72 rows differ
+chromium / held 1280px | 0 of 72 rows differ
+chromium / off 599px | 0 of 72 rows differ
+chromium / held 599px | 0 of 72 rows differ
+pairs whose first image differed: 155; keys left after three images of the first pair: 8
+PAIR 3 http://127.0.0.1:39775/material-x/ off 1280 [2,2,2] ["mx-connected-button-group #0","mx-switch #0"]
+PAIR 3 http://127.0.0.1:39775/material-x/ off 1280 [1,1,1] ["mx-connected-button-group #0"]
+PAIR 3 http://127.0.0.1:39775/material-x/ off 1280 [2,1,1] ["mx-connected-button-group #0"]
+PAIR 3 http://127.0.0.1:39775/material-x/ held 1280 [2,1,1] ["mx-connected-button-group #0"]
+PAIR 3 http://127.0.0.1:43139/material-x/ off 1280 [2,1,1] ["mx-connected-button-group #0"]
+PAIR 3 http://127.0.0.1:44559/material-x/ held 1280 [2,2,2] ["mx-connected-button-group #0","mx-switch #0"]
+PAIR 3 http://127.0.0.1:42893/material-x/ held 1280 [2,2,1] ["mx-connected-button-group #0"]
+PAIR 3 http://127.0.0.1:42893/material-x/ held 1280 [2,2,1] ["mx-connected-button-group #0"]
+the second pair's image differed in none of them.
+
+## The full suite in Chromium
+with one image in the second pair, before the reload reading waited for its start:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/fonts.node.test.ts:962 > #860: an address with a fragment > should keep the place that the browser restores when the page at that address is reloaded
+ FAIL  |rows| tests/rows/home.node.test.ts:1127 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+ Test Files  2 failed | 17 passed (19)
+      Tests  2 failed | 666 passed (668)
+  the SR2 row failed on images: ["mx-connected-button-group #0"]; the reload row timed out at 30 s.
+final:
+ Test Files  19 passed (19)
+      Tests  668 passed (668)
+   Duration  338.02s (tests 98%, import 2%)
+
+## fonts.node.test.ts -t '#860|FN3', final
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /'s text within 5 s with scripts enabled 4238ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /'s text within 1 s with scripts disabled 401ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /get-started/'s text within 5 s with scripts enabled 3291ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /get-started/'s text within 1 s with scripts disabled 439ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /components/'s text within 5 s with scripts enabled 3387ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /components/'s text within 1 s with scripts disabled 380ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /roadmap/'s text within 5 s with scripts enabled 3272ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /roadmap/'s text within 1 s with scripts disabled 420ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /spec/'s text within 5 s with scripts enabled 3294ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /spec/'s text within 1 s with scripts disabled 883ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /spec/components/navigation-rail/'s text within 5 s with scripts enabled 3323ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 458ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:925 > #860: an address with a fragment > should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 2530ms
+ ✓ |rows/firefox| tests/rows/fonts.node.test.ts:962 > #860: an address with a fragment > should keep the place that the browser restores when the page at that address is reloaded 923ms
+      Tests  14 passed | 26 skipped (40)
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /'s text within 5 s with scripts enabled 3814ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /'s text within 1 s with scripts disabled 475ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /get-started/'s text within 5 s with scripts enabled 3257ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /get-started/'s text within 1 s with scripts disabled 278ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /components/'s text within 5 s with scripts enabled 3434ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /components/'s text within 1 s with scripts disabled 388ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /roadmap/'s text within 5 s with scripts enabled 3304ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /spec/'s text within 5 s with scripts enabled 3282ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /spec/'s text within 1 s with scripts disabled 292ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:448 > FN3: the text without an answer > should draw /spec/components/navigation-rail/'s text within 5 s with scripts enabled 3354ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 339ms
+ ✓ |rows/webkit| tests/rows/fonts.node.test.ts:925 > #860: an address with a fragment > should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 2393ms
+      Tests  12 passed | 28 skipped (40)

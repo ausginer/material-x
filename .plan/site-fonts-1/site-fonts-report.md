@@ -1,6 +1,6 @@
 # The site's own fonts and the wait for them: the implementer's report
 
-The implementer's report for #804 r5 and #767 r4, on `repo/site-fonts-1`, against [`repo:RD-183`](../decisions/RD-183.md), [`repo:RD-185`](../decisions/RD-185.md) and the [plan](site-fonts-plan.md). The branch merged `origin/main` at `16b3ec282`, which has #743 and #794, again at `39354707a`, at `7850fc2e6`, which has #839, #844 and #856, and at `7b7887074`, which has #862, #864 and #865. The remediation of the feature proof ([review](../reviews/site-fonts-1/feature-proof-claude.md)) and #860 r0 are in _The remediation_. The unit implements all the properties of both decisions, except the one reading in _What is open_.
+The implementer's report for #804 r5 and #767 r4, on `repo/site-fonts-1`, against [`repo:RD-183`](../decisions/RD-183.md), [`repo:RD-185`](../decisions/RD-185.md) and the [plan](site-fonts-plan.md). The branch merged `origin/main` at `16b3ec282`, which has #743 and #794, again at `39354707a`, at `7850fc2e6`, which has #839, #844 and #856, and at `7b7887074`, which has #862, #864 and #865. The remediation of the feature proof ([review](../reviews/site-fonts-1/feature-proof-claude.md)) and #860 r0 are in _The remediation_, and that of its [recheck](../reviews/site-fonts-1/feature-proof-recheck-claude.md), after the merge of `dd67946eb`, in _The remediation of the recheck_. The unit implements all the properties of both decisions, except the one reading in _What is open_.
 
 ## What was built
 
@@ -89,9 +89,76 @@ The owner chose the check that reads the three ways to name an icon above, and t
 - **FN6 fails with the new fault,** _a rule that names the family in `font` not read_: the message names the three icons and not `var(--icon)` ([output](checks/remediation-witnesses.txt), [faults](probes/faults.txt)). `fonts.node.test.ts` passes in Chromium, 39 rows, on a fresh build of the site.
 - **FN3 is unchanged.** #866 (#858) hadn't merged when this started, so FN3 still leaves WebKit out with scripts disabled, as _What is open_ says.
 
+## The remediation of the recheck
+
+On #804 r9, #767 r4 and #860 r1, with the decisions at `cdbdabb94`, the [recheck](../reviews/site-fonts-1/feature-proof-recheck-claude.md) at `ae9a82095` and [the ruling on the recheck](site-fonts-plan.md#the-ruling-on-the-recheck). The branch merged `origin/main` at `dd67946eb`, which has #866 at `7037f6bd5`, #841 and #870. The readings are in [checks/recheck-remediation.txt](checks/recheck-remediation.txt), and the edits in [probes/recheck-check-edits.txt](probes/recheck-check-edits.txt).
+
+### `recheck-3`: the place that the browser restores
+
+- **When the wait ends, the fragment's target goes back to the place in the window where the browser's last scroll during the wait left it.** That scroll is the browser's scroll to the target, or its restore of the visitor's place on a reload or a return. The end of the wait moves nothing when the visitor has scrolled, touched, clicked or pressed a key, as before, or when `scrollY` has changed since the last scroll event of the wait.
+- **The last condition is for Chromium.** Chromium restores the place again at the `load` event, after the fonts. The first form of the repair had no such condition, and on a reload whose fonts came after 1.5 s it moved Chromium from 457 to 506. Without the end's scroll Chromium kept 456, and with the condition it keeps 456.
+- **Both sentences of #860's property hold in each engine that the [probe](probes/recheck-fragment.ts.txt) read, on `/spec/` at 1280px:**
+
+  | Load | Chromium | Firefox | WebKit |
+  | --- | --- | --- | --- |
+  | the fonts after 1.5 s | the heading at 353, as prompt | 355, prompt 352 | 353, as prompt |
+  | the wheel or Home during the wait | not undone | not undone | not undone |
+  | a reload or a return after a scroll of 500px up | keeps 457 | keeps 422 | at the heading, 353 |
+  | the same reload, the fonts after 1.5 s | keeps 456 | keeps 422 | at the heading, 353 |
+
+  WebKit scrolls to the heading on a reload and a return, with the end's scroll and without it, so it restores no place, and the first sentence holds there. Firefox's late reload ended its wait at once: it kept the fonts in memory although the server held their requests ([output](checks/recheck-remediation.txt)). So a late reload is read in Chromium and WebKit only.
+
+- **#860's row has a second reading,** _"should keep the place that the browser restores when the page at that address is reloaded"_. It waits until the browser has scrolled to the heading, turns the wheel up by 500px, reloads, and compares `scrollY` after the wait with `scrollY` before the reload, to within 3px. It leaves WebKit out, and a comment says why. It fails in Firefox with the end of the wait at `ae9a82095`: 921.5 against 421.5. It passes in Chromium and Firefox.
+- **The row's first form timed out once in the whole suite in Chromium.** It turned the wheel without waiting for the browser's scroll to the heading. The inference is that the wheel came first, at `scrollY` 0, where it scrolls nothing, so the row waited for its scroll until the limit. In a [probe](probes/recheck-reload-steps.ts.txt) of its steps, 40 of 40 repeats passed. The row now waits until the page is at the heading, and each wait has its own limit of 5 s.
+- **Observed, for the review: on the merged head, #860's first reading passes in WebKit without the end's scroll.** WebKit now scrolls to the heading again at the `load` event, after the fonts ([probe](probes/recheck-fragment-control.ts.txt)). At `d2c33ac38`, the recheck's S860 failed that reading in WebKit, 98px too low. So no engine fails the first reading without the end's scroll on this head. The scroll stays, because #860 asks for the place however late the fonts come, and the `load` event can come before them. Why WebKit's behaviour changed wasn't read.
+
+### `recheck-1`: a rule that holds a nested rule, and properties that aren't `content`
+
+- **The check reads each style sheet as blocks.** A rule's own declarations are those outside the rules nested in it, before and after them. A declaration is `content`, `font-family` or `font` by its exact name. Strings and comments are skipped as the CSS syntax has them.
+- **The review's edits** ([output](checks/recheck-remediation.txt)): O1a, a nested `@media`, and O1b, a nested `&:hover`, fail the build and name `sailing` and `kayaking`. O2, `place-content: center`, passes. The site passes.
+- **FN6's fixture page has both cases now.** The rule of `surfing` holds a nested `@media` after its declarations, and the rule of `var(--icon)` has `place-content: center`. FN6's second row reads that `var(--icon)` is the only content that the message names.
+
+### `recheck-2`: a style sheet that the build writes into a script
+
+- **A Vite plugin of the check's integration takes each style sheet that the site's code imports as text,** with `?inline` or `?raw`, as the client's build writes it. Vite writes such a module as `export default "<the sheet>"`, and the plugin takes that string. It keeps only the sheets that an emitted script holds, by the modules of each chunk. The check reads them as it reads an emitted sheet. The picker imports three: its two and material-x's `shape/cookie-9-sided.css`, which the site's own code imports. The styles of material-x's elements are in their own scripts, which import no sheet, and aren't read.
+- **The recipe takes the names from the check's reading.** The plugin reads the sheets during the build, and `dist` doesn't hold them as sheets. So the build writes its reading to the file that `SITE_ICON_READING` names, before the check, and `just fonts` runs `MX_SNAPSHOT=off SITE_ICON_READING=.astro/icon-reading.json astro build` and then `write-fonts.ts` with that file. It removes the file first, so a build that stops before the check leaves none. The recipe and the check still read the same build with the same code.
+- **FN6's fixture page names a fourth icon,** `rowing`, in `icon-page.styles.css`, which its script imports with `?inline` and adopts. The message names the four icons.
+- **The review's O3,** `sailing` in `picker.styles.css`, fails the build naming `sailing`. `just fonts` then wrote a font with 86 icons, and the build passed. At the head, `just fonts` wrote 22 files and 85 icons, and the tree didn't change.
+- **Each of FN6's faults fails FN6,** each with a build of the fixture page of its own: the seven of the recheck, and three new ones: a style sheet in a script not read, a rule's declarations before a nested rule lost, and a property whose name ends in `content` read as `content`.
+
+### `recheck-4`: a comparison row with a difference in an image
+
+- **A row with a difference takes six images in two pairs,** and with RED, Home's rows took 21 s to 27.5 s in WebKit under a load of 29 on 12 cores. The recheck's load was up to 64, so the 30 s limit came first.
+- **Each row that compares a page with its upgraded page has a limit of 120 s,** `COMPARISON_TIMEOUT` in `tests/support/snapshot.ts`, with the reason at it: SR2, PL-3 on the site and on the fixture, RM10, and SP16, which had 120 s already. The components' rows keep their 180 s.
+- **Each later image compares only the keys that still differ,** and the second pair only the keys of the first.
+- **One image in the second pair was tried and isn't committed.** It took Home's rows to 12.4 s to 15.4 s at about the same load, but the whole suite in Chromium then failed SR2 on `mx-connected-button-group #0`. A [trace](probes/comparison-trace.txt) of 1,440 comparisons under 5 processes found that key in all three images of a first pair 8 times, twice with `mx-switch #0`. So Chromium also draws the button group in one of two rasters for a page's life, and the second pair is what tells it from a real difference. With one image there, the raster of one image can confirm it.
+- **With RED, SR2's 8 rows fail on their images,** naming the icons and the elements that hold them: in WebKit in 2.3 s to 6.6 s, and in Firefox in 2.2 s to 4.5 s, under a load of about 2 to 7. A load like the recheck's wasn't read again.
+
+### FN3 in WebKit with scripts disabled
+
+- **FN3 reads the six pages in WebKit with scripts disabled,** but `/roadmap/`, and the comment names why. #866 merged before this unit, so this unit makes the reading.
+- **`/roadmap/` draws no frame in WebKit while its fonts are held,** in 3 of 3 runs. The other five pages drew within 205 ms. It isn't #858's cause: `/roadmap/` still draws nothing with `anchor()`, `anchor-size()` and `position-try-fallbacks` taken out ([probe](probes/roadmap-first-paint.ts.txt)). It draws when any one of these rules is removed: the font variables of `:root`, `body`'s `font-family`, `code`'s `font-family`, or `.page-loader { display: none }`. The inference: WebKit doesn't count text whose web font is still loading as content, and each text of `/roadmap/` is in a web font, as plan item 1 read for the wait.
+- **The owner chose on 2026-12-19** that FN3 leaves `/roadmap/` out in WebKit, and that the architect rules on a repair, with this candidate.
+- **A candidate, not committed:** with scripts disabled, the empty `<svg class="page-loader">` stays displayed, fixed in the middle of the window, with `pointer-events: none`, and `mx-loading-indicator` stays under `display: none`. A [probe](probes/candidate-svg.ts.txt) added it to the served pages in two forms, `@media (scripting: none)` and a `<noscript><style>` in the head:
+  - WebKit drew `/roadmap/` at 83 ms in both forms;
+  - in Chromium, Firefox and WebKit, each of the six pages drew the same image as built, and the element in the middle of the window didn't change;
+  - `(scripting: none)` matched in each engine with scripts disabled. With scripts enabled, the svg wasn't displayed after the wait.
+
+### Verification
+
+- The site's whole suite in Chromium: 668 rows pass. `fonts.node.test.ts`'s FN3 and #860 pass in Firefox, 14 rows, and in WebKit, 12 rows.
+- `just fmt`, `just lint` and `just typecheck` in `packages/site` on the changed files. ESLint reports that it ignores `tests/fixture/icon-page.styles.css`, which no configuration covers. `icon-page.astro` has no formatter.
+- Not run: the other engines' whole suites, which CI runs.
+
+### #861
+
+PR #861 (#850) hadn't merged at this commit. When `main` has it, #857 takes the `close` icon into its list and points #850's rows' reading of the font's request at what #857's font holds.
+
 ## What is open
 
-- **WebKit with scripts disabled and the fonts held** draws no frame of some pages, until material-x's repair has merged. The pull request that merges second makes FN3 read it.
+- **`/roadmap/` in WebKit with scripts disabled and the fonts held** draws no frame, and FN3 leaves it out there. The architect rules on a repair, such as the candidate above.
+- **#860's first reading fails in no engine without the end's scroll** on this head, as _The remediation of the recheck_ says.
+- **#861's `close` icon,** once `main` has #861.
 - **For the review:** the six pages at the 23 widths, and the changes of `tests/support`, which every row uses.
 - **Firefox's indicator on a cached page,** which the review saw once, wasn't reproduced. The review's edit 8 wasn't run again.
 - **Not read:** Safari, a phone, and a system whose fallback font isn't Arial.

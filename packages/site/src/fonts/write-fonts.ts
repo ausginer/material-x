@@ -5,14 +5,15 @@
  * property 3). It is their only writer. No build and no row runs it, because a
  * build reads no font from the network.
  *
- * It reads the build in `dist` as the check of the icons does, also when that
- * check failed the build. Run as `node src/fonts/write-fonts.ts` from the
- * site's root, after `astro build`.
+ * It takes the icons from the reading of the check of the icons, which the
+ * build writes into the file that `SITE_ICON_READING` names, also when that
+ * check failed the build. Run as `node src/fonts/write-fonts.ts <file>` from
+ * the site's root, after `SITE_ICON_READING=<file> astro build`.
  */
-import { readdir, rm, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { findIconFaults } from './icon-check.ts';
-import { readIconNames } from './icons.ts';
+import type { IconReading } from './icons.ts';
 import {
   type FontFace,
   type FontManifest,
@@ -82,7 +83,9 @@ async function readFaces(query: string): Promise<readonly FontFace[]> {
   );
 }
 
-const reading = await readIconNames(resolve(process.cwd(), 'dist'));
+const reading = JSON.parse(
+  await readFile(resolve(process.cwd(), process.argv[2]!), 'utf8'),
+) as IconReading;
 // The font that this writes holds each name, so only a content that names no
 // icon is left.
 const faults = findIconFaults(reading, reading.names);

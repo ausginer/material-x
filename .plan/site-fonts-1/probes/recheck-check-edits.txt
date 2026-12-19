@@ -1,0 +1,33 @@
+The edits of the check of the icons for the remediation of the recheck. From packages/site.
+The review's own, O1a to O3, are in ../../reviews/site-fonts-1/probes/recheck-mutations.txt; each built the site
+alone: MX_SNAPSHOT=off aube exec -- astro build --outDir tests/fixture/dist/review-site
+
+FN6's faults each built the fixture page alone and read its output with FN6's two assertions:
+SITE_ICON_PAGE=$PWD/tests/fixture/icon-page.astro MX_SNAPSHOT=off aube exec -- astro build --outDir tests/fixture/dist/icon-page-probe
+
+=== the check reading the font's own list | src/fonts/icon-check.ts
+
+=== a data-icon value not read | src/fonts/icons.ts
+
+=== a style sheet in a script not read | src/fonts/icon-check.ts
+
+=== the content that the check cannot read not reported | src/fonts/icons.ts
+
+=== a property whose name ends in content read as content | src/fonts/icons.ts
+
+Each fault, the text that it replaces in the file:
+- the check removed: in icon-check.ts, `if (faults) {` -> `if (faults && false) {`
+- the check reading the font's own list: `findIconFaults(reading, icons)` -> `findIconFaults({ ...reading, names: icons }, icons)`
+- an mx-icon's text not read: in icons.ts, `names.add(textOf(node).trim());` -> `void textOf(node);`
+- a data-icon value not read: `name === 'data-icon'` -> `name === 'data-icon-off'`
+- a rule's string not read: `names.add(string[2]!);` -> `void string;`
+- a style sheet in a script not read: in icon-check.ts, `sheets.push(text);` -> `void text;`
+- a rule that names the family in font not read: `(name === 'font-family' || name === 'font') &&` -> `name === 'font-family' &&`
+- the content that the check cannot read not reported: `unread.add(content);` -> `void content;`
+- a rule's declarations before a nested rule lost: before `blocks.push([]);`, `blocks.at(-1)!.splice(0);`
+- a property whose name ends in content read as content: `name === 'content'` -> `name.endsWith('content')`
+
+SR2's fault, RED, as in the recheck: `mx-icon:not(:defined) { color: rgb(255 0 0); }` added at the end of src/styles/chrome.styles.css.
+The end of the wait at ae9a82095, OLD: the end's `scrollBy` block replaced by
+  if (!hasInput) { document.querySelector(':target')?.scrollIntoView(); }
+No end scroll, NONE: the end's `scrollBy(...)` replaced by `void targetTop;`.

@@ -456,13 +456,11 @@ describe('FN3: the text without an answer', () => {
       });
     });
 
-    // WebKit can hold back a page's first frame until every font and image has
-    // loaded, when a closed element's styles have `anchor()`, `anchor-size()` or
-    // `position-try-fallbacks`, as each page's search view has. The reading
-    // leaves WebKit out until material-x's repair of that has merged. A
-    // screenshot has the text of a page that has drawn no frame, so the row
-    // reads the first contentful paint.
-    it.skipIf(ENGINE === 'webkit')(
+    // A screenshot has the text of a page that has drawn no frame, so the row
+    // reads the first contentful paint. WebKit draws no frame of /roadmap/
+    // while its fonts are held, because each text of that page is in a web
+    // font that is loading, so the reading leaves that page out there (#804).
+    it.skipIf(ENGINE === 'webkit' && path === 'roadmap/')(
       `should draw /${path}'s text within 1 s with scripts disabled`,
       async () => {
         await withPage(
@@ -704,18 +702,23 @@ describe('FN5: a font that fails', () => {
 
 describe('FN6: an icon that the font lacks', () => {
   // The fixture page names `sailing` as an `mx-icon`'s text, `kayaking` as a
-  // `data-icon` value and `surfing` in its style, and has a rule in the icon
-  // font, which names the family in `font`, whose content is `var(--icon)`.
-  it('should fail the build of a page that names icons in its own markup and style, naming them and the recipe', () => {
+  // `data-icon` value, `surfing` in its style and `rowing` in a style sheet
+  // that its script imports with `?inline`, and has a rule in the icon font,
+  // which names the family in `font`, whose content is `var(--icon)`.
+  it('should fail the build of a page that names icons in its own markup, its style and a style sheet in its script, naming them and the recipe', () => {
     expect(inject('iconFailOutput') ?? '').toContain(
-      "The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff",
+      "The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff",
     );
   });
 
-  it('should fail the build of a page with a rule in the icon font whose content names no icon that the check reads, naming the content', () => {
-    expect(inject('iconFailOutput') ?? '').toContain(
+  it('should fail the build of a page with a rule in the icon font whose content names no icon that the check reads, naming that content alone', () => {
+    expect(
+      (inject('iconFailOutput') ?? '').match(
+        /^A rule in the icon font has the content .*$/gmu,
+      ),
+    ).toEqual([
       'A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads',
-    );
+    ]);
   });
 });
 
@@ -869,55 +872,61 @@ describe("FN10: the document's sheets", () => {
 });
 
 describe('#860: an address with a fragment', () => {
-  it('should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s', async () => {
+  /** A heading of `/spec/` below the first screen. */
+  const readId = async () => {
     const html = await readBuiltFile('spec/index.html');
-    // A heading below the first screen.
-    const id = [
+
+    return [
       ...html
         .slice(html.indexOf('<main'))
         .matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu),
     ].at(-2)![1]!;
-    const readTop = (page: Page) =>
-      page.evaluate(
-        () => document.querySelector(':target')!.getBoundingClientRect().top,
-      );
-    /**
-     * Opens the address with the text fonts held by `hold`, without
-     * `withPage`'s record of each frame: its reads of the layout in every frame
-     * change when WebKit scrolls to the heading.
-     */
-    const read = async (
-      hold: ServeOptions['hold'],
-      inspect: (page: Page) => Promise<void>,
-    ) => {
-      const server = await serveSite(DIST, undefined, { hold });
-      const page = await openPage(browser, {
-        viewport: { width: 1280, height: 900 },
+  };
+  const readTop = (page: Page) =>
+    page.evaluate(
+      () => document.querySelector(':target')!.getBoundingClientRect().top,
+    );
+  /**
+   * Opens `/spec/` at the address of the heading `id` with the text fonts
+   * held by `hold`, without `withPage`'s record of each frame: its reads of the
+   * layout in every frame change when WebKit scrolls to the heading.
+   */
+  const read = async (
+    id: string,
+    hold: ServeOptions['hold'],
+    inspect: (page: Page) => Promise<void>,
+  ) => {
+    const server = await serveSite(DIST, undefined, { hold });
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+
+    try {
+      await page.addInitScript(() => {
+        const record = () => {
+          const target = document.querySelector(':target');
+
+          if (target && !window.__isWaiting!()) {
+            window.__targetTop = target.getBoundingClientRect().top;
+          } else {
+            requestAnimationFrame(record);
+          }
+        };
+
+        requestAnimationFrame(record);
       });
+      await page.goto(`${server.url}spec/#${id}`, { waitUntil: 'commit' });
+      await inspect(page);
+    } finally {
+      await Promise.all([page.context().close(), server.close()]);
+    }
+  };
 
-      try {
-        await page.addInitScript(() => {
-          const record = () => {
-            const target = document.querySelector(':target');
-
-            if (target && !window.__isWaiting!()) {
-              window.__targetTop = target.getBoundingClientRect().top;
-            } else {
-              requestAnimationFrame(record);
-            }
-          };
-
-          requestAnimationFrame(record);
-        });
-        await page.goto(`${server.url}spec/#${id}`, { waitUntil: 'commit' });
-        await inspect(page);
-      } finally {
-        await Promise.all([page.context().close(), server.close()]);
-      }
-    };
+  it('should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s', async () => {
+    const id = await readId();
     let prompt = 0;
 
-    await read(undefined, async (page) => {
+    await read(id, undefined, async (page) => {
       await page.waitForLoadState();
       await waitForFonts(page);
       prompt = await readTop(page);
@@ -926,6 +935,7 @@ describe('#860: an address with a fragment', () => {
     expect(prompt).toBeGreaterThan(0);
 
     await read(
+      id,
       (file) => (isTextFont(file) ? setTimeout(1500) : undefined),
       async (page) => {
         await page.waitForFunction(() => window.__targetTop !== undefined);
@@ -946,4 +956,42 @@ describe('#860: an address with a fragment', () => {
       },
     );
   });
+
+  // On such a reload, WebKit scrolls to the heading with the wait's scroll and
+  // without it, so it restores no place that the reading could compare.
+  it.skipIf(ENGINE === 'webkit')(
+    'should keep the place that the browser restores when the page at that address is reloaded',
+    async () => {
+      await read(await readId(), undefined, async (page) => {
+        const readY = () => page.evaluate(() => scrollY);
+
+        await page.waitForLoadState();
+        await waitForFonts(page);
+        // The wheel turns from the heading's place, once the browser has
+        // scrolled to it.
+        await expect.poll(readY, { timeout: 5000 }).toBeGreaterThan(0);
+
+        const start = await readY();
+
+        await page.mouse.move(640, 450);
+        await page.mouse.wheel(0, -500);
+        await expect
+          .poll(readY, { timeout: 5000 })
+          .toBeLessThanOrEqual(start - 499);
+
+        const before = await readY();
+
+        await page.reload();
+        await waitForFonts(page);
+        await page.waitForTimeout(500);
+
+        const after = await readY();
+
+        expect(
+          Math.abs(after - before),
+          `after ${after}, before ${before}`,
+        ).toBeLessThanOrEqual(3);
+      });
+    },
+  );
 });

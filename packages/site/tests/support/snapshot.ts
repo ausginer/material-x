@@ -441,6 +441,13 @@ export function defineAndRead(page: Page, order: Order): Promise<Reads> {
   }, order);
 }
 
+/**
+ * The time limit of a row that compares a page with its upgraded page. A page
+ * that differs takes six images in two pairs, which took up to 27.5 s in
+ * WebKit under a load of 30 on 12 cores.
+ */
+export const COMPARISON_TIMEOUT = 120_000;
+
 export type Difference = Readonly<{
   /** The animations that run on the page in `state`, from `readAnimations`. */
   animations: string[];
@@ -473,9 +480,9 @@ function redraw(page: Page): Promise<void> {
  * Compares `state` with the upgraded page: the animations that run before the
  * upgrade, which are none on a page that is at rest, the boxes, and the image
  * inside each box but those of `readEndless`. An image that differs counts only
- * when it differs in three images of a pair, and again in a second pair of
- * pages. The upgraded page waits for its document's
- * animations; the page in `state` waits for none.
+ * when it differs in three images of a pair, and again in three images of a
+ * second pair of pages. The upgraded page waits for its document's animations;
+ * the page in `state` waits for none.
  */
 export async function compareWithUpgraded(
   browser: Browser,
@@ -484,7 +491,11 @@ export async function compareWithUpgraded(
   viewport: ViewportSize,
   options: StateOptions = {},
 ): Promise<Difference> {
-  const read = async () => {
+  /**
+   * Compares a pair of pages, the images inside the boxes of `keys` alone if
+   * it is given.
+   */
+  const read = async (keys?: readonly string[]) => {
     const [before, after] = await Promise.all([
       openState(browser, url, state, viewport, options),
       openState(browser, url, 'on', viewport, options),
@@ -500,29 +511,36 @@ export async function compareWithUpgraded(
         after.evaluate(readEndless),
       ]);
       // A key is the host's, or one of the anchors in its root.
-      const drawn = Object.fromEntries(
-        Object.entries(boxesAfter).filter(
-          ([key]) => !endless.includes(/^\S+ #\d+/u.exec(key)![0]),
-        ),
+      const drawn = Object.entries(boxesAfter).filter(
+        ([key]) =>
+          !endless.includes(/^\S+ #\d+/u.exec(key)![0]) &&
+          (!keys || keys.includes(key)),
       );
-      const compareShots = async () => {
+      // An image after the first compares only the keys that differed in
+      // every image before it.
+      const compareShots = async (compared: readonly string[] | null) => {
         await redraw(after);
         const [imageBefore, imageAfter] = await Promise.all([
           before.screenshot({ fullPage: true }),
           after.screenshot({ fullPage: true }),
         ]);
 
-        return compareImages(imageBefore, imageAfter, drawn);
+        return compareImages(
+          imageBefore,
+          imageAfter,
+          Object.fromEntries(
+            compared ? drawn.filter(([key]) => compared.includes(key)) : drawn,
+          ),
+        );
       };
-      let images = await compareShots();
+      let images = await compareShots(null);
 
       // Under load, Chromium now and then draws a label's glyphs otherwise in
       // one image of a page, and not in the next (#857). A key counts when it
-      // differs in three images of the same pair.
+      // differs in each image of the pair.
       for (let shot = 1; shot < 3 && images.length > 0; shot += 1) {
         // oxlint-disable-next-line no-await-in-loop -- one image after another
-        const again = await compareShots();
-        images = images.filter((key) => again.includes(key));
+        images = await compareShots(images);
       }
 
       return {
@@ -541,12 +559,15 @@ export async function compareWithUpgraded(
     return first;
   }
 
-  const second = await read();
+  // WebKit draws some text in one of two antialiasing variants, and Chromium
+  // a connected button group in one of two rasters, which stay for the page's
+  // life, so another pair of pages tells them from a real difference.
+  const second = await read(first.images);
 
   return {
     animations: [...new Set([...first.animations, ...second.animations])],
     boxes: first.boxes,
-    images: first.images.filter((key) => second.images.includes(key)),
+    images: second.images,
   };
 }
 

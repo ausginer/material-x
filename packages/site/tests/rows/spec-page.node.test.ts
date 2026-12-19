@@ -17,7 +17,10 @@ import {
   openPage,
   waitForFonts,
 } from '../support/site.ts';
-import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  COMPARISON_TIMEOUT,
+  compareWithUpgraded,
+} from '../support/snapshot.ts';
 import {
   attribute,
   COPY,
@@ -755,7 +758,7 @@ describe('SP16: no jump, no flash, no runtime', () => {
       for (const state of ['off', 'held'] as const) {
         it(
           `should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`,
-          { timeout: 120_000 },
+          { timeout: COMPARISON_TIMEOUT },
           async () => {
             await expect(compareSection(path, width, state)).resolves.toEqual({
               animations: [],
