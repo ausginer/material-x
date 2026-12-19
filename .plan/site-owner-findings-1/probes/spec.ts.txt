@@ -1,0 +1,9 @@
+
+import { chromium, firefox, webkit } from 'playwright'; import { serveSite } from './serve.ts';
+const server = await serveSite('<scratch>/maindist');
+for (const t of [chromium, firefox, webkit]) { const b = await t.launch(); const p = await b.newPage({ colorScheme: 'dark' });
+  for (const width of [600, 840, 1280, 2000]) { await p.setViewportSize({ width, height: 1250 }); await p.goto(server.url + 'spec/', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    const got = []; for (const css of ['/**/', '@media (width>=840px){.spec-index{grid-template-rows:repeat(5,auto) 1fr}.spec-index>.agents-card{grid-row:1/-1!important}.spec-index>.spec-group{grid-column:1!important}}']) { await p.addStyleTag({ content: css }); got.push(await p.evaluate(() => { const r = (s: string) => document.querySelector(s)!.getBoundingClientRect(); const g = [...document.querySelectorAll('.spec-group')].map((x) => Math.round(x.getBoundingClientRect().top)); return { titleToIntro: Math.round(r('.spec-index-intro').top - r('h1').bottom), introHeight: Math.round(r('.spec-index-intro').height), h1Height: Math.round(r('h1').height), introToGroup: Math.round(g[0]! - r('.spec-index-intro').bottom), groups: g, wide: document.documentElement.scrollWidth - innerWidth }; })); }
+    console.log(t.name(), width, JSON.stringify(got)); if (t === chromium && width > 1000) await p.screenshot({ path: '<scratch>/spec-' + width + '.png' }); }
+  await b.close(); }
+await server.close();

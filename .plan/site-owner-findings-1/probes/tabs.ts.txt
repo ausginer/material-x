@@ -1,0 +1,30 @@
+
+import { chromium, firefox, webkit } from 'playwright'; import { serveSite } from './serve.ts';
+const server = await serveSite('<scratch>/tabsdist');
+const shown = () => [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.id).join();
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const b = await type.launch(); const out: Record<string, unknown> = {};
+  for (const js of [true, false]) { const c = await b.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: js }); const p = await c.newPage();
+    if (js) await c.route(/_astro\/.*\.js/, () => {}); // the scripts never come: what the CSS alone shows
+    for (const hash of ['', '#tokens', '#accessibility-title']) { await p.goto('about:blank'); await p.goto(server.url + 'components/buttons/' + hash, { waitUntil: 'commit' }); await p.waitForTimeout(1200); out[(js ? 'held' : 'nojs') + hash] = await p.evaluate(shown).catch((e) => String(e).slice(0, 80)); }
+    await p.emulateMedia({ media: 'print' }); out[js ? 'print' : 'print-nojs'] = await p.evaluate(shown); await c.close(); }
+  // Heights: how far a press would move the bar when the next section is shorter
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const heights: unknown[] = [];
+  for (const n of ['buttons', 'divider', 'extended-fab']) { await p.goto(server.url + 'components/' + n + '/', { waitUntil: 'load' }); heights.push([n, await p.evaluate(() => { const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')].map((t) => t.getAttribute('href')!.slice(1)); const secs = [...document.querySelectorAll<HTMLElement>('.component-section')]; const bar = document.querySelector('.section-bar')!; const barY = bar.getBoundingClientRect().top + scrollY; return { barY: Math.round(barY), ends: tabs.map((t) => { secs.forEach((s) => s.style.setProperty('display', s.id === t ? 'block' : 'none', 'important')); return [t, Math.round(document.documentElement.scrollHeight - innerHeight)]; }) }; })]); }
+  out.heights = heights;
+  // The FAB in three directions
+  await p.goto(server.url + 'components/extended-fab/', { waitUntil: 'load' });
+  const fab = await p.evaluate(async () => {
+    const box = document.createElement('div'); box.style.cssText = 'position:fixed;inset:100px;z-index:9;background:#fff;display:grid;grid-template-columns:repeat(3,200px);gap:40px;align-items:start';
+    const icon = '<mx-icon slot="icon">edit</mx-icon>'; box.innerHTML = '<div><mx-fab extended="closed">' + icon + 'Compose</mx-fab></div><div dir="rtl"><mx-fab extended="closed">' + icon + 'إنشاء</mx-fab></div><div style="writing-mode:vertical-rl;text-orientation:upright;justify-self:start"><mx-fab extended="closed">' + icon + '作成</mx-fab></div>';
+    document.body.append(box); const fabs = [...box.querySelectorAll('mx-fab')]; await new Promise((r) => setTimeout(r, 400));
+    const rect = (f: Element) => { const h = f.shadowRoot!.querySelector('.host')!.getBoundingClientRect(); const i = f.querySelector('mx-icon')!.getBoundingClientRect(); return [h.left, h.top, h.width, h.height, i.left, i.top].map((x) => Math.round(x * 10) / 10); };
+    const first = fabs.map(rect); const sizes = fabs.map(() => new Set<string>()); fabs.forEach((f) => f.setAttribute('extended', 'open')); let drift = fabs.map(() => 0); const t = performance.now();
+    while (performance.now() - t < 1200) { await new Promise(requestAnimationFrame); fabs.forEach((f, i) => { const r = rect(f); sizes[i]!.add(r[2] + 'x' + r[3]); drift[i] = Math.max(drift[i]!, Math.hypot(r[4]! - first[i]![4]!, r[5]! - first[i]![5]!)); }); }
+    return fabs.map((f, i) => ({ closed: first[i], open: rect(f), sizes: sizes[i]!.size, iconDrift: Math.round(drift[i]! * 10) / 10 }));
+  });
+  out.fab = fab; await p.screenshot({ path: '<scratch>/fab-' + name + '.png', clip: { x: 80, y: 80, width: 760, height: 260 } });
+  console.log(name, JSON.stringify(out)); await b.close();
+}
+await server.close();

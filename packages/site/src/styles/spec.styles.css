@@ -143,6 +143,23 @@
   }
 }
 
+/* A copy button shows a check mark for a moment after a copy that worked. */
+.copy-token.copied::before {
+  content: 'check';
+}
+
+.copy-markdown:not(.copied) .copied-icon,
+.copy-markdown.copied .copy-icon {
+  display: none;
+}
+
+/* The snackbar that says what was copied stays above the navigation bar. */
+@media (width < 600px) {
+  .copy-status::part(impl) {
+    inset-block-end: calc(var(--site-navigation-bar-height) + 16px);
+  }
+}
+
 /*
  * A spec page's columns by window size class, chosen by CSS before any
  * script runs (`repo:RD-162` property 7): one column under 840px, with the
@@ -161,7 +178,7 @@
   .spec-page {
     grid-template-columns: 240px minmax(0, 1fr);
     /* The tree spans the rows, and the last takes what it adds. */
-    grid-template-rows: repeat(6, auto) 1fr;
+    grid-template-rows: repeat(5, auto) 1fr;
   }
 
   .spec-page > * {
@@ -358,14 +375,6 @@
   margin-inline-start: auto;
 }
 
-.spec-status {
-  min-block-size: var(--md-sys-typescale-body-small-line-height);
-  margin: 8px 16px 0;
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: var(--md-sys-typescale-body-small-size);
-  line-height: var(--md-sys-typescale-body-small-line-height);
-}
-
 .stamps {
   display: flex;
   flex-wrap: wrap;
@@ -481,7 +490,8 @@
     margin-block-end: 0;
   }
 
-  a {
+  /* The card's links keep the colour of its text. */
+  .spec-group a {
     color: var(--md-sys-color-primary);
   }
 
@@ -493,23 +503,24 @@
   }
 }
 
+/*
+ * From 840px, the title, the introduction and the three groups are the first
+ * column's rows, and the card spans them in the second. The last row takes
+ * what the card adds, so the card's height moves none of the others.
+ */
 @media (width >= 840px) {
   .spec-index {
     grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: repeat(4, auto) 1fr;
 
-    > h1,
-    > .spec-index-intro {
+    > * {
       grid-column: 1;
     }
 
     > .agents-card {
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 1 / -1;
       align-self: start;
-    }
-
-    > .spec-group {
-      grid-column: 1 / -1;
     }
   }
 }

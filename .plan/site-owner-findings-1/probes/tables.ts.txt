@@ -1,0 +1,23 @@
+
+// The component pages' tables when a name may break after a dot and a path after a slash, and a value at its spaces.
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './serve.ts'; import { readdir } from 'node:fs/promises';
+const S = '<scratch>'; const server = await serveSite(S + '/maindist'); const names = (await readdir(S + '/maindist/components')).filter((n) => !n.includes('.'));
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const b = await type.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  for (const width of [360, 412, 600, 840, 1024, 1280, 1920]) {
+    const sum = { pages: 0, tables: 0, before: 0, after: 0, worst: [0, ''] as [number, string], page: 0, tall: 0 };
+    await p.setViewportSize({ width, height: 900 });
+    for (const n of names) { await p.goto(server.url + 'components/' + n + '/', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+      const r = await p.evaluate(() => { const boxes = [...document.querySelectorAll<HTMLElement>('.table-scroll')]; const over = () => boxes.map((b) => b.scrollWidth - b.clientWidth); const before = over();
+        const st = document.createElement('style'); st.textContent = '.component-page .table-scroll td{white-space:normal!important}.component-page .token-table th:first-child,.component-page .token-table td:first-child{inline-size:auto}'; document.head.append(st);
+        for (const c of document.querySelectorAll('.table-scroll td code')) { const t = c.textContent!; c.replaceChildren(...t.split(/(?<=[./])(?=\S)/u).flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x])); }
+        return { before, after: over(), sets: boxes.map((b) => b.parentElement!.querySelector('h3 code')?.textContent ?? 'elements'), tall: Math.max(...[...document.querySelectorAll('.table-scroll tbody tr')].map((x) => x.getBoundingClientRect().height)), page: document.documentElement.scrollWidth - innerWidth }; });
+      sum.pages += 1; sum.tables += r.before.length; sum.before += r.before.filter((x) => x > 0).length; sum.after += r.after.filter((x) => x > 0).length; sum.page = Math.max(sum.page, r.page); sum.tall = Math.max(sum.tall, Math.round(r.tall));
+      r.after.forEach((x, i) => { if (x > sum.worst[0]) sum.worst = [x, n + ' ' + r.sets[i]]; }); }
+    console.log(name, width, JSON.stringify(sum));
+  }
+  if (name === 'chromium') { for (const w of [840, 1280]) { await p.setViewportSize({ width: w, height: 900 }); await p.goto(server.url + 'components/buttons/', { waitUntil: 'load' }); await p.evaluate(() => { const st = document.createElement('style'); st.textContent = '.component-page .table-scroll td{white-space:normal!important}'; document.head.append(st); for (const c of document.querySelectorAll('.table-scroll td code')) { const t = c.textContent!; c.replaceChildren(...t.split(/(?<=[./])(?=\S)/u).flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x])); } }); await p.locator('.token-set').nth(1).screenshot({ path: S + '/tables-' + w + '.png' }); } }
+  await b.close();
+}
+await server.close();

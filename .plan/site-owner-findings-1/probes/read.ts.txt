@@ -1,0 +1,67 @@
+
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from '../support/serve.ts';
+const dist = process.argv[2]!;
+const server = await serveSite(dist);
+const out: unknown[] = [];
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await type.launch();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+  const page = await context.newPage();
+  // 7: tables
+  for (const width of [840, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(server.url + 'components/buttons/', { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const tables = await page.evaluate(() => [...document.querySelectorAll('.table-scroll')].map((box) => ({
+      set: box.parentElement!.querySelector('h3 code')?.textContent ?? 'elements',
+      area: box.clientWidth, table: box.scrollWidth,
+      cols: [...box.querySelectorAll('th')].map((th) => Math.round(th.getBoundingClientRect().width)),
+    })));
+    out.push({ engine: name, width, scrolls: tables.filter((t) => t.table > t.area).length, of: tables.length, tables: name === 'chromium' ? tables : undefined });
+  }
+  // 4: the spec index
+  for (const width of [840, 1280, 1600, 2000]) {
+    await page.setViewportSize({ width, height: 1250 });
+    await page.goto(server.url + 'spec/', { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    out.push({ engine: name, spec: width, ...(await page.evaluate(() => {
+      const r = (s: string) => { const { top, bottom } = document.querySelector(s)!.getBoundingClientRect(); return [Math.round(top), Math.round(bottom)]; };
+      return { h1: r('.spec-index > h1'), intro: r('.spec-index-intro'), card: r('.agents-card'), firstGroup: r('.spec-group') };
+    })) });
+  }
+  // 8: copying a token
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(server.url + 'components/buttons/', { waitUntil: 'load' });
+  const button = page.locator('.token-table .copy-token').nth(3);
+  await button.scrollIntoViewIfNeeded();
+  await button.click();
+  await page.waitForTimeout(300);
+  out.push({ engine: name, copy: await page.evaluate(() => {
+    const s = document.querySelector('.spec-status')!; const r = s.getBoundingClientRect();
+    return { text: s.textContent, top: Math.round(r.top), scrollY: Math.round(scrollY), visible: r.bottom > 64 && r.top < innerHeight };
+  }) });
+  // 2 and 3: the extended FAB
+  await page.goto(server.url + 'components/extended-fab/', { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  out.push({ engine: name, fabs: await page.evaluate(() => [...document.querySelectorAll('mx-fab')].map((fab) => {
+    const host = fab.shadowRoot!.querySelector<HTMLElement>('.host')!; const label = fab.shadowRoot!.querySelector<HTMLElement>('.label')!;
+    const cs = getComputedStyle(host); const ls = getComputedStyle(label); const r = host.getBoundingClientRect();
+    return { attrs: [...fab.attributes].map((a) => a.name + '=' + a.value).join(' '), area: fab.closest('.playground') ? 'playground' : fab.closest('li')?.querySelector('.variant-label')?.textContent, w: Math.round(r.width), h: Math.round(r.height), display: cs.display, gap: cs.gap, pad: cs.paddingInline, labelColor: ls.color, hostColor: cs.color };
+  })) });
+  const controls = await page.evaluate(() => [...document.querySelectorAll('.playground-controls [data-attribute]')].map((c) => [c.getAttribute('data-attribute'), [...c.querySelectorAll('mx-switch-button')].map((b) => b.textContent!.trim() + (b.hasAttribute('checked') ? '*' : ''))]));
+  const steps: unknown[] = [];
+  const pick = async (text: string) => {
+    await page.evaluate(() => { const fab = document.querySelector('.playground mx-fab')!; const host = fab.shadowRoot!.querySelector('.host')!; const seen: string[] = []; (window as any).seen = seen; (window as any).widths = []; host.addEventListener('transitionrun', (e) => seen.push((e as TransitionEvent).propertyName)); const t0 = performance.now(); const tick = () => { (window as any).widths.push(Math.round(host.getBoundingClientRect().width)); if (performance.now() - t0 < 1200) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    await page.locator('.playground-controls [data-attribute="extended"] mx-switch-button', { hasText: text }).last().click();
+    await page.waitForTimeout(1300);
+    const got = await page.evaluate(() => ({ seen: [...new Set((window as any).seen)], widths: [...new Set((window as any).widths as number[])] }));
+    steps.push({ to: text, ran: got.seen, distinctWidths: got.widths.length, from: got.widths[0], end: got.widths.at(-1) });
+  };
+  await pick('Closed'); await pick('Open'); await pick('Not extended'); await pick('Open');
+  out.push({ engine: name, controls, steps });
+  // Hover over the gallery
+  await browser.close();
+}
+await server.close();
+for (const o of out) console.log(JSON.stringify(o));

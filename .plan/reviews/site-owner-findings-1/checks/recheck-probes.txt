@@ -1,0 +1,218 @@
+#861 recheck: the probes' readings.
+Read on 2026-12-19 in slot e at 848312908, of the site's build of that head (the unmutated Chromium run's build),
+served at /material-x/ by tests/support/serve.ts. Each probe runs from packages/site as SITE_ENGINE=<engine> node <probe>.
+
+== recheck-snackbars.ts (../probes/recheck-snackbars.ts.txt): the Snackbars page's two snackbars, a failure there, and property 1 after the merge ==
+On /components/snackbar/ at 1280 by 900: Show; the code's copy refused; 4.5s; Show; the code's copy allowed; 4.5s.
+On /spec/components/navigation-rail/: a token's copy, a second copy 3s later, readings 2.5s and 5s after it; then a refused copy,
+its close button, and Escape with focus on the pressed button.
+Each line is: which snackbar, open, timeout, whether it has a [slot=close], and its text nodes.
+
+-- chromium
+{
+ "engine": "chromium",
+ "snackbars page": {
+  "0 loaded": [
+   "copy open=false timeout=null close=false \"\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "1 Show": [
+   "copy open=false timeout=null close=false \"\"",
+   "playground open=true timeout=null close=false \"Email archived\""
+  ],
+  "2 code copy refused": [
+   "copy open=true timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "2 focused": "copy-token copy-code",
+  "3 4.5s later": [
+   "copy open=true timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "4 Show again": [
+   "copy open=false timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=true timeout=null close=false \"Email archived\""
+  ],
+  "5 code copy works": [
+   "copy open=true timeout=4000 close=false \"Copied the code\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "6 4.5s later": [
+   "copy open=false timeout=4000 close=false \"Copied the code\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ]
+ },
+ "spec page": {
+  "3.0s after the first copy": [
+   "copy open=true timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "2.5s after a second copy": [
+   "copy open=true timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "5.0s after the second copy": [
+   "copy open=false timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "refused": [
+   "copy open=true timeout=null close=true \"md.comp.nav-rail.item.active.indicator.color couldn’t be copied\""
+  ],
+  "close button": {
+   "name": "Close",
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "after Escape": [
+   "copy open=true timeout=null close=true \"md.comp.nav-rail.item.active.indicator.color couldn’t be copied\""
+  ]
+ }
+}
+
+-- firefox
+{
+ "engine": "firefox",
+ "snackbars page": {
+  "0 loaded": [
+   "copy open=false timeout=null close=false \"\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "1 Show": [
+   "copy open=false timeout=null close=false \"\"",
+   "playground open=true timeout=null close=false \"Email archived\""
+  ],
+  "2 code copy refused": [
+   "copy open=true timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "2 focused": "copy-token copy-code",
+  "3 4.5s later": [
+   "copy open=true timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "4 Show again": [
+   "copy open=false timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=true timeout=null close=false \"Email archived\""
+  ],
+  "5 code copy works": [
+   "copy open=true timeout=4000 close=false \"Copied the code\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "6 4.5s later": [
+   "copy open=false timeout=4000 close=false \"Copied the code\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ]
+ },
+ "spec page": {
+  "3.0s after the first copy": [
+   "copy open=true timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "2.5s after a second copy": [
+   "copy open=true timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "5.0s after the second copy": [
+   "copy open=false timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "refused": [
+   "copy open=true timeout=null close=true \"md.comp.nav-rail.item.active.indicator.color couldn’t be copied\""
+  ],
+  "close button": {
+   "name": "Close",
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "after Escape": [
+   "copy open=true timeout=null close=true \"md.comp.nav-rail.item.active.indicator.color couldn’t be copied\""
+  ]
+ }
+}
+
+-- webkit
+{
+ "engine": "webkit",
+ "snackbars page": {
+  "0 loaded": [
+   "copy open=false timeout=null close=false \"\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "1 Show": [
+   "copy open=false timeout=null close=false \"\"",
+   "playground open=true timeout=null close=false \"Email archived\""
+  ],
+  "2 code copy refused": [
+   "copy open=true timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "2 focused": "copy-token copy-code",
+  "3 4.5s later": [
+   "copy open=true timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "4 Show again": [
+   "copy open=false timeout=null close=true \"The code couldn’t be copied\"",
+   "playground open=true timeout=null close=false \"Email archived\""
+  ],
+  "5 code copy works": [
+   "copy open=true timeout=4000 close=false \"Copied the code\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ],
+  "6 4.5s later": [
+   "copy open=false timeout=4000 close=false \"Copied the code\"",
+   "playground open=false timeout=null close=false \"Email archived\""
+  ]
+ },
+ "spec page": {
+  "3.0s after the first copy": [
+   "copy open=true timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "2.5s after a second copy": [
+   "copy open=true timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "5.0s after the second copy": [
+   "copy open=false timeout=4000 close=false \"Copied md.comp.nav-rail.item.active.indicator.color\""
+  ],
+  "refused": [
+   "copy open=true timeout=null close=true \"md.comp.nav-rail.item.active.indicator.color couldn’t be copied\""
+  ],
+  "close button": {
+   "name": "Close",
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "after Escape": [
+   "copy open=true timeout=null close=true \"md.comp.nav-rail.item.active.indicator.color couldn’t be copied\""
+  ]
+ }
+}
+
+(The close button's box is 0 by 0 because mx-icon-button's host is display: contents; its box is its root's. See the next probe.)
+
+== recheck-close.ts (../probes/recheck-close.ts.txt): the close button of a failure's message ==
+A refused token copy on /spec/components/navigation-rail/ at 1280 by 900, read 100ms, 400ms, 1s and 4.5s after the press,
+then a picture of the snackbar's end (../checks/recheck-close-<engine>.png).
+
+-- chromium
+{"engine":"chromium","100ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"400ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"1000ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"4500ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]}}
+
+-- firefox
+{"engine":"firefox","100ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"400ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"1000ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"4500ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]}}
+
+-- webkit
+{"engine":"webkit","100ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"400ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"1000ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]},"4500ms":{"defined":true,"display":"contents","box":[0,0,0,0],"impl":[24,828,485,48],"slot":"flex / slot parent div.actions","shadowSlots":["(default)","action","close"]}}
+
+== recheck-close-zoom.ts (../probes/recheck-close-zoom.ts.txt): what the close button draws, Chromium ==
+The same message with deviceScaleFactor 3 and the pointer away from the snackbar (../checks/recheck-close-zoom-chromium.png).
+The widths of the text "close" and "check" in 24px Material Symbols Outlined, as the page loads it:
+{"engine":"chromium","read":{"attrs":["slot=close","aria-label=Close"],"iconFont":"\"Material Symbols Outlined\"","check":true,"ligatureWidth":{"close":122.515625,"check":24.515625}}}
+The page's stylesheet request asks Google Fonts for these icon_names (dist/spec/components/navigation-rail/index.html,
+the same on dist/components/snackbar/index.html); "close" isn't one of them:
+icon_names=add,add_circle,animation,arrow_back,arrow_drop_down_circle,arrow_forward,article,auto_stories,block,bookmark,bottom_panel_open,calendar_month,call_to_action,campaign,chat,chat_bubble,check,check_box,check_indeterminate_small,check_small,circle,code,construction,content_copy,contrast,crop_landscape,crop_square,dark_mode,data_object,database,deployed_code,description,download,drag_pan,edit,event,expand_more,extension,favorite,feedback,filter_list,flag,group_work,home,horizontal_rule,inbox,info,keyboard,keyboard_arrow_down,label,linear_scale,link,list,menu,menu_book,menu_open,more_horiz,motion_photos_off,notifications,open_in_new,palette,percent,person,progress_activity,radio_button_checked,radio_button_unchecked,record_voice_over,right_panel_open,rocket_launch,rule,schedule,search,send,sensors,settings,share,smart_button,smart_toy,speed,splitscreen_left,star,tab,text_fields,title,toggle_on,touch_app,tune,undo,unfold_more,verified,view_carousel,view_sidebar,view_week,visibility,visibility_off,web_asset,widgets

@@ -1,0 +1,33 @@
+// The mutations of the feature proof of #861, as run from the reviewer's REPL (JavaScript).
+// S is packages/site in the slot; each run applies run1 or run2, runs the rows, and restores
+// with `git checkout -- packages/site/src`.
+async function mutate(path, from, to) {
+  const p = `${S}/${path}`; const t = await file(p).text();
+  if (!t.includes(from)) throw new Error('pattern missing in '+path+': '+from.slice(0,60));
+  await write(p, t.replace(from, to));
+}
+const oldIndexBlock = "@media (width >= 840px) {\n  .spec-index {\n    grid-template-columns: minmax(0, 1fr) 320px;\n\n    > h1,\n    > .spec-index-intro {\n      grid-column: 1;\n    }\n\n    > .agents-card {\n      grid-column: 2;\n      grid-row: 1 / span 2;\n      align-self: start;\n    }\n\n    > .spec-group {\n      grid-column: 1 / -1;\n    }\n  }\n}";
+const newIndexBlock = "@media (width >= 840px) {\n  .spec-index {\n    grid-template-columns: minmax(0, 1fr) 320px;\n    grid-template-rows: repeat(4, auto) 1fr;\n\n    > * {\n      grid-column: 1;\n    }\n\n    > .agents-card {\n      grid-column: 2;\n      grid-row: 1 / -1;\n      align-self: start;\n    }\n  }\n}";
+async function run1() {
+  // A: #848 the absence offered again
+  await mutate('src/components/content/extended-fab.ts', `absences: { color: 'Tertiary' },\n  alwaysPresent: ['extended'],`, `absences: { color: 'Tertiary', extended: 'Not extended' },`);
+  // B: #849 P1 the card spans two rows again
+  await mutate('src/styles/spec.styles.css', newIndexBlock, oldIndexBlock);
+  // C: #849 P3 no space; page link colour on the card
+  await mutate('src/spec/AgentsCard.astro', `Start from{' '}`, `Start from`);
+  await mutate('src/styles/spec.styles.css', `  .spec-group a {\n    color: var(--md-sys-color-primary);`, `  a {\n    color: var(--md-sys-color-primary);`);
+  // D: #850 P2 no check mark on a token copy
+  await mutate('src/spec/token-copy.ts', `          showCopied(button);\n`, ``);
+  // E: #850 P3 focus leaves the button; H: second status region
+  await mutate('src/spec/status.ts', `  status.show();\n}`, `  status.show();\n  document.querySelector('.extra-status')!.textContent = message;\n  (document.activeElement as HTMLElement | null)?.blur();\n}`);
+  await mutate('src/pages/components/[name].astro', `<mx-snackbar\n      class="copy-status"`, `<p class="extra-status" role="status"></p>\n    <mx-snackbar\n      class="copy-status"`);
+  await mutate('src/pages/spec/[...address].astro', `<mx-snackbar slot="lead" class="copy-status" timeout="4000"></mx-snackbar>`, `<p slot="lead" class="extra-status" role="status"></p>\n  <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>`);
+  // F (timeout removed) is in the line above
+}
+async function run2() {
+  // G: #850 P1/P4 the snackbar is never shown
+  await mutate('src/spec/status.ts', `  status.show();\n`, ``);
+  // I: the check mark's CSS removed
+  await mutate('src/styles/spec.styles.css', `.copy-token.copied::before {\n  content: 'check';\n}`, ``);
+  await mutate('src/styles/spec.styles.css', `.copy-markdown:not(.copied) .copied-icon,\n.copy-markdown.copied .copy-icon {\n  display: none;\n}`, ``);
+}

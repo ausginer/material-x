@@ -1,0 +1,3 @@
+
+import { chromium, firefox, webkit } from 'playwright';
+for (const t of [chromium, firefox, webkit]) { const b = await t.launch(); const p = await b.newPage(); await p.setContent('<meta charset=utf-8><p><span id=a style="display:inline-block;writing-mode:vertical-rl;text-orientation:upright;font:14px Roboto,Arial">送信</span><span id=b style="display:inline-block;font:14px Roboto,Arial">送信</span>'); console.log(t.name(), JSON.stringify(await p.evaluate(() => ['a', 'b'].map((i) => { const r = document.getElementById(i).getBoundingClientRect(); return [r.width, r.height]; })))); await b.close(); }
