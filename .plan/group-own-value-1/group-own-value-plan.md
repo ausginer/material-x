@@ -184,11 +184,14 @@ One commit after `a5141b300`: the entries, `readControls`, the build's checks an
 
 **Amended 2026-12-19 by the architect,** on finding `recheck-2` of #868's [recheck](../reviews/group-own-value-1/recheck-claude.md) at `ae211a55d`, relayed by the coordinator. Read on `main` at `65106b900`. [`repo:RD-195`](../decisions/RD-195.md) property 3 is amended to keep [`repo:RD-191`](../decisions/RD-191.md) property 1: an attribute whose absence the entry doesn't offer has only its literals. This section holds the readings and the properties of the merge with `main` that `recheck-1` owes, and restates no property and no witness.
 
+**Amended again 2026-12-19 by the architect,** on the implementer's stop at `9a4d061b5`, the merge of `origin/main` at `65106b900`, relayed by the coordinator. _The rows_ said that `main`'s #848 row passes unchanged, and reading 19 named the whole describe of #848, whose second row expects `RD-172`'s absence first, which `RD-195` property 1 rules out. That row is rewritten, as _The rows_ now says. #848's body stays true, because the Buttons page still offers the absence of `size`, so the closed finding has no amendment. Before, _The rows_ said: _"**The rows** of both sides pass unchanged: the branch's CC5 to CC7 and CC11, and `main`'s CC11 row of the extended FAB and its #848 row."_ _Checks_ said _"fails the #848 row"_ where it now names the first row, and had no check of the second.
+
 ### Readings
 
 19. **`main` has `RD-191` property 1 since `ac951dbd1` (#861).** `ContentEntry` has `alwaysPresent`, and `extended-fab.ts` names `extended` in it. `readControls` takes the entry's `omitted`, `absences` and `alwaysPresent` as one object, and gives an attribute in `alwaysPresent` no choice for its absence. `checkContent` checks that each attribute in `alwaysPresent` is declared, and that the playground's markup gives the subject that attribute, with `cutAtSubject` from `markup.ts`. The rows are CC11's refusal of the extended FAB's entry without `extended` in its markup, and _#848: the extended FAB offers only its open and closed forms_ in `components.node.test.ts`.
 20. **The branch's `readControls` and `checkContent` change the same lines,** for `defaults` and the three refusals of `RD-195` property 6, with `ContentFacts.attributes` holding `DeclaredAttribute`s in place of names. `git merge-tree` of `ae211a55d` with `65106b900` conflicts in `content.ts`, `declarations.ts` and `RD-172.md` (the recheck's [checks](../reviews/group-own-value-1/checks/recheck-checks.txt) §1).
 21. **No attribute is in both `defaults` and `alwaysPresent` today.** `extended` has no default's keyword, and #872 lists it. The button family's entries name no `alwaysPresent`.
+22. **`main`'s #848 describe has two rows** since `ac951dbd1`. The first reads the extended FAB's control and its _Variants_ row, for `RD-191` property 1. The second, _"should still offer the absence of Buttons' size"_, is the row of #848's sentence _"The page of another component, such as Buttons, still offers the absence of `size`."_: it fails a `readControls` that gives every attribute `alwaysPresent`'s choices. It reads the labels of the Buttons page's `size` control as _Small, Xsmall, Medium, Large, Xlarge_, `RD-172`'s absence first with `buttons.ts`'s label, and no value. On the merge at `9a4d061b5` it fails, and the branch's CC5 reads _Xsmall, Small, Medium, Large, Xlarge_ (the implementer's report, relayed by the coordinator).
 
 ### The merge's properties
 
@@ -196,13 +199,14 @@ One commit after `a5141b300`: the entries, `readControls`, the build's checks an
 - **`readControls`** reads the entry's `omitted`, `absences`, `defaults` and `alwaysPresent`. An attribute in `alwaysPresent` has one choice for each literal of its type, in the type's order, and none whose value is `null`. An attribute with a default's keyword has its literals, the keyword's choice with the value `null`. Any other attribute has the absence first, as on the branch. The case of `RD-195` property 3's last sentence, an attribute in both `defaults` and `alwaysPresent`, is the unit's that makes one, and this merge writes nothing for it.
 - **`checkContent`** keeps every check of both sides: the declared attributes, read by name, include those of `omitted`, `absences`, `defaults` and `alwaysPresent`; `RD-191`'s check of the markup; and `RD-195` property 6's three refusals. Its documentation lists both sides' failures.
 - **`RD-172.md`** keeps both status paragraphs, `main`'s of 2026-12-17 first and the branch's of 2026-12-19 after it, and the branch's markers on properties 7 and 8.
-- **The rows** of both sides pass unchanged: the branch's CC5 to CC7 and CC11, and `main`'s CC11 row of the extended FAB and its #848 row.
+- **The rows** of both sides pass unchanged, but for one: the branch's CC5 to CC7 and CC11, `main`'s CC11 row of the extended FAB, and the first row of `main`'s #848 describe, which reads the extended FAB's _Open_ and _Closed_.
+- **The second row of `main`'s #848 describe** stays in that describe, and keeps its purpose: an attribute whose absence the entry offers still has a choice that writes no attribute. Under `RD-195` properties 1 and 2, it reads each choice of the Buttons page's `size` control with its label and its value: _Xsmall, Small, Medium, Large, Xlarge_, in this order, where _Small_ alone has no value and each other choice has its keyword. Its title says that the absence of Buttons' size is still offered, as its default's keyword.
 - **`RD-195`'s amendment** gets _"**Implemented** by #868"_ for property 3's second item, in a commit after the merge (`documentation.md` §6).
 
 ### Checks
 
 - Each of the plan's four mutations of _The site's controls_ fails its rows again on the merged tree.
-- A `readControls` that ignores `alwaysPresent` fails the #848 row, and a `checkContent` without `RD-191`'s check of the markup fails that CC11 row. The note records both readings.
+- A `readControls` that ignores `alwaysPresent` fails the first row of #848's describe, and a `checkContent` without `RD-191`'s check of the markup fails that CC11 row. A `readControls` that gives every attribute `alwaysPresent`'s choices fails the second row of #848's describe. The note records the three readings.
 - The site's rows, its typecheck, and the format and lint of each changed file.
 
 ### The review owes
@@ -217,3 +221,4 @@ One commit after `a5141b300`: the entries, `readControls`, the build's checks an
 - **2026-12-19** — amended for #802 r2 and `repo:RD-194`: _The default keywords_, and a note in the introduction, in _Rejected_ and in _Not in scope_.
 - **2026-12-19** — amended for #802 r3 and `repo:RD-195`: _The site's controls_, and a note in the introduction.
 - **2026-12-19** — amended for `repo:RD-195`'s amendment, on `recheck-2` of #868's recheck: _Ruling on the recheck_.
+- **2026-12-19** — amended on the implementer's stop at `9a4d061b5`: _Ruling on the recheck_'s reading 22, _The rows_ and _Checks_.
