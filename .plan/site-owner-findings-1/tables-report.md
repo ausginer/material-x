@@ -1,39 +1,49 @@
-# Unit 2, tables: #851, stopped on a contradiction between properties 1 and 2
+# Unit 2, tables: #851
 
-**Implemented in part on 2026-12-19 by the implementer, on `repo/site-tables-1`,** from `origin/main` at `ac951dbd1`, on the coordinator's task: `#851 r0`, with decisions at `ac951dbd1`. The [plan](site-owner-findings-plan.md) sets the unit's boundary. The work stops before the witness, because #851's properties 1 and 2 can't both hold on the component pages as they are laid out. The architect rules on it.
+**Implemented on 2026-12-19 by the implementer, on `repo/site-tables-1`,** from `origin/main` at `ac951dbd1`, on the coordinator's tasks: first `#851 r0` with decisions at `ac951dbd1`, which stopped on a contradiction, then `#851 r1` with decisions at `a8df1c0ad`, after the architect's ruling in the [plan](site-owner-findings-plan.md)'s _Unit 2's ruling_. The plan sets the unit's boundary. No decision states #851's properties.
 
-## What the branch does
+## What changed
 
-- **Breaks.** `cutAtBreaks` in `packages/site/src/components/breaks.ts` cuts a cell's text after each dot of a token's name (a run that starts with `md.`) and, for an import line, after each slash. `BreakableCode.astro` writes `<wbr>` at each cut. The table's cells no longer have `white-space: nowrap`, so other text breaks at its spaces.
-- **Hyphens.** A line also breaks after a hyphen in Chromium and in CSS: `word-break: keep-all` doesn't prevent it ([probe](probes/wrap-break.ts.txt)). So a segment that holds a hyphen, such as `on-surface-variant` or `material-x/`, is a `<span class="unbroken">` with `white-space: nowrap`.
-- **The copy button** is in the span of the name's last segment. Outside it, Chromium put the button alone on the next line, also with `white-space: nowrap` on the cell.
-- **The element's tag** in the header's table keeps `white-space: nowrap`.
+- **Breaks.** `cutAtBreaks` in `packages/site/src/components/breaks.ts` cuts a cell's text after each dot of a token's name, a run that starts with `md.`, and after each slash of an import line. A dot between letters and a slash aren't places where a browser breaks a line, so `BreakableCode.astro` writes a `<wbr>` at each cut. A `<wbr>` is no character, so neither the copied text nor a screen reader's text changes.
+- **The cells** of the header's table and of the token tables no longer have `white-space: nowrap`, so a line also breaks at a space and after a hyphen, as the browser breaks it. The element's tag breaks after its hyphens. The size's cell keeps `white-space: nowrap`.
+- **The copy button** is in a `<span class="unbroken">` with `white-space: nowrap`, with the text after the name's last dot or hyphen. Outside such a span, Chromium put the button alone on the next line, also with `white-space: nowrap` on the cell ([probe](probes/wrap-break.ts.txt)).
+- **A space at a break.** After `font-names:`, Chromium draws the space with no width at the start of the next line, and the next letter at the line's start, so no line is indented. The probe and the row read lines from the letters that have a width.
 
-## Readings
+## Rows
 
-In Chromium, of the 27 component pages and their 57 tables, with this branch built ([transcript](checks/tables-built.txt), [probe](probes/tables-built.ts.txt)):
+In `packages/site/tests/rows/components.node.test.ts`, `#851`'s describe opens Buttons, Lists and Progress indicators at 600px, 840px and 1280px, with each page read once at each width. Four rows at each width read:
 
-| Width  | Tables that scroll, as built | With a break after each hyphen too |
-| ------ | ---------------------------- | ---------------------------------- |
-| 600px  | 32, by up to 267px           | 4, by up to 89px                   |
-| 840px  | 39, by up to 299px           | 5, by up to 121px                  |
-| 1024px | 13, by up to 115px           | 0                                  |
-| 1280px | 0                            | 0                                  |
-| 1920px | 0                            | 0                                  |
+- **Property 1:** each table's area doesn't scroll, and each table is no wider than its area. Under 600px, CC12 already reads that no component page is wider than its window, at 360px, 412px and 599px.
+- **Property 2:** each line of each cell's `<code>` starts after a space, a hyphen, a dot of a token's name or a slash of an import line, and some cells break at each width.
+- **Property 3:** a selection of each `<code>` copies the button's full name for a token's name, an `import '…';` line with no space in the path for an import, and the text with no space after a name's dot for another cell. A press on the copy button of the first name that breaks on Buttons copies its full name.
+- **Property 4:** each copy button's middle is within the line of the name's last letter, after that letter, and some names break at each width.
 
-- **As built,** no break is at a place that property 2 doesn't allow, no copied text has an added character, and each copy button is on the line of its name's last segment, at every width. No page is wider than its window.
-- **Why tables still scroll from 600px.** At 600px a table's area is 408px to 456px wide. A column is never narrower than its widest segment, and those add up to more than the area: `md.comp.list` needs 741px, with `trailing-supporting-text.` in the first two columns and `on-secondary-container` with its swatch in the third. `md.comp.button.filled` needs 572px.
-- **The trial of #851's evidence** set `white-space: normal` on the cells with no such spans. A line then also breaks after a hyphen, which its probe didn't read. That is the second column. With it, the tables that still scroll at 600px and 840px are header tables, each held by an element's tag, such as `mx-circular-progress-indicator`, which property 2 lets break at no place.
+**Discrimination** in Chromium ([transcript](checks/tables-r1.txt)):
 
-## The question for the architect
+| Mutation | Fails |
+| --- | --- |
+| `components.styles.css` as at `16b3ec282` | property 1, at 600px, 840px and 1280px |
+| `overflow-wrap: anywhere` on the cells | property 2, at 600px and 840px. At 1280px no cell needs a break that the rule allows |
+| A space in place of each `<wbr>` | property 3, at the three widths |
+| The elements' tags kept on one line | property 1, at 600px and 840px, on Progress indicators |
 
-Property 1 asks that no table scrolls from 600px. Property 2 allows a token's name to break only after a dot, an import path only after a slash, and other text only at its spaces. Together they can't hold. The options:
+## The probe
 
-1. **A name and an import path may also break after a hyphen,** and so may an element's tag. Then no table scrolls from 600px, if the header's tables fit once their tags break (not read). Each part between breaks is still a whole word. The copy button stays with the text after the name's last hyphen.
-2. **Property 2 stands, and property 1 holds from 1280px.** That is the branch as it is. Under 1280px, a table scrolls inside its own area.
-3. **Property 2 stands, and a table's layout changes under some width,** for example each row as a block with the token's name above its value and resolved value. That is a change of the page's design.
+[`tables-built.ts.txt`](probes/tables-built.ts.txt) reads the 27 component pages and their 57 tables at seven widths. Its check of breaks is now r1's property 2, which also allows a break after a hyphen. In Chromium, of this branch's build ([transcript](checks/tables-r1.txt)):
 
-## Not done
+- From 600px to 1920px no table scrolls, no line breaks at another place, no copied text has an added character, and each copy button is on the line of its name's last part.
+- At 412px 20 tables scroll inside their area, by at most 36px, and at 360px 51, by at most 88px. No page is wider than its window.
 
-- The witness of #851 in `components.node.test.ts`, and its mutations. Its readings depend on the ruling.
-- The site's suite. Firefox and WebKit.
+## The stop on r0
+
+At revision 0, property 2 let a token's name break only after a dot, and other text only at its spaces. With a hyphenated part kept on one line, 32 tables scrolled at 600px, 39 at 840px and 13 at 1024px ([transcript](checks/tables-built.txt)): at 600px a table's area is 408px to 456px wide, and `md.comp.list`'s widest parts need 741px. The architect ruled for option 1, breaks after a hyphen too, which revision 1 states.
+
+## Verification
+
+- The site's whole suite in Chromium: 18 files, 657 of 657 rows.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the changed `.ts` and `.css` files. ESLint ignores the `.css` and `.astro` files. `just lint` reported two `prefer-destructuring` errors in the new row, which have no autofix, and the row now destructures. `just typecheck` in `packages/site`: 0 errors.
+
+## Not read
+
+- Firefox and WebKit, which CI runs. The architect's [reading](checks/tables-tags.txt) of the branch at `c26394526` with its `tags` mode, the same breaks as this build, had no table that scrolls from 600px in the three engines.
+- A screen reader's text.
