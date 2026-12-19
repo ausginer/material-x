@@ -1,0 +1,33 @@
+verify run 50500266916 on e471c0479e1139794d2cdf00ea2690cc998ece7e: completed, success.
+https://github.com/ausginer/material-x/actions/runs/50500266916
+Jobs: scope, static, system-deps (chromium, firefox, webkit), chromium, firefox, webkit,
+measurements, docs and verify passed; records and deploy skipped.
+
+firefox job 155822094789: aube exec -- just test --project '*/firefox' --tags-filter '!measurement'
+  Test Files  272 passed | 1 skipped (273)
+  Tests  10904 passed | 12 expected fail | 451 skipped (11367)
+  65 drag file lines in browser/drag/firefox, consumer/drag/firefox and shipped/drag/firefox, all ✓.
+webkit job 155822094770:
+  Test Files  271 passed | 2 skipped (273)
+  Tests  10661 passed | 706 skipped (11367)
+  65 drag file lines in browser/drag/webkit, consumer/drag/webkit and shipped/drag/webkit, all ✓.
+
+The affected files' lines (the log's reporter, colour codes removed):
+✓  browser/drag/firefox (firefox)  tests/callbacks.browser.test.ts (18 tests) 1934ms
+✓  browser/drag/firefox (firefox)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 2915ms
+✓  browser/drag/firefox (firefox)  tests/faults.browser.test.ts (14 tests) 2041ms
+✓  browser/drag/firefox (firefox)  tests/release.browser.test.ts (16 tests) 2515ms
+✓  shipped/drag/firefox (firefox)  tests/hot-path.browser.test.ts (9 tests | 2 skipped) 2155ms
+✓  consumer/drag/firefox (firefox)  tests/callbacks.browser.test.ts (18 tests) 1934ms
+✓  consumer/drag/firefox (firefox)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 2917ms
+✓  consumer/drag/firefox (firefox)  tests/faults.browser.test.ts (14 tests) 2069ms
+✓  consumer/drag/firefox (firefox)  tests/release.browser.test.ts (16 tests) 2522ms
+✓  browser/drag/webkit (webkit)  tests/callbacks.browser.test.ts (18 tests) 1013ms
+✓  browser/drag/webkit (webkit)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 1492ms
+✓  browser/drag/webkit (webkit)  tests/faults.browser.test.ts (14 tests) 1269ms
+✓  browser/drag/webkit (webkit)  tests/release.browser.test.ts (16 tests) 1403ms
+✓  shipped/drag/webkit (webkit)  tests/hot-path.browser.test.ts (9 tests | 2 skipped) 1135ms
+✓  consumer/drag/webkit (webkit)  tests/callbacks.browser.test.ts (18 tests) 1042ms
+✓  consumer/drag/webkit (webkit)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 1488ms
+✓  consumer/drag/webkit (webkit)  tests/faults.browser.test.ts (14 tests) 1097ms
+✓  consumer/drag/webkit (webkit)  tests/release.browser.test.ts (16 tests) 1396ms
