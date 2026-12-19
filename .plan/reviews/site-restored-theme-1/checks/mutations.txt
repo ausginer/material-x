@@ -1,0 +1,134 @@
+# The reviewer's mutations of #867 at 2f7f1e201, Chromium with its back/forward cache on,
+# 2026-12-19, slot h. Each run: one mutation of packages/site/src, then
+# `aube exec just test tests/rows/back-forward-cache.node.test.ts` (a fresh build), then the file restored.
+# The row is skipped in Firefox and WebKit (describe.runIf(ENGINE === 'chromium')), so it can't catch a
+# mutation there; the mutations ran in Chromium only. Output lines filtered to results and assertions.
+# Row order: at / (picked, reset, unchanged), then at /roadmap/ (picked, reset, unchanged).
+
+## M1: apply-stored-theme.ts's pageshow listener doesn't apply the stored theme again (P1 theme)
+## theme/apply-stored-theme.ts: "if (persisted) {\n      apply();" -> "if (false) {\n      apply();"
+× should show a theme and a scheme picked on another page 2071ms
+       × should show the default theme and the system's scheme reset on another page 1718ms
+       × should show a theme and a scheme picked on another page 1576ms
+       × should show the default theme and the system's scheme reset on another page 1126ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+
+## M2: apply-stored-scheme.ts's pageshow listener doesn't apply the stored choice again (P1 scheme)
+## theme/apply-stored-scheme.ts: "if (persisted) {\n      apply();" -> "if (false) {\n      apply();"
+× should show a theme and a scheme picked on another page 1413ms
+       × should show the default theme and the system's scheme reset on another page 1821ms
+       × should show a theme and a scheme picked on another page 1464ms
+       × should show the default theme and the system's scheme reset on another page 1500ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+
+## M3: scheme-switch.ts doesn't read the choice and the system again on a restore (P2 top bar switch, bar Dark switch)
+## theme/scheme-switch.ts: "if (persisted) {" -> "if (false) {"
+× should show a theme and a scheme picked on another page 2281ms
+       × should show the default theme and the system's scheme reset on another page 2243ms
+       × should show a theme and a scheme picked on another page 1717ms
+       × should show the default theme and the system's scheme reset on another page 1935ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+
+## M4: controls.ts doesn't read the page's selection again on a restore (P2 popover and Home bar)
+## picker/controls.ts: "if (persisted) {" -> "if (false) {"
+× should show a theme and a scheme picked on another page 1811ms
+       × should show the default theme and the system's scheme reset on another page 1664ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { seed: 'green', …(3) }, …(1) ] to deeply equal [ { seed: 'coral', …(3) }, …(1) ]
+- Expected
++ Received
+AssertionError: expected [ { seed: 'coral', …(3) }, …(1) ] to deeply equal [ { seed: 'green', …(3) }, …(1) ]
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+
+## M5: the head adds an unload listener, which keeps Chromium from caching the page (P4)
+## theme/apply-stored-scheme.ts: "  apply();\n" -> "  apply();\n  addEventListener('unload', () => {});\n"
+Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## M6: a restore without a valid entry leaves the root's inline roles (P1, no stored theme)
+## theme/apply-stored-theme.ts: "        if (style.length) {" -> "        if (false) {"
+× should show the default theme and the system's scheme reset on another page 3798ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+
+## M7: a restore without a stored choice leaves the root's data-scheme (P1, no stored choice)
+## theme/apply-stored-scheme.ts: "      } else {\n        delete dataset['scheme'];\n      }" -> "      }"
+× should show the default theme and the system's scheme reset on another page 2600ms
+       × should show the default theme and the system's scheme reset on another page 1523ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+
+## M8: the implementer's: every restored selection is set, unchanged ones included, and none is marked as the page's (P3)
+## picker/controls.ts: "    if (\n      restored.seed !== selection.value.seed ||\n      restored.variant !== selection.value.variant\n    ) {\n      pageSelection = restored;\n      selection.value = restored;\n    }" -> "    selection.value = restored;"
+× should request nothing with the theme and the scheme unchanged 1066ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2 to be +0 // Object.is equality
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+
+## M9: every restored selection is set and marked, unchanged ones included (P3 guard, doubted)
+## picker/controls.ts: "    if (\n      restored.seed !== selection.value.seed ||\n      restored.variant !== selection.value.variant\n    ) {\n      pageSelection = restored;" -> "    {\n      pageSelection = restored;"
+Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## M5b: the head holds a Web Lock that the next page of the site requests too, which keeps Chromium from restoring the page (P4)
+## theme/apply-stored-scheme.ts: "  apply();\n" -> "  apply();\n  void navigator.locks.request('mx-probe', () => new Promise(() => {}));\n"
+× should show a theme and a scheme picked on another page 1868ms
+       × should show the default theme and the system's scheme reset on another page 1861ms
+       × should request nothing with the theme and the scheme unchanged 1551ms
+       × should show a theme and a scheme picked on another page 1562ms
+       × should show the default theme and the system's scheme reset on another page 2005ms
+       × should request nothing with the theme and the scheme unchanged 1616ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+
+## M5 survives because an unload listener doesn't keep this Chromium from caching the page (blockers in probes.txt); M5b replaces it.
+## M9 survives: with the guard removed, an unchanged restore sets an equal selection again, which rewrites the same roles
+## and the same entry and loads nothing. No property names that difference; the reviewer calls M9 equivalent.

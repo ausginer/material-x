@@ -1,0 +1,29 @@
+# The reviewer's probe readings of #867 at 2f7f1e201, 2026-12-19, slot h, on a clean build of the
+# head (aube exec just build). Probe: ../probes/review-probe.ts.txt, run from packages/site as
+# node <file> <part>. Each part ran alone, one engine at a time.
+
+## blockers: Chromium, cache on, /roadmap/ -> /components/ -> back, with one addition to every page
+none {"pageShows":[false,true],"notRestored":null}
+unload {"pageShows":[false,true],"notRestored":null}
+weblock {"pageShows":[false],"notRestored":"[{\"reason\":\"weblocks-contention\"}]"}
+websocket {"pageShows":[false,true],"notRestored":null}
+broadcast {"pageShows":[false,true],"notRestored":null}
+
+## nostorage: Chromium, cache on, localStorage throws on every page; Home, Coral picked in the popover and the
+## top bar's switch pressed (dark), then /components/ and back, then a reload. System light.
+before leaving {"pageShows":[false],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":null,"inlineRoles":49,"topSwitch":true,"popoverOpen":false,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"notRestored":null}
+after the step back {"pageShows":[false,true],"surface":"rgb(18, 20, 14)","colorScheme":"dark","dataScheme":"dark","dataSeed":null,"inlineRoles":0,"topSwitch":true,"popoverOpen":false,"picker":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"},"bar":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"},"notRestored":null}
+a load of it {"pageShows":[false],"surface":"rgb(249, 250, 239)","colorScheme":"light dark","dataScheme":null,"dataSeed":null,"inlineRoles":0,"topSwitch":false,"popoverOpen":false,"picker":{},"bar":{"seed":"green","variant":"tonal-spot","dark":false,"text":"#63A002 · Tonal spot"},"notRestored":null}
+
+## open: Chromium, cache on; Home left with its popover open, Coral, Vibrant and dark picked on /components/
+restored with its popover open {"pageShows":[false,true],"surface":"rgb(30, 16, 13)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","inlineRoles":49,"topSwitch":true,"popoverOpen":true,"picker":{"seed":"coral","variant":"vibrant","dark":true,"text":"#F0553C · Vibrant"},"bar":{"seed":"coral","variant":"vibrant","dark":true,"text":"#F0553C · Vibrant"},"notRestored":null}
+
+## baronly: Chromium, cache on; Home with its popover never mounted, the same picks on /components/
+restored, popover never mounted {"pageShows":[false,true],"surface":"rgb(30, 16, 13)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","inlineRoles":49,"topSwitch":true,"popoverOpen":false,"picker":{},"bar":{"seed":"coral","variant":"vibrant","dark":true,"text":"#F0553C · Vibrant"},"notRestored":null} requests from the step back: []
+
+## engines: /roadmap/ -> /components/ -> back. [false] alone means the page was loaded again.
+firefox as the rows start it 159.0 [false]
+firefox with browser.sessionhistory.max_total_viewers 8, fission.bfcacheInParent and
+docshell.shistory.bfcache.allow_unload_listeners: page.goBack timed out and the step back never
+reached /roadmap/ within 30s. Inconclusive.
+webkit as the rows start it 27.2 [false]
