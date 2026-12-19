@@ -1,0 +1,309 @@
+# The reviewer's readings for #841's third recheck, at 94c23209355a66d62764f353559196d02d1ff265, against #786 r6 with decisions at 65877a284.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-19 in slot c, one engine at a time. Other slots'
+# tests may have been running on the machine at the same time.
+
+# 1. The affected files in Chromium, unmutated: the browser and spec files of tests/menu, tests/select, tests/chip, tests/button,
+# tests/tooltip and tests/search (projects "browser" and "spec"). The run also held the probe of part 3, whose one row fails on purpose.
+  Test Files  1 failed | 51 passed (52)
+  Tests  1 failed | 2651 passed | 6 skipped (2658)
+  × prints   (the probe)
+  Without the probe: 51 files passed; 2651 rows passed, 6 skipped.
+
+# 2. tests/menu/menu.browser.test.ts with each mutation of packages/material-x/src/menu/menu.ts, in each engine. 86 rows, 2 skipped.
+
+## previous head (3913f13c9): 3913f13c9's menu.ts, which is b1d7fa658's
+### chromium
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### firefox
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### webkit
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+
+## origin/main at the decision (3b6e73927): 3b6e73927's menu.ts, origin/main when RD-188 was decided
+### chromium
+  Tests  15 failed | 69 passed | 2 skipped (86)
+  × should close on a second press on its popovertarget button, and open on a third
+  × should close on a second press on its commandfor button, and open on a third
+  × should leave focus on its popovertarget button after a second press
+  × should leave focus on its commandfor button after a second press
+  × should stay open when a script moves focus to an element outside it
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should close on a press on its button after a Tab that the page cancels
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+### firefox
+  Tests  15 failed | 69 passed | 2 skipped (86)
+  × should close on a second press on its popovertarget button, and open on a third
+  × should close on a second press on its commandfor button, and open on a third
+  × should leave focus on its popovertarget button after a second press
+  × should leave focus on its commandfor button after a second press
+  × should stay open when a script moves focus to an element outside it
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should close on a press on its button after a Tab that the page cancels
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+### webkit
+  Tests  15 failed | 69 passed | 2 skipped (86)
+  × should close on a second press on its popovertarget button, and open on a third
+  × should close on a second press on its commandfor button, and open on a third
+  × should leave focus on its popovertarget button after a second press
+  × should leave focus on its commandfor button after a second press
+  × should stay open when a script moves focus to an element outside it
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should close on a press on its button after a Tab that the page cancels
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+
+## event flag: whether focus is in the menu is a flag that focusin at the host sets and focusout clears, in place of :focus-within
+### chromium
+  Tests  1 failed | 83 passed | 2 skipped (86)
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### firefox
+  Tests  1 failed | 83 passed | 2 skipped (86)
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### webkit
+  Tests  1 failed | 83 passed | 2 skipped (86)
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+
+## no focus check: the task closes the menu after every Tab that nobody cancels
+### chromium
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open on Tab from an item to slotted content
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+### firefox
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open on Tab from an item to slotted content
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+### webkit
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open on Tab from an item to slotted content
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+
+## cancellation early: defaultPrevented is read in the menu's keydown listener, and the task uses that value
+### chromium
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+### firefox
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+### webkit
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+
+## no cancellation check: the task reads no cancellation
+### chromium
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+### firefox
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+### webkit
+  Tests  2 failed | 82 passed | 2 skipped (86)
+  × should stay open when the page cancels Tab and moves focus out of it
+  × should stay open when the page moves focus out of it and then cancels Tab
+
+## no Tab task: the keydown of Tab starts no task
+### chromium
+  Tests  10 failed | 74 passed | 2 skipped (86)
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### firefox
+  Tests  10 failed | 74 passed | 2 skipped (86)
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### webkit
+  Tests  10 failed | 74 passed | 2 skipped (86)
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+
+## microtask: queueMicrotask in place of setTimeout
+### chromium
+  Tests  9 failed | 75 passed | 2 skipped (86)
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+### firefox
+  Tests  84 passed | 2 skipped (86)
+### webkit
+  Tests  9 failed | 75 passed | 2 skipped (86)
+  × should close on Tab
+  × should close on Shift+Tab to its button, which keeps focus
+  × should close on Tab from slotted content to an element outside it
+  × should close on Tab from an item into a frame, which keeps focus
+  × should close on Tab from an item when nothing follows its button
+  × should open on a press on its button after Tab moved focus out, and close on the next
+  × should close on Tab after a listener moves focus to the last button of its slotted content
+  × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+  × should close on Tab to slotted content whose focusin listener moves focus out of it
+
+## no :popover-open check: the task calls hidePopover() without matching :popover-open
+### chromium
+  Tests  84 passed | 2 skipped (86)
+### firefox
+  Tests  84 passed | 2 skipped (86)
+### webkit
+  Tests  84 passed | 2 skipped (86)
+
+## after the check of the modifiers: the Tab block moves after the return for Alt, Ctrl and Meta
+### chromium
+  Tests  84 passed | 2 skipped (86)
+### firefox
+  Tests  84 passed | 2 skipped (86)
+### webkit
+  Tests  84 passed | 2 skipped (86)
+
+# 3. The probe ../probes/tab-task-edges.browser.test.ts.txt, at the head. Its one row fails on purpose, to print. A state is the menu, open or
+# closed, and document.activeElement: "b" is the menu's button, "one" and "two" its items, "after" the button after "b", "host>inner" a button
+# in the shadow tree of a slotted element. For an <iframe>, whether it matches :focus and what has focus in its document.
+
+## chromium
+"Tab from the last item into an iframe in slotted content, then Tab: closed at b, menu :focus-within false | closed at after, menu :focus-within false",
+"Shift+Tab from the first item into an iframe slotted before the items: closed at b, menu :focus-within false",
+"Tab from the last item into a button in the shadow tree of slotted content, then Tab: open at host>inner, menu :focus-within true | closed at after, menu :focus-within false",
+"a listener on the item stops the keydown of Tab and does not cancel it, then two presses: open at after, menu :focus-within false | presses false,true",
+"two Tabs in one keyboard call, the first to slotted content, the second out: closed at after, menu :focus-within false",
+"Tab out, then Shift+Tab back to the button in the same keyboard call, then two presses: closed at b, menu :focus-within false | presses true,false",
+"the popover attribute removed in the keydown of Tab, then the next task: popover attr null, errors []",
+
+## firefox
+"Tab from the last item into an iframe in slotted content, then Tab: closed at b, menu :focus-within false | closed at after, menu :focus-within false",
+"Shift+Tab from the first item into an iframe slotted before the items: closed at b, menu :focus-within false",
+"Tab from the last item into a button in the shadow tree of slotted content, then Tab: open at host>inner, menu :focus-within true | closed at after, menu :focus-within false",
+"a listener on the item stops the keydown of Tab and does not cancel it, then two presses: open at after, menu :focus-within false | presses false,true",
+"two Tabs in one keyboard call, the first to slotted content, the second out: closed at after, menu :focus-within false",
+"Tab out, then Shift+Tab back to the button in the same keyboard call, then two presses: closed at b, menu :focus-within false | presses true,false",
+"the popover attribute removed in the keydown of Tab, then the next task: popover attr null, errors []",
+
+## webkit
+"Tab from the last item into an iframe in slotted content, then Tab: closed at iframe (iframe :focus false, inner button), menu :focus-within false | closed at body, menu :focus-within false",
+"Shift+Tab from the first item into an iframe slotted before the items: closed at iframe (iframe :focus false, inner button), menu :focus-within false",
+"Tab from the last item into a button in the shadow tree of slotted content, then Tab: open at host>inner, menu :focus-within true | closed at after, menu :focus-within false",
+"a listener on the item stops the keydown of Tab and does not cancel it, then two presses: open at after, menu :focus-within false | presses false,true",
+"two Tabs in one keyboard call, the first to slotted content, the second out: closed at after, menu :focus-within false",
+"Tab out, then Shift+Tab back to the button in the same keyboard call, then two presses: closed at b, menu :focus-within false | presses true,false",
+"the popover attribute removed in the keydown of Tab, then the next task: popover attr null, errors []",
+
+# 4. The probe ../probes/modifiers-and-timing.browser.test.ts.txt, at the head and with two mutations of part 2. Its one row fails on
+# purpose, to print. The last line of each engine is where focus is in a microtask and in a task that a listener on the item queues in the
+# keydown of Tab.
+
+## the head, chromium
+"Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Shift+Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Ctrl+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Meta+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"where focus is in a microtask and in a task queued by a listener on the item at Tab: microtask one, task after",
+
+## the head, firefox
+"Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Shift+Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Ctrl+Tab from an item, then two presses: closed at body, menu :focus-within false, window focus false | presses true,false",
+"Meta+Tab from an item, then two presses: closed at after, menu :focus-within false, window focus true | presses true,false",
+"where focus is in a microtask and in a task queued by a listener on the item at Tab: microtask after, task after",
+
+## the head, webkit
+"Alt+Tab from an item, then two presses: closed at after, menu :focus-within false, window focus true | presses true,false",
+"Shift+Alt+Tab from an item, then two presses: closed at b, menu :focus-within false, window focus true | presses true,false",
+"Ctrl+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Meta+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"where focus is in a microtask and in a task queued by a listener on the item at Tab: microtask one, task after",
+
+## after the check of the modifiers, chromium
+"Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Shift+Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Ctrl+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Meta+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"where focus is in a microtask and in a task queued by a listener on the item at Tab: microtask one, task after",
+
+## after the check of the modifiers, firefox
+"Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Shift+Alt+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Ctrl+Tab from an item, then two presses: open at body, menu :focus-within false, window focus false | presses false,true",
+"Meta+Tab from an item, then two presses: open at after, menu :focus-within false, window focus true | presses false,true",
+"where focus is in a microtask and in a task queued by a listener on the item at Tab: microtask after, task after",
+
+## after the check of the modifiers, webkit
+"Alt+Tab from an item, then two presses: open at after, menu :focus-within false, window focus true | presses false,true",
+"Shift+Alt+Tab from an item, then two presses: open at b, menu :focus-within false, window focus true | presses false,true",
+"Ctrl+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"Meta+Tab from an item, then two presses: open at one, menu :focus-within true, window focus true | presses false,true",
+"where focus is in a microtask and in a task queued by a listener on the item at Tab: microtask one, task after",
+
+# The line of part 3's probe for the popover attribute, with the mutation "no :popover-open check".
+
+## no :popover-open check, chromium
+"the popover attribute removed in the keydown of Tab, then the next task: popover attr null, errors [\"Uncaught NotSupportedError: Failed to execute 'hidePopover' on 'HTMLElement': Not supported on elements that are not popovers. This might have been the result of the \\\"beforetoggle\\\" event handler changing the state of this popover.\"]",
+
+## no :popover-open check, firefox
+"the popover attribute removed in the keydown of Tab, then the next task: popover attr null, errors [\"NotSupportedError: HTMLElement.hidePopover: Element is in the no popover state\"]",
+
+## no :popover-open check, webkit
+"the popover attribute removed in the keydown of Tab, then the next task: popover attr null, errors [\"NotSupportedError: Element does not have the popover attribute\"]",
+
+# 5. verify, run 50501188655 on 94c232093: mode full ("94c232093's message carries no [noci]"), conclusion success. In its firefox and webkit
+# jobs, every browser and spec file of the six directories of part 1 passes; tests/menu/menu.browser.test.ts has 86 rows, 2 skipped.
+## firefox
+  Test Files  274 passed | 1 skipped (275)
+  Tests  11005 passed | 12 expected fail | 454 skipped (11471)
+## webkit
+  Test Files  273 passed | 2 skipped (275)
+  Tests  10762 passed | 709 skipped (11471)
