@@ -192,11 +192,15 @@ export default class Slider extends SliderConstructor {
 
     const write = () => this.#write();
 
+    // The range always has a `min`, from which it counts its steps. Without
+    // one, it would count them from its `value` attribute, the default value
+    // that carries the host's into a serialized root.
     useAttributes(this, {
-      min: transfer(input, 'min'),
+      min: transfer(input, 'min', (value) => Num.to(Num.from(value) ?? 0)),
       max: transfer(input, 'max'),
       // Not `any`, which the native range accepts.
       step: transfer(input, 'step', (value) => Num.to(Num.from(value))),
+      value: transfer(input, 'value', (value) => Num.to(Num.from(value))),
     });
     useAttributes(this, {
       value: write,
