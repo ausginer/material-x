@@ -1,0 +1,70 @@
+# The reviewer's recheck of #867 at 4ddeb007c, for #807 r3. Chromium with its back/forward cache on,
+# 2026-12-19, slot h, one run at a time with nothing else of the slot running. Each run built the site
+# afresh: `MX_TEST_ENGINES=chromium aube exec just test tests/rows/back-forward-cache.node.test.ts`,
+# from packages/site.
+
+## The head, unmutated (default reporter)
+vitest run -c vitest.config.ts tests/rows/back-forward-cache.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:22:19
+   Duration  137.71s (tests 97%, import 2%, transform 1%)
+
+## N2: picker.ts keeps data-seed and data-variant with the starting selection
+## picker/picker.ts, in the effect's branch for the starting selection:
+## "delete dataset['seed'];" and "delete dataset['variant'];" -> "// N2: the root keeps data-seed and data-variant."
+## Then `git checkout HEAD -- packages/site/src`; git status was clean after it.
+vitest run -c vitest.config.ts tests/rows/back-forward-cache.node.test.ts --reporter=verbose
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/site
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:261 > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page 1546ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:285 > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page 1512ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:312 > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged 1367ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:261 > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page 1176ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:285 > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page 1320ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:312 > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged 1166ms
+ ✓ |rows| tests/rows/back-forward-cache.node.test.ts:342 > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage 1778ms
+ × |rows| tests/rows/back-forward-cache.node.test.ts:376 > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage 1710ms
+   → expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/back-forward-cache.node.test.ts:376 > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+  {
+-   "inlineRoles": 0,
++   "inlineRoles": 49,
+    "persisted": true,
+    "scheme": "light dark",
+-   "surface": "rgb(249, 250, 239)",
++   "surface": "rgb(255, 248, 246)",
+    "topSwitch": false,
+  }
+ ❯ tests/rows/back-forward-cache.node.test.ts:393:41
+    391|         // A module that the restore loaded would reach the server by …
+    392|         await page.waitForTimeout(500);
+    393|         await expect(readRestored(page)).resolves.toEqual({
+       |                                         ^
+    394|           persisted: true,
+    395|           surface: toRGB(theme.schemes.light.surface),
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:24:54
+   Duration  208.83s (tests 97%, import 3%)
+error: recipe `test` failed on line 33 with exit code 1
+
+## CI: verify run 50514692955 on 4ddeb007cdbe3cff98689adeeba1708595b24a7c, conclusion success
+## back-forward-cache.node.test.ts in each engine's job, and the job's file count
+# chromium
+^[[32m✓^[[39m ^[[30m^[[45m rows/site ^[[49m^[[39m tests/rows/back-forward-cache.node.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 14042^[[2mms^[[22m^[[39m
+^[[2m Test Files ^[[22m ^[[1m^[[32m388 passed^[[39m^[[22m^[[90m (388)^[[39m
+# firefox
+^[[2m^[[90m↓^[[39m^[[22m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/back-forward-cache.node.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m | ^[[22m^[[33m8 skipped^[[39m^[[2m)^[[22m
+^[[2m Test Files ^[[22m ^[[1m^[[32m275 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m3 skipped^[[39m^[[90m (278)^[[39m
+# webkit
+^[[2m^[[90m↓^[[39m^[[22m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/back-forward-cache.node.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m | ^[[22m^[[33m8 skipped^[[39m^[[2m)^[[22m
+^[[2m Test Files ^[[22m ^[[1m^[[32m274 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m4 skipped^[[39m^[[90m (278)^[[39m
