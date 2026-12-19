@@ -44,9 +44,9 @@ function ControlledSwitchButton({
 }
 
 type PlaygroundArgs = Readonly<{
-  color: SwitchButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: SwitchButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   icon: string;
   label: string;
   checked: boolean;
@@ -94,9 +94,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
 
     return (
       <mx-switch-button
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
+        color={color}
+        size={size}
+        shape={shape}
         checked={checked}
         disabled={disabled}
         onChange={() => {

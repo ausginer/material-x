@@ -20,9 +20,9 @@ const meta: Meta = {
 export default meta;
 
 type PlaygroundArgs = Readonly<{
-  color: IconButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: IconButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   width: IconButtonWidth | 'default';
   icon: string;
   disabled: boolean;
@@ -65,9 +65,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return (
       <mx-icon-button
         aria-label="Search"
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
+        color={color}
+        size={size}
+        shape={shape}
         width={width === 'default' ? undefined : width}
         disabled={disabled}
       >

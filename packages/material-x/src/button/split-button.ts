@@ -51,11 +51,12 @@ const SplitButtonConstructor: Composed<
  * @summary Split buttons combine a primary action with a secondary toggle
  * action.
  *
- * @attr {"outlined"|"elevated"|"text"|"tonal"} color - Visual style variant.
- * Omit to use the default filled style.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Button size. Omit to use
- * the default (small) size.
- * @attr {"round"|"square"} shape - Button shape. Omit to use round corners.
+ * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Visual style
+ * variant. Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
+ * Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Button shape. Without the attribute,
+ * `round`.
  * @attr {boolean} disabled - Disables both actions.
  * @attr {boolean} open - Marks the trailing toggle as opened, and is its
  * expanded state.

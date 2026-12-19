@@ -37,9 +37,9 @@ import shapeStyles from './styles/shape/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
 import { useGroupMember, type GroupValueCallback } from './useGroupMember.ts';
 
-export type ButtonColor = 'outlined' | 'elevated' | 'text' | 'tonal';
-export type ButtonSize = 'xsmall' | 'medium' | 'large' | 'xlarge';
-export type ButtonShape = 'square';
+export type ButtonColor = 'filled' | 'outlined' | 'elevated' | 'text' | 'tonal';
+export type ButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
+export type ButtonShape = 'round' | 'square';
 
 @trait
 export class ButtonLike extends AnyElement {

@@ -22,9 +22,9 @@ const HREF = 'https://m3.material.io/components/buttons/overview';
 const TARGET = '_blank';
 
 type PlaygroundArgs = Readonly<{
-  color: ButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: ButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   icon: string;
   label: string;
   href: string;
@@ -70,9 +70,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   render({ color, size, shape, icon, label, href, disabled }) {
     return (
       <mx-link-button
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
+        color={color}
+        size={size}
+        shape={shape}
         href={href}
         disabled={disabled}
       >

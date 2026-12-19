@@ -51,11 +51,12 @@ const ConnectedButtonGroupConstructor: Composed<
  * @summary Connected button groups arrange checkable buttons as a segmented
  * control.
  *
- * @attr {"outlined"|"elevated"|"text"|"tonal"} color - Shared color variant
- * for child buttons.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Shared size for child
- * buttons.
- * @attr {"round"|"square"} shape - Shared shape for child buttons.
+ * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Shared color
+ * variant for child buttons. Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Shared size for
+ * child buttons. Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Shared shape for child buttons. Without
+ * the attribute, `round`.
  * @attr {boolean} disabled - Group disabled state.
  * @attr {string} value - Selected group value.
  *

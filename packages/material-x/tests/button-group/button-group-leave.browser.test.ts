@@ -28,14 +28,17 @@ const HREF = '#button-group-leave';
 
 /** Every custom state that a value of `color`, `size` or `shape` names. */
 const LOOK_STATES = [
+  'filled',
   'outlined',
   'elevated',
   'text',
   'tonal',
   'xsmall',
+  'small',
   'medium',
   'large',
   'xlarge',
+  'round',
   'square',
 ] as const;
 
@@ -236,8 +239,8 @@ describe.each(GROUPS)(
   },
 );
 
-const COLORS = ['outlined', 'elevated', 'text', 'tonal'] as const;
-const SIZES = ['xsmall', 'medium', 'large', 'xlarge'] as const;
+const COLORS = ['filled', 'outlined', 'elevated', 'text', 'tonal'] as const;
+const SIZES = ['xsmall', 'small', 'medium', 'large', 'xlarge'] as const;
 
 /** Every pair of two different values of `values`. */
 function pairs<T>(values: readonly T[]): ReadonlyArray<readonly [T, T]> {
@@ -336,6 +339,22 @@ describe.each(GROUPS)(
       const groupRemoved = readLookStates(element);
 
       expect([ownRemoved, groupRemoved]).toEqual([['square'], []]);
+    });
+
+    it("should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802)", async () => {
+      const [, element] = await connectInGroup(
+        groupName,
+        'mx-button',
+        { shape: 'square' },
+        { shape: 'round' },
+      );
+      const joined = readLookStates(element);
+      element.removeAttribute('shape');
+
+      expect([joined, readLookStates(element)]).toEqual([
+        ['round'],
+        ['square'],
+      ]);
     });
   },
 );

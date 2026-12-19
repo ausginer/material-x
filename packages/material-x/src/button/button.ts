@@ -41,11 +41,12 @@ const ButtonConstructor: Composed<
  * @summary Buttons communicate actions users can take in dialogs, forms, cards,
  * and toolbars.
  *
- * @attr {"outlined"|"elevated"|"text"|"tonal"} color - Visual style variant.
- * Omit to use the default filled style.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Button size. Omit to use
- * the default (small) size.
- * @attr {"round"|"square"} shape - Button shape. Omit to use round corners.
+ * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Visual style
+ * variant. Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
+ * Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Button shape. Without the attribute,
+ * `round`.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.
  * @attr {"submit"|"button"|"reset"} type - Native button type. Defaults to
