@@ -1,0 +1,149 @@
+# #780 witnesses, Firefox
+
+## At e148763e1, with probes/at-e148763e1.patch.txt applied (the rows, the menu's copied with its helpers)
+
+$ MX_TEST_ENGINES=firefox aube exec vitest run --project browser/firefox tests/menu/menu.browser.test.ts tests/search/search-view.browser.test.ts -t '#780'
+
+
+ RUN  v5.1.0 /tmp/claude-1000/s/641547534635/scratchpad/at-e148/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+ ❯ |browser/firefox (firefox)| tests/search/search-view.browser.test.ts (66 tests | 2 failed | 64 skipped) 3587ms
+   ❯ mx-search-view results that scroll (#780) (2)
+     × should keep the whole item that each ArrowDown and ArrowUp focuses within the results 2812ms
+     × should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px 748ms
+ ❯ |browser/firefox (firefox)| tests/menu/menu.browser.test.ts (45 tests | 1 failed | 44 skipped) 316ms
+   ❯ mx-menu reveal (#780 at e148763e1) (1)
+     × should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780) 308ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:706 > mx-menu reveal (#780 at e148763e1) > should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780)
+AssertionError: expected { buttonBottom: 68, …(3) } to deeply equal { buttonBottom: 68, …(3) }
+
+- Expected
++ Received
+
+  {
+    "buttonBottom": 68,
+    "firstWithin": true,
+-   "lastWithin": true,
++   "lastWithin": false,
+    "scrolls": true,
+  }
+
+ ❯ tests/menu/menu.browser.test.ts:729:8
+    727|       lastWithin,
+    728|       firstWithin: isWithin(items[0]!),
+    729|     }).toEqual({
+       |        ^
+    730|       buttonBottom: 68,
+    731|       scrolls: true,
+
+
+Trace:
+  step      locator                                               start  duration  location
+  hover     locator('div')                                         +5ms     133ms  tests/support/browser-setup.ts:77:19
+  click     getByRole('button', { name: 'More', exact: false })  +150ms     114ms  tests/menu/menu.browser.test.ts:84:19
+  keyboard  -                                                    +267ms      10ms  tests/menu/menu.browser.test.ts:720:21
+  keyboard  -                                                    +278ms       9ms  tests/menu/menu.browser.test.ts:722:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |browser/firefox (firefox)| tests/search/search-view.browser.test.ts:623 > mx-search-view results that scroll (#780) > should keep the whole item that each ArrowDown and ArrowUp focuses within the results
+AssertionError: expected [ 'ArrowDown to Result 8', …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ArrowDown to Result 8",
++   "ArrowDown to Result 13",
++   "ArrowDown to Result 18",
++   "ArrowDown to Result 23",
++   "ArrowDown to Result 28",
++   "ArrowUp to Result 23",
++   "ArrowUp to Result 18",
++   "ArrowUp to Result 13",
++   "ArrowUp to Result 8",
++   "ArrowUp to Result 3",
++ ]
+
+ ❯ tests/search/search-view.browser.test.ts:641:21
+    639|     }
+    640|
+    641|     expect(outside).toEqual([]);
+       |                     ^
+    642|   });
+    643|
+
+
+Trace:
+  step        start  duration  location
+  ... 50 earlier steps
+  keyboard  +1760ms      26ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +1786ms      34ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +1820ms      44ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +1865ms      28ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +1894ms      47ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +1942ms      26ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +1969ms      32ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +2001ms      40ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +2042ms      27ms  tests/search/search-view.browser.test.ts:632:25
+  keyboard  +2069ms      28ms  tests/search/search-view.browser.test.ts:632:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |browser/firefox (firefox)| tests/search/search-view.browser.test.ts:644 > mx-search-view results that scroll (#780) > should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -39,7 +39,7 @@
+          class="actions"
+          name="actions"
+        />
+      Result 1
+    </mx-list-button-item>,
+-   true,
++   false,
+  ]
+
+ ❯ tests/search/search-view.browser.test.ts:651:56
+    649|     await userEvent.keyboard('{ArrowDown}');
+    650|
+    651|     expect([focusedHost(), isWithin(items[0]!, view)]).toEqual([
+       |                                                        ^
+    652|       items[0],
+    653|       true,
+
+
+Trace:
+  step      locator          start  duration  location
+  hover     locator('div')    +9ms     339ms  tests/support/browser-setup.ts:77:19
+  keyboard  -               +440ms      12ms  tests/search/search-view.browser.test.ts:649:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 108 skipped (111)
+   Start at  16:13:10
+   Duration  11.90s (tests 51%, import 27%, worker 18%, setup 4%)
+
+## At the branch's head
+
+$ MX_TEST_ENGINES=firefox aube exec vitest run --project browser/firefox tests/menu/menu.browser.test.ts tests/search/search-view.browser.test.ts -t '#780'
+
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ Test Files  2 passed (2)
+      Tests  3 passed | 150 skipped (153)
+   Start at  16:13:29
+   Duration  9.08s (tests 39%, import 32%, worker 25%, setup 5%)

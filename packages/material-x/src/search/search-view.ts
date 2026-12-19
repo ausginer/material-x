@@ -23,6 +23,7 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { revealItem } from '../core/utils/revealItem.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -234,15 +235,19 @@ export default class SearchView extends SearchViewConstructor {
       },
     });
 
+    const results = root.querySelector<HTMLSlotElement>('.results')!;
+
     // The results' items are one group across the slotted lists (`RD-113`
     // property 9, `RD-116`). ArrowUp on the first returns to the field, and
-    // ArrowDown on the last moves nothing.
+    // ArrowDown on the last moves nothing. The results are the scroll
+    // container of the items that a key focuses.
     useRovingTabindex(this, {
       slot: '.results',
       isItem: isResultItem,
       nested: true,
       getAxis: () => 'vertical',
       stopAtEnds: true,
+      onKeyFocus: (item) => revealItem(results, item),
       onEnd: (end, event) => {
         if (end === 'first') {
           event.preventDefault();
@@ -250,8 +255,6 @@ export default class SearchView extends SearchViewConstructor {
         }
       },
     });
-
-    const results = root.querySelector<HTMLSlotElement>('.results')!;
 
     // ArrowDown in the field doesn't come from an item, so the view moves
     // focus to the first item itself, which makes it the tab stop.
@@ -278,6 +281,7 @@ export default class SearchView extends SearchViewConstructor {
       if (first) {
         event.preventDefault();
         first.focus();
+        revealItem(results, first);
       }
     });
 
