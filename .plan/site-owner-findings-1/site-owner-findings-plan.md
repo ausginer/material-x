@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: ready for an implementer. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md). This document holds the readings, the design and the order.
+**Status: unit 1 is proved and ruled on in [Feature proof's rulings](#feature-proofs-rulings), and its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -70,3 +70,18 @@ Each unit has its branch and its pull request. The first continues on this branc
 It is Q1 of #855: whether the pages should also cross-fade. The recommendation is yes.
 
 **Answered on 2026-12-17 by the owner,** relayed by the coordinator: (a), a short cross-fade of the whole page, with none under reduced motion, in unit 5 with #854 and #855. [`RD-193`](../decisions/RD-193.md) records it. Before this answer, the status said _"ready for an implementer, with one question for the owner that blocks nothing"_, point 6's contract was _"The issue"_, and unit 5 said _"The cross-fade joins it if the owner wants it."_ The list of contracts didn't name `RD-193`.
+
+## Feature proof's rulings
+
+On the [proof](../reviews/site-owner-findings-1/feature-proof-claude.md) of #861 at `c49d1bf58`, by the architect, 2026-12-19, on the coordinator's task. #850 is at revision 1 with them, and #848 and #849 don't change. `reviewer-3` is the implementer's and isn't ruled on here.
+
+- **`reviewer-1`, accepted, and #850 has property 5.** On the Snackbars page, _Show_ and then the code's copy button leave two snackbars open at the same place. `mx-snackbar`'s documentation and Material's snackbar page show one at a time, so the page that documents the element must not show two.
+  - **Why property 5 keeps the snackbar that opens last.** Holding the copy's message until the playground's snackbar closes would break property 1, because that snackbar has an action and no `timeout` and stays open until the visitor closes it. Moving the copy's message elsewhere would still show two. Material lets a snackbar with newer information replace an older one at once.
+  - **#845's case.** The copy's snackbar can be open while the playground's closes, and the reverse, so `show()` is called on an open snackbar while another popover closes. `main` repairs it with #844, so the branch needs `main` merged before the rows of property 5 can pass in Firefox and WebKit. The plan's design note on the copy notice predates this: on this page a copy now closes a popover.
+- **`reviewer-2`, adopted, and #850 has property 6, and property 1 changes.** Material's accessibility section asks that the information of a snackbar that closes itself is also given inline or near the action, or that the snackbar stays until it is acted on. `mx-snackbar`'s `timeout` says the same. The check mark is the sign of a copy that worked. A failure has no sign, so property 6 keeps its message in the window instead.
+  - **Why not an inline sign.** A mark on the button would need its own text, and the token rows would keep it on hundreds of buttons. One snackbar that stays open keeps `RD-162` property 3's one status element.
+  - **The playground's _Show_ and a failure's message.** Property 5 closes the message when _Show_ opens the playground's snackbar. The visitor chose to open another snackbar, and the message has been seen and announced.
+
+**What the implementer owes:** properties 5 and 6 of #850 r1 and their witnesses, `reviewer-3`, and the merge of `main`, whose conflict in `spec-page.node.test.ts` is #839's. **What the recheck reads:** the three, in the three engines, with a mutation that removes each mechanism.
+
+Before these rulings, the status said _"ready for an implementer"_.
