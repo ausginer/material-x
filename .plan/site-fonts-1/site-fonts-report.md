@@ -1,6 +1,6 @@
 # The site's own fonts and the wait for them: the implementer's report
 
-The implementer's report for #804 r5 and #767 r4, on `repo/site-fonts-1`, against [`repo:RD-183`](../decisions/RD-183.md), [`repo:RD-185`](../decisions/RD-185.md) and the [plan](site-fonts-plan.md). The branch merged `origin/main` at `16b3ec282`, which has #743 and #794, again at `39354707a`, and at `7850fc2e6`, which has #839, #844 and #856. The remediation of the feature proof ([review](../reviews/site-fonts-1/feature-proof-claude.md)) and #860 r0 are in _The remediation_. The unit implements all the properties of both decisions, except the one reading in _What is open_.
+The implementer's report for #804 r5 and #767 r4, on `repo/site-fonts-1`, against [`repo:RD-183`](../decisions/RD-183.md), [`repo:RD-185`](../decisions/RD-185.md) and the [plan](site-fonts-plan.md). The branch merged `origin/main` at `16b3ec282`, which has #743 and #794, again at `39354707a`, at `7850fc2e6`, which has #839, #844 and #856, and at `7b7887074`, which has #862, #864 and #865. The remediation of the feature proof ([review](../reviews/site-fonts-1/feature-proof-claude.md)) and #860 r0 are in _The remediation_. The unit implements all the properties of both decisions, except the one reading in _What is open_.
 
 ## What was built
 
@@ -34,7 +34,7 @@ A first visit loads the same four font files from the site as it loaded from Goo
 - **FN1 to FN10 pass in Chromium, Firefox and WebKit.** With scripts disabled, FN3 leaves WebKit out, as #804 says.
 - **Each fault of the plan's table fails its row,** in Chromium, and the `<svg>`'s in WebKit ([output](checks/witnesses.txt), [faults](probes/faults.txt)). With the wait removed, the navigation rail's page moves by 20px at 700px.
 - **#767's property 1 holds.** With every request to another origin held, all 597 rows of `tests/rows` pass in Chromium and in Firefox, and 591 in WebKit, where FN3's six are left out ([probe](probes/held-network.txt)). No request was held. In a first run, CG3 timed out in WebKit, because the load event waited for the images of the spec's copy. `openPage` now refuses other origins, so the rows that did it themselves no longer do, but for `spec-page.node.test.ts`, whose code #839 changes.
-- **After the merge of `39354707a`,** the site's whole suite passes in Chromium: 634 rows. **After the merge of `7850fc2e6` and the remediation,** 645 rows; `fonts.node.test.ts` passes in Firefox, and in WebKit with FN3's six left out.
+- **After the merge of `39354707a`,** the site's whole suite passes in Chromium: 634 rows. **After the merge of `7850fc2e6` and the remediation,** 645 rows, and 667 after the merge of `7b7887074`; `fonts.node.test.ts` passes in Firefox, and in WebKit with FN3's six left out.
 
 ## The rows whose font changed (#767, property 2)
 
