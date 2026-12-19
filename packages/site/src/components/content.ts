@@ -12,6 +12,7 @@
 import { readdir } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { cutAtSubject } from './markup.ts';
 
 /** The content directory, relative to the site's root. */
 export const CONTENT_DIR: string =
@@ -54,6 +55,13 @@ export type ContentEntry = Readonly<{
   omitted?: readonly string[];
   /** The name of an attribute's absence, by the attribute, _Default_ if none. */
   absences?: Readonly<Record<string, string>>;
+  /**
+   * The subject's attributes whose absence the page doesn't offer, because
+   * without them the subject is another component. Their control and their
+   * row in _Variants_ have only their values, and the playground's markup gives
+   * the subject one of them.
+   */
+  alwaysPresent?: readonly string[];
   /** The names of the token sets in tproc's store, such as `md.comp.button`. */
   tokenSets: readonly string[];
   accessibility: readonly AccessibilityNote[];
@@ -113,7 +121,8 @@ export function nameOf(address: string): string {
  * Throws, naming the component and the file, when a component with a page has
  * no entry, when an entry names a component without a page, when a subject
  * isn't one of its component's elements, when an entry names an attribute
- * that its subject's declaration doesn't have, when a token set isn't in
+ * that its subject's declaration doesn't have, when the playground's markup
+ * lacks an attribute whose absence isn't offered, when a token set isn't in
  * tproc's store, or when a component has no icon.
  */
 export function checkContent(
@@ -156,13 +165,29 @@ export function checkContent(
 
     const declared = attributes.get(subject) ?? [];
 
+    const alwaysPresent = entry.alwaysPresent ?? [];
+
     for (const attribute of [
       ...(entry.omitted ?? []),
       ...Object.keys(entry.absences ?? {}),
+      ...alwaysPresent,
     ]) {
       if (!declared.includes(attribute)) {
         throw new Error(
           `${page.address}'s content entry names the attribute ${attribute}, which ${subject} doesn't declare: change packages/site/${file}`,
+        );
+      }
+    }
+
+    const { attributes: written } = cutAtSubject(
+      entry.playground.markup,
+      subject,
+    );
+
+    for (const attribute of alwaysPresent) {
+      if (!written.some(([name]) => name === attribute)) {
+        throw new Error(
+          `${page.address}'s playground gives ${subject} no ${attribute}, whose absence the entry doesn't offer: change packages/site/${file}`,
         );
       }
     }

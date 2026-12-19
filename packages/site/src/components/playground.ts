@@ -6,7 +6,7 @@
  * button copies the code as shown. A subject that only a script opens has a
  * _Show_ button that opens it, and its own buttons close it.
  */
-import { announce } from '../spec/status.ts';
+import { announce, showCopied } from '../spec/status.ts';
 import {
   keepState,
   selectRadio,
@@ -119,9 +119,12 @@ export function setUpPlayground(document: Document): void {
     });
   }
 
-  playground.querySelector('.copy-code')!.addEventListener('click', () => {
+  const copy = playground.querySelector('.copy-code')!;
+
+  copy.addEventListener('click', () => {
     navigator.clipboard.writeText(code.textContent).then(
       () => {
+        showCopied(copy);
         announce(document, 'Copied the code');
       },
       () => {

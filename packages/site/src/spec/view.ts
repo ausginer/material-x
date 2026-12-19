@@ -4,7 +4,7 @@
  * copies, and not before. The choice is neither stored nor in the address.
  */
 import { effect, signal } from '@preact/signals-core';
-import { announce } from './status.ts';
+import { announce, showCopied } from './status.ts';
 
 type View = 'rendered' | 'markdown';
 
@@ -70,7 +70,9 @@ export function setUpView(document: Document): void {
     }
   });
 
-  document.querySelector('.copy-markdown')!.addEventListener('click', () => {
+  const copy = document.querySelector('.copy-markdown')!;
+
+  copy.addEventListener('click', () => {
     // The item takes the text's promise, so the press still allows the
     // write once the file has loaded.
     const blob = load().then(
@@ -79,6 +81,7 @@ export function setUpView(document: Document): void {
 
     navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]).then(
       () => {
+        showCopied(copy);
         announce(document, 'Copied the page as Markdown');
       },
       () => {

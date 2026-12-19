@@ -169,10 +169,6 @@
   margin: 0;
 }
 
-.component-body > .spec-status {
-  margin: 0;
-}
-
 .stamps .stamp-status {
   border-color: transparent;
   background-color: var(--md-sys-color-primary-container);

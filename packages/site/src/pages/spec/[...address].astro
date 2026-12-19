@@ -84,7 +84,12 @@ const component = (await readComponentStates()).find(
       </mx-switch-button>
     </mx-connected-button-group>
     <mx-button class="copy-markdown" color="tonal">
-      <mx-icon slot="icon">content_copy</mx-icon>
+      <mx-icon slot="icon" class="copy-icon">
+        content_copy
+      </mx-icon>
+      <mx-icon slot="icon" class="copied-icon">
+        check
+      </mx-icon>
       Copy as Markdown
     </mx-button>
     <mx-link-icon-button
@@ -101,7 +106,7 @@ const component = (await readComponentStates()).find(
       Original
     </mx-link-button>
   </div>
-  <p slot="lead" class="spec-status" role="status"></p>
+  <mx-snackbar slot="lead" class="copy-status" timeout="4000"></mx-snackbar>
   <ul slot="lead" class="stamps" aria-label="Stamps">
     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}
     <li>Spec page release {releaseDay(page.release)}</li>
