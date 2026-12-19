@@ -77,13 +77,18 @@ const DialogConstructor: Composed<
  * `showModal()`.
  *
  * Escape and `requestClose()` are close requests: the dialog fires `cancel`,
- * which the page may prevent to keep the dialog open, and then closes.
- * `close()` closes it at once. Each time it closes, focus returns to the
- * element that had it when the dialog opened, and the dialog fires `close`.
- * `returnValue` is the value that `close()` or `requestClose()` was given,
- * and `""` after a close request or a `close()` without one. A
- * `<form method="dialog">` in the dialog doesn't close it: its buttons call
- * `close(value)`.
+ * which the page may prevent to keep the dialog open, and then closes. The
+ * browser can close the dialog on an Escape whatever the page does, such as
+ * after the page has prevented an earlier one. The `cancel` event's
+ * `cancelable` is then false. `close()` closes the dialog at once. Each time
+ * it closes, focus returns to the element that had it when the dialog opened,
+ * and the dialog fires `close`. `returnValue` is the value that `close()` or
+ * `requestClose()` was given, and `""` after a close request or a `close()`
+ * without one. A `<form method="dialog">` in the dialog doesn't close it: its
+ * buttons call `close(value)`.
+ *
+ * In Safari before 27.3, Escape in an open menu or an open select in the
+ * dialog closes the dialog too.
  *
  * The headline names the dialog. Give it a heading element of the page's
  * level. Without a headline, name the dialog with `aria-label`.
@@ -100,7 +105,8 @@ const DialogConstructor: Composed<
  * @attr {boolean} alert - Gives the dialog the role `alertdialog`, described
  * by its content, for an urgent message.
  * @attr {"any"} closedby - Closes the dialog on a click outside it, as a close
- * request. Omitted, a click outside doesn't close it.
+ * request. Omitted, a click outside doesn't close it. In Safari, `any` closes
+ * the dialog on a click outside from 27.3.
  *
  * @slot - The content, which scrolls.
  * @slot close - The full-screen dialog's close button, such as an
@@ -114,7 +120,9 @@ const DialogConstructor: Composed<
  * its `inset` and `margin`.
  *
  * @event cancel - Fired before a close request closes the dialog. Prevent it
- * to keep the dialog open.
+ * to keep the dialog open. The browser can close the dialog on an Escape
+ * whatever the page does, such as after the page has prevented an earlier one,
+ * and `cancelable` is then false.
  * @event close - Fired each time the dialog closes.
  */
 export default class Dialog extends DialogConstructor {

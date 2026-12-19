@@ -1,0 +1,184 @@
+# Mutations of #864, by the reviewer, 2026-12-19, at 174ec594e in slot h.
+# Each mutation: the sources changed in place, `aube exec -- just build` in packages/site, then the rows with -t '#816|#824'
+# (M-C and M-D: -t '#824') in each engine, one engine at a time, by the scratch config in probes/nobuild.config.ts.txt,
+# which is the rows project without its global build. The sources were restored after each, and git status was clean.
+
+## M-A. Both styles as they are on main at 10b79f598: .tile with display: grid, grid-template-rows: auto auto auto, align-content: start and gap: 4px; and the text field out of the width rule. The site's sources then equal main's (git diff --stat 10b79f598 174ec594e -- packages/ ':!packages/site/tests' lists these two files alone).
+
+### chromium
+ × |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 320px (#816)
+ × |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ × |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ × |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  10 failed | 1 passed | 170 skipped (181)
+### firefox
+ × |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 320px (#816)
+ × |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+ × |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows/firefox| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ × |rows/firefox| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ × |rows/firefox| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  10 failed | 1 passed | 170 skipped (181)
+### webkit
+ × |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 320px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+ × |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows/webkit| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ × |rows/webkit| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ × |rows/webkit| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  10 failed | 1 passed | 170 skipped (181)
+### first failure, chromium
+ FAIL  |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+## M-B and M-3, in one build, on different elements. M-B: .tile gets display: grid and align-content: start alone (the card stops growing with its cell; no empty rows, no gap). M-3: the width rule loses max-inline-size: 100%.
+
+### chromium
+ ✓ |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 320px (#816)
+ ✓ |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ ✓ |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ ✓ |rows| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ ✓ |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ ✓ |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  3 failed | 8 passed | 170 skipped (181)
+### firefox
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 320px (#816)
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ ✓ |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/firefox| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows/firefox| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ ✓ |rows/firefox| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ ✓ |rows/firefox| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  3 failed | 8 passed | 170 skipped (181)
+### webkit
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 320px (#816)
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ ✓ |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 360px (#816)
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:735 > HM8: the tiles > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 840px (#816)
+ × |rows/webkit| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 1280px (#816)
+ ✓ |rows/webkit| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ ✓ |rows/webkit| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ ✓ |rows/webkit| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  3 failed | 8 passed | 170 skipped (181)
+### first failure, chromium
+ FAIL  |rows| tests/rows/components.node.test.ts:560 > CP6: whole previews > should give each card its cell's box, 12px from the next card in both directions, at 599px (#816)
+ expected [ 'Icon buttons' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Icon buttons",
++ ]
+
+569:24
+    567|         );
+    568|
+    569|         expect(misfit).toEqual([]);
+       |                        ^
+    570|         expect(rows.length).toBeGreaterThan(0);
+    571|         expect(new Set([...columns, ...rows])).toEqual(new Set([12]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+## M-C. The text field's selector becomes .playground-instance > mx-text-field:not([outlined]): the field has its width when filled and none when outlined.
+
+### chromium
+ ✓ |rows| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ × |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ × |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  2 failed | 1 passed | 178 skipped (181)
+### firefox
+ ✓ |rows/firefox| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ × |rows/firefox| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ × |rows/firefox| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  2 failed | 1 passed | 178 skipped (181)
+### webkit
+ ✓ |rows/webkit| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ × |rows/webkit| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ × |rows/webkit| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  2 failed | 1 passed | 178 skipped (181)
+### first failure, chromium
+ FAIL  |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ expected { state: 'outlined, typed', …(3) } to deeply equal { state: 'outlined, typed', …(3) }
+
+- Expected
++ Received
+
+  {
+ 248,
+ true,
+ "outlined, typed",
+ 240,
+ 177.59375,
+  }
+
+2236:27
+    2234|
+    2235|         for (const reading of readings) {
+    2236|           expect(reading).toEqual({
+       |                           ^
+ reading.state,
+ first!.width,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+## M-D. The text field out of the width rule, and style="inline-size: 240px" on the playground's field in packages/site/src/components/content/text-fields.ts.
+
+### chromium
+ × |rows| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ ✓ |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 360px
+ ✓ |rows| tests/rows/components.node.test.ts:2156 > #824: the playground's text field > should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at 1280px
+      Tests  1 failed | 2 passed | 178 skipped (181)
+### first failure, chromium
+ FAIL  |rows| tests/rows/components.node.test.ts:2142 > #824: the playground's text field > should give the field no width in the markup or in the code
+ expected 'inline-size: 240px' to be undefined
+
+
+undefined
+
+
+ 240px"
+
+2149:39
+    2147|     )!;
+    2148|
+    2149|     expect(attribute(field, 'style')).toBeUndefined();
+       |                                       ^
+    2150|     expect(textOf(byClass(document, 'code-block')[0]!)).not.toMatch(
+    2151|       /style|width/u,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  1 failed | 2 passed | 178 skipped (181)
+39:46
+## M-3's reading
+The text field's area is 248px wide at 360px and 800px at 1280px (the "area" of the M-C failure above), so a 240px field never meets max-inline-size: 100% from a window of 360px up, and M-3 survives in the three engines as an equivalent mutation within #824's range.

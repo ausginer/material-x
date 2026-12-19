@@ -6,12 +6,16 @@ import theme from '../../material-theme.json' with { type: 'json' };
 const TYPESCALE_STYLES = [
   'display-large',
   'display-medium',
+  'headline-large',
+  'headline-medium',
   'title-large',
   'title-medium',
+  'title-small',
   'body-large',
   'body-medium',
   'body-small',
   'label-large',
+  'label-medium',
 ] as const;
 
 const TYPESCALE_PROPERTIES = [

@@ -1,0 +1,22 @@
+/*
+ * The place and size of each child of each tile, relative to the card that the
+ * tile's native link draws, on /components/ at 1280px and 360px and on Home at
+ * 1280px, in Chromium. Read on two builds and compared for #816 property 3.
+ *
+ * Copy it to packages/site/card-contents.ts after a build, then: node card-contents.ts
+ */
+import { chromium } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+const server = await serveSite(import.meta.dirname + '/dist');
+const browser = await chromium.launch();
+const out = {};
+for (const [path, width] of [['components/', 1280], ['components/', 360], ['', 1280]]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/u, (r) => r.abort());
+  await page.goto(server.url + path);
+  await page.waitForFunction(() => customElements.get('mx-link-card'));
+  out[path + width] = await page.evaluate(async () => { await document.fonts.ready; return [...document.querySelectorAll('.tile')].map((t) => { const a = t.shadowRoot.querySelector('a').getBoundingClientRect(); return [...t.children].map((c) => { const b = c.getBoundingClientRect(); return [c.className, b.left - a.left, b.top - a.top, b.width, b.height].join(' '); }).join(' | '); }); });
+  await page.close();
+}
+console.log(JSON.stringify(out));
+await browser.close(); await server.close();

@@ -1,0 +1,122 @@
+The times of the site's longest rows with the default limit of 30 s, read by the
+architect on 2026-12-17.
+
+1. Of the 100 latest runs of `verify` at 12:16 UTC, the `chromium` jobs of those that
+had ended with a success or a failure and had run the job: 55 jobs. Each time is
+in seconds, as Vitest printed it in the job's log. The processor is the one that
+the job's step "Runner image and processor" printed.
+
+  leave     tests/snapshot.node.test.ts, "should leave each page of the site,
+            without what it adds, as Astro wrote it"
+  focus     the same file, "should declare shadowrootdelegatesfocus on each
+            link element's root of the site"
+  start     the same file, "should start each root of the site with its style
+            elements"
+  head      the same file, "should hold, in the head of each page of the site, a
+            rule that sets transition: none on every undefined element"
+  rail off, tests/rows/spec-page.node.test.ts, "should draw the section's
+  rail held elements on /spec/components/navigation-rail/ at 1280px, off, as
+            upgraded", and the same with "held"
+
+With the component pages (#743), 42 jobs. "leave" failed in the two jobs over 30 s,
+and passed in the others:
+
+run          head       processor                   leave  focus  start  head  rail off  rail held
+50039380666  30cf44fad  AMD EPYC 7763                30.6   23.1   22.3   21.9   23.1   24.1
+50013598196  1ec6633c1  AMD EPYC 7763                30.5   23.2   22.5   25.6   22.8   24.6
+50019349511  840f29664  AMD EPYC 7763                29.5   23.2   22.5   22.2   23.3   23.9
+49841539894  cc2391a0c  AMD EPYC 7763                29.4   23.2   21.6   21.9   22.9   23.4
+50035762843  4398cac69  AMD EPYC 7763                29.4   24.1   21.9   22.4   23.5   24.2
+50034174222  30cf44fad  AMD EPYC 7763                29.2   22.9   22.3   21.7   23.3   23.9
+50040303556  7e1e6214f  AMD EPYC 7763                27.5   24.1   22.2   22.0   23.7   24.0
+49869542533  b87c6506d  AMD EPYC 7763                27.3   24.0   22.2   22.3   23.2   23.3
+50019906014  87f21dabd  AMD EPYC 7763                25.9   16.6   23.3   22.0   23.4   24.7
+49877458985  3b6e73927  Intel Xeon Platinum 8370C    24.0   22.8   20.3   19.7   20.4   20.5
+49883606298  13dc56cab  AMD EPYC 9V74                21.7   19.3   17.6   17.5   18.2   18.0
+50039765793  c26921334  AMD EPYC 9V74                20.7   19.0   17.1   16.9   17.0   17.0
+49884245009  3b6e73927  AMD EPYC 9V74                20.7   19.1   17.2   17.2   17.3   17.4
+49880963522  226df8810  AMD EPYC 9V74                20.7   17.4   19.7   16.1   18.5   17.5
+50013694747  840f29664  AMD EPYC 9V74                20.5   18.8   17.3   16.9   17.4   17.3
+49861821496  9b0fdc373  AMD EPYC 9V74                20.5   18.8   17.0   17.1   17.4   17.2
+50040820205  4398cac69  AMD EPYC 9V74                20.4   18.7   17.1   16.9   17.3   17.4
+50044297511  12ff9858a  AMD EPYC 9V74                20.4   18.7   17.4   16.7   17.3   17.1
+50021882294  69d081abc  Intel Xeon Platinum 8573C    19.9   20.6   19.2   17.5   18.1   17.9
+50013678990  d3af71d2c  Intel Xeon Platinum 8573C    19.8   20.1   19.1   17.6   18.3   17.8
+50007973287  7f193c86a  AMD EPYC 9V74                19.4   18.9   17.8   16.7   17.3    8.4
+49877022142  35a55fd27  AMD EPYC 9V74                19.4   19.0   18.1   17.1   17.4   17.5
+50043589691  b726f038c  Intel Xeon Platinum 8573C    19.3   20.1   18.8   17.4   18.0   17.5
+50029788516  a71edd88c  Intel Xeon Platinum 8573C    19.3   19.8   17.7   16.5   17.0   16.7
+50044977870  dee585a6a  Intel Xeon 6973P-C           16.9   15.8   15.8   14.7   13.2   13.3
+50008789572  646e702c0  AMD EPYC 9V45                15.9   13.2   14.1   14.3   13.4   13.7
+50037261675  67f141d1c  Intel Xeon 6975P-C           15.4   15.0   15.0   13.2   13.6   12.9
+50044845377  c71a1d9f7  AMD EPYC 9V45                15.4   13.3   14.3   13.4   13.4   13.6
+50029471392  55ba8c1cc  Intel Xeon 6975P-C           15.4   15.3   14.3   13.4   13.7   13.4
+50043470756  f2d9b33a3  Intel Xeon 6975P-C           15.2   14.3   14.5   13.1   13.6   13.2
+50026793655  f5e56f7be  Intel Xeon 6975P-C           15.1   15.3   14.3   13.3   13.6   13.0
+50019604562  571289a00  Intel Xeon 6975P-C           15.1   14.3   14.4   13.0   13.5   13.4
+50028685917  6b1084fb8  Intel Xeon 6973P-C           15.0   13.9   14.5   13.0   13.5   12.9
+49872142610  86a880f47  Intel Xeon 6975P-C           14.8   14.6   13.7   12.9   13.6   13.1
+49870133107  1df9eb4f0  Intel Xeon 6975P-C           14.7   14.6   14.1   12.7   13.6   13.2
+49868044340  9b0fdc373  Intel Xeon 6975P-C           14.7   14.8   14.0   12.7   13.8   13.1
+49865904452  86a880f47  Intel Xeon 6975P-C           14.6   14.9   13.7   13.0   13.4   13.1
+50029924902  0ee3b082f  AMD EPYC 9V45                14.6   12.5   13.6   12.9    6.3   13.9
+50021433153  f5e56f7be  Intel Xeon 6975P-C           14.5   14.4   13.7   12.9   13.6   13.2
+50021295676  1ab1927df  AMD EPYC 9V45                14.5   13.1   13.9   13.1   13.5   13.2
+50035104053  a71edd88c  AMD EPYC 9V45                14.3   13.5   13.2   11.7   13.4   12.8
+50038119854  387faad3a  AMD EPYC 9V45                12.9   13.4   12.4   11.6   12.8   12.5
+
+Without them, 13 jobs:
+
+run          head       processor                   leave  focus  start  head  rail off  rail held
+49830697320  5d3da9cca  AMD EPYC 7763                14.5   15.3   14.8   13.0   20.5   21.4
+49853413816  1a1a2ab70  Intel Xeon Platinum 8370C    13.5   13.2   13.8   11.6   17.1   18.4
+49838860130  ddce63a75  Intel Xeon Platinum 8573C    12.7   14.0   11.6   10.5   16.0   16.2
+49805308368  5db52f674  Intel Xeon Platinum 8573C    12.6   12.8   12.0   10.2   15.8   16.0
+49863351930  5f8ac3820  AMD EPYC 9V74                12.1   10.6   12.8   10.9   15.8   16.3
+49804543505  91a9b024e  AMD EPYC 9V74                12.0   12.6   10.8   10.2   15.3   15.5
+49860606537  7660570e7  AMD EPYC 9V74                11.9   12.9   10.5   10.0   15.2   15.4
+49816685908  df988287b  Intel Xeon Platinum 8573C    11.5   12.1   11.0    9.8   14.9   15.3
+49860658452  eddbd958b  Intel Xeon 6975P-C            9.6    9.9    8.8    8.0   12.0   12.1
+49822356976  df988287b  Intel Xeon 6975P-C            9.2    9.0    9.5    8.2   12.0   12.4
+49824155927  3aed48553  AMD EPYC 9V45                 9.0    7.1   10.4    7.8   11.5   12.1
+49846220845  80af307e2  AMD EPYC 9V45                 8.7   10.9    8.3    7.4   11.7   11.6
+49814608063  f622d12f0  AMD EPYC 9V45                 7.8    8.6    7.0    6.8   11.0   11.0
+
+For a pull request's run, the job reads the merge of the head and its base, so a
+job is in the first list when either has the component pages.
+
+2. The site's rows over 15 s in the `firefox` and `webkit` jobs of the runs of the
+first list whose head has #743: each has a limit of its own, from 120 s to 600 s.
+The two rows of the rail took at most 5.3 s there. Those jobs have no coverage
+and don't run tests/snapshot.node.test.ts.
+
+3. The rows of tests/snapshot.node.test.ts whose title has "site", on
+repo/site-home-1 at 4fcf9b60c, in the devcontainer, on an Intel Core i7-1255U,
+alone in their run. The site has 112 pages there.
+
+Without coverage:
+    1.8 s  should declare shadowrootdelegatesfocus on each link element's root of the site
+    1.2 s  should start each root of the site with its style elements
+    0.0 s  should have no :not(:defined) rule and no ::part(impl) rule that places a navigation item
+    1.2 s  should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element
+    2.2 s  should leave each page of the site, without what it adds, as Astro wrote it
+   43.6 s  should serialize the site to the same bytes a second time
+   47.2 s  should serialize the site to the same bytes with the network available
+
+With --coverage:
+   11.1 s  should declare shadowrootdelegatesfocus on each link element's root of the site
+   11.8 s  should start each root of the site with its style elements
+    0.0 s  should have no :not(:defined) rule and no ::part(impl) rule that places a navigation item
+   14.5 s  should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element
+   16.9 s  should leave each page of the site, without what it adds, as Astro wrote it
+   50.3 s  should serialize the site to the same bytes a second time
+   54.3 s  should serialize the site to the same bytes with the network available
+
+4. probes/strip.ts.txt, on the builds of those runs:
+
+  node probe.ts:          112 pages, 0 different; parse 1.21 s, walk 0.03 s, remove 1.06 s
+  node probe.ts coverage: 112 pages, 0 different; parse 11.93 s, walk 0.04 s, remove 0.87 s
+  node probe.ts:          112 pages, 0 different; parse 1.21 s, walk 0.03 s, remove 1.05 s
+  node probe.ts coverage: 112 pages, 0 different; parse 10.67 s, walk 0.04 s, remove 0.86 s
+  node probe.ts:          112 pages, 0 different; parse 1.35 s, walk 0.03 s, remove 1.16 s
+  node probe.ts coverage: 112 pages, 0 different; parse 20.01 s, walk 0.05 s, remove 1.31 s

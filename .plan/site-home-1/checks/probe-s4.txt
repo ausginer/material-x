@@ -1,0 +1,20 @@
+# The S4 probe, run by the architect on 2026-12-13 on repo/site-home-1 at b0e41a563
+# (origin/main), with probes/probe-s4.astro.txt built as a page of the site
+# (MX_STAR_COUNT= aube exec just build: the snapshot serialized 86 pages in
+# 36.7 s) and then removed, and probes/probe-s4.ts reading the build.
+# The tabs' boxes read 0 with scripts off because the probe measures the
+# shadow root's first element, which is the root's first <style>
+# (repo:RD-143 property 2); mx-tabs' own box is the reading that counts.
+$ node .plan/site-home-1/probes/probe-s4.ts packages/site
+page bytes 289893 gzip 20252
+stub page bytes 189129 gzip 13515
+bytes mx-tabs (3 tabs, 3 panels) 28257
+bytes mx-icon-button 20528
+bytes mx-button (renders) 15330
+bytes mx-link-card tile 36526
+chromium scripts off {"defined":false,"panels":["HTML:shown 120,264,1136,120","React:hidden","Vue:hidden"],"tabs":["0,0,0,0","0,0,0,0","0,0,0,0"],"tile":"120,480,1136,128","tabsBox":"120,200,1136,184"}
+chromium scripts on  {"defined":true,"panels":["HTML:shown 120,264,1136,120","React:hidden","Vue:hidden"],"tabs":["120,200,378.7,48","498.7,200,378.7,48","877.3,200,378.7,48"],"tile":"120,480,1136,128","tabsBox":"120,200,1136,184"}
+firefox scripts off {"defined":false,"panels":["HTML:shown 120,264,1136,120","React:hidden","Vue:hidden"],"tabs":["0,0,0,0","0,0,0,0","0,0,0,0"],"tile":"120,480,1136,128","tabsBox":"120,200,1136,184"}
+firefox scripts on  {"defined":true,"panels":["HTML:shown 120,264,1136,120","React:hidden","Vue:hidden"],"tabs":["120,200,378.7,48","498.7,200,378.7,48","877.3,200,378.7,48"],"tile":"120,480,1136,128","tabsBox":"120,200,1136,184"}
+webkit scripts off {"defined":false,"panels":["HTML:shown 120,264,1136,120","React:hidden","Vue:hidden"],"tabs":["0,0,0,0","0,0,0,0","0,0,0,0"],"tile":"120,480,1136,128","tabsBox":"120,200,1136,184"}
+webkit scripts on  {"defined":true,"panels":["HTML:shown 120,264,1136,120","React:hidden","Vue:hidden"],"tabs":["120,200,378.7,48","498.7,200,378.7,48","877.3,200,378.7,48"],"tile":"120,480,1136,128","tabsBox":"120,200,1136,184"}

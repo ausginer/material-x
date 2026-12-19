@@ -1,0 +1,356 @@
+# The architect's readings for repo:RD-184, 2026-12-16, with probes/early-press.ts.txt, on copies of
+# packages/site/dist from 12:35 that day, whose picker, Home entry and bar's script are a12a53dbc's.
+# The probe's head says what each variant changes.
+# Each line under a case is a state that a frame drew, in order: before or after the elements'
+# definitions | the marked seed | the marked variant | the Dark switch | the bar's text | the page's
+# primary colour in the light scheme. "stored" is the entry at the end.
+# "early": the modules are held until the press has been drawn.
+# "Green (the reset)": choosing it with Tonal spot removes the stored theme.
+# In "back", the visitor picks elsewhere and goes back in the history, with no back/forward cache.
+# In "reload", another tab picks, and Home is reloaded.
+# "pick" in Firefox and WebKit has the cases of the history and the reload only. The machine's load
+# was near 100 in its first run, where several cases got no answer, so these are from a second run.
+
+== base, chromium
+chromium base early press on Blue, nothing stored -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium base early press on Blue, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+chromium base early press on Green, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+chromium base early arrow key from Green -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium base early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium base early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium base early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium base no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+chromium base Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | blue | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+chromium base Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+chromium base Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium base Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== base, firefox
+firefox base early press on Blue, nothing stored -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox base early press on Blue, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+firefox base early press on Green, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+firefox base early arrow key from Green -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox base early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox base early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox base early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox base no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+firefox base Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+firefox base Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+firefox base Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox base Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== base, webkit
+webkit base early press on Blue, nothing stored -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit base early press on Blue, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+webkit base early press on Green, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+webkit base early arrow key from Green -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit base early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit base early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit base early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit base no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+webkit base Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+webkit base Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+webkit base Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit base Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== pick, chromium
+chromium pick early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+chromium pick early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #0051e0
+chromium pick early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #3f6900
+chromium pick early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+chromium pick early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium pick early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium pick early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium pick no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+chromium pick Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | blue | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+chromium pick Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+chromium pick Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium pick Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== pick, firefox
+firefox pick Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+firefox pick Blue on Home, Green (the reset) elsewhere, then back -> stored blue/tonal-spot scheme null
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+firefox pick Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+firefox pick Blue on Home, Green (the reset) elsewhere, then reload -> stored blue/tonal-spot scheme null
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+
+== pick, webkit
+webkit pick Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+webkit pick Blue on Home, Green (the reset) elsewhere, then back -> stored blue/tonal-spot scheme null
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+webkit pick Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+webkit pick Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== both, chromium
+chromium both early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+chromium both early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #0051e0
+chromium both early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #3f6900
+chromium both early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+chromium both early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium both early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium both early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium both no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+chromium both Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+chromium both Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+chromium both Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+chromium both Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== both, firefox
+firefox both early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+firefox both early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #0051e0
+firefox both early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #3f6900
+firefox both early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+firefox both early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox both early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox both early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox both no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+firefox both Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+firefox both Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+firefox both Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+firefox both Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== both, webkit
+webkit both early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+webkit both early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | blue | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #750cff
+      after | blue | vibrant | light | #2F6BFF · Vibrant | #0051e0
+webkit both early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      before | green | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #750cff
+      after | green | vibrant | light | #63A002 · Vibrant | #3f6900
+webkit both early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c662b
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | #4c5c92
+webkit both early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit both early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit both early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit both no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+      after | violet | vibrant | light | #8A4DFF · Vibrant | #750cff
+webkit both Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+webkit both Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | #904b3e
+webkit both Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+webkit both Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+      after | green | tonal-spot | light | #63A002 · Tonal spot | #4c662b
+
+== base, the popover on Home
+chromium base Blue in Home's popover, Coral elsewhere, then back: the popover marks coral
+firefox base Blue in Home's popover, Coral elsewhere, then back: the popover marks coral
+webkit base Blue in Home's popover, Coral elsewhere, then back: the popover marks coral

@@ -1,0 +1,125 @@
+/**
+ * The feature proof's reading of #831 r2 at 99691a7f0. Run it from packages/site:
+ *
+ *   node <this file>
+ *
+ * One engine at a time, it runs the six rows of #831 against four states of the
+ * site's source: unmutated, and the three mutations of the finding's property 2.
+ * Beside the rows it runs copies of picker.node.test.ts:
+ *
+ * - held: each page sends a request at its DOMContentLoaded that is never
+ *   answered (property 1), with the rows' wait;
+ * - held-idle: the same with the wait for networkidle that the rows had;
+ * - no-500: waitForEarlyLoads without its 500 ms;
+ * - no-defined: waitForEarlyLoads without its wait for the definitions;
+ * - no-wait: waitForEarlyLoads that waits for nothing.
+ *
+ * It restores the source and removes the copies at its end.
+ */
+import { execFile } from 'node:child_process';
+import { readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const ROWS = 'tests/rows/picker.node.test.ts';
+const TITLES =
+  'PK2: nothing before use.*should (request neither|leave the picker)|HM9: ';
+const WAIT_DEFINED =
+  "  await page.waitForFunction(() => !document.querySelector(':not(:defined)'));\n";
+const WAIT_500 = '  await page.waitForTimeout(500);\n';
+const GOTO = '  await page.goto(`${server.url}${path}`);\n';
+const HOLD = `  await page.route('**/held', () => {});
+  await page.addInitScript(() => {
+    addEventListener('DOMContentLoaded', () => {
+      void fetch('held').catch(() => {});
+    });
+  });
+`;
+
+function replaceOne(text, from, to) {
+  if (text.split(from).length !== 2) {
+    throw new Error('not one match: ' + from);
+  }
+  return text.replace(from, () => to);
+}
+
+const rows = await readFile(ROWS, 'utf8');
+const held = replaceOne(rows, GOTO, HOLD + GOTO);
+const COPIES = {
+  held: held,
+  'held-idle': held.replaceAll(
+    'await waitForEarlyLoads(page);',
+    "await page.waitForLoadState('networkidle');",
+  ),
+  'no-500': replaceOne(rows, WAIT_DEFINED + WAIT_500, WAIT_DEFINED),
+  'no-defined': replaceOne(rows, WAIT_DEFINED + WAIT_500, WAIT_500),
+  'no-wait': replaceOne(rows, WAIT_DEFINED + WAIT_500, ''),
+};
+const copyPath = (name) => 'tests/rows/review-' + name + '.node.test.ts';
+
+const CHROME = 'src/chrome/chrome.ts';
+const HOME = 'src/home/home-entry.ts';
+const LATE = `const importLate = () => {
+  if (document.querySelector(':not(:defined)')) {
+    requestAnimationFrame(importLate);
+  } else {
+    setTimeout(() => {
+      void import('../picker/picker.ts');
+    }, 200);
+  }
+};
+if (!('__mxSnapshot' in window)) {
+  importLate();
+}
+`;
+const STATES = [
+  { name: 'no mutation', copies: ['held', 'held-idle'] },
+  { name: "the picker's module imported at the top of chrome.ts", file: CHROME, code: "import '../picker/picker.ts';\n", copies: ['held'] },
+  { name: "the picker's module imported at the top of Home's entry", file: HOME, code: "import '../picker/picker.ts';\n", copies: ['held'] },
+  { name: "Home's entry imports the picker's module 200 ms after the page's elements are defined", file: HOME, code: LATE, copies: ['held', 'no-500', 'no-defined', 'no-wait'] },
+];
+
+async function run(engine, files) {
+  const output = join(tmpdir(), 'review-831-' + process.pid + '.json');
+  const log = await new Promise((resolve) => {
+    execFile('aube', ['exec', 'vitest', 'run', '-c', 'vitest.config.ts', '--reporter=json', '--outputFile=' + output, '-t', TITLES, ...files],
+      { env: { ...process.env, MX_TEST_ENGINES: engine, NO_COLOR: '1' }, maxBuffer: 2 ** 28 },
+      (_, stdout, stderr) => resolve(stdout + stderr));
+  });
+  const text = await readFile(output, 'utf8').catch(() => { throw new Error(log); });
+  await rm(output);
+  const { testResults } = JSON.parse(text);
+  for (const file of files) {
+    const result = testResults.find(({ name }) => name.endsWith(file));
+    const ran = result.assertionResults.filter(({ status }) => status === 'passed' || status === 'failed');
+    console.log(engine + ', ' + file + ': ' + ran.length + ' rows ran');
+    if (ran.length !== 6) throw new Error(log);
+    for (const { title, status, duration, failureMessages } of ran) {
+      console.log('  ' + status + ' ' + Math.round(duration ?? 0) + ' ms  ' + title);
+      for (const message of failureMessages) {
+        const lines = message.split('\n');
+        const at = lines.find((line) => line.includes('/tests/rows/'));
+        console.log('    ' + lines[0] + (at ? ' |' + at.replace(/^.*\/tests\/rows\//u, ' ') : ''));
+      }
+    }
+  }
+}
+
+for (const state of STATES) {
+  const source = state.file ? await readFile(state.file, 'utf8') : '';
+  try {
+    console.log('== ' + state.name);
+    if (state.file) {
+      const first = state.code.startsWith('import ') ? source.search(/^import /mu) : -1;
+      const at = first === -1 ? source.length : first;
+      await writeFile(state.file, source.slice(0, at) + state.code + source.slice(at));
+    }
+    for (const name of state.copies) await writeFile(copyPath(name), COPIES[name]);
+    for (const engine of ['chromium', 'firefox', 'webkit']) {
+      await run(engine, [ROWS, ...state.copies.map(copyPath)]);
+    }
+  } finally {
+    if (state.file) await writeFile(state.file, source);
+    for (const name of Object.keys(COPIES)) await rm(copyPath(name), { force: true });
+  }
+}

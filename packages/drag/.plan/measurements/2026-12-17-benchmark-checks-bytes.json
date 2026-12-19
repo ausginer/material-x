@@ -1,0 +1,3968 @@
+[
+  {
+    "injection": "1 KB allocated per move",
+    "scenario": "bytes per move by function, 20 items",
+    "expect": "flag",
+    "flagged": true,
+    "met": true,
+    "counted": true,
+    "verdicts": [
+      {
+        "against": "rule",
+        "measure": "kernel/session.ts:#move_1",
+        "result": "FLAG 1050 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/session.ts:#move_1",
+        "result": "FLAG 1050 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/session.ts:#move_1",
+        "result": "FLAG 1050 B per move"
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "(root)": 2752,
+          "(anonymous)": 581,
+          "evaluate": 653,
+          "parseEvaluationResultValue": 178,
+          "setupDragListeners": 221,
+          "window.__cleanupDrag": 236,
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 1050,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 105,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/behavior.ts:updateInsertion": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 21,
+          "sortable/domain.ts:insertionAt": 3,
+          "sortable/rect-index.ts:at": 19,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:get first": 1,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:placeholderAt": 1,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 13,
+          "sortable/layout-animation.ts:report": 419,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:shift": 12,
+          "sortable/layout-animation.ts:(anonymous)": 13,
+          "mouseListener": 128,
+          "jsonValue": 29,
+          "serializeAsCallArgument": 152,
+          "innerSerialize": 18
+        },
+        {
+          "(root)": 2887,
+          "(anonymous)": 583,
+          "evaluate": 651,
+          "parseEvaluationResultValue": 183,
+          "isThenable": 1,
+          "setupDragListeners": 223,
+          "window.__cleanupDrag": 235,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1050,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 104,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "sortable/behavior.ts:updateInsertion": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 24,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 21,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 9,
+          "sortable/operation.ts:#follow": 2,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 15,
+          "sortable/layout-animation.ts:report": 431,
+          "../box-quad/src/index.ts:localDelta": 16,
+          "bench/lab.ts:timing": 6,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 13,
+          "mouseListener": 132,
+          "jsonValue": 28,
+          "serializeAsCallArgument": 156,
+          "innerSerialize": 17
+        },
+        {
+          "(root)": 2865,
+          "(anonymous)": 599,
+          "evaluate": 651,
+          "parseEvaluationResultValue": 188,
+          "setupDragListeners": 214,
+          "window.__cleanupDrag": 235,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 1050,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 113,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 18,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 14,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 420,
+          "../box-quad/src/index.ts:localDelta": 16,
+          "bench/lab.ts:timing": 6,
+          "sortable/rect-index.ts:shift": 11,
+          "sortable/layout-animation.ts:(anonymous)": 11,
+          "mouseListener": 129,
+          "jsonValue": 25,
+          "serializeAsCallArgument": 152,
+          "innerSerialize": 17
+        }
+      ],
+      "base": [
+        {
+          "(root)": 2877,
+          "(anonymous)": 567,
+          "evaluate": 637,
+          "parseEvaluationResultValue": 181,
+          "setupDragListeners": 239,
+          "window.__cleanupDrag": 232,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 102,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "shared/invalidation.ts:FrameTask.#fire": 1,
+          "kernel/session.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 16,
+          "sortable/domain.ts:insertionAt": 6,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 4,
+          "sortable/rect-index.ts:#read": 12,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 16,
+          "sortable/layout-animation.ts:report": 422,
+          "../box-quad/src/index.ts:localDelta": 16,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:item": 1,
+          "sortable/rect-index.ts:shift": 13,
+          "sortable/layout-animation.ts:(anonymous)": 13,
+          "mouseListener": 128,
+          "jsonValue": 27,
+          "serializeAsCallArgument": 156,
+          "innerSerialize": 16
+        },
+        {
+          "(root)": 2738,
+          "(anonymous)": 600,
+          "evaluate": 645,
+          "parseEvaluationResultValue": 185,
+          "setupDragListeners": 219,
+          "window.__cleanupDrag": 238,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 2,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 108,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/behavior.ts:updateInsertion": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 19,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 25,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:get first": 1,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 12,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 13,
+          "sortable/layout-animation.ts:report": 422,
+          "../box-quad/src/index.ts:localDelta": 14,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 16,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 127,
+          "jsonValue": 25,
+          "serializeAsCallArgument": 152,
+          "innerSerialize": 19
+        },
+        {
+          "(root)": 2858,
+          "(anonymous)": 590,
+          "evaluate": 632,
+          "parseEvaluationResultValue": 185,
+          "isThenable": 1,
+          "setupDragListeners": 218,
+          "window.__cleanupDrag": 236,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 114,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 20,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 10,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/operation.ts:#follow": 4,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 16,
+          "sortable/layout-animation.ts:report": 426,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 6,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 16,
+          "mouseListener": 125,
+          "jsonValue": 31,
+          "serializeAsCallArgument": 157,
+          "innerSerialize": 15
+        }
+      ],
+      "control": [
+        {
+          "(root)": 2743,
+          "(anonymous)": 588,
+          "evaluate": 639,
+          "parseEvaluationResultValue": 187,
+          "setupDragListeners": 217,
+          "window.__cleanupDrag": 252,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1050,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 101,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 1,
+          "sortable/y.ts:resolve": 17,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 4,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 16,
+          "sortable/layout-animation.ts:report": 421,
+          "../box-quad/src/index.ts:localDelta": 17,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 10,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 123,
+          "jsonValue": 28,
+          "serializeAsCallArgument": 157,
+          "innerSerialize": 19
+        },
+        {
+          "(root)": 2748,
+          "(anonymous)": 568,
+          "evaluate": 638,
+          "parseEvaluationResultValue": 174,
+          "setupDragListeners": 212,
+          "window.__cleanupDrag": 238,
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1050,
+          "sortable/operation.ts:move": 1,
+          "lift.ts:translate": 108,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 20,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 14,
+          "sortable/rect-index.ts:measurePlaceholder": 1,
+          "sortable/operation.ts:#follow": 2,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 17,
+          "sortable/layout-animation.ts:report": 425,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 6,
+          "sortable/rect-index.ts:shift": 13,
+          "sortable/layout-animation.ts:(anonymous)": 16,
+          "mouseListener": 129,
+          "jsonValue": 32,
+          "serializeAsCallArgument": 147,
+          "innerSerialize": 17
+        },
+        {
+          "(root)": 2886,
+          "(anonymous)": 585,
+          "evaluate": 648,
+          "parseEvaluationResultValue": 186,
+          "_jsonValueNoThrow": 1,
+          "isThenable": 1,
+          "setupDragListeners": 210,
+          "window.__cleanupDrag": 236,
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1051,
+          "sortable/operation.ts:move": 3,
+          "lift.ts:translate": 103,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:advance": 1,
+          "shared/invalidation.ts:FrameTask.#fire": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 20,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 19,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 13,
+          "sortable/layout-animation.ts:report": 422,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 12,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 128,
+          "jsonValue": 31,
+          "serializeAsCallArgument": 148,
+          "innerSerialize": 17
+        }
+      ]
+    }
+  },
+  {
+    "injection": "one empty pass per frame",
+    "scenario": "bytes per move by function, 20 items",
+    "expect": "quiet",
+    "flagged": false,
+    "met": true,
+    "counted": true,
+    "verdicts": [],
+    "raw": {
+      "production": [
+        {
+          "(root)": 2894,
+          "(anonymous)": 563,
+          "evaluate": 637,
+          "parseEvaluationResultValue": 190,
+          "setupDragListeners": 220,
+          "window.__cleanupDrag": 238,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 109,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 3,
+          "sortable/y.ts:resolve": 21,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 20,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 431,
+          "../box-quad/src/index.ts:localDelta": 17,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:shift": 12,
+          "sortable/layout-animation.ts:(anonymous)": 16,
+          "mouseListener": 122,
+          "jsonValue": 28,
+          "serializeAsCallArgument": 153,
+          "innerSerialize": 19
+        },
+        {
+          "(root)": 2860,
+          "(anonymous)": 577,
+          "evaluate": 634,
+          "parseEvaluationResultValue": 180,
+          "setupDragListeners": 217,
+          "window.__cleanupDrag": 237,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 104,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 22,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 20,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 4,
+          "sortable/rect-index.ts:get count": 1,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/operation.ts:#follow": 4,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 428,
+          "../box-quad/src/index.ts:localDelta": 17,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:item": 1,
+          "sortable/rect-index.ts:shift": 15,
+          "sortable/layout-animation.ts:(anonymous)": 13,
+          "mouseListener": 130,
+          "jsonValue": 32,
+          "serializeAsCallArgument": 160,
+          "innerSerialize": 19
+        },
+        {
+          "(root)": 2752,
+          "(anonymous)": 595,
+          "evaluate": 642,
+          "parseEvaluationResultValue": 181,
+          "isThenable": 1,
+          "setupDragListeners": 219,
+          "window.__cleanupDrag": 243,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 112,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 1,
+          "sortable/y.ts:resolve": 19,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 19,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 423,
+          "../box-quad/src/index.ts:localDelta": 16,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 11,
+          "mouseListener": 131,
+          "jsonValue": 27,
+          "serializeAsCallArgument": 154,
+          "innerSerialize": 14
+        }
+      ],
+      "base": [
+        {
+          "(root)": 2749,
+          "(anonymous)": 568,
+          "evaluate": 643,
+          "parseEvaluationResultValue": 188,
+          "setupDragListeners": 220,
+          "window.__cleanupDrag": 232,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 1,
+          "lift.ts:translate": 108,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 18,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 20,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:get count": 1,
+          "sortable/rect-index.ts:#read": 14,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/rect-index.ts:measurePlaceholder": 1,
+          "sortable/operation.ts:#follow": 2,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 12,
+          "sortable/layout-animation.ts:report": 414,
+          "../box-quad/src/index.ts:localDelta": 13,
+          "bench/lab.ts:timing": 6,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 124,
+          "jsonValue": 29,
+          "serializeAsCallArgument": 147,
+          "innerSerialize": 15
+        },
+        {
+          "(root)": 2884,
+          "(anonymous)": 587,
+          "evaluate": 635,
+          "parseEvaluationResultValue": 186,
+          "isThenable": 1,
+          "setupDragListeners": 222,
+          "window.__cleanupDrag": 231,
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 3,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 112,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 20,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 20,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 2,
+          "sortable/rect-index.ts:get first": 1,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/operation.ts:#follow": 4,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 12,
+          "sortable/layout-animation.ts:report": 425,
+          "../box-quad/src/index.ts:localDelta": 14,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 13,
+          "mouseListener": 132,
+          "jsonValue": 25,
+          "serializeAsCallArgument": 155,
+          "innerSerialize": 18
+        },
+        {
+          "(root)": 2746,
+          "(anonymous)": 566,
+          "evaluate": 641,
+          "parseEvaluationResultValue": 180,
+          "setupDragListeners": 216,
+          "window.__cleanupDrag": 229,
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 1,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 108,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "shared/invalidation.ts:FrameTask.#fire": 1,
+          "sortable/operation.ts:updateInsertion": 3,
+          "sortable/y.ts:resolve": 20,
+          "sortable/domain.ts:insertionAt": 6,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/rect-index.ts:measurePlaceholder": 1,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 11,
+          "sortable/layout-animation.ts:report": 424,
+          "../box-quad/src/index.ts:localDelta": 13,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 11,
+          "mouseListener": 134,
+          "jsonValue": 31,
+          "serializeAsCallArgument": 154,
+          "innerSerialize": 18
+        }
+      ],
+      "control": [
+        {
+          "(root)": 2903,
+          "(anonymous)": 574,
+          "evaluate": 645,
+          "parseEvaluationResultValue": 186,
+          "setupDragListeners": 223,
+          "window.__cleanupDrag": 233,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 1,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 110,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 19,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 23,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:get count": 1,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 10,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 17,
+          "sortable/layout-animation.ts:report": 425,
+          "../box-quad/src/index.ts:localDelta": 12,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 129,
+          "jsonValue": 29,
+          "serializeAsCallArgument": 151,
+          "innerSerialize": 18
+        },
+        {
+          "(root)": 2737,
+          "(anonymous)": 588,
+          "evaluate": 657,
+          "parseEvaluationResultValue": 190,
+          "setupDragListeners": 210,
+          "window.__cleanupDrag": 232,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 3,
+          "lift.ts:translate": 104,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:advance": 1,
+          "sortable/behavior.ts:updateInsertion": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 19,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 19,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 9,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 17,
+          "sortable/layout-animation.ts:report": 422,
+          "../box-quad/src/index.ts:localDelta": 17,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:shift": 11,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 124,
+          "jsonValue": 29,
+          "serializeAsCallArgument": 149,
+          "innerSerialize": 19
+        },
+        {
+          "(root)": 2868,
+          "(anonymous)": 576,
+          "evaluate": 647,
+          "parseEvaluationResultValue": 186,
+          "isThenable": 1,
+          "setupDragListeners": 220,
+          "window.__cleanupDrag": 228,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 110,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 1,
+          "sortable/y.ts:resolve": 21,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 23,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 4,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/operation.ts:#follow": 4,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 415,
+          "../box-quad/src/index.ts:localDelta": 12,
+          "bench/lab.ts:timing": 7,
+          "sortable/rect-index.ts:shift": 12,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 125,
+          "jsonValue": 28,
+          "serializeAsCallArgument": 151,
+          "innerSerialize": 15
+        }
+      ]
+    }
+  },
+  {
+    "injection": "an array of four numbers per sample, in Gesture.enter",
+    "scenario": "bytes per move by function, 20 items",
+    "expect": "flag",
+    "flagged": true,
+    "met": true,
+    "counted": true,
+    "verdicts": [
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:enter",
+        "result": "FLAG 91 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:enter",
+        "result": "FLAG 95 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:enter",
+        "result": "FLAG 88 B per move"
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "(root)": 2783,
+          "(anonymous)": 590,
+          "evaluate": 646,
+          "parseEvaluationResultValue": 192,
+          "setupDragListeners": 210,
+          "window.__cleanupDrag": 233,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 91,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 1,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 109,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "sortable/behavior.ts:updateInsertion": 1,
+          "sortable/operation.ts:updateInsertion": 1,
+          "sortable/y.ts:resolve": 18,
+          "sortable/domain.ts:insertionAt": 3,
+          "sortable/rect-index.ts:at": 17,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 429,
+          "../box-quad/src/index.ts:localDelta": 16,
+          "bench/lab.ts:timing": 6,
+          "sortable/rect-index.ts:shift": 8,
+          "sortable/layout-animation.ts:(anonymous)": 10,
+          "mouseListener": 132,
+          "jsonValue": 25,
+          "serializeAsCallArgument": 153,
+          "innerSerialize": 18
+        },
+        {
+          "(root)": 2878,
+          "(anonymous)": 565,
+          "evaluate": 645,
+          "parseEvaluationResultValue": 184,
+          "isThenable": 1,
+          "setupDragListeners": 217,
+          "window.__cleanupDrag": 236,
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 95,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 2,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 111,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 21,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 20,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/operation.ts:#follow": 2,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 15,
+          "sortable/layout-animation.ts:report": 422,
+          "../box-quad/src/index.ts:localDelta": 13,
+          "bench/lab.ts:timing": 4,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 128,
+          "jsonValue": 28,
+          "serializeAsCallArgument": 154,
+          "innerSerialize": 17
+        },
+        {
+          "(root)": 2867,
+          "(anonymous)": 563,
+          "evaluate": 648,
+          "parseEvaluationResultValue": 181,
+          "setupDragListeners": 207,
+          "window.__cleanupDrag": 237,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 88,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 112,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 23,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:get count": 1,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/layout-animation.ts:displaced": 1,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 3,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 434,
+          "../box-quad/src/index.ts:localDelta": 12,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 14,
+          "sortable/layout-animation.ts:(anonymous)": 10,
+          "mouseListener": 134,
+          "jsonValue": 29,
+          "serializeAsCallArgument": 159,
+          "innerSerialize": 18
+        }
+      ],
+      "base": [
+        {
+          "(root)": 2867,
+          "(anonymous)": 580,
+          "evaluate": 641,
+          "parseEvaluationResultValue": 184,
+          "setupDragListeners": 217,
+          "window.__cleanupDrag": 231,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 1,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 102,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 20,
+          "sortable/domain.ts:insertionAt": 6,
+          "sortable/rect-index.ts:at": 19,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 4,
+          "sortable/rect-index.ts:#read": 11,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 421,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 12,
+          "sortable/layout-animation.ts:(anonymous)": 11,
+          "mouseListener": 130,
+          "jsonValue": 31,
+          "serializeAsCallArgument": 151,
+          "innerSerialize": 18
+        },
+        {
+          "(root)": 2856,
+          "(anonymous)": 597,
+          "evaluate": 638,
+          "parseEvaluationResultValue": 182,
+          "setupDragListeners": 227,
+          "window.__cleanupDrag": 240,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 112,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 21,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 5,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 13,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 421,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:item": 1,
+          "sortable/rect-index.ts:shift": 15,
+          "sortable/layout-animation.ts:(anonymous)": 11,
+          "mouseListener": 124,
+          "jsonValue": 30,
+          "serializeAsCallArgument": 155,
+          "innerSerialize": 18
+        },
+        {
+          "(root)": 2874,
+          "(anonymous)": 576,
+          "evaluate": 657,
+          "parseEvaluationResultValue": 180,
+          "setupDragListeners": 222,
+          "window.__cleanupDrag": 232,
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "sortable/operation.ts:move": 1,
+          "lift.ts:translate": 111,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 19,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 17,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:#read": 12,
+          "sortable/operation.ts:#follow": 2,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 13,
+          "sortable/layout-animation.ts:report": 428,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 4,
+          "sortable/rect-index.ts:item": 1,
+          "sortable/rect-index.ts:shift": 13,
+          "sortable/layout-animation.ts:(anonymous)": 14,
+          "mouseListener": 131,
+          "jsonValue": 28,
+          "serializeAsCallArgument": 148,
+          "innerSerialize": 16
+        }
+      ],
+      "control": [
+        {
+          "(root)": 2769,
+          "(anonymous)": 573,
+          "evaluate": 650,
+          "parseEvaluationResultValue": 192,
+          "isThenable": 1,
+          "setupDragListeners": 218,
+          "window.__cleanupDrag": 240,
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 94,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 2,
+          "lift.ts:translate": 103,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 22,
+          "sortable/domain.ts:insertionAt": 5,
+          "sortable/rect-index.ts:at": 21,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 9,
+          "sortable/operation.ts:#follow": 3,
+          "sortable/placement.ts:movePlaceholder": 1,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 17,
+          "sortable/layout-animation.ts:report": 423,
+          "../box-quad/src/index.ts:localDelta": 15,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 15,
+          "sortable/layout-animation.ts:(anonymous)": 10,
+          "mouseListener": 131,
+          "jsonValue": 27,
+          "serializeAsCallArgument": 149,
+          "innerSerialize": 15
+        },
+        {
+          "(root)": 2874,
+          "(anonymous)": 581,
+          "evaluate": 648,
+          "parseEvaluationResultValue": 184,
+          "setupDragListeners": 213,
+          "window.__cleanupDrag": 240,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 89,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 3,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 114,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 19,
+          "sortable/domain.ts:insertionAt": 3,
+          "sortable/rect-index.ts:at": 22,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 10,
+          "sortable/operation.ts:#follow": 4,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 16,
+          "sortable/layout-animation.ts:report": 414,
+          "../box-quad/src/index.ts:localDelta": 14,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 13,
+          "sortable/layout-animation.ts:(anonymous)": 12,
+          "mouseListener": 126,
+          "jsonValue": 29,
+          "serializeAsCallArgument": 148,
+          "innerSerialize": 17
+        },
+        {
+          "(root)": 2872,
+          "(anonymous)": 572,
+          "evaluate": 635,
+          "parseEvaluationResultValue": 187,
+          "setupDragListeners": 218,
+          "window.__cleanupDrag": 250,
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 95,
+          "kernel/session.ts:#move_1": 2,
+          "sortable/operation.ts:move": 1,
+          "shared/invalidation.ts:schedule": 1,
+          "lift.ts:translate": 108,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "sortable/operation.ts:updateInsertion": 2,
+          "sortable/y.ts:resolve": 21,
+          "sortable/domain.ts:insertionAt": 4,
+          "sortable/rect-index.ts:at": 20,
+          "sortable/rect-index.ts:insertion": 1,
+          "sortable/linear-shift.ts:refresh": 3,
+          "sortable/rect-index.ts:measure": 1,
+          "sortable/rect-index.ts:#read": 12,
+          "sortable/operation.ts:#follow": 2,
+          "sortable/y.ts:moved": 2,
+          "sortable/linear-shift.ts:moved": 14,
+          "sortable/layout-animation.ts:report": 424,
+          "../box-quad/src/index.ts:localDelta": 16,
+          "bench/lab.ts:timing": 5,
+          "sortable/rect-index.ts:shift": 12,
+          "sortable/layout-animation.ts:(anonymous)": 11,
+          "listener": 1,
+          "mouseListener": 130,
+          "jsonValue": 31,
+          "serializeAsCallArgument": 151,
+          "innerSerialize": 16
+        }
+      ]
+    }
+  },
+  {
+    "aa": "300 moves, one frame each, 20 items",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 83 against 83"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 2 of 7, median -9 µs, A/A bound 70 µs",
+        "differences": [25, -12, -16, -9, -4, -9, 16],
+        "aa": [13, -5, 6, 7, -1, -70, 27],
+        "higher": 2,
+        "lower": 5,
+        "median": -9,
+        "bound": 70
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 4 of 7, median 233 µs, A/A bound 1087 µs",
+        "differences": [233, -209, -348, -384, 265, 302, 371],
+        "aa": [236, -148, 92, -279, 54, -591, 1087],
+        "higher": 4,
+        "lower": 3,
+        "median": 233,
+        "bound": 1087
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 83,
+          "layoutUs": 34.32,
+          "styleUs": 215.71999999999997,
+          "scriptUs": 187.86333333333334,
+          "taskUs": 2159.2633333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 32.76,
+          "styleUs": 186.2866666666667,
+          "scriptUs": 161.48333333333332,
+          "taskUs": 1882.0033333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 35.303333333333335,
+          "styleUs": 185.91666666666666,
+          "scriptUs": 169.83,
+          "taskUs": 1979.8166666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 46.02333333333333,
+          "styleUs": 254.96333333333334,
+          "scriptUs": 252.32333333333332,
+          "taskUs": 3087.0333333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 53.736666666666665,
+          "styleUs": 277.7633333333333,
+          "scriptUs": 241.31666666666666,
+          "taskUs": 3260.756666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 66.91,
+          "styleUs": 403.8633333333333,
+          "scriptUs": 377.81999999999994,
+          "taskUs": 5686.36
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 80.79666666666667,
+          "styleUs": 503.62333333333333,
+          "scriptUs": 470.71,
+          "taskUs": 7976.376666666667
+        }
+      ],
+      "base": [
+        {
+          "layouts": 83,
+          "layoutUs": 31.61,
+          "styleUs": 180.25,
+          "scriptUs": 162.60666666666668,
+          "taskUs": 1926.4933333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 40.256666666666675,
+          "styleUs": 196.98333333333332,
+          "scriptUs": 173.08666666666667,
+          "taskUs": 2090.5666666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 48.72,
+          "styleUs": 207.20666666666665,
+          "scriptUs": 186.00666666666666,
+          "taskUs": 2327.5433333333335
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 56.17,
+          "styleUs": 262.34,
+          "scriptUs": 261.24666666666667,
+          "taskUs": 3471.51
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 46.4,
+          "styleUs": 247.94,
+          "scriptUs": 245.14,
+          "taskUs": 2996.0666666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 79.75666666666666,
+          "styleUs": 412.12,
+          "scriptUs": 387.12333333333333,
+          "taskUs": 5384.25
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 94.27666666666669,
+          "styleUs": 487.87,
+          "scriptUs": 454.35,
+          "taskUs": 7605.076666666667
+        }
+      ],
+      "control": [
+        {
+          "layouts": 83,
+          "layoutUs": 31.446666666666665,
+          "styleUs": 179.15,
+          "scriptUs": 174.41666666666666,
+          "taskUs": 1923.7366666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 38.52333333333333,
+          "styleUs": 195.76666666666668,
+          "scriptUs": 166.13666666666666,
+          "taskUs": 2029.7966666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 33.12,
+          "styleUs": 180.84,
+          "scriptUs": 164.1966666666667,
+          "taskUs": 1887.9333333333334
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 77.14666666666666,
+          "styleUs": 287.99666666666667,
+          "scriptUs": 244.88333333333333,
+          "taskUs": 3365.8033333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 48.63,
+          "styleUs": 259.12666666666667,
+          "scriptUs": 241.85000000000005,
+          "taskUs": 3206.8966666666665
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 62.373333333333335,
+          "styleUs": 423.24666666666667,
+          "scriptUs": 447.45,
+          "taskUs": 6277.803333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 86.06333333333333,
+          "styleUs": 330.4166666666667,
+          "scriptUs": 443.8833333333333,
+          "taskUs": 6889.373333333333
+        }
+      ]
+    }
+  },
+  {
+    "aa": "300 moves, one frame each, 2000 items",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 83 against 83"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 2 of 7, median -7 µs, A/A bound 108 µs",
+        "differences": [-25, -7, 6, -21, 31, -94, -1],
+        "aa": [-21, 12, -9, -9, 9, -108, -47],
+        "higher": 2,
+        "lower": 5,
+        "median": -7,
+        "bound": 108
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 4 of 7, median 102 µs, A/A bound 2379 µs",
+        "differences": [-782, -133, 102, 147, 866, -1992, 828],
+        "aa": [-680, 235, -127, -266, 316, -2379, 1114],
+        "higher": 4,
+        "lower": 3,
+        "median": 102,
+        "bound": 2379
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 83,
+          "layoutUs": 216.37,
+          "styleUs": 229.6066666666667,
+          "scriptUs": 143.58666666666667,
+          "taskUs": 2196.53
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 249.68,
+          "styleUs": 266.7033333333333,
+          "scriptUs": 159.1,
+          "taskUs": 2643.8033333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 281.32666666666665,
+          "styleUs": 330.49666666666667,
+          "scriptUs": 189.36999999999998,
+          "taskUs": 3009.82
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 417.52,
+          "styleUs": 428.2866666666667,
+          "scriptUs": 248.55333333333334,
+          "taskUs": 4642.660000000001
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 474.7,
+          "styleUs": 434.93000000000006,
+          "scriptUs": 276.80333333333334,
+          "taskUs": 5344.373333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 328.43,
+          "styleUs": 376.7633333333333,
+          "scriptUs": 212.67,
+          "taskUs": 3814.59
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 1056.76,
+          "styleUs": 740.8666666666667,
+          "scriptUs": 478.6533333333333,
+          "taskUs": 12350.073333333336
+        }
+      ],
+      "base": [
+        {
+          "layouts": 83,
+          "layoutUs": 277.47,
+          "styleUs": 289.65,
+          "scriptUs": 169.06666666666666,
+          "taskUs": 2978.5133333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 265.75,
+          "styleUs": 279.1,
+          "scriptUs": 165.72,
+          "taskUs": 2776.58
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 268.36333333333334,
+          "styleUs": 331.8466666666667,
+          "scriptUs": 183.63,
+          "taskUs": 2907.5866666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 379.3766666666667,
+          "styleUs": 448.5266666666666,
+          "scriptUs": 269.1766666666667,
+          "taskUs": 4495.449999999999
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 394.4366666666667,
+          "styleUs": 390.8533333333334,
+          "scriptUs": 246.04666666666662,
+          "taskUs": 4478.673333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 478.0133333333333,
+          "styleUs": 464.0900000000001,
+          "scriptUs": 306.8833333333334,
+          "taskUs": 5806.793333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 712.4933333333333,
+          "styleUs": 693.0166666666667,
+          "scriptUs": 479.2566666666668,
+          "taskUs": 11522.323333333334
+        }
+      ],
+      "control": [
+        {
+          "layouts": 83,
+          "layoutUs": 272.27,
+          "styleUs": 271.9200000000001,
+          "scriptUs": 164.3666666666667,
+          "taskUs": 2876.8666666666663
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 230.68999999999994,
+          "styleUs": 271.31,
+          "scriptUs": 147.19666666666666,
+          "taskUs": 2408.9800000000005
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 290.0366666666667,
+          "styleUs": 327.72666666666663,
+          "scriptUs": 198.33333333333337,
+          "taskUs": 3136.556666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 406.1333333333333,
+          "styleUs": 454.34,
+          "scriptUs": 257.56666666666666,
+          "taskUs": 4908.366666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 437.6099999999999,
+          "styleUs": 419.7666666666666,
+          "scriptUs": 267.70666666666665,
+          "taskUs": 5028.0233333333335
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 433.6366666666667,
+          "styleUs": 528.1366666666667,
+          "scriptUs": 320.2266666666667,
+          "taskUs": 6193.363333333334
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 894.2599999999998,
+          "styleUs": 666.6833333333334,
+          "scriptUs": 525.7533333333333,
+          "taskUs": 11235.726666666667
+        }
+      ]
+    }
+  },
+  {
+    "aa": "press and release below the threshold, 20 items, [...root.children]",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 23 µs, A/A bound 188 µs",
+        "differences": [23, -12, 59, -45, 23, -75, 102],
+        "aa": [41, -22, 21, -8, 57, -85, 188],
+        "higher": 4,
+        "lower": 3,
+        "median": 23,
+        "bound": 188
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 4 of 7, median 136 µs, A/A bound 1114 µs",
+        "differences": [136, -53, 218, -51, 170, -1039, 451],
+        "aa": [353, -87, 89, -67, 308, -1114, 27],
+        "higher": 4,
+        "lower": 3,
+        "median": 136,
+        "bound": 1114
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.3999999999999997,
+          "scriptUs": 326.34999999999997,
+          "taskUs": 1955.0399999999997
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.43000000000000016,
+          "scriptUs": 173.78,
+          "taskUs": 522.85
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4700000000000001,
+          "scriptUs": 209.11,
+          "taskUs": 686.65
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.68,
+          "scriptUs": 264.94,
+          "taskUs": 905.4799999999999
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.43999999999999984,
+          "scriptUs": 325.64,
+          "taskUs": 1233.39
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4599999999999998,
+          "scriptUs": 338.94,
+          "taskUs": 1304.6200000000003
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7300000000000001,
+          "scriptUs": 607.97,
+          "taskUs": 2987.11
+        }
+      ],
+      "base": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6099999999999999,
+          "scriptUs": 303.44000000000005,
+          "taskUs": 1818.59
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.3600000000000001,
+          "scriptUs": 185.3,
+          "taskUs": 575.65
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.37000000000000005,
+          "scriptUs": 150.32,
+          "taskUs": 468.69
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.41999999999999993,
+          "scriptUs": 309.63,
+          "taskUs": 956.97
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.41999999999999993,
+          "scriptUs": 302.64,
+          "taskUs": 1063.2
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.48000000000000026,
+          "scriptUs": 413.73999999999995,
+          "taskUs": 2343.87
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.55,
+          "scriptUs": 506.36,
+          "taskUs": 2536.1499999999996
+        }
+      ],
+      "control": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.41999999999999993,
+          "scriptUs": 285.48999999999995,
+          "taskUs": 1601.7499999999998
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.3600000000000001,
+          "scriptUs": 196.21,
+          "taskUs": 609.98
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.49999999999999994,
+          "scriptUs": 188.14,
+          "taskUs": 598.03
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6400000000000001,
+          "scriptUs": 273.3,
+          "taskUs": 972.25
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.31999999999999995,
+          "scriptUs": 268.37,
+          "taskUs": 925.8000000000002
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6399999999999999,
+          "scriptUs": 424.38,
+          "taskUs": 2418.67
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.49,
+          "scriptUs": 419.61,
+          "taskUs": 2959.75
+        }
+      ]
+    }
+  },
+  {
+    "aa": "press and release below the threshold, 20 items, cached array",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 3 of 7, median -9 µs, A/A bound 35 µs",
+        "differences": [-80, -28, 6, 18, -9, 42, -148],
+        "aa": [-11, -27, 3, 8, 0, -35, 20],
+        "higher": 3,
+        "lower": 4,
+        "median": -9,
+        "bound": 35
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 3 of 7, median -19 µs, A/A bound 224 µs",
+        "differences": [-129, -95, 10, 91, -19, 182, -370],
+        "aa": [224, -76, 0, -91, -50, -197, -7],
+        "higher": 3,
+        "lower": 4,
+        "median": -19,
+        "bound": 224
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.38,
+          "scriptUs": 228.33,
+          "taskUs": 1392.5800000000004
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.31999999999999995,
+          "scriptUs": 122.24,
+          "taskUs": 409.37999999999994
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.57,
+          "scriptUs": 166.27,
+          "taskUs": 565.2400000000001
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.88,
+          "scriptUs": 275.03,
+          "taskUs": 1014.47
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.3600000000000001,
+          "scriptUs": 246.52,
+          "taskUs": 839.37
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7499999999999999,
+          "scriptUs": 293.61,
+          "taskUs": 1080.43
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6800000000000013,
+          "scriptUs": 436.76,
+          "taskUs": 2557.1699999999996
+        }
+      ],
+      "base": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.39999999999999886,
+          "scriptUs": 308.57,
+          "taskUs": 1521.5099999999998
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.38,
+          "scriptUs": 150.59000000000003,
+          "taskUs": 504.29
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.29,
+          "scriptUs": 160.23,
+          "taskUs": 554.96
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5200000000000001,
+          "scriptUs": 256.91,
+          "taskUs": 923.09
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5199999999999999,
+          "scriptUs": 255.25,
+          "taskUs": 858.31
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5000000000000002,
+          "scriptUs": 251.45,
+          "taskUs": 898.89
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6199999999999999,
+          "scriptUs": 585.1199999999999,
+          "taskUs": 2927.41
+        }
+      ],
+      "control": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.37000000000000005,
+          "scriptUs": 239.31,
+          "taskUs": 1168.29
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.38,
+          "scriptUs": 149.45,
+          "taskUs": 484.95
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.41999999999999993,
+          "scriptUs": 162.96,
+          "taskUs": 564.7600000000001
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.45000000000000007,
+          "scriptUs": 267.01000000000005,
+          "taskUs": 1105.89
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.30000000000000027,
+          "scriptUs": 246.19000000000003,
+          "taskUs": 889.01
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5099999999999999,
+          "scriptUs": 328.84,
+          "taskUs": 1276.96
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7200000000000002,
+          "scriptUs": 416.5,
+          "taskUs": 2564.24
+        }
+      ]
+    }
+  },
+  {
+    "aa": "press and release below the threshold, 2000 items, [...root.children]",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 18 µs, A/A bound 511 µs",
+        "differences": [109, 18, -32, 66, -43, -307, 297],
+        "aa": [-220, -18, 76, 79, -55, -86, 511],
+        "higher": 4,
+        "lower": 3,
+        "median": 18,
+        "bound": 511
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 3 of 7, median -67 µs, A/A bound 1479 µs",
+        "differences": [130, -114, -75, 268, -67, -674, 1477],
+        "aa": [-934, -33, 236, 112, -500, -59, 1479],
+        "higher": 3,
+        "lower": 4,
+        "median": -67,
+        "bound": 1479
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.47000000000000164,
+          "scriptUs": 1145.11,
+          "taskUs": 2103.9
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.25999999999999984,
+          "scriptUs": 676.9599999999998,
+          "taskUs": 1062.4599999999998
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4000000000000011,
+          "scriptUs": 735.32,
+          "taskUs": 1294.5600000000002
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6799999999999948,
+          "scriptUs": 1134.38,
+          "taskUs": 2401.74
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6000000000000015,
+          "scriptUs": 941.6,
+          "taskUs": 1713.8399999999997
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4599999999999917,
+          "scriptUs": 1006.47,
+          "taskUs": 2016.4
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5199999999999997,
+          "scriptUs": 2656.1799999999994,
+          "taskUs": 6566.44
+        }
+      ],
+      "base": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.37999999999999834,
+          "scriptUs": 1036.33,
+          "taskUs": 1973.7700000000002
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.35000000000000303,
+          "scriptUs": 658.7799999999999,
+          "taskUs": 1176.83
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.46000000000000035,
+          "scriptUs": 767.57,
+          "taskUs": 1369.4099999999996
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5000000000000143,
+          "scriptUs": 1068.06,
+          "taskUs": 2134.2000000000003
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.469999999999993,
+          "scriptUs": 984.3700000000001,
+          "taskUs": 1780.83
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4799999999999943,
+          "scriptUs": 1313.9499999999998,
+          "taskUs": 2689.95
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7500000000000041,
+          "scriptUs": 2359.0699999999997,
+          "taskUs": 5089.06
+        }
+      ],
+      "control": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.579999999999999,
+          "scriptUs": 1364.9,
+          "taskUs": 3038.1500000000005
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.46000000000000035,
+          "scriptUs": 694.7,
+          "taskUs": 1095.1599999999999
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.47000000000000164,
+          "scriptUs": 659.76,
+          "taskUs": 1058.85
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.46000000000000035,
+          "scriptUs": 1055.42,
+          "taskUs": 2289.33
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7799999999999995,
+          "scriptUs": 996.84,
+          "taskUs": 2213.63
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5400000000000023,
+          "scriptUs": 1092.74,
+          "taskUs": 2075.1200000000003
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6799999999999862,
+          "scriptUs": 2145.5,
+          "taskUs": 5087.53
+        }
+      ]
+    }
+  },
+  {
+    "aa": "press and release below the threshold, 2000 items, cached array",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 5 of 7, median 16 µs, A/A bound 45 µs",
+        "differences": [98, 16, -19, 89, 38, 0, -30],
+        "aa": [4, 15, -34, 45, 22, -16, 1],
+        "higher": 5,
+        "lower": 2,
+        "median": 16,
+        "bound": 45
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 6 of 7, median 144 µs, A/A bound 384 µs",
+        "differences": [297, 42, -38, 515, 144, 250, 13],
+        "aa": [327, 56, -46, 304, 54, 384, -89],
+        "higher": 6,
+        "lower": 1,
+        "median": 144,
+        "bound": 384
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5900000000000002,
+          "scriptUs": 345.11,
+          "taskUs": 1770.2599999999998
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.25999999999999984,
+          "scriptUs": 131.26,
+          "taskUs": 494.0999999999999
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.3099999999999978,
+          "scriptUs": 156.99,
+          "taskUs": 658.33
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.47000000000000164,
+          "scriptUs": 337.38000000000005,
+          "taskUs": 1507.68
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4099999999999937,
+          "scriptUs": 292.03,
+          "taskUs": 1233.62
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5999999999999929,
+          "scriptUs": 291.52,
+          "taskUs": 1796.4799999999998
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 1.010000000000004,
+          "scriptUs": 367.94,
+          "taskUs": 2441.71
+        }
+      ],
+      "base": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5499999999999949,
+          "scriptUs": 246.76,
+          "taskUs": 1473.62
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.27000000000000113,
+          "scriptUs": 115.04,
+          "taskUs": 452.18
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.38999999999999974,
+          "scriptUs": 175.67,
+          "taskUs": 696.55
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.34999999999999437,
+          "scriptUs": 248.66,
+          "taskUs": 992.51
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7699999999999981,
+          "scriptUs": 254.34,
+          "taskUs": 1089.75
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.4900000000000043,
+          "scriptUs": 291.47,
+          "taskUs": 1546.21
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.5800000000000076,
+          "scriptUs": 397.84,
+          "taskUs": 2428.52
+        }
+      ],
+      "control": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7200000000000002,
+          "scriptUs": 341.36,
+          "taskUs": 1443.6
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.25999999999999984,
+          "scriptUs": 115.9,
+          "taskUs": 437.7800000000001
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.3400000000000018,
+          "scriptUs": 190.94,
+          "taskUs": 704.0199999999999
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 1.010000000000004,
+          "scriptUs": 292.02,
+          "taskUs": 1203.34
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6700000000000108,
+          "scriptUs": 269.66,
+          "taskUs": 1179.66
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.6099999999999942,
+          "scriptUs": 307.04,
+          "taskUs": 1412.06
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0.7099999999999989,
+          "scriptUs": 367.30000000000007,
+          "taskUs": 2530.84
+        }
+      ]
+    }
+  },
+  {
+    "aa": "50 activate-and-drop cycles, 20 items, no landing",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 250 against 250"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 3 of 7, median -1 µs, A/A bound 2564 µs",
+        "differences": [164, -179, -1, 105, -21, -777, 728],
+        "aa": [-112, -122, 137, 244, -44, 361, 2564],
+        "higher": 3,
+        "lower": 4,
+        "median": -1,
+        "bound": 2564
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 3 of 7, median -662 µs, A/A bound 15542 µs",
+        "differences": [951, -908, -662, 1345, -789, -807, 1285],
+        "aa": [-280, -648, 309, 2525, -1204, 4027, 15542],
+        "higher": 3,
+        "lower": 4,
+        "median": -662,
+        "bound": 15542
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 250,
+          "layoutUs": 491.31999999999994,
+          "styleUs": 1169.94,
+          "scriptUs": 1930.38,
+          "taskUs": 10511.74
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 407.52,
+          "styleUs": 1001.4999999999999,
+          "scriptUs": 1633.96,
+          "taskUs": 9137.08
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 546.02,
+          "styleUs": 1251.3,
+          "scriptUs": 2136.1,
+          "taskUs": 11783.180000000002
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 941.7400000000001,
+          "styleUs": 1925.64,
+          "scriptUs": 3437.48,
+          "taskUs": 22403.36
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 748.3999999999999,
+          "styleUs": 1820.08,
+          "scriptUs": 3035.3,
+          "taskUs": 19642.74
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1053.16,
+          "styleUs": 2401.22,
+          "scriptUs": 3854.84,
+          "taskUs": 28326.62
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1877.3800000000003,
+          "styleUs": 2626.2,
+          "scriptUs": 7258.94,
+          "taskUs": 48778.44
+        }
+      ],
+      "base": [
+        {
+          "layouts": 250,
+          "layoutUs": 444.6,
+          "styleUs": 1060.22,
+          "scriptUs": 1766.84,
+          "taskUs": 9560.56
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 476.58,
+          "styleUs": 1125.24,
+          "scriptUs": 1812.82,
+          "taskUs": 10044.739999999998
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 554.88,
+          "styleUs": 1276.1,
+          "scriptUs": 2136.94,
+          "taskUs": 12445.14
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 734.12,
+          "styleUs": 2049.3399999999997,
+          "scriptUs": 3332.84,
+          "taskUs": 21058.019999999997
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 848.34,
+          "styleUs": 1798.66,
+          "scriptUs": 3056.76,
+          "taskUs": 20432.160000000003
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 987.98,
+          "styleUs": 2272.1400000000003,
+          "scriptUs": 4631.82,
+          "taskUs": 29133.4
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1506.32,
+          "styleUs": 3630.6,
+          "scriptUs": 6530.64,
+          "taskUs": 47493.92
+        }
+      ],
+      "control": [
+        {
+          "layouts": 250,
+          "layoutUs": 501.74,
+          "styleUs": 1202.8,
+          "scriptUs": 2041.9,
+          "taskUs": 10791.96
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 438.4599999999999,
+          "styleUs": 1049.3,
+          "scriptUs": 1756.02,
+          "taskUs": 9784.9
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 548.96,
+          "styleUs": 1279.18,
+          "scriptUs": 1999.26,
+          "taskUs": 11474.34
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 894.32,
+          "styleUs": 1810.44,
+          "scriptUs": 3193,
+          "taskUs": 19878.3
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 735.42,
+          "styleUs": 1888.82,
+          "scriptUs": 3079.42,
+          "taskUs": 20846.98
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 762.2999999999998,
+          "styleUs": 1936.8,
+          "scriptUs": 3494.14,
+          "taskUs": 24299.239999999994
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1212.82,
+          "styleUs": 2431.56,
+          "scriptUs": 4694.58,
+          "taskUs": 33236.2
+        }
+      ]
+    }
+  },
+  {
+    "aa": "50 activate-and-drop cycles, 20 items, with landing",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 350 against 350"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 97 µs, A/A bound 2616 µs",
+        "differences": [126, 178, 97, -31, 2111, -720, -331],
+        "aa": [-179, 428, -21, 399, 2616, 108, -337],
+        "higher": 4,
+        "lower": 3,
+        "median": 97,
+        "bound": 2616
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 4 of 7, median 1004 µs, A/A bound 20020 µs",
+        "differences": [1272, 1004, 1231, -2117, 18076, -3373, -7065],
+        "aa": [-1377, 2678, 130, 1715, 20020, -568, -4188],
+        "higher": 4,
+        "lower": 3,
+        "median": 1004,
+        "bound": 20020
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 350,
+          "layoutUs": 619.4,
+          "styleUs": 1598.3,
+          "scriptUs": 1999,
+          "taskUs": 11815.18
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 648.6,
+          "styleUs": 1577.24,
+          "scriptUs": 2123.88,
+          "taskUs": 12098.64
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 681.24,
+          "styleUs": 1771.76,
+          "scriptUs": 2307.72,
+          "taskUs": 13554.04
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 935.74,
+          "styleUs": 2477.2,
+          "scriptUs": 3657.88,
+          "taskUs": 23328.640000000003
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1578.82,
+          "styleUs": 3979.2000000000007,
+          "scriptUs": 6344.42,
+          "taskUs": 46828.37999999999
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1270.64,
+          "styleUs": 3184.32,
+          "scriptUs": 4212.08,
+          "taskUs": 28257.66
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1234.2399999999998,
+          "styleUs": 2840.2,
+          "scriptUs": 4174.98,
+          "taskUs": 26530.72
+        }
+      ],
+      "base": [
+        {
+          "layouts": 350,
+          "layoutUs": 549.92,
+          "styleUs": 1428.54,
+          "scriptUs": 1873.26,
+          "taskUs": 10543.6
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 569.8800000000001,
+          "styleUs": 1516.44,
+          "scriptUs": 1946.34,
+          "taskUs": 11094.9
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 680.94,
+          "styleUs": 1630.62,
+          "scriptUs": 2210.54,
+          "taskUs": 12323
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 977.06,
+          "styleUs": 2537.82,
+          "scriptUs": 3689.02,
+          "taskUs": 25446.04
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1082.52,
+          "styleUs": 2758.64,
+          "scriptUs": 4233.04,
+          "taskUs": 28752.04
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1214.04,
+          "styleUs": 2951.9,
+          "scriptUs": 4932,
+          "taskUs": 31630.62
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1128.34,
+          "styleUs": 3528.82,
+          "scriptUs": 4505.74,
+          "taskUs": 33595.9
+        }
+      ],
+      "control": [
+        {
+          "layouts": 350,
+          "layoutUs": 664.3800000000001,
+          "styleUs": 1732.5,
+          "scriptUs": 2178.3,
+          "taskUs": 13191.72
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 498.12,
+          "styleUs": 1268,
+          "scriptUs": 1696.28,
+          "taskUs": 9420.5
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 698.9200000000002,
+          "styleUs": 1761.2399999999998,
+          "scriptUs": 2329.02,
+          "taskUs": 13424.3
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 998.76,
+          "styleUs": 2381.86,
+          "scriptUs": 3258.8,
+          "taskUs": 21613.42
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 964.78,
+          "styleUs": 2501.8999999999996,
+          "scriptUs": 3728.6,
+          "taskUs": 26808.36
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1125.2,
+          "styleUs": 2916.32,
+          "scriptUs": 4103.96,
+          "taskUs": 28826.16
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 1480.1599999999996,
+          "styleUs": 3111.9800000000005,
+          "scriptUs": 4512.38,
+          "taskUs": 30719.04
+        }
+      ]
+    }
+  },
+  {
+    "aa": "50 activate-and-drop cycles, 2000 items, no landing",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 250 against 250"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 2 of 7, median -127 µs, A/A bound 2066 µs",
+        "differences": [-71, -205, 1688, -127, -975, 547, -577],
+        "aa": [243, 150, 2066, 95, 438, -1244, -477],
+        "higher": 2,
+        "lower": 5,
+        "median": -127,
+        "bound": 2066
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 3 of 7, median -864 µs, A/A bound 21470 µs",
+        "differences": [465, -1582, 12237, -864, -3750, 8892, -5427],
+        "aa": [3782, 573, 21470, 2830, 4041, -6737, -5102],
+        "higher": 3,
+        "lower": 4,
+        "median": -864,
+        "bound": 21470
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 250,
+          "layoutUs": 4502.86,
+          "styleUs": 2198.18,
+          "scriptUs": 2126.5,
+          "taskUs": 25520.56
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 4440.420000000001,
+          "styleUs": 2067.44,
+          "scriptUs": 2087.78,
+          "taskUs": 24000.28
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 8979.24,
+          "styleUs": 3341.16,
+          "scriptUs": 4579.4,
+          "taskUs": 51027.20000000001
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 6726.7,
+          "styleUs": 3118.7,
+          "scriptUs": 3314.24,
+          "taskUs": 40020.27999999999
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 11874.159999999998,
+          "styleUs": 5516.3,
+          "scriptUs": 6335.04,
+          "taskUs": 77175.40000000001
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 10099.32,
+          "styleUs": 4458.879999999999,
+          "scriptUs": 4758.6,
+          "taskUs": 57522.72000000001
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 8718.04,
+          "styleUs": 4861.96,
+          "scriptUs": 4662.74,
+          "taskUs": 56610.14
+        }
+      ],
+      "base": [
+        {
+          "layouts": 250,
+          "layoutUs": 4213.46,
+          "styleUs": 2285,
+          "scriptUs": 2197.4,
+          "taskUs": 25055.92
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 4321.18,
+          "styleUs": 2095.2400000000002,
+          "scriptUs": 2292.88,
+          "taskUs": 25582.66
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 6518.14,
+          "styleUs": 3073.88,
+          "scriptUs": 2891.62,
+          "taskUs": 38790.18000000001
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 6465.0999999999985,
+          "styleUs": 3293.44,
+          "scriptUs": 3441.46,
+          "taskUs": 40884.03999999999
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 13098.52,
+          "styleUs": 5392.819999999999,
+          "scriptUs": 7310.16,
+          "taskUs": 80925.1
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 7903.78,
+          "styleUs": 4013.3399999999992,
+          "scriptUs": 4211.56,
+          "taskUs": 48630.54
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 10646.559999999998,
+          "styleUs": 4737.52,
+          "scriptUs": 5240.0199999999995,
+          "taskUs": 62036.9
+        }
+      ],
+      "control": [
+        {
+          "layouts": 250,
+          "layoutUs": 3675.5800000000004,
+          "styleUs": 1900.08,
+          "scriptUs": 1883.66,
+          "taskUs": 21738.66
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 4271.84,
+          "styleUs": 1915.32,
+          "scriptUs": 1937.64,
+          "taskUs": 23427.420000000006
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 5365.460000000001,
+          "styleUs": 2616.2000000000003,
+          "scriptUs": 2513.64,
+          "taskUs": 29556.8
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 6246.78,
+          "styleUs": 3533.08,
+          "scriptUs": 3219.7,
+          "taskUs": 37189.92
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 11652.46,
+          "styleUs": 5601.18,
+          "scriptUs": 5897.52,
+          "taskUs": 73134.18
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 10381.119999999999,
+          "styleUs": 4508.84,
+          "scriptUs": 6002.4,
+          "taskUs": 64259.5
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 9802.22,
+          "styleUs": 4793.42,
+          "scriptUs": 5139.8,
+          "taskUs": 61712.52
+        }
+      ]
+    }
+  },
+  {
+    "aa": "50 activate-and-drop cycles, 2000 items, with landing",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 350 against 350"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 3 of 7, median -82 µs, A/A bound 1080 µs",
+        "differences": [146, -184, 98, -163, -82, -627, 310],
+        "aa": [144, 29, -313, -838, 260, -1080, 1000],
+        "higher": 3,
+        "lower": 4,
+        "median": -82,
+        "bound": 1080
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 3 of 7, median -853 µs, A/A bound 14180 µs",
+        "differences": [2751, -2918, 3199, -7273, -853, -2930, 6642],
+        "aa": [2832, -1515, -570, -11304, -14180, -7960, 5978],
+        "higher": 3,
+        "lower": 4,
+        "median": -853,
+        "bound": 14180
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 350,
+          "layoutUs": 5465.92,
+          "styleUs": 2834.3399999999992,
+          "scriptUs": 2367.42,
+          "taskUs": 28138.48
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 4342.000000000001,
+          "styleUs": 2486.82,
+          "scriptUs": 2094.1,
+          "taskUs": 23574.5
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 8051.14,
+          "styleUs": 4370.78,
+          "scriptUs": 3618.58,
+          "taskUs": 46329.100000000006
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 8206.48,
+          "styleUs": 4766.38,
+          "scriptUs": 4114.02,
+          "taskUs": 46623.4
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 12985,
+          "styleUs": 8041.38,
+          "scriptUs": 7269.3,
+          "taskUs": 82995.31999999999
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 9194,
+          "styleUs": 5154.540000000001,
+          "scriptUs": 3886.98,
+          "taskUs": 49154.86000000001
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 11599.920000000002,
+          "styleUs": 6824.36,
+          "scriptUs": 5699.86,
+          "taskUs": 67712.2
+        }
+      ],
+      "base": [
+        {
+          "layouts": 350,
+          "layoutUs": 5072.54,
+          "styleUs": 2518.66,
+          "scriptUs": 2221.26,
+          "taskUs": 25387.760000000006
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 5110.18,
+          "styleUs": 2673.32,
+          "scriptUs": 2278.16,
+          "taskUs": 26492.660000000003
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 7979.660000000001,
+          "styleUs": 4304.099999999999,
+          "scriptUs": 3520.98,
+          "taskUs": 43129.9
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 9417.4,
+          "styleUs": 5086.52,
+          "scriptUs": 4277.24,
+          "taskUs": 53896.36
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 14031.38,
+          "styleUs": 7771.119999999999,
+          "scriptUs": 7351.34,
+          "taskUs": 83848.38
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 9267.06,
+          "styleUs": 5274.02,
+          "scriptUs": 4514.48,
+          "taskUs": 52085.16
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 11048.48,
+          "styleUs": 5885.64,
+          "scriptUs": 5389.4,
+          "taskUs": 61069.92
+        }
+      ],
+      "control": [
+        {
+          "layouts": 350,
+          "layoutUs": 5054.6,
+          "styleUs": 2570.96,
+          "scriptUs": 2223.88,
+          "taskUs": 25306.640000000003
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 4690.02,
+          "styleUs": 2624.7000000000007,
+          "scriptUs": 2065.24,
+          "taskUs": 25089.98
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 8316.640000000001,
+          "styleUs": 4925.219999999999,
+          "scriptUs": 3931.14,
+          "taskUs": 46898.9
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 10503.08,
+          "styleUs": 5298.06,
+          "scriptUs": 4952.08,
+          "taskUs": 57927.66
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 15742.44,
+          "styleUs": 8459.62,
+          "scriptUs": 7009.48,
+          "taskUs": 97175.3
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 9517.64,
+          "styleUs": 5309,
+          "scriptUs": 4966.66,
+          "taskUs": 57114.4
+        },
+        {
+          "layouts": 350,
+          "layoutUs": 10944.92,
+          "styleUs": 6048.04,
+          "scriptUs": 4699.6,
+          "taskUs": 61734.19999999999
+        }
+      ]
+    }
+  },
+  {
+    "aa": "50 keyboard reorders, 20 items, with focus restoration",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 150 against 150"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 3 of 7, median -94 µs, A/A bound 1352 µs",
+        "differences": [121, -301, 129, -438, -94, -1207, 737],
+        "aa": [113, -227, 671, -1352, -811, -511, 799],
+        "higher": 3,
+        "lower": 4,
+        "median": -94,
+        "bound": 1352
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 2 of 7, median -188 µs, A/A bound 3024 µs",
+        "differences": [269, -508, -141, -897, -188, -2933, 1666],
+        "aa": [225, -471, 1352, -3024, -1203, -1580, 1755],
+        "higher": 2,
+        "lower": 5,
+        "median": -188,
+        "bound": 3024
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 150,
+          "layoutUs": 181.96,
+          "styleUs": 387.88,
+          "scriptUs": 951.36,
+          "taskUs": 1843.52
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 199.32,
+          "styleUs": 400.6,
+          "scriptUs": 1053.82,
+          "taskUs": 2068.14
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 320.29999999999995,
+          "styleUs": 733.74,
+          "scriptUs": 2285.84,
+          "taskUs": 4712.52
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 360.42,
+          "styleUs": 798.62,
+          "scriptUs": 2134.16,
+          "taskUs": 4523.86
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 712.36,
+          "styleUs": 1377.52,
+          "scriptUs": 3769.44,
+          "taskUs": 8853.8
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 364.26,
+          "styleUs": 795.16,
+          "scriptUs": 1930.58,
+          "taskUs": 4049.46
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 460.9,
+          "styleUs": 1039.52,
+          "scriptUs": 2667.1,
+          "taskUs": 5661.08
+        }
+      ],
+      "base": [
+        {
+          "layouts": 150,
+          "layoutUs": 149.84,
+          "styleUs": 310.31999999999994,
+          "scriptUs": 830.12,
+          "taskUs": 1574.96
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 249.56,
+          "styleUs": 518.0000000000001,
+          "scriptUs": 1354.86,
+          "taskUs": 2576.5000000000005
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 359.94,
+          "styleUs": 670.52,
+          "scriptUs": 2157.16,
+          "taskUs": 4853.04
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 513.62,
+          "styleUs": 857.26,
+          "scriptUs": 2571.74,
+          "taskUs": 5421.2
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 688.72,
+          "styleUs": 1496.9,
+          "scriptUs": 3863.64,
+          "taskUs": 9041.74
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 470.0400000000001,
+          "styleUs": 1241.38,
+          "scriptUs": 3137.9,
+          "taskUs": 6982.16
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 402.6599999999999,
+          "styleUs": 747.1599999999999,
+          "scriptUs": 1930.04,
+          "taskUs": 3995.06
+        }
+      ],
+      "control": [
+        {
+          "layouts": 150,
+          "layoutUs": 157.8,
+          "styleUs": 326.26000000000005,
+          "scriptUs": 838.32,
+          "taskUs": 1618.44
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 250.84000000000003,
+          "styleUs": 507.74,
+          "scriptUs": 1281.16,
+          "taskUs": 2538.82
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 300.02,
+          "styleUs": 611.7599999999999,
+          "scriptUs": 1614.36,
+          "taskUs": 3360.74
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 708.14,
+          "styleUs": 1032.56,
+          "scriptUs": 3486,
+          "taskUs": 7547.419999999999
+        },
+        {
+          "layouts": 151,
+          "layoutUs": 627.2600000000001,
+          "styleUs": 1515.7199999999998,
+          "scriptUs": 4580.82,
+          "taskUs": 10056.92
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 401.66,
+          "styleUs": 1190.36,
+          "scriptUs": 2442,
+          "taskUs": 5629.44
+        },
+        {
+          "layouts": 150,
+          "layoutUs": 359.9,
+          "styleUs": 738.3,
+          "scriptUs": 1868.06,
+          "taskUs": 3906.26
+        }
+      ]
+    }
+  },
+  {
+    "aa": "200 operations, then destroy: retained JavaScript objects",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "retained objects",
+        "result": "no difference shown: higher in 0 of 3, median 0 B, A/A bound 0 B",
+        "differences": [0, 0, 0],
+        "aa": [0, 0, 0],
+        "higher": 0,
+        "lower": 0,
+        "median": 0,
+        "bound": 0
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1712040
+        },
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1711992
+        },
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1712040
+        }
+      ],
+      "base": [
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1712024
+        },
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1711992
+        },
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1712040
+        }
+      ],
+      "control": [
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1712040
+        },
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1712040
+        },
+        {
+          "growth": 21008,
+          "objects0": 677416,
+          "objects200": 698424,
+          "heap0": 1367608,
+          "heap200": 1711976
+        }
+      ]
+    }
+  },
+  {
+    "aa": "in the page: 300 moves, one frame each, 20 items",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 83 against 83"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 5 µs, A/A bound 153 µs",
+        "differences": [5, 5, 67, -16, 153, -63, -25],
+        "aa": [4, 9, 46, 8, 153, 90, -32],
+        "higher": 4,
+        "lower": 3,
+        "median": 5,
+        "bound": 153
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 5 of 7, median 29 µs, A/A bound 429 µs",
+        "differences": [29, 129, 267, 26, 196, -107, -23],
+        "aa": [31, 78, 159, -9, 271, 429, -79],
+        "higher": 5,
+        "lower": 2,
+        "median": 29,
+        "bound": 429
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 83,
+          "layoutUs": 34.14999999999999,
+          "styleUs": 183.53333333333333,
+          "scriptUs": 124.96333333333334,
+          "taskUs": 812.0566666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 36.87,
+          "styleUs": 205.29333333333335,
+          "scriptUs": 137.34333333333333,
+          "taskUs": 929.47
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 53.026666666666664,
+          "styleUs": 282.78333333333336,
+          "scriptUs": 229.30666666666662,
+          "taskUs": 1340.4299999999998
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 66.78333333333333,
+          "styleUs": 259.72,
+          "scriptUs": 221.19666666666666,
+          "taskUs": 1307.6733333333336
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 83.80333333333333,
+          "styleUs": 413.39666666666665,
+          "scriptUs": 425.7266666666667,
+          "taskUs": 2050.096666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 63.13333333333333,
+          "styleUs": 343.36999999999995,
+          "scriptUs": 301.08,
+          "taskUs": 1748.0533333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 49.92333333333333,
+          "styleUs": 318.93333333333334,
+          "scriptUs": 244.05666666666667,
+          "taskUs": 1417.4533333333331
+        }
+      ],
+      "base": [
+        {
+          "layouts": 83,
+          "layoutUs": 33.25000000000001,
+          "styleUs": 176.37,
+          "scriptUs": 120.31,
+          "taskUs": 782.6633333333332
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 31.449999999999992,
+          "styleUs": 182.0933333333333,
+          "scriptUs": 132.83666666666667,
+          "taskUs": 800.1233333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 51.446666666666665,
+          "styleUs": 223.59666666666666,
+          "scriptUs": 162.62333333333333,
+          "taskUs": 1073.76
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 57.13666666666668,
+          "styleUs": 251.34,
+          "scriptUs": 237.38666666666666,
+          "taskUs": 1281.46
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 78.37333333333332,
+          "styleUs": 372.03,
+          "scriptUs": 272.44,
+          "taskUs": 1854.0866666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 66.14333333333333,
+          "styleUs": 312.86333333333334,
+          "scriptUs": 364.4566666666666,
+          "taskUs": 1855.4733333333334
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 61.82,
+          "styleUs": 313.63666666666666,
+          "scriptUs": 269.4533333333333,
+          "taskUs": 1440.45
+        }
+      ],
+      "control": [
+        {
+          "layouts": 83,
+          "layoutUs": 32.86,
+          "styleUs": 184.13,
+          "scriptUs": 120.60333333333334,
+          "taskUs": 781.5266666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 36.72666666666667,
+          "styleUs": 185.66666666666666,
+          "scriptUs": 128.6766666666667,
+          "taskUs": 851.9666666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 51.82333333333334,
+          "styleUs": 251.38333333333333,
+          "scriptUs": 182.99,
+          "taskUs": 1181.3
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 52.30666666666667,
+          "styleUs": 264.2,
+          "scriptUs": 213.6266666666667,
+          "taskUs": 1316.2233333333334
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 64.56333333333333,
+          "styleUs": 375.56333333333333,
+          "scriptUs": 272.93,
+          "taskUs": 1778.7666666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 53.43000000000001,
+          "styleUs": 273.18333333333334,
+          "scriptUs": 210.94333333333336,
+          "taskUs": 1318.8366666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 66.41666666666667,
+          "styleUs": 272.6766666666667,
+          "scriptUs": 275.72333333333336,
+          "taskUs": 1496.3666666666668
+        }
+      ]
+    }
+  },
+  {
+    "aa": "in the page: 300 moves, one frame each, 2000 items",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 83 against 83"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 0 µs, A/A bound 135 µs",
+        "differences": [0, 0, 8, -35, 9, -224, 86],
+        "aa": [9, -4, 13, -9, -7, -135, 88],
+        "higher": 4,
+        "lower": 3,
+        "median": 0,
+        "bound": 135
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 3 of 7, median -150 µs, A/A bound 821 µs",
+        "differences": [21, -150, 192, -233, -859, -1369, 265],
+        "aa": [157, 38, 138, 496, -369, -821, 294],
+        "higher": 3,
+        "lower": 4,
+        "median": -150,
+        "bound": 821
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 83,
+          "layoutUs": 262.0633333333334,
+          "styleUs": 290.68333333333334,
+          "scriptUs": 126.28666666666666,
+          "taskUs": 1583.166666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 269.39,
+          "styleUs": 276.48,
+          "scriptUs": 122.27,
+          "taskUs": 1531.4266666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 343.9866666666667,
+          "styleUs": 378.77666666666664,
+          "scriptUs": 194.51666666666668,
+          "taskUs": 2174.03
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 471.8666666666667,
+          "styleUs": 485.84,
+          "scriptUs": 221.81666666666666,
+          "taskUs": 2957.9266666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 571.0233333333334,
+          "styleUs": 533.9433333333334,
+          "scriptUs": 366.0466666666667,
+          "taskUs": 3992.806666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 1049.5933333333332,
+          "styleUs": 826.4166666666665,
+          "scriptUs": 366.63333333333327,
+          "taskUs": 6786.343333333332
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 470.6,
+          "styleUs": 476.42,
+          "scriptUs": 304.17333333333335,
+          "taskUs": 3020.7133333333336
+        }
+      ],
+      "base": [
+        {
+          "layouts": 83,
+          "layoutUs": 269.7133333333333,
+          "styleUs": 275.91,
+          "scriptUs": 126.58666666666667,
+          "taskUs": 1562.2966666666666
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 291.79,
+          "styleUs": 296.5066666666666,
+          "scriptUs": 121.92666666666666,
+          "taskUs": 1681.6533333333334
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 318.23333333333335,
+          "styleUs": 352.56333333333333,
+          "scriptUs": 186.76666666666668,
+          "taskUs": 1981.6233333333332
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 478.7366666666667,
+          "styleUs": 491.44,
+          "scriptUs": 257.05,
+          "taskUs": 3191.1699999999996
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 685.5466666666666,
+          "styleUs": 491.28666666666675,
+          "scriptUs": 356.9233333333333,
+          "taskUs": 4851.41
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 1148.3066666666666,
+          "styleUs": 968.16,
+          "scriptUs": 590.91,
+          "taskUs": 8155.183333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 421.3266666666667,
+          "styleUs": 473.1533333333333,
+          "scriptUs": 218.45333333333335,
+          "taskUs": 2755.52
+        }
+      ],
+      "control": [
+        {
+          "layouts": 83,
+          "layoutUs": 243.66,
+          "styleUs": 263.98333333333335,
+          "scriptUs": 117.48,
+          "taskUs": 1425.8300000000002
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 251.35,
+          "styleUs": 269.01,
+          "scriptUs": 126.04333333333334,
+          "taskUs": 1493.0933333333332
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 322.48,
+          "styleUs": 384.3033333333333,
+          "scriptUs": 181.26666666666665,
+          "taskUs": 2036.3433333333332
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 377.56000000000006,
+          "styleUs": 450.09,
+          "scriptUs": 230.8,
+          "taskUs": 2462.233333333333
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 739.8133333333333,
+          "styleUs": 576.2466666666667,
+          "scriptUs": 372.66999999999996,
+          "taskUs": 4362.026666666667
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 1133.03,
+          "styleUs": 843.5533333333333,
+          "scriptUs": 501.6099999999999,
+          "taskUs": 7607.37
+        },
+        {
+          "layouts": 83,
+          "layoutUs": 428.2266666666667,
+          "styleUs": 488.09,
+          "scriptUs": 216.35000000000002,
+          "taskUs": 2726.78
+        }
+      ]
+    }
+  },
+  {
+    "aa": "in the page: 50 activate-and-drop cycles, 20 items, no landing",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "layouts",
+        "result": "at or below: 250 against 250"
+      },
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 35 µs, A/A bound 848 µs",
+        "differences": [207, -167, 35, -6, 50, 1621, -304],
+        "aa": [160, 43, -416, 601, -170, 848, -131],
+        "higher": 4,
+        "lower": 3,
+        "median": 35,
+        "bound": 848
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 4 of 7, median 355 µs, A/A bound 2384 µs",
+        "differences": [355, -383, 559, -112, 923, 626, -1334],
+        "aa": [351, 18, 67, 2103, -865, 2384, -627],
+        "higher": 4,
+        "lower": 3,
+        "median": 355,
+        "bound": 2384
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 250,
+          "layoutUs": 527.98,
+          "styleUs": 852.98,
+          "scriptUs": 1527.32,
+          "taskUs": 5084.139999999999
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 471.62,
+          "styleUs": 813.8000000000002,
+          "scriptUs": 1418.1,
+          "taskUs": 4911.76
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 666.8199999999998,
+          "styleUs": 1063.3,
+          "scriptUs": 1889.3,
+          "taskUs": 7187.979999999999
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 995.76,
+          "styleUs": 1347.6200000000003,
+          "scriptUs": 2703.14,
+          "taskUs": 9507.64
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1484.48,
+          "styleUs": 1760.84,
+          "scriptUs": 3893.96,
+          "taskUs": 14335
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1685.04,
+          "styleUs": 2326.8799999999997,
+          "scriptUs": 6219.22,
+          "taskUs": 20263.2
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 980.44,
+          "styleUs": 1459.26,
+          "scriptUs": 2568.22,
+          "taskUs": 9501.12
+        }
+      ],
+      "base": [
+        {
+          "layouts": 250,
+          "layoutUs": 459.78,
+          "styleUs": 817.5,
+          "scriptUs": 1320.64,
+          "taskUs": 4729.46
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 497.14,
+          "styleUs": 892.74,
+          "scriptUs": 1585.52,
+          "taskUs": 5294.28
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 628.66,
+          "styleUs": 1120.02,
+          "scriptUs": 1854.7,
+          "taskUs": 6628.76
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 832.64,
+          "styleUs": 1292.38,
+          "scriptUs": 2709.02,
+          "taskUs": 9619.300000000001
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1169.4199999999998,
+          "styleUs": 2084.42,
+          "scriptUs": 3843.94,
+          "taskUs": 13411.52
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1974.78,
+          "styleUs": 2312.2,
+          "scriptUs": 4598.4,
+          "taskUs": 19637.18
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 938.3,
+          "styleUs": 1710.2,
+          "scriptUs": 2872.5,
+          "taskUs": 10835.42
+        }
+      ],
+      "control": [
+        {
+          "layouts": 250,
+          "layoutUs": 453.88,
+          "styleUs": 809.7399999999999,
+          "scriptUs": 1367.82,
+          "taskUs": 4732.88
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 479.6,
+          "styleUs": 832.2,
+          "scriptUs": 1375.48,
+          "taskUs": 4894.24
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 647.1199999999999,
+          "styleUs": 1117.76,
+          "scriptUs": 2305.6,
+          "taskUs": 7120.86
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 698.98,
+          "styleUs": 1096.9,
+          "scriptUs": 2102.62,
+          "taskUs": 7404.74
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1411.1,
+          "styleUs": 2351.1400000000003,
+          "scriptUs": 4063.54,
+          "taskUs": 15199.62
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 1772,
+          "styleUs": 2138.82,
+          "scriptUs": 5371.2,
+          "taskUs": 17879.559999999998
+        },
+        {
+          "layouts": 250,
+          "layoutUs": 908.62,
+          "styleUs": 1507.54,
+          "scriptUs": 2699.42,
+          "taskUs": 10128.26
+        }
+      ]
+    }
+  },
+  {
+    "aa": "in the page: driver alone, 300 moves, 20 items, no behavior",
+    "flagged": false,
+    "verdicts": [
+      {
+        "against": "base",
+        "measure": "scriptUs",
+        "result": "no difference shown: higher in 4 of 7, median 0 µs, A/A bound 11 µs",
+        "differences": [-1, 0, 1, 0, 1, -1, 10],
+        "aa": [-1, 0, 0, 1, -2, -1, 11],
+        "higher": 4,
+        "lower": 3,
+        "median": 0,
+        "bound": 11
+      },
+      {
+        "against": "base",
+        "measure": "taskUs",
+        "result": "no difference shown: higher in 1 of 7, median -37 µs, A/A bound 103 µs",
+        "differences": [-37, -25, -26, -43, -125, -97, 57],
+        "aa": [-29, -18, -26, 12, -99, -19, 103],
+        "higher": 1,
+        "lower": 6,
+        "median": -37,
+        "bound": 103
+      }
+    ],
+    "raw": {
+      "production": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 5.213333333333333,
+          "taskUs": 191.70666666666668
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 5.836666666666668,
+          "taskUs": 205.80333333333334
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 8.283333333333333,
+          "taskUs": 342.3666666666667
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 8.6,
+          "taskUs": 335.69333333333327
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 10.273333333333333,
+          "taskUs": 513.0666666666667
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 7.71,
+          "taskUs": 643.8933333333332
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 19.886666666666667,
+          "taskUs": 540.2666666666667
+        }
+      ],
+      "base": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 5.933333333333334,
+          "taskUs": 228.36
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 6.316666666666666,
+          "taskUs": 230.45999999999995
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 7.44,
+          "taskUs": 368.80333333333334
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 8.15,
+          "taskUs": 378.6933333333334
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 9.526666666666667,
+          "taskUs": 637.83
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 9.02,
+          "taskUs": 740.55
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 9.596666666666666,
+          "taskUs": 483.30666666666656
+        }
+      ],
+      "control": [
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 5.763333333333333,
+          "taskUs": 221.13000000000005
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 6.156666666666667,
+          "taskUs": 223.50333333333333
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 8.33,
+          "taskUs": 368.1233333333334
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 7.613333333333333,
+          "taskUs": 323.9
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 12.2,
+          "taskUs": 612.0166666666667
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 9.153333333333334,
+          "taskUs": 663.1166666666667
+        },
+        {
+          "layouts": 0,
+          "layoutUs": 0,
+          "styleUs": 0,
+          "scriptUs": 8.963333333333333,
+          "taskUs": 437.60333333333335
+        }
+      ]
+    }
+  }
+]

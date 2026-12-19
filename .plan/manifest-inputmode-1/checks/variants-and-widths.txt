@@ -1,0 +1,47 @@
+# probes/variants-and-widths.ts.txt on the site built at 571289a00, read on 2026-12-17.
+# A row of variants is listed when two of its instances draw alike. mx-search-bar has display: contents, so its host has no box.
+
+## chromium
+
+360px menus: mx-select in playground-instance: host 111.3, label from 16.0 to 41.9
+360px menus: mx-select in variant-instance: host 111.3, label from 16.0 to 41.9
+360px search: mx-search-bar in playground-instance: host 0.0
+360px text-fields: mx-text-field in playground-instance: host 33.0, label from 16.0 to 58.1
+360px text-fields: mx-text-field in variant-instance: host 33.0, label from 16.0 to 58.1
+icon-buttons: Shape: 2 distinct drawings of 3
+1280px menus: mx-select in playground-instance: host 111.3, label from 16.0 to 41.9
+1280px menus: mx-select in variant-instance: host 111.3, label from 16.0 to 41.9
+1280px search: mx-search-bar in playground-instance: host 0.0
+text-fields: Inputmode: 1 distinct drawings of 9
+1280px text-fields: mx-text-field in playground-instance: host 33.0, label from 16.0 to 58.1
+1280px text-fields: mx-text-field in variant-instance: host 33.0, label from 16.0 to 58.1
+
+## firefox
+
+360px menus: mx-select in playground-instance: host 111.3, label from 16.0 to 41.9
+360px menus: mx-select in variant-instance: host 111.3, label from 16.0 to 41.9
+360px search: mx-search-bar in playground-instance: host 0.0
+360px text-fields: mx-text-field in playground-instance: host 32.0, label from 16.0 to 58.1
+360px text-fields: mx-text-field in variant-instance: host 32.0, label from 16.0 to 58.1
+icon-buttons: Shape: 2 distinct drawings of 3
+1280px menus: mx-select in playground-instance: host 111.3, label from 16.0 to 41.9
+1280px menus: mx-select in variant-instance: host 111.3, label from 16.0 to 41.9
+1280px search: mx-search-bar in playground-instance: host 0.0
+text-fields: Inputmode: 3 distinct drawings of 9
+1280px text-fields: mx-text-field in playground-instance: host 32.0, label from 16.0 to 58.1
+1280px text-fields: mx-text-field in variant-instance: host 32.0, label from 16.0 to 58.1
+
+## webkit
+
+360px menus: mx-select in playground-instance: host 111.3, label from 16.0 to 41.9
+360px menus: mx-select in variant-instance: host 111.3, label from 16.0 to 41.9
+360px search: mx-search-bar in playground-instance: host 0.0
+360px text-fields: mx-text-field in playground-instance: host 33.0, label from 16.0 to 58.1
+360px text-fields: mx-text-field in variant-instance: host 33.0, label from 16.0 to 58.1
+icon-buttons: Shape: 2 distinct drawings of 3
+1280px menus: mx-select in playground-instance: host 111.3, label from 16.0 to 41.9
+1280px menus: mx-select in variant-instance: host 111.3, label from 16.0 to 41.9
+1280px search: mx-search-bar in playground-instance: host 0.0
+text-fields: Inputmode: 1 distinct drawings of 9
+1280px text-fields: mx-text-field in playground-instance: host 33.0, label from 16.0 to 58.1
+1280px text-fields: mx-text-field in variant-instance: host 33.0, label from 16.0 to 58.1

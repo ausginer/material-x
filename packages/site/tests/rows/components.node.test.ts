@@ -48,6 +48,11 @@ import {
   hasClass,
   textOf,
 } from '../support/spec.ts';
+import {
+  findCutPreviews,
+  readTileLayout,
+  readTiles,
+} from '../support/tiles.ts';
 
 const SITE = resolve(import.meta.dirname, '../..');
 const MATERIAL_X = resolve(SITE, '../material-x');
@@ -116,26 +121,6 @@ const pages = new Map(
 const text = (node: Element5) => textOf(node).replaceAll(/\s+/gu, ' ').trim();
 const byClass = (node: DefaultTreeAdapterMap['parentNode'], name: string) =>
   findAll(node, (element) => hasClass(element, name));
-
-/** Each tile under `node`, as the page draws it. */
-function readTiles(node: DefaultTreeAdapterMap['parentNode']) {
-  return byClass(node, 'tile').map((tile) => {
-    const status = byClass(tile, 'tile-status')[0]!;
-    const code = find(status, ({ tagName }) => tagName === 'code');
-    const tag = code ? text(code) : null;
-
-    return {
-      name: text(byClass(tile, 'tile-name')[0]!),
-      status: text(status)
-        .slice(0, tag ? -tag.length : undefined)
-        .trim(),
-      tag,
-      glyph: attribute(byClass(tile, 'glyph')[0]!, 'data-status'),
-      href: attribute(tile, 'href'),
-      preview: byClass(tile, 'tile-preview')[0]!,
-    };
-  });
-}
 
 /** The names of the sections of `address`'s page, in order. */
 const ids = (address: string) =>
@@ -564,87 +549,33 @@ describe('CP6: whole previews', () => {
       const page = await openComponents(width);
 
       try {
-        const cut = await page.evaluate(() => {
-          const found: string[] = [];
-
-          /** The boxes of the preview in `area` that aren't whole. */
-          const check = (
-            name: string,
-            area: DOMRect,
-            parent: Element | ShadowRoot,
-          ) => {
-            for (const element of parent.children) {
-              const box = element.getBoundingClientRect();
-              const { clipPath, display, overflowX, overflowY } =
-                getComputedStyle(element);
-
-              // A `display: contents` host has no box, and what it holds has.
-              if (
-                display !== 'contents' &&
-                !element.checkVisibility({ visibilityProperty: true })
-              ) {
-                continue;
-              }
-
-              if (
-                box.width > 0 &&
-                box.height > 0 &&
-                (box.left < area.left - 0.5 ||
-                  box.right > area.right + 0.5 ||
-                  box.top < area.top - 0.5 ||
-                  box.bottom > area.bottom + 0.5)
-              ) {
-                found.push(`${name}: ${element.localName} is outside`);
-              }
-
-              // An icon counts by its element's box: the rows load no icon
-              // font, and its name in letters is wider. An SVG's shapes are
-              // in its own viewport. A text clipped to nothing is read and not
-              // painted, as a badge's label.
-              if (element.matches('mx-icon, svg') || clipPath !== 'none') {
-                continue;
-              }
-
-              if (
-                (overflowX !== 'visible' &&
-                  element.scrollWidth > element.clientWidth + 1) ||
-                (overflowY !== 'visible' &&
-                  element.scrollHeight > element.clientHeight + 1)
-              ) {
-                found.push(`${name}: ${element.localName} cuts its content`);
-              }
-
-              if (element.shadowRoot) {
-                check(name, area, element.shadowRoot);
-              }
-
-              check(name, area, element);
-            }
-          };
-
-          for (const list of document.querySelectorAll('.tiles')) {
-            const column = Number.parseFloat(
-              getComputedStyle(list).gridTemplateColumns,
-            );
-
-            for (const tile of list.querySelectorAll('.tile')) {
-              const name = tile.querySelector('.tile-name')!.textContent.trim();
-              const preview = tile.querySelector('.tile-preview')!;
-
-              for (const each of [tile, ...tile.children]) {
-                if (each.getBoundingClientRect().width > column + 0.5) {
-                  found.push(`${name}: wider than its column`);
-                }
-              }
-
-              check(name, preview.getBoundingClientRect(), preview);
-            }
-          }
-
-          return found;
-        });
+        const cut = await findCutPreviews(page, '.tiles');
 
         expect(cut).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should give each card its cell's box, 12px from the next card in both directions, at ${width}px (#816)`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        const { misfit, columns, rows, wrapped } = await readTileLayout(
+          page,
+          '.tiles',
+        );
+
+        expect(misfit).toEqual([]);
+        expect(rows.length).toBeGreaterThan(0);
+        expect(new Set([...columns, ...rows])).toEqual(new Set([12]));
+
+        // A row of four with a name on two lines, whose other cards would
+        // otherwise end above it.
+        if (width === 1280) {
+          expect(wrapped.length).toBeGreaterThan(0);
+          expect(columns.length).toBeGreaterThan(0);
+        }
       } finally {
         await page.context().close();
       }
@@ -1259,6 +1190,20 @@ describe('CC7: variants', () => {
         name,
       ).toEqual(['Playground', 'Tokens', 'Accessibility']);
     }
+  });
+
+  it('should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747)', () => {
+    expect(ids('components/text-fields')).toEqual([
+      'playground',
+      'tokens',
+      'accessibility',
+    ]);
+    expect(
+      findAll(
+        pages.get('components/text-fields')!,
+        ({ tagName }) => tagName === 'mx-link-tab',
+      ).map(text),
+    ).toEqual(['Playground', 'Tokens', 'Accessibility']);
   });
 });
 
@@ -1900,9 +1845,9 @@ type InstancePress = Readonly<{
 }>;
 
 const pressOn =
-  (selector: string, at = 0) =>
+  (selector: string, at = 0, options?: Parameters<Locator['click']>[0]) =>
   (page: Page): Promise<void> =>
-    page.locator(`.playground-instance ${selector}`).nth(at).click();
+    page.locator(`.playground-instance ${selector}`).nth(at).click(options);
 
 const item = (selected: boolean) =>
   `<mx-navigation-item href="#playground"${selected ? ' selected' : ''}>`;
@@ -1962,7 +1907,10 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
     {
       press: async (page) => {
         await pressOn('mx-select')(page);
-        await pressOn('mx-option', 1)(page);
+        // The option is in the window, and its menu is still growing. Playwright
+        // scrolls the page when it tries such a press again, and Chromium moves
+        // the menu a frame later, so the press would miss the option (#826).
+        await pressOn('mx-option', 1, { scroll: 'none' })(page);
       },
       changes: [
         [
@@ -2179,6 +2127,121 @@ describe('CC16: width', () => {
 
           expect(widths.length, path).toBeGreaterThanOrEqual(count);
           expect(Math.min(...widths), path).toBeGreaterThanOrEqual(120);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe("#824: the playground's text field", () => {
+  const TEXT_FIELDS = 'components/text-fields';
+  const FIELD = '.playground-instance > mx-text-field';
+
+  it('should give the field no width in the markup or in the code', () => {
+    const document = pages.get(TEXT_FIELDS)!;
+    const field = find(
+      byClass(document, 'playground-instance')[0]!,
+      ({ tagName }) => tagName === 'mx-text-field',
+    )!;
+
+    expect(attribute(field, 'style')).toBeUndefined();
+    expect(textOf(byClass(document, 'code-block')[0]!)).not.toMatch(
+      /style|width/u,
+    );
+  });
+
+  for (const width of [360, 1280]) {
+    it(`should keep the field one width of at least 200px inside its area, with its label inside it, empty, typed and outlined, at ${width}px`, async () => {
+      const page = await openComponents(width, { path: `${TEXT_FIELDS}/` });
+      const field = page.locator(FIELD);
+      const outlined = page.locator(
+        '.control mx-switch[data-attribute="outlined"]',
+      );
+      /**
+       * The field's width, its area's content width, and whether its label is
+       * inside it from side to side, once the label's transitions have ended.
+       * An outlined field's floating label sits on the top of its outline.
+       */
+      const read = async (state: string) => ({
+        state,
+        ...(await field.evaluate(async (element) => {
+          await new Promise((resolve) => {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(resolve);
+            });
+          });
+          await Promise.all(
+            document
+              .getAnimations()
+              .filter(
+                (animation) =>
+                  animation.effect?.getComputedTiming().endTime !== Infinity,
+              )
+              .map((animation) => animation.finished.catch(() => null)),
+          );
+
+          const area = element.parentElement!;
+          const { paddingLeft, paddingRight } = getComputedStyle(area);
+          const box = element.getBoundingClientRect();
+          const label = element
+            .querySelector('[slot="label"]')!
+            .getBoundingClientRect();
+
+          return {
+            width: box.width,
+            area:
+              area.clientWidth -
+              Number.parseFloat(paddingLeft) -
+              Number.parseFloat(paddingRight),
+            labelInside:
+              label.width > 0 &&
+              label.left >= box.left - 0.5 &&
+              label.right <= box.right + 0.5,
+          };
+        })),
+      });
+
+      try {
+        await page.waitForFunction(() =>
+          ['mx-text-field', 'mx-switch'].every((name) =>
+            customElements.get(name),
+          ),
+        );
+
+        const readings = [await read('filled, empty')];
+        await field.locator('input').focus();
+
+        for (const typed of ['a', 'nn@example.com']) {
+          // oxlint-disable-next-line no-await-in-loop -- one letter at a time
+          await page.keyboard.type(typed);
+          // oxlint-disable-next-line no-await-in-loop -- read after the typing
+          readings.push(await read(`filled, typed ${typed}`));
+        }
+
+        await outlined.click();
+        readings.push(await read('outlined, typed'));
+        await field.locator('input').fill('');
+        await field.locator('input').blur();
+        readings.push(await read('outlined, empty'));
+        await outlined.click();
+        readings.push(await read('filled again, empty'));
+
+        const [first] = readings;
+
+        expect(first!.width).toBeGreaterThanOrEqual(200);
+
+        for (const reading of readings) {
+          expect(reading).toEqual({
+            state: reading.state,
+            width: first!.width,
+            area: first!.area,
+            labelInside: true,
+          });
+          expect(reading.width, reading.state).toBeLessThanOrEqual(
+            reading.area + 0.5,
+          );
         }
       } finally {
         await page.context().close();

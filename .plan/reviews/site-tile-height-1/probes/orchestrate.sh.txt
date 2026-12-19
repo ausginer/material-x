@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Review scratch: 30 runs of Home's PL-3 and SR2 per build, alone and with the rows project running beside them.
+set -u
+n=30
+use() { cd /workspaces/worktrees/h/packages/site && rm -rf ./dist && cp -a "/tmp/claude-1000/s/717011175899/scratchpad/dist-${1:?}" ./dist; }
+rm -rf /tmp/claude-1000/s/717011175899/scratchpad/repeat /tmp/claude-1000/s/717011175899/scratchpad/load
+for w in head main; do use "$w"; /tmp/claude-1000/s/717011175899/scratchpad/repeat.sh "$w-alone" "$n" > /dev/null; done
+for w in head main; do
+  use "$w"; rm -f /tmp/claude-1000/s/717011175899/scratchpad/load.stop
+  /tmp/claude-1000/s/717011175899/scratchpad/load.sh > /tmp/claude-1000/s/717011175899/scratchpad/load-$w.out 2>&1 &
+  lp=$!
+  sleep 20
+  /tmp/claude-1000/s/717011175899/scratchpad/repeat.sh "$w-load" "$n" > /dev/null
+  touch /tmp/claude-1000/s/717011175899/scratchpad/load.stop
+  wait "$lp"
+done
+use head
+for f in /tmp/claude-1000/s/717011175899/scratchpad/repeat/*/summary.txt; do echo "== $f"; cat "$f"; done
+cat /tmp/claude-1000/s/717011175899/scratchpad/load-*.out

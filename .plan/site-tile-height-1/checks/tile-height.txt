@@ -1,0 +1,619 @@
+# The tiles' boxes, 2026-12-17, by probes/tile-height.ts.txt.
+# "as it is": the build. "no grid": the same build with `display: flow-root` on
+# `.tile` and on the cards of `.neighbours`, in place of their `display: grid`.
+
+# 1. /components/, built at 3b6e73927, with Google's fonts:
+#    node tile-height.ts components/ fonts
+
+== chromium 158.0.8127.18
+as it is, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×36
+  cell's height past its card's: 8px ×36
+  between columns: none
+  between rows: 20px ×30
+as it is, 599px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×35, 32px ×1
+  cell's height past its card's: 8px ×35, 32px ×1
+  between columns: 12px ×17
+  between rows: 20px ×13
+as it is, 840px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×34, 32px ×2
+  cell's height past its card's: 8px ×34, 32px ×2
+  between columns: 12px ×22
+  between rows: 20px ×8
+as it is, 1280px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×32, 32px ×4
+  cell's height past its card's: 8px ×32, 32px ×4
+  between columns: 12px ×26
+  between rows: 20px ×4
+no grid, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: none
+  between rows: 12px ×30
+no grid, 599px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×17
+  between rows: 12px ×13
+no grid, 840px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×22
+  between rows: 12px ×8
+no grid, 1280px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×26
+  between rows: 12px ×4
+previous and next on /components/buttons/, past their cards: 0px ×2
+
+== firefox 159.0
+as it is, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×36
+  cell's height past its card's: 8px ×36
+  between columns: none
+  between rows: 20px ×30
+as it is, 599px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×35, 32px ×1
+  cell's height past its card's: 8px ×35, 32px ×1
+  between columns: 12px ×17
+  between rows: 20px ×13
+as it is, 840px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×34, 32px ×2
+  cell's height past its card's: 8px ×34, 32px ×2
+  between columns: 12px ×22
+  between rows: 20px ×8
+as it is, 1280px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×32, 32px ×4
+  cell's height past its card's: 8px ×32, 32px ×4
+  between columns: 12px ×26
+  between rows: 20px ×4
+no grid, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: none
+  between rows: 12px ×30
+no grid, 599px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×17
+  between rows: 12px ×13
+no grid, 840px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×22
+  between rows: 12px ×8
+no grid, 1280px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×26
+  between rows: 12px ×4
+previous and next on /components/buttons/, past their cards: 0px ×2
+
+== webkit 27.2
+as it is, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×36
+  cell's height past its card's: 8px ×36
+  between columns: none
+  between rows: 20px ×30
+as it is, 599px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×35, 32px ×1
+  cell's height past its card's: 8px ×35, 32px ×1
+  between columns: 12px ×17
+  between rows: 20px ×13
+as it is, 840px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×34, 32px ×2
+  cell's height past its card's: 8px ×34, 32px ×2
+  between columns: 12px ×22
+  between rows: 20px ×8
+as it is, 1280px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×32, 32px ×4
+  cell's height past its card's: 8px ×32, 32px ×4
+  between columns: 12px ×26
+  between rows: 20px ×4
+no grid, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: none
+  between rows: 12px ×30
+no grid, 599px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×17
+  between rows: 12px ×13
+no grid, 840px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×22
+  between rows: 12px ×8
+no grid, 1280px, 6 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×26
+  between rows: 12px ×4
+previous and next on /components/buttons/, past their cards: 0px ×2
+
+# 2. The same, with the fallback fonts: node tile-height.ts components/ no-fonts
+
+== chromium 158.0.8127.18
+as it is, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×36
+  cell's height past its card's: 8px ×36
+  between columns: none
+  between rows: 20px ×30
+as it is, 599px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×35, 32px ×1
+  cell's height past its card's: 8px ×35, 32px ×1
+  between columns: 12px ×17
+  between rows: 20px ×13
+as it is, 840px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×34, 32px ×2
+  cell's height past its card's: 8px ×34, 32px ×2
+  between columns: 12px ×22
+  between rows: 20px ×8
+as it is, 1280px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×32, 32px ×4
+  cell's height past its card's: 8px ×32, 32px ×4
+  between columns: 12px ×26
+  between rows: 20px ×4
+no grid, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: none
+  between rows: 12px ×30
+no grid, 599px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×17
+  between rows: 12px ×13
+no grid, 840px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×22
+  between rows: 12px ×8
+no grid, 1280px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×26
+  between rows: 12px ×4
+previous and next on /components/buttons/, past their cards: 0px ×2
+
+== firefox 159.0
+as it is, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×36
+  cell's height past its card's: 8px ×36
+  between columns: none
+  between rows: 20px ×30
+as it is, 599px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×35, 32px ×1
+  cell's height past its card's: 8px ×35, 32px ×1
+  between columns: 12px ×17
+  between rows: 20px ×13
+as it is, 840px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×34, 32px ×2
+  cell's height past its card's: 8px ×34, 32px ×2
+  between columns: 12px ×22
+  between rows: 20px ×8
+as it is, 1280px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×32, 32px ×4
+  cell's height past its card's: 8px ×32, 32px ×4
+  between columns: 12px ×26
+  between rows: 20px ×4
+no grid, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: none
+  between rows: 12px ×30
+no grid, 599px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×17
+  between rows: 12px ×13
+no grid, 840px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×22
+  between rows: 12px ×8
+no grid, 1280px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×26
+  between rows: 12px ×4
+previous and next on /components/buttons/, past their cards: 0px ×2
+
+== webkit 27.2
+as it is, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×36
+  cell's height past its card's: 8px ×36
+  between columns: none
+  between rows: 20px ×30
+as it is, 599px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×35, 32px ×1
+  cell's height past its card's: 8px ×35, 32px ×1
+  between columns: 12px ×17
+  between rows: 20px ×13
+as it is, 840px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×34, 32px ×2
+  cell's height past its card's: 8px ×34, 32px ×2
+  between columns: 12px ×22
+  between rows: 20px ×8
+as it is, 1280px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 8px ×32, 32px ×4
+  cell's height past its card's: 8px ×32, 32px ×4
+  between columns: 12px ×26
+  between rows: 20px ×4
+no grid, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: none
+  between rows: 12px ×30
+no grid, 599px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×17
+  between rows: 12px ×13
+no grid, 840px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×22
+  between rows: 12px ×8
+no grid, 1280px, 0 web fonts loaded
+  names on two lines: Floating action buttons (FABs)
+  tile's height past its card's: 0px ×36
+  cell's height past its card's: 0px ×36
+  between columns: 12px ×26
+  between rows: 12px ×4
+previous and next on /components/buttons/, past their cards: 0px ×2
+
+# 3. Home of #794, the build in the worktree of repo/site-home-1 at 95aaec64e,
+#    with Google's fonts: node tile-height.ts '' fonts <that build's dist>
+
+== chromium 158.0.8127.18
+as it is, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: none
+  between rows: 20px ×7
+as it is, 599px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 840px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 1280px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×6
+  between rows: 20px ×1
+no grid, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: none
+  between rows: 12px ×7
+no grid, 599px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 840px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 1280px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×6
+  between rows: 12px ×1
+
+== firefox 159.0
+as it is, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: none
+  between rows: 20px ×7
+as it is, 599px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 840px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 1280px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×6
+  between rows: 20px ×1
+no grid, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: none
+  between rows: 12px ×7
+no grid, 599px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 840px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 1280px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×6
+  between rows: 12px ×1
+
+== webkit 27.2
+as it is, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: none
+  between rows: 20px ×7
+as it is, 599px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 840px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 1280px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×6
+  between rows: 20px ×1
+no grid, 360px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: none
+  between rows: 12px ×7
+no grid, 599px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 840px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 1280px, 6 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×6
+  between rows: 12px ×1
+
+# 4. The same, with the fallback fonts: node tile-height.ts '' no-fonts <dist>
+
+== chromium 158.0.8127.18
+as it is, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: none
+  between rows: 20px ×7
+as it is, 599px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 840px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 1280px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×6
+  between rows: 20px ×1
+no grid, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: none
+  between rows: 12px ×7
+no grid, 599px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 840px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 1280px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×6
+  between rows: 12px ×1
+
+== firefox 159.0
+as it is, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: none
+  between rows: 20px ×7
+as it is, 599px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 840px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 1280px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×6
+  between rows: 20px ×1
+no grid, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: none
+  between rows: 12px ×7
+no grid, 599px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 840px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 1280px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×6
+  between rows: 12px ×1
+
+== webkit 27.2
+as it is, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: none
+  between rows: 20px ×7
+as it is, 599px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 840px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×4
+  between rows: 20px ×3
+as it is, 1280px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 8px ×8
+  cell's height past its card's: 8px ×8
+  between columns: 12px ×6
+  between rows: 20px ×1
+no grid, 360px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: none
+  between rows: 12px ×7
+no grid, 599px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 840px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×4
+  between rows: 12px ×3
+no grid, 1280px, 0 web fonts loaded
+  names on two lines: none
+  tile's height past its card's: 0px ×8
+  cell's height past its card's: 0px ×8
+  between columns: 12px ×6
+  between rows: 12px ×1

@@ -1,0 +1,171 @@
+# PK12's failure in Firefox (verify run 49555838769), read on 2026-12-16.
+
+# 1. Before the repair: Home with Violet Vibrant stored and the system dark, its
+# modules refused, 12 loads an engine (probes/pk12-frames.ts.txt). Each f entry
+# is a change of the checked swatch between frames: ms, the document's state, the
+# swatch, the count of the bar's text, the count of the element after the bar.
+# t holds the transitions that ran.
+firefox dark original N 12 withTransitions 12 staleFrame 6 transitionsWithoutStaleFrame 6
+{"f":[[414,"loading","green",1,0],[493,"interactive","violet",1,1]],"t":["rotate@493"],"run":0}
+{"f":[[123,"loading","green",1,0],[198,"complete","violet",1,1]],"t":["rotate@198"],"run":0}
+{"f":[[94,"interactive","violet",1,1]],"t":["rotate@144"],"run":0}
+{"f":[[78,"interactive","violet",1,1]],"t":["rotate@141"],"run":0}
+chromium dark original N 12 withTransitions 0 staleFrame 0 transitionsWithoutStaleFrame 0
+webkit dark original N 12 withTransitions 0 staleFrame 0 transitionsWithoutStaleFrame 0
+
+# 2. Before the repair: PK12's row on a page that arrives in parts.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows/site/firefox| tests/rows/picker.node.test.ts:1136 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+AssertionError: expected { seeds: [ 'green', 'violet' ], …(4) } to deeply equal { seeds: [ 'violet' ], …(4) }
+
+- Expected
++ Received
+
+  {
+-   "animations": [],
++   "animations": [
++     "span > span: rotate",
++     "mx-switch-button > button: --mx-adi",
++     "mx-switch-button > button: --mx-adj",
++     "mx-switch-button > button: background-color",
++     "mx-switch-button > button: color",
++     "mx-switch-button > div: background-color",
++     "mx-switch > span: left",
++     "mx-switch > span: --mx-jx",
++     "mx-switch > span: --mx-jy",
++     "mx-switch > div: background-color",
++   ],
+    "schemes": [
++     "light",
+      "dark",
+    ],
+    "seeds": [
++     "green",
+      "violet",
+    ],
+    "texts": [
++     "#63A002 · Tonal spot",
+      "#8A4DFF · Vibrant",
+    ],
+    "variants": [
++     "tonal-spot",
+      "vibrant",
+    ],
+  }
+
+ ❯ tests/rows/picker.node.test.ts:1212:12
+    1210|           texts: shown('texts').filter((text) => text !== ''),
+    1211|           animations: shown('animations'),
+    1212|         }).toEqual({
+       |            ^
+    1213|           seeds: ['violet'],
+    1214|           variants: ['vibrant'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |rows/site/webkit| tests/rows/picker.node.test.ts:1136 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+AssertionError: expected { seeds: [ 'green', 'violet' ], …(4) } to deeply equal { seeds: [ 'violet' ], …(4) }
+
+- Expected
++ Received
+
+  {
+-   "animations": [],
++   "animations": [
++     "span > span: rotate",
++     "mx-switch-button > button: --mx-adi",
++     "mx-switch-button > button: --mx-adj",
++     "mx-switch > span: left",
++     "mx-switch > span: --mx-jx",
++     "mx-switch > span: --mx-jy",
++   ],
+    "schemes": [
++     "light",
+      "dark",
+    ],
+    "seeds": [
++     "green",
+      "violet",
+    ],
+    "texts": [
++     "#63A002 · Tonal spot",
+      "#8A4DFF · Vibrant",
+    ],
+    "variants": [
++     "tonal-spot",
+      "vibrant",
+    ],
+  }
+
+ ❯ tests/rows/picker.node.test.ts:1212:12
+    1210|           texts: shown('texts').filter((text) => text !== ''),
+    1211|           animations: shown('animations'),
+    1212|         }).toEqual({
+       |            ^
+    1213|           seeds: ['violet'],
+    1214|           variants: ['vibrant'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |rows/site| tests/rows/picker.node.test.ts:1136 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+AssertionError: expected { seeds: [ 'green', 'violet' ], …(4) } to deeply equal { seeds: [ 'violet' ], …(4) }
+
+- Expected
++ Received
+
+  {
+-   "animations": [],
++   "animations": [
++     "span > span: rotate",
++     "mx-switch-button > button: background-color",
++     "mx-switch-button > button: --mx-adi",
++     "mx-switch-button > button: --mx-adj",
++     "mx-switch-button > button: color",
++     "mx-switch-button > div: background-color",
++     "mx-switch > span: left",
++     "mx-switch > span: --mx-jx",
++     "mx-switch > span: --mx-jy",
++     "mx-switch > div: background-color",
++   ],
+    "schemes": [
++     "light",
+      "dark",
+    ],
+    "seeds": [
++     "green",
+      "violet",
+    ],
+    "texts": [
++     "#63A002 · Tonal spot",
+      "#8A4DFF · Vibrant",
+    ],
+    "variants": [
++     "tonal-spot",
+      "vibrant",
+    ],
+  }
+
+ ❯ tests/rows/picker.node.test.ts:1212:12
+    1210|           texts: shown('texts').filter((text) => text !== ''),
+    1211|           animations: shown('animations'),
+    1212|         }).toEqual({
+       |            ^
+    1213|           seeds: ['violet'],
+    1214|           variants: ['vibrant'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  3 failed | 15 passed | 120 skipped (138)
+   Start at  06:13:54
+   Duration  123.97s (tests 93%, import 5%, transform 2%)
+
+error: recipe `test` failed on line 66 with exit code 1
+
+# 3. After the repair: pairs of the held and the defined bar, compared as PNG
+# bytes (probes/pk12-pairs.ts.txt).
+firefox  pairs 40 bad 0
+chromium pairs 40 bad 0
+webkit   pairs 40 bad 0

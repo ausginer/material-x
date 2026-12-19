@@ -506,21 +506,20 @@ describe('mx-switch focus indicator contract', () => {
   // SW-T10 (`RD-93` property 12). Playwright emulates forced colours in
   // Chromium and Firefox, not WebKit. The switch connects first: WebKit keeps
   // a shared sheet's media result when no connected shadow root uses it.
-  it.skipIf(server.browser === 'webkit' || server.provider !== 'playwright')(
-    'should outline the focused track in Highlight in forced colours',
-    async () => {
-      const element = createSwitch('unselected');
-      await commands.emulateForcedColors(true);
+  describe.skipIf(server.browser === 'webkit')(
+    'in forced colours',
+    { tags: ['playwright'] },
+    () => {
+      it('should outline the focused track in Highlight', async () => {
+        const element = createSwitch('unselected');
+        await commands.emulateForcedColors(true);
 
-      try {
         await enter(element, 'focused');
 
         expect(getComputedStyle(element).outlineColor).toBe(
           resolveComputed('color', 'Highlight'),
         );
-      } finally {
-        await commands.emulateForcedColors(false);
-      }
+      });
     },
   );
 

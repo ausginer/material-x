@@ -1,0 +1,40 @@
+# #747 property 3: the Text fields page without inputmode
+# packages/site, tests/rows/components.node.test.ts, Chromium. Each run builds material-x and the site.
+# Both runs are on 92b2ed886 with the new row. 92b2ed886 is the branch merged with main at f5e56f7be.
+
+## the entry as at 571289a00: omitted is ['type', 'required']. The new row alone
+   ❯ CC7: variants (4)
+     × should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747) 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1264 > CC7: variants > should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747)
+AssertionError: expected [ 'playground', 'variants', …(2) ] to deeply equal [ 'playground', 'tokens', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "playground",
++   "variants",
+    "tokens",
+    "accessibility",
+  ]
+
+ ❯ tests/rows/components.node.test.ts:1265:43
+    1263|
+    1264|   it('should give no Variants to the text field, whose inputmode chang…
+    1265|     expect(ids('components/text-fields')).toEqual([
+       |                                           ^
+    1266|       'playground',
+    1267|       'tokens',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 109 skipped (110)
+
+## omitted is ['type', 'inputmode', 'required']. The whole file
+ Test Files  1 passed (1)
+      Tests  110 passed (110)

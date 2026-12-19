@@ -1,0 +1,232 @@
+# The repair of #838, read on 2026-12-17
+#
+# The repair is commit 6c3128bcd. Readings 1 to 3 are of a build of it merged with main at 16b3ec282.
+# Reading 4 is of builds of 6c3128bcd itself, each with one change.
+#
+# Notes for the finding:
+# - The style sheet's headline-large needs the theme's type roles to have it. main at c71a1d9f7 didn't, and #794 added
+#   it, so the trials in spec-width.txt, of a build of #794's branch, read a title of 32px. Without the role the title
+#   falls back to 16px, and no width shows it. So the row also reads the title's size.
+# - The row loads the site's fonts. openSpec refuses them, and with the fallback fonts the Buttons page at c71a1d9f7's
+#   styles isn't wider than the window at 600px and 840px.
+# - The title's rule also covers /spec/ itself, whose title, "Spec", fits at any size.
+# - The title takes its role's tracking as well as its size and line height.
+
+# 1. The witness, unmutated: chromium 6 of 6, firefox 6 of 6, webkit 6 of 6 pass
+
+# 2. The 80 pages. Probe: ../probes/spec-width.ts.txt. "as built" is the repair; the other lines are the probe's trials on it.
+
+# chromium, 80 pages
+as built at 320px: 0 pages wider than the window
+as built at 360px: 0 pages wider than the window
+as built at 412px: 0 pages wider than the window
+as built at 599px: 0 pages wider than the window
+as built at 600px: 0 pages wider than the window
+as built at 839px: 0 pages wider than the window
+as built at 840px: 0 pages wider than the window
+as built at 1024px: 0 pages wider than the window
+as built at 1199px: 0 pages wider than the window
+as built at 1280px: 0 pages wider than the window
+words break, titles display-medium under 600px at 320px: 3 pages wider than the window, by 1px to 63px; the widest: spec/foundations/layout/bidirectionality-rtl/ 63, spec/styles/color/advanced/ 62, spec/foundations/content-design/notifications/ 2
+words break, titles display-medium under 600px at 360px: 2 pages wider than the window, by 1px to 23px; the widest: spec/foundations/layout/bidirectionality-rtl/ 23, spec/styles/color/advanced/ 22
+what is past the window as built, with the number of pages:
+tables whose width a trial changes, over all pages and widths: {"words break":0,"words break, in tables too (anywhere)":1421,"words break, titles display-medium under 600px":0,"words break, titles display-small under 600px":0,"words break, titles headline-large under 600px":0,"words break, titles headline-large under 600px and display-medium under 1200px":0}
+pages still wider with a trial:
+the widest words of titles at 320px, in px: customizations 252, Bidirectionality 252, Notifications 210, Components 205, Customizing 203, components 203, Foundations 202, Breakpoints 198, Typography 194, Navigation 176, Navigation 176, immersive 171, indicators 166, Canonical 163
+the title: 32px/40px, room 272px
+# firefox, 80 pages
+as built at 320px: 0 pages wider than the window
+as built at 360px: 0 pages wider than the window
+as built at 412px: 0 pages wider than the window
+as built at 599px: 0 pages wider than the window
+as built at 600px: 0 pages wider than the window
+as built at 839px: 0 pages wider than the window
+as built at 840px: 0 pages wider than the window
+as built at 1024px: 0 pages wider than the window
+as built at 1199px: 0 pages wider than the window
+as built at 1280px: 0 pages wider than the window
+words break, titles display-medium under 600px at 320px: 3 pages wider than the window, by 1px to 63px; the widest: spec/foundations/layout/bidirectionality-rtl/ 63, spec/styles/color/advanced/ 62, spec/foundations/content-design/notifications/ 2
+words break, titles display-medium under 600px at 360px: 2 pages wider than the window, by 1px to 23px; the widest: spec/foundations/layout/bidirectionality-rtl/ 23, spec/styles/color/advanced/ 22
+what is past the window as built, with the number of pages:
+tables whose width a trial changes, over all pages and widths: {"words break":0,"words break, in tables too (anywhere)":1418,"words break, titles display-medium under 600px":0,"words break, titles display-small under 600px":0,"words break, titles headline-large under 600px":0,"words break, titles headline-large under 600px and display-medium under 1200px":0}
+pages still wider with a trial:
+the widest words of titles at 320px, in px: customizations 252, Bidirectionality 252, Notifications 210, Components 205, Customizing 203, components 203, Foundations 202, Breakpoints 198, Typography 194, Navigation 176, Navigation 176, immersive 171, indicators 166, Canonical 163
+the title: 32px/40px, room 272px
+# webkit, 80 pages
+as built at 320px: 0 pages wider than the window
+as built at 360px: 0 pages wider than the window
+as built at 412px: 0 pages wider than the window
+as built at 599px: 0 pages wider than the window
+as built at 600px: 0 pages wider than the window
+as built at 839px: 0 pages wider than the window
+as built at 840px: 0 pages wider than the window
+as built at 1024px: 0 pages wider than the window
+as built at 1199px: 0 pages wider than the window
+as built at 1280px: 0 pages wider than the window
+words break, titles display-medium under 600px at 320px: 2 pages wider than the window, by 1px to 48px; the widest: spec/styles/color/advanced/ 48, spec/foundations/layout/bidirectionality-rtl/ 46
+words break, titles display-medium under 600px at 360px: 2 pages wider than the window, by 1px to 8px; the widest: spec/styles/color/advanced/ 8, spec/foundations/layout/bidirectionality-rtl/ 6
+what is past the window as built, with the number of pages:
+tables whose width a trial changes, over all pages and widths: {"words break":0,"words break, in tables too (anywhere)":1421,"words break, titles display-medium under 600px":0,"words break, titles display-small under 600px":0,"words break, titles headline-large under 600px":0,"words break, titles headline-large under 600px and display-medium under 1200px":0}
+pages still wider with a trial:
+the widest words of titles at 320px, in px: customizations 245, Bidirectionality 243, Notifications 204, Components 202, Foundations 199, components 199, Customizing 199, Breakpoints 192, Typography 189, Navigation 173, Navigation 173, immersive 166, Canonical 162, Designing 161
+the title: 32px/40px, room 272px
+
+# 3. The title's size / line height, on each side of the widths where it changes. Probe: ../probes/title-size.ts.txt
+
+# chromium, 80 pages
+599px: 32px/40px, tracking normal: 80 pages
+600px: 45px/52px, tracking normal: 80 pages
+1199px: 45px/52px, tracking normal: 80 pages
+1200px: 57px/64px, tracking -0.25px: 80 pages
+1280px: 57px/64px, tracking -0.25px: 80 pages
+# firefox, 80 pages
+599px: 32px/40px, tracking normal: 80 pages
+600px: 45px/52px, tracking normal: 80 pages
+1199px: 45px/52px, tracking normal: 80 pages
+1200px: 57px/64px, tracking -0.25px: 80 pages
+1280px: 57px/64px, tracking -0.25px: 80 pages
+# webkit, 80 pages
+599px: 32px/40px, tracking normal: 80 pages
+600px: 45px/52px, tracking normal: 80 pages
+1199px: 45px/52px, tracking normal: 80 pages
+1200px: 57px/64px, tracking -0.25px: 80 pages
+1280px: 57px/64px, tracking -0.25px: 80 pages
+
+# 4. The witness under each partial repair, with what differs from the expected reading in each row that fails.
+# The row was run with MX_TEST_ENGINES=chromium,firefox,webkit. titleSize is the title's size alone.
+
+## unmutated: exit 0, Tests  18 passed | 117 skipped (135)
+
+
+## the styles of c71a1d9f7: exit 1, Tests  18 failed | 117 skipped (135)
+chromium components/buttons 320px: documentOverflow, text, titleSize
+chromium components/buttons 600px: documentOverflow, text, titleSize
+chromium components/buttons 840px: documentOverflow, text, titleSize
+chromium foundations/layout/bidirectionality-rtl 320px: documentOverflow, text, titleSize, title
+chromium foundations/layout/bidirectionality-rtl 600px: text, titleSize
+chromium foundations/layout/bidirectionality-rtl 840px: documentOverflow, text, titleSize, title
+firefox components/buttons 320px: documentOverflow, text, titleSize
+firefox components/buttons 600px: documentOverflow, text, titleSize
+firefox components/buttons 840px: documentOverflow, text, titleSize
+firefox foundations/layout/bidirectionality-rtl 320px: documentOverflow, text, titleSize, title
+firefox foundations/layout/bidirectionality-rtl 600px: text, titleSize
+firefox foundations/layout/bidirectionality-rtl 840px: documentOverflow, text, titleSize, title
+webkit components/buttons 320px: documentOverflow, text, titleSize
+webkit components/buttons 600px: documentOverflow, text, titleSize
+webkit components/buttons 840px: documentOverflow, text, titleSize
+webkit foundations/layout/bidirectionality-rtl 320px: documentOverflow, text, titleSize, title
+webkit foundations/layout/bidirectionality-rtl 600px: text, titleSize
+webkit foundations/layout/bidirectionality-rtl 840px: documentOverflow, text, titleSize, title
+
+## the titles alone: exit 1, Tests  18 failed | 117 skipped (135)
+chromium components/buttons 320px: documentOverflow, text
+chromium components/buttons 600px: documentOverflow, text
+chromium components/buttons 840px: documentOverflow, text
+chromium foundations/layout/bidirectionality-rtl 320px: documentOverflow, text
+chromium foundations/layout/bidirectionality-rtl 600px: text
+chromium foundations/layout/bidirectionality-rtl 840px: documentOverflow, text
+firefox components/buttons 320px: documentOverflow, text
+firefox components/buttons 600px: documentOverflow, text
+firefox components/buttons 840px: documentOverflow, text
+firefox foundations/layout/bidirectionality-rtl 320px: documentOverflow, text
+firefox foundations/layout/bidirectionality-rtl 600px: text
+firefox foundations/layout/bidirectionality-rtl 840px: documentOverflow, text
+webkit components/buttons 320px: documentOverflow, text
+webkit components/buttons 600px: documentOverflow, text
+webkit components/buttons 840px: documentOverflow, text
+webkit foundations/layout/bidirectionality-rtl 320px: documentOverflow, text
+webkit foundations/layout/bidirectionality-rtl 600px: text
+webkit foundations/layout/bidirectionality-rtl 840px: documentOverflow, text
+
+## the breaks alone: exit 1, Tests  18 failed | 117 skipped (135)
+chromium components/buttons 320px: titleSize
+chromium components/buttons 600px: titleSize
+chromium components/buttons 840px: titleSize
+chromium foundations/layout/bidirectionality-rtl 320px: documentOverflow, titleSize, title
+chromium foundations/layout/bidirectionality-rtl 600px: titleSize
+chromium foundations/layout/bidirectionality-rtl 840px: documentOverflow, titleSize, title
+firefox components/buttons 320px: titleSize
+firefox components/buttons 600px: titleSize
+firefox components/buttons 840px: titleSize
+firefox foundations/layout/bidirectionality-rtl 320px: documentOverflow, titleSize, title
+firefox foundations/layout/bidirectionality-rtl 600px: titleSize
+firefox foundations/layout/bidirectionality-rtl 840px: documentOverflow, titleSize, title
+webkit components/buttons 320px: titleSize
+webkit components/buttons 600px: titleSize
+webkit components/buttons 840px: titleSize
+webkit foundations/layout/bidirectionality-rtl 320px: documentOverflow, titleSize, title
+webkit foundations/layout/bidirectionality-rtl 600px: titleSize
+webkit foundations/layout/bidirectionality-rtl 840px: titleSize, title
+
+## the title's words broken, at its size at c71a1d9f7: exit 1, Tests  18 failed | 117 skipped (135)
+chromium components/buttons 320px: titleSize
+chromium components/buttons 600px: titleSize
+chromium components/buttons 840px: titleSize
+chromium foundations/layout/bidirectionality-rtl 320px: titleSize, title
+chromium foundations/layout/bidirectionality-rtl 600px: titleSize
+chromium foundations/layout/bidirectionality-rtl 840px: titleSize, title
+firefox components/buttons 320px: titleSize
+firefox components/buttons 600px: titleSize
+firefox components/buttons 840px: titleSize
+firefox foundations/layout/bidirectionality-rtl 320px: titleSize, title
+firefox foundations/layout/bidirectionality-rtl 600px: titleSize
+firefox foundations/layout/bidirectionality-rtl 840px: titleSize, title
+webkit components/buttons 320px: titleSize
+webkit components/buttons 600px: titleSize
+webkit components/buttons 840px: titleSize
+webkit foundations/layout/bidirectionality-rtl 320px: titleSize, title
+webkit foundations/layout/bidirectionality-rtl 600px: titleSize
+webkit foundations/layout/bidirectionality-rtl 840px: titleSize, title
+
+## anywhere in place of break-word: exit 1, Tests  9 failed | 9 passed | 117 skipped (135)
+chromium components/buttons 320px: cells
+chromium components/buttons 600px: cells
+chromium components/buttons 840px: cells
+firefox components/buttons 320px: cells
+firefox components/buttons 600px: cells
+firefox components/buttons 840px: cells
+webkit components/buttons 320px: cells
+webkit components/buttons 600px: cells
+webkit components/buttons 840px: cells
+
+## overflow-x: hidden on main, alone: exit 1, Tests  18 failed | 117 skipped (135)
+chromium components/buttons 320px: text, titleSize
+chromium components/buttons 600px: text, titleSize
+chromium components/buttons 840px: text, titleSize
+chromium foundations/layout/bidirectionality-rtl 320px: text, titleSize, title
+chromium foundations/layout/bidirectionality-rtl 600px: text, titleSize
+chromium foundations/layout/bidirectionality-rtl 840px: text, titleSize, title
+firefox components/buttons 320px: text, titleSize
+firefox components/buttons 600px: text, titleSize
+firefox components/buttons 840px: text, titleSize
+firefox foundations/layout/bidirectionality-rtl 320px: text, titleSize, title
+firefox foundations/layout/bidirectionality-rtl 600px: text, titleSize
+firefox foundations/layout/bidirectionality-rtl 840px: text, titleSize, title
+webkit components/buttons 320px: text, titleSize
+webkit components/buttons 600px: text, titleSize
+webkit components/buttons 840px: text, titleSize
+webkit foundations/layout/bidirectionality-rtl 320px: text, titleSize, title
+webkit foundations/layout/bidirectionality-rtl 600px: text, titleSize
+webkit foundations/layout/bidirectionality-rtl 840px: text, titleSize, title
+
+## the theme without headline-large: exit 1, Tests  6 failed | 12 passed | 117 skipped (135)
+chromium components/buttons 320px: titleSize
+chromium foundations/layout/bidirectionality-rtl 320px: titleSize
+firefox components/buttons 320px: titleSize
+firefox foundations/layout/bidirectionality-rtl 320px: titleSize
+webkit components/buttons 320px: titleSize
+webkit foundations/layout/bidirectionality-rtl 320px: titleSize
+
+# 5. The repair of the review's reviewer-1, read on 2026-12-19 in Chromium, of a build of 31942da4f with the repair:
+#    overflow-wrap: break-word on .spec-index, so the address of the notice on /spec/ breaks. The review is
+#    ../../reviews/spec-page-width-1/feature-proof-claude.md. The row now also opens /spec/ at 320px, 600px and 840px,
+#    clicks the notice's summary, and reads the words of .spec-index against its column. Firefox and WebKit are CI's.
+
+## the repair: exit 0, Tests  9 passed | 39 skipped (48)
+## the whole file with the repair: Tests  48 passed (48)
+## without the repair's declaration: exit 1, Tests  1 failed | 8 passed | 39 skipped (48)
+chromium /spec/ 320px: documentOverflow 16, text ["4.0" past the column]
+
+## the review's range probe (../../reviews/spec-page-width-1/probes/range.ts.txt) with the repair, 320px to 420px
+chromium /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px

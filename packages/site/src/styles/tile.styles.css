@@ -1,0 +1,96 @@
+/*
+ * A component's tile (`repo:RD-172` property 5), which the Components page and
+ * Home draw. The element keeps its own display, so the card that its link draws
+ * fills the cell of the list (#816).
+ */
+
+.tile {
+  --md-card-container-color: var(--md-sys-color-surface-container);
+  --md-card-padding-block: 8px 12px;
+  --md-card-padding-inline: 8px;
+}
+
+/* Neither the preview nor the tag widens the tile past its column. */
+.tile-preview,
+.tile-status {
+  contain: inline-size;
+}
+
+.tile-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: 136px;
+  margin-block-end: 8px;
+  padding: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background-color: var(--md-sys-color-surface-container-lowest);
+}
+
+/* A rail is taller than the area at its own size. */
+.tile-preview > mx-navigation-rail {
+  zoom: 0.65;
+}
+
+/* Elements that take their width from their container. */
+.tile-preview > :is(mx-linear-progress-indicator, mx-slider, mx-tabs) {
+  inline-size: 100%;
+}
+
+/* A component without a preview: its icon in a dashed outline. */
+.tile-placeholder {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  box-sizing: border-box;
+  border: 2px dashed var(--md-sys-color-outline);
+  border-radius: 50%;
+  color: var(--md-sys-color-on-surface-variant);
+
+  &::before {
+    content: attr(data-icon);
+    font-family: 'Material Symbols Outlined';
+    font-weight: 400;
+    line-height: 1;
+    font-feature-settings: 'liga';
+    margin: 0;
+    font-size: 24px;
+  }
+}
+
+.tile-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 4px;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+
+  .glyph {
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}
+
+.tile-status {
+  display: flex;
+  gap: 8px;
+  min-inline-size: 0;
+  padding-inline: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+
+  code {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

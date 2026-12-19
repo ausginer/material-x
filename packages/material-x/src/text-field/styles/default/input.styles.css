@@ -24,6 +24,7 @@ textarea.input {
   :host {
     --_active-indicator-opacity: initial;
     --_container-opacity: initial;
+    --_input-column-size: initial;
     --_input-text-opacity: initial;
     --_label-column-size: initial;
     --_label-text-opacity: initial;

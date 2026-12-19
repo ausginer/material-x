@@ -1,0 +1,243 @@
+# Readings of ../probes/parts.browser.test.ts.txt and ../probes/account.browser.test.ts.txt, 2026-12-17, in Playwright's engines, one at a time, by the architect.
+# Places are px from the element's inline start. A box is [start, end, top, height]; a text is [start, end].
+
+# The parts of the two text fields at 38c27be7c ("now"), and with the probe's scratch sheet ("with SHEET"). 300px wide, "Supporting text", "0/100" and the value "Ann".
+
+== chromium
+sweep: fields 7200, fields whose size, first row or texts differ by more than 0.1px with SHEET: 0, largest difference 0px
+::part(support) {} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[0,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {padding-inline:0} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[0,160.92,60,16],"support":[0,87.78],"counter":[250.06,284]}
+::part(support) {padding-inline-start:0} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[0,160.92,60,16],"support":[0,87.78],"counter":[250.06,284]}
+::part(support) {padding-inline-start:40px} in all four fields
+    now {"box":[16,188.92,60,16],"support":[56,143.78],"counter":[250.06,284]}
+    with SHEET {"box":[0,180.92,60,16],"support":[40,127.78],"counter":[250.06,284]}
+::part(support) {padding-inline-end:0} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[0,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {padding-inline-end:40px} in all four fields
+    now {"box":[16,188.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[0,188.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {text-align:end} in all four fields
+    now {"box":[16,168.92,60,16],"support":[81.14,168.92],"counter":[250.06,284]}
+    with SHEET {"box":[0,168.92,60,16],"support":[81.14,168.92],"counter":[250.06,284]}
+::part(support) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[141.03,174.97]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[250.06,284]}
+::part(counter) {} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline:0} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[176.92,300,60,16],"support":[16,103.78],"counter":[266.06,300]}
+::part(counter) {padding-inline-start:0} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline-start:40px} in all four fields
+    now {"box":[148.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[148.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline-end:0} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[176.92,300,60,16],"support":[16,103.78],"counter":[266.06,300]}
+::part(counter) {padding-inline-end:40px} in all four fields
+    now {"box":[148.92,284,60,16],"support":[16,103.78],"counter":[210.06,244]}
+    with SHEET {"box":[156.92,300,60,16],"support":[16,103.78],"counter":[226.06,260]}
+::part(counter) {text-align:end} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[16,103.78],"counter":[-24,-24]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[16,103.78],"counter":[-24,-24]}
+
+== firefox
+sweep: fields 7200, fields whose size, first row or texts differ by more than 0.1px with SHEET: 0, largest difference 0px
+::part(support) {} in all four fields
+    now {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[0,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {padding-inline:0} in all four fields
+    now {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[0,160.93,60,16],"support":[0,87.82],"counter":[250.05,284]}
+::part(support) {padding-inline-start:0} in all four fields
+    now {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[0,160.93,60,16],"support":[0,87.82],"counter":[250.05,284]}
+::part(support) {padding-inline-start:40px} in all four fields
+    now {"box":[16,188.93,60,16],"support":[56,143.82],"counter":[250.05,284]}
+    with SHEET {"box":[0,180.93,60,16],"support":[40,127.82],"counter":[250.05,284]}
+::part(support) {padding-inline-end:0} in all four fields
+    now {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[0,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {padding-inline-end:40px} in all four fields
+    now {"box":[16,188.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[0,188.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {text-align:end} in all four fields
+    now {"box":[16,168.93,60,16],"support":[81.12,168.93],"counter":[250.05,284]}
+    with SHEET {"box":[0,168.93,60,16],"support":[81.12,168.93],"counter":[250.05,284]}
+::part(support) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[141.03,174.98]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[250.05,284]}
+::part(counter) {} in all four fields
+    now {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[168.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline:0} in all four fields
+    now {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[176.93,300,60,16],"support":[16,103.82],"counter":[266.05,300]}
+::part(counter) {padding-inline-start:0} in all four fields
+    now {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[168.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline-start:40px} in all four fields
+    now {"box":[148.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[148.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline-end:0} in all four fields
+    now {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[176.93,300,60,16],"support":[16,103.82],"counter":[266.05,300]}
+::part(counter) {padding-inline-end:40px} in all four fields
+    now {"box":[148.93,284,60,16],"support":[16,103.82],"counter":[210.05,244]}
+    with SHEET {"box":[156.93,300,60,16],"support":[16,103.82],"counter":[226.05,260]}
+::part(counter) {text-align:end} in all four fields
+    now {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[168.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[16,103.82],"counter":[-24,-24]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[16,103.82],"counter":[-24,-24]}
+
+== webkit
+sweep: fields 7200, fields whose size, first row or texts differ by more than 0.1px with SHEET: 0, largest difference 0px
+::part(support) {} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[0,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {padding-inline:0} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[0,160.92,60,16],"support":[0,87.77],"counter":[250.06,284]}
+::part(support) {padding-inline-start:0} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[0,160.92,60,16],"support":[0,87.77],"counter":[250.06,284]}
+::part(support) {padding-inline-start:40px} in all four fields
+    now {"box":[16,188.92,60,16],"support":[56,143.77],"counter":[250.06,284]}
+    with SHEET {"box":[0,180.92,60,16],"support":[40,127.77],"counter":[250.06,284]}
+::part(support) {padding-inline-end:0} in all four fields
+    now {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[0,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {padding-inline-end:40px} in all four fields
+    now {"box":[16,188.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[0,188.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {text-align:end} in all four fields
+    now {"box":[16,168.92,60,16],"support":[81.15,168.92],"counter":[250.06,284]}
+    with SHEET {"box":[0,168.92,60,16],"support":[81.15,168.92],"counter":[250.06,284]}
+::part(support) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[141.03,174.97]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[250.06,284]}
+::part(counter) {} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline:0} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[176.92,300,60,16],"support":[16,103.77],"counter":[266.06,300]}
+::part(counter) {padding-inline-start:0} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline-start:40px} in all four fields
+    now {"box":[148.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[148.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline-end:0} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[176.92,300,60,16],"support":[16,103.77],"counter":[266.06,300]}
+::part(counter) {padding-inline-end:40px} in all four fields
+    now {"box":[148.92,284,60,16],"support":[16,103.77],"counter":[210.06,244]}
+    with SHEET {"box":[156.92,300,60,16],"support":[16,103.77],"counter":[226.06,260]}
+::part(counter) {text-align:end} in all four fields
+    now {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[16,103.77],"counter":[-24,-24]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[16,103.77],"counter":[-24,-24]}
+
+# What proof-2 names, and the select's part, with packages/material-x/src of 69d081abc ("before") and at 38c27be7c ("now").
+
+== chromium, before
+a lone long text, select 300px: element 300 x 92, support 16 to 246.61, 30 high
+a lone long text, text field 300px with a trailing icon: element 300 x 92, support 16 to 246.61, 30 high
+a lone long text, text field 300px, plain: element 300 x 92, support 16 to 273.27, 30 high
+beside a paragraph, multiline, Ann, with a text: element 92.61 x 92, support 16 to 76.61, 30 high
+beside a paragraph, multiline, Ann, without a text: element 32 x 104, label 16 to 49.48, 14.25 high
+sized by its content, trailing icon, no text: element 69 x 56, trail 33 to 57, 24 high
+sized by its content, trailing icon, a long word: element 252.83 x 76, trail 216.83 to 240.83, 24 high
+select 300px, long text, ::part(support) {}: element 300 x 92, support 16 to 246.61, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:0}: element 300 x 92, support 0 to 230.61, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:40px}: element 300 x 92, support 40 to 242.52, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:0}: element 300 x 92, support 16 to 246.61, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:40px}: element 300 x 92, support 16 to 204.8, 30 high
+
+== chromium, now
+a lone long text, select 300px: element 300 x 92, support 16 to 273.27, 30 high
+a lone long text, text field 300px with a trailing icon: element 300 x 92, support 16 to 273.27, 30 high
+a lone long text, text field 300px, plain: element 300 x 92, support 16 to 273.27, 30 high
+beside a paragraph, multiline, Ann, with a text: element 33.48 x 140, support 16 to 76.61, 30 high
+beside a paragraph, multiline, Ann, without a text: element 32 x 104, label 16 to 49.48, 14.25 high
+sized by its content, trailing icon, no text: element 69 x 56, trail 33 to 57, 24 high
+sized by its content, trailing icon, a long word: element 216.33 x 76, trail 180.33 to 204.33, 24 high
+select 300px, long text, ::part(support) {}: element 300 x 92, support 16 to 273.27, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:0}: element 300 x 92, support 0 to 257.27, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:40px}: element 300 x 92, support 40 to 270.61, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:0}: element 300 x 92, support 16 to 273.27, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:40px}: element 300 x 92, support 16 to 246.61, 30 high
+
+== firefox, before
+a lone long text, select 300px: element 300 x 92, support 16 to 246.73, 31 high
+a lone long text, text field 300px with a trailing icon: element 300 x 92, support 16 to 246.73, 31 high
+a lone long text, text field 300px, plain: element 300 x 92, support 16 to 273.4, 31 high
+beside a paragraph, multiline, Ann, with a text: element 92.65 x 92, support 16 to 76.65, 31 high
+beside a paragraph, multiline, Ann, without a text: element 32 x 104, label 16 to 49.48, 14.25 high
+sized by its content, trailing icon, no text: element 68 x 56, trail 32 to 56, 24 high
+sized by its content, trailing icon, a long word: element 252.38 x 76, trail 216.38 to 240.38, 24 high
+select 300px, long text, ::part(support) {}: element 300 x 92, support 16 to 246.73, 31 high
+select 300px, long text, ::part(support) {padding-inline-start:0}: element 300 x 92, support 0 to 230.73, 31 high
+select 300px, long text, ::part(support) {padding-inline-start:40px}: element 300 x 92, support 40 to 242.63, 31 high
+select 300px, long text, ::part(support) {padding-inline-end:0}: element 300 x 92, support 16 to 246.73, 31 high
+select 300px, long text, ::part(support) {padding-inline-end:40px}: element 300 x 92, support 16 to 204.9, 31 high
+
+== firefox, now
+a lone long text, select 300px: element 300 x 92, support 16 to 273.4, 31 high
+a lone long text, text field 300px with a trailing icon: element 300 x 92, support 16 to 273.4, 31 high
+a lone long text, text field 300px, plain: element 300 x 92, support 16 to 273.4, 31 high
+beside a paragraph, multiline, Ann, with a text: element 33.78 x 140, support 16 to 76.65, 31 high
+beside a paragraph, multiline, Ann, without a text: element 32 x 104, label 16 to 49.48, 14.25 high
+sized by its content, trailing icon, no text: element 68 x 56, trail 32 to 56, 24 high
+sized by its content, trailing icon, a long word: element 216.4 x 76, trail 180.4 to 204.4, 24 high
+select 300px, long text, ::part(support) {}: element 300 x 92, support 16 to 273.4, 31 high
+select 300px, long text, ::part(support) {padding-inline-start:0}: element 300 x 92, support 0 to 257.4, 31 high
+select 300px, long text, ::part(support) {padding-inline-start:40px}: element 300 x 92, support 40 to 270.73, 31 high
+select 300px, long text, ::part(support) {padding-inline-end:0}: element 300 x 92, support 16 to 273.4, 31 high
+select 300px, long text, ::part(support) {padding-inline-end:40px}: element 300 x 92, support 16 to 246.73, 31 high
+
+== webkit, before
+a lone long text, select 300px: element 300 x 92, support 16 to 246.6, 30 high
+a lone long text, text field 300px with a trailing icon: element 300 x 92, support 16 to 246.6, 30 high
+a lone long text, text field 300px, plain: element 300 x 92, support 16 to 273.25, 30 high
+beside a paragraph, multiline, Ann, with a text: element 92.61 x 92, support 16 to 76.61, 30 high
+beside a paragraph, multiline, Ann, without a text: element 32 x 104, label 16 to 49.47, 14.25 high
+sized by its content, trailing icon, no text: element 69 x 56, trail 33 to 57, 24 high
+sized by its content, trailing icon, a long word: element 252.83 x 76, trail 216.83 to 240.83, 24 high
+select 300px, long text, ::part(support) {}: element 300 x 92, support 16 to 246.6, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:0}: element 300 x 92, support 0 to 230.6, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:40px}: element 300 x 92, support 40 to 242.51, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:0}: element 300 x 92, support 16 to 246.6, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:40px}: element 300 x 92, support 16 to 204.79, 30 high
+
+== webkit, now
+a lone long text, select 300px: element 300 x 92, support 16 to 273.25, 30 high
+a lone long text, text field 300px with a trailing icon: element 300 x 92, support 16 to 273.25, 30 high
+a lone long text, text field 300px, plain: element 300 x 92, support 16 to 273.25, 30 high
+beside a paragraph, multiline, Ann, with a text: element 33.78 x 140, support 16 to 76.61, 30 high
+beside a paragraph, multiline, Ann, without a text: element 32 x 104, label 16 to 49.47, 14.25 high
+sized by its content, trailing icon, no text: element 69 x 56, trail 33 to 57, 24 high
+sized by its content, trailing icon, a long word: element 216.33 x 76, trail 180.33 to 204.33, 24 high
+select 300px, long text, ::part(support) {}: element 300 x 92, support 16 to 273.25, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:0}: element 300 x 92, support 0 to 257.25, 30 high
+select 300px, long text, ::part(support) {padding-inline-start:40px}: element 300 x 92, support 40 to 270.6, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:0}: element 300 x 92, support 16 to 273.25, 30 high
+select 300px, long text, ::part(support) {padding-inline-end:40px}: element 300 x 92, support 16 to 246.6, 30 high

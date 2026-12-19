@@ -1,0 +1,212 @@
+The witnesses of the unit's plan that no earlier probe reads. Read 2026-12-15 at 5e41003bf.
+The probe is ../probes/witnesses.browser.test.ts.txt. "Patched" has ../probes/placement.patch.txt applied. "Simpler" has no largest width on the base place, and max-inline-size: 100% in the two shrunk places.
+
+== shipped, chromium
+# menu placement witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+FAIL one side has room, menu, ltr, 4px [at the inline end; no label cut]: anchor x 1229.6 to 1276, y 40 to 64; menu x 1229.6 to 1280, y 64 to 200; labels cut 3; whole items 3
+FAIL one side has room, menu, ltr, 60px [at the inline end; no label cut]: anchor x 1173.6 to 1220, y 40 to 64; menu x 1173.6 to 1280, y 64 to 200; labels cut 1; whole items 3
+FAIL one side has room, select, ltr [at the inline end; no label cut]: anchor x 1070 to 1270, y 40 to 96; menu x 1070 to 1280, y 96 to 232; labels cut 1; whole items 3
+FAIL no side has the width, room above only, menu, ltr, 300px [above; three whole items]: anchor x 300 to 346.4, y 656 to 680; menu x 300 to 1280, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 346.4, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, ltr, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 800 to 846.4, y 656 to 680; menu x 800 to 1280, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 846.4, y 80 to 104; menu x 800 to 1280, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, select, ltr, 300px [above]: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 56 to 720; labels cut 1; whole items 15
+FAIL no side has the width or the height, select, ltr, 300px [below; in the window]: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 0 to 664; labels cut 1; whole items 4
+FAIL no side has the width, room above only, select, ltr, 800px [above; at the inline end; as wide as the room there]: anchor x 800 to 1000, y 624 to 680; menu x 800 to 1280, y 56 to 720; labels cut 1; whole items 15
+FAIL no side has the width or the height, select, ltr, 800px [below; at the inline end; as wide as the room there; in the window]: anchor x 800 to 1000, y 80 to 136; menu x 800 to 1280, y 0 to 664; labels cut 1; whole items 4
+FAIL one side has room, menu, rtl, 4px [at the inline end; no label cut]: anchor x 4 to 50.4, y 40 to 64; menu x 0 to 50.4, y 64 to 200; labels cut 3; whole items 3
+FAIL one side has room, menu, rtl, 60px [at the inline end; no label cut]: anchor x 60 to 106.4, y 40 to 64; menu x 0 to 106.4, y 64 to 200; labels cut 1; whole items 3
+FAIL one side has room, select, rtl [at the inline end; no label cut]: anchor x 10 to 210, y 40 to 96; menu x 0 to 210, y 96 to 232; labels cut 1; whole items 3
+FAIL no side has the width, room above only, menu, rtl, 300px [above; three whole items]: anchor x 933.6 to 980, y 656 to 680; menu x 0 to 980, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 933.6 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, rtl, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 433.6 to 480, y 656 to 680; menu x 0 to 480, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, rtl, 800px [at the inline end; as wide as the room there]: anchor x 433.6 to 480, y 80 to 104; menu x 0 to 480, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, select, rtl, 300px [above]: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 56 to 720; labels cut 1; whole items 15
+FAIL no side has the width or the height, select, rtl, 300px [below; in the window]: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 0 to 664; labels cut 1; whole items 4
+FAIL no side has the width, room above only, select, rtl, 800px [above; at the inline end; as wide as the room there]: anchor x 280 to 480, y 624 to 680; menu x 0 to 480, y 56 to 720; labels cut 1; whole items 15
+FAIL no side has the width or the height, select, rtl, 800px [below; at the inline end; as wide as the room there; in the window]: anchor x 280 to 480, y 80 to 136; menu x 0 to 480, y 0 to 664; labels cut 1; whole items 4
+FAIL menu, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 646.4, y 40 to 64; menu x 531.7 to 646.4, y 64 to 200; labels cut 0; whole items 3
+FAIL select, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+PASS menu, rtl in a page that is ltr: anchor x 600 to 646.4, y 40 to 64; menu x 531.7 to 646.4, y 64 to 200; labels cut 0; whole items 3
+PASS select, rtl in a page that is ltr: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+FAIL #775 property 1 [in the window; off the field]: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 2644; labels cut 0; whole items 16
+
+== shipped, firefox
+# menu placement witnesses Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+FAIL one side has room, menu, ltr, 4px [at the inline end; no label cut]: anchor x 1234.5 to 1276, y 40 to 64; menu x 1234.5 to 1280, y 64 to 200; labels cut 3; whole items 3
+FAIL one side has room, menu, ltr, 60px [at the inline end; no label cut]: anchor x 1178.5 to 1220, y 40 to 64; menu x 1178.5 to 1280, y 64 to 200; labels cut 1; whole items 3
+FAIL one side has room, select, ltr [at the inline end; no label cut]: anchor x 1070 to 1270, y 40 to 96; menu x 1070 to 1280, y 96 to 232; labels cut 1; whole items 3
+FAIL no side has the width, room above only, menu, ltr, 300px [above; three whole items]: anchor x 300 to 341.5, y 656 to 680; menu x 300 to 1280, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 341.5, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, ltr, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 800 to 841.5, y 656 to 680; menu x 800 to 1280, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 841.5, y 80 to 104; menu x 800 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, ltr, 300px: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 300px: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 136 to 200; labels cut 1; whole items 1
+FAIL no side has the width, room above only, select, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 1000, y 624 to 680; menu x 800 to 1280, y 0 to 624; labels cut 1; whole items 14
+FAIL no side has the width or the height, select, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 1000, y 80 to 136; menu x 800 to 1280, y 136 to 200; labels cut 1; whole items 1
+FAIL one side has room, menu, rtl, 4px [at the inline end; no label cut]: anchor x 4 to 45.5, y 40 to 64; menu x 0 to 45.5, y 64 to 200; labels cut 3; whole items 3
+FAIL one side has room, menu, rtl, 60px [at the inline end; no label cut]: anchor x 60 to 101.5, y 40 to 64; menu x 0 to 101.5, y 64 to 200; labels cut 1; whole items 3
+FAIL one side has room, select, rtl [at the inline end; no label cut]: anchor x 10 to 210, y 40 to 96; menu x 0 to 210, y 96 to 232; labels cut 1; whole items 3
+FAIL no side has the width, room above only, menu, rtl, 300px [above; three whole items]: anchor x 938.5 to 980, y 656 to 680; menu x 0 to 980, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 938.5 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, rtl, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 438.5 to 480, y 656 to 680; menu x 0 to 480, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, rtl, 800px [at the inline end; as wide as the room there]: anchor x 438.5 to 480, y 80 to 104; menu x 0 to 480, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, rtl, 300px: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 300px: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 136 to 200; labels cut 1; whole items 1
+FAIL no side has the width, room above only, select, rtl, 800px [at the inline end; as wide as the room there]: anchor x 280 to 480, y 624 to 680; menu x 0 to 480, y 0 to 624; labels cut 1; whole items 14
+FAIL no side has the width or the height, select, rtl, 800px [at the inline end; as wide as the room there]: anchor x 280 to 480, y 80 to 136; menu x 0 to 480, y 136 to 200; labels cut 1; whole items 1
+FAIL menu, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 641.5, y 40 to 64; menu x 1053.6 to 1168.3, y 64 to 200; labels cut 0; whole items 3
+FAIL select, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 800, y 40 to 96; menu x 906.4 to 1253.2, y 96 to 232; labels cut 0; whole items 3
+FAIL menu, rtl in a page that is ltr [at its own inline start]: anchor x 600 to 641.5, y 40 to 64; menu x 0 to 114.7, y 64 to 200; labels cut 0; whole items 3
+FAIL select, rtl in a page that is ltr [at its own inline start]: anchor x 600 to 800, y 40 to 96; menu x 0 to 346.8, y 96 to 232; labels cut 0; whole items 3
+PASS #775 property 1: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 580; labels cut 0; whole items 13
+
+== shipped, webkit
+# menu placement witnesses Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+FAIL one side has room, menu, ltr, 4px [at the inline end; no label cut]: anchor x 1224.5 to 1276, y 40 to 64; menu x 1224.5 to 1280, y 64 to 200; labels cut 3; whole items 3
+FAIL one side has room, menu, ltr, 60px [at the inline end; no label cut]: anchor x 1168.5 to 1220, y 40 to 64; menu x 1168.5 to 1280, y 64 to 200; labels cut 1; whole items 3
+FAIL one side has room, select, ltr [at the inline end; no label cut]: anchor x 1070 to 1270, y 40 to 96; menu x 1070 to 1280, y 96 to 232; labels cut 1; whole items 3
+FAIL no side has the width, room above only, menu, ltr, 300px [above; three whole items]: anchor x 300 to 351.5, y 656 to 680; menu x 300 to 1280, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 351.5, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, ltr, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 800 to 851.5, y 656 to 680; menu x 800 to 1280, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 851.5, y 80 to 104; menu x 800 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, ltr, 300px: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 300px: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 136 to 200; labels cut 1; whole items 1
+FAIL no side has the width, room above only, select, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 1000, y 624 to 680; menu x 800 to 1280, y 0 to 624; labels cut 1; whole items 14
+FAIL no side has the width or the height, select, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 1000, y 80 to 136; menu x 800 to 1280, y 136 to 200; labels cut 1; whole items 1
+FAIL one side has room, menu, rtl, 4px [at the inline end; no label cut]: anchor x 4 to 55.5, y 40 to 64; menu x 0 to 55.5, y 64 to 200; labels cut 3; whole items 3
+FAIL one side has room, menu, rtl, 60px [at the inline end; no label cut]: anchor x 60 to 111.5, y 40 to 64; menu x 0 to 111.5, y 64 to 200; labels cut 1; whole items 3
+FAIL one side has room, select, rtl [at the inline end; no label cut]: anchor x 10 to 210, y 40 to 96; menu x 0 to 210, y 96 to 232; labels cut 1; whole items 3
+FAIL no side has the width, room above only, menu, rtl, 300px [above; three whole items]: anchor x 928.5 to 980, y 656 to 680; menu x 0 to 980, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 928.5 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, rtl, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 428.5 to 480, y 656 to 680; menu x 0 to 480, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, rtl, 800px [at the inline end; as wide as the room there]: anchor x 428.5 to 480, y 80 to 104; menu x 0 to 480, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, rtl, 300px: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 300px: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 136 to 200; labels cut 1; whole items 1
+FAIL no side has the width, room above only, select, rtl, 800px [at the inline end; as wide as the room there]: anchor x 280 to 480, y 624 to 680; menu x 0 to 480, y 0 to 624; labels cut 1; whole items 14
+FAIL no side has the width or the height, select, rtl, 800px [at the inline end; as wide as the room there]: anchor x 280 to 480, y 80 to 136; menu x 0 to 480, y 136 to 200; labels cut 1; whole items 1
+FAIL menu, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 651.5, y 40 to 64; menu x 536.8 to 651.5, y 64 to 200; labels cut 0; whole items 3
+FAIL select, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+PASS menu, rtl in a page that is ltr: anchor x 600 to 651.5, y 40 to 64; menu x 536.8 to 651.5, y 64 to 200; labels cut 0; whole items 3
+PASS select, rtl in a page that is ltr: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+PASS #775 property 1: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 580; labels cut 0; whole items 13
+
+== patched, chromium
+# menu placement witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+PASS one side has room, menu, ltr, 4px: anchor x 1229.6 to 1276, y 40 to 64; menu x 1161.3 to 1276, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, ltr, 60px: anchor x 1173.6 to 1220, y 40 to 64; menu x 1105.3 to 1220, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, ltr: anchor x 1070 to 1270, y 40 to 96; menu x 923.3 to 1270, y 96 to 232; labels cut 0; whole items 3
+PASS no side has the width, room above only, menu, ltr, 300px: anchor x 300 to 346.4, y 656 to 680; menu x 300 to 1280, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 346.4, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, menu, ltr, 800px: anchor x 800 to 846.4, y 656 to 680; menu x 0 to 846.4, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, ltr, 800px: anchor x 800 to 846.4, y 80 to 104; menu x 0 to 846.4, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, ltr, 300px: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 300px: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 136 to 200; labels cut 1; whole items 1
+PASS no side has the width, room above only, select, ltr, 800px: anchor x 800 to 1000, y 624 to 680; menu x 0 to 1000, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 800px: anchor x 800 to 1000, y 80 to 136; menu x 0 to 1000, y 136 to 200; labels cut 1; whole items 1
+PASS one side has room, menu, rtl, 4px: anchor x 4 to 50.4, y 40 to 64; menu x 4 to 118.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, rtl, 60px: anchor x 60 to 106.4, y 40 to 64; menu x 60 to 174.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, rtl: anchor x 10 to 210, y 40 to 96; menu x 10 to 356.8, y 96 to 232; labels cut 0; whole items 3
+PASS no side has the width, room above only, menu, rtl, 300px: anchor x 933.6 to 980, y 656 to 680; menu x 0 to 980, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 933.6 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, menu, rtl, 800px: anchor x 433.6 to 480, y 656 to 680; menu x 433.6 to 1280, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, rtl, 800px: anchor x 433.6 to 480, y 80 to 104; menu x 433.6 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, rtl, 300px: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 300px: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 136 to 200; labels cut 1; whole items 1
+PASS no side has the width, room above only, select, rtl, 800px: anchor x 280 to 480, y 624 to 680; menu x 280 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 800px: anchor x 280 to 480, y 80 to 136; menu x 280 to 1280, y 136 to 200; labels cut 1; whole items 1
+PASS menu, ltr in a page that is rtl: anchor x 600 to 646.4, y 40 to 64; menu x 600 to 714.7, y 64 to 200; labels cut 0; whole items 3
+PASS select, ltr in a page that is rtl: anchor x 600 to 800, y 40 to 96; menu x 600 to 946.8, y 96 to 232; labels cut 0; whole items 3
+PASS menu, rtl in a page that is ltr: anchor x 600 to 646.4, y 40 to 64; menu x 531.7 to 646.4, y 64 to 200; labels cut 0; whole items 3
+PASS select, rtl in a page that is ltr: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+PASS #775 property 1: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 580; labels cut 0; whole items 13
+
+== patched, firefox
+# menu placement witnesses Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+PASS one side has room, menu, ltr, 4px: anchor x 1234.5 to 1276, y 40 to 64; menu x 1161.3 to 1276, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, ltr, 60px: anchor x 1178.5 to 1220, y 40 to 64; menu x 1105.3 to 1220, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, ltr: anchor x 1070 to 1270, y 40 to 96; menu x 923.2 to 1270, y 96 to 232; labels cut 0; whole items 3
+PASS no side has the width, room above only, menu, ltr, 300px: anchor x 300 to 341.5, y 656 to 680; menu x 300 to 1280, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 341.5, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, menu, ltr, 800px: anchor x 800 to 841.5, y 656 to 680; menu x 0 to 841.5, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, ltr, 800px: anchor x 800 to 841.5, y 80 to 104; menu x 0 to 841.5, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, ltr, 300px: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 300px: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 136 to 200; labels cut 1; whole items 1
+PASS no side has the width, room above only, select, ltr, 800px: anchor x 800 to 1000, y 624 to 680; menu x 0 to 1000, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 800px: anchor x 800 to 1000, y 80 to 136; menu x 0 to 1000, y 136 to 200; labels cut 1; whole items 1
+PASS one side has room, menu, rtl, 4px: anchor x 4 to 45.5, y 40 to 64; menu x 4 to 118.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, rtl, 60px: anchor x 60 to 101.5, y 40 to 64; menu x 60 to 174.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, rtl: anchor x 10 to 210, y 40 to 96; menu x 10 to 356.8, y 96 to 232; labels cut 0; whole items 3
+PASS no side has the width, room above only, menu, rtl, 300px: anchor x 938.5 to 980, y 656 to 680; menu x 0 to 980, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 938.5 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, menu, rtl, 800px: anchor x 438.5 to 480, y 656 to 680; menu x 438.5 to 1280, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, rtl, 800px: anchor x 438.5 to 480, y 80 to 104; menu x 438.5 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, rtl, 300px: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 300px: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 136 to 200; labels cut 1; whole items 1
+PASS no side has the width, room above only, select, rtl, 800px: anchor x 280 to 480, y 624 to 680; menu x 280 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 800px: anchor x 280 to 480, y 80 to 136; menu x 280 to 1280, y 136 to 200; labels cut 1; whole items 1
+FAIL menu, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 641.5, y 40 to 64; menu x 1165.3 to 1280, y 64 to 200; labels cut 0; whole items 3
+FAIL select, ltr in a page that is rtl [at its own inline start]: anchor x 600 to 800, y 40 to 96; menu x 933.2 to 1280, y 96 to 232; labels cut 0; whole items 3
+FAIL menu, rtl in a page that is ltr [at its own inline start]: anchor x 600 to 641.5, y 40 to 64; menu x 0 to 114.7, y 64 to 200; labels cut 0; whole items 3
+FAIL select, rtl in a page that is ltr [at its own inline start]: anchor x 600 to 800, y 40 to 96; menu x 0 to 346.8, y 96 to 232; labels cut 0; whole items 3
+PASS #775 property 1: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 580; labels cut 0; whole items 13
+
+== patched, webkit
+# menu placement witnesses Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+PASS one side has room, menu, ltr, 4px: anchor x 1224.5 to 1276, y 40 to 64; menu x 1161.3 to 1276, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, ltr, 60px: anchor x 1168.5 to 1220, y 40 to 64; menu x 1105.3 to 1220, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, ltr: anchor x 1070 to 1270, y 40 to 96; menu x 923.3 to 1270, y 96 to 232; labels cut 0; whole items 3
+PASS no side has the width, room above only, menu, ltr, 300px: anchor x 300 to 351.5, y 656 to 680; menu x 300 to 1280, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 351.5, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, menu, ltr, 800px: anchor x 800 to 851.5, y 656 to 680; menu x 0 to 851.5, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, ltr, 800px: anchor x 800 to 851.5, y 80 to 104; menu x 0 to 851.5, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, ltr, 300px: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 300px: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 136 to 200; labels cut 1; whole items 1
+PASS no side has the width, room above only, select, ltr, 800px: anchor x 800 to 1000, y 624 to 680; menu x 0 to 1000, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, ltr, 800px: anchor x 800 to 1000, y 80 to 136; menu x 0 to 1000, y 136 to 200; labels cut 1; whole items 1
+PASS one side has room, menu, rtl, 4px: anchor x 4 to 55.5, y 40 to 64; menu x 4 to 118.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, rtl, 60px: anchor x 60 to 111.5, y 40 to 64; menu x 60 to 174.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, rtl: anchor x 10 to 210, y 40 to 96; menu x 10 to 356.8, y 96 to 232; labels cut 0; whole items 3
+PASS no side has the width, room above only, menu, rtl, 300px: anchor x 928.5 to 980, y 656 to 680; menu x 0 to 980, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 928.5 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, menu, rtl, 800px: anchor x 428.5 to 480, y 656 to 680; menu x 428.5 to 1280, y 0 to 656; labels cut 1; whole items 14
+PASS no side has the width or the height, menu, rtl, 800px: anchor x 428.5 to 480, y 80 to 104; menu x 428.5 to 1280, y 104 to 200; labels cut 1; whole items 2
+PASS no side has the width, room above only, select, rtl, 300px: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 300px: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 136 to 200; labels cut 1; whole items 1
+PASS no side has the width, room above only, select, rtl, 800px: anchor x 280 to 480, y 624 to 680; menu x 280 to 1280, y 0 to 624; labels cut 1; whole items 14
+PASS no side has the width or the height, select, rtl, 800px: anchor x 280 to 480, y 80 to 136; menu x 280 to 1280, y 136 to 200; labels cut 1; whole items 1
+PASS menu, ltr in a page that is rtl: anchor x 600 to 651.5, y 40 to 64; menu x 600 to 714.7, y 64 to 200; labels cut 0; whole items 3
+PASS select, ltr in a page that is rtl: anchor x 600 to 800, y 40 to 96; menu x 600 to 946.8, y 96 to 232; labels cut 0; whole items 3
+PASS menu, rtl in a page that is ltr: anchor x 600 to 651.5, y 40 to 64; menu x 536.8 to 651.5, y 64 to 200; labels cut 0; whole items 3
+PASS select, rtl in a page that is ltr: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+PASS #775 property 1: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 580; labels cut 0; whole items 13
+
+== simpler, chromium
+# menu placement witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+PASS one side has room, menu, ltr, 4px: anchor x 1229.6 to 1276, y 40 to 64; menu x 1161.3 to 1276, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, ltr, 60px: anchor x 1173.6 to 1220, y 40 to 64; menu x 1105.3 to 1220, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, ltr: anchor x 1070 to 1270, y 40 to 96; menu x 923.3 to 1270, y 96 to 232; labels cut 0; whole items 3
+FAIL no side has the width, room above only, menu, ltr, 300px [above; three whole items]: anchor x 300 to 346.4, y 656 to 680; menu x 300 to 1280, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, ltr, 300px: anchor x 300 to 346.4, y 80 to 104; menu x 300 to 1280, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, ltr, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 800 to 846.4, y 656 to 680; menu x 800 to 1280, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 846.4, y 80 to 104; menu x 800 to 1280, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, select, ltr, 300px [above; three whole items]: anchor x 300 to 500, y 624 to 680; menu x 300 to 1280, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, select, ltr, 300px: anchor x 300 to 500, y 80 to 136; menu x 300 to 1280, y 136 to 200; labels cut 1; whole items 1
+FAIL no side has the width, room above only, select, ltr, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 800 to 1000, y 624 to 680; menu x 800 to 1280, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, select, ltr, 800px [at the inline end; as wide as the room there]: anchor x 800 to 1000, y 80 to 136; menu x 800 to 1280, y 136 to 200; labels cut 1; whole items 1
+PASS one side has room, menu, rtl, 4px: anchor x 4 to 50.4, y 40 to 64; menu x 4 to 118.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, menu, rtl, 60px: anchor x 60 to 106.4, y 40 to 64; menu x 60 to 174.7, y 64 to 200; labels cut 0; whole items 3
+PASS one side has room, select, rtl: anchor x 10 to 210, y 40 to 96; menu x 10 to 356.8, y 96 to 232; labels cut 0; whole items 3
+FAIL no side has the width, room above only, menu, rtl, 300px [above; three whole items]: anchor x 933.6 to 980, y 656 to 680; menu x 0 to 980, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, menu, rtl, 300px: anchor x 933.6 to 980, y 80 to 104; menu x 0 to 980, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, menu, rtl, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 433.6 to 480, y 656 to 680; menu x 0 to 480, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, menu, rtl, 800px [at the inline end; as wide as the room there]: anchor x 433.6 to 480, y 80 to 104; menu x 0 to 480, y 104 to 200; labels cut 1; whole items 2
+FAIL no side has the width, room above only, select, rtl, 300px [above; three whole items]: anchor x 780 to 980, y 624 to 680; menu x 0 to 980, y 680 to 720; labels cut 1; whole items 0
+PASS no side has the width or the height, select, rtl, 300px: anchor x 780 to 980, y 80 to 136; menu x 0 to 980, y 136 to 200; labels cut 1; whole items 1
+FAIL no side has the width, room above only, select, rtl, 800px [above; three whole items; at the inline end; as wide as the room there]: anchor x 280 to 480, y 624 to 680; menu x 0 to 480, y 680 to 720; labels cut 1; whole items 0
+FAIL no side has the width or the height, select, rtl, 800px [at the inline end; as wide as the room there]: anchor x 280 to 480, y 80 to 136; menu x 0 to 480, y 136 to 200; labels cut 1; whole items 1
+PASS menu, ltr in a page that is rtl: anchor x 600 to 646.4, y 40 to 64; menu x 600 to 714.7, y 64 to 200; labels cut 0; whole items 3
+PASS select, ltr in a page that is rtl: anchor x 600 to 800, y 40 to 96; menu x 600 to 946.8, y 96 to 232; labels cut 0; whole items 3
+PASS menu, rtl in a page that is ltr: anchor x 600 to 646.4, y 40 to 64; menu x 531.7 to 646.4, y 64 to 200; labels cut 0; whole items 3
+PASS select, rtl in a page that is ltr: anchor x 600 to 800, y 40 to 96; menu x 453.3 to 800, y 96 to 232; labels cut 0; whole items 3
+PASS #775 property 1: anchor x 20 to 220, y 580 to 636; menu x 20 to 220, y 0 to 580; labels cut 0; whole items 13

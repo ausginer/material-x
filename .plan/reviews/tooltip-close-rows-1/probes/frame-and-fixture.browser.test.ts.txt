@@ -1,0 +1,29 @@
+import { server } from 'vitest/browser';
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { countCloses, createTooltip, queuedTogglesFired } from './tooltip.fixtures.ts';
+
+const RUNS = 300;
+
+it.each([0, 20, 40])('reads the count of close() after one frame and after the fixture, busy %i ms', async (ms) => {
+  let frameFirst = 0;
+  let late = 0;
+
+  for (let run = 0; run < RUNS; run++) {
+    const host = await createTooltip();
+    const closes = countCloses(host);
+    // Puts the calls at varying moments of the frame.
+    await new Promise((resolve) => { setTimeout(resolve, run % 16); });
+    host.show();
+    host.close();
+    for (const end = performance.now() + ms; performance.now() < end; ) {}
+    const fixture = queuedTogglesFired().then(() => closes.count);
+    await nextFrame();
+    frameFirst += Number(closes.count === 0);
+    late += Number((await fixture) !== 1);
+    host.remove();
+  }
+
+  console.log('READ ' + server.browser + ' busy ' + ms + ' ms: no close yet after one frame ' + frameFirst + ' of ' + RUNS + ', not one close after the fixture ' + late + ' of ' + RUNS);
+  expect(late).toBe(0);
+}, 120_000);

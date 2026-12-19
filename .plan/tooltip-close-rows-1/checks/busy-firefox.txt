@@ -1,0 +1,43 @@
+# Run 2026-12-17 on 30cf44fad with the unit's tests: ../probes/witnesses.ts busy.
+# The fourth of four runs of the four rows that expect one close. The script
+# changed between them only in what it prints and in the mutations it adds.
+
+== firefox, 40 ms busy between the close and the wait
+queued toggles  50 of 50 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  50 of 50 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  50 of 50 passed  should close on close(), with one close
+queued toggles  50 of 50 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       0 of 50 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       0 of 50 passed  should close the first tooltip, with one close, when a second shows
+one frame       50 of 50 passed  should close on close(), with one close
+one frame       50 of 50 passed  should close on a click on a page button outside, with one close, and the button should get the click
+  read by one frame: expected [ true, false, +0 ] to deeply equal [ true, false, 1 ]
+  read by one frame: expected [ false, true, +0 ] to deeply equal [ false, true, 1 ]
+== firefox, 40 ms busy, mutation: close() of a closed tooltip fires close in a timer task
+queued toggles  0 of 50 passed  should fire no close on close() of a closed tooltip
+queued toggles  50 of 50 passed  should be closed with no close once removed from the document while open
+one frame       1 of 50 passed  should fire no close on close() of a closed tooltip
+one frame       50 of 50 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected 1 to be +0 // Object.is equality
+  read by one frame: expected 1 to be +0 // Object.is equality
+== firefox, 40 ms busy, mutation: close() of a closed tooltip queues a toggle, which fires close
+queued toggles  0 of 50 passed  should fire no close on close() of a closed tooltip
+queued toggles  50 of 50 passed  should be closed with no close once removed from the document while open
+one frame       2 of 50 passed  should fire no close on close() of a closed tooltip
+one frame       50 of 50 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected 1 to be +0 // Object.is equality
+  read by one frame: expected 1 to be +0 // Object.is equality
+== firefox, 40 ms busy, mutation: the removal fires close in a timer task
+queued toggles  50 of 50 passed  should fire no close on close() of a closed tooltip
+queued toggles  0 of 50 passed  should be closed with no close once removed from the document while open
+one frame       50 of 50 passed  should fire no close on close() of a closed tooltip
+one frame       5 of 50 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected [ false, 1 ] to deeply equal [ false, +0 ]
+  read by one frame: expected [ false, 1 ] to deeply equal [ false, +0 ]
+
+# In each of the four runs, the four rows with the new wait passed 50 of 50.
+# The old wait of "should close on close(), with one close", run by run:
+1  one frame       49 of 50 passed  should close on close(), with one close
+2  one frame       46 of 50 passed  should close on close(), with one close
+3  one frame       35 of 50 passed  should close on close(), with one close
+4  one frame       50 of 50 passed  should close on close(), with one close

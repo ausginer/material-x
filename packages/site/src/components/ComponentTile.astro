@@ -1,7 +1,7 @@
 ---
 /**
  * A component's tile (`repo:RD-172` property 5), which the Components page
- * draws and Home's coverage section will: one `mx-link-card` that holds a
+ * and Home's coverage section draw: one `mx-link-card` that holds a
  * preview, the status glyph, the component's name, its status as text and,
  * for an available component, its first element's tag. The preview is
  * `inert`, so it is no tab stop, and hidden, so it is no part of the card's
@@ -12,6 +12,8 @@
  */
 import { STATUS_TITLES } from './labels.ts';
 import type { Tile } from './pages.ts';
+import '../styles/glyph.styles.css';
+import '../styles/tile.styles.css';
 
 type Props = { tile: Tile };
 

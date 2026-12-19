@@ -1,0 +1,45 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+
+// Ran as packages/material-x/tests/zz-rows.browser.test.ts, with __SRC__ as 'before' (the sheets of 69d081abc) or 'after', and with MX_TEST_ENGINES.
+const BOX = 'style="display:inline-block;width:24px;height:24px"';
+const EXTRA: Record<string, string> = {
+  '': '',
+  lead: `<span slot="lead" ${BOX}></span>`,
+  prefix: '<span slot="prefix">USD</span>',
+  suffix: '<span slot="suffix">kg</span>',
+  trail: `<span slot="trail" ${BOX}></span>`,
+  all: `<span slot="lead" ${BOX}></span><span slot="prefix">USD</span><span slot="suffix">kg</span><span slot="trail" ${BOX}></span>`,
+};
+const MODES: Record<string, string> = { fit: 'width:1000px;display:flex;align-items:start', fit100: 'width:100px;display:flex;align-items:start', w300: 'width:300px', w200: 'width:200px' };
+const LABELS = ['Name', 'A rather long label that needs much room'];
+const SUPPORTS = ['', 'Supporting text', 'At least 8 characters', 'Zugangsberechtigungsnachweis', 'Use the address that you gave us in your first letter'];
+const COUNTERS = ['', '0/100', 'A counter of some words'];
+const VALUES = ['', 'Ann', 'Ann Smith-Jones of the Northern Department'];
+
+it('reads the two rows of the fields', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const rows: unknown[] = [];
+  const round = (x: number) => Math.round(x * 100) / 100;
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const variant of ['filled', 'outlined']) for (const [mode, css] of Object.entries(MODES)) for (const [extra, html] of Object.entries(EXTRA)) {
+    const isSelect = tag === 'mx-select';
+    if (isSelect && !['', 'lead'].includes(extra)) continue;
+    const keys: string[][] = [];
+    for (const l of LABELS) for (const s of SUPPORTS) for (const c of isSelect ? [''] : COUNTERS) for (const v of VALUES) keys.push([l, s, c, v]);
+    document.body.innerHTML = keys.map(([l, s, c, v]) => `<div style="${css}"><${tag} ${variant === 'outlined' ? 'outlined' : ''} ${v ? `value="${v}"` : ''} ${mode.startsWith('w') ? 'style="width:100%"' : ''}><span slot="label">${l}</span>${s && `<span slot="support">${s}</span>`}${c && `<span slot="counter">${c}</span>`}${html}${isSelect && v ? `<mx-option value="${v}">${v}</mx-option>` : ''}</${tag}></div>`).join('');
+    const els = [...document.body.querySelectorAll<HTMLElement>(tag)];
+    await nextPaint(); await nextPaint();
+    await Promise.all(document.getAnimations().map(async (a) => { a.finish(); await a.finished.catch(() => {}); }));
+    els.forEach((e, i) => {
+      const h = e.getBoundingClientRect();
+      const rel = (n?: Element | null) => { const b = n?.getBoundingClientRect(); return b ? [round(b.left - h.left), round(b.right - h.left), round(b.top - h.top), round(b.height)] : null; };
+      const slotted = (n: string) => rel(e.querySelector(`[slot=${n}]`));
+      rows.push({ tag, variant, mode, extra, k: keys[i], w: round(h.width), h: round(h.height), input: rel(e.shadowRoot!.querySelector('.input')), label: slotted('label'), support: slotted('support'), counter: slotted('counter'), lead: slotted('lead'), prefix: slotted('prefix'), suffix: slotted('suffix'), trail: slotted('trail') });
+    });
+  }
+  await commands.writeFile('zz-out/rows-__SRC__-' + server.browser + '.json', JSON.stringify(rows));
+}, 600000);

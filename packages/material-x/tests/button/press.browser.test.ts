@@ -119,10 +119,13 @@ async function dragLink(
 }
 
 describe('repo:RD-166 property 2: the start of a drag', () => {
-  it.each([
-    '<mx-link-button href="#press">Label</mx-link-button>',
-    '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
-  ])(
+  // safaridriver starts no native drag.
+  it
+    .skipIf(server.browser === 'safari')
+    .each([
+      '<mx-link-button href="#press">Label</mx-link-button>',
+      '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
+    ])(
     'should end the press of %s when the browser starts the drag of its link',
     async (html) => {
       const host = await mountButton(html);
@@ -390,17 +393,14 @@ function rippleAnimationsOf(host: Element): Animation[] {
   return ripple.getAnimations({ subtree: true });
 }
 
-// The rows emulate a media feature, so they run where #656's rule runs them.
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   'repo:RD-156 property 3: forced colours',
+  { tags: ['playwright'] },
   () => {
     it.each([false, true])(
       'should press, and the ripple draws only without forced colours, with forced colours %s',
       async (forced) => {
         await commands.emulateForcedColors(forced);
-        onTestFinished(async () => {
-          await commands.emulateForcedColors(false);
-        });
         const host = await mountButton();
         await pointerPress(implementationOf(host));
 

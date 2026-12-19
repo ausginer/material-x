@@ -1,0 +1,35 @@
+# tests/manifest-exports.node.test.ts in material-x, node project. It builds the package itself.
+## unmutated at 571289a00
+ Test Files  1 passed (1)
+      Tests  60 passed (60)
+## both class comments as at 3b6e73927
+     × should list the inputmode attribute of mx-text-field by name, with its type and description (#747) 7ms
+     × should list the inputmode attribute of mx-multiline-text-field by name, with its type and description (#747) 1ms
+     × should name every attribute of every declaration (#747) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+AssertionError: expected [ { …(2) }, …(1) ] to deeply equal []
++     "declaration": "MultilineTextField",
++     "declaration": "TextField",
+ Test Files  1 failed (1)
+      Tests  3 failed | 57 passed (60)
+## the multiline field's comment alone as at 3b6e73927
+     × should list the inputmode attribute of mx-multiline-text-field by name, with its type and description (#747) 6ms
+     × should name every attribute of every declaration (#747) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+AssertionError: expected [ { …(2) } ] to deeply equal []
++     "declaration": "MultilineTextField",
+ Test Files  1 failed (1)
+      Tests  2 failed | 58 passed (60)
+## switch.ts: the name of @attr checked moved to the tag's second line
+     × should name every attribute of every declaration (#747) 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { declaration: 'Switch', …(1) } ] to deeply equal []
++     "declaration": "Switch",
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+
+# packages/site, tests/rows/components.node.test.ts, unmutated, Chromium
+ Test Files  1 passed (1)
+      Tests  109 passed (109)

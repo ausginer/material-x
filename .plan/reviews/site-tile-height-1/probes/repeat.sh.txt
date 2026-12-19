@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Review scratch: N consecutive runs of Home's PL-3 and SR2 rows in Chromium against packages/site/dist, without a build.
+set -u
+label="${1:?}"; n="${2:?}"
+out="/tmp/claude-1000/s/717011175899/scratchpad/repeat/${label:?}"
+mkdir -p "${out:?}"
+cd /workspaces/worktrees/h/packages/site
+: > "${out}/summary.txt"
+for i in $(seq 1 "$n"); do
+  start=$(date +%T); load=$(cut -d' ' -f1-3 /proc/loadavg)
+  VITE_CONFIG_NATIVE_IGNORE_WARNING=true MX_TEST_ENGINES=chromium aube exec -- vitest run -c /tmp/claude-1000/s/717011175899/scratchpad/nobuild.config.ts --project rows --reporter=verbose \
+    tests/rows/snapshot.node.test.ts tests/rows/home.node.test.ts -t 'draw (the elements on )?/ at [0-9]+px, (off|held), as upgraded' 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > "${out}/run-$i.log"
+  code=${PIPESTATUS[0]}
+  passed=$(grep -cE '^ +✓' "${out}/run-$i.log"); failed=$(grep -cE '^ +×' "${out}/run-$i.log")
+  echo "run $i start $start load $load exit $code passed $passed failed $failed" >> "${out}/summary.txt"
+  if [ "$code" = 0 ] && [ "$failed" = 0 ]; then rm "${out}/run-$i.log"; fi
+done
+cat "${out}/summary.txt"

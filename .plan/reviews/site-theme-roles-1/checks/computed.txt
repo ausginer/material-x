@@ -1,0 +1,93 @@
+# probes/computed.ts.txt in each engine, on packages/site/dist. Columns: engine, page, selector, matches, weight, size, line height of the first match.
+
+## At 99702a359
+
+chromium	components/buttons/	.component-elements th	n=3	500	14px	20px
+chromium	components/buttons/	.token-table th	n=6	500	14px	20px
+chromium	components/buttons/	.component-facts dt	n=2	400	12px	24px
+chromium	components/buttons/	.neighbour-label	n=2	400	12px	24px
+chromium	components/buttons/	.spec-tree > summary	n=1	500	16px	24px
+chromium	components/buttons/	.spec-tree [aria-current='page']	n=1	500	14px	20px
+chromium	components/buttons/	.tree-group > summary	n=4	500	14px	24px
+chromium	components/buttons/	.stamps li	n=2	400	12px	16px
+chromium	spec/components/buttons/	main table th	n=37	500	14px	20px
+chromium	spec/components/buttons/	.spec-tree > summary	n=1	500	16px	24px
+chromium	spec/components/buttons/	.spec-tree [aria-current='page']	n=1	500	14px	20px
+chromium	spec/components/buttons/	.tree-group > summary	n=3	500	14px	24px
+chromium	spec/components/buttons/	.stamps li	n=3	400	12px	16px
+chromium	spec/components/buttons/	.agents-format	n=1	400	12px	24px
+chromium	components/	.filter-count	n=5	500	12px	20pxfirefox	components/buttons/	.component-elements th	n=3	500	14px	20px
+firefox	components/buttons/	.token-table th	n=6	500	14px	20px
+firefox	components/buttons/	.component-facts dt	n=2	400	12px	24px
+firefox	components/buttons/	.neighbour-label	n=2	400	12px	24px
+firefox	components/buttons/	.spec-tree > summary	n=1	500	16px	24px
+firefox	components/buttons/	.spec-tree [aria-current='page']	n=1	500	14px	20px
+firefox	components/buttons/	.tree-group > summary	n=4	500	14px	24px
+firefox	components/buttons/	.stamps li	n=2	400	12px	16px
+firefox	spec/components/buttons/	main table th	n=37	500	14px	20px
+firefox	spec/components/buttons/	.spec-tree > summary	n=1	500	16px	24px
+firefox	spec/components/buttons/	.spec-tree [aria-current='page']	n=1	500	14px	20px
+firefox	spec/components/buttons/	.tree-group > summary	n=3	500	14px	24px
+firefox	spec/components/buttons/	.stamps li	n=3	400	12px	16px
+firefox	spec/components/buttons/	.agents-format	n=1	400	12px	24px
+firefox	components/	.filter-count	n=5	500	12px	20pxwebkit	components/buttons/	.component-elements th	n=3	500	14px	20px
+webkit	components/buttons/	.token-table th	n=6	500	14px	20px
+webkit	components/buttons/	.component-facts dt	n=2	400	12px	24px
+webkit	components/buttons/	.neighbour-label	n=2	400	12px	24px
+webkit	components/buttons/	.spec-tree > summary	n=1	500	16px	24px
+webkit	components/buttons/	.spec-tree [aria-current='page']	n=1	500	14px	20px
+webkit	components/buttons/	.tree-group > summary	n=4	500	14px	24px
+webkit	components/buttons/	.stamps li	n=2	400	12px	16px
+webkit	spec/components/buttons/	main table th	n=37	500	14px	20px
+webkit	spec/components/buttons/	.spec-tree > summary	n=1	500	16px	24px
+webkit	spec/components/buttons/	.spec-tree [aria-current='page']	n=1	500	14px	20px
+webkit	spec/components/buttons/	.tree-group > summary	n=3	500	14px	24px
+webkit	spec/components/buttons/	.stamps li	n=3	400	12px	16px
+webkit	spec/components/buttons/	.agents-format	n=1	400	12px	24px
+webkit	components/	.filter-count	n=5	500	12px	20px
+
+## With theme-css.ts as at 16b3ec282 (title-small and label-medium out of the theme)
+
+chromium	components/buttons/	.component-elements th	n=3	400	14px	20px
+chromium	components/buttons/	.token-table th	n=6	400	14px	20px
+chromium	components/buttons/	.component-facts dt	n=2	400	16px	24px
+chromium	components/buttons/	.neighbour-label	n=2	400	16px	24px
+chromium	components/buttons/	.spec-tree > summary	n=1	400	16px	24px
+chromium	components/buttons/	.spec-tree [aria-current='page']	n=1	400	14px	20px
+chromium	components/buttons/	.tree-group > summary	n=4	400	16px	24px
+chromium	components/buttons/	.stamps li	n=2	400	16px	24px
+chromium	spec/components/buttons/	main table th	n=37	400	14px	20px
+chromium	spec/components/buttons/	.spec-tree > summary	n=1	400	16px	24px
+chromium	spec/components/buttons/	.spec-tree [aria-current='page']	n=1	400	14px	20px
+chromium	spec/components/buttons/	.tree-group > summary	n=3	400	16px	24px
+chromium	spec/components/buttons/	.stamps li	n=3	400	16px	24px
+chromium	spec/components/buttons/	.agents-format	n=1	400	16px	24px
+chromium	components/	.filter-count	n=5	500	14px	20pxfirefox	components/buttons/	.component-elements th	n=3	400	14px	20px
+firefox	components/buttons/	.token-table th	n=6	400	14px	20px
+firefox	components/buttons/	.component-facts dt	n=2	400	16px	24px
+firefox	components/buttons/	.neighbour-label	n=2	400	16px	24px
+firefox	components/buttons/	.spec-tree > summary	n=1	400	16px	24px
+firefox	components/buttons/	.spec-tree [aria-current='page']	n=1	400	14px	20px
+firefox	components/buttons/	.tree-group > summary	n=4	400	16px	24px
+firefox	components/buttons/	.stamps li	n=2	400	16px	24px
+firefox	spec/components/buttons/	main table th	n=37	400	14px	20px
+firefox	spec/components/buttons/	.spec-tree > summary	n=1	400	16px	24px
+firefox	spec/components/buttons/	.spec-tree [aria-current='page']	n=1	400	14px	20px
+firefox	spec/components/buttons/	.tree-group > summary	n=3	400	16px	24px
+firefox	spec/components/buttons/	.stamps li	n=3	400	16px	24px
+firefox	spec/components/buttons/	.agents-format	n=1	400	16px	24px
+firefox	components/	.filter-count	n=5	500	14px	20pxwebkit	components/buttons/	.component-elements th	n=3	400	14px	20px
+webkit	components/buttons/	.token-table th	n=6	400	14px	20px
+webkit	components/buttons/	.component-facts dt	n=2	400	16px	24px
+webkit	components/buttons/	.neighbour-label	n=2	400	16px	24px
+webkit	components/buttons/	.spec-tree > summary	n=1	400	16px	24px
+webkit	components/buttons/	.spec-tree [aria-current='page']	n=1	400	14px	20px
+webkit	components/buttons/	.tree-group > summary	n=4	400	16px	24px
+webkit	components/buttons/	.stamps li	n=2	400	16px	24px
+webkit	spec/components/buttons/	main table th	n=37	400	14px	20px
+webkit	spec/components/buttons/	.spec-tree > summary	n=1	400	16px	24px
+webkit	spec/components/buttons/	.spec-tree [aria-current='page']	n=1	400	14px	20px
+webkit	spec/components/buttons/	.tree-group > summary	n=3	400	16px	24px
+webkit	spec/components/buttons/	.stamps li	n=3	400	16px	24px
+webkit	spec/components/buttons/	.agents-format	n=1	400	16px	24px
+webkit	components/	.filter-count	n=5	500	14px	20px

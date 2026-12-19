@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
 import '../../src/progress-indicator/circular-progress-indicator.ts';
@@ -42,12 +42,6 @@ const HEAD = [0.1, 0.87] as const;
  * can't come from tproc, because the store has no token for it.
  */
 const WAVE_TRAVEL = 1000;
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
-});
 
 async function token(contract: string, name: string): Promise<string> {
   const { values } = await commands.resolveTokenContract({
@@ -197,24 +191,26 @@ describe('mx-circular-progress-indicator visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(
-    server.browser === 'webkit' || server.provider !== 'playwright',
-  )('forced colors', () => {
-    // The indicator connects first: WebKit keeps a shared stylesheet's media
-    // result when no connected shadow root uses it at the change.
-    it.each(SHAPES)(
-      'should draw in CanvasText and the track in GrayText when %s',
-      async (_, attributes) => {
-        const indicator = createIndicator({ value: '0.5', ...attributes });
-        await commands.emulateForcedColors(true);
+  describe.skipIf(server.browser === 'webkit')(
+    'forced colors',
+    { tags: ['playwright'] },
+    () => {
+      // The indicator connects first: WebKit keeps a shared stylesheet's media
+      // result when no connected shadow root uses it at the change.
+      it.each(SHAPES)(
+        'should draw in CanvasText and the track in GrayText when %s',
+        async (_, attributes) => {
+          const indicator = createIndicator({ value: '0.5', ...attributes });
+          await commands.emulateForcedColors(true);
 
-        expect(colors(indicator)).toStrictEqual({
-          active: resolveComputed('color', 'CanvasText'),
-          track: resolveComputed('color', 'GrayText'),
-        });
-      },
-    );
-  });
+          expect(colors(indicator)).toStrictEqual({
+            active: resolveComputed('color', 'CanvasText'),
+            track: resolveComputed('color', 'GrayText'),
+          });
+        },
+      );
+    },
+  );
 
   // Each shape is drawn at its tokenized size, at progress 0.5, so the arc
   // runs from 12 to 6 o'clock and the track back.

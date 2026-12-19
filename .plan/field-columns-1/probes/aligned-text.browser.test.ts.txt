@@ -1,0 +1,48 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '__SRC__/text-field/multiline-text-field.ts';
+import '__SRC__/text-field/text-field.ts';
+import '__SRC__/select/select.ts';
+import { nextPaint } from './browser.ts';
+
+const round = (x: number) => Math.round(x * 10) / 10;
+const TEXTS: Record<string, string> = { short: 'Supporting text', long: 'Use the address that you gave us in your first letter' };
+// Ran as packages/material-x/tests/zz-align.browser.test.ts, with __SRC__ as '../src' (2f484767e) or a copy of packages/material-x/src at 69d081abc,
+// and __NAME__ as 'head' or 'before', in the three engines.
+it('reads an aligned supporting text', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const page = document.createElement('style');
+  document.head.append(page);
+  const lines: string[] = [];
+  const one = async (tag: string, variant: string, dir: string, style: string, text: string, counter: string, value: string) => {
+    document.body.innerHTML = '<div dir="' + dir + '" style="width:1000px;display:flex;align-items:start"><' + tag + ' ' + variant + ' style="' + style + '"' + (value ? ' value="' + value + '"' : '') + '><span slot="label">Name</span><span slot="support">' + text + '</span>' + (counter ? '<span slot="counter">' + counter + '</span>' : '') + (tag === 'mx-select' && value ? '<mx-option value="' + value + '">' + value + '</mx-option>' : '') + '</' + tag + '></div>';
+    await nextPaint(); await nextPaint();
+    const e = document.querySelector<HTMLElement>(tag)!;
+    const h = e.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(e.querySelector('[slot=support]')!);
+    const t = range.getBoundingClientRect();
+    const p = e.shadowRoot!.querySelector('.support')!.getBoundingClientRect();
+    const at = (b: DOMRect) => (dir === 'rtl' ? [h.right - b.right, h.right - b.left] : [b.left - h.left, b.right - h.left]).map(round).join(' to ');
+    return 'text ' + at(t) + ', part ' + at(p) + ', element ' + round(h.width) + ' x ' + round(h.height);
+  };
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const dir of ['ltr', 'rtl']) for (const counter of tag === 'mx-select' ? [''] : ['', '0/100']) for (const align of ['start', 'center', 'end']) {
+    page.textContent = tag + '::part(support){text-align:' + align + '}';
+    lines.push([tag, dir, counter ? 'with a counter' : 'alone', align].join(' ') + ': ' + await one(tag, '', dir, 'width:300px', TEXTS['short']!, counter, ''));
+  }
+  // The select's part with one column, against the source.
+  let cases = 0; const differ: string[] = [];
+  for (const variant of ['', 'outlined']) for (const dir of ['ltr', 'rtl']) for (const style of ['', 'width:120px', 'width:200px', 'width:300px']) for (const text of Object.values(TEXTS)) for (const value of ['', 'Ann', 'Ann Smith-Jones of the Northern Department']) {
+    page.textContent = '';
+    const a = await one('mx-select', variant, dir, style, text, '', value);
+    page.textContent = 'mx-select::part(support){grid-template-columns:auto}';
+    const b = await one('mx-select', variant, dir, style, text, '', value);
+    cases++; if (a !== b) differ.push([variant, dir, style, text, value, a, b].join(' | '));
+  }
+  lines.push('select, one column against two: ' + differ.length + ' of ' + cases + ' differ', ...differ.slice(0, 10));
+  for (const align of ['center', 'end']) {
+    page.textContent = 'mx-select::part(support){grid-template-columns:auto;text-align:' + align + '}';
+    lines.push('mx-select, one column, ' + align + ': ' + await one('mx-select', '', 'ltr', 'width:300px', TEXTS['short']!, '', ''));
+  }
+  await commands.writeFile('zz-out/align-__NAME__-' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 600000);

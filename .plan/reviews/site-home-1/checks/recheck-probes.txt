@@ -1,0 +1,399 @@
+# The recheck's probes (probes/recheck-probes.ts.txt), 2026-12-16, at 3aed48553.
+# Each line under a case is a state of the bar that a frame drew, in order: whether its elements
+# were defined, the seed marked, the variant, the text, and the page's primary colour.
+
+== The build of 3aed48553
+chromium nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Coral -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Blue -> stored blue/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+chromium Coral stored, reset to Green by another tab while Home loads -> stored none
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+chromium nothing stored, Coral stored by another tab while Home loads, then the palette opened -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium    then a reload -> stored coral/tonal-spot
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 0 
+chromium Violet Vibrant stored, no press; files requested with such a name: _astro/load-picker.BKwSjcIO.js -> stored violet/vibrant
+chromium       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium Blue and then the stored Violet pressed early; requests: 1 -> stored violet/vibrant
+chromium       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       before | blue | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium ArrowRight from the stored Violet, the last seed, early -> stored green/vibrant
+chromium       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       before | green | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | green | vibrant | #63A002 · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | green | vibrant | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+chromium ArrowLeft from the stored Violet, early -> stored coral/vibrant
+chromium       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       before | coral | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | coral | vibrant | #F0553C · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | coral | vibrant | #F0553C · Vibrant | light-dark(#bc1500, #ffb4a6)
+chromium ArrowRight from the stored Violet, after the upgrade -> stored green/vibrant
+chromium       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | green | vibrant | #63A002 · Vibrant | light-dark(#750cff, #d2bcff)
+chromium       after | green | vibrant | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+chromium Blue early, then Vibrant and Coral before the schemes arrive -> stored coral/vibrant
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | vibrant | #F0553C · Vibrant | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | vibrant | #F0553C · Vibrant | light-dark(#bc1500, #ffb4a6)
+chromium Blue pressed early, then reload before the modules -> stored none
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium Blue pressed early, then back before the modules -> stored none
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium Blue on Home, Coral elsewhere, back, then Violet pressed early -> stored violet/tonal-spot
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       before | violet | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | violet | tonal-spot | #8A4DFF · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | violet | tonal-spot | #8A4DFF · Tonal spot | light-dark(#67558e, #d1bcfd)
+chromium tabs at 320px on /, pressed by the pointer: 3 , each shows its own snippet alone: 3
+chromium tabs at 320px on /get-started/, pressed by the pointer: 7 , each shows its own snippet alone: 7
+chromium fonts unanswered, /404.html page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+chromium fonts unanswered, /roadmap/ page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+chromium fonts unanswered, / page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+firefox nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Coral -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Blue -> stored blue/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+firefox Coral stored, reset to Green by another tab while Home loads -> stored none
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+firefox nothing stored, Coral stored by another tab while Home loads, then the palette opened -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox    then a reload -> stored coral/tonal-spot
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 0 
+firefox Violet Vibrant stored, no press; files requested with such a name: _astro/load-picker.BKwSjcIO.js -> stored violet/vibrant
+firefox       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox Blue and then the stored Violet pressed early; requests: 1 -> stored violet/vibrant
+firefox       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       before | blue | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox ArrowRight from the stored Violet, the last seed, early -> stored green/vibrant
+firefox       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       before | green | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | green | vibrant | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+firefox ArrowLeft from the stored Violet, early -> stored coral/vibrant
+firefox       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       before | coral | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | coral | vibrant | #F0553C · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | coral | vibrant | #F0553C · Vibrant | light-dark(#bc1500, #ffb4a6)
+firefox ArrowRight from the stored Violet, after the upgrade -> stored green/vibrant
+firefox       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | green | vibrant | #63A002 · Vibrant | light-dark(#750cff, #d2bcff)
+firefox       after | green | vibrant | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+firefox Blue early, then Vibrant and Coral before the schemes arrive -> stored coral/vibrant
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | vibrant | #F0553C · Vibrant | light-dark(#bc1500, #ffb4a6)
+firefox Blue pressed early, then reload before the modules -> stored none
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox Blue pressed early, then back before the modules -> stored none
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox Blue on Home, Coral elsewhere, back, then Violet pressed early -> stored violet/tonal-spot
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       before | violet | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | violet | tonal-spot | #8A4DFF · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | violet | tonal-spot | #8A4DFF · Tonal spot | light-dark(#67558e, #d1bcfd)
+firefox tabs at 320px on /, pressed by the pointer: 3 , each shows its own snippet alone: 3
+firefox tabs at 320px on /get-started/, pressed by the pointer: 7 , each shows its own snippet alone: 7
+firefox fonts unanswered, /404.html page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+firefox fonts unanswered, /roadmap/ page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+firefox fonts unanswered, / page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+webkit nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Coral -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Blue -> stored blue/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+webkit Coral stored, reset to Green by another tab while Home loads -> stored none
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+webkit nothing stored, Coral stored by another tab while Home loads, then the palette opened -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit    then a reload -> stored coral/tonal-spot
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 0 
+webkit Violet Vibrant stored, no press; files requested with such a name: _astro/load-picker.BKwSjcIO.js -> stored violet/vibrant
+webkit       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit Blue and then the stored Violet pressed early; requests: 1 -> stored violet/vibrant
+webkit       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       before | blue | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit ArrowRight from the stored Violet, the last seed, early -> stored violet/vibrant
+webkit       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit ArrowLeft from the stored Violet, early -> stored coral/vibrant
+webkit       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       after | coral | vibrant | #F0553C · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       after | coral | vibrant | #F0553C · Vibrant | light-dark(#bc1500, #ffb4a6)
+webkit ArrowRight from the stored Violet, after the upgrade -> stored violet/vibrant
+webkit       before | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit Blue early, then Vibrant and Coral before the schemes arrive -> stored coral/vibrant
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | vibrant | #F0553C · Vibrant | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | vibrant | #F0553C · Vibrant | light-dark(#bc1500, #ffb4a6)
+webkit Blue pressed early, then reload before the modules -> stored none
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit Blue pressed early, then back before the modules -> stored none
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit Blue on Home, Coral elsewhere, back, then Violet pressed early -> stored violet/tonal-spot
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       before | violet | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | violet | tonal-spot | #8A4DFF · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | violet | tonal-spot | #8A4DFF · Tonal spot | light-dark(#67558e, #d1bcfd)
+webkit tabs at 320px on /, pressed by the pointer: 3 , each shows its own snippet alone: 3
+webkit tabs at 320px on /get-started/, pressed by the pointer: 7 , each shows its own snippet alone: 7
+webkit fonts unanswered, /404.html page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+webkit fonts unanswered, /roadmap/ page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+webkit fonts unanswered, / page.goto: Timeout 8000ms exceeded. ["https://fonts.googleapis.com/css2?family=Roboto+","https://fonts.googleapis.com/css2?family=Materia"]
+
+== The build of a12a53dbc's three source files on the same tree, the case of the other tab alone
+chromium nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Coral -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Blue -> stored blue/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+chromium Coral stored, reset to Green by another tab while Home loads -> stored none
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium Blue pressed early, then Violet Vibrant stored by another tab -> stored violet/vibrant
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#4c662b, #b1d18a)
+firefox nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Coral -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Blue -> stored blue/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+firefox Coral stored, reset to Green by another tab while Home loads -> stored none
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox Blue pressed early, then Violet Vibrant stored by another tab -> stored violet/vibrant
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#4c662b, #b1d18a)
+webkit nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Coral -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Blue -> stored blue/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+webkit Coral stored, reset to Green by another tab while Home loads -> stored none
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit Blue pressed early, then Violet Vibrant stored by another tab -> stored violet/vibrant
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | violet | vibrant | #8A4DFF · Vibrant | light-dark(#4c662b, #b1d18a)
+
+== R6: the bar's inline script marks the stored seed by the radio's property
+chromium nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Coral -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Blue -> stored blue/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+chromium Coral stored, reset to Green by another tab while Home loads -> stored coral/tonal-spot
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+chromium Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 2 _astro/picker.DU444Aoe.js,schemes.json
+firefox nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Coral -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Blue -> stored blue/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+firefox Coral stored, reset to Green by another tab while Home loads -> stored coral/tonal-spot
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+firefox Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 2 _astro/picker.DU444Aoe.js,schemes.json
+webkit nothing stored, Coral stored by another tab while Home loads -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Coral -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Blue -> stored blue/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+webkit Coral stored, reset to Green by another tab while Home loads -> stored coral/tonal-spot
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+webkit Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 2 _astro/picker.DU444Aoe.js,schemes.json
+
+== R7: a pick is a checked seed that differs from the stored one
+chromium nothing stored, Coral stored by another tab while Home loads -> stored none
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium    then a press on Coral -> stored coral/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium    then a press on Blue -> stored blue/tonal-spot
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+chromium Coral stored, reset to Green by another tab while Home loads -> stored coral/tonal-spot
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+chromium Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 0
+firefox nothing stored, Coral stored by another tab while Home loads -> stored none
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox    then a press on Coral -> stored coral/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox    then a press on Blue -> stored blue/tonal-spot
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+firefox Coral stored, reset to Green by another tab while Home loads -> stored coral/tonal-spot
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+firefox Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 0
+webkit nothing stored, Coral stored by another tab while Home loads -> stored none
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit    then a press on Coral -> stored coral/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit    then a press on Blue -> stored blue/tonal-spot
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+webkit Coral stored, reset to Green by another tab while Home loads -> stored coral/tonal-spot
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit Blue pressed early, then Violet Vibrant stored by another tab -> stored blue/vibrant
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       before | blue | tonal-spot | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | vibrant | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+webkit Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested: 0

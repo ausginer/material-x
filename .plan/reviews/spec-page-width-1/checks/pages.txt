@@ -1,0 +1,173 @@
+# The 80 pages as built at a8e91a93e, and with the styles of c71a1d9f7 in brackets. Probe: ../probes/pages.ts.txt
+# On /spec/ itself this probe compares with the whole width of the page, and range.txt with its text column.
+# The one fault below, on /spec/ at 320px in Chromium and WebKit, is the address in the closed notice: see range.txt.
+
+# chromium, 80 pages, /spec/ among them
+fonts at the reading: {"Material Symbols Outlined, Roboto, Roboto Flex, Roboto Mono | 0 loading or failed":80}
+width | pages over (before) | words past (before) | title words broken or past (before) | broken cell words (before) | tables with another width | tables that scroll | most lines of a title (before)
+320 | 0 (67) | 1 (900) | 0 (22) | 0 (0) | 0 | 231 | 2 (4)
+340 | 0 (66) | 0 (846) | 0 (14) | 0 (0) | 0 | 215 | 2 (4)
+360 | 0 (66) | 0 (788) | 0 (11) | 0 (0) | 0 | 194 | 2 (3)
+412 | 0 (62) | 0 (695) | 0 (5) | 0 (0) | 0 | 171 | 2 (3)
+480 | 0 (17) | 0 (157) | 0 (2) | 0 (0) | 0 | 156 | 2 (3)
+599 | 0 (4) | 0 (31) | 0 (0) | 0 (0) | 0 | 137 | 1 (2)
+600 | 0 (13) | 0 (133) | 0 (0) | 0 (0) | 0 | 148 | 2 (3)
+700 | 0 (3) | 0 (27) | 0 (0) | 0 (0) | 0 | 136 | 2 (2)
+839 | 0 (1) | 0 (2) | 0 (0) | 0 (0) | 0 | 116 | 1 (2)
+840 | 0 (18) | 0 (160) | 0 (2) | 0 (0) | 0 | 156 | 2 (3)
+900 | 0 (9) | 0 (91) | 0 (0) | 0 (0) | 0 | 143 | 2 (2)
+1024 | 0 (3) | 0 (9) | 0 (0) | 0 (0) | 0 | 129 | 2 (2)
+1199 | 0 (1) | 0 (1) | 0 (0) | 0 (0) | 0 | 89 | 1 (2)
+1200 | 0 (1) | 0 (1) | 0 (0) | 0 (0) | 0 | 89 | 2 (2)
+1280 | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 | 50 | 1 (1)
+1600 | 0 (0) | 0 (1) | 0 (0) | 0 (0) | 0 | 63 | 1 (1)
+title: size, line height, tracking, weight
+  320px: 32px 40px normal 1000: 80 pages
+  340px: 32px 40px normal 1000: 80 pages
+  360px: 32px 40px normal 1000: 80 pages
+  412px: 32px 40px normal 1000: 80 pages
+  480px: 32px 40px normal 1000: 80 pages
+  599px: 32px 40px normal 1000: 80 pages
+  600px: 45px 52px normal 1000: 80 pages
+  700px: 45px 52px normal 1000: 80 pages
+  839px: 45px 52px normal 1000: 80 pages
+  840px: 45px 52px normal 1000: 80 pages
+  900px: 45px 52px normal 1000: 80 pages
+  1024px: 45px 52px normal 1000: 80 pages
+  1199px: 45px 52px normal 1000: 80 pages
+  1200px: 57px 64px -0.25px 1000: 80 pages
+  1280px: 57px 64px -0.25px 1000: 80 pages
+  1600px: 57px 64px -0.25px 1000: 80 pages
+faults: 1
+  spec/ 320px {"over":0,"past":["https://creativecommons.org/licenses/by/4.0/"],"title":[],"titleOutsideColumn":false,"notOwnScroll":0}
+words that break though they have no / _ . or -: 17
+  17–23) spec/components/date-pickers/@320
+  2–6 spec/components/fab-menu/@320
+  24–240dp spec/components/loading-indicator/@412
+  4–10 spec/components/snackbar/@480
+  selected—only spec/components/split-button/@360
+  architecture—the spec/foundations/designing/@320
+  purpose—NOT spec/foundations/designing/@340 spec/foundations/designing/@599 spec/foundations/designing/@700
+  color–it’s spec/foundations/glossary/@340
+  40–60 spec/foundations/layout/breakpoints/@360 spec/foundations/layout/breakpoints/@1024
+  product—panes spec/foundations/layout/layout-overview/@320 spec/foundations/layout/layout-overview/@599 spec/foundations/layout/layout-overview/@700
+  1–2 spec/foundations/layout/layout-overview/@340
+  mind—touch, spec/foundations/layout/layout-overview/@340 spec/foundations/layout/layout-overview/@480 spec/foundations/layout/layout-overview/@840 and 1 more
+  devices—protect spec/foundations/layout/scaffold/@320 spec/foundations/layout/scaffold/@412 spec/foundations/layout/scaffold/@839
+  limitations—whether spec/styles/color/system/@320 spec/styles/color/system/@340
+  (0–5) spec/styles/elevation/@1280
+  100–700 spec/styles/icons/@320 spec/styles/icons/@340
+  large—enabling spec/styles/typography/@600 spec/styles/typography/@900
+
+# firefox, 80 pages, /spec/ among them
+fonts at the reading: {"Material Symbols Outlined, Roboto, Roboto Flex, Roboto Mono | 0 loading or failed":80}
+width | pages over (before) | words past (before) | title words broken or past (before) | broken cell words (before) | tables with another width | tables that scroll | most lines of a title (before)
+320 | 0 (50) | 0 (535) | 0 (22) | 0 (0) | 0 | 230 | 2 (4)
+340 | 0 (46) | 0 (466) | 0 (14) | 0 (0) | 0 | 215 | 2 (4)
+360 | 0 (36) | 0 (399) | 0 (11) | 0 (0) | 0 | 194 | 2 (3)
+412 | 0 (28) | 0 (262) | 0 (5) | 0 (0) | 0 | 171 | 2 (3)
+480 | 0 (17) | 0 (156) | 0 (2) | 0 (0) | 0 | 156 | 2 (3)
+599 | 0 (4) | 0 (31) | 0 (0) | 0 (0) | 0 | 136 | 1 (2)
+600 | 0 (13) | 0 (133) | 0 (0) | 0 (0) | 0 | 148 | 2 (3)
+700 | 0 (3) | 0 (27) | 0 (0) | 0 (0) | 0 | 135 | 2 (2)
+839 | 0 (1) | 0 (2) | 0 (0) | 0 (0) | 0 | 116 | 1 (2)
+840 | 0 (18) | 0 (158) | 0 (2) | 0 (0) | 0 | 156 | 2 (3)
+900 | 0 (9) | 0 (91) | 0 (0) | 0 (0) | 0 | 143 | 2 (2)
+1024 | 0 (3) | 0 (9) | 0 (0) | 0 (0) | 0 | 128 | 2 (2)
+1199 | 0 (1) | 0 (1) | 0 (0) | 0 (0) | 0 | 89 | 1 (2)
+1200 | 0 (1) | 0 (1) | 0 (0) | 0 (0) | 0 | 89 | 2 (2)
+1280 | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 | 50 | 1 (1)
+1600 | 0 (0) | 0 (1) | 0 (0) | 0 (0) | 0 | 63 | 1 (1)
+title: size, line height, tracking, weight
+  320px: 32px 40px normal 1000: 80 pages
+  340px: 32px 40px normal 1000: 80 pages
+  360px: 32px 40px normal 1000: 80 pages
+  412px: 32px 40px normal 1000: 80 pages
+  480px: 32px 40px normal 1000: 80 pages
+  599px: 32px 40px normal 1000: 80 pages
+  600px: 45px 52px normal 1000: 80 pages
+  700px: 45px 52px normal 1000: 80 pages
+  839px: 45px 52px normal 1000: 80 pages
+  840px: 45px 52px normal 1000: 80 pages
+  900px: 45px 52px normal 1000: 80 pages
+  1024px: 45px 52px normal 1000: 80 pages
+  1199px: 45px 52px normal 1000: 80 pages
+  1200px: 57px 64px -0.25px 1000: 80 pages
+  1280px: 57px 64px -0.25px 1000: 80 pages
+  1600px: 57px 64px -0.25px 1000: 80 pages
+faults: none
+words that break though they have no / _ . or -: 17
+  17–23) spec/components/date-pickers/@320
+  2–6 spec/components/fab-menu/@320
+  24–240dp spec/components/loading-indicator/@412
+  4–10 spec/components/snackbar/@480
+  selected—only spec/components/split-button/@360
+  architecture—the spec/foundations/designing/@320
+  purpose—NOT spec/foundations/designing/@340 spec/foundations/designing/@599 spec/foundations/designing/@700
+  color–it’s spec/foundations/glossary/@340
+  40–60 spec/foundations/layout/breakpoints/@360 spec/foundations/layout/breakpoints/@1024
+  product—panes spec/foundations/layout/layout-overview/@320 spec/foundations/layout/layout-overview/@599 spec/foundations/layout/layout-overview/@700
+  1–2 spec/foundations/layout/layout-overview/@340
+  mind—touch, spec/foundations/layout/layout-overview/@340 spec/foundations/layout/layout-overview/@480 spec/foundations/layout/layout-overview/@840 and 1 more
+  devices—protect spec/foundations/layout/scaffold/@320 spec/foundations/layout/scaffold/@412 spec/foundations/layout/scaffold/@839
+  limitations—whether spec/styles/color/system/@320 spec/styles/color/system/@340
+  (0–5) spec/styles/elevation/@1280
+  100–700 spec/styles/icons/@320 spec/styles/icons/@340
+  large—enabling spec/styles/typography/@600 spec/styles/typography/@900
+
+# webkit, 80 pages, /spec/ among them
+fonts at the reading: {"Material Symbols Outlined, Roboto, Roboto Flex, Roboto Mono | 0 loading or failed":80}
+width | pages over (before) | words past (before) | title words broken or past (before) | broken cell words (before) | tables with another width | tables that scroll | most lines of a title (before)
+320 | 0 (67) | 1 (900) | 0 (19) | 0 (0) | 0 | 231 | 2 (4)
+340 | 0 (66) | 0 (846) | 0 (12) | 0 (0) | 0 | 215 | 2 (3)
+360 | 0 (66) | 0 (788) | 0 (10) | 0 (0) | 0 | 194 | 2 (3)
+412 | 0 (62) | 0 (695) | 0 (2) | 0 (0) | 0 | 171 | 2 (3)
+480 | 0 (17) | 0 (157) | 0 (1) | 0 (0) | 0 | 156 | 1 (3)
+599 | 0 (4) | 0 (31) | 0 (0) | 0 (0) | 0 | 137 | 1 (2)
+600 | 0 (13) | 0 (133) | 0 (0) | 0 (0) | 0 | 148 | 2 (3)
+700 | 0 (3) | 0 (27) | 0 (0) | 0 (0) | 0 | 136 | 2 (2)
+839 | 0 (1) | 0 (2) | 0 (0) | 0 (0) | 0 | 116 | 1 (2)
+840 | 0 (17) | 0 (161) | 0 (2) | 0 (0) | 0 | 156 | 2 (3)
+900 | 0 (9) | 0 (91) | 0 (0) | 0 (0) | 0 | 143 | 2 (2)
+1024 | 0 (3) | 0 (9) | 0 (0) | 0 (0) | 0 | 129 | 1 (2)
+1199 | 0 (1) | 0 (1) | 0 (0) | 0 (0) | 0 | 89 | 1 (1)
+1200 | 0 (1) | 0 (1) | 0 (0) | 0 (0) | 0 | 89 | 1 (1)
+1280 | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 | 50 | 1 (1)
+1600 | 0 (0) | 0 (1) | 0 (0) | 0 (0) | 0 | 63 | 1 (1)
+title: size, line height, tracking, weight
+  320px: 32px 40px normal 1000: 80 pages
+  340px: 32px 40px normal 1000: 80 pages
+  360px: 32px 40px normal 1000: 80 pages
+  412px: 32px 40px normal 1000: 80 pages
+  480px: 32px 40px normal 1000: 80 pages
+  599px: 32px 40px normal 1000: 80 pages
+  600px: 45px 52px normal 1000: 80 pages
+  700px: 45px 52px normal 1000: 80 pages
+  839px: 45px 52px normal 1000: 80 pages
+  840px: 45px 52px normal 1000: 80 pages
+  900px: 45px 52px normal 1000: 80 pages
+  1024px: 45px 52px normal 1000: 80 pages
+  1199px: 45px 52px normal 1000: 80 pages
+  1200px: 57px 64px -0.25px 1000: 80 pages
+  1280px: 57px 64px -0.25px 1000: 80 pages
+  1600px: 57px 64px -0.25px 1000: 80 pages
+faults: 1
+  spec/ 320px {"over":0,"past":["https://creativecommons.org/licenses/by/4.0/"],"title":[],"titleOutsideColumn":false,"notOwnScroll":0}
+words that break though they have no / _ . or -: 17
+  17–23) spec/components/date-pickers/@320
+  2–6 spec/components/fab-menu/@320
+  24–240dp spec/components/loading-indicator/@412
+  4–10 spec/components/snackbar/@480
+  selected—only spec/components/split-button/@360
+  architecture—the spec/foundations/designing/@320
+  purpose—NOT spec/foundations/designing/@340 spec/foundations/designing/@599 spec/foundations/designing/@700
+  color–it’s spec/foundations/glossary/@340
+  40–60 spec/foundations/layout/breakpoints/@360 spec/foundations/layout/breakpoints/@1024
+  product—panes spec/foundations/layout/layout-overview/@320 spec/foundations/layout/layout-overview/@599 spec/foundations/layout/layout-overview/@700
+  1–2 spec/foundations/layout/layout-overview/@340
+  mind—touch, spec/foundations/layout/layout-overview/@340 spec/foundations/layout/layout-overview/@480 spec/foundations/layout/layout-overview/@840 and 1 more
+  devices—protect spec/foundations/layout/scaffold/@320 spec/foundations/layout/scaffold/@412 spec/foundations/layout/scaffold/@839
+  limitations—whether spec/styles/color/system/@320 spec/styles/color/system/@340
+  (0–5) spec/styles/elevation/@1280
+  100–700 spec/styles/icons/@320 spec/styles/icons/@340
+  large—enabling spec/styles/typography/@600 spec/styles/typography/@900
