@@ -1,0 +1,11 @@
+# The site's whole suite at d2c33ac38, unmutated, in Chromium, in slot f (material-x and core built at the head first).
+# From packages/site: MX_TEST_ENGINES=chromium aube exec just test
+vitest run -c vitest.config.ts 
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/site
+
+
+ Test Files  19 passed (19)
+      Tests  667 passed (667)
+   Start at  15:36:06
+   Duration  479.42s (tests 98%, import 2%)
