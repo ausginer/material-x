@@ -11,7 +11,7 @@
  Test Files  1 failed (1)
       Tests  4 failed | 2 passed (6)
 (The passing two are the "request nothing" rows, which hold on main and guard the repair.
-This run had the row's first form, a loop of its for each page; the committed form groups
+This run had the row's first form, a for loop over the pages; the committed form groups
 them with describe.each, with the same steps and assertions.)
 
 ## This branch's packages/site/src
