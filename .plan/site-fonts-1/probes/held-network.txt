@@ -1,0 +1,27 @@
+The probe of #767's property 1: with this patch, a browser context holds every request to another origin
+without an answer, unless the tests' own code has answered or refused it. Apply it, then from packages/site:
+HELD_LOG=/tmp/held.txt MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/rows
+HELD_LOG gets the address of each request that was held.
+
+--- a/packages/site/tests/support/site.ts
++++ b/packages/site/tests/support/site.ts
+@@ -1,3 +1,4 @@
++import { appendFileSync } from 'node:fs';
+ import { readFile } from 'node:fs/promises';
+ import { resolve } from 'node:path';
+ import { setTimeout } from 'node:timers/promises';
+@@ -98,6 +99,14 @@
+     ...options,
+   });
+
++  await context.route(
++    ({ protocol, hostname }) =>
++      protocol.startsWith('http') && hostname !== '127.0.0.1',
++    (route) => {
++      appendFileSync(process.env['HELD_LOG']!, `${route.request().url()}\n`);
++    },
++  );
++
+   if (!isCached) {
+     await context.route(
+       ({ hostname, protocol }) =>

@@ -1,0 +1,45 @@
+// The review's probe of "a page whose fonts are cached doesn't show it" (RD-183 property 7) and of FN4's
+// second page. / loads with every file answered at once; then /roadmap/ opens in the same page while the
+// server holds every font file DELAY ms. With max-age=600 the browser has the fonts; without a cache header
+// it asks again. The line gives the frames of /roadmap/ that showed the indicator, and the fonts asked again.
+// With ONLY_CACHED set, four loads with max-age=600 alone.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <delay ms>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const DELAY = Number(process.argv[2]);
+function record() {
+  window.__shown = 0; window.__frames = 0;
+  const read = () => {
+    const e = document.querySelector('mx-loading-indicator.page-loader');
+    window.__frames += 1;
+    if (e && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) window.__shown += 1;
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+}
+const browser = await launchBrowser();
+for (const maxAge of (process.env.ONLY_CACHED ? [600, 600, 600, 600] : [600, undefined])) {
+  let isSecond = false;
+  const server = await serveSite(DIST, undefined, { maxAge, hold: (file) => (isSecond && file.endsWith('.woff2') ? sleep(DELAY) : undefined) });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }, { isCached: true });
+  try {
+    await page.addInitScript(record);
+    await page.goto(server.url);
+    await waitForFonts(page);
+    await sleep(300);
+    const before = server.requests.length;
+    isSecond = true;
+    await page.goto(server.url + 'roadmap/', { waitUntil: 'commit' });
+    await sleep(DELAY + 500);
+    await waitForFonts(page);
+    const [shown, frames] = await page.evaluate(() => [window.__shown, window.__frames]);
+    const again = server.requests.slice(before).filter((p) => p.endsWith('.woff2'));
+    console.log(ENGINE, 'max-age', maxAge ?? 'none', '| second page: indicator in', shown, 'of', frames, 'frames | fonts asked again:', again.length ? again.map((p) => p.split('/').pop()).join(', ') : 'none');
+  } finally {
+    await page.context().close();
+    await server.close();
+  }
+}
+await browser.close();

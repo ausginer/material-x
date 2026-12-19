@@ -1,7 +1,12 @@
 ---
-import { readComponentPages } from '../components/pages.ts';
+import {
+  AWAITED_FONTS,
+  ICON_FONT_RULES,
+  PRELOADED_FONTS,
+  TEXT_FONT_RULES,
+} from '../fonts/fonts.ts';
+import { waitForTextFonts } from '../fonts/wait-for-text-fonts.ts';
 import { starCount } from '../github.ts';
-import { readRoadmap } from '../roadmap/roadmap.ts';
 import {
   DESTINATIONS,
   GET_STARTED,
@@ -35,69 +40,14 @@ type Props = {
 };
 
 const { title, section, indexMain = true, mainClass } = Astro.props;
-const schemeScript = [
+
+/** The id of the style element with the text fonts' rules. */
+const TEXT_FONTS_ID = 'text-fonts';
+const headScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
+  `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
 ].join(';');
-// The icons of the chrome, of the picker, of the pages, of the roadmap's
-// cards and of the components' tiles and pages, in one request that every page
-// shares. Google's API takes the names sorted.
-const { columns, shipped } = await readRoadmap();
-const { pages: componentPages, tiles } = await readComponentPages();
-const icons = [
-  ...new Set([
-    'arrow_back',
-    'arrow_forward',
-    'article',
-    'auto_stories',
-    'check',
-    'code',
-    'construction',
-    'content_copy',
-    'dark_mode',
-    'data_object',
-    'database',
-    'download',
-    'extension',
-    'filter_list',
-    'flag',
-    'home',
-    'info',
-    'menu_book',
-    'open_in_new',
-    'palette',
-    'rocket_launch',
-    'rule',
-    'search',
-    'smart_toy',
-    'speed',
-    'star',
-    'verified',
-    'visibility',
-    'widgets',
-    ...[...columns.now, ...columns.next, ...columns.later, ...shipped].flatMap(
-      ({ icon }) => (icon ? [icon] : []),
-    ),
-    ...tiles.map(({ icon }) => icon),
-    // The icons that the components' elements draw in their own roots, in
-    // every state.
-    'check_indeterminate_small',
-    'check_small',
-    'keyboard_arrow_down',
-    'radio_button_checked',
-    'radio_button_unchecked',
-    ...componentPages.flatMap(({ entry }) => [
-      ...entry.accessibility.map(({ icon }) => icon),
-      // The icons that the previews and the playgrounds draw.
-      ...Array.from(
-        `${entry.preview}${entry.playground.markup}`.matchAll(
-          /<mx-icon\b[^>]*>\s*([a-z0-9_]+)\s*<\/mx-icon>/gu,
-        ),
-        (match) => match[1]!,
-      ),
-    ]),
-  ]),
-].sort();
 const githubLabel =
   starCount === null ? 'GitHub' : `GitHub ${starCount.toLocaleString('en')}`;
 ---
@@ -109,21 +59,29 @@ const githubLabel =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>{section === 'home' ? title : `${title} · Material X`}</title>
-    <script is:inline set:html={schemeScript} />
+    {PRELOADED_FONTS.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    {/* The text fonts' rules are apart from the icon font's, because the wait
+    switches them off at its limit. Both are before the script that reads
+    them, and every style sheet from a file is after it, because a script waits
+    for those. */}
+    <style is:inline id={TEXT_FONTS_ID} set:html={TEXT_FONT_RULES}></style>
+    <style is:inline set:html={ICON_FONT_RULES}></style>
+    <script is:inline set:html={headScript} />
     <link rel="stylesheet" href={url('theme.css')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=${icons.join(',')}&display=block`}
-    />
     <slot name="head" />
   </head>
   <body>
+    {/* What the page shows while it waits for its fonts. WebKit draws no frame
+    of a page without content, and it counts this SVG, when it is larger than
+    32px square, and not the indicator. */}
+    <svg class="page-loader" width="48" height="48" aria-hidden="true"></svg>
+    <mx-loading-indicator
+      class="page-loader"
+      role="progressbar"
+      aria-label="Loading"
+    ></mx-loading-indicator>
     <mx-top-app-bar role="banner">
       <a class="logo" href={url('')}>
         <span class="logo-name">ydin</span>js

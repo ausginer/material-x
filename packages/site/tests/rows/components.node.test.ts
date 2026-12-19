@@ -11,6 +11,7 @@ import { relative, resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import fonts from '../../fonts/fonts.json' with { type: 'json' };
 import {
   checkContent,
   readContentEntries,
@@ -37,7 +38,13 @@ import {
 import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import {
+  DIST,
+  ENGINE,
+  launchBrowser,
+  openPage,
+  waitForFonts,
+} from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
   attribute,
@@ -218,11 +225,11 @@ async function load(page: Page, path: string): Promise<void> {
       customElements.get('mx-connected-button-group') &&
       customElements.get('mx-link-tabs'),
   );
+  await waitForFonts(page);
 }
 
 /**
- * `/components/` at `width`, with its elements defined. It sends no request to
- * another origin, so a load never waits for the fonts' host.
+ * `/components/` at `width`, with its elements defined.
  */
 async function openComponents(
   width: number,
@@ -233,15 +240,12 @@ async function openComponents(
     javaScriptEnabled,
     hasTouch,
   });
-  await page.context().route(
-    ({ origin }) => origin !== new URL(server.url).origin,
-    (route) => route.abort(),
-  );
 
   if (javaScriptEnabled) {
     await load(page, path);
   } else {
     await page.goto(`${server.url}${path}`);
+    await waitForFonts(page);
   }
 
   return page;
@@ -2455,8 +2459,8 @@ describe('CG3: no finite animation on load', () => {
 
   /**
    * The animations that each page in `state` runs from its first frame until
-   * two frames after its load event and, with scripts on, after every
-   * material-x element is defined.
+   * two frames after its load event, the end of its wait for the fonts and,
+   * with scripts on, the definition of every material-x element.
    */
   async function readLoads(state: 'held' | 'on'): Promise<string[]> {
     const paths = await readPaths();
@@ -2478,7 +2482,7 @@ describe('CG3: no finite animation on load', () => {
         // oxlint-disable-next-line no-await-in-loop -- one page at a time
         await page.goto(`${server.url}${path}`);
         // oxlint-disable-next-line no-await-in-loop -- read after the load
-        const animations = await page.evaluate(async (held) => {
+        const animations = await page.evaluate(async (areHeld) => {
           const frame = () =>
             new Promise((resolve) => {
               requestAnimationFrame(resolve);
@@ -2492,11 +2496,13 @@ describe('CG3: no finite animation on load', () => {
                   isUndefined(element.shadowRoot)),
             );
 
-          if (!held) {
-            while (isUndefined(document)) {
-              // oxlint-disable-next-line no-await-in-loop -- each frame reads again
-              await frame();
-            }
+          // The animations that the page's first drawn frame starts count too.
+          const isPending = () =>
+            window.__isWaiting!() || (!areHeld && isUndefined(document));
+
+          while (isPending()) {
+            // oxlint-disable-next-line no-await-in-loop -- each frame reads again
+            await frame();
           }
 
           await frame();
@@ -2525,79 +2531,76 @@ describe('CG3: no finite animation on load', () => {
 
 describe('CG4: every icon', () => {
   /**
-   * The icons that the page draws and its font request doesn't name, now or,
-   * with `choices`, after each of them too, pressed the last first.
+   * The icons that the page draws and its icon font doesn't hold, now or, with
+   * `choices`, after each of them too, pressed the last first.
    */
   function readMissing(page: Page, choices = '') {
-    return page.evaluate(async (selector) => {
-      const requested = new URL(
-        document.querySelector<HTMLLinkElement>('link[href*="icon_names="]')!
-          .href,
-      ).searchParams
-        .get('icon_names')!
-        .split(',');
-      const drawn = new Set<string>();
-      const read = (root: Document | ShadowRoot) => {
-        for (const element of root.querySelectorAll('*')) {
-          if (element.localName === 'mx-icon') {
-            drawn.add(element.textContent.trim());
-          } else if (
-            getComputedStyle(element).fontFamily.includes('Material Symbols')
-          ) {
-            for (const node of element.childNodes) {
-              if (node instanceof Text) {
-                drawn.add(node.data.trim());
+    return page.evaluate(
+      async ([selector, held]) => {
+        const drawn = new Set<string>();
+        const read = (root: Document | ShadowRoot) => {
+          for (const element of root.querySelectorAll('*')) {
+            if (element.localName === 'mx-icon') {
+              drawn.add(element.textContent.trim());
+            } else if (
+              getComputedStyle(element).fontFamily.includes('Material Symbols')
+            ) {
+              for (const node of element.childNodes) {
+                if (node instanceof Text) {
+                  drawn.add(node.data.trim());
+                }
               }
             }
-          }
 
-          for (const pseudo of ['::before', '::after']) {
-            const { content, fontFamily } = getComputedStyle(element, pseudo);
+            for (const pseudo of ['::before', '::after']) {
+              const { content, fontFamily } = getComputedStyle(element, pseudo);
 
-            if (fontFamily.includes('Material Symbols')) {
-              const { groups } =
-                /^(?:"(?<name>[^"]*)"|attr\((?<from>[\w-]+)\))$/u.exec(
-                  content,
-                ) ?? {};
-              drawn.add(
-                groups?.['name'] ??
-                  element.getAttribute(groups?.['from'] ?? '') ??
-                  (content === 'none' ? '' : content),
-              );
+              if (fontFamily.includes('Material Symbols')) {
+                const { groups } =
+                  /^(?:"(?<name>[^"]*)"|attr\((?<from>[\w-]+)\))$/u.exec(
+                    content,
+                  ) ?? {};
+                drawn.add(
+                  groups?.['name'] ??
+                    element.getAttribute(groups?.['from'] ?? '') ??
+                    (content === 'none' ? '' : content),
+                );
+              }
+            }
+
+            if (element.shadowRoot) {
+              read(element.shadowRoot);
             }
           }
+        };
 
-          if (element.shadowRoot) {
-            read(element.shadowRoot);
+        read(document);
+
+        if (selector) {
+          for (const choice of [
+            ...document.querySelectorAll<HTMLElement>(selector),
+          ].reverse()) {
+            choice.click();
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            await new Promise((resolve) => {
+              requestAnimationFrame(resolve);
+            });
+            read(document);
           }
         }
-      };
 
-      read(document);
+        drawn.delete('');
 
-      if (selector) {
-        for (const choice of [
-          ...document.querySelectorAll<HTMLElement>(selector),
-        ].reverse()) {
-          choice.click();
-          // oxlint-disable-next-line no-await-in-loop -- read after the press
-          await new Promise((resolve) => {
-            requestAnimationFrame(resolve);
-          });
-          read(document);
-        }
-      }
-
-      drawn.delete('');
-
-      return {
-        missing: [...drawn].filter((name) => !requested.includes(name)),
-        count: drawn.size,
-      };
-    }, choices);
+        return {
+          missing: [...drawn].filter((name) => !held.includes(name)),
+          count: drawn.size,
+        };
+      },
+      [choices, fonts.icons] as const,
+    );
   }
 
-  it("should name every icon in each page's font request, on load, after each choice and after each press on an instance", async () => {
+  it('should hold every icon of each page in the icon font, on load, after each choice and after each press on an instance', async () => {
     const page = await openComponents(1280);
 
     try {

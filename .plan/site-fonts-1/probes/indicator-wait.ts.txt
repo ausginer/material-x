@@ -1,0 +1,74 @@
+// The architect's probe of two throwaway builds of repo:RD-183, 2026-12-16: the wait with the site's plain
+// ring, and with mx-loading-indicator. Nothing here is the site's code. The builds are ringsvg and mxsvg of
+// wait-prototype-page.txt. dist-mxdoc is dist-mx with the text of material-x's document sheet in a <style>
+// at the end of each page's head. The name --mx-qx is that of this build of material-x.
+// Run with node from packages/site, with PW_TEST_SCREENSHOT_NO_FONTS_READY=1:
+// SITE_ENGINE=<engine> node indicator-wait.ts <the directory of dist-ring, dist-mx and dist-mxdoc> <a directory for images>
+import { createServer } from 'node:http';
+import { readFile, stat, writeFile } from 'node:fs/promises';
+import { extname, join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+const { PNG } = createRequire(resolve('package.json'))('pngjs');
+const { ENGINE, launchBrowser, openPage } = await import(resolve('tests/support/site.ts'));
+const [ROOT, SHOTS] = process.argv.slice(2);
+const TYPES = { '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+async function serve(kind, { fonts = 0, scripts = 0, html = (x) => x, only = null } = {}) {
+  const asked = [];
+  const server = createServer(async (q, r) => { try {
+    let p = join(ROOT, 'dist-' + kind, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace('/material-x/', '')); if ((await stat(p)).isDirectory()) p = join(p, 'index.html');
+    const ext = extname(p); if (ext === '.woff2') asked.push(p.split('/').at(-1)); const wait = ext === '.woff2' ? (only && !only.includes(p.split('/').at(-1)) ? 0 : fonts) : ext === '.js' ? scripts : 0;
+    if (wait === null) return; await sleep(wait);
+    const body = await readFile(p); r.writeHead(200, { 'content-type': TYPES[ext] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(ext === '.html' ? html(body.toString()) : body);
+  } catch { r.writeHead(404).end(); } });
+  await new Promise((f) => server.listen(0, '127.0.0.1', f));
+  return { asked, url: 'http://127.0.0.1:' + server.address().port + '/material-x/', close() { server.closeAllConnections(); server.close(); } };
+}
+function record() {
+  const frames = window.__f = [];
+  const read = () => { const root = document.documentElement; const l = [...document.querySelectorAll('.page-loader')].at(-1);
+    if (l) { const s = getComputedStyle(l); const pseudo = l.localName === 'mx-loading-indicator'; const b = getComputedStyle(l, pseudo ? '::before' : null);
+      frames.push({ at: performance.now(), waits: root.hasAttribute('data-fonts'), shown: s.display !== 'none' && s.visibility === 'visible', defined: l.matches(':defined') && pseudo,
+        anims: l.getAnimations({ subtree: true }).filter((a) => a.animationName !== 'page-loader').map((a) => [a.animationName, a.currentTime, a.playState]),
+        content: b.content, transform: b.transform, clip: (b.clipPath || '').slice(0, 60), bg: b.backgroundColor, w: l.getBoundingClientRect().width, role: l.role ?? l.getAttribute('role') }); }
+    requestAnimationFrame(read); };
+  requestAnimationFrame(read);
+}
+const browser = await launchBrowser();
+const say = (...x) => console.log([ENGINE, ...x].join(' | '));
+const shot = async (page, name) => { const b = await page.screenshot({ timeout: 10000 }); if (name) await writeFile(join(SHOTS, ENGINE + '-' + name + '.png'), b); return PNG.sync.read(b); };
+const inside = (a, w) => { const c = [0, 0, 0]; const bg = ((20) * a.width + 20) * 4; let n = 0, out = 0; const x0 = (w - 48) / 2, y0 = 426; for (let y = 0; y < a.height; y++) for (let x = 0; x < a.width; x++) { const i = (y * a.width + x) * 4; if (Math.abs(a.data[i] - a.data[bg]) + Math.abs(a.data[i + 1] - a.data[bg + 1]) + Math.abs(a.data[i + 2] - a.data[bg + 2]) > 24) { if (x >= x0 && x < x0 + 48 && y >= y0 && y < y0 + 48) n++; else out++; } } const m = ((450) * a.width + w / 2) * 4; return { inside: n, outside: out, middle: [...a.data.slice(m, m + 3)].join(), surface: [...a.data.slice(bg, bg + 3)].join() }; };
+const open = async (s, path, width, ctx = {}, media) => { const page = await openPage(browser, { viewport: { width, height: 900 }, ...ctx }); if (media) await page.emulateMedia(media); await page.addInitScript(record); await page.goto(s.url + path, { waitUntil: 'commit' }); return page; };
+const round = (x) => Math.round(x);
+// 1. the upgrade during the wait
+for (const kind of ['mxdoc', 'ring']) for (const [path, width] of [['', 412], ['get-started/', 1280], ['spec/components/navigation-rail/', 1280]]) for (const run of [1, 2, 3]) {
+  const s = await serve(kind, { fonts: 2600, scripts: 90 }); const page = await open(s, path, width); await sleep(3400);
+  const f = await page.evaluate(() => window.__f); const shown = f.filter((x) => x.shown); const i = shown.findIndex((x) => x.defined);
+  let worst = 0, gaps = 0, missing = 0, blank = 0; for (let k = 1; k < shown.length; k++) { const a = shown[k - 1], b = shown[k]; gaps = Math.max(gaps, b.at - a.at); if (b.anims.length !== (kind === 'ring' ? 1 : 4)) missing++; if (kind !== 'ring' && (b.content === 'none' || !b.clip.startsWith('polygon'))) blank++; for (const [n, t] of b.anims) { const p = a.anims.find((x) => x[0] === n); if (p) worst = Math.max(worst, Math.abs(t - p[1] - (b.at - a.at))); } }
+  say('upgrade', kind, '/' + path + ' ' + width, 'run ' + run, i > 0 ? 'upgraded at ' + round(shown[i].at) + ' ms, in frame ' + i + ' of ' + shown.length : 'NOT during the wait (' + i + ' of ' + shown.length + ')', 'animations before/after ' + (i > 0 ? shown[i - 1].anims.map((x) => x[0] + '@' + round(x[1])).join() + ' / ' + shown[i].anims.map((x) => x[0] + '@' + round(x[1])).join() : ''), 'largest difference of an animation from the clock between two frames ' + round(worst) + ' ms', 'longest frame ' + round(gaps) + ' ms', 'frames without all its animations ' + missing, 'without the shape ' + blank);
+  await page.context().close(); s.close(); }
+// 1b. the page of the spec with only the four Latin files late, and with every font file late
+for (const [name, only] of [['every font late', null], ['the four Latin files late', ['8.woff2', '14.woff2', '20.woff2', '21.woff2']]]) for (const run of [1, 2]) { const s = await serve('mxdoc', { fonts: 2600, scripts: 90, only }); const page = await open(s, 'spec/components/navigation-rail/', 1280); const asked = []; await sleep(3400);
+  const f = await page.evaluate(() => window.__f); const shown = f.filter((x) => x.shown); const i = shown.findIndex((x) => x.defined); let worst = 0; for (let k = 1; k < shown.length; k++) for (const [n, t] of shown[k].anims) { const p = shown[k - 1].anims.find((x) => x[0] === n); if (p) worst = Math.max(worst, Math.abs(t - p[1] - (shown[k].at - shown[k - 1].at))); }
+  say('spec page', name, 'run ' + run, 'fonts asked for ' + s.asked.join(), i > 0 ? 'upgraded at ' + round(shown[i].at) + ' ms, in frame ' + i + ' of ' + shown.length : 'not upgraded during the wait', i > 0 ? 'animations ' + shown[i - 1].anims.map((x) => x[0] + '@' + round(x[1])).join() + ' / ' + shown[i].anims.map((x) => x[0] + '@' + round(x[1])).join() : '', 'largest difference from the clock ' + round(worst) + ' ms'); await page.context().close(); s.close(); }
+// 2. reduced motion: scripts after 1 s a file, fonts after 2.8 s
+for (const kind of ['ring', 'mx', 'mxdoc']) { const s = await serve(kind, { fonts: 2800, scripts: 90 }); const page = await open(s, '', 412, { reducedMotion: 'reduce' }); await sleep(3600);
+  const f = (await page.evaluate(() => window.__f)).filter((x) => x.shown); const names = (xs) => [...new Set(xs.map((x) => x.anims.map((a) => a[0]).join('+')))].join(' then ');
+  say('reduced motion', kind, 'preference ' + await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), 'before the upgrade: ' + names(f.filter((x) => !x.defined)) + ' in ' + f.filter((x) => !x.defined).length + ' frames', 'after: ' + names(f.filter((x) => x.defined)) + ' in ' + f.filter((x) => x.defined).length + ' frames'); await page.context().close(); s.close(); }
+// 3. colours, scripts never answered
+for (const kind of ['ring', 'mxdoc']) for (const [name, ctx] of [['light', {}], ['dark', { colorScheme: 'dark' }], ['forced', { forcedColors: 'active' }], ['forced-dark', { forcedColors: 'active', colorScheme: 'dark' }]]) { const s = await serve(kind, { fonts: null, scripts: null }); const page = await open(s, '', 412, ctx); await sleep(900);
+  const img = await shot(page, kind + '-' + name); const primary = await page.evaluate(() => { const h = document.createElement('i'); h.style.color = 'var(--md-sys-color-primary)'; document.body.append(h); const c = getComputedStyle(h).color; h.remove(); return c + ' forced ' + matchMedia('(forced-colors: active)').matches; });
+  say('colours', kind, name, JSON.stringify(inside(img, 412)), 'primary ' + primary, 'bg ' + (await page.evaluate(() => window.__f.at(-1).bg))); await page.context().close(); s.close(); }
+// 4. the accessibility tree, before the upgrade and after it
+for (const kind of ['ring', 'mxdoc']) for (const [name, scripts] of [['not upgraded', null], ['upgraded', 0]]) { const s = await serve(kind, { fonts: null, scripts }); const page = await open(s, '', 412); await sleep(1200); say('tree', kind, name, JSON.stringify(await page.locator('body').ariaSnapshot()));
+  if (kind === 'mxdoc') { await sleep(2600); say('after the limit', name, 'waits ' + await page.evaluate(() => document.documentElement.hasAttribute('data-fonts')), 'loader ' + await page.evaluate(() => getComputedStyle(document.querySelector('mx-loading-indicator')).display), 'heading ' + await page.evaluate(() => getComputedStyle(document.querySelector('main h1')).visibility), 'frames shown ' + await page.evaluate(() => { const f = window.__f; const a = f.filter((x) => x.shown); return Math.round(a[0]?.at) + '-' + Math.round(a.at(-1)?.at); })); }
+  await page.context().close(); s.close(); }
+// 5. a stored theme
+{ const s = await serve('mxdoc', {}); const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }); await page.goto(s.url); await sleep(800); await page.locator('.palette').click(); await sleep(800); const radios = page.locator('#picker input[type=radio]'); const n = await radios.count(); if (n > 1) await radios.nth(2).check({ force: true }); await sleep(1500); const state = await page.context().storageState(); const stored = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary')); const port = new URL(s.url).port; s.close(); await page.context().close();
+  const server = await serve('mxdoc', { fonts: null, scripts: null }); const p2 = await openPage(browser, { viewport: { width: 412, height: 900 }, storageState: { cookies: [], origins: state.origins.map((o) => ({ ...o, origin: new URL(server.url).origin })) } }); await p2.addInitScript(record); await p2.goto(server.url, { waitUntil: 'commit' }); await sleep(900); say('stored theme', n + ' seeds', 'primary ' + stored, JSON.stringify(inside(await shot(p2, 'stored'), 412)), 'shape ' + await p2.evaluate(() => window.__f.at(-1).bg)); await p2.context().close(); server.close(); }
+// 6. what an engine counts as content
+const svg = /<svg class="page-loader"[^>]*><\/svg>/;
+const forms = { 'svg 48px beside it': (h) => h, 'no svg': (h) => h.replace(svg, ''), 'svg 1px': (h) => h.replace('width="48" height="48"', 'width="1" height="1"'), 'svg 32px': (h) => h.replace('width="48" height="48"', 'width="32" height="32"'), 'svg 33px': (h) => h.replace('width="48" height="48"', 'width="33" height="33"'), 'svg in the element': (h) => { const m = h.match(svg)[0]; return h.replace(svg, '').replace(/<\/mx-loading-indicator>/, m.replace('class="page-loader" ', '') + '</mx-loading-indicator>'); } };
+for (const [name, html] of Object.entries(forms)) { const s = await serve('mxdoc', { fonts: 5000, scripts: 300, html }); const page = await open(s, '', 412); let drawn = -1; const t0 = performance.now(); const times = []; while (performance.now() - t0 < 2300) { const img = await shot(page).catch(() => null); if (img) { const r = inside(img, 412); times.push(r.inside); if (drawn < 0 && r.inside > 300 && r.inside < 2000) drawn = round(performance.now() - t0); } await sleep(60); }
+  await sleep(1800); const f = await page.evaluate(() => window.__f); say('content', name, 'indicator first in an image at ' + drawn + ' ms', 'first frame ' + round(f[0]?.at ?? -1), 'first frame with it ' + round(f.find((x) => x.shown)?.at ?? -1), 'the page at ' + round(f.find((x) => !x.waits)?.at ?? -1)); await page.context().close(); s.close(); }
+await browser.close();

@@ -1,0 +1,201 @@
+# The architect's readings of mx-loading-indicator as the indicator of repo:RD-183's wait, 2026-12-16, on
+# throwaway builds of 4f53bc042 (probes/indicator-wait.ts.txt).
+#   ring     the ring as an <svg>, which is ringsvg of wait-prototype.txt
+#   mx       mx-loading-indicator beside an undrawn <svg>, which is mxsvg of wait-prototype.txt
+#   mxdoc    mx, with the text of material-x's document sheet in each page's head
+# Times are in ms from the navigation. In the lines of "upgrade", the ring has no upgrade, so "NOT during
+# the wait" says nothing there, and its frames are for comparison.
+#
+# What they say:
+# - THE UPGRADE. When the element's script ran during the wait, its four animations went on from their time,
+#   in each of the three engines. No frame lacked an animation or the shape. The frames around the upgrade
+#   are long with the ring too, because the page's other elements upgrade then.
+# - On /spec/components/navigation-rail/ WebKit didn't upgrade during the wait while every font file was
+#   late. The page asks for six font files, and the server speaks HTTP/1.1, over which a browser opens six
+#   connections to a host. With the four Latin files late and the two others prompt, it did upgrade.
+# - REDUCED MOTION. Before its script has run, mx runs all four of its motions under
+#   prefers-reduced-motion: reduce, in the three engines. After it, only the rotation. The ring had only its
+#   slow turn from the first frame. mxdoc has only the rotation from the first frame.
+# - The cause: material-x sets its reduced-motion multiplier in a document sheet that its script adopts
+#   (repo:RD-153), and the site's snapshot writes the roots' sheets and not the document's.
+# - COLOURS. The shape is drawn in the theme's primary colour, light, dark and stored, and in the system's
+#   text colour in forced colours. Playwright's WebKit answers the forced-colors query and keeps the page's
+#   colours. The one pixel outside the indicator in WebKit is the window's first one.
+# - THE TREE. The page in the wait is one progressbar named "Loading", before the upgrade and after it.
+# - CONTENT. WebKit draws frames during the wait with an undrawn <svg> of 33px or 48px beside the element.
+#   With none, with one of 1px or 32px, and with one inside the element, it drew none. The other two engines
+#   draw in each case. -1 says that the probe saw no such frame.
+# - mx in the site's own rows: the 456 rows of the site's Chromium project passed with ring and with mx.
+# - Each of the 85 pages of mx adopts one document sheet, whose one rule sets the multiplier.
+#
+# HTML gzipped at level 9, over the 85 pages, min/median/max in bytes:
+#   ring over the pages at 4f53bc042    1956/2003/2080
+#   mx over the pages at 4f53bc042      6386/6418/6524
+#   mx over ring                        4370/4427/4481
+#   mxdoc over mx                       9/10/11
+#   Home: 33425 at 4f53bc042, 35437 ring, 39915 mxdoc. /spec/: 17274, 19275, 23724.
+# All the site's scripts together, each file gzipped: 54,342 bytes with ring and 58,890 with mx.
+
+chromium | upgrade | mxdoc | / 412 | run 1 | upgraded at 996 ms, in frame 7 of 112 | animations before/after rotation@317,turn@317,morph@317,pulse@317 / rotation@333,turn@333,morph@333,pulse@333 | largest difference of an animation from the clock between two frames 58 ms | longest frame 75 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | / 412 | run 2 | upgraded at 817 ms, in frame 14 of 126 | animations before/after rotation@417,turn@417,morph@417,pulse@417 / rotation@433,turn@433,morph@433,pulse@433 | largest difference of an animation from the clock between two frames 70 ms | longest frame 87 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | / 412 | run 3 | upgraded at 786 ms, in frame 16 of 130 | animations before/after rotation@467,turn@467,morph@467,pulse@467 / rotation@483,turn@483,morph@483,pulse@483 | largest difference of an animation from the clock between two frames 43 ms | longest frame 59 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | /get-started/ 1280 | run 1 | upgraded at 774 ms, in frame 20 of 134 | animations before/after rotation@533,turn@533,morph@533,pulse@533 / rotation@550,turn@550,morph@550,pulse@550 | largest difference of an animation from the clock between two frames 39 ms | longest frame 56 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | /get-started/ 1280 | run 2 | upgraded at 720 ms, in frame 19 of 135 | animations before/after rotation@517,turn@517,morph@517,pulse@517 / rotation@533,turn@533,morph@533,pulse@533 | largest difference of an animation from the clock between two frames 30 ms | longest frame 47 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | /get-started/ 1280 | run 3 | upgraded at 841 ms, in frame 17 of 129 | animations before/after rotation@467,turn@467,morph@467,pulse@467 / rotation@483,turn@483,morph@483,pulse@483 | largest difference of an animation from the clock between two frames 79 ms | longest frame 95 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 1 | upgraded at 1297 ms, in frame 38 of 122 | animations before/after rotation@817,turn@817,morph@817,pulse@817 / rotation@833,turn@833,morph@833,pulse@833 | largest difference of an animation from the clock between two frames 66 ms | longest frame 82 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 2 | upgraded at 1273 ms, in frame 46 of 129 | animations before/after rotation@950,turn@950,morph@950,pulse@950 / rotation@967,turn@967,morph@967,pulse@967 | largest difference of an animation from the clock between two frames 94 ms | longest frame 111 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 3 | upgraded at 1222 ms, in frame 46 of 134 | animations before/after rotation@950,turn@950,morph@950,pulse@950 / rotation@967,turn@967,morph@967,pulse@967 | largest difference of an animation from the clock between two frames 47 ms | longest frame 64 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | / 412 | run 1 | NOT during the wait (-1 of 134) | animations before/after  | largest difference of an animation from the clock between two frames 68 ms | longest frame 85 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | / 412 | run 2 | NOT during the wait (-1 of 138) | animations before/after  | largest difference of an animation from the clock between two frames 31 ms | longest frame 48 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | / 412 | run 3 | NOT during the wait (-1 of 136) | animations before/after  | largest difference of an animation from the clock between two frames 42 ms | longest frame 59 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | /get-started/ 1280 | run 1 | NOT during the wait (-1 of 137) | animations before/after  | largest difference of an animation from the clock between two frames 47 ms | longest frame 64 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | /get-started/ 1280 | run 2 | NOT during the wait (-1 of 136) | animations before/after  | largest difference of an animation from the clock between two frames 60 ms | longest frame 77 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | /get-started/ 1280 | run 3 | NOT during the wait (-1 of 135) | animations before/after  | largest difference of an animation from the clock between two frames 68 ms | longest frame 85 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 1 | NOT during the wait (-1 of 136) | animations before/after  | largest difference of an animation from the clock between two frames 75 ms | longest frame 92 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 2 | NOT during the wait (-1 of 135) | animations before/after  | largest difference of an animation from the clock between two frames 76 ms | longest frame 93 ms | frames without all its animations 0 | without the shape 0
+chromium | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 3 | NOT during the wait (-1 of 133) | animations before/after  | largest difference of an animation from the clock between two frames 108 ms | longest frame 125 ms | frames without all its animations 0 | without the shape 0
+chromium | reduced motion | ring | preference true | before the upgrade: page-loader-turn in 149 frames | after:  in 0 frames
+chromium | reduced motion | mx | preference true | before the upgrade: rotation+turn+morph+pulse in 15 frames | after: rotation in 124 frames
+chromium | reduced motion | mxdoc | preference true | before the upgrade: rotation in 21 frames | after: rotation in 129 frames
+chromium | colours | ring | light | {"inside":533,"outside":0,"middle":"249,250,239","surface":"249,250,239"} | primary rgb(76, 102, 43) forced false | bg rgba(0, 0, 0, 0)
+chromium | colours | ring | dark | {"inside":519,"outside":0,"middle":"18,20,14","surface":"18,20,14"} | primary rgb(177, 209, 138) forced false | bg rgba(0, 0, 0, 0)
+chromium | colours | ring | forced | {"inside":533,"outside":0,"middle":"255,255,255","surface":"255,255,255"} | primary rgb(0, 0, 0) forced true | bg rgba(0, 0, 0, 0)
+chromium | colours | ring | forced-dark | {"inside":533,"outside":0,"middle":"0,0,0","surface":"0,0,0"} | primary rgb(255, 255, 255) forced true | bg rgba(0, 0, 0, 0)
+chromium | colours | mxdoc | light | {"inside":889,"outside":0,"middle":"76,102,43","surface":"249,250,239"} | primary rgb(76, 102, 43) forced false | bg rgb(76, 102, 43)
+chromium | colours | mxdoc | dark | {"inside":794,"outside":0,"middle":"177,209,138","surface":"18,20,14"} | primary rgb(177, 209, 138) forced false | bg rgb(177, 209, 138)
+chromium | colours | mxdoc | forced | {"inside":854,"outside":0,"middle":"0,0,0","surface":"255,255,255"} | primary rgb(0, 0, 0) forced true | bg rgb(0, 0, 0)
+chromium | colours | mxdoc | forced-dark | {"inside":875,"outside":0,"middle":"255,255,255","surface":"0,0,0"} | primary rgb(255, 255, 255) forced true | bg rgb(255, 255, 255)
+chromium | tree | ring | not upgraded | "- progressbar \"Loading\""
+chromium | tree | ring | upgraded | "- progressbar \"Loading\""
+chromium | tree | mxdoc | not upgraded | "- progressbar \"Loading\""
+chromium | after the limit | not upgraded | waits false | loader none | heading visible | frames shown 745-3159
+chromium | tree | mxdoc | upgraded | "- progressbar \"Loading\""
+chromium | after the limit | upgraded | waits false | loader none | heading visible | frames shown 377-3011
+chromium | stored theme | 4 seeds | primary light-dark(#904b3e, #ffb4a6) | {"inside":873,"outside":0,"middle":"144,75,62","surface":"255,248,246"} | shape rgb(144, 75, 62)
+chromium | content | svg 48px beside it | indicator first in an image at 419 ms | first frame 199 | first frame with it 408 | the page at 3042
+chromium | content | no svg | indicator first in an image at 413 ms | first frame 199 | first frame with it 405 | the page at 3055
+chromium | content | svg 1px | indicator first in an image at 514 ms | first frame 225 | first frame with it 424 | the page at 3040
+chromium | content | svg 32px | indicator first in an image at 416 ms | first frame 193 | first frame with it 398 | the page at 3032
+chromium | content | svg 33px | indicator first in an image at 499 ms | first frame 196 | first frame with it 398 | the page at 3033
+chromium | content | svg in the element | indicator first in an image at 476 ms | first frame 193 | first frame with it 404 | the page at 3038
+firefox | upgrade | mxdoc | / 412 | run 1 | upgraded at 1482 ms, in frame 37 of 127 | animations before/after rotation@934,turn@934,morph@934,pulse@934 / rotation@1066,turn@1066,morph@1066,pulse@1066 | largest difference of an animation from the clock between two frames 25 ms | longest frame 135 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | / 412 | run 2 | upgraded at 818 ms, in frame 27 of 139 | animations before/after rotation@650,turn@650,morph@650,pulse@650 / rotation@717,turn@717,morph@717,pulse@717 | largest difference of an animation from the clock between two frames 13 ms | longest frame 80 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | / 412 | run 3 | upgraded at 786 ms, in frame 27 of 142 | animations before/after rotation@650,turn@650,morph@650,pulse@650 / rotation@684,turn@684,morph@684,pulse@684 | largest difference of an animation from the clock between two frames 15 ms | longest frame 94 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | /get-started/ 1280 | run 1 | upgraded at 872 ms, in frame 24 of 135 | animations before/after rotation@667,turn@667,morph@667,pulse@667 / rotation@750,turn@750,morph@750,pulse@750 | largest difference of an animation from the clock between two frames 6 ms | longest frame 85 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | /get-started/ 1280 | run 2 | upgraded at 799 ms, in frame 27 of 137 | animations before/after rotation@634,turn@634,morph@634,pulse@634 / rotation@700,turn@700,morph@700,pulse@700 | largest difference of an animation from the clock between two frames 16 ms | longest frame 82 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | /get-started/ 1280 | run 3 | upgraded at 749 ms, in frame 27 of 142 | animations before/after rotation@633,turn@633,morph@633,pulse@633 / rotation@701,turn@701,morph@701,pulse@701 | largest difference of an animation from the clock between two frames 5 ms | longest frame 72 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 1 | upgraded at 1288 ms, in frame 58 of 140 | animations before/after rotation@1183,turn@1183,morph@1183,pulse@1183 / rotation@1233,turn@1233,morph@1233,pulse@1233 | largest difference of an animation from the clock between two frames 2 ms | longest frame 51 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 2 | upgraded at 1268 ms, in frame 59 of 144 | animations before/after rotation@1167,turn@1167,morph@1167,pulse@1167 / rotation@1200,turn@1200,morph@1200,pulse@1200 | largest difference of an animation from the clock between two frames 10 ms | longest frame 43 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 3 | upgraded at 1276 ms, in frame 59 of 143 | animations before/after rotation@1166,turn@1166,morph@1166,pulse@1166 / rotation@1200,turn@1200,morph@1200,pulse@1200 | largest difference of an animation from the clock between two frames 16 ms | longest frame 49 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | / 412 | run 1 | NOT during the wait (-1 of 144) | animations before/after  | largest difference of an animation from the clock between two frames 14 ms | longest frame 30 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | / 412 | run 2 | NOT during the wait (-1 of 143) | animations before/after  | largest difference of an animation from the clock between two frames 10 ms | longest frame 40 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | / 412 | run 3 | NOT during the wait (-1 of 134) | animations before/after  | largest difference of an animation from the clock between two frames 8 ms | longest frame 91 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | /get-started/ 1280 | run 1 | NOT during the wait (-1 of 130) | animations before/after  | largest difference of an animation from the clock between two frames 13 ms | longest frame 169 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | /get-started/ 1280 | run 2 | NOT during the wait (-1 of 137) | animations before/after  | largest difference of an animation from the clock between two frames 13 ms | longest frame 114 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | /get-started/ 1280 | run 3 | NOT during the wait (-1 of 140) | animations before/after  | largest difference of an animation from the clock between two frames 7 ms | longest frame 89 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 1 | NOT during the wait (-1 of 139) | animations before/after  | largest difference of an animation from the clock between two frames 5 ms | longest frame 87 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 2 | NOT during the wait (-1 of 140) | animations before/after  | largest difference of an animation from the clock between two frames 2 ms | longest frame 68 ms | frames without all its animations 0 | without the shape 0
+firefox | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 3 | NOT during the wait (-1 of 140) | animations before/after  | largest difference of an animation from the clock between two frames 14 ms | longest frame 47 ms | frames without all its animations 0 | without the shape 0
+firefox | reduced motion | ring | preference true | before the upgrade: page-loader-turn in 155 frames | after:  in 0 frames
+firefox | reduced motion | mx | preference true | before the upgrade: rotation+turn+morph+pulse in 26 frames | after: rotation in 129 frames
+firefox | reduced motion | mxdoc | preference true | before the upgrade: rotation in 25 frames | after: rotation in 129 frames
+firefox | colours | ring | light | {"inside":462,"outside":0,"middle":"249,250,239","surface":"249,250,239"} | primary rgb(76, 102, 43) forced false | bg rgba(0, 0, 0, 0)
+firefox | colours | ring | dark | {"inside":457,"outside":0,"middle":"18,20,14","surface":"18,20,14"} | primary rgb(177, 209, 138) forced false | bg rgba(0, 0, 0, 0)
+firefox | colours | ring | forced | {"inside":466,"outside":0,"middle":"255,255,255","surface":"255,255,255"} | primary rgb(0, 0, 0) forced true | bg rgba(0, 0, 0, 0)
+firefox | colours | ring | forced-dark | {"inside":466,"outside":0,"middle":"255,255,255","surface":"255,255,255"} | primary rgb(0, 0, 0) forced true | bg rgba(0, 0, 0, 0)
+firefox | colours | mxdoc | light | {"inside":765,"outside":0,"middle":"76,102,43","surface":"249,250,239"} | primary rgb(76, 102, 43) forced false | bg rgb(76, 102, 43)
+firefox | colours | mxdoc | dark | {"inside":750,"outside":0,"middle":"177,209,138","surface":"18,20,14"} | primary rgb(177, 209, 138) forced false | bg rgb(177, 209, 138)
+firefox | colours | mxdoc | forced | {"inside":742,"outside":0,"middle":"0,0,0","surface":"255,255,255"} | primary rgb(0, 0, 0) forced true | bg rgb(0, 0, 0)
+firefox | colours | mxdoc | forced-dark | {"inside":753,"outside":0,"middle":"0,0,0","surface":"255,255,255"} | primary rgb(0, 0, 0) forced true | bg rgb(0, 0, 0)
+firefox | tree | ring | not upgraded | "- progressbar \"Loading\""
+firefox | tree | ring | upgraded | "- progressbar \"Loading\""
+firefox | tree | mxdoc | not upgraded | "- progressbar \"Loading\""
+firefox | after the limit | not upgraded | waits false | loader none | heading visible | frames shown 245-3012
+firefox | tree | mxdoc | upgraded | "- progressbar \"Loading\""
+firefox | after the limit | upgraded | waits false | loader none | heading visible | frames shown 249-3017
+firefox | stored theme | 4 seeds | primary light-dark(#904b3e, #ffb4a6) | {"inside":744,"outside":0,"middle":"144,75,62","surface":"255,248,246"} | shape rgb(144, 75, 62)
+firefox | content | svg 48px beside it | indicator first in an image at 355 ms | first frame 57 | first frame with it 268 | the page at 3035
+firefox | content | no svg | indicator first in an image at 362 ms | first frame 63 | first frame with it 278 | the page at 3029
+firefox | content | svg 1px | indicator first in an image at 287 ms | first frame 78 | first frame with it 293 | the page at 3039
+firefox | content | svg 32px | indicator first in an image at 259 ms | first frame 42 | first frame with it 238 | the page at 3022
+firefox | content | svg 33px | indicator first in an image at 278 ms | first frame 34 | first frame with it 249 | the page at 3016
+firefox | content | svg in the element | indicator first in an image at 315 ms | first frame 61 | first frame with it 271 | the page at 3038
+webkit | upgrade | mxdoc | / 412 | run 1 | upgraded at 951 ms, in frame 32 of 131 | animations before/after rotation@721,turn@721,morph@721,pulse@721 / rotation@898,turn@898,morph@898,pulse@898 | largest difference of an animation from the clock between two frames 1 ms | longest frame 178 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | / 412 | run 2 | upgraded at 985 ms, in frame 32 of 127 | animations before/after rotation@758,turn@758,morph@758,pulse@758 / rotation@932,turn@932,morph@932,pulse@932 | largest difference of an animation from the clock between two frames 1 ms | longest frame 174 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | / 412 | run 3 | upgraded at 959 ms, in frame 33 of 131 | animations before/after rotation@738,turn@738,morph@738,pulse@738 / rotation@910,turn@910,morph@910,pulse@910 | largest difference of an animation from the clock between two frames 1 ms | longest frame 173 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | /get-started/ 1280 | run 1 | upgraded at 771 ms, in frame 24 of 140 | animations before/after rotation@628,turn@628,morph@628,pulse@628 / rotation@724,turn@724,morph@724,pulse@724 | largest difference of an animation from the clock between two frames 1 ms | longest frame 96 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | /get-started/ 1280 | run 2 | upgraded at 728 ms, in frame 27 of 145 | animations before/after rotation@640,turn@640,morph@640,pulse@640 / rotation@696,turn@696,morph@696,pulse@696 | largest difference of an animation from the clock between two frames 1 ms | longest frame 57 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | /get-started/ 1280 | run 3 | upgraded at 741 ms, in frame 27 of 144 | animations before/after rotation@635,turn@635,morph@635,pulse@635 / rotation@704,turn@704,morph@704,pulse@704 | largest difference of an animation from the clock between two frames 1 ms | longest frame 69 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 1 | NOT during the wait (-1 of 147) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 38 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 2 | NOT during the wait (-1 of 148) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 66 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | mxdoc | /spec/components/navigation-rail/ 1280 | run 3 | NOT during the wait (-1 of 140) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 147 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | / 412 | run 1 | NOT during the wait (-1 of 38) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 765 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | / 412 | run 2 | NOT during the wait (-1 of 90) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 383 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | / 412 | run 3 | NOT during the wait (-1 of 89) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 409 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | /get-started/ 1280 | run 1 | NOT during the wait (-1 of 138) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 94 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | /get-started/ 1280 | run 2 | NOT during the wait (-1 of 141) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 111 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | /get-started/ 1280 | run 3 | NOT during the wait (-1 of 142) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 112 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 1 | NOT during the wait (-1 of 145) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 134 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 2 | NOT during the wait (-1 of 147) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 30 ms | frames without all its animations 0 | without the shape 0
+webkit | upgrade | ring | /spec/components/navigation-rail/ 1280 | run 3 | NOT during the wait (-1 of 148) | animations before/after  | largest difference of an animation from the clock between two frames 1 ms | longest frame 25 ms | frames without all its animations 0 | without the shape 0
+webkit | reduced motion | ring | preference true | before the upgrade: page-loader-turn in 148 frames | after:  in 0 frames
+webkit | reduced motion | mx | preference true | before the upgrade: rotation+turn+morph+pulse in 29 frames | after: rotation in 116 frames
+webkit | reduced motion | mxdoc | preference true | before the upgrade: rotation in 29 frames | after: rotation in 119 frames
+webkit | colours | ring | light | {"inside":466,"outside":1,"middle":"249,250,239","surface":"249,250,239"} | primary rgb(76, 102, 43) forced false | bg rgba(0, 0, 0, 0)
+webkit | colours | ring | dark | {"inside":463,"outside":1,"middle":"18,20,14","surface":"18,20,14"} | primary rgb(177, 209, 138) forced false | bg rgba(0, 0, 0, 0)
+webkit | colours | ring | forced | {"inside":465,"outside":1,"middle":"249,250,239","surface":"249,250,239"} | primary rgb(76, 102, 43) forced true | bg rgba(0, 0, 0, 0)
+webkit | colours | ring | forced-dark | {"inside":466,"outside":1,"middle":"18,20,14","surface":"18,20,14"} | primary rgb(177, 209, 138) forced true | bg rgba(0, 0, 0, 0)
+webkit | colours | mxdoc | light | {"inside":751,"outside":1,"middle":"76,102,43","surface":"249,250,239"} | primary rgb(76, 102, 43) forced false | bg rgb(76, 102, 43)
+webkit | colours | mxdoc | dark | {"inside":740,"outside":1,"middle":"177,209,138","surface":"18,20,14"} | primary rgb(177, 209, 138) forced false | bg rgb(177, 209, 138)
+webkit | colours | mxdoc | forced | {"inside":746,"outside":1,"middle":"0,0,0","surface":"249,250,239"} | primary rgb(76, 102, 43) forced true | bg rgb(0, 0, 0)
+webkit | colours | mxdoc | forced-dark | {"inside":740,"outside":1,"middle":"255,255,255","surface":"18,20,14"} | primary rgb(177, 209, 138) forced true | bg rgb(255, 255, 255)
+webkit | tree | ring | not upgraded | "- progressbar \"Loading\""
+webkit | tree | ring | upgraded | "- progressbar \"Loading\""
+webkit | tree | mxdoc | not upgraded | "- progressbar \"Loading\""
+webkit | after the limit | not upgraded | waits false | loader none | heading visible | frames shown 279-3011
+webkit | tree | mxdoc | upgraded | "- progressbar \"Loading\""
+webkit | after the limit | upgraded | waits false | loader none | heading visible | frames shown 381-2998
+webkit | stored theme | 4 seeds | primary light-dark(#904b3e, #ffb4a6) | {"inside":737,"outside":1,"middle":"144,75,62","surface":"255,248,246"} | shape rgb(144, 75, 62)
+
+# A second run: the spec page with every font file late and with only the Latin ones, and WebKit's content.
+
+chromium | spec page | every font late | run 1 | fonts asked for 8.woff2,21.woff2,14.woff2,20.woff2,4.woff2 | upgraded at 1188 ms, in frame 46 of 135 | animations rotation@967,turn@967,morph@967,pulse@967 / rotation@983,turn@983,morph@983,pulse@983 | largest difference from the clock 28 ms
+chromium | spec page | every font late | run 2 | fonts asked for 8.woff2,21.woff2,14.woff2,20.woff2,4.woff2 | upgraded at 1163 ms, in frame 45 of 135 | animations rotation@950,turn@950,morph@950,pulse@950 / rotation@967,turn@967,morph@967,pulse@967 | largest difference from the clock 28 ms
+chromium | spec page | the four Latin files late | run 1 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2 | upgraded at 712 ms, in frame 20 of 136 | animations rotation@517,turn@517,morph@517,pulse@517 / rotation@533,turn@533,morph@533,pulse@533 | largest difference from the clock 13 ms
+chromium | spec page | the four Latin files late | run 2 | fonts asked for 8.woff2,20.woff2,21.woff2,14.woff2,4.woff2 | upgraded at 699 ms, in frame 17 of 136 | animations rotation@483,turn@483,morph@483,pulse@483 / rotation@500,turn@500,morph@500,pulse@500 | largest difference from the clock 27 ms
+firefox | spec page | every font late | run 1 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2 | upgraded at 1692 ms, in frame 64 of 139 | animations rotation@1283,turn@1283,morph@1283,pulse@1283 / rotation@1316,turn@1316,morph@1316,pulse@1316 | largest difference from the clock 15 ms
+firefox | spec page | every font late | run 2 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2 | upgraded at 1285 ms, in frame 59 of 141 | animations rotation@1183,turn@1183,morph@1183,pulse@1183 / rotation@1233,turn@1233,morph@1233,pulse@1233 | largest difference from the clock 3 ms
+firefox | spec page | the four Latin files late | run 1 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2 | upgraded at 756 ms, in frame 26 of 140 | animations rotation@633,turn@633,morph@633,pulse@633 / rotation@683,turn@683,morph@683,pulse@683 | largest difference from the clock 16 ms
+firefox | spec page | the four Latin files late | run 2 | fonts asked for 8.woff2,21.woff2,20.woff2,14.woff2,4.woff2 | upgraded at 735 ms, in frame 25 of 141 | animations rotation@616,turn@616,morph@616,pulse@616 / rotation@666,turn@666,morph@666,pulse@666 | largest difference from the clock 12 ms
+webkit | spec page | every font late | run 1 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2,5.woff2 | not upgraded during the wait |  | largest difference from the clock 1 ms
+webkit | spec page | every font late | run 2 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2,5.woff2 | not upgraded during the wait |  | largest difference from the clock 1 ms
+webkit | spec page | the four Latin files late | run 1 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2,5.woff2 | upgraded at 760 ms, in frame 26 of 142 | animations rotation@646,turn@646,morph@646,pulse@646 / rotation@733,turn@733,morph@733,pulse@733 | largest difference from the clock 1 ms
+webkit | spec page | the four Latin files late | run 2 | fonts asked for 8.woff2,14.woff2,20.woff2,21.woff2,4.woff2,5.woff2 | upgraded at 756 ms, in frame 27 of 144 | animations rotation@646,turn@646,morph@646,pulse@646 / rotation@710,turn@710,morph@710,pulse@710 | largest difference from the clock 1 ms
+webkit | content | svg 48px beside it | indicator first in an image at 1320 ms | first frame 885 | first frame with it 885 | the page at 3588
+webkit | content | no svg | indicator first in an image at -1 ms | first frame 3667 | first frame with it -1 | the page at 3667
+webkit | content | svg 1px | indicator first in an image at -1 ms | first frame -1 | first frame with it -1 | the page at -1
+webkit | content | svg 32px | indicator first in an image at -1 ms | first frame -1 | first frame with it -1 | the page at -1
+webkit | content | svg 33px | indicator first in an image at 757 ms | first frame 461 | first frame with it 461 | the page at 3421
+webkit | content | svg in the element | indicator first in an image at -1 ms | first frame -1 | first frame with it -1 | the page at -1
+
+# #743's pages under prefers-reduced-motion: reduce, from the build in its worktree of 2026-12-16, 13:36 UTC,
+# which is between its commits 1f8168dd9 and 95a81da02 (probes/reduced-motion-before-upgrade.ts.txt).
+
+chromium | scripts off | /components/ | mx-loading-indicator: rotation+turn+morph+pulse
+chromium | scripts off | /components/loading-indicator/ | mx-loading-indicator: rotation+turn+morph+pulse
+chromium | scripts off | /components/progress-indicators/ | mx-linear-progress-indicator: head1+tail1+head2+tail2; mx-circular-progress-indicator: rotation+arc-head+spins
+chromium | scripts on, upgraded | /components/ | mx-loading-indicator: rotation
+chromium | scripts on, upgraded | /components/loading-indicator/ | mx-loading-indicator: rotation
+chromium | scripts on, upgraded | /components/progress-indicators/ | mx-linear-progress-indicator: head1+tail1+head2+tail2; mx-circular-progress-indicator: rotation+arc-head
+firefox | scripts off | /components/ | mx-loading-indicator: rotation+turn+morph+pulse
+firefox | scripts off | /components/loading-indicator/ | mx-loading-indicator: rotation+turn+morph+pulse
+firefox | scripts off | /components/progress-indicators/ | mx-linear-progress-indicator: head1+tail1+head2+tail2; mx-circular-progress-indicator: rotation+arc-head+spins
+firefox | scripts on, upgraded | /components/ | mx-loading-indicator: rotation
+firefox | scripts on, upgraded | /components/loading-indicator/ | mx-loading-indicator: rotation
+firefox | scripts on, upgraded | /components/progress-indicators/ | mx-linear-progress-indicator: head1+tail1+head2+tail2; mx-circular-progress-indicator: rotation+arc-head
+webkit | scripts off | /components/ | mx-loading-indicator: rotation+turn+morph+pulse
+webkit | scripts off | /components/loading-indicator/ | mx-loading-indicator: rotation+turn+morph+pulse
+webkit | scripts off | /components/progress-indicators/ | mx-linear-progress-indicator: head1+tail1+head2+tail2; mx-circular-progress-indicator: rotation+arc-head+spins
+webkit | scripts on, upgraded | /components/ | mx-loading-indicator: rotation
+webkit | scripts on, upgraded | /components/loading-indicator/ | mx-loading-indicator: rotation
+webkit | scripts on, upgraded | /components/progress-indicators/ | mx-linear-progress-indicator: head1+tail1+head2+tail2; mx-circular-progress-indicator: rotation+arc-head

@@ -15,7 +15,7 @@ import {
   DIST,
   launchBrowser,
   openPage,
-  waitForChrome,
+  waitForFonts,
 } from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
@@ -44,7 +44,7 @@ afterAll(async () => {
   await Promise.all([browser.close(), server.close()]);
 });
 
-/** A spec page, defined, at `width`. */
+/** A spec page, defined and in its fonts, at `width`. */
 async function openSpec(
   address: string,
   width = 1280,
@@ -70,6 +70,7 @@ async function openSpec(
     );
   }
 
+  await waitForFonts(page);
   return page;
 }
 
@@ -822,21 +823,6 @@ describe('SP17: a token table’s own scroll container', () => {
 
 describe('#838: a page no wider than its window', () => {
   /**
-   * A spec page at `width` with the site's own fonts, which set how wide a
-   * word is. `openSpec` refuses them, and the fallbacks are narrower.
-   */
-  async function openWithFonts(address: string, width: number) {
-    const page = await openPage(browser, { viewport: { width, height: 900 } });
-    await page.route('https://firebasestorage.googleapis.com/**', (route) =>
-      route.abort('blockedbyclient'),
-    );
-    await page.goto(`${server.url}spec/${address}${address ? '/' : ''}`);
-    await waitForChrome(page);
-
-    return page;
-  }
-
-  /**
    * The document's width past the window, the words of `content` outside a
    * table that end past its column, the title's size, its words that end past
    * the column or break, and the words of the tables' cells that break.
@@ -900,7 +886,7 @@ describe('#838: a page no wider than its window', () => {
   ]) {
     for (const [width, titleSize] of WIDTHS) {
       it(`should end each word in its column, and break none of the title or a table, on ${address} at ${width}px`, async () => {
-        const page = await openWithFonts(address, width);
+        const page = await openSpec(address, width);
 
         try {
           await expect(readWords(page, '.spec-article')).resolves.toEqual({
@@ -919,7 +905,7 @@ describe('#838: a page no wider than its window', () => {
 
   for (const [width, titleSize] of WIDTHS) {
     it(`should end each word in its column, and break none of the title, on /spec/ with its notice open at ${width}px`, async () => {
-      const page = await openWithFonts('', width);
+      const page = await openSpec('', width);
 
       try {
         await page.locator('.spec-notice > summary').click();

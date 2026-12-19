@@ -1,0 +1,26 @@
+---
+// Fails: a changed rule of a sheet that the document adopts.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>adopted</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+
+      const sheets = ['rgb(1, 2, 3)', 'rgb(4, 5, 6)'].map((color) => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(`x-odd{background-color:${color}}`);
+        return sheet;
+      });
+      document.adoptedStyleSheets = sheets;
+
+      (sheets[1]!.cssRules[0] as CSSStyleRule).style.color = 'blue';
+    </script>
+  </body>
+</html>

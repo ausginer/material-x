@@ -1,0 +1,23 @@
+What the four throwaway builds of 2026-12-16 changed in Page.astro at 4f53bc042. It isn't the site's
+code and not a model for it: wait-prototype.txt names what each of them does wrong.
+
+In the head, in place of Google's links: a preload for each of the four files, the rules of the text
+fonts in <style id="text-fonts">, the icon font's rule in a <style>, and this at the end of the
+head's inline script:
+
+(()=>{const r=document.documentElement,f=document.getElementById("text-fonts").sheet;r.dataset.fonts="waiting";const end=()=>{r.removeAttribute("data-fonts")};setTimeout(()=>{if(r.dataset.fonts){f.disabled=true;end()}},3000);Promise.all(["1000 16px Roboto Flex","400 16px Roboto","500 16px Roboto","700 16px Roboto","400 16px Roboto Mono"].map(t=>document.fonts.load(t))).then(end,end)})()
+
+In mxsvg, ring and ringsvg, Promise.allSettled is in the place of Promise.all.
+
+First in the body:
+  mx       <mx-loading-indicator class="page-loader" role="progressbar" aria-label="Loading">, with its module in chrome.ts
+  mxsvg    the same, after <svg class="page-loader" width="48" height="48" aria-hidden="true"></svg>
+  ring     <div class="page-loader" role="progressbar" aria-label="Loading"></div>, drawn with a border
+  ringsvg  <svg class="page-loader" viewBox="0 0 48 48" role="progressbar" aria-label="Loading"><circle cx="24" cy="24" r="20" pathLength="4"></circle></svg>
+
+Styles:
+  .page-loader { display: none }
+  :root[data-fonts] body > :not(.page-loader) { visibility: hidden !important }
+  :root[data-fonts] .page-loader { display: block; position: fixed; inset: 0; margin: auto; animation: page-loader 1ms 200ms both }
+  @keyframes page-loader { from { visibility: hidden } to { visibility: visible } }
+In mxsvg and ringsvg, the second rule also has opacity: 0 !important. The rings also turn once a second.

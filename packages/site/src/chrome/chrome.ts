@@ -4,6 +4,7 @@ import '@ydinjs/material-x/button/switch-icon-button.js';
 import '@ydinjs/material-x/card/card.js';
 import '@ydinjs/material-x/fab/link-fab.js';
 import '@ydinjs/material-x/icon/icon.js';
+import '@ydinjs/material-x/loading-indicator/loading-indicator.js';
 import '@ydinjs/material-x/navigation/navigation-bar.js';
 import '@ydinjs/material-x/navigation/navigation-item.js';
 import '@ydinjs/material-x/navigation/navigation-rail.js';

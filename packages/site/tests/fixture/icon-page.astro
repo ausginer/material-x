@@ -1,0 +1,29 @@
+---
+/**
+ * A page that names, in its own markup and style, three icons that the icon
+ * font doesn't hold and that no other file of the site names, one in each way
+ * that the check of the icons reads, and one rule in the icon font, which
+ * names the family in `font`, whose content the check can't read (`repo:RD-183` property 3). FN6 builds the site
+ * with it.
+ */
+import Page from '../../src/layouts/Page.astro';
+---
+
+<Page title="Icons that the font lacks">
+  <mx-icon>sailing</mx-icon>
+  <span data-icon="kayaking"></span>
+  <span class="named"></span>
+  <span class="unread"></span>
+</Page>
+
+<style>
+  .named::before {
+    content: 'surfing';
+    font-family: 'Material Symbols Outlined';
+  }
+
+  .unread::before {
+    content: var(--icon);
+    font: 24px 'Material Symbols Outlined';
+  }
+</style>

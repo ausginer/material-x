@@ -11,6 +11,7 @@ const TYPES: Readonly<Record<string, string>> = {
   '.js': 'text/javascript',
   '.json': 'application/json',
   '.txt': 'text/plain',
+  '.woff2': 'font/woff2',
 };
 
 export type ServeOptions = Readonly<{
@@ -24,6 +25,16 @@ export type ServeOptions = Readonly<{
    * resolves when the next part may follow.
    */
   pause?: number | ((part: number) => Promise<void>);
+  /**
+   * Gets each path under the base, and its answer waits for the promise that
+   * this returns. A rejection makes the file a missing one.
+   */
+  hold?: (path: string) => Promise<unknown> | undefined;
+  /**
+   * How long a browser may keep each answer, in seconds, as GitHub Pages says
+   * 600. Without it, the server says nothing.
+   */
+  maxAge?: number;
 }>;
 
 export type SiteServer = Readonly<{
@@ -48,7 +59,7 @@ async function resolveFile(root: string, path: string): Promise<string> {
 export async function serveSite(
   root: string,
   base: string = BASE,
-  { splitPage, pause = 0 }: ServeOptions = {},
+  { splitPage, pause = 0, hold, maxAge }: ServeOptions = {},
 ): Promise<SiteServer> {
   const requests: string[] = [];
   const server: Server = createServer((request, response) => {
@@ -64,9 +75,12 @@ export async function serveSite(
 
     void resolveFile(root, path)
       .then(async (file) => {
+        await hold?.(path);
+
         const body = await readFile(file);
         response.writeHead(200, {
           'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+          ...(maxAge !== undefined && { 'cache-control': `max-age=${maxAge}` }),
         });
 
         if (!splitPage || extname(file) !== '.html') {
@@ -116,6 +130,8 @@ export async function serveSite(
             resolve();
           }
         });
+        // An answer that a row holds for ever keeps its connection.
+        server.closeAllConnections();
       }),
   };
 }

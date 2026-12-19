@@ -1,0 +1,15 @@
+# The architect's reading of #804's option (a), 2026-12-16 (probes/fitted-face.ts.txt, run from
+# packages/site with Roboto Flex's file): which face draws a line while its web font loads, when the
+# list is the web font, a fitted face made from the local Arial, and Arial. The web font comes after
+# 1.5 s. Each pair is a time in ms and the line's width from then on. The last part is the line's
+# width in each of the three faces alone.
+
+chromium | as the list names it | widths by time [[19,1834],[1535,1865]] | {"arial":1667,"fit":1834,"web":1865}
+chromium | used alone in an element | widths by time [[11,1834],[1523,1865]] | {"arial":1667,"fit":1834,"web":1865}
+chromium | asked for by a script | widths by time [[12,1834],[1520,1865]] | {"arial":1667,"fit":1834,"web":1865}
+firefox | as the list names it | widths by time [[221,1667],[1754,1865]] | {"arial":1667,"fit":1834,"web":1865}
+firefox | used alone in an element | widths by time [[15,1834],[1549,1865]] | {"arial":1667,"fit":1834,"web":1865}
+firefox | asked for by a script | widths by time [[21,1834],[1537,1865]] | {"arial":1667,"fit":1834,"web":1865}
+webkit | as the list names it | widths by time [[21,1667],[1531,1736]] | {"arial":1667,"fit":1538,"web":1736}
+webkit | used alone in an element | widths by time [[20,1667],[1534,1736]] | {"arial":1667,"fit":1538,"web":1736}
+webkit | asked for by a script | widths by time [[18,1667],[1528,1736]] | {"arial":1667,"fit":1538,"web":1736}

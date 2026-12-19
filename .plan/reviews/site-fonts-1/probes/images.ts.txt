@@ -1,0 +1,75 @@
+// The review's reading of RD-183 property 2: each of the six pages drawn with the site's own font files, as
+// built, and with Google's two style sheets in their place, as the head had them at 4f53bc042 (the same
+// queries, with the icon names of fonts.json). Each pair is compared pixel for pixel once the fonts have
+// loaded, with the loaded faces of each.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <out dir>
+import { createRequire } from 'node:module';
+import { writeFile } from 'node:fs/promises';
+const W = process.cwd();
+const require = createRequire(W + '/package.json');
+const { PNG } = require('pngjs');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const fonts = JSON.parse(await (await import('node:fs/promises')).readFile(W + '/fonts/fonts.json', 'utf8'));
+const OUT = process.argv[2];
+const TEXT = 'https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap';
+const ICONS = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=' + fonts.icons.join(',') + '&display=block';
+const PAGES = ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/'];
+const WIDTHS = [412, 1280];
+
+function toGoogle(html) {
+  const out = html
+    .replaceAll(/<link rel="preload"[^>]*as="font"[^>]*>/gu, '')
+    .replace(/<style id="text-fonts">[^<]*<\/style>/u, '<style id="text-fonts"></style>')
+    .replace(/<style>@font-face\{font-family:"Material Symbols Outlined"[^<]*<\/style>/u, '')
+    .replace(/<\/script>/u, '</script><link rel="stylesheet" href="' + TEXT.replaceAll('&', '&amp;') + '"><link rel="stylesheet" href="' + ICONS.replaceAll('&', '&amp;') + '">');
+  if (out.includes('/_astro/roboto') || out.includes('material-symbols-outlined.') || !out.includes('fonts.googleapis.com')) throw new Error('rewrite failed');
+  return out;
+}
+
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+async function shoot(path, width, isGoogle) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  try {
+    await page.route((url) => url.hostname === '127.0.0.1', async (route) => {
+      const request = route.request();
+      if (!isGoogle || request.resourceType() !== 'document') return route.continue();
+      const response = await route.fetch();
+      return route.fulfill({ response, body: toGoogle(await response.text()) });
+    });
+    await page.route((url) => url.hostname !== '127.0.0.1' && !/fonts\.(googleapis|gstatic)\.com$/u.test(url.hostname), (route) => route.abort());
+    await page.goto(server.url + path);
+    await page.waitForFunction(async () => { await document.fonts.ready; return !document.documentElement.hasAttribute('data-fonts') && [...document.querySelectorAll(':not(:defined)')].every((e) => !e.localName.startsWith('mx-')); });
+    await page.waitForLoadState('networkidle');
+    await sleep(800);
+    const faces = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => [f.family.replaceAll('"', ''), f.weight, f.style, f.stretch, f.unicodeRange].join(' | ')).sort());
+    const image = await page.screenshot({ animations: 'disabled' });
+    return { faces, image };
+  } finally {
+    await context.close();
+  }
+}
+const lines = [];
+for (const path of PAGES) {
+  for (const width of WIDTHS) {
+    const own = await shoot(path, width, false);
+    const google = await shoot(path, width, true);
+    const a = PNG.sync.read(own.image), b = PNG.sync.read(google.image);
+    let differ = 0;
+    if (a.width === b.width && a.height === b.height) { for (let i = 0; i < a.data.length; i += 4) if (a.data[i] !== b.data[i] || a.data[i + 1] !== b.data[i + 1] || a.data[i + 2] !== b.data[i + 2]) differ += 1; } else differ = -1;
+    const sameFaces = JSON.stringify(own.faces) === JSON.stringify(google.faces);
+    lines.push(ENGINE + ' /' + path + ' at ' + width + 'px | ' + (differ === 0 ? 'images equal' : differ + ' pixels differ') + ' | loaded faces ' + (sameFaces ? 'the same (' + own.faces.length + ')' : 'differ: own ' + JSON.stringify(own.faces) + ' google ' + JSON.stringify(google.faces)));
+    if (differ !== 0 && OUT) {
+      const name = (path || 'home').replaceAll('/', '_') + '-' + width + '-' + ENGINE;
+      await writeFile(OUT + '/' + name + '-own.png', own.image);
+      await writeFile(OUT + '/' + name + '-google.png', google.image);
+    }
+    if (path === '' && width === 1280) lines.push('  faces of /: ' + own.faces.join('; '));
+  }
+}
+await browser.close();
+await server.close();
+console.log(lines.join('\n'));

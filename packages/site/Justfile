@@ -28,6 +28,15 @@ preview *ARGS:
 roadmap:
     node src/roadmap/read-board.ts
 
+# Write `fonts/` from Google Fonts: the text fonts' files, an icon font with the
+# icons that the built pages name, and `fonts.json` (`repo:RD-183` property 3).
+# Run it when a build names an icon that the font doesn't hold. Commit its diff.
+# It builds the site and reads that build, which may fail the check of the
+# icons, so it goes on after a failed build. It reads material-x's build.
+fonts:
+    -MX_SNAPSHOT=off astro build
+    node src/fonts/write-fonts.ts
+
 # Run the site's rows against a fresh build (`repo:RD-139` property 11)
 test *ARGS:
     vitest run -c vitest.config.ts {{ ARGS }}
