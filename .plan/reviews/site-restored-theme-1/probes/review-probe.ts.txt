@@ -1,0 +1,149 @@
+/*
+ * Feature proof of #807 (PR #867), reviewer's probe. Run from packages/site
+ * after `aube exec just build`: node <this file> <part>.
+ *   blockers  - Chromium, cache on: which head additions keep /roadmap/ out of the cache
+ *   nostorage - Chromium, cache on, localStorage throws: a visit's pick and choice on Home, a step back
+ *   engines   - Firefox and WebKit as the rows start them, and Firefox with its cache prefs: is a step back a restore
+ *   baronly   - Chromium, cache on: Home without its popover mounted, Coral and dark picked on /components/, requests counted
+ *   open      - Chromium, cache on: Home left with its popover open, Coral and dark picked on /components/
+ */
+import { chromium, firefox, webkit, type Browser, type Page } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, waitForChrome } from './tests/support/site.ts';
+
+const server = await serveSite(DIST);
+const part = process.argv[2];
+
+async function step(page: Page, path: string, change?: (p: Page) => Promise<void>) {
+  await page.goto(server.url + 'components/');
+  await waitForChrome(page);
+  await change?.(page);
+  await page.goBack({ waitUntil: 'commit', timeout: 5000 }).catch((e) => console.log('goBack:', String(e).split('\n')[0]));
+  await page.waitForFunction((p) => location.pathname === p && window.pageShows !== undefined, new URL(server.url + path).pathname);
+  await page.waitForTimeout(300);
+}
+
+const RECORD = () => { addEventListener('pageshow', ({ persisted }) => { ((window as any).pageShows ??= []).push(persisted); }); };
+
+function read(page: Page) {
+  return page.evaluate(() => {
+    const root = document.documentElement;
+    const c = (sel: string) => { const el = document.querySelector(sel); return el && { seed: el.querySelector<HTMLInputElement>('.seeds input:checked')?.value, variant: (el.querySelector('mx-connected-button-group') as any)?.value, dark: (el.querySelector('mx-switch') as any)?.checked, text: el.querySelector('.selection')?.textContent }; };
+    const nav = performance.getEntriesByType('navigation')[0] as any;
+    return {
+      pageShows: (window as any).pageShows,
+      surface: getComputedStyle(document.body).backgroundColor,
+      colorScheme: getComputedStyle(root).colorScheme,
+      dataScheme: root.dataset.scheme ?? null,
+      dataSeed: root.dataset.seed ?? null,
+      inlineRoles: [...root.style].filter((n) => n.startsWith('--md-sys-color-')).length,
+      topSwitch: (document.querySelector('mx-switch-icon-button.scheme') as any)?.checked,
+      popoverOpen: document.querySelector('#picker')?.matches(':popover-open') ?? null,
+      picker: c('#picker'), bar: c('.recolour'),
+      notRestored: nav?.notRestoredReasons ? JSON.stringify(nav.notRestoredReasons.reasons) : null,
+    };
+  });
+}
+
+async function ctx(browser: Browser, init: Array<() => void>) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+  const page = await context.newPage();
+  for (const f of init) await page.addInitScript(f);
+  return page;
+}
+
+const cached = () => chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+
+if (part === 'blockers') {
+  const browser = await cached();
+  const blockers: Record<string, () => void> = {
+    none: () => {},
+    unload: () => { addEventListener('unload', () => {}); },
+    weblock: () => { void navigator.locks.request('probe', () => new Promise(() => {})); },
+    websocket: () => { try { (window as any).ws = new WebSocket('ws://127.0.0.1:9/'); } catch {} },
+    broadcast: () => { (window as any).bc = new BroadcastChannel('probe'); },
+  };
+  for (const [name, f] of Object.entries(blockers)) {
+    const page = await ctx(browser, [RECORD, f]);
+    await page.goto(server.url + 'roadmap/'); await waitForChrome(page);
+    await step(page, 'roadmap/');
+    const r = await read(page);
+    console.log(name, JSON.stringify({ pageShows: r.pageShows, notRestored: r.notRestored }));
+    await page.context().close();
+  }
+  await browser.close();
+}
+
+if (part === 'nostorage') {
+  const browser = await cached();
+  const NOSTORAGE = () => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); };
+  const page = await ctx(browser, [RECORD, NOSTORAGE]);
+  await page.goto(server.url); await waitForChrome(page);
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+  await page.locator('#picker input[value="coral"]').click();
+  await page.locator('#picker mx-switch').click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  console.log('before leaving', JSON.stringify(await read(page)));
+  await step(page, '');
+  console.log('after the step back', JSON.stringify(await read(page)));
+  await page.reload(); await waitForChrome(page); await page.waitForTimeout(300);
+  console.log('a load of it', JSON.stringify(await read(page)));
+  await browser.close();
+}
+
+if (part === 'engines') {
+  const runs: Array<[string, () => Promise<Browser>]> = [
+    ['firefox as the rows start it', () => firefox.launch()],
+    ['firefox, bfcache prefs', () => firefox.launch({ firefoxUserPrefs: { 'browser.sessionhistory.max_total_viewers': 8, 'fission.bfcacheInParent': true, 'docshell.shistory.bfcache.allow_unload_listeners': true } })],
+    ['webkit as the rows start it', () => webkit.launch()],
+  ];
+  for (const [name, launch] of runs) {
+    const browser = await launch();
+    const page = await ctx(browser, [RECORD]);
+    await page.goto(server.url + 'roadmap/'); await waitForChrome(page);
+    await step(page, 'roadmap/');
+    console.log(name, browser.version(), JSON.stringify((await read(page)).pageShows));
+    await browser.close();
+  }
+}
+
+if (part === 'open') {
+  const browser = await cached();
+  const page = await ctx(browser, [RECORD]);
+  await page.goto(server.url); await waitForChrome(page);
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+  await step(page, '', async (p) => {
+    await p.locator('mx-icon-button.palette').click();
+    await p.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    await p.locator('#picker input[value="coral"]').click();
+    await p.locator('#picker mx-switch-button[value="vibrant"]').click();
+    await p.locator('#picker mx-switch').click();
+    await p.keyboard.press('Escape');
+  });
+  console.log('restored with its popover open', JSON.stringify(await read(page)));
+  await browser.close();
+}
+
+if (part === 'baronly') {
+  const browser = await cached();
+  const page = await ctx(browser, [RECORD]);
+  await page.goto(server.url); await waitForChrome(page);
+  const requests: string[] = [];
+  await step(page, '', async (p) => {
+    await p.locator('mx-icon-button.palette').click();
+    await p.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    await p.locator('#picker input[value="coral"]').click();
+    await p.locator('#picker mx-switch-button[value="vibrant"]').click();
+    await p.locator('#picker mx-switch').click();
+    await p.keyboard.press('Escape');
+    p.context().on('request', (r) => requests.push(new URL(r.url()).pathname));
+  });
+  await page.waitForTimeout(500);
+  console.log('restored, popover never mounted', JSON.stringify(await read(page)), 'requests from the step back:', JSON.stringify(requests));
+  await browser.close();
+}
+
+await server.close();

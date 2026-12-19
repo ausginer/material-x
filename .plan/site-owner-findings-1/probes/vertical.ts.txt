@@ -1,0 +1,18 @@
+
+import { chromium, firefox, webkit } from 'playwright'; import { serveSite } from './serve.ts';
+const server = await serveSite('<scratch>/maindist');
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const b = await type.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await p.goto(server.url + 'components/extended-fab/', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+  const r = await p.evaluate(async () => {
+    const box = document.createElement('div'); box.id = 'probe'; box.style.cssText = 'position:fixed;inset:80px;z-index:9;background:#fff;display:flex;gap:24px;align-items:flex-start;padding:16px';
+    const icon = '<mx-icon slot="icon">check</mx-icon>'; const v = 'writing-mode:vertical-rl;text-orientation:upright';
+    const cases: [string, string][] = [['host, CJK, opened', '<mx-fab extended="closed" style="' + v + '">' + icon + '送信</mx-fab>'], ['host, CJK, open at first', '<mx-fab extended="open" style="' + v + '">' + icon + '送信</mx-fab>'], ['host, Latin, opened', '<mx-fab extended="closed" style="' + v + '">' + icon + 'Submit</mx-fab>'], ['host, Latin, open at first', '<mx-fab extended="open" style="' + v + '">' + icon + 'Submit</mx-fab>'], ['host, Latin sideways', '<mx-fab extended="open" style="writing-mode:vertical-rl">' + icon + 'Submit</mx-fab>'], ['parent', '<span style="' + v + '"><mx-fab extended="open">' + icon + 'Submit</mx-fab></span>'], ['horizontal', '<mx-fab extended="open">' + icon + 'Submit</mx-fab>'], ['vertical-lr', '<mx-fab extended="open" style="writing-mode:vertical-lr;text-orientation:upright">' + icon + 'Submit</mx-fab>']];
+    box.innerHTML = cases.map(([, h]) => h).join(''); document.body.append(box); await new Promise((r) => setTimeout(r, 300));
+    const fabs = [...box.querySelectorAll('mx-fab')]; fabs.forEach((f) => f.setAttribute('extended', 'open')); await new Promise((r) => setTimeout(r, 1200));
+    return fabs.map((f, i) => { const h = f.shadowRoot!.querySelector('.host')!; const l = f.shadowRoot!.querySelector('.label')!; const q = (e: Element) => { const r = e.getBoundingClientRect(); return [r.width, r.height].map((x) => Math.round(x)); }; const range = document.createRange(); range.selectNodeContents(f.lastChild!); const t = range.getBoundingClientRect(); const cs = getComputedStyle(h); return [cases[i]![0], 'host', q(h), 'label', q(l), 'text', [Math.round(t.width), Math.round(t.height)], cs.writingMode, cs.gridTemplateColumns]; });
+  });
+  for (const x of r) console.log(name, JSON.stringify(x));
+  await p.screenshot({ path: '<scratch>/vert-' + name + '.png', clip: { x: 80, y: 80, width: 800, height: 260 } }); await b.close();
+}
+await server.close();

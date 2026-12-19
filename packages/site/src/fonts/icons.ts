@@ -10,13 +10,16 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5';
 type Node5 = DefaultTreeAdapterMap['node'];
 
 /**
- * The icons that material-x's elements draw in their own roots, in states that
- * a built page may not have, such as a checked checkbox's. The pages name every
- * other icon themselves, so this is the one list kept by hand.
+ * The icons that no built page names: those that material-x's elements draw in
+ * their own roots, in states that a built page may not have, such as a checked
+ * checkbox's, and the close button of a failed copy's message, which
+ * `src/spec/status.ts` adds. The pages name every other icon themselves, so
+ * this is the one list kept by hand.
  */
-const ELEMENT_ICONS = [
+const UNNAMED_ICONS = [
   'check_indeterminate_small',
   'check_small',
+  'close',
   'keyboard_arrow_down',
   'radio_button_checked',
   'radio_button_unchecked',
@@ -140,7 +143,7 @@ export async function readIconNames(
   scriptSheets: readonly string[],
 ): Promise<IconReading> {
   const files = await readdir(dir, { recursive: true });
-  const names = new Set(ELEMENT_ICONS);
+  const names = new Set(UNNAMED_ICONS);
   const sheets: string[] = [];
   const walk = (node: Node5) => {
     if ('attrs' in node) {

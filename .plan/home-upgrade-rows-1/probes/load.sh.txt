@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# #863's load: the site's rows project in Chromium, over and over, until
+# "$S/load.stop" exists. S is a scratch directory that holds
+# nobuild.config.ts and nobuild-setup.ts, copied from this directory and
+# edited to name it. Run from the repository's root after a run of the rows
+# project has built packages/site/dist.
+set -u
+S="${S:?}"
+mkdir -p "${S:?}/load"
+cd packages/site
+i=0
+while [ ! -e "${S:?}/load.stop" ]; do
+  i=$((i+1))
+  VITE_CONFIG_NATIVE_IGNORE_WARNING=true MX_TEST_ENGINES=chromium aube exec -- vitest run -c "${S:?}/nobuild.config.ts" --project rows 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tail -6 > "${S:?}/load/load-$i.txt"
+done
+echo "load runs: $i"

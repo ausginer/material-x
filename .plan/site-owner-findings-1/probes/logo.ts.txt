@@ -1,0 +1,11 @@
+
+import { chromium } from 'playwright'; import { serveSite } from './serve.ts'; import { readFileSync } from 'node:fs';
+const server = await serveSite('<scratch>/maindist'); const b = await chromium.launch();
+const mark = readFileSync('<owner files>/logo.min.svg', 'utf8');
+for (const scheme of ['light', 'dark'] as const) for (const width of [360, 1280]) { const p = await b.newPage({ viewport: { width, height: 400 }, colorScheme: scheme }); await p.goto(server.url, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+  console.log(scheme, width, JSON.stringify(await p.evaluate(() => { const l = document.querySelector('.logo')!; const bar = l.closest('mx-top-app-bar') ?? l.parentElement!; const r = (e: Element) => { const x = e.getBoundingClientRect(); return [e.tagName + '.' + e.className, Math.round(x.left), Math.round(x.right), Math.round(x.height)]; }; return { logo: r(l), bar: r(bar), kids: [...l.parentElement!.children].map(r), wide: document.documentElement.scrollWidth }; })));
+  await p.close(); }
+const p = await b.newPage({ viewport: { width: 520, height: 200 }, deviceScaleFactor: 1 });
+const uri = (line: string, dot: string, plate?: string) => 'data:image/svg+xml,' + encodeURIComponent((plate ? mark.replace('<g ', '<rect x="214.483" y="382.5" width="101" height="101" rx="24" fill="' + plate + '"/><g ').replace('scale(1.01)"', 'translate(15.15 15.15)scale(.707)"') : mark).replaceAll('#1a1c16', line).replaceAll('#4c662b', dot));
+const strip = (bg: string) => '<div style="background:' + bg + ';padding:12px;display:flex;gap:16px;align-items:center">' + [16, 32, 48].map((s) => [uri('#1a1c16', '#4c662b'), uri('#e2e3d8', '#b1d18a'), uri('#1a1c16', '#4c662b', '#fff'), uri('#e2e3d8', '#b1d18a', '#1a1c16')].map((u) => '<img width=' + s + ' height=' + s + ' src="' + u + '">').join('')).join('') + '</div>';
+await p.setContent('<body style="margin:0">' + strip('#f3f3f3') + strip('#202124')); await p.screenshot({ path: '<scratch>/icons.png' }); await b.close(); await server.close();

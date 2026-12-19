@@ -13,7 +13,8 @@ const entry: ContentEntry = {
   Compose
 </mx-fab>`,
   },
-  absences: { color: 'Tertiary', extended: 'Not extended' },
+  absences: { color: 'Tertiary' },
+  alwaysPresent: ['extended'],
   tokenSets: ['md.comp.extended-fab.small'],
   accessibility: [
     {

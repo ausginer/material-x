@@ -350,3 +350,30 @@ final:
  ✓ |rows/webkit| tests/rows/fonts.node.test.ts:463 > FN3: the text without an answer > should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 339ms
  ✓ |rows/webkit| tests/rows/fonts.node.test.ts:925 > #860: an address with a fragment > should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 2393ms
       Tests  12 passed | 28 skipped (40)
+
+## #861, after the merge of origin/main at 06323d474
+just fonts, the first build: The icon font doesn't hold close: run `just fonts` in packages/site and commit its diff
+then: fonts: 22 files and 86 icons written; material-symbols-outlined.woff2 12,772 -> 12,752 bytes
+the whole suite in Chromium:
+ Test Files  20 passed (20)
+      Tests  693 passed (693)
+   Duration  308.74s (tests 98%, import 2%)
+spec-page.node.test.ts -t "close button", Chromium: Tests  2 passed | 61 skipped (63)
+with 'close' removed from src/fonts/icons.ts and just fonts run again (85 icons), the build passes, and:
+× should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5233ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5154ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+-     "held": true,
++     "held": false,
+-     "held": true,
++     "held": false,
+      Tests  2 failed | 61 skipped (63)
+SR2 with RED in Chromium, the merged comparison:
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 3538ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 3367ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 3937ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 3875ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded 2096ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded 2009ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded 2667ms
+ × |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded 2529ms

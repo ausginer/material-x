@@ -1,0 +1,102 @@
+/*
+ * Recheck of #867's feature proof (#807 r2), reviewer's probe. Run from
+ * packages/site after a build of the head: node <this file> <part>.
+ *   nostorage - the proof's part: localStorage throws; Coral and dark picked on Home, a step back, a reload
+ *   reset     - localStorage throws; Coral picked on Home, then the starting seed, and dark; a step back
+ *   bar       - localStorage throws; Coral picked in Home's bar, popover never opened, dark with the top bar; a step back, requests counted
+ *   roadmap   - localStorage throws; Coral picked in the popover on /roadmap/, and dark; a step back, requests counted
+ *   writefail - localStorage reads (no entry) but setItem throws; Coral and dark picked on Home; a step back
+ */
+import { chromium, type Browser, type Page } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, waitForChrome } from './tests/support/site.ts';
+
+const server = await serveSite(DIST);
+const part = process.argv[2];
+const requests: string[] = [];
+
+async function step(page: Page, path: string) {
+  await page.goto(server.url + 'components/');
+  await waitForChrome(page);
+  page.context().on('request', (r) => requests.push(new URL(r.url()).pathname));
+  await page.goBack({ waitUntil: 'commit', timeout: 5000 }).catch((e) => console.log('goBack:', String(e).split('\n')[0]));
+  await page.waitForFunction((p) => location.pathname === p && (window as any).pageShows?.length === 2, new URL(server.url + path).pathname, { timeout: 5000 }).catch(() => console.log('no second pageshow'));
+  await page.waitForTimeout(500);
+}
+
+const RECORD = () => { addEventListener('pageshow', ({ persisted }) => { ((window as any).pageShows ??= []).push(persisted); }); };
+const NOSTORAGE = () => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); };
+const NOWRITE = () => { Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); }; };
+
+function read(page: Page) {
+  return page.evaluate(() => {
+    const root = document.documentElement;
+    const c = (sel: string) => { const el = document.querySelector(sel); return el && { seed: el.querySelector<HTMLInputElement>('.seeds input:checked')?.value, variant: (el.querySelector('mx-connected-button-group') as any)?.value, dark: (el.querySelector('mx-switch') as any)?.checked, text: el.querySelector('.selection')?.textContent }; };
+    return {
+      pageShows: (window as any).pageShows,
+      surface: getComputedStyle(document.body).backgroundColor,
+      colorScheme: getComputedStyle(root).colorScheme,
+      dataScheme: root.dataset.scheme ?? null,
+      dataSeed: root.dataset.seed ?? null,
+      dataVariant: root.dataset.variant ?? null,
+      inlineRoles: [...root.style].filter((n) => n.startsWith('--md-sys-color-')).length,
+      topSwitch: (document.querySelector('mx-switch-icon-button.scheme') as any)?.checked,
+      picker: c('#picker'), bar: c('.recolour'),
+    };
+  });
+}
+
+async function open(browser: Browser, path: string, init: Array<() => void>) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+  const page = await context.newPage();
+  for (const f of init) await page.addInitScript(f);
+  await page.goto(server.url + path); await waitForChrome(page);
+  return page;
+}
+
+async function popover(page: Page) {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+}
+
+const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+let page: Page;
+let path = '';
+
+if (part === 'nostorage' || part === 'writefail') {
+  page = await open(browser, '', [RECORD, part === 'nostorage' ? NOSTORAGE : NOWRITE]);
+  await popover(page);
+  await page.locator('#picker input[value="coral"]').click();
+  await page.locator('#picker mx-switch').click();
+  await page.keyboard.press('Escape');
+} else if (part === 'reset') {
+  page = await open(browser, '', [RECORD, NOSTORAGE]);
+  await popover(page);
+  await page.locator('#picker input[value="coral"]').click();
+  await page.waitForTimeout(200);
+  await page.locator('#picker input[value="green"]').click();
+  await page.locator('#picker mx-switch').click();
+  await page.keyboard.press('Escape');
+} else if (part === 'bar') {
+  page = await open(browser, '', [RECORD, NOSTORAGE]);
+  await page.locator('.recolour input[value="coral"]').click();
+  await page.waitForFunction(() => document.documentElement.style.length > 0);
+  await page.locator('mx-switch-icon-button.scheme').click();
+} else {
+  path = 'roadmap/';
+  page = await open(browser, path, [RECORD, NOSTORAGE]);
+  await popover(page);
+  await page.locator('#picker input[value="coral"]').click();
+  await page.keyboard.press('Escape');
+  await page.locator('mx-switch-icon-button.scheme').click();
+}
+await page.waitForTimeout(300);
+console.log(part, 'before leaving', JSON.stringify(await read(page)));
+await step(page, path);
+console.log(part, 'after the step back', JSON.stringify(await read(page)), 'requests:', JSON.stringify(requests));
+if (part === 'nostorage' || part === 'writefail') {
+  await page.reload(); await waitForChrome(page); await page.waitForTimeout(300);
+  console.log(part, 'a load of it', JSON.stringify(await read(page)));
+}
+await browser.close();
+await server.close();

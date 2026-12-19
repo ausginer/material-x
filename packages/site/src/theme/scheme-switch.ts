@@ -1,4 +1,4 @@
-import { computed, effect, signal } from '@preact/signals-core';
+import { batch, computed, effect, signal } from '@preact/signals-core';
 // Defines the switch before this module sets its property. The bundler can run
 // this module before the chrome's own imports.
 import '@ydinjs/material-x/button/switch-icon-button.js';
@@ -30,6 +30,17 @@ const scheme = computed(() => choice.value ?? system.value);
 
 systemQuery.addEventListener('change', ({ matches }) => {
   system.value = toScheme(matches);
+});
+
+// A page that the browser restores from its back/forward cache takes the
+// choice that the head's script applied again (#807).
+addEventListener('pageshow', ({ persisted }) => {
+  if (persisted) {
+    batch(() => {
+      system.value = toScheme(systemQuery.matches);
+      choice.value = readChoice();
+    });
+  }
 });
 
 effect(() => {

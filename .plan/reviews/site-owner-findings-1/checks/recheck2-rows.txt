@@ -1,0 +1,128 @@
+#861 recheck 2 (recheck-1): the close button of a failed copy's message, and the rows that read what it draws.
+Read on 2026-12-19 in slot e, on repo/site-owner-findings-1 at 4ac1f5849, from packages/site.
+The machine was shared. A started after a 195 s wait, with no other vitest run going on. Before each probe and each run of B
+the reviewer waited (up to 120 s and up to 300 s), and then ran beside other slots' vitest runs (f, h, i, l).
+No row timed out, and each failure below is an assertion of the row's reading.
+
+== A: the head, unmutated, Chromium ==
+  MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts tests/rows/components.node.test.ts
+ Test Files  2 passed (2)
+      Tests  175 passed (175)
+   Duration  257.34s (tests 99%, import 1%)
+
+== Probe: the drawing at the head, with the font (../probes/recheck2-close.ts.txt) ==
+  SITE_ENGINE=<engine> SHOT=recheck2-close-<engine>.png node .probe-close.ts
+On /spec/components/navigation-rail/ at 1280x900, 3x, a token's copy that the clipboard refuses. container is the fill of
+the button's impl part, box its rect, ligatureWidth the width of the text "close" and "check" in the icon font.
+{"engine":"chromium","read":{"container":"rgba(0, 0, 0, 0)","iconColor":"rgb(241, 242, 230)","box":[465,832,40,40],"attrs":["color=standard","slot=close","aria-label=Close"],"iconFont":"\"Material Symbols Outlined\"","check":true,"ligatureWidth":{"close":24.515625,"check":24.515625}}}
+{"engine":"firefox","read":{"container":"rgba(0, 0, 0, 0)","iconColor":"rgb(241, 242, 230)","box":[465,832,40,40],"attrs":["color=standard","slot=close","aria-label=Close"],"iconFont":"Material Symbols Outlined","check":true,"ligatureWidth":{"close":24.5,"check":24.5}}}
+{"engine":"webkit","read":{"container":"rgba(0, 0, 0, 0)","iconColor":"rgb(241, 242, 230)","box":[465,832,40,40],"attrs":["color=standard","slot=close","aria-label=Close"],"iconFont":"Material Symbols Outlined","check":true,"ligatureWidth":{"close":24.515625,"check":24.515625}}}
+Pictures: recheck2-close-chromium.png, recheck2-close-firefox.png, recheck2-close-webkit.png.
+
+== B: 96ed9ff24's sources (the drawing of the earlier recheck), three engines ==
+  git checkout 96ed9ff24 -- packages/site/src       (restored after with git checkout HEAD -- packages/site/src)
+packages/site/src/layouts/Page.astro | 2 --
+ packages/site/src/spec/status.ts     | 1 -
+ 2 files changed, 3 deletions(-)
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts -t 'should keep the message of'
+-- chromium
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5325ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5252ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1223 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+  }
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1223 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+  }
+ Test Files  1 failed (1)
+      Tests  2 failed | 60 skipped (62)
+
+-- firefox
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 9643ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 6249ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1223 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+  }
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1223 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+  }
+ Test Files  1 failed (1)
+      Tests  2 failed | 60 skipped (62)
+
+-- webkit
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 7411ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 6415ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1223 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+  }
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1223 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+- Expected
++ Received
+  {
+    "close": {
+-     "container": "rgba(0, 0, 0, 0)",
++     "container": "rgb(177, 209, 138)",
+      "icon": "close",
+      "label": "Close",
+-     "requested": true,
++     "requested": false,
+    },
+  }
+ Test Files  1 failed (1)
+      Tests  2 failed | 60 skipped (62)

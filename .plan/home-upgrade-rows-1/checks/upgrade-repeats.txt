@@ -1,0 +1,106 @@
+# #863's repair: property 1's runs, in Chromium
+
+Each run is probes/repeat.sh.txt's: Home's rows of PL-3 and SR2 of /, 10 rows, without a build, against the build of the repaired head, with the rows project's default number of workers. "load" is /proc/loadavg's 1-, 5- and 15-minute averages at the run's start, "end-load" at its end, on 12 cores. Other slots ran their own suites on the machine throughout.
+
+- pre and post: the instrument before the repair (cce2f398's snapshot.ts and home.node.test.ts) and after it, while two loops of probes/load.sh.txt (the site's whole rows project in Chromium, again and again) ran.
+- pre1 and post1: the same, while one loop ran, as #863's property 1 names the load.
+
+The site's sources are the same in both instruments, so one build serves both.
+
+## pre
+run 1 start 16:34:02 load 35.05 15.27 16.24 end-load 47.93 22.47 18.65 exit 0 passed 10 failed 0
+run 2 start 16:35:02 load 47.93 22.47 18.65 end-load 53.62 30.57 21.83 exit 1 passed 9 failed 1
+run 3 start 16:36:21 load 53.62 30.57 21.83 end-load 54.55 35.21 23.99 exit 1 passed 8 failed 2
+run 4 start 16:37:22 load 54.55 35.21 23.99 end-load 49.18 36.18 24.74 exit 1 passed 9 failed 1
+run 5 start 16:37:59 load 49.18 36.18 24.74 end-load 38.72 34.75 24.57 exit 0 passed 10 failed 0
+run 6 start 16:38:20 load 38.72 34.75 24.57 end-load 38.04 34.79 24.75 exit 0 passed 10 failed 0
+run 7 start 16:38:39 load 38.04 34.79 24.75 end-load 33.90 34.07 24.72 exit 0 passed 10 failed 0
+run 8 start 16:38:57 load 33.90 34.07 24.72 end-load 30.49 33.32 24.63 exit 0 passed 10 failed 0
+run 9 start 16:39:12 load 30.49 33.32 24.63 end-load 30.90 33.29 24.76 exit 0 passed 10 failed 0
+run 10 start 16:39:27 load 30.90 33.29 24.76 end-load 28.70 32.68 24.70 exit 0 passed 10 failed 0
+run 11 start 16:39:42 load 28.70 32.68 24.70 end-load 30.68 32.88 24.94 exit 0 passed 10 failed 0
+run 12 start 16:40:00 load 30.68 32.88 24.94 end-load 32.74 33.21 25.22 exit 0 passed 10 failed 0
+run 13 start 16:40:21 load 32.74 33.21 25.22 end-load 31.04 32.84 25.22 exit 0 passed 10 failed 0
+run 14 start 16:40:38 load 31.04 32.84 25.22 end-load 30.01 32.52 25.24 exit 0 passed 10 failed 0
+run 15 start 16:40:54 load 30.01 32.52 25.24 end-load 26.03 31.44 25.04 exit 0 passed 10 failed 0
+run 16 start 16:41:10 load 26.03 31.44 25.04 end-load 24.42 30.81 24.94 exit 0 passed 10 failed 0
+run 17 start 16:41:27 load 24.42 30.81 24.94 end-load 24.26 30.50 24.93 exit 0 passed 10 failed 0
+run 18 start 16:41:43 load 24.26 30.50 24.93 end-load 48.30 35.91 27.05 exit 0 passed 10 failed 0
+run 19 start 16:42:32 load 48.30 35.91 27.05 end-load 60.97 41.34 29.41 exit 1 passed 9 failed 1
+run 20 start 16:43:26 load 60.97 41.34 29.41 end-load 90.84 55.86 35.88 exit 1 passed 8 failed 2
+
+## post
+run 1 start 16:45:32 load 85.05 56.28 36.34 end-load 73.13 58.86 38.88 exit 0 passed 10 failed 0
+run 2 start 16:46:51 load 73.13 58.86 38.88 end-load 73.15 64.12 43.06 exit 1 passed 8 failed 2
+run 3 start 16:48:44 load 73.15 64.12 43.06 end-load 57.88 61.68 43.36 exit 0 passed 10 failed 0
+run 4 start 16:49:30 load 57.88 61.68 43.36 end-load 47.73 59.03 42.97 exit 0 passed 10 failed 0
+run 5 start 16:49:59 load 47.73 59.03 42.97 end-load 44.43 57.14 42.85 exit 0 passed 10 failed 0
+run 6 start 16:50:28 load 44.43 57.14 42.85 end-load 37.21 54.43 42.33 exit 0 passed 10 failed 0
+run 7 start 16:50:51 load 37.21 54.43 42.33 end-load 35.44 52.91 42.09 exit 0 passed 10 failed 0
+run 8 start 16:51:14 load 35.44 52.91 42.09 end-load 32.98 50.90 41.71 exit 0 passed 10 failed 0
+run 9 start 16:51:35 load 32.98 50.90 41.71 end-load 29.01 48.53 41.17 exit 0 passed 10 failed 0
+run 10 start 16:51:59 load 29.01 48.53 41.17 end-load 29.83 47.17 40.91 exit 0 passed 10 failed 0
+run 11 start 16:52:27 load 29.83 47.17 40.91 end-load 32.50 46.45 40.85 exit 0 passed 10 failed 0
+run 12 start 16:52:52 load 32.50 46.45 40.85 end-load 33.96 45.91 40.79 exit 0 passed 10 failed 0
+run 13 start 16:53:14 load 33.96 45.91 40.79 end-load 31.16 44.11 40.35 exit 0 passed 10 failed 0
+run 14 start 16:53:39 load 31.16 44.11 40.35 end-load 31.40 43.30 40.17 exit 0 passed 10 failed 0
+run 15 start 16:54:03 load 31.40 43.30 40.17 end-load 45.38 44.95 40.87 exit 0 passed 10 failed 0
+run 16 start 16:54:50 load 45.38 44.95 40.87 end-load 60.07 49.35 42.67 exit 0 passed 10 failed 0
+run 17 start 16:55:59 load 60.07 49.35 42.67 end-load 69.58 55.27 45.38 exit 0 passed 10 failed 0
+run 18 start 16:57:24 load 69.58 55.27 45.38 end-load 67.54 57.33 46.75 exit 0 passed 10 failed 0
+run 19 start 16:58:33 load 67.54 57.33 46.75 end-load 67.57 58.97 47.97 exit 0 passed 10 failed 0
+run 20 start 16:59:34 load 67.57 58.97 47.97 end-load 61.26 58.85 48.62 exit 0 passed 10 failed 0
+
+## pre1
+run 1 start 17:03:38 load 16.85 38.40 42.45 end-load 30.42 39.34 42.61 exit 0 passed 10 failed 0
+run 2 start 17:04:12 load 30.42 39.34 42.61 end-load 34.64 39.36 42.49 exit 0 passed 10 failed 0
+run 3 start 17:04:45 load 34.64 39.36 42.49 end-load 37.98 39.68 42.49 exit 0 passed 10 failed 0
+run 4 start 17:05:23 load 37.98 39.68 42.49 end-load 36.40 39.11 42.20 exit 1 passed 9 failed 1
+run 5 start 17:05:53 load 36.40 39.11 42.20 end-load 36.02 38.65 41.93 exit 0 passed 10 failed 0
+run 6 start 17:06:28 load 36.02 38.65 41.93 end-load 35.58 38.35 41.74 exit 0 passed 10 failed 0
+run 7 start 17:06:54 load 35.58 38.35 41.74 end-load 30.59 37.04 41.24 exit 0 passed 10 failed 0
+run 8 start 17:07:10 load 30.59 37.04 41.24 end-load 27.50 36.03 40.84 exit 0 passed 10 failed 0
+run 9 start 17:07:26 load 27.50 36.03 40.84 end-load 26.58 35.44 40.57 exit 0 passed 10 failed 0
+run 10 start 17:07:42 load 26.58 35.44 40.57 end-load 24.77 34.60 40.21 exit 0 passed 10 failed 0
+run 11 start 17:07:59 load 24.77 34.60 40.21 end-load 22.27 33.56 39.78 exit 0 passed 10 failed 0
+run 12 start 17:08:14 load 22.27 33.56 39.78 end-load 23.34 33.04 39.48 exit 0 passed 10 failed 0
+run 13 start 17:08:33 load 23.34 33.04 39.48 end-load 21.17 32.09 39.06 exit 0 passed 10 failed 0
+run 14 start 17:08:49 load 21.17 32.09 39.06 end-load 20.03 31.10 38.59 exit 0 passed 10 failed 0
+run 15 start 17:09:06 load 20.03 31.10 38.59 end-load 19.24 30.42 38.24 exit 0 passed 10 failed 0
+run 16 start 17:09:22 load 19.24 30.42 38.24 end-load 21.57 30.45 38.13 exit 0 passed 10 failed 0
+run 17 start 17:09:37 load 21.57 30.45 38.13 end-load 21.00 29.90 37.83 exit 0 passed 10 failed 0
+run 18 start 17:09:50 load 21.00 29.90 37.83 end-load 19.76 29.34 37.56 exit 0 passed 10 failed 0
+run 19 start 17:10:04 load 19.76 29.34 37.56 end-load 22.38 29.28 37.36 exit 0 passed 10 failed 0
+run 20 start 17:10:20 load 22.38 29.28 37.36 end-load 29.08 30.19 37.41 exit 1 passed 8 failed 2
+
+## post1
+run 1 start 17:10:57 load 28.75 30.11 37.34 end-load 38.53 32.52 37.89 exit 0 passed 10 failed 0
+run 2 start 17:11:34 load 38.53 32.52 37.89 end-load 38.91 33.20 37.88 exit 0 passed 10 failed 0
+run 3 start 17:12:13 load 38.91 33.20 37.88 end-load 37.25 33.44 37.79 exit 0 passed 10 failed 0
+run 4 start 17:12:46 load 37.25 33.44 37.79 end-load 34.60 33.08 37.50 exit 0 passed 10 failed 0
+run 5 start 17:13:20 load 34.60 33.08 37.50 end-load 31.72 32.58 37.25 exit 0 passed 10 failed 0
+run 6 start 17:13:43 load 31.72 32.58 37.25 end-load 28.54 31.86 36.93 exit 0 passed 10 failed 0
+run 7 start 17:13:59 load 28.54 31.86 36.93 end-load 26.44 31.12 36.58 exit 0 passed 10 failed 0
+run 8 start 17:14:16 load 26.44 31.12 36.58 end-load 25.61 30.67 36.31 exit 0 passed 10 failed 0
+run 9 start 17:14:36 load 25.61 30.67 36.31 end-load 25.77 30.47 36.16 exit 0 passed 10 failed 0
+run 10 start 17:14:53 load 25.77 30.47 36.16 end-load 24.68 29.93 35.86 exit 0 passed 10 failed 0
+run 11 start 17:15:13 load 24.68 29.93 35.86 end-load 23.38 29.28 35.52 exit 0 passed 10 failed 0
+run 12 start 17:15:31 load 23.38 29.28 35.52 end-load 24.06 29.17 35.39 exit 0 passed 10 failed 0
+run 13 start 17:15:48 load 24.06 29.17 35.39 end-load 21.47 28.27 34.95 exit 0 passed 10 failed 0
+run 14 start 17:16:07 load 21.47 28.27 34.95 end-load 19.68 27.56 34.62 exit 0 passed 10 failed 0
+run 15 start 17:16:22 load 19.68 27.56 34.62 end-load 18.40 26.89 34.29 exit 0 passed 10 failed 0
+run 16 start 17:16:37 load 18.40 26.89 34.29 end-load 26.14 28.04 34.47 exit 0 passed 10 failed 0
+run 17 start 17:17:00 load 26.14 28.04 34.47 end-load 28.50 28.44 34.40 exit 0 passed 10 failed 0
+run 18 start 17:17:33 load 28.50 28.44 34.40 end-load 34.95 30.08 34.70 exit 0 passed 10 failed 0
+run 19 start 17:18:11 load 34.95 30.08 34.70 end-load 33.99 30.36 34.62 exit 0 passed 10 failed 0
+run 20 start 17:18:47 load 33.99 30.36 34.62 end-load 35.26 31.05 34.72 exit 0 passed 10 failed 0
+## The rows that failed, and what they read
+
+pre run 2: PL-3 / 1280px off: images mx-connected-button-group #0
+pre run 3: SR2 / 1280px held: images mx-connected-button-group #0; PL-3 / 800px held: images mx-connected-button-group #0, mx-switch #0
+pre run 4: SR2 / 599px off: images mx-connected-button-group #0
+pre run 19: SR2 / 599px off: images mx-connected-button-group #0
+pre run 20: PL-3 / 800px off and SR2 / 1280px held: test timed out in 30000ms
+post run 2: PL-3 / 800px off and SR2 / 1280px off: test timed out in 30000ms
+pre1 run 4: PL-3 / 800px off: images mx-connected-button-group #0, mx-switch #0
+pre1 run 20: SR2 / 1280px held and PL-3 / 1280px off: images mx-connected-button-group #0 in one, mx-connected-button-group #0 and mx-switch #0 in the other

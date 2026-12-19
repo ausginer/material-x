@@ -1,0 +1,430 @@
+#861 recheck: the remediation's mutations, repeated in Chromium, Firefox and WebKit.
+Read on 2026-12-19 in slot e, at 848312908 (origin/main merged at 59c11bb9f), with the mutations below applied to
+packages/site/src and restored after each run (git checkout -- packages/site/src). Each run, from packages/site:
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts -t <filter>
+The global setup builds the site again for each run. The mutations' code is ../probes/recheck-mutations.js.txt.
+The machine was shared: other slots' vitest runs were going on during some of these runs (the reviewer waited for
+them to end before R1 to R3 Firefox, and they didn't end after that). No row timed out, and each failure below is an
+assertion of the row's reading.
+
+== R1, filter '#849|#850' ==
+M1  spec.styles.css: the >= 840px block of .spec-index as at 45b1ae626, and .agents-card pre hidden from 840px (only a shorter card)   (reviewer-3, #849 property 1)
+M2  status.ts: showSnackbar closes no other snackbar                                                                                (#850 property 5, a copy closes the playground's)
+M4  status.ts: announceFailure gives the message the timeout of 4000ms                                                              (#850 property 6, the message stays)
+The mutation (Chromium's run; the same in each engine):
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..33d4f64e1 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -18,12 +18,6 @@ const checkTimers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+  * snackbar is open at a time, the last one opened.
+  */
+ export function showSnackbar(document: Document, snackbar: Snackbar): void {
+-  for (const other of document.querySelectorAll('mx-snackbar')) {
+-    if (other !== snackbar) {
+-      other.close();
+-    }
+-  }
+-
+   snackbar.show();
+ }
+ 
+@@ -56,7 +50,7 @@ export function announceFailure(document: Document, message: string): void {
+     status.close();
+   });
+   status.replaceChildren(message, close);
+-  status.timeout = null;
++  status.timeout = MESSAGE_DURATION;
+   showSnackbar(document, status);
+ }
+ 
+diff --git a/packages/site/src/styles/spec.styles.css b/packages/site/src/styles/spec.styles.css
+index d93995cf8..c9aeb0fcb 100644
+--- a/packages/site/src/styles/spec.styles.css
++++ b/packages/site/src/styles/spec.styles.css
+@@ -511,17 +511,26 @@
+ @media (width >= 840px) {
+   .spec-index {
+     grid-template-columns: minmax(0, 1fr) 320px;
+-    grid-template-rows: repeat(4, auto) 1fr;
+ 
+-    > * {
++    > h1,
++    > .spec-index-intro {
+       grid-column: 1;
+     }
+ 
+     > .agents-card {
+       grid-column: 2;
+-      grid-row: 1 / -1;
++      grid-row: 1 / span 2;
+       align-self: start;
+     }
++
++    > .spec-group {
++      grid-column: 1 / -1;
++    }
++  }
++
++  /* M1: only a shorter card. */
++  .agents-card pre {
++    display: none;
+   }
+ }
+-- chromium: Tests  5 failed | 9 passed | 48 skipped (62)
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px 223ms
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px 161ms
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 356ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5145ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5115ms
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
+-     "group": 180,
+-     "introduction": 76,
++     "group": 952,
++     "introduction": 848,
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
+-     "group": 108,
+-     "introduction": 88,
++     "group": 910,
++     "introduction": 890,
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { afterCopy: [ …(2) ], …(1) } to deeply equal { …(2) }
+- Expected
++ Received
++     "Email archived",
++     "Copied the code",
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "open": true,
++   "open": false,
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "open": true,
++   "open": false,
+
+-- firefox: Tests  5 failed | 9 passed | 48 skipped (62)
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px 1175ms
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px 513ms
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 523ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5229ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5252ms
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px
+AssertionError: expected { tall: { …(2) }, oneLine: { …(2) } } to deeply equal { …(2) }
+- Expected
++ Received
+-     "group": 180.5,
+-     "introduction": 76,
++     "group": 952.25,
++     "introduction": 847.75,
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px
+AssertionError: expected { tall: { …(2) }, oneLine: { …(2) } } to deeply equal { …(2) }
+- Expected
++ Received
+-     "group": 108.5,
+-     "introduction": 88,
++     "group": 910.25,
++     "introduction": 889.75,
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { afterCopy: [ …(2) ], …(1) } to deeply equal { …(2) }
+- Expected
++ Received
++     "Email archived",
++     "Copied the code",
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "open": true,
++   "open": false,
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "open": true,
++   "open": false,
+
+-- webkit: Tests  5 failed | 9 passed | 48 skipped (62)
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px 313ms
+     × should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px 260ms
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 462ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5279ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5253ms
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 840px
+AssertionError: expected { tall: { …(2) }, oneLine: { …(2) } } to deeply equal { …(2) }
+- Expected
++ Received
+-     "group": 180.5,
+-     "introduction": 76,
++     "group": 952.25,
++     "introduction": 847.75,
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:818 > #849: the list on /spec/ begins under its introduction > should place the introduction and the first group as with a card one line high, whatever the card's height, at 1280px
+AssertionError: expected { tall: { …(2) }, oneLine: { …(2) } } to deeply equal { …(2) }
+- Expected
++ Received
+-     "group": 108.5,
+-     "introduction": 88,
++     "group": 910.25,
++     "introduction": 889.75,
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { afterCopy: [ …(2) ], …(1) } to deeply equal { …(2) }
+- Expected
++ Received
++     "Email archived",
++     "Copied the code",
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "open": true,
++   "open": false,
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: false, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "open": true,
++   "open": false,
+
+== R2, filter '#850' ==
+M3  playground.ts: Show opens the playground's snackbar with show(), not showSnackbar                                            (#850 property 5, Show closes the message)
+M5  status.ts: announceFailure puts no close button in the snackbar                                                                 (#850 property 6, a close button)
+The mutation (Chromium's run; the same in each engine):
+diff --git a/packages/site/src/components/playground.ts b/packages/site/src/components/playground.ts
+index cdefcb5e6..8cb788ab4 100644
+--- a/packages/site/src/components/playground.ts
++++ b/packages/site/src/components/playground.ts
+@@ -119,7 +119,7 @@ export function setUpPlayground(document: Document): void {
+         opened.showModal();
+       } else {
+         // The page's other snackbar, the copy's message, closes.
+-        showSnackbar(document, opened as Snackbar);
++        (opened as Snackbar).show();
+       }
+     });
+     opened.addEventListener('click', ({ target }) => {
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..a08417059 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -55,7 +55,7 @@ export function announceFailure(document: Document, message: string): void {
+   close.addEventListener('click', () => {
+     status.close();
+   });
+-  status.replaceChildren(message, close);
++  status.replaceChildren(message);
+   status.timeout = null;
+   showSnackbar(document, status);
+ }
+-- chromium: Tests  3 failed | 6 passed | 53 skipped (62)
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 398ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5126ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5195ms
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
++     "Copied the code",
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "closable": true,
++   "closable": false,
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "closable": true,
++   "closable": false,
+
+-- firefox: Tests  3 failed | 6 passed | 53 skipped (62)
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 570ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5351ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5236ms
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
++     "Copied the code",
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "closable": true,
++   "closable": false,
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "closable": true,
++   "closable": false,
+
+-- webkit: Tests  3 failed | 6 passed | 53 skipped (62)
+     × should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 548ms
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 5252ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 5248ms
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1134 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
++     "Copied the code",
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "closable": true,
++   "closable": false,
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { open: true, …(2) } to deeply equal { …(3) }
+- Expected
++ Received
+-   "closable": true,
++   "closable": false,
+
+== R3, filter '#850' ==
+M6  status.ts: announce sets no timeout, and both pages' markup has timeout="4000" again, as at c49d1bf58                          (#850 property 6, a copy that works after a failure closes by itself)
+The mutation (Chromium's run; the same in each engine):
+diff --git a/packages/site/src/pages/components/[name].astro b/packages/site/src/pages/components/[name].astro
+index bc87f0345..829ae1c08 100644
+--- a/packages/site/src/pages/components/[name].astro
++++ b/packages/site/src/pages/components/[name].astro
+@@ -74,7 +74,7 @@ const valueOf = (attribute: string) =>
+   </ul>
+   <div class="component-body" data-pagefind-body>
+     <p class="component-summary">{entry.summary}</p>
+-    <mx-snackbar class="copy-status" data-pagefind-ignore></mx-snackbar>
++    <mx-snackbar class="copy-status" timeout="4000" data-pagefind-ignore></mx-snackbar>
+     <mx-card class="component-header">
+       <div class="table-scroll">
+         <table class="component-elements">
+diff --git a/packages/site/src/pages/spec/[...address].astro b/packages/site/src/pages/spec/[...address].astro
+index 15fc30b70..74a262fde 100644
+--- a/packages/site/src/pages/spec/[...address].astro
++++ b/packages/site/src/pages/spec/[...address].astro
+@@ -106,7 +106,7 @@ const component = (await readComponentStates()).find(
+       Original
+     </mx-link-button>
+   </div>
+-  <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>
++  <mx-snackbar slot="lead" class="copy-status" timeout="4000"></mx-snackbar>
+   <ul slot="lead" class="stamps" aria-label="Stamps">
+     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}
+     <li>Spec page release {releaseDay(page.release)}</li>
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..38af5256b 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -35,7 +35,6 @@ export function showSnackbar(document: Document, snackbar: Snackbar): void {
+ export function announce(document: Document, message: string): void {
+   const status = document.querySelector<Snackbar>('.copy-status')!;
+   status.replaceChildren(message);
+-  status.timeout = MESSAGE_DURATION;
+   showSnackbar(document, status);
+ }
+-- chromium: Tests  2 failed | 7 passed | 53 skipped (62)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 14087ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 14128ms
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+
+-- firefox: Tests  2 failed | 7 passed | 53 skipped (62)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 16724ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 15183ms
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+
+-- webkit: Tests  2 failed | 7 passed | 53 skipped (62)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 14286ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 14127ms
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+
+== R4, filter 'should keep the message' ==
+M8  status.ts: announceFailure blurs the focused element after it opens the snackbar                                                (#850 property 6, focus stays on the pressed button)
+The mutation (Chromium's run; the same in each engine):
+diff --git a/packages/site/src/spec/status.ts b/packages/site/src/spec/status.ts
+index 5162ab71c..598097461 100644
+--- a/packages/site/src/spec/status.ts
++++ b/packages/site/src/spec/status.ts
+@@ -58,6 +58,7 @@ export function announceFailure(document: Document, message: string): void {
+   status.replaceChildren(message, close);
+   status.timeout = null;
+   showSnackbar(document, status);
++  (document.activeElement as HTMLElement | null)?.blur();
+ }
+ 
+ /**
+-- chromium: Tests  2 failed | 60 skipped (62)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 954ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 948ms
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { …(6) } to match object { …(4) }
+- Expected
++ Received
+-   "focused": true,
++   "focused": false,
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { …(6) } to match object { …(4) }
+- Expected
++ Received
+-   "focused": true,
++   "focused": false,
+
+-- firefox: Tests  2 failed | 60 skipped (62)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 3109ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 1138ms
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { …(6) } to match object { …(4) }
+- Expected
++ Received
+-   "focused": true,
++   "focused": false,
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { …(6) } to match object { …(4) }
+- Expected
++ Received
+-   "focused": true,
++   "focused": false,
+
+-- webkit: Tests  2 failed | 60 skipped (62)
+     × should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 1216ms
+     × should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 1074ms
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { …(6) } to match object { …(4) }
+- Expected
++ Received
+-   "focused": true,
++   "focused": false,
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:1195 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it
+AssertionError: expected { …(6) } to match object { …(4) }
+- Expected
++ Received
+-   "focused": true,
++   "focused": false,
+
+== Unmutated, Chromium ==
+The site's whole suite, twice, while slot d ran its own tests:
+  run 1: 17 files, 619 of 623 rows. 4 rows of 4 files timed out at 30s: scheme.node.test.ts "should apply a stored choice
+         before the body is parsed", search.node.test.ts G11 "should fill the window at 599px", snapshot-rest.node.test.ts CR1 on
+         /components/, and a fourth whose name the kept tail of the output doesn't hold.
+  run 2: 17 files, 622 of 623 rows; PL-3 "should draw / at 412px, held, as upgraded" in snapshot.node.test.ts failed.
+Then spec-page, components, search, snapshot-rest, scheme, snapshot and chrome .node.test.ts together: 7 files, 345 of 345 rows.
+spec-page.node.test.ts (62 rows) and components.node.test.ts (113 rows) passed in each of the three runs.

@@ -1,0 +1,24 @@
+// A probe for the feature proof of #780 at 5641de88c, not a row. It goes in
+// packages/material-x/tests/menu/menu.browser.test.ts, inside
+// describe('mx-menu placement'), before the row "should be as high as its two
+// items and its padding with room below (#776)", whose helpers it uses. It
+// fails on purpose, to print its reading.
+  it.each([15, 30])('PROBE: End during the entry, %i items', async (count) => {
+    const { button, menu, items } = createPlacedMenu(
+      createLabels(count),
+      'inset-block-start: 44px; inset-inline-start: 20px;',
+    );
+    const toggled = new Promise((resolve) => {
+      menu.addEventListener('toggle', resolve, { once: true });
+    });
+    await userEvent.click(button);
+    await toggled;
+    const list = listOf(menu);
+    const scaleAtKey = list.getBoundingClientRect().height / list.offsetHeight;
+    await userEvent.keyboard('{End}');
+    finishEntry(menu);
+    await nextFrame();
+    const { top, bottom } = items.at(-1)!.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.top - top, focused: document.activeElement === items.at(-1) }).toEqual({ probe: true });
+  });

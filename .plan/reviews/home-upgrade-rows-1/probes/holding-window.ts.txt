@@ -1,0 +1,37 @@
+// Reviewer's probe for #863: each page of a compareWithUpgraded row, in the
+// window that holds it. Reads the upgraded page's height in the row's window,
+// then opens the page at that height and reads whether it still scrolls and
+// whether a window screenshot is taken. Run with SITE_ENGINE set.
+const T = '<root>/packages/site/tests/support';
+const { openState } = await import(T + '/snapshot.ts');
+const { launchBrowser, DIST } = await import(T + '/site.ts');
+const { serveSite } = await import(T + '/serve.ts');
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+const cases = [
+  ['', [412, 599, 800, 1280]],
+  ['components/', [412, 599, 800, 1280]],
+  ['components/buttons/', [599, 1280]],
+  ['get-started/', [599, 1280]],
+  ['roadmap/', [599, 1280]],
+  ['spec/', [599, 1280]],
+  ['spec/components/navigation-rail/', [599, 1280]],
+];
+for (const [path, widths] of cases) {
+  for (const width of widths) {
+    const url = server.url + path;
+    const style = path.startsWith('spec') ? '.spec-article img { display: none !important }' : undefined;
+    const up = await openState(browser, url, 'on', { width, height: 900 }, { style });
+    const height = await up.evaluate(() => document.documentElement.scrollHeight);
+    await up.context().close();
+    for (const state of ['on', 'off']) {
+      const page = await openState(browser, url, state, { width, height }, { style });
+      const r = await page.evaluate(() => ({ inner: innerHeight, scroll: document.documentElement.scrollHeight }));
+      let shot;
+      const t = Date.now();
+      try { const b = await page.screenshot({ timeout: 60000 }); shot = 'ok ' + b.length + 'B ' + (Date.now() - t) + 'ms'; } catch (e) { shot = 'ERR ' + String(e.message).split('\n')[0]; }
+      console.log(['/' + path, width, state, 'height', height, 'inner', r.inner, 'scroll', r.scroll, r.scroll > r.inner ? 'SCROLLS' : 'holds', shot].join(' '));
+      await page.context().close();
+    }
+  }
+}
+await Promise.all([browser.close(), server.close()]);

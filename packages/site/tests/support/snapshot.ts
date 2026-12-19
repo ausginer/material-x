@@ -5,6 +5,7 @@
  */
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
+import { antialiased } from '@blazediff/core';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, BrowserContext, Page, ViewportSize } from 'playwright';
 import { PNG } from 'pngjs';
@@ -367,7 +368,21 @@ export function compareBoxes(before: Boxes, after: Boxes): string[] {
   );
 }
 
-/** The keys whose boxes hold a pixel that differs between the two images. */
+/**
+ * The most that a pixel on an antialiased edge may differ, in levels of a
+ * channel, and still count as unchanged. Chromium antialiases one edge in two
+ * ways in two documents with the same boxes and styles: the switch's outline
+ * by up to 16 levels (#863). A changed colour of an area or of an outline two
+ * pixels wide changes pixels that aren't on such an edge, which count at any
+ * difference.
+ */
+const ANTIALIASED_CEILING = 32;
+
+/**
+ * The keys whose boxes hold a pixel that differs between the two images, which
+ * have one size. A pixel that `antialiased` finds on an edge in either image
+ * counts only when it differs by more than `ANTIALIASED_CEILING`.
+ */
 export function compareImages(
   before: Buffer,
   after: Buffer,
@@ -375,11 +390,22 @@ export function compareImages(
 ): string[] {
   const one = PNG.sync.read(before);
   const two = PNG.sync.read(after);
+  const { width, height } = one;
+  const one32 = new Uint32Array(
+    one.data.buffer,
+    one.data.byteOffset,
+    width * height,
+  );
+  const two32 = new Uint32Array(
+    two.data.buffer,
+    two.data.byteOffset,
+    width * height,
+  );
 
   return Object.entries(boxes)
-    .filter(([, [x, y, width, height]]) => {
-      const right = Math.min(Math.ceil(x + width), one.width, two.width);
-      const bottom = Math.min(Math.ceil(y + height), one.height, two.height);
+    .filter(([, [x, y, boxWidth, boxHeight]]) => {
+      const right = Math.min(Math.ceil(x + boxWidth), width);
+      const bottom = Math.min(Math.ceil(y + boxHeight), height);
 
       for (let row = Math.max(Math.floor(y), 0); row < bottom; row += 1) {
         for (
@@ -387,13 +413,31 @@ export function compareImages(
           column < right;
           column += 1
         ) {
-          const a = (row * one.width + column) * 4;
-          const b = (row * two.width + column) * 4;
+          const index = row * width + column;
+
+          if (one32[index] === two32[index]) {
+            continue;
+          }
+
+          let largest = 0;
 
           for (let channel = 0; channel < 4; channel += 1) {
-            if (one.data[a + channel] !== two.data[b + channel]) {
-              return true;
-            }
+            largest = Math.max(
+              largest,
+              Math.abs(
+                one.data[index * 4 + channel]! - two.data[index * 4 + channel]!,
+              ),
+            );
+          }
+
+          if (
+            largest > ANTIALIASED_CEILING ||
+            !(
+              antialiased(one.data, column, row, width, height, one32, two32) ||
+              antialiased(two.data, column, row, width, height, two32, one32)
+            )
+          ) {
+            return true;
           }
         }
       }
@@ -483,6 +527,11 @@ function redraw(page: Page): Promise<void> {
  * when it differs in three images of a pair, and again in three images of a
  * second pair of pages. The upgraded page waits for its document's animations;
  * the page in `state` waits for none.
+ *
+ * Both pages open in a window of `viewport`'s width that is as high as the
+ * upgraded page, and each image is of that window. Over a page higher than
+ * its window, Chromium draws some edges in two ways at different moments, and
+ * a full-page image can draw a part away from its layout (#863).
  */
 export async function compareWithUpgraded(
   browser: Browser,
@@ -491,20 +540,25 @@ export async function compareWithUpgraded(
   viewport: ViewportSize,
   options: StateOptions = {},
 ): Promise<Difference> {
+  const upgraded = await openState(browser, url, 'on', viewport, options);
+  const height = await upgraded.evaluate(
+    () => document.documentElement.scrollHeight,
+  );
+  await upgraded.context().close();
+
+  const holding = { width: viewport.width, height };
   /**
    * Compares a pair of pages, the images inside the boxes of `keys` alone if
    * it is given.
    */
   const read = async (keys?: readonly string[]) => {
     const [before, after] = await Promise.all([
-      openState(browser, url, state, viewport, options),
-      openState(browser, url, 'on', viewport, options),
+      openState(browser, url, state, holding, options),
+      openState(browser, url, 'on', holding, options),
     ]);
 
     try {
       const animations = await before.evaluate(readAnimations, undefined);
-      // Before the images, because an image of the full page changes the
-      // window's height while it is taken.
       const [boxesBefore, boxesAfter, endless] = await Promise.all([
         before.evaluate(readBoxes),
         after.evaluate(readBoxes),
@@ -521,8 +575,8 @@ export async function compareWithUpgraded(
       const compareShots = async (compared: readonly string[] | null) => {
         await redraw(after);
         const [imageBefore, imageAfter] = await Promise.all([
-          before.screenshot({ fullPage: true }),
-          after.screenshot({ fullPage: true }),
+          before.screenshot(),
+          after.screenshot(),
         ]);
 
         return compareImages(
@@ -559,9 +613,9 @@ export async function compareWithUpgraded(
     return first;
   }
 
-  // WebKit draws some text in one of two antialiasing variants, and Chromium
-  // a connected button group in one of two rasters, which stay for the page's
-  // life, so another pair of pages tells them from a real difference.
+  // WebKit draws some text in one of two antialiasing variants, which stays
+  // for the page's life, so another pair of pages tells it from a real
+  // difference.
   const second = await read(first.images);
 
   return {

@@ -14,7 +14,7 @@ The implementer's report for #804 r5 and #767 r4, on `repo/site-fonts-1`, agains
 
 - **The 200 ms are a timer of the wait's script,** and not an animation in the style sheet. CG3 allows no finite animation on a page's load.
 - **A small integration copies the licences** into the built site beside the files, because the bundler emits no file that nothing uses.
-- **The icons of the elements' own roots** in states that a page may not show, such as a checked checkbox, are the one list kept by hand, in `src/fonts/icons.ts`.
+- **The icons that no built page names** are the one list kept by hand, in `src/fonts/icons.ts`: those of the elements' own roots in states that a page may not show, such as a checked checkbox, and since #861 the close button of a failed copy's message, which a script adds.
 
 ## Costs
 
@@ -146,19 +146,22 @@ On #804 r9, #767 r4 and #860 r1, with the decisions at `cdbdabb94`, the [recheck
 
 ### Verification
 
-- The site's whole suite in Chromium: 668 rows pass. `fonts.node.test.ts`'s FN3 and #860 pass in Firefox, 14 rows, and in WebKit, 12 rows.
+- The site's whole suite in Chromium: 668 rows pass before the merge of `06323d474`, and 693 after it. `fonts.node.test.ts`'s FN3 and #860 pass in Firefox, 14 rows, and in WebKit, 12 rows.
 - `just fmt`, `just lint` and `just typecheck` in `packages/site` on the changed files. ESLint reports that it ignores `tests/fixture/icon-page.styles.css`, which no configuration covers. `icon-page.astro` has no formatter.
 - Not run: the other engines' whole suites, which CI runs.
 
-### #861
+### #861 (#850)
 
-PR #861 (#850) hadn't merged at this commit. When `main` has it, #857 takes the `close` icon into its list and points #850's rows' reading of the font's request at what #857's font holds.
+- **The branch merged `origin/main` again at `06323d474`,** which has #861, #867, #875 and #876. #861's copy message has a close button whose `close` icon a script adds, so no built page names it. `close` is in the hand-kept list of `src/fonts/icons.ts`, and `just fonts` wrote a font with 86 icons, 12,752 bytes. The build without the new font failed its check, naming `close`.
+- **#850's two rows in `spec-page.node.test.ts` read whether the site's icon font holds the close button's icon,** from `fonts.json`, and no longer read Google's request, which this unit removed.
+- **Fault:** with `close` removed from the list and `just fonts` run again, the build passes and both rows fail: `held` is false. A `fonts.json` without `close` alone fails the build's check before any row runs.
+- **#876 changed `compareWithUpgraded` on `main`:** both pages open in a window as high as the upgraded page, and each image is of that window. The merge keeps that, and this unit's three images in each pair. The boxes are read once before the images, which no longer change the window's height. The comment of the second pair now names WebKit's variant alone, since the button group's raster was read with full-page images, before #876. With RED, SR2's 8 rows fail on their images in Chromium, in 2.0 s to 3.9 s.
+- **After the merge,** the site's whole suite passes in Chromium: 693 rows in 20 files.
 
 ## What is open
 
 - **`/roadmap/` in WebKit with scripts disabled and the fonts held** draws no frame, and FN3 leaves it out there. The architect rules on a repair, such as the candidate above.
 - **#860's first reading fails in no engine without the end's scroll** on this head, as _The remediation of the recheck_ says.
-- **#861's `close` icon,** once `main` has #861.
 - **For the review:** the six pages at the 23 widths, and the changes of `tests/support`, which every row uses.
 - **Firefox's indicator on a cached page,** which the review saw once, wasn't reproduced. The review's edit 8 wasn't run again.
 - **Not read:** Safari, a phone, and a system whose fallback font isn't Arial.

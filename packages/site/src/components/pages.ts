@@ -207,7 +207,7 @@ async function readComponents(): Promise<Components> {
         entry.playground.subject,
       );
       const declaration = declarations.get(entry.playground.subject)!;
-      const controls = readControls(declaration, entry.omitted, entry.absences);
+      const controls = readControls(declaration, entry);
       const isOpenedByScript = OPENED_BY_SCRIPT.has(subject.tag);
       const neighbour = (other: ComponentState | undefined): Link =>
         other

@@ -1,0 +1,311 @@
+# The reviewer's recheck of #867 at 72146ec33, Chromium with its back/forward cache on,
+# 2026-12-19, slot h, one run at a time with nothing else of the slot running.
+
+# Part 1: probe readings on a build of the head. Probe: ../probes/recheck-probe.ts.txt, run from
+# packages/site as node <file> <part>. System light. Requests are counted from the step back.
+
+nostorage before leaving {"pageShows":[false],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"}}
+nostorage after the step back {"pageShows":[false,true],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"}} requests: []
+nostorage a load of it {"pageShows":[false],"surface":"rgb(249, 250, 239)","colorScheme":"light dark","dataScheme":null,"dataSeed":null,"dataVariant":null,"inlineRoles":0,"topSwitch":false,"picker":{},"bar":{"seed":"green","variant":"tonal-spot","dark":false,"text":"#63A002 · Tonal spot"}}
+
+reset before leaving {"pageShows":[false],"surface":"rgb(18, 20, 14)","colorScheme":"dark","dataScheme":"dark","dataSeed":null,"dataVariant":null,"inlineRoles":0,"topSwitch":true,"picker":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"},"bar":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"}}
+reset after the step back {"pageShows":[false,true],"surface":"rgb(18, 20, 14)","colorScheme":"dark","dataScheme":"dark","dataSeed":null,"dataVariant":null,"inlineRoles":0,"topSwitch":true,"picker":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"},"bar":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"}} requests: []
+
+bar before leaving {"pageShows":[false],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"}}
+bar after the step back {"pageShows":[false,true],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"}} requests: []
+
+roadmap before leaving {"pageShows":[false],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":null}
+roadmap after the step back {"pageShows":[false,true],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":null} requests: []
+
+writefail before leaving {"pageShows":[false],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"}}
+writefail after the step back {"pageShows":[false,true],"surface":"rgb(249, 250, 239)","colorScheme":"light dark","dataScheme":null,"dataSeed":null,"dataVariant":null,"inlineRoles":0,"topSwitch":false,"picker":{"seed":"green","variant":"tonal-spot","dark":false,"text":"#63A002 · Tonal spot"},"bar":{"seed":"green","variant":"tonal-spot","dark":false,"text":"#63A002 · Tonal spot"}} requests: []
+writefail a load of it {"pageShows":[false],"surface":"rgb(249, 250, 239)","colorScheme":"light dark","dataScheme":null,"dataSeed":null,"dataVariant":null,"inlineRoles":0,"topSwitch":false,"picker":{},"bar":{"seed":"green","variant":"tonal-spot","dark":false,"text":"#63A002 · Tonal spot"}}
+
+# Part 2: the witnesses and the mutations. Each run: one change of packages/site/src, then
+# `MX_TEST_ENGINES=chromium aube exec just test tests/rows/back-forward-cache.node.test.ts` (a fresh
+# build), then `git checkout HEAD -- packages/site/src`. The row is skipped in Firefox and WebKit
+# (describe.runIf(ENGINE === 'chromium')), so the mutations ran in Chromium only. Output lines filtered
+# to results and assertions. Row order: at / (picked, reset, unchanged), at /roadmap/ (the same), then
+# the row without storage.
+
+## W1: packages/site/src as at 2f7f1e201, the head's row in place
+## changed: M  packages/site/src/picker/controls.ts M  packages/site/src/picker/picker.ts M  packages/site/src/theme/apply-stored-theme.ts
+     × should keep a theme and a scheme picked on it at / without storage 2102ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "inlineRoles": 49,
++   "inlineRoles": 0,
+    "persisted": true,
+-   "surface": "rgb(30, 16, 13)",
++   "surface": "rgb(18, 20, 14)",
+    360|           persisted: true,
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+## W2: apply-stored-scheme.ts drops the visit's scheme on a restore without storage (the ruling's mutation)
+## changed: M packages/site/src/theme/apply-stored-scheme.ts
+     × should keep a theme and a scheme picked on it at / without storage 2985ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+    "persisted": true,
+-   "scheme": "dark",
+-   "surface": "rgb(30, 16, 13)",
+-   "topSwitch": true,
++   "scheme": "light dark",
++   "surface": "rgb(255, 248, 246)",
++   "topSwitch": false,
+    360|           persisted: true,
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+## N1: picker.ts doesn't write the pick to the root's data-seed and data-variant
+## changed: M packages/site/src/picker/picker.ts
+     × should keep a theme and a scheme picked on it at / without storage 4433ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "inlineRoles": 49,
++   "inlineRoles": 0,
+    "persisted": true,
+-   "surface": "rgb(30, 16, 13)",
++   "surface": "rgb(18, 20, 14)",
+    360|           persisted: true,
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+## N2: picker.ts doesn't remove data-seed and data-variant with the starting selection
+## changed: M packages/site/src/picker/picker.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+## N2's build, the probe's reset part
+reset before leaving {"pageShows":[false],"surface":"rgb(18, 20, 14)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":0,"topSwitch":true,"picker":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"},"bar":{"seed":"green","variant":"tonal-spot","dark":true,"text":"#63A002 · Tonal spot"}}
+reset after the step back {"pageShows":[false,true],"surface":"rgb(26, 17, 16)","colorScheme":"dark","dataScheme":"dark","dataSeed":"coral","dataVariant":"tonal-spot","inlineRoles":49,"topSwitch":true,"picker":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"},"bar":{"seed":"coral","variant":"tonal-spot","dark":true,"text":"#F0553C · Tonal spot"}} requests: []
+
+## M1: apply-stored-theme.ts's pageshow listener doesn't apply again (theme/apply-stored-theme.ts)
+## changed: M packages/site/src/theme/apply-stored-theme.ts
+       × should show a theme and a scheme picked on another page 2452ms
+       × should show the default theme and the system's scheme reset on another page 2360ms
+       × should show a theme and a scheme picked on another page 2083ms
+       × should show the default theme and the system's scheme reset on another page 2409ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "inlineRoles": 49,
++   "inlineRoles": 0,
+    "persisted": true,
+-   "surface": "rgb(30, 16, 13)",
++   "surface": "rgb(18, 20, 14)",
+    270|             persisted: true,
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "inlineRoles": 0,
++   "inlineRoles": 49,
+    "persisted": true,
+-   "surface": "rgb(249, 250, 239)",
++   "surface": "rgb(255, 248, 246)",
+    297|             persisted: true,
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+
+## M2: apply-stored-scheme.ts's pageshow listener doesn't apply again (theme/apply-stored-scheme.ts)
+## changed: M packages/site/src/theme/apply-stored-scheme.ts
+       × should show a theme and a scheme picked on another page 3122ms
+       × should show the default theme and the system's scheme reset on another page 2963ms
+       × should show a theme and a scheme picked on another page 2055ms
+       × should show the default theme and the system's scheme reset on another page 1995ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+    "persisted": true,
+-   "scheme": "dark",
+-   "surface": "rgb(30, 16, 13)",
+-   "topSwitch": true,
++   "scheme": "light dark",
++   "surface": "rgb(255, 248, 246)",
++   "topSwitch": false,
+    270|             persisted: true,
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+    "persisted": true,
+-   "scheme": "light dark",
+-   "surface": "rgb(249, 250, 239)",
+-   "topSwitch": false,
++   "scheme": "dark",
++   "surface": "rgb(18, 20, 14)",
++   "topSwitch": true,
+    297|             persisted: true,
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+
+## M3: scheme-switch.ts doesn't read again on a restore (theme/scheme-switch.ts)
+## changed: M packages/site/src/theme/scheme-switch.ts
+       × should show a theme and a scheme picked on another page 7369ms
+       × should show the default theme and the system's scheme reset on another page 6810ms
+       × should show a theme and a scheme picked on another page 5547ms
+       × should show the default theme and the system's scheme reset on another page 5069ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+    "persisted": true,
+-   "topSwitch": true,
++   "topSwitch": false,
+    270|             persisted: true,
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+    "persisted": true,
+-   "topSwitch": false,
++   "topSwitch": true,
+    297|             persisted: true,
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+
+## M4: controls.ts doesn't read again on a restore (picker/controls.ts)
+## changed: M packages/site/src/picker/controls.ts
+       × should show a theme and a scheme picked on another page 1792ms
+       × should show the default theme and the system's scheme reset on another page 1951ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { seed: 'green', …(3) }, …(1) ] to deeply equal [ { seed: 'coral', …(3) }, …(1) ]
+- Expected
++ Received
+-     "seed": "coral",
+-     "text": "#F0553C · Vibrant",
+-     "variant": "vibrant",
++     "seed": "green",
++     "text": "#63A002 · Tonal spot",
++     "variant": "tonal-spot",
+-     "seed": "coral",
+-     "text": "#F0553C · Vibrant",
+-     "variant": "vibrant",
++     "seed": "green",
++     "text": "#63A002 · Tonal spot",
++     "variant": "tonal-spot",
+AssertionError: expected [ { seed: 'coral', …(3) }, …(1) ] to deeply equal [ { seed: 'green', …(3) }, …(1) ]
+- Expected
++ Received
+-     "seed": "green",
+-     "text": "#63A002 · Tonal spot",
+-     "variant": "tonal-spot",
++     "seed": "coral",
++     "text": "#F0553C · Vibrant",
++     "variant": "vibrant",
+-     "seed": "green",
+-     "text": "#63A002 · Tonal spot",
+-     "variant": "tonal-spot",
++     "seed": "coral",
++     "text": "#F0553C · Vibrant",
++     "variant": "vibrant",
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+
+## M5: the head adds an unload listener (theme/apply-stored-scheme.ts)
+## changed: M packages/site/src/theme/apply-stored-scheme.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+## M5b: the head holds a Web Lock that the next page requests (theme/apply-stored-scheme.ts)
+## changed: M packages/site/src/theme/apply-stored-scheme.ts
+       × should show a theme and a scheme picked on another page 1586ms
+       × should show the default theme and the system's scheme reset on another page 1348ms
+       × should request nothing with the theme and the scheme unchanged 1201ms
+       × should show a theme and a scheme picked on another page 795ms
+       × should show the default theme and the system's scheme reset on another page 898ms
+       × should request nothing with the theme and the scheme unchanged 1099ms
+     × should keep a theme and a scheme picked on it at / without storage 1514ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "persisted": true,
++   "persisted": false,
+    270|             persisted: true,
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "persisted": true,
++   "persisted": false,
+    297|             persisted: true,
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "persisted": true,
++   "persisted": false,
+    328|             persisted: true,
+AssertionError: expected { persisted: false, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "inlineRoles": 49,
+-   "persisted": true,
+-   "scheme": "dark",
+-   "surface": "rgb(30, 16, 13)",
+-   "topSwitch": true,
++   "inlineRoles": 0,
++   "persisted": false,
++   "scheme": "light dark",
++   "surface": "rgb(249, 250, 239)",
++   "topSwitch": false,
+    360|           persisted: true,
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+
+## M6: a restore without a valid entry leaves the inline roles (theme/apply-stored-theme.ts)
+## changed: M packages/site/src/theme/apply-stored-theme.ts
+       × should show the default theme and the system's scheme reset on another page 708ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+-   "inlineRoles": 0,
++   "inlineRoles": 49,
+    "persisted": true,
+-   "surface": "rgb(249, 250, 239)",
++   "surface": "rgb(255, 248, 246)",
+    297|             persisted: true,
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+## M7: a restore without a stored choice leaves data-scheme (theme/apply-stored-scheme.ts)
+## changed: M packages/site/src/theme/apply-stored-scheme.ts
+       × should show the default theme and the system's scheme reset on another page 1438ms
+       × should show the default theme and the system's scheme reset on another page 1213ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { persisted: true, …(4) } to deeply equal { persisted: true, …(4) }
+- Expected
++ Received
+    "persisted": true,
+-   "scheme": "light dark",
+-   "surface": "rgb(249, 250, 239)",
+-   "topSwitch": false,
++   "scheme": "dark",
++   "surface": "rgb(18, 20, 14)",
++   "topSwitch": true,
+    297|             persisted: true,
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+
+## M8: every restored selection is set and none is marked as the page's (picker/controls.ts)
+## changed: M packages/site/src/picker/controls.ts
+       × should request nothing with the theme and the scheme unchanged 1203ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 2
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+## Unmutated, after the mutations (the head's sources, a fresh build)
+ Test Files  1 passed (1)
+      Tests  7 passed (7)

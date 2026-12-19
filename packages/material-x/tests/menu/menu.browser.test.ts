@@ -1121,6 +1121,39 @@ describe('mx-menu placement', () => {
     },
   );
 
+  // Firefox doesn't scroll to a focused item of which enough is in view, and
+  // the list then has 1px to 24px to scroll (#780).
+  it('should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780)', async () => {
+    const { button, menu, items } = createPlacedMenu(
+      createLabels(15),
+      'inset-block-start: 44px; inset-inline-start: 20px;',
+    );
+    await open(button, menu);
+    const list = listOf(menu);
+    const room = list.scrollHeight - list.clientHeight;
+    const isWithin = (item: MenuItem) => {
+      const { top, bottom } = item.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      return top >= box.top && bottom <= box.bottom;
+    };
+
+    await userEvent.keyboard('{End}');
+    const lastWithin = isWithin(items.at(-1)!);
+    await userEvent.keyboard('{Home}');
+
+    expect({
+      buttonBottom: button.getBoundingClientRect().bottom,
+      scrolls: room >= 1 && room <= 24,
+      lastWithin,
+      firstWithin: isWithin(items[0]!),
+    }).toEqual({
+      buttonBottom: 68,
+      scrolls: true,
+      lastWithin: true,
+      firstWithin: true,
+    });
+  });
+
   it('should be as high as its two items and its padding with room below (#776)', async () => {
     const { button, menu, items } = createPlacedMenu(
       createLabels(2),

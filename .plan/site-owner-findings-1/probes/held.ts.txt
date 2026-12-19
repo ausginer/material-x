@@ -1,0 +1,13 @@
+
+import { chromium, firefox, webkit } from 'playwright'; import { serveSite } from './serve.ts';
+const server = await serveSite('<scratch>/tabsdist');
+const shown = () => [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.id).join();
+for (const t of [chromium, firefox, webkit]) { const b = await t.launch();
+  for (const mode of ['held', 'failed']) { const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); const p = await c.newPage(); await c.route(/_astro\/.*\.js/, (r) => mode === 'held' ? undefined : r.abort()); const out: unknown[] = [];
+    await p.goto(server.url + 'components/buttons/', { waitUntil: 'commit' }); await p.waitForTimeout(900); out.push(await p.evaluate(shown));
+    for (const id of ['tokens', 'accessibility']) { await p.evaluate((i) => { const a = document.createElement('a'); a.href = '#' + i; document.body.append(a); a.click(); }, id); await p.waitForTimeout(200); out.push(id + '>' + await p.evaluate(shown)); }
+    await p.evaluate(() => history.back()); await p.waitForTimeout(300); out.push('back>' + await p.evaluate(shown));
+    const q = await c.newPage(); await q.goto(server.url + 'components/buttons/#tokens', { waitUntil: 'commit' }); await q.waitForTimeout(900); out.push('load #tokens>' + await q.evaluate(shown));
+    console.log(t.name(), mode, JSON.stringify(out)); await c.close(); }
+  await b.close(); }
+await server.close();

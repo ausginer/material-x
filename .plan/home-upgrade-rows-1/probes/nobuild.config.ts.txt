@@ -1,0 +1,13 @@
+// #863's load: the site's rows project without its global build, so the rows
+// read packages/site/dist in place and no run rebuilds it under the probes.
+// Replace <root> with the repository's absolute path and <S> with the scratch
+// directory.
+import { createSiteTestConfig } from '<root>/.scripts/vitest-config.ts';
+
+const config: any = createSiteTestConfig(new URL('file://<root>/packages/site/'));
+
+for (const project of config.test.projects) {
+  project.test.globalSetup = ['<S>/nobuild-setup.ts'];
+}
+
+export default config;

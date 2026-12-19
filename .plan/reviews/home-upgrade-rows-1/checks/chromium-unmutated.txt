@@ -1,0 +1,111 @@
+# #863's feature proof: the affected files, unmutated, in Chromium, at b09e5e378
+
+Written on 2026-12-19. The affected files are the six row files that call
+compareWithUpgraded: home, snapshot, spec-page, snapshot-fixture, roadmap and
+components (.node.test.ts in packages/site/tests/rows).
+
+## Run 1: aube exec just test --project rows <the six files>, in slot l, with its build
+
+Load average before: 3.77 8.34 18.98 6/4898 3218035
+Load average after:  30.59 75.78 69.91 3/4792 3263217
+Another slot's suites raised the load to about 75 during the run (the 5-minute
+figure after it is 75.78).
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  51 failed | 330 passed (381)
+
+Every failure but one is a timeout of the load. The failures, grouped as vitest reports them:
+  components.node.test.ts:1144 > CC7: variants > should draw each variant instance's subject on every component page
+    Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+  components.node.test.ts:1618 > CC12: columns > should lay out the tiles in more than one column at 600px
+  components.node.test.ts:1618 > CC12: columns > should lay out the tiles in one column at 360px, scripts off
+  components.node.test.ts:1618 > CC12: columns > should lay out the tiles in more than one column at 600px, scripts off
+    Error: Test timed out in 30000ms.
+  components.node.test.ts:1600 > CC12: columns > should lay out /components/buttons/ above, closed at 599px, scripts off
+  components.node.test.ts:1600 > CC12: columns > should lay out /components/buttons/ above, closed at 700px, scripts off
+  components.node.test.ts:1600 > CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+  components.node.test.ts:1600 > CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+    Error: Test timed out in 30000ms.
+  components.node.test.ts:1642 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+    TimeoutError: page.goto: Timeout 30000ms exceeded.
+  components.node.test.ts:1667 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+    TimeoutError: page.goto: Timeout 30000ms exceeded.
+  components.node.test.ts:1642 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+    TimeoutError: page.goto: Timeout 30000ms exceeded.
+  components.node.test.ts:1667 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+    Error: Test timed out in 120000ms.
+  components.node.test.ts:1642 > CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+  components.node.test.ts:1780 > CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by touch
+  components.node.test.ts:1780 > CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by touch
+  components.node.test.ts:1780 > CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+    Error: Test timed out in 30000ms.
+  home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+  home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+  home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+  home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+  home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+    Error: Test timed out in 30000ms.
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 412px, off, as upgraded
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 412px, held, as upgraded
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 800px, off, as upgraded
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 800px, held, as upgraded
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 1280px, off, as upgraded
+  snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 1280px, held, as upgraded
+    Error: Test timed out in 30000ms.
+  snapshot.node.test.ts:323 > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+    Error: Test timed out in 30000ms.
+  snapshot.node.test.ts:330 > PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  snapshot.node.test.ts:330 > PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  snapshot.node.test.ts:330 > PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+    Error: Test timed out in 30000ms.
+  snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of / at 800px with the items defined first
+  snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of / at 1280px with the containers defined first
+  snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the items defined first
+  snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the containers defined first
+  snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the items defined first
+    Error: Test timed out in 30000ms.
+  snapshot.node.test.ts:430 > PL-6: the site > should write no element's state on / at 1280px before the elements upgrade
+  snapshot.node.test.ts:430 > PL-6: the site > should write no element's state on /components/ at 412px before the elements upgrade
+  snapshot.node.test.ts:430 > PL-6: the site > should write no element's state on /components/ at 1280px before the elements upgrade
+    Error: Test timed out in 30000ms.
+  spec-page.node.test.ts:755 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded
+    AssertionError: promise rejected "Error: page.screenshot: Protocol error (P… { log: [ …(3) ] }" instead of resolving
+    Caused by: Error: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+  spec-page.node.test.ts:772 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+    Error: Test timed out in 30000ms.
+  spec-page.node.test.ts:902 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on components/buttons at 320px
+  spec-page.node.test.ts:902 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on components/buttons at 600px
+  spec-page.node.test.ts:902 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on components/buttons at 840px
+  spec-page.node.test.ts:902 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px
+  spec-page.node.test.ts:902 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px
+  spec-page.node.test.ts:902 > #838: a page no wider than its window > should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px
+    Error: Test timed out in 30000ms.
+  spec-page.node.test.ts:921 > #838: a page no wider than its window > should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px
+  spec-page.node.test.ts:921 > #838: a page no wider than its window > should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px
+  spec-page.node.test.ts:921 > #838: a page no wider than its window > should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px
+    Error: Test timed out in 30000ms.
+
+## Run 2: the same six files against the same build, without a build (nobuild config pointing at slot l)
+
+Load average before: 24.78 20.20 32.85 10/4900 3394606
+Load average after:  8.84 17.87 29.50 4/4684 3429226
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  5 failed | 376 passed (381)
+
+The five failures are rows that read a failing build's output, which the
+nobuild setup doesn't provide (its own comment says so). They passed in run 1.
+Every row that calls compareWithUpgraded passed, SP16 included:
+ FAIL  |rows| tests/rows/components.node.test.ts:1475 > CC11: the build refuses a mismatch > should fail the build without the entries, naming the component and the file
+ FAIL  |rows| tests/rows/home.node.test.ts:508 > HM4: pre-release copy > should fail the build of a released material-x, naming each text
+ FAIL  |rows| tests/rows/home.node.test.ts:647 > HM7: the spec excerpt > should fail the build from a copy without the page, naming it
+ FAIL  |rows| tests/rows/home.node.test.ts:752 > HM8: the tiles > should fail the build of a component that isn't available, naming it
+ FAIL  |rows| tests/rows/roadmap.node.test.ts:240 > RM4: the build refuses a mismatch > should fail the build on two entries with one issue
+
+## Home's 10 rows of SR2 and PL-3 of /, alone
+
+chromium: 10 passed, 0 failed, load 11.26 36.21 54.46 → 12.05 35.18 53.83
+firefox:  10 passed, 0 failed (checks/mutations.txt, firefox-home-unmutated)
+webkit:   10 passed, 0 failed (checks/mutations.txt, webkit-home-unmutated)

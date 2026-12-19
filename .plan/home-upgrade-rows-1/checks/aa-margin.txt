@@ -1,0 +1,71 @@
+1 PL-3 412 off (window 9148px, load 33.63 30.84 34.61)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+1 PL-3 412 held (window 9148px, load 32.45 30.64 34.52)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+1 PL-3 800 off (window 7005px, load 32.45 30.64 34.52): no pixel differs
+1 PL-3 800 held (window 7005px, load 31.30 30.43 34.43): no pixel differs
+1 PL-3 1280 off (window 4899px, load 29.67 30.11 34.31): no pixel differs
+1 PL-3 1280 held (window 4899px, load 29.67 30.11 34.31): no pixel differs
+1 SR2 599 off (window 7246px, load 29.67 30.11 34.31)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+1 SR2 599 held (window 7246px, load 27.69 29.69 34.15)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+1 SR2 1280 off (window 4899px, load 27.69 29.69 34.15): no pixel differs
+1 SR2 1280 held (window 4899px, load 25.96 29.30 34.00): no pixel differs
+2 PL-3 412 off (window 9148px, load 25.96 29.30 34.00)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+2 PL-3 412 held (window 9148px, load 25.96 29.30 34.00)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+2 PL-3 800 off (window 7005px, load 24.28 28.89 33.84): no pixel differs
+2 PL-3 800 held (window 7005px, load 24.28 28.89 33.84): no pixel differs
+2 PL-3 1280 off (window 4899px, load 24.28 28.89 33.84): no pixel differs
+2 PL-3 1280 held (window 4899px, load 22.73 28.50 33.69): no pixel differs
+2 SR2 599 off (window 7246px, load 22.73 28.50 33.69)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+2 SR2 599 held (window 7246px, load 22.73 28.50 33.69)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+2 SR2 1280 off (window 4899px, load 22.44 28.34 33.61): no pixel differs
+2 SR2 1280 held (window 4899px, load 22.44 28.34 33.61): no pixel differs
+3 PL-3 412 off (window 9148px, load 22.44 28.34 33.61)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+3 PL-3 412 held (window 9148px, load 21.44 28.03 33.48)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+3 PL-3 800 off (window 7005px, load 21.44 28.03 33.48): no pixel differs
+3 PL-3 800 held (window 7005px, load 21.44 28.03 33.48): no pixel differs
+3 PL-3 1280 off (window 4899px, load 20.28 27.68 33.34): no pixel differs
+3 PL-3 1280 held (window 4899px, load 20.28 27.68 33.34): no pixel differs
+3 SR2 599 off (window 7246px, load 19.06 27.31 33.19)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+3 SR2 599 held (window 7246px, load 19.06 27.31 33.19)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+3 SR2 1280 off (window 4899px, load 19.06 27.31 33.19): no pixel differs
+3 SR2 1280 held (window 4899px, load 19.93 27.35 33.17): no pixel differs
+4 PL-3 412 off (window 9148px, load 19.93 27.35 33.17)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+4 PL-3 412 held (window 9148px, load 19.93 27.35 33.17)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+4 PL-3 800 off (window 7005px, load 18.82 27.00 33.02): no pixel differs
+4 PL-3 800 held (window 7005px, load 18.82 27.00 33.02): no pixel differs
+4 PL-3 1280 off (window 4899px, load 18.82 27.00 33.02): no pixel differs
+4 PL-3 1280 held (window 4899px, load 18.59 26.82 32.93): no pixel differs
+4 SR2 599 off (window 7246px, load 18.59 26.82 32.93)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+4 SR2 599 held (window 7246px, load 18.59 26.82 32.93)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+4 SR2 1280 off (window 4899px, load 18.63 26.69 32.86): no pixel differs
+4 SR2 1280 held (window 4899px, load 18.63 26.69 32.86): no pixel differs
+5 PL-3 412 off (window 9148px, load 18.63 26.69 32.86)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+5 PL-3 412 held (window 9148px, load 17.53 26.33 32.71)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+5 PL-3 800 off (window 7005px, load 17.53 26.33 32.71): no pixel differs
+5 PL-3 800 held (window 7005px, load 17.53 26.33 32.71): no pixel differs
+5 PL-3 1280 off (window 4899px, load 17.65 26.20 32.63): no pixel differs
+5 PL-3 1280 held (window 4899px, load 17.65 26.20 32.63): no pixel differs
+5 SR2 599 off (window 7246px, load 17.65 26.20 32.63)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+5 SR2 599 held (window 7246px, load 16.64 25.85 32.48)
+  mx-switch #0: 35 differ, 35 on an edge up to 16, 0 elsewhere up to 0
+5 SR2 1280 off (window 4899px, load 16.64 25.85 32.48): no pixel differs
+5 SR2 1280 held (window 4899px, load 16.83 25.74 32.41): no pixel differs
+pairs 50, with a differing pixel 20; largest on an edge 16, largest elsewhere 0
