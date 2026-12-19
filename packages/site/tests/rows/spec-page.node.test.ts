@@ -796,21 +796,21 @@ describe('#838: a page no wider than its window', () => {
     await page.route('https://firebasestorage.googleapis.com/**', (route) =>
       route.abort('blockedbyclient'),
     );
-    await page.goto(`${server.url}spec/${address}/`);
+    await page.goto(`${server.url}spec/${address}${address ? '/' : ''}`);
     await waitForChrome(page);
 
     return page;
   }
 
   /**
-   * The document's width past the window, the article's words outside a table
-   * that end past the article's column, the title's size, its words that end
-   * past the column or break, and the words of the tables' cells that break.
+   * The document's width past the window, the words of `content` outside a
+   * table that end past its column, the title's size, its words that end past
+   * the column or break, and the words of the tables' cells that break.
    */
-  function readWords(page: Page) {
-    return page.evaluate(() => {
-      const article = document.querySelector('.spec-article')!;
-      const end = article.getBoundingClientRect().right + 0.5;
+  function readWords(page: Page, content: string) {
+    return page.evaluate((selector) => {
+      const column = document.querySelector(selector)!;
+      const end = column.getBoundingClientRect().right + 0.5;
       const words = (root: Node) => {
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         const found = [];
@@ -839,7 +839,7 @@ describe('#838: a page no wider than its window', () => {
 
         return found;
       };
-      const text = words(article);
+      const text = words(column);
       const title = document.querySelector('main h1')!;
 
       return {
@@ -851,23 +851,25 @@ describe('#838: a page no wider than its window', () => {
         title: words(title).filter(({ broken, past }) => broken || past),
         cells: text.filter(({ inTable, broken }) => inTable && broken),
       };
-    });
+    }, content);
   }
+
+  const WIDTHS = [
+    [320, '32px'],
+    [600, '45px'],
+    [840, '45px'],
+  ] as const;
 
   for (const address of [
     'components/buttons',
     'foundations/layout/bidirectionality-rtl',
   ]) {
-    for (const [width, titleSize] of [
-      [320, '32px'],
-      [600, '45px'],
-      [840, '45px'],
-    ] as const) {
+    for (const [width, titleSize] of WIDTHS) {
       it(`should end each word in its column, and break none of the title or a table, on ${address} at ${width}px`, async () => {
         const page = await openWithFonts(address, width);
 
         try {
-          await expect(readWords(page)).resolves.toEqual({
+          await expect(readWords(page, '.spec-article')).resolves.toEqual({
             documentOverflow: 0,
             text: [],
             titleSize,
@@ -879,5 +881,24 @@ describe('#838: a page no wider than its window', () => {
         }
       });
     }
+  }
+
+  for (const [width, titleSize] of WIDTHS) {
+    it(`should end each word in its column, and break none of the title, on /spec/ with its notice open at ${width}px`, async () => {
+      const page = await openWithFonts('', width);
+
+      try {
+        await page.locator('.spec-notice > summary').click();
+        await expect(readWords(page, '.spec-index')).resolves.toEqual({
+          documentOverflow: 0,
+          text: [],
+          titleSize,
+          title: [],
+          cells: [],
+        });
+      } finally {
+        await page.context().close();
+      }
+    });
   }
 });

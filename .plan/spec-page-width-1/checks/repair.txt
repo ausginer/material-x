@@ -216,3 +216,17 @@ firefox components/buttons 320px: titleSize
 firefox foundations/layout/bidirectionality-rtl 320px: titleSize
 webkit components/buttons 320px: titleSize
 webkit foundations/layout/bidirectionality-rtl 320px: titleSize
+
+# 5. The repair of the review's reviewer-1, read on 2026-12-19 in Chromium, of a build of 31942da4f with the repair:
+#    overflow-wrap: break-word on .spec-index, so the address of the notice on /spec/ breaks. The review is
+#    ../../reviews/spec-page-width-1/feature-proof-claude.md. The row now also opens /spec/ at 320px, 600px and 840px,
+#    clicks the notice's summary, and reads the words of .spec-index against its column. Firefox and WebKit are CI's.
+
+## the repair: exit 0, Tests  9 passed | 39 skipped (48)
+## the whole file with the repair: Tests  48 passed (48)
+## without the repair's declaration: exit 1, Tests  1 failed | 8 passed | 39 skipped (48)
+chromium /spec/ 320px: documentOverflow 16, text ["4.0" past the column]
+
+## the review's range probe (../../reviews/spec-page-width-1/probes/range.ts.txt) with the repair, 320px to 420px
+chromium /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px

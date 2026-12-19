@@ -470,6 +470,8 @@
 /* `/spec/` itself: its purpose, the card, and the groups' lists */
 
 .spec-index {
+  /* The notice's address is longer than a narrow window's line, and breaks. */
+  overflow-wrap: break-word;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
