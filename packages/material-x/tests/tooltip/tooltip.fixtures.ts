@@ -5,7 +5,7 @@ import '../../src/tooltip/rich-tooltip.ts';
 import '../../src/tooltip/tooltip.ts';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 
 export type TooltipElement = HTMLElementTagNameMap['mx-tooltip'];
 export type RichTooltipElement = HTMLElementTagNameMap['mx-rich-tooltip'];
@@ -152,9 +152,7 @@ export async function tabOnto(element: Element): Promise<HTMLButtonElement> {
 
 /** A real Tab, or Shift+Tab. */
 export async function tab(backward = false): Promise<void> {
-  await userEvent.keyboard(
-    backward ? TAB.replace('{Tab}', '{Shift>}{Tab}{/Shift}') : TAB,
-  );
+  await userEvent.keyboard(backward ? SHIFT_TAB : TAB);
 }
 
 /** The element that has focus, through the shadow roots that hold it. */
@@ -190,6 +188,30 @@ export async function whenToggledClosed(host: AnyTooltip): Promise<void> {
       }
     };
     popover.addEventListener('toggle', onToggle);
+  });
+}
+
+/**
+ * Resolves after every `toggle` that was queued before the call has fired,
+ * and after a timer's task that was due by then. A row that counts `close`
+ * reads the count here, whether it expects a `close` or none.
+ *
+ * A popover of its own marks the place in the queue, because `toggle` events
+ * fire in the order in which they were queued, and an animation frame can come
+ * before them. The popover is `manual`, so showing it closes no tooltip. The
+ * timers must be real.
+ */
+export async function queuedTogglesFired(): Promise<void> {
+  const marker = document.createElement('div');
+  marker.popover = 'manual';
+  document.body.append(marker);
+  await new Promise<void>((resolve) => {
+    marker.addEventListener('toggle', () => resolve(), { once: true });
+    marker.showPopover();
+  });
+  marker.remove();
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve);
   });
 }
 

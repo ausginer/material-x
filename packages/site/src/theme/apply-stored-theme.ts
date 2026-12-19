@@ -11,6 +11,10 @@
  * Otherwise the entry is removed whole and the page has the default theme.
  * Each role is an inline style of the root, which outranks `theme.css`, and
  * is a `light-dark()`, so the scheme choice works on it unchanged.
+ *
+ * The root's `data-seed` and `data-variant` name the theme that the page loads
+ * with. The picker's controls read them there, because another tab can store
+ * another theme while the page loads (`repo:RD-186`).
  */
 export function applyStoredTheme(
   key: string,
@@ -24,6 +28,8 @@ export function applyStoredTheme(
       try {
         const entry: Partial<{
           version: unknown;
+          seed: unknown;
+          variant: unknown;
           colors: Record<string, unknown>;
         }> = JSON.parse(text);
         // Throws for an entry without colours, which is removed.
@@ -57,6 +63,10 @@ export function applyStoredTheme(
           return `light-dark(${pair[0]}, ${pair[1]})`;
         });
 
+        Object.assign(document.documentElement.dataset, {
+          seed: entry.seed,
+          variant: entry.variant,
+        });
         names.forEach((name, index) => {
           document.documentElement.style.setProperty(
             `--md-sys-color-${name}`,

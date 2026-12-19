@@ -1,0 +1,349 @@
+/*
+ * Saved as text. To run it, copy it beside this file without `.txt`.
+ * The feature proof's probes of Home and Get started, against a copy of the
+ * clean build. From packages/site:
+ * SITE_ENGINE=<engine> node ../../.plan/reviews/site-home-1/probes/review-probes.ts <dist> [probe]
+ */
+import type { Page } from 'playwright';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import {
+  CLIPBOARD_PERMISSIONS,
+  ENGINE,
+  launchBrowser,
+} from '../../../../packages/site/tests/support/site.ts';
+import { refuseOtherOrigins } from '../../../../packages/site/tests/support/snapshot.ts';
+
+const [dist, only] = process.argv.slice(2);
+const server = await serveSite(dist!);
+const browser = await launchBrowser();
+const say = (...args: unknown[]) => {
+  console.log(ENGINE, ...args);
+};
+const open = async (
+  path: string,
+  options: Parameters<typeof browser.newPage>[0] = {},
+) => {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    permissions: CLIPBOARD_PERMISSIONS,
+    ...options,
+  });
+  await refuseOtherOrigins(context, server.url);
+  const page = await context.newPage();
+  page.on('pageerror', (error) => {
+    say('  page error', error.message);
+  });
+  await page.goto(server.url + path);
+  return page;
+};
+const defined = (page: Page) =>
+  page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+
+/** Each state of the bar's controls that a frame draws, in order. */
+const record = () => {
+  const states: string[] = [];
+  (window as any).__states = states;
+  const read = () => {
+    const bar = document.querySelector('.recolour');
+    const controls = bar?.querySelector('.controls');
+    if (controls?.checkVisibility()) {
+      const state = JSON.stringify([
+        controls.querySelector(':not(:defined)') ? 'before' : 'after',
+        [...controls.querySelectorAll<HTMLInputElement>('input:checked')].map((r) => r.value).join(),
+        [...controls.querySelectorAll('mx-switch-button[checked]')].map((r) => r.getAttribute('value')).join(),
+        controls.querySelector('mx-switch')!.hasAttribute('checked'),
+        controls.querySelector('.selection')!.textContent!.trim(),
+        getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim(),
+      ]);
+      if (states.at(-1) !== state) states.push(state);
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+};
+const states = (page: Page) => page.evaluate(() => (window as any).__states as string[]);
+
+const PROBES: Record<string, () => Promise<void>> = {
+  // A theme changed on another page, then the history back to Home and a reload.
+  async restoration() {
+    for (const how of ['back', 'reload'] as const) {
+      const page = await open('');
+      await defined(page);
+      await page.locator('.recolour input[value="blue"]').click();
+      await page.waitForFunction(() => localStorage.length > 0);
+      await page.addInitScript(record);
+      if (how === 'back') {
+        await page.goto(server.url + 'components/');
+        await page.locator('mx-icon-button.palette').click();
+        await page.locator('#picker input[value="coral"]').click();
+        await page.locator('#picker mx-switch').click();
+        await page.waitForTimeout(300);
+        await page.goBack();
+      } else {
+        // Another tab stores Coral.
+        const other = await page.context().newPage();
+        await other.goto(server.url + 'components/');
+        await other.locator('mx-icon-button.palette').click();
+        await other.locator('#picker input[value="coral"]').click();
+        await other.waitForTimeout(300);
+        await other.close();
+        await page.reload();
+      }
+      await defined(page);
+      await page.waitForTimeout(600);
+      say('restoration', how);
+      for (const state of (await states(page)) ?? ['no frames: the page came from the back/forward cache']) say('   ', state);
+      await page.context().close();
+    }
+  },
+  async early() {
+    // A pick made before the modules arrive.
+    let release!: () => void;
+    const held = new Promise<void>((done) => { release = done; });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await refuseOtherOrigins(context, server.url);
+    const page = await context.newPage();
+    await page.addInitScript(record);
+    await page.route('**/*.js', async (route) => { await held; await route.fallback(); });
+    await page.goto(server.url, { waitUntil: 'commit' });
+    await page.waitForFunction(() => (window as any).__states?.length > 0);
+    await page.locator('.recolour input[value="blue"]').click();
+    await page.waitForTimeout(200);
+    release();
+    await defined(page);
+    await page.waitForTimeout(800);
+    say('early pick of Blue');
+    for (const state of await states(page)) say('   ', state);
+    await context.close();
+  },
+  async overflow() {
+    for (const path of ['', 'get-started/']) {
+      const page = await open(path);
+      await defined(page);
+      const bad: string[] = [];
+      for (let width = 320; width <= 1600; width += 16) {
+        await page.setViewportSize({ width, height: 900 });
+        const cards = await page.locator('.code-card').count();
+        const tabs = await page.locator('.code-card').evaluateAll((list) => list.map((c) => c.querySelectorAll('mx-tab').length));
+        for (let tab = 0; tab < Math.max(1, ...tabs); tab += 1) {
+          await page.evaluate((index) => {
+            for (const card of document.querySelectorAll('.code-card')) {
+              const all = [...card.querySelectorAll<any>('mx-tab')];
+              if (all.length) all.forEach((t, i) => { t.selected = i === Math.min(index, all.length - 1); });
+            }
+          }, tab);
+          await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+          const found = await page.evaluate(() => {
+            const out: string[] = [];
+            const w = document.documentElement.clientWidth;
+            if (document.documentElement.scrollWidth > w) out.push('document ' + document.documentElement.scrollWidth);
+            for (const pre of document.querySelectorAll('pre')) {
+              if (pre.clientWidth && pre.scrollWidth > pre.clientWidth) out.push('pre scrolls');
+            }
+            for (const el of document.querySelectorAll('main *')) {
+              const b = el.getBoundingClientRect();
+              if (!b.width || !b.height) continue;
+              if (b.left < -0.5 || b.right > w + 0.5) out.push(el.localName + '.' + el.className + ' window');
+              const band = el.closest('.home-band, .get-started-banner, .recolour, .code-card');
+              if (band && band !== el && el.localName !== 'mx-tab') {
+                const a = band.getBoundingClientRect();
+                if (b.left < a.left - 0.5 || b.right > a.right + 0.5 || b.top < a.top - 0.5 || b.bottom > a.bottom + 0.5) out.push(el.localName + '.' + el.className + ' out of ' + band.className);
+              }
+            }
+            return [...new Set(out)];
+          });
+          for (const f of found) bad.push(width + ' tab ' + tab + ': ' + f);
+        }
+        void cards;
+      }
+      say('overflow /' + path, '320 to 1600 by 16, each tab:', bad.length, bad.slice(0, 12).join(' ; '));
+      await page.context().close();
+    }
+  },
+  async copy() {
+    for (const path of ['', 'get-started/']) {
+      const page = await open(path);
+      await defined(page);
+      const cards = await page.locator('.code-card').all();
+      let wrong = 0, count = 0;
+      for (const card of cards) {
+        const tabs = await card.locator('mx-tab').count();
+        for (let i = 0; i < Math.max(1, tabs); i += 1) {
+          if (tabs) { await card.locator('mx-tab').nth(i).click(); }
+          const shown = await card.locator('pre').nth(i).textContent();
+          await card.locator('.code-copy').getByRole('button').focus().catch(() => card.locator('.code-copy').focus());
+          await page.keyboard.press('Enter');
+          await page.waitForTimeout(80);
+          const text = await page.evaluate(() => navigator.clipboard.readText());
+          count += 1;
+          if (text !== shown) { wrong += 1; say('   copied other text', i); }
+        }
+      }
+      say('copy by keyboard /' + path, count, 'snippets,', wrong, 'wrong; statuses', JSON.stringify(await page.locator('.code-status').allTextContents()));
+      await page.context().close();
+    }
+  },
+};
+
+/** The bar, the page's colour and the stored seed, once nothing changes. */
+const settle = async (page: Page) => {
+  await defined(page);
+  await page.waitForTimeout(3000);
+  const read = () => page.evaluate(() => ({
+    checked: document.querySelector<HTMLInputElement>('.recolour input:checked')?.value,
+    variant: [...document.querySelectorAll('.recolour mx-switch-button[checked]')].map((m) => m.getAttribute('value')).join(),
+    dark: document.querySelector('.recolour mx-switch')!.hasAttribute('checked'),
+    text: document.querySelector('.recolour .selection')!.textContent!.trim(),
+    primary: getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim(),
+    stored: JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => localStorage.getItem(k)!.includes('seed')) ?? '') ?? '{}').seed,
+  }));
+  // After `goBack`, Playwright's WebKit can leave an evaluation unanswered
+  // while the page is idle. The next one is answered.
+  for (let attempt = 1; attempt < 5; attempt += 1) {
+    const value = await Promise.race([read(), page.waitForTimeout(5000).then(() => null)]);
+    if (value) return attempt === 1 ? value : { ...value, attempt };
+  }
+  return 'no answer in 4 evaluations';
+};
+
+Object.assign(PROBES, {
+  // Chromium with its back/forward cache, which Playwright turns off.
+  async bfcache() {
+    if (ENGINE !== 'chromium') return;
+    const { chromium } = await import('playwright');
+    const cached = await chromium.launch({ channel: 'chromium', timeout: 30_000, ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+    for (const path of ['', 'roadmap/']) {
+      const context = await cached.newContext({ viewport: { width: 1280, height: 900 } });
+      await refuseOtherOrigins(context, server.url);
+      const page = await context.newPage();
+      await page.addInitScript(() => { addEventListener('pageshow', (e) => { (window as any).__persisted = e.persisted; }); });
+      await page.goto(server.url + path);
+      await page.waitForTimeout(800);
+      await page.goto(server.url + 'components/');
+      await page.locator('mx-icon-button.palette').click();
+      await page.locator('#picker input[value="coral"]').click();
+      await page.waitForTimeout(400);
+      // `goBack` waits for a load, which a page from the cache doesn't have.
+      await page.evaluate(() => { history.back(); });
+      await page.waitForTimeout(1500);
+      say('back/forward cache on, back to /' + path, JSON.stringify(await page.evaluate(() => ({
+        persisted: (window as any).__persisted,
+        checked: document.querySelector<HTMLInputElement>('.recolour input:checked')?.value,
+        text: document.querySelector('.recolour .selection')?.textContent?.trim(),
+        primary: getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim(),
+      }))));
+      await context.close();
+    }
+    await cached.close();
+  },
+  async settled() {
+    for (const run of [1, 2, 3]) {
+      const page = await open('');
+      await defined(page);
+      await page.locator('.recolour input[value="blue"]').click();
+      await page.waitForTimeout(400);
+      await page.goto(server.url + 'components/');
+      await page.locator('mx-icon-button.palette').click();
+      await page.locator('#picker input[value="coral"]').click();
+      await page.locator('#picker mx-switch-button[value="vibrant"]').click();
+      await page.waitForTimeout(300);
+      await page.goBack();
+      say('settled, back', run, JSON.stringify(await settle(page)));
+      if (run === 1) {
+        await page.locator('.recolour').screenshot({ path: `${process.env['SHOTS']}/restored-${ENGINE}.png` });
+        // The swatch that the bar marks can't be chosen.
+        await page.locator('.recolour input[value="blue"]').click();
+        await page.waitForTimeout(600);
+        say('   then a press on Blue', JSON.stringify(await settle(page)));
+      }
+      await page.context().close();
+    }
+    // The same with no pick on Home, and back to the starting selection.
+    const page = await open('');
+    await defined(page);
+    await page.goto(server.url + 'components/');
+    await page.locator('mx-icon-button.palette').click();
+    await page.locator('#picker input[value="coral"]').click();
+    await page.waitForTimeout(300);
+    await page.goBack();
+    say('settled, back, no pick on Home', JSON.stringify(await settle(page)));
+    await page.context().close();
+  },
+  async contrast() {
+    const keys: string[] = [];
+    const page = await open('');
+    await defined(page);
+    for (const seed of ['green', 'blue', 'coral', 'violet']) {
+      for (const variant of ['tonal-spot', 'vibrant', 'expressive']) {
+        for (const dark of [false, true]) {
+          await page.locator(`.recolour input[value="${seed}"]`).click();
+          await page.locator(`.recolour mx-switch-button[value="${variant}"]`).click();
+          if ((await page.locator('.recolour mx-switch').evaluate((s) => s.hasAttribute('checked'))) !== dark) await page.locator('.recolour mx-switch').click();
+          await page.waitForTimeout(450);
+          const low = await page.evaluate(() => {
+            const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+            const ch = (c: string) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data]; };
+            const lum = (c: string) => { const [r, g, b] = ch(c).map((v) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!; };
+            const up = (e: Element): Element | null => e.assignedSlot ?? e.parentElement ?? (e.getRootNode() as ShadowRoot).host ?? null;
+            const surface = (e: Element) => { for (let n: Element | null = e; n; n = up(n)) { const c = getComputedStyle(n).backgroundColor; if (ch(c)[3] === 255) return c; } return getComputedStyle(document.body).backgroundColor; };
+            const out: string[] = [];
+            const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+              const node = walker.currentNode as Text; const p = node.parentElement!;
+              if (!node.data.trim() || p.closest('script, mx-icon, .glyph-text') || !p.checkVisibility()) continue;
+              const d = node.assignedSlot ?? p;
+              const [a, b] = [lum(getComputedStyle(d).color), lum(surface(d))].sort((x, y) => y - x);
+              const ratio = (a! + 0.05) / (b! + 0.05);
+              if (ratio < 4.5) out.push(`${p.className || p.localName} "${node.data.trim().slice(0, 24)}" ${ratio.toFixed(2)}`);
+            }
+            return [...new Set(out)];
+          });
+          if (low.length) keys.push(`${seed} ${variant} ${dark ? 'dark' : 'light'}: ${low.slice(0, 8).join(', ')}`);
+        }
+      }
+    }
+    say('contrast of each text of Home in 12 schemes, light and dark: below 4.5 in', keys.length);
+    for (const key of keys) say('   ', key);
+    await page.context().close();
+  },
+  async arrival() {
+    for (const width of [320, 412, 599, 600, 700, 839, 840, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      const arriving = await serveSite(dist!, undefined, {
+        splitPage: (html) => [...html.matchAll(/<div class="home-hero"|<div class="code-card"|<section|<div class="home-shapes"|<div class="(?:size|why|teaser)[^"]*"|<table/g)].map(({ index }) => index),
+        pause: 60,
+      });
+      await refuseOtherOrigins(context, arriving.url);
+      const page = await context.newPage();
+      await page.addInitScript(() => {
+        const tops: Record<string, number[]> = {};
+        (window as any).__tops = tops;
+        const read = () => {
+          for (const e of document.querySelectorAll('main > *, main section > *')) {
+            if (e.localName === 'script' || !e.getClientRects().length) continue;
+            const name = e.id || e.className || e.parentElement!.className + '>' + e.localName;
+            const top = Math.round(e.getBoundingClientRect().top + scrollY);
+            (tops[name] ??= []).includes(top) || tops[name]!.push(top);
+          }
+          requestAnimationFrame(read);
+        };
+        requestAnimationFrame(read);
+      });
+      await page.goto(arriving.url);
+      await page.waitForTimeout(500);
+      const moved = await page.evaluate(() => Object.entries((window as any).__tops as Record<string, number[]>).filter(([, t]) => t.length > 1).map(([n, t]) => n + ' ' + t.join('>')));
+      say('arrival at', width, 'sections that moved:', moved.length ? moved.join(' ; ') : 'none');
+      await context.close();
+      await arriving.close();
+    }
+  },
+});
+
+for (const [name, probe] of Object.entries(PROBES)) {
+  if (!only || only === name) {
+    await probe().catch((error: Error) => { say(name, 'failed:', error.message.slice(0, 400)); });
+  }
+}
+
+await browser.close();
+await server.close();

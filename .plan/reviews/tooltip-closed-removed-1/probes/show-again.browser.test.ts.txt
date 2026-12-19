@@ -1,0 +1,113 @@
+// The timer of a snackbar whose show() comes again while another popover opens or
+// closes, by each way, and what a closed one's show() does there. Real time.
+// Copied into packages/material-x/tests/snackbar/ to run, and removed after.
+import { afterEach, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/snackbar/snackbar.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settled = async () => { await nextFrame(); await wait(40); };
+type Shown = HTMLElement & { open: boolean; show: () => void; timeout: number | null };
+const TIMEOUT = 1500;
+const SECOND = 700;
+const el = (id: string) => document.querySelector<HTMLElement>('#' + id)!;
+const press = async (element: Element) => {
+  const { x, y, width, height } = element.getBoundingClientRect();
+  await commands.pointerPress(x + width / 2, y + height / 2);
+  await commands.pointerRelease();
+};
+const OTHERS: Record<string, string> = {
+  manual: '<div id="p" popover="manual"><button autofocus id="f">F</button></div>',
+  auto: '<div id="p" popover="auto"><button autofocus id="f">F</button></div>',
+  'mx-menu': '<mx-menu id="p" aria-label="M"><mx-menu-item id="f">One</mx-menu-item></mx-menu>',
+};
+const THINGS: Record<string, string> = {
+  'mx-snackbar': '<mx-snackbar id="t">Saved</mx-snackbar>',
+  'mx-tooltip': '<mx-tooltip id="t"><button>B</button><span slot="supporting-text">T</span></mx-tooltip>',
+  'mx-rich-tooltip': '<mx-rich-tooltip id="t"><button>B</button><span slot="supporting-text">T</span></mx-rich-tooltip>',
+  'mx-rich-tooltip persistent': '<mx-rich-tooltip id="t" persistent><button>B</button><span slot="supporting-text">T</span></mx-rich-tooltip>',
+};
+const WAYS: Array<[string, boolean, () => void | Promise<void>]> = [
+  ['opens by showPopover()', false, () => { el('p').showPopover(); }],
+  ['closes by hidePopover()', true, () => { el('p').hidePopover(); }],
+  ['closes by Escape', true, async () => { await userEvent.keyboard('{Escape}'); }],
+  ['closes by a press outside', true, async () => { await press(el('outside')); }],
+];
+const page = async (thing: string, other: string) => {
+  document.body.innerHTML = '<button id="outside" style="position:fixed;inset-block-start:0;inset-inline-end:0">Outside</button>' + THINGS[thing] + OTHERS[other];
+  await settled();
+  return document.querySelector<Shown>('#t')!;
+};
+const attempt = (t: Shown) => {
+  try { t.show(); return 'no error'; } catch (e) { return (e as Error).name; }
+};
+
+afterEach(() => { document.body.replaceChildren(); });
+
+it('the timer of an open snackbar', async () => {
+  const lines: string[] = [];
+  for (const other of Object.keys(OTHERS)) {
+    for (const [way, starts, go] of WAYS) {
+      if (other === 'manual' && !way.includes('Popover()')) continue;
+      for (const event of ['beforetoggle', 'toggle', 'focusin']) {
+        if (event === 'focusin' && starts) continue;
+        const t = await page('mx-snackbar', other);
+        t.timeout = TIMEOUT;
+        if (starts) { el('p').showPopover(); await settled(); }
+        let closes = 0;
+        let end = 0;
+        let called = 0;
+        let result = 'not called';
+        t.addEventListener('close', () => { closes += 1; end = performance.now(); });
+        const start = performance.now();
+        t.show();
+        await wait(SECOND);
+        el('p').addEventListener(event, () => { called = performance.now(); result = attempt(t) + ', open ' + t.open; }, { once: true });
+        await go();
+        await wait(TIMEOUT + 400);
+        const at = !end ? 'never closes' : Math.abs(end - start - TIMEOUT) < Math.abs(end - called - TIMEOUT) ? "closes at the FIRST show()'s time" : "closes at the second show()'s time";
+        lines.push('READ ' + server.browser + ' open mx-snackbar | ' + other + ' ' + way + ' | show() in its ' + event + ': ' + result + ' | ' + at + ', closes ' + closes);
+      }
+    }
+  }
+  // A timeout that is taken away: the second show() ends the first's timer.
+  const t = await page('mx-snackbar', 'manual');
+  t.timeout = 500;
+  t.show();
+  el('p').addEventListener('beforetoggle', () => { t.timeout = null; t.show(); }, { once: true });
+  el('p').showPopover();
+  await wait(900);
+  lines.push('READ ' + server.browser + ' open mx-snackbar | timeout removed, show() in a beforetoggle | open after the first time: ' + t.open);
+  console.log(lines.join('\n'));
+  expect(true).toBe(true);
+}, 300_000);
+
+it('a closed one', async () => {
+  const lines: string[] = [];
+  for (const thing of Object.keys(THINGS)) {
+    for (const other of Object.keys(OTHERS)) {
+      for (const [way, starts, go] of WAYS) {
+        if (other === 'manual' && !way.includes('Popover()')) continue;
+        const read: string[] = [];
+        for (const event of ['beforetoggle', 'focusin', 'toggle']) {
+          if (event === 'focusin' && starts) continue;
+          const t = await page(thing, other);
+          if (starts) { el('p').showPopover(); await settled(); }
+          let result = 'not called';
+          el('p').addEventListener(event, () => { result = attempt(t) + ', open ' + t.open; }, { once: true });
+          await go();
+          await settled();
+          read.push(event + ': ' + result + ', later ' + t.open);
+        }
+        lines.push('READ ' + server.browser + ' closed ' + thing + ' | ' + other + ' ' + way + ' | ' + read.join(' | '));
+      }
+    }
+  }
+  console.log(lines.join('\n'));
+  expect(true).toBe(true);
+}, 300_000);

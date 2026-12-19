@@ -1,0 +1,92 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * HM9's steps, a press on Dark and then on Blue, in a loop on a copy of a build,
+ * with the step at which a run stops. From packages/site:
+ * [ROUTE=others] SITE_ENGINE=<engine> node ../../.plan/reviews/site-home-1/probes/recheck-2-hm9-loop.ts <dist> <runs> [/path]
+ */
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import { ENGINE, launchBrowser } from '../../../../packages/site/tests/support/site.ts';
+
+const [dist, runs, path = '/'] = process.argv.slice(2);
+const server = await serveSite(dist!);
+const { origin } = new URL(server.url);
+const pause = (ms: number) => new Promise<void>((done) => { setTimeout(done, ms); });
+
+/** The CPU time that each of this run's page processes uses in 2 s. */
+const readProcesses = async (): Promise<string> => {
+  const rows = execFileSync('ps', ['-eo', 'pid=,ppid=,comm='], { encoding: 'utf8' }).trim().split('\n').map((row) => row.trim().split(/\s+/u));
+  const mine = new Set([String(process.pid)]);
+  for (let size = 0; size !== mine.size; ) {
+    size = mine.size;
+    for (const [pid, parent] of rows) if (mine.has(parent!)) mine.add(pid!);
+  }
+  const pids = rows.filter(([pid]) => mine.has(pid!)).map(([pid, , name]) => [pid!, name!] as const);
+  const read = (pid: string) => {
+    try {
+      const fields = readFileSync('/proc/' + pid + '/stat', 'utf8').split(') ')[1]!.split(' ');
+      return { state: fields[0], ticks: Number(fields[11]) + Number(fields[12]) };
+    } catch { return { state: 'gone', ticks: 0 }; }
+  };
+  const first = pids.map(([pid, name]) => [pid, name, read(pid).ticks] as const);
+  await pause(2000);
+  return first.map(([pid, name, ticks]) => { const now = read(pid); return name + ' ' + now.state + ' ' + (now.ticks - ticks) * 10 + 'ms'; }).join(', ');
+};
+
+const tally: Record<string, number> = {};
+let browser = await launchBrowser();
+for (let i = 0; i < Number(runs); i += 1) {
+  const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+  // With ROUTE=others, Playwright doesn't handle the site's own requests.
+  await context.route(process.env['ROUTE'] === 'others' ? (url) => url.origin !== origin : '**/*', async (route) => {
+    await (new URL(route.request().url()).origin === origin ? route.continue() : route.abort('blockedbyclient')).catch(() => {});
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => { errors.push(error.message); });
+  page.on('crash', () => { errors.push('crash'); });
+  const open = new Map<object, string>();
+  page.on('request', (request) => { open.set(request, request.resourceType() + ' ' + request.url().replace(server.url, '').slice(0, 70)); });
+  const count = { begun: 0, finished: 0, failed: 0 };
+  page.on('request', () => { count.begun += 1; });
+  page.on('requestfinished', (request) => { open.delete(request); count.finished += 1; });
+  page.on('requestfailed', (request) => { open.delete(request); count.failed += 1; });
+  let idle = true;
+  let step = 'load';
+  const from = server.requests.length;
+  const scheme = () => page.evaluate(() => document.documentElement.dataset['scheme'] ?? 'none');
+  const started = Date.now();
+  try {
+    await page.goto(server.url + path.slice(1), { timeout: 10000 });
+    step = 'idle';
+    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => { idle = false; });
+    if (!idle) {
+      const state = await page.evaluate(() => ({ ready: document.readyState, undefined: document.querySelectorAll(':not(:defined)').length, unfinished: performance.getEntriesByType('resource').filter((entry) => !(entry as PerformanceResourceTiming).responseEnd).length }));
+      console.log(ENGINE, path, 'run', i + 1, 'has no networkidle; the page', JSON.stringify(state), '; open for Playwright:', [...open.values()].join(', ') || 'none', JSON.stringify(count), '; the server was asked for', server.requests.length - from, 'files,', new Set(server.requests.slice(from)).size, 'of them different');
+    }
+    step = 'the press on Dark';
+    await page.locator(path === '/' ? '.recolour mx-switch' : 'mx-top-app-bar mx-switch-icon-button').click();
+    step = 'the dark scheme';
+    await page.waitForFunction(() => document.documentElement.dataset['scheme'] === 'dark');
+    await page.waitForTimeout(500);
+    if (path === '/') {
+      step = 'the press on Blue';
+      await page.locator('.recolour input[value="blue"]').click();
+      step = 'the blue colours';
+      await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--md-sys-color-primary').includes('#4c5c92'));
+    }
+    step = idle ? 'right' : 'right, with no networkidle';
+  } catch (error) {
+    const processes = await readProcesses();
+    const answer = await Promise.race([scheme().catch((e: Error) => e.message.split('\n')[0]), pause(3000).then(() => 'no answer')]);
+    console.log(ENGINE, path, 'run', i + 1, 'stopped at', step, 'after', Date.now() - started, 'ms;', (error as Error).message.split('\n').slice(0, 6).join(' / ').slice(0, 400), '; errors:', errors.join() || 'none', '; the page’s scheme:', answer, '; asked for:', server.requests.slice(from).slice(-3).join(), ';', processes);
+    await Promise.race([browser.close(), pause(5000)]);
+    browser = await launchBrowser();
+  }
+  tally[step] = (tally[step] ?? 0) + 1;
+  await Promise.race([context.close().catch(() => {}), pause(5000)]);
+}
+console.log('==', ENGINE, path, process.env['ROUTE'] ?? 'every request routed', JSON.stringify(tally));
+process.exit(0);

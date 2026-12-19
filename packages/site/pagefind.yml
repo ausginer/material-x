@@ -1,0 +1,4 @@
+# Read by Pagefind from the directory that it runs in. An icon's text is its
+# glyph's name, which no visitor reads.
+exclude_selectors:
+  - mx-icon

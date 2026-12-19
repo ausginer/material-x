@@ -93,7 +93,6 @@ function centre(rect: DOMRect): number {
 
 afterEach(async () => {
   await page.viewport(1280, 720);
-  await commands.emulateForcedColors(false);
 });
 
 /** The tooltip's centre and its gap above `host`'s box, and what T6 asks. */
@@ -306,6 +305,7 @@ describe('mx-tooltip placement in a right-to-left page (T6)', () => {
 // Playwright doesn't emulate forced colors in WebKit.
 describe.skipIf(server.browser === 'webkit')(
   'mx-tooltip forced colors (T4)',
+  { tags: ['playwright'] },
   () => {
     it('should draw a 1px CanvasText edge along the container', async () => {
       await commands.emulateForcedColors(true);

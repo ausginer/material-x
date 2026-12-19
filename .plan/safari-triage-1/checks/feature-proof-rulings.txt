@@ -1,0 +1,65 @@
+The architect's readings for the rulings on #806's feature proof, at 33986a909, 2026-12-16, slot h, Chromium alone, Vitest 5.1.0. The probes are in ../probes/feature-proof-rulings.txt. Only the rows' lines are kept, without their times. HOOKS lists what the file's own beforeEach and afterEach ran for.
+
+== The tag, as verify runs it
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:8 > own tag, no condition
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:9 > own tag, it.skipIf
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:10 > own tag, it.runIf
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:11 > own tag, skip false
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:13 > describe tag > it.skipIf
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:14 > describe tag > it.skipIf.each 1
+HOOKS ["before own tag, no condition","after own tag, no condition","before own tag, it.skipIf","after own tag, it.skipIf","before own tag, it.runIf","after own tag, it.runIf","before own tag, skip false","after own tag, skip false","before it.skipIf","after it.skipIf","before it.skipIf.each 1","after it.skipIf.each 1","before row","after row","before untagged row runs"]
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:16 > describe.skipIf with tag > row
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:17 > untagged row runs
+      Tests  8 passed (8)
+
+== The tag, Safari simulated, as at the head
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:8 > own tag, no condition
+ × |browser (chromium)| tests/zz-arch-tag.browser.test.ts:9 > own tag, it.skipIf
+   → emulateReducedMotion needs Playwright: only a row tagged 'playwright' can call it
+ × |browser (chromium)| tests/zz-arch-tag.browser.test.ts:10 > own tag, it.runIf
+   → emulateReducedMotion needs Playwright: only a row tagged 'playwright' can call it
+ × |browser (chromium)| tests/zz-arch-tag.browser.test.ts:11 > own tag, skip false
+   → emulateReducedMotion needs Playwright: only a row tagged 'playwright' can call it
+ × |browser (chromium)| tests/zz-arch-tag.browser.test.ts:13 > describe tag > it.skipIf
+   → emulateReducedMotion needs Playwright: only a row tagged 'playwright' can call it
+ × |browser (chromium)| tests/zz-arch-tag.browser.test.ts:14 > describe tag > it.skipIf.each 1
+   → emulateReducedMotion needs Playwright: only a row tagged 'playwright' can call it
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:16 > describe.skipIf with tag > row
+HOOKS ["before own tag, it.skipIf","after own tag, it.skipIf","before own tag, it.runIf","after own tag, it.runIf","before own tag, skip false","after own tag, skip false","before it.skipIf","after it.skipIf","before it.skipIf.each 1","after it.skipIf.each 1","before untagged row runs"]
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:17 > untagged row runs
+      Tests  5 failed | 1 passed | 2 skipped (8)
+
+== The tag, Safari simulated, with the hook beside the tag's skip
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:8 > own tag, no condition
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:9 > own tag, it.skipIf
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:10 > own tag, it.runIf
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:11 > own tag, skip false
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:13 > describe tag > it.skipIf
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:14 > describe tag > it.skipIf.each 1
+HOOKS ["after own tag, it.skipIf","after own tag, it.runIf","after own tag, skip false","after it.skipIf","after it.skipIf.each 1","before untagged row runs"]
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:16 > describe.skipIf with tag > row
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:17 > untagged row runs
+      Tests  1 passed | 7 skipped (8)
+
+== The tag, Safari simulated, with the hook alone (the tag's definition has no skip)
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:8 > own tag, no condition
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:9 > own tag, it.skipIf
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:10 > own tag, it.runIf
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:11 > own tag, skip false
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:13 > describe tag > it.skipIf
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:14 > describe tag > it.skipIf.each 1
+ ↓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:16 > describe.skipIf with tag > row
+HOOKS ["after own tag, no condition","after own tag, it.skipIf","after own tag, it.runIf","after own tag, skip false","after it.skipIf","after it.skipIf.each 1","after row","before untagged row runs"]
+ ✓ |browser (chromium)| tests/zz-arch-tag.browser.test.ts:17 > untagged row runs
+      Tests  1 passed | 7 skipped (8)
+A row that the hook skips still runs the file's afterEach, and not its beforeEach.
+
+== capture() of a static 60 x 40 frame with a red 1px child at 0, 0 of the page: the red pixels of the picture without the containment, and of capture()
+CAP fixed plain 0 capture 1
+ ✓ |browser (chromium)| tests/zz-arch-cap.browser.test.ts:6 > fixed child of a static frame
+CAP absolute plain 0 capture 1
+ ✓ |browser (chromium)| tests/zz-arch-cap.browser.test.ts:6 > absolute child of a static frame
+      Tests  2 passed (2)
+
+== Why a false it.skipIf wins, in node_modules/vitest/dist/chunks/run.CjdgFZiW.js
+it.skipIf(condition) extends the row's context with { skip: !!condition }, and it.runIf with { skip: !condition }. The row's options are then assigned over the tag's: options = assignDefined({ ...parentOptions, ...tagsOptions }, options), where only undefined is left out. So false wins. The task keeps mode, "run", and no skip, so a later reader can't tell the row from one without a condition. describe.skipIf(false) returns the plain describe and sets nothing.

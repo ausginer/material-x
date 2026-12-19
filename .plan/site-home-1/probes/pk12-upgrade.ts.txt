@@ -1,0 +1,27 @@
+const W='/workspaces/worktrees/b/packages/site';
+const { serveSite } = await import(W+'/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage, readBuiltFile, waitForChrome, ENGINE } = await import(W+'/tests/support/site.ts');
+const { refuseOtherOrigins } = await import(W+'/tests/support/snapshot.ts');
+const { THEME_KEY, schemeKey } = await import(W+'/src/theme/seeds.ts');
+const data = JSON.parse(await readBuiltFile('schemes.json'));
+const pairs = data.schemes[schemeKey('violet','vibrant')];
+const entry = JSON.stringify({version:data.version,seed:'violet',variant:'vibrant',colors:Object.fromEntries(data.roles.map((r,i)=>[r,pairs[i]]))});
+const browser = await launchBrowser();
+const server = await serveSite(DIST, undefined, {pause:60, splitPage:(h)=>['<section class="recolour"','<mx-connected-button-group','<div class="home-shapes"','<section class="home-band home-why"'].map(s=>h.indexOf(s)).sort((a,b)=>a-b)});
+for (const width of [599,700,1280]) for (const colorScheme of ['light','dark']) {
+  const all=new Set(); const sel=new Set(); let frames=0;
+  for (let i=0;i<5;i++) {
+    const page = await openPage(browser,{viewport:{width,height:900},colorScheme});
+    await refuseOtherOrigins(page.context(), server.url);
+    await page.addInitScript(([k,v])=>localStorage.setItem(k,v),[THEME_KEY,entry]);
+    await page.addInitScript(()=>{const a=window.__a=new Set(),s=window.__s=new Set();window.__n=0;const read=()=>{const bar=document.querySelector('.recolour .controls');if(bar&&bar.checkVisibility()){window.__n++;
+      s.add([bar.querySelector('.seeds input:checked')?.value,bar.querySelector('mx-connected-button-group')?.getAttribute('value'),bar.querySelector('mx-switch')?.hasAttribute('checked'),bar.querySelector('.selection')?.textContent].join('|'));
+      const roots=[document];for(const r of roots)for(const e of r.querySelectorAll('*'))if(e.shadowRoot)roots.push(e.shadowRoot);
+      for(const an of roots.flatMap(r=>r.getAnimations())){let t=an.effect?.target,h=t;while(h&&h.getRootNode() instanceof ShadowRoot)h=h.getRootNode().host;if(h?.closest('.recolour'))a.add(h.localName+': '+(an.transitionProperty??an.animationName))}}
+      requestAnimationFrame(read)};requestAnimationFrame(read)});
+    await page.goto(server.url); await waitForChrome(page); await page.waitForTimeout(600);
+    const [a,s,n]=await page.evaluate(()=>[[...window.__a],[...window.__s],window.__n]); a.forEach(x=>all.add(x)); s.forEach(x=>sel.add(x)); frames+=n; await page.context().close();
+  }
+  console.log(ENGINE,width,colorScheme,'frames',frames,'selections',[...sel].join(' ; '),'animations of the bar',JSON.stringify([...all]));
+}
+await browser.close(); await server.close();

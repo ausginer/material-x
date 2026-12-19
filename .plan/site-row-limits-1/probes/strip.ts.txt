@@ -1,0 +1,102 @@
+/**
+ * Times what PL-7's row "should leave each page of the site, without what it
+ * adds, as Astro wrote it" does in `packages/site/tests/snapshot.node.test.ts`:
+ * the parse of each page with its source locations, the walk of the tree, and
+ * the removal of what the snapshot adds. With `coverage`, it first starts V8's
+ * coverage as Vitest's v8 provider does.
+ *
+ * Run it from the repository's root, after a run of the site's tests has
+ * written the builds: copy it to a `.ts` file, then
+ * `node <copy>.ts [coverage]`.
+ */
+import { readdir, readFile } from 'node:fs/promises';
+import { Session } from 'node:inspector/promises';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+
+const SITE = resolve('packages/site');
+const DIST = join(SITE, 'dist');
+const ASTRO = join(SITE, 'tests/fixture/dist/site-astro');
+const { parse } = await import(
+  createRequire(join(SITE, 'package.json')).resolve('parse5')
+);
+const { UNDEFINED_RULE } = await import(join(SITE, 'src/snapshot/snapshot.ts'));
+const { MARKER } = await import(join(SITE, 'src/snapshot/page.ts'));
+
+if (process.argv[2] === 'coverage') {
+  const session = new Session();
+  session.connect();
+  await session.post('Profiler.enable');
+  await session.post('Profiler.startPreciseCoverage', {
+    callCount: true,
+    detailed: true,
+  });
+}
+
+function elementsOf(node: any, found: any[] = []): any[] {
+  if ('tagName' in node) {
+    found.push(node);
+  }
+
+  for (const child of node.childNodes ?? []) {
+    elementsOf(child, found);
+  }
+
+  return found;
+}
+
+const times = { parse: 0, walk: 0, remove: 0 };
+let different = 0;
+const pages = (await readdir(DIST, { recursive: true })).filter((entry) =>
+  entry.endsWith('.html'),
+);
+
+for (const page of pages) {
+  const html = await readFile(join(DIST, page), 'utf8');
+  const astro = await readFile(join(ASTRO, page), 'utf8');
+
+  let start = performance.now();
+  const tree = parse(html, { sourceCodeLocationInfo: true });
+  times.parse += performance.now() - start;
+
+  start = performance.now();
+  const removals: Array<[number, number]> = [];
+
+  for (const { tagName, attrs, childNodes, sourceCodeLocation } of elementsOf(
+    tree,
+  )) {
+    const { startOffset, endOffset, attrs: places } = sourceCodeLocation ?? {};
+    const marker = places?.[MARKER];
+
+    if (
+      (tagName === 'template' &&
+        attrs.some(({ name }: any) => name === 'shadowrootmode')) ||
+      (tagName === 'style' && childNodes[0]?.value?.startsWith(UNDEFINED_RULE))
+    ) {
+      removals.push([startOffset, endOffset]);
+    }
+
+    if (marker) {
+      removals.push([marker.startOffset - 1, marker.endOffset]);
+    }
+  }
+
+  times.walk += performance.now() - start;
+
+  start = performance.now();
+  let result = html;
+
+  for (const [from, to] of removals.sort((a, b) => b[0] - a[0])) {
+    result = result.slice(0, from) + result.slice(to);
+  }
+
+  different += Number(result !== astro);
+  times.remove += performance.now() - start;
+}
+
+console.log(
+  `${pages.length} pages, ${different} different;`,
+  Object.entries(times)
+    .map(([name, ms]) => `${name} ${(ms / 1000).toFixed(2)} s`)
+    .join(', '),
+);

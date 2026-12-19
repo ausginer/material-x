@@ -238,13 +238,15 @@ slot:has-slotted {
 }
 
 /*
- * The secondary actions, after the primary area (`repo:RD-146`). They take no
- * part of the row's shrinking until the primary area has none left, and at
- * most half of the item, inside which a control wraps as in `trail`. `trail`'s
- * percentage resolves against the primary area.
+ * The secondary actions, after the primary area (`repo:RD-146`). They take at
+ * most half of the item, inside which a control that can get narrower does, and
+ * the slot grows past half for one that can't, such as a button. They never
+ * shrink, so the primary area gives up its room for them, down to nothing.
+ * `trail`'s percentage resolves against the primary area.
  */
 .actions {
   flex: 0 0 auto;
+  min-inline-size: min-content;
   max-inline-size: 50%;
   align-content: center;
   margin-inline: var(--_between-space)

@@ -1051,3 +1051,332 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     );
   });
 });
+
+/** One word that has no break opportunity, so no column narrows it. */
+const LONG_WORD = 'Zugangsberechtigungsnachweis';
+
+describe.each(
+  FIELD_TAGS.flatMap((tag) => [
+    { tag, variant: 'filled' },
+    { tag, variant: 'outlined' },
+  ]),
+)('$tag $variant supporting row (#784)', ({ tag, variant }) => {
+  type FieldInit = Readonly<{
+    value?: string;
+    inlineSize?: string;
+    /** The slots that get a box as wide as an icon. */
+    boxes?: readonly string[];
+    /** The text of each slot that has one, by the slot's name. */
+    texts?: Readonly<Record<string, string>>;
+    parent?: HTMLElement;
+  }>;
+
+  async function renderField({
+    value,
+    inlineSize = '300px',
+    boxes = [],
+    texts = {},
+    parent = document.body,
+  }: FieldInit): Promise<FieldElement> {
+    const field = createField(tag);
+    field.toggleAttribute('outlined', variant === 'outlined');
+    field.style.inlineSize = inlineSize;
+
+    for (const slot of boxes) {
+      addSlottedBox(field, slot);
+    }
+
+    for (const [slot, text] of Object.entries({ label: 'Name', ...texts })) {
+      addSlottedContent(field, slot, text);
+    }
+
+    if (value != null) {
+      field.value = value;
+    }
+
+    parent.append(field);
+    await nextPaint();
+
+    return field;
+  }
+
+  /** A container that has room for a field that takes its width from its content. */
+  function createRoomyParent(): HTMLElement {
+    const parent = document.createElement('div');
+    parent.style.cssText =
+      'display: flex; align-items: start; inline-size: 1000px;';
+    document.body.append(parent);
+    return parent;
+  }
+
+  function getSlotted(field: HTMLElement, slot: string): DOMRect {
+    return field.querySelector(`[slot=${slot}]`)!.getBoundingClientRect();
+  }
+
+  /** The inline places and the block size of a slot's text in its field. */
+  function readText(field: HTMLElement, slot: string): readonly number[] {
+    const { left } = field.getBoundingClientRect();
+    const text = getSlotted(field, slot);
+
+    return [text.left - left, text.right - left, text.height];
+  }
+
+  /** The inline places of the label, the value's cell and each of `slots`. */
+  function readFirstRow(
+    field: HTMLElement,
+    slots: readonly string[],
+  ): readonly number[] {
+    const { left } = field.getBoundingClientRect();
+
+    return [
+      getSlotted(field, 'label'),
+      getInput(field).getBoundingClientRect(),
+      ...slots.map((slot) => getSlotted(field, slot)),
+    ].flatMap((box) => [box.left - left, box.right - left]);
+  }
+
+  function expectClose(
+    actual: readonly number[],
+    expected: readonly number[],
+  ): void {
+    expect(actual).toHaveLength(expected.length);
+
+    for (const [index, value] of actual.entries()) {
+      expect(value).toBeCloseTo(expected[index]!, 1);
+    }
+  }
+
+  it.each([
+    ['the supporting text', 'support', { support: 'At least 8 characters' }],
+    [
+      'the supporting text beside a counter',
+      'support',
+      { support: 'At least 8 letters', counter: '0/100' },
+    ],
+    [
+      'the counter beside a supporting text',
+      'counter',
+      { support: 'Required', counter: '0 of 100 characters' },
+    ],
+  ] as const)(
+    'should lay out %s alike without a value and with one longer than the field',
+    async (_, slot, texts) => {
+      const init = { inlineSize: '200px', texts };
+      const [empty, populated] = await Promise.all([
+        renderField(init),
+        renderField({
+          ...init,
+          value: 'Ann Smith-Jones of the Northern Department',
+        }),
+      ]);
+
+      expectClose(readText(populated, slot), readText(empty, slot));
+    },
+  );
+
+  it.each([
+    ['a leading icon', ['lead'], { support: LONG_WORD }],
+    ['a prefix', ['prefix'], { support: LONG_WORD }],
+    ['a leading icon and a prefix', ['lead', 'prefix'], { support: LONG_WORD }],
+    ['a suffix', ['suffix'], { counter: 'A counter of some words' }],
+    ['a trailing icon', ['trail'], { counter: 'A counter of some words' }],
+  ] as const)(
+    'should keep the label, the value and %s in place beside a supporting text or a counter',
+    async (_, boxes, texts) => {
+      for (const value of [undefined, 'Ann']) {
+        // oxlint-disable-next-line no-await-in-loop
+        const [plain, supported] = await Promise.all([
+          renderField({ value, boxes }),
+          renderField({ value, boxes, texts }),
+        ]);
+
+        expectClose(readFirstRow(supported, boxes), readFirstRow(plain, boxes));
+      }
+    },
+  );
+
+  it('should keep the supporting text and the counter on one line when its content gives its width', async () => {
+    const texts = { support: 'Supporting text', counter: '0 of 100' };
+    const [wide, sized] = await Promise.all([
+      renderField({ inlineSize: '1000px', texts }),
+      renderField({ inlineSize: 'auto', texts, parent: createRoomyParent() }),
+    ]);
+
+    expect(sized.getBoundingClientRect().width).toBeLessThan(500);
+    expect(sized.getBoundingClientRect().height).toBeCloseTo(
+      wide.getBoundingClientRect().height,
+      1,
+    );
+  });
+
+  it('should be as wide with a value shorter than its supporting text as without one when its content gives its width', async () => {
+    const texts = { support: 'At least 8 characters' };
+    const [empty, populated] = await Promise.all(
+      [undefined, 'Ann'].map((value) =>
+        renderField({
+          value,
+          inlineSize: 'auto',
+          texts,
+          parent: createRoomyParent(),
+        }),
+      ),
+    );
+
+    expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+      empty!.getBoundingClientRect().width,
+      1,
+    );
+  });
+
+  it('should be as wide with a supporting text shorter than its value as without one when its content gives its width', async () => {
+    const [plain, supported] = await Promise.all(
+      [undefined, { support: 'At least 8 characters' }].map((texts) =>
+        renderField({
+          value: 'Ann Smith-Jones of the Northern Department',
+          inlineSize: 'auto',
+          texts,
+          parent: createRoomyParent(),
+        }),
+      ),
+    );
+
+    expect(supported!.getBoundingClientRect().width).toBeCloseTo(
+      plain!.getBoundingClientRect().width,
+      1,
+    );
+  });
+
+  it('should place the supporting text and the counter at the inline padding of the row, and the gap between them', async () => {
+    const { values } = await commands.resolveTokenContract({
+      contract: 'text-field.default',
+      state: 'default',
+      tokens: ['supporting-text.padding-inline', 'supporting-text.column-gap'],
+    });
+    const padding = pixels(values['supporting-text.padding-inline']!);
+    const gap = pixels(values['supporting-text.column-gap']!);
+    const field = await renderField({
+      inlineSize: 'auto',
+      texts: { support: 'Supporting text', counter: '0 of 100' },
+      parent: createRoomyParent(),
+    });
+    const box = field.getBoundingClientRect();
+    const support = getSlotted(field, 'support');
+    const counter = getSlotted(field, 'counter');
+
+    expectClose(
+      [
+        support.left - box.left,
+        counter.left - support.right,
+        box.right - counter.right,
+      ],
+      [padding, gap, padding],
+    );
+  }, 120_000);
+
+  describe('parts', () => {
+    const TEXTS = { support: 'Supporting text', counter: '0/100' };
+
+    /** Adds a page's rule for a part of the field. */
+    function stylePart(part: string, declaration: string): void {
+      const style = document.createElement('style');
+      style.textContent = `${tag}::part(${part}) { ${declaration} }`;
+      document.body.append(style);
+    }
+
+    it('should have the box of the supporting text start, and the box of the counter end, at the edges of the field', async () => {
+      const field = await renderField({ texts: TEXTS });
+      const box = field.getBoundingClientRect();
+      const support = getShadowElement(field, '[part=support]');
+      const counter = getShadowElement(field, '[part=counter]');
+
+      expectClose(
+        [
+          support.getBoundingClientRect().left - box.left,
+          box.right - counter.getBoundingClientRect().right,
+        ],
+        [0, 0],
+      );
+    });
+
+    it.each([0, 40])(
+      "should start the supporting text at a page's inline-start padding of %ipx on its part",
+      async (padding) => {
+        stylePart('support', `padding-inline-start: ${padding}px`);
+        const field = await renderField({ texts: TEXTS });
+
+        expect(
+          getSlotted(field, 'support').left -
+            field.getBoundingClientRect().left,
+        ).toBeCloseTo(padding, 1);
+      },
+    );
+
+    it.each([0, 40])(
+      "should end the counter at a page's inline-end padding of %ipx on its part",
+      async (padding) => {
+        stylePart('counter', `padding-inline-end: ${padding}px`);
+        const field = await renderField({ texts: TEXTS });
+
+        expect(
+          field.getBoundingClientRect().right -
+            getSlotted(field, 'counter').right,
+        ).toBeCloseTo(padding, 1);
+      },
+    );
+
+    it('should keep the counter in place when a page hides the supporting text', async () => {
+      const field = await renderField({ texts: TEXTS });
+      const place = readText(field, 'counter');
+
+      stylePart('support', 'display: none');
+      await nextPaint();
+
+      expectClose(readText(field, 'counter'), place);
+    });
+
+    it('should keep the padding after a long supporting text when a page hides the counter', async () => {
+      const { values } = await commands.resolveTokenContract({
+        contract: 'text-field.default',
+        state: 'default',
+        tokens: ['supporting-text.padding-inline'],
+      });
+      stylePart('counter', 'display: none');
+      const field = await renderField({
+        texts: {
+          support: 'Use the address that you gave us in your first letter',
+          counter: '0/100',
+        },
+      });
+      const support = getShadowElement(field, '[part=support]');
+
+      expect(
+        field.getBoundingClientRect().right -
+          support.getBoundingClientRect().right,
+      ).toBeCloseTo(pixels(values['supporting-text.padding-inline']!), 1);
+    }, 120_000);
+  });
+
+  it.runIf(variant === 'outlined')(
+    'should have room for the label at rest beside a leading icon and a supporting text when its content gives its width',
+    async () => {
+      const { values } = await commands.resolveTokenContract({
+        contract: 'text-field.default',
+        state: 'default',
+        tokens: ['container.padding.inline'],
+      });
+      const field = await renderField({
+        inlineSize: 'auto',
+        boxes: ['lead'],
+        texts: { label: LONG_LABEL, support: LONG_WORD },
+        parent: createRoomyParent(),
+      });
+
+      expect(getSlotted(field, 'label').right).toBeLessThanOrEqual(
+        field.getBoundingClientRect().right -
+          pixels(values['container.padding.inline']!) +
+          0.5,
+      );
+    },
+    120_000,
+  );
+});

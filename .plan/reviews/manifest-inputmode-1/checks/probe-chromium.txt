@@ -1,0 +1,27 @@
+# The probe on the site built at 571289a00, in chromium.
+sections: ["Playground","Variants","Tokens","Accessibility"]
+controls: [["Inputmode",["Default","Text","Numeric","Tel","Search","Url","Decimal","Email","None"]],["Outlined",[]],["Disabled",[]],["Error",[]],["Readonly",[]]]
+variants: [["Inputmode",[["Default",null,49],["Text","text",49],["Numeric","numeric",49],["Tel","tel",49],["Search","search",49],["Url","url",49],["Decimal","decimal",49],["Email","email",49],["None","none",49]]]]
+initial: {"host":null,"inner":null,"innerProp":"","code":"<mx-text-field>","group":"(absent)","checked":["Default"]}
+press None: {"host":"none","inner":"none","innerProp":"none","code":"<mx-text-field inputmode=\"none\">","group":"none","checked":["None"]}
+press Email: {"host":"email","inner":"email","innerProp":"email","code":"<mx-text-field inputmode=\"email\">","group":"email","checked":["Email"]}
+press Decimal: {"host":"decimal","inner":"decimal","innerProp":"decimal","code":"<mx-text-field inputmode=\"decimal\">","group":"decimal","checked":["Decimal"]}
+press Url: {"host":"url","inner":"url","innerProp":"url","code":"<mx-text-field inputmode=\"url\">","group":"url","checked":["Url"]}
+press Search: {"host":"search","inner":"search","innerProp":"search","code":"<mx-text-field inputmode=\"search\">","group":"search","checked":["Search"]}
+press Tel: {"host":"tel","inner":"tel","innerProp":"tel","code":"<mx-text-field inputmode=\"tel\">","group":"tel","checked":["Tel"]}
+press Numeric: {"host":"numeric","inner":"numeric","innerProp":"numeric","code":"<mx-text-field inputmode=\"numeric\">","group":"numeric","checked":["Numeric"]}
+press Text: {"host":"text","inner":"text","innerProp":"text","code":"<mx-text-field inputmode=\"text\">","group":"text","checked":["Text"]}
+press Default: {"host":null,"inner":null,"innerProp":"","code":"<mx-text-field>","group":"(absent)","checked":["Default"]}
+numeric + outlined: {"host":"numeric","inner":"numeric","innerProp":"numeric","code":"<mx-text-field inputmode=\"numeric\" outlined>","group":"numeric","checked":["Numeric"]}
+copied: ["<mx-text-field inputmode=\"numeric\" outlined>\n  <span slot=\"label\">Email</span>\n</mx-text-field>"]
+default + outlined: {"host":null,"inner":null,"innerProp":"","code":"<mx-text-field outlined>","group":"(absent)","checked":["Default"]}
+subject box and label: {"host":59.5625,"input":27.5625,"label":41.147216796875}
+variant boxes: [{"area":[392,441],"field":33,"label":[416,458.109375],"overflow":"auto"},{"area":[465,514],"field":33,"label":[489,531.109375],"overflow":"auto"}]
+typed kept: "abc"
+arrow right + space: {"host":"text","inner":"text","innerProp":"text","code":"<mx-text-field inputmode=\"text\">","group":"text","checked":["Text"]}
+distinct variant drawings: [1,9]
+width 360: {"pageScrolls":false,"area":[280,649],"heights":[40],"lastInsideBy":8,"page":7712}
+360 press None: {"host":"none","inner":"none","innerProp":"none","code":"<mx-text-field inputmode=\"none\">","group":"none","checked":["None"]}
+width 600: {"pageScrolls":false,"area":[424,649],"heights":[40],"lastInsideBy":8,"page":7085}
+width 840: {"pageScrolls":false,"area":[392,649],"heights":[40],"lastInsideBy":8,"page":7029}
+width 1280: {"pageScrolls":false,"area":[649,649],"heights":[40],"lastInsideBy":8,"page":6445}

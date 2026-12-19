@@ -6,7 +6,7 @@ import { internals } from '@ydinjs/core/element.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
@@ -315,11 +315,7 @@ describe('mx-snackbar focus order (S12)', () => {
 
     for (let step = 0; step < 3; step += 1) {
       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-      await userEvent.keyboard(
-        server.browser === 'safari'
-          ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
-          : '{Shift>}{Tab}{/Shift}',
-      );
+      await userEvent.keyboard(SHIFT_TAB);
       order.push(focusedHost());
     }
 
@@ -424,6 +420,36 @@ describe('mx-snackbar timeout (S18)', () => {
     vi.advanceTimersByTime(1);
 
     expect([before, snackbar.host.open]).toEqual([true, false]);
+  });
+
+  it('should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)', async () => {
+    const snackbar = await createSnackbar({ timeout: 4000 });
+    const closes = countCloses(snackbar);
+    const other = document.createElement('div');
+    other.popover = 'manual';
+    document.body.append(other);
+    let error: unknown;
+    other.addEventListener('beforetoggle', () => {
+      try {
+        snackbar.host.show();
+      } catch (thrown) {
+        error = thrown;
+      }
+    });
+    fakeTimers();
+    snackbar.host.show();
+    vi.advanceTimersByTime(3000);
+    other.showPopover();
+    vi.advanceTimersByTime(3999);
+    const before = snackbar.host.open;
+    vi.advanceTimersByTime(1);
+
+    expect([error, before, snackbar.host.open, closes.count]).toEqual([
+      undefined,
+      true,
+      false,
+      1,
+    ]);
   });
 
   it('should fire one close on close() at 1000 ms, and none at 4000 ms', async () => {

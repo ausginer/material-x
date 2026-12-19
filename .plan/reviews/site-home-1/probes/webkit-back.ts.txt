@@ -1,0 +1,53 @@
+/*
+ * Saved as text. To run it, copy it beside this file without `.txt`.
+ * Whether WebKit's page runs after a step back to Home when Playwright's
+ * evaluation gets no answer: the page itself posts its state to the server,
+ * with no driver. From packages/site:
+ * SITE_ENGINE=webkit node ../../.plan/reviews/site-home-1/probes/webkit-back.ts <a copy of dist>
+ * The copy's pages get the heartbeat and lose Google's links, so no request
+ * goes through Playwright's routing, which the other probes use.
+ */
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import { ENGINE, launchBrowser } from '../../../../packages/site/tests/support/site.ts';
+import { readFile, writeFile } from 'node:fs/promises';
+
+const dist = process.argv[2]!;
+const server = await serveSite(dist);
+const browser = await launchBrowser();
+const BEAT = `<script>setInterval(() => {
+  const q = document.querySelector('.recolour input:checked');
+  const t = document.querySelector('.recolour .selection');
+  fetch('/material-x/beat/' + encodeURIComponent([q && q.value, t && t.textContent.trim(), getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim()].join(' | ')));
+}, 250)</script>`;
+
+for (const path of ['', 'roadmap/', 'components/']) {
+  const file = `${dist}/${path}index.html`;
+  const html = (await readFile(file, 'utf8')).replace(/<link[^>]*https:\/\/fonts[^>]*>/g, '');
+  await writeFile(file, path === 'components/' || html.includes('/beat/') ? html : html.replace('</body>', () => BEAT + '</body>'));
+}
+
+for (const path of ['', 'roadmap/']) {
+  for (let run = 1; run <= 8; run += 1) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const target = server.url + path;
+    await page.goto(target);
+    await page.waitForTimeout(500);
+    await page.goto(server.url + 'components/');
+    await page.locator('mx-icon-button.palette').click();
+    await page.locator('#picker input[value="coral"]').click();
+    await page.waitForTimeout(300);
+    await page.goBack();
+    const start = server.requests.length;
+    const answer = await Promise.race([
+      page.evaluate(() => document.title),
+      page.waitForTimeout(4000).then(() => 'no answer'),
+    ]);
+    await page.waitForTimeout(1500);
+    const beats = server.requests.slice(start).filter((r) => r.startsWith('beat/'));
+    console.log(ENGINE, 'back to /' + path, run, '| evaluate:', answer, '| beats:', beats.length, '| last:', beats.at(-1));
+    await Promise.race([context.close(), new Promise((r) => setTimeout(r, 5000))]);
+  }
+}
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);
+process.exit();

@@ -170,15 +170,15 @@ async function findStories({ path }: Declaration): Promise<string> {
 }
 
 async function readComponents(): Promise<Components> {
-  const [states, { pages: specPages }, declarations, entries, icons] =
+  const [states, { pages: specPages }, declarations, entries, icons, sizes] =
     await Promise.all([
       readComponentStates(),
       readSpecCopy(),
       readDeclarations(),
       readContentEntries(),
       readIcons(),
+      readSizes(),
     ]);
-  const sizes = readSizes();
   const withPage = states.filter(hasPage);
 
   checkContent(entries, {

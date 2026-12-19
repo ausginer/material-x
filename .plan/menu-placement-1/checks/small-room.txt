@@ -1,0 +1,245 @@
+The list's scroll position and the menu's side, where a side has no room for three items. Read 2026-12-16 at ea90d9489, as implemented and with ../probes/small-room.patch.txt, in which the base place is at most 1px higher than the room. Playwright's builds, one engine at a time, the source restored after.
+
+Positions by ../probes/small-room.browser.test.ts.txt. Each line has the window's height, how the list got to its end, when, and the position and its largest value at once and after 500 and 1000 ms, and then the last item's box in the menu's, at 1000 ms.
+
+== as implemented, webkit
+select, 260, End, settled, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2539/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 last 246.00 to 290.00 in menu 156.00 to 260.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.01 to 238.01 in menu 104.00 to 200.01
+menu, 200, End, at once, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.01 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.01 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.01 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.00 to 238.01 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1188/1228 1188/1228 last 194.01 to 238.01 in menu 104.00 to 200.01
+
+== with the patch, webkit
+select, 260, End, settled, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.01 in menu 104.00 to 200.01
+menu, 200, position set, at once, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+
+== with the patch, firefox
+select, 260, End, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.08 to 258.08 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.07 to 258.07 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+
+== with the patch, chromium
+select, 260, End, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, End, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, position set, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, End, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, position set, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+
+== with the patch, with the pointer away too, and End 100 ms after the opening, webkit, by ../probes/fit-position.browser.test.ts.txt: at once and after 16, 60, 200, 500, 1000 and 1500 ms
+select, 260, settled, pointer away: 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, settled, pointer away: 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer on an item: 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer away: 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer on an item: 2540/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+menu, 200, settled, pointer away: 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer away: 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer on an item: 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer on an item: 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer on an item: 1228/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 1227/1228 last 155.00 to 199.00 in menu 104.00 to 200.00
+
+== the same with 0.1px in place of 1px, webkit, by ../probes/fit-position.browser.test.ts.txt: at once and after 16, 60, 200, 500, 1000 and 1500 ms
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, at once, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, at once, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, at once, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer away: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 last 215.00 to 259.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+select, 260, after 100ms, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 last 214.00 to 258.00 in menu 156.00 to 260.00
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+menu, 200, after 100ms, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 last 154.00 to 198.00 in menu 104.00 to 200.00
+
+Sides, by ../probes/small-room-sides.browser.test.ts.txt: a menu of 15 items, 136px for three, and one of 2 items, 92px, by the room below the button.
+
+== chromium, with the patch. Equal to as implemented: true
+15 items, 20px below: above, 664.00 high, 12.00 to 676.00
+15 items, 40px below: above, 656.00 high, 0.00 to 656.00
+15 items, 100px below: above, 596.00 high, 0.00 to 596.00
+15 items, 134px below: above, 562.00 high, 0.00 to 562.00
+15 items, 135px below: above, 561.00 high, 0.00 to 561.00
+15 items, 135.5px below: above, 560.50 high, 0.00 to 560.50
+15 items, 135.9px below: above, 560.09 high, 0.00 to 560.09
+15 items, 136px below: below, 136.00 high, 584.00 to 720.00
+15 items, 136.5px below: below, 136.50 high, 583.50 to 720.00
+15 items, 137px below: below, 137.00 high, 583.00 to 720.00
+15 items, 300px below: below, 300.00 high, 420.00 to 720.00
+2 items, 60px below: above, 92.00 high, 544.00 to 636.00
+2 items, 91px below: above, 92.00 high, 513.00 to 605.00
+2 items, 91.5px below: above, 92.00 high, 512.50 to 604.50
+2 items, 92px below: below, 92.00 high, 628.00 to 720.00
+2 items, 93px below: below, 92.00 high, 627.00 to 719.00
+
+== firefox, with the patch. Equal to as implemented: true
+15 items, 20px below: above, 664.00 high, 12.00 to 676.00
+15 items, 40px below: above, 656.00 high, 0.00 to 656.00
+15 items, 100px below: above, 596.00 high, 0.00 to 596.00
+15 items, 134px below: above, 562.00 high, 0.00 to 562.00
+15 items, 135px below: above, 561.00 high, 0.00 to 561.00
+15 items, 135.5px below: above, 560.50 high, 0.00 to 560.50
+15 items, 135.9px below: above, 560.10 high, 0.00 to 560.10
+15 items, 136px below: below, 136.00 high, 584.00 to 720.00
+15 items, 136.5px below: below, 136.50 high, 583.50 to 720.00
+15 items, 137px below: below, 137.00 high, 583.00 to 720.00
+15 items, 300px below: below, 300.00 high, 420.00 to 720.00
+2 items, 60px below: above, 92.00 high, 544.00 to 636.00
+2 items, 91px below: above, 92.00 high, 513.00 to 605.00
+2 items, 91.5px below: above, 92.00 high, 512.50 to 604.50
+2 items, 92px below: below, 92.00 high, 628.00 to 720.00
+2 items, 93px below: below, 92.00 high, 627.00 to 719.00
+
+== webkit, with the patch. Equal to as implemented: true
+15 items, 20px below: above, 664.00 high, 12.00 to 676.00
+15 items, 40px below: above, 656.00 high, 0.00 to 656.00
+15 items, 100px below: above, 596.00 high, 0.00 to 596.00
+15 items, 134px below: above, 562.00 high, 0.00 to 562.00
+15 items, 135px below: above, 561.00 high, 0.00 to 561.00
+15 items, 135.5px below: above, 560.50 high, 0.00 to 560.50
+15 items, 135.9px below: above, 560.09 high, 0.00 to 560.09
+15 items, 136px below: below, 136.00 high, 584.00 to 720.00
+15 items, 136.5px below: below, 136.50 high, 583.50 to 720.00
+15 items, 137px below: below, 137.00 high, 583.00 to 720.00
+15 items, 300px below: below, 300.00 high, 420.00 to 720.00
+2 items, 60px below: above, 92.00 high, 544.00 to 636.00
+2 items, 91px below: above, 92.00 high, 513.00 to 605.00
+2 items, 91.5px below: above, 92.00 high, 512.50 to 604.50
+2 items, 92px below: below, 92.00 high, 628.00 to 720.00
+2 items, 93px below: below, 92.00 high, 627.00 to 719.00
+
+The rows that exist, with the patch: tests/menu/menu, menu-anchor and menu-a11y, and tests/select/select, select-a11y and select-motion
+chromium: 245 passed | 4 skipped (249)
+firefox: 218 passed | 31 skipped (249)
+webkit: 218 passed | 31 skipped (249)
+tests/menu/menu.spec and tests/select/select.spec, chromium: 268 passed (268)

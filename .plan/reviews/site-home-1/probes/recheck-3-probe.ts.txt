@@ -1,0 +1,141 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * The third recheck's probe of the recolour controls around 360px, in Home's
+ * bar and in the popover, and of the menus that #805 places. From
+ * packages/site: SITE_ENGINE=<engine> node
+ * ../../.plan/reviews/site-home-1/probes/recheck-3-probe.ts <dist with the rule> <dist without it> <images' directory>
+ */
+import { createHash } from 'node:crypto';
+import type { Page } from 'playwright';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import { ENGINE, launchBrowser, openPage, waitForChrome } from '../../../../packages/site/tests/support/site.ts';
+
+const [rule, noRule, images] = process.argv.slice(2);
+const browser = await launchBrowser();
+const say = (...args: unknown[]) => { console.log(ENGINE, ...args); };
+const ROOTS = { bar: '.recolour', popover: '#picker' };
+const WIDTHS = [320, 340, 359, 360, 375, 599, 600, 1280];
+
+const read = (page: Page, root: string) => page.evaluate((selector) => {
+  const box = document.querySelector(selector)!;
+  const around = box.getBoundingClientRect();
+  const style = getComputedStyle(box);
+  const round = (n: number) => Math.round(n * 10) / 10;
+  const end = around.right - Number.parseFloat(style.paddingRight);
+  const buttons = [...box.querySelectorAll('mx-switch-button')].map((b) => {
+    const impl = b.shadowRoot!.querySelector('.host')!;
+    const r = impl.getBoundingClientRect();
+    const s = getComputedStyle(impl);
+    const range = document.createRange();
+    range.selectNodeContents(b);
+    return { l: r.left, r: r.right, w: round(r.width), h: round(r.height), pad: s.paddingLeft + '/' + s.paddingRight, font: s.fontSize, lines: new Set([...range.getClientRects()].filter((c) => c.width > 1).map((c) => Math.round(c.top))).size, cut: impl.scrollWidth > impl.clientWidth + 1 };
+  });
+  const rest = [...box.querySelectorAll('.swatch, .dark, mx-switch, .selection, .recolour-label')].map((e) => { const r = e.getBoundingClientRect(); return [r.left - around.left, r.top - around.top, r.width, r.height].map(round).join(); });
+  return {
+    buttons: buttons.map(({ w, h, pad, font, lines, cut }) => [w, h, pad, font, lines + ' line', cut ? 'CUT' : ''].join(' ').trim()),
+    gaps: buttons.slice(1).map((b, i) => round(b.l - buttons[i]!.r)),
+    group: round(buttons.at(-1)!.r - buttons[0]!.l),
+    pastPadding: round(buttons.at(-1)!.r - end),
+    box: [around.left, around.width, around.height].map(round).join(),
+    sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    rest: rest.join(' | '),
+  };
+}, root);
+
+type Reading = Awaited<ReturnType<typeof read>>;
+const all = new Map<string, { reading: Reading; image: string }>();
+for (const [name, dist] of [['rule', rule!], ['no rule', noRule!]] as const) {
+  const server = await serveSite(dist);
+  const { origin } = new URL(server.url);
+  for (const fonts of ['fallback', 'web']) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
+    if (fonts === 'fallback') {
+      await page.route('**/*', async (route) => { await (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()).catch(() => {}); });
+    }
+    await page.goto(server.url);
+    await waitForChrome(page);
+    await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+    if (name === 'rule') say(fonts, 'fonts loaded:', await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family))].join() || 'none'), '| menus and selects on Home:', await page.evaluate(() => { let n = 0; const walk = (r: Document | ShadowRoot) => { for (const e of r.querySelectorAll('*')) { if (/^mx-(menu|select)$/.test(e.localName)) n += 1; if (e.shadowRoot) walk(e.shadowRoot); } }; walk(document); return n; }));
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => document.querySelector('#picker:popover-open .controls mx-switch:defined'));
+    await page.waitForTimeout(600);
+    for (const [where, root] of Object.entries(ROOTS)) {
+      if (where === 'bar') { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
+      else if (!(await page.locator('#picker').evaluate((e) => e.matches(':popover-open')))) { await page.locator('mx-icon-button.palette').click(); await page.waitForTimeout(400); }
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.locator(root).evaluate((e) => { e.scrollIntoView({ block: 'center' }); });
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(400);
+        const reading = await read(page, root);
+        const shot = await page.locator(root).screenshot({ animations: 'disabled', ...(name === 'rule' && fonts === 'web' && (width === 320 || width === 360) ? { path: images + '/' + where + '-' + width + '-' + ENGINE + '.png' } : name === 'no rule' && fonts === 'web' && width === 320 ? { path: images + '/' + where + '-' + width + '-norule-' + ENGINE + '.png' } : {}) });
+        all.set([name, fonts, where, width].join(), { reading, image: createHash('sha256').update(shot).digest('hex') });
+      }
+    }
+    // Each selection, and a held press, at 320px, after every image is taken.
+    if (name === 'rule') {
+      await page.setViewportSize({ width: 320, height: 900 });
+      for (const [where, root] of Object.entries(ROOTS)) {
+        if (where === 'bar') { await page.keyboard.press('Escape'); await page.waitForTimeout(300); } else { await page.locator('mx-icon-button.palette').click(); await page.waitForTimeout(400); }
+        for (const value of ['vibrant', 'expressive', 'tonal-spot']) {
+          const button = page.locator(root + ' mx-switch-button[value="' + value + '"]');
+          const b = await button.evaluate((e) => {
+            const impl = e.shadowRoot!.querySelector('.host')!;
+            impl.scrollIntoView({ block: 'center' });
+            const r = impl.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          });
+          await page.mouse.move(b.x, b.y);
+          await page.mouse.down();
+          await page.waitForTimeout(500);
+          const active = await button.evaluate((e) => e.shadowRoot!.querySelector('.host')!.matches(':active'));
+          const held = await read(page, root);
+          await page.mouse.up();
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(700);
+          const after = await read(page, root);
+          say(fonts, where, '320px', value, 'held', active, ': group', held.group, 'past the padding', held.pastPadding, '| selected', await button.evaluate((e) => e.hasAttribute('checked')), ': group', after.group, 'past the padding', after.pastPadding, after.buttons.join('; '), after.sideways ? 'SIDEWAYS' : '');
+        }
+      }
+    }
+    await page.context().close();
+  }
+  await server.close();
+}
+for (const fonts of ['fallback', 'web']) for (const where of Object.keys(ROOTS)) for (const width of WIDTHS) {
+  const a = all.get(['rule', fonts, where, width].join())!;
+  const b = all.get(['no rule', fonts, where, width].join())!;
+  const { rest: aRest, ...aShown } = a.reading;
+  const { rest: bRest, ...bShown } = b.reading;
+  const same = JSON.stringify(a.reading) === JSON.stringify(b.reading);
+  say(fonts, where, width + 'px', JSON.stringify(aShown), '| without the rule:', same ? 'the same boxes' : JSON.stringify(bShown), '| the other controls', aRest === bRest ? 'the same' : 'MOVED', '| image', a.image === b.image ? 'the same' : 'differs');
+}
+
+// The select's menu on /components/menus/, where #805 places it.
+const server = await serveSite(rule!);
+for (const width of [320, 1280]) {
+  const page = await openPage(browser, { viewport: { width, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto(server.url + 'components/menus/');
+  await waitForChrome(page);
+  await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+  const count = await page.locator('main mx-select').count();
+  for (let i = 0; i < count; i += 1) {
+    const select = page.locator('main mx-select').nth(i);
+    if (!(await select.isVisible())) { say('menus page', width + 'px select', i, 'not visible'); continue; }
+    await select.evaluate((e) => { e.scrollIntoView({ block: 'center' }); });
+    await select.click();
+    await page.waitForTimeout(600);
+    say('menus page', width + 'px select', i, await select.evaluate((e) => {
+      const menu = e.shadowRoot!.querySelector('.menu')!;
+      const m = menu.getBoundingClientRect();
+      const f = e.getBoundingClientRect();
+      const r = (n: number) => Math.round(n * 10) / 10;
+      return JSON.stringify({ open: menu.matches(':popover-open'), field: [f.left, f.top, f.right, f.bottom].map(r), menu: [m.left, m.top, m.right, m.bottom].map(r), inWindow: m.left >= 0 && m.right <= innerWidth && m.top >= 0 && m.bottom <= innerHeight, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth });
+    }));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+  }
+  await page.context().close();
+}
+await server.close();
+await browser.close();

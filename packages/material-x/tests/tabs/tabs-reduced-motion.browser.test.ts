@@ -6,7 +6,7 @@
  * colours.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
   nextFrame,
@@ -26,16 +26,6 @@ import {
 } from './tabs.fixtures.ts';
 
 const MOTION = 'expressive.fast-spatial' as const;
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await setReducedMotion(false);
-
-    if (server.browser !== 'webkit') {
-      await commands.emulateForcedColors(false);
-    }
-  }
-});
 
 /** The indicator's running animations. */
 function animationsOf(item: HTMLElement): Animation[] {
@@ -151,7 +141,7 @@ describe('mx-tabs indicator motion', () => {
     },
   );
 
-  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
+  describe('reduced motion', { tags: ['playwright'] }, () => {
     it('should take no time', async () => {
       await setReducedMotion(true);
       const { items } = await createTabs({ selected: 0, width: 800 });
@@ -218,52 +208,58 @@ describe.each(['ltr', 'rtl'] as const)(
   },
 );
 
-describe.skipIf(
-  server.browser === 'webkit' || server.provider !== 'playwright',
-)('mx-tabs forced colors', () => {
-  it('should draw the selected indicator and the divider in CanvasText', async () => {
-    await commands.emulateForcedColors(true);
-    const { tabs, items } = await createTabs({ selected: 1 });
-    const bar = getComputedStyle(barOf(tabs));
-
-    expect([
-      getComputedStyle(indicatorOf(items[1]!)).backgroundColor,
-      bar.borderBottomStyle,
-      bar.borderBottomColor,
-    ]).toEqual([
-      resolveComputed('color', 'CanvasText'),
-      'solid',
-      resolveComputed('color', 'CanvasText'),
-    ]);
-  });
-
-  it.each([
-    ['a primary tab', {}],
-    ['a secondary tab', { variant: 'secondary' }],
-    ['a primary link tab', { kind: 'link-tabs' }],
-  ] as const)(
-    'should draw %s’s active indicator over its focus indicator',
-    async (_, options: TabsOptions) => {
+describe.skipIf(server.browser === 'webkit')(
+  'mx-tabs forced colors',
+  { tags: ['playwright'] },
+  () => {
+    it('should draw the selected indicator and the divider in CanvasText', async () => {
       await commands.emulateForcedColors(true);
-      const fixture = await createTabs({ ...options, selected: 0, width: 800 });
-      const { indicator, ring, ringBeside } =
-        await readFocusedIndicator(fixture);
+      const { tabs, items } = await createTabs({ selected: 1 });
+      const bar = getComputedStyle(barOf(tabs));
 
-      expect({ indicator, ring, ringBeside }).toEqual({
-        indicator: indicator.map(() => true),
-        ring: true,
-        ringBeside: options.variant === 'secondary' ? null : true,
-      });
-    },
-  );
+      expect([
+        getComputedStyle(indicatorOf(items[1]!)).backgroundColor,
+        bar.borderBottomStyle,
+        bar.borderBottomColor,
+      ]).toEqual([
+        resolveComputed('color', 'CanvasText'),
+        'solid',
+        resolveComputed('color', 'CanvasText'),
+      ]);
+    });
 
-  it('should draw the focus indicator', async () => {
-    await commands.emulateForcedColors(true);
-    const { tabs, items } = await createTabs({ selected: 0 });
+    it.each([
+      ['a primary tab', {}],
+      ['a secondary tab', { variant: 'secondary' }],
+      ['a primary link tab', { kind: 'link-tabs' }],
+    ] as const)(
+      'should draw %s’s active indicator over its focus indicator',
+      async (_, options: TabsOptions) => {
+        await commands.emulateForcedColors(true);
+        const fixture = await createTabs({
+          ...options,
+          selected: 0,
+          width: 800,
+        });
+        const { indicator, ring, ringBeside } =
+          await readFocusedIndicator(fixture);
 
-    await focusFirst(tabs);
-    await userEvent.keyboard('{ArrowRight}');
+        expect({ indicator, ring, ringBeside }).toEqual({
+          indicator: indicator.map(() => true),
+          ring: true,
+          ringBeside: options.variant === 'secondary' ? null : true,
+        });
+      },
+    );
 
-    expect(getComputedStyle(implOf(items[1]!)).outlineStyle).toBe('solid');
-  });
-});
+    it('should draw the focus indicator', async () => {
+      await commands.emulateForcedColors(true);
+      const { tabs, items } = await createTabs({ selected: 0 });
+
+      await focusFirst(tabs);
+      await userEvent.keyboard('{ArrowRight}');
+
+      expect(getComputedStyle(implOf(items[1]!)).outlineStyle).toBe('solid');
+    });
+  },
+);

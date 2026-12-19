@@ -1,0 +1,40 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+
+// The architect's reading of #825's proof-2, and of the select's part `support`.
+// Ran as packages/material-x/tests/zz-account.browser.test.ts, at 38c27be7c and with packages/material-x/src of 69d081abc.
+const LONG = 'Use the address that you gave us in your first letter';
+const WORD = 'Zugangsberechtigungsnachweis';
+const TRAIL = '<span slot="trail" style="display:inline-block;width:24px;height:24px"></span>';
+const round = (x: number) => Math.round(x * 100) / 100;
+const s = (slot: string, text: string) => '<span slot="' + slot + '">' + text + '</span>';
+const FIT = 'width:1000px;display:flex;align-items:start';
+const P = '<p style="margin:0">' + 'Some words of a paragraph beside the field. '.repeat(8) + '</p>';
+const CASES: Array<[string, string, string]> = [
+  ['a lone long text, select 300px', 'support', '<mx-select style="width:300px">' + s('label', 'Name') + s('support', LONG) + '<mx-option value="x">x</mx-option></mx-select>'],
+  ['a lone long text, text field 300px with a trailing icon', 'support', '<mx-text-field style="width:300px">' + s('label', 'Name') + s('support', LONG) + TRAIL + '</mx-text-field>'],
+  ['a lone long text, text field 300px, plain', 'support', '<mx-text-field style="width:300px">' + s('label', 'Name') + s('support', LONG) + '</mx-text-field>'],
+  ['beside a paragraph, multiline, Ann, with a text', 'support', '<div style="width:600px;display:flex;align-items:start"><mx-multiline-text-field value="Ann">' + s('label', 'Name') + s('support', 'At least 8 characters') + '</mx-multiline-text-field>' + P + '</div>'],
+  ['beside a paragraph, multiline, Ann, without a text', 'label', '<div style="width:600px;display:flex;align-items:start"><mx-multiline-text-field value="Ann">' + s('label', 'Name') + '</mx-multiline-text-field>' + P + '</div>'],
+  ['sized by its content, trailing icon, no text', 'trail', '<div style="' + FIT + '"><mx-text-field>' + s('label', 'Name') + TRAIL + '</mx-text-field></div>'],
+  ['sized by its content, trailing icon, a long word', 'trail', '<div style="' + FIT + '"><mx-text-field>' + s('label', 'Name') + s('support', WORD) + TRAIL + '</mx-text-field></div>'],
+  ...['', 'padding-inline-start:0', 'padding-inline-start:40px', 'padding-inline-end:0', 'padding-inline-end:40px'].map((rule): [string, string, string] => ['select 300px, long text, ::part(support) {' + rule + '}', 'support', '<style>mx-select::part(support){' + rule + '}</style><mx-select style="width:300px">' + s('label', 'Name') + s('support', LONG) + '<mx-option value="x">x</mx-option></mx-select>']),
+];
+it('reads the account', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const lines: string[] = [];
+  for (const [name, slot, html] of CASES) {
+    document.body.innerHTML = html;
+    await nextPaint();
+    const e = document.querySelector<HTMLElement>('mx-select,mx-text-field,mx-multiline-text-field')!;
+    for (const a of e.shadowRoot!.getAnimations()) a.finish();
+    await nextPaint();
+    const h = e.getBoundingClientRect(); const n = e.querySelector('[slot=' + slot + ']')!.getBoundingClientRect();
+    lines.push(name + ': element ' + round(h.width) + ' x ' + round(h.height) + ', ' + slot + ' ' + round(n.left - h.left) + ' to ' + round(n.right - h.left) + ', ' + round(n.height) + ' high');
+  }
+  await commands.writeFile('zz-out/account-' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 600000);

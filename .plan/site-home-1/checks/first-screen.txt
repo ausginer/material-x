@@ -1,0 +1,40 @@
+# HM1's rows on a page that arrives in parts, 2026-12-16, on the repair of the hero's jump.
+# The mutation puts back the form that places the shape row's room by its order
+# (checks/witnesses.ts, with MX_TEST_ENGINES set).
+
+# chromium
+== HM1: the shape row's room placed by its order, with no row kept for it
+exit 1; Tests  2 failed | 6 passed | 448 skipped (456)
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+
+# firefox
+== HM1: the shape row's room placed by its order, with no row kept for it
+exit 1; Tests  2 failed | 6 passed | 413 skipped (421)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+
+# webkit
+== HM1: the shape row's room placed by its order, with no row kept for it
+exit 1; Tests  2 failed | 6 passed | 413 skipped (421)
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+
+# probes/first-screen.ts.txt, in Chromium. "layout" counts the elements of <main> and the
+# footer whose box differs once loaded when the old form is put back.
+# "fonts" lets the page read Google's fonts with a delay of 400 ms. Each step is a change
+# between frames: the tops of the <h1>, the hero, the code card and the bar, then the count
+# of loaded fonts. "rows" is the repair, and "order" the old form.
+layout 320 346 differ from the order form: 0
+layout 360 346 differ from the order form: 0
+layout 599 346 differ from the order form: 0
+fonts rows 320 [178,491,877,1201,0] -> [178,491,877,1207,2] -> [178,491,877,1207,5] -> [178,491,877,1207,6]
+fonts rows 360 [146,461,847,1171,0] -> [146,461,847,1177,2] -> [146,461,847,1177,5] -> [146,461,847,1177,6]
+fonts rows 412 [146,428,784,1086,0] -> [146,428,784,1114,1] -> [146,428,784,1114,2] -> [146,469,825,1155,6]
+fonts rows 599 [146,401,707,1009,0] -> [146,401,707,1014,1] -> [146,401,707,1014,2] -> [146,401,707,1014,5] -> [146,401,707,1014,6]
+fonts rows 1280 [146,316,316,618,0] -> [146,316,316,623,2] -> [146,316,316,623,6]
+fonts order 320 [178,491,877,1201,0] -> [178,491,877,1207,1] -> [178,491,877,1207,2] -> [178,491,877,1207,5] -> [178,491,877,1207,6]
+fonts order 360 [146,461,847,1171,0] -> [146,461,847,1177,1] -> [146,461,847,1177,2] -> [146,461,847,1177,5] -> [146,461,847,1177,6]
+fonts order 412 [146,428,784,1086,0] -> [146,428,784,1114,2] -> [146,387,743,1073,5] -> [146,469,825,1155,6]
+fonts order 599 [146,401,707,1009,0] -> [146,401,707,1014,2] -> [146,401,707,1014,5] -> [146,401,707,1014,6]
+fonts order 1280 [146,316,316,618,0] -> [146,316,316,623,2] -> [146,316,316,623,6]

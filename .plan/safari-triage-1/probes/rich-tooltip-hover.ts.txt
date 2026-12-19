@@ -1,0 +1,24 @@
+
+// Added to rich-tooltip.spec by the last run of the triage of #210.
+const TOOLTIP_FRAMES = 0;
+
+async function tooltipFrames(): Promise<void> {
+  for (let i = 0; i < TOOLTIP_FRAMES; i += 1) {
+    await new Promise<void>((r) => {
+      requestAnimationFrame(() => r());
+    });
+  }
+}
+
+function tooltipLog(action: HTMLElement): void {
+  const native = nativeOf(action);
+  const read = () => [
+    native.matches(':hover'),
+    paintedColor(rippleOf(action), 'background-color', '::before')[3],
+  ];
+  const at0 = read();
+  const { left, top, width, height } = native.getBoundingClientRect();
+  console.warn(
+    `PROBE rich hover: ${JSON.stringify({ at0, at: [left + width / 2, top + height / 2], top: window.top!.innerHeight, connected: action.isConnected })}`,
+  );
+}

@@ -1,0 +1,175 @@
+/*
+ * The architect's probe for repo:RD-186, 2026-12-16: a theme, or the light or dark choice, that
+ * another tab stores while Home loads. Saved as text. To run it, copy it beside this file without
+ * ".txt", and from packages/site:
+ * SITE_ENGINE=<engine> node ../../.plan/site-home-1/probes/other-tab.ts <build> <variant's name>
+ *
+ * The variants are copies of packages/site/dist, built at 0f5de8c25:
+ *   base: the build as it is.
+ *   page: the head's script also writes the entry's seed and variant to the root's data attributes
+ *         when it applies the entry. The bar's inline script and controls.ts's initial selection
+ *         read them there, and not in localStorage. The picker's module is unchanged.
+ *   late: page, with the bar's inline script left as it is, so that only the modules read the root.
+ *   r7:   page, and Home's entry takes a checked seed for a pick when it differs from the seed
+ *         that is stored at that moment (the recheck's R7).
+ */
+import type { BrowserContext, Page } from 'playwright';
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+import {
+  ENGINE,
+  launchBrowser,
+} from '../../../packages/site/tests/support/site.ts';
+
+const [dist, variant] = process.argv.slice(2);
+const BAR = '.recolour';
+
+/** Holds Home's HTML before the bar, when a case asks for it. */
+let holdsHTML = false;
+let isHome = false;
+let releaseHTML = () => {};
+let heldHTML: Promise<void> = Promise.resolve();
+const server = await serveSite(dist!, undefined, {
+  splitPage: (html) => {
+    const start = html.indexOf('<section class="recolour"');
+    isHome = holdsHTML && start > 0;
+    return isHome ? [start] : [];
+  },
+  pause: async (part) => {
+    if (isHome && part === 0) await heldHTML;
+  },
+});
+const browser = await launchBrowser();
+const say = (...args: unknown[]) => {
+  console.log(ENGINE, variant, ...args);
+};
+
+/** Each state that a frame draws, in order. */
+const record = () => {
+  const states: string[] = [];
+  (window as any).__states = states;
+  const read = () => {
+    const controls = document.querySelector('.recolour .controls');
+    if (controls?.checkVisibility()) {
+      const root = getComputedStyle(document.documentElement);
+      const state = [
+        controls.querySelector(':not(:defined)') ? 'before' : 'after ',
+        [...controls.querySelectorAll<HTMLInputElement>('input:checked')].map((r) => r.value).join(),
+        controls.querySelector('.selection')!.textContent!.trim(),
+        controls.querySelector('mx-switch')!.hasAttribute('checked') ? 'switch dark' : 'switch light',
+        'page ' + root.getPropertyValue('--md-sys-color-primary').trim(),
+        root.colorScheme,
+      ].join(' | ');
+      if (states.at(-1) !== state) states.push(state);
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+};
+
+const report = async (page: Page, name: string, from: number) => {
+  const { states, stored } = await page.evaluate(() => {
+    const theme = JSON.parse(localStorage.getItem('mx-site-theme') ?? 'null');
+    return {
+      states: (window as any).__states as string[],
+      stored: (theme ? theme.seed + '/' + theme.variant : 'no theme') + ', ' + (localStorage.getItem('mx-site-scheme') ?? 'no scheme'),
+    };
+  });
+  const asked = server.requests.slice(from).filter((path) => path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path)).length;
+  say(name, '-> stored', stored, '; picker and schemes requested:', asked);
+  for (const state of states) say('     ', state);
+};
+
+/** Picks in another tab, on /components/. */
+const elsewhere = async (context: BrowserContext, seed?: string, schemeVariant?: string, presses = 0) => {
+  const other = await context.newPage();
+  await other.goto(server.url + 'components/');
+  await other.waitForFunction(() => !document.querySelector('mx-top-app-bar :not(:defined)'));
+  if (seed) {
+    await other.locator('mx-icon-button.palette').click();
+    await other.locator('#picker input[value="' + seed + '"]').click();
+    if (schemeVariant) await other.locator('#picker mx-switch-button[value="' + schemeVariant + '"]').click();
+  }
+  for (let i = 0; i < presses; i += 1) await other.locator('mx-switch-icon-button.scheme').click();
+  await other.waitForTimeout(400);
+  await other.close();
+};
+
+type Case = Readonly<{
+  name: string;
+  /** What is stored before Home loads. */
+  first?: readonly [string?, string?, number?];
+  /** A press in the bar before the modules run. */
+  early?: string;
+  /** What the other tab does while Home loads. */
+  other?: readonly [string?, string?, number?];
+  /** Presses after the upgrade, each reported. */
+  then?: readonly string[];
+}>;
+
+const settle = async (page: Page) => {
+  await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+  await page.waitForTimeout(800);
+};
+
+const run = async ({ name, first, early, other, then = [] }: Case, when: 'modules' | 'bar') => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+  const { origin } = new URL(server.url);
+  await context.route('**/*', async (route) => {
+    await (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()).catch(() => {});
+  });
+  if (first) await elsewhere(context, ...first);
+  const page = await context.newPage();
+  page.on('pageerror', (error) => { say('page error', error.message); });
+  await page.addInitScript(record);
+  let release!: () => void;
+  const held = new Promise<void>((done) => { release = done; });
+  await page.route('**/*.js', async (route) => { await held; await route.fallback().catch(() => {}); });
+  holdsHTML = when === 'bar';
+  heldHTML = new Promise<void>((done) => { releaseHTML = done; });
+  await page.goto(server.url, { waitUntil: 'commit' });
+  if (when === 'bar') {
+    // The head's script has run, and the bar hasn't arrived.
+    await page.waitForFunction(() => document.querySelector('main') && !document.querySelector('.recolour'));
+  } else {
+    await page.waitForFunction(() => (window as any).__states?.length > 0);
+  }
+  holdsHTML = false;
+  if (early) await page.locator(BAR + ' input[value="' + early + '"]').click();
+  let from = server.requests.length;
+  if (other) await elsewhere(context, ...other);
+  from = server.requests.length;
+  releaseHTML();
+  await page.waitForFunction(() => (window as any).__states?.length > 0);
+  release();
+  await settle(page);
+  await report(page, name + (other ? ' before the ' + when : ''), from);
+  for (const selector of then) {
+    if (selector === 'reload') await page.reload();
+    else await page.locator(selector).click();
+    await settle(page);
+    await report(page, '   then ' + selector, from);
+  }
+  await context.close();
+};
+
+const CASES: readonly Case[] = [
+  { name: 'nothing stored, Coral stored', other: ['coral'], then: [BAR + ' input[value="coral"]'] },
+  { name: 'nothing stored, Coral stored', other: ['coral'], then: ['mx-icon-button.palette'] },
+  { name: 'nothing stored, Coral stored', other: ['coral'], then: ['reload'] },
+  { name: 'Coral stored, reset', first: ['coral'], other: ['green'], then: [BAR + ' input[value="green"]'] },
+  { name: 'Violet Vibrant stored, Coral stored', first: ['violet', 'vibrant'], other: ['coral'] },
+  { name: 'light, dark stored', other: [undefined, undefined, 1], then: [BAR + ' mx-switch'] },
+  { name: 'dark stored, light chosen', first: [undefined, undefined, 1], other: [undefined, undefined, 1], then: [BAR + ' mx-switch'] },
+];
+
+const attempt = async (example: Case, when: 'modules' | 'bar') => {
+  await run(example, when).catch((error: Error) => { say(example.name, when, 'FAILED', error.message.slice(0, 300)); });
+};
+for (const when of ['modules', 'bar'] as const) for (const example of CASES) await attempt(example, when);
+await attempt({ name: 'Blue pressed early, Violet Vibrant stored', early: 'blue', other: ['violet', 'vibrant'] }, 'modules');
+await attempt({ name: 'Violet Vibrant stored, Blue pressed early', first: ['violet', 'vibrant'], early: 'blue' }, 'modules');
+await attempt({ name: 'Violet Vibrant stored, nothing pressed', first: ['violet', 'vibrant'] }, 'modules');
+
+await browser.close();
+await server.close();
+process.exit(0);

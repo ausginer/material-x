@@ -1,0 +1,376 @@
+# Run 2026-12-19 at 99691a7f0 in slot d, one engine at a time, with nothing else of mine running: ../probes/review-831.mjs.txt.
+# review-held: each page sends a request at its DOMContentLoaded that is never answered; review-held-idle: the same with the old wait for networkidle;
+# review-no-500, review-no-defined, review-no-wait: waitForEarlyLoads without its 500 ms, without its wait for the definitions, and with neither.
+# A copy has its own line numbers: the held copies add 6 lines before the rows, and the others remove 1 or 2 lines from waitForEarlyLoads.
+
+== no mutation
+chromium, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 1561 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1120 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1287 ms  should leave the picker's elements undefined before a press on a page that draws none
+  passed 1993 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+  passed 1974 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+  passed 1153 ms  should request neither with a stored theme
+chromium, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 1579 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1149 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1384 ms  should leave the picker's elements undefined before a press on a page that draws none
+  passed 2102 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+  passed 1977 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+  passed 1171 ms  should request neither with a stored theme
+chromium, tests/rows/review-held-idle.node.test.ts: 6 rows ran
+  failed 30008 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:345:39
+  failed 30001 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:345:39
+  failed 30000 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:370:3
+  failed 30001 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1649:5
+  failed 30001 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1649:5
+  failed 30000 ms  should request neither with a stored theme
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1654:3
+firefox, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 5428 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1984 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1749 ms  should leave the picker's elements undefined before a press on a page that draws none
+  passed 3056 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+  passed 3205 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+  passed 1881 ms  should request neither with a stored theme
+firefox, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 5641 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1989 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1759 ms  should leave the picker's elements undefined before a press on a page that draws none
+  passed 3289 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+  passed 2925 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+  passed 2050 ms  should request neither with a stored theme
+firefox, tests/rows/review-held-idle.node.test.ts: 6 rows ran
+  failed 30017 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:345:39
+  failed 30002 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:345:39
+  failed 30002 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:370:3
+  failed 30003 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1649:5
+  failed 30004 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1649:5
+  failed 30002 ms  should request neither with a stored theme
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1654:3
+webkit, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 1993 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1324 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1214 ms  should leave the picker's elements undefined before a press on a page that draws none
+  passed 2879 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+  passed 2728 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+  passed 2398 ms  should request neither with a stored theme
+webkit, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 2049 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1308 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1209 ms  should leave the picker's elements undefined before a press on a page that draws none
+  passed 2742 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+  passed 2495 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+  passed 2337 ms  should request neither with a stored theme
+webkit, tests/rows/review-held-idle.node.test.ts: 6 rows ran
+  failed 30004 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:345:39
+  failed 30001 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:345:39
+  failed 30001 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:370:3
+  failed 30000 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1649:5
+  failed 30001 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1649:5
+  failed 30000 ms  should request neither with a stored theme
+    Error: Test timed out in 30000ms. | review-held-idle.node.test.ts:1654:3
+== the picker's module imported at the top of chrome.ts
+chromium, tests/rows/picker.node.test.ts: 6 rows ran
+  failed 1393 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:358:11
+  failed 1177 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:358:11
+  failed 1241 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: expected [ 'mx-connected-button-group', …(2) ] to deeply equal [] | picker.node.test.ts:372:8
+  failed 1100 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1042 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1055 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+chromium, tests/rows/review-held.node.test.ts: 6 rows ran
+  failed 1403 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:364:11
+  failed 1217 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:364:11
+  failed 1141 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: expected [ 'mx-connected-button-group', …(2) ] to deeply equal [] | review-held.node.test.ts:378:8
+  failed 1171 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1067 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1105 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+firefox, tests/rows/picker.node.test.ts: 6 rows ran
+  failed 2444 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:358:11
+  failed 1320 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:358:11
+  failed 1173 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: expected [ 'mx-connected-button-group', …(2) ] to deeply equal [] | picker.node.test.ts:372:8
+  failed 1250 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1281 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1265 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+firefox, tests/rows/review-held.node.test.ts: 6 rows ran
+  failed 2614 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:364:11
+  failed 1512 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:364:11
+  failed 1218 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: expected [ 'mx-connected-button-group', …(2) ] to deeply equal [] | review-held.node.test.ts:378:8
+  failed 1144 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1199 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1242 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+webkit, tests/rows/picker.node.test.ts: 6 rows ran
+  failed 1498 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:358:11
+  failed 1007 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:358:11
+  failed 1181 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: expected [ 'mx-connected-button-group', …(2) ] to deeply equal [] | picker.node.test.ts:372:8
+  failed 1679 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1578 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1797 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+webkit, tests/rows/review-held.node.test.ts: 6 rows ran
+  failed 1533 ms  should request neither the picker's script nor the schemes on /components/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:364:11
+  failed 1040 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:364:11
+  failed 1085 ms  should leave the picker's elements undefined before a press on a page that draws none
+    Error: expected [ 'mx-connected-button-group', …(2) ] to deeply equal [] | review-held.node.test.ts:378:8
+  failed 1688 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1806 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1797 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.Dy3xQ4p9.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+== the picker's module imported at the top of Home's entry
+chromium, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 1189 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 995 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 994 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1075 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1109 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1165 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.DAqjPujL.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+chromium, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 1262 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1032 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1060 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1096 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1079 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1140 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.DAqjPujL.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+firefox, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 4955 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1953 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1909 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1739 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 2047 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 2802 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.DAqjPujL.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+firefox, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 5295 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1857 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 2045 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1793 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 2155 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 2560 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.DAqjPujL.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+webkit, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 1419 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1159 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1250 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 2572 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1997 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1691 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.DAqjPujL.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+webkit, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 1637 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1163 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1347 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 2392 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 2064 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 2059 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.DAqjPujL.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+== Home's entry imports the picker's module 200 ms after the page's elements are defined
+chromium, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 1792 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1419 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1466 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1433 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1420 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1279 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+chromium, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 1758 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1371 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1478 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1480 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1404 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1300 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+chromium, tests/rows/review-no-500.node.test.ts: 6 rows ran
+  passed 1277 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 672 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 908 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 2133 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-500.node.test.ts:1628:30
+  failed 1486 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-500.node.test.ts:1628:30
+  passed 803 ms  should request neither with a stored theme
+chromium, tests/rows/review-no-defined.node.test.ts: 6 rows ran
+  passed 1817 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1287 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1515 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1522 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-defined.node.test.ts:1619:30
+  failed 1314 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-defined.node.test.ts:1619:30
+  failed 1210 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-defined.node.test.ts:1659:67
+chromium, tests/rows/review-no-wait.node.test.ts: 6 rows ran
+  passed 1343 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 703 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 796 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1959 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-wait.node.test.ts:1627:30
+  failed 1473 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-wait.node.test.ts:1627:30
+  passed 879 ms  should request neither with a stored theme
+firefox, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 4680 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1402 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1617 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1619 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1602 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 1395 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+firefox, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 4226 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1575 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1392 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1662 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1746 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 1637 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+firefox, tests/rows/review-no-500.node.test.ts: 6 rows ran
+  passed 3124 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1256 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1276 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1033 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-500.node.test.ts:1619:30
+  failed 1648 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-500.node.test.ts:1628:30
+  failed 1208 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-500.node.test.ts:1659:67
+firefox, tests/rows/review-no-defined.node.test.ts: 6 rows ran
+  passed 4193 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1642 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1343 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1751 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-defined.node.test.ts:1619:30
+  failed 1729 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-defined.node.test.ts:1619:30
+  failed 1590 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-defined.node.test.ts:1659:67
+firefox, tests/rows/review-no-wait.node.test.ts: 6 rows ran
+  passed 3824 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 860 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1005 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 1216 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-wait.node.test.ts:1618:30
+  failed 1131 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-wait.node.test.ts:1618:30
+  failed 1351 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-wait.node.test.ts:1658:67
+webkit, tests/rows/picker.node.test.ts: 6 rows ran
+  passed 2349 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1224 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1388 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 3063 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 2331 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | picker.node.test.ts:1620:30
+  failed 3177 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | picker.node.test.ts:1660:67
+webkit, tests/rows/review-held.node.test.ts: 6 rows ran
+  passed 2244 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1215 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1383 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 3231 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 3024 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-held.node.test.ts:1626:30
+  failed 2459 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-held.node.test.ts:1666:67
+webkit, tests/rows/review-no-500.node.test.ts: 6 rows ran
+  passed 1618 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 827 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 631 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 2879 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-500.node.test.ts:1619:30
+  failed 2476 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-500.node.test.ts:1619:30
+  failed 2722 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-500.node.test.ts:1659:67
+webkit, tests/rows/review-no-defined.node.test.ts: 6 rows ran
+  passed 2042 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 1205 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 1221 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 3197 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-defined.node.test.ts:1619:30
+  failed 2870 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-defined.node.test.ts:1619:30
+  failed 2979 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-defined.node.test.ts:1659:67
+webkit, tests/rows/review-no-wait.node.test.ts: 6 rows ran
+  passed 1832 ms  should request neither the picker's script nor the schemes on /components/ before a press
+  passed 777 ms  should request neither the picker's script nor the schemes on /roadmap/ before a press
+  passed 681 ms  should leave the picker's elements undefined before a press on a page that draws none
+  failed 2937 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-wait.node.test.ts:1618:30
+  failed 2113 ms  should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+    AssertionError: expected 1 to be +0 // Object.is equality | review-no-wait.node.test.ts:1618:30
+  failed 2757 ms  should request neither with a stored theme
+    AssertionError: expected [ '_astro/picker.CEYF2TA6.js' ] to deeply equal [] | review-no-wait.node.test.ts:1658:67

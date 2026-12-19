@@ -41,6 +41,10 @@ const BUTTON = '<mx-button slot="trail">Two bits</mx-button>';
 const WIDER_BUTTON = '<mx-button slot="trail">A button, 130</mx-button>';
 const WIDE_BUTTON =
   '<mx-button slot="trail">A button with a label that is very wide</mx-button>';
+/** A control of a page's own, which can get narrower. */
+const PAGE_BUTTON =
+  '<button slot="trail">A button with a label that is very wide</button>';
+const SEVERAL_WORDS = 'A button of several words';
 const FIXED =
   '<span slot="trail" style="display: block; inline-size: 120px; block-size: 24px"></span>';
 const FIXED_200 =
@@ -169,28 +173,11 @@ function lines(element: Element): number {
   const range = document.createRange();
   range.selectNodeContents(element);
 
-  return linesOf(range);
-}
-
-function linesOf(range: Range): number {
   return new Set(
     [...range.getClientRects()]
       .filter(({ width }) => width > 0)
       .map(({ top }) => Math.round(top)),
   ).size;
-}
-
-/** The number of lines that each word of `element`'s text is laid out in. */
-function linesOfWords(element: Element): readonly number[] {
-  const text = element.firstChild!;
-
-  return [...text.textContent!.matchAll(/\S+/gu)].map(({ index, 0: word }) => {
-    const range = document.createRange();
-    range.setStart(text, index);
-    range.setEnd(text, index + word.length);
-
-    return linesOf(range);
-  });
 }
 
 /** Where a box starts and ends, from the item's start in its direction. */
@@ -236,13 +223,16 @@ describe.each(SETTINGS)('$tag texts in $direction', ({ tag, direction }) => {
   });
 
   it.each([
-    ['beside a video', VIDEO, WIDER_BUTTON],
-    ['beside a large video', LARGE_VIDEO, BUTTON],
-    ['beside a large video', LARGE_VIDEO, WIDER_BUTTON],
+    ['beside a video', VIDEO],
+    ['beside a large video', LARGE_VIDEO],
   ])(
-    'should leave the label room for a control %s: %s%s',
-    async (_, lead, control) => {
-      const item = await createItem(tag, direction, `${lead}Label${control}`);
+    "should leave the label room for a control of the page's own %s",
+    async (_, lead) => {
+      const item = await createItem(
+        tag,
+        direction,
+        `${lead}Label${PAGE_BUTTON}`,
+      );
 
       expect(partOf(item, 'content').width).toBeGreaterThanOrEqual(
         contentSize(item) * LABEL_PART - SUBPIXEL,
@@ -252,7 +242,7 @@ describe.each(SETTINGS)('$tag texts in $direction', ({ tag, direction }) => {
 
   it.each([
     ['a long text', trail(LONG)],
-    ['a wide button', WIDE_BUTTON],
+    ["a wide button of the page's own", PAGE_BUTTON],
   ])('should take at most half of the item with %s', async (_, child) => {
     const item = await createItem(tag, direction, `Label${child}`);
 
@@ -364,6 +354,47 @@ describe.each(SETTINGS)('$tag texts in $direction', ({ tag, direction }) => {
     },
   );
 
+  // The button is wider than half of the item.
+  it.each(['trail', 'actions'])(
+    'should keep the width and one line of a button of several words in %s, inside the item',
+    async (slot) => {
+      const html = `Label<mx-button slot="${slot}">${SEVERAL_WORDS}</mx-button>`;
+      const item = await createItem(tag, direction, html);
+      const wide = await createItem(tag, direction, html, 1000);
+      const button = childrenOf(item, slot)[0]!.getBoundingClientRect();
+      const outer = item.element.getBoundingClientRect();
+
+      expect({
+        width: button.width,
+        lines: lines(item.element.querySelector('mx-button')!),
+        isInside:
+          button.left >= outer.left - SUBPIXEL &&
+          button.right <= outer.right + SUBPIXEL,
+      }).toEqual({
+        width: childrenOf(wide, slot)[0]!.getBoundingClientRect().width,
+        lines: 1,
+        isInside: true,
+      });
+    },
+  );
+
+  it('should keep the width of a control of 200 px in actions, inside the item', async () => {
+    const item = await createItem(
+      tag,
+      direction,
+      'Label<button slot="actions" style="inline-size: 200px">Send</button>',
+    );
+    const control = childrenOf(item, 'actions')[0]!.getBoundingClientRect();
+    const outer = item.element.getBoundingClientRect();
+
+    expect({
+      width: control.width,
+      isInside:
+        control.left >= outer.left - SUBPIXEL &&
+        control.right <= outer.right + SUBPIXEL,
+    }).toEqual({ width: 200, isInside: true });
+  });
+
   it('should keep a fixed child wider than half of the item in it', async () => {
     expect(
       past(await createItem(tag, direction, `Label${FIXED_200}`)),
@@ -385,7 +416,7 @@ describe.each(SETTINGS)('$tag texts in $direction', ({ tag, direction }) => {
   });
 });
 
-// A control's label breaks between its words and not inside them.
+// A button's label stays on one line, and the button keeps its width.
 describe.each(
   SETTINGS.filter(({ tag }) => tag !== 'mx-list-link-item').flatMap((setting) =>
     [240, 280, 300].map((width) => ({ ...setting, width })),
@@ -408,19 +439,15 @@ describe.each(
       });
     });
 
-    it('should break a button of two words between them', async () => {
+    it('should keep one line of a button of two words', async () => {
       const item = await createItem(
         tag,
         direction,
         `${VIDEO}Label<mx-button slot="trail">Two words</mx-button>`,
         width,
       );
-      const button = item.element.querySelector('mx-button')!;
 
-      expect({
-        hasAtMostTwoLines: lines(button) <= 2,
-        words: linesOfWords(button),
-      }).toEqual({ hasAtMostTwoLines: true, words: [1, 1] });
+      expect(lines(item.element.querySelector('mx-button')!)).toBe(1);
     });
   },
 );

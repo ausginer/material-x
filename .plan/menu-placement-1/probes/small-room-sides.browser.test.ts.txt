@@ -1,0 +1,17 @@
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const lines: string[] = [];
+it('probe', async () => {
+  await page.viewport(1280, 720);
+  for (const [count, rooms] of [[15, [20, 40, 100, 134, 135, 135.5, 135.9, 136, 136.5, 137, 300]], [2, [60, 91, 91.5, 92, 93]]] as const) for (const room of rooms) {
+    document.body.innerHTML = '<button style="position: fixed; block-size: 24px; left: 20px; top: ' + (720 - room - 24) + 'px" popovertarget="m">More</button><mx-menu id="m">' + Array.from({ length: count }, (_, i) => '<mx-menu-item>Item ' + i + '</mx-menu-item>').join('') + '</mx-menu>';
+    await nextFrame();
+    const menu = document.querySelector<HTMLElement>('mx-menu')!; const button = document.querySelector('button')!;
+    menu.showPopover({ source: button }); await settleAnimations(menu); await nextFrame();
+    const m = menu.getBoundingClientRect(); const b = button.getBoundingClientRect();
+    lines.push(count + ' items, ' + room + 'px below: ' + (m.top >= b.bottom - 1 ? 'below' : 'above') + ', ' + m.height.toFixed(2) + ' high, ' + m.top.toFixed(2) + ' to ' + m.bottom.toFixed(2));
+  }
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+}, 100000);

@@ -1,0 +1,92 @@
+# The rule for the recolour bar at 320px, read on 2026-12-17
+
+Read on the merge of origin/main at 634b369b1 into repo/site-home-1 (d588fa952), with the rule
+of picker/controls.styles.css. core, tproc and material-x were built on the merge, and each run built the site.
+
+## 1. HM10 with the rule, in the three engines
+
+MX_TEST_ENGINES=chromium,firefox,webkit just test tests/rows/home.node.test.ts -t HM10
+
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts -t HM10 --reporter=verbose
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 736ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 643ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 671ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 2217ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 760ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 2398ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 534ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 627ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 1219ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 669ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 2335ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 626ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 1089ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 1049ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 2515ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 1105ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 821ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 1016ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 2611ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 979ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 673ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 615ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 680ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 521ms
+ Test Files  3 passed (3)
+      Tests  24 passed | 156 skipped (180)
+
+## 2. HM10 with the rule removed, in the three engines
+
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts -t HM10 --reporter=verbose
+ × |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 944ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 828ms
+ × |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 2719ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 923ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 1118ms
+ × |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px 3327ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 811ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 3002ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 895ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px 1914ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 781ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 1522ms
+ ✓ |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 941ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px 2892ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 1446ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 1163ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 1428ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px 3341ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 1042ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 320px 969ms
+ ✓ |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 1026ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 599px 913ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 840px 786ms
+ ✓ |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep /get-started/ in the window, and each band's content in the band, at 1280px 732ms
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px
+AssertionError: expected [ 'div > div.controls', …(1) ] to deeply equal []
++   "div > div.controls",
++   "mx-connected-button-group > mx-connected-button-group.",
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px
+AssertionError: expected [ 'div > div.controls', …(1) ] to deeply equal []
++   "div > div.controls",
++   "mx-connected-button-group > mx-connected-button-group.",
+ FAIL  |rows| tests/rows/home.node.test.ts:742 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px
+AssertionError: expected [ 'div > div.controls', …(1) ] to deeply equal []
++   "div > div.controls",
++   "mx-connected-button-group > mx-connected-button-group.",
+ Test Files  3 failed (3)
+      Tests  3 failed | 21 passed | 156 skipped (180)
+
+## 3. Home, the picker, the code card and the components, with the rule, in Chromium
+
+ Test Files  4 passed (4)
+      Tests  242 passed (242)
+
+## 4. The variants' buttons in the bar and in the popover, with the rule, in Chromium
+
+pastPadding: the last button's end past the box's padding edge (negative: inside). Each width is read
+100 ms after the window's resize.
+
+320 [{"q":".recolour","n":3,"group":233,"widths":[82.6,61.9,84.5],"h":[40,40,40],"pastPadding":-15},{"q":"#picker","n":3,"group":233,"widths":[82.6,61.9,84.5],"h":[40,40,40],"pastPadding":-39}]
+359 [{"q":".recolour","n":3,"group":233,"widths":[82.6,61.9,84.5],"h":[40,40,40],"pastPadding":-54},{"q":"#picker","n":3,"group":233,"widths":[82.6,61.9,84.5],"h":[40,40,40],"pastPadding":-78}]
+360 [{"q":".recolour","n":3,"group":281.4,"widths":[98.8,78,100.6],"h":[40,40,40],"pastPadding":-6.6},{"q":"#picker","n":3,"group":281.4,"widths":[98.8,78,100.6],"h":[40,40,40],"pastPadding":-30.6}]

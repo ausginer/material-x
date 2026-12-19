@@ -7,7 +7,7 @@
  * it doesn't. Reduced motion keeps the durations.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { setReducedMotion } from '../browser.ts';
 import { createDialog, open, type Dialog } from './dialog.fixtures.ts';
 
@@ -94,13 +94,6 @@ function fades(motion: Motion): Transition[] {
   }));
 }
 
-async function reduceMotion(): Promise<void> {
-  await setReducedMotion(true);
-  onTestFinished(async () => {
-    await setReducedMotion(false);
-  });
-}
-
 describe('mx-dialog fade (D18)', () => {
   it('should fade the dialog and its backdrop in on opening, and animate nothing else', async () => {
     const dialog = await createDialog();
@@ -143,24 +136,28 @@ describe('mx-dialog fade (D18)', () => {
     },
   );
 
-  it('should keep the durations under reduced motion', async () => {
-    await reduceMotion();
-    const dialog = await createDialog();
-    dialog.host.showModal();
-    const entered = transitions(dialog);
-    await Promise.all(
-      dialog.host
-        .shadowRoot!.getAnimations()
-        .map(async (animation) => await animation.finished),
-    );
-    dialog.host.close();
-    const closed = getComputedStyle(dialog.dialog).transitionDuration;
+  it(
+    'should keep the durations under reduced motion',
+    { tags: ['playwright'] },
+    async () => {
+      await setReducedMotion(true);
+      const dialog = await createDialog();
+      dialog.host.showModal();
+      const entered = transitions(dialog);
+      await Promise.all(
+        dialog.host
+          .shadowRoot!.getAnimations()
+          .map(async (animation) => await animation.finished),
+      );
+      dialog.host.close();
+      const closed = getComputedStyle(dialog.dialog).transitionDuration;
 
-    expect([entered, closed]).toEqual([
-      fades(ENTER),
-      Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
-    ]);
-  });
+      expect([entered, closed]).toEqual([
+        fades(ENTER),
+        Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
+      ]);
+    },
+  );
 });
 
 describe.runIf(TRANSITIONS_OVERLAY)('mx-dialog exit (D18)', () => {

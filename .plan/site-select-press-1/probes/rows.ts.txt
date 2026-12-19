@@ -1,0 +1,124 @@
+/**
+ * The witness of #826's property, in the two rows themselves: CC14's row of
+ * /components/menus/ and CG4's row, each 60 times in Chromium with the CPU
+ * throttled 4 times. Run it from the worktree's root:
+ *
+ *   node <this file, as rows.ts>
+ *
+ * It copies tests/rows/components.node.test.ts beside itself, as it is and
+ * without the repair, runs the copies and deletes them. A copy changes only
+ * this:
+ * - each page is throttled, and records where the page is when the select is
+ *   pressed and each other place that a scroll brings it to until the option's
+ *   press ends;
+ * - the two rows run 60 times, and CG4's reads the menus page alone;
+ * - the option's press ends after 8 s instead of at the row's end, its outcome
+ *   is counted, and the row fails unless the press sets `pear` and the page
+ *   stays in place.
+ */
+import { spawn } from 'node:child_process';
+import { readFile, rm, writeFile } from 'node:fs/promises';
+import { basename, resolve } from 'node:path';
+
+const SITE = resolve('packages/site');
+const ROWS = resolve(SITE, 'tests/rows');
+const REPAIR = ", { scroll: 'none' })(page)";
+
+function replaceOnce(text: string, old: string, next: string): string {
+  if (text.split(old).length !== 2) {
+    throw new Error('not found once: ' + old);
+  }
+  return text.replace(old, () => next);
+}
+
+const repaired = [
+  // The throttle and the record, before the page's load.
+  [
+    '  await page.context().route(\n',
+    `  await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.addInitScript(() => {
+    const places: number[] = [];
+    Object.defineProperty(window, '__places', { value: places });
+    addEventListener('click', ({ target }) => {
+      if (places.length === 0 && (target as Element).closest('.playground-instance mx-select')) {
+        places.push(scrollY);
+      }
+    }, true);
+    addEventListener('scroll', () => {
+      if (places.length > 0 && places.at(-1) !== scrollY) {
+        places.push(scrollY);
+      }
+    }, true);
+  });
+  await page.context().route(
+`,
+  ],
+  [
+    "        await pressOn('mx-option', 1" + REPAIR + ';\n',
+    `        page.setDefaultTimeout(8000);
+        const pressed = await pressOn('mx-option', 1${REPAIR}.then(() => true, () => false);
+        page.setDefaultTimeout(30_000);
+        const read = await page.evaluate(() => {
+          const places = (window as unknown as { __places: number[] }).__places;
+          const select = document.querySelector('.playground-instance mx-select')!;
+          return {
+            start: places[0],
+            moved: places.length !== 1 || places[0] !== scrollY,
+            value: select.getAttribute('value'),
+            open: select.shadowRoot!.querySelector('.menu')!.matches(':popover-open'),
+          };
+        });
+        const outcome = \`\${expect.getState().currentTestName!.slice(0, 4).replace(':', '')}: \${pressed ? 'pressed ' + read.value : 'hung, menu ' + (read.open ? 'open' : 'closed')}, page \${read.moved ? 'scrolled' : 'in place at ' + read.start}\`;
+        OUTCOMES[outcome] = (OUTCOMES[outcome] ?? 0) + 1;
+        expect(outcome).toMatch(/: pressed pear, page in place at \\d/u);
+`,
+  ],
+  [
+    'const INSTANCE_PRESSES: ',
+    `const OUTCOMES: Record<string, number> = {};
+afterAll(async () => {
+  const { writeFile } = await import('node:fs/promises');
+  await writeFile(import.meta.filename + '.json', JSON.stringify(OUTCOMES, null, 2));
+});
+const INSTANCE_PRESSES: `,
+  ],
+  [
+    'for (const [name, presses] of Object.entries(INSTANCE_PRESSES)) {',
+    "for (const [name, presses] of Array.from({ length: 60 }, () => ['menus', INSTANCE_PRESSES['menus']!] as const)) {",
+  ],
+  [
+    `        'components/',
+        ...withPage.map(({ address }) => \`\${address}/\`),`,
+    "        'components/menus/',",
+  ],
+  [
+    '  it("should name every icon in each page\'s font request, on load, after each choice',
+    '  it.each(Array.from({ length: 60 }, (_, run) => run))("should name every icon in each page\'s font request, on load, after each choice',
+  ],
+].reduce(
+  (text, [old, next]) => replaceOnce(text, old!, next!),
+  await readFile(resolve(ROWS, 'components.node.test.ts'), 'utf8'),
+);
+const copies = {
+  repaired,
+  unrepaired: replaceOnce(repaired, REPAIR, ')(page)'),
+};
+const files = Object.entries(copies).map(
+  ([name, text]) => [resolve(ROWS, `zz-press-${name}.node.test.ts`), text] as const,
+);
+
+try {
+  await Promise.all(files.map(([file, text]) => writeFile(file, text)));
+  await new Promise((done) => {
+    spawn(
+      'aube',
+      ['exec', '--', 'vitest', 'run', '-c', 'vitest.config.ts', '--project', 'rows', '--no-file-parallelism', ...files.map(([file]) => file), '-t', 'CC14.*/components/menus/|CG4'],
+      { cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: 'chromium' }, stdio: 'inherit' },
+    ).on('close', done);
+  });
+  for (const [file] of files) {
+    console.log(basename(file), await readFile(file + '.json', 'utf8'));
+  }
+} finally {
+  await Promise.all(files.flatMap(([file]) => [rm(file), rm(file + '.json', { force: true })]));
+}

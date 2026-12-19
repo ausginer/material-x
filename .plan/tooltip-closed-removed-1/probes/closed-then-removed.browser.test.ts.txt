@@ -1,0 +1,159 @@
+import { commands, server } from 'vitest/browser';
+import { afterEach, expect, it } from 'vitest';
+import '../../src/button/button.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/search/search-view.ts';
+import '../../src/snackbar/snackbar.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+// What a tooltip that closes tells the page when it then leaves the document,
+// or shows again, before its popover's `toggle`. `closes` counts the host's
+// `close`, and `toggles` the popover's `toggle` events, old state to new.
+
+type Tip = HTMLElement & { open: boolean; show: () => void; close: () => void };
+const ANCHOR = '<button>Save</button>';
+const TEXT = '<span slot="supporting-text">Text</span>';
+
+const settled = async () => {
+  for (let i = 0; i < 4; i++) {
+    await nextFrame();
+    await new Promise((resolve) => { setTimeout(resolve, 20); });
+  }
+};
+
+async function create(tag: string, attrs = '', extra = ''): Promise<Tip> {
+  const box = document.createElement('div');
+  box.style.cssText = 'padding: 120px';
+  box.innerHTML = `<${tag} ${attrs}>${ANCHOR}${TEXT}${extra}</${tag}>`;
+  document.body.append(box);
+  await nextFrame();
+  return box.firstElementChild as Tip;
+}
+
+function watch(host: Tip) {
+  const read = { closes: 0, toggles: [] as string[] };
+  host.addEventListener('close', () => { read.closes += 1; });
+  host.shadowRoot!.querySelector('[popover]')!.addEventListener('toggle', (event) => {
+    const { oldState, newState } = event as ToggleEvent;
+    read.toggles.push(`${oldState}>${newState}`);
+  });
+  return read;
+}
+
+const press = async (element: Element) => {
+  const { x, y, width, height } = element.getBoundingClientRect();
+  await commands.pointerPress(x + width / 2, y + height / 2);
+  await commands.pointerRelease();
+};
+
+const log = (name: string, value: unknown) => {
+  console.log(`READ ${server.browser} ${name} ${JSON.stringify(value)}`);
+};
+
+afterEach(() => { document.body.replaceChildren(); });
+
+const KINDS = [
+  ['mx-tooltip', ''],
+  ['mx-rich-tooltip', ''],
+  ['mx-rich-tooltip', 'persistent'],
+] as const;
+
+const ACTS: ReadonlyArray<[string, (host: Tip) => void | Promise<void>]> = [
+  ['close', (h) => { h.close(); }],
+  ['close, remove', (h) => { h.close(); h.remove(); }],
+  ['close, remove in a microtask', async (h) => { h.close(); await Promise.resolve(); h.remove(); }],
+  ['close, remove the parent', (h) => { const p = h.parentElement!; h.close(); p.remove(); }],
+  ['close, remove, append', (h) => { const p = h.parentElement!; h.close(); h.remove(); p.append(h); }],
+  ['close, show', (h) => { h.close(); h.show(); }],
+  ['close, show, close', (h) => { h.close(); h.show(); h.close(); }],
+  ['remove', (h) => { h.remove(); }],
+  ['remove, append', (h) => { const p = h.parentElement!; h.remove(); p.append(h); }],
+];
+
+it.each(KINDS)('%s %s', async (tag, attrs) => {
+  for (const [name, act] of ACTS) {
+    const host = await create(tag, attrs);
+    host.show();
+    await settled();
+    const read = watch(host);
+    await act(host);
+    await settled();
+    log(`${tag} ${attrs} | ${name}`, { ...read, open: host.open });
+    document.body.replaceChildren();
+  }
+  expect(true).toBe(true);
+}, 60_000);
+
+it('a second tooltip closes the first, and the page removes the first in that task', async () => {
+  const first = await create('mx-tooltip');
+  const second = await create('mx-tooltip');
+  first.show();
+  await settled();
+  const read = watch(first);
+  second.show();
+  first.remove();
+  await settled();
+  log('replaced, removed', read);
+  expect(true).toBe(true);
+});
+
+it('a real click on an action that closes the tooltip and removes it', async () => {
+  const host = await create('mx-rich-tooltip', 'persistent', '<mx-button slot="action" color="text">Got it</mx-button>');
+  host.show();
+  await settled();
+  const read = watch(host);
+  const action = host.querySelector('mx-button')!;
+  let clicks = 0;
+  action.addEventListener('click', () => { clicks += 1; host.close(); host.remove(); });
+  await press(action.shadowRoot!.querySelector('.host')!);
+  await settled();
+  log('action closes and removes', { ...read, clicks });
+  expect(true).toBe(true);
+});
+
+it('a real click on a page button outside, whose click removes the tooltip', async () => {
+  const host = await create('mx-rich-tooltip', 'persistent');
+  const outside = document.createElement('button');
+  outside.textContent = 'Outside';
+  outside.style.cssText = 'position: fixed; inset-block-end: 0; inset-inline-start: 0';
+  document.body.append(outside);
+  host.show();
+  await settled();
+  const read = watch(host);
+  const atClick: unknown[] = [];
+  outside.addEventListener('click', () => { atClick.push(host.open, read.closes); host.remove(); });
+  await press(outside);
+  await settled();
+  log('light dismiss, removed in the click', { ...read, openAndClosesAtClick: atClick });
+  expect(true).toBe(true);
+});
+
+it('the other components that fire close', async () => {
+  const cases: ReadonlyArray<[string, string, (h: any) => void]> = [
+    ['mx-dialog', '<mx-dialog aria-label="D"><p>Text</p></mx-dialog>', (h) => h.showModal()],
+    ['mx-search-view', '<mx-search-view aria-label="S"></mx-search-view>', (h) => h.showModal()],
+    ['mx-snackbar', '<mx-snackbar>Saved</mx-snackbar>', (h) => h.show()],
+  ];
+  for (const [name, html, open] of cases) {
+    for (const [act, run] of [
+      ['close, remove', (h: any) => { h.close(); h.remove(); }],
+      ['close, show', (h: any) => { h.close(); open(h); }],
+      ['remove', (h: any) => { h.remove(); }],
+    ] as const) {
+      document.body.innerHTML = html;
+      await nextFrame();
+      const host = document.body.firstElementChild as any;
+      open(host);
+      await settled();
+      let closes = 0;
+      host.addEventListener('close', () => { closes += 1; });
+      run(host);
+      await settled();
+      log(`${name} | ${act}`, { closes, open: host.open });
+      document.body.replaceChildren();
+    }
+  }
+  expect(true).toBe(true);
+}, 60_000);

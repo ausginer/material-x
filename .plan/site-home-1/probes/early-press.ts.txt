@@ -1,0 +1,126 @@
+// Saved as text. The architect's probe for repo:RD-184, 2026-12-16: a press on a control of Home's
+// recolour bar before its elements upgrade, and the seed that the browser restores by itself.
+// Run with node, with SITE_ENGINE set: early-press.ts <build> <variant's name> [a case's first words]
+//
+// The four variants are copies of packages/site/dist, with a12a53dbc's picker, Home entry and script:
+//   base: the build as it is.
+//   off:  in index.html, autocomplete="off" on each radio of the bar (name="bar-seed"). Not read alone.
+//   pick: in Home's entry, before bindControls(bar): when the checked seed isn't the stored
+//         selection's, it becomes the selection with the variant in effect, and loadPicker() runs.
+//   both: off and pick.
+//   pick's code, in the built entry, where `sel` is controls.ts's `selection`, `e` is bindControls
+//   and `t` is loadPicker:
+//     var pk=n.querySelector('.seeds input:checked').value; var isPick=pk!==sel.value.seed;
+//     if(isPick) sel.value={seed:pk,variant:sel.value.variant}; e(n); if(isPick) t();
+import { cp, readFile, writeFile, readdir } from 'node:fs/promises';
+import type { Page } from 'playwright';
+import { serveSite } from '/workspaces/worktrees/b/packages/site/tests/support/serve.ts';
+import { ENGINE, launchBrowser } from '/workspaces/worktrees/b/packages/site/tests/support/site.ts';
+import { refuseOtherOrigins } from '/workspaces/worktrees/b/packages/site/tests/support/snapshot.ts';
+const [dist, variant, only] = process.argv.slice(2);
+const server = await serveSite(dist!);
+const browser = await launchBrowser();
+const say = (...a: unknown[]) => console.log(ENGINE, variant, ...a);
+const record = () => {
+  const states: string[] = []; (window as any).__states = states;
+  const read = () => {
+    const controls = document.querySelector('.recolour .controls');
+    if (controls?.checkVisibility()) {
+      const s = [
+        controls.querySelector(':not(:defined)') ? 'before' : 'after',
+        [...controls.querySelectorAll<HTMLInputElement>('input:checked')].map((r) => r.value).join(),
+        [...controls.querySelectorAll('mx-switch-button[checked]')].map((r) => r.getAttribute('value')).join(),
+        controls.querySelector('mx-switch')!.hasAttribute('checked') ? 'dark' : 'light',
+        controls.querySelector('.selection')!.textContent!.trim(),
+        getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim(),
+      ].join(' | ');
+      if (states.at(-1) !== s) states.push(s);
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+};
+const answer = async <T,>(page: Page, f: () => T): Promise<T | string> => {
+  for (let i = 0; i < 5; i += 1) {
+    const v = await Promise.race([page.evaluate(f), new Promise<null>((r) => setTimeout(() => r(null), 4000))]);
+    if (v !== null) return v as T;
+  }
+  return 'no answer';
+};
+const report = async (page: Page, name: string) => {
+  await page.waitForTimeout(1500);
+  const r: any = await answer(page, () => ({ s: (window as any).__states, e: (() => { const t = localStorage.getItem('mx-site-theme'); if (!t) return 'none'; const j = JSON.parse(t); return j.seed + '/' + j.variant; })(), scheme: localStorage.getItem('mx-site-scheme') }));
+  say(name, '-> stored', r.e, 'scheme', r.scheme);
+  for (const s of r.s ?? [r]) console.log('     ', s);
+};
+const fresh = async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await refuseOtherOrigins(context, server.url);
+  const page = await context.newPage();
+  page.on('pageerror', (e) => say('page error', e.message));
+  await page.addInitScript(record);
+  return page;
+};
+const defined = (p: Page) => p.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+const early = async (name: string, stored: boolean, act: (p: Page) => Promise<void>) => {
+  const page = await fresh();
+  if (stored) {
+    await page.goto(server.url); await defined(page);
+    await page.locator('.recolour input[value="violet"]').click();
+    await page.locator('.recolour mx-switch-button[value="vibrant"]').click();
+    await page.waitForTimeout(500);
+  }
+  let release!: () => void; const held = new Promise<void>((d) => { release = d; });
+  await page.route('**/*.js', async (r) => { await held; await r.fallback(); });
+  await page.goto(server.url + '?again', { waitUntil: 'commit' });
+  await page.waitForFunction(() => (window as any).__states?.length > 0);
+  await act(page); await page.waitForTimeout(300);
+  release(); await defined(page);
+  await report(page, name); await page.context().close();
+};
+const press = (sel: string) => async (p: Page) => { await p.locator('.recolour ' + sel).click({ timeout: 5000 }); };
+const CASES: Record<string, () => Promise<void>> = {
+  'early blue': () => early('early press on Blue, nothing stored', false, press('input[value="blue"]')),
+  'early blue stored': () => early('early press on Blue, Violet Vibrant stored', true, press('input[value="blue"]')),
+  'early green stored': () => early('early press on Green, Violet Vibrant stored', true, press('input[value="green"]')),
+  'early arrow': () => early('early arrow key from Green', false, async (p) => { await p.locator('.recolour input[value="green"]').focus(); await p.keyboard.press('ArrowRight'); }),
+  'early variant': () => early('early press on Vibrant', false, press('mx-switch-button[value="vibrant"]')),
+  'early switch': () => early('early press on the Dark switch', false, press('mx-switch')),
+  'early label': () => early('early press on the word Dark', false, async (p) => { const b = (await p.locator('.recolour label.dark').boundingBox())!; await p.mouse.click(b.x + b.width - 8, b.y + b.height / 2); }),
+  'no press': () => early('no press, Violet Vibrant stored', true, async () => {}),
+};
+for (const [name, seed] of [['Coral', 'coral'], ['Green (the reset)', 'green']] as const) {
+  for (const how of ['back', 'reload']) {
+    CASES[how + ' ' + seed] = async () => {
+      const page = await fresh();
+      await page.goto(server.url); await defined(page);
+      await page.locator('.recolour input[value="blue"]').click();
+      await page.waitForTimeout(600);
+      const other = how === 'back' ? page : await page.context().newPage();
+      await other.goto(server.url + 'components/');
+      await other.locator('mx-icon-button.palette').click();
+      await other.locator('#picker input[value="' + seed + '"]').click();
+      await other.waitForTimeout(500);
+      if (how === 'back') await Promise.race([page.goBack().catch(() => {}), new Promise((r) => setTimeout(r, 8000))]);
+      else { await other.close(); await page.reload(); }
+      await report(page, 'Blue on Home, ' + name + ' elsewhere, then ' + how);
+      await page.context().close();
+    };
+  }
+}
+CASES['popover'] = async () => {
+  const page = await fresh();
+  await page.goto(server.url); await defined(page);
+  await page.locator('mx-icon-button.palette').click();
+  await page.locator('#picker input[value="blue"]').click(); await page.waitForTimeout(400);
+  await page.goto(server.url + 'components/');
+  await page.locator('mx-icon-button.palette').click();
+  await page.locator('#picker input[value="coral"]').click(); await page.waitForTimeout(500);
+  await Promise.race([page.goBack().catch(() => {}), new Promise((r) => setTimeout(r, 8000))]);
+  await page.waitForTimeout(1500);
+  await page.locator('mx-icon-button.palette').click(); await page.waitForTimeout(1000);
+  say('Blue in Home\'s popover, Coral elsewhere, then back: the popover marks', await answer(page, () => document.querySelector<HTMLInputElement>('#picker input:checked')?.value ?? 'nothing'));
+  await page.context().close();
+};
+for (const [n, c] of Object.entries(CASES)) if (!only || n.startsWith(only)) await c().catch((e: Error) => say(n, 'FAILED', e.message.slice(0, 300)));
+await browser.close(); await server.close();

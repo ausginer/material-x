@@ -1,0 +1,99 @@
+The reviewer's local runs at 5d3da9cca, 2026-12-16, slot h, one engine at a time. The edits are in ../probes/mutations.txt.
+
+== Unmutated, 54 files: the 48 that the unit changes, and 6 that use a changed helper
+chromium: 3119 passed, 0 failed, 5 skipped. 457 rows have the tag playwright.
+
+== Untagged reset in badge.spec
+chromium: 2 passed, 21 failed, 0 skipped
+firefox: 2 passed, 21 failed, 0 skipped
+webkit: 0 passed, 21 failed, 2 skipped
+In each engine, the 21 that fail are the untagged rows: "emulateForcedColors needs Playwright: only a row tagged 'playwright' can call it". The 2 tagged rows pass in Chromium and Firefox, and are skipped in WebKit by their own condition.
+
+== Safari simulated in Chromium, the 34 files with a tagged row
+chromium: 1699 passed, 0 failed, 461 skipped. The skipped rows are the 457 tagged ones and 4 with a condition on the engine.
+
+== A press gives the package's elements no focus, 9 files at the head
+chromium: 748 passed, 38 failed, 0 skipped
+    21 of slider/slider.browser.test.ts
+    2 of switch/switch.browser.test.ts
+    8 of button-group/button-group-focus.spec.browser.test.ts
+    6 of card/interactive-card.spec.browser.test.ts
+    1 of search/search-bar.spec.browser.test.ts
+firefox: 676 passed, 38 failed, 72 skipped
+    21 of slider/slider.browser.test.ts
+    2 of switch/switch.browser.test.ts
+    8 of button-group/button-group-focus.spec.browser.test.ts
+    6 of card/interactive-card.spec.browser.test.ts
+    1 of search/search-bar.spec.browser.test.ts
+webkit: 631 passed, 81 failed, 74 skipped
+    64 of slider/slider.browser.test.ts
+    2 of switch/switch.browser.test.ts
+    8 of button-group/button-group-focus.spec.browser.test.ts
+    6 of card/interactive-card.spec.browser.test.ts
+    1 of search/search-bar.spec.browser.test.ts
+The slider's three label rows are among its failures in each engine. Its other failures weren't analysed: most of them need the press's default action.
+No row of chip, menu-anchor, split-button or menu fails in any engine.
+
+== The same, with main's versions (6cda2cc2c) of chip, menu-anchor, split-button and menu
+chromium: 221 passed, 11 failed, 0 skipped
+firefox: 211 passed, 11 failed, 10 skipped
+webkit: 211 passed, 11 failed, 10 skipped
+In each engine, these four rows fail on the focus:
+  button/split-button.browser.test.ts > mx-split-button menu should collapse the trailing button and focus it at Escape
+  chip/chip.browser.test.ts > mx-assist-chip menu should return focus into the chip at Escape
+  menu/menu-anchor.browser.test.ts > a menu opened from mx-button should return focus into the button at Escape
+  menu/menu-anchor.browser.test.ts > a menu opened from mx-icon-button should return focus into the button at Escape
+The other 7 are chip's rows of reduced motion, which have no tag on main and so are refused.
+
+== The same at the head, Chromium, 49 more files: the rest of tests/button, tests/chip, tests/core, tests/button-group and tests
+chromium: 2931 passed, 7 failed, 11 skipped. None is about the focus of a button or a chip:
+  button/press.browser.test.ts > repo:RD-166 property 2: the start of a drag should end the press of <mx-link-button href="#press">Label</mx-link-button> when the browser starts the drag of its link
+  button/press.browser.test.ts > repo:RD-166 property 2: the start of a drag should end the press of <mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button> when the browser starts the drag of its link
+  press-target.browser.test.ts > press target mx-slider xsmall (the default), block start should take a press 1px inside the target, past the box
+  press-target.browser.test.ts > press target mx-slider xsmall (the default), block end should take a press 1px inside the target, past the box
+  press-target.browser.test.ts > press target mx-slider small, block start should take a press 1px inside the target, past the box
+  press-target.browser.test.ts > press target mx-slider small, block end should take a press 1px inside the target, past the box
+  reduced-motion.browser.test.ts > #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it focuses a text field
+
+== clickCentre presses nothing, Chromium, the 5 files that call it
+chromium: 220 passed, 14 failed, 0 skipped
+Rows that call it and still pass:
+  chip/chip.browser.test.ts > mx-filter-chip activation should keep selected at a real click with selected false
+  chip/chip.browser.test.ts > mx-filter-chip activation should keep selected at a real click with selected true
+  chip/chip.browser.test.ts > mx-input-chip removal should leave the chip in the document after remove
+(search-bar.spec's row passes too, because the native button's press goes through the same call.)
+
+== A cover over the page, Chromium, chip.browser's rows of a real click
+At the head, the same three rows pass. With main's version of the file, the three fail, because userEvent.click refuses a covered element.
+
+== The tooltip focuses its anchor at every close, rich-tooltip.browser
+chromium: 36 passed, 1 failed, 0 skipped
+firefox: 28 passed, 1 failed, 8 skipped
+webkit: 28 passed, 1 failed, 8 skipped
+In each engine: should leave focus where the click puts it on a page button that closes a persistent tooltip with focus on an action
+
+== The menu has no vibrant set, menu.browser
+chromium: 43 passed, 1 failed, 0 skipped
+firefox: 43 passed, 1 failed, 0 skipped
+webkit: 43 passed, 1 failed, 0 skipped
+In each engine: should pass the vibrant colour style to foreign content
+
+== ../probes/conditional-tag.browser.test.ts.txt
+As verify runs it, in Chromium, Firefox and WebKit: every row passes.
+With Safari simulated in Chromium:
+  skipped  own tag, no condition
+  FAILED   own tag, it.skipIf           emulateReducedMotion needs Playwright
+  FAILED   own tag, it.runIf            emulateReducedMotion needs Playwright
+  FAILED   describe tag, it.skipIf      emulateReducedMotion needs Playwright
+  FAILED   describe tag, it.skipIf.each emulateReducedMotion needs Playwright
+  skipped  describe.skipIf with the tag
+
+== ../probes/capture-and-reset.browser.test.ts.txt, the same in Chromium, Firefox and WebKit
+An emulation is off in the next row, also after a row that throws.
+Each of the three commands, and setReducedMotion, is refused in an untagged row and in a beforeAll, with the command's and the tag's name.
+capture() of a 60 x 40 frame: 60 x 40 with an absolute child beyond it, and no pixel of the child. With a fixed 1px child at the window's corner: 60 x 40, and 1 pixel of the child in it. The same picture without contain: 60 x 40, and none (conditional-tag's last row).
+
+== The contained picture beside the plain one, the 14 files whose rows take a picture
+chromium 230 pictures, 42 differ. firefox 229, 25 differ. webkit 221, 23 differ. No row fails.
+One is a moving wave of linear-progress-indicator.spec, read at two times. The others differ by at most 16 of 255 in a channel, in rows of a focus indicator in list-item.spec and button-group-focus.spec. Whether that comes from the containment or from the time between the two pictures wasn't read.
+No picture of a list with a live region differs at its corner: the region has clip-path: inset(50%).

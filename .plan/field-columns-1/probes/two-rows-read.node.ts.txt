@@ -1,0 +1,49 @@
+// Reads the probe's six files, rows-<before|after>-<engine>.json, from the directory given.
+import { readFile } from 'node:fs/promises';
+
+const dir = process.argv[2];
+type Box = [left: number, right: number, top: number, height: number] | null;
+type Row = { tag: string; variant: string; mode: string; extra: string; k: [string, string, string, string]; w: number; h: number } & Record<'input' | 'label' | 'support' | 'counter' | 'lead' | 'prefix' | 'suffix' | 'trail', Box>;
+const PARTS = ['input', 'label', 'support', 'counter', 'lead', 'prefix', 'suffix', 'trail'] as const;
+const read = async (when: string, engine: string): Promise<Row[]> => JSON.parse(await readFile(`${dir}/rows-${when}-${engine}.json`, 'utf8'));
+const near = (a: number, b: number) => Math.abs(a - b) <= 0.11;
+const sameX = (a: Box, b: Box) => a === b || (!!a && !!b && near(a[0], b[0]) && near(a[1], b[1]));
+const same = (a: Box, b: Box) => sameX(a, b) && (!a || (near(a[2], b![2]) && near(a[3], b![3])));
+const place = (r: Row) => [r.tag, r.variant, r.mode, r.extra].join('|');
+const show = (r: Row) => `${place(r)} ${JSON.stringify(r.k)} ${r.w}x${r.h}`;
+
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const files = { before: await read('before', engine), after: await read('after', engine) };
+  console.log(`== ${engine}`);
+  for (const [when, rows] of Object.entries(files)) {
+    const by = new Map(rows.map((r) => [place(r) + r.k.join('|'), r]));
+    const fixed = rows.filter((r) => r.mode.startsWith('w'));
+    const typed = fixed.filter((r) => { const e = by.get(place(r) + [r.k[0], r.k[1], r.k[2], ''].join('|'))!; return !(['support', 'counter'] as const).every((p) => sameX(r[p], e[p]) && (!r[p] || near(r[p][3], e[p]![3]))); });
+    const texted = fixed.filter((r) => r.k[1] || r.k[2]);
+    const moved = texted.filter((r) => { const e = by.get(place(r) + [r.k[0], '', '', r.k[3]].join('|'))!; return !(['input', 'label', 'lead', 'prefix', 'suffix', 'trail'] as const).every((p) => sameX(r[p], e[p])); });
+    const rest = rows.filter((r) => r.variant === 'outlined' && r.mode === 'fit' && !r.k[3] && r.w < 999);
+    const cut = rest.filter((r) => r.label![1] > r.input![1] + 0.11 + (r.suffix ? r.suffix[1] - r.suffix[0] + 4 : 0));
+    console.log(`  ${when}: property 1, a text differs with a value: ${typed.length} of ${fixed.length}; property 2, the first row differs with a text: ${moved.length} of ${texted.length}; property 3, the label at rest ends past the value's cell: ${cut.length} of ${rest.length}`);
+    if (when === 'after') for (const r of [...typed.slice(0, 5), ...moved.slice(0, 5), ...cut.slice(0, 5)]) console.log('    ' + show(r));
+  }
+  const pairs = files.before.map((b, i) => [b, files.after[i]!] as const);
+  const changed = ([b, a]: readonly [Row, Row]) => !near(b.w, a.w) || !near(b.h, a.h) || !PARTS.every((p) => same(b[p], a[p]));
+  const none = pairs.filter(([b]) => !b.k[1] && !b.k[2]);
+  console.log(`  property 4, neither text: ${none.filter(changed).length} of ${none.length} differ`);
+  for (const [b, a] of none.filter(changed).slice(0, 8)) console.log(`    ${show(b)} -> ${a.w}x${a.h} input ${b.input} -> ${a.input}`);
+  const lines = (r: Row) => [r.support, r.counter].every((t) => !t || t[3] < 22);
+  // The same texts without a value fix what "has the room" is, and the value is one line inside its cell.
+  const plain = pairs.filter(([b]) => !b.extra && (b.k[1] || b.k[2]) && lines(b) && b.k[3].length < 5);
+  for (const mode of ['fit', 'w300', 'w200', 'fit100']) {
+    const of = plain.filter(([b]) => b.mode === mode);
+    console.log(`  property 4, texts on one line, no icon or affix, ${mode}: ${of.filter(changed).length} of ${of.length} differ`);
+    for (const [b, a] of of.filter(changed).slice(0, 6)) console.log(`    ${show(b)} -> ${a.w}x${a.h}; input ${b.input} -> ${a.input}; support ${b.support} -> ${a.support}; counter ${b.counter} -> ${a.counter}`);
+  }
+  for (const mode of ['fit', 'fit100', 'w300', 'w200']) {
+    const of = pairs.filter(([b]) => b.mode === mode && (b.k[1] || b.k[2]));
+    const d = of.map(([b, a]) => [a.w - b.w, a.h - b.h]);
+    const n = (f: (d: number[]) => boolean) => d.filter(f).length;
+    console.log(`  ${mode}, with a text, ${of.length}: wider ${n((x) => x[0]! > 0.11)}, narrower ${n((x) => x[0]! < -0.11)}, higher ${n((x) => x[1]! > 0.11)}, lower ${n((x) => x[1]! < -0.11)}`);
+    for (const [b, a] of of.filter(([b, a]) => a.h > b.h + 0.11 || a.w > b.w + 0.11).slice(0, 5)) console.log(`    ${show(b)} -> ${a.w}x${a.h}`);
+  }
+}

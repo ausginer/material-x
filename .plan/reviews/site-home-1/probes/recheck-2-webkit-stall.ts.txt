@@ -1,0 +1,92 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * Whether a WebKit page still runs when Playwright's call on it stalls after
+ * another tab has picked a theme. The page is idle but for the recorder's
+ * frames, as in recheck-2-probes.ts, and reports its state to the server when a
+ * third tab writes to the storage. /roadmap/, which has no bar, is the control. From packages/site:
+ * SITE_ENGINE=webkit node ../../.plan/reviews/site-home-1/probes/recheck-2-webkit-stall.ts <dist> <runs> [/path...]
+ */
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import { launchBrowser } from '../../../../packages/site/tests/support/site.ts';
+
+const [dist, runs, ...paths] = process.argv.slice(2);
+
+/** This run's WebKit page processes, with the CPU time that each used in 2 s. */
+const readProcesses = async (): Promise<string> => {
+  const list = () => {
+    const rows = execFileSync('ps', ['-eo', 'pid=,ppid=,comm='], { encoding: 'utf8' }).trim().split('\n').map((row) => row.trim().split(/\s+/u));
+    const mine = new Set([String(process.pid)]);
+    for (let size = 0; size !== mine.size; ) {
+      size = mine.size;
+      for (const [pid, parent] of rows) if (mine.has(parent!)) mine.add(pid!);
+    }
+    return rows.filter(([pid, , name]) => mine.has(pid!) && /WebProc|WebKitWeb|WPEWeb/u.test(name!)).map(([pid]) => pid!);
+  };
+  const read = (pid: string) => {
+    const fields = readFileSync('/proc/' + pid + '/stat', 'utf8').split(') ')[1]!.split(' ');
+    return { state: fields[0], ticks: Number(fields[11]) + Number(fields[12]), wait: readFileSync('/proc/' + pid + '/wchan', 'utf8') };
+  };
+  const first = list().map((pid) => [pid, read(pid).ticks] as const);
+  await new Promise<void>((done) => { setTimeout(done, 2000); });
+  return first.map(([pid, ticks]) => { const now = read(pid); return pid + ' ' + now.state + ' ' + (now.ticks - ticks) * 10 + ' ms ' + now.wait; }).join(', ');
+};
+const server = await serveSite(dist!);
+const { origin } = new URL(server.url);
+
+for (const [path, control] of [
+  ['', '.recolour mx-switch'],
+  ['roadmap/', 'mx-top-app-bar mx-switch-icon-button'],
+  ['components/', 'mx-top-app-bar mx-switch-icon-button'],
+] as const) {
+  if (paths.length && !paths.includes('/' + path)) continue;
+  const tally = { right: 0, 'stalled, page running': 0, 'stalled, page silent': 0, wrong: 0 };
+  for (let i = 0; i < Number(runs); i += 1) {
+    const browser = await launchBrowser();
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+    await context.route('**/*', async (route) => {
+      await (new URL(route.request().url()).origin === origin ? route.continue() : route.abort('blockedbyclient')).catch(() => {});
+    });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      let frames = 0;
+      const read = () => { frames += 1; document.querySelector('.recolour .controls')?.checkVisibility(); requestAnimationFrame(read); };
+      requestAnimationFrame(read);
+      addEventListener('storage', ({ key }) => {
+        if (key !== 'ask') return;
+        const { scheme, seed } = document.documentElement.dataset;
+        void fetch('beat-' + frames + '-' + (scheme ?? 'none') + '-' + (seed ?? 'none') + '-' + document.visibilityState).catch(() => {});
+      });
+    });
+    await page.goto(server.url + path);
+    await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+    await page.waitForTimeout(800);
+    const other = await context.newPage();
+    await other.goto(server.url + 'components/');
+    await other.locator('mx-icon-button.palette').click();
+    await other.locator('#picker input[value="coral"]').click();
+    await other.waitForTimeout(300);
+    await other.close();
+    const beats = (from: number) => server.requests.slice(from).filter((each) => each.includes('beat-'));
+    const outcome = await page.locator(control).click({ timeout: 8000 }).then(() => 'pressed', () => 'stalled');
+    const processes = outcome === 'stalled' ? await readProcesses() : '';
+    const from = server.requests.length;
+    const asker = await context.newPage();
+    await asker.goto(server.url + 'schemes.json');
+    for (const n of [1, 2, 3]) {
+      await asker.evaluate((value) => { localStorage.setItem('ask', String(value)); }, n);
+      await asker.waitForTimeout(400);
+    }
+    const after = beats(from);
+    if (outcome === 'pressed') {
+      tally[after.at(-1)?.includes('-dark-none') ? 'right' : 'wrong'] += 1;
+    } else {
+      tally[after.length > 2 ? 'stalled, page running' : 'stalled, page silent'] += 1;
+    }
+    console.log('/' + path, 'run', i + 1, outcome, '; answers of 3:', after.length, after.at(-1), processes);
+    await Promise.race([browser.close(), new Promise<void>((done) => { setTimeout(done, 5000); })]);
+  }
+  console.log('== /' + path, JSON.stringify(tally));
+}
+process.exit(0);

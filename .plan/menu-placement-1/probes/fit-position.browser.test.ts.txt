@@ -1,0 +1,30 @@
+import { it } from 'vitest';
+import { page, userEvent, commands } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+it('probe', async () => {
+  for (const [kind, count, height, top] of [['select', 60, 260, 100], ['select', 60, 720, 580], ['menu', 30, 200, 80], ['menu', 15, 720, 656]] as const) {
+    for (const when of ['settled', 'at once', 'after 100ms']) for (const pointer of ['away', 'on an item']) for (let run = 0; run < 3; run++) {
+      await page.viewport(1280, height); await commands.pointerMove(1200, 1, 1);
+      document.body.innerHTML = kind === 'menu'
+        ? '<button popovertarget="m" style="position: fixed; block-size: 24px; left: 20px; top: ' + top + 'px">More</button><mx-menu id="m">' + Array.from({ length: count }, (_, i) => '<mx-menu-item>Item ' + i + '</mx-menu-item>').join('') + '</mx-menu>'
+        : '<mx-select style="position: fixed; inline-size: 200px; left: 20px; top: ' + top + 'px"><span slot="label">F</span>' + Array.from({ length: count }, (_, i) => '<mx-option value="' + i + '">Item ' + i + '</mx-option>').join('') + '</mx-select>';
+      await nextFrame();
+      const host = document.querySelector<HTMLElement>(kind === 'menu' ? 'mx-menu' : 'mx-select')!;
+      if (kind === 'menu') await userEvent.click(document.querySelector('button')!); else { host.focus(); await userEvent.keyboard('{ArrowDown}'); }
+      const menu = kind === 'menu' ? host : host.shadowRoot!.querySelector<HTMLElement>('.menu')!;
+      const list = kind === 'menu' ? host.shadowRoot!.querySelector('slot')! : menu.querySelector('slot')!;
+      if (when === 'settled') await settleAnimations(host); else if (when !== 'at once') await wait(100);
+      if (pointer !== 'away') { const b = menu.getBoundingClientRect(); await commands.pointerMove(b.left + 40, b.top + b.height / 2, 2); }
+      await userEvent.keyboard('{End}');
+      const read = () => Math.round(list.scrollTop) + '/' + Math.round(list.scrollHeight - list.clientHeight);
+      const out = [read()]; let at = 0;
+      for (const t of [16, 60, 200, 500, 1000, 1500]) { await wait(t - at); at = t; out.push(read()); }
+      lines.push([kind, height, when, 'pointer ' + pointer].join(', ') + ': ' + out.join(' '));
+    }
+  }
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+}, 500000);

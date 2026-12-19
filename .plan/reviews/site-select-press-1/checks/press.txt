@@ -1,0 +1,83 @@
+# probes/press-review.ts.txt, 2026-12-17, the site built from b726f038c.
+# "scroll none" is the press at the head, "scroll auto" the press at the base.
+
+## Chromium, CPU throttled 4 times: 8 processes side by side, 15 runs each of
+## the four cases, taken in turn. Summed over the processes.
+
+CC14 scroll none
+  120  ended, menu closed, value pear, page in place, click on mx-option=pear
+CG4 scroll none
+  120  ended, menu closed, value pear, page in place, click on mx-option=pear
+CC14 scroll auto
+   93  ended, menu closed, value pear, page scrolled, click on mx-option=pear
+   21  hung, menu closed, value apple, page scrolled
+    6  ended, menu closed, value pear, page in place, click on mx-option=pear
+CG4 scroll auto
+   79  ended, menu closed, value pear, page scrolled, click on mx-option=pear
+   34  hung, menu closed, value apple, page scrolled
+    5  ended, menu closed, value pear, page in place, click on mx-option=pear
+    2  ended, menu closed, value pear, page scrolled, click on div+mx-option=pear
+
+## Each process's own lines
+
+process 1
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":14,"hung, menu closed, value apple, page scrolled":1}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":9,"hung, menu closed, value apple, page scrolled":6}
+process 2
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"hung, menu closed, value apple, page scrolled":5,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":8,"ended, menu closed, value pear, page in place, click on mx-option=pear":2}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":12,"hung, menu closed, value apple, page scrolled":2,"ended, menu closed, value pear, page in place, click on mx-option=pear":1}
+process 3
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page in place, click on mx-option=pear":1,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":12,"hung, menu closed, value apple, page scrolled":2}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":14,"hung, menu closed, value apple, page scrolled":1}
+process 4
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":12,"hung, menu closed, value apple, page scrolled":2,"ended, menu closed, value pear, page in place, click on mx-option=pear":1}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":9,"hung, menu closed, value apple, page scrolled":6}
+process 5
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":12,"hung, menu closed, value apple, page scrolled":3}
+chromium throttle 4 CG4 scroll auto {"hung, menu closed, value apple, page scrolled":5,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":9,"ended, menu closed, value pear, page in place, click on mx-option=pear":1}
+process 6
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":13,"hung, menu closed, value apple, page scrolled":2}
+chromium throttle 4 CG4 scroll auto {"hung, menu closed, value apple, page scrolled":4,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":10,"ended, menu closed, value pear, page scrolled, click on div+mx-option=pear":1}
+process 7
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"hung, menu closed, value apple, page scrolled":3,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":10,"ended, menu closed, value pear, page in place, click on mx-option=pear":2}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":6,"hung, menu closed, value apple, page scrolled":7,"ended, menu closed, value pear, page in place, click on mx-option=pear":2}
+process 8
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":12,"hung, menu closed, value apple, page scrolled":3}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":10,"ended, menu closed, value pear, page in place, click on mx-option=pear":1,"ended, menu closed, value pear, page scrolled, click on div+mx-option=pear":1,"hung, menu closed, value apple, page scrolled":3}
+
+## An earlier form of the probe, which ran the cases one after another instead
+## of in turn, alone on the machine but for other sessions' work.
+## Chromium: no run hung without the repair, so by #826 r0 this reading shows
+## nothing, and the reading above was made.
+
+chromium throttle 4 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":40}
+chromium throttle 4 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":40}
+chromium throttle 4 CC14 scroll auto {"ended, menu closed, value pear, page in place, click on mx-option=pear":39,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":1}
+chromium throttle 4 CG4 scroll auto {"ended, menu closed, value pear, page in place, click on mx-option=pear":39,"ended, menu closed, value pear, page scrolled, click on mx-option=pear":1}
+
+## Firefox and WebKit, the same earlier form, without throttling
+
+firefox throttle 1 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+firefox throttle 1 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+firefox throttle 1 CC14 scroll auto {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+firefox throttle 1 CG4 scroll auto {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+webkit throttle 1 CC14 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+webkit throttle 1 CG4 scroll none {"ended, menu closed, value pear, page in place, click on mx-option=pear":15}
+webkit throttle 1 CC14 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":15}
+webkit throttle 1 CG4 scroll auto {"ended, menu closed, value pear, page scrolled, click on mx-option=pear":15}

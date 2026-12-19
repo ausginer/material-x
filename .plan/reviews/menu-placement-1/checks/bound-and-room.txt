@@ -1,0 +1,317 @@
+The select's menu under a page's bound, when the room changes while it is open. Read 2026-12-16 by ../probes/bound-and-room.browser.test.ts.txt in Playwright's builds, one engine at a time.
+Each line has the side, the shared edge (L and R), the menu's box, its height, the room below and above the field, and the whole options. OUTSIDE marks a menu outside the window, OVER one that covers its field.
+
+== ddce63a75, as implemented, chromium
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+bound none, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-720.0 h 340.0 room 340.0/324.0 whole 7
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-720.0 h 340.0 room 340.0/324.0 whole 7
+
+== ddce63a75, as implemented, firefox
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+bound none, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-720.0 h 340.0 room 340.0/324.0 whole 7
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-720.0 h 340.0 room 340.0/324.0 whole 7
+
+== ddce63a75, as implemented, webkit
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-250.0 h 114.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-250.0 h 134.0 room 134.0/60.0 whole 3
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-250.0 h 184.0 room 184.0/10.0 whole 4
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-250.0 h 114.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-250.0 h 134.0 room 134.0/60.0 whole 3
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-250.0 h 184.0 room 184.0/10.0 whole 4
+bound none, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-250.0 h 189.0 room 189.0/5.0 whole 4
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-250.0 h 189.0 room 189.0/5.0 whole 4
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-720.0 h 340.0 room 340.0/324.0 whole 7
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-720.0 h 340.0 room 340.0/324.0 whole 7
+
+== 6cda2cc2c's two stylesheets, from before the unit, chromium
+bound none, 1280x200: OVER LR x 20.0-220.0 y 0.0-2644.0 h 2644.0 room 84.0/60.0 whole 60 OUTSIDE
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: OVER LR x 20.0-220.0 y 48.0-248.0 h 200.0 room 84.0/60.0 whole 4 OUTSIDE
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 604.0/60.0 whole 4
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 84.0/60.0 whole 2 OUTSIDE
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 604.0/60.0 whole 2
+scroll, bound none: below LR x 20.0-220.0 y 156.0-2800.0 h 2644.0 room 94.0/100.0 whole 60 OUTSIDE
+  scrollY 520: below LR x 20.0-220.0 y 136.0-2780.0 h 2644.0 room 114.0/80.0 whole 60 OUTSIDE
+  scrollY 540: below LR x 20.0-220.0 y 116.0-2760.0 h 2644.0 room 134.0/60.0 whole 60 OUTSIDE
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-220.0 h 154.0 room 184.0/10.0 whole 3
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-356.0 h 200.0 room 94.0/100.0 whole 4 OUTSIDE
+  scrollY 520: below LR x 20.0-220.0 y 136.0-336.0 h 200.0 room 114.0/80.0 whole 4 OUTSIDE
+  scrollY 540: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 134.0/60.0 whole 4 OUTSIDE
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-220.0 h 154.0 room 184.0/10.0 whole 3
+bound none, top 100: OVER LR x 20.0-220.0 y 0.0-2644.0 h 2644.0 room 564.0/100.0 whole 60 OUTSIDE
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-2800.0 h 2644.0 room 94.0/100.0 whole 60 OUTSIDE
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-250.0 h 189.0 room 189.0/5.0 whole 4
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 94.0/100.0 whole 3 OUTSIDE
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-211.0 h 150.0 room 189.0/5.0 whole 3
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-288.5 h 120.0 room 81.5/112.5 whole 2 OUTSIDE
+  then 1280x720: below LR x 20.0-220.0 y 380.0-500.0 h 120.0 room 340.0/324.0 whole 2
+bound 300px, 1280x250: OVER LR x 20.0-220.0 y 0.0-300.0 h 300.0 room 81.5/112.5 whole 6 OUTSIDE
+  then 1280x720: below LR x 20.0-220.0 y 380.0-680.0 h 300.0 room 340.0/324.0 whole 6
+
+== 6cda2cc2c's two stylesheets, from before the unit, firefox
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 604.0/60.0 whole 4
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 604.0/60.0 whole 2
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+bound none, top 100: below LR x 20.0-220.0 y 156.0-2800.0 h 2644.0 room 564.0/100.0 whole 60 OUTSIDE
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-500.0 h 120.0 room 340.0/324.0 whole 2
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-680.0 h 300.0 room 340.0/324.0 whole 6
+
+== 6cda2cc2c's two stylesheets, from before the unit, webkit
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 604.0/60.0 whole 4
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 604.0/60.0 whole 2
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-250.0 h 114.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-250.0 h 134.0 room 134.0/60.0 whole 3
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-250.0 h 184.0 room 184.0/10.0 whole 4
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-250.0 h 114.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-250.0 h 134.0 room 134.0/60.0 whole 3
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-250.0 h 184.0 room 184.0/10.0 whole 4
+bound none, top 100: OVER LR x 20.0-220.0 y -48.0-2596.0 h 2644.0 room 564.0/100.0 whole 60 OUTSIDE
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-250.0 h 189.0 room 189.0/5.0 whole 4
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-211.0 h 150.0 room 189.0/5.0 whole 3
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-500.0 h 120.0 room 340.0/324.0 whole 2
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-680.0 h 300.0 room 340.0/324.0 whole 6
+
+== ddce63a75, with the list and the bounded --fit of the plan's placement.patch.txt in the select's sheet, chromium
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 604.0/60.0 whole 4
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 604.0/60.0 whole 2
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+bound none, top 100: OVER LR x 20.0-220.0 y 0.0-2644.0 h 2644.0 room 564.0/100.0 whole 60 OUTSIDE
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-500.0 h 120.0 room 340.0/324.0 whole 2
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-680.0 h 300.0 room 340.0/324.0 whole 6
+
+== ddce63a75, with the list and the bounded --fit of the plan's placement.patch.txt in the select's sheet, firefox
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 604.0/60.0 whole 4
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 604.0/60.0 whole 2
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-230.0 h 94.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-210.0 h 94.0 room 134.0/60.0 whole 2
+  scrollY 560: below LR x 20.0-220.0 y 96.0-190.0 h 94.0 room 154.0/40.0 whole 2
+  scrollY 590: below LR x 20.0-220.0 y 66.0-160.0 h 94.0 room 184.0/10.0 whole 2
+bound none, top 100: below LR x 20.0-220.0 y 156.0-2800.0 h 2644.0 room 564.0/100.0 whole 60 OUTSIDE
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-155.0 h 94.0 room 189.0/5.0 whole 2
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-500.0 h 120.0 room 340.0/324.0 whole 2
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-680.0 h 300.0 room 340.0/324.0 whole 6
+
+== ddce63a75, with the list and the bounded --fit of the plan's placement.patch.txt in the select's sheet, webkit
+bound none, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound none, window grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+bound 200px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 200px, window grows to 720: below LR x 20.0-220.0 y 116.0-316.0 h 200.0 room 604.0/60.0 whole 4
+bound 120px, 1280x200: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1
+bound 120px, window grows to 720: below LR x 20.0-220.0 y 116.0-236.0 h 120.0 room 604.0/60.0 whole 2
+scroll, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-250.0 h 114.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-250.0 h 134.0 room 134.0/60.0 whole 3
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-250.0 h 184.0 room 184.0/10.0 whole 4
+scroll, bound 200px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrollY 520: below LR x 20.0-220.0 y 136.0-250.0 h 114.0 room 114.0/80.0 whole 2
+  scrollY 540: below LR x 20.0-220.0 y 116.0-250.0 h 134.0 room 134.0/60.0 whole 3
+  scrollY 560: below LR x 20.0-220.0 y 96.0-250.0 h 154.0 room 154.0/40.0 whole 3
+  scrollY 590: below LR x 20.0-220.0 y 66.0-250.0 h 184.0 room 184.0/10.0 whole 4
+bound none, top 100: OVER LR x 20.0-220.0 y -48.0-2596.0 h 2644.0 room 564.0/100.0 whole 60 OUTSIDE
+bound 100%, top 100: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+bound 50vh, top 100: below LR x 20.0-220.0 y 156.0-516.0 h 360.0 room 564.0/100.0 whole 8
+bound 150px, top 100: below LR x 20.0-220.0 y 156.0-306.0 h 150.0 room 564.0/100.0 whole 3
+bound 300px, top 100: below LR x 20.0-220.0 y 156.0-456.0 h 300.0 room 564.0/100.0 whole 6
+page scroll, 1280x250, bound none: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-250.0 h 189.0 room 189.0/5.0 whole 4
+page scroll, 1280x250, bound 150px: below LR x 20.0-220.0 y 156.0-250.0 h 94.0 room 94.0/100.0 whole 2
+  scrolled on by 95px: below LR x 20.0-220.0 y 61.0-211.0 h 150.0 room 189.0/5.0 whole 3
+bound 120px, 740x360: below LR x 20.0-220.0 y 218.0-338.0 h 120.0 room 142.0/162.0 whole 2
+  then 360x740: below LR x 20.0-220.0 y 389.0-509.0 h 120.0 room 351.0/333.0 whole 2
+bound 300px, 740x360: below LR x 20.0-220.0 y 218.0-360.0 h 142.0 room 142.0/162.0 whole 3
+  then 360x740: below LR x 20.0-220.0 y 389.0-689.0 h 300.0 room 351.0/333.0 whole 6
+bound 120px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-500.0 h 120.0 room 340.0/324.0 whole 2
+bound 300px, 1280x250: below LR x 20.0-220.0 y 168.5-250.0 h 81.5 room 81.5/112.5 whole 1
+  then 1280x720: below LR x 20.0-220.0 y 380.0-680.0 h 300.0 room 340.0/324.0 whole 6

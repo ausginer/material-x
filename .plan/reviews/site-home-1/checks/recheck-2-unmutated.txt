@@ -1,0 +1,68 @@
+# 95aaec64e, Chromium, the site's whole suite on a fresh build, at a load average of 25 from other sessions:
+# MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts
+RUN  v5.1.0 /workspaces/worktrees/b/packages/site
+
+
+ Test Files  17 passed (17)
+      Tests  596 passed (596)
+   Start at  08:11:38
+   Duration  618.07s (tests 98%, import 2%)
+
+exit 0
+
+# verify's run 49880963522 on 226df8810, the last commit that changes more than records: the site's
+# files in each engine's job. PL-7's serialization runs in Chromium's alone.
+chromium  ✓  rows/site  tests/rows/picker.node.test.ts (58 tests) 55300ms
+chromium  ✓  rows/site  tests/rows/home.node.test.ts (60 tests) 35395ms
+chromium  ✓  rows/site  tests/rows/spec-page.node.test.ts (39 tests) 71081ms
+chromium  ✓  rows/site  tests/rows/components.node.test.ts (109 tests) 190665ms
+chromium  ✓  rows/site  tests/rows/roadmap.node.test.ts (34 tests) 11858ms
+chromium  ✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (45 tests) 25409ms
+chromium  ✓  rows/site  tests/rows/spec-rendering.node.test.ts (16 tests) 1825ms
+chromium  ✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests) 60032ms
+chromium  ✓  rows/site  tests/rows/chrome.node.test.ts (76 tests) 20749ms
+chromium  ✓  rows/site  tests/rows/code-card.node.test.ts (14 tests) 5388ms
+chromium  ✓  rows/site  tests/rows/search.node.test.ts (14 tests) 9745ms
+chromium  ✓  rows/site  tests/rows/snapshot-rest.node.test.ts (10 tests) 5930ms
+chromium  ✓  rows/site  tests/rows/spec-files.node.test.ts (12 tests) 87ms
+chromium  ✓  rows/site  tests/rows/scheme.node.test.ts (7 tests) 4401ms
+chromium  ✓  rows/site  tests/rows/output.node.test.ts (2 tests) 119ms
+chromium  ✓  rows/site  tests/snapshot.node.test.ts (32 tests) 197596ms
+chromium  ✓ should serialize the site to the same bytes a second time 57807ms
+chromium  ✓ should serialize the site to the same bytes with the network available 59033ms
+chromium  Test Files  380 passed (380)
+chromium  Tests  13435 passed | 30 skipped (13465)
+firefox  ✓  rows/site/firefox  tests/rows/picker.node.test.ts (58 tests) 58273ms
+firefox  ✓  rows/site/firefox  tests/rows/home.node.test.ts (60 tests) 28495ms
+firefox  ✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (39 tests) 30220ms
+firefox  ✓  rows/site/firefox  tests/rows/roadmap.node.test.ts (34 tests) 12590ms
+firefox  ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (45 tests) 32500ms
+firefox  ✓  rows/site/firefox  tests/rows/spec-rendering.node.test.ts (16 tests) 3179ms
+firefox  ✓  rows/site/firefox  tests/rows/components.node.test.ts (109 tests) 214005ms
+firefox  ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 55914ms
+firefox  ✓  rows/site/firefox  tests/rows/code-card.node.test.ts (14 tests) 6883ms
+firefox  ✓  rows/site/firefox  tests/rows/chrome.node.test.ts (76 tests) 26910ms
+firefox  ✓  rows/site/firefox  tests/rows/search.node.test.ts (14 tests) 12106ms
+firefox  ✓  rows/site/firefox  tests/rows/spec-files.node.test.ts (12 tests) 75ms
+firefox  ✓  rows/site/firefox  tests/rows/snapshot-rest.node.test.ts (10 tests) 8390ms
+firefox  ✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests) 168ms
+firefox  ✓  rows/site/firefox  tests/rows/scheme.node.test.ts (7 tests) 5633ms
+firefox  Test Files  271 passed | 1 skipped (272)
+firefox  Tests  10591 passed | 12 expected fail | 446 skipped (11049)
+webkit  ✓  rows/site/webkit  tests/rows/picker.node.test.ts (58 tests) 77658ms
+webkit  ✓  rows/site/webkit  tests/rows/home.node.test.ts (60 tests) 36771ms
+webkit  ✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (39 tests) 30290ms
+webkit  ✓  rows/site/webkit  tests/rows/roadmap.node.test.ts (34 tests) 10266ms
+webkit  ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (45 tests) 28862ms
+webkit  ✓  rows/site/webkit  tests/rows/spec-rendering.node.test.ts (16 tests) 1637ms
+webkit  ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 59962ms
+webkit  ✓  rows/site/webkit  tests/rows/components.node.test.ts (109 tests) 254660ms
+webkit  ✓  rows/site/webkit  tests/rows/code-card.node.test.ts (14 tests) 8364ms
+webkit  ✓  rows/site/webkit  tests/rows/search.node.test.ts (14 tests) 11773ms
+webkit  ✓  rows/site/webkit  tests/rows/chrome.node.test.ts (76 tests) 32102ms
+webkit  ✓  rows/site/webkit  tests/rows/spec-files.node.test.ts (12 tests) 119ms
+webkit  ✓  rows/site/webkit  tests/rows/snapshot-rest.node.test.ts (10 tests) 7251ms
+webkit  ✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests) 183ms
+webkit  ✓  rows/site/webkit  tests/rows/scheme.node.test.ts (7 tests) 6251ms
+webkit  Test Files  270 passed | 2 skipped (272)
+webkit  Tests  10343 passed | 3 expected fail | 703 skipped (11049)

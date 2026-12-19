@@ -20,16 +20,33 @@ type Engine = 'chromium' | 'firefox' | 'webkit';
 export const ENGINE: Engine = (process.env['SITE_ENGINE'] ??
   'chromium') as Engine;
 
-export type StubPage = Readonly<{
+/**
+ * The permissions that let a row read the clipboard: Chromium asks for both,
+ * WebKit for reading, and Firefox lets a page read what it wrote.
+ */
+export const CLIPBOARD_PERMISSIONS: string[] = {
+  chromium: ['clipboard-read', 'clipboard-write'],
+  firefox: [],
+  webkit: ['clipboard-read'],
+}[ENGINE];
+
+export type SectionPage = Readonly<{
   /** The path under the base. */
   path: string;
   title: string;
+  /** Its `<h1>`, when that isn't its title. */
+  heading?: string;
   section: Section;
 }>;
 
-/** The stub page of each destination, and the rail's FAB's. */
-export const STUB_PAGES: readonly StubPage[] = [
-  { path: '', title: 'Material X', section: 'home' },
+/** The page of each destination, and the rail's FAB's. */
+export const SECTION_PAGES: readonly SectionPage[] = [
+  {
+    path: '',
+    title: 'Material X',
+    heading: 'Material 3 Expressive, as web components.',
+    section: 'home',
+  },
   { path: 'components/', title: 'Components', section: 'components' },
   { path: 'spec/', title: 'Spec', section: 'spec' },
   { path: 'roadmap/', title: 'Roadmap', section: 'roadmap' },

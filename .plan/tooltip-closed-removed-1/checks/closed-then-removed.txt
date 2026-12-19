@@ -1,0 +1,131 @@
+Readings of the architect's probe, ../probes/closed-then-removed.browser.test.ts.txt, 2026-12-17.
+Run at 87f21dabd, one engine at a time. The sources of the tooltips, the dialog, the search view,
+the snackbar and @ydinjs/core are the same there as on main at 634b369b1.
+From packages/material-x, with the probe in tests/tooltip/:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/closed-then-removed.browser.test.ts --reporter=default --silent=false
+
+Each tooltip is shown and settled before the act. "closes" counts the host's close events, and
+"toggles" the popover's toggle events, old state>new state. mx-search-view has no "open".
+
+READ chromium mx-tooltip  | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-tooltip  | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-tooltip  | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-tooltip  | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-tooltip  | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-tooltip  | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ chromium mx-tooltip  | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-tooltip  | remove {"closes":0,"toggles":[],"open":false}
+READ chromium mx-tooltip  | remove, append {"closes":0,"toggles":[],"open":false}
+READ chromium mx-rich-tooltip  | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip  | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip  | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip  | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip  | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip  | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ chromium mx-rich-tooltip  | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip  | remove {"closes":0,"toggles":[],"open":false}
+READ chromium mx-rich-tooltip  | remove, append {"closes":0,"toggles":[],"open":false}
+READ chromium mx-rich-tooltip persistent | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip persistent | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip persistent | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip persistent | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip persistent | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip persistent | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ chromium mx-rich-tooltip persistent | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ chromium mx-rich-tooltip persistent | remove {"closes":0,"toggles":[],"open":false}
+READ chromium mx-rich-tooltip persistent | remove, append {"closes":0,"toggles":[],"open":false}
+READ chromium replaced, removed {"closes":0,"toggles":["open>closed"]}
+READ chromium action closes and removes {"closes":0,"toggles":["open>closed"],"clicks":1}
+READ chromium light dismiss, removed in the click {"closes":0,"toggles":["open>closed"],"openAndClosesAtClick":[false,0]}
+READ chromium mx-dialog | close, remove {"closes":1,"open":false}
+READ chromium mx-dialog | close, show {"closes":1,"open":true}
+READ chromium mx-dialog | remove {"closes":0,"open":true}
+READ chromium mx-search-view | close, remove {"closes":1}
+READ chromium mx-search-view | close, show {"closes":1}
+READ chromium mx-search-view | remove {"closes":0}
+READ chromium mx-snackbar | close, remove {"closes":1,"open":false}
+READ chromium mx-snackbar | close, show {"closes":1,"open":true}
+READ chromium mx-snackbar | remove {"closes":0,"open":false}
+      Tests  7 passed (7)
+
+READ firefox mx-tooltip  | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-tooltip  | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-tooltip  | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-tooltip  | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-tooltip  | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-tooltip  | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ firefox mx-tooltip  | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-tooltip  | remove {"closes":0,"toggles":[],"open":false}
+READ firefox mx-tooltip  | remove, append {"closes":0,"toggles":[],"open":false}
+READ firefox mx-rich-tooltip  | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip  | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip  | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip  | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip  | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip  | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ firefox mx-rich-tooltip  | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip  | remove {"closes":0,"toggles":[],"open":false}
+READ firefox mx-rich-tooltip  | remove, append {"closes":0,"toggles":[],"open":false}
+READ firefox mx-rich-tooltip persistent | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip persistent | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip persistent | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip persistent | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip persistent | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip persistent | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ firefox mx-rich-tooltip persistent | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ firefox mx-rich-tooltip persistent | remove {"closes":0,"toggles":[],"open":false}
+READ firefox mx-rich-tooltip persistent | remove, append {"closes":0,"toggles":[],"open":false}
+READ firefox replaced, removed {"closes":0,"toggles":["open>closed"]}
+READ firefox action closes and removes {"closes":0,"toggles":["open>closed"],"clicks":1}
+READ firefox light dismiss, removed in the click {"closes":0,"toggles":["open>closed"],"openAndClosesAtClick":[false,0]}
+READ firefox mx-dialog | close, remove {"closes":1,"open":false}
+READ firefox mx-dialog | close, show {"closes":1,"open":true}
+READ firefox mx-dialog | remove {"closes":0,"open":true}
+READ firefox mx-search-view | close, remove {"closes":1}
+READ firefox mx-search-view | close, show {"closes":1}
+READ firefox mx-search-view | remove {"closes":0}
+READ firefox mx-snackbar | close, remove {"closes":1,"open":false}
+READ firefox mx-snackbar | close, show {"closes":1,"open":true}
+READ firefox mx-snackbar | remove {"closes":0,"open":false}
+      Tests  7 passed (7)
+
+READ webkit mx-tooltip  | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-tooltip  | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-tooltip  | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-tooltip  | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-tooltip  | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-tooltip  | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ webkit mx-tooltip  | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-tooltip  | remove {"closes":0,"toggles":[],"open":false}
+READ webkit mx-tooltip  | remove, append {"closes":0,"toggles":[],"open":false}
+READ webkit mx-rich-tooltip  | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip  | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip  | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip  | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip  | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip  | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ webkit mx-rich-tooltip  | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip  | remove {"closes":0,"toggles":[],"open":false}
+READ webkit mx-rich-tooltip  | remove, append {"closes":0,"toggles":[],"open":false}
+READ webkit mx-rich-tooltip persistent | close {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip persistent | close, remove {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip persistent | close, remove in a microtask {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip persistent | close, remove the parent {"closes":0,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip persistent | close, remove, append {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip persistent | close, show {"closes":0,"toggles":["open>open"],"open":true}
+READ webkit mx-rich-tooltip persistent | close, show, close {"closes":1,"toggles":["open>closed"],"open":false}
+READ webkit mx-rich-tooltip persistent | remove {"closes":0,"toggles":[],"open":false}
+READ webkit mx-rich-tooltip persistent | remove, append {"closes":0,"toggles":[],"open":false}
+READ webkit replaced, removed {"closes":0,"toggles":["open>closed"]}
+READ webkit action closes and removes {"closes":0,"toggles":["open>closed"],"clicks":1}
+READ webkit light dismiss, removed in the click {"closes":0,"toggles":["open>closed"],"openAndClosesAtClick":[false,0]}
+READ webkit mx-dialog | close, remove {"closes":1,"open":false}
+READ webkit mx-dialog | close, show {"closes":1,"open":true}
+READ webkit mx-dialog | remove {"closes":0,"open":true}
+READ webkit mx-search-view | close, remove {"closes":1}
+READ webkit mx-search-view | close, show {"closes":1}
+READ webkit mx-search-view | remove {"closes":0}
+READ webkit mx-snackbar | close, remove {"closes":1,"open":false}
+READ webkit mx-snackbar | close, show {"closes":1,"open":true}
+READ webkit mx-snackbar | remove {"closes":0,"open":false}
+      Tests  7 passed (7)

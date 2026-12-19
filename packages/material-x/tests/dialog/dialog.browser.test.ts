@@ -5,7 +5,7 @@
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   createDialog,
@@ -197,13 +197,51 @@ describe('mx-dialog closing (D13)', () => {
       const dialog = await createDialog();
       const events = recordEvents(dialog);
       dialog.host.addEventListener('cancel', (event) => event.preventDefault());
-      await open(dialog);
+      // In Safari 27.3, Escape closes a dialog that opened without a user's
+      // press, whatever the page's listener does. A native dialog does the
+      // same. In Safari 27.2, both stay open.
+      dialog.opener.addEventListener('click', () => dialog.host.showModal());
+      await userEvent.click(dialog.opener);
+      await nextFrame();
       await request(dialog);
       await nextFrame();
 
       expect([events, dialog.host.open]).toEqual([['cancel'], true]);
     },
   );
+
+  it('should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)', async ({
+    signal,
+  }) => {
+    const dialog = await createDialog();
+    const cancelable: boolean[] = [];
+    const closed: Mock<EventListener> = vi.fn();
+    dialog.host.addEventListener('cancel', (event) => {
+      cancelable.push(event.cancelable);
+      event.preventDefault();
+    });
+    dialog.host.addEventListener('close', closed);
+    dialog.opener.addEventListener('click', () => dialog.host.showModal());
+    await userEvent.click(dialog.opener);
+    await nextFrame();
+
+    // The browser decides how many presses the page can refuse, and the rows
+    // before this one raise the number. The signal ends the loop when the row
+    // times out.
+    while (dialog.host.open && !signal.aborted) {
+      // oxlint-disable-next-line no-await-in-loop -- one key press at a time
+      await userEvent.keyboard('{Escape}');
+      // oxlint-disable-next-line no-await-in-loop -- one key press at a time
+      await nextFrame();
+    }
+
+    expect([
+      cancelable.slice(0, -1).includes(false),
+      cancelable.at(-1),
+      dialog.host.open,
+      closed.mock.calls.length,
+    ]).toEqual([false, false, false, 1]);
+  });
 
   it('should return focus to the element that had it when the dialog opened', async () => {
     const dialog = await createDialog();
@@ -534,7 +572,7 @@ describe('mx-dialog Tab (D15)', () => {
 
     for (let step = 0; step < 2; step += 1) {
       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+      await userEvent.keyboard(SHIFT_TAB);
       order.push(focusedHost());
     }
 

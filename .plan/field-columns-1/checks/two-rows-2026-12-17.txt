@@ -1,0 +1,126 @@
+probes/two-rows.browser.test.ts.txt, read by probes/two-rows-read.node.ts.txt, on 2026-12-17.
+"before" is material-x at 69d081abc, and "after" is this unit's. Playwright's Chromium, Firefox and WebKit.
+Widths and places are in px from the host's start: [left, right, top, height]. A case is tag|variant|mode|extra ["label","supporting text","counter","value"].
+Modes: fit takes its width from its content in 1000px, fit100 in 100px, and w300 and w200 have that width.
+"texts on one line" selects by the height of the texts alone, so in w200 and fit100 it has a 28-letter word that runs past the element.
+
+== chromium
+  before: property 1, a text differs with a value: 624 of 4560; property 2, the first row differs with a text: 1552 of 4224; property 3, the label at rest ends past the value's cell: 21 of 380
+  after: property 1, a text differs with a value: 0 of 4560; property 2, the first row differs with a text: 0 of 4224; property 3, the label at rest ends past the value's cell: 0 of 380
+  property 4, neither text: 0 of 672 differ
+  property 4, texts on one line, no icon or affix, fit: 156 of 256 differ
+    mx-text-field|filled|fit| ["Name","","0/100",""] 82.44x76 -> 81.94x76; input 16,66.44,24,24 -> 16,65.94,24,24; support null -> null; counter 32.5,66.44,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit| ["Name","","0/100","Ann"] 96.73x76 -> 81.94x76; input 16,80.73,24,24 -> 16,65.94,24,24; support null -> null; counter 46.8,80.73,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit| ["Name","","A counter of some words",""] 191.88x76 -> 191.38x76; input 16,175.88,24,24 -> 16,175.38,24,24; support null -> null; counter 32.5,175.88,60,16 -> 32,175.38,60,16
+    mx-text-field|filled|fit| ["Name","","A counter of some words","Ann"] 206.17x76 -> 191.38x76; input 16,190.17,24,24 -> 16,175.38,24,24; support null -> null; counter 46.8,190.17,60,16 -> 32,175.38,60,16
+    mx-text-field|filled|fit| ["Name","Supporting text","",""] 120.28x76 -> 119.78x76; input 16,104.28,24,24 -> 16,103.78,24,24; support 16,103.78,61,14 -> 16,103.78,61,14; counter null -> null
+    mx-text-field|filled|fit| ["Name","Supporting text","","Ann"] 134.59x76 -> 119.78x76; input 16,118.59,24,24 -> 16,103.78,24,24; support 16,103.78,61,14 -> 16,103.78,61,14; counter null -> null
+  property 4, texts on one line, no icon or affix, w300: 0 of 168 differ
+  property 4, texts on one line, no icon or affix, w200: 40 of 124 differ
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","",""] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter null -> null
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","","Ann"] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter null -> null
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","0/100",""] 200x76 -> 200x76; input 16,250.27,24,24 -> 16,184,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","0/100","Ann"] 200x76 -> 200x76; input 16,250.27,24,24 -> 16,184,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+    mx-text-field|filled|w200| ["A rather long label that needs much room","Zugangsberechtigungsnachweis","",""] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter null -> null
+    mx-text-field|filled|w200| ["A rather long label that needs much room","Zugangsberechtigungsnachweis","","Ann"] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter null -> null
+  property 4, texts on one line, no icon or affix, fit100: 52 of 56 differ
+    mx-text-field|filled|fit100| ["Name","","0/100",""] 82.44x76 -> 81.94x76; input 16,66.44,24,24 -> 16,65.94,24,24; support null -> null; counter 32.5,66.44,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit100| ["Name","","0/100","Ann"] 96.73x76 -> 81.94x76; input 16,80.73,24,24 -> 16,65.94,24,24; support null -> null; counter 46.8,80.73,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","",""] 216.33x76 -> 100x76; input 16,200.33,24,24 -> 16,84,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter null -> null
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","","Ann"] 216.33x76 -> 100x76; input 16,200.33,24,24 -> 16,84,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter null -> null
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","0/100",""] 266.27x76 -> 100x76; input 16,250.27,24,24 -> 16,84,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","0/100","Ann"] 266.27x76 -> 100x76; input 16,250.27,24,24 -> 16,84,24,24; support 16,200.33,61,14 -> 16,200.33,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+  fit, with a text, 2112: wider 0, narrower 1324, higher 0, lower 0
+  fit100, with a text, 2112: wider 0, narrower 1588, higher 264, lower 244
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words",""] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann"] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann Smith-Jones of the Northern Department"] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words",""] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words","Ann"] 161.41x156 -> 157.81x172
+  w300, with a text, 2112: wider 0, narrower 0, higher 0, lower 144
+  w200, with a text, 2112: wider 0, narrower 0, higher 88, lower 376
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words",""] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann"] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann Smith-Jones of the Northern Department"] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words",""] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words","Ann"] 200x124 -> 200x140
+== firefox
+  before: property 1, a text differs with a value: 624 of 4560; property 2, the first row differs with a text: 1552 of 4224; property 3, the label at rest ends past the value's cell: 21 of 380
+  after: property 1, a text differs with a value: 0 of 4560; property 2, the first row differs with a text: 0 of 4224; property 3, the label at rest ends past the value's cell: 0 of 380
+  property 4, neither text: 0 of 672 differ
+  property 4, texts on one line, no icon or affix, fit: 116 of 256 differ
+    mx-text-field|filled|fit| ["Name","","0/100","Ann"] 96.75x76 -> 81.97x76; input 16,80.75,24,24 -> 16,65.97,24,24; support null -> null; counter 46.8,80.75,60,16 -> 32.02,65.97,60,16
+    mx-text-field|filled|fit| ["Name","","A counter of some words","Ann"] 206.25x76 -> 191.47x76; input 16,190.25,24,24 -> 16,175.47,24,24; support null -> null; counter 46.8,190.25,60,16 -> 32.02,175.47,60,16
+    mx-text-field|filled|fit| ["Name","Supporting text","","Ann"] 134.62x76 -> 119.83x76; input 16,118.62,24,24 -> 16,103.83,24,24; support 16,103.82,60.5,15 -> 16,103.82,60.5,15; counter null -> null
+    mx-text-field|filled|fit| ["Name","At least 8 characters","","Ann"] 165.17x76 -> 150.37x76; input 16,149.17,24,24 -> 16,134.37,24,24; support 16,134.37,60.5,15 -> 16,134.37,60.5,15; counter null -> null
+    mx-text-field|filled|fit| ["Name","Zugangsberechtigungsnachweis","","Ann"] 231.18x76 -> 216.4x76; input 16,215.18,24,24 -> 16,200.4,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+    mx-text-field|filled|fit| ["Name","Use the address that you gave us in your first letter","","Ann"] 337.57x76 -> 322.77x76; input 16,321.57,24,24 -> 16,306.77,24,24; support 16,306.77,60.5,15 -> 16,306.77,60.5,15; counter null -> null
+  property 4, texts on one line, no icon or affix, w300: 0 of 168 differ
+  property 4, texts on one line, no icon or affix, w200: 40 of 124 differ
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","",""] 200x76 -> 200x76; input 16,200.38,24,24 -> 16,184,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","","Ann"] 200x76 -> 200x76; input 16,200.38,24,24 -> 16,184,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","0/100",""] 200x76 -> 200x76; input 16,250.33,24,24 -> 16,184,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter 216.38,250.33,60,16 -> 216.38,250.33,60,16
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","0/100","Ann"] 200x76 -> 200x76; input 16,250.33,24,24 -> 16,184,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter 216.38,250.33,60,16 -> 216.38,250.33,60,16
+    mx-text-field|filled|w200| ["A rather long label that needs much room","Zugangsberechtigungsnachweis","",""] 200x76 -> 200x76; input 16,200.38,24,24 -> 16,184,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+    mx-text-field|filled|w200| ["A rather long label that needs much room","Zugangsberechtigungsnachweis","","Ann"] 200x76 -> 200x76; input 16,200.38,24,24 -> 16,184,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+  property 4, texts on one line, no icon or affix, fit100: 78 of 102 differ
+    mx-text-field|filled|fit100| ["Name","","0/100","Ann"] 96.75x76 -> 81.97x76; input 16,80.75,24,24 -> 16,65.97,24,24; support null -> null; counter 46.8,80.75,60,16 -> 32.02,65.97,60,16
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","",""] 216.38x76 -> 100x76; input 16,200.38,24,24 -> 16,84,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","","Ann"] 216.38x76 -> 100x76; input 16,200.38,24,24 -> 16,84,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter null -> null
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","0/100",""] 266.33x76 -> 100x76; input 16,250.33,24,24 -> 16,84,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter 216.38,250.33,60,16 -> 216.38,250.33,60,16
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","0/100","Ann"] 266.33x76 -> 100x76; input 16,250.33,24,24 -> 16,84,24,24; support 16,200.38,60.5,15 -> 16,200.38,60.5,15; counter 216.38,250.33,60,16 -> 216.38,250.33,60,16
+    mx-text-field|filled|fit100| ["A rather long label that needs much room","","0/100","Ann"] 96.75x76 -> 81.97x76; input 16,80.75,24,24 -> 16,65.97,24,24; support null -> null; counter 46.8,80.75,60,16 -> 32.02,65.97,60,16
+  fit, with a text, 2112: wider 0, narrower 1172, higher 0, lower 0
+  fit100, with a text, 2112: wider 0, narrower 1557, higher 319, lower 187
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words",""] 161.43x156 -> 157.82x172
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann"] 161.43x156 -> 157.82x172
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann Smith-Jones of the Northern Department"] 161.43x156 -> 157.82x172
+    mx-text-field|filled|fit100|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words",""] 161.43x156 -> 157.82x172
+    mx-text-field|filled|fit100|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words","Ann"] 161.43x156 -> 157.82x172
+  w300, with a text, 2112: wider 0, narrower 0, higher 0, lower 144
+  w200, with a text, 2112: wider 0, narrower 0, higher 88, lower 376
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words",""] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann"] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann Smith-Jones of the Northern Department"] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words",""] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words","Ann"] 200x124 -> 200x140
+== webkit
+  before: property 1, a text differs with a value: 624 of 4560; property 2, the first row differs with a text: 1552 of 4224; property 3, the label at rest ends past the value's cell: 21 of 380
+  after: property 1, a text differs with a value: 0 of 4560; property 2, the first row differs with a text: 0 of 4224; property 3, the label at rest ends past the value's cell: 0 of 380
+  property 4, neither text: 0 of 672 differ
+  property 4, texts on one line, no icon or affix, fit: 156 of 256 differ
+    mx-text-field|filled|fit| ["Name","","0/100",""] 82.44x76 -> 81.94x76; input 16,66.44,24,24 -> 16,65.94,24,24; support null -> null; counter 32.5,66.44,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit| ["Name","","0/100","Ann"] 96.73x76 -> 81.94x76; input 16,80.73,24,24 -> 16,65.94,24,24; support null -> null; counter 46.8,80.73,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit| ["Name","","A counter of some words",""] 191.88x76 -> 191.38x76; input 16,175.88,24,24 -> 16,175.38,24,24; support null -> null; counter 32.5,175.88,60,16 -> 32,175.38,60,16
+    mx-text-field|filled|fit| ["Name","","A counter of some words","Ann"] 206.17x76 -> 191.38x76; input 16,190.17,24,24 -> 16,175.38,24,24; support null -> null; counter 46.8,190.17,60,16 -> 32,175.38,60,16
+    mx-text-field|filled|fit| ["Name","Supporting text","",""] 120.28x76 -> 119.78x76; input 16,104.28,24,24 -> 16,103.78,24,24; support 16,103.77,61,14 -> 16,103.77,61,14; counter null -> null
+    mx-text-field|filled|fit| ["Name","Supporting text","","Ann"] 134.59x76 -> 119.78x76; input 16,118.59,24,24 -> 16,103.78,24,24; support 16,103.77,61,14 -> 16,103.77,61,14; counter null -> null
+  property 4, texts on one line, no icon or affix, w300: 0 of 168 differ
+  property 4, texts on one line, no icon or affix, w200: 40 of 124 differ
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","",""] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter null -> null
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","","Ann"] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter null -> null
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","0/100",""] 200x76 -> 200x76; input 16,250.27,24,24 -> 16,184,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+    mx-text-field|filled|w200| ["Name","Zugangsberechtigungsnachweis","0/100","Ann"] 200x76 -> 200x76; input 16,250.27,24,24 -> 16,184,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+    mx-text-field|filled|w200| ["A rather long label that needs much room","Zugangsberechtigungsnachweis","",""] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter null -> null
+    mx-text-field|filled|w200| ["A rather long label that needs much room","Zugangsberechtigungsnachweis","","Ann"] 200x76 -> 200x76; input 16,200.33,24,24 -> 16,184,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter null -> null
+  property 4, texts on one line, no icon or affix, fit100: 52 of 56 differ
+    mx-text-field|filled|fit100| ["Name","","0/100",""] 82.44x76 -> 81.94x76; input 16,66.44,24,24 -> 16,65.94,24,24; support null -> null; counter 32.5,66.44,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit100| ["Name","","0/100","Ann"] 96.73x76 -> 81.94x76; input 16,80.73,24,24 -> 16,65.94,24,24; support null -> null; counter 46.8,80.73,60,16 -> 32,65.94,60,16
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","",""] 216.33x76 -> 100x76; input 16,200.33,24,24 -> 16,84,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter null -> null
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","","Ann"] 216.33x76 -> 100x76; input 16,200.33,24,24 -> 16,84,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter null -> null
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","0/100",""] 266.27x76 -> 100x76; input 16,250.27,24,24 -> 16,84,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+    mx-text-field|filled|fit100| ["Name","Zugangsberechtigungsnachweis","0/100","Ann"] 266.27x76 -> 100x76; input 16,250.27,24,24 -> 16,84,24,24; support 16,200.32,61,14 -> 16,200.32,61,14; counter 216.33,250.27,60,16 -> 216.33,250.27,60,16
+  fit, with a text, 2112: wider 0, narrower 1324, higher 0, lower 0
+  fit100, with a text, 2112: wider 0, narrower 1588, higher 264, lower 244
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words",""] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann"] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann Smith-Jones of the Northern Department"] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words",""] 161.41x156 -> 157.81x172
+    mx-text-field|filled|fit100|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words","Ann"] 161.41x156 -> 157.81x172
+  w300, with a text, 2112: wider 0, narrower 0, higher 0, lower 144
+  w200, with a text, 2112: wider 0, narrower 0, higher 88, lower 376
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words",""] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann"] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["Name","Use the address that you gave us in your first letter","A counter of some words","Ann Smith-Jones of the Northern Department"] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words",""] 200x124 -> 200x140
+    mx-text-field|filled|w200|all ["A rather long label that needs much room","Use the address that you gave us in your first letter","A counter of some words","Ann"] 200x124 -> 200x140

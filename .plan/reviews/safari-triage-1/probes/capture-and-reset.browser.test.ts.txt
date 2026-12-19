@@ -1,0 +1,40 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, setReducedMotion } from './browser.ts';
+const q = (f: string) => matchMedia(f).matches;
+const RM = '(prefers-reduced-motion: reduce)', FC = '(forced-colors: active)';
+const T = { tags: ['playwright'] };
+describe('reset', () => {
+  it('sets reduced', T, async () => { await setReducedMotion(true); expect(q(RM)).toBe(true); });
+  it('reduced is off after', () => { expect(q(RM)).toBe(false); });
+  it('direct reduced, then X throws', T, async () => { await commands.emulateReducedMotion(true); throw new Error('meant'); });
+  it('reduced is off after a throw', () => { expect(q(RM)).toBe(false); });
+  if (server.browser !== 'webkit') {
+    it('sets forced', T, async () => { await commands.emulateForcedColors(true); expect(q(FC)).toBe(true); });
+    it('forced is off after', () => { expect(q(FC)).toBe(false); });
+  }
+});
+describe('refusal', () => {
+  const msg = async (f: () => Promise<unknown>) => { try { await f(); return 'no error'; } catch (e) { return (e as Error).message; } };
+  let all = '';
+  beforeAll(async () => { all = await msg(() => commands.emulateReducedMotion(false)); });
+  it('untagged', async () => {
+    console.log('MSG ' + JSON.stringify([all, await msg(() => commands.emulateForcedColors(true)), await msg(() => commands.emulateForcedColors(false)), await msg(() => setReducedMotion(true)), await msg(() => commands.requestGC())]));
+    expect([q(RM), q(FC)]).toEqual([false, false]);
+  });
+});
+describe('capture', () => {
+  it.each([['none'], ['live region'], ['child']])('covers the frame alone with %s beyond it', async (kind) => {
+    const frame = document.createElement('div');
+    frame.style.cssText = 'position: fixed; left: 100px; top: 100px; width: 60px; height: 40px; background: rgb(1, 2, 3);';
+    if (kind === 'live region') frame.innerHTML = '<div style="position: fixed; left: 0; top: 0; width: 1px; height: 1px; background: red"></div>';
+    if (kind === 'child') frame.innerHTML = '<div style="position: absolute; left: -30px; top: 60px; width: 200px; height: 30px; background: red"></div>';
+    document.body.append(frame);
+    const image = await capture(frame);
+    let red = 0;
+    for (let i = 0; i < image.data.length; i += 4) if (image.data[i]! > 200) red += 1;
+    console.log('CAP ' + kind + ' ' + image.width + 'x' + image.height + ' red ' + red + ' dpr ' + devicePixelRatio + ' contain "' + frame.style.contain + '"');
+    frame.remove();
+    expect([image.width, image.height, red, frame.style.contain]).toEqual([60 * devicePixelRatio, 40 * devicePixelRatio, 0, '']);
+  });
+});
