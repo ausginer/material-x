@@ -1,0 +1,117 @@
+# The rows of packages/material-x/tests/menu/menu.browser.test.ts, with the unit's menu.ts, with main's, and with mutations of the unit's.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-17 on material-x/menu-second-press-1,
+# on the merge of origin/main at 634b369b1, one engine at a time. 78 rows, of which #769's engine conditions skip 2 in each engine.
+# The mutations:
+#   main's menu.ts                   the file of 634b369b1, whose listeners are those of 3b6e73927
+#   no keyup listener                the listener doesn't forget the Tab
+#   Tab never noted                  the keydown listener notes no Tab, so no move of focus closes the menu
+#   focusin does not keep it open    the focusin listener doesn't clear "leaving"
+#   Tab noted at an item alone       the keydown listener notes Tab only when an mx-menu-item is the key's target
+#   a cancelled Tab counts           the close doesn't read defaultPrevented
+# The last four were read before the last edit of the test file, which changed one row alone: "Ctrl and Alt", which pressed Ctrl+Tab.
+# Ctrl+Tab moves focus to the browser's own UI in Firefox, so that row showed nothing there.
+
+# the unit
+## chromium
+every row passes
+## firefox
+every row passes
+## webkit
+every row passes
+# main's menu.ts
+## chromium
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## firefox
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## webkit
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+× should leave focus on its popovertarget button after a second press
+× should leave focus on its commandfor button after a second press
+× should stay open when a script moves focus to an element outside it
+× should stay open when the page cancels Tab and moves focus out of it
+× should close on a press on its button after a Tab that the page cancels
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+# no keyup listener
+## chromium
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## firefox
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+## webkit
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+# Tab never noted
+## chromium
+× should close on Tab
+× should close on Shift+Tab to its button, which keeps focus
+× should close on Tab from slotted content to an element outside it
+## firefox
+× should close on Tab
+× should close on Shift+Tab to its button, which keeps focus
+× should close on Tab from slotted content to an element outside it
+## webkit
+× should close on Tab
+× should close on Shift+Tab to its button, which keeps focus
+× should close on Tab from slotted content to an element outside it
+# focusin does not keep it open
+## chromium
+× should stay open on Tab from an item to slotted content
+## firefox
+× should stay open on Tab from an item to slotted content
+## webkit
+× should stay open on Tab from an item to slotted content
+# Tab noted at an item alone
+## chromium
+× should close on Tab from slotted content to an element outside it
+## firefox
+× should close on Tab from slotted content to an element outside it
+## webkit
+× should close on Tab from slotted content to an element outside it
+# a cancelled Tab counts
+## chromium
+× should stay open when the page cancels Tab and moves focus out of it
+## firefox
+× should stay open when the page cancels Tab and moves focus out of it
+## webkit
+× should stay open when the page cancels Tab and moves focus out of it
+
+# The neighbouring suites in Chromium, project "browser": tests/menu tests/select tests/chip tests/button tests/tooltip
+# tests/axe.browser.test.ts tests/reduced-motion.browser.test.ts
+Test Files  32 passed (32)
+Tests  1428 passed | 6 skipped (1434)
+
+# RD-188's second amendment of 2026-12-19: the menu decides on Tab once the key's task has ended. Read 2026-12-19 in slot c, Playwright's
+# Chromium of the lockfile, headless, on Linux, project "browser", on 65877a284 with the plan's candidate (../probes/tab-task.patch.txt)
+# applied as it is. 86 rows, of which 2 are skipped. The two new rows are #786 r6's for proof-5 and proof-6. The mutations:
+#   the previous head's menu.ts      the file of b1d7fa658, which 65877a284 has
+#   the event flag                   whether focus is in the menu is a flag that focusin at the host sets and focusout clears, in place of
+#                                    :focus-within
+
+# the unit
+## chromium
+every row passes
+# the previous head's menu.ts
+## chromium
+× should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+× should close on Tab to slotted content whose focusin listener moves focus out of it
+# the event flag
+## chromium
+× should close on Tab to slotted content whose focusin listener moves focus out of it
+
+# The neighbouring suites in Chromium, project "browser", with the unit: tests/menu tests/select tests/chip tests/button tests/tooltip
+# tests/search
+Test Files  33 passed (33)
+Tests  1320 passed | 6 skipped (1326)

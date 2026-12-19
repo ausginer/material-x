@@ -1,0 +1,157 @@
+# ../probes/witnesses.browser.test.ts.txt, with ../probes/candidate.patch.txt and with mutations of it.
+# Playwright 1.65.0's Chromium, Firefox and WebKit, headless, on Linux. Read 2026-12-17 on material-x/menu-second-press-1 at 3b6e73927 (origin/main).
+# The probe copied into packages/material-x/tests/menu/ and run there, the three engines at the same time.
+# "today" is menu.ts of 3b6e73927. The mutations of the candidate:
+#   the note survives keyup            the keyup listener removed
+#   no note, so no close on focus      the keydown listener never notes Tab
+#   focusin does not keep it open      the focusin listener doesn't clear "leaving"
+#   the note is taken at an item alone the keydown listener notes Tab only when an mx-menu-item is the key's target
+
+# today (menu.ts of 3b6e73927)
+## chromium
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+× should stay open when a script moves focus out of it
+× should close on a second press that follows a Tab that the page cancelled
+## firefox
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+× should stay open when a script moves focus out of it
+× should close on a second press that follows a Tab that the page cancelled
+## webkit
+× should close on a second press on its popovertarget button, and open on a third
+× should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+× should stay open when a script moves focus out of it
+× should close on a second press that follows a Tab that the page cancelled
+# the candidate
+## chromium
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## firefox
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## webkit
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+# the note survives keyup
+## chromium
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+× should close on a second press that follows a Tab that the page cancelled
+## firefox
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+× should close on a second press that follows a Tab that the page cancelled
+## webkit
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+✓ should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+× should close on a second press that follows a Tab that the page cancelled
+# no note, so no close on focus
+## chromium
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+× should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## firefox
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+× should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## webkit
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+× should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+# focusin does not keep it open
+## chromium
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## firefox
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## webkit
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+# the note is taken at an item alone
+## chromium
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## firefox
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+## webkit
+✓ should close on a second press on its popovertarget button, and open on a third
+✓ should close on a second press on its commandfor button, and open on a third
+✓ should close on Shift+Tab to its button
+× should stay open on a Tab to slotted content, and close on a Tab out of it
+✓ should stay open when a script moves focus out of it
+✓ should close on a second press that follows a Tab that the page cancelled
+
+# The candidate with the rows that are on main, and the six above: tests/menu tests/select tests/chip tests/button/split-button.browser.test.ts
+# tests/tooltip tests/axe.browser.test.ts tests/reduced-motion.browser.test.ts, the project "browser" of each engine.
+## chromium
+Test Files  17 passed (17)
+Tests  799 passed | 3 skipped (802)
+## firefox
+× |browser/firefox (firefox)| tests/tooltip/tooltip.browser.test.ts:407 > mx-tooltip open state (T13) > should close on close(), with one close 656ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Test Files  1 failed | 15 passed | 1 skipped (17)
+Tests  1 failed | 592 passed | 209 skipped (802)
+## webkit
+Test Files  16 passed | 1 skipped (17)
+Tests  588 passed | 3 expected fail | 211 skipped (802)
+# Firefox's one failure is of a tooltip that a script closes, with no menu in the row. Alone, its file passed 3 of 3 runs with the candidate,
+# and 3 of 3 without it: 57 rows in each.

@@ -4,6 +4,7 @@ import '../../src/menu/menu.ts';
 import type MenuItem from '../../src/menu/menu-item.ts';
 import type Menu from '../../src/menu/menu.ts';
 import { nextFrame } from '../browser.ts';
+import { AWAY, frameAndTask, openAfterPresses, press } from './menu-opener.ts';
 import {
   countWhole,
   createLabels,
@@ -17,6 +18,7 @@ import {
 } from './menu-place.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
 
 const LABELS = ['Cut', 'Copy', 'Paste', 'Delete'] as const;
 
@@ -254,7 +256,7 @@ describe('mx-menu focus and keys', () => {
     expect(document.activeElement).toBe(items[1]);
   });
 
-  // RD-147 property 3 (#553): the menu reads no ancestor of the element that
+  // RD-188 property 3 (#553): the menu reads no ancestor of the element that
   // takes focus.
   it('should stay open when focus moves from an item to a descendant of slotted content', async () => {
     const { button, menu, items } = createMenu();
@@ -275,7 +277,7 @@ describe('mx-menu focus and keys', () => {
     ]);
   });
 
-  // RD-147 property 3: focus that moves to no element, as when the window
+  // RD-188 property 3: focus that moves to no element, as when the window
   // loses focus, leaves the menu open.
   it('should stay open when focus moves from an item to no element', async () => {
     const { button, menu, items } = createMenu();
@@ -437,6 +439,263 @@ describe('mx-menu activation and closing', () => {
   });
 });
 
+describe('mx-menu and a second press on its button (#786)', () => {
+  it.each(['popovertarget', 'commandfor'] as const)(
+    'should close on a second press on its %s button, and open on a third',
+    async (invoker) => {
+      const { button, menu } = createMenu({ invoker });
+      button.style.cssText = AWAY;
+
+      expect(await openAfterPresses(button, menu, 3)).toEqual([
+        true,
+        false,
+        true,
+      ]);
+    },
+  );
+
+  // A press gives a button no focus in Safari.
+  it
+    .skipIf(server.browser === 'safari')
+    .each(['popovertarget', 'commandfor'] as const)(
+    'should leave focus on its %s button after a second press',
+    async (invoker) => {
+      const { button, menu } = createMenu({ invoker });
+      button.style.cssText = AWAY;
+
+      await openAfterPresses(button, menu, 2);
+
+      expect(document.activeElement).toBe(button);
+    },
+  );
+});
+
+// RD-188: of the moves of focus, only Tab out of the menu closes it (#786).
+describe('mx-menu and focus that leaves an item', () => {
+  type FocusFixture = Fixture &
+    Readonly<{
+      /** A button outside the menu, next in the tab order after its button. */
+      after: HTMLButtonElement;
+      /** A button in slotted content that isn't an item. */
+      nested: HTMLButtonElement;
+    }>;
+
+  /** Opens a menu by a press. Focus is then on its first item. */
+  async function openWithNested(): Promise<FocusFixture> {
+    const fixture = createMenu();
+    const { button, menu } = fixture;
+    const opener = document.createElement('div');
+    opener.style.cssText = AWAY;
+    const after = document.createElement('button');
+    after.textContent = 'After';
+    button.before(opener);
+    opener.append(button, after);
+
+    const wrapper = document.createElement('div');
+    const nested = document.createElement('button');
+    nested.textContent = 'Nested';
+    wrapper.append(nested);
+    menu.append(wrapper);
+    await open(button, menu);
+
+    return { ...fixture, after, nested };
+  }
+
+  it('should close on Shift+Tab to its button, which keeps focus', async () => {
+    const { button, menu } = await openWithNested();
+
+    await userEvent.keyboard(SHIFT_TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, button]);
+  });
+
+  it('should close on Tab from slotted content to an element outside it', async () => {
+    const { after, menu, nested } = await openWithNested();
+    nested.focus();
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, after]);
+  });
+
+  it('should stay open on Tab from an item to slotted content', async () => {
+    const { menu, nested } = await openWithNested();
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, nested]);
+  });
+
+  it('should stay open when a script moves focus to an element outside it', async () => {
+    const { after, menu } = await openWithNested();
+
+    after.focus();
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, after]);
+  });
+
+  it('should stay open when the page cancels Tab and moves focus out of it', async () => {
+    const { after, menu } = await openWithNested();
+    menu.addEventListener('keydown', (event) => {
+      event.preventDefault();
+      after.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, after]);
+  });
+
+  it.each([
+    ['that the page cancels', TAB, true],
+    [
+      'with Ctrl and Alt, which moves no focus',
+      '{Control>}{Alt>}{Tab}{/Alt}{/Control}',
+      false,
+    ],
+  ] as const)(
+    'should close on a press on its button after a Tab %s',
+    async (_, keys, cancelled) => {
+      const { button, items, menu } = await openWithNested();
+      menu.addEventListener('keydown', (event) => {
+        if (cancelled) {
+          event.preventDefault();
+        }
+      });
+
+      await userEvent.keyboard(keys);
+      await frameAndTask();
+      const afterTab = [isOpen(menu), document.activeElement];
+      await press(button);
+
+      expect([afterTab, isOpen(menu)]).toEqual([[true, items[0]], false]);
+    },
+  );
+
+  it('should close on Tab from an item into a frame, which keeps focus', async () => {
+    const { button, menu } = createMenu();
+    button.style.cssText = AWAY;
+    const frame = document.createElement('iframe');
+    frame.srcdoc = '<button>In</button>';
+    const loaded = new Promise((resolve) => {
+      frame.addEventListener('load', resolve, { once: true });
+    });
+    button.after(frame);
+    await loaded;
+    await open(button, menu);
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, frame]);
+  });
+
+  it('should close on Tab from an item when nothing follows its button', async () => {
+    const { button, menu } = createMenu();
+    button.style.cssText = AWAY;
+    await open(button, menu);
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect(isOpen(menu)).toBe(false);
+  });
+
+  it('should open on a press on its button after Tab moved focus out, and close on the next', async () => {
+    const { after, button, menu, nested } = await openWithNested();
+    nested.focus();
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const afterTab = [isOpen(menu), document.activeElement];
+
+    expect([afterTab, await openAfterPresses(button, menu, 2)]).toEqual([
+      [false, after],
+      [true, false],
+    ]);
+  });
+
+  it('should close on Tab after a listener moves focus to the last button of its slotted content', async () => {
+    const { after, menu, nested } = await openWithNested();
+    menu.addEventListener('keydown', () => {
+      nested.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, after]);
+  });
+
+  it('should open on a press on its button after a listener moved focus out at Tab, and close on the next', async () => {
+    const { after, button, menu } = await openWithNested();
+    const last = document.createElement('button');
+    last.textContent = 'Last';
+    after.after(last);
+    menu.addEventListener('keydown', () => {
+      after.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const afterTab = [isOpen(menu), document.activeElement];
+
+    expect([afterTab, await openAfterPresses(button, menu, 2)]).toEqual([
+      [false, last],
+      [true, false],
+    ]);
+  });
+
+  it('should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next', async () => {
+    const { after, button, items, menu } = await openWithNested();
+    const last = document.createElement('button');
+    last.textContent = 'Last';
+    after.after(last);
+    items[0]!.addEventListener('keydown', () => {
+      after.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const afterTab = [isOpen(menu), document.activeElement];
+
+    expect([afterTab, await openAfterPresses(button, menu, 2)]).toEqual([
+      [false, last],
+      [true, false],
+    ]);
+  });
+
+  it('should close on Tab to slotted content whose focusin listener moves focus out of it', async () => {
+    const { after, menu, nested } = await openWithNested();
+    nested.addEventListener('focusin', () => {
+      after.focus();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([false, after]);
+  });
+
+  it('should stay open when the page moves focus out of it and then cancels Tab', async () => {
+    const { after, menu } = await openWithNested();
+    menu.addEventListener('keydown', (event) => {
+      after.focus();
+      event.preventDefault();
+    });
+
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([true, after]);
+  });
+});
+
 /**
  * Records the type of each listener that is added to the window or the
  * document during the test.
@@ -582,7 +841,7 @@ describe('mx-menu composed by another element', () => {
   });
 
   // A focusable descendant of slotted content that isn't an item is in the
-  // menu's flat tree, and the menu reads no ancestor to know it (RD-147
+  // menu's flat tree, and the menu reads no ancestor to know it (RD-188
   // property 3, #553).
   it('should stay open when focus moves from an item to a descendant of foreign content', async () => {
     const composing = createComposing(2);

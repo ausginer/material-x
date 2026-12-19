@@ -1,0 +1,13 @@
+import { playwright } from '@vitest/browser-playwright';
+import { defineBrowserCommand } from '@vitest/browser';
+import base from './vitest.config.ts';
+// Reviewer's configuration: the package's, in a context with touch.
+export default (env: any) => {
+  const config: any = (base as any)(env);
+  for (const { test } of config.test.projects) if (test?.browser?.enabled) {
+    const chromium = test.browser.instances[0].browser === 'chromium';
+    test.browser.provider = playwright({ contextOptions: { deviceScaleFactor: 1, hasTouch: true }, ...(chromium ? { launchOptions: { channel: 'chromium' } } : {}) });
+    test.browser.commands = { ...test.browser.commands, tap: defineBrowserCommand(async ({ page }: any, x: number, y: number) => { await page.touchscreen.tap(x, y); }) };
+  }
+  return config;
+};

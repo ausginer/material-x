@@ -1,0 +1,90 @@
+# The recheck of #841 at 3998fd234: packages/material-x/tests/menu/menu.browser.test.ts with the head's menu.ts and with each of the three
+# mutations that RD-188's amendment names, and ../probes/listener-moves-focus.browser.test.ts.txt.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-19 in slot c, one engine at a time.
+# The mutations:
+#   the previous head's menu.ts           the file of 5ad4d8977, whose focusout notes the Tab only when relatedTarget names an element
+#   focusout keeps the note               the focusout listener doesn't set "tab" to null
+#   the cancellation read at focusout     "leaving = tab && !tab.defaultPrevented ? tab : null" in the focusout listener, and the close's task
+#                                         doesn't read defaultPrevented
+
+# 1. The rows. 82 rows, of which 2 are skipped in each engine.
+
+# the head
+## chromium, firefox, webkit
+every row passes: in Chromium locally, with the other files of the review below; in Firefox and WebKit in verify run 50471213343,
+read in the logs of its jobs "firefox" and "webkit" (tests/menu/menu.browser.test.ts, 82 tests, 2 skipped)
+
+# the previous head's menu.ts (5ad4d8977)
+## chromium
+× should close on Tab from an item into a frame, which keeps focus
+× should close on Tab from an item when nothing follows its button
+Tests  2 failed | 78 passed | 2 skipped (82)
+## firefox
+× should close on Tab from an item into a frame, which keeps focus
+× should close on Tab from an item when nothing follows its button
+Tests  2 failed | 78 passed | 2 skipped (82)
+## webkit
+× should close on Tab from an item into a frame, which keeps focus
+× should close on Tab from an item when nothing follows its button
+Tests  2 failed | 78 passed | 2 skipped (82)
+
+# focusout keeps the note
+## chromium
+× should open on a press on its button after Tab moved focus out, and close on the next
+Tests  1 failed | 79 passed | 2 skipped (82)
+## firefox
+× should open on a press on its button after Tab moved focus out, and close on the next
+Tests  1 failed | 79 passed | 2 skipped (82)
+## webkit
+× should open on a press on its button after Tab moved focus out, and close on the next
+Tests  1 failed | 79 passed | 2 skipped (82)
+
+# the cancellation read at focusout
+## chromium
+× should stay open when the page moves focus out of it and then cancels Tab
+Tests  1 failed | 79 passed | 2 skipped (82)
+## firefox
+× should stay open when the page moves focus out of it and then cancels Tab
+Tests  1 failed | 79 passed | 2 skipped (82)
+## webkit
+× should stay open when the page moves focus out of it and then cancels Tab
+Tests  1 failed | 79 passed | 2 skipped (82)
+
+# 2. The affected files in Chromium, unmutated: the browser and spec files of tests/menu, tests/select, tests/chip, tests/button,
+# tests/tooltip and tests/search
+Test Files  39 passed (39)
+Tests  2282 passed | 6 skipped (2288)
+
+# 3. ../probes/listener-moves-focus.browser.test.ts.txt. Its one row fails on purpose, to print.
+# A state is the menu, open or closed, and the element that has focus: "b" is the menu's button, "one" its first item, "s" a button in
+# its slotted content, "after" and "last" the buttons after "b". Each line has the state after the press that opens the menu, and after Tab.
+
+## the head, chromium
+  a listener on the menu moves focus to a button in slotted content in the keydown of Tab and doesn't cancel it: open at one | open at after
+  a listener on the menu moves focus to a button outside in the keydown of Tab and doesn't cancel it: open at one | closed at last
+  a listener on the menu moves focus nowhere in the keydown of Tab and doesn't cancel it: open at one | open at s
+  control: Tab from the slotted button, with no listener: open at s | closed at after
+
+## the head, firefox
+  a listener on the menu moves focus to a button in slotted content in the keydown of Tab and doesn't cancel it: open at one | open at after
+  a listener on the menu moves focus to a button outside in the keydown of Tab and doesn't cancel it: open at one | closed at last
+  a listener on the menu moves focus nowhere in the keydown of Tab and doesn't cancel it: open at one | open at s
+  control: Tab from the slotted button, with no listener: open at s | closed at after
+
+## the head, webkit
+  a listener on the menu moves focus to a button in slotted content in the keydown of Tab and doesn't cancel it: open at one | open at after
+  a listener on the menu moves focus to a button outside in the keydown of Tab and doesn't cancel it: open at one | closed at last
+  a listener on the menu moves focus nowhere in the keydown of Tab and doesn't cancel it: open at one | open at s
+  control: Tab from the slotted button, with no listener: open at s | closed at after
+
+## the previous head's menu.ts, 5ad4d8977, chromium
+  a listener on the menu moves focus to a button in slotted content in the keydown of Tab and doesn't cancel it: open at one | open at after
+  a listener on the menu moves focus to a button outside in the keydown of Tab and doesn't cancel it: open at one | closed at last
+  a listener on the menu moves focus nowhere in the keydown of Tab and doesn't cancel it: open at one | open at s
+  control: Tab from the slotted button, with no listener: open at s | closed at after
+
+## main's menu.ts, at the merge base 634b369b1, chromium
+  a listener on the menu moves focus to a button in slotted content in the keydown of Tab and doesn't cancel it: open at one | closed at after
+  a listener on the menu moves focus to a button outside in the keydown of Tab and doesn't cancel it: open at one | closed at last
+  a listener on the menu moves focus nowhere in the keydown of Tab and doesn't cancel it: open at one | open at s
+  control: Tab from the slotted button, with no listener: open at s | closed at after

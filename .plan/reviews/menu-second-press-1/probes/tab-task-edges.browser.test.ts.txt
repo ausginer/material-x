@@ -1,0 +1,116 @@
+// The reviewer's probe for #841's third recheck. It runs as packages/material-x/tests/menu/<name>.browser.test.ts. Its one row fails on
+// purpose, to print. Readings: ../checks/recheck-3.txt, part 3.
+import { describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import type Menu from '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+import { AWAY, frameAndTask, openAfterPresses } from './menu-opener.ts';
+
+const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
+const isOpen = (m: Element) => m.matches(':popover-open');
+
+class Inner extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = '<button id="inner">Inner</button>';
+  }
+}
+customElements.define('probe-inner', Inner);
+
+function name(el: Element | null): string {
+  if (!el) return 'null';
+  return el.id || el.localName;
+}
+
+async function setup(slotted: string, before = false) {
+  document.body.innerHTML = '';
+  const opener = document.createElement('div');
+  opener.style.cssText = AWAY;
+  opener.innerHTML = '<button id="b" popovertarget="menu">Edit</button><button id="after">After</button>';
+  const menu = document.createElement('mx-menu') as Menu;
+  menu.id = 'menu';
+  const items = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+  menu.innerHTML = before ? slotted + items : items + slotted;
+  document.body.append(opener, menu);
+  const frame = menu.querySelector('iframe');
+  if (frame) await new Promise((r) => { frame.addEventListener('load', r, { once: true }); });
+  const button = opener.querySelector('#b') as HTMLButtonElement;
+  const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+  await userEvent.click(button);
+  await toggled;
+  for (let i = 0; i < 3; i++) { menu.getAnimations().forEach((a) => a.finish()); await nextFrame(); }
+  return { menu, button };
+}
+
+function state(menu: Element): string {
+  const a = document.activeElement;
+  let s = (isOpen(menu) ? 'open' : 'closed') + ' at ' + name(a);
+  if (a?.shadowRoot?.activeElement) s += '>' + name(a.shadowRoot.activeElement);
+  if (a?.localName === 'iframe') s += ' (iframe :focus ' + a.matches(':focus') + ', inner ' + name((a as HTMLIFrameElement).contentDocument!.activeElement) + ')';
+  s += ', menu :focus-within ' + menu.matches(':focus-within');
+  return s;
+}
+
+describe('recheck-3 probe', () => {
+  it('prints', async () => {
+    const lines: string[] = [];
+    const read = async (label: string, fn: () => Promise<string>) => {
+      try { lines.push(label + ': ' + (await fn())); } catch (e) { lines.push(label + ': threw ' + e); }
+    };
+    const FRAME = '<iframe srcdoc="<button>In</button>" width="80" height="40"></iframe>';
+
+    await read('Tab from the last item into an iframe in slotted content, then Tab', async () => {
+      const { menu } = await setup(FRAME);
+      (menu.querySelector('#two') as HTMLElement).focus();
+      await userEvent.keyboard(TAB); await frameAndTask();
+      const s1 = state(menu);
+      await userEvent.keyboard(TAB); await frameAndTask();
+      return s1 + ' | ' + state(menu);
+    });
+    await read('Shift+Tab from the first item into an iframe slotted before the items', async () => {
+      const { menu } = await setup(FRAME, true);
+      await userEvent.keyboard(SHIFT_TAB); await frameAndTask();
+      return state(menu);
+    });
+    await read('Tab from the last item into a button in the shadow tree of slotted content, then Tab', async () => {
+      const { menu } = await setup('<probe-inner id="host"></probe-inner>');
+      (menu.querySelector('#two') as HTMLElement).focus();
+      await userEvent.keyboard(TAB); await frameAndTask();
+      const s1 = state(menu);
+      await userEvent.keyboard(TAB); await frameAndTask();
+      return s1 + ' | ' + state(menu);
+    });
+    await read('a listener on the item stops the keydown of Tab and does not cancel it, then two presses', async () => {
+      const { menu, button } = await setup('');
+      menu.querySelector('#one')!.addEventListener('keydown', (e) => e.stopPropagation());
+      await userEvent.keyboard(TAB); await frameAndTask();
+      const s1 = state(menu);
+      return s1 + ' | presses ' + (await openAfterPresses(button, menu, 2)).join(',');
+    });
+    await read('two Tabs in one keyboard call, the first to slotted content, the second out', async () => {
+      const { menu } = await setup('<button id="nested">Nested</button>');
+      (menu.querySelector('#two') as HTMLElement).focus();
+      await userEvent.keyboard(TAB + TAB); await frameAndTask();
+      return state(menu);
+    });
+    await read('Tab out, then Shift+Tab back to the button in the same keyboard call, then two presses', async () => {
+      const { menu, button } = await setup('');
+      await userEvent.keyboard(TAB + SHIFT_TAB); await frameAndTask();
+      const s1 = state(menu);
+      return s1 + ' | presses ' + (await openAfterPresses(button, menu, 2)).join(',');
+    });
+    await read('the popover attribute removed in the keydown of Tab, then the next task', async () => {
+      const { menu } = await setup('');
+      const errors: string[] = [];
+      const onError = (e: ErrorEvent) => { errors.push(String(e.message)); e.preventDefault(); };
+      window.addEventListener('error', onError);
+      menu.addEventListener('keydown', () => { menu.removeAttribute('popover'); });
+      await userEvent.keyboard(TAB); await frameAndTask(); await frameAndTask();
+      window.removeEventListener('error', onError);
+      return 'popover attr ' + menu.getAttribute('popover') + ', errors ' + JSON.stringify(errors);
+    });
+    expect(lines).toEqual([]);
+  });
+});

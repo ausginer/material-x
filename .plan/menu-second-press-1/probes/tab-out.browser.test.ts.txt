@@ -1,0 +1,66 @@
+// The architect's probe for #841's proof-1. Copied into packages/material-x/tests/menu/ to run, and removed after.
+// Its one row fails on purpose, to print, because the runner prints no console output of a passing row.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+import { AWAY, isOpen, press } from './menu-opener.ts';
+
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const q = (s: string): any => document.querySelector(s);
+const where = () => { const a = document.activeElement; return a ? a.id || a.localName : 'null'; };
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+const FRAME = '<iframe id="frame" srcdoc="<button>In</button>" width="100" height="50"></iframe>';
+const SANDBOXED = '<iframe id="frame" sandbox="allow-scripts" srcdoc="<button>In</button>" width="100" height="50"></iframe>';
+const AFTER = '<button id="after">After</button>';
+const page = (before: string, after: string, slotted = '', button = '') =>
+  '<div style="' + AWAY + '">' + before + '<button id="b" popovertarget="m" ' + button + '>Edit</button>' + after + '</div><mx-menu id="m">' + ITEMS + slotted + '</mx-menu>';
+
+const out: string[] = [];
+async function read(name: string, html: string, keys: string, { act, start, then }: { act?: (e: Event) => void; start?: string; then?: string } = {}) {
+  document.body.innerHTML = html;
+  await wait(300);
+  await press(q('#b'));
+  for (let i = 0; i < 3; i++) { q('#m').getAnimations().forEach((a: Animation) => a.finish()); await nextFrame(); }
+  if (start) { q(start).focus(); await wait(50); }
+  const log: string[] = [];
+  const menu = q('#m');
+  const stop = new AbortController();
+  const { signal } = stop;
+  menu.addEventListener('focusout', (e: FocusEvent) => {
+    log.push('focusout to ' + ((e.relatedTarget as any)?.id ?? e.relatedTarget));
+    setTimeout(() => { log.push('a task later :focus-within ' + menu.matches(':focus-within') + ', active ' + where()); });
+  }, { signal });
+  menu.addEventListener('focusin', (e: FocusEvent) => log.push('focusin at ' + (e.target as any).id), { signal });
+  if (act) menu.addEventListener('keydown', act, { signal, once: true });
+  await userEvent.keyboard(keys);
+  await wait(250);
+  log.push('=> ' + (isOpen(menu) ? 'open' : 'closed') + ' at ' + where());
+  if (then) { await userEvent.keyboard(then); await wait(250); log.push('then ' + then + ' => ' + (isOpen(menu) ? 'open' : 'closed') + ' at ' + where()); }
+  stop.abort();
+  out.push(name + ': ' + log.join(' | '));
+}
+
+it('reads', { timeout: 120000 }, async () => {
+  const S = '{Shift>}{Tab}{/Shift}';
+  await read('Tab to a button', page('', AFTER), '{Tab}');
+  await read('Tab to a frame', page('', FRAME + AFTER), '{Tab}');
+  await read('Shift+Tab to a frame', page(FRAME, AFTER, '', 'tabindex="-1"'), S);
+  await read('Tab to a sandboxed frame', page('', SANDBOXED + AFTER), '{Tab}');
+  await read('Shift+Tab to a sandboxed frame', page(SANDBOXED, AFTER, '', 'tabindex="-1"'), S);
+  await read('Tab from a slotted button to a frame', page('', FRAME + AFTER, '<div><button id="nested">N</button></div>'), '{Tab}', { start: '#nested' });
+  await read('Tab past the last element', page('', ''), '{Tab}');
+  await read('Shift+Tab before the first element', page('', AFTER, '', 'tabindex="-1"'), S);
+  await read('Tab to a button in slotted content', page('', AFTER, '<div><button id="nested">N</button></div>'), '{Tab}');
+  await read('Tab to a frame in slotted content', page('', AFTER, '<div>' + FRAME + '</div>'), '{Tab}', { then: '{Tab}' });
+  await read('Tab to a slotted frame', page('', AFTER, FRAME), '{Tab}', { then: '{Tab}' });
+  await read('Tab to a sandboxed frame in slotted content', page('', AFTER, '<div>' + SANDBOXED + '</div>'), '{Tab}', { then: '{Tab}' });
+  await read('Ctrl+Tab', page('', AFTER), '{Control>}{Tab}{/Control}');
+  await read('no key, a script blurs the item', page('', AFTER), '{Shift}', { act: () => { q('#one').blur(); } });
+  await read('the page cancels Tab and blurs the item', page('', AFTER), '{Tab}', { act: (e) => { e.preventDefault(); q('#one').blur(); } });
+  await read('the page cancels Tab and focuses the frame', page('', FRAME + AFTER), '{Tab}', { act: (e) => { e.preventDefault(); q('#frame').contentWindow.focus(); } });
+  await read('no Tab, a script focuses the frame', page('', FRAME + AFTER), '{Shift}', { act: () => { q('#frame').contentWindow.focus(); } });
+  throw new Error('ALL@@' + JSON.stringify([server.browser, ...out]) + '@@END');
+});

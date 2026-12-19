@@ -1,0 +1,49 @@
+// Reviewer's third probe, for two mutations that the rows let through, of #841 for #786: what closes an open mx-menu, in compositions and by each way out. Copied into
+// packages/material-x/tests/menu/ to run, and removed after. Its one row fails on purpose, to print.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+import { addMenuListeners } from './menu-opener.ts';
+
+const C = commands as any;
+const out: string[] = [];
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settle = async () => { await nextFrame(); await nextFrame(); await wait(60); };
+const $ = (s: string): any => document.querySelector(s);
+const open = (s: string) => ($(s).matches(':popover-open') ? 'open' : 'closed');
+const deep = (): string => { let a: any = document.activeElement; const names: string[] = []; while (a) { names.push(a.id || a.localName); a = a.shadowRoot?.activeElement; } return names.join('>'); };
+const fin = async () => { for (let i = 0; i < 3; i++) { for (const m of document.querySelectorAll('mx-menu')) m.getAnimations().forEach((a) => a.finish()); await nextFrame(); } };
+const boxOf = (e: any) => (e.shadowRoot?.querySelector('[part~="impl"]') ?? e).getBoundingClientRect();
+const at = (e: any): [number, number] => { const b = boxOf(e); return [b.x + b.width / 2, b.y + b.height / 2]; };
+const press = async (e: any, { button = 'left', hover = 0, hold = 0 } = {}) => {
+  const [x, y] = at(typeof e === 'string' ? $(e) : e);
+  await commands.pointerMove(x, y, 2); if (hover) await wait(hover);
+  await C.pointerPress(x, y, button); if (hold) await wait(hold);
+  await C.pointerRelease(button); await settle(); await fin();
+};
+const key = async (k: string) => { await userEvent.keyboard(k); await settle(); };
+const AWAY = 'position:absolute;top:100px;left:300px';
+const ITEMS = '<mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item>';
+const INV = { popovertarget: 'popovertarget="m"', commandfor: 'commandfor="m" command="toggle-popover"' } as const;
+const mount = async (html: string) => { await commands.pointerMove(5, 700, 1); document.body.innerHTML = html; await settle(); };
+const basic = (inv = INV.popovertarget, { slotted = '', attrs = '', after = '<button id="after">After</button><button id="last">Last</button>' } = {}) =>
+  mount('<button id="before">Before</button><div style="' + AWAY + '"><button id="b" ' + inv + '>Edit</button>' + after + '</div><mx-menu id="m" ' + attrs + '>' + ITEMS + slotted + '</mx-menu>');
+const state = () => open('#m') + ' at ' + deep();
+const presses = async (e: any, n: number, opt = {}) => { const s: string[] = []; for (let i = 0; i < n; i++) { await press(e, opt); s.push(state()); } return s.join(' | '); };
+const read = async (name: string, act: () => Promise<string>) => { let r: string; try { r = await act(); } catch (error) { r = 'ERROR ' + String(error).slice(0, 200); } out.push(name + ': ' + r); };
+
+it('reads', { timeout: 600000 }, async () => {
+  for (const inv of ['popovertarget', 'commandfor'] as const) await read(inv + ', Tab out, then 3 presses', async () => { await basic(INV[inv]); await press('#b'); await key('{Tab}'); const a = state(); return a + ' | ' + await presses('#b', 3); });
+  for (const who of ['menu', 'document'] as const) await read('a listener on the ' + who + ' moves focus out, then cancels the Tab', async () => { await basic(); await press('#b'); const stop = new AbortController(); (who === 'menu' ? $('#m') : document).addEventListener('keydown', (e: Event) => { $('#after').focus(); e.preventDefault(); }, { signal: stop.signal }); await key('{Tab}'); stop.abort(); return state(); });
+  throw new Error('ALL@@' + JSON.stringify(out) + '@@END');
+});
