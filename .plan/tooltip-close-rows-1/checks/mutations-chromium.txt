@@ -1,0 +1,137 @@
+# Run 2026-12-17 on 30cf44fad with the unit's tests: ../probes/witnesses.ts mutations.
+
+== chromium, mutation: none
+queued toggles  20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  20 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  20 of 20 passed  should close on close(), with one close
+queued toggles  20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  20 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       20 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       20 of 20 passed  should close on close(), with one close
+one frame       20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       20 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open
+== chromium, mutation: no close
+queued toggles  0 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  0 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  0 of 20 passed  should close on close(), with one close
+queued toggles  0 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  20 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       0 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       0 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       0 of 20 passed  should close on close(), with one close
+one frame       0 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       20 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected [ false, +0, 1 ] to deeply equal [ false, 1, 1 ]
+  read by queued toggles: expected [ true, false, +0 ] to deeply equal [ true, false, 1 ]
+  read by queued toggles: expected [ false, true, +0 ] to deeply equal [ false, true, 1 ]
+  read by queued toggles: expected [ false, +0 ] to deeply equal [ false, 1 ]
+  read by one frame: expected [ false, +0, 1 ] to deeply equal [ false, 1, 1 ]
+  read by one frame: expected [ true, false, +0 ] to deeply equal [ true, false, 1 ]
+  read by one frame: expected [ false, true, +0 ] to deeply equal [ false, true, 1 ]
+  read by one frame: expected [ false, +0 ] to deeply equal [ false, 1 ]
+== chromium, mutation: two closes in the toggle
+queued toggles  0 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  0 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  0 of 20 passed  should close on close(), with one close
+queued toggles  0 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  20 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       0 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       0 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       0 of 20 passed  should close on close(), with one close
+one frame       0 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       20 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected [ false, 2, 1 ] to deeply equal [ false, 1, 1 ]
+  read by queued toggles: expected [ true, false, 2 ] to deeply equal [ true, false, 1 ]
+  read by queued toggles: expected [ false, true, 2 ] to deeply equal [ false, true, 1 ]
+  read by queued toggles: expected [ false, 2 ] to deeply equal [ false, 1 ]
+  read by one frame: expected [ false, 2, 1 ] to deeply equal [ false, 1, 1 ]
+  read by one frame: expected [ true, false, 2 ] to deeply equal [ true, false, 1 ]
+  read by one frame: expected [ false, true, 2 ] to deeply equal [ false, true, 1 ]
+  read by one frame: expected [ false, 2 ] to deeply equal [ false, 1 ]
+== chromium, mutation: two closes, the second in a task after the toggle
+queued toggles  0 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  0 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  0 of 20 passed  should close on close(), with one close
+queued toggles  0 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  20 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       0 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       1 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       0 of 20 passed  should close on close(), with one close
+one frame       0 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       20 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected [ false, 2, 1 ] to deeply equal [ false, 1, 1 ]
+  read by queued toggles: expected [ true, false, 2 ] to deeply equal [ true, false, 1 ]
+  read by queued toggles: expected [ false, true, 2 ] to deeply equal [ false, true, 1 ]
+  read by queued toggles: expected [ false, 2 ] to deeply equal [ false, 1 ]
+  read by one frame: expected [ false, 2, 1 ] to deeply equal [ false, 1, 1 ]
+  read by one frame: expected [ true, false, 2 ] to deeply equal [ true, false, 1 ]
+  read by one frame: expected [ false, true, 2 ] to deeply equal [ false, true, 1 ]
+  read by one frame: expected [ false, 2 ] to deeply equal [ false, 1 ]
+== chromium, mutation: close() of a closed tooltip fires close in a timer task
+queued toggles  20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  20 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  20 of 20 passed  should close on close(), with one close
+queued toggles  20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  0 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       20 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       20 of 20 passed  should close on close(), with one close
+one frame       20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       0 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected 1 to be +0 // Object.is equality
+  read by one frame: expected 1 to be +0 // Object.is equality
+== chromium, mutation: close() of a closed tooltip queues a toggle, which fires close
+queued toggles  20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  20 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  20 of 20 passed  should close on close(), with one close
+queued toggles  20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  0 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       19 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       20 of 20 passed  should close on close(), with one close
+one frame       20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       0 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected 1 to be +0 // Object.is equality
+  read by one frame: expected [ false, true, +0 ] to deeply equal [ false, true, 1 ]
+  read by one frame: expected 1 to be +0 // Object.is equality
+== chromium, mutation: the removal fires close in a timer task
+queued toggles  20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  20 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  20 of 20 passed  should close on close(), with one close
+queued toggles  20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  20 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  0 of 20 passed  should be closed with no close once removed from the document while open
+one frame       20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       20 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       20 of 20 passed  should close on close(), with one close
+one frame       20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       20 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       0 of 20 passed  should be closed with no close once removed from the document while open
+  read by queued toggles: expected [ false, 1 ] to deeply equal [ false, +0 ]
+  read by one frame: expected [ false, 1 ] to deeply equal [ false, +0 ]
+== chromium, mutation: a toggle of a removed tooltip fires close
+queued toggles  20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+queued toggles  20 of 20 passed  should close the first tooltip, with one close, when a second shows
+queued toggles  20 of 20 passed  should close on close(), with one close
+queued toggles  20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+queued toggles  20 of 20 passed  should fire no close on close() of a closed tooltip
+queued toggles  20 of 20 passed  should be closed with no close once removed from the document while open
+one frame       20 of 20 passed  should hide 1500 ms after the pointer leaves, with one close
+one frame       20 of 20 passed  should close the first tooltip, with one close, when a second shows
+one frame       20 of 20 passed  should close on close(), with one close
+one frame       20 of 20 passed  should close on a click on a page button outside, with one close, and the button should get the click
+one frame       20 of 20 passed  should fire no close on close() of a closed tooltip
+one frame       20 of 20 passed  should be closed with no close once removed from the document while open

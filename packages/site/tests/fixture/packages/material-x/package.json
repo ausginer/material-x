@@ -1,0 +1,9 @@
+{
+  "name": "@ydinjs/material-x",
+  "version": "0.2.0",
+  "exports": {
+    "./button/button.js": {
+      "default": "./button/button.mjs"
+    }
+  }
+}

@@ -236,15 +236,12 @@ describe('repo:RD-164 property 3: an action’s press', () => {
   });
 });
 
-// The rows emulate a media feature, so they run where #656's rule runs them.
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   'repo:RD-164 property 3: forced colours',
+  { tags: ['playwright'] },
   () => {
     it('should press under forced colours', async () => {
       await commands.emulateForcedColors(true);
-      onTestFinished(async () => {
-        await commands.emulateForcedColors(false);
-      });
       const item = await mountItem('mx-list-button-item');
       await pointerPress(implementationOf(item));
 
@@ -337,16 +334,20 @@ const LISTENED = [
 ];
 
 describe('repo:RD-166 property 2: the start of a drag', () => {
-  it('should end the press of mx-list-link-item when the browser starts the drag of its link', async () => {
-    const item = await mountItem('mx-list-link-item');
+  // safaridriver starts no native drag.
+  it.skipIf(server.browser === 'safari')(
+    'should end the press of mx-list-link-item when the browser starts the drag of its link',
+    async () => {
+      const item = await mountItem('mx-list-link-item');
 
-    await dragLinkOff(item);
-    const moved = targetOf(item);
-    await commands.pointerRelease();
-    await nextFrame();
+      await dragLinkOff(item);
+      const moved = targetOf(item);
+      await commands.pointerRelease();
+      await nextFrame();
 
-    expect([moved, targetOf(item)]).toEqual([0, 0]);
-  });
+      expect([moved, targetOf(item)]).toEqual([0, 0]);
+    },
+  );
 
   it('should not press for a touch in its delay when the drag of the link starts, nor after its cancel', async () => {
     const item = await mountItem('mx-list-link-item');
@@ -385,14 +386,21 @@ describe('repo:RD-166 property 2: the start of a drag', () => {
     expect([moved, targetOf(item)]).toEqual([1, 0]);
   });
 
-  it('should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts', async () => {
-    const item = await mountItem('mx-list-link-item');
-    const watch = watchDocument();
+  // safaridriver starts no native drag.
+  it.skipIf(server.browser === 'safari')(
+    'should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts',
+    async () => {
+      const item = await mountItem('mx-list-link-item');
+      const watch = watchDocument();
 
-    await dragLinkOff(item);
+      await dragLinkOff(item);
 
-    expect([watch.added(), watch.aborted()]).toEqual([LISTENED, [true, true]]);
-  });
+      expect([watch.added(), watch.aborted()]).toEqual([
+        LISTENED,
+        [true, true],
+      ]);
+    },
+  );
 });
 
 describe('repo:RD-166 property 3: the drag’s listener', () => {

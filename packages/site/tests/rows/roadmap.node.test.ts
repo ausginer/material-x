@@ -103,7 +103,7 @@ describe('RM1: columns', () => {
   it('should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first', () => {
     expect(readPlaces(fixture)).toEqual({
       now: [2, 1],
-      next: [3, 4],
+      next: [3, 4, 7, 8],
       later: [5, 6],
       shipped: [17, 16, 15, 14, 13, 12],
     });

@@ -1,0 +1,179 @@
+import { expect, it } from 'vitest';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-icon-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/list/list.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+/**
+ * Prints the readings behind the architect's ruling on the two cases that #294
+ * didn't name. To run it, copy it into `packages/material-x/tests/button/` as
+ * a `.browser.test.ts` file.
+ */
+const lines: string[] = [];
+
+function round(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
+function boxOf(element: Element): DOMRect {
+  return (
+    element.shadowRoot?.querySelector('.host') ?? element
+  ).getBoundingClientRect();
+}
+
+async function mount(
+  html: string,
+  width: number,
+  style = '',
+): Promise<HTMLElement> {
+  const frame = document.createElement('div');
+  frame.style.cssText = `inline-size: ${width}px; ${style}`;
+  frame.innerHTML = html;
+  document.body.append(frame);
+  await whenFontsReady();
+  await nextFrame();
+
+  return frame;
+}
+
+const ICON = '<mx-icon>check</mx-icon>';
+
+/** `SLOT` stands for the slot attribute. */
+const CONTROLS: ReadonlyArray<readonly [string, string]> = [
+  ['a button of 200px', '<button SLOT style="inline-size: 200px">Edit</button>'],
+  [
+    'a button with nowrap',
+    '<button SLOT style="white-space: nowrap">A button with several words</button>',
+  ],
+  ['a button', '<button SLOT>A button with several words</button>'],
+  [
+    'a select',
+    '<select SLOT><option>An option of several words</option></select>',
+  ],
+  ['an input', '<input SLOT>'],
+  [
+    'two icon buttons',
+    `<mx-icon-button SLOT>${ICON}</mx-icon-button>`.repeat(2),
+  ],
+  [
+    'two mx-buttons',
+    '<mx-button SLOT>Download</mx-button><mx-button SLOT>Delete</mx-button>',
+  ],
+];
+
+const CONTAINERS = [
+  ['wide block', 400, ''],
+  ['block', 10, ''],
+  ['grid track', 10, 'display: grid; grid-template-columns: minmax(0, 1fr)'],
+  ['column flex', 10, 'display: flex; flex-direction: column'],
+  ['row flex', 10, 'display: flex'],
+] as const;
+
+it('should print', async () => {
+  for (const tag of [
+    'mx-list-item',
+    'mx-list-button-item',
+    'mx-list-link-item',
+  ]) {
+    for (const [name, html] of CONTROLS) {
+      for (const slot of ['trail', 'actions']) {
+        for (const width of [300, 240]) {
+          const frame = await mount(
+            `<mx-list><${tag}>Label${html.replaceAll('SLOT', `slot="${slot}"`)}</${tag}></mx-list>`,
+            width,
+          );
+          const item = frame.querySelector(tag)!;
+          const shadow = item.shadowRoot!;
+          const children = [
+            ...item.querySelectorAll(`[slot="${slot}"]`),
+          ].map(boxOf);
+          const past =
+            Math.max(...children.map(({ right }) => right)) -
+            frame.getBoundingClientRect().right;
+          lines.push(
+            [
+              tag,
+              name,
+              slot,
+              width,
+              `control ${children.map((box) => round(box.width)).join(' + ')}`,
+              `slot ${round(shadow.querySelector(`.${slot}`)!.getBoundingClientRect().width)}`,
+              `label ${round(shadow.querySelector('.content')!.getBoundingClientRect().width)}`,
+              `past the item's end ${round(Math.max(0, past))}`,
+            ].join(' | '),
+          );
+          frame.remove();
+        }
+      }
+    }
+  }
+
+  for (const tag of [
+    'mx-icon-button',
+    'mx-link-icon-button',
+    'mx-switch-icon-button',
+  ]) {
+    for (const attribute of [
+      '',
+      'width="wide"',
+      'width="narrow"',
+      'size="xsmall"',
+      'size="medium"',
+      'size="large"',
+      'size="xlarge"',
+    ]) {
+      for (const [name, width, style] of CONTAINERS) {
+        const frame = await mount(
+          `<${tag} ${attribute}>${ICON}</${tag}>`,
+          width,
+          style,
+        );
+        const box = boxOf(frame.querySelector(tag)!);
+        const icon = frame.querySelector('mx-icon')!.getBoundingClientRect();
+        lines.push(
+          `${tag} ${attribute} | ${name} of ${width}px | width ${round(box.width)} | icon inside ${icon.left >= box.left - 0.5 && icon.right <= box.right + 0.5}`,
+        );
+        frame.remove();
+      }
+    }
+  }
+
+  for (const [tag, width, content] of [
+    ['mx-icon-button', 24, ICON],
+    ['mx-button', 60, 'Download'],
+    ['mx-button', 200, 'Download'],
+  ] as const) {
+    const frame = await mount(
+      `<style>${tag}::part(impl) { inline-size: ${width}px }</style><${tag}>${content}</${tag}>`,
+      400,
+    );
+    lines.push(
+      `${tag} with inline-size: ${width}px on its part | width ${round(boxOf(frame.querySelector(tag)!).width)}`,
+    );
+    frame.remove();
+  }
+
+  for (const tag of ['mx-button-group', 'mx-connected-button-group']) {
+    for (const width of [400, 60]) {
+      const frame = await mount(
+        `<${tag}>${`<mx-icon-button>${ICON}</mx-icon-button>`.repeat(3)}</${tag}>`,
+        width,
+      );
+      lines.push(
+        `${tag} of three icon buttons | ${width}px | widths ${[...frame.querySelectorAll('mx-icon-button')].map((button) => round(boxOf(button).width)).join(', ')}`,
+      );
+      frame.remove();
+    }
+  }
+
+  // The console is silent in a passing row, so the row fails with the readings.
+  expect.fail(`\nREAD>>\n${lines.join('\n')}\n<<READ`);
+}, 120_000);

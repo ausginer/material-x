@@ -1,0 +1,157 @@
+/*
+ * Get started (`repo:RD-173` property 10): the banner, the numbered steps and
+ * the cards of _Next_.
+ */
+
+.get-started {
+  box-sizing: border-box;
+  max-inline-size: 1168px;
+  margin-inline: auto;
+
+  h2 {
+    margin: 0;
+    font-size: var(--md-sys-typescale-headline-medium-size);
+    font-weight: 700;
+    line-height: var(--md-sys-typescale-headline-medium-line-height);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.get-started-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-block: 32px;
+  padding: 20px 24px;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+
+  /* The button takes the banner's colours. */
+  --md-sys-color-primary: var(--md-sys-color-tertiary);
+  --md-sys-color-on-primary: var(--md-sys-color-on-tertiary);
+
+  strong {
+    font-weight: 700;
+  }
+
+  > mx-icon {
+    font-size: 28px;
+  }
+}
+
+.banner-link {
+  grid-column: 2;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 32px;
+    border-block-start: 1px solid var(--md-sys-color-outline-variant);
+    counter-increment: step;
+
+    /* The list already says each step's number. */
+    &::before {
+      content: counter(step) / '';
+      color: var(--md-sys-color-primary);
+      font-family: var(--site-display-font);
+      font-size: var(--md-sys-typescale-display-medium-size);
+      font-weight: 1000;
+      line-height: 1;
+    }
+
+    > :is(p, .code-card) {
+      max-inline-size: 760px;
+    }
+
+    /* The card's size doesn't come from its content. */
+    > .code-card {
+      inline-size: 100%;
+    }
+  }
+}
+
+#next {
+  margin-block-start: 48px;
+}
+
+.next-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+  margin: 24px 0 40px;
+  padding: 0;
+  list-style: none;
+
+  mx-link-card {
+    --md-card-container-color: var(--md-sys-color-surface-container-low);
+    --md-card-container-shape: 20px;
+    --md-card-padding-block: 20px;
+    --md-card-padding-inline: 20px;
+
+    block-size: 100%;
+  }
+
+  mx-icon {
+    color: var(--md-sys-color-primary);
+    font-size: 28px;
+  }
+
+  h3 {
+    margin: 12px 0 4px;
+    font-size: var(--md-sys-typescale-title-medium-size);
+    font-weight: var(--md-sys-typescale-title-medium-weight);
+  }
+
+  p {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+  }
+}
+
+@media (width < 600px) {
+  .get-started {
+    padding-inline: 16px;
+
+    > h1 {
+      font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem);
+      line-height: 1.06;
+    }
+  }
+}
+
+@media (width >= 840px) {
+  .get-started-banner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .banner-link {
+    grid-column: auto;
+  }
+
+  .steps > li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 24px;
+
+    &::before {
+      grid-row: 1 / span 3;
+    }
+
+    > * {
+      grid-column: 2;
+    }
+  }
+}

@@ -4,6 +4,17 @@ import '../../src/menu/menu.ts';
 import type MenuItem from '../../src/menu/menu-item.ts';
 import type Menu from '../../src/menu/menu.ts';
 import { nextFrame } from '../browser.ts';
+import {
+  countWhole,
+  createLabels,
+  cutLabels,
+  inlineEdges,
+  isInWindow,
+  isWhole,
+  setPageDirection,
+  setWindow,
+  WIDE_LABEL,
+} from './menu-place.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
@@ -75,16 +86,40 @@ function isOpen(menu: HTMLElement): boolean {
   return menu.matches(':popover-open');
 }
 
-/** Opens the menu by a press on its button, and waits for its `toggle`. */
-async function open(button: HTMLButtonElement, menu: Menu): Promise<void> {
+/** Opens the menu by `act`, and waits for its `toggle`. */
+async function openBy(act: () => Promise<void>, menu: Menu): Promise<void> {
   const toggled = new Promise((resolve) => {
     menu.addEventListener('toggle', resolve, { once: true });
   });
 
-  await userEvent.click(button);
+  await act();
   await toggled;
   finishEntry(menu);
   await nextFrame();
+}
+
+/**
+ * Resolves after `ms`. Only for a row whose property is a duration, such as a
+ * position that holds for a time.
+ */
+async function wait(ms: number): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+/** Opens the menu by a press on its button. */
+async function open(button: HTMLButtonElement, menu: Menu): Promise<void> {
+  await openBy(async () => await userEvent.click(button), menu);
+}
+
+/**
+ * Opens the menu by a key on its focused button. A press gives the button no
+ * focus in Safari, and then the menu has no focus to return.
+ */
+async function openByKey(button: HTMLButtonElement, menu: Menu): Promise<void> {
+  button.focus();
+  await openBy(async () => await userEvent.keyboard('{Enter}'), menu);
 }
 
 /** Counts the `click` events that reach `item`. */
@@ -288,7 +323,7 @@ describe('mx-menu activation and closing', () => {
     'should close and return focus to the button on %s',
     async (key) => {
       const { button, menu } = createMenu();
-      await open(button, menu);
+      await openByKey(button, menu);
 
       await userEvent.keyboard(key);
       await afterDispatch();
@@ -382,7 +417,7 @@ describe('mx-menu activation and closing', () => {
 
   it('should close and return focus to the button on Escape', async () => {
     const { button, menu } = createMenu();
-    await open(button, menu);
+    await openByKey(button, menu);
 
     await userEvent.keyboard('{Escape}');
 
@@ -627,9 +662,10 @@ describe('mx-menu composed by another element', () => {
     }).toEqual({ composing: true, own: false });
   });
 
-  it('should pass the vibrant colour style to foreign content', () => {
+  it('should pass the vibrant colour style to foreign content', async () => {
     const composing = createComposing(1);
     const content = composing.querySelector('div')!;
+    await showMenu(composing.menu);
     const standard = getComputedStyle(content).color;
 
     composing.menu.setAttribute('color', 'vibrant');
@@ -679,5 +715,267 @@ describe('mx-menu alone', () => {
       true,
       thickness,
     ]);
+  });
+});
+
+describe('mx-menu placement', () => {
+  /** A menu and its button, which is 24px high at a fixed place of the window. */
+  function createPlacedMenu(labels: readonly string[], place: string): Fixture {
+    const fixture = createMenu({ labels });
+    fixture.button.textContent = 'More';
+    fixture.button.style.cssText = `position: fixed; block-size: 24px; ${place}`;
+
+    return fixture;
+  }
+
+  function listOf(menu: Menu): HTMLElement {
+    return menu.shadowRoot!.querySelector('slot')!;
+  }
+
+  describe.each(['ltr', 'rtl'] as const)('in a page that is %s', (dir) => {
+    it.each([4, 60])(
+      'should open at the inline end of a button %ipx from the window’s, with its labels whole (#768)',
+      async (gap) => {
+        setPageDirection(dir);
+        const { button, menu, items } = createPlacedMenu(
+          ['Mark as read', 'Archive', 'Delete'],
+          // The button's own width is its system font's, and the room with it.
+          `inset-block-start: 40px; inset-inline-end: ${gap}px; inline-size: 32px;`,
+        );
+
+        await open(button, menu);
+
+        expect({
+          end: inlineEdges(menu.getBoundingClientRect(), dir).end,
+          cut: cutLabels(items),
+        }).toEqual({ end: 1280 - gap, cut: [] });
+      },
+    );
+
+    it('should open below a button near the window’s inline end, with room above it too (#768)', async () => {
+      setPageDirection(dir);
+      const { button, menu } = createPlacedMenu(
+        LABELS,
+        'inset-block-start: 350px; inset-inline-end: 4px; inline-size: 32px;',
+      );
+
+      await open(button, menu);
+      const menuBox = menu.getBoundingClientRect();
+
+      expect({
+        top: menuBox.top,
+        end: inlineEdges(menuBox, dir).end,
+      }).toEqual({ top: button.getBoundingClientRect().bottom, end: 1276 });
+    });
+
+    it.each([
+      [300, 'start'],
+      [800, 'end'],
+    ] as const)(
+      'should open above a low button %ipx from the window’s inline start, at its inline %s and as wide as the room, with a label wider than both sides (#768)',
+      async (offset, side) => {
+        setPageDirection(dir);
+        const { button, menu, items } = createPlacedMenu(
+          createLabels(15, WIDE_LABEL),
+          `inset-block-end: 40px; inset-inline-start: ${offset}px;`,
+        );
+
+        await open(button, menu);
+        const buttonBox = button.getBoundingClientRect();
+        const menuBox = menu.getBoundingClientRect();
+
+        expect({
+          bottom: menuBox.bottom,
+          inline: inlineEdges(menuBox, dir),
+          inWindow: isInWindow(menuBox),
+          threeWhole: countWhole(items, menu) >= 3,
+          cut: cutLabels(items),
+        }).toEqual({
+          bottom: buttonBox.top,
+          inline:
+            side === 'start'
+              ? { start: offset, end: 1280 }
+              : { start: 0, end: inlineEdges(buttonBox, dir).end },
+          inWindow: true,
+          threeWhole: true,
+          cut: [0],
+        });
+      },
+    );
+
+    it('should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)', async () => {
+      setPageDirection(dir);
+      await setWindow(1280, 200);
+      const { button, menu, items } = createPlacedMenu(
+        createLabels(15, WIDE_LABEL),
+        'inset-block-start: 80px; inset-inline-start: 800px;',
+      );
+
+      await open(button, menu);
+      const buttonBox = button.getBoundingClientRect();
+      const menuBox = menu.getBoundingClientRect();
+
+      expect({
+        top: menuBox.top,
+        inline: inlineEdges(menuBox, dir),
+        inWindow: isInWindow(menuBox),
+        cut: cutLabels(items),
+      }).toEqual({
+        top: buttonBox.bottom,
+        inline: { start: 0, end: inlineEdges(buttonBox, dir).end },
+        inWindow: true,
+        cut: [0],
+      });
+    });
+  });
+
+  it.each([
+    [15, 1280, 720],
+    [8, 740, 360],
+  ])(
+    'should open %i items above a low button in a %ix%i window, and scroll to the last (#776)',
+    async (count, width, height) => {
+      await setWindow(width, height);
+      const { button, menu, items } = createPlacedMenu(
+        createLabels(count),
+        'inset-block-end: 40px; inset-inline-start: 20px;',
+      );
+
+      await open(button, menu);
+      const menuBox = menu.getBoundingClientRect();
+      const threeWhole = countWhole(items, menu) >= 3;
+      const list = listOf(menu);
+      list.scrollTop = list.scrollHeight;
+      await nextFrame();
+
+      expect({
+        bottom: menuBox.bottom,
+        inWindow: isInWindow(menuBox),
+        threeWhole,
+        lastWhole: isWhole(items.at(-1)!, menu),
+      }).toEqual({
+        bottom: button.getBoundingClientRect().top,
+        inWindow: true,
+        threeWhole: true,
+        lastWhole: true,
+      });
+    },
+  );
+
+  it('should be as high as its two items and its padding with room below (#776)', async () => {
+    const { button, menu, items } = createPlacedMenu(
+      createLabels(2),
+      'inset-block-start: 40px; inset-inline-start: 20px;',
+    );
+
+    await open(button, menu);
+    const { paddingBlockStart, paddingBlockEnd } = getComputedStyle(menu);
+
+    expect(menu.getBoundingClientRect().height).toBe(
+      items[0]!.getBoundingClientRect().height +
+        items[1]!.getBoundingClientRect().height +
+        Number.parseFloat(paddingBlockStart) +
+        Number.parseFloat(paddingBlockEnd),
+    );
+  });
+
+  describe.each([
+    ['ltr', 'rtl'],
+    ['rtl', 'ltr'],
+  ] as const)('%s in a page that is %s', (dir, pageDir) => {
+    async function openMixed(): Promise<readonly [DOMRect, DOMRect]> {
+      setPageDirection(pageDir);
+      const { button, menu } = createPlacedMenu(
+        ['Mark as read', 'Archive', 'Delete'],
+        'top: 40px; left: 600px;',
+      );
+      const part = document.createElement('div');
+      part.dir = dir;
+      document.body.append(part);
+      part.append(button, menu);
+
+      await open(button, menu);
+
+      return [button.getBoundingClientRect(), menu.getBoundingClientRect()];
+    }
+
+    it.skipIf(server.browser === 'firefox')(
+      'should open at its button’s inline start (#769)',
+      async () => {
+        const [button, menu] = await openMixed();
+
+        expect(inlineEdges(menu, dir).start).toBe(
+          inlineEdges(button, dir).start,
+        );
+      },
+    );
+
+    // Firefox misplaces a menu whose direction isn't the page's. The row fails
+    // when Firefox places it right, and the documented limit goes then.
+    it.runIf(server.browser === 'firefox')(
+      'should read Firefox’s misplaced menu (#769)',
+      async () => {
+        const [button, menu] = await openMixed();
+
+        expect(inlineEdges(menu, dir).start).not.toBe(
+          inlineEdges(button, dir).start,
+        );
+      },
+    );
+  });
+
+  it('should be no wider than the window without an anchor', async () => {
+    const { menu } = createMenu({ labels: [WIDE_LABEL] });
+
+    await showMenu(menu);
+
+    expect(menu.getBoundingClientRect().width).toBe(1280);
+  });
+
+  // The keys are pressed once the animations that the menu has 100 ms after its
+  // opening end. WebKit starts a `scale` transition after them, and a menu
+  // that a fallback sizes loses its scroll position while it runs. `open`
+  // finishes that transition, so the row doesn't use it.
+  it.each(['{ArrowDown}'.repeat(8), '{End}'])(
+    'should keep the item that %s focuses in view in a menu with room on neither side (#365)',
+    async (keys) => {
+      const { button, menu } = createPlacedMenu(
+        createLabels(30),
+        'inset-block-end: 300px; inset-inline-start: 20px;',
+      );
+
+      await userEvent.click(button);
+      await wait(100);
+      await Promise.all(
+        menu.getAnimations().map(async ({ finished }) => await finished),
+      );
+      await userEvent.keyboard(keys);
+      await wait(500);
+      const list = listOf(menu).getBoundingClientRect();
+      const { top, height } = document.activeElement!.getBoundingClientRect();
+      const middle = top + height / 2;
+
+      expect([middle > list.top, middle < list.bottom]).toEqual([true, true]);
+    },
+  );
+
+  it('should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)', async () => {
+    await setWindow(1280, 200);
+    const { button, menu, items } = createPlacedMenu(
+      createLabels(30),
+      'inset-block-start: 80px; inset-inline-start: 20px;',
+    );
+
+    await open(button, menu);
+    const list = listOf(menu);
+    const end = list.scrollHeight - list.clientHeight;
+    await userEvent.hover(items[0]!);
+    list.scrollTop = end;
+    await wait(500);
+
+    expect({
+      scrolls: end > 0,
+      atEnd: end - list.scrollTop <= 1,
+    }).toEqual({ scrolls: true, atEnd: true });
   });
 });

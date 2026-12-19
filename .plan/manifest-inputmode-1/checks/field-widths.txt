@@ -1,0 +1,61 @@
+# probes/field-widths.ts.txt on the site built at 571289a00, read on 2026-12-17.
+
+## chromium
+
+tile, outlined, 1280px: field 76.6 in an area of 202, label 16.0 to 60.6
+as built, 360px, filled, empty: field 33.0 in an area of 312, label 16.0 to 58.1
+as built, 360px, filled, typed a: field 41.2 in an area of 312, label 16.0 to 47.6
+as built, 360px, filled, typed ann@example.com: field 176.5 in an area of 312, label 16.0 to 47.6
+as built, 360px, outlined, empty: field 74.1 in an area of 312, label 16.0 to 58.1
+as built, 1280px, filled, empty: field 33.0 in an area of 864, label 16.0 to 58.1
+as built, 1280px, filled, typed a: field 41.2 in an area of 864, label 16.0 to 47.6
+as built, 1280px, filled, typed ann@example.com: field 176.5 in an area of 864, label 16.0 to 47.6
+as built, 1280px, outlined, empty: field 74.1 in an area of 864, label 16.0 to 58.1
+with 240px from the site's styles, 360px, filled, empty: field 240.0 in an area of 312, label 16.0 to 58.1
+with 240px from the site's styles, 360px, filled, typed a: field 240.0 in an area of 312, label 16.0 to 47.6
+with 240px from the site's styles, 360px, filled, typed ann@example.com: field 240.0 in an area of 312, label 16.0 to 47.6
+with 240px from the site's styles, 360px, outlined, empty: field 240.0 in an area of 312, label 16.0 to 58.1
+with 240px from the site's styles, 1280px, filled, empty: field 240.0 in an area of 864, label 16.0 to 58.1
+with 240px from the site's styles, 1280px, filled, typed a: field 240.0 in an area of 864, label 16.0 to 47.6
+with 240px from the site's styles, 1280px, filled, typed ann@example.com: field 240.0 in an area of 864, label 16.0 to 47.6
+with 240px from the site's styles, 1280px, outlined, empty: field 240.0 in an area of 864, label 16.0 to 58.1
+
+## firefox
+
+tile, outlined, 1280px: field 76.6 in an area of 202, label 16.0 to 60.6
+as built, 360px, filled, empty: field 32.0 in an area of 312, label 16.0 to 58.1
+as built, 360px, filled, typed a: field 41.2 in an area of 312, label 16.0 to 47.6
+as built, 360px, filled, typed ann@example.com: field 176.5 in an area of 312, label 16.0 to 47.6
+as built, 360px, outlined, empty: field 74.1 in an area of 312, label 16.0 to 58.1
+as built, 1280px, filled, empty: field 32.0 in an area of 864, label 16.0 to 58.1
+as built, 1280px, filled, typed a: field 41.2 in an area of 864, label 16.0 to 47.6
+as built, 1280px, filled, typed ann@example.com: field 176.5 in an area of 864, label 16.0 to 47.6
+as built, 1280px, outlined, empty: field 74.1 in an area of 864, label 16.0 to 58.1
+with 240px from the site's styles, 360px, filled, empty: field 240.0 in an area of 312, label 16.0 to 58.1
+with 240px from the site's styles, 360px, filled, typed a: field 240.0 in an area of 312, label 16.0 to 47.6
+with 240px from the site's styles, 360px, filled, typed ann@example.com: field 240.0 in an area of 312, label 16.0 to 47.6
+with 240px from the site's styles, 360px, outlined, empty: field 240.0 in an area of 312, label 16.0 to 58.1
+with 240px from the site's styles, 1280px, filled, empty: field 240.0 in an area of 864, label 16.0 to 58.1
+with 240px from the site's styles, 1280px, filled, typed a: field 240.0 in an area of 864, label 16.0 to 47.6
+with 240px from the site's styles, 1280px, filled, typed ann@example.com: field 240.0 in an area of 864, label 16.0 to 47.6
+with 240px from the site's styles, 1280px, outlined, empty: field 240.0 in an area of 864, label 16.0 to 58.1
+
+## webkit
+
+tile, outlined, 1280px: field 76.6 in an area of 202, label 16.0 to 60.6
+as built, 360px, filled, empty: field 33.0 in an area of 312, label 16.0 to 58.1
+as built, 360px, filled, typed a: field 41.2 in an area of 312, label 16.0 to 47.6
+as built, 360px, filled, typed ann@example.com: field 176.5 in an area of 312, label 16.0 to 47.6
+as built, 360px, outlined, empty: field 74.1 in an area of 312, label 16.0 to 58.1
+as built, 1280px, filled, empty: field 33.0 in an area of 864, label 16.0 to 58.1
+as built, 1280px, filled, typed a: field 41.2 in an area of 864, label 16.0 to 47.6
+as built, 1280px, filled, typed ann@example.com: field 176.5 in an area of 864, label 16.0 to 47.6
+as built, 1280px, outlined, empty: field 74.1 in an area of 864, label 16.0 to 58.1
+with 240px from the site's styles, 360px, filled, empty: field 240.0 in an area of 312, label 16.0 to 58.1
+with 240px from the site's styles, 360px, filled, typed a: field 240.0 in an area of 312, label 16.0 to 47.6
+with 240px from the site's styles, 360px, filled, typed ann@example.com: field 240.0 in an area of 312, label 16.0 to 47.6
+with 240px from the site's styles, 360px, outlined, empty: field 240.0 in an area of 312, label 16.0 to 58.1
+with 240px from the site's styles, 1280px, filled, empty: field 240.0 in an area of 864, label 16.0 to 58.1
+with 240px from the site's styles, 1280px, filled, typed a: field 240.0 in an area of 864, label 16.0 to 47.6
+with 240px from the site's styles, 1280px, filled, typed ann@example.com: field 240.0 in an area of 864, label 16.0 to 47.6
+with 240px from the site's styles, 1280px, outlined, empty: field 240.0 in an area of 864, label 16.0 to 58.1

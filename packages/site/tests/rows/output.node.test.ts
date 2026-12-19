@@ -33,7 +33,7 @@ describe('G2: no client runtime', () => {
     ]);
   });
 
-  it('should have no island and no script but the inline scheme script, the site entry, and on a spec page or a component page its entry', async () => {
+  it('should have no island and no script but the inline scripts and the entries of the site', async () => {
     const entries = new Set<string>();
     const specEntries = new Set<string>();
     const paths = await listPages();
@@ -44,25 +44,34 @@ describe('G2: no client runtime', () => {
       const scripts = [
         ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gu),
       ];
+      const path = paths[index]!;
       // The spec's pages and `/spec/` also load the spec's own entry
       // (`repo:RD-162` property 8), and the components' pages theirs
       // (`repo:RD-172` property 15).
-      const isSpec = paths[index]!.startsWith('spec/');
-      const hasEntry = isSpec || paths[index]!.startsWith('components/');
+      const isSpec = path.startsWith('spec/');
+      const isComponents = path.startsWith('components/');
+      // Home and Get started load their own (`repo:RD-173`), and Home shows
+      // the page's selection in its recolour bar with an inline script
+      // (`repo:RD-170` property 9).
+      const isHome = path === 'index.html';
+      const isGetStarted = path === 'get-started/index.html';
+      const hasEntry = isSpec || isComponents || isHome || isGetStarted;
 
       expect(html).not.toContain('astro-island');
       expect(scripts.map(([, attributes]) => attributes)).toEqual([
         '',
+        ...(isHome ? [''] : []),
         expect.stringMatching(ENTRY),
         ...(hasEntry ? [expect.stringMatching(ENTRY)] : []),
       ]);
       expect(scripts[0]?.[2]).toContain(applyStoredScheme.name);
       expect(scripts[0]?.[2]).toContain(JSON.stringify(SCHEME_KEY));
-      entries.add(scripts[1]![1]!);
+      const modules = scripts.filter(([, attributes]) => attributes);
+      entries.add(modules[0]![1]!);
 
       if (isSpec) {
         // The entry's content hash, which names the same module on each.
-        specEntries.add(/\.([\w-]+)\.js"$/u.exec(scripts[2]![1]!)![1]!);
+        specEntries.add(/\.([\w-]+)\.js"$/u.exec(modules[1]![1]!)![1]!);
       }
     });
 

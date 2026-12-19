@@ -1,0 +1,67 @@
+Readings of ../probes/held-press.browser.test.ts.txt at c44f2d110, whose sources are those of 6c276289a, 2026-12-17, one engine at a time.
+Run from packages/material-x, with the probe copied into tests/tooltip/:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/held-press.browser.test.ts --reporter=default --silent=false
+No menu or other popover is on the page. Each line of a press is 10 runs.
+
+== chromium
+mx-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+mx-rich-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown in pointerdown on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+mx-rich-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown 100 ms into the press on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+mx-rich-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+mx-snackbar shown in pointerdown on a <div> | 10x open while held true, open after the release true
+mx-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+mx-rich-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+mx-snackbar shown 100 ms into the press on a <div> | 10x open while held true, open after the release true
+mx-tooltip close(), show(), close() in one task | close fired 1, open false
+mx-rich-tooltip close(), show(), close() in one task | close fired 1, open false
+persistent mx-rich-tooltip close(), show(), close() in one task | close fired 1, open false
+
+== firefox
+mx-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+mx-rich-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown in pointerdown on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+mx-rich-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown 100 ms into the press on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+mx-rich-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+mx-snackbar shown in pointerdown on a <div> | 10x open while held true, open after the release true
+mx-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+mx-rich-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+mx-snackbar shown 100 ms into the press on a <div> | 10x open while held true, open after the release true
+mx-tooltip close(), show(), close() in one task | close fired 1, open false
+mx-rich-tooltip close(), show(), close() in one task | close fired 1, open false
+persistent mx-rich-tooltip close(), show(), close() in one task | close fired 1, open false
+
+== webkit
+mx-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+mx-rich-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in pointerdown on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown in pointerdown on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+mx-rich-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown 100 ms into the press on a <button> | 10x open while held true, open after the release false
+mx-snackbar shown 100 ms into the press on a <button> | 10x open while held true, open after the release true
+mx-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+mx-rich-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown in pointerdown on a <div> | 10x open while held true, open after the release false
+mx-snackbar shown in pointerdown on a <div> | 10x open while held true, open after the release true
+mx-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+mx-rich-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+persistent mx-rich-tooltip shown 100 ms into the press on a <div> | 10x open while held true, open after the release false
+mx-snackbar shown 100 ms into the press on a <div> | 10x open while held true, open after the release true
+mx-tooltip close(), show(), close() in one task | close fired 1, open false
+mx-rich-tooltip close(), show(), close() in one task | close fired 1, open false
+persistent mx-rich-tooltip close(), show(), close() in one task | close fired 1, open false

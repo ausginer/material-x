@@ -1,0 +1,310 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * The second recheck's probes of the Dark switch of Home's recolour bar and of
+ * Home's tiles, against a copy of a clean build. From packages/site:
+ * SITE_ENGINE=<engine> node ../../.plan/reviews/site-home-1/probes/recheck-2-probes.ts <dist> [probe]
+ */
+import type { BrowserContext, Page } from 'playwright';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import {
+  ENGINE,
+  launchBrowser,
+} from '../../../../packages/site/tests/support/site.ts';
+import { findCutPreviews } from '../../../../packages/site/tests/support/tiles.ts';
+
+const [dist, only] = process.argv.slice(2);
+const server = await serveSite(dist!);
+const browser = await launchBrowser();
+const say = (...args: unknown[]) => {
+  console.log(ENGINE, ...args);
+};
+const BAR = '.recolour';
+const { origin } = new URL(server.url);
+
+const newContext = async (options = {}): Promise<BrowserContext> => {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    colorScheme: 'light',
+    ...options,
+  });
+  await context.route('**/*', async (route) => {
+    await (new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort('blockedbyclient')
+    ).catch(() => {});
+  });
+  return context;
+};
+
+/** Each state of the bar and of the page that a frame draws, in order. */
+const record = () => {
+  const states: string[] = [];
+  (window as any).__states = states;
+  const read = () => {
+    const controls = document.querySelector('.recolour .controls');
+    if (controls?.checkVisibility()) {
+      const probe = getComputedStyle(document.querySelector('.recolour')!);
+      const state = [
+        controls.querySelector(':not(:defined)') ? 'before' : 'after',
+        [...controls.querySelectorAll<HTMLInputElement>('input:checked')].map((r) => r.value).join(),
+        [...controls.querySelectorAll('mx-switch-button[checked]')].map((r) => r.getAttribute('value')).join(),
+        controls.querySelector('.selection')!.textContent!.trim(),
+        'switch ' + (controls.querySelector('mx-switch')!.hasAttribute('checked') ? 'dark' : 'light'),
+        'page ' + probe.colorScheme,
+        probe.getPropertyValue('--md-sys-color-primary').trim(),
+      ].join(' | ');
+      if (states.at(-1) !== state) states.push(state);
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+};
+const defined = (page: Page) =>
+  page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+const isPicker = (path: string) =>
+  /schemes\.json$/u.test(path) || /\/picker\.[^/]*\.js$/u.test(path);
+let start = 0;
+/** The picker's files that another tab asked for since "start". */
+let others = 0;
+const report = async (page: Page, name: string) => {
+  const found = await page.evaluate(() => {
+    const states = (window as any).__states as string[];
+    const entry = JSON.parse(localStorage.getItem('mx-site-theme') ?? 'null');
+    return {
+      states: states.splice(0, states.length - 1).concat(states),
+      stored: entry ? entry.seed + '/' + entry.variant : 'none',
+      scheme: localStorage.getItem('mx-site-scheme'),
+      top: document.querySelector('mx-top-app-bar mx-switch-icon-button')?.hasAttribute('checked'),
+    };
+  });
+  say(name, '-> stored', found.stored, found.scheme, '| the top bar’s switch', found.top ? 'dark' : 'light', '| the picker’s files asked for', server.requests.slice(start).filter(isPicker).length - others);
+  for (const state of found.states) say('     ', state);
+};
+const settled = async (page: Page) => {
+  await defined(page);
+  await page.waitForTimeout(800);
+};
+const open = async (context: BrowserContext, gate?: Promise<void>) => {
+  const page = await context.newPage();
+  page.on('pageerror', (error) => { say('page error:', error.message); });
+  page.on('crash', () => { say('the page crashed'); });
+  await page.addInitScript(record);
+  if (gate) {
+    await page.route('**/*.js', async (route) => {
+      await gate;
+      await route.fallback().catch(() => {});
+    });
+  }
+  start = server.requests.length;
+  others = 0;
+  await page.goto(server.url, { waitUntil: gate ? 'commit' : 'load' });
+  if (gate) {
+    await page.waitForFunction(() => (window as any).__states?.length > 0);
+  } else {
+    await settled(page);
+  }
+  return page;
+};
+/** Picks on /components/ in another tab. Its requests aren't counted. */
+const pickElsewhere = async (context: BrowserContext, seed: string, variant?: string) => {
+  const before = server.requests.length;
+  const other = await context.newPage();
+  await other.goto(server.url + 'components/');
+  await other.locator('mx-icon-button.palette').click();
+  await other.locator('#picker input[value="' + seed + '"]').click();
+  if (variant) await other.locator('#picker mx-switch-button[value="' + variant + '"]').click();
+  await other.waitForTimeout(300);
+  await other.close();
+  others += server.requests.slice(Math.max(before, start)).filter(isPicker).length;
+};
+const pressDark = async (page: Page) => {
+  await page.locator(BAR + ' mx-switch').click();
+  await page.waitForTimeout(800);
+};
+
+const PROBES: Record<string, () => Promise<void>> = {
+  // RD-187, with the other tab's pick after Home has loaded.
+  async darkAfterLoad() {
+    const context = await newContext();
+    const page = await open(context);
+    await pickElsewhere(context, 'coral', 'expressive');
+    await report(page, 'A. nothing stored, Coral Expressive stored by another tab after the load');
+    await pressDark(page);
+    await report(page, 'A. then Dark');
+    await pressDark(page);
+    await report(page, 'A. then Dark again');
+    await pressDark(page);
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForTimeout(800);
+    await report(page, 'A. then Dark and the palette icon');
+    say('      the popover marks', await page.locator('#picker input:checked').getAttribute('value'));
+    await context.close();
+  },
+  // The same, with the pick while the modules are held, and the keyboard.
+  async darkWhileLoading() {
+    const context = await newContext();
+    let release!: () => void;
+    const page = await open(context, new Promise<void>((done) => { release = done; }));
+    await pickElsewhere(context, 'coral');
+    release();
+    await settled(page);
+    await page.locator(BAR + ' mx-switch').focus();
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(800);
+    await report(page, 'B. Coral stored by another tab while Home loads, then Dark with Space');
+    await page.locator(BAR + ' mx-switch-button[value="vibrant"]').click();
+    await page.waitForTimeout(800);
+    await report(page, 'B. then Vibrant');
+    await context.close();
+  },
+  // A stored theme that the other tab resets.
+  async darkAfterReset() {
+    const context = await newContext();
+    await pickElsewhere(context, 'coral', 'vibrant');
+    const page = await open(context);
+    await pickElsewhere(context, 'green', 'tonal-spot');
+    await pressDark(page);
+    await report(page, 'C. Coral Vibrant stored, reset by another tab after the load, then Dark');
+    await page.locator(BAR + ' input[value="green"]').click();
+    await page.waitForTimeout(800);
+    await report(page, 'C. then Green');
+    await context.close();
+  },
+  async darkThenReload() {
+    const context = await newContext();
+    const page = await open(context);
+    await pickElsewhere(context, 'coral');
+    await pressDark(page);
+    start = server.requests.length;
+    others = 0;
+    await page.reload();
+    await settled(page);
+    await report(page, 'D. Coral stored by another tab after the load, Dark, then a reload');
+    await context.close();
+  },
+  // A pick and the switch before the schemes have arrived.
+  async darkBesidePick() {
+    const context = await newContext();
+    const page = await open(context);
+    let release!: () => void;
+    const late = new Promise<void>((done) => { release = done; });
+    await page.route('**/schemes.json', async (route) => { await late; await route.fallback(); });
+    await page.locator(BAR + ' input[value="blue"]').click();
+    await pressDark(page);
+    release();
+    await page.waitForTimeout(800);
+    await report(page, 'E. Blue, then Dark before the schemes arrive');
+    await context.close();
+  },
+  // A press on the variant that is already selected.
+  async sameVariant() {
+    const context = await newContext();
+    const page = await open(context);
+    await pickElsewhere(context, 'coral');
+    await page.locator(BAR + ' mx-switch-button[value="tonal-spot"]').click();
+    await page.waitForTimeout(800);
+    await report(page, 'F. Coral stored by another tab, then a press on the selected variant');
+    await context.close();
+  },
+  // The stored dark choice, and the system's.
+  async darkSystem() {
+    const context = await newContext({ colorScheme: 'dark' });
+    const page = await open(context);
+    await pickElsewhere(context, 'violet');
+    await pressDark(page);
+    await report(page, 'G. a dark system, Violet stored by another tab, then Dark');
+    await context.close();
+  },
+  // The tiles at each width.
+  async tiles() {
+    const context = await newContext();
+    const page = await open(context);
+    const widths: string[] = [];
+    let last = '';
+    let narrowest = Infinity;
+    const wrong: string[] = [];
+    let read = 0;
+    for (let width = 320; width <= 1920; width += 8) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(40);
+      const found = await page.evaluate(() => {
+        const tiles = [...document.querySelectorAll('.home-tiles .tile')].map((t) => t.getBoundingClientRect());
+        const list = document.querySelector('.home-tiles')!.getBoundingClientRect();
+        const rows = [...Map.groupBy(tiles, ({ top }) => Math.round(top)).values()].map((r) => r.length);
+        return {
+          rows: rows.join('+'),
+          least: Math.min(...tiles.map((t) => t.width)),
+          spread: Math.max(...tiles.map((t) => t.width)) - Math.min(...tiles.map((t) => t.width)),
+          inside: tiles.every((t) => t.left >= list.left - 0.5 && t.right <= list.right + 0.5),
+          over: document.documentElement.scrollWidth > innerWidth,
+          list: list.width,
+        };
+      });
+      const cut = await findCutPreviews(page, '.home-tiles');
+      read += 1;
+      narrowest = Math.min(narrowest, found.least);
+      if (found.rows !== last) { widths.push(width + 'px: ' + found.rows + ' (list ' + found.list.toFixed(1) + ', tile ' + found.least.toFixed(1) + ')'); last = found.rows; }
+      if (cut.length || !found.inside || found.over || found.spread > 1 || found.least < 200) wrong.push(width + 'px ' + JSON.stringify({ ...found, cut }));
+    }
+    say('H. tiles at', read, 'widths from 320px to 1920px; the columns change at', widths.join('; '));
+    say('H. the narrowest tile', narrowest.toFixed(1), '; widths with a cut preview, a tile outside, an overflow, unequal tiles or one under 200px:', wrong.length, wrong.slice(0, 4).join(' '));
+    await context.close();
+  },
+  // What the keyboard and the accessibility tree have of the tiles.
+  async tilesAccess() {
+    const context = await newContext();
+    const page = await open(context);
+    const names = ['Buttons', 'Switch', 'Sliders', 'Split buttons', 'Loading indicator', 'Text fields', 'Navigation bar', 'Badges'];
+    const counts: number[] = [];
+    for (const name of names) counts.push(await page.locator('.home-tiles').getByRole('link', { name: name + ' Available', exact: true }).count());
+    say('I. links named by the component and its status:', counts.join(), '; all links in the list:', await page.locator('.home-tiles').getByRole('link').count(), '; other controls exposed:', await page.locator('.home-tiles').getByRole('button').count() + await page.locator('.home-tiles').getByRole('switch').count() + await page.locator('.home-tiles').getByRole('slider').count() + await page.locator('.home-tiles').getByRole('textbox').count());
+    await page.evaluate(() => {
+      const link = document.querySelector('.home-tiles .tile') as HTMLElement;
+      link.focus();
+    });
+    const stops: string[] = [];
+    for (let i = 0; i < 9; i += 1) {
+      stops.push(await page.evaluate(() => {
+        const active = document.activeElement!;
+        return (active.closest('.tile')?.querySelector('.tile-name')!.textContent!.trim() ?? active.localName + ' ' + active.textContent!.trim().slice(0, 20));
+      }));
+      await page.keyboard.press(ENGINE === 'webkit' ? 'Alt+Tab' : 'Tab');
+    }
+    say('I. Tab from the first tile:', stops.join(' > '));
+    await page.locator('.home-tiles .tile').nth(3).click();
+    await page.waitForURL('**/components/split-button/');
+    say('I. a press on the fourth opens', new URL(page.url()).pathname);
+    await context.close();
+  },
+  // The previews follow a pick in the bar and the dark scheme.
+  async tilesRecolour() {
+    const context = await newContext();
+    const page = await open(context);
+    const read = () => page.evaluate(() => {
+      const preview = document.querySelector('.home-tiles .tile-preview')!;
+      return [getComputedStyle(preview).backgroundColor, getComputedStyle(preview.querySelector('mx-button')!).getPropertyValue('--md-sys-color-primary')].join(' ');
+    });
+    const before = await read();
+    await page.locator(BAR + ' input[value="blue"]').click();
+    await page.waitForTimeout(600);
+    const blue = await read();
+    await pressDark(page);
+    say('J. a preview’s surface and primary, at rest:', before, '| Blue:', blue, '| Blue and dark:', await read());
+    await context.close();
+  },
+};
+
+for (const [name, probe] of Object.entries(PROBES)) {
+  if (!only || only.split(',').includes(name)) {
+    let timer: ReturnType<typeof setTimeout>;
+    await Promise.race([
+      probe().catch((error: Error) => { say(name, 'failed:', error.message.slice(0, 400)); }),
+      new Promise<void>((done) => { timer = setTimeout(() => { say(name, 'no end in 150 s'); done(); }, 150_000); }),
+    ]);
+    clearTimeout(timer!);
+  }
+}
+
+await browser.close();
+await server.close();
+process.exit(0);

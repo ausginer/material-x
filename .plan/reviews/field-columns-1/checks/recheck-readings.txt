@@ -1,0 +1,284 @@
+# Readings of the recheck at 46ed0e4fc, 2026-12-17, in Playwright's engines, one at a time. Places are px from the host's inline start.
+# "before" is packages/material-x/src of 69d081abc, "proof" that of c26921334, "head" that of 46ed0e4fc.
+
+# 1. ../probes/field-columns.browser.test.ts.txt, run again, and ../probes/recheck-parts.browser.test.ts.txt.
+# A count is the cases that don't have the property, of all. "(any)" in the parts: a long counter takes fewer lines when a page hides the supporting text, as before.
+== chromium
+geometry: head against c26921334, 18240 elements, differ by more than 0.02px: 0
+before: property 1 1296/5632, property 2 3008/8448, property 3 42/760, property 4 0/1344, property 5 2296/4224
+head: property 1 0/5632, property 2 0/8448, property 3 0/760, property 4 0/1344, property 5 0/4224
+live same as proof: true; typing one state: 16/16
+pixels same as proof: true; rows with a pixel over 8: 0/80
+ax same as proof: true
+before parts, cases that differ of all:
+  fields support box starts at 0 0/192
+  fields counter box ends at w 0/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 0/576
+  select support box starts at 0 0/24
+  select support box ends at w 24/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 0/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 0/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 144/144
+  fields counter 40: counter ends at w-40 144/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 0/72
+  support hidden: counter same lines/place (any) 64/144
+  counter hidden: support ends at w-16 or before 0/144
+proof parts, cases that differ of all:
+  fields support box starts at 0 192/192
+  fields counter box ends at w 192/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 48/576
+  select support box starts at 0 0/24
+  select support box ends at w 0/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 144/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 144/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 144/144
+  fields counter 40: counter ends at w-40 144/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 48/72
+  support hidden: counter same lines/place (any) 112/144
+  counter hidden: support ends at w-16 or before 0/144
+head parts, cases that differ of all:
+  fields support box starts at 0 0/192
+  fields counter box ends at w 0/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 0/576
+  select support box starts at 0 0/24
+  select support box ends at w 0/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 0/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 0/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 0/144
+  fields counter 40: counter ends at w-40 0/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 0/72
+  support hidden: counter same lines/place (any) 64/144
+  counter hidden: support ends at w-16 or before 0/144
+account same as proof
+== firefox
+geometry: head against c26921334, 18240 elements, differ by more than 0.02px: 0
+before: property 1 1296/5632, property 2 3008/8448, property 3 42/760, property 4 0/1344, property 5 2296/4224
+head: property 1 0/5632, property 2 0/8448, property 3 0/760, property 4 0/1344, property 5 0/4224
+live same as proof: true; typing one state: 16/16
+pixels same as proof: true; rows with a pixel over 8: 0/80
+before parts, cases that differ of all:
+  fields support box starts at 0 0/192
+  fields counter box ends at w 0/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 0/576
+  select support box starts at 0 0/24
+  select support box ends at w 24/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 0/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 0/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 144/144
+  fields counter 40: counter ends at w-40 144/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 0/72
+  support hidden: counter same lines/place (any) 64/144
+  counter hidden: support ends at w-16 or before 0/144
+proof parts, cases that differ of all:
+  fields support box starts at 0 192/192
+  fields counter box ends at w 192/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 48/576
+  select support box starts at 0 0/24
+  select support box ends at w 0/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 144/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 144/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 144/144
+  fields counter 40: counter ends at w-40 144/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 48/72
+  support hidden: counter same lines/place (any) 112/144
+  counter hidden: support ends at w-16 or before 0/144
+head parts, cases that differ of all:
+  fields support box starts at 0 0/192
+  fields counter box ends at w 0/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 0/576
+  select support box starts at 0 0/24
+  select support box ends at w 0/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 0/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 0/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 0/144
+  fields counter 40: counter ends at w-40 0/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 0/72
+  support hidden: counter same lines/place (any) 64/144
+  counter hidden: support ends at w-16 or before 0/144
+account same as proof
+== webkit
+geometry: head against c26921334, 18240 elements, differ by more than 0.02px: 0
+before: property 1 1296/5632, property 2 3008/8448, property 3 42/760, property 4 0/1344, property 5 2296/4224
+head: property 1 0/5632, property 2 0/8448, property 3 0/760, property 4 0/1344, property 5 0/4224
+live same as proof: true; typing one state: 16/16
+pixels same as proof: true; rows with a pixel over 8: 0/80
+before parts, cases that differ of all:
+  fields support box starts at 0 0/192
+  fields counter box ends at w 0/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 0/576
+  select support box starts at 0 0/24
+  select support box ends at w 24/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 0/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 0/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 144/144
+  fields counter 40: counter ends at w-40 144/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 0/72
+  support hidden: counter same lines/place (any) 64/144
+  counter hidden: support ends at w-16 or before 0/144
+proof parts, cases that differ of all:
+  fields support box starts at 0 192/192
+  fields counter box ends at w 192/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 48/576
+  select support box starts at 0 0/24
+  select support box ends at w 0/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 144/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 144/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 144/144
+  fields counter 40: counter ends at w-40 144/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 48/72
+  support hidden: counter same lines/place (any) 112/144
+  counter hidden: support ends at w-16 or before 0/144
+head parts, cases that differ of all:
+  fields support box starts at 0 0/192
+  fields counter box ends at w 0/192
+  fields (other): text starts at 16 0/576
+  fields (other): counter ends at w-16 0/576
+  select support box starts at 0 0/24
+  select support box ends at w 0/24
+  select (other): text starts at 16 0/96
+  fields support 0: text starts at 0 0/144
+  select support 0: text starts at 0 0/24
+  fields support 40: text starts at 40 0/144
+  select support 40: text starts at 40 0/24
+  fields counter 0: counter ends at w-0 0/144
+  fields counter 40: counter ends at w-40 0/144
+  support hidden: counter starts at 16 or later 0/144
+  support hidden: short counter keeps its place 0/72
+  support hidden: counter same lines/place (any) 64/144
+  counter hidden: support ends at w-16 or before 0/144
+account same as proof
+
+# 2. ../probes/recheck-lone.browser.test.ts.txt: one long text alone, in a filled mx-text-field. The outlined one and mx-multiline-text-field read the same.
+# "2x123 1x78": of the widths from 200 to 400px, the first 123 have 2 lines and the next 78 have 1.
+== chromium
+before: mx-text-field filled support alone plain: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x124 1x77 
+before: mx-text-field filled support alone leading icon: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x124 1x77 
+before: mx-text-field filled support alone prefix: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x124 1x77 
+before: mx-text-field filled support alone suffix: at 300px 16 to 246.61, element 92 high; lines at 200 to 400px: 2x144 1x57 
+before: mx-text-field filled support alone trailing icon: at 300px 16 to 246.61, element 92 high; lines at 200 to 400px: 3x15 2x145 1x41 
+before: mx-text-field filled counter alone plain: at 300px 32.5 to 284, element 92 high; lines at 200 to 400px: 2x140 1x61 
+before: mx-text-field filled counter alone leading icon: at 300px 68.5 to 284, element 92 high; lines at 200 to 400px: 3x31 2x145 1x25 
+before: mx-text-field filled counter alone prefix: at 300px 66.38 to 284, element 92 high; lines at 200 to 400px: 3x29 2x144 1x28 
+before: mx-text-field filled counter alone suffix: at 300px 32.5 to 284, element 92 high; lines at 200 to 400px: 2x140 1x61 
+before: mx-text-field filled counter alone trailing icon: at 300px 32.5 to 284, element 92 high; lines at 200 to 400px: 2x140 1x61 
+head: mx-text-field filled support alone plain: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone leading icon: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone prefix: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone suffix: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone trailing icon: at 300px 16 to 273.27, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled counter alone plain: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone leading icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone prefix: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone suffix: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone trailing icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+== firefox
+before: mx-text-field filled support alone plain: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+before: mx-text-field filled support alone leading icon: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+before: mx-text-field filled support alone prefix: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+before: mx-text-field filled support alone suffix: at 300px 16 to 246.73, element 92 high; lines at 200 to 400px: 2x143 1x58 
+before: mx-text-field filled support alone trailing icon: at 300px 16 to 246.73, element 92 high; lines at 200 to 400px: 3x14 2x145 1x42 
+before: mx-text-field filled counter alone plain: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+before: mx-text-field filled counter alone leading icon: at 300px 68 to 284, element 92 high; lines at 200 to 400px: 3x30 2x145 1x26 
+before: mx-text-field filled counter alone prefix: at 300px 65.88 to 284, element 92 high; lines at 200 to 400px: 3x28 2x145 1x28 
+before: mx-text-field filled counter alone suffix: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+before: mx-text-field filled counter alone trailing icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled support alone plain: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone leading icon: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone prefix: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone suffix: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone trailing icon: at 300px 16 to 273.4, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled counter alone plain: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone leading icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone prefix: at 300px 32 to 284.02, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone suffix: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone trailing icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+== webkit
+before: mx-text-field filled support alone plain: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x124 1x77 
+before: mx-text-field filled support alone leading icon: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x124 1x77 
+before: mx-text-field filled support alone prefix: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x124 1x77 
+before: mx-text-field filled support alone suffix: at 300px 16 to 246.6, element 92 high; lines at 200 to 400px: 2x144 1x57 
+before: mx-text-field filled support alone trailing icon: at 300px 16 to 246.6, element 92 high; lines at 200 to 400px: 3x15 2x145 1x41 
+before: mx-text-field filled counter alone plain: at 300px 32.5 to 284, element 92 high; lines at 200 to 400px: 2x140 1x61 
+before: mx-text-field filled counter alone leading icon: at 300px 68.5 to 284, element 92 high; lines at 200 to 400px: 3x31 2x145 1x25 
+before: mx-text-field filled counter alone prefix: at 300px 66.38 to 284, element 92 high; lines at 200 to 400px: 3x29 2x144 1x28 
+before: mx-text-field filled counter alone suffix: at 300px 32.5 to 284, element 92 high; lines at 200 to 400px: 2x140 1x61 
+before: mx-text-field filled counter alone trailing icon: at 300px 32.5 to 284, element 92 high; lines at 200 to 400px: 2x140 1x61 
+head: mx-text-field filled support alone plain: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone leading icon: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone prefix: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone suffix: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled support alone trailing icon: at 300px 16 to 273.25, element 92 high; lines at 200 to 400px: 2x123 1x78 
+head: mx-text-field filled counter alone plain: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone leading icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone prefix: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone suffix: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62 
+head: mx-text-field filled counter alone trailing icon: at 300px 32 to 284, element 92 high; lines at 200 to 400px: 2x139 1x62
+
+# 3. field-columns.browser.test.ts.txt, the part of a filled mx-select 300px wide with "Supporting text" and a page's rule, and recheck-parts, the counter with a padding of 40px.
+== chromium
+  before mx-select support {} box 0,175.89 support 16,103.78 counter 
+  before mx-select support {text-align:end} box 0,175.89 support 88.11,175.89 counter 
+  before mx-select support {text-align:center} box 0,175.89 support 52.05,139.83 counter 
+  before counter 40: ends at 244 of 300
+  head mx-select support {} box 0,300 support 16,103.78 counter 
+  head mx-select support {text-align:end} box 0,300 support 106.11,193.89 counter 
+  head mx-select support {text-align:center} box 0,300 support 61.05,148.83 counter 
+  head counter 40: ends at 260 of 300
+== firefox
+  before mx-select support {} box 0,175.92 support 16,103.82 counter 
+  before mx-select support {text-align:end} box 0,175.92 support 88.1,175.92 counter 
+  before mx-select support {text-align:center} box 0,175.92 support 52.05,139.87 counter 
+  before counter 40: ends at 244 of 300
+  head mx-select support {} box 0,300 support 16,103.82 counter 
+  head mx-select support {text-align:end} box 0,300 support 106.1,193.92 counter 
+  head mx-select support {text-align:center} box 0,300 support 61.05,148.87 counter 
+  head counter 40: ends at 260 of 300
+== webkit
+  before mx-select support {} box 0,175.89 support 16,103.77 counter 
+  before mx-select support {text-align:end} box 0,175.89 support 88.12,175.89 counter 
+  before mx-select support {text-align:center} box 0,175.89 support 52.06,139.83 counter 
+  before counter 40: ends at 244 of 300
+  head mx-select support {} box 0,300 support 16,103.77 counter 
+  head mx-select support {text-align:end} box 0,300 support 106.12,193.89 counter 
+  head mx-select support {text-align:center} box 0,300 support 61.06,148.83 counter 
+  head counter 40: ends at 260 of 300

@@ -1,0 +1,8 @@
+import { createSiteTestConfig } from '/workspaces/worktrees/g/.scripts/vitest-config.ts';
+// The site's own config without its global setup, because mutations.sh builds dist itself.
+const config = createSiteTestConfig(new URL('file:///workspaces/worktrees/g/packages/site/'));
+for (const project of config.test.projects) {
+  delete project.test.globalSetup;
+  project.test.provide = { siteBuildFailure: null };
+}
+export default config;

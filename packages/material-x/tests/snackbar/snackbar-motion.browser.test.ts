@@ -7,7 +7,7 @@
  * doesn't. Reduced motion keeps the durations.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { capture, setReducedMotion } from '../browser.ts';
 import {
   createSnackbar,
@@ -83,13 +83,6 @@ function fade(motion: Motion): Transition {
   };
 }
 
-async function reduceMotion(): Promise<void> {
-  await setReducedMotion(true);
-  onTestFinished(async () => {
-    await setReducedMotion(false);
-  });
-}
-
 describe('mx-snackbar fade (S15)', () => {
   it('should fade the container in on opening, and animate nothing else', async () => {
     const snackbar = await createSnackbar();
@@ -146,24 +139,28 @@ describe('mx-snackbar fade (S15)', () => {
     },
   );
 
-  it('should keep the durations under reduced motion', async () => {
-    await reduceMotion();
-    const snackbar = await createSnackbar();
-    snackbar.host.show();
-    const entered = transitions(snackbar);
-    await Promise.all(
-      snackbar.host
-        .shadowRoot!.getAnimations()
-        .map(async (animation) => await animation.finished),
-    );
-    snackbar.host.close();
-    const closed = getComputedStyle(snackbar.container).transitionDuration;
+  it(
+    'should keep the durations under reduced motion',
+    { tags: ['playwright'] },
+    async () => {
+      await setReducedMotion(true);
+      const snackbar = await createSnackbar();
+      snackbar.host.show();
+      const entered = transitions(snackbar);
+      await Promise.all(
+        snackbar.host
+          .shadowRoot!.getAnimations()
+          .map(async (animation) => await animation.finished),
+      );
+      snackbar.host.close();
+      const closed = getComputedStyle(snackbar.container).transitionDuration;
 
-    expect([entered, closed]).toEqual([
-      [fade(ENTER)],
-      Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
-    ]);
-  });
+      expect([entered, closed]).toEqual([
+        [fade(ENTER)],
+        Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
+      ]);
+    },
+  );
 });
 
 describe.runIf(TRANSITIONS_OVERLAY)('mx-snackbar exit (S15)', () => {

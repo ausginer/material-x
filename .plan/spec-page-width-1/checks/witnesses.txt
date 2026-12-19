@@ -1,0 +1,325 @@
+# The witnesses, tried as styles that the probe adds to a page, read on 2026-12-17
+#
+# Of the build that spec-width.txt names. Probe: ../probes/witnesses.ts.txt. "both styles" is overflow-wrap:
+# break-word on .spec-article, and the title at headline-large under 600px and display-medium from 600px to 1199px.
+
+# chromium. over: the document past the window. text: words past the article column, outside a table. title: words of the title that break or pass the column. cells: words of table cells on more than one line.
+spec/components/cards/ 320px | as built | over 109, text 82, title 0, cells 0
+spec/components/cards/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | the titles alone | over 109, text 82, title 0, cells 0
+spec/components/cards/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | overflow-x: hidden on main | over 0, text 82, title 0, cells 0
+spec/components/cards/ 600px | as built | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | the titles alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | as built | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | the titles alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | as built | over 224, text 22, title 0, cells 0
+spec/components/buttons/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | the titles alone | over 224, text 22, title 0, cells 0
+spec/components/buttons/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 641
+spec/components/buttons/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | overflow-x: hidden on main | over 0, text 22, title 0, cells 0
+spec/components/buttons/ 600px | as built | over 40, text 6, title 0, cells 0
+spec/components/buttons/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | the titles alone | over 40, text 6, title 0, cells 0
+spec/components/buttons/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 552
+spec/components/buttons/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | overflow-x: hidden on main | over 0, text 6, title 0, cells 0
+spec/components/buttons/ 840px | as built | over 72, text 6, title 0, cells 0
+spec/components/buttons/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | the titles alone | over 72, text 6, title 0, cells 0
+spec/components/buttons/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 564
+spec/components/buttons/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | overflow-x: hidden on main | over 0, text 6, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | as built | over 547, text 74, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | the titles alone | over 547, text 74, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 6
+spec/foundations/layout/scaffold/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | overflow-x: hidden on main | over 0, text 74, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | as built | over 363, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the titles alone | over 363, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | overflow-x: hidden on main | over 0, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | as built | over 395, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the titles alone | over 395, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | overflow-x: hidden on main | over 0, text 22, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | as built | over 171, text 5, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the titles alone | over 171, text 5, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the breaks alone | over 159, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | overflow-x: hidden on main | over 0, text 5, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | as built | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the titles alone | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | overflow-x: hidden on main | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | as built | over 19, text 1, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the titles alone | over 19, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the breaks alone | over 7, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | overflow-x: hidden on main | over 0, text 1, title 1, cells 0
+spec/styles/color/advanced/ 320px | as built | over 157, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the breaks alone | over 157, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | overflow-x: hidden on main | over 0, text 0, title 2, cells 0
+spec/styles/color/advanced/ 600px | as built | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | as built | over 5, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the breaks alone | over 5, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | overflow-x: hidden on main | over 0, text 0, title 1, cells 0
+
+# firefox. over: the document past the window. text: words past the article column, outside a table. title: words of the title that break or pass the column. cells: words of table cells on more than one line.
+spec/components/cards/ 320px | as built | over 20, text 3, title 0, cells 0
+spec/components/cards/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | the titles alone | over 20, text 3, title 0, cells 0
+spec/components/cards/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | overflow-x: hidden on main | over 0, text 3, title 0, cells 0
+spec/components/cards/ 600px | as built | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | the titles alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | as built | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | the titles alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | as built | over 224, text 7, title 0, cells 0
+spec/components/buttons/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | the titles alone | over 224, text 7, title 0, cells 0
+spec/components/buttons/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 643
+spec/components/buttons/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | overflow-x: hidden on main | over 0, text 7, title 0, cells 0
+spec/components/buttons/ 600px | as built | over 40, text 6, title 0, cells 0
+spec/components/buttons/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | the titles alone | over 40, text 6, title 0, cells 0
+spec/components/buttons/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 552
+spec/components/buttons/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | overflow-x: hidden on main | over 0, text 6, title 0, cells 0
+spec/components/buttons/ 840px | as built | over 72, text 6, title 0, cells 0
+spec/components/buttons/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | the titles alone | over 72, text 6, title 0, cells 0
+spec/components/buttons/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 564
+spec/components/buttons/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | overflow-x: hidden on main | over 0, text 6, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | as built | over 547, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | the titles alone | over 547, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 6
+spec/foundations/layout/scaffold/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | overflow-x: hidden on main | over 0, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | as built | over 363, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the titles alone | over 363, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | overflow-x: hidden on main | over 0, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | as built | over 395, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the titles alone | over 395, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | overflow-x: hidden on main | over 0, text 22, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | as built | over 171, text 1, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the titles alone | over 171, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the breaks alone | over 159, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | overflow-x: hidden on main | over 0, text 1, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | as built | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the titles alone | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | overflow-x: hidden on main | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | as built | over 19, text 1, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the titles alone | over 19, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the breaks alone | over 7, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | overflow-x: hidden on main | over 0, text 1, title 1, cells 0
+spec/styles/color/advanced/ 320px | as built | over 157, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the breaks alone | over 157, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | overflow-x: hidden on main | over 0, text 0, title 2, cells 0
+spec/styles/color/advanced/ 600px | as built | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | as built | over 5, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the breaks alone | over 5, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | overflow-x: hidden on main | over 0, text 0, title 1, cells 0
+
+# webkit. over: the document past the window. text: words past the article column, outside a table. title: words of the title that break or pass the column. cells: words of table cells on more than one line.
+spec/components/cards/ 320px | as built | over 109, text 82, title 0, cells 0
+spec/components/cards/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | the titles alone | over 109, text 82, title 0, cells 0
+spec/components/cards/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 320px | overflow-x: hidden on main | over 0, text 82, title 0, cells 0
+spec/components/cards/ 600px | as built | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | the titles alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 600px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | as built | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | the titles alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 136
+spec/components/cards/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/cards/ 840px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | as built | over 224, text 22, title 0, cells 0
+spec/components/buttons/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | the titles alone | over 224, text 22, title 0, cells 0
+spec/components/buttons/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 639
+spec/components/buttons/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 320px | overflow-x: hidden on main | over 0, text 22, title 0, cells 0
+spec/components/buttons/ 600px | as built | over 40, text 6, title 0, cells 0
+spec/components/buttons/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | the titles alone | over 40, text 6, title 0, cells 0
+spec/components/buttons/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 558
+spec/components/buttons/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 600px | overflow-x: hidden on main | over 0, text 6, title 0, cells 0
+spec/components/buttons/ 840px | as built | over 72, text 6, title 0, cells 0
+spec/components/buttons/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | the titles alone | over 72, text 6, title 0, cells 0
+spec/components/buttons/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 566
+spec/components/buttons/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/components/buttons/ 840px | overflow-x: hidden on main | over 0, text 6, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | as built | over 547, text 74, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | the titles alone | over 547, text 74, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 6
+spec/foundations/layout/scaffold/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 320px | overflow-x: hidden on main | over 0, text 74, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | as built | over 363, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the titles alone | over 363, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 600px | overflow-x: hidden on main | over 0, text 19, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | as built | over 395, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the titles alone | over 395, text 22, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 1
+spec/foundations/layout/scaffold/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/scaffold/ 840px | overflow-x: hidden on main | over 0, text 22, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | as built | over 171, text 5, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the titles alone | over 171, text 5, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the breaks alone | over 133, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 320px | overflow-x: hidden on main | over 0, text 5, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | as built | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the titles alone | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 600px | overflow-x: hidden on main | over 0, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | as built | over 19, text 1, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the titles alone | over 19, text 1, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the breaks alone | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/foundations/layout/bidirectionality-rtl/ 840px | overflow-x: hidden on main | over 0, text 1, title 1, cells 0
+spec/styles/color/advanced/ 320px | as built | over 137, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the breaks alone | over 137, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 320px | the breaks on the title too, at its size today | over 0, text 0, title 2, cells 0
+spec/styles/color/advanced/ 320px | overflow-x: hidden on main | over 0, text 0, title 2, cells 0
+spec/styles/color/advanced/ 600px | as built | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the breaks alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | the breaks on the title too, at its size today | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 600px | overflow-x: hidden on main | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | as built | over 0, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | both styles | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the titles alone | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the breaks alone | over 0, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | both, with anywhere in place of break-word | over 0, text 0, title 0, cells 0
+spec/styles/color/advanced/ 840px | the breaks on the title too, at its size today | over 0, text 0, title 1, cells 0
+spec/styles/color/advanced/ 840px | overflow-x: hidden on main | over 0, text 0, title 1, cells 0

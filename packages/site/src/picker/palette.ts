@@ -3,13 +3,10 @@
  * properties 4, 6 and 7). Its first press loads the picker's module and the
  * schemes, so a page that isn't recoloured loads neither.
  */
-import { url } from '../site.ts';
-import type { Schemes } from '../theme/schemes.ts';
+import { loadPicker } from './load-picker.ts';
 
 const palette = document.querySelector<HTMLElement>('mx-icon-button.palette')!;
 const popover = document.querySelector<HTMLElement>('#picker')!;
-
-let picker: Promise<void> | undefined;
 
 function isOpen(): boolean {
   return popover.matches(':popover-open');
@@ -41,18 +38,9 @@ palette.addEventListener('click', () => {
     return;
   }
 
-  picker ??= Promise.all([
-    import('./picker.ts'),
-    fetch(url('schemes.json')).then(
-      async (response) => (await response.json()) as Schemes,
-    ),
-  ]).then(([{ mountPicker }, schemes]) => {
-    mountPicker(popover, schemes);
-  });
-
   // The popover is shown once its controls are defined and show the
   // selection in effect.
-  void picker.then(() => {
+  void loadPicker().then(() => {
     if (!isOpen()) {
       popover.showPopover();
       popover.querySelector<HTMLInputElement>('input:checked')!.focus();

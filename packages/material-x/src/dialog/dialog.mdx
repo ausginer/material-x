@@ -68,9 +68,15 @@ form.addEventListener('input', () => {
   edited = true;
 });
 dialog.addEventListener('cancel', (event) => {
-  if (edited) {
+  // When cancel isn't cancelable, the dialog closes whatever the page does.
+  if (edited && event.cancelable) {
     event.preventDefault();
     confirm.showModal(); // a basic dialog over the full-screen one
+  }
+});
+dialog.addEventListener('close', () => {
+  if (edited && dialog.returnValue === '') {
+    // Closed without an answer: keep the edits, such as in a draft.
   }
 });`;
 export const lightDismissSnippet = `<mx-dialog closedby="any">
@@ -161,12 +167,16 @@ The dialog states no breakpoint. The page chooses the layout by its window size 
 <Source code={focusSnippet} language="js" />
 
 - Escape and `requestClose(value)` are close requests: the dialog fires `cancel`, which the page may prevent to keep it open, and then closes. `close(value)` closes it at once, without `cancel`.
+- The browser can close the dialog on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then false. The page can prevent the `cancel` of `requestClose()` each time.
 - Each time it closes, focus returns to the element that had it when the dialog opened, and the dialog fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` after Escape or a close without one.
 - A `<form method="dialog">` in the dialog doesn't close it. Its buttons call `close(value)`.
+- **Safari before 27.3:** Escape in an open menu or an open select in the dialog closes the dialog too.
 
 ### Unsaved changes
 
-The page prevents `cancel` while its form has edits, and asks in a basic dialog opened over the full-screen one:
+The page prevents `cancel` while its form has edits, and asks in a basic dialog opened over the full-screen one. It asks only when `cancel` is cancelable, because otherwise the dialog closes and the question would stay open alone.
+
+So the dialog can still close with edits, on an Escape that the page can't prevent. Its content stays in the page, and the page keeps the edits at `close`:
 
 <Source code={unsavedSnippet} language="js" />
 
@@ -174,7 +184,7 @@ The page prevents `cancel` while its form has edits, and asks in a basic dialog 
 
 ### Light dismiss
 
-A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a close request: the dialog fires `cancel`, then closes, and fires `close`. Give it to a dialog whose dismissal loses nothing.
+A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a close request: the dialog fires `cancel`, then closes, and fires `close`. Give it to a dialog whose dismissal loses nothing. In Safari, `closedby="any"` closes the dialog on a click outside from 27.3. Before that, the click does nothing.
 
 <Source code={lightDismissSnippet} language="html" />
 

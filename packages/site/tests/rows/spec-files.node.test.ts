@@ -81,9 +81,13 @@ describe('SP1: routes', () => {
     );
   });
 
-  it("should write the routes of the fixture copy's two pages and no others", async () => {
+  it("should write the routes of the fixture copy's three pages and no others", async () => {
     await expect(specFiles(FIXTURE_DIST)).resolves.toEqual(
-      expectedFiles(['components', 'components/fixture']),
+      expectedFiles([
+        'components',
+        'components/fixture',
+        'components/navigation-rail',
+      ]),
     );
   });
 });

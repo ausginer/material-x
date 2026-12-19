@@ -1,0 +1,75 @@
+import { expect, it } from 'vitest';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/list.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+/** Prints the readings of the cases that #294's rows don't hold. */
+function impl(element: Element): DOMRect {
+  return element.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+}
+
+const lines: string[] = [];
+
+async function show(
+  html: string,
+  width: number,
+  selector: string,
+  style = '',
+): Promise<DOMRect> {
+  const frame = document.createElement('div');
+  frame.style.cssText = `inline-size: ${width}px; ${style}`;
+  frame.innerHTML = html;
+  document.body.append(frame);
+  await whenFontsReady();
+  await nextFrame();
+  const { left, right } = frame.getBoundingClientRect();
+  const rect = impl(frame.querySelector(selector)!);
+  lines.push(
+    `${html.slice(0, 90)} | ${width} ${style} | width ${rect.width} | inside ${rect.left >= left - 0.5 && rect.right <= right + 0.5}`,
+  );
+  frame.remove();
+  return rect;
+}
+
+it('should print', async () => {
+  for (const tag of [
+    'mx-button',
+    'mx-link-button',
+    'mx-switch-button',
+    'mx-split-button',
+  ]) {
+    for (const slot of ['trail', 'actions']) {
+      for (const width of [1000, 300, 120]) {
+        await show(
+          `<mx-list><mx-list-item>Label<${tag} slot="${slot}">A button of words</${tag}></mx-list-item></mx-list>`,
+          width,
+          tag,
+        );
+      }
+    }
+  }
+  for (const size of ['', 'xsmall', 'medium', 'large', 'xlarge']) {
+    for (const [width, style] of [
+      [400, ''],
+      [10, ''],
+      [10, 'display: grid; grid-template-columns: minmax(0, 1fr)'],
+      [10, 'display: flex; flex-direction: column'],
+    ] as const) {
+      await show(
+        `<mx-icon-button size="${size}"><mx-icon>check</mx-icon></mx-icon-button>`,
+        width,
+        'mx-icon-button',
+        style,
+      );
+    }
+  }
+
+  // The console is silent in a passing row, so the row fails with the readings.
+  expect.fail(`\n${lines.join('\n')}`);
+}, 60_000);

@@ -73,8 +73,15 @@
   place-content: center;
   gap: var(--md-button-icon-label-space, var(--_icon-label-space));
   text-align: center;
-  /* A label breaks between its words, whatever its container breaks. */
+  /*
+   * A label stays on one line, and the button is never narrower than it, in a
+   * container that gives the button its own width too. A page that sets
+   * `white-space: normal` on the part lets the label break between its words,
+   * whatever its container breaks. The button then keeps its height.
+   */
+  white-space: nowrap;
   overflow-wrap: normal;
+  min-inline-size: min-content;
   box-sizing: border-box;
   max-block-size: var(--_height);
 

@@ -1,0 +1,21 @@
+/*
+ * How wide the same text is in the site's fonts and in the fallbacks, at 840px with the styles of c71a1d9f7's
+ * breaks (none) and title. SITE_ENGINE=<engine> node fallback.ts <packages/site> <dist>
+ */
+const [W, DIST] = process.argv.slice(2) as [string, string];
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { ENGINE, launchBrowser, openPage, waitForChrome } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser(); const server = await serveSite(DIST); const { origin } = new URL(server.url);
+for (const path of ['spec/components/buttons/', 'spec/foundations/layout/bidirectionality-rtl/']) {
+  const out: Record<string, any> = {};
+  for (const fonts of ['site', 'fallback']) {
+    const page = await openPage(browser, { viewport: { width: 840, height: 900 } });
+    await page.route('**/*', (r: any) => { const u = new URL(r.request().url()); return u.origin === origin || (fonts === 'site' && !/firebasestorage/u.test(u.href)) ? r.continue() : r.abort(); });
+    await page.goto(server.url + path); await waitForChrome(page);
+    await page.addStyleTag({ content: '.spec-article, .spec-article * { white-space: nowrap !important; overflow-wrap: normal !important; } ' });
+    out[fonts] = await page.evaluate(() => { const w = (root: Element, test: RegExp) => { const t = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let best = 0, what = ''; while (t.nextNode()) { const n = t.currentNode; if (n.parentElement!.closest('table, .copy-head')) continue; for (const { 0: x, index } of n.textContent!.matchAll(test)) { const r = document.createRange(); r.setStart(n, index); r.setEnd(n, index + x.length); const b = r.getBoundingClientRect().width; if (b > best) { best = b; what = x; } } } return what.slice(0, 40) + ' ' + best.toFixed(0) + 'px'; }; const a = document.querySelector('.spec-article')!; return { title: w(document.querySelector('main h1')!, /\S+/gu), address: w(a, /https?:\S+/gu), token: w(a, /md\.\S+/gu) }; });
+    await page.context().close();
+  }
+  console.log(ENGINE + ' ' + path + ' ' + JSON.stringify(out));
+}
+await browser.close(); await server.close();

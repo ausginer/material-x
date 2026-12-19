@@ -1,0 +1,24 @@
+/** Safari's setup file: see `safari-window.ts`. */
+import { beforeAll } from 'vitest';
+import { commands, page } from 'vitest/browser';
+
+declare module 'vitest/browser' {
+  interface BrowserCommands {
+    fitSafariWindow(): Promise<void>;
+  }
+}
+
+// The provider sets the frame's size by the window's, so the window loses the
+// height that it grew by.
+const setViewport = page.viewport.bind(page);
+page.viewport = async (width, height) => {
+  await setViewport(width, height);
+  // A frame higher than the screen can't fit: the window then shows what it can.
+  await commands.fitSafariWindow().catch((error: unknown) => {
+    console.warn(String(error));
+  });
+};
+
+beforeAll(async () => {
+  await commands.fitSafariWindow();
+});

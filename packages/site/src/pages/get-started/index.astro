@@ -1,10 +1,127 @@
 ---
+/** Get started (`repo:RD-173` property 10). */
+import CodeCard from '../../code/CodeCard.astro';
+import {
+  FRAMEWORK_SNIPPETS,
+  IMPORT_SNIPPETS,
+  INSTALL_SNIPPETS,
+  THEME_SNIPPETS,
+  USE_SNIPPETS,
+  type Snippet,
+} from '../../code/snippets.ts';
 import Page from '../../layouts/Page.astro';
+import { readPreReleaseCopy } from '../../packages/pre-release.ts';
+import { GET_STARTED, REPOSITORY_URL, url } from '../../site.ts';
+import '../../styles/get-started.styles.css';
+
+const { banner, install } = await readPreReleaseCopy();
+
+type Step = Readonly<{
+  title: string;
+  text: string;
+  /** What the step's tabs choose. */
+  label?: string;
+  snippets: readonly Snippet[];
+}>;
+
+const STEPS: readonly Step[] = [
+  {
+    title: 'Install',
+    text: install.text,
+    label: 'Package manager',
+    snippets: [install.snippet, ...INSTALL_SNIPPETS],
+  },
+  {
+    title: 'Import what you use',
+    text: 'Each element is its own entry point. Import the ones the page uses, and only those reach the bundle.',
+    snippets: IMPORT_SNIPPETS,
+  },
+  {
+    title: 'Use the elements',
+    text: 'They are standard custom elements: attributes in, events out. The page owns their state, so a pressed switch fires its event and waits for the page to set it.',
+    snippets: USE_SNIPPETS,
+  },
+  {
+    title: 'Theme with tokens',
+    text: 'Colours, type and shape come from Material token values as CSS custom properties. Set a few at the root, or generate a full scheme.',
+    snippets: THEME_SNIPPETS,
+  },
+  {
+    title: 'Your framework',
+    text: 'Nothing to wrap. React takes the elements as they are, and Vue and Angular need one setting that tells them that mx- tags are custom elements.',
+    label: 'Framework',
+    snippets: FRAMEWORK_SNIPPETS,
+  },
+];
+const NEXT = [
+  {
+    icon: 'widgets',
+    title: 'Components',
+    text: 'Every element, with a live playground.',
+    path: 'components/',
+  },
+  {
+    icon: 'menu_book',
+    title: 'Spec',
+    text: 'Material 3, as Markdown with tokens.',
+    path: 'spec/',
+  },
+  {
+    icon: 'auto_stories',
+    title: 'Storybook',
+    text: 'Every state of every element.',
+    path: 'storybook/',
+  },
+  {
+    icon: 'data_object',
+    title: 'API',
+    text: 'Properties, events, slots, CSS.',
+    path: 'api/',
+  },
+];
 ---
 
-<Page title="Get started" section="get-started">
-  <p>
-    The installation guide is coming: the commands to install the package from
-    the repository, and the first element on a page.
+<Page title={GET_STARTED.label} section="get-started" mainClass="get-started">
+  <p class="get-started-lead">
+    From an empty page to a themed Material 3 Expressive component in five
+    steps.
   </p>
+  <div class="get-started-banner">
+    <mx-icon>construction</mx-icon>
+    <p>
+      <strong>Pre-release.</strong> {banner}
+    </p>
+    <div class="banner-link">
+      <mx-link-button href={REPOSITORY_URL}>
+        <mx-icon slot="icon">code</mx-icon>
+        Repository
+      </mx-link-button>
+    </div>
+  </div>
+  <ol class="steps">
+    {STEPS.map(({ title, text, label, snippets }) => (
+      <li>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <CodeCard label={label} snippets={snippets} />
+      </li>
+    ))}
+  </ol>
+  <section aria-labelledby="next">
+    <h2 id="next">Next</h2>
+    <ul class="next-cards">
+      {NEXT.map(({ icon, title, text, path }) => (
+        <li>
+          <mx-link-card href={url(path)}>
+            <mx-icon>{icon}</mx-icon>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </mx-link-card>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Page>
+<script>
+  import '../../get-started/get-started-entry.ts';
+</script>

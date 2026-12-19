@@ -1,0 +1,67 @@
+import { it } from 'vitest';
+import { page, userEvent, commands } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); };
+const flush = () => { console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE'); lines.length = 0; };
+type Opt = { kind: 'menu' | 'select'; count: number; place: string; label?: string; css?: string; value?: string; pos?: string; dir?: string };
+function make({ kind, count, place, label, css = '', value, pos = 'fixed' }: Opt) {
+  const L = (i: number) => (i === 0 && label) || 'Item ' + i;
+  const A = Array.from({ length: count }, (_, i) => i);
+  document.body.innerHTML = kind === 'menu'
+    ? '<button popovertarget="m" style="position: ' + pos + '; block-size: 24px; inline-size: 48px; padding: 0; border: 0; margin: 0; ' + place + '">More</button><mx-menu id="m" style="' + css + '">' + A.map((i) => '<mx-menu-item>' + L(i) + '</mx-menu-item>').join('') + '</mx-menu>'
+    : '<mx-select style="position: ' + pos + '; inline-size: 200px; ' + place + ';' + css + '"' + (value ? ' value="' + value + '"' : '') + '><span slot="label">F</span>' + A.map((i) => '<mx-option value="' + i + '">' + L(i) + '</mx-option>').join('') + '</mx-select>';
+  const host = document.querySelector<HTMLElement>(kind === 'menu' ? 'mx-menu' : 'mx-select')!;
+  return { host, count, kind,
+    get menu() { return kind === 'menu' ? host : host.shadowRoot!.querySelector<HTMLElement>('.menu')!; },
+    get list() { return kind === 'menu' ? host.shadowRoot!.querySelector('slot')! : host.shadowRoot!.querySelector('.menu slot')! as HTMLElement; },
+    get anchor() { return kind === 'menu' ? document.querySelector('button')! : host.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!; },
+    get items() { return [...host.querySelectorAll<HTMLElement>(kind === 'menu' ? 'mx-menu-item' : 'mx-option')]; } };
+}
+type F = ReturnType<typeof make>;
+async function openIt(f: F, settle = true) {
+  if (f.kind === 'menu') await userEvent.click(f.anchor); else { f.host.focus(); await userEvent.keyboard('{ArrowDown}'); }
+  if (settle) await settleAnimations(f.host);
+  await nextFrame();
+}
+function box(f: F) {
+  const m = f.menu.getBoundingClientRect(); const a = f.anchor.getBoundingClientRect();
+  const side = m.top >= a.bottom - 1 ? 'below' : m.bottom <= a.top + 1 ? 'above' : 'OVER';
+  const edge = (Math.abs(m.left - a.left) < 1 ? 'L' : '') + (Math.abs(m.right - a.right) < 1 ? 'R' : '') || 'x';
+  const inWin = m.left >= -0.5 && m.top >= -0.5 && m.right <= innerWidth + 0.5 && m.bottom <= innerHeight + 0.5;
+  const whole = f.items.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= m.top - 0.5 && b.bottom <= m.bottom + 0.5; }).length;
+  return side + ' ' + edge + ' x ' + m.left.toFixed(1) + '-' + m.right.toFixed(1) + ' y ' + m.top.toFixed(1) + '-' + m.bottom.toFixed(1) + ' h ' + m.height.toFixed(1) + ' room ' + (innerHeight - a.bottom).toFixed(1) + '/' + a.top.toFixed(1) + ' whole ' + whole + (inWin ? '' : ' OUTSIDE');
+}
+it('probe', async () => {
+const bounds = [['', 'unset'], ['none', 'none'], ['120px', '120px'], ['200px', '200px'], ['30vh', '30vh'], ['50%', '50%'], ['calc(100px + 1em)', 'calc']] as const;
+const css = (b: string) => b ? '--md-select-menu-max-block-size: ' + b : '';
+for (const [bound, label] of bounds) {
+  for (const [name, place] of [['below', 'top: 40px; left: 20px'], ['above', 'bottom: 40px; left: 20px'], ['below, inline end', 'top: 40px; right: 4px'], ['above, inline end', 'bottom: 40px; right: 4px']] as const) {
+    await page.viewport(1280, 720);
+    const f = make({ kind: 'select', count: 60, label: 'A label that is wider than its field', place, css: css(bound) });
+    await nextFrame(); await openIt(f); say(label + ', ' + name + ': ' + box(f));
+  }
+  for (const inline of ['left: 20px', 'right: 4px']) {
+    await page.viewport(1280, 200);
+    const f = make({ kind: 'select', count: 60, label: 'A label that is wider than its field', place: 'top: 60px; ' + inline, css: css(bound) });
+    await nextFrame(); await openIt(f); say(label + ', 1280x200, ' + inline + ': ' + box(f));
+    await page.viewport(1280, 720); await wait(300); say('  grows to 720: ' + box(f));
+    await page.viewport(1280, 200); await wait(300); say('  back to 200: ' + box(f));
+  }
+  await page.viewport(1280, 250);
+  const g = make({ kind: 'select', count: 60, place: 'top: 600px; left: 20px', pos: 'absolute', css: css(bound) });
+  document.body.insertAdjacentHTML('beforeend', '<div style="height:3000px"></div>'); scrollTo(0, 500); await wait(100); await openIt(g);
+  say(label + ', page scroll, 1280x250: ' + box(g)); scrollTo(0, 595); await wait(300); say('  scrolled by 95px: ' + box(g)); scrollTo(0, 0);
+}
+for (const [w, top] of [[260, 100], [200, 60], [720, 580], [720, 332]] as const) for (const bound of ['', '60px', '80px', '120px', '200px']) {
+  await page.viewport(1280, w);
+  const f = make({ kind: 'select', count: 60, place: 'top: ' + top + 'px; left: 20px', css: css(bound) });
+  await nextFrame(); await openIt(f); await userEvent.hover(f.items[0]!); await userEvent.keyboard('{End}'); await wait(500);
+  const l = f.list as HTMLElement; say('End, window ' + w + ', top ' + top + ', bound ' + (bound || 'unset') + ': from the end ' + (l.scrollHeight - l.clientHeight - l.scrollTop).toFixed(1) + ', ' + box(f));
+}
+await page.viewport(1280, 720);
+flush();
+}, 500000);

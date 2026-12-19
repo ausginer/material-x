@@ -54,6 +54,14 @@ const LINKS = [
   'mx-navigation-item',
 ];
 
+/**
+ * The options of a row that parses every page of the site. Without coverage
+ * such a row takes about 2 s. `verify` runs it in its `chromium` job, whose
+ * coverage makes the parse many times longer, and the slowest of GitHub's
+ * machines doubles that.
+ */
+const SITE_PARSE_OPTIONS = { timeout: 120_000 };
+
 async function listPages(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { recursive: true });
   return entries.filter((entry) => entry.endsWith('.html')).sort();
@@ -191,44 +199,52 @@ function sitePage(path: string): string {
 }
 
 describe('PL-2: one tree, in the build', () => {
-  for (const [name, dir] of [
-    ['the site', DIST],
-    ['the fixture', PASS],
+  for (const [name, dir, options] of [
+    ['the site', DIST, SITE_PARSE_OPTIONS],
+    ['the fixture', PASS, {}],
   ] as const) {
-    it(`should declare shadowrootdelegatesfocus on each link element's root of ${name}`, async () => {
-      const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
-      const links = roots.filter(({ host }) => LINKS.includes(host.tagName));
+    it(
+      `should declare shadowrootdelegatesfocus on each link element's root of ${name}`,
+      options,
+      async () => {
+        const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
+        const links = roots.filter(({ host }) => LINKS.includes(host.tagName));
 
-      expect(
-        new Set(links.map(({ host }) => host.tagName)).size,
-      ).toBeGreaterThan(name === 'the site' ? 2 : 5);
-      expect(
-        links.filter(
-          ({ root }) =>
-            attributeOf(root, 'shadowrootdelegatesfocus') === undefined,
-        ),
-      ).toEqual([]);
-    });
+        expect(
+          new Set(links.map(({ host }) => host.tagName)).size,
+        ).toBeGreaterThan(name === 'the site' ? 2 : 5);
+        expect(
+          links.filter(
+            ({ root }) =>
+              attributeOf(root, 'shadowrootdelegatesfocus') === undefined,
+          ),
+        ).toEqual([]);
+      },
+    );
 
-    it(`should start each root of ${name} with its style elements`, async () => {
-      const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
-      const isStyle = (node: Node5) =>
-        'tagName' in node && node.tagName === 'style';
-      const styled = roots.filter(({ root }) =>
-        root.content.childNodes.some(isStyle),
-      );
-      // A node of any kind, text included, before a style element.
-      const misplaced = styled.filter(({ root }) => {
-        const nodes = root.content.childNodes;
+    it(
+      `should start each root of ${name} with its style elements`,
+      options,
+      async () => {
+        const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
+        const isStyle = (node: Node5) =>
+          'tagName' in node && node.tagName === 'style';
+        const styled = roots.filter(({ root }) =>
+          root.content.childNodes.some(isStyle),
+        );
+        // A node of any kind, text included, before a style element.
+        const misplaced = styled.filter(({ root }) => {
+          const nodes = root.content.childNodes;
 
-        return nodes
-          .slice(0, nodes.findLastIndex(isStyle))
-          .some((node) => !isStyle(node));
-      });
+          return nodes
+            .slice(0, nodes.findLastIndex(isStyle))
+            .some((node) => !isStyle(node));
+        });
 
-      expect(styled.length).toBeGreaterThan(0);
-      expect(misplaced.map(({ host }) => host.tagName)).toEqual([]);
-    });
+        expect(styled.length).toBeGreaterThan(0);
+        expect(misplaced.map(({ host }) => host.tagName)).toEqual([]);
+      },
+    );
   }
 });
 
@@ -451,47 +467,55 @@ describe('PL-7: the serialization', () => {
     });
   }
 
-  for (const [name, dir] of [
-    ['the site', DIST],
-    ['the fixture', PASS],
+  for (const [name, dir, options] of [
+    ['the site', DIST, SITE_PARSE_OPTIONS],
+    ['the fixture', PASS, {}],
   ] as const) {
-    it(`should hold, in the head of each page of ${name}, a rule that sets transition: none on every undefined element`, async () => {
-      const pages = await readPages(dir);
-      const missing = [...pages].filter(([, html]) => {
-        const head = elementsOf(parse(html)).find(
-          ({ tagName }) => tagName === 'head',
-        )!;
+    it(
+      `should hold, in the head of each page of ${name}, a rule that sets transition: none on every undefined element`,
+      options,
+      async () => {
+        const pages = await readPages(dir);
+        const missing = [...pages].filter(([, html]) => {
+          const head = elementsOf(parse(html)).find(
+            ({ tagName }) => tagName === 'head',
+          )!;
 
-        return !elementsOf(head).some(
-          ({ tagName, childNodes }) =>
-            tagName === 'style' &&
-            childNodes.some(
-              (text) =>
-                'value' in text &&
-                text.value.includes(':not(:defined){transition:none}'),
-            ),
-        );
-      });
+          return !elementsOf(head).some(
+            ({ tagName, childNodes }) =>
+              tagName === 'style' &&
+              childNodes.some(
+                (text) =>
+                  'value' in text &&
+                  text.value.includes(':not(:defined){transition:none}'),
+              ),
+          );
+        });
 
-      expect(pages.size).toBeGreaterThan(0);
-      expect(missing.map(([page]) => page)).toEqual([]);
-    });
+        expect(pages.size).toBeGreaterThan(0);
+        expect(missing.map(([page]) => page)).toEqual([]);
+      },
+    );
   }
 
-  it('should leave each page of the site, without what it adds, as Astro wrote it', () => {
-    expect([...site.keys()]).toEqual([...siteAstro.keys()]);
+  it(
+    'should leave each page of the site, without what it adds, as Astro wrote it',
+    SITE_PARSE_OPTIONS,
+    () => {
+      expect([...site.keys()]).toEqual([...siteAstro.keys()]);
 
-    for (const [page, html] of site) {
-      expect(strip(html), page).toBe(siteAstro.get(page));
-    }
-  });
+      for (const [page, html] of site) {
+        expect(strip(html), page).toBe(siteAstro.get(page));
+      }
+    },
+  );
 
-  // The site's 85 pages, 79 of them the spec copy's, take longer to serialize
-  // than a row's default 30 s.
+  // The site's pages take longer to serialize than a row's default 30 s, and
+  // more than twice as long beside the other rows as alone.
   it(
     'should serialize the site to the same bytes a second time',
     {
-      timeout: 120_000,
+      timeout: 240_000,
     },
     async () => {
       const again = await serializePages(SITE_ASTRO, SITE_BASE);
@@ -503,7 +527,7 @@ describe('PL-7: the serialization', () => {
   it(
     'should serialize the site to the same bytes with the network available',
     {
-      timeout: 120_000,
+      timeout: 240_000,
     },
     async () => {
       const networked = await serializePages(SITE_ASTRO, SITE_BASE, {

@@ -17,13 +17,40 @@
   padding: var(--_menu-container-padding-block) 0;
   inset: auto;
   overflow: visible;
-  position-area: block-end span-inline-end;
+  /* The base place: below the anchor, at the menu's own inline start. A logical
+   * area would follow the window's direction and not the menu's.
+   *
+   * The sizes below choose among the places: the menu overflows a place that is
+   * too small, and the browser tries the next one. Chromium tries five
+   * fallbacks and no more. A size on the base place, flipped or not, also keeps
+   * the list's scroll position in WebKit, which a size from a fallback loses. */
+  position-area: bottom span-right;
   position-try-fallbacks:
     flip-block,
     flip-inline,
     flip-block flip-inline,
     --fit,
     --fit flip-inline;
+  inline-size: max-content;
+  /* The room on the roomier side of the anchor: `100%` is the room in this
+   * place, and the rest is the room at the anchor's other inline edge. So a
+   * menu wider than both sides overflows the narrower one and fits the other.
+   * The 20px are for a classic scrollbar, which `100vw` includes and the room
+   * doesn't. A menu without an anchor has no `anchor-size()`, and the
+   * declaration would be invalid there without the `0px`. */
+  max-inline-size: max(100%, 100vw - 100% + anchor-size(width, 0px) - 20px);
+  /* The room on this side, or three items where it is lower, so that the menu
+   * overflows a side without room for three. An overflow of 1px is enough for
+   * that. The height is no more than 1px over the room, because WebKit lays an
+   * open menu out in this place again and cuts the list's scroll position by as
+   * much as this height is over that of `--fit`. */
+  max-block-size: min(
+    max(
+      100%,
+      3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
+    ),
+    100% + 1px
+  );
   position-visibility: anchors-visible;
   border-radius: var(--_menu-container-shape);
   background-color: var(--_menu-container-color);
@@ -39,13 +66,12 @@
     overlay var(--_menu-spatial-duration) allow-discrete;
 }
 
-/* In an RTL menu, the logical area follows the document's direction, and the
- * physical one the menu's. */
+/* The base place of an RTL menu, at its own inline start. */
 :host(:dir(rtl)) {
   position-area: bottom span-left;
 }
 
-/* Shrunk to the space below, when no side has room for the whole menu. */
+/* Shrunk to the room below, when no side has room for three items. */
 @position-try --fit {
   max-block-size: 100%;
 }

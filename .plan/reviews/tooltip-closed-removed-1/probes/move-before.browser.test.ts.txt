@@ -1,0 +1,45 @@
+// moveBefore() of an element that holds an open popover: which popovers stay open.
+// Copied into packages/material-x/tests/tooltip/ to run, and removed after.
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/snackbar/snackbar.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+const settled = async () => { await nextFrame(); await new Promise((r) => { setTimeout(r, 40); }); };
+it('reads', async () => {
+  const lines: string[] = [];
+  for (const kind of ['manual', 'auto', 'hint']) {
+    for (const where of ['the popover itself', 'a parent of it', 'a host with it in its shadow tree']) {
+      document.body.innerHTML = '<div id="a"><div id="n"></div></div><div id="b"></div>';
+      const n = document.querySelector<HTMLElement>('#n')!;
+      const b = document.querySelector<HTMLElement>('#b')!;
+      let p = n;
+      if (where !== 'the popover itself') {
+        p = document.createElement('div');
+        (where.startsWith('a host') ? n.attachShadow({ mode: 'open' }) : n).append(p);
+      }
+      p.popover = kind;
+      p.showPopover();
+      await settled();
+      if ('moveBefore' in b) (b as any).moveBefore(n, null);
+      const at = p.matches(':popover-open');
+      await settled();
+      lines.push('READ ' + server.browser + ' native ' + kind + ', moves ' + where + ' | open ' + at + ', then ' + p.matches(':popover-open'));
+    }
+  }
+  for (const html of ['<mx-snackbar id="n">S</mx-snackbar>', '<mx-tooltip id="n"><button>B</button><span slot="supporting-text">T</span></mx-tooltip>']) {
+    document.body.innerHTML = '<div id="a">' + html + '</div><div id="b"></div>';
+    await settled();
+    const n = document.querySelector<any>('#n')!;
+    const b = document.querySelector<any>('#b')!;
+    n.show();
+    await settled();
+    if ('moveBefore' in b) b.moveBefore(n, null);
+    await settled();
+    lines.push('READ ' + server.browser + ' ' + n.localName + ' | open ' + n.open);
+  }
+  document.body.replaceChildren();
+  console.log(lines.join('\n'));
+  expect(true).toBe(true);
+});

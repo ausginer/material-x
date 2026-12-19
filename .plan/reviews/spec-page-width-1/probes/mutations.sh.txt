@@ -1,0 +1,18 @@
+set -u
+cd "/workspaces/worktrees/g/packages/site"
+export MX_STAR_COUNT= NO_COLOR=1 ASTRO_TELEMETRY_DISABLED=1
+restore() { git checkout -q HEAD -- src/styles/spec.styles.css src/theme/theme-css.ts; }
+trap restore EXIT
+for m in unmutated before titles-alone breaks-alone title-words-broken anywhere overflow-hidden no-headline-large; do
+  node "/tmp/claude-1000/s/534804527139/scratchpad/r838/mutate.mjs" $m || { echo "$m: not applied"; restore; continue; }
+  echo "## $m"; git diff --shortstat
+  aube exec -- astro build > "/tmp/claude-1000/s/534804527139/scratchpad/r838/build-$m.log" 2>&1 || { echo "$m: the build failed"; restore; continue; }
+  for e in chromium firefox webkit; do
+    MX_TEST_ENGINES=$e aube exec vitest run -c "/tmp/claude-1000/s/534804527139/scratchpad/r838/rows.config.ts" --root "/workspaces/worktrees/g/packages/site" --reporter=verbose tests/rows/spec-page.node.test.ts -t '#838' > "/tmp/claude-1000/s/534804527139/scratchpad/r838/m-$m-$e.log" 2>&1
+    echo "$e exit $? $(grep -E '^ +Tests ' "/tmp/claude-1000/s/534804527139/scratchpad/r838/m-$m-$e.log")"
+  done
+  restore
+  if [ $m = unmutated ] && grep -qL '6 passed' "/tmp/claude-1000/s/534804527139/scratchpad/r838"/m-unmutated-*.log && [ "$(grep -l '6 passed' "/tmp/claude-1000/s/534804527139/scratchpad/r838"/m-unmutated-*.log | wc -l)" != 3 ]; then echo "the control fails"; exit 1; fi
+done
+git status --short
+echo finished

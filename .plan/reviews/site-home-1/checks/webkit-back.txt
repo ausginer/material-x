@@ -1,0 +1,19 @@
+# probes/webkit-back.ts.txt, 2026-12-16: WebKit, Coral picked on /components/, then one step back.
+# The page posts its checked seed, its text and its primary colour to the server.
+webkit back to / 1 | evaluate: Material X | beats: 6 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 2 | evaluate: Material X | beats: 6 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 3 | evaluate: Material X | beats: 6 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 4 | evaluate: Material X | beats: 7 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 5 | evaluate: Material X | beats: 7 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 6 | evaluate: Material X | beats: 7 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 7 | evaluate: Material X | beats: 6 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to / 8 | evaluate: Material X | beats: 7 | last: beat/coral | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 1 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 2 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 3 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 4 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 5 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 6 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+webkit back to /roadmap/ 7 | evaluate: Roadmap · Material X | beats: 6 | last: beat/ |  | light-dark(#904b3e, #ffb4a6)
+page.goto: Timeout 30000ms exceeded.
+[2m  - navigating to "http://127.0.0.1:45095/material-x/components/", waiting until "load"[22m

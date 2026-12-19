@@ -1,0 +1,68 @@
+tests/text-field/text-field.browser.test.ts and tests/select/select.browser.test.ts, with the rows of property 6, on 2026-12-17, after the merge of main at c71a1d9f7, one engine at a time.
+
+== with the repair
+  chromium: 312 pass, 0 fail, 4 skipped
+  firefox: 312 pass, 0 fail, 4 skipped
+  webkit: 310 pass, 0 fail, 6 skipped
+
+== the two style sheets as at 6934dfeb5, without the repair of property 6
+  chromium: 288 pass, 24 fail, 4 skipped
+  firefox: 288 pass, 24 fail, 4 skipped
+  webkit: 286 pass, 24 fail, 6 skipped
+The failing rows, the same in each engine:
+  mx-text-field filled supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-text-field outlined supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-multiline-text-field filled supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-multiline-text-field outlined supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+
+== the select's padding on its slot, inside the part
+  chromium: 308 pass, 4 fail, 4 skipped
+  firefox: 308 pass, 4 fail, 4 skipped
+  webkit: 306 pass, 4 fail, 6 skipped
+The failing rows, the same in each engine:
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+
+== two `auto` columns and no column for the padding, as the ruling's probe has it
+  chromium: 308 pass, 4 fail, 4 skipped
+  firefox: 308 pass, 4 fail, 4 skipped
+  webkit: 306 pass, 4 fail, 6 skipped
+The failing rows, the same in each engine:
+  mx-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-multiline-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-multiline-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+
+== the select's part with a margin in place of its padding, so the row's padding is outside its box
+  chromium: 306 pass, 6 fail, 4 skipped
+  firefox: 306 pass, 6 fail, 4 skipped
+  webkit: 304 pass, 6 fail, 6 skipped
+The failing rows, the same in each engine:
+  mx-select filled supporting row (#784) should have the box of the supporting text reach both edges of the select
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-select outlined supporting row (#784) should have the box of the supporting text reach both edges of the select
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part

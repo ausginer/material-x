@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type LinearProgressIndicator from '../../src/progress-indicator/linear-progress-indicator.ts';
 import { nextFrame } from '../browser.ts';
@@ -42,12 +42,6 @@ function spring(ms: number): number {
 
   return 1 - (1 + x) * Math.exp(-x);
 }
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateReducedMotion(false);
-  }
-});
 
 /** A line end of Compose's at `time` ms into the cycle, as a share. */
 function end(name: keyof typeof LINES, time: number): number {
@@ -370,7 +364,7 @@ describe('mx-linear-progress-indicator', () => {
     );
   });
 
-  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
+  describe('reduced motion', { tags: ['playwright'] }, () => {
     it('should change the value and the amplitude at once', async () => {
       const indicator = await createReducedMotionIndicator({
         value: '0.05',

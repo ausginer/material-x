@@ -1,0 +1,96 @@
+# The recheck of reviewer-1 at eb3b91c3b, in slot g, on 2026-12-19. Scripts: ../probes/recheck.sh.txt,
+# recheck-mutate.mjs.txt, recheck-before.sh.txt, and the review's range.ts.txt and rows.config.ts.txt.
+# The mutation removes the repair's declaration, overflow-wrap: break-word on .spec-index, and its comment.
+
+# head: eb3b91c3ba8d28812efbd28943f04b477127fd68
+## the whole file in Chromium, with the site's own build
+chromium exit 0       Tests  48 passed (48)
+
+# The review's range probe on the head's build, /spec/ with its notice opened by a click, 320px to 420px
+chromium /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px
+firefox /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px
+webkit /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px
+
+## unmutated, the three rows of /spec/
+chromium exit 0       Tests  3 passed | 45 skipped (48)
+firefox exit 0       Tests  3 passed | 45 skipped (48)
+webkit exit 0       Tests  3 passed | 45 skipped (48)
+## without the declaration on .spec-index
+ 1 file changed, 2 deletions(-)
+chromium exit 1       Tests  1 failed | 2 passed | 45 skipped (48)
+firefox exit 0       Tests  3 passed | 45 skipped (48)
+webkit exit 1       Tests  1 failed | 2 passed | 45 skipped (48)
+
+# the three rows without the declaration, each engine
+## chromium
+ × should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px
+- Expected
++ Received
+-   "documentOverflow": 0,
+-   "text": [],
++   "documentOverflow": 16,
++   "text": [
++     {
++       "broken": false,
++       "inTable": false,
++       "past": true,
++       "word": "4.0",
++     },
++   ],
+## webkit
+ × should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px
+- Expected
++ Received
+-   "documentOverflow": 0,
+-   "text": [],
++   "documentOverflow": 16,
++   "text": [
++     {
++       "broken": false,
++       "inTable": false,
++       "past": true,
++       "word": "4.0",
++     },
++   ],
+## firefox
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px
+ ✓ should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px
+
+# The review's range probe without the declaration
+chromium /spec/ with the notice open. Wider than the window, width:px: 320:16 321:15 322:14 323:13 324:12 325:11 326:10 327:9 328:8 329:7 330:6 331:5 332:4 333:3 334:2 335:1
+  ends past the column: https://creativecommons.org/licenses/by/4.0/ from 320px to 359px
+  scrolled sideways at 320px to: 16px
+webkit /spec/ with the notice open. Wider than the window, width:px: 320:16 321:15 322:14 323:13 324:12 325:11 326:10 327:9 328:8 329:7 330:6 331:5 332:4 333:3 334:2 335:1
+  ends past the column: https://creativecommons.org/licenses/by/4.0/ from 320px to 359px
+  scrolled sideways at 320px to: 16px
+firefox /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px
+
+# The helper that the remediation changed, read with the styles of c71a1d9f7 in the article and the repair's
+# declaration kept (the review's "before"), in Chromium. The /spec/ rows fail by the title's size alone.
+ 1 file changed, 18 deletions(-)
+chromium exit 1       Tests  9 failed | 39 skipped (48)
+should end each word in its column, and break none of the title or a table, on components/buttons at 320px
+should end each word in its column, and break none of the title or a table, on components/buttons at 600px
+should end each word in its column, and break none of the title or a table, on components/buttons at 840px
+should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px
+should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px
+should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px
+should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px
+should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px
+should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px
+/spec/ 320px: titleSize "57px", expected "32px"; 600px and 840px: "57px", expected "45px"
+
+# CI: verify run 50471816531 on eb3b91c3b, pull_request, passed. spec-page.node.test.ts in each engine's job:
+chromium (job 155734540218):  ✓  rows/site  tests/rows/spec-page.node.test.ts (48 tests)
+firefox  (job 155734540179):  ✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (48 tests)
+webkit   (job 155734540212):  ✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (48 tests)
+The three /spec/ rows pass, by name, in each of the three jobs.

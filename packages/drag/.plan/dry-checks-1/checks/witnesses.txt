@@ -1,0 +1,393 @@
+$ node .plan/dry-checks-1/probes/witness.mjs    (packages/drag, at a84ee914c, 2026-12-17)
+
+=== no change
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:56:56
+   Duration  6.63s (tests 98%, transform 1%)
+
+vitest run -c vitest.config.ts --project node tests/compare.node.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+exit 0
+
+=== MOVE_SITE's text in move() is written differently, with the same behavior
+diff --git a/packages/drag/src/sortable/operation.ts b/packages/drag/src/sortable/operation.ts
+index 4f86c05ec..84e543565 100644
+--- a/packages/drag/src/sortable/operation.ts
++++ b/packages/drag/src/sortable/operation.ts
+@@ -102,10 +102,10 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
+   }
+ 
+   move(): void {
+-    this.#lift.translate(
+-      this.#drag.x - this.#drag.originX,
+-      this.#drag.y - this.#drag.originY,
+-    );
++    const left = this.#drag.x - this.#drag.originX;
++    const top = this.#drag.y - this.#drag.originY;
++
++    this.#lift.translate(left, top);
+     this.#frame.schedule();
+   }
+ 
+
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+ ❯ |node| tests/compare.node.test.ts (2 tests | 2 failed) 2512ms
+   ❯ the benchmark's injections (#827) (2)
+     × should all apply to the current source with --prove --dry 1197ms
+     × should all apply to the current source with --floors --dry 1309ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  13:57:04
+   Duration  4.64s (tests 98%, setup 1%, import 1%)
+
+vitest run -c vitest.config.ts --project node tests/compare.node.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/compare.node.test.ts:43 > the benchmark's injections (#827) > should all apply to the current source with --prove --dry
+AssertionError: applies: about 1 ms of script per cycle, at the drop
+applies: one object of about 1 KB retained per operation past destruction
+file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1369
+      throw new Error(`injection does not apply in ${file}: ${find}`);
+            ^
+
+Error: injection does not apply in sortable/operation.ts: this.#lift.translate(
+      this.#drag.x - this.#drag.originX,
+    at applyInjection (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1369:13)
+    at async applyAll (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1398:32)
+    at async file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:2242:7
+
+Node.js v26.13.1
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ applyInjection bench/compare.ts:1369:13
+ ❯ applyAll bench/compare.ts:1398:32
+ ❯ bench/compare.ts:2242:7
+ ❯ tests/compare.node.test.ts:50:32
+     48|       const { exitCode, output } = await runCompare([list, '--dry'], s…
+     49|
+     50|       expect(exitCode, output).toBe(0);
+       |                                ^
+     51|     },
+     52|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| tests/compare.node.test.ts:43 > the benchmark's injections (#827) > should all apply to the current source with --floors --dry
+AssertionError: applies: 300 µs of script per cycle, at the drop
+applies: 100 µs of script per cycle, at the drop
+file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1369
+      throw new Error(`injection does not apply in ${file}: ${find}`);
+            ^
+
+Error: injection does not apply in sortable/operation.ts: this.#lift.translate(
+      this.#drag.x - this.#drag.originX,
+    at applyInjection (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1369:13)
+    at async applyAll (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1398:32)
+    at async file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:2245:7
+
+Node.js v26.13.1
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ applyInjection bench/compare.ts:1369:13
+ ❯ applyAll bench/compare.ts:1398:32
+ ❯ bench/compare.ts:2245:7
+ ❯ tests/compare.node.test.ts:50:32
+     48|       const { exitCode, output } = await runCompare([list, '--dry'], s…
+     49|
+     50|       expect(exitCode, output).toBe(0);
+       |                                ^
+     51|     },
+     52|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+error: recipe `test` failed on line 29 with exit code 1
+
+exit 1
+
+=== the quiet injection's text in requestStep is written differently, with the same behavior
+diff --git a/packages/drag/src/kernel/gesture.ts b/packages/drag/src/kernel/gesture.ts
+index f2382cd52..4dd8d0c62 100644
+--- a/packages/drag/src/kernel/gesture.ts
++++ b/packages/drag/src/kernel/gesture.ts
+@@ -232,7 +232,9 @@ export class Gesture<
+     } else {
+       // Requested while idle, the step is the first step of its own pass. The
+       // list stays empty, so an idle request allocates nothing.
+-      this.enter(step, this.#session ? this.#session.stepTarget() : null);
++      const target = this.#session ? this.#session.stepTarget() : null;
++
++      this.enter(step, target);
+     }
+   }
+ 
+
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+ ❯ |node| tests/compare.node.test.ts (2 tests | 1 failed) 4795ms
+   ❯ the benchmark's injections (#827) (2)
+     × should all apply to the current source with --prove --dry 1456ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  13:57:11
+   Duration  7.25s (tests 99%)
+
+vitest run -c vitest.config.ts --project node tests/compare.node.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/compare.node.test.ts:43 > the benchmark's injections (#827) > should all apply to the current source with --prove --dry
+AssertionError: applies: about 1 ms of script per cycle, at the drop
+applies: one object of about 1 KB retained per operation past destruction
+applies: one forced layout per move
+applies: one O(n) walk per move
+applies: 1 KB allocated per move
+file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1369
+      throw new Error(`injection does not apply in ${file}: ${find}`);
+            ^
+
+Error: injection does not apply in kernel/gesture.ts: this.enter(step, this.#session ? this.#session.stepTarget() : null);
+    at applyInjection (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1369:13)
+    at async applyAll (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1398:32)
+    at async file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:2242:7
+
+Node.js v26.13.1
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ applyInjection bench/compare.ts:1369:13
+ ❯ applyAll bench/compare.ts:1398:32
+ ❯ bench/compare.ts:2242:7
+ ❯ tests/compare.node.test.ts:50:32
+     48|       const { exitCode, output } = await runCompare([list, '--dry'], s…
+     49|
+     50|       expect(exitCode, output).toBe(0);
+       |                                ^
+     51|     },
+     52|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+error: recipe `test` failed on line 29 with exit code 1
+
+exit 1
+
+=== the bundle's alias of @ydinjs/macros/bind.js is removed
+diff --git a/packages/drag/bench/compare.ts b/packages/drag/bench/compare.ts
+index 0eae75684..0f8147817 100644
+--- a/packages/drag/bench/compare.ts
++++ b/packages/drag/bench/compare.ts
+@@ -167,7 +167,7 @@ async function bundle(lab: string, sourceRoot: string): Promise<Bundle> {
+     input: lab,
+     platform: 'browser',
+     resolve: {
+-      alias: { '@ydinjs/box-quad': BOX_QUAD, '@ydinjs/macros/bind.js': BIND },
++      alias: { '@ydinjs/box-quad': BOX_QUAD },
+     },
+     // `--before` builds source from an earlier revision, and that source reads `__DEV__`.
+     // The define reproduces that revision's own `tsdown` define. The current source
+
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+ ❯ |node| tests/compare.node.test.ts (2 tests | 2 failed) 1357ms
+   ❯ the benchmark's injections (#827) (2)
+     × should all apply to the current source with --prove --dry 587ms
+     × should all apply to the current source with --floors --dry 768ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  13:57:19
+   Duration  2.79s (tests 98%, setup 1%, worker 1%)
+
+vitest run -c vitest.config.ts --project node tests/compare.node.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/compare.node.test.ts:43 > the benchmark's injections (#827) > should all apply to the current source with --prove --dry
+AssertionError: file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110
+	const wrapper = new Error(summary);
+	                ^
+
+Error: Build failed with 2 errors:
+
+[plugin ydinjs-macros] /tmp/drag-inject-ZCd5ps/src/sortable/behavior.ts
+RolldownError: [macro-unresolved] '@ydinjs/macros/bind.js' doesn't resolve, so its import can't be told from a macro's
+    at error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24)
+    at TransformPluginContextImpl.error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10)
+    at file:///workspaces/worktrees/f/packages/macros/vite.js:155:80
+    at expandWith (file:///workspaces/worktrees/f/packages/macros/vite.js:131:26)
+    at async TransformPluginContextImpl.handler (file:///workspaces/worktrees/f/packages/macros/vite.js:155:20)
+    at async plugin (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16)
+    at async plugin.<computed> (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12)
+[plugin ydinjs-macros] /tmp/drag-inject-ZCd5ps/src/kernel/gesture.ts
+RolldownError: [macro-unresolved] '@ydinjs/macros/bind.js' doesn't resolve, so its import can't be told from a macro's
+    at error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24)
+    at TransformPluginContextImpl.error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10)
+    at file:///workspaces/worktrees/f/packages/macros/vite.js:155:80
+    at expandWith (file:///workspaces/worktrees/f/packages/macros/vite.js:131:26)
+    at async TransformPluginContextImpl.handler (file:///workspaces/worktrees/f/packages/macros/vite.js:155:20)
+    at async plugin (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16)
+    at async plugin.<computed> (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12)
+    at aggregateBindingErrorsIntoJsError (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110:18)
+    at unwrapBindingResult (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:78:128)
+    at #build (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/rolldown-D1DJCGXB.mjs:147:34)
+    at async bundle (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:197:24)
+    at async applyInjection (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1373:24)
+    at async applyAll (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1398:32)
+    at async file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:2242:7 {
+  errors: [Getter/Setter]
+}
+
+Node.js v26.13.1
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ error ../../node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24
+ ❯ TransformPluginContextImpl.error ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10
+ ❯ ../macros/src/vite.ts:330:16
+ ❯ expandWith ../macros/src/vite.ts:293:14
+ ❯ TransformPluginContextImpl.handler ../macros/src/vite.ts:329:24
+ ❯ plugin ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16
+ ❯ plugin.<computed> ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12
+ ❯ error ../../node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24
+ ❯ TransformPluginContextImpl.error ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10
+ ❯ ../macros/src/vite.ts:330:16
+ ❯ expandWith ../macros/src/vite.ts:293:14
+ ❯ TransformPluginContextImpl.handler ../macros/src/vite.ts:329:24
+ ❯ plugin ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16
+ ❯ plugin.<computed> ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12
+ ❯ aggregateBindingErrorsIntoJsError ../../node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110:18
+ ❯ unwrapBindingResult ../../node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:78:128
+ ❯ #build ../../node_modules/rolldown/dist/shared/rolldown-D1DJCGXB.mjs:147:34
+ ❯ bundle bench/compare.ts:197:24
+ ❯ applyInjection bench/compare.ts:1373:24
+ ❯ applyAll bench/compare.ts:1398:32
+ ❯ tests/compare.node.test.ts:50:32
+     48|       const { exitCode, output } = await runCompare([list, '--dry'], s…
+     49|
+     50|       expect(exitCode, output).toBe(0);
+       |                                ^
+     51|     },
+     52|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| tests/compare.node.test.ts:43 > the benchmark's injections (#827) > should all apply to the current source with --floors --dry
+AssertionError: file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110
+	const wrapper = new Error(summary);
+	                ^
+
+Error: Build failed with 2 errors:
+
+[plugin ydinjs-macros] /tmp/drag-inject-YBnopq/src/sortable/behavior.ts
+RolldownError: [macro-unresolved] '@ydinjs/macros/bind.js' doesn't resolve, so its import can't be told from a macro's
+    at error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24)
+    at TransformPluginContextImpl.error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10)
+    at file:///workspaces/worktrees/f/packages/macros/vite.js:155:80
+    at expandWith (file:///workspaces/worktrees/f/packages/macros/vite.js:131:26)
+    at async TransformPluginContextImpl.handler (file:///workspaces/worktrees/f/packages/macros/vite.js:155:20)
+    at async plugin (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16)
+    at async plugin.<computed> (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12)
+[plugin ydinjs-macros] /tmp/drag-inject-YBnopq/src/kernel/gesture.ts
+RolldownError: [macro-unresolved] '@ydinjs/macros/bind.js' doesn't resolve, so its import can't be told from a macro's
+    at error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24)
+    at TransformPluginContextImpl.error (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10)
+    at file:///workspaces/worktrees/f/packages/macros/vite.js:155:80
+    at expandWith (file:///workspaces/worktrees/f/packages/macros/vite.js:131:26)
+    at async TransformPluginContextImpl.handler (file:///workspaces/worktrees/f/packages/macros/vite.js:155:20)
+    at async plugin (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16)
+    at async plugin.<computed> (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12)
+    at aggregateBindingErrorsIntoJsError (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110:18)
+    at unwrapBindingResult (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:78:128)
+    at #build (file:///workspaces/worktrees/f/node_modules/rolldown/dist/shared/rolldown-D1DJCGXB.mjs:147:34)
+    at async bundle (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:197:24)
+    at async applyInjection (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1373:24)
+    at async applyAll (file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:1398:32)
+    at async file:///workspaces/worktrees/f/packages/drag/bench/compare.ts:2245:7 {
+  errors: [Getter/Setter]
+}
+
+Node.js v26.13.1
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ error ../../node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24
+ ❯ TransformPluginContextImpl.error ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10
+ ❯ ../macros/src/vite.ts:330:16
+ ❯ expandWith ../macros/src/vite.ts:293:14
+ ❯ TransformPluginContextImpl.handler ../macros/src/vite.ts:329:24
+ ❯ plugin ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16
+ ❯ plugin.<computed> ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12
+ ❯ error ../../node_modules/rolldown/dist/shared/logs-BphcrOCD.mjs:157:24
+ ❯ TransformPluginContextImpl.error ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1587:10
+ ❯ ../macros/src/vite.ts:330:16
+ ❯ expandWith ../macros/src/vite.ts:293:14
+ ❯ TransformPluginContextImpl.handler ../macros/src/vite.ts:329:24
+ ❯ plugin ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1710:16
+ ❯ plugin.<computed> ../../node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12
+ ❯ aggregateBindingErrorsIntoJsError ../../node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110:18
+ ❯ unwrapBindingResult ../../node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:78:128
+ ❯ #build ../../node_modules/rolldown/dist/shared/rolldown-D1DJCGXB.mjs:147:34
+ ❯ bundle bench/compare.ts:197:24
+ ❯ applyInjection bench/compare.ts:1373:24
+ ❯ applyAll bench/compare.ts:1398:32
+ ❯ tests/compare.node.test.ts:50:32
+     48|       const { exitCode, output } = await runCompare([list, '--dry'], s…
+     49|
+     50|       expect(exitCode, output).toBe(0);
+       |                                ^
+     51|     },
+     52|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+error: recipe `test` failed on line 29 with exit code 1
+
+exit 1

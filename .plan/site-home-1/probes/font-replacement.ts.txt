@@ -1,0 +1,42 @@
+// The architect's probe of the three points that S4's report left open, 2026-12-16.
+// Run with node from packages/site, with SITE_ENGINE set, against the build of packages/site/dist.
+const W = '/workspaces/worktrees/b/packages/site';
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, readBuiltFile, waitForChrome, waitForFonts } = await import(W + '/tests/support/site.ts');
+const { readAnimations } = await import(W + '/tests/support/snapshot.ts');
+const { THEME_KEY, schemeKey } = await import(W + '/src/theme/seeds.ts');
+
+// How far each element of <main> in the first screen moves down when Google's text fonts replace
+// the fallback fonts. Two loads are compared: one refuses the text fonts' style sheet, and the
+// other loads it. The icons' font loads in both. The fallback here is Arial's metric-compatible
+// Liberation Sans. A line gives, for each width, the largest move and the first element that has it.
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+const PAGES = ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/'];
+const WIDTHS = [320, 344, 360, 375, 384, 390, 393, 402, 412, 414, 428, 430, 440, 480, 540, 599, 600, 700, 768, 840, 1024, 1280, 1440];
+async function open(path, mode) {
+  const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+  await page.route(/css2\?family=Roboto/u, (route) => mode === 'fallback' ? route.abort() : route.continue());
+  await page.goto(server.url + path); await waitForFonts(page); await waitForChrome(page); await page.waitForTimeout(500);
+  return page;
+}
+const read = async (page, width) => {
+  await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(80);
+  return await page.evaluate(() => {
+    return {
+      tops: [...document.querySelectorAll('main, main *')].map((e) => { const b = e.getBoundingClientRect(); return [e.localName + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''), b.width && b.height ? Math.round(b.top + scrollY) : null]; }) }; });
+};
+for (const path of PAGES) {
+  const [a, b] = [await open(path, 'fallback'), await open(path, 'web')];
+  const out = [];
+  for (const width of WIDTHS) {
+    const [x, y] = [await read(a, width), await read(b, width)];
+    if (x.tops.length !== y.tops.length) { out.push(width + ': the pages differ in elements'); continue; }
+    let most = 0, name = '';
+    x.tops.forEach(([key, top], i) => { const now = y.tops[i][1]; if (top !== null && now !== null && Math.min(top, now) < 900 && Math.abs(now - top) > Math.abs(most)) { most = now - top; name = key; } });
+    if (Math.abs(most) > 8) out.push(width + ': ' + most + ' (' + name + ')');
+  }
+  console.log(ENGINE, '/' + path, '|', out.length ? out.join('; ') : 'nothing moves by more than 8px');
+  await a.context().close(); await b.context().close();
+}
+await browser.close(); await server.close();

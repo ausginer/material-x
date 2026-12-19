@@ -1,0 +1,41 @@
+# The witness of #826 r0 in Chromium, 2026-12-17, with the rows' change on 1716d65ea.
+# probes/rows.ts.txt, run from the worktree's root. It runs CC14's row of
+# /components/menus/ and CG4's row themselves, 60 times each with the CPU
+# throttled 4 times, from a copy of the test file as it is and from a copy
+# without the option's `scroll: 'none'`. CG4's row reads the menus page alone.
+# Other sessions' tests ran on the machine at the same time.
+#
+# An outcome names the row, how the option's press ended, and the page's scroll
+# position, read from the press on the select to the end of the option's press.
+
+Test Files  1 failed | 1 passed (2)
+Tests  57 failed | 183 passed | 202 skipped (442)
+Duration  960.28s
+
+zz-press-repaired.node.test.ts {
+  "CC14: pressed pear, page in place at 128": 60,
+  "CG4: pressed pear, page in place at 446": 60
+}
+zz-press-unrepaired.node.test.ts {
+  "CC14: pressed pear, page in place at 128": 46,
+  "CC14: pressed pear, page scrolled": 12,
+  "CC14: hung, menu closed, page scrolled": 2,
+  "CG4: pressed pear, page in place at 446": 17,
+  "CG4: pressed pear, page scrolled": 40,
+  "CG4: hung, menu closed, page scrolled": 3
+}
+
+# The 57 failed rows are the unrepaired copy's: its 5 hangs and the 52 presses
+# that landed after the page had scrolled.
+#
+# An earlier run of the same copies, whose rows failed only for a press that
+# didn't end, kept no tally of the scroll. Its duration was 1619.21s:
+#   repaired    0 of 120 hung
+#   unrepaired  25 of 120 hung, in both rows
+
+# The whole file, unmutated and without throttling:
+#   MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts --project rows tests/rows/components.node.test.ts
+
+Test Files  1 passed (1)
+Tests  109 passed (109)
+Duration  358.46s

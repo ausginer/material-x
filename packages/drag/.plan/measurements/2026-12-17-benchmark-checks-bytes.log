@@ -1,0 +1,22 @@
+applies: 1 KB allocated per move
+applies: one empty pass per frame, expected to stay quiet
+applies: an array of four numbers per sample, in Gesture.enter
+flagged: 1 KB allocated per move ["FLAG 1050 B per move","FLAG 1050 B per move","FLAG 1050 B per move"]
+quiet as expected: one empty pass per frame []
+flagged: an array of four numbers per sample, in Gesture.enter ["FLAG 91 B per move","FLAG 95 B per move","FLAG 88 B per move"]
+quiet: 300 moves, one frame each, 20 items ["at or below: 83 against 83","no difference shown: higher in 2 of 7, median -9 µs, A/A bound 70 µs","no difference shown: higher in 4 of 7, median 233 µs, A/A bound 1087 µs"]
+quiet: 300 moves, one frame each, 2000 items ["at or below: 83 against 83","no difference shown: higher in 2 of 7, median -7 µs, A/A bound 108 µs","no difference shown: higher in 4 of 7, median 102 µs, A/A bound 2379 µs"]
+quiet: press and release below the threshold, 20 items, [...root.children] ["no difference shown: higher in 4 of 7, median 23 µs, A/A bound 188 µs","no difference shown: higher in 4 of 7, median 136 µs, A/A bound 1114 µs"]
+quiet: press and release below the threshold, 20 items, cached array ["no difference shown: higher in 3 of 7, median -9 µs, A/A bound 35 µs","no difference shown: higher in 3 of 7, median -19 µs, A/A bound 224 µs"]
+quiet: press and release below the threshold, 2000 items, [...root.children] ["no difference shown: higher in 4 of 7, median 18 µs, A/A bound 511 µs","no difference shown: higher in 3 of 7, median -67 µs, A/A bound 1479 µs"]
+quiet: press and release below the threshold, 2000 items, cached array ["no difference shown: higher in 5 of 7, median 16 µs, A/A bound 45 µs","no difference shown: higher in 6 of 7, median 144 µs, A/A bound 384 µs"]
+quiet: 50 activate-and-drop cycles, 20 items, no landing ["at or below: 250 against 250","no difference shown: higher in 3 of 7, median -1 µs, A/A bound 2564 µs","no difference shown: higher in 3 of 7, median -662 µs, A/A bound 15542 µs"]
+quiet: 50 activate-and-drop cycles, 20 items, with landing ["at or below: 350 against 350","no difference shown: higher in 4 of 7, median 97 µs, A/A bound 2616 µs","no difference shown: higher in 4 of 7, median 1004 µs, A/A bound 20020 µs"]
+quiet: 50 activate-and-drop cycles, 2000 items, no landing ["at or below: 250 against 250","no difference shown: higher in 2 of 7, median -127 µs, A/A bound 2066 µs","no difference shown: higher in 3 of 7, median -864 µs, A/A bound 21470 µs"]
+quiet: 50 activate-and-drop cycles, 2000 items, with landing ["at or below: 350 against 350","no difference shown: higher in 3 of 7, median -82 µs, A/A bound 1080 µs","no difference shown: higher in 3 of 7, median -853 µs, A/A bound 14180 µs"]
+quiet: 50 keyboard reorders, 20 items, with focus restoration ["at or below: 150 against 150","no difference shown: higher in 3 of 7, median -94 µs, A/A bound 1352 µs","no difference shown: higher in 2 of 7, median -188 µs, A/A bound 3024 µs"]
+quiet: 200 operations, then destroy: retained JavaScript objects ["no difference shown: higher in 0 of 3, median 0 B, A/A bound 0 B"]
+quiet: in the page: 300 moves, one frame each, 20 items ["at or below: 83 against 83","no difference shown: higher in 4 of 7, median 5 µs, A/A bound 153 µs","no difference shown: higher in 5 of 7, median 29 µs, A/A bound 429 µs"]
+quiet: in the page: 300 moves, one frame each, 2000 items ["at or below: 83 against 83","no difference shown: higher in 4 of 7, median 0 µs, A/A bound 135 µs","no difference shown: higher in 3 of 7, median -150 µs, A/A bound 821 µs"]
+quiet: in the page: 50 activate-and-drop cycles, 20 items, no landing ["at or below: 250 against 250","no difference shown: higher in 4 of 7, median 35 µs, A/A bound 848 µs","no difference shown: higher in 4 of 7, median 355 µs, A/A bound 2384 µs"]
+quiet: in the page: driver alone, 300 moves, 20 items, no behavior ["no difference shown: higher in 4 of 7, median 0 µs, A/A bound 11 µs","no difference shown: higher in 1 of 7, median -37 µs, A/A bound 103 µs"]

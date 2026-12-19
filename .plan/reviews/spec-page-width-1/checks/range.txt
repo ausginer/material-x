@@ -1,0 +1,73 @@
+# /spec/ with "The copy's notice" opened by a click. Probe: ../probes/range.ts.txt
+
+chromium /spec/ with the notice open. Wider than the window, width:px: 320:16 321:15 322:14 323:13 324:12 325:11 326:10 327:9 328:8 329:7 330:6 331:5 332:4 333:3 334:2 335:1
+  ends past the column: https://creativecommons.org/licenses/by/4.0/ from 320px to 359px
+  scrolled sideways at 320px to: 16px
+firefox /spec/ with the notice open. Wider than the window, width:px: never
+  scrolled sideways at 320px to: 0px
+webkit /spec/ with the notice open. Wider than the window, width:px: 320:16 321:15 322:14 323:13 324:12 325:11 326:10 327:9 328:8 329:7 330:6 331:5 332:4 333:3 334:2 335:1
+  ends past the column: https://creativecommons.org/licenses/by/4.0/ from 320px to 359px
+  scrolled sideways at 320px to: 16px
+
+# /spec/ with its one disclosure closed and open, then each of the 80 pages at 320px, 600px and 840px with every
+# disclosure of main open. A line "open:" is a page with a fault. Probe: ../probes/details.ts.txt
+
+# chromium
+/spec/ 320px, disclosures closed: {"over":0,"column":[0,320],"out":["https://creativecommons.org/licenses/by/4.0/ ends 15.5px past the column, 15.5px from the window edge, in p < details.spec-notice, closed disclosure: true, visible: false"],"details":1}
+/spec/ 330px, disclosures closed: {"over":0,"column":[0,330],"out":["https://creativecommons.org/licenses/by/4.0/ ends 5.5px past the column, 5.5px from the window edge, in p < details.spec-notice, closed disclosure: true, visible: false"],"details":1}
+/spec/ 340px, disclosures closed: {"over":0,"column":[0,340],"out":[],"details":1}
+/spec/ 360px, disclosures closed: {"over":0,"column":[0,360],"out":[],"details":1}
+/spec/ 412px, disclosures closed: {"over":0,"column":[0,412],"out":[],"details":1}
+/spec/ 600px, disclosures closed: {"over":0,"column":[96,600],"out":[],"details":1}
+/spec/ 840px, disclosures closed: {"over":0,"column":[96,840],"out":[],"details":1}
+/spec/ 320px, disclosures open: {"over":16,"column":[0,320],"out":["https://creativecommons.org/licenses/by/4.0/ ends 15.5px past the column, 15.5px from the window edge, in p < details.spec-notice, closed disclosure: false, visible: true"],"details":1}
+/spec/ 330px, disclosures open: {"over":6,"column":[0,330],"out":["https://creativecommons.org/licenses/by/4.0/ ends 5.5px past the column, 5.5px from the window edge, in p < details.spec-notice, closed disclosure: false, visible: true"],"details":1}
+/spec/ 340px, disclosures open: {"over":0,"column":[0,340],"out":[],"details":1}
+/spec/ 360px, disclosures open: {"over":0,"column":[0,360],"out":[],"details":1}
+/spec/ 412px, disclosures open: {"over":0,"column":[0,412],"out":[],"details":1}
+/spec/ 600px, disclosures open: {"over":0,"column":[96,600],"out":[],"details":1}
+/spec/ 840px, disclosures open: {"over":0,"column":[96,840],"out":[],"details":1}
+open: spec/ 320px {"over":16,"column":[0,320],"out":["https://creativecommons.org/licenses/by/4.0/ ends 15.5px past the column, 15.5px from the window edge, in p < details.spec-notice, closed disclosure: false, visible: true"],"details":1}
+240 readings with every disclosure of main open
+# firefox
+/spec/ 320px, disclosures closed: {"over":0,"column":[0,320],"out":[],"details":1}
+/spec/ 330px, disclosures closed: {"over":0,"column":[0,330],"out":[],"details":1}
+/spec/ 340px, disclosures closed: {"over":0,"column":[0,340],"out":[],"details":1}
+/spec/ 360px, disclosures closed: {"over":0,"column":[0,360],"out":[],"details":1}
+/spec/ 412px, disclosures closed: {"over":0,"column":[0,412],"out":[],"details":1}
+/spec/ 600px, disclosures closed: {"over":0,"column":[96,600],"out":[],"details":1}
+/spec/ 840px, disclosures closed: {"over":0,"column":[96,840],"out":[],"details":1}
+/spec/ 320px, disclosures open: {"over":0,"column":[0,320],"out":[],"details":1}
+/spec/ 330px, disclosures open: {"over":0,"column":[0,330],"out":[],"details":1}
+/spec/ 340px, disclosures open: {"over":0,"column":[0,340],"out":[],"details":1}
+/spec/ 360px, disclosures open: {"over":0,"column":[0,360],"out":[],"details":1}
+/spec/ 412px, disclosures open: {"over":0,"column":[0,412],"out":[],"details":1}
+/spec/ 600px, disclosures open: {"over":0,"column":[96,600],"out":[],"details":1}
+/spec/ 840px, disclosures open: {"over":0,"column":[96,840],"out":[],"details":1}
+240 readings with every disclosure of main open
+# webkit
+/spec/ 320px, disclosures closed: {"over":0,"column":[0,320],"out":["https://creativecommons.org/licenses/by/4.0/ ends 15.5px past the column, 15.5px from the window edge, in p < details.spec-notice, closed disclosure: true, visible: false"],"details":1}
+/spec/ 330px, disclosures closed: {"over":0,"column":[0,330],"out":["https://creativecommons.org/licenses/by/4.0/ ends 5.5px past the column, 5.5px from the window edge, in p < details.spec-notice, closed disclosure: true, visible: false"],"details":1}
+/spec/ 340px, disclosures closed: {"over":0,"column":[0,340],"out":[],"details":1}
+/spec/ 360px, disclosures closed: {"over":0,"column":[0,360],"out":[],"details":1}
+/spec/ 412px, disclosures closed: {"over":0,"column":[0,412],"out":[],"details":1}
+/spec/ 600px, disclosures closed: {"over":0,"column":[96,600],"out":[],"details":1}
+/spec/ 840px, disclosures closed: {"over":0,"column":[96,840],"out":[],"details":1}
+/spec/ 320px, disclosures open: {"over":16,"column":[0,320],"out":["https://creativecommons.org/licenses/by/4.0/ ends 15.5px past the column, 15.5px from the window edge, in p < details.spec-notice, closed disclosure: false, visible: true"],"details":1}
+/spec/ 330px, disclosures open: {"over":6,"column":[0,330],"out":["https://creativecommons.org/licenses/by/4.0/ ends 5.5px past the column, 5.5px from the window edge, in p < details.spec-notice, closed disclosure: false, visible: true"],"details":1}
+/spec/ 340px, disclosures open: {"over":0,"column":[0,340],"out":[],"details":1}
+/spec/ 360px, disclosures open: {"over":0,"column":[0,360],"out":[],"details":1}
+/spec/ 412px, disclosures open: {"over":0,"column":[0,412],"out":[],"details":1}
+/spec/ 600px, disclosures open: {"over":0,"column":[96,600],"out":[],"details":1}
+/spec/ 840px, disclosures open: {"over":0,"column":[96,840],"out":[],"details":1}
+open: spec/ 320px {"over":16,"column":[0,320],"out":["https://creativecommons.org/licenses/by/4.0/ ends 15.5px past the column, 15.5px from the window edge, in p < details.spec-notice, closed disclosure: false, visible: true"],"details":1}
+240 readings with every disclosure of main open
+
+# The widest text of each kind in the site's fonts and in the fallbacks. Probe: ../probes/fallback.ts.txt
+
+chromium spec/components/buttons/ {"site":{"title":"Buttons 180px","address":"https://firebasestorage.googleapis.com/v 1568px","token":"md.comp.button.elevated.hovered.containe 515px"},"fallback":{"title":"Buttons 170px","address":"https://firebasestorage.googleapis.com/v 1577px","token":"md.comp.button.elevated.hovered.containe 434px"}}
+chromium spec/foundations/layout/bidirectionality-rtl/ {"site":{"title":"Bidirectionality 359px","address":"https://firebasestorage.googleapis.com/v 1429px","token":" 0px"},"fallback":{"title":"Bidirectionality 325px","address":"https://firebasestorage.googleapis.com/v 1428px","token":" 0px"}}
+firefox spec/components/buttons/ {"site":{"title":"Buttons 180px","address":"https://firebasestorage.googleapis.com/v 1568px","token":"md.comp.button.elevated.hovered.containe 515px"},"fallback":{"title":"Buttons 170px","address":"https://firebasestorage.googleapis.com/v 1577px","token":"md.comp.button.elevated.hovered.containe 434px"}}
+firefox spec/foundations/layout/bidirectionality-rtl/ {"site":{"title":"Bidirectionality 359px","address":"https://firebasestorage.googleapis.com/v 1429px","token":" 0px"},"fallback":{"title":"Bidirectionality 325px","address":"https://firebasestorage.googleapis.com/v 1428px","token":" 0px"}}
+webkit spec/components/buttons/ {"site":{"title":"Buttons 174px","address":"https://firebasestorage.googleapis.com/v 1568px","token":"md.comp.button.elevated.hovered.containe 515px"},"fallback":{"title":"Buttons 170px","address":"https://firebasestorage.googleapis.com/v 1577px","token":"md.comp.button.elevated.hovered.containe 434px"}}
+webkit spec/foundations/layout/bidirectionality-rtl/ {"site":{"title":"Bidirectionality 342px","address":"https://firebasestorage.googleapis.com/v 1429px","token":" 0px"},"fallback":{"title":"Bidirectionality 326px","address":"https://firebasestorage.googleapis.com/v 1428px","token":" 0px"}}

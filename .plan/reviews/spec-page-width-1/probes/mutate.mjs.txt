@@ -1,0 +1,22 @@
+// node mutate.mjs <name>: applies one partial repair to the sources of packages/site, from the current directory.
+import { readFileSync, writeFileSync } from 'node:fs';
+const CSS = 'src/styles/spec.styles.css', THEME = 'src/theme/theme-css.ts';
+const name = process.argv[2];
+let css = readFileSync(CSS, 'utf8'), theme = readFileSync(THEME, 'utf8');
+const once = (text, old, next) => { if (text.split(old).length !== 2) throw new Error(name + ': not once: ' + old); return text.replace(old, () => next); };
+const BREAK = '  overflow-wrap: break-word;\n\n  /* The copy';
+const titles = css.slice(css.indexOf('/* A title\'s longest word'), css.indexOf('/* An icon before a label'));
+const noBreak = (t) => once(t, BREAK, '\n  /* The copy');
+const noTitles = (t) => once(t, titles, '');
+switch (name) {
+  case 'unmutated': break;
+  case 'before': css = noTitles(noBreak(css)); break;
+  case 'titles-alone': css = noBreak(css); break;
+  case 'breaks-alone': css = noTitles(css); break;
+  case 'title-words-broken': css = once(noTitles(css), '.spec-page h1 {\n', '.spec-page h1 {\n  overflow-wrap: break-word;\n'); break;
+  case 'anywhere': css = once(css, BREAK, BREAK.replace('break-word', 'anywhere')); break;
+  case 'overflow-hidden': css = noTitles(noBreak(css)) + '\nmain {\n  overflow-x: hidden;\n}\n'; break;
+  case 'no-headline-large': theme = once(theme, "  'headline-large',\n", ''); break;
+  default: throw new Error(name);
+}
+writeFileSync(CSS, css); writeFileSync(THEME, theme);

@@ -1,0 +1,76 @@
+// Probe of show() on an open snackbar, an open tooltip and an open native popover
+// while another popover opens or closes, and of the snackbar's timeout after it.
+// Copied into packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/snackbar/snackbar.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+const settle = async () => { await nextFrame(); await wait(30); };
+const TIP = (tag: string, a = '') => '<' + tag + ' id="t" ' + a + '><button>B</button><span slot="supporting-text">Text</span></' + tag + '>';
+const THINGS: Record<string, string> = {
+  'native manual popover': '<div id="t" popover="manual">N</div>',
+  'mx-tooltip': TIP('mx-tooltip'),
+  'mx-rich-tooltip persistent': TIP('mx-rich-tooltip', 'persistent'),
+  'mx-snackbar': '<mx-snackbar id="t">Saved</mx-snackbar>',
+};
+type Thing = HTMLElement & { open: boolean; show: () => void; timeout: number | null };
+const TIMEOUT = 800;
+const SECOND = 400;
+
+it('reads', async () => {
+  const lines: string[] = [];
+  const during = async (other: string, state: string, how: string, call: () => void) => {
+    const p = document.querySelector<HTMLElement>('#p')!;
+    if (how === 'alone') { call(); return; }
+    p.addEventListener(how, call, { once: true });
+    if (state === 'open') p.showPopover(); else p.hidePopover();
+    await settle();
+  };
+  for (const [name, html] of Object.entries(THINGS)) {
+    for (const was of ['closed', 'open']) {
+      for (const state of ['open', 'closed']) {
+        for (const how of ['beforetoggle', 'toggle']) {
+          const seen = new Map<string, number>();
+          for (let i = 0; i < 3; i++) {
+            document.body.innerHTML = '<button>F</button>' + html + '<div id="p" popover="manual">P</div>';
+            await settle();
+            const t = document.querySelector<Thing>('#t')!;
+            const isOpen = () => name.startsWith('native') ? t.matches(':popover-open') : t.open;
+            const show = () => { if (name.startsWith('native')) t.showPopover(); else t.show(); };
+            if (state === 'closed') { document.querySelector<HTMLElement>('#p')!.showPopover(); await settle(); }
+            if (was === 'open') { show(); await settle(); }
+            let result = 'not called';
+            await during('manual', state, how, () => { try { show(); result = 'no error'; } catch (e) { result = 'throws ' + (e as Error).name; } result += ', open then ' + isOpen(); });
+            seen.set(result, (seen.get(result) ?? 0) + 1);
+          }
+          lines.push(name + ', ' + was + ' | other goes ' + state + ' | show() in its ' + how + ': ' + [...seen].map(([l, n]) => n + 'x ' + l).join(' || '));
+        }
+      }
+    }
+  }
+  for (const how of ['alone', 'toggle', 'beforetoggle']) {
+    const seen = new Map<string, number>();
+    for (let i = 0; i < 3; i++) {
+      document.body.innerHTML = '<mx-snackbar id="t">Saved</mx-snackbar><div id="p" popover="manual">P</div>';
+      const t = document.querySelector<Thing>('#t')!;
+      t.timeout = TIMEOUT;
+      await settle();
+      let end = 0;
+      t.addEventListener('close', () => { end = performance.now(); });
+      const start = performance.now();
+      t.show();
+      await wait(SECOND);
+      await during('manual', 'open', how, () => { try { t.show(); } catch { /* read above */ } });
+      await wait(TIMEOUT + SECOND);
+      const ms = end - start;
+      const line = end === 0 ? 'stays open' : ms < TIMEOUT + SECOND / 2 ? 'closes at the first show()\'s time' : 'closes at the second show()\'s time';
+      seen.set(line, (seen.get(line) ?? 0) + 1);
+    }
+    lines.push('mx-snackbar timeout=' + TIMEOUT + ', show() again at ' + SECOND + ' ms, ' + (how === 'alone' ? 'with no other popover' : 'in the ' + how + ' of one that opens') + ': ' + [...seen].map(([l, n]) => n + 'x ' + l).join(' || '));
+  }
+  console.log('== ' + server.browser + '\n' + lines.join('\n'));
+}, 300_000);

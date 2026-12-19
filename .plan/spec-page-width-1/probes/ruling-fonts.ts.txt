@@ -1,0 +1,66 @@
+// The architect's probe for the ruling on #838's row, 2026-12-17.
+// Run: SITE_ENGINE=<engine> node ruling-fonts.ts <packages/site>, against that package's dist.
+//
+// Part 1: what the row would read with the fonts of Google and with every other origin refused, for the
+// repair as built and for the spec pages' styles at c71a1d9f7, which the probe restores with a style.
+// Part 2: how far the arrival of the text fonts moves an element of <main> in the first 900px, as
+// site-home-1/probes/font-replacement.ts.txt reads it, with the titles of both styles.
+const W = process.argv[2];
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForChrome } = await import(W + '/tests/support/site.ts');
+const BEFORE = '.spec-article { overflow-wrap: normal !important; } :is(.spec-page, .spec-index) > h1 { font-size: 57px !important; line-height: 64px !important; letter-spacing: -0.25px !important; }';
+const STYLES = { 'as built': '/* the repair */', 'before': BEFORE };
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+async function open(path: string, refused: RegExp, css: string) {
+  const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+  await page.route(/^https:/u, (route) => refused.test(route.request().url()) ? route.abort() : route.continue());
+  await page.goto(server.url + path);
+  await page.addStyleTag({ content: css });
+  await waitForChrome(page);
+  await page.waitForTimeout(300);
+  return page;
+}
+const IMAGES = /firebasestorage/u;
+for (const path of ['spec/components/buttons/', 'spec/foundations/layout/bidirectionality-rtl/']) {
+  for (const [fonts, refused] of [['site fonts', IMAGES], ['fallback fonts', /./u]] as const) {
+    for (const [name, css] of Object.entries(STYLES)) {
+      const page = await open(path, refused, css);
+      const out = [];
+      for (const width of [320, 600, 840]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(80);
+        out.push(width + 'px: ' + await page.evaluate(() => {
+          const end = document.querySelector('.spec-article')!.getBoundingClientRect().right + 0.5;
+          const past = (root: Node) => { let n = 0; const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) { const node = walker.currentNode; if (node.parentElement!.closest('table')) continue;
+              for (const { 0: word, index } of node.textContent!.matchAll(/[\p{L}\p{N}_.]+/gu)) { const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + word.length); n += Number([...range.getClientRects()].some((b) => b.width > 0 && b.right > end)); } } return n; };
+          return 'over ' + (document.documentElement.scrollWidth - document.documentElement.clientWidth) + ', text ' + past(document.querySelector('.spec-article')!) + ', title ' + past(document.querySelector('main h1')!);
+        }));
+      }
+      console.log(ENGINE + ' | /' + path + ' | ' + fonts + ' | ' + name + ' | ' + out.join(' | '));
+      await page.context().close();
+    }
+  }
+}
+const WIDTHS = [320, 344, 360, 375, 384, 390, 393, 402, 412, 414, 428, 430, 440, 480, 540, 599, 600, 700, 768, 840, 1024, 1280, 1440];
+const tops = async (page: Awaited<ReturnType<typeof open>>, width: number) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.waitForTimeout(80);
+  return page.evaluate(() => [...document.querySelectorAll('main, main *')].map((e) => { const b = e.getBoundingClientRect(); return [e.localName + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : ''), b.width && b.height ? Math.round(b.top + scrollY) : null] as const; }));
+};
+for (const path of ['spec/', 'spec/components/navigation-rail/']) {
+  for (const [name, css] of Object.entries(STYLES)) {
+    const [a, b] = [await open(path, /firebasestorage|css2\?family=Roboto/u, css), await open(path, IMAGES, css)];
+    const out = [];
+    for (const width of WIDTHS) {
+      const [x, y] = [await tops(a, width), await tops(b, width)];
+      let most = 0, what = '';
+      x.forEach(([key, top], i) => { const now = y[i]![1]; if (top !== null && now !== null && Math.min(top, now) < 900 && Math.abs(now - top) > Math.abs(most)) { most = now - top; what = key; } });
+      if (Math.abs(most) > 8) out.push(width + ': ' + most + ' (' + what + ')');
+    }
+    console.log(ENGINE + ' | /' + path + ' | moves | ' + name + ' | ' + (out.join('; ') || 'nothing moves by more than 8px'));
+    await a.context().close(); await b.context().close();
+  }
+}
+await browser.close(); await server.close();

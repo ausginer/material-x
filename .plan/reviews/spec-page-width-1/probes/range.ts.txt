@@ -1,0 +1,32 @@
+/*
+ * The range of the fault on /spec/: the widths at which the opened notice makes the page wider than the window, and
+ * the widths at which its address ends past the column's text edge. Also every other word of /spec/ against that edge.
+ * SITE_ENGINE=<engine> node range.ts <packages/site> <dist>
+ */
+const [W, DIST] = process.argv.slice(2) as [string, string];
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { ENGINE, launchBrowser, openPage, waitForChrome } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+await page.goto(server.url + 'spec/'); await waitForChrome(page);
+// A reader's own action opens the notice.
+await page.locator('.spec-notice > summary').click();
+const over: string[] = [], past = new Map<string, number[]>();
+for (let width = 320; width <= 420; width++) {
+  await page.setViewportSize({ width, height: 900 });
+  const r = await page.evaluate(() => {
+    const edge = document.querySelector('.spec-index-intro')!.getBoundingClientRect().right + 0.5;
+    const walker = document.createTreeWalker(document.querySelector('.spec-index')!, NodeFilter.SHOW_TEXT); const out: string[] = [];
+    while (walker.nextNode()) { const n = walker.currentNode; for (const { 0: w, index } of n.textContent!.matchAll(/\S+/gu)) { const g = document.createRange(); g.setStart(n, index); g.setEnd(n, index + w.length); if ([...g.getClientRects()].some((b) => b.width && b.right > edge)) out.push(w); } }
+    return { open: document.querySelector<HTMLDetailsElement>('.spec-notice')!.open, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, edge, out };
+  });
+  if (!r.open) throw new Error('closed');
+  if (r.over) over.push(width + ':' + r.over);
+  for (const w of r.out) past.set(w, [...(past.get(w) ?? []), width]);
+}
+console.log(ENGINE + ' /spec/ with the notice open. Wider than the window, width:px: ' + (over.join(' ') || 'never'));
+for (const [w, at] of past) console.log('  ends past the column: ' + w + ' from ' + at[0] + 'px to ' + at.at(-1) + 'px');
+// Whether the window scrolls sideways, at 320px.
+await page.setViewportSize({ width: 320, height: 900 });
+console.log('  scrolled sideways at 320px to: ' + await page.evaluate(() => { scrollTo(500, scrollY); return scrollX; }) + 'px');
+await browser.close(); await server.close();

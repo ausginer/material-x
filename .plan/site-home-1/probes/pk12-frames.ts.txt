@@ -1,0 +1,33 @@
+// Ran as packages/site/tests/probe-mech.ts, with SITE_ENGINE set to an engine.
+
+import { serveSite } from './support/serve.ts';
+import { DIST, launchBrowser, openPage, readBuiltFile } from './support/site.ts';
+import { schemeKey, THEME_KEY as KEY } from '../src/theme/seeds.ts';
+const N = Number(process.argv[2]);
+const data = JSON.parse(await readBuiltFile('schemes.json'));
+const pairs = data.schemes[schemeKey('violet','vibrant')];
+const entry = JSON.stringify({version:data.version,seed:'violet',variant:'vibrant',colors:Object.fromEntries(data.roles.map((r:string,i:number)=>[r,pairs[i]]))});
+const browser = await launchBrowser();
+const html = await readBuiltFile('index.html');
+const at = html.indexOf('(function showStoredSelection') ; if (at<0) console.log('script not found', html.match(/showStored\w*/)?.[0]);
+const V: Record<string,(h:string)=>string> = {
+  original: h=>h,
+  noMatchMedia: h=>{ const i=h.indexOf('showStoredSelection'); const r=h.slice(i).replace(/matchMedia\([^)]*\)\s*\.matches/, 'true'); if(r===h.slice(i)) throw new Error('mm'); return h.slice(0,i)+r; },
+};
+for (const scheme of ['dark','light'] as const) for (const [name, edit] of Object.entries(V)) {
+  const server = await serveSite(DIST); let ran=0, staleFrames=0, inScript=0; const lines:string[]=[];
+  for (let i=0;i<N;i++) {
+    const page = await openPage(browser,{viewport:{width:1280,height:900},colorScheme:scheme});
+    await page.route('**/*', async r=>{const u=new URL(r.request().url()); if(u.origin!==new URL(server.url).origin||u.pathname.endsWith('.js')) return r.abort(); if(u.href===server.url) return r.fulfill({contentType:'text/html',body:edit(html)}); return r.continue();});
+    await page.addInitScript(([k,v])=>{ localStorage.setItem(k!,v!); const w=window as any; w.__f=[]; w.__t=[]; 
+      document.addEventListener('transitionrun',e=>w.__t.push((e as any).propertyName+'@'+Math.round(performance.now())),true);
+      const tick=()=>{ const c=document.querySelector('.recolour input:checked') as any; w.__f.push([Math.round(performance.now()),document.readyState,c?c.value:null, document.querySelectorAll('.recolour .selection').length, document.querySelectorAll('.home-shapes').length]); if(w.__f.length<40) requestAnimationFrame(tick)}; requestAnimationFrame(tick); },[KEY,entry]);
+    await page.goto(server.url); await page.waitForTimeout(300);
+    const r=await page.evaluate(()=>({f:(window as any).__f.filter((x:any,j:number,a:any)=>j===0||x[2]!==a[j-1][2]).slice(0,5), t:[...new Set((window as any).__t)], run: (document.querySelector('.recolour .shape')!.getAnimations().length)}));
+    const stale=r.f.some((x:any)=>x[2]&&x[2]!=='violet'); if(r.t.length) ran++; if(stale) staleFrames++; if(r.t.length&&!stale) inScript++;
+    if(i<4) lines.push(JSON.stringify(r));
+    await page.context().close();
+  }
+  console.log(process.env.SITE_ENGINE, scheme, name, 'N',N,'withTransitions',ran,'staleFrame',staleFrames,'transitionsWithoutStaleFrame',inScript); console.log(lines.join('\n')); await server.close();
+}
+await browser.close();

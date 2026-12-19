@@ -44,6 +44,20 @@
       "closedAt": null
     },
     {
+      "issue": 7,
+      "status": "Queued",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 8,
+      "status": "Queued",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
       "issue": 11,
       "status": "Done",
       "state": "closed",

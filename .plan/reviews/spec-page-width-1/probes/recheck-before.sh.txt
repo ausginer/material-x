@@ -1,0 +1,16 @@
+set -u
+S=/tmp/claude-1000/s/504343122090/scratchpad/r838b
+W=/workspaces/worktrees/g/packages/site
+cd "${W:?}"
+export MX_STAR_COUNT= NO_COLOR=1 ASTRO_TELEMETRY_DISABLED=1
+restore() { git checkout -q HEAD -- src/styles/spec.styles.css src/theme/theme-css.ts; }
+trap restore EXIT
+node "$S/mutate-before.mjs" before || exit 1
+echo "## before: the styles of c71a1d9f7 in the article, with the repair's declaration on .spec-index kept"; git diff --shortstat
+aube exec -- astro build > "$S/build-before.log" 2>&1 || { echo "the build failed"; exit 1; }
+MX_TEST_ENGINES=chromium aube exec vitest run -c "$S/rows.config.ts" --root "$W" --reporter=verbose tests/rows/spec-page.node.test.ts -t '#838' > "$S/m-before-chromium.log" 2>&1
+echo "chromium exit $? $(grep -E '^ +Tests ' "$S/m-before-chromium.log")"
+grep -E '^ +[×✓] ' "$S/m-before-chromium.log" | sed -E 's/ [0-9]+ms$//; s/.*> //'
+restore
+aube exec -- astro build > "$S/build-restored2.log" 2>&1 && aube exec -- pagefind --site dist >> "$S/build-restored2.log" 2>&1; echo "restored build exit $?"
+git status --short

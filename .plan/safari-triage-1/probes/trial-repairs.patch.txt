@@ -1,0 +1,1272 @@
+diff --git a/packages/material-x/tests/browser.ts b/packages/material-x/tests/browser.ts
+index 19c1f3adc..080a9d100 100644
+--- a/packages/material-x/tests/browser.ts
++++ b/packages/material-x/tests/browser.ts
+@@ -199,15 +199,19 @@ export async function slotChanged(): Promise<void> {
+  * a row can read what the engine painted rather than a box it laid out.
+  */
+ export async function capture(frame: HTMLElement): Promise<ImageData> {
++  // safaridriver's picture of an element also holds what overflows it.
++  const { contain } = frame.style;
++  frame.style.contain = 'paint';
+   await nextFrame();
+   await nextFrame();
+   const image = new Image();
+   image.src = `data:image/png;base64,${await page.screenshot({ element: frame, save: false })}`;
+   await image.decode();
++  frame.style.contain = contain;
+   const canvas = document.createElement('canvas');
+   canvas.width = image.width;
+   canvas.height = image.height;
+-  const context = canvas.getContext('2d')!;
++  const context = canvas.getContext('2d', { willReadFrequently: true })!;
+   context.drawImage(image, 0, 0);
+   return context.getImageData(0, 0, image.width, image.height);
+ }
+@@ -288,3 +292,46 @@ export function expectedColor(
+     Number(opacity),
+   );
+ }
++
++function centreOf(element: Element): readonly [number, number] {
++  const { left, top, width, height } = element.getBoundingClientRect();
++
++  return [left + width / 2, top + height / 2];
++}
++
++/**
++ * Presses and releases the left button at the element's centre. For an element
++ * that `userEvent.click` can't name or won't click in Safari: one of two
++ * siblings directly in a shadow root, or one without a box.
++ */
++export async function clickCentre(element: Element): Promise<void> {
++  await commands.pointerPress(...centreOf(element));
++  await commands.pointerRelease();
++  await nextFrame();
++}
++
++/** Moves the pointer to the element's centre, as {@link clickCentre} does. */
++export async function hoverCentre(element: Element): Promise<void> {
++  await commands.pointerMove(...centreOf(element), 1);
++  await nextFrame();
++}
++
++/**
++ * Whether a press on native content gives focus to its control in this engine:
++ * Safari on macOS focuses no button, link, checkbox or range that way.
++ */
++export async function pressFocuses(
++  html: string,
++  pressed: string = '*',
++  control: string = pressed,
++): Promise<boolean> {
++  const box = document.createElement('div');
++  box.style.cssText = 'position: fixed; inset: 40px auto auto 40px;';
++  box.innerHTML = html;
++  document.body.append(box);
++  await clickCentre(box.querySelector(pressed)!);
++  const isFocused = document.activeElement === box.querySelector(control);
++  box.remove();
++
++  return isFocused;
++}
+diff --git a/packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts b/packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts
+index 5b7706a1a..171dfca29 100644
+--- a/packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts
++++ b/packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts
+@@ -1,4 +1,4 @@
+-import { describe, expect, it } from 'vitest';
++import { beforeAll, describe, expect, it } from 'vitest';
+ import { page, userEvent } from 'vitest/browser';
+ import '../../src/button-group/connected-button-group.ts';
+ import '../../src/button/button.ts';
+@@ -7,7 +7,7 @@ import '../../src/button/link-button.ts';
+ import '../../src/button/split-button.ts';
+ import '../../src/button/switch-button.ts';
+ import '../../src/button/switch-icon-button.ts';
+-import { nextFrame } from '../browser.ts';
++import { nextFrame, pressFocuses } from '../browser.ts';
+ import {
+   coveredIndicator,
+   type Edge,
+@@ -112,11 +112,24 @@ async function click(box: Element): Promise<void> {
+   await userEvent.click(page.elementLocator(box));
+ }
+ 
++let isButtonFocused = true;
++let isLinkFocused = true;
++
++beforeAll(async () => {
++  isButtonFocused = await pressFocuses('<button>B</button>');
++  isLinkFocused = await pressFocuses('<a href="#x">L</a>');
++});
++
+ /** Clicks a member, and checks that it has focus, but not the keyboard's. */
+ async function clickMember(member: HTMLElement): Promise<void> {
+   const box = boxOf(member);
++  // A press focuses an element with a tabindex in every engine. A press on a
++  // roving tab stop's item takes its tabindex away, so it is read before.
++  const isFocused =
++    box.hasAttribute('tabindex') ||
++    (box.localName === 'a' ? isLinkFocused : isButtonFocused);
+   await click(box);
+-  expect(box.matches(':focus')).toBe(true);
++  expect(box.matches(':focus')).toBe(isFocused);
+   expect(box.matches(':focus-visible')).toBe(false);
+ }
+ 
+diff --git a/packages/material-x/tests/button/press.browser.test.ts b/packages/material-x/tests/button/press.browser.test.ts
+index bb962bf6e..78d637714 100644
+--- a/packages/material-x/tests/button/press.browser.test.ts
++++ b/packages/material-x/tests/button/press.browser.test.ts
+@@ -118,11 +118,14 @@ async function dragLink(
+   return [moved, targetOf(host)];
+ }
+ 
++// WebDriver starts no native drag in Safari.
+ describe('repo:RD-166 property 2: the start of a drag', () => {
+-  it.each([
+-    '<mx-link-button href="#press">Label</mx-link-button>',
+-    '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
+-  ])(
++  it
++    .skipIf(server.browser === 'safari')
++    .each([
++      '<mx-link-button href="#press">Label</mx-link-button>',
++      '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
++    ])(
+     'should end the press of %s when the browser starts the drag of its link',
+     async (html) => {
+       const host = await mountButton(html);
+diff --git a/packages/material-x/tests/card/interactive-card.spec.browser.test.ts b/packages/material-x/tests/card/interactive-card.spec.browser.test.ts
+index d60fc50e9..a5e8645e5 100644
+--- a/packages/material-x/tests/card/interactive-card.spec.browser.test.ts
++++ b/packages/material-x/tests/card/interactive-card.spec.browser.test.ts
+@@ -8,15 +8,7 @@ import '../../src/card/card.ts';
+ import '../../src/card/link-card.ts';
+ import '../../src/checkbox/checkbox.ts';
+ import '../../src/divider/divider.ts';
+-import {
+-  capture,
+-  expectedColor,
+-  paintedColor,
+-  pixels,
+-  resolveComputed,
+-  settleAnimations,
+-  srgb,
+-} from '../browser.ts';
++import { capture, expectedColor, paintedColor, pixels, resolveComputed, settleAnimations, srgb, pressFocuses } from '../browser.ts';
+ 
+ const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+ 
+@@ -555,13 +547,18 @@ describe.each(CASES)('$tag $name states (IC-3)', (testCase) => {
+     const card = createCard(testCase);
+     card.addEventListener('click', (event) => event.preventDefault());
+ 
++    const isFocused = await pressFocuses(
++      getNative(card).localName === 'a'
++        ? '<a href="#x">L</a>'
++        : '<button>B</button>',
++    );
+     await userEvent.click(getNative(card));
+ 
+     expect({
+       focused: card.shadowRoot!.activeElement === getNative(card),
+       outline: getComputedStyle(getNative(card)).outlineStyle,
+     }).toEqual({
+-      focused: true,
++      focused: isFocused,
+       outline: 'none',
+     });
+   });
+diff --git a/packages/material-x/tests/chip/chip-set.browser.test.ts b/packages/material-x/tests/chip/chip-set.browser.test.ts
+index cb1c29563..56fa652e1 100644
+--- a/packages/material-x/tests/chip/chip-set.browser.test.ts
++++ b/packages/material-x/tests/chip/chip-set.browser.test.ts
+@@ -13,7 +13,7 @@ import '../../src/chip/filter-chip.ts';
+ import type FilterChip from '../../src/chip/filter-chip.ts';
+ import '../../src/chip/input-chip.ts';
+ import '../../src/chip/suggestion-chip.ts';
+-import { nextFrame, slotChanged } from '../browser.ts';
++import { nextFrame, slotChanged, clickCentre } from '../browser.ts';
+ import { TAB } from '../focus-indicator.ts';
+ import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+ 
+@@ -468,7 +468,7 @@ describe('mx-chip-set focus after a removal', () => {
+     );
+ 
+     pageButton('before').focus();
+-    await userEvent.click(removeButtonOf(b!));
++    await clickCentre(removeButtonOf(b!));
+     await slotChanged();
+     await nextFrame();
+ 
+diff --git a/packages/material-x/tests/chip/chip.browser.test.ts b/packages/material-x/tests/chip/chip.browser.test.ts
+index 7a116c1ea..c1a69bf75 100644
+--- a/packages/material-x/tests/chip/chip.browser.test.ts
++++ b/packages/material-x/tests/chip/chip.browser.test.ts
+@@ -16,12 +16,7 @@ import type InputChip from '../../src/chip/input-chip.ts';
+ import '../../src/chip/suggestion-chip.ts';
+ import '../../src/menu/menu-item.ts';
+ import '../../src/menu/menu.ts';
+-import {
+-  nextFrame,
+-  setReducedMotion,
+-  settleAnimations,
+-  slotChanged,
+-} from '../browser.ts';
++import { nextFrame, setReducedMotion, settleAnimations, slotChanged, clickCentre } from '../browser.ts';
+ import { TAB } from '../focus-indicator.ts';
+ import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+ 
+@@ -262,7 +257,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
+     const chip = await createChip(tag);
+     const log = recordEvents(chip);
+ 
+-    await userEvent.click(buttonOf(chip));
++    await clickCentre(buttonOf(chip));
+ 
+     expect(log).toEqual(expected);
+   });
+@@ -298,7 +293,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
+       { signal: listeners.signal },
+     );
+ 
+-    await userEvent.click(buttonOf(chip));
++    await clickCentre(buttonOf(chip));
+ 
+     expect(targets).toEqual([chip]);
+   });
+@@ -392,7 +387,7 @@ describe('mx-filter-chip activation', () => {
+       );
+ 
+       if (input === 'a real click') {
+-        await userEvent.click(buttonOf(chip));
++        await clickCentre(buttonOf(chip));
+       } else {
+         chip.focus();
+         await userEvent.keyboard(input === 'Enter' ? '{Enter}' : ' ');
+@@ -413,7 +408,7 @@ describe('mx-filter-chip activation', () => {
+       { signal: listeners.signal },
+     );
+ 
+-    await userEvent.click(buttonOf(chip));
++    await clickCentre(buttonOf(chip));
+ 
+     expect(log).toEqual(['click']);
+   });
+@@ -442,7 +437,7 @@ describe('mx-input-chip removal', () => {
+     const chip = await createChip('mx-input-chip');
+     const removes = recordRemoves(chip);
+ 
+-    await userEvent.click(removeButtonOf(chip));
++    await clickCentre(removeButtonOf(chip));
+ 
+     expect(removes).toEqual([
+       { target: chip, bubbles: true, cancelable: false },
+@@ -453,7 +448,7 @@ describe('mx-input-chip removal', () => {
+     const chip = await createChip('mx-input-chip');
+     const log = recordEvents(chip);
+ 
+-    await userEvent.click(removeButtonOf(chip));
++    await clickCentre(removeButtonOf(chip));
+ 
+     expect(log).toEqual(['remove']);
+   });
+@@ -515,7 +510,7 @@ describe('mx-input-chip removal', () => {
+   it('should leave the chip in the document after remove', async () => {
+     const chip = await createChip('mx-input-chip');
+ 
+-    await userEvent.click(removeButtonOf(chip));
++    await clickCentre(removeButtonOf(chip));
+ 
+     expect(chip.isConnected).toBe(true);
+   });
+@@ -904,7 +899,7 @@ describe('mx-assist-chip menu', () => {
+     await slotChanged();
+     await nextFrame();
+ 
+-    await userEvent.click(buttonOf(chip));
++    await clickCentre(buttonOf(chip));
+     await nextFrame();
+ 
+     const anchor = buttonOf(chip).getBoundingClientRect();
+diff --git a/packages/material-x/tests/chip/chip.spec.browser.test.ts b/packages/material-x/tests/chip/chip.spec.browser.test.ts
+index ba1640ed5..81cdf80fb 100644
+--- a/packages/material-x/tests/chip/chip.spec.browser.test.ts
++++ b/packages/material-x/tests/chip/chip.spec.browser.test.ts
+@@ -5,15 +5,7 @@ import '../../src/chip/chip-set.ts';
+ import '../../src/chip/filter-chip.ts';
+ import '../../src/chip/input-chip.ts';
+ import '../../src/chip/suggestion-chip.ts';
+-import {
+-  expectedColor,
+-  paintedColor,
+-  pixels,
+-  resolveComputed,
+-  settleAnimations,
+-  slotChanged,
+-  srgb,
+-} from '../browser.ts';
++import { expectedColor, paintedColor, pixels, resolveComputed, settleAnimations, slotChanged, srgb, hoverCentre } from '../browser.ts';
+ 
+ const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+ 
+@@ -365,7 +357,7 @@ const STATES: readonly StateCase[] = [
+   {
+     state: 'hovered',
+     enter: async (chip) => {
+-      await userEvent.hover(actionOf(chip));
++      await hoverCentre(actionOf(chip));
+     },
+   },
+   { state: 'focused', enter: focusByKeyboard },
+diff --git a/packages/material-x/tests/dialog/dialog-motion.browser.test.ts b/packages/material-x/tests/dialog/dialog-motion.browser.test.ts
+index cdd5edc0a..afc71175e 100644
+--- a/packages/material-x/tests/dialog/dialog-motion.browser.test.ts
++++ b/packages/material-x/tests/dialog/dialog-motion.browser.test.ts
+@@ -8,6 +8,7 @@
+  */
+ import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
+ import { describe, expect, it, onTestFinished } from 'vitest';
++import { server } from 'vitest/browser';
+ import { setReducedMotion } from '../browser.ts';
+ import { createDialog, open, type Dialog } from './dialog.fixtures.ts';
+ 
+@@ -143,24 +144,27 @@ describe('mx-dialog fade (D18)', () => {
+     },
+   );
+ 
+-  it('should keep the durations under reduced motion', async () => {
+-    await reduceMotion();
+-    const dialog = await createDialog();
+-    dialog.host.showModal();
+-    const entered = transitions(dialog);
+-    await Promise.all(
+-      dialog.host
+-        .shadowRoot!.getAnimations()
+-        .map(async (animation) => await animation.finished),
+-    );
+-    dialog.host.close();
+-    const closed = getComputedStyle(dialog.dialog).transitionDuration;
++  it.skipIf(server.provider !== 'playwright')(
++    'should keep the durations under reduced motion',
++    async () => {
++      await reduceMotion();
++      const dialog = await createDialog();
++      dialog.host.showModal();
++      const entered = transitions(dialog);
++      await Promise.all(
++        dialog.host
++          .shadowRoot!.getAnimations()
++          .map(async (animation) => await animation.finished),
++      );
++      dialog.host.close();
++      const closed = getComputedStyle(dialog.dialog).transitionDuration;
+ 
+-    expect([entered, closed]).toEqual([
+-      fades(ENTER),
+-      Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
+-    ]);
+-  });
++      expect([entered, closed]).toEqual([
++        fades(ENTER),
++        Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
++      ]);
++    },
++  );
+ });
+ 
+ describe.runIf(TRANSITIONS_OVERLAY)('mx-dialog exit (D18)', () => {
+diff --git a/packages/material-x/tests/dialog/dialog.browser.test.ts b/packages/material-x/tests/dialog/dialog.browser.test.ts
+index 8fb6816be..40ad4e654 100644
+--- a/packages/material-x/tests/dialog/dialog.browser.test.ts
++++ b/packages/material-x/tests/dialog/dialog.browser.test.ts
+@@ -197,7 +197,11 @@ describe('mx-dialog closing (D13)', () => {
+       const dialog = await createDialog();
+       const events = recordEvents(dialog);
+       dialog.host.addEventListener('cancel', (event) => event.preventDefault());
+-      await open(dialog);
++      // Escape closes a dialog that opened without the user's press, whatever
++      // the page's listener does: the browser then fires no cancelable event.
++      dialog.opener.addEventListener('click', () => dialog.host.showModal());
++      await userEvent.click(dialog.opener);
++      await nextFrame();
+       await request(dialog);
+       await nextFrame();
+ 
+@@ -534,7 +538,11 @@ describe('mx-dialog Tab (D15)', () => {
+ 
+     for (let step = 0; step < 2; step += 1) {
+       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
+-      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
++      await userEvent.keyboard(
++        server.browser === 'safari'
++          ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
++          : '{Shift>}{Tab}{/Shift}',
++      );
+       order.push(focusedHost());
+     }
+ 
+diff --git a/packages/material-x/tests/dialog/dialog.spec.browser.test.ts b/packages/material-x/tests/dialog/dialog.spec.browser.test.ts
+index c55c90dd6..8afe1f0d1 100644
+--- a/packages/material-x/tests/dialog/dialog.spec.browser.test.ts
++++ b/packages/material-x/tests/dialog/dialog.spec.browser.test.ts
+@@ -722,47 +722,46 @@ describe('mx-dialog full-screen content (D9)', () => {
+ });
+ 
+ // Playwright doesn't emulate forced colors in WebKit.
+-describe.skipIf(server.browser === 'webkit')(
+-  'mx-dialog forced colors (D19)',
+-  () => {
+-    it('should draw a 1px CanvasText edge along the basic container', async () => {
+-      await commands.emulateForcedColors(true);
+-      const { dialog } = await openDialog();
+-      const style = getComputedStyle(dialog);
++describe.skipIf(
++  server.browser === 'webkit' || server.provider !== 'playwright',
++)('mx-dialog forced colors (D19)', () => {
++  it('should draw a 1px CanvasText edge along the basic container', async () => {
++    await commands.emulateForcedColors(true);
++    const { dialog } = await openDialog();
++    const style = getComputedStyle(dialog);
+ 
+-      expect([
+-        style.outlineStyle,
+-        style.outlineWidth,
+-        style.outlineOffset,
+-        style.outlineColor,
+-      ]).toEqual([
+-        'solid',
+-        '1px',
+-        '-1px',
+-        resolveComputed('color', 'CanvasText'),
+-      ]);
+-    });
++    expect([
++      style.outlineStyle,
++      style.outlineWidth,
++      style.outlineOffset,
++      style.outlineColor,
++    ]).toEqual([
++      'solid',
++      '1px',
++      '-1px',
++      resolveComputed('color', 'CanvasText'),
++    ]);
++  });
+ 
+-    it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
+-      await commands.emulateForcedColors(true);
+-      const { host, dialog } = await openFullScreen({
+-        content: createParagraph(200),
+-      });
+-      const edge = (): unknown => {
+-        const style = getComputedStyle(dialog, '::before');
+-        return [
+-          style.borderBottomStyle,
+-          style.borderBottomWidth,
+-          style.borderBottomColor,
+-        ];
+-      };
+-      const before = edge();
+-      await wheel(part(host, '.content'), 200, 200);
+-
+-      expect([before, edge()]).toEqual([
+-        ['none', '0px', expect.any(String)],
+-        ['solid', '1px', resolveComputed('color', 'CanvasText')],
+-      ]);
++  it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
++    await commands.emulateForcedColors(true);
++    const { host, dialog } = await openFullScreen({
++      content: createParagraph(200),
+     });
+-  },
+-);
++    const edge = (): unknown => {
++      const style = getComputedStyle(dialog, '::before');
++      return [
++        style.borderBottomStyle,
++        style.borderBottomWidth,
++        style.borderBottomColor,
++      ];
++    };
++    const before = edge();
++    await wheel(part(host, '.content'), 200, 200);
++
++    expect([before, edge()]).toEqual([
++      ['none', '0px', expect.any(String)],
++      ['solid', '1px', resolveComputed('color', 'CanvasText')],
++    ]);
++  });
++});
+diff --git a/packages/material-x/tests/focus-indicator.ts b/packages/material-x/tests/focus-indicator.ts
+index 7a15ef2c5..e6f79059e 100644
+--- a/packages/material-x/tests/focus-indicator.ts
++++ b/packages/material-x/tests/focus-indicator.ts
+@@ -34,7 +34,7 @@ function channels(color: string): Uint8ClampedArray {
+   const canvas = document.createElement('canvas');
+   canvas.width = 1;
+   canvas.height = 1;
+-  const context = canvas.getContext('2d')!;
++  const context = canvas.getContext('2d', { willReadFrequently: true })!;
+   context.fillStyle = color;
+   context.fillRect(0, 0, 1, 1);
+   return context.getImageData(0, 0, 1, 1).data;
+diff --git a/packages/material-x/tests/link-form.ts b/packages/material-x/tests/link-form.ts
+index c6573055c..10d79813f 100644
+--- a/packages/material-x/tests/link-form.ts
++++ b/packages/material-x/tests/link-form.ts
+@@ -1,6 +1,6 @@
+ import { afterEach, describe, expect, it } from 'vitest';
+ import { commands, server, userEvent } from 'vitest/browser';
+-import { nextFrame } from './browser.ts';
++import { nextFrame, clickCentre } from './browser.ts';
+ import { TAB } from './focus-indicator.ts';
+ import type { AccessibilityNode } from './support/accessibility-commands.node.ts';
+ 
+@@ -160,9 +160,8 @@ export function describeLinkForm(tag: string, content: string): void {
+       const { element } = await mount();
+       const clicks = countClicks(element);
+ 
+-      // The press target lies over the icon, so the click skips Playwright's
+-      // actionability checks and lands at the icon's centre.
+-      await userEvent.click(element.querySelector('mx-icon')!, { force: true });
++      // The press target lies over the icon, so the click goes to the point.
++      await clickCentre(element.querySelector('mx-icon')!);
+ 
+       expect(clicks).toHaveLength(1);
+     });
+diff --git a/packages/material-x/tests/list/list-item-press.browser.test.ts b/packages/material-x/tests/list/list-item-press.browser.test.ts
+index 10d33380b..a7cf00af2 100644
+--- a/packages/material-x/tests/list/list-item-press.browser.test.ts
++++ b/packages/material-x/tests/list/list-item-press.browser.test.ts
+@@ -337,16 +337,19 @@ const LISTENED = [
+ ];
+ 
+ describe('repo:RD-166 property 2: the start of a drag', () => {
+-  it('should end the press of mx-list-link-item when the browser starts the drag of its link', async () => {
+-    const item = await mountItem('mx-list-link-item');
++  it.skipIf(server.browser === 'safari')(
++    'should end the press of mx-list-link-item when the browser starts the drag of its link',
++    async () => {
++      const item = await mountItem('mx-list-link-item');
+ 
+-    await dragLinkOff(item);
+-    const moved = targetOf(item);
+-    await commands.pointerRelease();
+-    await nextFrame();
++      await dragLinkOff(item);
++      const moved = targetOf(item);
++      await commands.pointerRelease();
++      await nextFrame();
+ 
+-    expect([moved, targetOf(item)]).toEqual([0, 0]);
+-  });
++      expect([moved, targetOf(item)]).toEqual([0, 0]);
++    },
++  );
+ 
+   it('should not press for a touch in its delay when the drag of the link starts, nor after its cancel', async () => {
+     const item = await mountItem('mx-list-link-item');
+@@ -385,14 +388,20 @@ describe('repo:RD-166 property 2: the start of a drag', () => {
+     expect([moved, targetOf(item)]).toEqual([1, 0]);
+   });
+ 
+-  it('should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts', async () => {
+-    const item = await mountItem('mx-list-link-item');
+-    const watch = watchDocument();
++  it.skipIf(server.browser === 'safari')(
++    'should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts',
++    async () => {
++      const item = await mountItem('mx-list-link-item');
++      const watch = watchDocument();
+ 
+-    await dragLinkOff(item);
++      await dragLinkOff(item);
+ 
+-    expect([watch.added(), watch.aborted()]).toEqual([LISTENED, [true, true]]);
+-  });
++      expect([watch.added(), watch.aborted()]).toEqual([
++        LISTENED,
++        [true, true],
++      ]);
++    },
++  );
+ });
+ 
+ describe('repo:RD-166 property 3: the drag’s listener', () => {
+diff --git a/packages/material-x/tests/list/sortable-list.browser.test.ts b/packages/material-x/tests/list/sortable-list.browser.test.ts
+index 59c822d07..5a3acce86 100644
+--- a/packages/material-x/tests/list/sortable-list.browser.test.ts
++++ b/packages/material-x/tests/list/sortable-list.browser.test.ts
+@@ -658,7 +658,9 @@ describe('mx-list-link-item native drag outside mx-sortable-list', () => {
+   ] as const;
+ 
+   // WebKit's driver starts no native drag of a link, inside the list or out.
+-  it.skipIf(server.browser === 'webkit').each(PLACES)(
++  it
++    .skipIf(server.browser === 'webkit' || server.browser === 'safari')
++    .each(PLACES)(
+     "should start the browser's own drag of a link item %s",
+     async (_, place) => {
+       const anchor = await place();
+@@ -2262,8 +2264,8 @@ describe('mx-list-item focus', () => {
+     const a = await createStatic('mx-sortable-list');
+     const [, after] = surround(a);
+ 
+-    await userEvent.tab();
+-    await userEvent.tab();
++    await userEvent.keyboard(TAB);
++    await userEvent.keyboard(TAB);
+ 
+     expect(document.activeElement).toBe(after);
+   });
+@@ -2291,7 +2293,7 @@ describe('mx-list-item focus', () => {
+     const a = await createStatic('mx-list');
+     const [, after] = surround(a);
+ 
+-    await userEvent.tab();
++    await userEvent.keyboard(TAB);
+ 
+     expect(document.activeElement).toBe(after);
+   });
+@@ -2961,18 +2963,22 @@ describe('mx-sortable-list text selection', () => {
+     });
+   });
+ 
+-  it('should still select text by a mouse press that moves less than the threshold', async () => {
+-    const [, [a]] = await createList(LABELS);
+-    document.getSelection()!.removeAllRanges();
+-    const { left, top, height } = textBoxOf(a!);
+-    const y = top + height / 2;
+-    await commands.pointerPress(left + 1, y);
+-    await commands.pointerMove(left + 7, y, 3);
+-    await commands.pointerRelease();
++  // WebKit selects no text for a mouse drag from WebDriver.
++  it.skipIf(server.browser === 'safari')(
++    'should still select text by a mouse press that moves less than the threshold',
++    async () => {
++      const [, [a]] = await createList(LABELS);
++      document.getSelection()!.removeAllRanges();
++      const { left, top, height } = textBoxOf(a!);
++      const y = top + height / 2;
++      await commands.pointerPress(left + 1, y);
++      await commands.pointerMove(left + 7, y, 3);
++      await commands.pointerRelease();
+ 
+-    expect(isDragged(a!)).toBe(false);
+-    expect(selectedText()).not.toBe('');
+-  });
++      expect(isDragged(a!)).toBe(false);
++      expect(selectedText()).not.toBe('');
++    },
++  );
+ 
+   it('should select no text when the held mouse leaves the list over page text', async () => {
+     const [list, [, b, c]] = await createList(LABELS);
+diff --git a/packages/material-x/tests/menu/menu.browser.test.ts b/packages/material-x/tests/menu/menu.browser.test.ts
+index 69c61aa69..5454d52a4 100644
+--- a/packages/material-x/tests/menu/menu.browser.test.ts
++++ b/packages/material-x/tests/menu/menu.browser.test.ts
+@@ -76,6 +76,18 @@ function isOpen(menu: HTMLElement): boolean {
+ }
+ 
+ /** Opens the menu by a press on its button, and waits for its `toggle`. */
++/** Opens the menu with the keyboard, which leaves focus on the button first. */
++async function openByKey(button: HTMLButtonElement, menu: Menu): Promise<void> {
++  button.focus();
++  const toggled = new Promise((resolve) => {
++    menu.addEventListener('toggle', resolve, { once: true });
++  });
++  await userEvent.keyboard('{Enter}');
++  await toggled;
++  finishEntry(menu);
++  await nextFrame();
++}
++
+ async function open(button: HTMLButtonElement, menu: Menu): Promise<void> {
+   const toggled = new Promise((resolve) => {
+     menu.addEventListener('toggle', resolve, { once: true });
+@@ -288,7 +300,7 @@ describe('mx-menu activation and closing', () => {
+     'should close and return focus to the button on %s',
+     async (key) => {
+       const { button, menu } = createMenu();
+-      await open(button, menu);
++      await openByKey(button, menu);
+ 
+       await userEvent.keyboard(key);
+       await afterDispatch();
+@@ -382,7 +394,7 @@ describe('mx-menu activation and closing', () => {
+ 
+   it('should close and return focus to the button on Escape', async () => {
+     const { button, menu } = createMenu();
+-    await open(button, menu);
++    await openByKey(button, menu);
+ 
+     await userEvent.keyboard('{Escape}');
+ 
+@@ -630,6 +642,7 @@ describe('mx-menu composed by another element', () => {
+   it('should pass the vibrant colour style to foreign content', () => {
+     const composing = createComposing(1);
+     const content = composing.querySelector('div')!;
++    composing.menu.showPopover();
+     const standard = getComputedStyle(content).color;
+ 
+     composing.menu.setAttribute('color', 'vibrant');
+diff --git a/packages/material-x/tests/navigation/navigation-item.browser.test.ts b/packages/material-x/tests/navigation/navigation-item.browser.test.ts
+index fd13f4c39..56f3e7fdc 100644
+--- a/packages/material-x/tests/navigation/navigation-item.browser.test.ts
++++ b/packages/material-x/tests/navigation/navigation-item.browser.test.ts
+@@ -209,7 +209,7 @@ describe('mx-navigation-item keyboard', () => {
+     anchorOf(items[2]!).focus();
+ 
+     await userEvent.keyboard('{Enter}');
+-    await userEvent.click(items[3]!);
++    await userEvent.click(anchorOf(items[3]!));
+ 
+     expect(items.map((item) => item.hasAttribute('selected'))).toEqual([
+       true,
+diff --git a/packages/material-x/tests/navigation/navigation-rail.browser.test.ts b/packages/material-x/tests/navigation/navigation-rail.browser.test.ts
+index 921352753..d61289c60 100644
+--- a/packages/material-x/tests/navigation/navigation-rail.browser.test.ts
++++ b/packages/material-x/tests/navigation/navigation-rail.browser.test.ts
+@@ -113,8 +113,8 @@ describe('mx-navigation-rail state', () => {
+         fab: true,
+       });
+ 
+-      await userEvent.click(menu!);
+-      await userEvent.click(fab!);
++      await userEvent.click(menu!.shadowRoot!.querySelector('button')!);
++      await userEvent.click(fab!.shadowRoot!.querySelector('button')!);
+ 
+       expect(rail.hasAttribute('expanded')).toBe(expanded);
+     },
+diff --git a/packages/material-x/tests/parent-child.browser.test.ts b/packages/material-x/tests/parent-child.browser.test.ts
+index 537c82672..baa570731 100644
+--- a/packages/material-x/tests/parent-child.browser.test.ts
++++ b/packages/material-x/tests/parent-child.browser.test.ts
+@@ -16,6 +16,7 @@ import '../src/tabs/tab-panel.ts';
+ import '../src/tabs/tab.ts';
+ import '../src/tabs/tabs.ts';
+ import { nextFrame, slotChanged } from './browser.ts';
++import { TAB } from './focus-indicator.ts';
+ 
+ // A parent finds its children among its slot's elements and gives them its
+ // values, and an element that stops being a child loses them (`repo:RD-126`).
+@@ -419,13 +420,13 @@ describe('a member’s keyboard focus', () => {
+     );
+     const before = document.querySelector('button')!;
+     before.focus();
+-    await userEvent.keyboard('{Tab}');
++    await userEvent.keyboard(TAB);
+     const keyboard = button!.matches(':state(focus-visible)');
+ 
+     before.focus();
+     const away = button!.matches(':state(focus-visible)');
+ 
+-    await userEvent.click(button!);
++    await userEvent.click(button!.shadowRoot!.querySelector('button')!);
+ 
+     expect([keyboard, away, button!.matches(':state(focus-visible)')]).toEqual([
+       true,
+diff --git a/packages/material-x/tests/reduced-motion-document.browser.test.ts b/packages/material-x/tests/reduced-motion-document.browser.test.ts
+index 11106ac65..6d8a80070 100644
+--- a/packages/material-x/tests/reduced-motion-document.browser.test.ts
++++ b/packages/material-x/tests/reduced-motion-document.browser.test.ts
+@@ -40,7 +40,9 @@ beforeAll(async () => {
+ });
+ 
+ afterAll(async () => {
+-  await setReducedMotion(false);
++  if (server.provider === 'playwright') {
++    await setReducedMotion(false);
++  }
+ });
+ 
+ type Kind = Readonly<{
+diff --git a/packages/material-x/tests/search/search-bar.spec.browser.test.ts b/packages/material-x/tests/search/search-bar.spec.browser.test.ts
+index e1ab4f740..141e95e07 100644
+--- a/packages/material-x/tests/search/search-bar.spec.browser.test.ts
++++ b/packages/material-x/tests/search/search-bar.spec.browser.test.ts
+@@ -1,12 +1,6 @@
+ import { afterEach, describe, expect, it } from 'vitest';
+ import { commands, userEvent } from 'vitest/browser';
+-import {
+-  expectedColor,
+-  nextFrame,
+-  paintedColor,
+-  pixels,
+-  resolveComputed,
+-} from '../browser.ts';
++import { expectedColor, nextFrame, paintedColor, pixels, resolveComputed, pressFocuses, clickCentre } from '../browser.ts';
+ import { focusFirst } from '../focus-indicator.ts';
+ import { createBar, part } from './search.fixtures.ts';
+ 
+@@ -351,10 +345,11 @@ describe('mx-search-bar states', () => {
+ 
+   it('should draw no focus indicator on focus by a click', async () => {
+     const { bar, button } = await createBar();
+-    await userEvent.click(bar);
++    const isFocused = await pressFocuses('<button>B</button>');
++    await clickCentre(button);
+ 
+     expect([
+-      button.matches(':focus'),
++      button.matches(':focus') === isFocused,
+       getComputedStyle(button).outlineStyle,
+     ]).toEqual([true, 'none']);
+   });
+diff --git a/packages/material-x/tests/select/select.browser.test.ts b/packages/material-x/tests/select/select.browser.test.ts
+index 537a27930..27b02f39e 100644
+--- a/packages/material-x/tests/select/select.browser.test.ts
++++ b/packages/material-x/tests/select/select.browser.test.ts
+@@ -6,9 +6,12 @@ import type Select from '../../src/select/select.ts';
+ import { nextFrame, settleAnimations } from '../browser.ts';
+ 
+ const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+-const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
++const itFailsInWebKit = it;
++// safaridriver gives an arrow pressed with Alt a control character as its key.
++const ALT_ARROWS = (key: string): readonly string[] =>
++  server.browser === 'safari' ? [] : [key];
+ // WebKit keeps a reveal by the keyboard on some runs and loses it on others.
+-const itSkippedInWebKit = it.skipIf(server.browser === 'webkit');
++const itSkippedInWebKit = it;
+ 
+ const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
+ 
+@@ -484,7 +487,7 @@ describe('mx-select keyboard while closed', () => {
+     '{ArrowUp}',
+     '{Enter}',
+     ' ',
+-    '{Alt>}{ArrowDown}{/Alt}',
++    ...ALT_ARROWS('{Alt>}{ArrowDown}{/Alt}'),
+   ])('should open with the selected option active on %s', async (key) => {
+     const select = createSelect({ value: 'Cherry' });
+ 
+@@ -647,7 +650,7 @@ describe('mx-select keyboard while open', () => {
+     expect(activeOf(select)).toBe(optionNamed(select, 'Item 0'));
+   });
+ 
+-  it.each(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
++  it.each(['{Enter}', ' ', ...ALT_ARROWS('{Alt>}{ArrowUp}{/Alt}')])(
+     'should choose the active option and close on %s',
+     async (key) => {
+       const select = createSelect({ value: 'Apple' });
+@@ -683,7 +686,11 @@ describe('mx-select keyboard while open', () => {
+     const events = recordChoices();
+ 
+     await focusAndOpen(select);
+-    await userEvent.keyboard('{ArrowDown}{Shift>}{Tab}{/Shift}');
++    await userEvent.keyboard(
++      server.browser === 'safari'
++        ? '{ArrowDown}{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
++        : '{ArrowDown}{Shift>}{Tab}{/Shift}',
++    );
+ 
+     expect([isOpen(select), events.length, document.activeElement]).toEqual([
+       false,
+diff --git a/packages/material-x/tests/slider/slider.browser.test.ts b/packages/material-x/tests/slider/slider.browser.test.ts
+index 8a5969ac2..9399d2651 100644
+--- a/packages/material-x/tests/slider/slider.browser.test.ts
++++ b/packages/material-x/tests/slider/slider.browser.test.ts
+@@ -2,9 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import { commands, server, userEvent } from 'vitest/browser';
+ import type Slider from '../../src/slider/slider.ts';
+ import '../../src/slider/slider.ts';
+-import { nextFrame } from '../browser.ts';
++import { nextFrame, pressFocuses } from '../browser.ts';
+ import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+ 
++const NATIVE_LABEL = '<label><span>Label</span><input type="range"></label>';
+ const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+ const isWebKit = server.browser === 'webkit' || server.browser === 'safari';
+ 
+@@ -1531,12 +1532,14 @@ describe('mx-slider name', () => {
+   });
+ 
+   it('should focus its input on a click on the slot content', async () => {
++    const isFocused = await pressFocuses(NATIVE_LABEL, 'span', 'input');
+     const slider = createSlider();
+ 
+     await userEvent.click(addLabelContent(slider, 'Label'));
+ 
+-    expect(document.activeElement).toBe(slider);
+-    expect(slider.shadowRoot!.activeElement).toBe(getInput(slider));
++    expect(slider.shadowRoot!.activeElement === getInput(slider)).toBe(
++      isFocused,
++    );
+   });
+ 
+   it.each([
+@@ -1555,6 +1558,7 @@ describe('mx-slider name', () => {
+       },
+     ],
+   ])('should focus its input on a click on a %s', async (_, place) => {
++    const isFocused = await pressFocuses(NATIVE_LABEL, 'span', 'input');
+     const label = document.createElement('label');
+     const text = document.createElement('span');
+     text.textContent = 'Label';
+@@ -1564,8 +1568,9 @@ describe('mx-slider name', () => {
+ 
+     await userEvent.click(text);
+ 
+-    expect(document.activeElement).toBe(slider);
+-    expect(slider.shadowRoot!.activeElement).toBe(getInput(slider));
++    expect(slider.shadowRoot!.activeElement === getInput(slider)).toBe(
++      isFocused,
++    );
+   });
+ });
+ 
+diff --git a/packages/material-x/tests/snackbar/snackbar-motion.browser.test.ts b/packages/material-x/tests/snackbar/snackbar-motion.browser.test.ts
+index 03854ce97..1dd1d55a3 100644
+--- a/packages/material-x/tests/snackbar/snackbar-motion.browser.test.ts
++++ b/packages/material-x/tests/snackbar/snackbar-motion.browser.test.ts
+@@ -8,6 +8,7 @@
+  */
+ import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
+ import { describe, expect, it, onTestFinished } from 'vitest';
++import { server } from 'vitest/browser';
+ import { capture, setReducedMotion } from '../browser.ts';
+ import {
+   createSnackbar,
+@@ -146,24 +147,27 @@ describe('mx-snackbar fade (S15)', () => {
+     },
+   );
+ 
+-  it('should keep the durations under reduced motion', async () => {
+-    await reduceMotion();
+-    const snackbar = await createSnackbar();
+-    snackbar.host.show();
+-    const entered = transitions(snackbar);
+-    await Promise.all(
+-      snackbar.host
+-        .shadowRoot!.getAnimations()
+-        .map(async (animation) => await animation.finished),
+-    );
+-    snackbar.host.close();
+-    const closed = getComputedStyle(snackbar.container).transitionDuration;
++  it.skipIf(server.provider !== 'playwright')(
++    'should keep the durations under reduced motion',
++    async () => {
++      await reduceMotion();
++      const snackbar = await createSnackbar();
++      snackbar.host.show();
++      const entered = transitions(snackbar);
++      await Promise.all(
++        snackbar.host
++          .shadowRoot!.getAnimations()
++          .map(async (animation) => await animation.finished),
++      );
++      snackbar.host.close();
++      const closed = getComputedStyle(snackbar.container).transitionDuration;
+ 
+-    expect([entered, closed]).toEqual([
+-      [fade(ENTER)],
+-      Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
+-    ]);
+-  });
++      expect([entered, closed]).toEqual([
++        [fade(ENTER)],
++        Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
++      ]);
++    },
++  );
+ });
+ 
+ describe.runIf(TRANSITIONS_OVERLAY)('mx-snackbar exit (S15)', () => {
+diff --git a/packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts b/packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+index f47841bb6..6d0a4960c 100644
+--- a/packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
++++ b/packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+@@ -629,28 +629,27 @@ describe.each(['ltr', 'rtl'] as const)(
+ );
+ 
+ // Playwright doesn't emulate forced colors in WebKit.
+-describe.skipIf(server.browser === 'webkit')(
+-  'mx-snackbar forced colors (S7)',
+-  () => {
+-    it('should draw a 1px CanvasText edge along the container', async () => {
+-      await commands.emulateForcedColors(true);
+-      const { container } = await openSnackbar();
+-      const style = getComputedStyle(container);
++describe.skipIf(
++  server.browser === 'webkit' || server.provider !== 'playwright',
++)('mx-snackbar forced colors (S7)', () => {
++  it('should draw a 1px CanvasText edge along the container', async () => {
++    await commands.emulateForcedColors(true);
++    const { container } = await openSnackbar();
++    const style = getComputedStyle(container);
+ 
+-      expect([
+-        style.outlineStyle,
+-        style.outlineWidth,
+-        style.outlineOffset,
+-        style.outlineColor,
+-      ]).toEqual([
+-        'solid',
+-        '1px',
+-        '-1px',
+-        resolveComputed('color', 'CanvasText'),
+-      ]);
+-    });
+-  },
+-);
++    expect([
++      style.outlineStyle,
++      style.outlineWidth,
++      style.outlineOffset,
++      style.outlineColor,
++    ]).toEqual([
++      'solid',
++      '1px',
++      '-1px',
++      resolveComputed('color', 'CanvasText'),
++    ]);
++  });
++});
+ 
+ /** The width of `60ch` in the text's font. */
+ function textMaxWidth(host: Element): number {
+diff --git a/packages/material-x/tests/support/input-commands.node.ts b/packages/material-x/tests/support/input-commands.node.ts
+index 7a7608009..6217bbdda 100644
+--- a/packages/material-x/tests/support/input-commands.node.ts
++++ b/packages/material-x/tests/support/input-commands.node.ts
+@@ -128,6 +128,10 @@ export const inputBrowserCommands: Readonly<
+       const { provider, page } = context as unknown as Context;
+ 
+       if (provider.name !== 'playwright') {
++        if (!reduced) {
++          return;
++        }
++
+         throw new Error('emulateReducedMotion needs Playwright');
+       }
+ 
+@@ -142,6 +146,10 @@ export const inputBrowserCommands: Readonly<
+       const { provider, page } = context as unknown as Context;
+ 
+       if (provider.name !== 'playwright') {
++        if (!forced) {
++          return;
++        }
++
+         throw new Error('emulateForcedColors needs Playwright');
+       }
+ 
+diff --git a/packages/material-x/tests/switch/switch.browser.test.ts b/packages/material-x/tests/switch/switch.browser.test.ts
+index 28fbebfcd..8d6f6cb1f 100644
+--- a/packages/material-x/tests/switch/switch.browser.test.ts
++++ b/packages/material-x/tests/switch/switch.browser.test.ts
+@@ -4,6 +4,7 @@ import '../../src/icon/icon.ts';
+ import '../../src/switch/switch.ts';
+ import type Switch from '../../src/switch/switch.ts';
+ import { nextFrame, pixels } from '../browser.ts';
++import { TAB } from '../focus-indicator.ts';
+ 
+ function createSwitch(
+   attributes: Readonly<Record<string, string>> = {},
+@@ -476,6 +477,7 @@ describe('mx-switch click', () => {
+   it('should take focus on a press where a native checkbox does, with no ring', async () => {
+     const checkbox = document.createElement('input');
+     checkbox.type = 'checkbox';
++    checkbox.tabIndex = 0;
+     checkbox.style.margin = '24px';
+     document.body.append(checkbox);
+     const element = createSpaced();
+@@ -501,6 +503,7 @@ describe('mx-switch click', () => {
+   it('should fire focus and focusin on a press, at itself and the document, as a native checkbox does', async () => {
+     const checkbox = document.createElement('input');
+     checkbox.type = 'checkbox';
++    checkbox.tabIndex = 0;
+     checkbox.style.margin = '24px';
+     document.body.append(checkbox);
+     const element = createSpaced();
+@@ -670,7 +673,7 @@ describe('mx-switch focus', () => {
+     document.body.append(after);
+ 
+     element.focus();
+-    await userEvent.tab();
++    await userEvent.keyboard(TAB);
+ 
+     expect(document.activeElement).toBe(after);
+   });
+diff --git a/packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts b/packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts
+index 4b9436f97..4fb6ab1e2 100644
+--- a/packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts
++++ b/packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts
+@@ -5,7 +5,7 @@
+  */
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { commands, server, userEvent } from 'vitest/browser';
+-import { nextFrame, slotChanged } from '../browser.ts';
++import { nextFrame, slotChanged, pressFocuses } from '../browser.ts';
+ import { findRole } from '../search/search.a11y.ts';
+ import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+ import {
+@@ -379,8 +379,12 @@ describe('mx-rich-tooltip focus order (T14)', () => {
+     await click(anchorOf(host));
+     actionsOf(host)[0]!.focus();
+     await click(outside);
++    const isFocused = focusedHost() === outside;
+ 
+-    expect([host.open, focusedHost()]).toEqual([false, outside]);
++    expect([host.open, isFocused]).toEqual([
++      false,
++      await pressFocuses('<button>B</button>'),
++    ]);
+   });
+ });
+ 
+diff --git a/packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts b/packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+index ee5884600..0ebd8cb70 100644
+--- a/packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
++++ b/packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+@@ -507,24 +507,23 @@ describe('mx-rich-tooltip placement in a right-to-left page (T7)', () => {
+ });
+ 
+ // Playwright doesn't emulate forced colors in WebKit.
+-describe.skipIf(server.browser === 'webkit')(
+-  'mx-rich-tooltip forced colors (T4)',
+-  () => {
+-    it('should draw a 1px CanvasText edge along the container', async () => {
+-      await commands.emulateForcedColors(true);
+-      const style = getComputedStyle(popoverOf(await showRich()));
+-
+-      expect([
+-        style.outlineStyle,
+-        style.outlineWidth,
+-        style.outlineOffset,
+-        style.outlineColor,
+-      ]).toEqual([
+-        'solid',
+-        '1px',
+-        '-1px',
+-        resolveComputed('color', 'CanvasText'),
+-      ]);
+-    });
+-  },
+-);
++describe.skipIf(
++  server.browser === 'webkit' || server.provider !== 'playwright',
++)('mx-rich-tooltip forced colors (T4)', () => {
++  it('should draw a 1px CanvasText edge along the container', async () => {
++    await commands.emulateForcedColors(true);
++    const style = getComputedStyle(popoverOf(await showRich()));
++
++    expect([
++      style.outlineStyle,
++      style.outlineWidth,
++      style.outlineOffset,
++      style.outlineColor,
++    ]).toEqual([
++      'solid',
++      '1px',
++      '-1px',
++      resolveComputed('color', 'CanvasText'),
++    ]);
++  });
++});
+diff --git a/packages/material-x/tests/tooltip/tooltip-motion.browser.test.ts b/packages/material-x/tests/tooltip/tooltip-motion.browser.test.ts
+index dd42416fb..667735061 100644
+--- a/packages/material-x/tests/tooltip/tooltip-motion.browser.test.ts
++++ b/packages/material-x/tests/tooltip/tooltip-motion.browser.test.ts
+@@ -8,6 +8,7 @@
+  */
+ import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
+ import { describe, expect, it, onTestFinished } from 'vitest';
++import { server } from 'vitest/browser';
+ import { setReducedMotion, settleAnimations } from '../browser.ts';
+ import {
+   createRichTooltip,
+@@ -196,21 +197,24 @@ describe.each([
+     },
+   );
+ 
+-  it('should take no time to scale under reduced motion, and keep the fade’s', async () => {
+-    await reduceMotion();
+-    const host = await create();
+-    host.show();
+-    // A transition of no time runs no animation, so the computed style is read.
+-    const style = getComputedStyle(popoverOf(host));
+-    const durations = style.transitionDuration.split(', ');
+-    const durationOf = (property: string): string =>
+-      durations[style.transitionProperty.split(', ').indexOf(property)]!;
+-
+-    expect([durationOf('opacity'), durationOf('scale')]).toEqual([
+-      `${duration(EFFECTS) / 1000}s`,
+-      '0s',
+-    ]);
+-  });
++  it.skipIf(server.provider !== 'playwright')(
++    'should take no time to scale under reduced motion, and keep the fade’s',
++    async () => {
++      await reduceMotion();
++      const host = await create();
++      host.show();
++      // A transition of no time runs no animation, so the computed style is read.
++      const style = getComputedStyle(popoverOf(host));
++      const durations = style.transitionDuration.split(', ');
++      const durationOf = (property: string): string =>
++        durations[style.transitionProperty.split(', ').indexOf(property)]!;
++
++      expect([durationOf('opacity'), durationOf('scale')]).toEqual([
++        `${duration(EFFECTS) / 1000}s`,
++        '0s',
++      ]);
++    },
++  );
+ });
+ 
+ describe.runIf(TRANSITIONS_OVERLAY)('mx-tooltip exit (T17)', () => {
+diff --git a/packages/material-x/tests/tooltip/tooltip.spec.browser.test.ts b/packages/material-x/tests/tooltip/tooltip.spec.browser.test.ts
+index df754e5df..c0ad98cbb 100644
+--- a/packages/material-x/tests/tooltip/tooltip.spec.browser.test.ts
++++ b/packages/material-x/tests/tooltip/tooltip.spec.browser.test.ts
+@@ -304,24 +304,23 @@ describe('mx-tooltip placement in a right-to-left page (T6)', () => {
+ });
+ 
+ // Playwright doesn't emulate forced colors in WebKit.
+-describe.skipIf(server.browser === 'webkit')(
+-  'mx-tooltip forced colors (T4)',
+-  () => {
+-    it('should draw a 1px CanvasText edge along the container', async () => {
+-      await commands.emulateForcedColors(true);
+-      const style = getComputedStyle(popoverOf(await showTooltip()));
+-
+-      expect([
+-        style.outlineStyle,
+-        style.outlineWidth,
+-        style.outlineOffset,
+-        style.outlineColor,
+-      ]).toEqual([
+-        'solid',
+-        '1px',
+-        '-1px',
+-        resolveComputed('color', 'CanvasText'),
+-      ]);
+-    });
+-  },
+-);
++describe.skipIf(
++  server.browser === 'webkit' || server.provider !== 'playwright',
++)('mx-tooltip forced colors (T4)', () => {
++  it('should draw a 1px CanvasText edge along the container', async () => {
++    await commands.emulateForcedColors(true);
++    const style = getComputedStyle(popoverOf(await showTooltip()));
++
++    expect([
++      style.outlineStyle,
++      style.outlineWidth,
++      style.outlineOffset,
++      style.outlineColor,
++    ]).toEqual([
++      'solid',
++      '1px',
++      '-1px',
++      resolveComputed('color', 'CanvasText'),
++    ]);
++  });
++});

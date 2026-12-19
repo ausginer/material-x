@@ -1,0 +1,390 @@
+# Probe: ../probes/field-mirror.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, 2026-12-17, one at a time.
+# Each line: the pixels that differ between the left-to-right field and the mirror image of the right-to-left one, by more than 48 of 255 in a channel,
+# with the repair (69d081abc) | with the three sheets as at 3b6e73927 | whether the left-to-right field paints the same bytes on both trees.
+# "error" drew no error: its left-to-right hash is that of the case without it, so it reads nothing more.
+# The select has no slot for the prefix, the suffix, the counter and the trailing icon.
+# "held half way" holds the label's and the gap's transitions. WebKit runs none of the gap's (#823), so there it holds the label's only.
+
+== chromium
+mx-text-field filled, rest, no slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-text-field filled, rest, lead: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-text-field filled, rest, every slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-text-field filled, value, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, value, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, every slot: 0 px differ, largest 0 | 260 px differ, x 81 to 120, largest 227 | ltr the same
+mx-text-field filled, focus, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, focus, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, focus, every slot: 0 px differ, largest 0 | 260 px differ, x 82 to 121, largest 227 | ltr the same
+mx-text-field filled, value, lead, shadow host: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, flipped: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, nested in the other direction: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, disabled: 0 px differ, largest 0 | 240 px differ, x 72 to 111, largest 95 | ltr the same
+mx-text-field filled, value, lead, error: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, held half way: 10 px differ, x 71 to 71, largest 53 | 264 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, no slot, held half way: 10 px differ, x 35 to 35, largest 53 | 264 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, value, lead, label of 200px: 0 px differ, largest 0 | 1300 px differ, x 72 to 271, largest 227 | ltr the same
+mx-text-field filled, value, lead, label of 500px: 0 px differ, largest 0 | 1625 px differ, x 72 to 196, largest 227 | ltr the same
+mx-text-field filled, value, lead, icon size 40px: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field outlined, rest, no slot: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, rest, lead: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, rest, every slot: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, value, no slot: 0 px differ, largest 13 | 92 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, every slot: 0 px differ, largest 13 | 816 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, no slot: 2 px differ, x 23 to 316, largest 54 | 90 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, lead: 2 px differ, x 23 to 316, largest 54 | 818 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, every slot: 2 px differ, x 23 to 316, largest 54 | 813 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, shadow host: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, flipped: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, nested in the other direction: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, disabled: 0 px differ, largest 0 | 720 px differ, x 36 to 147, largest 98 | ltr the same
+mx-text-field outlined, value, lead, error: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, held half way: 21 px differ, x 62 to 68, largest 62 | 837 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, no slot, held half way: 2 px differ, x 37 to 72, largest 62 | 117 px differ, x 20 to 319, largest 232 | ltr the same
+mx-text-field outlined, value, lead, label of 200px: 0 px differ, largest 13 | 3208 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, label of 500px: 0 px differ, largest 13 | 2581 px differ, x 20 to 232, largest 255 | ltr the same
+mx-text-field outlined, value, lead, icon size 40px: 0 px differ, largest 13 | 810 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field filled, rest, no slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-multiline-text-field filled, rest, lead: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-multiline-text-field filled, rest, every slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-multiline-text-field filled, value, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, every slot: 0 px differ, largest 0 | 260 px differ, x 81 to 120, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, every slot: 0 px differ, largest 0 | 260 px differ, x 82 to 121, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, shadow host: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, flipped: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, nested in the other direction: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, disabled: 0 px differ, largest 0 | 240 px differ, x 72 to 111, largest 95 | ltr the same
+mx-multiline-text-field filled, value, lead, error: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, held half way: 10 px differ, x 71 to 71, largest 53 | 264 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, no slot, held half way: 10 px differ, x 35 to 35, largest 53 | 264 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, label of 200px: 0 px differ, largest 0 | 1300 px differ, x 72 to 271, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, label of 500px: 0 px differ, largest 0 | 1625 px differ, x 72 to 196, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, icon size 40px: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field outlined, rest, no slot: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, rest, lead: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, rest, every slot: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, value, no slot: 0 px differ, largest 13 | 92 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, every slot: 0 px differ, largest 13 | 816 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, no slot: 2 px differ, x 23 to 316, largest 54 | 90 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, lead: 2 px differ, x 23 to 316, largest 54 | 818 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, every slot: 2 px differ, x 23 to 316, largest 54 | 813 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, shadow host: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, flipped: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, nested in the other direction: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, disabled: 0 px differ, largest 0 | 720 px differ, x 36 to 147, largest 98 | ltr the same
+mx-multiline-text-field outlined, value, lead, error: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, held half way: 21 px differ, x 62 to 68, largest 62 | 837 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, no slot, held half way: 2 px differ, x 37 to 72, largest 62 | 117 px differ, x 20 to 319, largest 232 | ltr the same
+mx-multiline-text-field outlined, value, lead, label of 200px: 0 px differ, largest 13 | 3208 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, label of 500px: 0 px differ, largest 13 | 2581 px differ, x 20 to 232, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, icon size 40px: 0 px differ, largest 13 | 810 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select filled, rest, no slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-select filled, rest, lead: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-select filled, rest, every slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-select filled, value, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, value, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, every slot: 0 px differ, largest 0 | 260 px differ, x 94 to 133, largest 227 | ltr the same
+mx-select filled, focus, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, focus, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, focus, every slot: 0 px differ, largest 0 | 260 px differ, x 94 to 133, largest 227 | ltr the same
+mx-select filled, value, lead, shadow host: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, flipped: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, nested in the other direction: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, disabled: 0 px differ, largest 0 | 240 px differ, x 72 to 111, largest 95 | ltr the same
+mx-select filled, value, lead, error: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, held half way: 10 px differ, x 71 to 71, largest 53 | 264 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, no slot, held half way: 10 px differ, x 35 to 35, largest 53 | 264 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, value, lead, label of 200px: 0 px differ, largest 0 | 1300 px differ, x 72 to 271, largest 227 | ltr the same
+mx-select filled, value, lead, label of 500px: 0 px differ, largest 0 | 1625 px differ, x 72 to 196, largest 227 | ltr the same
+mx-select filled, value, lead, icon size 40px: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select outlined, rest, no slot: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, rest, lead: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, rest, every slot: 0 px differ, largest 13 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, value, no slot: 0 px differ, largest 13 | 92 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, every slot: 0 px differ, largest 13 | 816 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, no slot: 2 px differ, x 23 to 316, largest 54 | 90 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, lead: 2 px differ, x 23 to 316, largest 54 | 818 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, every slot: 2 px differ, x 23 to 316, largest 54 | 813 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, shadow host: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, flipped: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, nested in the other direction: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, disabled: 0 px differ, largest 0 | 720 px differ, x 36 to 147, largest 98 | ltr the same
+mx-select outlined, value, lead, error: 0 px differ, largest 13 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, held half way: 21 px differ, x 62 to 68, largest 62 | 837 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, no slot, held half way: 2 px differ, x 37 to 72, largest 62 | 117 px differ, x 20 to 319, largest 232 | ltr the same
+mx-select outlined, value, lead, label of 200px: 0 px differ, largest 13 | 3208 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, label of 500px: 0 px differ, largest 13 | 2581 px differ, x 20 to 232, largest 255 | ltr the same
+mx-select outlined, value, lead, icon size 40px: 0 px differ, largest 13 | 810 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+
+== firefox
+mx-text-field filled, rest, no slot: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-text-field filled, rest, lead: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-text-field filled, rest, every slot: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-text-field filled, value, no slot: 0 px differ, largest 1 | 240 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, value, lead: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, every slot: 32 px differ, x 81 to 93, largest 226 | 272 px differ, x 81 to 120, largest 227 | ltr the same
+mx-text-field filled, focus, no slot: 0 px differ, largest 1 | 240 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, focus, lead: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, focus, every slot: 0 px differ, largest 1 | 240 px differ, x 82 to 121, largest 227 | ltr the same
+mx-text-field filled, value, lead, shadow host: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, flipped: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, nested in the other direction: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, disabled: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 95 | ltr the same
+mx-text-field filled, value, lead, error: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, held half way: 0 px differ, largest 1 | 242 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, no slot, held half way: 0 px differ, largest 1 | 242 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, value, lead, label of 200px: 0 px differ, largest 1 | 1200 px differ, x 72 to 271, largest 227 | ltr the same
+mx-text-field filled, value, lead, label of 500px: 0 px differ, largest 1 | 1500 px differ, x 72 to 196, largest 227 | ltr the same
+mx-text-field filled, value, lead, icon size 40px: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field outlined, rest, no slot: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, rest, lead: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, rest, every slot: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, value, no slot: 0 px differ, largest 6 | 88 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, every slot: 0 px differ, largest 6 | 757 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, no slot: 0 px differ, largest 9 | 92 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, lead: 0 px differ, largest 9 | 764 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, every slot: 0 px differ, largest 9 | 758 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, shadow host: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, flipped: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, nested in the other direction: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, disabled: 0 px differ, largest 1 | 720 px differ, x 36 to 147, largest 98 | ltr the same
+mx-text-field outlined, value, lead, error: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, held half way: 0 px differ, largest 6 | 738 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, no slot, held half way: 0 px differ, largest 6 | 90 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, label of 200px: 0 px differ, largest 6 | 2965 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, label of 500px: 0 px differ, largest 6 | 2384 px differ, x 20 to 232, largest 255 | ltr the same
+mx-text-field outlined, value, lead, icon size 40px: 0 px differ, largest 6 | 750 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field filled, rest, no slot: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-multiline-text-field filled, rest, lead: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-multiline-text-field filled, rest, every slot: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-multiline-text-field filled, value, no slot: 0 px differ, largest 1 | 240 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, every slot: 32 px differ, x 81 to 93, largest 226 | 272 px differ, x 81 to 120, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, no slot: 0 px differ, largest 1 | 240 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, lead: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, every slot: 0 px differ, largest 1 | 240 px differ, x 82 to 121, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, shadow host: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, flipped: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, nested in the other direction: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, disabled: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 95 | ltr the same
+mx-multiline-text-field filled, value, lead, error: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, held half way: 0 px differ, largest 1 | 242 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, no slot, held half way: 0 px differ, largest 1 | 242 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, label of 200px: 0 px differ, largest 1 | 1200 px differ, x 72 to 271, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, label of 500px: 0 px differ, largest 1 | 1500 px differ, x 72 to 196, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, icon size 40px: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field outlined, rest, no slot: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, rest, lead: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, rest, every slot: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, value, no slot: 0 px differ, largest 6 | 88 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, every slot: 0 px differ, largest 6 | 757 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, no slot: 0 px differ, largest 9 | 92 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, lead: 0 px differ, largest 9 | 764 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, every slot: 0 px differ, largest 9 | 758 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, shadow host: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, flipped: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, nested in the other direction: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, disabled: 0 px differ, largest 1 | 720 px differ, x 36 to 147, largest 98 | ltr the same
+mx-multiline-text-field outlined, value, lead, error: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, held half way: 0 px differ, largest 6 | 738 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, no slot, held half way: 0 px differ, largest 6 | 90 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, label of 200px: 0 px differ, largest 6 | 2965 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, label of 500px: 0 px differ, largest 6 | 2384 px differ, x 20 to 232, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, icon size 40px: 0 px differ, largest 6 | 750 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select filled, rest, no slot: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-select filled, rest, lead: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-select filled, rest, every slot: 0 px differ, largest 1 | 0 px differ, largest 1 | ltr the same
+mx-select filled, value, no slot: 0 px differ, largest 1 | 240 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, value, lead: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, every slot: 0 px differ, largest 1 | 240 px differ, x 94 to 133, largest 227 | ltr the same
+mx-select filled, focus, no slot: 0 px differ, largest 1 | 240 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, focus, lead: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, focus, every slot: 0 px differ, largest 1 | 240 px differ, x 94 to 133, largest 227 | ltr the same
+mx-select filled, value, lead, shadow host: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, flipped: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, nested in the other direction: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, disabled: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 95 | ltr the same
+mx-select filled, value, lead, error: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, held half way: 0 px differ, largest 1 | 242 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, no slot, held half way: 0 px differ, largest 1 | 242 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, value, lead, label of 200px: 0 px differ, largest 1 | 1200 px differ, x 72 to 271, largest 227 | ltr the same
+mx-select filled, value, lead, label of 500px: 0 px differ, largest 1 | 1500 px differ, x 72 to 196, largest 227 | ltr the same
+mx-select filled, value, lead, icon size 40px: 0 px differ, largest 1 | 240 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select outlined, rest, no slot: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, rest, lead: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, rest, every slot: 0 px differ, largest 6 | 40 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, value, no slot: 0 px differ, largest 6 | 88 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, every slot: 0 px differ, largest 6 | 757 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, no slot: 0 px differ, largest 9 | 92 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, lead: 0 px differ, largest 9 | 764 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, every slot: 0 px differ, largest 9 | 758 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, shadow host: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, flipped: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, nested in the other direction: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, disabled: 0 px differ, largest 1 | 720 px differ, x 36 to 147, largest 98 | ltr the same
+mx-select outlined, value, lead, error: 0 px differ, largest 6 | 760 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, held half way: 0 px differ, largest 6 | 738 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, no slot, held half way: 0 px differ, largest 6 | 90 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, label of 200px: 0 px differ, largest 6 | 2965 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, label of 500px: 0 px differ, largest 6 | 2384 px differ, x 20 to 232, largest 255 | ltr the same
+mx-select outlined, value, lead, icon size 40px: 0 px differ, largest 6 | 750 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+
+== webkit
+mx-text-field filled, rest, no slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-text-field filled, rest, lead: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-text-field filled, rest, every slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-text-field filled, value, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, value, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, every slot: 0 px differ, largest 0 | 260 px differ, x 81 to 120, largest 227 | ltr the same
+mx-text-field filled, focus, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, focus, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, focus, every slot: 0 px differ, largest 0 | 260 px differ, x 82 to 121, largest 227 | ltr the same
+mx-text-field filled, value, lead, shadow host: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, flipped: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, nested in the other direction: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, disabled: 0 px differ, largest 0 | 220 px differ, x 72 to 111, largest 95 | ltr the same
+mx-text-field filled, value, lead, error: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, held half way: 0 px differ, largest 0 | 264 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, no slot, held half way: 0 px differ, largest 0 | 264 px differ, x 36 to 75, largest 227 | ltr the same
+mx-text-field filled, value, lead, label of 200px: 0 px differ, largest 0 | 1300 px differ, x 72 to 271, largest 227 | ltr the same
+mx-text-field filled, value, lead, label of 500px: 0 px differ, largest 0 | 1625 px differ, x 72 to 196, largest 227 | ltr the same
+mx-text-field filled, value, lead, icon size 40px: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-text-field filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field outlined, rest, no slot: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, rest, lead: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, rest, every slot: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-text-field outlined, value, no slot: 0 px differ, largest 4 | 94 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, every slot: 0 px differ, largest 4 | 817 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, no slot: 0 px differ, largest 6 | 101 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, lead: 0 px differ, largest 9 | 826 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, focus, every slot: 0 px differ, largest 9 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, shadow host: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, flipped: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, nested in the other direction: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, disabled: 0 px differ, largest 1 | 780 px differ, x 36 to 147, largest 98 | ltr the same
+mx-text-field outlined, value, lead, error: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, held half way: 0 px differ, largest 4 | 761 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, no slot, held half way: 0 px differ, largest 4 | 114 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, label of 200px: 0 px differ, largest 4 | 3209 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, label of 500px: 0 px differ, largest 4 | 2581 px differ, x 20 to 232, largest 255 | ltr the same
+mx-text-field outlined, value, lead, icon size 40px: 0 px differ, largest 4 | 812 px differ, x 20 to 319, largest 255 | ltr the same
+mx-text-field outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-text-field outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field filled, rest, no slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-multiline-text-field filled, rest, lead: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-multiline-text-field filled, rest, every slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-multiline-text-field filled, value, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, every slot: 0 px differ, largest 0 | 260 px differ, x 81 to 120, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, focus, every slot: 0 px differ, largest 0 | 260 px differ, x 82 to 121, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, shadow host: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, flipped: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, nested in the other direction: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, disabled: 0 px differ, largest 0 | 220 px differ, x 72 to 111, largest 95 | ltr the same
+mx-multiline-text-field filled, value, lead, error: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, held half way: 0 px differ, largest 0 | 264 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, no slot, held half way: 0 px differ, largest 0 | 264 px differ, x 36 to 75, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, label of 200px: 0 px differ, largest 0 | 1300 px differ, x 72 to 271, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, label of 500px: 0 px differ, largest 0 | 1625 px differ, x 72 to 196, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, icon size 40px: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-multiline-text-field filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field outlined, rest, no slot: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, rest, lead: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, rest, every slot: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-multiline-text-field outlined, value, no slot: 0 px differ, largest 4 | 94 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, every slot: 0 px differ, largest 4 | 817 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, no slot: 0 px differ, largest 6 | 101 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, lead: 0 px differ, largest 9 | 826 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, focus, every slot: 0 px differ, largest 9 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, shadow host: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, flipped: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, nested in the other direction: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, disabled: 0 px differ, largest 1 | 780 px differ, x 36 to 147, largest 98 | ltr the same
+mx-multiline-text-field outlined, value, lead, error: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, held half way: 0 px differ, largest 4 | 761 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, no slot, held half way: 0 px differ, largest 4 | 114 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, label of 200px: 0 px differ, largest 4 | 3209 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, label of 500px: 0 px differ, largest 4 | 2581 px differ, x 20 to 232, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, icon size 40px: 0 px differ, largest 4 | 812 px differ, x 20 to 319, largest 255 | ltr the same
+mx-multiline-text-field outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-multiline-text-field outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select filled, rest, no slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-select filled, rest, lead: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-select filled, rest, every slot: 0 px differ, largest 0 | 0 px differ, largest 0 | ltr the same
+mx-select filled, value, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, value, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, every slot: 0 px differ, largest 0 | 260 px differ, x 94 to 133, largest 227 | ltr the same
+mx-select filled, focus, no slot: 0 px differ, largest 0 | 260 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, focus, lead: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, focus, every slot: 0 px differ, largest 0 | 260 px differ, x 94 to 133, largest 227 | ltr the same
+mx-select filled, value, lead, shadow host: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, flipped: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, nested in the other direction: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, disabled: 0 px differ, largest 0 | 220 px differ, x 72 to 111, largest 95 | ltr the same
+mx-select filled, value, lead, error: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, held half way: 0 px differ, largest 0 | 264 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, no slot, held half way: 0 px differ, largest 0 | 264 px differ, x 36 to 75, largest 227 | ltr the same
+mx-select filled, value, lead, label of 200px: 0 px differ, largest 0 | 1300 px differ, x 72 to 271, largest 227 | ltr the same
+mx-select filled, value, lead, label of 500px: 0 px differ, largest 0 | 1625 px differ, x 72 to 196, largest 227 | ltr the same
+mx-select filled, value, lead, icon size 40px: 0 px differ, largest 0 | 260 px differ, x 72 to 111, largest 227 | ltr the same
+mx-select filled, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select filled, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select outlined, rest, no slot: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, rest, lead: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, rest, every slot: 0 px differ, largest 4 | 42 px differ, x 20 to 319, largest 147 | ltr the same
+mx-select outlined, value, no slot: 0 px differ, largest 4 | 94 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, every slot: 0 px differ, largest 4 | 817 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, no slot: 0 px differ, largest 6 | 101 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, lead: 0 px differ, largest 9 | 826 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, focus, every slot: 0 px differ, largest 9 | 820 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, shadow host: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, flipped: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, nested in the other direction: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, disabled: 0 px differ, largest 1 | 780 px differ, x 36 to 147, largest 98 | ltr the same
+mx-select outlined, value, lead, error: 0 px differ, largest 4 | 822 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, held half way: 0 px differ, largest 4 | 761 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, no slot, held half way: 0 px differ, largest 4 | 114 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, label of 200px: 0 px differ, largest 4 | 3209 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, label of 500px: 0 px differ, largest 4 | 2581 px differ, x 20 to 232, largest 255 | ltr the same
+mx-select outlined, value, lead, icon size 40px: 0 px differ, largest 4 | 812 px differ, x 20 to 319, largest 255 | ltr the same
+mx-select outlined, value, lead, text: text, no mirror read | text, no mirror read | ltr the same
+mx-select outlined, rest, lead, text: text, no mirror read | text, no mirror read | ltr the same

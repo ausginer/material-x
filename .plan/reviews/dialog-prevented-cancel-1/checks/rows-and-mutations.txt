@@ -1,0 +1,162 @@
+Readings of the feature proof of #842, at 02c3f057012604b1b4e88998ebf0ba4288365668, 2026-12-17.
+Local runs: aube exec just test, in packages/material-x of slot e, one engine at a time, in Playwright's browsers. Not Safari.
+The review's probe is ../probes/review.browser.test.ts.txt. Each mutation is removed after its run.
+
+== verify run 50069893026, its jobs' logs: the dialog's files
+✓  browser/material-x (chromium)  tests/dialog/dialog.browser.test.ts (52 tests) 7208ms
+✓  browser/material-x (chromium)  tests/dialog/dialog-motion.browser.test.ts (5 tests | 1 skipped) 952ms
+✓  spec/material-x (chromium)  tests/dialog/dialog.spec.browser.test.ts (49 tests) 14145ms
+✓  visual/material-x (chromium)  tests/dialog/dialog.visual.browser.test.ts (8 tests) 2155ms
+Test Files  380 passed (380)
+Tests  13549 passed | 33 skipped (13582)
+✓  browser/material-x/firefox (firefox)  tests/dialog/dialog.browser.test.ts (52 tests | 4 skipped) 5635ms
+✓  browser/material-x/firefox (firefox)  tests/dialog/dialog-motion.browser.test.ts (5 tests | 2 skipped) 929ms
+✓  spec/material-x/firefox (firefox)  tests/dialog/dialog.spec.browser.test.ts (49 tests) 16165ms
+Test Files  271 passed | 1 skipped (272)
+Tests  10702 passed | 12 expected fail | 449 skipped (11163)
+✓  browser/material-x/webkit (webkit)  tests/dialog/dialog.browser.test.ts (52 tests | 3 skipped) 6591ms
+✓  browser/material-x/webkit (webkit)  tests/dialog/dialog-motion.browser.test.ts (5 tests | 2 skipped) 700ms
+✓  spec/material-x/webkit (webkit)  tests/dialog/dialog.spec.browser.test.ts (49 tests | 2 skipped) 15014ms
+Test Files  270 passed | 2 skipped (272)
+Tests  10459 passed | 704 skipped (11163)
+
+== Chromium, unmutated: tests/dialog/dialog
+Test Files  3 passed (3)
+Tests  105 passed | 1 skipped (106)
+
+== chromium
+-- the new row alone (-t 835)
+✓ |browser (chromium)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 347ms
+Test Files  1 passed (1)
+Tests  1 passed | 51 skipped (52)
+-- the review's probe, unmutated
+PROBE story closed at press 5
+✓ |browser (chromium)| tests/dialog/zz-review.browser.test.ts:55 > story, property 2: no question is left open once Escape has closed the form 702ms
+✓ |browser (chromium)| tests/dialog/zz-review.browser.test.ts:64 > story, property 3: opened again after Escape closed it, the first Escape opens the question 1019ms
+✓ |browser (chromium)| tests/dialog/zz-review.browser.test.ts:75 > story, property 3: Save ends the edits 1107ms
+✓ |browser (chromium)| tests/dialog/zz-review.browser.test.ts:75 > story, property 3: Discard ends the edits 1248ms
+PROBE snippet asked 4 times
+✓ |browser (chromium)| tests/dialog/zz-review.browser.test.ts:93 > the page: the code of unsavedSnippet leaves no question open and keeps the edits 696ms
+Tests  5 passed (5)
+-- mutation 1: dialog.ts, the host's cancel always cancelable (dialog.browser.test.ts)
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 813ms
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+Tests  1 failed | 51 passed (52)
+-- mutation 2: dialog.ts drops the event.preventDefault() of its cancel listener (dialog.browser.test.ts)
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 291ms
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 181ms
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 184ms
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:322 > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented 170ms
+AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+Tests  4 failed | 48 passed (52)
+-- mutation 3: the story asks without event.cancelable (the review's probe)
+× |browser (chromium)| tests/dialog/zz-review.browser.test.ts:55 > story, property 2: no question is left open once Escape has closed the form 618ms
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+Tests  1 failed | 4 passed (5)
+-- mutation 4: the story's close listener forgets the edits each time (the review's probe)
+× |browser (chromium)| tests/dialog/zz-review.browser.test.ts:64 > story, property 3: opened again after Escape closed it, the first Escape opens the question 567ms
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+Tests  1 failed | 4 passed (5)
+-- mutation 5: the page's unsavedSnippet asks without event.cancelable (the review's probe)
+× |browser (chromium)| tests/dialog/zz-review.browser.test.ts:93 > the page: the code of unsavedSnippet leaves no question open and keeps the edits 612ms
+AssertionError: expected [ false, true, true, [ 'a' ] ] to deeply equal [ false, false, true, [ 'a' ] ]
+Tests  1 failed | 4 passed (5)
+-- the architect's probe mx-dialog.browser.test.ts.txt, each case run alone, so in a new document
+PROBE answer none, typing false, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+PROBE answer none, typing true, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+PROBE answer Escape, typing false, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+PROBE answer Escape, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+
+== firefox
+-- the new row alone (-t 835)
+✓ |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 363ms
+Test Files  1 passed (1)
+Tests  1 passed | 51 skipped (52)
+-- the review's probe, unmutated
+PROBE story closed at press 5
+✓ |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:55 > story, property 2: no question is left open once Escape has closed the form 568ms
+✓ |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:64 > story, property 3: opened again after Escape closed it, the first Escape opens the question 532ms
+✓ |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:75 > story, property 3: Save ends the edits 498ms
+✓ |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:75 > story, property 3: Discard ends the edits 518ms
+PROBE snippet asked 4 times
+✓ |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:93 > the page: the code of unsavedSnippet leaves no question open and keeps the edits 398ms
+Tests  5 passed (5)
+-- mutation 1: dialog.ts, the host's cancel always cancelable (dialog.browser.test.ts)
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 737ms
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+Tests  1 failed | 47 passed | 4 skipped (52)
+-- mutation 2: dialog.ts drops the event.preventDefault() of its cancel listener (dialog.browser.test.ts)
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 273ms
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 282ms
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 224ms
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:322 > mx-dialog light
+AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+Tests  4 failed | 44 passed | 4 skipped (52)
+-- mutation 3: the story asks without event.cancelable (the review's probe)
+× |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:55 > story, property 2: no question is left open once Escape has closed the form 1395ms
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+Tests  1 failed | 4 passed (5)
+-- mutation 4: the story's close listener forgets the edits each time (the review's probe)
+× |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:64 > story, property 3: opened again after Escape closed it, the first Escape opens the question 736ms
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+Tests  1 failed | 4 passed (5)
+-- mutation 5: the page's unsavedSnippet asks without event.cancelable (the review's probe)
+× |browser/firefox (firefox)| tests/dialog/zz-review.browser.test.ts:93 > the page: the code of unsavedSnippet leaves no question open and keeps the edits 551ms
+AssertionError: expected [ false, true, true, [ 'a' ] ] to deeply equal [ false, false, true, [ 'a' ] ]
+Tests  1 failed | 4 passed (5)
+-- the architect's probe mx-dialog.browser.test.ts.txt, each case run alone, so in a new document
+PROBE answer none, typing false, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+PROBE answer none, typing true, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+PROBE answer Escape, typing false, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+PROBE answer Escape, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+
+== webkit
+-- the new row alone (-t 835)
+✓ |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 360ms
+Test Files  1 passed (1)
+Tests  1 passed | 51 skipped (52)
+-- the review's probe, unmutated
+PROBE story closed at press 5
+✓ |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:55 > story, property 2: no question is left open once Escape has closed the form 689ms
+✓ |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:64 > story, property 3: opened again after Escape closed it, the first Escape opens the question 477ms
+✓ |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:75 > story, property 3: Save ends the edits 507ms
+✓ |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:75 > story, property 3: Discard ends the edits 532ms
+PROBE snippet asked 4 times
+✓ |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:93 > the page: the code of unsavedSnippet leaves no question open and keeps the edits 432ms
+Tests  5 passed (5)
+-- mutation 1: dialog.ts, the host's cancel always cancelable (dialog.browser.test.ts)
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 527ms
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+Tests  1 failed | 48 passed | 3 skipped (52)
+-- mutation 2: dialog.ts drops the event.preventDefault() of its cancel listener (dialog.browser.test.ts)
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 290ms
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 145ms
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835) 149ms
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:322 > mx-dialog light dismiss (D20) > should stay open when the host’s cancel i
+AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+Tests  4 failed | 45 passed | 3 skipped (52)
+-- mutation 3: the story asks without event.cancelable (the review's probe)
+× |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:55 > story, property 2: no question is left open once Escape has closed the form 723ms
+AssertionError: expected [ false, true ] to deeply equal [ false, false ]
+Tests  1 failed | 4 passed (5)
+-- mutation 4: the story's close listener forgets the edits each time (the review's probe)
+× |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:64 > story, property 3: opened again after Escape closed it, the first Escape opens the question 560ms
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+Tests  1 failed | 4 passed (5)
+-- mutation 5: the page's unsavedSnippet asks without event.cancelable (the review's probe)
+× |browser/webkit (webkit)| tests/dialog/zz-review.browser.test.ts:93 > the page: the code of unsavedSnippet leaves no question open and keeps the edits 522ms
+AssertionError: expected [ false, true, true, [ 'a' ] ] to deeply equal [ false, false, true, [ 'a' ] ]
+Tests  1 failed | 4 passed (5)
+-- the architect's probe mx-dialog.browser.test.ts.txt, each case run alone, so in a new document
+PROBE answer none, typing false, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+PROBE answer none, typing true, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+PROBE answer Escape, typing false, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+PROBE answer Escape, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+
+== The built Storybook (just docs-build), in Chromium
+CANCEL ROW "cancel\tFired before a close request closes the dialog. Prevent it to keep the dialog open. The browser can close the dialog on an Escape whatever the page does, such as after the page has prevented an earlier one, and cancelable is then false."
+ERRORS []
+STORY [form, question] after each Escape [[true,true],[true,false],[true,true],[true,false],[false,false]] reopened, first Escape [true,true]

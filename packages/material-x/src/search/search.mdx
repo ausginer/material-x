@@ -157,7 +157,7 @@ The `lead` and `trail` slots take the header's actions: a search icon, or a back
 ## Opening and closing
 
 - Opening focuses the field and makes the page outside the view inert.
-- Escape and `close()` close the view, and so does a click on the scrim of a docked view. The text stays.
+- Escape and `close()` close the view, and so does a click on the scrim of a docked view. The text stays. In Safari, a click on the scrim closes the view from 27.3. Before that, the click does nothing.
 - Closing returns focus to the element that had it when the view opened, and fires `close`. A view opened by a shortcut returns focus to where the user was. A page that wants the bar focused focuses it on `close`:
 
 <Source code={closeSnippet} language="js" />

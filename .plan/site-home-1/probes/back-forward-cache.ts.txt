@@ -1,0 +1,42 @@
+// Saved as text. The architect's probe of Chromium's back/forward cache, which Playwright turns off,
+// 2026-12-16. Run with node: back-forward-cache.ts <build> <label>
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/workspaces/worktrees/b/packages/site/package.json')('playwright') as typeof import('playwright');
+import { serveSite } from '/workspaces/worktrees/b/packages/site/tests/support/serve.ts';
+import { refuseOtherOrigins } from '/workspaces/worktrees/b/packages/site/tests/support/snapshot.ts';
+const [dist, label] = process.argv.slice(2);
+const server = await serveSite(dist!);
+for (const cache of [true, false]) {
+  const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: cache ? ['--disable-back-forward-cache'] : [] });
+  for (const path of ['roadmap/', 'spec/', '']) {
+    const context = await b.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+    await refuseOtherOrigins(context, server.url);
+    const page = await context.newPage();
+    await page.addInitScript(() => { addEventListener('pageshow', (e) => { (window as any).__p = e.persisted; }); });
+    const read = () => page.evaluate(() => ({
+      persisted: (window as any).__p,
+      primary: getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim(),
+      scheme: document.documentElement.dataset['scheme'] ?? 'system', surface: getComputedStyle(document.body).backgroundColor,
+      topSwitch: document.querySelector('mx-switch-icon-button')?.hasAttribute('checked'),
+      storedSeed: JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}').seed, storedScheme: localStorage.getItem('mx-site-scheme'),
+    }));
+    await page.goto(server.url + path); await page.waitForTimeout(900);
+    await page.goto(server.url + 'components/');
+    await page.locator('mx-icon-button.palette').click();
+    await page.locator('#picker input[value="coral"]').click();
+    await page.locator('#picker mx-switch').click();
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { history.back(); }); await page.waitForTimeout(1500);
+    console.log(label, 'cache', cache ? 'on ' : 'off', 'back to /' + path, JSON.stringify(await read()));
+    if (cache && path === 'roadmap/') {
+      // A press of the top bar's switch on the restored page, then a reload.
+      await page.locator('mx-switch-icon-button').first().click(); await page.waitForTimeout(400);
+      console.log('   then the top bar switch pressed', JSON.stringify(await read()));
+      await page.reload(); await page.waitForTimeout(900);
+      console.log('   then a reload', JSON.stringify(await read()));
+    }
+    await context.close();
+  }
+  await b.close();
+}
+await server.close();

@@ -1,0 +1,117 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { capture, nextPaint, settleAnimations } from './browser.ts';
+
+// The feature proof's probe of #784 r2. Ran as packages/material-x/tests/zz-proof.browser.test.ts, with __SRC__ as 'before' (packages/material-x/src of 69d081abc) or 'after' (of c26921334).
+const BOX = 'style="display:inline-block;width:24px;height:24px;background:green"';
+const EXTRA: Record<string, string> = {
+  '': '', lead: '<span slot="lead" ' + BOX + '></span>', prefix: '<span slot="prefix">USD</span>', suffix: '<span slot="suffix">kg</span>', trail: '<span slot="trail" ' + BOX + '></span>',
+};
+EXTRA.all = EXTRA.lead! + EXTRA.prefix + EXTRA.suffix + EXTRA.trail;
+const MODES: Record<string, string> = { fit: 'width:1000px;display:flex;align-items:start', flexp: 'width:600px;display:flex;align-items:start', w300: 'width:300px', 'w233.3': 'width:233.3px' };
+const LABELS = ['Name', 'A rather long label that needs much room'];
+const SUPPORTS = ['', 'Supporting text', 'At least 8 characters', 'Zugangsberechtigungsnachweis', 'Use the address that you gave us in your first letter'];
+const COUNTERS = ['', '0/100', 'A counter of some words'];
+const VALUES = ['', 'Ann', 'Ann Smith-Jones of the Northern Department'];
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'];
+const round = (x: number) => Math.round(x * 100) / 100;
+const PART = ['input', 'label', 'support', 'counter', 'lead', 'prefix', 'suffix', 'trail'];
+const out = (name: string, data: unknown) => commands.writeFile('zz-out/' + name + '-__SRC__-' + server.browser + '.json', JSON.stringify(data));
+
+function markup(tag: string, variant: string, style: string, [l, s, c, v]: string[], html: string): string {
+  const isSelect = tag === 'mx-select';
+  return '<' + tag + ' ' + (variant === 'outlined' ? 'outlined' : '') + ' ' + (v ? 'value="' + v + '"' : '') + ' style="' + style + '"><span slot="label">' + l + '</span>' + (s ? '<span slot="support">' + s + '</span>' : '') + (c ? '<span slot="counter">' + c + '</span>' : '') + html + (isSelect ? '<mx-option value="' + (v || 'x') + '">' + (v || 'x') + '</mx-option>' : '') + '</' + tag + '>';
+}
+/** Each part's [inline start, inline end, top, height] from the host's inline start, whichever the direction. */
+function read(e: HTMLElement, dir: string) {
+  const h = e.getBoundingClientRect();
+  const rel = (n?: Element | null) => { const b = n?.getBoundingClientRect(); return !b ? null : [...(dir === 'rtl' ? [h.right - b.right, h.right - b.left] : [b.left - h.left, b.right - h.left]), b.top - h.top, b.height].map(round); };
+  return { w: round(h.width), h: round(h.height), ...Object.fromEntries(PART.map((p) => [p, rel(p === 'input' ? e.shadowRoot!.querySelector('.input') : e.querySelector('[slot=' + p + ']'))])) };
+}
+
+it('geometry', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const rows: unknown[] = [];
+  for (const dir of ['ltr', 'rtl']) for (const tag of TAGS) for (const variant of ['filled', 'outlined']) for (const [mode, css] of Object.entries(MODES)) for (const [extra, html] of Object.entries(EXTRA)) {
+    const isSelect = tag === 'mx-select';
+    if (isSelect && !['', 'lead'].includes(extra)) continue;
+    const keys: string[][] = [];
+    for (const l of LABELS) for (const s of SUPPORTS) for (const c of isSelect ? [''] : COUNTERS) for (const v of VALUES) keys.push([l, s, c, v]);
+    document.body.innerHTML = keys.map((k) => '<div dir="' + dir + '" style="' + css + '">' + markup(tag, variant, mode.startsWith('w') ? 'width:100%' : '', k, html) + (mode === 'flexp' ? '<p style="margin:0">' + 'Some words of a paragraph beside the field. '.repeat(8) + '</p>' : '') + '</div>').join('');
+    await nextPaint(); await nextPaint();
+    for (const a of document.getAnimations()) a.finish();
+    await nextPaint();
+    [...document.body.querySelectorAll<HTMLElement>(tag)].forEach((e, i) => { for (const a of e.shadowRoot!.getAnimations()) a.finish(); rows.push({ dir, tag, variant, mode, extra, k: keys[i], ...read(e, dir) }); });
+  }
+  await out('geometry', rows);
+}, 600000);
+
+it('typing, and a message that appears and goes', async () => {
+  const rows: unknown[] = [];
+  for (const dir of ['ltr', 'rtl']) for (const tag of TAGS) for (const variant of ['filled', 'outlined']) {
+    if (tag !== 'mx-select') for (const [width, support] of [['200px', 'At least 8 characters'], ['280px', 'As it is written in your passport']]) {
+      document.body.innerHTML = '<div dir="' + dir + '">' + markup(tag, variant, 'width:' + width, ['Name', support!, '', ''], '') + '</div>';
+      const e = document.querySelector<HTMLElement>(tag)!;
+      await nextPaint(); e.focus(); await nextPaint();
+      const seen: string[] = [];
+      for (const ch of 'Ann Smith-Jones of the N') { await userEvent.keyboard(ch); await nextPaint(); const r = read(e, dir) as any; const line = JSON.stringify([tag === 'mx-text-field' ? r.h : '-', r.support[0], r.support[1], r.support[3]]); if (seen.at(-1) !== line) seen.push(line); }
+      rows.push(['typing', dir, tag, variant, width, (e as any).value, seen]);
+    }
+    for (const extra of tag === 'mx-select' ? ['', 'lead'] : ['', 'lead', 'prefix', 'all']) for (const value of ['', 'Ann']) {
+      document.body.innerHTML = '<div dir="' + dir + '">' + markup(tag, variant, 'width:300px', ['Name', '', '', value], EXTRA[extra]!) + '</div>';
+      const e = document.querySelector<HTMLElement>(tag)!;
+      await nextPaint(); await settleAnimations(e);
+      const first = read(e, dir);
+      const s = document.createElement('span'); s.slot = 'support'; s.textContent = 'Zugangsberechtigungsnachweis'; e.append(s);
+      await nextPaint(); const shown = read(e, dir) as any;
+      s.remove(); await nextPaint(); const gone = read(e, dir);
+      const row = (r: any) => JSON.stringify(['input', 'label', 'lead', 'prefix', 'suffix', 'trail'].map((p) => r[p]));
+      rows.push(['message', dir, tag, variant, extra, value, row(first) === row(shown), JSON.stringify(first) === JSON.stringify(gone), (first as any).h, shown.h]);
+    }
+  }
+  await out('live', rows);
+}, 600000);
+
+it('pixels of the first row', async () => {
+  const rows: unknown[] = [];
+  for (const dir of ['ltr', 'rtl']) for (const tag of TAGS) for (const variant of ['filled', 'outlined']) for (const extra of tag === 'mx-select' ? ['', 'lead'] : ['', 'prefix', 'lead', 'all']) for (const value of ['', 'Ann']) {
+    const images: ImageData[] = [];
+    for (const [s, c] of [['', ''], ['Zugangsberechtigungsnachweis', tag === 'mx-select' ? '' : 'A counter of some words']]) {
+      document.body.innerHTML = '<div id="frame" dir="' + dir + '" style="box-sizing:border-box;width:340px;height:78px;padding:20px 20px 2px;overflow:hidden;background:white">' + markup(tag, variant, 'width:300px', ['Name', s!, c!, value], EXTRA[extra]!) + '</div>';
+      await nextPaint(); await settleAnimations(document.querySelector<HTMLElement>(tag)!);
+      images.push(await capture(document.querySelector<HTMLElement>('#frame')!));
+    }
+    const [a, b] = images as [ImageData, ImageData];
+    let n = 0; let max = 0;
+    for (let i = 0; i < a.data.length; i++) { const d = Math.abs(a.data[i]! - b.data[i]!); max = Math.max(max, d); if (d > 8) n++; }
+    rows.push([dir, tag, variant, extra, value, n, max]);
+  }
+  await out('pixels', rows);
+}, 600000);
+
+it('the parts, and a page that styles them', async () => {
+  const rows: unknown[] = [];
+  for (const rule of ['', 'padding-inline:0', 'padding-inline-start:0', 'padding-inline-start:40px', 'background:yellow', 'text-align:end', 'display:none', 'text-align:center']) for (const tag of TAGS) for (const part of tag === 'mx-select' ? ['support'] : ['support', 'counter']) for (const variant of ['filled', 'outlined']) for (const value of ['', 'Ann']) {
+    document.body.innerHTML = '<style>' + tag + '::part(' + part + '){' + rule + '}</style>' + markup(tag, variant, 'width:300px', ['Name', 'Supporting text', tag === 'mx-select' ? '' : '0/100', value], '');
+    await nextPaint();
+    const e = document.querySelector<HTMLElement>(tag)!; const h = e.getBoundingClientRect();
+    const b = e.shadowRoot!.querySelector('[part=' + part + ']')!.getBoundingClientRect();
+    const r = read(e, 'ltr') as any;
+    rows.push({ rule, tag, part, variant, value, box: [b.left - h.left, b.right - h.left, b.top - h.top, b.height].map(round), support: r.support, counter: r.counter, h: r.h });
+  }
+  await out('parts', rows);
+}, 600000);
+
+it.runIf(server.browser === 'chromium')('accessibility tree', async () => {
+  const rows: unknown[] = [];
+  for (const tag of TAGS) for (const [s, c] of [['', ''], ['Supporting text', ''], ['', '0/100'], ['Supporting text', '0/100']]) for (const state of ['', 'error', 'disabled']) for (const own of ['', 'aria-description="own"', 'aria-describedby="x"']) {
+    if (tag === 'mx-select' && c) continue;
+    document.body.innerHTML = '<p id="x">outer</p>' + markup(tag, 'filled', 'width:300px', ['Name', s!, c!, 'Ann'], EXTRA.all!).replace('<' + tag, '<' + tag + ' ' + state + ' ' + own);
+    await nextPaint();
+    rows.push([tag, s, c, state, own, await (commands as any).readAccessibilityTree(tag, true)]);
+  }
+  await out('ax', rows);
+}, 600000);

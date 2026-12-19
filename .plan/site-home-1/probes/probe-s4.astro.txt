@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+const snippets = [
+  ['HTML', '<script type="module">\n  import \'@ydinjs/material-x/button/button.js\';\n</script>\n\n<mx-button>Save</mx-button>'],
+  ['React', "import '@ydinjs/material-x/button/button.js';\n\nexport const Save = () => <mx-button>Save</mx-button>;"],
+  ['Vue', "<script setup>\nimport '@ydinjs/material-x/button/button.js';\n</script>\n\n<template><mx-button>Save</mx-button></template>"],
+];
+---
+
+<Page title="S4 probe" section="home">
+  <mx-tabs aria-label="Framework" class="probe-tabs">
+    {snippets.map(([label], i) => <mx-tab selected={i === 0 ? '' : undefined}>{label}</mx-tab>)}
+    {snippets.map(([label, code]) => (
+      <mx-tab-panel slot="panel" data-label={label}><pre><code>{code}</code></pre></mx-tab-panel>
+    ))}
+  </mx-tabs>
+  <mx-icon-button class="probe-copy" color="standard" aria-label="Copy code"><mx-icon>content_copy</mx-icon></mx-icon-button>
+  <div class="probe-renders"><mx-button>Save</mx-button></div>
+  <mx-link-card class="probe-tile" variant="filled" href="#">
+    <div inert><mx-button>Button</mx-button><mx-button color="tonal">Tonal</mx-button></div>
+    <p>Buttons</p>
+  </mx-link-card>
+  <script>
+    import '@ydinjs/material-x/tabs/tabs.js';
+    import '@ydinjs/material-x/tabs/tab.js';
+    import '@ydinjs/material-x/tabs/tab-panel.js';
+    import '@ydinjs/material-x/button/button.js';
+    import '@ydinjs/material-x/card/link-card.js';
+  </script>
+</Page>

@@ -1,0 +1,103 @@
+The implementer's witnesses for the rulings on #806's feature proof, on the tests of 1a1a2ab70, 2026-12-16, slot h, Chromium alone. Only the rows' lines are kept, without their times, and a repeated error line once. Each edit was applied alone and taken out again. The edits are those of ../../reviews/safari-triage-1/probes/mutations.txt, unless the section says otherwise. The probe is ../../reviews/safari-triage-1/probes/conditional-tag.browser.test.ts.txt; its last row has no tag.
+
+== The probe without an edit: every row runs
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:6 > own tag, no condition
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:7 > own tag, it.skipIf
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:8 > own tag, it.runIf
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:10 > describe tag > it.skipIf
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:11 > describe tag > it.skipIf.each 1
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:13 > describe.skipIf with tag > row
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:14 > fixed child without containment
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+== The probe with Safari simulated and without the hook's skip: the four rows with their own condition fail
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:6 > own tag, no condition
+ × |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:7 > own tag, it.skipIf
+   → emulateReducedMotion needs Playwright: only a row tagged 'playwright' can call it
+ × |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:8 > own tag, it.runIf
+ × |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:10 > describe tag > it.skipIf
+ × |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:11 > describe tag > it.skipIf.each 1
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:13 > describe.skipIf with tag > row
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:14 > fixed child without containment
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 2 skipped (7)
+
+== The probe with Safari simulated and the hook's condition on Safari taken as true: each tagged row is skipped, and the untagged row runs
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:6 > own tag, no condition
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:7 > own tag, it.skipIf
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:8 > own tag, it.runIf
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:10 > describe tag > it.skipIf
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:11 > describe tag > it.skipIf.each 1
+ ↓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:13 > describe.skipIf with tag > row
+ ✓ |browser (chromium)| tests/zz-conditional-tag.browser.test.ts:14 > fixed child without containment
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+
+== A press gives the package's elements no focus: tests/button/split-button, tests/menu/menu-anchor and tests/chip/chip.browser.test.ts. Shown: the rows that fail, and the rows with Escape
+ ✓ |browser (chromium)| tests/button/split-button.browser.test.ts:726 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+ × |browser (chromium)| tests/button/split-button.browser.test.ts:741 > mx-split-button menu > should focus the trailing button at Escape after a press, where a press focuses a native button
+   → expected { …(3) } to deeply equal { …(3) }
+ ✓ |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:63 > a menu opened from mx-button > should return focus into the button at Escape
+ × |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-button > should return focus into the button at Escape after a press, where a press focuses a native button
+ ✓ |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:63 > a menu opened from mx-icon-button > should return focus into the button at Escape
+ × |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-icon-button > should return focus into the button at Escape after a press, where a press focuses a native button
+ ✓ |browser (chromium)| tests/chip/chip.browser.test.ts:924 > mx-assist-chip menu > should return focus into the chip at Escape
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+ Test Files  3 failed (3)
+      Tests  4 failed | 188 passed (192)
+
+== A press focuses nothing, a native button included, as in Safari: the same edit, with every element as the package's. The same files and the same choice of rows
+ ✓ |browser (chromium)| tests/button/split-button.browser.test.ts:726 > mx-split-button menu > should collapse the trailing button and focus it at Escape
+ ✓ |browser (chromium)| tests/button/split-button.browser.test.ts:741 > mx-split-button menu > should focus the trailing button at Escape after a press, where a press focuses a native button
+ ✓ |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:63 > a menu opened from mx-button > should return focus into the button at Escape
+ ✓ |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-button > should return focus into the button at Escape after a press, where a press focuses a native button
+ ✓ |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:63 > a menu opened from mx-icon-button > should return focus into the button at Escape
+ ✓ |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-icon-button > should return focus into the button at Escape after a press, where a press focuses a native button
+ ✓ |browser (chromium)| tests/chip/chip.browser.test.ts:924 > mx-assist-chip menu > should return focus into the chip at Escape
+ ✓ |browser (chromium)| tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+ Test Files  3 passed (3)
+      Tests  192 passed (192)
+
+== clickCentre presses nothing: tests/chip/chip.browser.test.ts. Shown: the rows that fail
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:271 > mx-assist-chip activation > should fire click at a real click
+   → expected [] to deeply equal [ 'click' ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:300 > mx-assist-chip activation > should fire click at the host itself
+   → expected [] to deeply equal [ <mx-assist-chip></mx-assist-chip> ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:271 > mx-suggestion-chip activation > should fire click at a real click
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:300 > mx-suggestion-chip activation > should fire click at the host itself
+   → expected [] to deeply equal [ …(1) ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:271 > mx-filter-chip activation > should fire click, input, change at a real click
+   → expected [] to deeply equal [ 'click', 'input', 'change' ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:300 > mx-filter-chip activation > should fire click at the host itself
+   → expected [] to deeply equal [ <mx-filter-chip></mx-filter-chip> ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:271 > mx-input-chip activation > should fire click at a real click
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:300 > mx-input-chip activation > should fire click at the host itself
+   → expected [] to deeply equal [ Array(1) ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:397 > mx-filter-chip activation > should keep selected at a real click with selected false
+   → expected { log: [], selected: false } to deeply equal { …(2) }
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:397 > mx-filter-chip activation > should keep selected at a real click with selected true
+   → expected { log: [], selected: true } to deeply equal { …(2) }
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:419 > mx-filter-chip activation > should fire neither input nor change when a listener prevents the click
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:455 > mx-input-chip removal > should fire one remove at the host, which bubbles and is not cancelable, at a real click on the remove button
+   → expected [] to deeply equal [ { …(3) } ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:466 > mx-input-chip removal > should fire no click at the host at a real click on the remove button
+   → expected [] to deeply equal [ 'remove' ]
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:529 > mx-input-chip removal > should leave the chip in the document after remove
+   → expected { log: [], isConnected: true } to deeply equal { Object (log, isConnected) }
+ × |browser (chromium)| tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+   → expected { …(3) } to deeply equal { …(3) }
+ Test Files  1 failed (1)
+      Tests  15 failed | 94 passed (109)
+
+== verify: run 49830697320 on 5d3da9cca, and run 49853413816 on 1a1a2ab70, per file, from each file's summary line in the chromium, firefox and webkit jobs
+902 and 902 file lines, 1179 and 1179 skipped rows. browser/material-x is Chromium. The files whose number of rows, skipped rows or failed rows differs:
+browser/material-x/firefox tests/chip/chip.browser.test.ts: 108 rows, 6 skipped, 0 failed -> 109 rows, 6 skipped, 0 failed
+browser/material-x/firefox tests/button/split-button.browser.test.ts: 70 rows, 4 skipped, 0 failed -> 71 rows, 4 skipped, 0 failed
+browser/material-x/firefox tests/menu/menu-anchor.browser.test.ts: 10 rows, 0 skipped, 0 failed -> 12 rows, 0 skipped, 0 failed
+browser/material-x/webkit tests/chip/chip.browser.test.ts: 108 rows, 6 skipped, 0 failed -> 109 rows, 6 skipped, 0 failed
+browser/material-x/webkit tests/button/split-button.browser.test.ts: 70 rows, 4 skipped, 0 failed -> 71 rows, 4 skipped, 0 failed
+browser/material-x/webkit tests/menu/menu-anchor.browser.test.ts: 10 rows, 0 skipped, 0 failed -> 12 rows, 0 skipped, 0 failed
+browser/material-x tests/chip/chip.browser.test.ts: 108 rows, 0 skipped, 0 failed -> 109 rows, 0 skipped, 0 failed
+browser/material-x tests/button/split-button.browser.test.ts: 70 rows, 0 skipped, 0 failed -> 71 rows, 0 skipped, 0 failed
+browser/material-x tests/menu/menu-anchor.browser.test.ts: 10 rows, 0 skipped, 0 failed -> 12 rows, 0 skipped, 0 failed
