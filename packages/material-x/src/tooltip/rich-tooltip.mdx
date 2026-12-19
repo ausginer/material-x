@@ -95,8 +95,9 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 <Source code={newFeatureSnippet} language="js" />
 
-- `open` reads whether the tooltip is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that closes and shows again in the same task.
+- `open` reads whether the tooltip is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that shows again before the `close` has fired, in the same task or in a later one.
 - `show()` of a closed tooltip throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call `show()` from that popover's `toggle` listener instead.
+- A tooltip that shows while a press outside it is held, other than the long press on its anchor that shows it, closes when the press is released. For example, a press on a page button closes an open menu while the button is still held, so a tooltip that the menu's `toggle` listener shows closes at the release.
 - **Released Safari before 27.3** reads a transient tooltip's popover as `manual`: there, two tooltips can be open together, and Escape and a press outside don't close a transient one.
 
 ## Focus

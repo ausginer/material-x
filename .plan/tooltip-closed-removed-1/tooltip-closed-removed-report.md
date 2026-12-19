@@ -1,6 +1,6 @@
 # A tooltip that closes and is removed at once fires its `close`, and `show()` on an open snackbar never throws
 
-#840 r1, #812 r3 and #845 r0, decisions at `4f2ab9624`, on `material-x/tooltip-closed-removed-1`, with `main` at `8acce9fd8` merged in. #840's decision is `repo:RD-155` property 6, as its eighth amendment states it. #845's is `repo:RD-152` properties 4 and 10, which don't change. #812 names no decision.
+#840 r2, #812 r4 and #845 r0, decisions at `22f66383d`, on `material-x/tooltip-closed-removed-1`, with `main` at `8acce9fd8` merged in. #840's decision is `repo:RD-155` property 6, as its ninth amendment states it. #845's is `repo:RD-152` properties 4 and 10, which don't change. #812 names no decision.
 
 **The repairs.**
 
@@ -14,8 +14,11 @@
 
 **The documentation.**
 
-- The `@event close` of both tooltips and their pages name the two cases without a `close`.
+- The `@event close` of both tooltips and their pages name the two cases without a `close`: a tooltip that is removed from the document while open, and one that shows again before the `close` has fired, in the same task or in a later one. The comment on the popover's `toggle` listener in `useTooltipBehavior.ts` says that the platform merges the two `toggle` events in that case, in the same task or in a later one.
 - The JSDoc of `show()` of both tooltips and the snackbar says when a closed one throws an `InvalidStateError`. Their pages say it too, and name the other popover's `toggle` as the moment to call it.
+- The pages of both tooltips say that a tooltip that shows while a press outside it is held closes at the release, with a menu that a press on a page button closes as the example.
+
+**After the feature proof.** The first implementation, at `6c276289a`, read #840 r1 and #812 r3 at `4f2ab9624`, and limited the second case without a `close` to one task. The feature proof's `reviewer-1` and its first observation led to #840 r2, #812 r4 and `repo:RD-155`'s ninth amendment, which change only sentences. The sentences above follow them. No code, no row and no size row changes.
 
 **Size,** in Brotli bytes, from `.scripts/size-reading.ts`. _Before_ is the merge of `main`, `aea8da647`:
 

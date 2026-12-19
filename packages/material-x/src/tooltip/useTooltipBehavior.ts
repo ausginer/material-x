@@ -286,8 +286,9 @@ export function useTooltipBehavior(
     }
   });
   // The platform queues no `toggle` for a popover that is removed from the
-  // document while open, and merges those of a popover that closes and shows
-  // again in one task into one to `open`. Neither fires `close`.
+  // document while open. It merges the `toggle` events of a popover that shows
+  // again before the first has fired, in the same task or in a later one, into
+  // one to `open`. Neither fires `close`.
   popover.addEventListener('toggle', ({ newState }) => {
     if (newState === 'closed') {
       host.dispatchEvent(new Event('close'));

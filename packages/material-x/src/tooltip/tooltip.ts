@@ -57,8 +57,8 @@ export type TooltipCSSProperties = EmptyObject;
  * `position-try-fallbacks` and `margin`.
  *
  * @event close - Fired each time the tooltip closes, with two exceptions: a
- * tooltip that is removed from the document while open, and one that closes and
- * shows again in the same task.
+ * tooltip that is removed from the document while open, and one that shows
+ * again before the `close` has fired, in the same task or in a later one.
  */
 export default class Tooltip extends ControlledElement {
   readonly #control: TooltipControl;
