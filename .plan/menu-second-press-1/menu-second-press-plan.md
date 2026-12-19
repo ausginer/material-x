@@ -17,6 +17,8 @@ The [candidate](probes/candidate.patch.txt) is a change of `packages/material-x/
 
 **Dated 2026-12-17, after the feature proof:** [`repo:RD-188`](../decisions/RD-188.md) is amended, and the unit changes once more. The `focusout` listener starts the close with the note alone, and no longer asks whether an element takes the focus. The [readings](checks/tab-out.txt) ([probe](probes/tab-out.browser.test.ts.txt), [rows](probes/tab-out-rows.browser.test.ts.txt), [candidate](probes/tab-out.patch.txt)) have the cases. [The work after the feature proof](#the-work-after-the-feature-proof) lists what changes.
 
+**Dated 2026-12-19, after the recheck:** [`repo:RD-188`](../decisions/RD-188.md) is amended on proof-4, and the unit changes once more. A move of focus that a listener makes in the `keydown` of <kbd>Tab</kbd> no longer uses up the note, and the note ends once the close's task has read it. The [readings](checks/listener-moves-focus-in.txt) ([probe](probes/listener-moves-focus-in.browser.test.ts.txt), [candidate](probes/listener-moves-focus-in.patch.txt)) have the cases. [The work after the recheck](#the-work-after-the-recheck) lists what changes.
+
 In the three engines, `focusout` comes in the same task as the `keydown` of <kbd>Tab</kbd>. The design doesn't depend on that.
 
 ## Readings
@@ -60,3 +62,16 @@ Size: medium. No visual row changes, so the pull request needs no `record-baseli
 The JSDoc and `menu.mdx` don't change: their sentences on <kbd>Tab</kbd> are true with the change.
 
 **For the rows:** the frame needs its `load` before the press, and the row for <kbd>Tab</kbd> that leaves the page needs a page with nothing after the menu's button in the tab order.
+
+## The work after the recheck
+
+| Place | Change |
+| --- | --- |
+| `src/menu/menu.ts`, the `focusout` listener and the close's task | A move of focus during the dispatch of the <kbd>Tab</kbd>'s `keydown` leaves the note to the move that the <kbd>Tab</kbd> makes after it, and the close's task forgets the note that it has read, as `RD-188` property 1 says. The [candidate](probes/listener-moves-focus-in.patch.txt) reads the event's `eventPhase` |
+| `src/menu/menu.ts`, the comments of `tab` and `leaving` | Each says until when it holds the event. The recheck's observation on `leaving` is about one of them |
+| `tests/menu/menu.browser.test.ts` | The two rows that #786 adds in revision 5. No other row changes |
+| `RD-188`, the paragraph of the amendment of 2026-12-19 | Its status |
+
+The JSDoc and `menu.mdx` don't change: their sentences on <kbd>Tab</kbd> are true with the change. The pull request's description needn't name the case, because `main`'s `menu.ts` closes the menu there too.
+
+**For the rows:** the listener moves focus to the last element of the slotted content, because <kbd>Tab</kbd> from an earlier one moves focus inside the menu.

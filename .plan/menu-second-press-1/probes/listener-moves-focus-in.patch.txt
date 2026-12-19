@@ -1,0 +1,27 @@
+# The architect's candidate for the ruling on proof-4 of #841's recheck, against 3998fd234. The listener alone: the comments that it makes untrue are the unit's.
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index 6ae2fedca..66632ba7c 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -272,10 +272,20 @@ export default class Menu extends MenuConstructor {
+     // names it, whose `click` would open a closed menu again.
+     this.addEventListener('focusout', () => {
+       leaving = tab;
+-      tab = null;
++
++      // A move of focus by a listener of the Tab's keydown leaves the note to
++      // the move that the Tab makes after the dispatch.
++      if (tab?.eventPhase === Event.NONE) {
++        tab = null;
++      }
+ 
+       if (leaving) {
++        const note = leaving;
+         setTimeout(() => {
++          if (tab === note) {
++            tab = null;
++          }
++
+           // A script moved the focus when the page cancelled the Tab.
+           if (
+             leaving &&
