@@ -1,6 +1,6 @@
 # A button's own colour, size and shape win over its group's — plan
 
-**Planned 2026-12-19 by the architect, on `material-x/group-own-value-1`,** for #802 r1, decisions at `49d66c4c8`, requested by the coordinator. Read at `49d66c4c8`, which is `origin/main` `5c8e2e5b8` with the record commit of #802's registration. The finding's body is the contract, with `repo:RD-126` properties 4 and 5 as amended on this branch. This plan holds the readings, the design and the work list, and restates no property or witness. No decision is minted. The unit changes no public surface: `groupMembers`, `useChildren` and the receivers are package-internal (`RD-126` property 5), and the change of behaviour is what `RD-126` property 5 already requires. The design of the move and of the two classes is the proposal that the owner approved on 2026-12-16, with its second message of the same day. The coordinator relayed it from Mx Architect Explainer, and #802's properties 4 to 7 state it. _Amended 2026-12-19:_ since #802 r2, `repo:RD-194` is minted and the unit also changes the button family's public types, as [_The default keywords_](#the-default-keywords-amended-2026-12-19) says. _Amended again 2026-12-19:_ since #802 r3, `repo:RD-195` is minted and the unit also changes what the site's controls of the button family offer, as [_The site's controls_](#the-sites-controls-amended-2026-12-19) says.
+**Planned 2026-12-19 by the architect, on `material-x/group-own-value-1`,** for #802 r1, decisions at `49d66c4c8`, requested by the coordinator. Read at `49d66c4c8`, which is `origin/main` `5c8e2e5b8` with the record commit of #802's registration. The finding's body is the contract, with `repo:RD-126` properties 4 and 5 as amended on this branch. This plan holds the readings, the design and the work list, and restates no property or witness. No decision is minted. The unit changes no public surface: `groupMembers`, `useChildren` and the receivers are package-internal (`RD-126` property 5), and the change of behaviour is what `RD-126` property 5 already requires. The design of the move and of the two classes is the proposal that the owner approved on 2026-12-16, with its second message of the same day. The coordinator relayed it from Mx Architect Explainer, and #802's properties 4 to 7 state it. _Amended 2026-12-19:_ since #802 r2, `repo:RD-194` is minted and the unit also changes the button family's public types, as [_The default keywords_](#the-default-keywords-amended-2026-12-19) says. _Amended again 2026-12-19:_ since #802 r3, `repo:RD-195` is minted and the unit also changes what the site's controls of the button family offer, as [_The site's controls_](#the-sites-controls-amended-2026-12-19) says. _Amended a third time 2026-12-19:_ `repo:RD-195`'s amendment keeps `repo:RD-191`'s exception, and the merge with `main` combines the two, as [_Ruling on the recheck_](#ruling-on-the-recheck) says.
 
 ## Readings
 
@@ -180,8 +180,40 @@ One commit after `a5141b300`: the entries, `readControls`, the build's checks an
 - A reading of the four entries and of `readControls` and the build's checks, for `RD-195` properties 1 to 4 and 6.
 - The mutations of these _Checks_, run again, and `verify` passing on the head in the three engines.
 
+## Ruling on the recheck
+
+**Amended 2026-12-19 by the architect,** on finding `recheck-2` of #868's [recheck](../reviews/group-own-value-1/recheck-claude.md) at `ae211a55d`, relayed by the coordinator. Read on `main` at `65106b900`. [`repo:RD-195`](../decisions/RD-195.md) property 3 is amended to keep [`repo:RD-191`](../decisions/RD-191.md) property 1: an attribute whose absence the entry doesn't offer has only its literals. This section holds the readings and the properties of the merge with `main` that `recheck-1` owes, and restates no property and no witness.
+
+### Readings
+
+19. **`main` has `RD-191` property 1 since `ac951dbd1` (#861).** `ContentEntry` has `alwaysPresent`, and `extended-fab.ts` names `extended` in it. `readControls` takes the entry's `omitted`, `absences` and `alwaysPresent` as one object, and gives an attribute in `alwaysPresent` no choice for its absence. `checkContent` checks that each attribute in `alwaysPresent` is declared, and that the playground's markup gives the subject that attribute, with `cutAtSubject` from `markup.ts`. The rows are CC11's refusal of the extended FAB's entry without `extended` in its markup, and _#848: the extended FAB offers only its open and closed forms_ in `components.node.test.ts`.
+20. **The branch's `readControls` and `checkContent` change the same lines,** for `defaults` and the three refusals of `RD-195` property 6, with `ContentFacts.attributes` holding `DeclaredAttribute`s in place of names. `git merge-tree` of `ae211a55d` with `65106b900` conflicts in `content.ts`, `declarations.ts` and `RD-172.md` (the recheck's [checks](../reviews/group-own-value-1/checks/recheck-checks.txt) §1).
+21. **No attribute is in both `defaults` and `alwaysPresent` today.** `extended` has no default's keyword, and #872 lists it. The button family's entries name no `alwaysPresent`.
+
+### The merge's properties
+
+- **`ContentEntry`** has both `defaults` and `alwaysPresent`, documented as `RD-195` and `RD-191` give them.
+- **`readControls`** reads the entry's `omitted`, `absences`, `defaults` and `alwaysPresent`. An attribute in `alwaysPresent` has one choice for each literal of its type, in the type's order, and none whose value is `null`. An attribute with a default's keyword has its literals, the keyword's choice with the value `null`. Any other attribute has the absence first, as on the branch. The case of `RD-195` property 3's last sentence, an attribute in both `defaults` and `alwaysPresent`, is the unit's that makes one, and this merge writes nothing for it.
+- **`checkContent`** keeps every check of both sides: the declared attributes, read by name, include those of `omitted`, `absences`, `defaults` and `alwaysPresent`; `RD-191`'s check of the markup; and `RD-195` property 6's three refusals. Its documentation lists both sides' failures.
+- **`RD-172.md`** keeps both status paragraphs, `main`'s of 2026-12-17 first and the branch's of 2026-12-19 after it, and the branch's markers on properties 7 and 8.
+- **The rows** of both sides pass unchanged: the branch's CC5 to CC7 and CC11, and `main`'s CC11 row of the extended FAB and its #848 row.
+- **`RD-195`'s amendment** gets _"**Implemented** by #868"_ for property 3's second item, in a commit after the merge (`documentation.md` §6).
+
+### Checks
+
+- Each of the plan's four mutations of _The site's controls_ fails its rows again on the merged tree.
+- A `readControls` that ignores `alwaysPresent` fails the #848 row, and a `checkContent` without `RD-191`'s check of the markup fails that CC11 row. The note records both readings.
+- The site's rows, its typecheck, and the format and lint of each changed file.
+
+### The review owes
+
+- #802 r3 and `repo:RD-195` as amended, with `repo:RD-191`, at the reviewed commit.
+- A reading of the merged `readControls` and `checkContent` for `RD-195` properties 1 to 4 and 6, property 3's second item included.
+- The mutations of these _Checks_, run again, and `verify` passing on the head in the three engines.
+
 ## Revisions
 
 - **2026-12-19** — written.
 - **2026-12-19** — amended for #802 r2 and `repo:RD-194`: _The default keywords_, and a note in the introduction, in _Rejected_ and in _Not in scope_.
 - **2026-12-19** — amended for #802 r3 and `repo:RD-195`: _The site's controls_, and a note in the introduction.
+- **2026-12-19** — amended for `repo:RD-195`'s amendment, on `recheck-2` of #868's recheck: _Ruling on the recheck_.
