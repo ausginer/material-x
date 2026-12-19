@@ -1,0 +1,66 @@
+# tests/first-paint.browser.test.ts with the rows after the element's script defining the element while the document parses.
+# Read by the implementer on 2026-12-19 on 4647a9b14 with the rows repaired, in Playwright's WebKit 27.2 and Chromium 158,
+# with MX_TEST_ENGINES=<engine> aube exec just test tests/first-paint.browser.test.ts --reporter=verbose in packages/material-x.
+# "old sheets": the six sheets that the unit changes restored to 0372eddc7 with git checkout, then restored to HEAD.
+# In development, an inline <script type="module" async> and one from a data: URL, before the parse's hold.js, requested
+# none of the element's modules in 10 s in WebKit, and Chromium ran the inline one; so a classic script imports them.
+
+## webkit, old sheets
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, before the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, after the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, before the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, after the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, after the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  → expected Infinity to be less than 1000
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, after the element's script has run
+  → expected Infinity to be less than 1000
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-search-view > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-search-view > should let the page draw its first frame while an image loads, after the element's script has run
+  × |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, before the element's script has run
+  → expected Infinity to be less than 1000
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, after the element's script has run
+AssertionError: expected Infinity to be less than 1000
+AssertionError: expected Infinity to be less than 1000
+AssertionError: expected Infinity to be less than 1000
+  Test Files  1 failed (1)
+  Tests  9 failed | 3 passed (12)
+
+## webkit, repair
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-search-view > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-search-view > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser/webkit (webkit)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, after the element's script has run
+  Test Files  1 passed (1)
+  Tests  12 passed (12)
+
+## chromium, repair
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-menu > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-select > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-tooltip > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-rich-tooltip > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-search-view > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-search-view > should let the page draw its first frame while an image loads, after the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:175 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, before the element's script has run
+  ✓ |browser (chromium)| tests/first-paint.browser.test.ts:183 > a closed element and the first frame (#858) > mx-search-view, docked > should let the page draw its first frame while an image loads, after the element's script has run
+  Test Files  1 passed (1)
+  Tests  12 passed (12)

@@ -11,11 +11,15 @@
  *
  * Before the script, the element is its markup with its shadow tree as a
  * declarative one and its sheets as `<style>` elements, as a page that renders
- * it ahead of time serves it. After the script, the page's module defines the
- * element and only then adds the element and the text. WebKit holds the frame
- * only for an element and styles that the parser reads, so the rows after the
- * script hold without the repair too, and they read that a defined element
- * doesn't bring the hold back.
+ * it ahead of time serves it. After the script, the element is defined while
+ * the document parses, as a classic bundle in the head defines it: the parse
+ * waits in the head until the element's modules have run, so the parser creates
+ * the element defined, with its shadow root and its adopted sheets. WebKit holds
+ * the frame for those as it does for parsed styles. A module that defines the
+ * element only after the parse doesn't bring the hold, so a row of that case
+ * would pass without the repair. A style read while the document parses lifts
+ * the hold, and the docked search view's `layout` reads the dialog's
+ * visibility, so its row after the script passes without the repair too.
  */
 import '../src/menu/menu-item.ts';
 import '../src/menu/menu.ts';
@@ -125,8 +129,8 @@ function serialize(element: Element): string {
     : `<${tag}${attributes}>${shadow}${serializeChildren(element)}</${tag}>`;
 }
 
-function page(css: string, body: string): string {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>body { font-family: sans-serif; } ${css}</style></head><body>${body}</body></html>`;
+function page(css: string, body: string, head = ''): string {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>body { font-family: sans-serif; } ${css}</style>${head}</head><body>${body}</body></html>`;
 }
 
 /** The page with the element as markup that no script has run on. */
@@ -144,16 +148,24 @@ async function beforeScript({ markup, css = '' }: Case): Promise<string> {
   );
 }
 
-/** The page whose module defines the element before it adds it. */
+/**
+ * The page whose element is defined while the document parses. A classic
+ * script imports the element's modules and then requests `resume`, and the
+ * parse waits at `hold.js`, which `readFirstContentfulPaint` answers only after
+ * `resume`. WebKit ran no `async` module script while the parse waited, so a
+ * classic script imports them. The page marks its content only when every
+ * element of it is defined, so a row can't pass on an element that its modules
+ * left undefined.
+ */
 function afterScript({ markup, css = '', modules }: Case): string {
   const imports = modules
-    .map((url) => `await import(${JSON.stringify(url.href)});`)
-    .join('');
-  const content = JSON.stringify(`${TEXT}${markup}`);
+    .map((url) => `import(${JSON.stringify(url.href)})`)
+    .join(',');
 
   return page(
     css,
-    `${IMAGE}<script type="module">${imports}document.body.insertAdjacentHTML('afterbegin', ${content});performance.mark('content');</script>`,
+    `${TEXT}${markup}${IMAGE}<script>if (!document.querySelector(':not(:defined)')) { performance.mark('content'); }</script>`,
+    `<script>Promise.all([${imports}]).then(() => fetch('resume'));</script><script src="hold.js"></script>`,
   );
 }
 
