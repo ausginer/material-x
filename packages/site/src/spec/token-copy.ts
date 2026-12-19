@@ -3,7 +3,7 @@
  * 10): it puts the token's full name on the clipboard, and the page's status
  * says so. One listener on the document serves every row.
  */
-import { announce, showCopied } from './status.ts';
+import { announce, announceFailure, showCopied } from './status.ts';
 
 export function setUpTokenCopy(document: Document): void {
   document.addEventListener('click', (event) => {
@@ -19,7 +19,7 @@ export function setUpTokenCopy(document: Document): void {
           announce(document, `Copied ${token}`);
         },
         () => {
-          announce(document, `${token} couldn’t be copied`);
+          announceFailure(document, `${token} couldn’t be copied`);
         },
       );
     }

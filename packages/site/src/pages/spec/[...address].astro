@@ -106,7 +106,7 @@ const component = (await readComponentStates()).find(
       Original
     </mx-link-button>
   </div>
-  <mx-snackbar slot="lead" class="copy-status" timeout="4000"></mx-snackbar>
+  <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>
   <ul slot="lead" class="stamps" aria-label="Stamps">
     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}
     <li>Spec page release {releaseDay(page.release)}</li>

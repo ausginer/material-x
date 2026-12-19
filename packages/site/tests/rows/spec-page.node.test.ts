@@ -94,9 +94,13 @@ function readClipboard(page: Page): Promise<string> {
   return page.evaluate(() => navigator.clipboard.readText());
 }
 
+/** The message of the page's status, without its close button's icon. */
 function readStatus(page: Page): Promise<string> {
-  return page.evaluate(
-    () => document.querySelector('.copy-status')!.textContent,
+  return page.evaluate(() =>
+    Array.from(document.querySelector('.copy-status')!.childNodes)
+      .filter(({ nodeType }) => nodeType === Node.TEXT_NODE)
+      .map(({ textContent }) => textContent)
+      .join(''),
   );
 }
 
@@ -811,16 +815,29 @@ describe('#849: the list on /spec/ begins under its introduction', () => {
   }
 
   for (const width of [840, 1280]) {
-    it(`should place the introduction and the first group as with a card one line high, at ${width}px`, async () => {
+    it(`should place the introduction and the first group as with a card one line high, whatever the card's height, at ${width}px`, async () => {
       const page = await openSpec('', width);
 
       try {
         const built = await readBoxes(page);
+        // Taller than the window, so that a card that spans the title's and
+        // the introduction's rows stretches them, however high it is built.
         await page.evaluate(() => {
-          document.querySelector('.agents-card')!.textContent = 'For agents';
+          document.querySelector<HTMLElement>(
+            '.agents-card',
+          )!.style.minBlockSize = '200vh';
+        });
+        const tall = await readBoxes(page);
+        await page.evaluate(() => {
+          const card = document.querySelector<HTMLElement>('.agents-card')!;
+          card.style.minBlockSize = '';
+          card.textContent = 'For agents';
         });
 
-        await expect(readBoxes(page)).resolves.toEqual(built);
+        expect({ tall, oneLine: await readBoxes(page) }).toEqual({
+          tall: built,
+          oneLine: built,
+        });
       } finally {
         await page.context().close();
       }
@@ -962,6 +979,10 @@ describe('#850: the message of a copy is in the window', () => {
         .shadowRoot!.querySelector('[part="impl"]')!
         .getBoundingClientRect();
       const pressed = document.querySelector(selector)!;
+      const message = Array.from(status.childNodes)
+        .filter(({ nodeType }) => nodeType === Node.TEXT_NODE)
+        .map(({ textContent }) => textContent)
+        .join('');
       const icon = pressed.classList.contains('copy-token')
         ? getComputedStyle(pressed, '::before').content.replaceAll('"', '')
         : [...pressed.querySelectorAll('mx-icon')]
@@ -970,7 +991,7 @@ describe('#850: the message of a copy is in the window', () => {
             .join();
 
       return {
-        message: status.textContent,
+        message,
         inWindow:
           box.height > 0 &&
           box.top >= 0 &&
@@ -1090,6 +1111,122 @@ describe('#850: the message of a copy is in the window', () => {
       await page.context().close();
     }
   });
+
+  /** The text of each open snackbar of the page, without its buttons'. */
+  function readOpenSnackbars(page: Page): Promise<string[]> {
+    return page.evaluate(() =>
+      Array.from(
+        document.querySelectorAll<HTMLElement & { open: boolean }>(
+          'mx-snackbar',
+        ),
+      )
+        .filter(({ open }) => open)
+        .map((snackbar) =>
+          Array.from(snackbar.childNodes)
+            .filter(({ nodeType }) => nodeType === Node.TEXT_NODE)
+            .map(({ textContent }) => textContent)
+            .join('')
+            .trim(),
+        ),
+    );
+  }
+
+  it('should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens', async () => {
+    const page = await open('components/snackbar/');
+
+    try {
+      await page.locator('.playground-show').click();
+      await page.locator('.copy-code').click();
+      await expect.poll(() => readStatus(page)).toBe('Copied the code');
+      const afterCopy = await readOpenSnackbars(page);
+      await page.locator('.playground-show').click();
+
+      expect({ afterCopy, afterShow: await readOpenSnackbars(page) }).toEqual({
+        afterCopy: ['Copied the code'],
+        afterShow: ['Email archived'],
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  /** Whether the page's status is open, its message, and its close button. */
+  function readMessage(page: Page) {
+    return page.evaluate(() => {
+      const status = document.querySelector<HTMLElement & { open: boolean }>(
+        '.copy-status',
+      )!;
+
+      return {
+        open: status.open,
+        message: Array.from(status.childNodes)
+          .filter(({ nodeType }) => nodeType === Node.TEXT_NODE)
+          .map(({ textContent }) => textContent)
+          .join(''),
+        closable: status.querySelector('[slot="close"]') !== null,
+      };
+    });
+  }
+
+  const TOKEN = `[data-token="${RAIL_TOKEN}"]`;
+  const FAILURES = [
+    {
+      what: 'a token’s copy that the clipboard refuses',
+      button: TOKEN,
+      message: `${RAIL_TOKEN} couldn’t be copied`,
+      fail: async (page: Page) => {
+        await page.evaluate(() => {
+          navigator.clipboard.writeText = () =>
+            Promise.reject(new DOMException('Refused', 'NotAllowedError'));
+        });
+      },
+    },
+    {
+      what: 'Copy as Markdown with the Markdown failing to load',
+      button: '.copy-markdown',
+      message: 'The Markdown couldn’t be copied',
+      fail: async (page: Page) => {
+        await page.route('**/*.md', (route) => route.abort());
+      },
+    },
+  ];
+
+  for (const { what, button, message, fail } of FAILURES) {
+    it(`should keep the message of ${what} open until its close button closes it, or a copy that works replaces it`, async () => {
+      const page = await open(`spec/${RAIL}/`);
+
+      try {
+        await fail(page);
+        const failed = await press(page, button);
+        // Past the time in which the message of a copy that worked closes.
+        await page.waitForTimeout(4500);
+        const later = await readMessage(page);
+        await page.locator('.copy-status [slot="close"]').click();
+        const closed = await readMessage(page);
+        await press(page, button);
+        // The prototype's `writeText` copies again.
+        await page.evaluate(() =>
+          Reflect.deleteProperty(navigator.clipboard, 'writeText'),
+        );
+        const replaced = await press(page, TOKEN);
+
+        expect({ failed, later, closed, replaced }).toMatchObject({
+          failed: { message, open: true, focused: true, regions: 1 },
+          later: { message, open: true, closable: true },
+          closed: { open: false },
+          replaced: { message: `Copied ${RAIL_TOKEN}`, open: true },
+        });
+        await expect(readMessage(page)).resolves.toMatchObject({
+          closable: false,
+        });
+        await expect
+          .poll(async () => (await readMessage(page)).open, { timeout: 8000 })
+          .toBe(false);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 });
 
 describe('#838: a page no wider than its window', () => {

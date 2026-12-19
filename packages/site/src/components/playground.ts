@@ -6,7 +6,13 @@
  * button copies the code as shown. A subject that only a script opens has a
  * _Show_ button that opens it, and its own buttons close it.
  */
-import { announce, showCopied } from '../spec/status.ts';
+import type Snackbar from '@ydinjs/material-x/snackbar/snackbar.js';
+import {
+  announce,
+  announceFailure,
+  showCopied,
+  showSnackbar,
+} from '../spec/status.ts';
 import {
   keepState,
   selectRadio,
@@ -20,7 +26,6 @@ type Control = HTMLElement & { value: string | null; checked: boolean };
 /** A dialog or a snackbar. */
 type Openable = Element & {
   showModal?: () => void;
-  show?: () => void;
   close: () => void;
 };
 
@@ -110,7 +115,12 @@ export function setUpPlayground(document: Document): void {
     const opened = subject as Openable;
 
     show.addEventListener('click', () => {
-      (opened.showModal ?? opened.show)!.call(opened);
+      if (opened.showModal) {
+        opened.showModal();
+      } else {
+        // The page's other snackbar, the copy's message, closes.
+        showSnackbar(document, opened as Snackbar);
+      }
     });
     opened.addEventListener('click', ({ target }) => {
       if ((target as Element).closest('mx-button, mx-icon-button')) {
@@ -128,7 +138,7 @@ export function setUpPlayground(document: Document): void {
         announce(document, 'Copied the code');
       },
       () => {
-        announce(document, 'The code couldn’t be copied');
+        announceFailure(document, 'The code couldn’t be copied');
       },
     );
   });

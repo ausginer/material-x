@@ -4,7 +4,7 @@
  * copies, and not before. The choice is neither stored nor in the address.
  */
 import { effect, signal } from '@preact/signals-core';
-import { announce, showCopied } from './status.ts';
+import { announce, announceFailure, showCopied } from './status.ts';
 
 type View = 'rendered' | 'markdown';
 
@@ -64,7 +64,7 @@ export function setUpView(document: Document): void {
           source.querySelector('code')!.textContent = text;
         },
         () => {
-          announce(document, 'The Markdown couldn’t be loaded');
+          announceFailure(document, 'The Markdown couldn’t be loaded');
         },
       );
     }
@@ -85,7 +85,7 @@ export function setUpView(document: Document): void {
         announce(document, 'Copied the page as Markdown');
       },
       () => {
-        announce(document, 'The Markdown couldn’t be copied');
+        announceFailure(document, 'The Markdown couldn’t be copied');
       },
     );
   });
