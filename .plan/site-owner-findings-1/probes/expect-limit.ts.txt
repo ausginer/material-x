@@ -1,0 +1,49 @@
+// The architect's probe of the block's limit, 2026-12-20, for #894's feature proof (#855).
+// Copied into packages/site/tests/rows/ for the run and removed after it, on slot f's build of d9e599492
+// (dist with <link rel="expect" href="#site-main" blocking="render">), one engine at a time:
+//   MX_TEST_ENGINES=<engine> PROBE_OUT=<file> aube exec just test tests/rows/<this file>
+// Run 1 is as below. Run 2 cuts at html.indexOf('<main ') and holds the rest for 8000 ms.
+// Run 3 isn't this file: HM1's row in home.node.test.ts, with the time of each frame added to its
+// reading and the frames written out, then the file restored with git checkout.
+import { writeFile } from 'node:fs/promises';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import { serveSite } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser } from '../support/site.ts';
+
+let browser: Browser;
+beforeAll(async () => { browser = await launchBrowser(); });
+afterAll(async () => { await browser.close(); });
+
+// Home, cut once inside <main> at the recolour section, the rest held for PAUSE ms.
+// Reads each animation frame's time and whether .recolour exists, and the first contentful paint.
+const PAUSE = 3000;
+it('reads frames and the first paint with Home held inside <main>', async () => {
+  const server = await serveSite(DIST, undefined, {
+    splitPage: (html) => [html.indexOf('<section class="recolour"')],
+    pause: PAUSE,
+  });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  try {
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      const w = window as unknown as { __f: Array<[number, boolean]> };
+      w.__f = [];
+      const read = () => { w.__f.push([Math.round(performance.now()), !!document.querySelector('.recolour')]); requestAnimationFrame(read); };
+      requestAnimationFrame(read);
+    });
+    await page.goto(server.url, { waitUntil: 'commit' });
+    await page.waitForTimeout(PAUSE + 1000);
+    const out = await page.evaluate(() => {
+      const f = (window as unknown as { __f: Array<[number, boolean]> }).__f;
+      const fcp = performance.getEntriesByName('first-contentful-paint')[0]?.startTime;
+      const before = f.filter(([, r]) => !r);
+      return { engine: '', frames: f.length, framesWithoutRecolour: before.length, firstFrame: f[0], lastWithout: before.at(-1), firstWith: f.find(([, r]) => r), fcp: fcp && Math.round(fcp) };
+    });
+    out.engine = ENGINE;
+    await writeFile(process.env['PROBE_OUT']!, JSON.stringify(out) + '\n', { flag: 'a' });
+  } finally {
+    await context.close();
+    await server.close();
+  }
+}, 60_000);

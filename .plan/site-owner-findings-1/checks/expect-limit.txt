@@ -1,0 +1,28 @@
+# The render block's limit, and HM1's frames in WebKit: the architect's readings for #894's feature proof (#855).
+# 2026-12-20, slot f, a build of d9e599492 (the link names <main id="site-main">). Probe: ../probes/expect-limit.ts.txt.
+# Times are performance.now() in the new page, in ms. A frame is an animation frame callback.
+
+## Run 1: Home cut at <section class="recolour">, inside <main>, the rest held for 3000 ms
+{"engine":"webkit","frames":54,"framesWithoutRecolour":0,"firstFrame":[3128,true],"firstWith":[3128,true],"fcp":3128}
+{"engine":"chromium","frames":238,"framesWithoutRecolour":179,"firstFrame":[56,false],"lastWithout":[3006,false],"firstWith":[3061,true],"fcp":68}
+# WebKit runs no animation frame and draws nothing until the rest arrives. Chromium draws from 56 ms (reviewer-1).
+
+## Run 2: Home cut just before <main>'s start tag, the rest held for 8000 ms
+{"engine":"chromium","frames":60,"framesWithoutRecolour":0,"firstFrame":[8015,true],"firstWith":[8015,true],"fcp":8064}
+{"engine":"webkit","frames":240,"framesWithoutRecolour":186,"firstFrame":[5014,false],"lastWithout":[8011,false],"firstWith":[8152,true],"fcp":5014}
+# WebKit ends the block after about 5 s, and draws the part of the page that has arrived.
+# Chromium still holds it at 8 s.
+
+## Run 3: HM1's two rows "should keep each section of the first screen in its place from its first frame at
+## <width>px, while the page arrives in parts", in WebKit. Both pass. The server sends each part once a frame
+## has drawn the one before it.
+width 320px, 7 frames; each first frame with another set of sections:
+{"h1":178,".home-hero":491,".code-card":877,"t":5027}
+{"h1":178,".home-hero":491,".code-card":877,".recolour":1207,"t":5077}
+{"h1":178,".home-hero":491,".code-card":877,".recolour":1207,".home-shapes":355,"t":5091}
+width 599px, 8 frames; each first frame with another set of sections:
+{"h1":146,".home-hero":401,".code-card":707,"t":5011}
+{"h1":146,".home-hero":401,".code-card":707,".recolour":1014,"t":5075}
+{"h1":146,".home-hero":401,".code-card":707,".recolour":1014,".home-shapes":265,"t":5090}
+# The first frame is at 5011 to 5027 ms, with only the first part of <main>: the rows pass in WebKit
+# because WebKit ends the block at its limit.
