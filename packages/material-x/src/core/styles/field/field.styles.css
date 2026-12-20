@@ -94,25 +94,35 @@
     --md-text-field-input-line-height,
     var(--_input-text-line-height)
   );
-  /* The room above and below a part of the input's line, which centres it. */
+  /*
+   * The label at rest, the icons and an outlined field's input line are
+   * centred in this height, from the top edge. The rest of the field's height
+   * is below them. The multiline field's sheet limits it.
+   */
+  --_placement-height: var(--_field-height);
+  /* The room above and below a part of the input's line. */
   --_input-margin-block: calc(
-    (var(--_field-height) - var(--_field-line-height)) / 2
-  );
-  /* The room above and below the label at rest, which centres it. */
+      (var(--_placement-height) - var(--_field-line-height)) / 2
+    )
+    calc(
+      var(--_field-height) -
+        (var(--_placement-height) + var(--_field-line-height)) / 2
+    );
+  /* The room above the label at rest. */
   --_label-margin-block: calc(
-    (var(--_field-height) - var(--_label-text-line-height)) / 2
+    (var(--_placement-height) - var(--_label-text-line-height)) / 2
   );
   /*
    * A filled field with a value has the populated label's band above the
    * input's line. The band starts below the top edge by the focus padding, or
-   * by half of the room that the band and the line leave where that is less.
-   * The rest of the height is below the line, so a multiline field grows
-   * downward and its label stays in place.
+   * by half of the room that the band and the line leave in the placement
+   * height where that is less. The rest of the height is below the line, so a
+   * multiline field grows downward and its label stays in place.
    */
   --_filled-padding-block-start: min(
     var(--_container-focus-padding-block),
     (
-        var(--_field-height) - var(--_label-text-populated-line-height) -
+        var(--_placement-height) - var(--_label-text-populated-line-height) -
           var(--_field-line-height)
       ) /
       2
@@ -417,12 +427,20 @@ slot:has-slotted {
   color: var(--_leading-icon-color);
   font-size: var(--md-text-field-leading-icon-size, var(--_leading-icon-size));
   margin-block: calc(
-    (
-        var(--_field-height) -
-          var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
-      ) /
-      2
-  );
+      (
+          var(--_placement-height) -
+            var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
+        ) /
+        2
+    )
+    calc(
+      var(--_field-height) -
+        (
+          var(--_placement-height) +
+            var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
+        ) /
+        2
+    );
   margin-inline-end: var(--_leading-icon-gap, 0);
 }
 
@@ -434,12 +452,20 @@ slot:has-slotted {
     var(--_trailing-icon-size)
   );
   margin-block: calc(
-    (
-        var(--_field-height) -
-          var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
-      ) /
-      2
-  );
+      (
+          var(--_placement-height) -
+            var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+        ) /
+        2
+    )
+    calc(
+      var(--_field-height) -
+        (
+          var(--_placement-height) +
+            var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+        ) /
+        2
+    );
   margin-inline-start: var(--_trailing-icon-gap, 0);
 }
 

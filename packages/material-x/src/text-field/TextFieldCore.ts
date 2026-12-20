@@ -187,7 +187,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
    */
   #isDirty = false;
 
-  constructor(template: HTMLTemplateElement) {
+  constructor(template: HTMLTemplateElement, ...styles: CSSStyleSheet[]) {
     super();
 
     const edit = readEdit(this);
@@ -195,7 +195,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       this,
       [template, textFieldCoreTemplate],
       {},
-      [defaultStyles, outlinedStyles, notchedOutlineStyles],
+      [defaultStyles, outlinedStyles, notchedOutlineStyles, ...styles],
       { delegatesFocus: true },
     );
 

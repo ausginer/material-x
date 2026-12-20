@@ -1,0 +1,8 @@
+/*
+ * A multiline field taller than the container height token keeps its label,
+ * its first line and its icons where they are at the token's height, as a text
+ * area that has room below its first line.
+ */
+:host {
+  --_placement-height: min(var(--_field-height), var(--_container-height));
+}

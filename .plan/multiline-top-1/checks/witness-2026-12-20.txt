@@ -1,0 +1,106 @@
+#887 r0: the repair and its witnesses, read on 2026-12-20 on
+material-x/multiline-top-1, from main 062b7f758, in Chromium, Firefox and
+WebKit (MX_TEST_ENGINES=<engine>, Playwright's pinned builds).
+
+The repair:
+
+- packages/material-x/src/core/styles/field/field.styles.css: the host
+  declares --_placement-height, the field's height by default. The label at
+  rest, each icon and an outlined field's input line are centred in it from
+  the top edge, and their bottom margins take the rest of --_field-height. A
+  filled field's band starts at min(focus padding, (placement height - band -
+  line) / 2), and the rest of the height is below the line, as before.
+- outlined.styles.css: the label of an outlined field with a value moves up by
+  half of the placement height, onto the outline's top edge.
+- packages/material-x/src/text-field/styles/multiline/: a sheet that only
+  mx-multiline-text-field adopts, after the field's sheets, limits the
+  placement height to min(--_field-height, --_container-height), the token's
+  56px. TextFieldCore takes the element's own sheets after its template.
+  A rule `:host:has(textarea)` in field.styles.css did the same in Chromium
+  and WebKit; Firefox doesn't match `:host:has()` (see has-slotted.ts), and
+  its run failed the 9 rows below with the same numbers as before the repair.
+- mx-text-field and mx-select adopt no such sheet, so their placement height
+  is their height, and every margin is the one of #795's repair.
+  mx-multiline-text-field at 56px and below has the same margins.
+- The JSDoc of --md-text-field-container-height on mx-multiline-text-field
+  says where the parts stay above 56px.
+
+Rows: "mx-multiline-text-field above 56px (#887)" in
+packages/material-x/tests/text-field/text-field.browser.test.ts, 12 rows, at
+120px, filled and outlined: the container's height in each state, with and
+without icons; the label at rest's middle at 28px, with and without icons;
+each icon's middle at 28px in each state; the value's line from 24 to 48
+(filled) and 16 to 40 (outlined) in each state, with and without icons; and
+the label, the icons and the input line where they are at 56px, with the
+default line height and with one of 30px, in each state (the outlined label
+with a value on the top edge included). #795's row "should centre the label at
+rest and the icons of the %s field at 72px" no longer runs for
+mx-multiline-text-field (2 rows), which #887 property 1 replaces above 56px.
+
+Witness: the style sheets at main 062b7f758 (tests as committed), -t "#887",
+in each engine: 9 failed | 3 passed, the same 9 rows and the same numbers in
+Chromium, Firefox and WebKit. The 3 rows that pass are the two height rows
+and the filled value's line, which #795's repair already puts at 24 to 48 at
+120px (the finding read 5890ad549, before that repair).
+
+Chromium:
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 3 passed | 262 skipped (274)
+
+Firefox:
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 3 passed | 262 skipped (274)
+
+WebKit:
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 3 passed | 262 skipped (274)
+
+After the repair, -t "#887|container height|#828" over text-field.browser.test.ts
+and select.browser.test.ts, each engine: 113 passed (the 12 #887 rows, #795's
+rows of the three elements, #828's rows), in Chromium, Firefox and WebKit.
+
+Property 2: packages/material-x, aube exec just test (every project but
+visual, spec included, Chromium): 177 files, 9749 passed | 23 skipped
+(#795's record: 9739 passed; 12 rows added, 2 removed). The visual project
+runs only in CI; no committed image draws mx-multiline-text-field above 56px.
+
+Not read: Safari. The full suite in Firefox and WebKit (CI's verify reads it).
+A multiline field above 56px with more than one line (#887's "Not read"): its
+second line extends the field by a line, as a filled field's does since #795.
