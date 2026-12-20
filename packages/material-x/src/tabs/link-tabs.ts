@@ -33,11 +33,12 @@ const LinkTabsConstructor: Composed<
  * @summary Link tabs lead to destinations, such as the sections of a page,
  * and mark the current one.
  *
- * @attr {"secondary"} variant - Draws secondary tabs, for a second level of
- * tabs below primary ones. Omit for primary tabs.
- * @attr {"scrollable"} layout - Makes each tab as wide as its label, and the
- * bar scroll when the tabs don't fit. Omit for fixed tabs, which share the
- * bar's width equally.
+ * @attr {"primary"|"secondary"} variant - `primary` draws primary tabs, and
+ * `secondary` secondary tabs, for a second level of tabs below primary ones.
+ * Without the attribute, `primary`.
+ * @attr {"fixed"|"scrollable"} layout - `fixed` gives the tabs equal shares
+ * of the bar's width, and `scrollable` makes each tab as wide as its label,
+ * and the bar scroll when the tabs don't fit. Without the attribute, `fixed`.
  *
  * @slot - The `mx-link-tab` elements.
  *

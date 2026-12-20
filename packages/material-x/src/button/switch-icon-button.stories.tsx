@@ -44,7 +44,7 @@ type PlaygroundArgs = Readonly<{
   color: IconButtonColor;
   size: ButtonSize;
   shape: ButtonShape;
-  width: IconButtonWidth | 'default';
+  width: IconButtonWidth;
   icon: string;
   checked: boolean;
   disabled: boolean;
@@ -96,7 +96,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
         color={color}
         size={size}
         shape={shape}
-        width={width === 'default' ? undefined : width}
+        width={width}
         checked={checked}
         disabled={disabled}
         onChange={() => {

@@ -142,8 +142,8 @@ function isCharacter(key: string): boolean {
  *
  * @summary Menus display a list of choices on a temporary surface.
  *
- * @attr {"vibrant"} color - The vibrant colour style. Omit for the standard
- *   one.
+ * @attr {"standard"|"vibrant"} color - The colour style. Without the
+ *   attribute, `standard`.
  *
  * @slot - The `mx-menu-item` elements, and `mx-divider` elements between
  *   them.

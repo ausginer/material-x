@@ -13,7 +13,7 @@ const entry: ContentEntry = {
   Compose
 </mx-fab>`,
   },
-  absences: { color: 'Tertiary' },
+  defaults: { size: 'regular', color: 'tertiary', extended: 'none' },
   alwaysPresent: ['extended'],
   // The text's direction and the writing mode give the side that the label
   // opens to, and the FAB's icon stays where it is.

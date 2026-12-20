@@ -1,0 +1,117 @@
+Mutations of #872's rows, tests/default-keywords.browser.test.ts, Chromium, on 8b773a43e's source with one mutation at a time.
+Command: aube exec just test-behavior tests/default-keywords.browser.test.ts -t <the rows' describe>
+Each block: the mutation's id and file, the exit code, and the failed rows. The rows that a block lists as passed are other elements' or other attributes' rows that the filter also selects.
+
+Mutations, as the plan's Checks names them:
+- a custom state: a rule that gives :host(:state(<keyword>)) a look other than the default's;
+- a comparison: a test of the attribute's presence in place of its value (code), or [attr] in place of [attr='<value>'] (sheet);
+- extended: useFABBehavior as at 20120038e, :state(extended) for Bool.from(newValue).
+- width="default": lightningcss refuses :state(default) in a sheet ("Unexpected token Ident("default")"), so no sheet can carry the rule; Chromium's CSS.supports('selector(:state(default))') is true. The mutation is in IconButtonCore.ts instead: the keyword default writes the state wide.
+
+## card-variant (card/styles/default/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## fab-size (fab/styles/default/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-fab size > should read the container's block and inline size with size="regular" as without size (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-link-fab size > should read the container's block and inline size with size="regular" as without size (#872)
+      Tests  2 failed | 6 passed | 18 skipped (26)
+
+## fab-color (fab/styles/default/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-fab color > should read the container's background colour and the icon's colour with color="tertiary" as without color (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-link-fab color > should read the container's background colour and the icon's colour with color="tertiary" as without color (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-fab color > should read the tonal container's background colour and the icon's colour with color="tertiary" as without color (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-link-fab color > should read the tonal container's background colour and the icon's colour with color="tertiary" as without color (#872)
+      Tests  4 failed | 4 passed | 18 skipped (26)
+
+## fab-extended-at-20120038e (fab/FABCore.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-fab extended > should read the container's box and the label's display and opacity with extended="none" as without extended (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-link-fab extended > should read the container's box and the label's display and opacity with extended="none" as without extended (#872)
+      Tests  2 failed | 14 passed | 18 skipped (34)
+
+## menu-color (menu/styles/default/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-menu color > should read the open menu's container background colour with color="standard" as without color (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-select color > should read the open menu's container background colour with color="standard" as without color (#872)
+      Tests  2 failed | 4 passed | 20 skipped (26)
+
+## tabs-variant-sheet (tabs/styles/bar/tokens.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-tabs variant > should read the selected tab's indicator and label with variant="primary" as without variant (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-link-tabs variant > should read the selected tab's indicator and label with variant="primary" as without variant (#872)
+      Tests  2 failed | 2 passed | 22 skipped (26)
+
+## tabs-layout (tabs/TabsCore.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-tabs layout > should read each tab's inline size in a bar wider than its labels with layout="fixed" as without layout (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-link-tabs layout > should read each tab's inline size in a bar wider than its labels with layout="fixed" as without layout (#872)
+      Tests  2 failed | 2 passed | 22 skipped (26)
+
+## divider-inset (divider/styles/default/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-divider inset > should read the inline padding at the start and at the end with inset="full-width" as without inset (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## dialog-layout (dialog/styles/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-dialog layout > should read the open dialog's box in the window and its corner radius with layout="basic" as without layout (#872)
+      Tests  1 failed | 1 passed | 24 skipped (26)
+
+## navigation-layout (navigation/navigation-bar.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-navigation-bar layout > should read each item's label against its icon, and the item's block size with layout="vertical" as without layout (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## navigation-layout-sheet (navigation/styles/bar/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-navigation-bar layout > should read each item's label against its icon, and the item's block size with layout="vertical" as without layout (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## search-view-layout (search/search-view.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-search-view layout > should read the open view's box in the window and the native dialog's closedby with layout="full-screen" as without layout (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## slider-size (slider/styles/default/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-slider size > should read the track's and the handle's block size with size="xsmall" as without size (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## snackbar-layout (snackbar/styles/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:453 > mx-snackbar layout > should read the open snackbar's box with a short message in a wide window with layout="fit-content" as without layout (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## interactive-card-variant (card/styles/interactive/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-button-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-link-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+      Tests  2 failed | 1 passed | 23 skipped (26)
+
+## tabs-variant (tabs/TabsCore.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-tabs variant > should read the selected tab's indicator and label with variant="primary" as without variant (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-link-tabs variant > should read the selected tab's indicator and label with variant="primary" as without variant (#872)
+      Tests  2 failed | 2 passed | 22 skipped (26)
+
+## tabs-layout-sheet (tabs/styles/bar/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-tabs layout > should read each tab's inline size in a bar wider than its labels with layout="fixed" as without layout (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-link-tabs layout > should read each tab's inline size in a bar wider than its labels with layout="fixed" as without layout (#872)
+      Tests  2 failed | 2 passed | 22 skipped (26)
+
+## search-view-layout-sheet (search/styles/view/main.styles.css): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-search-view layout > should read the open view's box in the window and the native dialog's closedby with layout="full-screen" as without layout (#872)
+      Tests  1 failed | 25 skipped (26)
+
+## icon-button-width (code: default drawn as wide) (button/IconButtonCore.ts): exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-icon-button width > should read the container's inline size and inline padding with width="default" as without width (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-link-icon-button width > should read the container's inline size and inline padding with width="default" as without width (#872)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:461 > mx-switch-icon-button width > should read the container's inline size and inline padding with width="default" as without width (#872)
+      Tests  3 failed | 6 passed | 23 skipped (32)

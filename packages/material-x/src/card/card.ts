@@ -63,8 +63,8 @@ const CardConstructor: Composed<
  *
  * @summary Cards display content and actions about a single subject.
  *
- * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
- * default.
+ * @attr {"filled"|"elevated"|"outlined"} variant - Card variant. Without the
+ * attribute, `filled`.
  *
  * @slot - Card content.
  *

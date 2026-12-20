@@ -35,7 +35,7 @@ const ROW_STYLES: CSSProperties = {
 };
 
 type PlaygroundArgs = Readonly<{
-  inset: DividerInset | 'full-width';
+  inset: DividerInset;
   orientation: DividerOrientation;
 }>;
 
@@ -55,12 +55,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     },
   },
   render({ inset, orientation }) {
-    const divider = (
-      <mx-divider
-        inset={inset === 'full-width' ? undefined : inset}
-        orientation={orientation}
-      />
-    );
+    const divider = <mx-divider inset={inset} orientation={orientation} />;
 
     return orientation === 'vertical' ? (
       <div style={ROW_STYLES}>

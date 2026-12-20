@@ -13,7 +13,7 @@ const entry: ContentEntry = {
 </mx-fab>`,
   },
   omitted: ['extended'],
-  absences: { color: 'Tertiary' },
+  defaults: { size: 'regular', color: 'tertiary', extended: 'none' },
   tokenSets: ['md.comp.fab'],
   accessibility: [
     {

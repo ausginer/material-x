@@ -20,7 +20,7 @@ const meta: Meta = {
 export default meta;
 
 type PlaygroundArgs = Readonly<{
-  color: FABColor | 'tertiary';
+  color: FABColor;
   size: FABSize;
   tonal: boolean;
   icon: string;
@@ -30,7 +30,7 @@ type PlaygroundArgs = Readonly<{
 export const Playground: StoryObj<PlaygroundArgs> = {
   args: {
     color: 'tertiary',
-    size: 'medium',
+    size: 'regular',
     tonal: false,
     icon: 'check',
     disabled: false,
@@ -42,7 +42,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     },
     size: {
       control: 'inline-radio',
-      options: ['medium', 'large'],
+      options: ['regular', 'medium', 'large'],
     },
     tonal: {
       control: 'boolean',
@@ -58,8 +58,8 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return (
       <mx-fab
         aria-label="Confirm"
-        color={color === 'tertiary' ? undefined : color}
-        size={size === 'medium' ? undefined : size}
+        color={color}
+        size={size}
         tonal={tonal}
         disabled={disabled}
       >

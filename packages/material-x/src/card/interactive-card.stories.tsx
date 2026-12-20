@@ -25,7 +25,7 @@ const TILE_STYLES: CSSProperties = { inlineSize: '200px' };
 
 type PlaygroundArgs = Readonly<{
   element: 'mx-link-card' | 'mx-button-card';
-  variant: CardVariant | 'filled';
+  variant: CardVariant;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
@@ -50,7 +50,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
         <p style={TEXT_STYLES}>Seven kinds of button, and their sizes.</p>
       </>
     );
-    const shared = { variant: variant === 'filled' ? undefined : variant };
+    const shared = { variant };
 
     // The card is a block, as mx-card is, so its width is its container's.
     return (

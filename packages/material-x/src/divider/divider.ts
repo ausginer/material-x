@@ -51,8 +51,9 @@ const DividerConstructor: Composed<
  * @summary Dividers are thin lines that group content in lists or other
  * containers.
  *
- * @attr {"start"|"middle"} inset - Indents the line by 16px at the start, or at
- * both ends. Omit for a full-width divider.
+ * @attr {"full-width"|"start"|"middle"} inset - `full-width` draws the line
+ * across the whole divider, and `start` and `middle` indent it by 16px at the
+ * start, or at both ends. Without the attribute, `full-width`.
  * @attr {"horizontal"|"vertical"} orientation - The line's direction. Omit for
  * a horizontal divider.
  *

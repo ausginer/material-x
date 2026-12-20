@@ -1,0 +1,10 @@
+Rows at 8b773a43e (material-x) and 48936c666 (site), Chromium.
+material-x, aube exec just test-behavior (the whole browser project): exit 0
+ Test Files  112 passed (112)
+      Tests  4892 passed | 22 skipped (4914)
+material-x, aube exec just test-spec tests/card tests/fab tests/menu tests/select tests/tabs tests/divider tests/dialog tests/navigation tests/search tests/slider tests/snackbar tests/button: exit 0
+ Test Files  27 passed (27)
+      Tests  1838 passed (1838)
+site, aube exec just test (a fresh build, which runs checkContent on each entry): exit 0
+ Test Files  19 passed (19)
+      Tests  669 passed (669)
