@@ -1,6 +1,6 @@
 # Unit _Logo and first frame_: #854 and #855
 
-**Implemented on 2026-12-20 by the implementer, on `repo/site-logo-frame-1`,** from `origin/main` at `340be3173`, on the coordinator's task: `#854 r0` and `#855 r1`, with decisions at `340be3173`. The [plan](site-owner-findings-plan.md) sets the unit's boundary, as its unit 5. [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md) are the decisions that it implements. **One row of another finding fails, and the choice is the architect's:** see [The icon and #807's row](#the-icon-and-807s-row).
+**Implemented on 2026-12-20 by the implementer, on `repo/site-logo-frame-1`,** from `origin/main` at `340be3173`, on the coordinator's task: `#854 r0` and `#855 r1`, with decisions at `340be3173`. The [plan](site-owner-findings-plan.md) sets the unit's boundary, as its unit 5. [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md) are the decisions that it implements. Its pull request is #894. **One row of another finding fails, and the choice is the architect's:** see [The icon and #807's row](#the-icon-and-807s-row).
 
 ## What changed
 
