@@ -104,3 +104,33 @@
 - CI's `verify` on the new head is the recheck's to read.
 
 **Not read:** a real pen and a real mouse, and a pen that can't hover pressing beside a FAB and sliding onto it, which this repair reads as a pointer that hovers once it lifts there, and which then leaves.
+
+## Second repair of the recheck
+
+**On 2026-12-20, by the implementer, on the coordinator's task,** from `ad69f7f7e`: `#853 r3`, with decisions at `ad69f7f7e`, and `RD-191` unchanged. The [second recheck](../reviews/site-owner-findings-1/directions-feature-proof-recheck-2-claude.md) at `6852e3ae5` and the architect's ruling in the [plan](site-owner-findings-plan.md)'s _The directions' second recheck_ set the boundary: `recheck-1`, with property 3 read from a pointer's state over the FAB, #853 r3's row of a mouse released over a button, and the merge of `main`.
+
+- **`recheck-1`.** `unfolding.ts` keeps no record of a press. Every `pointerup` over the FAB reads its pointer as one that hovers, until its `pointerleave`, as a `pointerenter` with no button held does. A press toggles the FAB when its pointer doesn't hover as it presses, which its `pointerdown` reads, as before. A touch and a pen that can't hover enter with a button held, so their press toggles the FAB, and they leave as they lift. The `pointerId` of the first repair is gone: no press is held, so another pointer's entry, such as the mouse that follows Chromium's pen, has nothing to end.
+- **The row of a mouse released over a button** replaces the row of a mouse whose button is held. For each FAB, the mouse comes to a release over it in the three ways of `RELEASES`, in order: `beside`, a press 12px above the FAB's box, which the row reads isn't the FAB, and a move onto it; `slip`, a press on the FAB, a move to that point and back; and `outside`, a press on the FAB released at that point, then a press there and a move onto the FAB, with no other `pointerup` on the FAB between. Each way waits 800ms with the button held, unread, then releases, clicks, moves to the window's corner, moves over the FAB, clicks and moves to the corner again. The readings are the first repair's, for each way: grown to its side from before the first way, edges and icon still at each frame from before the release, open as after the release after each click, and closed as before after each move away.
+- **The merge.** `origin/main` at `687fd89a5` is merged at `68291d87b`. Both conflicts were additions at the same place: in `components.node.test.ts`, #853's describe and #879's describe of #851 are both kept. In the plan, the directions' sections and _Unit 2's ruling_ are both kept, and the status names unit 4, unit 1 and unit 2, each as its branch said.
+
+**Discrimination** ([transcript](checks/directions-recheck-2-repair.txt), [config](probes/directions-engine.config.ts.txt) with vitest's diff expanded), each with a fresh build:
+
+| Mutation | Engines | Rows that fail | Ways whose fields fail, for the three FABs |
+| --- | --- | --- | --- |
+| S6: `unfolding.ts` as at `6852e3ae5` | Chromium, Firefox, WebKit | the mouse released over a button | `slip`: `openAfterRelease`, `grows`, `openAfterClick`, `closedAfterLeaving`, `openAfterHoverAndClick`, `closedAfterLeavingAgain`. `outside`: `openAfterClick`, which the FAB left open by `slip` carries |
+| S6, with `slip` removed from `RELEASES` | Chromium, Firefox, WebKit | the mouse released over a button | `outside`: the six fields above |
+| N1: `unfolding.ts` as at `9d7a707c3` | Chromium, Firefox, WebKit | the mouse released over a button | `beside` and `outside`: the six fields above. `slip`: `openAfterClick`, carried from `beside` |
+| P1: `unfolding.ts` as at `1c7e351c6` | Chromium | the pen that can't hover | `grows`, `labelDrawn` |
+| P2: every pen read as a pointer that can't hover | Chromium | the pen that hovers | `grows`, `labelDrawn` |
+| M4: a press toggles nothing | Chromium | touch, the pen that can't hover | `grows`, `labelDrawn` |
+| M4 | Firefox, WebKit | touch | the same |
+
+**Verification.**
+
+- #853's rows on the repair's build: Chromium 7 of 7, Firefox 5 of 5 and WebKit 5 of 5, the pens' two rows skipped in the last two.
+- `components.node.test.ts` whole in Chromium, through `just test` with a fresh build of the merged tree, after formatting: 139 of 139 rows passed.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the two changed files: no error.
+- `just typecheck` in `packages/site`: 0 errors.
+- CI's `verify` on the new head is the recheck's to read.
+
+**Not read:** a real mouse, pen or touch screen, and a pen or touch that presses on a FAB, slides off and comes back.
