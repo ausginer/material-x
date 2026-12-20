@@ -36,6 +36,7 @@ import {
   readEntries,
   readReading,
 } from '../../src/roadmap/roadmap.ts';
+import { findChanges } from '../../src/snapshot/page.ts';
 import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -73,6 +74,13 @@ const BUTTONS = 'components/buttons';
 /** One frame of a component page's tabs, as `openWithScripts` records it. */
 type TabFrame = Readonly<{
   loading: boolean;
+  /**
+   * Where the parser is against the section bar's script: before it adds the
+   * script, inside its text, or past its end tag, where the script has run.
+   */
+  stage: 'before' | 'inside' | 'after';
+  /** Whether the frame draws the tabs: the bar and its tabs are visible. */
+  bar: boolean;
   shown: readonly string[];
   current: readonly string[];
   drawn: readonly string[];
@@ -836,12 +844,24 @@ describe('CC4: the section bar', () => {
    */
   async function openWithScripts(
     script: 'held' | 'refused' | 'served',
-    { hash = '', height = HEIGHT, site = server } = {},
+    {
+      hash = '',
+      height = HEIGHT,
+      site = server,
+      media = 'screen',
+    }: Readonly<{
+      hash?: string;
+      height?: number;
+      site?: SiteServer;
+      media?: 'screen' | 'print';
+    }> = {},
   ): Promise<Page> {
     const page = await openPage(browser, {
       viewport: { width: 1280, height },
     });
     const context = page.context();
+
+    await page.emulateMedia({ media });
 
     await context.route(
       ({ origin }) => origin !== new URL(site.url).origin,
@@ -870,10 +890,30 @@ describe('CC4: the section bar', () => {
           .map(({ id }) => id);
         const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
         const href = (tab: Element) => tab.getAttribute('href')!;
+        const bar = document.querySelector('.section-bar');
+        const isVisible = (element: Element | null | undefined) =>
+          element?.checkVisibility({
+            opacityProperty: true,
+            visibilityProperty: true,
+          }) ?? false;
+        let stage: TabFrame['stage'] = 'before';
+
+        // The parser runs the script at its end tag, before it adds the
+        // first section.
+        if (document.getElementById('playground')) {
+          stage = 'after';
+        } else if (document.querySelector('.section-bar + style + script')) {
+          stage = 'inside';
+        }
 
         frames.push(shown);
         tabFrames.push({
           loading: document.readyState === 'loading',
+          stage,
+          // A tab's host is `display: contents`, and its link is its box.
+          bar:
+            isVisible(bar) &&
+            tabs.some((tab) => isVisible(tab.shadowRoot?.querySelector('a'))),
           shown: shown.filter((id) =>
             document.getElementById(id)!.checkVisibility({
               opacityProperty: true,
@@ -1362,6 +1402,128 @@ describe('CC4: the section bar', () => {
       });
     }
   }
+
+  /**
+   * A server that sends Buttons in parts, with a pause inside the text of the
+   * section bar's script that outlasts the page's wait for its fonts
+   * (`repo:RD-183`), whose end is a script's write.
+   */
+  const serveInScript = () =>
+    serveSite(DIST, undefined, {
+      splitPage: (html) => {
+        const start = html.indexOf('<script', html.indexOf('</mx-link-tabs>'));
+        const end = html.indexOf('</script>', start);
+
+        return [Math.round((start + end) / 2)];
+      },
+      pause: 1000,
+    });
+
+  /** The frames that `openWithScripts` recorded on `page`. */
+  const readTabFrames = (page: Page) =>
+    page.evaluate(
+      () => (window as unknown as { __tabFrames: TabFrame[] }).__tabFrames,
+    );
+
+  // The parser adds the section bar's script at its start tag and runs it at
+  // its end tag, so the tabs as built would mark Playground over no section
+  // while the HTML stalls between the two (`repo:RD-202` property 1).
+  for (const script of ['held', 'refused', 'served'] as const) {
+    for (const [hash, tabHash] of [
+      ['', '#playground'],
+      ['#tokens', '#tokens'],
+    ] as const) {
+      it(`should draw no tab while the page of ${hash || 'the bare address'} stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script ${script}`, async () => {
+        const site = await serveInScript();
+        const page = await openWithScripts(script, { hash, site });
+
+        try {
+          await page.waitForTimeout(800);
+          const frames = await readTabFrames(page);
+
+          expect(frames.some(({ stage }) => stage === 'inside')).toBe(true);
+          expect(
+            frames.filter(({ stage, bar }) => stage !== 'after' && bar),
+          ).toEqual([]);
+          await expect(readWrongTabs(page, tabHash)).resolves.toEqual([]);
+          await expect(readView(page)).resolves.toMatchObject({
+            current: [tabHash],
+          });
+        } finally {
+          await page.context().close();
+
+          await site.close();
+        }
+      });
+    }
+  }
+
+  it('should draw the tabs with scripts disabled (`repo:RD-202` property 1)', async () => {
+    const page = await openComponents(1280, {
+      path: `${BUTTONS}/`,
+      javaScriptEnabled: false,
+    });
+
+    try {
+      await expect(
+        page.evaluate(() =>
+          [
+            document.querySelector('.section-bar')!,
+            // A tab's host is `display: contents`, and its link is its box.
+            ...[...document.querySelectorAll('.section-bar mx-link-tab')].map(
+              (tab) => tab.shadowRoot!.querySelector('a')!,
+            ),
+          ].every((element) =>
+            element.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }),
+          ),
+        ),
+      ).resolves.toBe(true);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should draw the tabs in print while the page stalls inside the section bar's script (`repo:RD-202` property 1)", async () => {
+    const site = await serveInScript();
+    const page = await openWithScripts('held', { site, media: 'print' });
+
+    try {
+      const frames = await readTabFrames(page);
+
+      expect(frames.some(({ stage, bar }) => stage === 'inside' && bar)).toBe(
+        true,
+      );
+    } finally {
+      await page.context().close();
+
+      await site.close();
+    }
+  });
+
+  it("should leave every node and attribute of the page's light DOM as the build wrote it at an address without a fragment, once the section bar's script has run, with the script held (`repo:RD-202` property 2)", async () => {
+    const page = await openWithScripts('held');
+
+    try {
+      // The end of the wait for the fonts removes its attribute.
+      await page.waitForFunction(
+        () => !document.documentElement.hasAttribute('data-fonts'),
+      );
+      const built = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
+      // The light DOM that the build wrote, without the declarative roots,
+      // which the running page holds as shadow roots.
+      const written = await page.evaluate(
+        (html) => Document.parseHTMLUnsafe(html).documentElement.outerHTML,
+        built,
+      );
+
+      await expect(page.evaluate(findChanges, written)).resolves.toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
 
   it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {
     const page = await openComponents(1280, {

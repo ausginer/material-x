@@ -279,19 +279,6 @@
     display: none;
     min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);
   }
-
-  /*
-   * The tabs are drawn, in their box, once the parser has reached the section
-   * bar's script, which selects the tab of the address (`repo:RD-200`).
-   * Chromium and WebKit apply a `:has()` relation to an element that the
-   * parser adds only at a later change that a script makes, so a rule that
-   * waited for an element after the script would keep the tabs hidden while
-   * the HTML stalls in the first section. The script's own writes are that
-   * change here.
-   */
-  .section-bar:not(:has(+ style + script)) {
-    opacity: 0;
-  }
 }
 
 .component-section {

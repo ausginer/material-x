@@ -220,3 +220,52 @@ The parser adds the script element at its start tag and runs it at its end tag. 
 - CC4 in the three engines, 51 of 51 each, with the mutations above.
 - In Chromium, the site's whole suite with its own config and global setup, after the merge and before the #853 rows were adapted: 756 of 762, the 6 failures being #853's. Those rows then passed in the three engines with the fast config.
 - `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `section-bar.ts`, `components-entry.ts` and `components.node.test.ts`, and `just fmt` on `components.styles.css`: no lint error. `just typecheck` in `packages/site`: 0 errors.
+
+## `RD-202`: the hold
+
+**Implemented on 2026-12-20 by the implementer, on `repo/site-tabs-1`,** from `958f7664b`, on the coordinator's task, with `#852 r3` and decisions at `958f7664b`. [Readings](checks/tabs-rd202.txt), [runner and mutations](probes/tabs-rd202-mutations.js.txt).
+
+### What changed
+
+- **The hold.** `[name].astro` writes a `<style>` right before the tabs: `@media screen and (scripting:enabled){.section-bar{opacity:0}}`. The tabs keep their box. Without scripts, and in print, the query doesn't match, so nothing holds them. The parser applies the sheet before it adds a tab, so no frame draws a tab before it, wherever the HTML stalls.
+- **The end of the hold.** After its first `show()`, the section bar's script disables that element's sheet through the CSSOM, `sheet.disabled = true`, as the font wait ends its own rules (`RD-183`). It changes no node and no attribute, so at the address without a fragment the page keeps the nodes that the build wrote, and the build's snapshot passes it. No later run touches that sheet. The section's rule, whose text the script rewrites, is another element.
+- **`cf0c8e0a3`'s rule,** `.section-bar:not(:has(+ style + script))`, is removed from `components.styles.css`.
+- The script still writes no style into a tab.
+
+### The rows (#852 r3)
+
+- **A stall inside the script's text.** Loads of the bare address and of `#tokens`, with a pause of 1 s at the middle of the section bar's script, held, refused and served. Each frame records where the parser is against the script: before it, inside its text, or past its end tag, where the script has run, which is when the first section exists. No frame before the script has run draws the tabs, the frames inside its text exist, and every frame draws as selected only the tab that `RD-200` property 1 names. The pause outlasts the font wait, whose end is the script write that made Chromium and WebKit draw the tabs with `cf0c8e0a3`'s rule.
+- **Without scripts:** the bar and each tab's link are visible.
+- **In print:** with print emulated from the start and the page's script held, some frame inside the script's text draws the tabs. After the script has run, the hold is already over, so only that stall can show a hold in print.
+- **The light DOM at the bare address,** with the page's script held, once the fonts' wait has removed its attribute: `findChanges` from the snapshot, against the built page parsed with `Document.parseHTMLUnsafe`, whose declarative roots the running page holds as shadow roots. It finds no change.
+
+### Discrimination
+
+The unmutated rows: 60 of 60 in each engine.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| M1: `cf0c8e0a3`'s rule alone, the tabs drawn once the parser has added the script | the 6 stall rows | the same | the same |
+| M2: the hold also without scripts and in print | 2: without scripts, and in print | the same | the same |
+| M3: the hold ended by rewriting its text, in the built page | 1: the light DOM row | the same | the same |
+| M3s: the same in the source | the build fails: the snapshot refuses the page |  |  |
+| MD: no hold | 12: `#tokens` and `#accessibility-title` in parts, and the 6 stall rows | the same | the same |
+| MA: no marker write | 17: 14 drawn-tab rows and the 3 stall rows of `#tokens` | the same | the same |
+| MB: every tab unselected at an id in no section once parsed | the 4 rows of an id in no section | the same | the same |
+| MC: the tabs as built while the element isn't parsed | 3: `#accessibility-title` in parts | the same | the same |
+| MF: no observer | 6: `#playground-title` and `#accessibility-title` in parts | the same | the same |
+| M8: the first section as the fallback while the page parses | 4 | 4 | 1 |
+| ME: the section shown before its tab while the element arrives | none | none | 4: `#accessibility-title` |
+
+- **M3 is read on the built page,** because its source form fails the build: the snapshot's own `findChanges` refuses the page. The row reads the same check with the page's script held.
+- **M8 and ME differ by engine,** as the rows' comment says of when an engine draws while a page parses.
+
+### Verification
+
+- CC4 in Chromium, Firefox and WebKit, 60 of 60 each, unmutated, on a build of the work, with the mutations above.
+- In Chromium, with the fast config on a fresh `just build`: `components.node.test.ts` and `snapshot.node.test.ts`, 260 of 261. The failure is CC11's row that reads the global setup's fixture build, which that config doesn't make.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `section-bar.ts` and `components.node.test.ts`, and `just fmt` on `components.styles.css` and `[name].astro`: no lint error. `just typecheck` in `packages/site`: 0 errors.
+
+### Not read
+
+Home's recolour bar, which `RD-202` names and doesn't ask for.

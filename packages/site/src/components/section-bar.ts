@@ -28,6 +28,14 @@
  * the element arrives or the page is parsed (`repo:RD-201`). The script then
  * shows the section and selects its tab in one run, so no frame draws one
  * without the other, whenever the observer's callback runs.
+ *
+ * The `<style>` before the tabs holds them invisible in their box, on screen
+ * with scripts enabled, until the script has selected the tab of the address
+ * (`repo:RD-202`). The parser adds the script at its start tag and runs it at
+ * its end tag, and only the script knows that it has run, so the hold also
+ * covers HTML that stalls inside the script's text. The script ends the hold
+ * by disabling that sheet rather than changing its text, so at an address
+ * without a fragment the page keeps the nodes that the build wrote.
  */
 export function setUpSectionBar(marker: string): void {
   const tabs = [
@@ -146,6 +154,9 @@ export function setUpSectionBar(marker: string): void {
   }
 
   show();
+  (
+    rule.previousElementSibling!.previousElementSibling as HTMLStyleElement
+  ).sheet!.disabled = true;
   parsed.observe(rule.parentElement!, { childList: true, subtree: true });
   document.addEventListener(
     'readystatechange',
