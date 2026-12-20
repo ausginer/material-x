@@ -14,7 +14,7 @@ const entry: ContentEntry = {
   },
   omitted: ['extended'],
   absences: { color: 'Tertiary' },
-  tokenSets: ['md.comp.fab.small'],
+  tokenSets: ['md.comp.fab'],
   accessibility: [
     {
       icon: 'label',
