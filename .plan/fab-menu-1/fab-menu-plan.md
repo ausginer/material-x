@@ -1,6 +1,6 @@
 # `mx-fab-menu` and `mx-fab-menu-item` — plan
 
-**Planned 2026-12-20 by the architect, on `material-x/fab-menu-1`,** for #883, a member of epic #420, requested by the coordinator. Read at `origin/main` `5890ad549`. The decision is [`repo:RD-196`](../decisions/RD-196.md), proposed on this branch, and this plan restates none of its properties. The labels `FM-…` are local to this plan. The implementation waits for the site's units, and nothing here depends on when it starts, except #872 (_Dependencies_). **Revised 2026-12-20** on the owner's answers to Q1 and Q2 ([_The owner's answers_](#the-owners-answers)), and `RD-196` with it.
+**Planned 2026-12-20 by the architect, on `material-x/fab-menu-1`,** for #883, a member of epic #420, requested by the coordinator. Read at `origin/main` `5890ad549`. The decision is [`repo:RD-196`](../decisions/RD-196.md), proposed on this branch, and this plan restates none of its properties. The labels `FM-…` are local to this plan. The implementation waits for the site's units, and nothing here depends on when it starts, except #872, which has merged (_Dependencies_). **Revised 2026-12-20** on the owner's answers to Q1 and Q2 ([_The owner's answers_](#the-owners-answers)), and `RD-196` with it, and **again on 2026-12-20** on his answer to Q3 and his acceptance of `floating` as the default and of an extended FAB in both layouts, which change none of `RD-196`'s properties.
 
 ## The answer in short
 
@@ -8,7 +8,8 @@
 - **`mx-fab-menu` holds its own `mx-fab`** in both layouts, and writes its `size`, `color`, `extended` and `tonal` on it (`RD-196` properties 2 and 3).
 - **The floating layout** opens a popover of its shadow tree in which a close button takes the FAB's place above the items, with the page's own focus and keys: focus moves to the close button, `Tab` goes through the items from the top, and the items are buttons (`RD-196` properties 4 to 11).
 - **The menu layout** opens an `mx-menu` of its shadow tree, 4 from the FAB, with the menu's keys, focus, role, drawing and motion for the FAB menu's items (`RD-196` property 13). How `mx-menu` takes those items is the prototype's to find.
-- **The prototype comes first** (the owner's answer to Q2), and builds both layouts. [Q3](#q3--does-the-menu-layout-open-on-a-press) is new and the owner's.
+- **The prototype comes first** (the owner's answer to Q2), and builds both layouts.
+- **In the menu layout, a press on the FAB opens the menu** (the owner's answer to [Q3](#q3--does-the-menu-layout-open-on-a-press), `RD-196` property 13).
 
 ## The owner's answers
 
@@ -16,7 +17,12 @@ On 2026-12-20, relayed by the coordinator:
 
 - **Q2 (a):** the prototype comes first.
 - **Q1 (c), with a change of the owner's:** one element draws both forms, and the form isn't chosen by the window's width but by an attribute, so that a developer who wants to depart from the spec can choose either form.
-- **The owner's reading of the page,** given with the answer for the architect to test: _web_ means the desktop form and the expressive form the mobile one, the page leaning towards Android, and the desktop form is the menu simply unfolded by default, with nothing dynamic about it. Readings 7, 11 and 12 test it: the first two parts hold, with the page drawing the expressive form on desktop windows as well, and the third holds for _nothing dynamic_ and not for _unfolded by default_, if that means open without a press, which Q3 asks.
+- **The owner's reading of the page,** given with the answer for the architect to test: _web_ means the desktop form and the expressive form the mobile one, the page leaning towards Android, and the desktop form is the menu simply unfolded by default, with nothing dynamic about it. Readings 7, 11 and 12 test it: the first two parts hold, with the page drawing the expressive form on desktop windows as well, and the third holds for _nothing dynamic_ and not for _unfolded by default_, if that means open without a press, which Q3 asked.
+
+Later on 2026-12-20, relayed by the coordinator:
+
+- **Q3 (a):** the menu layout opens on a press of the FAB, as the page says, and nothing transforms. `RD-196` property 13 stands as written.
+- **The owner accepts** `floating` as the default layout (`RD-196` property 14 and its _Why_) and an extended FAB in both layouts (`RD-196` property 2 and its _Why_).
 
 ## Inputs
 
@@ -40,7 +46,7 @@ All in the spec copy and its images, unless a reading names another place.
     - **_Web_ is the desktop form: holds.** The page names the web form by its platform, _"On web"_ (Specs, _Measurements_; Guidelines, _Adaptive layout_; Accessibility, _Web_), says that it is _"consistent with other desktop apps"_, and draws it in _"large window (left)"_ beside _"an Android compact window (right)"_ (`guidelines-18`).
     - **The page leans towards Android: holds.** The anatomy, the measurements, the six token sets, the behaviour, the motion and the accessibility labels, Android's under their own heading, are the expressive form's. The web form has three sentences and two figures, and inherits the rest from the menu component.
     - **The desktop form has nothing dynamic: holds, as _nothing transforms_.** The FAB stays as it is, no close button takes its place, and the menu is the menu component's, with no motion or state that the FAB menu's page gives it (reading 7).
-    - **The desktop form is unfolded by default: doesn't hold, if it means open without a press.** _"On web, the FAB menu opens from the FAB"_ (Specs) and _"The FAB opens the menu"_ (Accessibility, _Web_); the Guidelines' _Usage_ conceals the actions _"when they're not needed"_. The plan reads _unfolded_ as the menu that drops from the FAB when it is pressed, with no transformation, and [Q3](#q3--does-the-menu-layout-open-on-a-press) asks the owner.
+    - **The desktop form is unfolded by default: doesn't hold, if it means open without a press.** _"On web, the FAB menu opens from the FAB"_ (Specs) and _"The FAB opens the menu"_ (Accessibility, _Web_); the Guidelines' _Usage_ conceals the actions _"when they're not needed"_. The plan reads _unfolded_ as the menu that drops from the FAB when it is pressed, with no transformation, and the owner answered [Q3](#q3--does-the-menu-layout-open-on-a-press) (a).
 12. **The expressive form isn't the compact window's alone.** _"The FAB menu works in any window size"_, and _"In large and extra large windows, the FAB and FAB menu margins should increase from 16dp to 24dp"_, with a figure of the expressive form in a large window with 24 margins, captioned _"On desktop, use larger FABs and margins"_ (Guidelines, _Adaptive layout_, `guidelines-17`). So the page's choice of form follows neither the window's width alone nor the platform alone, which the owner's attribute leaves to the page.
 13. **`mx-menu`** at `5890ad549`: its keys, focus, typeahead and activation apply to the `mx-menu-item` elements of its flat content alone, which it finds with `instanceof MenuItem` (`menu.ts`, `RD-91` property 7.1). Its place is `position-area: bottom span-right` with fallbacks, and its margin is 0, so a gap is the composing tree's rule (`RD-91` property 7.4). `mx-select` holds one over its slot (`RD-91` property 8). `mx-menu-item` has the slots `lead`, the default and `trail`, and `support`.
 14. **`mx-fab`'s `FABLike`** (`src/fab/fab-like.ts`) is the four attributes `size`, `color`, `extended` and `tonal`, which the FAB menu writes on its FAB (`RD-196` property 2). #872 gives `extended` the keyword `none` for its default.
@@ -78,7 +84,7 @@ If any of the assumptions below fails, `RD-196` properties 4 to 7, 13 or 14 chan
 
 ### P1 — the prototype task
 
-**For an implementer,** in an isolated worktree that the coordinator assigns, on a branch of its own, `proto/fab-menu-1` if the owner shelves it. It builds on `origin/main` after #872, so that `mx-fab`'s keywords are there.
+**For an implementer,** in an isolated worktree that the coordinator assigns, on a branch of its own, `proto/fab-menu-1` if the owner shelves it. It starts from this branch, which has `origin/main` merged in after #872's merge as `a6e4a4d18`, so that `mx-fab`'s keywords and this plan are both there.
 
 - **Build** `mx-fab-menu` and `mx-fab-menu-item` at the source paths of FM-D1, both layouts, from the store's sets, with two Storybook stories. The first has a page with a scrolling text, the FAB menu fixed at the window's bottom trailing corner with 16 margins, three items with icons, controls for `layout`, `size`, `color`, `extended` with a label, `tonal` and the direction, and a short window. The second is the page's web figure: an extended FAB at the window's top leading corner with `layout="menu"` and four items. The launch command is the package's Storybook recipe.
 - **Read each assumption** in Chromium, Firefox and WebKit, and report each reading as an observation with its engine, or as not read:
@@ -143,7 +149,7 @@ On this branch, one pull request, with `Closes #883`, opened with `record-baseli
 
 ## Dependencies
 
-- **#872 merges first** (pull request #889). `RD-196` properties 2 and 14 take `mx-fab`'s types and keywords and add `layout`'s, and `RD-194` property 3 has every `@attr` line name them. Starting P1 after #872 keeps one source of the keywords.
+- **#872 merges first** (pull request #889). It merged on 2026-12-20 as `a6e4a4d18`, and this branch has `origin/main` merged in since. `RD-196` properties 2 and 14 take `mx-fab`'s types and keywords and add `layout`'s, and `RD-194` property 3 has every `@attr` line name them. Starting P1 after #872 keeps one source of the keywords.
 - **The site's units,** by the owner's order. Nothing in this plan depends on them.
 
 ## Questions for the owner
@@ -169,6 +175,8 @@ The page has the expressive FAB menu and a web form (readings 1 and 7), and the 
 
 The owner's reading has the desktop form _"the menu simply unfolded by default, with nothing dynamic about it"_. The page has the FAB open the menu (reading 11), and `RD-196` property 13 follows the page.
 
+**Answered 2026-12-20: (a).** `RD-196` property 13 stands. The options as they were put:
+
 - **(a) The FAB opens the menu on a press, and nothing transforms.** **Recommended:** the page says so twice, its guidelines conceal the actions until they're needed, and it is `mx-menu` from a button, which the package and its users already know. _Nothing dynamic_ holds: the FAB stays, and the menu has only its own entry and exit.
 - **(b) The menu is drawn open while the FAB menu is in the page,** with no press, as a list below the FAB. The FAB then opens nothing, a menu that is always open has no closing and no `Escape`, and a page that wants that draws a list or buttons. `RD-196` property 13 would be rewritten, and A8 and FM-T8 with it.
 
@@ -180,10 +188,11 @@ The owner's reading has the desktop form _"the menu simply unfolded by default, 
 
 For the coordinator, in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form:
 
-1. **#883 is blocked by #872.**
+1. **#883 is blocked by #872.** Resolved: #872 merged as `a6e4a4d18`.
 2. **After the merge, a documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-fab-menu` and `mx-fab-menu-item`. When done, each lists them. Size: small._
 
 ## Revisions
 
 - **2026-12-20** — written.
 - **2026-12-20** — revised on the owner's answers to Q1, (c) with the form chosen by an attribute, and Q2, (a), with `RD-196`: _The answer in short_, _The owner's answers_, readings 7 and 11 to 14, FM-D1 to FM-D3, the prototype checkpoint and P1's build and readings A7 to A9, the stages, FM-T4, FM-T8, FM-T9 and the accessibility, spec and visual rows, _Out of scope_, _Dependencies_, the answers under Q1 and Q2, and Q3.
+- **2026-12-20** — on the owner's answer to Q3, (a), and his acceptance of `floating` as the default and of an extended FAB in both layouts: the header, _The answer in short_, _The owner's answers_, reading 11, P1's starting point, _Dependencies_, the proposed queue items and the answer under Q3. `RD-196` gained a paragraph, and none of its properties changed.
