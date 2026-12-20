@@ -1,0 +1,337 @@
+Feature proof of #872 r2 on material-x/default-keywords-1 at 690f2bdea (PR #889), slot i. The reviewer's commands and outputs.
+Every mutation and probe was applied to the working tree, run, and restored with git checkout; git status was clean after each.
+During the material-x runs, another session's Firefox (a probe in worktree f) was running on the same host.
+
+## 1. Unmutated, Chromium
+
+MX_TEST_ENGINES=chromium aube exec just test tests/default-keywords.browser.test.ts
+  Tests  26 passed (26)
+
+MX_TEST_ENGINES=chromium aube exec just test <the behavior and spec files of tests/{button,card,dialog,divider,fab,menu,navigation,search,select,slider,snackbar,tabs}, no visual file> tests/default-keywords.browser.test.ts
+  Test Files  68 passed (68)
+  Tests  3276 passed | 7 skipped (3283)
+
+packages/site: aube exec just test (a fresh build, which runs checkContent on each entry)
+  Test Files  19 passed (19)
+  Tests  669 passed (669)
+
+## 2. Unmutated rows, Firefox and WebKit, locally (a baseline for section 3)
+
+MX_TEST_ENGINES=firefox aube exec just test tests/default-keywords.browser.test.ts   Tests  26 passed (26)
+MX_TEST_ENGINES=webkit aube exec just test tests/default-keywords.browser.test.ts    Tests  26 passed (26)
+
+## 3. Mutations of #872's rows, the three engines
+
+Command: MX_TEST_ENGINES=<engine> aube exec just test tests/default-keywords.browser.test.ts (the whole file, 26 rows)
+Unmutated: chromium 26 passed, firefox 26 passed, webkit 26 passed.
+
+## card-variant (packages/material-x/src/card/styles/default/main.styles.css)
++:host(:state(filled)) { background-color: rgb(1, 2, 3) !important; }
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-card variant
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-card variant
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-card variant
+
+## interactive-card-variant (packages/material-x/src/card/styles/interactive/main.styles.css)
++:host(:state(filled)) .host { background-color: rgb(1, 2, 3) !important; }
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-button-card variant
+  failed: mx-link-card variant
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-button-card variant
+  failed: mx-link-card variant
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-button-card variant
+  failed: mx-link-card variant
+
+## fab-size (packages/material-x/src/fab/styles/default/main.styles.css)
++:host(:state(regular)) .host { inline-size: 99px !important; block-size: 99px !important; }
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-fab size
+  failed: mx-link-fab size
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-fab size
+  failed: mx-link-fab size
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-fab size
+  failed: mx-link-fab size
+
+## fab-color (packages/material-x/src/fab/styles/default/main.styles.css)
++:host(:state(tertiary)) .host { background-color: rgb(1, 2, 3) !important; }
+chromium: Tests  4 failed | 22 passed (26)
+  failed: mx-fab color
+  failed: mx-link-fab color
+firefox: Tests  4 failed | 22 passed (26)
+  failed: mx-fab color
+  failed: mx-link-fab color
+webkit: Tests  4 failed | 22 passed (26)
+  failed: mx-fab color
+  failed: mx-link-fab color
+
+## fab-extended-at-20120038e (packages/material-x/src/fab/FABCore.ts)
+-        newValue === 'open' || newValue === 'closed',
++        Bool.from(newValue),
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-fab extended
+  failed: mx-link-fab extended
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-fab extended
+  failed: mx-link-fab extended
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-fab extended
+  failed: mx-link-fab extended
+
+## menu-color (packages/material-x/src/menu/styles/default/main.styles.css)
++:host(:state(standard)) { background-color: rgb(1, 2, 3) !important; }
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-menu color
+  failed: mx-select color
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-menu color
+  failed: mx-select color
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-menu color
+  failed: mx-select color
+
+## divider-inset (packages/material-x/src/divider/styles/default/main.styles.css)
++:host(:state(full-width)) { padding-inline-start: 7px; }
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-divider inset
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-divider inset
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-divider inset
+
+## slider-size (packages/material-x/src/slider/styles/default/main.styles.css)
++:host(:state(xsmall)) .track { block-size: 77px !important; }
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-slider size
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-slider size
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-slider size
+
+## icon-button-width-code (packages/material-x/src/button/IconButtonCore.ts)
+-      switchState(internals(host), oldValue, newValue),
++      switchState(internals(host), oldValue === 'default' ? 'wide' : oldValue, newValue === 'default' ? 'wide' : newValue),
+chromium: Tests  3 failed | 23 passed (26)
+  failed: mx-icon-button width
+  failed: mx-link-icon-button width
+  failed: mx-switch-icon-button width
+firefox: Tests  3 failed | 23 passed (26)
+  failed: mx-icon-button width
+  failed: mx-switch-icon-button width
+  failed: mx-link-icon-button width
+webkit: Tests  3 failed | 23 passed (26)
+  failed: mx-icon-button width
+  failed: mx-link-icon-button width
+  failed: mx-switch-icon-button width
+
+## tabs-variant-code (packages/material-x/src/tabs/TabsCore.ts)
+-      secondary = value === 'secondary';
++      secondary = value !== null;
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs variant
+  failed: mx-link-tabs variant
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs variant
+  failed: mx-link-tabs variant
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs variant
+  failed: mx-link-tabs variant
+
+## tabs-layout-code (packages/material-x/src/tabs/TabsCore.ts)
+-      scrollable = value === 'scrollable';
++      scrollable = value !== null;
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs layout
+  failed: mx-link-tabs layout
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs layout
+  failed: mx-link-tabs layout
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs layout
+  failed: mx-link-tabs layout
+
+## tabs-variant-sheet (packages/material-x/src/tabs/styles/bar/tokens.ts)
+-    .renderDeclarations(createRenderer(":host([variant='secondary'])"))
++    .renderDeclarations(createRenderer(":host([variant])"))
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs variant
+  failed: mx-link-tabs variant
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs variant
+  failed: mx-link-tabs variant
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs variant
+  failed: mx-link-tabs variant
+
+## tabs-layout-sheet (packages/material-x/src/tabs/styles/bar/main.styles.css)
+-:host([layout='scrollable']) .bar {
++:host([layout]) .bar {
+chromium: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs layout
+  failed: mx-link-tabs layout
+firefox: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs layout
+  failed: mx-link-tabs layout
+webkit: Tests  2 failed | 24 passed (26)
+  failed: mx-tabs layout
+  failed: mx-link-tabs layout
+
+## navigation-layout-code (packages/material-x/src/navigation/navigation-bar.ts)
+-    super([barStyles], ['layout', (value) => value === 'horizontal']);
++    super([barStyles], ['layout', (value) => value !== null]);
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-navigation-bar layout
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-navigation-bar layout
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-navigation-bar layout
+
+## navigation-layout-sheet (packages/material-x/src/navigation/styles/bar/main.styles.css)
+-:host([layout='horizontal']) {
++:host([layout]) {
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-navigation-bar layout
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-navigation-bar layout
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-navigation-bar layout
+
+## search-view-layout-code (packages/material-x/src/search/search-view.ts)
+-      if (this.layout !== 'docked' || !dialog.checkVisibility()) {
++      if (this.layout === null || !dialog.checkVisibility()) {
+-          value === 'docked' ? 'any' : 'closerequest',
++          value !== null ? 'any' : 'closerequest',
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-search-view layout
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-search-view layout
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-search-view layout
+
+## search-view-layout-sheet (packages/material-x/src/search/styles/view/main.styles.css)
+-:host(:not([layout='docked'])) {
++:host(:not([layout])) {
+-:host([layout='docked']) {
++:host([layout]) {
+-:host(:not([layout='docked'])) {
++:host(:not([layout])) {
+-:host([layout='docked']) {
++:host([layout]) {
+-  :host([layout='docked']) .host::after {
++  :host([layout]) .host::after {
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-search-view layout
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-search-view layout
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-search-view layout
+
+## dialog-layout-sheet (packages/material-x/src/dialog/styles/main.styles.css)
+-:host([layout='full-screen']) {
++:host([layout]) {
+-:host([layout='full-screen']:state(has-close)) .host {
++:host([layout]:state(has-close)) .host {
+-:host([layout='full-screen']:state(scrolled)) {
++:host([layout]:state(scrolled)) {
+-  :host([layout='full-screen']) .host {
++  :host([layout]) .host {
+-  :host([layout='full-screen']:state(scrolled)) .host::before {
++  :host([layout]:state(scrolled)) .host::before {
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-dialog layout
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-dialog layout
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-dialog layout
+
+## snackbar-layout-sheet (packages/material-x/src/snackbar/styles/main.styles.css)
+-:host([layout='stretch']) {
++:host([layout]) {
+chromium: Tests  1 failed | 25 passed (26)
+  failed: mx-snackbar layout
+firefox: Tests  1 failed | 25 passed (26)
+  failed: mx-snackbar layout
+webkit: Tests  1 failed | 25 passed (26)
+  failed: mx-snackbar layout
+
+(fab-color fails four rows in each engine: the two elements' rows without and with tonal, which share a describe name.)
+
+## 4. Probe: the keyword set after another value, against the attribute removed
+
+A copy of tests/default-keywords.browser.test.ts, not committed, whose row creates two elements with a non-default value
+(width=wide, variant=outlined, size=large, color=primary, extended=open, color=vibrant, variant=secondary, layout=scrollable,
+inset=middle, layout=full-screen, layout=horizontal, layout=docked, size=large, layout=stretch), then sets the default's
+keyword on one and removes the attribute from the other, waits a frame and 600 ms, and reads both with the row's reader.
+It expects the two reads equal, and different from the non-default value's read.
+  chromium: Tests  26 passed (26)
+  firefox:  Tests  26 passed (26)
+  webkit:   Tests  26 passed (26)
+
+## 5. Probe: :state(default)
+
+A test file, not committed: an mx-icon-button with width="default".
+  chromium: {"matches":true,"rules":1,"supports":true,"supportsWide":true}
+  firefox:  {"matches":true,"rules":1,"supports":true,"supportsWide":true}
+  webkit:   {"matches":true,"rules":1,"supports":true,"supportsWide":true}
+(matches: element.matches(':state(default)'); rules: a CSSStyleSheet given 'mx-icon-button:state(default) { color: red }'
+keeps one rule; supports: CSS.supports('selector(:state(default))').)
+
+## 6. #848's first row with readControls offering the default's keyword of an alwaysPresent attribute
+
+packages/site: aube exec just test tests/rows/components.node.test.ts -t 848
+--- a/packages/site/src/components/declarations.ts
++++ b/packages/site/src/components/declarations.ts
+-      return isPresent ? [] : [{ value: null, label: capitalize(value) }];
++      return [{ value: null, label: capitalize(value) }];
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2761 > #848: the extended FAB offers only its open and closed forms > should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+- Expected
++ Received
++       "None",
++     "None",
+-   "withoutExtended": 0,
++   "withoutExtended": 1,
+      Tests  1 failed | 2 passed | 133 skipped (136)
+
+Unmutated, the same command: Tests  3 passed | 133 skipped (136).
+The built pages' controls after that unmutated build (tests/fixture/dist/site-astro/components/<page>/index.html):
+  cards: variant: Filled=(absent), Elevated=elevated, Outlined=outlined
+  dialogs: layout: Basic=(absent), Full-screen=full-screen
+  divider: inset: Full-width=(absent), Start=start, Middle=middle
+  extended-fab: size: Regular=(absent), Medium=medium, Large=large | color: Tertiary=(absent), Primary=primary, Secondary=secondary | extended: Open=open, Closed=closed
+  floating-action-button: size: Regular=(absent), Medium=medium, Large=large | color: Tertiary=(absent), Primary=primary, Secondary=secondary
+  icon-buttons: color: Filled=(absent), Outlined=outlined, Elevated=elevated, Tonal=tonal, Standard=standard | size: Xsmall=xsmall, Small=(absent), Medium=medium, Large=large, Xlarge=xlarge | shape: Round=(absent), Square=square | width: Narrow=narrow, Default=(absent), Wide=wide
+  menus: color: Standard=(absent), Vibrant=vibrant
+  navigation-bar: layout: Vertical=(absent), Horizontal=horizontal
+  sliders: size: Xsmall=(absent), Small=small, Medium=medium, Large=large, Xlarge=xlarge
+  snackbar: layout: Fit-content=(absent), Stretch=stretch
+  tabs: variant: Primary=(absent), Secondary=secondary | layout: Fixed=(absent), Scrollable=scrollable
+
+## 7. Size
+
+packages/core: aube exec just build; packages/material-x: aube exec just size --json
+  Head: all 56 rows equal checks/size-unit.json. fab/fab 5102, fab/link-fab 5149, complete 55410.
+  Head with 20120038e's fab/FABCore.ts: all 56 rows equal checks/size-before.json. fab/fab 5103, fab/link-fab 5147, complete 55545.
+
+The complete row's bundle, rolldown with minify as the size-limit preset builds it, of node_modules/.cache/size-limit/complete.js:
+  20120038e's FABCore.ts: 349126 bytes, Brotli (quality 11) 55545
+  head:                   349141 bytes, Brotli (quality 11) 55410
+  The two bundles differ in one statement, split at ';':
+  < b(t,{extended:(t,n)=>{C(i,`extended`,e.from(n)),C(i,`open`,n===`open`)},color:(e,t)=>w(i,e,t),size:(e,t)=>w(i,e,t),tonal:(t,n)=>C(i,`tonal`,e.from(n))})}...
+  > b(t,{extended:(e,t)=>{C(i,`extended`,t===`open`||t===`closed`),C(i,`open`,t===`open`)},color:(e,t)=>w(i,e,t),size:(e,t)=>w(i,e,t),tonal:(t,n)=>C(i,`tonal`,e.from(n))})}...
+
+## 8. CI
+
+verify run 50621559255 on 690f2bdea: conclusion success. Jobs: scope, static, docs, measurements, chromium, firefox, webkit
+and the three system-deps jobs succeed; records and deploy are skipped.
+  chromium: Test Files 390 passed (390); the 27 visual files among them pass.
+  firefox:  Test Files 277 passed | 3 skipped (280); Tests 11246 passed | 12 expected fail | 467 skipped
+  webkit:   Test Files 276 passed | 4 skipped (280); Tests 11003 passed | 722 skipped
+  Each of the 67 affected browser files of section 1 passes in the firefox and the webkit job, tests/default-keywords.browser.test.ts (26) among them.
+  Whole files skipped: firefox tests/axe.browser.test.ts, tests/closing-place.browser.test.ts, rows/site tests/rows/back-forward-cache.node.test.ts;
+  webkit the same three and tests/forced-colors/forced-colors.spec.browser.test.ts. None is an affected file.
