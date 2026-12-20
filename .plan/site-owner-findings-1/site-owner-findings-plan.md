@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: unit 1 is proved and ruled on in [Feature proof's rulings](#feature-proofs-rulings), and its remediation is the implementer's. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), and its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md) and [`RD-200`](../decisions/RD-200.md). This document holds the readings, the design and the order.
+**Status: unit 1 is proved and ruled on in [Feature proof's rulings](#feature-proofs-rulings), and its remediation is the implementer's. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), and the contradiction that its remediation stopped on in [Unit 3's second ruling](#unit-3s-second-ruling). Its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md) and [`RD-201`](../decisions/RD-201.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -108,3 +108,14 @@ On `reviewer-1` of the [proof](../reviews/site-owner-findings-1/tabs-feature-pro
 **What the implementer owes:** `RD-200`'s two properties, and #852 r1's witness of them, with a mutation that removes the marker's write. **What the recheck reads:** `reviewer-1` in the three engines, with that row and its mutation.
 
 **What this ruling replaced.** The status said _"Unit 2 is ruled on in Unit 2's ruling, and its implementation continues. The owner has answered the question."_, and the list of contracts didn't name `RD-200`.
+
+## Unit 3's second ruling
+
+On the contradiction in `RD-200` that the implementer [stopped on](tabs-report.md#rd-200-stopped-on-its-expression) at `d7047a8ba`, by the architect, 2026-12-20, on the coordinator's task. #852 is at revision 2 with it.
+
+- **The ruling is the report's option (a).** [`RD-201`](../decisions/RD-201.md) records it and supersedes `RD-200` property 2's last sentence. Its _Why_ and _Rejected_ hold the reasons, and options (b) and (c) are among the rejected. A list of each section's ids, which the build would give the script, is neither asked for nor excluded.
+- **The implementer's note on the mechanism** stands as the implementer's: a repair that displays a section and marks its tab in one write while the page parses doesn't depend on when an observer's callback runs.
+
+**What the implementer owes:** `RD-200` property 1, `RD-200` property 2 as `RD-201` amends it, and #852 r2's witness of them, with a mutation that removes the marker's write and one that leaves every tab unselected at an id in no section once the page is parsed. **What the recheck reads:** `reviewer-1` in the three engines, with those rows and mutations.
+
+**What this ruling replaced.** The status said _"Unit 3's feature proof is ruled on in Unit 3's ruling, and its remediation is the implementer's."_, and the list of contracts didn't name `RD-201`.
