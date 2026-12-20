@@ -2780,10 +2780,18 @@ describe('#848: the extended FAB offers only its open and closed forms', () => {
     });
   });
 
-  it("should still offer the absence of Buttons' size", () => {
-    expect(readControlsOf(buttons).find(([name]) => name === 'size')).toEqual([
-      'size',
-      ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge'],
+  it("should still offer the absence of Buttons' size, as its default's keyword", () => {
+    const size = findAll(
+      buttons,
+      ({ tagName }) => tagName === 'mx-connected-button-group',
+    ).find((group) => attribute(group, 'data-attribute') === 'size')!;
+
+    expect(readChoices(size)).toEqual([
+      ['Xsmall', 'xsmall'],
+      ['Small', ABSENT],
+      ['Medium', 'medium'],
+      ['Large', 'large'],
+      ['Xlarge', 'xlarge'],
     ]);
   });
 });
