@@ -1,0 +1,43 @@
+# RD-200 at c71a6b8e8: #852 r1's new rows against the uncommitted work of ../probes/tabs-rd200-wip.diff.txt, 2026-12-20,
+# by the implementer, on a build of that work. Rows: CC4 through the site's row projects without the global setup's
+# builds (the feature proof's fast config), one engine at a time.
+
+## The work as it is: the tabs stay as built while the address names an element that isn't parsed yet
+B0 [chromium] passed 34, failed 1
+  ... a load of #accessibility-title that arrives in parts, with the script held
+B0 [firefox] passed 32, failed 3
+  ... a load of #accessibility-title that arrives in parts, with the script held, refused and served
+B0 [webkit] passed 32, failed 3
+  ... a load of #accessibility-title that arrives in parts, with the script held, refused and served
+
+## Va: the same, with every tab deselected while the element isn't parsed (no tab drawn, no aria-current)
+Va pending deselects every tab [chromium] passed 35, failed 0
+Va pending deselects every tab [firefox] passed 35, failed 0
+Va pending deselects every tab [webkit] passed 35, failed 0
+end
+
+## Frames of a load of #accessibility-title in parts (a pause after the tabs and after the heading), Buttons.
+## Each run of equal frames: shown section | aria-current | drawn as selected | readyState | heading parsed  x frames.
+## Read in requestAnimationFrame, before the frame's microtasks.
+webkit held 0 |#playground||loading|false x4  ;  accessibility|#playground|#playground|loading|true x1  ;  accessibility|#accessibility|#accessibility|loading|true x22  ;  accessibility|#accessibility|#accessibility|interactive|true x30
+webkit held 1 |#playground||loading|false x6  ;  accessibility|#playground|#playground|loading|true x1  ;  accessibility|#accessibility|#accessibility|loading|true x22  ;  accessibility|#accessibility|#accessibility|interactive|true x30
+webkit held 2 |#playground||loading|false x5  ;  accessibility|#playground|#playground|loading|true x1  ;  accessibility|#accessibility|#accessibility|loading|true x23  ;  accessibility|#accessibility|#accessibility|interactive|true x29
+webkit served 0 |#playground||loading|false x4  ;  |#playground|#playground|loading|false x1  ;  accessibility|#playground|#playground|loading|true x1  ;  accessibility|#accessibility|#accessibility|loading|true x22  ;  accessibility|#accessibility|#accessibility|complete|true x27
+webkit served 1 |#playground||loading|false x3  ;  accessibility|#playground|#playground|loading|true x1  ;  accessibility|#accessibility|#accessibility|loading|true x23  ;  accessibility|#accessibility|#accessibility|complete|true x28
+webkit served 2 |#playground||loading|false x5  ;  accessibility|#playground|#playground|loading|true x1  ;  accessibility|#accessibility|#accessibility|loading|true x22  ;  accessibility|#accessibility|#accessibility|complete|true x27
+firefox held 0 |#playground||loading|false x1  ;  accessibility|#accessibility|#accessibility|loading|true x20  ;  accessibility|#accessibility|#accessibility|interactive|true x32
+firefox held 1 |#playground||loading|false x8  ;  |#playground|#playground|loading|false x13  ;  accessibility|#accessibility|#accessibility|loading|true x11  ;  accessibility|#accessibility|#accessibility|interactive|true x67
+firefox held 2 |#playground||loading|false x10  ;  |#playground|#playground|loading|false x13  ;  accessibility|#accessibility|#accessibility|loading|true x11  ;  accessibility|#accessibility|#accessibility|interactive|true x64
+chromium held 0 |#playground||loading|false x10  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|interactive|true x26
+chromium held 1 |#playground||loading|false x11  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|interactive|true x31
+chromium held 2 |#playground||loading|false x11  ;  accessibility|#accessibility|#accessibility|loading|true x23  ;  accessibility|#accessibility|#accessibility|interactive|true x27
+
+## WebKit again, read in a microtask queued from requestAnimationFrame, after the observer's callback
+webkit held 0 |#playground||loading|false x6  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|interactive|true x30
+webkit held 1 |#playground||loading|false x4  ;  |#playground|#playground|loading|false x1  ;  accessibility|#accessibility|#accessibility|loading|true x23  ;  accessibility|#accessibility|#accessibility|interactive|true x31
+webkit held 2 |#playground||loading|false x6  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|interactive|true x29
+webkit held 3 |#playground||loading|false x6  ;  accessibility|#accessibility|#accessibility|loading|true x23  ;  accessibility|#accessibility|#accessibility|interactive|true x30
+webkit served 0 |#playground||loading|false x5  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|complete|true x25
+webkit served 1 |#playground||loading|false x6  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|complete|true x26
+webkit served 2 |#playground||loading|false x5  ;  accessibility|#accessibility|#accessibility|loading|true x23  ;  accessibility|#accessibility|#accessibility|complete|true x27
+webkit served 3 |#playground||loading|false x4  ;  accessibility|#accessibility|#accessibility|loading|true x24  ;  accessibility|#accessibility|#accessibility|complete|true x27

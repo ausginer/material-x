@@ -96,3 +96,37 @@ The Back row, the held loads and the address change in `components.node.test.ts`
 - The candidate of (a) and the off-screen reading, in the three engines, as above. The site was then built again from the head's source.
 - The rows' change is in comments alone. `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `components.node.test.ts`, and `just typecheck` in `packages/site`: no lint error, and 0 errors. `oxfmt` and `git diff --check` on the Markdown and the records. The rows weren't run again.
 - No mutation was run: no mechanism changed.
+
+## `RD-200`: stopped on its expression
+
+**On 2026-12-20, by the implementer, on `repo/site-tabs-1`** at `c71a6b8e8`, on the coordinator's task: `#852 r1`, decisions at `c71a6b8e8`, [`RD-200`](../decisions/RD-200.md) properties 1 and 2. **Stopped before committing source:** for an address that names an element the parser hasn't reached yet, property 1 and property 2 can't both hold as written. The work so far is in slot e's working tree and in [the diff](probes/tabs-rd200-wip.diff.txt). [Readings](checks/tabs-rd200-pending.txt).
+
+### What the work does
+
+- **The marker.** The section bar's script gets the snapshot's marker name from the page (`MARKER`). It moves `selected` in the marker of a tab that has the marker and hasn't upgraded, keeps the tab's other states, and writes only when the value changes. The build's own load has no marker yet, so the serialized page is unchanged.
+- **A break between the tabs and the script.** The tabs have `opacity: 0` in their box until the parser has passed the script (`.section-bar:not(:has(+ style + script + *))`, under `(scripting: enabled)`), as `RD-182`'s display rule does for the recolour bar. `visibility` can't do it, because the snapshot's selected indicator sets `visibility: visible`.
+- **An element inside a section.** While the page loads and the named element isn't parsed, the script leaves the tabs as they are, and a `MutationObserver` on the page's body runs the script again once the element arrives.
+- **The rows** are #852 r1's: the tab drawn as selected (indicator visible, opacity counted) against the shown section and `aria-current` in each frame, on loads of `#tokens` and `#accessibility-title`, whole and in parts (a pause after the tabs and after the named element), and on a press on _Tokens_, with the script held, refused and served. Also the tabs at the bare address as the build wrote them.
+
+### The contradiction
+
+While the named element isn't parsed, no section is shown, and the script can't yet tell `#accessibility-title` from an id that is in no section, such as `#foo`.
+
+- **Property 1** lets a frame with no section draw no tab as selected. The tab of the address is _Accessibility_ for `#accessibility-title`, and _Playground_ for `#foo`, but the script doesn't know which until the element arrives or parsing ends. So the only frame that is right for both draws no tab.
+- **Property 2** lets the script write only the tabs' `selected`, `aria-current` and marker, and no style. It also says that _"for an address that names no section, it changes nothing in the tabs"_. `#foo` names no section.
+- **To draw no tab,** the script has to deselect every tab, which changes the tabs for `#foo` until parsing ends, or hide the bar, which is a style. **To leave the tabs alone,** _Playground_ is drawn while the address is `#accessibility-title`. These frames come before the section arrives, so they aren't the case in `RD-200`'s _Read beside it_, which comes after.
+
+**What was read** (Buttons, `#accessibility-title` in parts):
+
+- **Tabs left as built:** frames with no section and _Playground_ drawn. In Chromium, 1 row fails (held). In Firefox, 3 rows fail (held, refused, served), with up to 13 such frames. In WebKit, 3 rows fail.
+- **Every tab deselected while the element isn't parsed** (variant Va): the 35 rows pass in Chromium, Firefox and WebKit.
+
+### The choices, for the architect
+
+- **(a) Deselect every tab while the named element isn't parsed,** and select the first tab again at the end of parsing if the id is in no section. Property 2's _"changes nothing"_ then holds for the bare address, which is the page the build serializes, and for the end state at `#foo`, but not while `#foo`'s page is parsing. Va reads it.
+- **(b) Leave the tabs alone,** and read property 1 as placing no constraint on a frame that draws no section. Then the opacity rule for the break between the tabs and the script isn't needed either.
+- **(c) Hide the bar while the element isn't parsed,** which is a style that property 2 excludes.
+
+### A note on the mechanism, the implementer's
+
+In WebKit, a frame recorded in `requestAnimationFrame` shows _Accessibility_ with _Playground_ drawn, because the observer's callback hasn't run yet. Read in a microtask after the frame's callback, the frame is right. A page with no `requestAnimationFrame` callback might paint before the observer's callback runs, so the frame recorder can't settle which state is painted. After the ruling, the repair displays the section and selects its tab in the same write while the page loads: the script's rule then displays an element's section only when the script has found the element. No frame then depends on when the callback runs. Its rows and the mutation that removes the marker's write are read after the ruling.
