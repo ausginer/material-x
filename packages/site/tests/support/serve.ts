@@ -22,6 +22,12 @@ export type ServeOptions = Readonly<{
    */
   splitPage?: (html: string) => readonly number[];
   /**
+   * Serves each HTML page without its `<link rel="expect">`, for a row whose
+   * subject is the frames that an engine draws before the whole page has
+   * arrived. With the link, an engine that supports it draws none of them.
+   */
+  isWithoutExpect?: boolean;
+  /**
    * The pause's length in ms, or a function that gets the part's index and
    * resolves when the next part may follow.
    */
@@ -60,7 +66,7 @@ async function resolveFile(root: string, path: string): Promise<string> {
 export async function serveSite(
   root: string,
   base: string = BASE,
-  { splitPage, pause = 0, hold, maxAge }: ServeOptions = {},
+  { splitPage, isWithoutExpect, pause = 0, hold, maxAge }: ServeOptions = {},
 ): Promise<SiteServer> {
   const requests: string[] = [];
   const server: Server = createServer((request, response) => {
@@ -84,19 +90,25 @@ export async function serveSite(
           ...(maxAge !== undefined && { 'cache-control': `max-age=${maxAge}` }),
         });
 
-        if (!splitPage || extname(file) !== '.html') {
+        if ((!splitPage && !isWithoutExpect) || extname(file) !== '.html') {
           response.end(body);
           return;
         }
 
-        const html = body.toString('utf8');
+        const text = body.toString('utf8');
+        const html = isWithoutExpect
+          ? text.replace(/<link rel="expect"[^>]*>/u, '')
+          : text;
         let start = 0;
 
         // Each part as soon as it is written, so that the engine parses and
         // draws it before the next one arrives.
         response.socket?.setNoDelay(true);
 
-        for (const [part, end] of [...splitPage(html), html.length].entries()) {
+        for (const [part, end] of [
+          ...(splitPage?.(html) ?? []),
+          html.length,
+        ].entries()) {
           response.write(html.slice(start, end));
           start = end;
           // oxlint-disable-next-line no-await-in-loop -- a pause after each part

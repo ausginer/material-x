@@ -49,8 +49,11 @@ const { title, section, indexMain = true, mainClass } = Astro.props;
 
 /** The id of the style element with the text fonts' rules. */
 const TEXT_FONTS_ID = 'text-fonts';
-/** The id of `<main>`, whose end the first frame waits for. */
-const MAIN_ID = 'site-main';
+/**
+ * The id of the footer, the first element after `<main>`, which the first
+ * frame waits for.
+ */
+const FOOTER_ID = 'site-footer';
 const headScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
@@ -65,11 +68,12 @@ const githubLabel =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* An engine that supports it draws no frame of the page before the end
-    of `<main>` has been parsed, so a page that arrives in parts doesn't show
-    the chrome over an empty page, and a cross-fade from the page before
-    ends on the whole page. */}
-    <link rel="expect" href={`#${MAIN_ID}`} blocking="render" />
+    {/* An engine that supports it draws no frame of the page before the
+    footer has been parsed, so a page that arrives in parts doesn't show the
+    chrome over an empty page, and a cross-fade from the page before ends on
+    the whole page. The link names the footer and not `<main>`, because
+    Chromium stops waiting at the named element's start tag. */}
+    <link rel="expect" href={`#${FOOTER_ID}`} blocking="render" />
     <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
     <title>{section === 'home' ? title : `${title} · Material X`}</title>
     {PRELOADED_FONTS.map((href) => (
@@ -211,7 +215,6 @@ const githubLabel =
       </mx-navigation-rail>
       <div class="content">
         <main
-          id={MAIN_ID}
           class={mainClass}
           data-pagefind-body={section && indexMain ? '' : undefined}
           data-pagefind-filter={section ? `section:${section}` : undefined}
@@ -222,7 +225,7 @@ const githubLabel =
           </slot>
           <slot />
         </main>
-        <footer>
+        <footer id={FOOTER_ID}>
           <p class="notices">
             Apache-2.0. Material Design is a design system by Google; ydinjs
             isn't affiliated with, sponsored by or endorsed by Google. Material

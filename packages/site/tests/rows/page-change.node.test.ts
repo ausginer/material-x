@@ -1,8 +1,8 @@
 /*
  * Going from one page of the site to another, PC1 and PC2 (#855,
  * `repo:RD-193`). PC1: an engine that supports `<link rel="expect">` draws
- * nothing of the new page until its `<main>` has been parsed. PC2: the whole
- * page cross-fades for at most 250ms, and not under reduced motion.
+ * nothing of the new page until its whole `<main>` has been parsed. PC2: the
+ * whole page cross-fades for at most 250ms, and not under reduced motion.
  */
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -30,7 +30,11 @@ async function readFirstPaint(page: Page, url: string): Promise<number> {
   );
 }
 
-/** How long the server holds the rest of a page after its top bar, in ms. */
+/**
+ * How long the server holds the rest of a page from just before `</main>`, in
+ * ms. Everything before `</main>` has arrived during the pause, so a block
+ * that ends anywhere before it lets a frame be drawn in the pause.
+ */
 const PAUSE = 700;
 
 // Firefox doesn't support `<link rel="expect">`, and draws a page in parts.
@@ -40,9 +44,9 @@ describe.skipIf(ENGINE === 'firefox')('PC1: the first frame', () => {
   beforeAll(async () => {
     server = await serveSite(DIST, undefined, {
       splitPage: (html) => {
-        const end = html.indexOf('</mx-top-app-bar>');
+        const end = html.indexOf('</main>');
 
-        return end === -1 ? [] : [end + '</mx-top-app-bar>'.length];
+        return end === -1 ? [] : [end];
       },
       pause: PAUSE,
     });
@@ -52,7 +56,7 @@ describe.skipIf(ENGINE === 'firefox')('PC1: the first frame', () => {
     await server.close();
   });
 
-  it('should draw a page whose HTML pauses after the top bar only after the pause', async () => {
+  it('should draw a page whose HTML pauses just before </main> only after the pause', async () => {
     const context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
     });

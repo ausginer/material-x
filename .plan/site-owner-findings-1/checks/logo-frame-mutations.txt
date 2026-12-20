@@ -235,3 +235,97 @@ AssertionError: expected [ Array(1) ] to deeply equal []
 ✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage
 ✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
      Tests  8 passed (8)
+
+# Remediation of #894's feature proof: #855 property 1 with the link naming the footer, PC1 on #855 r2's witness,
+# and the rows that read a page in parts served without the link. The plan's "Unit 5's feature proof", items 1 to 3.
+# Read on 2026-12-20 in slot f, on repo/site-logo-frame-1 from 31e7f3cc2 with the remediation. Chromium, and WebKit
+# for the probe and PC1 only. Each run is against a fresh `just build` of packages/site, with SITE_ENGINE=<engine> and
+# `aube exec vitest run -c <config> --reporter=verbose`, where the config is the probe's (../probes/first-frame-footer.ts.txt)
+# with no global setup. Each mutation is an edit of the file's text, restored after its run. Only the rows that each run
+# names are listed; the others of the file are skipped by -t.
+
+## Unmutated: #855 property 1, the HTML held for 700ms at four places (probe ../probes/first-frame-footer.ts.txt)
+# The first contentful paint of /spec/, then /roadmap/ and /components/ reached from it, in ms.
+{"engine":"chromium","afterMainStart":[760,732,780],"midMain":[728,736,740],"beforeMainEnd":[740,736,740],"afterMainEnd":[728,720,744]}
+{"engine":"webkit","afterMainStart":[726,719,1004],"midMain":[716,789,1061],"beforeMainEnd":[720,732,718],"afterMainEnd":[722,722,717]}
+# Each paint is after the pause, in both engines, wherever the HTML pauses before </main>. At d9e599492, with the
+# link naming <main>, Chromium drew at 40ms to 120ms (../../reviews/site-owner-findings-1/checks/logo-frame-probes.txt).
+
+## Unmutated: page-change.node.test.ts
+### chromium
+ ✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+      Tests  5 passed (5)
+### webkit
+ ✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+      Tests  5 passed (5)
+# The Tests lines count the probe too.
+
+## Unmutated: the four rows served without the link, chromium
+ ✓ tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+ ✓ tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+ ✓ tests/rows/snapshot.node.test.ts > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+# PK12's row passes in the whole suite below. In WebKit, its file filtered to the row:
+ ✓ tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+      Tests  1 passed | 57 skipped (58)
+
+## MA: the link naming <main id="site-main">, as at d9e599492
+# Page.astro: href={`#${FOOTER_ID}`} -> href="#site-main", and id="site-main" on <main>. chromium, -t PC1
+ × tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+   → expected [ 220, 256, 424 ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 skipped (4)
+
+## MB: no <link rel="expect">
+# Page.astro: the link removed. chromium, -t PC1
+ × tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+   → expected [ 392, 348, 472 ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 skipped (4)
+
+## MK: PK12, the bar's controls displayed before the parser has passed the script after them
+# home.styles.css: `display: none;` removed from `.recolour:not(:has(+ script + *)) .controls`, as the site-home
+# unit's witness (../../site-home-1/checks/witnesses.ts). chromium, -t 'while the page arrives in parts'
+ × tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+   → expected 0 to be greater than 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 57 skipped (58)
+# The row's first assertion fails: every frame displays the controls, so none is counted as undisplayed.
+# MK2, the same mutation with that assertion removed from the row, so that its second assertion reads the frames:
+ FAIL  tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+AssertionError: expected [ { isDefined: true, …(5) }, …(6) ] to deeply equal [ { isDefined: false, …(5) } ]
+# The frames received, the first five of seven, abridged to their selections: the stored theme is Violet and Vibrant
+# with the dark scheme, and these frames show the default Green, then each control as it arrives.
+  seeds [green]; variants []; schemes []; texts []
+  seeds [green]; variants []; schemes []; texts []
+  seeds [green]; variants [tonal-spot]; schemes []; texts []
+  seeds [green]; variants [tonal-spot]; schemes [light]; texts []
+  seeds [green]; variants [tonal-spot]; schemes [light]; texts ["#63A002 · Tonal spot"]
+# The sixth frame has the switch buttons' transitions, among them "mx-switch-button > button: background-color".
+
+## MH: HM1, the old form of the grid under 600px: the shape row's room placed by its order, with no row kept for it
+# home.styles.css, as the site-home unit's witness (../../site-home-1/checks/witnesses.ts): the grid's rows replaced by
+# `> .home-eyebrow, > h1 { order: -2; }`, the hero's, the code card's and the bar's grid-row removed, and the room
+# `order: -1; block-size: 112px;` in place of `grid-row: 3; block-size: auto;`. chromium, -t 'while the page arrives in parts'
+ × tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+   → .home-hero: expected [ 355, 491 ] to have a length of 1 but got 2
+ × tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+   → .home-hero: expected [ 265, 401 ] to have a length of 1 but got 2
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 62 skipped (64)
+
+## MP: PL-3, each root's <style>s placed after its nodes
+# src/snapshot/page.ts: root.prepend(...styles) -> root.append(...styles). chromium, -t 'while it arrives in parts'
+ × tests/rows/snapshot.node.test.ts > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+   → expected [ …(35) ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 62 skipped (63)
+# 35 animations, the first three:
++   "mx-button > button: --mx-adr",
++   "mx-button > button: --mx-ads",
++   "mx-button > button: --mx-adt",
