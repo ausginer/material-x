@@ -1,0 +1,64 @@
+// The review's mutations of #894 at d9e599492, in slot f. Each edit is applied to the file's text, the site is
+// built afresh with `aube exec just build` in packages/site, the named files run with SITE_ENGINE=<engine> and
+// `aube exec vitest run -c <config> --reporter=verbose`, where the config is
+//   { test: { root: '<slot>/packages/site', include: [<files>], testTimeout: 60_000, hookTimeout: 60_000, fileParallelism: false } }
+// with no global setup, and the file is restored with `git checkout --`. One engine at a time.
+// M1 to M6, M8 to M11: logo.node.test.ts and page-change.node.test.ts. M7 and M7b: back-forward-cache.node.test.ts.
+// M12, M13: logo.node.test.ts. PK12 below: picker.node.test.ts.
+
+// M1: the logo in the file's colours as given
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M1.edit = t=>t.replace('stroke: var(--md-sys-color-on-surface);\n\n  circle {\n    fill: var(--md-sys-color-primary);','stroke: #1a1c16;\n\n  circle {\n    fill: #4c662b;').replace('.logo-name {\n  fill: var(--md-sys-color-on-surface);','.logo-name {\n  fill: #1a1c16;').replace('.logo-js {\n  fill: var(--md-sys-color-on-surface-variant);','.logo-js {\n  fill: #44483d;');
+
+// M2: the name drawn as text in Roboto Flex
+// file: packages/site/src/layouts/Page.astro; engines: chromium, firefox, webkit
+M2.edit = t=>t.replace(/<svg\s+class="logo-name"[\s\S]*?<\/svg>/, `<span class="logo-name" style="font-family:'Roboto Flex';font-size:28px;line-height:28px;font-weight:680;font-stretch:112%;letter-spacing:-0.02em;font-variation-settings:'opsz' 72">ydin<span class="logo-js" style="font-weight:380">js</span></span>`);
+
+// M3: no rel="expect" link
+// file: packages/site/src/layouts/Page.astro; engines: chromium, firefox, webkit
+M3.edit = t=>t.replace('    <link rel="expect" href={`#${MAIN_ID}`} blocking="render" />\n','');
+
+// M4: no fade: the @view-transition rule removed
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M4.edit = t=>t.replace('@media (prefers-reduced-motion: no-preference) {\n  @view-transition {\n    navigation: auto;\n  }\n}\n','');
+
+// M5: the fade under reduced motion too
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M5.edit = t=>t.replace('@media (prefers-reduced-motion: no-preference) {\n  @view-transition {\n    navigation: auto;\n  }\n}\n','@view-transition {\n  navigation: auto;\n}\n');
+
+// M6: the icon without its dark form
+// file: packages/site/src/pages/icon.svg.ts; engines: chromium, firefox, webkit
+M6.edit = t=>t.replace("    `@media (prefers-color-scheme:dark){.plate{fill:${dark.surfaceContainerLow}}.lines{stroke:${dark.onSurface}}.dot{fill:${dark.primary}}}`,\n",'');
+
+// M8: the link without aria-label (RD-192 p5)
+// file: packages/site/src/layouts/Page.astro; engines: chromium, firefox, webkit
+M8.edit = t=>t.replace(`<a class="logo" href={url('')} aria-label="ydinjs">`,`<a class="logo" href={url('')}>`);
+
+// M9: a gap of 12px (RD-192 p1)
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M9.edit = t=>t.replace('  align-items: center;\n  gap: 8px;\n  inline-size: fit-content;','  align-items: center;\n  gap: 12px;\n  inline-size: fit-content;');
+
+// M10: the logo without inline-size: fit-content (RD-192 p7)
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M10.edit = t=>t.replace('  gap: 8px;\n  inline-size: fit-content;\n','  gap: 8px;\n');
+
+// M11: main named for its own view transition (RD-193 p2)
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, webkit
+M11.edit = t=>t+'\n#site-main {\n  view-transition-name: site-main;\n}\n';
+
+// M7: a restored page loads the picker on pageshow
+// file: packages/site/src/picker/palette.ts; engines: chromium
+M7.edit = t=>t+"\naddEventListener('pageshow', (event) => {\n  if (event.persisted) {\n    void loadPicker();\n  }\n});\n";
+
+// M12: the brand book's middle proportions: mark 46px, name as at 40px, gap 12px
+// file: packages/site/src/layouts/Page.astro and packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M12.edit = t=>t.replace('class="logo-mark"\n          width="32"\n          height="32"','class="logo-mark"\n          width="46"\n          height="46"').replace('width={(NAME_BOX.width * 28) / NAME_BOX.height}\n          height="28"','width={(NAME_BOX.width * 40) / NAME_BOX.height}\n          height="40"');
+M12.edit2 = t=>t.replace('  gap: 8px;\n  inline-size: fit-content;','  gap: 12px;\n  inline-size: fit-content;');
+
+// M7b: implementer's M7: fetch of the picker's chunk with no-store on a persisted pageshow
+// file: packages/site/src/picker/palette.ts; engines: chromium
+M7b.edit = t=>t+"\naddEventListener('pageshow', (event) => {\n  if (event.persisted) {\n    void fetch('/material-x/_astro/picker.Bp_eI55q.js', { cache: 'no-store' });\n  }\n});\n";
+
+// M13: the logo at least 240px wide
+// file: packages/site/src/styles/chrome.styles.css; engines: chromium, firefox, webkit
+M13.edit = t=>t.replace('  gap: 8px;\n  inline-size: fit-content;','  gap: 8px;\n  inline-size: fit-content;\n  min-inline-size: 240px;');

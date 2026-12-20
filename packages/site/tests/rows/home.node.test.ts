@@ -250,7 +250,12 @@ describe("HM1: Home's sections", () => {
       ['.recolour', '<div class="home-shapes"'],
       ['.home-shapes', '<section class="home-band home-why"'],
     ] as const;
+    // The page has no `<link rel="expect">`, with which an engine that
+    // supports it draws none of these frames: the row reads the grid's frames
+    // as an engine without the link draws them, and as WebKit draws them once
+    // a stall passes its limit on the block.
     const arriving = await serveSite(DIST, undefined, {
+      isWithoutExpect: true,
       splitPage: (html) => parts.map(([, next]) => html.indexOf(next)),
       // A part follows once a frame has the one before it. A slow engine would
       // draw two parts in one frame after a pause of a fixed length.

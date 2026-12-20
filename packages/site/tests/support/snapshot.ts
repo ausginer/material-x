@@ -680,7 +680,11 @@ function splitAtRoots(html: string): number[] {
  * after each serialized host's start tag and after each root's first child,
  * so that the engine draws between the parts. It reads every 25 ms until the
  * page has loaded and for 500 ms after, which outlasts material-x's
- * transitions. The page reads no network.
+ * transitions. The page reads no network. It is served without its
+ * `<link rel="expect">`, with which an engine that supports it draws none of
+ * those frames, so the row reads them as an engine without the link draws
+ * them, and as WebKit draws them once a stall passes its limit on the block.
+ * The fixture's build has no link, and is served as it is.
  */
 export async function readArrivalAnimations(
   browser: Browser,
@@ -689,6 +693,7 @@ export async function readArrivalAnimations(
   base?: string,
 ): Promise<string[]> {
   const server = await serveSite(dir, base, {
+    isWithoutExpect: true,
     splitPage: splitAtRoots,
     pause: PART_PAUSE,
   });

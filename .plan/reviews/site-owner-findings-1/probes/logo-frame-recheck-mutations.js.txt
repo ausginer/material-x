@@ -1,0 +1,28 @@
+// The recheck's mutations of #894 at cfabd285b, in slot f. Each edit is applied to the file's text, the site is built
+// afresh with `aube exec just build` in packages/site, and the rows run with SITE_ENGINE=<engine> and
+// `aube exec vitest run -c <config> -t <pattern>`, where the config is
+//   { test: { root: '<slot>/packages/site', include: ['tests/rows/picker.node.test.ts', 'tests/rows/home.node.test.ts',
+//     'tests/rows/snapshot.node.test.ts', 'tests/rows/page-change.node.test.ts'], testTimeout: 120_000,
+//     hookTimeout: 120_000, fileParallelism: false, provide: { siteBuildFailure: null } } }
+// with no global setup. The file is restored with `git checkout --` after each mutation. One engine at a time.
+// Unmutated, the pattern is 'arrives in parts|PC1'.
+
+// MA: the link naming <main id="site-main">, as at d9e599492; -t 'PC1'
+// packages/site/src/layouts/Page.astro
+MA.edit = t=>t.replace('href={`#${FOOTER_ID}`}','href="#site-main"').replace('        <main\n          class={mainClass}','        <main\n          id="site-main"\n          class={mainClass}');
+
+// MB: no rel="expect" link; -t 'PC1'
+// packages/site/src/layouts/Page.astro
+MB.edit = t=>t.replace('    <link rel="expect" href={`#${FOOTER_ID}`} blocking="render" />\n','');
+
+// MK: PK12: the bar's controls displayed before the parser has passed the script after them; -t 'arrives in parts'
+// packages/site/src/styles/home.styles.css
+MK.edit = t=>t.replace('.recolour:not(:has(+ script + *)) .controls {\n  display: none;\n}','.recolour:not(:has(+ script + *)) .controls {\n}');
+
+// MH: HM1: the shape row's room placed by its order, with no row kept for it; -t 'arrives in parts'
+// packages/site/src/styles/home.styles.css
+MH.edit = t=>t.replace('    grid-template-rows: auto auto calc(112px + 24px);\n','    > .home-eyebrow, > h1 { order: -2; }\n').replace('      grid-row: 4;\n','').replace('      grid-row: 5;\n','').replace('      grid-row: 6;\n','').replace('    grid-row: 3;\n    block-size: auto;','    order: -1;\n    block-size: 112px;');
+
+// MP: PL-3: each root's <style>s placed after its nodes; -t 'arrives in parts'
+// packages/site/src/snapshot/page.ts
+MP.edit = t=>t.replace('root.prepend(...styles);','root.append(...styles);');
