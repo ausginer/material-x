@@ -1,6 +1,6 @@
 # Toolbars: `mx-docked-toolbar` and `mx-floating-toolbar` — plan
 
-**Status: decided as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), and the owner answered its question [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll) (a) on 2026-12-20: this unit doesn't hide the toolbars on scroll, and a later unit plans hiding on scroll for the toolbars and the flexible app bars together. Nothing below changes. Ready for an implementer, starting with the probe [P-1](#the-probe-that-comes-first).** Written by the architect on 2026-12-20, on the coordinator's task for #882, on `material-x/toolbars-1` from `main` at `5890ad549`. It is unit N7 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), a member of #481 and of #420. Where the decisions and this plan differ, the decisions govern. Size: large.
+**Status: decided as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), and the owner answered its question [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll) (a) on 2026-12-20: this unit doesn't hide the toolbars on scroll, and a later unit plans hiding on scroll for the toolbars and the flexible app bars together. Nothing below changes. Ready for an implementer, starting with the probe [P-1](#the-probe-that-comes-first).** **Amended 2026-12-20** on the feature proof's `reviewer-3` and `reviewer-4` and the implementer's three flagged points, under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-20). T15 is added, and P-1's item 3 and one witness are corrected. Written by the architect on 2026-12-20, on the coordinator's task for #882, on `material-x/toolbars-1` from `main` at `5890ad549`. It is unit N7 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), a member of #481 and of #420. Where the decisions and this plan differ, the decisions govern. Size: large.
 
 The implementation waits for the site's units, which have priority. Nothing in this plan depends on them.
 
@@ -110,7 +110,7 @@ The implementation waits for the site's units, which have priority. Nothing in t
 
 1. A private custom property declared on an element of a container's shadow tree reaches, by inheritance, the shadow tree of an `mx-icon-button` slotted there, of an `mx-switch-icon-button` in an `mx-connected-button-group` slotted there, and of the buttons of an `mx-split-button` slotted there. A `var()` with a fallback in the button's shadow tree reads it when it is declared and the fallback when it isn't.
 2. A property declared on the element assigned to a named slot, through `::slotted()`, reaches that element's shadow tree and no element assigned to the other slot.
-3. Five small `mx-icon-button`s in a flex container, each given its 48dp in the container's axis in CSS alone, from a property that the container declares and the icon button's own width: the distance between adjacent boxes is the gap plus 8, in each axis, with the default, narrow and wide widths. The way is the implementer's: a margin on the icon button's `.host` from its width's property is one.
+3. Five small `mx-icon-button`s in a flex container, each given its 48dp in the container's axis in CSS alone, from a property that the container declares and the icon button's own width: the distance between adjacent boxes is the gap plus 48 less the box's size in that axis when the box is under 48dp, and the gap alone when it isn't. That is the gap plus 8 for the default 40dp width in each axis, and horizontally the gap plus 16 for the narrow 32dp width and the gap alone for the wide 52dp one. (**Corrected 2026-12-20 by the architect,** on the implementer's flag that #897's [feature proof](../reviews/toolbars-1/feature-proof-claude.md) read, under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-20). It said _"the distance between adjacent boxes is the gap plus 8, in each axis, with the default, narrow and wide widths"_. `RD-198` property 8 centres a box under 48dp in 48dp of the axis, so the space it adds is 48dp less the box, which is 8 only for the default width. P-1's readings followed property 8.) The way is the implementer's: a margin on the icon button's `.host` from its width's property is one.
 4. A host box with the role `toolbar` and `ariaOrientation` through its internals: Chromium's tree has a `toolbar` named by the host's `aria-label`, with its orientation.
 
 The implementer stops on a failure ([Stopping boundary](#stopping-boundary)), and the architect amends `RD-198` property 8 or `RD-199` property 4.
@@ -140,7 +140,7 @@ Every spec row compares rendered values with tproc's, as the `test-visual-contra
 
 - the toolbar's colour properties not declared: T6, T7 and T8 fail;
 - the button family reading them under its own or its group's colour state: T6's `filled` and tonal rows fail;
-- the properties declared through `::slotted()` instead of inherited: T6's connected-group and split-button rows fail;
+- the properties declared through `::slotted()` instead of inherited: rows of T1 and T6 fail, T6's checked and `color="filled"` rows among them, and its connected-group and split-button rows pass. (**Corrected 2026-12-20 by the architect,** under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-20). It said _"T6's connected-group and split-button rows fail"_. A custom property declared on a slotted item is inherited by what the item holds, so the nested buttons still read the colours. What fails is what the button's own `:host` rules lose to a declaration on the slotted host, which is in an outer context. The mutation is still caught.)
 - the FAB's elevation property not declared: T8 fails;
 - the guard accepting every assigned element: T12 fails;
 - the axis fixed to `horizontal`: T11 fails;
@@ -172,6 +172,7 @@ Every spec row compares rendered values with tproc's, as the `test-visual-contra
 | browser | `tests/toolbar/toolbar.browser.test.ts` | T9 to T13 |
 | visual | `tests/toolbar/toolbar.visual.browser.test.ts` | V1 to V7 |
 | suites that list elements | `tests/axe.browser.test.ts` (each toolbar named, with icon buttons, a checked toggle and a FAB), `traits-baseline.browser.test.ts`, `private-properties.browser.test.ts`, `parent-child.browser.test.ts`, `parent-child-sequences.browser.test.ts`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The two elements, as each suite lists the others |
+| default keywords | `tests/default-keywords.browser.test.ts` | T15 (added 2026-12-20, under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-20)) |
 | existing | The button family's, the FAB's and the groups' suites | Unchanged and passing: no button outside a toolbar changes |
 
 The `test-component` and `test-visual-contract` skills govern placement and oracles.
@@ -234,6 +235,47 @@ Material lets a docked toolbar stay on screen or move off it as the page scrolls
 **Recommendation: (a).** Hiding on scroll is optional in Material, and the same behaviour in three components is one mechanism, as #481 asks the architect to plan first. It needs its own decisions: which scroller, how far a scroll moves before the toolbar moves, and what focus inside a hidden toolbar does. (c) is a Compose behaviour that Material's page doesn't state for the web.
 
 **The owner's answer: (a),** on 2026-12-20. This unit doesn't hide the toolbars on scroll, and `RD-198` property 9 stands as written. The owner accepted two queue items with it: the unit that plans hiding on scroll for the docked and floating toolbars and the flexible app bars together, and the site's unit that moves `/spec/`'s toolbar to a toolbar after this unit merges. The coordinator opens their issues.
+
+## Rulings on the feature proof (2026-12-20)
+
+Written by the architect on the coordinator's task, on `material-x/toolbars-1` at `7403ad6d5`. They rule on `reviewer-3` and `reviewer-4` of #897's [feature proof](../reviews/toolbars-1/feature-proof-claude.md), read at `181811b1e`, and on the three points the implementer flagged, which that review read. `RD-198` and `RD-199` don't change. `reviewer-1` and `reviewer-2` are the implementer's, and nothing here changes them.
+
+### reviewer-3: the toolbars' default keywords
+
+**The unit owes the rows.**
+
+- `RD-198` property 1 makes `standard`, `spaced` and `horizontal` keywords that a page can write. `repo:RD-194` property 2 requires each one to draw what the attribute's absence draws.
+- `tests/default-keywords.browser.test.ts` is where #872 witnesses that property for every component outside the button family, and the suite's comment says so. If the toolbars merge without rows there, that comment is false and property 1's keywords have no witness.
+- Excluding the toolbars with a sentence in the suite's comment would make them the first exception in a suite that is meant to have none. The suite's case shape already covers the toolbars, and the branch runs `verify` again for `reviewer-1` and `reviewer-2` anyway.
+
+| # | Property | Witness |
+| --- | --- | --- |
+| T15 | **The default keywords** (`RD-198` property 1, `repo:RD-194` property 2). Each toolbar with the keyword draws as one without the attribute: `mx-docked-toolbar`'s `color="standard"` (the host's background colour, and an item icon button's icon colour) and `arrangement="spaced"` (its items' boxes, in a containing block wide enough for `spaced` and `centered` to place them differently); `mx-floating-toolbar`'s `color="standard"` (the container's background colour, and an item icon button's icon colour) and `layout="horizontal"` (the container's box and its items' boxes). The items are small `mx-icon-button`s with no `color`, as in the other rows. | One case per attribute in `tests/default-keywords.browser.test.ts`, in the suite's own shape. Each case fails when the toolbar's rule for the other keyword matches any value of the attribute, such as `:host([color])` in place of `:host([color='vibrant'])`. The report gives those four mutations in Chromium. |
+
+### reviewer-4: where the floating toolbar declares the buttons' colours
+
+**The code follows `RD-199` property 4, which stands.** The floating toolbar declares its colour set on its `container`: the buttons' `--_toolbar-` properties and the container's colour. It doesn't declare them on its host.
+
+- **Each set is declared where its readers are.** Property 4 puts the buttons' set on the surface that holds the default slot and the FAB's set on the element in the `fab` slot. Declared on the host, the buttons' set also reaches the `fab` slot's subtree, which property 3 gives a set of its own. Nothing there reads it today, but a later FAB sheet that read a `--_toolbar-` name would take the buttons' values.
+- **Changing the decision would cost more than changing the code.** Naming the host would change what the decision requires of the code, which is substantive (`.agents/docs/documentation.md` §6). It would mint a decision that supersedes `RD-199`, for a difference that no page can see. Following the property takes only a change to the selectors that `toolbar/styles/floating/tokens.ts` passes to `createColorTokens`.
+- **The docked toolbar doesn't change.** Its host is its surface, and property 4 names it.
+
+**No row is owed.** As the review found, no element that the contract allows can observe the difference. The evidence is the source, and T1 to T8 passing in the three engines on the new head.
+
+### The three points the implementer flagged
+
+- **T14's skip in WebKit.** The stopping boundary's _"a row needs an engine condition"_ means a condition that the unit writes. T14's rows inherit the forced-colors suite's existing `describe.skipIf` for WebKit. That condition predates the unit and comes with the emulation command that T14 names, which exists only in Chromium and Firefox. The boundary wasn't crossed, and nothing is owed.
+- **The `::slotted()` witness.** The witness list's sentence is corrected in place. The witness stands.
+- **P-1's _"gap plus 8"_.** P-1's item 3 is corrected in place. P-1's readings and T1 to T4 already follow `RD-198` property 8.
+
+### The implementer's steps
+
+With `reviewer-1` and `reviewer-2`, on this branch:
+
+1. **T15:** the four cases above, with their mutations' failing rows in the report.
+2. **`reviewer-4`:** `toolbar/styles/floating/tokens.ts` renders the standard colour set on the container and the vibrant one on the container under `:host([color='vibrant'])`, and its comment says so. T1 to T8 pass in the three engines.
+
+A recheck reads both, with `reviewer-1` and `reviewer-2`.
 
 ## Not read
 
