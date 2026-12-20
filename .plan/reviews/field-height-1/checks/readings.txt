@@ -1,0 +1,52 @@
+#795 r1 feature proof: readings other than the mutations, 2026-12-20, at
+dddd8bba4035f6e4e27230e2e3d94d2c06a107cd.
+
+1. Unmutated affected files, Chromium, local (MX_TEST_ENGINES=chromium aube exec just test <files>):
+   tests/text-field/text-field.browser.test.ts
+   tests/text-field/text-field.spec.browser.test.ts
+   tests/text-field/field-rtl.spec.browser.test.ts
+   tests/select/option.browser.test.ts
+   tests/select/select-a11y.browser.test.ts
+   tests/select/select-motion.browser.test.ts
+   tests/select/select-option-order.browser.test.ts
+   tests/select/select.browser.test.ts
+   tests/select/select.spec.browser.test.ts
+   tests/forced-colors/forced-colors.spec.browser.test.ts
+   tests/private-properties.browser.test.ts
+   tests/slotted-content.browser.test.ts
+   tests/core/polyfills/has-slotted.browser.test.ts
+ Test Files  13 passed (13)
+      Tests  1517 passed | 5 skipped (1522)
+   Duration  93.05s (tests 92%, import 5%, worker 2%)
+
+2. CI: verify run 50619502153 (https://github.com/ausginer/material-x/actions/runs/50619502153),
+   headSha dddd8bba4035f6e4e27230e2e3d94d2c06a107cd, conclusion success. Every job passed
+   (records and deploy skipped). In its firefox and webkit jobs, from the job logs:
+   - browser: tests/select/select.browser.test.ts (187 tests | 3 skipped) passed;
+     tests/text-field/text-field.browser.test.ts (264 tests | 2 skipped) passed;
+   - spec: select.spec (214), text-field.spec (390), field-rtl.spec (114) passed;
+     forced-colors.spec (213) passed in firefox, and is skipped in webkit, as it is on main;
+   - firefox: Test Files 276 passed | 3 skipped (279); webkit: 275 passed | 4 skipped (279).
+   Its chromium job: 389 files passed, among them the visual rows of
+   select.visual, forced-colors.visual, dialog.visual and search.visual. The firefox and
+   webkit jobs run no visual project.
+
+3. Row count. With -t 'container height' over the two changed test files, Chromium at the
+   head: "Tests  66 passed | 385 skipped (451)", verbose and JSON reporters alike; every
+   non-skipped row is tagged (#795). The implementer's record and the PR say 78 rows, and the
+   record's before-run says "43 failed | 35 passed | 373 skipped (451)".
+
+4. Review probe (probes/container-height.browser.test.ts.txt), for cases that the rows leave
+   out, run as tests/text-field/review-795-probe.browser.test.ts and then deleted:
+   heights 32px and 96px, a trailing icon of 40px, 72px with a line of 30px, 72px with a
+   leading icon of 40px, each for the three elements, filled and outlined, without and with a
+   value, without and with icons (container height; the trailing icon or arrow centred), and
+   the filled label and value at 96px (16; 24-48), 72px with a line of 30px (16; 24-54) and
+   48px (12; 20-44).
+   chromium: 39 passed; firefox: 39 passed; webkit: 39 passed.
+
+5. Baselines: PR #888 has no labels and no baselines/* pull request has base
+   material-x/field-height-1. The diff from 5890ad549 changes no screenshot.
+
+6. repo:RD-20, which #795 r1 names for the engine floor: .plan/decisions/RD-20.md is the
+   same at origin/main and at the head (git diff --stat empty).
