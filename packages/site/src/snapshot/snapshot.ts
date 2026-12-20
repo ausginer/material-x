@@ -3,9 +3,9 @@
  * page that the build wrote, as a declarative root (`repo:RD-143` property 2).
  * It serves the built pages, opens each in Chromium at rest, checks that no
  * script changed the page, and writes each open root, each element's custom
- * states as a marker, the registered custom properties and a rule that holds
- * undefined elements' transitions off into the page's HTML. It imports no
- * material-x module and names no element.
+ * states as a marker, the registered custom properties, the document's adopted
+ * sheets and a rule that holds undefined elements' transitions off into the
+ * page's HTML. It imports no material-x module and names no element.
  *
  * Run as `node src/snapshot/snapshot.ts <dist> <base>`; the integration in
  * `integration.ts` runs it at the end of `astro build`. Node runs it rather
@@ -136,8 +136,8 @@ function elementsOf(node: Node5, found: Element5[] = []): Element5[] {
 }
 
 /**
- * Writes the roots, the markers, and the rule on undefined elements with the
- * `@property` rules into `html`.
+ * Writes the roots, the markers, the rule on undefined elements with the
+ * `@property` rules, and then the document's sheets into `html`.
  */
 export function splice(html: string, serialization: Serialization): string {
   const elements = elementsOf(parse(html, { sourceCodeLocationInfo: true }));
@@ -172,7 +172,9 @@ export function splice(html: string, serialization: Serialization): string {
 
   insertions.push([
     end,
-    `<style>${UNDEFINED_RULE}${serialization.properties}</style>`,
+    [`${UNDEFINED_RULE}${serialization.properties}`, ...serialization.sheets]
+      .map((text) => `<style>${text}</style>`)
+      .join(''),
   ]);
 
   let result = html;

@@ -5,5 +5,9 @@
 # tproc's token store is written by its update script, and only by it.
 packages/tproc/tokens/** linguist-generated
 
+# The site's fonts are written by its `fonts` recipe, and only by it.
+packages/site/fonts/*.woff2 linguist-generated
+packages/site/fonts/fonts.json linguist-generated
+
 # The Material 3 spec copy is written by `.scripts/m3-spec/`, and only by it.
 m3-spec/** linguist-generated

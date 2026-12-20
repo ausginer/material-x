@@ -39,12 +39,14 @@ const SwitchIconButtonConstructor: Composed<
  * @summary Switch icon buttons expose icon-only button visuals with switch
  * semantics.
  *
- * @attr {"outlined"|"elevated"|"tonal"|"standard"} color - Visual style
- * variant. Omit to use the default filled style.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Button size. Omit to use
- * the default (small) size.
- * @attr {"round"|"square"} shape - Button shape. Omit to use round corners.
- * @attr {"wide"|"narrow"} width - Container width style.
+ * @attr {"filled"|"outlined"|"elevated"|"tonal"|"standard"} color - Visual
+ * style variant. Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
+ * Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Button shape. Without the attribute,
+ * `round`.
+ * @attr {"narrow"|"default"|"wide"} width - Container width style. Without the
+ * attribute, `default`.
  * @attr {string} value - Submitted form value.
  * @attr {boolean} checked - Current switch checked state.
  * @attr {boolean} disabled - Disables interaction and form participation.

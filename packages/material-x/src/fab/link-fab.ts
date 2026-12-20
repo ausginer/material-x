@@ -32,11 +32,13 @@ const LinkFABConstructor: Composed<
  * @summary Link FABs are floating action buttons that navigate: an anchor
  * drawn as `mx-fab`.
  *
- * @attr {"medium"|"large"} size - Container size. Omit to use the default
- * size.
- * @attr {"primary"|"secondary"} color - Color variant. Omit to use the
- * tertiary default.
- * @attr {"open"|"closed"} extended - Extended label state.
+ * @attr {"regular"|"medium"|"large"} size - Container size. Without the
+ * attribute, `regular`.
+ * @attr {"tertiary"|"primary"|"secondary"} color - Color variant. Without the
+ * attribute, `tertiary`.
+ * @attr {"none"|"open"|"closed"} extended - Extended form: `none` draws a FAB
+ * with its icon alone, `open` an extended FAB with its label, and `closed` an
+ * extended FAB with its label hidden. Without the attribute, `none`.
  * @attr {boolean} tonal - Enables tonal style.
  * @attr {string} href - Link destination URL. Without it, the element isn't a
  * link and isn't a tab stop.

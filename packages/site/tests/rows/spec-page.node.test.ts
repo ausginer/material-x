@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import fonts from '../../fonts/fonts.json' with { type: 'json' };
 import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -16,9 +17,12 @@ import {
   ENGINE,
   launchBrowser,
   openPage,
-  waitForChrome,
+  waitForFonts,
 } from '../support/site.ts';
-import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  COMPARISON_TIMEOUT,
+  compareWithUpgraded,
+} from '../support/snapshot.ts';
 import {
   attribute,
   COPY,
@@ -45,7 +49,7 @@ afterAll(async () => {
   await Promise.all([browser.close(), server.close()]);
 });
 
-/** A spec page, defined, at `width`. */
+/** A spec page, defined and in its fonts, at `width`. */
 async function openSpec(
   address: string,
   width = 1280,
@@ -71,6 +75,7 @@ async function openSpec(
     );
   }
 
+  await waitForFonts(page);
   return page;
 }
 
@@ -759,7 +764,7 @@ describe('SP16: no jump, no flash, no runtime', () => {
       for (const state of ['off', 'held'] as const) {
         it(
           `should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`,
-          { timeout: 120_000 },
+          { timeout: COMPARISON_TIMEOUT },
           async () => {
             await expect(compareSection(path, width, state)).resolves.toEqual({
               animations: [],
@@ -1187,17 +1192,15 @@ describe('#850: the message of a copy is in the window', () => {
 
   /**
    * Whether the page's status is open, its message, and what its close button
-   * draws: its icon's name, whether the page's icon font request names it, and
-   * the fill of its container. The rows refuse the font, so the request is what
-   * says whether the icon draws its glyph.
+   * draws: its icon's name, whether the site's icon font holds it, and the fill
+   * of its container. The icon draws its glyph only when the font holds it.
    */
-  function readMessage(page: Page) {
-    return page.evaluate(() => {
+  async function readMessage(page: Page) {
+    const { close, ...message } = await page.evaluate(() => {
       const status = document.querySelector<HTMLElement & { open: boolean }>(
         '.copy-status',
       )!;
-      const close = status.querySelector<HTMLElement>('[slot="close"]');
-      const icon = close?.textContent.trim();
+      const button = status.querySelector<HTMLElement>('[slot="close"]');
 
       return {
         open: status.open,
@@ -1205,30 +1208,27 @@ describe('#850: the message of a copy is in the window', () => {
           .filter(({ nodeType }) => nodeType === Node.TEXT_NODE)
           .map(({ textContent }) => textContent)
           .join(''),
-        close: close && {
-          label: close.ariaLabel,
-          icon,
-          requested: new URL(
-            document.querySelector<HTMLLinkElement>(
-              'link[href*="icon_names="]',
-            )!.href,
-          ).searchParams
-            .get('icon_names')!
-            .split(',')
-            .includes(icon!),
+        close: button && {
+          label: button.ariaLabel,
+          icon: button.textContent.trim(),
           container: getComputedStyle(
-            close.shadowRoot!.querySelector('[part="impl"]')!,
+            button.shadowRoot!.querySelector('[part="impl"]')!,
           ).backgroundColor,
         },
       };
     });
+
+    return {
+      ...message,
+      close: close && { ...close, held: fonts.icons.includes(close.icon) },
+    };
   }
 
   /** Material's close icon, on a standard icon button, which has no fill. */
   const CLOSE = {
     label: 'Close',
     icon: 'close',
-    requested: true,
+    held: true,
     container: 'rgba(0, 0, 0, 0)',
   };
   const TOKEN = `[data-token="${RAIL_TOKEN}"]`;
@@ -1298,21 +1298,6 @@ describe('#850: the message of a copy is in the window', () => {
 
 describe('#838: a page no wider than its window', () => {
   /**
-   * A spec page at `width` with the site's own fonts, which set how wide a
-   * word is. `openSpec` refuses them, and the fallbacks are narrower.
-   */
-  async function openWithFonts(address: string, width: number) {
-    const page = await openPage(browser, { viewport: { width, height: 900 } });
-    await page.route('https://firebasestorage.googleapis.com/**', (route) =>
-      route.abort('blockedbyclient'),
-    );
-    await page.goto(`${server.url}spec/${address}${address ? '/' : ''}`);
-    await waitForChrome(page);
-
-    return page;
-  }
-
-  /**
    * The document's width past the window, the words of `content` outside a
    * table that end past its column, the title's size, its words that end past
    * the column or break, and the words of the tables' cells that break.
@@ -1376,7 +1361,7 @@ describe('#838: a page no wider than its window', () => {
   ]) {
     for (const [width, titleSize] of WIDTHS) {
       it(`should end each word in its column, and break none of the title or a table, on ${address} at ${width}px`, async () => {
-        const page = await openWithFonts(address, width);
+        const page = await openSpec(address, width);
 
         try {
           await expect(readWords(page, '.spec-article')).resolves.toEqual({
@@ -1395,7 +1380,7 @@ describe('#838: a page no wider than its window', () => {
 
   for (const [width, titleSize] of WIDTHS) {
     it(`should end each word in its column, and break none of the title, on /spec/ with its notice open at ${width}px`, async () => {
-      const page = await openWithFonts('', width);
+      const page = await openSpec('', width);
 
       try {
         await page.locator('.spec-notice > summary').click();

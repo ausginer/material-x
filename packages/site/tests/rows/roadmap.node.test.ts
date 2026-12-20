@@ -28,7 +28,10 @@ import { readComponents } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import { DIST, launchBrowser, openPage } from '../support/site.ts';
-import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  COMPARISON_TIMEOUT,
+  compareWithUpgraded,
+} from '../support/snapshot.ts';
 import {
   attribute,
   type Element,
@@ -533,13 +536,17 @@ describe('RM10: no jump, no flash, no runtime', () => {
 
   for (const width of [599, 1280]) {
     for (const state of ['off', 'held'] as const) {
-      it(`should draw the cards and Open the map at ${width}px, ${state}, as upgraded`, async () => {
-        await expect(comparePage(width, state)).resolves.toEqual({
-          animations: [],
-          boxes: [],
-          images: [],
-        });
-      });
+      it(
+        `should draw the cards and Open the map at ${width}px, ${state}, as upgraded`,
+        async () => {
+          await expect(comparePage(width, state)).resolves.toEqual({
+            animations: [],
+            boxes: [],
+            images: [],
+          });
+        },
+        COMPARISON_TIMEOUT,
+      );
     }
   }
 });

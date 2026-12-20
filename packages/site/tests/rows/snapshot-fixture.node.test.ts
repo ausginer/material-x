@@ -14,6 +14,7 @@ import { ENGINE, launchBrowser, openPage } from '../support/site.ts';
 import {
   BUILDS,
   compareBoxes,
+  COMPARISON_TIMEOUT,
   compareWithUpgraded,
   defineAndRead,
   FIXTURE_BASE,
@@ -289,13 +290,17 @@ describe('PL-2: one tree, on the fixture', () => {
 describe('PL-3: no jump and no flash, on the fixture', () => {
   for (const path of ['links/', 'contexts/', 'edge/', 'fields/', 'values/']) {
     for (const state of ['off', 'held'] as const) {
-      it(`should draw /${path}, ${state}, as upgraded`, async () => {
-        await expect(compare(path, state)).resolves.toEqual({
-          animations: [],
-          boxes: [],
-          images: [],
-        });
-      });
+      it(
+        `should draw /${path}, ${state}, as upgraded`,
+        async () => {
+          await expect(compare(path, state)).resolves.toEqual({
+            animations: [],
+            boxes: [],
+            images: [],
+          });
+        },
+        COMPARISON_TIMEOUT,
+      );
     }
   }
 

@@ -1,0 +1,24 @@
+Built sheets after aube exec just build of 8b773a43e, in packages/material-x's built entries (every built directory but node_modules and src).
+Searched: :state(<k>) and [<a>=<k>] (quoted or not), and :not(...) containing <k>, for
+  k in default, filled, regular, tertiary, none, standard, primary, fixed, full-width, basic, vertical, full-screen, xsmall, fit-content
+  a in width, variant, size, color, extended, layout, inset
+Matches of :state(<k>) and [<a>=<k>], counted by file:
+      3 button-group/styles/connected/main.css.js::state(xsmall)
+      2 button-group/styles/standard/main.css.js::state(xsmall)
+      1 button/styles/default/main.css.js::state(standard)
+      6 button/styles/icon/main.css.js::state(standard)
+      5 button/styles/icon/main.css.js::state(xsmall)
+      5 button/styles/icon/switch.css.js::state(standard)
+      1 button/styles/size/main.css.js::state(xsmall)
+      3 button/styles/split/main.css.js::state(xsmall)
+      1 card/styles/default/main.css.js::state(vertical)
+      1 card/styles/interactive/main.css.js::state(vertical)
+      6 dialog/styles/main.css.js:[layout=full-screen]
+      3 divider/styles/default/main.css.js::state(vertical)
+      4 fab/styles/color/main.css.js::state(primary)
+      8 fab/styles/extended/main.css.js::state(primary)
+      4 fab/styles/tonal/main.css.js::state(primary)
+Negated selectors that name one:
+      1 card/styles/default/main.css.js::not(:state(vertical)
+      1 card/styles/interactive/main.css.js::not(:state(vertical)
+Reading: none is a default keyword of its element's own attribute. :state(xsmall) and :state(standard) are the button family's size and icon button colour; :state(primary) is the FAB's colour; :state(vertical) is mx-divider's orientation (the cards' ::slotted(mx-divider:not(:state(vertical))) and the divider's own rules); [layout=full-screen] is mx-dialog's full-screen layout.

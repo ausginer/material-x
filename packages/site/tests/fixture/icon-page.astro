@@ -1,0 +1,46 @@
+---
+/**
+ * A page that names four icons that the icon font doesn't hold and that no
+ * other file of the site names: in its own markup and style, one in each way
+ * that the check of the icons reads, and one in a style sheet that its script
+ * imports with `?inline`. It also has a rule in the icon font, which names the
+ * family in `font`, whose content the check can't read (`repo:RD-183`
+ * property 3). The rule of the string names the family in lower case and
+ * holds a nested rule after its declarations, and the other rule has
+ * `place-content`, which isn't `content`. FN6 builds the site with it.
+ */
+import Page from '../../src/layouts/Page.astro';
+---
+
+<Page title="Icons that the font lacks">
+  <mx-icon>sailing</mx-icon>
+  <span data-icon="kayaking"></span>
+  <span class="named"></span>
+  <span class="unread"></span>
+  <span class="scripted"></span>
+</Page>
+
+<script>
+  import sheet from './icon-page.styles.css?inline';
+
+  const adopted = new CSSStyleSheet();
+  adopted.replaceSync(sheet);
+  document.adoptedStyleSheets.push(adopted);
+</script>
+
+<style>
+  .named::before {
+    content: 'surfing';
+    font-family: 'material symbols outlined';
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+
+  .unread::before {
+    place-content: center;
+    content: var(--icon);
+    font: 24px 'Material Symbols Outlined';
+  }
+</style>

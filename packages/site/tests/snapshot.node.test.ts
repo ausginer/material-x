@@ -139,15 +139,28 @@ function isHeadRules(element: Element5): boolean {
 }
 
 /**
+ * The style elements that the snapshot adds to the head of `document`: its
+ * rules, and then each of the document's adopted sheets, up to the head's end.
+ */
+function headStylesOf(document: Node5): readonly Element5[] {
+  const head = elementsOf(document).find(({ tagName }) => tagName === 'head')!;
+  const children = elementsOf(head);
+  const start = children.findIndex(isHeadRules);
+
+  return start < 0 ? [] : children.slice(start);
+}
+
+/**
  * `html` without what the snapshot adds: its declarative roots, its markers,
- * and its rule on undefined elements with the `@property` rules.
+ * its rule on undefined elements with the `@property` rules, and the document's
+ * sheets.
  */
 function strip(html: string): string {
   const removals: Array<readonly [start: number, end: number]> = [];
+  const document = parse(html, { sourceCodeLocationInfo: true });
+  const headStyles = headStylesOf(document);
 
-  for (const element of elementsOf(
-    parse(html, { sourceCodeLocationInfo: true }),
-  )) {
+  for (const element of elementsOf(document)) {
     const location = element.sourceCodeLocation!;
 
     if (isDeclarativeRoot(element)) {
@@ -161,7 +174,7 @@ function strip(html: string): string {
       removals.push([marker.startOffset - 1, marker.endOffset]);
     }
 
-    if (isHeadRules(element)) {
+    if (headStyles.includes(element)) {
       removals.push([location.startOffset, location.endOffset]);
     }
   }
@@ -378,12 +391,14 @@ async function readRecording(path: string): Promise<Recorded> {
 
 /**
  * The serialized page's light DOM elements, without the elements that the
- * snapshot adds: its declarative roots, and its rule on undefined elements with
- * the `@property` rules.
+ * snapshot adds: its declarative roots and its style elements in the head.
  */
 function lightElementsOf(html: string): Element5[] {
-  return elementsOf(parse(html)).filter(
-    (element) => !isDeclarativeRoot(element) && !isHeadRules(element),
+  const document = parse(html);
+  const headStyles = headStylesOf(document);
+
+  return elementsOf(document).filter(
+    (element) => !isDeclarativeRoot(element) && !headStyles.includes(element),
   );
 }
 

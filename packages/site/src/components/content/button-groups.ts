@@ -14,7 +14,7 @@ const entry: ContentEntry = {
   <mx-button>Print</mx-button>
 </mx-button-group>`,
   },
-  absences: { color: 'Filled', size: 'Small' },
+  defaults: { color: 'filled', size: 'small', shape: 'round' },
   tokenSets: [
     'md.comp.button-group.standard.medium',
     'md.comp.button-group.connected.medium',

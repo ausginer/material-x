@@ -15,7 +15,7 @@ const entry: ContentEntry = {
 </mx-split-button>`,
   },
   omitted: ['open'],
-  absences: { color: 'Filled', size: 'Small' },
+  defaults: { color: 'filled', size: 'small', shape: 'round' },
   tokenSets: ['md.comp.split-button.small'],
   accessibility: [
     {

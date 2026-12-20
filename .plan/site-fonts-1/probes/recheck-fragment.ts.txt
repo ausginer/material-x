@@ -1,0 +1,76 @@
+// The implementer's probe of #860 after recheck-3: /spec/ at an address that names a heading below the first
+// screen, in a window 1280px wide, as #860's row opens it.
+// - prompt: every file at once; the heading's top in the window and scrollY.
+// - late: the text fonts after 1.5 s; the heading's top 500 ms after the wait.
+// - wheel, key: the text fonts after 1.5 s; the visitor turns the wheel up by 600px, or presses Home, at 500 ms.
+//   The line gives scrollY during the wait and after it.
+// - reload, back: every file at once, cached (max-age=600). The visitor scrolls 500px up from the heading with the
+//   wheel, then reloads, or opens /roadmap/ and goes back. The line gives scrollY before and after, and the
+//   heading's top after.
+// - reload late: the same reload, served without a cache header, with the text fonts after 1.5 s on the reload.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>
+const W = process.cwd();
+const { readFile } = await import('node:fs/promises');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const isTextFont = (file) => /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(file);
+const browser = await launchBrowser();
+const top = (page) => page.evaluate(() => Math.round(document.querySelector(':target').getBoundingClientRect().top));
+const y = (page) => page.evaluate(() => Math.round(scrollY));
+async function open(hold, maxAge, body) {
+  const server = await serveSite(DIST, undefined, { hold, maxAge });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }, { isCached: true });
+  try { return await body(page, server.url, server); } finally { await page.context().close(); await server.close(); }
+}
+const late = (f) => (isTextFont(f) ? sleep(1500) : undefined);
+const prompt = await open(undefined, undefined, async (page, url) => {
+  await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300); return [await top(page), await y(page)];
+});
+console.log(ENGINE, 'heading', id, '| prompt: top', prompt[0], 'scrollY', prompt[1]);
+for (let i = 0; i < 3; i += 1) {
+  const out = await open(late, undefined, async (page, url) => {
+    await page.goto(url + 'spec/#' + id, { waitUntil: 'commit' });
+    await waitForFonts(page); await sleep(500);
+    return { top: await top(page), y: await y(page) };
+  });
+  console.log(ENGINE, 'late | heading top after', out.top, 'scrollY', out.y);
+}
+for (const how of ['wheel', 'key']) {
+  for (let i = 0; i < 3; i += 1) {
+    const out = await open(late, undefined, async (page, url) => {
+      await page.goto(url + 'spec/#' + id, { waitUntil: 'commit' });
+      await sleep(500);
+      const waiting = await page.evaluate(() => window.__isWaiting());
+      await page.mouse.move(640, 450);
+      if (how === 'wheel') await page.mouse.wheel(0, -600); else await page.keyboard.press('Home');
+      await sleep(300);
+      const during = await y(page);
+      const stillWaiting = await page.evaluate(() => window.__isWaiting());
+      await waitForFonts(page); await sleep(500);
+      return { waiting, stillWaiting, during, after: await y(page), top: await top(page) };
+    });
+    console.log(ENGINE, how, 'at 500 ms | waiting', out.waiting, out.stillWaiting, '| scrollY during', out.during, 'after', out.after, '| heading top after', out.top);
+  }
+}
+for (const how of ['reload', 'back', 'reload late']) {
+  for (let i = 0; i < 3; i += 1) {
+    let isLate = false;
+    const out = await open((f) => (isLate ? late(f) : undefined), how === 'reload late' ? undefined : 600, async (page, url) => {
+      await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300);
+      await page.mouse.move(640, 450); await page.mouse.wheel(0, -500); await sleep(500);
+      const before = await y(page);
+      if (how === 'back') { await page.goto(url + 'roadmap/'); await waitForFonts(page); await page.goBack({ waitUntil: 'commit' }); }
+      else {
+        isLate = how === 'reload late';
+        await page.reload({ waitUntil: 'commit' });
+      }
+      await sleep(how === 'reload late' ? 2500 : 1500); await waitForFonts(page); await sleep(300);
+      return { before, after: await y(page), top: await top(page) };
+    });
+    console.log(ENGINE, how, '| scrollY before', out.before, 'after', out.after, '| heading top after', out.top);
+  }
+}
+await browser.close();

@@ -62,6 +62,40 @@ for (const project of config.test.projects) {
 }
 export default config;
 
+// ---- mutations of the recheck's repair (../checks/tabs-recheck-repair.txt)
+[
+ [
+  "B0 unmutated",
+  null,
+  null,
+  null
+ ],
+ [
+  "MC the tabs as built while the element isn't parsed",
+  "SB",
+  "    tabs.forEach((tab, index) => {\n      const isCurrent",
+  "    (isPending ? [] : tabs).forEach((tab, index) => {\n      const isCurrent"
+ ],
+ [
+  "MD no opacity rule before the script",
+  "CSS",
+  "  .section-bar:not(:has(+ style + script)) {\n    opacity: 0;\n  }\n",
+  ""
+ ],
+ [
+  "MG the tabs drawn once the element after the script is parsed (recheck-1)",
+  "CSS",
+  ".section-bar:not(:has(+ style + script)) {",
+  ".section-bar:not(:has(+ style + script + *)) {"
+ ],
+ [
+  "MP the tabs drawn once the first section is parsed",
+  "CSS",
+  ".section-bar:not(:has(+ style + script)) {",
+  ".component-body:not(:has(> .component-section)) > .section-bar {"
+ ]
+]
+
 // ---- mutations.json, as [label, file, text, replacement]
 [
  [

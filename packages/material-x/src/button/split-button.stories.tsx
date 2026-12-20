@@ -40,9 +40,9 @@ function ControlledSplitButton(
 }
 
 type PlaygroundArgs = Readonly<{
-  color: ButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: ButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   icon: string;
   label: string;
   secondarylabel: string;
@@ -93,9 +93,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   render({ color, size, shape, icon, label, secondarylabel, open, disabled }) {
     return (
       <mx-split-button
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
+        color={color}
+        size={size}
+        shape={shape}
         secondarylabel={secondarylabel}
         open={open}
         disabled={disabled}

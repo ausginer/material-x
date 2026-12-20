@@ -1,0 +1,120 @@
+# The merge's site rows (#802 r3, repo:RD-195 as amended, repo:RD-191) — mutation readings
+
+Source: 89fdcb0f7 (material-x/group-own-value-1, slot i), the merge of origin/main 65106b900 at 9a4d061b5, with the
+plan's ruling on #848's second row and that row rewritten as the ruling says, and material-x's build of the same source.
+Engine: Chromium. Command, in packages/site: aube exec just test tests/rows/components.node.test.ts [-t <filter>].
+Each mutation was written into the tree, run, and reverted with git checkout. Mutations 1 to 4 are the plan's
+_The site's controls_, _Checks_, run again on the merged tree; 5 to 7 are _Ruling on the recheck_, _Checks_.
+The filter '848' matches the #848 describe and CC11's #848 row: just reads '#' as a comment.
+
+## Unmutated
+
+ Test Files  1 passed (1)
+      Tests  124 passed (124)
+
+## Mutation 1 — readControls ignores the entry's defaults (and checkContent's label check is off)
+
+Filter: -t 'CC[567]:'
+
+-      if (repeated !== undefined) {
++      if (repeated !== undefined && false) {
+-    const keyword = defaults[name];
++    const keyword: string | undefined = undefined;
+
+     × should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order 11ms
+     × should give the choices of filled, small and round no value 4ms
+     × should give the control a value that a fixture manifest adds to color 2ms
+     × should set color="tonal", remove it by Filled, and set disabled on the subject and in the code 403ms
+     × should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:959 > CC5: controls from the manifest > should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+ FAIL  |rows| tests/rows/components.node.test.ts:968 > CC5: controls from the manifest > should give the choices of filled, small and round no value
+AssertionError: expected [ [ [ 'Default', '(absent)' ] ], …(2) ] to deeply equal [ [ [ 'Filled', '(absent)' ] ], …(2) ]
+ FAIL  |rows| tests/rows/components.node.test.ts:983 > CC5: controls from the manifest > should give the control a value that a fixture manifest adds to color
+AssertionError: expected [ null, 'filled', 'outlined', …(4) ] to deeply equal [ null, 'outlined', 'elevated', …(3) ]
+ FAIL  |rows| tests/rows/components.node.test.ts:1028 > CC6: a control changes the subject > should set color="tonal", remove it by Filled, and set disabled on the subject and in the code
+AssertionError: expected { color: 'filled', …(2) } to deeply equal { color: null, disabled: false, …(1) }
+ FAIL  |rows| tests/rows/components.node.test.ts:1103 > CC7: variants > should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+      Tests  5 failed | 5 passed | 114 skipped (124)
+
+## Mutation 2 — no check that a default is a literal of the attribute's type
+
+Filter: -t 'CC11:'
+
+-      if (!type.split('|').includes(`"${keyword}"`)) {
++      if (!type.split('|').includes(`"${keyword}"`) && false) {
+
+     × should refuse a default of color outside mx-button's type 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1539 > CC11: the build refuses a mismatch > should refuse a default of color outside mx-button's type
+AssertionError: expected [Function] to throw an error
+      Tests  1 failed | 11 passed | 112 skipped (124)
+
+## Mutation 3 — no check of a default and a label for one attribute's absence
+
+Filter: -t 'CC11:'
+
+-      if (attribute in absences) {
++      if (attribute in absences && false) {
+
+     × should refuse a default and a label for the absence of color 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1555 > CC11: the build refuses a mismatch > should refuse a default and a label for the absence of color
+AssertionError: expected [Function] to throw an error
+      Tests  1 failed | 11 passed | 112 skipped (124)
+
+## Mutation 4 — no check of two choices with one label
+
+Filter: -t 'CC11:'
+
+-      if (repeated !== undefined) {
++      if (repeated !== undefined && false) {
+
+     × should refuse Filled as the label of color's absence with no default of color 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1563 > CC11: the build refuses a mismatch > should refuse Filled as the label of color's absence with no default of color
+AssertionError: expected [Function] to throw an error
+      Tests  1 failed | 11 passed | 112 skipped (124)
+
+## Mutation 5 — readControls ignores alwaysPresent
+
+Filter: -t '848'
+
+-          keyword === undefined && !alwaysPresent.includes(name)
++          keyword === undefined
+
+     × should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2761 > #848: the extended FAB offers only its open and closed forms > should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+AssertionError: expected { control: [ 'extended', …(1) ], …(3) } to deeply equal { control: [ 'extended', …(1) ], …(3) }
+      Tests  1 failed | 2 passed | 121 skipped (124)
+
+## Mutation 6 — checkContent without RD-191's check of the markup
+
+Filter: -t '848'
+
+-      if (!written.some(([name]) => name === attribute)) {
++      if (!written.some(([name]) => name === attribute) && false) {
+
+     × should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848) 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1585 > CC11: the build refuses a mismatch > should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)
+AssertionError: expected [Function] to throw an error
+      Tests  1 failed | 2 passed | 121 skipped (124)
+
+## Mutation 7 — readControls gives every attribute alwaysPresent's choices: one for each literal, none whose value is null
+
+Filter: -t '848'
+
+-        value: value === keyword ? null : value,
++        value,
+-          keyword === undefined && !alwaysPresent.includes(name)
++          false
+
+     × should still offer the absence of Buttons' size, as its default's keyword 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2783 > #848: the extended FAB offers only its open and closed forms > should still offer the absence of Buttons' size, as its default's keyword
+AssertionError: expected [ [ 'Xsmall', 'xsmall' ], …(4) ] to deeply equal [ [ 'Xsmall', 'xsmall' ], …(4) ]
+      Tests  1 failed | 2 passed | 121 skipped (124)

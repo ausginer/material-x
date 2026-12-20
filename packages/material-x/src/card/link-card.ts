@@ -58,8 +58,8 @@ const LinkCardConstructor: Composed<
  *
  * @summary A card that is one link: its whole box is the target.
  *
- * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
- * default.
+ * @attr {"filled"|"elevated"|"outlined"} variant - Card variant. Without the
+ * attribute, `filled`.
  * @attr {string} href - Link destination URL.
  * @attr {string} target - Navigation target (for example `_blank`).
  *

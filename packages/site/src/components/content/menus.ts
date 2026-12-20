@@ -17,7 +17,7 @@ const entry: ContentEntry = {
 </mx-select>`,
   },
   omitted: ['required'],
-  absences: { color: 'Standard' },
+  defaults: { color: 'standard' },
   tokenSets: ['md.comp.menus.standard'],
   accessibility: [
     {

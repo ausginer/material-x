@@ -11,7 +11,8 @@ import { focusFirst } from '../focus-indicator.ts';
 
 // A button taken out of a group keeps none of what the group gave it: outside a
 // group, its disabled state, colour, size and shape come from its own
-// attributes only (#413).
+// attributes only (#413). In a group, its own colour, size and shape win over
+// the group's, and the group's apply where it sets none (#802).
 
 const GROUPS = ['mx-button-group', 'mx-connected-button-group'] as const;
 
@@ -27,14 +28,17 @@ const HREF = '#button-group-leave';
 
 /** Every custom state that a value of `color`, `size` or `shape` names. */
 const LOOK_STATES = [
+  'filled',
   'outlined',
   'elevated',
   'text',
   'tonal',
   'xsmall',
+  'small',
   'medium',
   'large',
   'xlarge',
+  'round',
   'square',
 ] as const;
 
@@ -234,6 +238,168 @@ describe.each(GROUPS)(
     });
   },
 );
+
+const COLORS = ['filled', 'outlined', 'elevated', 'text', 'tonal'] as const;
+const SIZES = ['xsmall', 'small', 'medium', 'large', 'xlarge'] as const;
+
+/** Every pair of two different values of `values`. */
+function pairs<T>(values: readonly T[]): ReadonlyArray<readonly [T, T]> {
+  return values.flatMap((own) =>
+    values
+      .filter((value) => value !== own)
+      .map((group) => [own, group] as const),
+  );
+}
+
+const DIFFERENT_LOOKS = [
+  ...pairs(COLORS).map(([own, group]) => ({ attr: 'color', own, group })),
+  ...pairs(SIZES).map(([own, group]) => ({ attr: 'size', own, group })),
+] as const;
+
+describe.each(GROUPS)(
+  "mx-button in %s with its own colour or size different from the group's",
+  (groupName) => {
+    it.each(DIFFERENT_LOOKS)(
+      'should have only the state of its own $attr $own in a group with $group (#802)',
+      async ({ attr, own, group }) => {
+        const [, element] = await connectInGroup(
+          groupName,
+          'mx-button',
+          { [attr]: group },
+          { [attr]: own },
+        );
+
+        expect(readLookStates(element)).toEqual([own]);
+      },
+    );
+  },
+);
+
+describe.each(GROUPS)(
+  "mx-button in %s whose own value and the group's change",
+  (groupName) => {
+    it.each([
+      {
+        attr: 'size',
+        values: {
+          own: 'xsmall',
+          group: 'large',
+          ownNext: 'medium',
+          groupNext: 'xlarge',
+        },
+      },
+      {
+        attr: 'color',
+        values: {
+          own: 'elevated',
+          group: 'tonal',
+          ownNext: 'outlined',
+          groupNext: 'text',
+        },
+      },
+    ] as const)(
+      "should have the state of its own $attr while it is set, and the group's while it isn't (#802)",
+      async ({ attr, values: { own, group, ownNext, groupNext } }) => {
+        const [groupElement, element] = await connectInGroup(
+          groupName,
+          'mx-button',
+          { [attr]: group },
+          { [attr]: own },
+        );
+        const joined = readLookStates(element);
+        element.removeAttribute(attr);
+        const ownRemoved = readLookStates(element);
+        element.setAttribute(attr, ownNext);
+        const ownSet = readLookStates(element);
+        groupElement.removeAttribute(attr);
+        const groupRemoved = readLookStates(element);
+        groupElement.setAttribute(attr, groupNext);
+        const groupSet = readLookStates(element);
+
+        expect([joined, ownRemoved, ownSet, groupRemoved, groupSet]).toEqual([
+          [own],
+          [group],
+          [ownNext],
+          [ownNext],
+          [ownNext],
+        ]);
+      },
+    );
+
+    it("should keep the group's square shape once its own is removed, and lose it once the group's is (#802)", async () => {
+      const [group, element] = await connectInGroup(
+        groupName,
+        'mx-button',
+        { shape: 'square' },
+        { shape: 'square' },
+      );
+      element.removeAttribute('shape');
+      const ownRemoved = readLookStates(element);
+      group.removeAttribute('shape');
+      const groupRemoved = readLookStates(element);
+
+      expect([ownRemoved, groupRemoved]).toEqual([['square'], []]);
+    });
+
+    it("should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802)", async () => {
+      const [, element] = await connectInGroup(
+        groupName,
+        'mx-button',
+        { shape: 'square' },
+        { shape: 'round' },
+      );
+      const joined = readLookStates(element);
+      element.removeAttribute('shape');
+
+      expect([joined, readLookStates(element)]).toEqual([
+        ['round'],
+        ['square'],
+      ]);
+    });
+  },
+);
+
+describe.each(GROUPS)(
+  'mx-button with its own colour moved from %s into the other group element',
+  (groupName) => {
+    it('should have only the state of its own colour in both groups (#802)', async () => {
+      const [, element] = await connectInGroup(
+        groupName,
+        'mx-button',
+        { color: 'outlined' },
+        { color: 'tonal' },
+      );
+      const inFirst = readLookStates(element);
+      const second = connectGroup(
+        GROUPS.find((name) => name !== groupName)!,
+        { color: 'text' },
+      );
+      second.append(element);
+      await slotChanged();
+
+      expect([inFirst, readLookStates(element)]).toEqual([
+        ['tonal'],
+        ['tonal'],
+      ]);
+    });
+  },
+);
+
+describe.each(GROUPS)('%s', (groupName) => {
+  it.each(ELEMENTS.filter((name) => name !== 'mx-button'))(
+    'should give %s with its own xsmall size in a large group only the xsmall state (#802)',
+    async (elementName) => {
+      const [, element] = await connectInGroup(
+        groupName,
+        elementName,
+        { size: 'large' },
+        { size: 'xsmall' },
+      );
+
+      expect(readLookStates(element)).toEqual(['xsmall']);
+    },
+  );
+});
 
 // A switch takes itself in or out of the tab order as its connected group's
 // tab stop, and drops it when it leaves the group (#574).

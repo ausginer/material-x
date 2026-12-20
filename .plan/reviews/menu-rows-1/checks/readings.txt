@@ -1,0 +1,100 @@
+# Feature proof of #880, material-x/menu-rows-1 at 1ae69c7a38b769e1c1dc72de984267237345056a.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux, read 2026-12-20 in slot c, one engine at a
+# time. Other sessions' test runs were on the machine, and my own runs didn't overlap. Every mutation was written to the file,
+# run, and reverted, and `git status` was clean after each.
+#
+# The mutations:
+#   tab-after-modifiers  src/menu/menu.ts: the keydown listener's block `if (key === 'Tab') { setTimeout(...) }` moved after
+#                        `if (altKey || ctrlKey || metaKey) { return; }`. #871's mechanism, and the implementer's.
+#   scale-as-1           src/core/utils/revealItem.ts: `const scale = 1;` in place of `box.height / list.offsetHeight`.
+#                        #877's mechanism, and the implementer's.
+#   no-focus-check       src/menu/menu.ts: the line `!this.matches(':focus-within') &&` removed from the check, so that every
+#                        Tab that nobody cancels closes the menu. The reviewer's own, for the rows' "stay open" half.
+
+# Part 1: packages/material-x/tests/menu/menu.browser.test.ts, unmutated and mutated
+
+## chromium, unmutated, the whole file
+  Tests  89 passed | 2 skipped (91)
+## tab-after-modifiers, chromium, the whole file
+  Tests  89 passed | 2 skipped (91)
+## tab-after-modifiers, firefox, the whole file
+  × should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871) 252ms
+  AssertionError: expected { open: true, focusInMenu: false } to deeply equal { open: false, focusInMenu: false }
+  -   "open": false,
+  +   "open": true,
+  Tests  1 failed | 88 passed | 2 skipped (91)
+## tab-after-modifiers, webkit, the whole file
+  × should close on Alt+Tab from an item when focus leaves it, and stay open when focus stays (#871) 230ms
+  × should close on Shift+Alt+Tab from an item when focus leaves it, and stay open when focus stays (#871) 138ms
+  AssertionError: expected { open: true, focusInMenu: false } to deeply equal { open: false, focusInMenu: false }
+  -   "open": false,
+  +   "open": true,
+  Tests  2 failed | 87 passed | 2 skipped (91)
+## scale-as-1, chromium, the whole file
+  Tests  89 passed | 2 skipped (91)
+## scale-as-1, firefox, the whole file
+  × should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to scroll (#877) 242ms
+  AssertionError: expected { buttonBottom: 68, …(3) } to deeply equal { buttonBottom: 68, …(3) }
+  -   "lastWithin": true,
+  +   "lastWithin": false,
+  Tests  1 failed | 88 passed | 2 skipped (91)
+## scale-as-1, webkit, the whole file
+  Tests  89 passed | 2 skipped (91)
+## no-focus-check, chromium, the whole file
+  × should stay open on Tab from an item to slotted content 229ms
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus 235ms
+  AssertionError: expected [ false, <button …(1)></button> ] to deeply equal [ true, <button></button> ]
+  AssertionError: expected [ …(2) ] to deeply equal [ [ true, …(1) ], false ]
+  Tests  2 failed | 87 passed | 2 skipped (91)
+## no-focus-check, firefox, the whole file
+  × should stay open on Tab from an item to slotted content 245ms
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus 179ms
+  AssertionError: expected [ false, <button …(1)></button> ] to deeply equal [ true, <button></button> ]
+  AssertionError: expected [ …(2) ] to deeply equal [ [ true, …(1) ], false ]
+  Tests  2 failed | 87 passed | 2 skipped (91)
+## no-focus-check, webkit, the whole file
+  × should stay open on Tab from an item to slotted content 236ms
+  × should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus 163ms
+  AssertionError: expected [ false, <button …(1)></button> ] to deeply equal [ true, <button></button> ]
+  AssertionError: expected [ …(2) ] to deeply equal [ [ true, …(1) ], false ]
+  Tests  2 failed | 87 passed | 2 skipped (91)
+## scale-as-1, firefox, -t 877 alone
+  × should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to scroll (#877) 368ms
+  AssertionError: expected { buttonBottom: 68, …(3) } to deeply equal { buttonBottom: 68, …(3) }
+  -   "lastWithin": true,
+  +   "lastWithin": false,
+  Tests  1 failed | 90 skipped (91)
+## no-focus-check, -t 871 (the three rows alone), chromium, firefox, webkit
+  Tests  3 passed | 88 skipped (91)   in each engine
+## the #877 row alone (-t 877), unmutated, chromium and firefox
+  Tests  1 passed | 90 skipped (91)   in each engine
+
+# Part 2: probes/focus-at-task-end.browser.test.ts.txt, the "Received" line of each row
+
+## unmutated chromium
+  {"name":"Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Cut focusWithin=true open=true"}
+  {"name":"Shift+Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Cut focusWithin=true open=true"}
+  {"name":"Meta","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Cut focusWithin=true open=true"}
+## unmutated firefox
+  {"name":"Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Cut focusWithin=true open=true"}
+  {"name":"Shift+Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Cut focusWithin=true open=true"}
+  {"name":"Meta","before":"Cut","atTaskEnd":"After focusWithin=false open=true","after":"After focusWithin=false open=false"}
+## unmutated webkit
+  {"name":"Alt","before":"Cut","atTaskEnd":"After focusWithin=false open=true","after":"After focusWithin=false open=false"}
+  {"name":"Shift+Alt","before":"Cut","atTaskEnd":"Edit focusWithin=false open=true","after":"Edit focusWithin=false open=false"}
+  {"name":"Meta","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Cut focusWithin=true open=true"}
+## no-focus-check chromium
+  {"name":"Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Edit focusWithin=false open=false"}
+  {"name":"Shift+Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Edit focusWithin=false open=false"}
+  {"name":"Meta","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Edit focusWithin=false open=false"}
+## no-focus-check firefox
+  {"name":"Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Edit focusWithin=false open=false"}
+  {"name":"Shift+Alt","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Edit focusWithin=false open=false"}
+  {"name":"Meta","before":"Cut","atTaskEnd":"After focusWithin=false open=true","after":"After focusWithin=false open=false"}
+## no-focus-check webkit
+  {"name":"Alt","before":"Cut","atTaskEnd":"After focusWithin=false open=true","after":"After focusWithin=false open=false"}
+  {"name":"Shift+Alt","before":"Cut","atTaskEnd":"Edit focusWithin=false open=true","after":"Edit focusWithin=false open=false"}
+  {"name":"Meta","before":"Cut","atTaskEnd":"Cut focusWithin=true open=true","after":"Edit focusWithin=false open=false"}
+
+# Reading: with no-focus-check, in each engine, the keys that leave focus on "Cut" at the key's task end close the menu, and
+# the popover's hiding moves focus to the button "Edit", so the rows read { open: false, focusInMenu: false } and pass.

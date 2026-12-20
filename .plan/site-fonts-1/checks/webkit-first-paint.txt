@@ -1,0 +1,84 @@
+# When WebKit draws a page's first frame, read by the architect on 2026-12-17 for #804, with
+# probes/webkit-first-paint.ts.txt, of a build of main at 16b3ec282. "never" is no first
+# contentful paint in the time read. "Taken out" isn't a repair: the probe removed anchor(),
+# anchor-size() and position-try-fallbacks from the built files.
+
+The first contentful paint, in ms after the navigation.
+
+1. A small page in Arial, whose one image is answered after 2 s. Two loads with scripts enabled.
+webkit 27.2
+  no such element                                              18 15
+  a closed popover, with no such style                         20 14
+  a closed popover, position-area                              26 23
+  a closed popover, position-try-fallbacks                     2023 2041
+  a closed popover, anchor()                                   2043 2011
+  a closed popover, anchor-size()                              2031 2012
+  a closed dialog, anchor()                                    2009 2009
+  a closed popover, anchor() in :popover-open alone            19 19
+  a closed popover, anchor(), in a parent with display: none   53 16
+  mx-menu from /components/                                    2012 2008
+  mx-select from /components/                                  2013 2008
+  mx-search-view, docked, from /404.html                       2007 2007
+  mx-text-field from /components/                              12 15
+chromium 158.0.8127.18
+  no such element                                              16 24
+  a closed popover, with no such style                         28 36
+  a closed popover, position-area                              24 20
+  a closed popover, position-try-fallbacks                     28 24
+  a closed popover, anchor()                                   32 24
+  a closed popover, anchor-size()                              36 28
+  a closed dialog, anchor()                                    32 40
+  a closed popover, anchor() in :popover-open alone            28 28
+  a closed popover, anchor(), in a parent with display: none   24 24
+  mx-menu from /components/                                    16 20
+  mx-select from /components/                                  20 24
+  mx-search-view, docked, from /404.html                       28 20
+  mx-text-field from /components/                              36 40
+firefox 159.0
+  no such element                                              262 36
+  a closed popover, with no such style                         32 27
+  a closed popover, position-area                              45 31
+  a closed popover, position-try-fallbacks                     34 54
+  a closed popover, anchor()                                   52 44
+  a closed popover, anchor-size()                              38 40
+  a closed dialog, anchor()                                    42 36
+  a closed popover, anchor() in :popover-open alone            40 26
+  a closed popover, anchor(), in a parent with display: none   42 32
+  mx-menu from /components/                                    35 36
+  mx-select from /components/                                  59 45
+  mx-search-view, docked, from /404.html                       76 39
+  mx-text-field from /components/                              42 31
+
+2. The built pages with the site's own font rules, and no font ever answered. Two loads.
+webkit, as built, scripts disabled, read for 4 s
+  /                                   260 440
+  /get-started/                       206 180
+  /components/                        never never
+  /roadmap/                           never never
+  /spec/                              never never
+  /spec/components/navigation-rail/   371 381
+  /404.html                           never never
+webkit, as built, scripts enabled, with the wait of 3 s and its indicator, read for 4 s
+  /                                   469 468
+  /get-started/                       354 353
+  /components/                        1009 906
+  /roadmap/                           380 467
+  /spec/                              475 391
+  /spec/components/navigation-rail/   548 285
+  /404.html                           449 395
+webkit, with the three features taken out, scripts disabled, read for 4 s
+  /                                   450 557
+  /get-started/                       188 117
+  /components/                        343 418
+  /roadmap/                           154 152
+  /spec/                              95 89
+  /spec/components/navigation-rail/   141 210
+  /404.html                           66 51
+webkit, with the three features taken out, scripts enabled, with the wait of 3 s and its indicator, read for 4 s
+  /                                   407 354
+  /get-started/                       248 269
+  /components/                        403 436
+  /roadmap/                           263 231
+  /spec/                              249 251
+  /spec/components/navigation-rail/   273 312
+  /404.html                           244 243

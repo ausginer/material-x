@@ -1,0 +1,61 @@
+// The review's probe of compareWithUpgraded's pairs on Home (SR2's options): how often the image of
+// mx-connected-button-group #0 differs between the page in a state and the upgraded page, pair by pair, as
+// compareWithUpgraded reads a pair at the reviewed head (boxes first, the upgraded page drawn anew, then
+// full-page images; with NO_REDRAW set, without drawing it anew). Writes the two crops of the first pair that differs.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <out dir> <pairs per case>
+import { createRequire } from 'node:module';
+const W = process.cwd();
+const require = createRequire(W + '/package.json');
+const { PNG } = require('pngjs');
+const fs = require('node:fs');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const { openState, readBoxes } = await import(W + '/tests/support/snapshot.ts');
+const OUT = process.argv[2];
+const N = Number(process.argv[3] ?? 10);
+const KEY = 'mx-connected-button-group #0';
+const HIDE_CHROME = 'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+const redraw = (page) => page.evaluate(async () => {
+  const frame = () => new Promise((resolve) => { requestAnimationFrame(resolve); });
+  document.body.style.display = 'none'; await frame(); await frame();
+  document.body.style.display = ''; await frame(); await frame();
+});
+let saved = false;
+for (const [state, width] of [['off', 1280], ['held', 1280], ['off', 599], ['held', 599]]) {
+  const counts = [];
+  for (let i = 0; i < N; i++) {
+    const viewport = { width, height: 900 };
+    const [before, after] = await Promise.all([
+      openState(browser, server.url, state, viewport, { style: HIDE_CHROME }),
+      openState(browser, server.url, 'on', viewport, { style: HIDE_CHROME }),
+    ]);
+    try {
+      const [, boxes] = await Promise.all([before.evaluate(readBoxes), after.evaluate(readBoxes)]);
+      if (!process.env.NO_REDRAW) await redraw(after);
+      const [a, b] = (await Promise.all([before.screenshot({ fullPage: true }), after.screenshot({ fullPage: true })])).map((x) => PNG.sync.read(x));
+      const [x, y, w, h] = boxes[KEY];
+      let n = 0, max = 0;
+      for (let row = Math.floor(y); row < Math.ceil(y + h); row++) for (let col = Math.floor(x); col < Math.ceil(x + w); col++) {
+        const i1 = (row * a.width + col) * 4, i2 = (row * b.width + col) * 4;
+        const d = Math.max(...[0, 1, 2, 3].map((c) => Math.abs(a.data[i1 + c] - b.data[i2 + c])));
+        if (d) { n++; max = Math.max(max, d); }
+      }
+      counts.push(n ? n + 'px/' + max : 0);
+      if (n && !saved && OUT) {
+        saved = true;
+        for (const [name, img] of [['before', a], ['after', b]]) {
+          const crop = new PNG({ width: Math.ceil(w), height: Math.ceil(h) });
+          PNG.bitblt(img, crop, Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h), 0, 0);
+          fs.writeFileSync(OUT + '/button-group-' + state + '-' + width + '-' + name + '.png', PNG.sync.write(crop));
+        }
+      }
+    } finally {
+      await Promise.all([before.context().close(), after.context().close()]);
+    }
+  }
+  console.log(ENGINE, '/', state, width + 'px |', counts.filter((c) => c !== 0).length, 'of', N, 'pairs differ in', KEY, '|', counts.join(' '));
+}
+await browser.close();
+await server.close();

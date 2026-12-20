@@ -8,6 +8,7 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import { Holder } from '../core/utils/Holder.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/item/main.css.ts' with { type: 'css' };
@@ -90,6 +91,7 @@ export function useListItemBehavior(
 
   useConnectionAnnouncement(host);
   listItems.set(host, {
+    holder: new Holder(),
     sort(next) {
       writer = next;
       sort();

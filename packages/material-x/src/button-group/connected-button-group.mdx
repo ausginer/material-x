@@ -104,6 +104,8 @@ Use the live example below to inspect connected interaction behavior:
 
 The group's buttons stay in one row and are never narrower than their labels, so they run out of a group that is too narrow. Shorten the labels, choose a smaller `size`, or let the group scroll.
 
+A button's own `color`, `size` and `shape` win over the group's, and the group's apply where the button sets none. To give one button the default look in a group that sets one of them, set the default's value on that button: `filled`, `small` or `round`, such as an `mx-button` with `color="filled"` in a group with `color="tonal"`.
+
 ## Theming
 
 - Uses shared CSS custom properties inherited by child segmented controls.

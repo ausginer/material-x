@@ -24,6 +24,7 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { Holder } from '../core/utils/Holder.ts';
 import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
@@ -106,7 +107,7 @@ export default class NavigationItem extends NavigationItemConstructor {
     });
 
     // A container finds the item by it, and lays it out.
-    navigationItems.set(this, {});
+    navigationItems.set(this, { holder: new Holder() });
     useConnectionAnnouncement(this);
   }
 }

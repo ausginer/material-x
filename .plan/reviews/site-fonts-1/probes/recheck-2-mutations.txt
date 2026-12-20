@@ -1,0 +1,63 @@
+The second recheck's edits of #857 at a8174107f. Each is one edit, from packages/site: in the file, the first text
+becomes the second, or the text is added at the end. Each was reverted with git checkout after its run.
+
+Batch B, one build and its rows in the three engines, one engine after another:
+MX_TEST_ENGINES=chromium,firefox,webkit aube exec -- vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts tests/rows/home.node.test.ts --no-file-parallelism -t 'FN3|FN8|#860|SR2'
+
+=== NOSCRIPT | src/styles/chrome.styles.css
+the comment that begins "With scripts disabled, the empty SVG" and its @media (scripting: none) rule removed
+=== SCROLL | src/fonts/wait-for-text-fonts.ts
+the file as it is at d2c33ac38: the wait's end scroll in its first form, with its listeners of the visitor's input
+=== RED, own | src/styles/chrome.styles.css, added
+mx-icon:not(:defined) { color: rgb(255 0 0); }
+
+The review's edits of the check, added together at the end of the files named, and built once without SITE_ICON_PAGE:
+MX_SNAPSHOT=off aube exec -- astro build --outDir tests/fixture/dist/review-site
+
+=== O1a | src/styles/spec.styles.css
+.review-nested::before {
+  content: 'sailing';
+  font-family: 'Material Symbols Outlined';
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+=== O1b | src/styles/spec.styles.css
+.review-hover::before {
+  content: 'kayaking';
+  font-family: 'Material Symbols Outlined';
+
+  &:hover {
+    color: red;
+  }
+}
+=== O2 | src/styles/spec.styles.css, in place
+[data-icon]::before {\n  content: attr(data-icon);  ->  [data-icon]::before {\n  place-content: center;\n  content: attr(data-icon);
+=== O3 | src/picker/picker.styles.css, which src/picker/picker.ts imports with ?inline
+.review-inline::before {
+  content: 'surfing';
+  font-family: 'Material Symbols Outlined';
+}
+=== O4 | src/picker/review-raw.css, a new file, and src/picker/picker.ts
+.review-raw::before {
+  content: 'skiing';
+  font-family: 'Material Symbols Outlined';
+}
+picker.ts: after  import controlsCSS from './controls.styles.css?inline';  the lines
+import reviewRaw from './review-raw.css?raw';
+console.debug(reviewRaw);
+=== O5 | src/styles/spec.styles.css
+.review-important::before {
+  content: 'hiking' !important;
+  font-family: 'Material Symbols Outlined';
+}
+=== O6 | src/styles/spec.styles.css
+.review-lower::before {
+  content: 'canoe';
+  font-family: 'material symbols outlined';
+}
+O6 was also built alone, with the same command.
+
+The recipe, as #804 r9's witness of property 3 asks: `aube exec -- just fonts` at the head; then O3 with 'sailing' in place of
+'surfing', alone: astro build as above, `just fonts`, astro build again. fonts/ and the edit were then restored with git checkout.

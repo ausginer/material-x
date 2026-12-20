@@ -10,7 +10,7 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { Disableable } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { groupMembers } from '../button/ButtonCore.ts';
+import { groupMembers } from '../button/useGroupMember.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -51,11 +51,12 @@ const ConnectedButtonGroupConstructor: Composed<
  * @summary Connected button groups arrange checkable buttons as a segmented
  * control.
  *
- * @attr {"outlined"|"elevated"|"text"|"tonal"} color - Shared color variant
- * for child buttons.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Shared size for child
- * buttons.
- * @attr {"round"|"square"} shape - Shared shape for child buttons.
+ * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Shared color
+ * variant for child buttons. Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Shared size for
+ * child buttons. Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Shared shape for child buttons. Without
+ * the attribute, `round`.
  * @attr {boolean} disabled - Group disabled state.
  * @attr {string} value - Selected group value.
  *

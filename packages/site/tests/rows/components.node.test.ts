@@ -11,6 +11,7 @@ import { relative, resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import fonts from '../../fonts/fonts.json' with { type: 'json' };
 import {
   checkContent,
   readContentEntries,
@@ -25,6 +26,7 @@ import {
 import { COMPONENT_ELEMENTS } from '../../src/components/elements.ts';
 import { COMPONENT_ICONS } from '../../src/components/icons.ts';
 import { hasPage, tilePath, tileTarget } from '../../src/components/pages.ts';
+import { ABSENT } from '../../src/components/playground-values.ts';
 import {
   readDeclaredElements,
   readStatuses,
@@ -37,7 +39,13 @@ import {
 import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import {
+  DIST,
+  ENGINE,
+  launchBrowser,
+  openPage,
+  waitForFonts,
+} from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
   attribute,
@@ -226,11 +234,11 @@ async function load(page: Page, path: string): Promise<void> {
       customElements.get('mx-connected-button-group') &&
       customElements.get('mx-link-tabs'),
   );
+  await waitForFonts(page);
 }
 
 /**
- * `/components/` at `width`, with its elements defined. It sends no request to
- * another origin, so a load never waits for the fonts' host.
+ * `/components/` at `width`, with its elements defined.
  */
 async function openComponents(
   width: number,
@@ -241,15 +249,12 @@ async function openComponents(
     javaScriptEnabled,
     hasTouch,
   });
-  await page.context().route(
-    ({ origin }) => origin !== new URL(server.url).origin,
-    (route) => route.abort(),
-  );
 
   if (javaScriptEnabled) {
     await load(page, path);
   } else {
     await page.goto(`${server.url}${path}`);
+    await waitForFonts(page);
   }
 
   return page;
@@ -853,7 +858,9 @@ describe('CC4: the section bar', () => {
 
     // Each frame's displayed sections, from the page's first frame, and its
     // tabs: those with `aria-current`, and those drawn as selected, whose
-    // indicator is drawn.
+    // indicator is drawn. A frame of the tabs counts the sections that it
+    // draws, so not those of a page that waits for its fonts
+    // (`repo:RD-183`), whose parts have `opacity: 0`.
     await context.addInitScript(() => {
       const frames: string[][] = [];
       const tabFrames: TabFrame[] = [];
@@ -867,7 +874,12 @@ describe('CC4: the section bar', () => {
         frames.push(shown);
         tabFrames.push({
           loading: document.readyState === 'loading',
-          shown,
+          shown: shown.filter((id) =>
+            document.getElementById(id)!.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }),
+          ),
           current: tabs
             .filter((tab) => tab.hasAttribute('aria-current'))
             .map(href),
@@ -1193,17 +1205,19 @@ describe('CC4: the section bar', () => {
   }
 
   /**
-   * A server that sends Buttons in parts, with a pause after the tabs and one
-   * inside the section of `id`, after the element that `id` names.
+   * A server that sends Buttons in parts, with a pause after the tabs, one
+   * after the section bar's script, and one inside the section of `id`, after
+   * the element that `id` names.
    */
   const serveInParts = (id: string) =>
     serveSite(DIST, undefined, {
       splitPage: (html) => {
         const tabsEnd = html.indexOf('</mx-link-tabs>') + 15;
+        const scriptEnd = html.indexOf('</script>', tabsEnd) + 9;
         const named = html.indexOf(`id="${id}"`);
         const inside = html.indexOf('>', html.indexOf('</', named)) + 1;
 
-        return [tabsEnd, inside];
+        return [tabsEnd, scriptEnd, inside];
       },
       pause: 200,
     });
@@ -1218,11 +1232,13 @@ describe('CC4: the section bar', () => {
   // catch it in each.
   for (const script of ['held', 'refused', 'served'] as const) {
     for (const [hash, tabHash, id] of [
+      ['', '#playground', 'playground-title'],
+      ['#playground-title', '#playground', 'playground-title'],
       ['#tokens', '#tokens', 'tokens'],
       ['#accessibility-title', '#accessibility', 'accessibility-title'],
     ] as const) {
       for (const inParts of [false, true]) {
-        it(`should draw as selected only the tab of the section shown in each frame of a load of ${hash}${inParts ? ' that arrives in parts' : ''}, with the script ${script}`, async () => {
+        it(`should draw as selected only the tab of the section shown in each frame of a load of ${hash || 'the bare address'}${inParts ? ' that arrives in parts' : ''}, with the script ${script}`, async () => {
           const site = inParts ? await serveInParts(id) : undefined;
           const page = await openWithScripts(script, { hash, site });
 
@@ -1464,9 +1480,7 @@ function readControlsOf(document: Document5) {
     return group
       ? [
           attribute(group, 'data-attribute'),
-          findAll(group, ({ tagName }) => tagName === 'mx-switch-button').map(
-            text,
-          ),
+          readChoices(group).map(([label]) => label),
         ]
       : [
           attribute(
@@ -1478,39 +1492,39 @@ function readControlsOf(document: Document5) {
   });
 }
 
+/** Each choice of a control's group: its label and its value. */
+function readChoices(group: Element5) {
+  return findAll(group, ({ tagName }) => tagName === 'mx-switch-button').map(
+    (choice) => [text(choice), attribute(choice, 'value')] as const,
+  );
+}
+
 describe('CC5: controls from the manifest', () => {
   const button = declarations.get('mx-button')!;
   const { entry } = entries.get('buttons')!;
 
-  it("should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, the absence first", () => {
-    const expected = button.attributes
-      .filter(
-        ({ name, type }) =>
-          !entry.omitted?.includes(name) &&
-          (type === 'boolean' || type.startsWith('"')),
-      )
-      .map(({ name, type }) => [
-        name,
-        type === 'boolean'
-          ? null
-          : [
-              entry.absences?.[name] ?? 'Default',
-              ...type
-                .split('|')
-                .map(
-                  (literal) =>
-                    literal.slice(1, 2).toUpperCase() + literal.slice(2, -1),
-                ),
-            ],
-      ]);
-
-    expect(readControlsOf(buttons)).toEqual(expected);
-    expect(expected.map(([name]) => name)).toEqual([
-      'color',
-      'size',
-      'shape',
-      'disabled',
+  it("should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order", () => {
+    expect(readControlsOf(buttons)).toEqual([
+      ['color', ['Filled', 'Outlined', 'Elevated', 'Text', 'Tonal']],
+      ['size', ['Xsmall', 'Small', 'Medium', 'Large', 'Xlarge']],
+      ['shape', ['Round', 'Square']],
+      ['disabled', null],
     ]);
+  });
+
+  it('should give the choices of filled, small and round no value', () => {
+    const groups = new Map(
+      findAll(
+        buttons,
+        ({ tagName }) => tagName === 'mx-connected-button-group',
+      ).map((group) => [attribute(group, 'data-attribute'), group]),
+    );
+
+    expect(
+      ['color', 'size', 'shape'].map((name) =>
+        readChoices(groups.get(name)!).filter(([, value]) => value === ABSENT),
+      ),
+    ).toEqual([[['Filled', ABSENT]], [['Small', ABSENT]], [['Round', ABSENT]]]);
   });
 
   it('should give the control a value that a fixture manifest adds to color', () => {
@@ -1558,7 +1572,7 @@ describe('CC6: a control changes the subject', () => {
       .locator(`.control [data-attribute="${attribute}"] mx-switch-button`)
       .filter({ hasText: label });
 
-  it('should set color="tonal", remove it, and set disabled on the subject and in the code', async () => {
+  it('should set color="tonal", remove it by Filled, and set disabled on the subject and in the code', async () => {
     const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
     try {
@@ -1633,7 +1647,7 @@ describe('CC6: a control changes the subject', () => {
 });
 
 describe('CC7: variants', () => {
-  it('should draw a row for each controlled attribute with a choice, one labelled instance for each choice, its absence included', () => {
+  it("should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute", () => {
     const rows = byClass(buttons, 'variant').map((variant) => ({
       label: text(find(variant, ({ tagName }) => tagName === 'h3')!),
       instances: findAll(variant, ({ tagName }) => tagName === 'li').map(
@@ -1660,17 +1674,24 @@ describe('CC7: variants', () => {
       ]),
     ).toEqual([
       ['Color', ['Filled', 'Outlined', 'Elevated', 'Text', 'Tonal']],
-      ['Size', ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge']],
-      ['Shape', ['Default', 'Round', 'Square']],
+      ['Size', ['Xsmall', 'Small', 'Medium', 'Large', 'Xlarge']],
+      ['Shape', ['Round', 'Square']],
     ]);
-    expect(rows[0]!.instances.map(({ attribute: attrs }) => attrs)).toEqual([
-      ['size=medium'],
-      ['size=medium', 'color=outlined'],
-      ['size=medium', 'color=elevated'],
-      ['size=medium', 'color=text'],
-      ['size=medium', 'color=tonal'],
+    expect(
+      rows.map(({ instances }) =>
+        instances.map(({ attribute: attrs }) => attrs),
+      ),
+    ).toEqual([
+      [
+        ['size=medium'],
+        ['size=medium', 'color=outlined'],
+        ['size=medium', 'color=elevated'],
+        ['size=medium', 'color=text'],
+        ['size=medium', 'color=tonal'],
+      ],
+      [['size=xsmall'], [], ['size=medium'], ['size=large'], ['size=xlarge']],
+      [['size=medium'], ['size=medium', 'shape=square']],
     ]);
-    expect(rows[1]!.instances[0]!.attribute).toEqual([]);
   });
 
   it("should draw each variant instance's subject on every component page", async () => {
@@ -1833,6 +1854,23 @@ describe('CC8: tokens', () => {
     }
   });
 
+  it("should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)", () => {
+    const sets = byClass(
+      pages.get('components/floating-action-button')!,
+      'token-set',
+    ).map((table) =>
+      text(
+        find(
+          find(table, ({ tagName }) => tagName === 'h3')!,
+          ({ tagName }) => tagName === 'code',
+        )!,
+      ),
+    );
+
+    expect(sets).toContain('md.comp.fab');
+    expect(sets).not.toContain('md.comp.fab.small');
+  });
+
   it("should draw a colour's swatch in its role's colour, in the light and the dark scheme", async () => {
     async function readSwatches(scheme: 'light' | 'dark') {
       const page = await openPage(browser, {
@@ -1980,10 +2018,7 @@ describe('CC11: the build refuses a mismatch', () => {
     pages: withPage,
     addresses: states.map(({ address }) => address),
     attributes: new Map(
-      [...declarations].map(([tag, { attributes }]) => [
-        tag,
-        attributes.map(({ name }) => name),
-      ]),
+      [...declarations].map(([tag, { attributes }]) => [tag, attributes]),
     ),
     hasTokenSet: (name) => name.startsWith('md.comp.'),
     icons: COMPONENT_ICONS,
@@ -2062,6 +2097,44 @@ describe('CC11: the build refuses a mismatch', () => {
       checkContent(changed({ omitted: ['fixture'] }), facts);
     }).toThrow(
       "components/buttons's content entry names the attribute fixture, which mx-button doesn't declare: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it("should refuse a default of color outside mx-button's type", () => {
+    expect(() => {
+      checkContent(
+        changed({
+          defaults: {
+            ...entries.get('buttons')!.entry.defaults,
+            color: 'fixture',
+          },
+        }),
+        facts,
+      );
+    }).toThrow(
+      "components/buttons's content entry names fixture as the default of color, which isn't a literal of mx-button's color: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it('should refuse a default and a label for the absence of color', () => {
+    expect(() => {
+      checkContent(changed({ absences: { color: 'Filled' } }), facts);
+    }).toThrow(
+      "components/buttons's content entry names a default and a label for the absence of color: change packages/site/src/components/content/buttons.ts",
+    );
+  });
+
+  it("should refuse Filled as the label of color's absence with no default of color", () => {
+    expect(() => {
+      checkContent(
+        changed({
+          absences: { color: 'Filled' },
+          defaults: { size: 'small', shape: 'round' },
+        }),
+        facts,
+      );
+    }).toThrow(
+      "components/buttons's control of color has two choices labelled Filled: change packages/site/src/components/content/buttons.ts",
     );
   });
 
@@ -3039,8 +3112,8 @@ describe('CG3: no finite animation on load', () => {
 
   /**
    * The animations that each page in `state` runs from its first frame until
-   * two frames after its load event and, with scripts on, after every
-   * material-x element is defined.
+   * two frames after its load event, the end of its wait for the fonts and,
+   * with scripts on, the definition of every material-x element.
    */
   async function readLoads(state: 'held' | 'on'): Promise<string[]> {
     const paths = await readPaths();
@@ -3062,7 +3135,7 @@ describe('CG3: no finite animation on load', () => {
         // oxlint-disable-next-line no-await-in-loop -- one page at a time
         await page.goto(`${server.url}${path}`);
         // oxlint-disable-next-line no-await-in-loop -- read after the load
-        const animations = await page.evaluate(async (held) => {
+        const animations = await page.evaluate(async (areHeld) => {
           const frame = () =>
             new Promise((resolve) => {
               requestAnimationFrame(resolve);
@@ -3076,11 +3149,13 @@ describe('CG3: no finite animation on load', () => {
                   isUndefined(element.shadowRoot)),
             );
 
-          if (!held) {
-            while (isUndefined(document)) {
-              // oxlint-disable-next-line no-await-in-loop -- each frame reads again
-              await frame();
-            }
+          // The animations that the page's first drawn frame starts count too.
+          const isPending = () =>
+            window.__isWaiting!() || (!areHeld && isUndefined(document));
+
+          while (isPending()) {
+            // oxlint-disable-next-line no-await-in-loop -- each frame reads again
+            await frame();
           }
 
           await frame();
@@ -3109,79 +3184,76 @@ describe('CG3: no finite animation on load', () => {
 
 describe('CG4: every icon', () => {
   /**
-   * The icons that the page draws and its font request doesn't name, now or,
-   * with `choices`, after each of them too, pressed the last first.
+   * The icons that the page draws and its icon font doesn't hold, now or, with
+   * `choices`, after each of them too, pressed the last first.
    */
   function readMissing(page: Page, choices = '') {
-    return page.evaluate(async (selector) => {
-      const requested = new URL(
-        document.querySelector<HTMLLinkElement>('link[href*="icon_names="]')!
-          .href,
-      ).searchParams
-        .get('icon_names')!
-        .split(',');
-      const drawn = new Set<string>();
-      const read = (root: Document | ShadowRoot) => {
-        for (const element of root.querySelectorAll('*')) {
-          if (element.localName === 'mx-icon') {
-            drawn.add(element.textContent.trim());
-          } else if (
-            getComputedStyle(element).fontFamily.includes('Material Symbols')
-          ) {
-            for (const node of element.childNodes) {
-              if (node instanceof Text) {
-                drawn.add(node.data.trim());
+    return page.evaluate(
+      async ([selector, held]) => {
+        const drawn = new Set<string>();
+        const read = (root: Document | ShadowRoot) => {
+          for (const element of root.querySelectorAll('*')) {
+            if (element.localName === 'mx-icon') {
+              drawn.add(element.textContent.trim());
+            } else if (
+              getComputedStyle(element).fontFamily.includes('Material Symbols')
+            ) {
+              for (const node of element.childNodes) {
+                if (node instanceof Text) {
+                  drawn.add(node.data.trim());
+                }
               }
             }
-          }
 
-          for (const pseudo of ['::before', '::after']) {
-            const { content, fontFamily } = getComputedStyle(element, pseudo);
+            for (const pseudo of ['::before', '::after']) {
+              const { content, fontFamily } = getComputedStyle(element, pseudo);
 
-            if (fontFamily.includes('Material Symbols')) {
-              const { groups } =
-                /^(?:"(?<name>[^"]*)"|attr\((?<from>[\w-]+)\))$/u.exec(
-                  content,
-                ) ?? {};
-              drawn.add(
-                groups?.['name'] ??
-                  element.getAttribute(groups?.['from'] ?? '') ??
-                  (content === 'none' ? '' : content),
-              );
+              if (fontFamily.includes('Material Symbols')) {
+                const { groups } =
+                  /^(?:"(?<name>[^"]*)"|attr\((?<from>[\w-]+)\))$/u.exec(
+                    content,
+                  ) ?? {};
+                drawn.add(
+                  groups?.['name'] ??
+                    element.getAttribute(groups?.['from'] ?? '') ??
+                    (content === 'none' ? '' : content),
+                );
+              }
+            }
+
+            if (element.shadowRoot) {
+              read(element.shadowRoot);
             }
           }
+        };
 
-          if (element.shadowRoot) {
-            read(element.shadowRoot);
+        read(document);
+
+        if (selector) {
+          for (const choice of [
+            ...document.querySelectorAll<HTMLElement>(selector),
+          ].reverse()) {
+            choice.click();
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            await new Promise((resolve) => {
+              requestAnimationFrame(resolve);
+            });
+            read(document);
           }
         }
-      };
 
-      read(document);
+        drawn.delete('');
 
-      if (selector) {
-        for (const choice of [
-          ...document.querySelectorAll<HTMLElement>(selector),
-        ].reverse()) {
-          choice.click();
-          // oxlint-disable-next-line no-await-in-loop -- read after the press
-          await new Promise((resolve) => {
-            requestAnimationFrame(resolve);
-          });
-          read(document);
-        }
-      }
-
-      drawn.delete('');
-
-      return {
-        missing: [...drawn].filter((name) => !requested.includes(name)),
-        count: drawn.size,
-      };
-    }, choices);
+        return {
+          missing: [...drawn].filter((name) => !held.includes(name)),
+          count: drawn.size,
+        };
+      },
+      [choices, fonts.icons] as const,
+    );
   }
 
-  it("should name every icon in each page's font request, on load, after each choice and after each press on an instance", async () => {
+  it('should hold every icon of each page in the icon font, on load, after each choice and after each press on an instance', async () => {
     const page = await openComponents(1280);
 
     try {
@@ -3295,12 +3367,518 @@ describe('#848: the extended FAB offers only its open and closed forms', () => {
     });
   });
 
-  it("should still offer the absence of Buttons' size", () => {
-    expect(readControlsOf(buttons).find(([name]) => name === 'size')).toEqual([
-      'size',
-      ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge'],
+  it("should still offer the absence of Buttons' size, as its default's keyword", () => {
+    const size = findAll(
+      buttons,
+      ({ tagName }) => tagName === 'mx-connected-button-group',
+    ).find((group) => attribute(group, 'data-attribute') === 'size')!;
+
+    expect(readChoices(size)).toEqual([
+      ['Xsmall', 'xsmall'],
+      ['Small', ABSENT],
+      ['Medium', 'medium'],
+      ['Large', 'large'],
+      ['Xlarge', 'xlarge'],
     ]);
   });
+});
+
+describe('#853: the extended FAB opens to the right, to the left and down', () => {
+  const fab = pages.get('components/extended-fab')!;
+  const ENTRY_FABS = '.entry-row mx-fab';
+
+  it('should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode', () => {
+    const rows = byClass(fab, 'entry-row');
+    const items = rows.flatMap((row) =>
+      findAll(row, ({ tagName }) => tagName === 'li'),
+    );
+
+    expect({
+      rows: rows.map((row) =>
+        text(find(row, ({ tagName }) => tagName === 'h3')!),
+      ),
+      instances: items.map((item) => {
+        const instance = byClass(item, 'variant-instance')[0]!;
+        const context = find(instance, () => true)!;
+        const element = find(item, ({ tagName }) => tagName === 'mx-fab')!;
+
+        return [
+          text(byClass(item, 'variant-label')[0]!),
+          attribute(context, 'dir') ?? attribute(context, 'style'),
+          attribute(element, 'extended'),
+          text(element),
+        ];
+      }),
+    }).toEqual({
+      rows: ['Directions'],
+      instances: [
+        ['Right', 'ltr', 'closed', 'edit Compose'],
+        ['Left', 'rtl', 'closed', 'edit Compose'],
+        ['Down', 'writing-mode: vertical-rl', 'closed', 'edit Compose'],
+      ],
+    });
+  });
+
+  type Box = readonly [
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ];
+
+  type Reading = Readonly<{
+    box: Box;
+    icon: Box;
+    label: Box;
+    /** The rows, their instances and labels, and the page's headings. */
+    others: readonly Box[];
+  }>;
+
+  /** Reads the FAB at `index` of the row, in the page's coordinates. */
+  const read = (page: Page, index: number) =>
+    page.evaluate(
+      ([selector, at]): Reading => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const boxOf = (node: Element): Box => {
+          const { left, top, width, height } = node.getBoundingClientRect();
+          return [left + scrollX, top + scrollY, width, height];
+        };
+
+        return {
+          box: boxOf(element.shadowRoot!.querySelector('[part="impl"]')!),
+          icon: boxOf(element.querySelector('mx-icon')!),
+          label: boxOf(element.shadowRoot!.querySelector('slot:not([name])')!),
+          // A hidden section's elements have no box (`repo:RD-190`).
+          others: [
+            ...document.querySelectorAll(
+              '.variant-row > li, .variant-instance, .variant-label, h1, h2, h3, .neighbours',
+            ),
+          ]
+            .filter((node) => node.checkVisibility())
+            .map(boxOf),
+        };
+      },
+      [ENTRY_FABS, index] as const,
+    );
+
+  /**
+   * Reads the FAB at `index` at each frame until `stop` is called: the
+   * farthest that its icon moves from where it was, and its box at each frame.
+   */
+  const watch = async (page: Page, index: number) => {
+    await page.evaluate(
+      ([selector, at]) => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const box = element.shadowRoot!.querySelector('[part="impl"]')!;
+        const icon = element.querySelector('mx-icon')!;
+        const start = icon.getBoundingClientRect();
+        const frames: number[][] = [];
+        const record = () => {
+          const { left, top, right, bottom } = box.getBoundingClientRect();
+          const now = icon.getBoundingClientRect();
+          frames.push([
+            left + scrollX,
+            top + scrollY,
+            right + scrollX,
+            bottom + scrollY,
+            Math.hypot(now.left - start.left, now.top - start.top),
+          ]);
+          (window as unknown as { frame: number }).frame =
+            requestAnimationFrame(record);
+        };
+
+        (window as unknown as { frames: number[][] }).frames = frames;
+        record();
+      },
+      [ENTRY_FABS, index] as const,
+    );
+
+    return () =>
+      page.evaluate(() => {
+        const state = window as unknown as {
+          frame: number;
+          frames: number[][];
+        };
+        cancelAnimationFrame(state.frame);
+        return state.frames;
+      });
+  };
+
+  /**
+   * Moves a pen through Chromium's `Input.dispatchMouseEvent`, at the center of
+   * the FAB at `target`: `over` it without touching, `press` on it, lifting
+   * after, or `away` to the window's corner.
+   */
+  const movePen = async (
+    page: Page,
+    target: Locator,
+    steps: ReadonlyArray<'over' | 'press' | 'away'>,
+  ) => {
+    const session = await page.context().newCDPSession(page);
+    const { x, y, width, height } = (await target
+      .locator('[part="impl"]')
+      .boundingBox())!;
+    const center = { x: x + width / 2, y: y + height / 2 };
+    const send = (
+      type: 'mouseMoved' | 'mousePressed' | 'mouseReleased',
+      at: Readonly<{ x: number; y: number }>,
+    ) =>
+      session.send('Input.dispatchMouseEvent', {
+        type,
+        ...at,
+        pointerType: 'pen',
+        button: type === 'mouseMoved' ? 'none' : 'left',
+        buttons: type === 'mousePressed' ? 1 : 0,
+        ...(type === 'mouseMoved' ? {} : { clickCount: 1 }),
+        ...(type === 'mousePressed' ? { force: 0.5 } : {}),
+      });
+
+    for (const step of steps) {
+      if (step === 'press') {
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mousePressed', center);
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mouseReleased', center);
+      } else {
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mouseMoved', step === 'over' ? center : { x: 0, y: 0 });
+      }
+    }
+
+    await session.detach();
+  };
+
+  type Way = Readonly<{
+    hasTouch: boolean;
+    /** The one engine whose automation has the way's pointer. */
+    onlyIn?: typeof ENGINE;
+    /** Prepares the FAB, before the first reading. */
+    prepare?: (page: Page, index: number) => Promise<void>;
+    open: (page: Page, target: Locator) => Promise<void>;
+    close: (page: Page, target: Locator) => Promise<void>;
+  }>;
+
+  const ways: Readonly<Record<string, Way>> = {
+    'a pointer that hovers': {
+      hasTouch: false,
+      open: (_, target) => target.hover(),
+      close: (page) => page.mouse.move(0, 0),
+    },
+    // The focus starts at the element before the FAB, and Tab moves it to the
+    // FAB, then on.
+    'the keyboard': {
+      hasTouch: false,
+      prepare: (page, index) =>
+        (index === 0
+          ? page.locator('.variant:not(.entry-row) mx-fab').last()
+          : page.locator(ENTRY_FABS).nth(index - 1)
+        ).evaluate((element) => {
+          (element as HTMLElement).focus();
+        }),
+      open: (page) => page.keyboard.press('Tab'),
+      close: (page) => page.keyboard.press('Tab'),
+    },
+    touch: {
+      hasTouch: true,
+      open: (_, target) => target.tap(),
+      close: (_, target) => target.tap(),
+    },
+    'a pen that hovers': {
+      hasTouch: false,
+      onlyIn: 'chromium',
+      open: (page, target) => movePen(page, target, ['over']),
+      close: (page, target) => movePen(page, target, ['away']),
+    },
+    // Chromium's pen doesn't leave after it lifts, so it moves away, as a pen
+    // that can't hover leaves.
+    "a pen that can't hover": {
+      hasTouch: false,
+      onlyIn: 'chromium',
+      open: (page, target) => movePen(page, target, ['press', 'away']),
+      close: (page, target) => movePen(page, target, ['press', 'away']),
+    },
+  };
+
+  const edges = ([left, top, width, height]: Box) => [
+    left,
+    top,
+    left + width,
+    top + height,
+  ];
+  const isSame = (a: readonly number[], b: readonly number[]) =>
+    a.every((value, at) => Math.abs(value - b[at]!) <= 0.5);
+
+  /** The edges that stay, by the side that the label opens to. */
+  const STAYING = {
+    right: { left: 0, top: 1 },
+    left: { right: 2, top: 1 },
+    down: { left: 0, top: 1 },
+  } as const;
+
+  for (const [
+    way,
+    { hasTouch, onlyIn, prepare, open, close },
+  ] of Object.entries(ways)) {
+    it.runIf(!onlyIn || onlyIn === ENGINE)(
+      `should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`,
+      async () => {
+        const page = await openComponents(1280, {
+          path: 'components/extended-fab/#variants',
+          hasTouch,
+        });
+
+        try {
+          await page.evaluate(() => document.fonts.ready);
+          await page.locator('.entry-row').scrollIntoViewIfNeeded();
+          const results = [];
+
+          for (const [index, side] of (
+            ['right', 'left', 'down'] as const
+          ).entries()) {
+            const target = page.locator(ENTRY_FABS).nth(index);
+            // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+            await prepare?.(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const before = await read(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const stop = await watch(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await open(page, target);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const frames = await stop();
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const opened = await read(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await close(page, target);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const after = await read(page, index);
+            const staying = Object.values(STAYING[side]);
+            const [width, height] = [2, 3].map(
+              (at) => opened.box[at]! - before.box[at]!,
+            );
+
+            results.push({
+              side,
+              grows:
+                side === 'down'
+                  ? height! >= 24 && Math.abs(width!) <= 0.5
+                  : width! >= 24 && Math.abs(height!) <= 0.5,
+              staysAtItsEdges: [opened.box, ...frames].every((box) => {
+                const at = box.length === 4 ? edges(box as Box) : box;
+                return staying.every(
+                  (edge) =>
+                    Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+                );
+              }),
+              iconDrift:
+                Math.max(
+                  Math.hypot(
+                    opened.icon[0] - before.icon[0],
+                    opened.icon[1] - before.icon[1],
+                  ),
+                  ...frames.map((frame) => frame[4]!),
+                ) <= 0.5,
+              framesWhileOpening: frames.length > 2,
+              labelDrawn: opened.label[2] > 0 && opened.label[3] > 0,
+              othersStill:
+                isSame(before.others.flat(), opened.others.flat()) &&
+                isSame(before.others.flat(), after.others.flat()),
+              closesAgain: isSame(before.box, after.box),
+            });
+          }
+
+          expect(results).toEqual(
+            (['right', 'left', 'down'] as const).map((side) => ({
+              side,
+              grows: true,
+              staysAtItsEdges: true,
+              iconDrift: true,
+              framesWhileOpening: true,
+              labelDrawn: true,
+              othersStill: true,
+              closesAgain: true,
+            })),
+          );
+        } finally {
+          await page.context().close();
+        }
+      },
+      60_000,
+    );
+  }
+
+  /**
+   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
+   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
+   * and back, and `outside` presses on it, moves off and releases outside it,
+   * then presses beside it and moves onto it.
+   */
+  const RELEASES = ['beside', 'slip', 'outside'] as const;
+
+  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+    const page = await openComponents(1280, {
+      path: 'components/extended-fab/#variants',
+      hasTouch: false,
+    });
+
+    try {
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('.entry-row').scrollIntoViewIfNeeded();
+      const results = [];
+
+      for (const [index, side] of (
+        ['right', 'left', 'down'] as const
+      ).entries()) {
+        const target = page.locator(ENTRY_FABS).nth(index);
+        // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+        const { x, y, width, height } = (await target
+          .locator('[part="impl"]')
+          .boundingBox())!;
+        const center = { x: x + width / 2, y: y + height / 2 };
+        const beside = { x: center.x, y: y - 12 };
+        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
+          page.mouse.move(point.x, point.y, { steps: 5 });
+        /** Waits for the FAB to settle, then reads it. */
+        const settle = async () => {
+          await page.waitForTimeout(800);
+          return await read(page, index);
+        };
+        const click = async () => {
+          await page.mouse.down();
+          await page.mouse.up();
+          return await settle();
+        };
+        const leave = async () => {
+          await page.mouse.move(0, 0, { steps: 5 });
+          return await settle();
+        };
+        /** Brings the mouse onto the FAB with its button held, by `way`. */
+        const holdOver = async (way: (typeof RELEASES)[number]) => {
+          if (way === 'beside') {
+            await moveTo(beside);
+            await page.mouse.down();
+          } else {
+            await moveTo(center);
+            await page.mouse.down();
+            await moveTo(beside);
+
+            if (way === 'outside') {
+              await page.mouse.up();
+              await page.mouse.down();
+            }
+          }
+
+          await moveTo(center);
+        };
+
+        // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+        const before = await settle();
+        // oxlint-disable-next-line no-await-in-loop -- read in order
+        const pressedBeside = await page.evaluate(
+          ([selector, at, point]) =>
+            !document
+              .querySelectorAll(selector)
+              [at]!.contains(document.elementFromPoint(point.x, point.y)),
+          [ENTRY_FABS, index, beside] as const,
+        );
+        const staying = Object.values(STAYING[side]);
+        /** The FAB is closed as it was before, and nothing else has moved. */
+        const isClosed = ({ box, others }: Reading) =>
+          isSame(box, before.box) &&
+          isSame(others.flat(), before.others.flat());
+
+        for (const way of RELEASES) {
+          // oxlint-disable-next-line no-await-in-loop -- one move at a time
+          await holdOver(way);
+          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
+          await page.waitForTimeout(800);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const stop = await watch(page, index);
+          // oxlint-disable-next-line no-await-in-loop -- one move at a time
+          await page.mouse.up();
+          // oxlint-disable-next-line no-await-in-loop -- read after it settles
+          const released = await settle();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const frames = await stop();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const clicked = await click();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const left = await leave();
+          // oxlint-disable-next-line no-await-in-loop -- one move at a time
+          await moveTo(center);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const clickedAgain = await click();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const leftAgain = await leave();
+          const [grownWidth, grownHeight] = [2, 3].map(
+            (at) => released.box[at]! - before.box[at]!,
+          );
+          /** The FAB is open as it is after the release. */
+          const isOpen = ({ box, icon, label, others }: Reading) =>
+            isSame(box, released.box) &&
+            isSame(icon, before.icon) &&
+            label[2] > 0 &&
+            label[3] > 0 &&
+            isSame(others.flat(), before.others.flat());
+
+          results.push({
+            side,
+            way,
+            pressedBeside,
+            grows:
+              side === 'down'
+                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+            staysAtItsEdges: [released.box, ...frames].every((box) => {
+              const at = box.length === 4 ? edges(box as Box) : box;
+              return staying.every(
+                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+              );
+            }),
+            iconDrift:
+              Math.max(
+                Math.hypot(
+                  released.icon[0] - before.icon[0],
+                  released.icon[1] - before.icon[1],
+                ),
+                ...frames.map((frame) => frame[4]!),
+              ) <= 0.5,
+            openAfterRelease: isOpen(released),
+            openAfterClick: isOpen(clicked),
+            closedAfterLeaving: isClosed(left),
+            openAfterHoverAndClick: isOpen(clickedAgain),
+            closedAfterLeavingAgain: isClosed(leftAgain),
+          });
+        }
+      }
+
+      expect(results).toEqual(
+        (['right', 'left', 'down'] as const).flatMap((side) =>
+          RELEASES.map((way) => ({
+            side,
+            way,
+            pressedBeside: true,
+            grows: true,
+            staysAtItsEdges: true,
+            iconDrift: true,
+            openAfterRelease: true,
+            openAfterClick: true,
+            closedAfterLeaving: true,
+            openAfterHoverAndClick: true,
+            closedAfterLeavingAgain: true,
+          })),
+        ),
+      );
+    } finally {
+      await page.context().close();
+    }
+  }, 120_000);
 });
 
 describe("#851: a component page's tables fit from 600px", () => {

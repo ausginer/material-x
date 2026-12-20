@@ -41,10 +41,10 @@ function ControlledSwitchIconButton(
 }
 
 type PlaygroundArgs = Readonly<{
-  color: IconButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
-  width: IconButtonWidth | 'default';
+  color: IconButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
+  width: IconButtonWidth;
   icon: string;
   checked: boolean;
   disabled: boolean;
@@ -93,10 +93,10 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return (
       <mx-switch-icon-button
         aria-label="Wi-Fi"
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
-        width={width === 'default' ? undefined : width}
+        color={color}
+        size={size}
+        shape={shape}
+        width={width}
         checked={checked}
         disabled={disabled}
         onChange={() => {

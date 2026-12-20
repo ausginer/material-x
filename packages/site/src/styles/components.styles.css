@@ -281,10 +281,15 @@
   }
 
   /*
-   * The tabs are drawn once the parser has passed the section bar's script,
-   * which selects the tab of the address (`repo:RD-200`), in their box.
+   * The tabs are drawn, in their box, once the parser has reached the section
+   * bar's script, which selects the tab of the address (`repo:RD-200`).
+   * Chromium and WebKit apply a `:has()` relation to an element that the
+   * parser adds only at a later change that a script makes, so a rule that
+   * waited for an element after the script would keep the tabs hidden while
+   * the HTML stalls in the first section. The script's own writes are that
+   * change here.
    */
-  .section-bar:not(:has(+ style + script + *)) {
+  .section-bar:not(:has(+ style + script)) {
     opacity: 0;
   }
 }
@@ -405,6 +410,19 @@
   padding: 8px;
   overflow-x: auto;
   box-sizing: border-box;
+}
+
+/*
+ * An instance of an entry's own row sets the text's direction or the writing
+ * mode on its first element, which keeps room along its inline axis for an
+ * open extended FAB. The FAB stands at the element's start and opens into the
+ * room, so opening it moves nothing else. In Firefox and WebKit the list
+ * item around the instance computes `text-align` as `left`, the start of the
+ * left-to-right row, so the element states its own start.
+ */
+.entry-row .variant-instance > * {
+  inline-size: 160px;
+  text-align: start;
 }
 
 .variant-label {

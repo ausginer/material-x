@@ -1,0 +1,110 @@
+Source: packages/material-x/src of e12f2fd15 (5c8e2e5b8's material-x source), with the test files of 6d906d4a9.
+Command, in packages/material-x, Chromium:
+aube exec just test-behavior tests/button/button-default-keywords.browser.test.ts tests/button-group/button-group-leave.browser.test.ts
+Lines of the run that name a failed row, and its summary:
+
+     × should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802) 103ms
+     × should look as an mx-button without size outside a group with size="small" in a group with large (#802) 66ms
+     × should look as an mx-button without shape outside a group with shape="round" in a group with square (#802) 64ms
+     × should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802) 70ms
+     × should look as an mx-button without size outside a group with size="small" in a group with large (#802) 63ms
+     × should look as an mx-button without shape outside a group with shape="round" in a group with square (#802) 71ms
+     × should have only the state of its own color filled in a group with outlined (#802) 153ms
+     × should have only the state of its own color filled in a group with elevated (#802) 50ms
+     × should have only the state of its own color filled in a group with text (#802) 51ms
+     × should have only the state of its own color filled in a group with tonal (#802) 64ms
+     × should have only the state of its own color outlined in a group with filled (#802) 69ms
+     × should have only the state of its own color outlined in a group with elevated (#802) 68ms
+     × should have only the state of its own color outlined in a group with text (#802) 65ms
+     × should have only the state of its own color outlined in a group with tonal (#802) 71ms
+     × should have only the state of its own color elevated in a group with filled (#802) 64ms
+     × should have only the state of its own color elevated in a group with outlined (#802) 71ms
+     × should have only the state of its own color elevated in a group with text (#802) 74ms
+     × should have only the state of its own color elevated in a group with tonal (#802) 70ms
+     × should have only the state of its own color text in a group with filled (#802) 51ms
+     × should have only the state of its own color text in a group with outlined (#802) 53ms
+     × should have only the state of its own color text in a group with elevated (#802) 70ms
+     × should have only the state of its own color text in a group with tonal (#802) 62ms
+     × should have only the state of its own color tonal in a group with filled (#802) 65ms
+     × should have only the state of its own color tonal in a group with outlined (#802) 54ms
+     × should have only the state of its own color tonal in a group with elevated (#802) 63ms
+     × should have only the state of its own color tonal in a group with text (#802) 48ms
+     × should have only the state of its own size xsmall in a group with small (#802) 56ms
+     × should have only the state of its own size xsmall in a group with medium (#802) 61ms
+     × should have only the state of its own size xsmall in a group with large (#802) 50ms
+     × should have only the state of its own size xsmall in a group with xlarge (#802) 49ms
+     × should have only the state of its own size small in a group with xsmall (#802) 52ms
+     × should have only the state of its own size small in a group with medium (#802) 48ms
+     × should have only the state of its own size small in a group with large (#802) 69ms
+     × should have only the state of its own size small in a group with xlarge (#802) 55ms
+     × should have only the state of its own size medium in a group with xsmall (#802) 60ms
+     × should have only the state of its own size medium in a group with small (#802) 50ms
+     × should have only the state of its own size medium in a group with large (#802) 56ms
+     × should have only the state of its own size medium in a group with xlarge (#802) 66ms
+     × should have only the state of its own size large in a group with xsmall (#802) 63ms
+     × should have only the state of its own size large in a group with small (#802) 53ms
+     × should have only the state of its own size large in a group with medium (#802) 101ms
+     × should have only the state of its own size large in a group with xlarge (#802) 64ms
+     × should have only the state of its own size xlarge in a group with xsmall (#802) 68ms
+     × should have only the state of its own size xlarge in a group with small (#802) 62ms
+     × should have only the state of its own size xlarge in a group with medium (#802) 53ms
+     × should have only the state of its own size xlarge in a group with large (#802) 64ms
+     × should have only the state of its own color filled in a group with outlined (#802) 51ms
+     × should have only the state of its own color filled in a group with elevated (#802) 65ms
+     × should have only the state of its own color filled in a group with text (#802) 52ms
+     × should have only the state of its own color filled in a group with tonal (#802) 67ms
+     × should have only the state of its own color outlined in a group with filled (#802) 70ms
+     × should have only the state of its own color outlined in a group with elevated (#802) 68ms
+     × should have only the state of its own color outlined in a group with text (#802) 61ms
+     × should have only the state of its own color outlined in a group with tonal (#802) 65ms
+     × should have only the state of its own color elevated in a group with filled (#802) 56ms
+     × should have only the state of its own color elevated in a group with outlined (#802) 62ms
+     × should have only the state of its own color elevated in a group with text (#802) 49ms
+     × should have only the state of its own color elevated in a group with tonal (#802) 56ms
+     × should have only the state of its own color text in a group with filled (#802) 68ms
+     × should have only the state of its own color text in a group with outlined (#802) 62ms
+     × should have only the state of its own color text in a group with elevated (#802) 49ms
+     × should have only the state of its own color text in a group with tonal (#802) 50ms
+     × should have only the state of its own color tonal in a group with filled (#802) 70ms
+     × should have only the state of its own color tonal in a group with outlined (#802) 64ms
+     × should have only the state of its own color tonal in a group with elevated (#802) 66ms
+     × should have only the state of its own color tonal in a group with text (#802) 50ms
+     × should have only the state of its own size xsmall in a group with small (#802) 64ms
+     × should have only the state of its own size xsmall in a group with medium (#802) 54ms
+     × should have only the state of its own size xsmall in a group with large (#802) 52ms
+     × should have only the state of its own size xsmall in a group with xlarge (#802) 51ms
+     × should have only the state of its own size small in a group with xsmall (#802) 63ms
+     × should have only the state of its own size small in a group with medium (#802) 57ms
+     × should have only the state of its own size small in a group with large (#802) 62ms
+     × should have only the state of its own size small in a group with xlarge (#802) 48ms
+     × should have only the state of its own size medium in a group with xsmall (#802) 57ms
+     × should have only the state of its own size medium in a group with small (#802) 78ms
+     × should have only the state of its own size medium in a group with large (#802) 66ms
+     × should have only the state of its own size medium in a group with xlarge (#802) 69ms
+     × should have only the state of its own size large in a group with xsmall (#802) 71ms
+     × should have only the state of its own size large in a group with small (#802) 61ms
+     × should have only the state of its own size large in a group with medium (#802) 81ms
+     × should have only the state of its own size large in a group with xlarge (#802) 81ms
+     × should have only the state of its own size xlarge in a group with xsmall (#802) 67ms
+     × should have only the state of its own size xlarge in a group with small (#802) 63ms
+     × should have only the state of its own size xlarge in a group with medium (#802) 58ms
+     × should have only the state of its own size xlarge in a group with large (#802) 59ms
+     × should have the state of its own size while it is set, and the group's while it isn't (#802) 61ms
+     × should have the state of its own color while it is set, and the group's while it isn't (#802) 65ms
+     × should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802) 65ms
+     × should have the state of its own size while it is set, and the group's while it isn't (#802) 54ms
+     × should have the state of its own color while it is set, and the group's while it isn't (#802) 53ms
+     × should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802) 72ms
+     × should have only the state of its own colour in both groups (#802) 69ms
+     × should have only the state of its own colour in both groups (#802) 62ms
+     × should give mx-icon-button with its own xsmall size in a large group only the xsmall state (#802) 72ms
+     × should give mx-switch-button with its own xsmall size in a large group only the xsmall state (#802) 61ms
+     × should give mx-switch-icon-button with its own xsmall size in a large group only the xsmall state (#802) 60ms
+     × should give mx-link-button with its own xsmall size in a large group only the xsmall state (#802) 61ms
+     × should give mx-icon-button with its own xsmall size in a large group only the xsmall state (#802) 64ms
+     × should give mx-switch-button with its own xsmall size in a large group only the xsmall state (#802) 51ms
+     × should give mx-switch-icon-button with its own xsmall size in a large group only the xsmall state (#802) 50ms
+     × should give mx-link-button with its own xsmall size in a large group only the xsmall state (#802) 46ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 102 ⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  102 failed | 59 passed (161)

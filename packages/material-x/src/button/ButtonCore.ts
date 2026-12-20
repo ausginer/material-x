@@ -13,7 +13,7 @@ import type {
   Disableable,
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
-import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
@@ -29,17 +29,17 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import './press.runtime.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import shapeStyles from './styles/shape/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
+import { useGroupMember, type GroupValueCallback } from './useGroupMember.ts';
 
-export type ButtonColor = 'outlined' | 'elevated' | 'text' | 'tonal';
-export type ButtonSize = 'xsmall' | 'medium' | 'large' | 'xlarge';
-export type ButtonShape = 'square';
+export type ButtonColor = 'filled' | 'outlined' | 'elevated' | 'text' | 'tonal';
+export type ButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
+export type ButtonShape = 'round' | 'square';
 
 @trait
 export class ButtonLike extends AnyElement {
@@ -54,62 +54,6 @@ export class ButtonLike extends AnyElement {
 }
 
 export type ButtonLikeProps = Props<typeof ButtonLike>;
-
-type ButtonLikeAttribute = 'color' | 'size' | 'shape';
-
-/** The attributes whose values a button group gives its members. */
-export type GroupAttribute = ButtonLikeAttribute | 'disabled' | 'value';
-
-/** What a button group reaches of its member. */
-export type GroupMember = Readonly<{
-  /**
-   * Takes the group's value of `attr`: its attribute's value, `null` when the
-   * group has none.
-   */
-  receive: (attr: GroupAttribute, value: string | null) => void;
-  /**
-   * Takes the member in or out of the tab order, inside its own shadow tree,
-   * as the group's tab stop or not. Only a member that a connected group can
-   * give its tab stop has it.
-   */
-  setTabStop?: ((isTabStop: boolean) => void) | undefined;
-  /** Drops the values and the tab stop of the group that the member left. */
-  leave: () => void;
-}> & {
-  /**
-   * The release of the group that holds the member, as `useChildren`'s `Held`
-   * keeps it. It isn't imported, because this module's declaration is
-   * published and would then import `useChildren`'s module.
-   */
-  release?: (() => void) | undefined;
-  /**
-   * Takes the member's press, `true` when it starts and `false` when it
-   * ends, in the same task as the member's spring. A standard group gives it,
-   * to move the neighbours' presses (`repo:RD-156` property 5).
-   */
-  press?: ((pressed: boolean) => void) | undefined;
-};
-
-/**
- * The receiver of each member of the button family, which a button group
- * finds its members by. It maps an element to its own receiver.
- *
- * @internal
- */
-export const groupMembers: WeakMap<Element, GroupMember> = new WeakMap<
-  Element,
-  GroupMember
->();
-
-/**
- * Takes a group's `value`, for a member that has one, with the group's
- * previous `value`. The first value after a member joins a group comes from
- * `null`.
- */
-export type GroupValueCallback = (
-  oldValue: string | null,
-  newValue: string | null,
-) => void;
 
 /**
  * The traits of a button and of an element that gives them to its buttons,
@@ -172,22 +116,21 @@ export function useButtonCore(
 /**
  * Attaches a button's behavior to its target, the native element of its shadow
  * tree, and to its `.ripple` element, both of which the component finds and
- * passes: the host's ARIA, focus and ripple.
+ * passes: the host's ARIA, focus and ripple, and its membership of a button
+ * group, which `useGroupMember` gives it.
  *
- * A button's `disabled`, `color`, `size` and `shape` each have two sources:
- * the button's own attribute and the value of its button group. The group
- * gives its values through the button's receiver in `groupMembers`, and drops
- * them when the button leaves it. `onGroupValue` takes the group's `value`.
+ * A button's own `color`, `size` and `shape` win over its group's, and the
+ * group's apply where the button sets none: the host has the custom state of
+ * the value that applies, and no other state of that attribute.
  *
- * The button is disabled when either source is set, or when the platform
- * disables a form-associated host, as a disabled fieldset around it does. One
- * function writes the `disabled` custom state and the target's treatment from
- * every source. The
- * custom state that either source's `color`, `size` or `shape` names is
- * present, and no other state of that attribute is.
+ * The button is disabled while its own `disabled` or its group's is set, or
+ * while the platform disables a form-associated host, as a disabled fieldset
+ * around it does. One function writes the `disabled` custom state and the
+ * target's treatment from every source.
  *
  * `setDisabled` is the treatment, and by default toggles the target's
- * `disabled` attribute, which disables a `<button>`.
+ * `disabled` attribute, which disables a `<button>`. `onGroupValue` takes the
+ * group's `value`.
  *
  * `setTabStop` takes the button in or out of the tab order as its group's tab
  * stop. A button that gives it is one that a connected group's keys move
@@ -198,7 +141,8 @@ export function useButtonCore(
  *
  * The button's press moves the target's `--_press`, because the host has no
  * box (`repo:RD-156`, `repo:RD-168` property 2). It ends when the button is
- * disabled, and the button's group takes it through the button's receiver.
+ * disabled, and the group that holds the button takes it through the button's
+ * membership.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -227,7 +171,7 @@ export function useButtonBehavior(
     target,
     target,
     () => isDisabled,
-    (pressed) => groupMembers.get(host)!.press?.(pressed),
+    (pressed) => member.press(pressed),
   );
 
   const updateDisabled = () => {
@@ -240,76 +184,22 @@ export function useButtonBehavior(
     }
   };
 
-  // The group's current value of each attribute, `null` when no group gives
-  // one.
-  const groupValues: Record<
-    Exclude<GroupAttribute, 'disabled'>,
-    string | null
-  > = { color: null, size: null, shape: null, value: null };
-
-  // Writes the custom state of an attribute when one of its two sources
-  // changes. Both sources can name the same state, so a source's change
-  // deletes its old state only when the other source doesn't name it.
-  const updateState = (
-    oldValue: string | null,
-    newValue: string | null,
-    otherSourceValue: string | null,
-  ) => {
-    switchState(
-      innards,
-      oldValue === otherSourceValue ? null : oldValue,
-      newValue,
-    );
-  };
-
-  const createOwnStateUpdate =
-    (attr: ButtonLikeAttribute) =>
-    (oldValue: string | null, newValue: string | null) => {
-      updateState(oldValue, newValue, groupValues[attr]);
-    };
-
-  useAttributes(host, {
-    color: createOwnStateUpdate('color'),
-    size: createOwnStateUpdate('size'),
-    shape: createOwnStateUpdate('shape'),
-    disabled: updateDisabled,
-  });
+  useAttributes(host, { disabled: updateDisabled });
 
   useFormDisabled(host, (disabled) => {
     isFormDisabled = disabled;
     updateDisabled();
   });
 
-  const receive = (attr: GroupAttribute, value: string | null) => {
-    if (attr === 'disabled') {
-      isGroupDisabled = value !== null;
+  const member = useGroupMember(
+    host,
+    (disabled) => {
+      isGroupDisabled = disabled;
       updateDisabled();
-    } else {
-      const groupValue = groupValues[attr];
-      groupValues[attr] = value;
-
-      if (attr === 'value') {
-        onGroupValue?.(groupValue, value);
-      } else {
-        updateState(groupValue, value, host[attr]);
-      }
-    }
-  };
-
-  useConnectionAnnouncement(host);
-  groupMembers.set(host, {
-    receive,
-    setTabStop,
-    leave() {
-      receive('color', null);
-      receive('size', null);
-      receive('shape', null);
-      receive('disabled', null);
-      groupValues.value = null;
-      // A button outside a group is in the tab order, as a tab stop is.
-      setTabStop?.(true);
     },
-  });
+    onGroupValue,
+    setTabStop,
+  );
 
   // After a pointer press, a key can make the focused control match
   // `:focus-visible` without a `focusin`. In a `keydown`, the control already

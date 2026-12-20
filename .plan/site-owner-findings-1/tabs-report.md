@@ -164,7 +164,7 @@ In CC4, `openWithScripts` also records each frame's tabs: those with `aria-curre
 | M8: the first section as the fallback while the page parses | 3: `#tokens` in parts | 4 | 3 |
 | ME: the section shown while the element arrives, before the script selects its tab | none | none | none |
 
-- **MC, MD and M8 differ by engine** because of when each engine draws while a page parses, as the rows' comment says. The loads in parts catch MC and MD in each engine.
+- **MC, MD and M8 differ by engine** because of when each engine draws while a page parses, as the rows' comment says. _(Corrected 2026-12-20, after the recheck's `recheck-2`: this said that the loads in parts catch MC and MD in each engine. In the recheck's run, MC failed in Chromium only on a whole load. The loads in parts now also pause after the script, and they catch MC in each engine: see the next section.)_
 - **ME reads nothing.** In these rows no engine drew a frame between the section being shown and the observer's callback. The earlier reading (`checks/tabs-rd200-pending.txt`) saw one in WebKit, read in `requestAnimationFrame` before the frame's microtasks. Showing the section and selecting its tab in one run keeps such a frame from being drawn at all, so the rows don't depend on its timing.
 
 ### Verification
@@ -172,3 +172,51 @@ In CC4, `openWithScripts` also records each frame's tabs: those with `aria-curre
 - CC4 in Chromium, Firefox and WebKit, 39 of 39 each, unmutated and on a fresh build of the work. After that run, the press rows changed only the tab that they let a frame with no section draw: _Playground_ instead of none.
 - In Chromium, with the site's own config and global setup: `snapshot.node.test.ts` and `components.node.test.ts`, 197 of 197. With the fast config on a fresh `just build`, every other site file passed but the rows that read the global setup's fixture builds, which that config doesn't make.
 - `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `section-bar.ts`, `components.node.test.ts` and `components.styles.css` (ESLint ignores the `.css` file), and `just fmt` on `[name].astro`: no lint error. `just typecheck` in `packages/site`: 0 errors. `oxfmt` and `git diff --check` on the records.
+
+## The recheck's `recheck-1` and `recheck-2`, and `main` merged
+
+**Repaired on 2026-12-20 by the implementer, on `repo/site-tabs-1`,** from `1d4e21d36`, on the coordinator's task: [the recheck](../reviews/site-owner-findings-1/tabs-feature-proof-recheck-claude.md) at `23b89037d`, not accepted, with `#852 r2` and decisions at `b0d7b24db`. [Readings](checks/tabs-recheck-repair.txt).
+
+### `recheck-1`: the tabs hidden while the HTML stalls in the first section
+
+- **The cause, read further.** In Chromium, and in WebKit with the rows' pauses, a `:has()` relation to an element that the parser adds applies only at a later change of the tree that a script makes. A change that the parser makes doesn't apply it. So `:has(+ style + script + *)`, which waits on the first section, holds the tabs hidden until the end of parsing or another script's write. A rule keyed on the page's body, `.component-body:not(:has(> .component-section)) > .section-bar`, does the same in both engines (the probe in the readings, and the unmutated rows: 6 rows fail in Chromium and 6 in WebKit).
+- **The repair.** The rule waits on the script itself: `.section-bar:not(:has(+ style + script))`. The script's own writes come right after the parser adds it, at every address, the bare one included, where it rewrites its rule's text. In Chromium and WebKit those writes apply the relation, so the tabs are drawn once the script has run. Firefox applies it when the parser adds the script.
+- **The rows.** The loads of the bare address and of `#playground-title` join the drawn-tab rows, whole and in parts, with the script held, refused and served. They pause after the tabs, after the script and after the Playground heading. That is the recheck's stall inside the first section, and the rows fail on it with `recheck-1`'s rule (MG). A frame of the tabs counts only the sections that it draws: since `main`'s [`RD-183`](../decisions/RD-183.md), a page that waits for its fonts gives its parts `opacity: 0`, and Firefox drew such frames with no indicator drawn yet.
+
+### `recheck-2`: MC caught in each engine
+
+The loads in parts now pause after the section bar's script too. At that pause the tabs are drawn and the address's element isn't parsed, so MC's frames, which draw _Playground_ over no section, come in each engine.
+
+### Discrimination
+
+The unmutated rows: 51 of 51 in each engine.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| MC: the tabs as built while the element isn't parsed | 3: `#accessibility-title` in parts, held, refused and served | the same | 4: the same, and the whole load refused |
+| MD: no `opacity` rule | 6: `#tokens` and `#accessibility-title` in parts | none | 6: the same as Chromium, with the whole `#tokens` served in place of one |
+| MG: `recheck-1`'s rule, `:has(+ style + script + *)` | 7: the bare address and `#playground-title` in parts, and the bare address whole, refused | none | 6: the bare address and `#tokens` in parts |
+| MP: the rule keyed on the first section | 5 | none | 6 |
+
+- **Firefox** applies the relation as the parser goes, so MG and MP change nothing there. With MD, its frames at the pause after the tabs fell inside the font wait in this run, which draws neither section nor tabs. In an earlier run of the same rows, MD failed 6 rows in Firefox.
+
+### What isn't closed: a stall inside the script's own text
+
+The parser adds the script element at its start tag and runs it at its end tag. If the HTML stalls between the two, the rule already lets the tabs be drawn as built: in Firefox at once, and in Chromium and WebKit as soon as another script writes to the page, such as the end of the font wait. At an address other than the bare one, such a frame draws _Playground_ over no section. In an earlier run of these rows, WebKit read one such frame on the whole load of `#tokens` with the entry refused. The other 152 rows of that run passed, as did all 153 of the final run. So the witness can fail on it in CI.
+
+**A choice for the architect.** No rule keyed on an element that the parser adds after the script is drawn in time in Chromium and WebKit, as above. One mechanism closes the gap without that: the build's inline `<style>` before the script also hides the tabs, and the script's first rewrite of that element's text leaves the hiding out, at every address. The static rule then covers only the frames before that `<style>` arrives. The script would write no new element, attribute or rule. But the text that it writes would end a rule of the bar, and `RD-200` property 2 says that the script writes no style. So this is left to the architect, together with the alternative of accepting the gap.
+
+### `main` merged
+
+`main` at `340be3173`. The conflicts:
+
+- `components-entry.ts`'s comment: `main` added the opening of the extended FABs, and this branch moved the section bar into the page. The comment names both.
+- The plan's status: `main` rules on unit 4 and has unit 1 implemented, and this branch rules on unit 3 twice. The status names all of them, and its list of contracts names `RD-200` and `RD-201` beside `main`'s.
+
+**`main`'s #853 rows** opened `/components/extended-fab/`, whose _Directions_ row is in Variants, now hidden. They open `#variants`, as this unit's other rows do. Their reading that nothing else moves now skips elements with no box, those of the hidden sections, whose page coordinates follow the scroll. They pass in Chromium, Firefox and WebKit. material-x was built again for the merge.
+
+### Verification
+
+- CC4 in the three engines, 51 of 51 each, with the mutations above.
+- In Chromium, the site's whole suite with its own config and global setup, after the merge and before the #853 rows were adapted: 756 of 762, the 6 failures being #853's. Those rows then passed in the three engines with the fast config.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `section-bar.ts`, `components-entry.ts` and `components.node.test.ts`, and `just fmt` on `components.styles.css`: no lint error. `just typecheck` in `packages/site`: 0 errors.

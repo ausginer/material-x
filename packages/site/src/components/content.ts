@@ -12,6 +12,7 @@
 import { readdir } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readControls, type DeclaredAttribute } from './declarations.ts';
 import { cutAtSubject } from './markup.ts';
 
 /** The content directory, relative to the site's root. */
@@ -53,18 +54,38 @@ export type ContentEntry = Readonly<{
   }>;
   /** The subject's attributes that the playground has no control for. */
   omitted?: readonly string[];
-  /** The name of an attribute's absence, by the attribute, _Default_ if none. */
+  /**
+   * The name of an attribute's absence, by the attribute, _Default_ if none,
+   * for an attribute whose default has no keyword.
+   */
   absences?: Readonly<Record<string, string>>;
+  /**
+   * The keyword of an attribute's default, by the attribute, such as
+   * `filled` for `color`. Its choice removes the attribute.
+   */
+  defaults?: Readonly<Record<string, string>>;
   /**
    * The subject's attributes whose absence the page doesn't offer, because
    * without them the subject is another component. Their control and their
-   * row in _Variants_ have only their values, and the playground's markup gives
-   * the subject one of them.
+   * row in _Variants_ have only their values, but for the default's keyword
+   * that `defaults` names, which selects the same state as the absence, and
+   * the playground's markup gives the subject one of them.
    */
   alwaysPresent?: readonly string[];
+  /**
+   * Rows of _Variants_ after those of the attributes, for what no attribute
+   * chooses, such as the text's direction.
+   */
+  rows?: readonly VariantRow[];
   /** The names of the token sets in tproc's store, such as `md.comp.button`. */
   tokenSets: readonly string[];
   accessibility: readonly AccessibilityNote[];
+}>;
+
+/** A row that an entry adds to _Variants_: its name and labelled instances. */
+export type VariantRow = Readonly<{
+  name: string;
+  instances: ReadonlyArray<Readonly<{ label: string; markup: string }>>;
 }>;
 
 /** An entry with its file, relative to the site's root. */
@@ -103,7 +124,7 @@ export type ContentFacts = Readonly<{
   /** Every component's address. */
   addresses: readonly string[];
   /** The attributes of each element's declaration, by its tag name. */
-  attributes: ReadonlyMap<string, readonly string[]>;
+  attributes: ReadonlyMap<string, readonly DeclaredAttribute[]>;
   hasTokenSet: (name: string) => boolean;
   icons: Readonly<Record<string, string>>;
   /** The content directory, relative to the site's root. */
@@ -121,9 +142,12 @@ export function nameOf(address: string): string {
  * Throws, naming the component and the file, when a component with a page has
  * no entry, when an entry names a component without a page, when a subject
  * isn't one of its component's elements, when an entry names an attribute
- * that its subject's declaration doesn't have, when the playground's markup
- * lacks an attribute whose absence isn't offered, when a token set isn't in
- * tproc's store, or when a component has no icon.
+ * that its subject's declaration doesn't have, when an entry names as an
+ * attribute's default a value that isn't a literal of its type, when it names
+ * both a default and a label for the absence of one attribute, when two
+ * choices of one control have one label, when the playground's markup lacks
+ * an attribute whose absence isn't offered, when a token set isn't in tproc's
+ * store, or when a component has no icon.
  */
 export function checkContent(
   entries: ReadonlyMap<string, ContentFile>,
@@ -164,17 +188,49 @@ export function checkContent(
     }
 
     const declared = attributes.get(subject) ?? [];
-
-    const alwaysPresent = entry.alwaysPresent ?? [];
+    const { absences = {}, defaults = {}, alwaysPresent = [] } = entry;
 
     for (const attribute of [
       ...(entry.omitted ?? []),
-      ...Object.keys(entry.absences ?? {}),
+      ...Object.keys(absences),
+      ...Object.keys(defaults),
       ...alwaysPresent,
     ]) {
-      if (!declared.includes(attribute)) {
+      if (!declared.some(({ name: each }) => each === attribute)) {
         throw new Error(
           `${page.address}'s content entry names the attribute ${attribute}, which ${subject} doesn't declare: change packages/site/${file}`,
+        );
+      }
+    }
+
+    for (const [attribute, keyword] of Object.entries(defaults)) {
+      const { type } = declared.find(({ name: each }) => each === attribute)!;
+
+      if (!type.split('|').includes(`"${keyword}"`)) {
+        throw new Error(
+          `${page.address}'s content entry names ${keyword} as the default of ${attribute}, which isn't a literal of ${subject}'s ${attribute}: change packages/site/${file}`,
+        );
+      }
+
+      if (attribute in absences) {
+        throw new Error(
+          `${page.address}'s content entry names a default and a label for the absence of ${attribute}: change packages/site/${file}`,
+        );
+      }
+    }
+
+    for (const { attribute, choices } of readControls(
+      { attributes: declared },
+      entry,
+    )) {
+      const labels = choices?.map(({ label }) => label) ?? [];
+      const repeated = labels.find(
+        (label, index) => labels.indexOf(label) !== index,
+      );
+
+      if (repeated !== undefined) {
+        throw new Error(
+          `${page.address}'s control of ${attribute} has two choices labelled ${repeated}: change packages/site/${file}`,
         );
       }
     }

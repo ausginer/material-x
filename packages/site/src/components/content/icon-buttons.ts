@@ -12,7 +12,12 @@ const entry: ContentEntry = {
   <mx-icon>favorite</mx-icon>
 </mx-icon-button>`,
   },
-  absences: { color: 'Filled', size: 'Small', width: 'Default' },
+  defaults: {
+    color: 'filled',
+    size: 'small',
+    shape: 'round',
+    width: 'default',
+  },
   tokenSets: ['md.comp.icon-button.filled', 'md.comp.icon-button.small'],
   accessibility: [
     {

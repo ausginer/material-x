@@ -23,7 +23,7 @@ export default meta;
 const MENU_STYLES: CSSProperties = { inlineSize: '280px' };
 
 type PlaygroundArgs = Readonly<{
-  color: MenuColor | 'standard';
+  color: MenuColor;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
@@ -35,11 +35,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return (
       <>
         <button popoverTarget="playground-menu">Edit</button>
-        <mx-menu
-          id="playground-menu"
-          color={color === 'standard' ? undefined : color}
-          style={MENU_STYLES}
-        >
+        <mx-menu id="playground-menu" color={color} style={MENU_STYLES}>
           <mx-menu-item>
             <mx-icon slot="lead">content_cut</mx-icon>
             Cut

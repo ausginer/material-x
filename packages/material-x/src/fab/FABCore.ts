@@ -87,7 +87,11 @@ export function useFABBehavior(
 
   useAttributes(host, {
     extended: (_, newValue) => {
-      toggleState(innards, 'extended', Bool.from(newValue));
+      toggleState(
+        innards,
+        'extended',
+        newValue === 'open' || newValue === 'closed',
+      );
       toggleState(innards, 'open', newValue === 'open');
     },
     color: (oldValue, newValue) => switchState(innards, oldValue, newValue),

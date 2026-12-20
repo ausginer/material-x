@@ -1,0 +1,2531 @@
+The third recheck of #878 at ba1cade58 on repo/site-fab-directions-1, read by the reviewer on 2026-12-20 in slot k, with Playwright's
+Chromium, Firefox and WebKit, one engine at a time. The machine was shared with other slots; no row timed out. The unmutated file ran through
+`aube exec just test` with a fresh build. Each other run reads the last build, through a config like the implementer's
+probes/directions-engine.config.ts.txt (the file's rows only, no build), with SITE_ENGINE set to the engine and -t '#853'. For each mutation: its diff,
+a fresh build (aube exec just build), then the rows. The probe is probes/directions-recheck-3-releases.ts.txt. Outputs are the last lines of each run.
+
+## Unmutated: components.node.test.ts whole in Chromium, through just test with a fresh build
+
+```text
+vitest run -c vitest.config.ts tests/rows/components.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  139 passed (139)
+   Start at  11:10:48
+   Duration  481.81s (tests 99%, import 1%)
+```
+
+## Unmutated: #853's rows in firefox, on that build
+
+```text
+RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 134 skipped (139)
+   Start at  11:18:50
+   Duration  80.17s (tests 97%, import 2%)
+```
+
+## Unmutated: #853's rows in webkit, on that build
+
+```text
+RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 134 skipped (139)
+   Start at  11:20:11
+   Duration  85.39s (tests 97%, import 3%)
+```
+
+## Unmutated: the probe in chromium, on that build
+
+For each FAB: A, over the FAB, press, slip off 12px above its box with the button held, come back, release; click; away; over; click; away.
+C, over the FAB, press, slip off with the button held and release outside it; away. B, a press beside it, a move onto it and a release there; click; away.
+Each state lists the three FABs' extended attributes. Each event line is the FAB's index, the event, pointerType#pointerId, buttons, and the
+FAB's extended attribute after the page's own listener, which runs first.
+
+```text
+{
+ "engine": "chromium",
+ "fab0": {
+  "besideIsOutside": true,
+  "A_over": "open,closed,closed",
+  "A_pressed": "open,closed,closed",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "open,closed,closed",
+  "A_clicked": "open,closed,closed",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "open,closed,closed",
+  "A_clickedAgain": "open,closed,closed",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed",
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed",
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "open,closed,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "open,closed,closed",
+  "B_clicked": "open,closed,closed",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed"
+  ]
+ },
+ "fab1": {
+  "besideIsOutside": true,
+  "A_over": "closed,open,closed",
+  "A_pressed": "closed,open,closed",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "closed,open,closed",
+  "A_clicked": "closed,open,closed",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "closed,open,closed",
+  "A_clickedAgain": "closed,open,closed",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed",
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed",
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "closed,open,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "closed,open,closed",
+  "B_clicked": "closed,open,closed",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed"
+  ]
+ },
+ "fab2": {
+  "besideIsOutside": true,
+  "A_over": "closed,closed,open",
+  "A_pressed": "closed,closed,open",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "closed,closed,open",
+  "A_clicked": "closed,closed,open",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "closed,closed,open",
+  "A_clickedAgain": "closed,closed,open",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed",
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed",
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "closed,closed,open",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "closed,closed,open",
+  "B_clicked": "closed,closed,open",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed"
+  ]
+ }
+}
+```
+
+## Unmutated: the probe in firefox, on that build
+
+For each FAB: A, over the FAB, press, slip off 12px above its box with the button held, come back, release; click; away; over; click; away.
+C, over the FAB, press, slip off with the button held and release outside it; away. B, a press beside it, a move onto it and a release there; click; away.
+Each state lists the three FABs' extended attributes. Each event line is the FAB's index, the event, pointerType#pointerId, buttons, and the
+FAB's extended attribute after the page's own listener, which runs first.
+
+```text
+{
+ "engine": "firefox",
+ "fab0": {
+  "besideIsOutside": true,
+  "A_over": "open,closed,closed",
+  "A_pressed": "open,closed,closed",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "open,closed,closed",
+  "A_clicked": "open,closed,closed",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "open,closed,closed",
+  "A_clickedAgain": "open,closed,closed",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed",
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed",
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "open,closed,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "open,closed,closed",
+  "B_clicked": "open,closed,closed",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed"
+  ]
+ },
+ "fab1": {
+  "besideIsOutside": true,
+  "A_over": "closed,open,closed",
+  "A_pressed": "closed,open,closed",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "closed,open,closed",
+  "A_clicked": "closed,open,closed",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "closed,open,closed",
+  "A_clickedAgain": "closed,open,closed",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed",
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed",
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "closed,open,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "closed,open,closed",
+  "B_clicked": "closed,open,closed",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed"
+  ]
+ },
+ "fab2": {
+  "besideIsOutside": true,
+  "A_over": "closed,closed,open",
+  "A_pressed": "closed,closed,open",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "closed,closed,open",
+  "A_clicked": "closed,closed,open",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "closed,closed,open",
+  "A_clickedAgain": "closed,closed,open",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed",
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed",
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "closed,closed,open",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "closed,closed,open",
+  "B_clicked": "closed,closed,open",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed"
+  ]
+ }
+}
+```
+
+## Unmutated: the probe in webkit, on that build
+
+For each FAB: A, over the FAB, press, slip off 12px above its box with the button held, come back, release; click; away; over; click; away.
+C, over the FAB, press, slip off with the button held and release outside it; away. B, a press beside it, a move onto it and a release there; click; away.
+Each state lists the three FABs' extended attributes. Each event line is the FAB's index, the event, pointerType#pointerId, buttons, and the
+FAB's extended attribute after the page's own listener, which runs first.
+
+```text
+{
+ "engine": "webkit",
+ "fab0": {
+  "besideIsOutside": true,
+  "A_over": "open,closed,closed",
+  "A_pressed": "open,closed,closed",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "open,closed,closed",
+  "A_clicked": "open,closed,closed",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "open,closed,closed",
+  "A_clickedAgain": "open,closed,closed",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed",
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed",
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "open,closed,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "open,closed,closed",
+  "B_clicked": "open,closed,closed",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerup mouse#1 b0 -> open",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> closed"
+  ]
+ },
+ "fab1": {
+  "besideIsOutside": true,
+  "A_over": "closed,open,closed",
+  "A_pressed": "closed,open,closed",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "closed,open,closed",
+  "A_clicked": "closed,open,closed",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "closed,open,closed",
+  "A_clickedAgain": "closed,open,closed",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed",
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed",
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "closed,open,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "closed,open,closed",
+  "B_clicked": "closed,open,closed",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerup mouse#1 b0 -> open",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> closed"
+  ]
+ },
+ "fab2": {
+  "besideIsOutside": true,
+  "A_over": "closed,closed,open",
+  "A_pressed": "closed,closed,open",
+  "A_slippedOff": "closed,closed,closed",
+  "A_back": "closed,closed,closed",
+  "A_released": "closed,closed,open",
+  "A_clicked": "closed,closed,open",
+  "A_away": "closed,closed,closed",
+  "A_overAgain": "closed,closed,open",
+  "A_clickedAgain": "closed,closed,open",
+  "A_awayAgain": "closed,closed,closed",
+  "A_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed",
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed",
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed"
+  ],
+  "C_over": "closed,closed,open",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_away": "closed,closed,closed",
+  "C_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed"
+  ],
+  "B_released": "closed,closed,open",
+  "B_clicked": "closed,closed,open",
+  "B_away": "closed,closed,closed",
+  "B_events": [
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerup mouse#1 b0 -> open",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> closed"
+  ]
+ }
+}
+```
+
+## S6: unfolding.ts as at 6852e3ae5
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index 2790aea70..be3484574 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -3,7 +3,7 @@
+  * property 3). Each is closed at first. It opens while a pointer that can
+  * hover is over it or while it has the keyboard's focus, and closes after.
+  * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it hovers.
++ * A pointer released over it after a press that began elsewhere hovers.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -15,6 +15,8 @@ export function setUpUnfolding(document: Document): void {
+     // Whether the last press came from a pointer that wasn't hovering over the
+     // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+     let togglesOnClick = false;
++    // The pointer whose press on the FAB the next `pointerup` can end.
++    let pressingPointer: number | undefined;
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -47,15 +49,22 @@ export function setUpUnfolding(document: Document): void {
+     });
+     // A touch leaves before its `click`, and in WebKit that `click` reports a
+     // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', () => {
++    fab.addEventListener('pointerdown', ({ pointerId }) => {
+       togglesOnClick = !isHovered;
++      pressingPointer = pointerId;
+     });
+-    // A pointer released over the FAB is over it with no button held, so it
+-    // hovers until it leaves, wherever its press began. A pointer that can't
+-    // hover leaves as it lifts.
+-    fab.addEventListener('pointerup', () => {
+-      isHovered = true;
+-      update();
++    // A pointer that entered with a button held for a press that began outside
++    // the FAB, such as a mouse that selects text, is released over it without a
++    // press on it, and hovers from then on. A pointer that can't hover lifts
++    // after its own press on the FAB. Another pointer can enter during a press,
++    // as a mouse follows Chromium's pen, so the press is the pointer's own.
++    fab.addEventListener('pointerup', ({ pointerId }) => {
++      if (pointerId !== pressingPointer) {
++        isHovered = true;
++        update();
++      }
++
++      pressingPointer = undefined;
+     });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+@@ -66,4 +75,4 @@ export function setUpUnfolding(document: Document): void {
+       togglesOnClick = false;
+     });
+   }
+-}
++}
+\ No newline at end of file```
+
+The build's exit code: 0
+
+### chromium
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 90715ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 50110ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(8) ] to deeply equal [ { side: 'right', …(10) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -11,28 +11,28 @@
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+@@ -50,28 +50,28 @@
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+@@ -89,28 +89,28 @@
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  11:25:25
+   Duration  93.41s (tests 97%, import 3%)
+```
+
+### firefox
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 78069ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 50922ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(8) ] to deeply equal [ { side: 'right', …(10) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -11,28 +11,28 @@
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+@@ -50,28 +50,28 @@
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+@@ -89,28 +89,28 @@
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:26:59
+   Duration  80.09s (tests 98%, import 2%)
+```
+
+### webkit
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 79574ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 54130ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(8) ] to deeply equal [ { side: 'right', …(10) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -11,28 +11,28 @@
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+@@ -50,28 +50,28 @@
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+@@ -89,28 +89,28 @@
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:28:19
+   Duration  81.41s (tests 98%, import 2%)
+```
+
+## S6-noslip: unfolding.ts as at 6852e3ae5, with slip removed from RELEASES
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index 2790aea70..be3484574 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -3,7 +3,7 @@
+  * property 3). Each is closed at first. It opens while a pointer that can
+  * hover is over it or while it has the keyboard's focus, and closes after.
+  * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it hovers.
++ * A pointer released over it after a press that began elsewhere hovers.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -15,6 +15,8 @@ export function setUpUnfolding(document: Document): void {
+     // Whether the last press came from a pointer that wasn't hovering over the
+     // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+     let togglesOnClick = false;
++    // The pointer whose press on the FAB the next `pointerup` can end.
++    let pressingPointer: number | undefined;
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -47,15 +49,22 @@ export function setUpUnfolding(document: Document): void {
+     });
+     // A touch leaves before its `click`, and in WebKit that `click` reports a
+     // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', () => {
++    fab.addEventListener('pointerdown', ({ pointerId }) => {
+       togglesOnClick = !isHovered;
++      pressingPointer = pointerId;
+     });
+-    // A pointer released over the FAB is over it with no button held, so it
+-    // hovers until it leaves, wherever its press began. A pointer that can't
+-    // hover leaves as it lifts.
+-    fab.addEventListener('pointerup', () => {
+-      isHovered = true;
+-      update();
++    // A pointer that entered with a button held for a press that began outside
++    // the FAB, such as a mouse that selects text, is released over it without a
++    // press on it, and hovers from then on. A pointer that can't hover lifts
++    // after its own press on the FAB. Another pointer can enter during a press,
++    // as a mouse follows Chromium's pen, so the press is the pointer's own.
++    fab.addEventListener('pointerup', ({ pointerId }) => {
++      if (pointerId !== pressingPointer) {
++        isHovered = true;
++        update();
++      }
++
++      pressingPointer = undefined;
+     });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+@@ -66,4 +75,4 @@ export function setUpUnfolding(document: Document): void {
+       togglesOnClick = false;
+     });
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 2e5980ce6..15308ada2 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3080,7 +3080,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+    * and back, and `outside` presses on it, moves off and releases outside it,
+    * then presses beside it and moves onto it.
+    */
+-  const RELEASES = ['beside', 'slip', 'outside'] as const;
++  const RELEASES = ['beside', 'outside'] as const;
+ 
+   it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {```
+
+The build's exit code: 0
+
+### chromium
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 73994ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 34170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(5) ] to deeply equal [ { side: 'right', …(10) }, …(5) ]
+
+- Expected
++ Received
+
+@@ -11,17 +11,17 @@
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+@@ -37,17 +37,17 @@
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+@@ -63,17 +63,17 @@
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  11:30:51
+   Duration  77.03s (tests 96%, import 3%)
+```
+
+### firefox
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 61465ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 34518ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(5) ] to deeply equal [ { side: 'right', …(10) }, …(5) ]
+
+- Expected
++ Received
+
+@@ -11,17 +11,17 @@
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+@@ -37,17 +37,17 @@
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+@@ -63,17 +63,17 @@
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:32:09
+   Duration  63.40s (tests 97%, import 3%)
+```
+
+### webkit
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 60742ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 36123ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(5) ] to deeply equal [ { side: 'right', …(10) }, …(5) ]
+
+- Expected
++ Received
+
+@@ -11,17 +11,17 @@
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+@@ -37,17 +37,17 @@
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+@@ -63,17 +63,17 @@
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:33:13
+   Duration  62.63s (tests 97%, import 3%)
+```
+
+## N1: unfolding.ts as at 9d7a707c3
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index 2790aea70..f86015446 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -3,7 +3,6 @@
+  * property 3). Each is closed at first. It opens while a pointer that can
+  * hover is over it or while it has the keyboard's focus, and closes after.
+  * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it hovers.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -50,13 +49,6 @@ export function setUpUnfolding(document: Document): void {
+     fab.addEventListener('pointerdown', () => {
+       togglesOnClick = !isHovered;
+     });
+-    // A pointer released over the FAB is over it with no button held, so it
+-    // hovers until it leaves, wherever its press began. A pointer that can't
+-    // hover leaves as it lifts.
+-    fab.addEventListener('pointerup', () => {
+-      isHovered = true;
+-      update();
+-    });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+         isPressed = !isPressed;
+@@ -66,4 +58,4 @@ export function setUpUnfolding(document: Document): void {
+       togglesOnClick = false;
+     });
+   }
+-}
++}
+\ No newline at end of file```
+
+The build's exit code: 0
+
+### chromium
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 89634ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 49905ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(8) ] to deeply equal [ { side: 'right', …(10) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -1,118 +1,118 @@
+  [
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  11:35:12
+   Duration  91.79s (tests 98%, import 2%)
+```
+
+### firefox
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 78374ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 50881ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(8) ] to deeply equal [ { side: 'right', …(10) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -1,118 +1,118 @@
+  [
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:36:44
+   Duration  81.51s (tests 96%, import 3%)
+```
+
+### webkit
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 93696ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 60885ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(8) ] to deeply equal [ { side: 'right', …(10) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -1,118 +1,118 @@
+  [
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:38:07
+   Duration  98.69s (tests 95%, import 4%)
+```
+
+## P1: unfolding.ts as at 1c7e351c6, only a touch read as a pointer that can't hover
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index 2790aea70..5a0a26420 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -1,9 +1,8 @@
+ /**
+  * The extended FABs of an entry's own rows in _Variants_ (`repo:RD-191`
+  * property 3). Each is closed at first. It opens while a pointer that can
+- * hover is over it or while it has the keyboard's focus, and closes after.
+- * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it hovers.
++ * hover is over it or while it has the keyboard's focus, and closes after. A
++ * touch can't hover, so a press by touch opens it and the next one closes it.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -12,9 +11,9 @@ export function setUpUnfolding(document: Document): void {
+     let isHovered = false;
+     let isFocused = false;
+     let isPressed = false;
+-    // Whether the last press came from a pointer that wasn't hovering over the
+-    // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+-    let togglesOnClick = false;
++    // The pointer of the last press, which the `click` after it reads. A
++    // keyboard's `click` has none.
++    let pressedBy = '';
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -23,11 +22,8 @@ export function setUpUnfolding(document: Document): void {
+       );
+     };
+ 
+-    // A pointer that can't hover, a touch or such a pen, enters the FAB as it
+-    // touches it, with a button down. A pointer that hovers enters with none,
+-    // whatever its type.
+-    fab.addEventListener('pointerenter', ({ buttons }) => {
+-      isHovered = buttons === 0;
++    fab.addEventListener('pointerenter', ({ pointerType }) => {
++      isHovered = pointerType !== 'touch';
+       update();
+     });
+     fab.addEventListener('pointerleave', () => {
+@@ -45,25 +41,16 @@ export function setUpUnfolding(document: Document): void {
+       isFocused = false;
+       update();
+     });
+-    // A touch leaves before its `click`, and in WebKit that `click` reports a
+-    // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', () => {
+-      togglesOnClick = !isHovered;
+-    });
+-    // A pointer released over the FAB is over it with no button held, so it
+-    // hovers until it leaves, wherever its press began. A pointer that can't
+-    // hover leaves as it lifts.
+-    fab.addEventListener('pointerup', () => {
+-      isHovered = true;
+-      update();
++    fab.addEventListener('pointerdown', ({ pointerType }) => {
++      pressedBy = pointerType;
+     });
+     fab.addEventListener('click', () => {
+-      if (togglesOnClick) {
++      if (pressedBy === 'touch') {
+         isPressed = !isPressed;
+         update();
+       }
+ 
+-      togglesOnClick = false;
++      pressedBy = '';
+     });
+   }
+-}
++}
+\ No newline at end of file```
+
+The build's exit code: 0
+
+### chromium
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 89993ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 7968ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  11:41:33
+   Duration  92.84s (tests 97%, import 3%)
+```
+
+## P2: every pen read as a pointer that can't hover
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index 2790aea70..97c168d2a 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -26,8 +26,8 @@ export function setUpUnfolding(document: Document): void {
+     // A pointer that can't hover, a touch or such a pen, enters the FAB as it
+     // touches it, with a button down. A pointer that hovers enters with none,
+     // whatever its type.
+-    fab.addEventListener('pointerenter', ({ buttons }) => {
+-      isHovered = buttons === 0;
++    fab.addEventListener('pointerenter', ({ buttons, pointerType }) => {
++      isHovered = buttons === 0 && pointerType !== 'pen';
+       update();
+     });
+     fab.addEventListener('pointerleave', () => {```
+
+The build's exit code: 0
+
+### chromium
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 89154ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 7710ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  11:43:59
+   Duration  90.68s (tests 98%, import 1%)
+```
+
+## M4: a press toggles nothing
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index 2790aea70..ae0a17adc 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -59,7 +59,6 @@ export function setUpUnfolding(document: Document): void {
+     });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+-        isPressed = !isPressed;
+         update();
+       }```
+
+The build's exit code: 0
+
+### chromium
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 2 failed | 132 skipped) 88899ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 7896ms
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 7669ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed | 132 skipped (139)
+   Start at  11:46:24
+   Duration  90.32s (tests 99%, import 1%)
+```
+
+### firefox
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 76412ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 7992ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:47:54
+   Duration  77.68s (tests 99%, import 1%)
+```
+
+### webkit
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 78532ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 8310ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:49:12
+   Duration  79.96s (tests 98%, import 2%)
+```
+
+## Restored: unfolding.ts and the row file as at the head, a fresh build, #853's rows in Chromium
+
+```text
+Finished in 0.344 seconds
+
+ Test Files  1 passed (1)
+      Tests  7 passed | 132 skipped (139)
+   Start at  11:51:31
+   Duration  91.03s (tests 99%, import 1%)
+```

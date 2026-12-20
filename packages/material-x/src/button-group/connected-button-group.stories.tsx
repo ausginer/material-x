@@ -28,9 +28,9 @@ const meta: Meta = {
 export default meta;
 
 type PlaygroundArgs = Readonly<{
-  color: ButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: ButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   disabled: boolean;
 }>;
 
@@ -63,9 +63,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
 
     return (
       <mx-connected-button-group
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
+        color={color}
+        size={size}
+        shape={shape}
         disabled={disabled}
         value={selected}
         onChange={(e: ChangeEvent<ConnectedButtonGroup, SwitchIconButton>) =>

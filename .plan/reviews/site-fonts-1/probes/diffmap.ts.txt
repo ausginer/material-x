@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module';
+const require = createRequire(process.cwd() + '/package.json');
+const { PNG } = require('pngjs'); const fs = require('node:fs');
+const [a, b, out] = process.argv.slice(2);
+const A = PNG.sync.read(fs.readFileSync(a)), B = PNG.sync.read(fs.readFileSync(b));
+const S = 4; const o = new PNG({ width: A.width * S, height: A.height * 3 * S });
+for (let y = 0; y < A.height; y++) for (let x = 0; x < A.width; x++) {
+  const i = (y * A.width + x) * 4; const d = Math.max(...[0,1,2].map(c => Math.abs(A.data[i+c]-B.data[i+c])));
+  for (const [band, px] of [[0, [A.data[i],A.data[i+1],A.data[i+2]]], [1, [B.data[i],B.data[i+1],B.data[i+2]]], [2, d ? [255, 0, 0] : [A.data[i]/2+128, A.data[i+1]/2+128, A.data[i+2]/2+128]]])
+    for (let dy = 0; dy < S; dy++) for (let dx = 0; dx < S; dx++) { const j = (((band * A.height + y) * S + dy) * o.width + x * S + dx) * 4; o.data[j]=px[0]; o.data[j+1]=px[1]; o.data[j+2]=px[2]; o.data[j+3]=255; }
+}
+fs.writeFileSync(out, PNG.sync.write(o));
