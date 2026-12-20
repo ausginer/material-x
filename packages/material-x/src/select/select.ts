@@ -158,8 +158,8 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @attr {string} value - The value of the selected option. No option is
  *   selected while no option has it.
  * @attr {boolean} outlined - Enables outlined style.
- * @attr {"vibrant"} color - Draws the menu in the vibrant colour style. Omit
- *   for the standard one.
+ * @attr {"standard"|"vibrant"} color - The menu's colour style. Without the
+ *   attribute, `standard`.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data. The form value is the
  *   selected option's value, and nothing is submitted while none is selected.

@@ -54,7 +54,7 @@ function ControlledFABExtended({
 }
 
 type PlaygroundArgs = Readonly<{
-  color: FABColor | 'tertiary';
+  color: FABColor;
   size: FABSize;
   tonal: boolean;
   extended: FABExtended;
@@ -66,7 +66,7 @@ type PlaygroundArgs = Readonly<{
 export const Playground: StoryObj<PlaygroundArgs> = {
   args: {
     color: 'tertiary',
-    size: 'medium',
+    size: 'regular',
     tonal: false,
     extended: 'open',
     icon: 'check',
@@ -80,7 +80,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     },
     size: {
       control: 'inline-radio',
-      options: ['medium', 'large'],
+      options: ['regular', 'medium', 'large'],
     },
     tonal: {
       control: 'boolean',
@@ -102,8 +102,8 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   render({ color, size, tonal, extended, icon, label, disabled }) {
     return (
       <mx-fab
-        color={color === 'tertiary' ? undefined : color}
-        size={size === 'medium' ? undefined : size}
+        color={color}
+        size={size}
         tonal={tonal}
         extended={extended}
         disabled={disabled}

@@ -48,8 +48,8 @@ const ButtonCardConstructor: Composed<
  *
  * @summary A card that is one button: its whole box is the target.
  *
- * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
- * default.
+ * @attr {"filled"|"elevated"|"outlined"} variant - Card variant. Without the
+ * attribute, `filled`.
  *
  * @slot - Card content.
  *

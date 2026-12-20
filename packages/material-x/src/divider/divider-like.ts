@@ -6,7 +6,7 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-export type DividerInset = 'start' | 'middle';
+export type DividerInset = 'full-width' | 'start' | 'middle';
 
 export type DividerOrientation = 'horizontal' | 'vertical';
 

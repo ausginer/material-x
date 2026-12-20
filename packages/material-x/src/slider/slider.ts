@@ -120,8 +120,8 @@ const UNMIRRORED_ARIA: readonly string[] = [
  * @attr {number} min - Lower bound. Defaults to 0.
  * @attr {number} max - Upper bound. Defaults to 100.
  * @attr {number} step - Distance between two values. Defaults to 1.
- * @attr {"small"|"medium"|"large"|"xlarge"} size - Track and handle size. Omit
- *   for the extra small default.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Track and handle
+ *   size. Without the attribute, `xsmall`.
  * @attr {boolean} indicator - Shows the value above the handle while the
  *   handle is held or has keyboard focus. It is centred on the handle and stops
  *   at the slider's ends. A container that clips its overflow cuts it. Its text

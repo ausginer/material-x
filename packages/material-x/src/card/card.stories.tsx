@@ -21,7 +21,7 @@ const meta: Meta = {
 export default meta;
 
 type PlaygroundArgs = Readonly<{
-  variant: CardVariant | 'filled';
+  variant: CardVariant;
   content: string;
 }>;
 
@@ -40,11 +40,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     },
   },
   render({ variant, content }) {
-    return (
-      <mx-card variant={variant === 'filled' ? undefined : variant}>
-        {content}
-      </mx-card>
-    );
+    return <mx-card variant={variant}>{content}</mx-card>;
   },
 };
 

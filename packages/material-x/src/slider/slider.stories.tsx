@@ -33,7 +33,7 @@ type PlaygroundArgs = Readonly<{
   min: number;
   max: number;
   step: number;
-  size: SliderSize | 'xsmall';
+  size: SliderSize;
   indicator: boolean;
   disabled: boolean;
 }>;
@@ -69,7 +69,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
         min={min}
         max={max}
         step={step}
-        size={size === 'xsmall' ? undefined : size}
+        size={size}
         indicator={indicator}
         disabled={disabled}
       >
