@@ -1,0 +1,250 @@
+// Feature proof probe for #852 (RD-190): node probe.ts <engine> <mode>
+import { createRequire } from 'node:module';
+import { readdirSync, existsSync } from 'node:fs';
+import { serveSite } from '/workspaces/worktrees/e/packages/site/tests/support/serve.ts';
+const require = createRequire('/workspaces/worktrees/e/packages/site/package.json');
+const pw = require('playwright');
+const DIST = '/workspaces/worktrees/e/packages/site/dist';
+const [engine, mode] = process.argv.slice(2);
+const browser = await pw[engine].launch();
+const server = await serveSite(DIST);
+const out = [];
+const log = (...a) => { const s = a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); out.push(s); console.log(s); };
+
+async function open(width = 1280, height = 900) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await context.route(({ origin }) => origin !== new URL(server.url).origin, (r) => r.abort());
+  return await context.newPage();
+}
+async function load(page, path) {
+  await page.goto(server.url + path);
+  await page.waitForFunction(async () => { await document.fonts.ready; return customElements.get('mx-link-tabs') && customElements.get('mx-connected-button-group'); });
+}
+const tab = (page, id) => page.locator('.section-bar mx-link-tab[href="#' + id + '"]');
+const view = (page) => page.evaluate(() => ({
+  shown: [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.id),
+  current: [...document.querySelectorAll('.section-bar mx-link-tab[aria-current]')].map((t) => t.getAttribute('href')),
+  selected: [...document.querySelectorAll('.section-bar mx-link-tab')].filter((t) => t.selected).map((t) => t.getAttribute('href')),
+  bar: Math.round(document.querySelector('.section-bar').getBoundingClientRect().top),
+  hash: location.hash, scrollY: Math.round(scrollY), length: history.length,
+}));
+function readBoxes(page, selector) {
+  return page.evaluate(async (sel) => {
+    await document.fonts.ready;
+    // An endless animation, such as an indeterminate indicator's rotation, at its start.
+    for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().iterations === Infinity) { a.pause(); a.currentTime = 0; }
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const boxes = [];
+    for (const section of document.querySelectorAll(sel)) {
+      const origin = section.closest('.component-section').getBoundingClientRect();
+      const walk = (root) => {
+        for (const el of root.querySelectorAll('*')) {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          if (width === 0 && height === 0) continue;
+          boxes.push(el.localName + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '') + ' ' + [x - origin.x, y - origin.y, width, height].map((v) => Math.round(v)).join());
+          if (el.shadowRoot) walk(el.shadowRoot);
+        }
+      };
+      walk(section);
+    }
+    return boxes;
+  }, selector);
+}
+const diff = (a, b) => { const d = []; for (let i = 0; i < Math.max(a.length, b.length); i++) if (a[i] !== b[i]) d.push([i, a[i], b[i]]); return d; };
+
+const pages = readdirSync(DIST + '/components').filter((n) => existsSync(DIST + '/components/' + n + '/index.html'));
+
+if (mode === 'later') {
+  const page = await open();
+  for (const name of pages) {
+    const path = 'components/' + name + '/';
+    await load(page, path);
+    const hasVariants = await page.evaluate(() => !!document.querySelector('#variants'));
+    if (hasVariants) {
+      await tab(page, 'variants').click();
+      await page.waitForTimeout(600);
+      const pressed = await readBoxes(page, '#variants .variant-instance');
+      await page.goto('about:blank');
+      await load(page, path + '#variants');
+      await page.waitForTimeout(600);
+      const loaded = await readBoxes(page, '#variants .variant-instance');
+      const d = diff(pressed, loaded);
+      log(name, 'variants', pressed.length, d.length === 0 ? 'same' : 'DIFF ' + d.length, d.slice(0, 4));
+    }
+    await page.goto('about:blank');
+    await load(page, path + '#tokens');
+    await tab(page, 'playground').click();
+    await page.waitForTimeout(600);
+    const pressedP = await readBoxes(page, '#playground .playground-instance');
+    await page.goto('about:blank');
+    await load(page, path);
+    await page.waitForTimeout(600);
+    const loadedP = await readBoxes(page, '#playground .playground-instance');
+    const dP = diff(pressedP, loadedP);
+    log(name, 'playground', pressedP.length, dP.length === 0 ? 'same' : 'DIFF ' + dP.length, dP.slice(0, 4));
+  }
+}
+
+if (mode === 'ui') {
+  // B1: the selected drawing after a load of #tokens and after a press
+  {
+    const page = await open();
+    await load(page, 'components/buttons/#tokens');
+    await page.waitForTimeout(500);
+    const ind = () => page.evaluate(() => [...document.querySelectorAll('.section-bar mx-link-tab')].map((t) => {
+      const i = t.shadowRoot.querySelector('.indicator'); const s = getComputedStyle(i); const r = i.getBoundingClientRect();
+      return t.getAttribute('href') + ' sel=' + t.selected + ' ind=' + s.opacity + '/' + s.visibility + '/' + Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.left);
+    }));
+    log('B1 load #tokens', await view(page), await ind());
+    await tab(page, 'variants').click();
+    await page.waitForTimeout(800);
+    log('B1 press variants', await view(page), await ind());
+    await page.goBack();
+    await page.waitForTimeout(800);
+    log('B1 back', await view(page), await ind());
+    await page.context().close();
+  }
+  // B2: a press on the current tab
+  {
+    const page = await open();
+    await load(page, 'components/buttons/');
+    await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 200));
+    const before = await view(page);
+    await tab(page, 'playground').click();
+    log('B2 current tab', before, await view(page));
+    await page.context().close();
+  }
+  // B3: keyboard
+  {
+    const page = await open();
+    await load(page, 'components/buttons/');
+    await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 200));
+    await tab(page, 'playground').locator('a').focus();
+    await page.keyboard.press('ArrowRight');
+    const afterArrow = await view(page);
+    const focused = await page.evaluate(() => document.activeElement?.getAttribute('href'));
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(300);
+    log('B3 arrow', focused, afterArrow, 'enter', await view(page));
+    await page.context().close();
+  }
+  // B4: the tabs right under the top bar, and at the page's end, at three widths
+  for (const width of [1280, 840, 412]) {
+    for (const name of ['buttons', 'divider']) {
+      const page = await open(width, 900);
+      await load(page, 'components/' + name + '/');
+      const topBar = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart));
+      await page.evaluate((t) => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - t), topBar);
+      const start = await view(page);
+      const seq = [];
+      for (const id of ['tokens', 'accessibility', 'playground', 'accessibility']) {
+        await tab(page, id).click();
+        await page.waitForTimeout(100);
+        const v = await view(page);
+        seq.push(id + ':' + v.bar + (v.shown.join() === id ? '' : ' shown=' + v.shown));
+      }
+      log('B4', width, name, 'topBar', topBar, 'start', start.bar, seq.join(' '));
+      // from the end of the page with the playground shown
+      await load(page, 'components/' + name + '/');
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      const end = await view(page);
+      if (end.bar >= topBar) {
+        await tab(page, 'accessibility').click();
+        await page.waitForTimeout(100);
+        log('B4 end', width, name, end.bar, '->', (await view(page)).bar);
+      } else log('B4 end', width, name, 'bar under top bar', end.bar);
+      await page.context().close();
+    }
+  }
+  // B5: away and Back, and a reload
+  {
+    const page = await open();
+    await load(page, 'components/buttons/');
+    await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 200));
+    await tab(page, 'tokens').click();
+    await page.goto(server.url + 'components/');
+    await page.goBack();
+    await page.waitForFunction(() => document.readyState === 'complete');
+    await page.waitForTimeout(500);
+    log('B5 away and back', await view(page));
+    await page.reload();
+    await page.waitForFunction(() => document.readyState === 'complete');
+    await page.waitForTimeout(500);
+    const t = await page.evaluate(() => Math.round(document.querySelector('#tokens').getBoundingClientRect().top));
+    log('B5 reload', await view(page), 'tokens top', t);
+    await page.context().close();
+  }
+  // B6: Back to the first entry after a scroll in Tokens
+  {
+    const page = await open();
+    await load(page, 'components/buttons/');
+    await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 200));
+    const s = await view(page);
+    await tab(page, 'tokens').click();
+    await page.evaluate(() => scrollBy(0, 2000));
+    await page.goBack();
+    await page.waitForTimeout(300);
+    log('B6 back to first', s, await view(page));
+    await page.context().close();
+  }
+}
+if (mode === 'drawn') {
+  // The tab drawn as selected (its indicator visible) against the shown section, with the entry held, refused or served.
+  const drawn = (page) => page.evaluate(() => ({
+    shown: [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.id).join(),
+    current: [...document.querySelectorAll('.section-bar mx-link-tab[aria-current]')].map((t) => t.getAttribute('href')).join(),
+    drawn: [...document.querySelectorAll('.section-bar mx-link-tab')].filter((t) => { const i = t.shadowRoot?.querySelector('.indicator'); return i && getComputedStyle(i).visibility === 'visible'; }).map((t) => t.getAttribute('href')).join(),
+    upgraded: !!customElements.get('mx-link-tabs'),
+  }));
+  for (const script of ['held', 'refused', 'served']) {
+    for (const how of ['load #tokens', 'press Tokens']) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+      await context.route(({ origin }) => origin !== new URL(server.url).origin, (r) => r.abort());
+      if (script !== 'served') await context.route(/\/_astro\/.*\.js$/u, async (route) => { if (script === 'refused') await route.abort(); });
+      await context.addInitScript(() => {
+        const frames = []; Object.defineProperty(window, '__frames', { value: frames });
+        const rec = () => {
+          if (document.querySelector('.section-bar')) {
+            const shown = [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.id).join();
+            const drawn = [...document.querySelectorAll('.section-bar mx-link-tab')].filter((t) => { const i = t.shadowRoot?.querySelector('.indicator'); return i && getComputedStyle(i).visibility === 'visible'; }).map((t) => t.getAttribute('href')).join();
+            frames.push(shown + '|' + drawn);
+          }
+          requestAnimationFrame(rec);
+        };
+        requestAnimationFrame(rec);
+      });
+      const page = await context.newPage();
+      await page.goto(server.url + 'components/buttons/' + (how === 'load #tokens' ? '#tokens' : ''), { waitUntil: 'commit' });
+      await page.waitForSelector('#accessibility', { state: 'attached' });
+      await page.waitForTimeout(800);
+      if (how === 'press Tokens') {
+        await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 200));
+        await tab(page, 'tokens').locator('a').click({ force: true });
+        await page.waitForTimeout(800);
+      }
+      const frames = await page.evaluate(() => window.__frames);
+      const mismatched = frames.filter((f) => { const [s, d] = f.split('|'); return s && d && '#' + s !== d; });
+      log('drawn', script, how, await drawn(page), 'frames', frames.length, 'frames with another tab drawn', mismatched.length, [...new Set(mismatched)].slice(0, 3));
+      if (engine === 'chromium' && script === 'refused' && how === 'press Tokens') {
+        await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 120));
+        await page.screenshot({ path: '/tmp/claude-1000/s/311048712740/scratchpad/tabs/refused-press-tokens-chromium.png', clip: { x: 0, y: 0, width: 1280, height: 520 } });
+      }
+      await context.close();
+    }
+  }
+}
+if (mode === 'noise') {
+  const page = await open();
+  const reads = [];
+  for (let i = 0; i < 3; i++) {
+    await page.goto('about:blank');
+    await load(page, 'components/progress-indicators/');
+    await page.waitForTimeout(600);
+    reads.push(await readBoxes(page, '#playground .playground-instance'));
+  }
+  log('noise two loads at no address', diff(reads[0], reads[1]).slice(0, 3), diff(reads[1], reads[2]).slice(0, 3));
+  log('markup', await page.evaluate(() => document.querySelector('.playground-instance').innerHTML.slice(0, 300)));
+}
+log('done', engine, mode);
+await browser.close();
+await server.close();
