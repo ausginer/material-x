@@ -1,6 +1,6 @@
 # Unit _Logo and first frame_: #854 and #855
 
-**Implemented on 2026-12-20 by the implementer, on `repo/site-logo-frame-1`,** from `origin/main` at `340be3173`, on the coordinator's task: `#854 r0` and `#855 r1`, with decisions at `340be3173`. The [plan](site-owner-findings-plan.md) sets the unit's boundary, as its unit 5. [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md) are the decisions that it implements. Its pull request is #894. **One row of another finding fails, and the choice is the architect's:** see [The icon and #807's row](#the-icon-and-807s-row).
+**Implemented on 2026-12-20 by the implementer, on `repo/site-logo-frame-1`,** from `origin/main` at `340be3173`, on the coordinator's task: `#854 r0` and `#855 r1`, with decisions at `340be3173`. The [plan](site-owner-findings-plan.md) sets the unit's boundary, as its unit 5. [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md) are the decisions that it implements. Its pull request is #894. **The browser's request for the tab's icon is left out of four rows of #807,** as the architect ruled: see [The icon and #807's row](#the-icon-and-807s-row).
 
 ## What changed
 
@@ -45,21 +45,21 @@ M1's light row passes, because the given colours are the light default theme's: 
 
 ## The icon and #807's row
 
-**Four rows of `back-forward-cache.node.test.ts` fail with the icon,** in Chromium, the only engine that runs them: _should request nothing with the theme and the scheme unchanged_ at `/` and at `/roadmap/`, and the two rows without storage at `/`. Each expects no request after the step back, and gets one.
+**Four rows of `back-forward-cache.node.test.ts` failed with the icon,** in Chromium, the only engine that runs them: _should request nothing with the theme and the scheme unchanged_ at `/` and at `/roadmap/`, and the two rows without storage at `/`. Each expected no request after the step back, and got one.
 
 - **The request is the browser's, for the tab's icon.** In the [readings](checks/icon-restore.txt) of the [probe](probes/icon-restore.ts.txt), Chromium requests `icon.svg` on each restore from its back/forward cache, as resource type `other` and not as the page's. When the server sends no cache header, as the rows' server does, the request reaches it. With `max-age=600`, as GitHub Pages answers, the context still reports the request, and the server gets none.
-- **What #807 property 3 says.** _"A restored page requests nothing when its stored theme and choice haven't changed … so `repo:RD-170` property 4 still holds for a visitor who doesn't use the picker."_ Its witness _"reads the requests"_. The page makes none. The browser's request for the tab's icon isn't the page's code, but the row counts every request of the context.
-- **Two ways, neither mine to choose:**
-  - **(a)** #807's row leaves out the browser's request for the icon that the page names, as `link[rel="icon"]`'s `href`, and still counts every other request. `RD-192` and #854 stay as they are.
-  - **(b)** the icon is in each page as a `data:` URL, so nothing is requested. #854's witness, which _"loads the icon's file"_, and its reading of _"an empty image"_ would change, and each page would carry the icon, about 1kB before compression.
+- **What #807 property 3 says.** _"A restored page requests nothing when its stored theme and choice haven't changed … so `repo:RD-170` property 4 still holds for a visitor who doesn't use the picker."_ Its witness _"reads the requests"_. The page makes none.
+- **The report gave two ways:** (a) #807's rows leave out the browser's request for the icon that the page names, and (b) the icon in each page as a `data:` URL, about 1kB before compression, which would change #854's witness.
 
-This branch changes neither: `verify` fails on these four rows until the architect rules.
+**The architect chose (a),** in the [plan](site-owner-findings-plan.md)'s _Unit 5's ruling_, with no finding amended and no decision changed. The four rows record the URL of each request from the step back on, and leave out only the URL that the restored page's `link[rel="icon"]` names, read from that page as an absolute `href`, and not by resource type. Each row's comment and the file's header say so. Nothing else in those rows, and no other row of the file, changes.
+
+**The rows still discriminate** ([transcript](checks/logo-frame-mutations.txt), M7). With `palette.ts` fetching the picker's chunk on a `pageshow` whose `persisted` is true, on a fresh build in Chromium, the four rows fail, each with the chunk's URL as its one request, and the other four rows of the file pass. Unmutated, on a fresh build, the eight rows pass.
 
 ## Verification
 
-- **The site's whole suite in Chromium:** 729 of 733 rows passed. The four failures are the rows above. An earlier run also failed `gates.node.test.ts`'s typecheck row, on a type error in `logo.node.test.ts` that the commit doesn't have.
+- **The site's whole suite in Chromium:** 733 of 733 rows passed, with the ruling's change to #807's rows. Before it, 729 of 733 passed, the four failures being those rows.
 - **The two new files in the three engines,** against the branch's build: 16 of 16 in Chromium and WebKit, and 13 with 3 skipped in Firefox.
-- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the 7 changed source and test files: no error. ESLint ignores `Page.astro` and `chrome.styles.css`.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the 7 changed source and test files, and on `back-forward-cache.node.test.ts` for the ruling: no error. ESLint ignores `Page.astro` and `chrome.styles.css`.
 - `just typecheck` in `packages/site`: 0 errors.
 - The record's Markdown: `oxfmt`, and its links checked by a scratch script against the tree.
 

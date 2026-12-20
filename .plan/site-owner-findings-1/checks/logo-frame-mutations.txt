@@ -201,3 +201,37 @@ AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { �
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
      Tests  1 failed | 15 passed (16)
+
+# M7, on the plan's _Unit 5's ruling_: a restored page requests a module of the picker on pageshow. palette.ts,
+# which every page loads, gets a pageshow listener that fetches /material-x/_astro/picker.Bp_eI55q.js with no-store when
+# persisted is true. back-forward-cache.node.test.ts, with the rows leaving out the restored page's icon, read on
+# a fresh build in Chromium, the one engine that runs it, and then unmutated on a fresh build.
+
+## chromium, mutated
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "http://127.0.0.1:<port>/material-x/_astro/picker.Bp_eI55q.js",
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "http://127.0.0.1:<port>/material-x/_astro/picker.Bp_eI55q.js",
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "http://127.0.0.1:<port>/material-x/_astro/picker.Bp_eI55q.js",
+     Tests  4 failed | 4 passed (8)
+
+## chromium, unmutated
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
+     Tests  8 passed (8)
