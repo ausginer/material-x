@@ -65,4 +65,4 @@ CC4 in `packages/site/tests/rows/components.node.test.ts` replaces the rows of t
 - **While the entry is held, the tabs' look:** the script sets `selected` and `aria-current` on tabs that aren't upgraded, and the rows read the attributes. The tab's selected drawing waits for the upgrade.
 - **_Find in page_** finds only the shown section's text, as `RD-190` accepts.
 - **The inline script costs each component page** its source, 2,074 bytes on Buttons before compression, as the layout's stored scheme does.
-- **`RD-190`'s status** names this pull request in a commit after it opens.
+- **`RD-190`'s status** names this pull request, #884.
