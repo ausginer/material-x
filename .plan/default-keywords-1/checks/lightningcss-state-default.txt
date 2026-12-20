@@ -1,0 +1,19 @@
+# lightningcss and :state(default)
+
+Read at f40e74d7b on material-x/default-keywords-1, with the repository's lightningcss 1.33.0, from the repository root:
+
+node --input-type=module -e "
+import { transform } from 'lightningcss';
+for (const s of ['a:state(default){color:red}', 'a:state(wide){color:red}', 'a:state(inherit){color:red}']) {
+  try { const r = transform({filename:'x.css', code: new TextEncoder().encode(s)}); console.log(s, '->', new TextDecoder().decode(r.code)); }
+  catch (e) { console.log(s, '-> ERROR', e.message); }
+}"
+
+Output:
+
+a:state(default){color:red} -> ERROR Unexpected token Ident("default")
+a:state(wide){color:red} -> a:state(wide) {
+  color: red;
+}
+
+a:state(inherit){color:red} -> ERROR Unexpected token Ident("inherit")

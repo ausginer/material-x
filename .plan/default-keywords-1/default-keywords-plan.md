@@ -121,6 +121,36 @@ Then a note on the unit in this directory, with the readings of _Checks_; the pu
 - A reading of the types, the `@attr` lines and the stories of each element of _The keywords_, of `DialogClosedBy` and its `@attr` line, of the entries of reading 8, and of `readControls`.
 - The mutations of _Checks_, run again, the size reading checked against the build, and `verify` passing on the head in the three engines.
 
+## Ruling on the feature proof
+
+**Ruled 2026-12-20 by the architect,** on the coordinator's task: finding `reviewer-1` of #889's [feature proof](../reviews/default-keywords-1/feature-proof-claude.md) at `690f2bdea`, and the observation on `:state(default)` in the implementer's [note](default-keywords-note.md). Read at `f40e74d7b`, with #872 r2 and `repo:RD-194`, `repo:RD-195` and `repo:RD-191` at `20120038e`. No decision is minted or amended. This section holds the two rulings and the work that the first one owes, and restates no property and no witness.
+
+### `reviewer-1`: the extended FAB story's `extended` control
+
+**`RD-194` property 3 applies to the extended FAB story as it is written, and the finding holds the merge.** The story's control for `extended` offers `open` and `closed`, and `FABExtended` is `'none' | 'open' | 'closed'`.
+
+- **Property 3 makes no exception.** The exceptions of `RD-191` property 1 and `RD-195` property 3 belong to a content entry: each says what an entry and its page's control offer, and neither names a story. `RD-195`'s _Why_ separates the two: a story exercises the element's surface, the keyword included, and a page teaches the markup that a visitor copies.
+- **`RD-191`'s reason is the page's.** The site has a page of its own for the plain FAB, so the extended FAB's page loses nothing when it leaves `none` out. In Storybook, the extended FAB story has the only control for `mx-fab`'s `extended`, because `fab.stories.tsx` has none. With the exception, no story of `mx-fab` would offer `none`, while `link-fab.stories.tsx` offers it for `mx-link-fab`.
+- **With `none`, the Playground draws a plain FAB with its label in the default slot,** which `mx-fab`'s documentation excludes. That is what the element draws for that keyword, and `link-fab.stories.tsx`'s Playground already draws it for `mx-link-fab` at `f40e74d7b`.
+- **The omission is the plan's.** _Design_ has the stories of reading 7 offer each attribute's keywords from its type, and reading 7 names `extended-fab.stories.tsx`. The sentence of _Design_ that names `none` for `link-fab.stories.tsx` alone left this story out.
+
+**The branch owes, before the acceptance:**
+
+- The Playground of `fab/extended-fab.stories.tsx` has an `extended` control that offers `none`, `open` and `closed`, in `FABExtended`'s order, and passes the chosen one to `mx-fab` as it is.
+- Its default arg for `extended` stays `open`, as `link-fab.stories.tsx`'s does, because both stories' subject starts as the extended form and `RD-194` property 3 names no default arg. _Design_'s _"Each story's default arg is the default's keyword"_ doesn't apply to `extended` in either FAB story.
+- The story's other exports and `ControlledFABExtended` don't change.
+- The material-x typecheck, the stories included, and the format and lint of the changed file. The note says in one line what changed and why.
+- A recheck limited to that change accepts the new head, and `verify` passes on it. The architect's acceptance of #872's closure follows at that head.
+
+### The implementer's observation: `:state(default)`
+
+**No finding, and no record other than this one.** lightningcss refuses `:state(default)`, and nothing in material-x is wrong.
+
+- **The fault is lightningcss's.** At `f40e74d7b`, lightningcss 1.33.0's `transform` refuses `a:state(default)` and `a:state(inherit)` with `Unexpected token Ident(…)`, and accepts `a:state(wide)` ([the reading](checks/lightningcss-state-default.txt)). The editor's draft of Selectors Level 5, read 2026-12-20, gives the argument as `:state( <ident> )`, and `default` is an `<ident>`. lightningcss reads it as a `<custom-ident>`, which excludes the CSS-wide keywords and `default`. The feature proof read Chromium, Firefox and WebKit accepting and matching the selector.
+- **Nothing of material-x depends on it.** No package sheet reads a default's state (reading 3), `RD-194` property 5 names no custom state, and `mx-icon-button`'s documentation names none. A page selects the default width by its attribute or by its absence.
+- **A later unit** that styles the icon buttons' default width writes it on `:host`, as `button/styles/icon/tokens.ts` does now, and not on `:state(default)`, while the build compiles its sheets with that lightningcss. Reporting the fault to lightningcss is the owner's choice.
+
 ## Revisions
 
 - **2026-12-20** — written.
+- **2026-12-20** — _Ruling on the feature proof_: `reviewer-1` and the observation on `:state(default)`.
