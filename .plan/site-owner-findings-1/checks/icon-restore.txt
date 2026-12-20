@@ -1,0 +1,15 @@
+# The requests of a page that Chromium restores from its back/forward cache, after the icon, on 2026-12-20,
+# in slot f, of the build of repo/site-logo-frame-1 with the unit's implementation. The probe is
+# ../probes/icon-restore.ts.txt: the page, then /components/, then a step back, as #807's row does it.
+# Each line: the page, the context's requests from the step back on (URL, resource type, whether a
+# navigation), what the server served from the step back on, and the navigation's type.
+
+## The server sends no cache header, as the rows' server does
+
+ ["http://127.0.0.1:42611/material-x/icon.svg other false"] ["icon.svg"] navigate
+roadmap/ ["http://127.0.0.1:42611/material-x/icon.svg other false"] ["icon.svg"] navigate
+
+## The server sends max-age=600, as GitHub Pages does
+
+ ["http://127.0.0.1:45635/material-x/icon.svg other false"] [] navigate
+roadmap/ ["http://127.0.0.1:45635/material-x/icon.svg other false"] [] navigate

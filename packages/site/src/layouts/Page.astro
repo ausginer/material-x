@@ -15,6 +15,12 @@ import {
   url,
 } from '../site.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
+import {
+  MARK_DOT_RADIUS,
+  MARK_SQUARES,
+  NAME_BOX,
+  NAME_OUTLINES,
+} from './logo.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
 import { applyStoredTheme } from '../theme/apply-stored-theme.ts';
 import { SCHEMES_DATA } from '../theme/schemes.ts';
@@ -43,6 +49,8 @@ const { title, section, indexMain = true, mainClass } = Astro.props;
 
 /** The id of the style element with the text fonts' rules. */
 const TEXT_FONTS_ID = 'text-fonts';
+/** The id of `<main>`, whose end the first frame waits for. */
+const MAIN_ID = 'site-main';
 const headScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
@@ -57,7 +65,12 @@ const githubLabel =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
+    {/* An engine that supports it draws no frame of the page before the end
+    of `<main>` has been parsed, so a page that arrives in parts doesn't show
+    the chrome over an empty page, and a cross-fade from the page before
+    ends on the whole page. */}
+    <link rel="expect" href={`#${MAIN_ID}`} blocking="render" />
+    <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
     <title>{section === 'home' ? title : `${title} · Material X`}</title>
     {PRELOADED_FONTS.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
@@ -85,8 +98,38 @@ const githubLabel =
       aria-label="Loading"
     ></mx-loading-indicator>
     <mx-top-app-bar role="banner">
-      <a class="logo" href={url('')}>
-        <span class="logo-name">ydin</span>js
+      {/* The name is drawn from outlines, so it needs no font. */}
+      <a class="logo" href={url('')} aria-label="ydinjs">
+        <svg
+          class="logo-mark"
+          width="32"
+          height="32"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          {MARK_SQUARES.map(({ inset, side, radius, strokeWidth, angle }) => (
+            <rect
+              x={inset}
+              y={inset}
+              width={side}
+              height={side}
+              rx={radius}
+              stroke-width={strokeWidth}
+              transform={`rotate(${angle} 50 50)`}
+            />
+          ))}
+          <circle cx="50" cy="50" r={MARK_DOT_RADIUS} />
+        </svg>
+        <svg
+          class="logo-name"
+          width={(NAME_BOX.width * 28) / NAME_BOX.height}
+          height="28"
+          viewBox={`0 ${NAME_BOX.top} ${NAME_BOX.width} ${NAME_BOX.height}`}
+          aria-hidden="true"
+        >
+          <path d={NAME_OUTLINES.ydin} />
+          <path class="logo-js" d={NAME_OUTLINES.js} />
+        </svg>
       </a>
       <mx-search-bar slot="trail" class="search" aria-keyshortcuts="Control+K">
         <mx-icon slot="icon">search</mx-icon>
@@ -168,6 +211,7 @@ const githubLabel =
       </mx-navigation-rail>
       <div class="content">
         <main
+          id={MAIN_ID}
           class={mainClass}
           data-pagefind-body={section && indexMain ? '' : undefined}
           data-pagefind-filter={section ? `section:${section}` : undefined}
