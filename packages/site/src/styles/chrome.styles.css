@@ -64,16 +64,18 @@ code {
 }
 
 /*
- * With scripts disabled, the empty SVG is displayed for WebKit, which draws no
- * frame of a page whose every text is in a web font that is loading, and which
- * counts the SVG while it is hidden. Hidden, it takes no pointer event, and
- * Chromium composites none of the content under it apart from the page.
+ * The empty SVG is always displayed, and hidden, for WebKit, which draws no
+ * frame of a page until it has counted enough content, and which counts the SVG
+ * while it is hidden. WebKit counts no text whose web font is loading, and none
+ * that it laid out during the wait, even after the wait has ended. Without the
+ * SVG, a page with scripts disabled draws nothing while its fonts load, and a
+ * wait that ends before WebKit's first frame leaves the page undrawn until all
+ * its HTML has arrived. Hidden, it takes no pointer event, and Chromium
+ * composites none of the content under it apart from the page.
  */
-@media (scripting: none) {
-  svg.page-loader {
-    display: block;
-    visibility: hidden;
-  }
+svg.page-loader {
+  display: block;
+  visibility: hidden;
 }
 
 /* The top app bar */

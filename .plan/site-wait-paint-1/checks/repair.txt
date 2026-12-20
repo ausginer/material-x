@@ -1,0 +1,92 @@
+# #895's repair, read by the implementer on 2026-12-20 on repo/site-wait-paint-1 from d862a7ba6, in
+# WebKit 27.2, Chromium 158 and Firefox 159 (Playwright's builds), on a 12-thread machine.
+# "Under load" is 16 processes at once, 5 runs each, each its own vitest run of the one row (or one
+# probe), against one build: packages/site/vitest.load.config.ts, a scratch config that the unit
+# didn't commit:
+#   import { defineConfig } from 'vitest/config';
+#   export default defineConfig({ test: { include: ['tests/rows/picker.node.test.ts',
+#     'tests/rows/fonts.node.test.ts'], testTimeout: 30000, hookTimeout: 60000,
+#     provide: { siteBuildFailure: null } } });
+# run as: SITE_ENGINE=webkit aube exec -- vitest run -c vitest.load.config.ts <file> -t <row>
+# The old CSS is chrome.styles.css and Page.astro of d862a7ba6, built with `aube exec just build`.
+# The probe is probes/wait-paint-repair.ts.txt: wait-paint.ts.txt with a mode `svg` (an adopted sheet
+# displays the SVG, hidden, during the wait), REST (the gap after <main> in the split `main`, with
+# no pause after the rest), and nextFrame (the first animation frame after the wait's end).
+
+1. The cause, by the probe, of the build of 31b474145, Home split after </main>, fonts 100 ms late.
+
+webkit, as built, rest after 700 ms (the response ends 700 ms after it)
+  attrEnd 206 fcp 1414 firstFrame 1415 dcl 1411
+  attrEnd 304 fcp 1408 firstFrame 1408 dcl 1405
+  attrEnd 241 fcp 1410 firstFrame 1411 dcl 1406
+  attrEnd 219 fcp 1408 firstFrame 1408 dcl 1406
+
+mode svg: the empty SVG displayed, hidden, during the whole wait
+  webkit   attrEnd 276 fcp 406 firstFrame 268   attrEnd 396 fcp 662 firstFrame 390
+           attrEnd 489 fcp 825 firstFrame 477   attrEnd 441 fcp 668 firstFrame 432
+  chromium attrEnd 250 fcp 284   attrEnd 222 fcp 260   attrEnd 196 fcp 220   attrEnd 186 fcp 216
+  firefox  attrEnd 529 fcp 536   attrEnd 262 fcp 292   attrEnd 267 fcp 279   attrEnd 253 fcp 283
+
+webkit, REST=700, no pause after the rest (restSent is when the rest and the end were written)
+  mode svg  attrEnd 363 fcp 372 restSent 712   attrEnd 215 fcp 305 restSent 706
+            attrEnd 219 fcp 317 restSent 705   attrEnd 186 fcp 322 restSent 704
+            attrEnd 228 fcp 341 restSent 704   attrEnd 226 fcp 339 restSent 705
+  as built  attrEnd 214 fcp 718 restSent 714   attrEnd 207 fcp 715 restSent 706
+            attrEnd 248 fcp 712 restSent 707
+webkit, REST=2000, mode svg
+  attrEnd 285 fcp 506   attrEnd 455 fcp 698   attrEnd 287 fcp 470
+  attrEnd 380 fcp 540   attrEnd 278 fcp 401   attrEnd 209 fcp 302   (restSent 2006 to 2014)
+webkit, REST=700, mode svg: the paint is the first frame after the wait's end
+  attrEnd 343 nextFrame 396 fcp 353   attrEnd 228 nextFrame 329 fcp 329
+  attrEnd 207 nextFrame 346 fcp 344   attrEnd 205 nextFrame 304 fcp 304
+  attrEnd 205 nextFrame 320 fcp 319   attrEnd 209 nextFrame 322 fcp 321
+
+So WebKit draws a page that it has read during the wait as soon as it counts the SVG: the
+display: none of the SVG until 'late' was what kept such a page undrawn after a wait that ended
+before 200 ms.
+
+2. The witness, #895's row in tests/rows/fonts.node.test.ts, at the commit of this file. Home with
+<main> in a first part and the rest 2 s after the wait has ended, the text fonts 100 ms late,
+scripts refused.
+
+The fault, of the old CSS, 3 runs in each engine
+  chromium pass pass pass
+  firefox  pass pass pass
+  webkit   wait end 338 ms, paint 2353 ms, rest 2342 ms
+           wait end 222 ms, paint 2235 ms, rest 2225 ms
+           wait end 220 ms, paint 2239 ms, rest 2223 ms
+  webkit under load: 74 of 80 runs fail, such as
+           wait end 755 ms, paint 2791 ms, rest 2762 ms
+The repair: passes in chromium and webkit in the runs of section 4; webkit under load 80 of 80.
+
+The rest is sent 2 s after the wait's end, and not 700 ms after <main> as the finding's witness
+says, because under load the wait itself ended after a fixed 700 ms: with the rest 700 ms after
+<main>, the row failed in 80 of 80 runs with the wait ending at 699 ms to 1503 ms. With 700 ms after
+the wait's end, 4 of 80 failed, in each of which no frame ran between the wait's end and the rest,
+and the frames that followed came about 1 s apart (with the scripts served, frames 1898 3243 4588):
+the machine drew nothing, and the first frame after the wait drew the page. Under the same load,
+with the scripts refused, the gap from the wait's end to the paint was 376 ms at the median, 556 ms
+at the 90th percentile and 680 ms at most of 80 runs, and 730 ms to 890 ms in the runs that failed.
+The scripts are refused, as PK12's row refuses them, so that the elements' upgrade adds no work.
+
+3. PK12's row "should show them in each frame that draws a control, with no transition, while the
+page arrives in parts", in webkit under load.
+
+  old CSS                                      23 of 80 fail, each "expected 0 to be greater than 0"
+  SVG displayed during the wait only           0 of 80 fail
+  as committed (the SVG always displayed)      1 of 240 fails, "expected 0 to be greater than 0"
+The probe of the row's parts (split bar, as built), as committed, under load: 0 of 80 runs have no
+undisplayed frame (the architect's reading of 31b474145: 25 of 80). The one failure of the row isn't
+read: the row says only its count.
+
+The committed form displays the SVG always, not only during the wait. Under load, with the form
+"during the wait", the witness failed 4 of 80 with 700 ms after the wait's end and the scripts
+served, as did the form "always" with 6 of 80, so the readings don't tell the two apart. "Always" is one rule in place of
+two, the scripting: none case included, and a page whose wait ends before WebKit counts anything
+still has the SVG to count.
+
+4. The runs of the repair.
+  site, chromium, every file, fresh build of the commit's CSS: 718 passed
+  fonts.node.test.ts, chromium and webkit, fresh build: 81 passed, 1 skipped
+  fonts, picker and home rows, chromium and webkit, with the SVG during the wait only: 325 passed,
+  1 skipped

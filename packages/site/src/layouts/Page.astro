@@ -75,9 +75,9 @@ const githubLabel =
   <body>
     {/* What the page shows while it waits for its fonts. WebKit draws no frame
     of a page without content, and it counts this SVG, when it is larger than
-    32px square, and not the indicator. With scripts disabled, the empty SVG
-    stays displayed, because WebKit doesn't count text whose web font is still
-    loading, and every text of a page can be in one. */}
+    32px square, and not the indicator. The empty SVG is always displayed, and
+    hidden, because WebKit doesn't count text whose web font is still loading,
+    nor the text that it laid out during the wait, once the wait has ended. */}
     <svg class="page-loader" width="48" height="48" aria-hidden="true"></svg>
     <mx-loading-indicator
       class="page-loader"
