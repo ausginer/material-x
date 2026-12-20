@@ -65,13 +65,14 @@ code {
 
 /*
  * With scripts disabled, the empty SVG is displayed for WebKit, which draws no
- * frame of a page whose every text is in a web font that is loading. It draws
- * nothing and takes no pointer event.
+ * frame of a page whose every text is in a web font that is loading, and which
+ * counts the SVG while it is hidden. Hidden, it takes no pointer event, and
+ * Chromium composites none of the content under it apart from the page.
  */
 @media (scripting: none) {
   svg.page-loader {
     display: block;
-    pointer-events: none;
+    visibility: hidden;
   }
 }
 

@@ -951,8 +951,8 @@ describe('#860: an address with a fragment', () => {
     );
   });
 
-  // On such a reload, WebKit scrolls to the heading with the wait's scroll and
-  // without it, so it restores no place that the reading could compare.
+  // On such a reload, WebKit scrolls to the heading, so it restores no place
+  // that the reading could compare.
   it.skipIf(ENGINE === 'webkit')(
     'should keep the place that the browser restores when the page at that address is reloaded',
     async () => {

@@ -5,9 +5,9 @@
  * that the check of the icons reads, and one in a style sheet that its script
  * imports with `?inline`. It also has a rule in the icon font, which names the
  * family in `font`, whose content the check can't read (`repo:RD-183`
- * property 3). The rule of the string holds a nested rule after its
- * declarations, and the other rule has `place-content`, which isn't
- * `content`. FN6 builds the site with it.
+ * property 3). The rule of the string names the family in lower case and
+ * holds a nested rule after its declarations, and the other rule has
+ * `place-content`, which isn't `content`. FN6 builds the site with it.
  */
 import Page from '../../src/layouts/Page.astro';
 ---
@@ -31,7 +31,7 @@ import Page from '../../src/layouts/Page.astro';
 <style>
   .named::before {
     content: 'surfing';
-    font-family: 'Material Symbols Outlined';
+    font-family: 'material symbols outlined';
 
     @media (forced-colors: active) {
       color: CanvasText;

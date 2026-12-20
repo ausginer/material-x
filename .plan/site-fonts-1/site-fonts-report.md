@@ -189,6 +189,32 @@ On [the ruling on the end scroll](site-fonts-plan.md#the-ruling-on-the-end-scrol
 - `just fmt`, `just lint` and `just typecheck` in `packages/site` on the changed files. ESLint reports that it ignores `chrome.styles.css`, which no configuration covers. `Page.astro` has no formatter.
 - Not run: the other engines' whole suites, which CI runs.
 
+## The remediation of the second recheck
+
+On #804 r9, #767 r4 and #860 r1, with the decisions at `8edff62dd`, and the [second recheck](../reviews/site-fonts-1/feature-proof-recheck-2-claude.md) at `a8174107f`. The readings are in [checks/recheck-2-remediation.txt](checks/recheck-2-remediation.txt).
+
+### `recheck2-1`: the cards under the empty SVG in Chromium
+
+- **With scripts disabled, the empty `svg.page-loader` is displayed and `visibility: hidden`,** in place of `pointer-events: none`. It keeps the ruling's form: displayed, fixed in the middle of the window, in the layout's sheet, drawing nothing. A hidden element takes no pointer event, so `pointer-events` goes.
+- **The cause, as Chromium's layer tree reads it** ([probe](probes/loader-layers.ts.txt)): in a window as high as the page, as the comparison rows open it, the displayed SVG made Chromium composite 2 or 3 more layers for overlap, the link card's `a.host` and boxes of the cards' size, on `/` at 1280px, 800px and 599px and on `/components/` at 599px. Those are the cards that CI's five rows name. The upgraded page, without the SVG, has none of them. The inference is that CI's Chromium rasterizes those layers otherwise than the page's own, and that a local GPU-less run doesn't, as the review couldn't reproduce the images. With `visibility: hidden`, the layers are those of the page without the SVG, on each of the four pages.
+- **WebKit still counts the hidden SVG:** `/roadmap/` has its first contentful paint at 77 ms with the repair and none without it. In the three engines, each page that draws without the repair has the same image with it, the same accessibility tree and the same element in the middle of the window. FN3 passes in WebKit, and its fault, the rule removed, is the one that [noscript-loader.txt](checks/noscript-loader.txt) read, since the state without the rule is the same.
+- **`verify` on the new head** is what reads CI's Chromium. The closing message gives its result.
+
+### `recheck2-2`: the family's name in another case
+
+- **A rule is in the icon font when its own `font-family` or `font` names `material symbols` in any case,** as a browser matches a family's name. The comment of `readRuleContents` says so.
+- **FN6's fixture names `surfing` in a rule whose family is `'material symbols outlined'`,** so FN6's first row reads the case. Fault: with the family matched in its case alone, FN6's message names `kayaking, rowing, sailing` without `surfing`, and the row fails.
+
+### `recheck2-3` and `recheck2-4`: comments
+
+- **#860's reload reading** says that WebKit scrolls to the heading on such a reload, so it restores no place that the reading could compare, and no longer names the wait's scroll.
+- **The comment of `readIconNames`** names each case of step 2's last item, a sheet whose text a script writes itself included.
+
+### Verification
+
+- The site's whole suite in Chromium: 693 rows in 20 files pass. `fonts.node.test.ts` in WebKit: 39 rows pass and #860's reload reading is skipped. In Firefox: 40 rows pass.
+- `just fmt`, `just lint` and `just typecheck` in `packages/site` on the changed files. ESLint reports that it ignores `chrome.styles.css`. `icon-page.astro` has no formatter.
+
 ## What is open
 
 - **The cause of #860's earlier failures in WebKit** isn't known, as the ruling on the end scroll says. #860's row reads WebKit in each run.

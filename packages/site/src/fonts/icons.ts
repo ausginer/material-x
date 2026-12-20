@@ -44,7 +44,8 @@ function textOf(node: Node5): string {
 
 /**
  * The `content` values among a rule's own `declarations`, if one of them
- * names the icon font's family in `font-family` or in the `font` shorthand.
+ * names the icon font's family in `font-family` or in the `font` shorthand,
+ * in any case, as a browser matches a family's name.
  */
 function readRuleContents(declarations: readonly string[]): string[] {
   const pairs = declarations.map((declaration) => {
@@ -59,7 +60,7 @@ function readRuleContents(declarations: readonly string[]): string[] {
   return pairs.some(
     ([name, value]) =>
       (name === 'font-family' || name === 'font') &&
-      value.includes('Material Symbols'),
+      value.toLowerCase().includes('material symbols'),
   )
     ? pairs.flatMap(([name, value]) => (name === 'content' ? [value] : []))
     : [];
@@ -133,10 +134,11 @@ function readIconContents(sheet: string): string[] {
  *
  * A rule in the icon font whose `content` is neither of the last two is in
  * `unread`, so a new way in a style sheet fails the check until this reads it.
- * A new way in the HTML, and a rule that takes the family from a custom
- * property or from an ancestor, are read here by the change that adds them:
- * without a browser, nothing in the build's output says which text such an
- * element or rule draws in the icon font.
+ * A new way in the HTML, a rule that takes the family from a custom property
+ * or from an ancestor, and a sheet whose text a script writes itself instead of
+ * importing a style sheet, are read here by the change that adds them: without
+ * a browser, nothing in the build's output says which text such an element,
+ * rule or sheet draws in the icon font.
  */
 export async function readIconNames(
   dir: string,
