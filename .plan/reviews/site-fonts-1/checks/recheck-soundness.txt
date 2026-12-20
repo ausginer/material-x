@@ -1,0 +1,24 @@
+# fonts.node.test.ts at d2c33ac38, unmutated, in Firefox and then WebKit, three runs, in slot f.
+# From packages/site: MX_TEST_ENGINES=firefox,webkit aube exec -- vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism
+# Other slots ran four Vitest runs on the same 12 cores: the load average was 37 to 64 during run 1, and 23 to 30 during runs 2 and 3.
+######## unmutated fonts.node.test.ts in Firefox and WebKit, run 1
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (39 tests | 3 failed) 229599ms
+     × should draw /'s text within 1 s with scripts disabled 3774ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 3014ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 30007ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 6 skipped) 162760ms
+     × should draw /'s text within 5 s with scripts enabled 7469ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 21141ms
+AssertionError: expected 1425 to be less than 1000
+AssertionError: expected Infinity to be less than 1000
+Error: Test timed out in 30000ms.
+AssertionError: expected 5590 to be less than 5000
+AssertionError: the wait ended before the row had read it: expected 3 to be less than 3
+ Test Files  2 failed (2)
+      Tests  5 failed | 67 passed | 6 skipped (78)
+######## unmutated fonts.node.test.ts in Firefox and WebKit, run 2
+ Test Files  2 passed (2)
+      Tests  72 passed | 6 skipped (78)
+######## unmutated fonts.node.test.ts in Firefox and WebKit, run 3
+ Test Files  2 passed (2)
+      Tests  72 passed | 6 skipped (78)

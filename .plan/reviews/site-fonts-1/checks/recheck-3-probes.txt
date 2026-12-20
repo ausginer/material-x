@@ -1,0 +1,121 @@
+# The third recheck of #857 at 52f4203f7, slot f, after a fresh build of material-x and the site. Playwright 1.65.0,
+# 2026-12-20, one engine at a time, with other slots' runs on the same machine (load average 1.7 to 9 on 12 cores).
+
+## recheck-3-loader.ts.txt: six pages, scripts disabled, every font held, a window 1280x900
+# Forms: built (visibility: hidden); without (display: none, the repair taken out); visible (visibility: hidden removed);
+# a8174107f (visible, pointer-events: none). "tree" and "image" compare each form with "without".
+# Chromium and Firefox ran this part together with a part in a tall window that recheck-3-tall.ts.txt replaces. Firefox's
+# run may have overlapped WebKit's first run, so WebKit's is the second run, made alone.
+chromium / | built | fcp 180ms | block hidden 616,426,48,48 | hits div.home-buttons div.home-hero div.home-buttons | tree same | image same
+chromium / | without | fcp 176ms | none hidden 0,0,0,0 | hits div.home-buttons mx-top-app-bar  | tree same | image same
+chromium / | visible | fcp 168ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+chromium / | a8174107f | fcp 160ms | block visible 616,426,48,48 | hits div.home-buttons div.home-hero div.home-buttons | tree same | image same
+chromium /get-started/ | built | fcp 156ms | block hidden 616,426,48,48 | hits li h2 p | tree same | image same
+chromium /get-started/ | without | fcp 156ms | none hidden 0,0,0,0 | hits li mx-top-app-bar  | tree same | image same
+chromium /get-started/ | visible | fcp 164ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+chromium /get-started/ | a8174107f | fcp 144ms | block visible 616,426,48,48 | hits li h2 p | tree same | image same
+chromium /components/ | built | fcp 164ms | block hidden 616,426,48,48 | hits mx-link-card.tile section.components-group mx-link-card.tile | tree same | image same
+chromium /components/ | without | fcp 184ms | none hidden 0,0,0,0 | hits mx-link-card.tile mx-top-app-bar  | tree same | image same
+chromium /components/ | visible | fcp 176ms | block visible 616,426,48,48 | hits mx-link-card.tile svg mx-link-card.tile | tree same | image same
+chromium /components/ | a8174107f | fcp 188ms | block visible 616,426,48,48 | hits mx-link-card.tile section.components-group mx-link-card.tile | tree same | image same
+chromium /roadmap/ | built | fcp 156ms | block hidden 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+chromium /roadmap/ | without | fcp 156ms | none hidden 0,0,0,0 | hits mx-card.roadmap-card mx-top-app-bar  | tree same | image same
+chromium /roadmap/ | visible | fcp 200ms | block visible 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+chromium /roadmap/ | a8174107f | fcp 176ms | block visible 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+chromium /spec/ | built | fcp 168ms | block hidden 616,426,48,48 | hits li a li | tree same | image same
+chromium /spec/ | without | fcp 148ms | none hidden 0,0,0,0 | hits li mx-top-app-bar  | tree same | image same
+chromium /spec/ | visible | fcp 144ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+chromium /spec/ | a8174107f | fcp 152ms | block visible 616,426,48,48 | hits li a li | tree same | image same
+chromium /spec/components/navigation-rail/ | built | fcp 164ms | block hidden 616,426,48,48 | hits a li header.copy-head | tree same | image same
+chromium /spec/components/navigation-rail/ | without | fcp 152ms | none hidden 0,0,0,0 | hits a mx-top-app-bar  | tree same | image same
+chromium /spec/components/navigation-rail/ | visible | fcp 168ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+chromium /spec/components/navigation-rail/ | a8174107f | fcp 168ms | block visible 616,426,48,48 | hits a li header.copy-head | tree same | image same
+firefox / | built | fcp 351ms | block hidden 616,426,48,48 | hits div.home-buttons div.home-hero div.home-buttons | tree same | image same
+firefox / | without | fcp 102ms | none hidden 0,0,0,0 | hits div.home-buttons mx-top-app-bar  | tree same | image same
+firefox / | visible | fcp 120ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+firefox / | a8174107f | fcp 83ms | block visible 616,426,48,48 | hits div.home-buttons div.home-hero div.home-buttons | tree same | image same
+firefox /get-started/ | built | fcp 74ms | block hidden 616,426,48,48 | hits li h2 p | tree same | image same
+firefox /get-started/ | without | fcp 82ms | none hidden 0,0,0,0 | hits li mx-top-app-bar  | tree same | image same
+firefox /get-started/ | visible | fcp 56ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+firefox /get-started/ | a8174107f | fcp 80ms | block visible 616,426,48,48 | hits li h2 p | tree same | image same
+firefox /components/ | built | fcp 112ms | block hidden 616,426,48,48 | hits mx-link-card.tile section.components-group mx-link-card.tile | tree same | image same
+firefox /components/ | without | fcp 126ms | none hidden 0,0,0,0 | hits mx-link-card.tile mx-top-app-bar  | tree same | image same
+firefox /components/ | visible | fcp 133ms | block visible 616,426,48,48 | hits mx-link-card.tile svg mx-link-card.tile | tree same | image same
+firefox /components/ | a8174107f | fcp 117ms | block visible 616,426,48,48 | hits mx-link-card.tile section.components-group mx-link-card.tile | tree same | image same
+firefox /roadmap/ | built | fcp 55ms | block hidden 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+firefox /roadmap/ | without | fcp 77ms | none hidden 0,0,0,0 | hits mx-card.roadmap-card mx-top-app-bar  | tree same | image same
+firefox /roadmap/ | visible | fcp 62ms | block visible 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+firefox /roadmap/ | a8174107f | fcp 78ms | block visible 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+firefox /spec/ | built | fcp 89ms | block hidden 616,426,48,48 | hits li a li | tree same | image same
+firefox /spec/ | without | fcp 81ms | none hidden 0,0,0,0 | hits li mx-top-app-bar  | tree same | image same
+firefox /spec/ | visible | fcp 110ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+firefox /spec/ | a8174107f | fcp 112ms | block visible 616,426,48,48 | hits li a li | tree same | image same
+firefox /spec/components/navigation-rail/ | built | fcp 249ms | block hidden 616,426,48,48 | hits a li header.copy-head | tree same | image same
+firefox /spec/components/navigation-rail/ | without | fcp 144ms | none hidden 0,0,0,0 | hits a mx-top-app-bar  | tree same | image same
+firefox /spec/components/navigation-rail/ | visible | fcp 150ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+firefox /spec/components/navigation-rail/ | a8174107f | fcp 120ms | block visible 616,426,48,48 | hits a li header.copy-head | tree same | image same
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /tmp/claude-1000/s/367052684754/scratchpad/r3/recheck-3-loader.ts:72:16 {
+  log: []
+}
+
+Node.js v26.13.1
+
+[exited with code 1]
+webkit / | built | fcp 347ms | block hidden 616,426,48,48 | hits div.home-buttons div.home-hero div.home-buttons | tree same | image same
+webkit / | without | fcp 245ms | none hidden 0,0,0,0 | hits div.home-buttons mx-top-app-bar  | tree same | image same
+webkit / | visible | fcp 222ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+webkit / | a8174107f | fcp 290ms | block visible 616,426,48,48 | hits div.home-buttons div.home-hero div.home-buttons | tree same | image same
+webkit /get-started/ | built | fcp 102ms | block hidden 616,426,48,48 | hits li h2 p | tree same | image same
+webkit /get-started/ | without | fcp 110ms | none hidden 0,0,0,0 | hits li mx-top-app-bar  | tree same | image same
+webkit /get-started/ | visible | fcp 149ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+webkit /get-started/ | a8174107f | fcp 108ms | block visible 616,426,48,48 | hits li h2 p | tree same | image same
+webkit /components/ | built | fcp 265ms | block hidden 616,426,48,48 | hits mx-link-card.tile section.components-group mx-link-card.tile | tree same | image same
+webkit /components/ | without | fcp 192ms | none hidden 0,0,0,0 | hits mx-link-card.tile mx-top-app-bar  | tree same | image same
+webkit /components/ | visible | fcp 181ms | block visible 616,426,48,48 | hits mx-link-card.tile svg mx-link-card.tile | tree same | image same
+webkit /components/ | a8174107f | fcp 198ms | block visible 616,426,48,48 | hits mx-link-card.tile section.components-group mx-link-card.tile | tree same | image same
+webkit /roadmap/ | built | fcp 122ms | block hidden 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+webkit /roadmap/ | without | fcp none | none hidden 0,0,0,0 | hits mx-card.roadmap-card mx-top-app-bar  | tree same | image same
+webkit /roadmap/ | visible | fcp 135ms | block visible 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+webkit /roadmap/ | a8174107f | fcp 144ms | block visible 616,426,48,48 | hits mx-card.roadmap-card p p.card-links | tree same | image same
+webkit /spec/ | built | fcp 124ms | block hidden 616,426,48,48 | hits li a li | tree same | image same
+webkit /spec/ | without | fcp 119ms | none hidden 0,0,0,0 | hits li mx-top-app-bar  | tree same | image same
+webkit /spec/ | visible | fcp 84ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+webkit /spec/ | a8174107f | fcp 102ms | block visible 616,426,48,48 | hits li a li | tree same | image same
+webkit /spec/components/navigation-rail/ | built | fcp 243ms | block hidden 616,426,48,48 | hits a li header.copy-head | tree same | image same
+webkit /spec/components/navigation-rail/ | without | fcp 220ms | none hidden 0,0,0,0 | hits a mx-top-app-bar  | tree same | image same
+webkit /spec/components/navigation-rail/ | visible | fcp 197ms | block visible 616,426,48,48 | hits svg svg svg | tree same | image same
+webkit /spec/components/navigation-rail/ | a8174107f | fcp 176ms | block visible 616,426,48,48 | hits a li header.copy-head | tree same | image same
+
+## recheck-3-tall.ts.txt: scripts disabled, fonts served, a window as high as the page, each form loaded twice
+# B = as built, N = without the SVG. B1-B2 and N1-N2 are controls: the same form loaded twice.
+chromium / 1280px | svg at 616,2472,48,48 | B1-B2 224 px in 247,2622 to 280,2655 | N1-N2 230 px in 247,2622 to 280,2655 | B1-N1 240 px in 247,2622 to 280,2655 | B2-N2 229 px in 247,2622 to 280,2655
+chromium / 800px | svg at 376,3530,48,48 | B1-B2 223 px in 264,3692 to 297,3725 | N1-N2 231 px in 264,3692 to 297,3725 | B1-N1 231 px in 264,3692 to 297,3725 | B2-N2 223 px in 264,3692 to 297,3725
+chromium / 599px | svg at 276,3634,48,48 | B1-B2 224 px in 138,3757 to 171,3790 | N1-N2 0 px | B1-N1 233 px in 138,3757 to 171,3790 | B2-N2 232 px in 138,3757 to 171,3790
+chromium /components/ 599px | svg at 276,2521,48,48 | B1-B2 235 px in 142,1746 to 175,1779 | N1-N2 226 px in 142,1746 to 175,1779 | B1-N1 229 px in 142,1746 to 175,1779 | B2-N2 225 px in 142,1746 to 175,1779
+webkit / 1280px | svg at 616,2472,48,48 | B1-B2 170 px in 248,2623 to 280,2655 | N1-N2 207 px in 247,2622 to 280,2655 | B1-N1 147 px in 248,2622 to 280,2655 | B2-N2 205 px in 247,2624 to 280,2655
+webkit / 800px | svg at 376,3530,48,48 | B1-B2 106 px in 264,3694 to 296,3724 | N1-N2 179 px in 264,3694 to 296,3724 | B1-N1 170 px in 265,3694 to 296,3724 | B2-N2 98 px in 264,3694 to 296,3724
+webkit / 599px | svg at 276,3634,48,48 | B1-B2 191 px in 137,3757 to 170,3789 | N1-N2 131 px in 137,3757 to 169,3789 | B1-N1 189 px in 137,3757 to 170,3789 | B2-N2 131 px in 137,3757 to 169,3789
+webkit /components/ 599px | svg at 276,2523,48,48 | B1-B2 132 px in 143,1750 to 174,1780 | N1-N2 246 px in 143,1748 to 174,1781 | B1-N1 223 px in 143,1748 to 174,1781 | B2-N2 109 px in 143,1750 to 174,1780
+firefox / 1280px | svg at 616,2466,48,48 | B1-B2 96 px in 250,2622 to 277,2655 | N1-N2 107 px in 250,2622 to 277,2655 | B1-N1 106 px in 250,2622 to 277,2655 | B2-N2 93 px in 250,2622 to 277,2655
+firefox / 800px | svg at 376,3525,48,48 | B1-B2 91 px in 267,3692 to 294,3725 | N1-N2 99 px in 267,3692 to 294,3725 | B1-N1 94 px in 267,3692 to 294,3725 | B2-N2 97 px in 267,3692 to 294,3725
+firefox / 599px | svg at 276,3628,48,48 | B1-B2 19 px in 141,3757 to 168,3788 | N1-N2 91 px in 141,3757 to 168,3790 | B1-N1 94 px in 141,3757 to 168,3790 | B2-N2 94 px in 141,3757 to 168,3790
+firefox /components/ 599px | svg at 276,2524,48,48 | B1-B2 92 px in 145,1749 to 172,1782 | N1-N2 24 px in 145,1749 to 172,1781 | B1-N1 92 px in 145,1749 to 172,1782 | B2-N2 37 px in 145,1749 to 172,1782
+
+## probes/loader-layers.ts.txt (the implementer's probe), unchanged, in Chromium
+/ 1280px | as built | 5 layers | (no node) 0x0 [],  1280x4992 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 837x205 [Overlap], (no node) 554x205 [Overlap]
+/ 1280px | pointer-events: none | 7 layers | (no node) 0x0 [],  1280x4992 [RootScroller+OverflowScrolling], a.host 554x205 [Overlap], (no node) 554x205 [Overlap], ::before 34x34 [Overlap], span.outline 837x205 [Overlap], (no node) 554x205 [Overlap]
+/ 1280px | not displayed | 5 layers | (no node) 0x0 [],  1280x4992 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 837x205 [Overlap], (no node) 554x205 [Overlap]
+/ 800px | as built | 4 layers | (no node) 0x0 [],  800x7107 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 656x205 [Overlap]
+/ 800px | pointer-events: none | 6 layers | (no node) 0x0 [],  800x7107 [RootScroller+OverflowScrolling], a.host 656x205 [Overlap], (no node) 322x205 [Overlap], ::before 34x34 [Overlap], span.outline 656x205 [Overlap]
+/ 800px | not displayed | 4 layers | (no node) 0x0 [],  800x7107 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 656x205 [Overlap]
+/ 599px | as built | 5 layers | (no node) 0x0 [],  599x7315 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 567x205 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/ 599px | pointer-events: none | 7 layers | (no node) 0x0 [],  599x7315 [RootScroller+OverflowScrolling], a.host 567x205 [Overlap], (no node) 278x205 [Overlap], ::before 34x34 [Overlap], span.outline 567x205 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/ 599px | not displayed | 5 layers | (no node) 0x0 [],  599x7315 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 567x205 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/components/ 599px | as built | 5 layers | (no node) 0x0 [],  599x5090 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 551x204 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/components/ 599px | pointer-events: none | 8 layers | (no node) 0x0 [],  599x5090 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 551x204 [Overlap], a.host 551x204 [Overlap], (no node) 57x56 [Overlap], (no node) 270x204 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/components/ 599px | not displayed | 5 layers | (no node) 0x0 [],  599x5090 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 551x204 [Overlap], mx-navigation-bar 599x64 [Overlap]

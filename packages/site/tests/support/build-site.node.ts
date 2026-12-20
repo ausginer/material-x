@@ -8,7 +8,8 @@
  * `tests/fixture/dist/`, and the site built from the spec copy's fixture,
  * `tests/fixture/spec-copy/` (`repo:RD-162`), and the site built from the roadmap's
  * fixture, `tests/fixture/roadmap/`, and from a roadmap that the build refuses
- * (`repo:RD-169`), and from content entries that the build refuses
+ * (`repo:RD-169`), and with a page whose icons the font lacks (`repo:RD-183`),
+ * and from content entries that the build refuses
  * (`repo:RD-172`), and the site built with `tests/fixture/packages/` in place
  * of the packages' files, and with a released material-x, from a spec copy
  * without the page that Home shows and with a component on Home that isn't
@@ -44,6 +45,12 @@ declare module 'vitest' {
      */
     roadmapFailOutput: string | null;
     /**
+     * The output of the build with `tests/fixture/icon-page.astro`, whose
+     * markup and style name icons that the icon font doesn't hold, or `null`
+     * if that build passed.
+     */
+    iconFailOutput: string | null;
+    /**
      * The output of the build of the content entries that the build refuses,
      * or `null` if that build passed.
      */
@@ -73,6 +80,7 @@ type Builds = Readonly<{
   failure: string | null;
   fixtureFailOutput: string | null;
   roadmapFailOutput: string | null;
+  iconFailOutput: string | null;
   contentFailOutput: string | null;
   releaseFailOutput: string | null;
   excerptFailOutput: string | null;
@@ -151,6 +159,7 @@ function failedBuild(failure: string): Builds {
     failure,
     fixtureFailOutput: null,
     roadmapFailOutput: null,
+    iconFailOutput: null,
     contentFailOutput: null,
     releaseFailOutput: null,
     excerptFailOutput: null,
@@ -214,6 +223,10 @@ async function build(): Promise<Builds> {
       { outDir: `${FIXTURE}/dist/roadmap-fail` },
       { SITE_ROADMAP: `${FIXTURE}/roadmap-fail`, ...OFF },
     ),
+    iconFailOutput: await astroBuild(
+      { outDir: `${FIXTURE}/dist/icon-page` },
+      { SITE_ICON_PAGE: resolve(ROOT, FIXTURE, 'icon-page.astro'), ...OFF },
+    ),
     contentFailOutput: await astroBuild(
       { outDir: `${FIXTURE}/dist/content-fail` },
       { SITE_COMPONENT_CONTENT: `${FIXTURE}/content-fail`, ...OFF },
@@ -246,6 +259,7 @@ export async function setup(project: TestProject): Promise<void> {
   project.provide('siteBuildFailure', failure);
   project.provide('fixtureFailOutput', outputs.fixtureFailOutput);
   project.provide('roadmapFailOutput', outputs.roadmapFailOutput);
+  project.provide('iconFailOutput', outputs.iconFailOutput);
   project.provide('contentFailOutput', outputs.contentFailOutput);
   project.provide('releaseFailOutput', outputs.releaseFailOutput);
   project.provide('excerptFailOutput', outputs.excerptFailOutput);

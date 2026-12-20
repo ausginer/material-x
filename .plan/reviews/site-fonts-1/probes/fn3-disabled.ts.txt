@@ -1,0 +1,44 @@
+// The review's probe of FN3's reading with scripts disabled: each of the six pages, every font file held without
+// an answer, scripts disabled. At each time after the navigation: the first contentful paint, and whether an image
+// of <main>'s heading has more than one colour (FN3's drawsHeading). Writes the window's image at 1 s and at 6 s.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <out dir> [repeats]
+import { createRequire } from 'node:module';
+const W = process.cwd();
+const require = createRequire(W + '/package.json');
+const { PNG } = require('pngjs');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const OUT = process.argv[2];
+const REPEATS = Number(process.argv[3] ?? 1);
+const PATHS = (process.env.PROBE_PATHS ?? ',get-started/,components/,roadmap/,spec/,spec/components/navigation-rail/').split(',');
+const browser = await launchBrowser();
+const server = await serveSite(DIST, undefined, { hold: (file) => (file.endsWith('.woff2') ? new Promise(() => {}) : undefined), maxAge: 600 });
+async function drawsHeading(page) {
+  const box = await page.locator('main h1').boundingBox();
+  const image = PNG.sync.read(await page.screenshot({ clip: box }));
+  const colors = new Set();
+  for (let i = 0; i < image.data.length; i += 4) colors.add(image.data[i] + ',' + image.data[i + 1] + ',' + image.data[i + 2]);
+  return colors.size;
+}
+for (let n = 0; n < REPEATS; n++) for (const path of PATHS) {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+  try {
+    const start = Date.now();
+    await page.goto(server.url + path, { waitUntil: 'commit' });
+    const line = [];
+    for (const at of [300, 600, 1000, 2000, 4000, 6000]) {
+      await sleep(Math.max(0, at - (Date.now() - start)));
+      const fcp = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null);
+      const colors = await drawsHeading(page).catch((e) => 'error');
+      line.push(at + 'ms: fcp ' + (fcp === null ? 'none' : Math.round(fcp)) + ', heading colours ' + colors);
+      if (n === 0 && OUT && (at === 1000 || at === 6000)) await page.screenshot({ path: OUT + '/fn3-' + (path || 'home').replaceAll('/', '_') + '-' + ENGINE + '-' + at + '.png' });
+    }
+    const family = await page.evaluate(() => getComputedStyle(document.querySelector('main h1')).fontFamily);
+    console.log(ENGINE, '/' + path, '|', line.join('; '), '| h1 font-family:', family);
+  } finally {
+    await page.context().close();
+  }
+}
+await browser.close();
+await server.close();

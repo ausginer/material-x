@@ -1,0 +1,54 @@
+// The review's reading of #860 r1 on the head, where the wait has no scroll at its end: /spec/ at an address
+// that names a heading below the first screen, in a window 1280px wide, as #860's row opens it.
+// - prompt: every file at once; the heading's top in the window and scrollY.
+// - late: the text fonts after 1.5 s; the heading's top in the first frame after the wait and 500 ms later.
+// - reload and back: every file at once, cached (max-age=600). The visitor scrolls 500px up from the heading by the
+//   wheel, then reloads, or opens /roadmap/ and goes back. The line gives scrollY before and 1.5 s after the
+//   navigation, once the wait has ended, and the heading's top after. Playwright's Chromium runs without the
+//   back-forward cache.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>
+const W = process.cwd();
+const { readFile } = await import('node:fs/promises');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const isTextFont = (file) => file.endsWith('.woff2') && !file.includes('material-symbols');
+const browser = await launchBrowser();
+const top = (page) => page.evaluate(() => Math.round(document.querySelector(':target').getBoundingClientRect().top));
+const y = (page) => page.evaluate(() => Math.round(scrollY));
+async function open(hold, maxAge, body) {
+  const server = await serveSite(DIST, undefined, { hold, maxAge });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }, { isCached: true });
+  try { return await body(page, server.url); } finally { await page.context().close(); await server.close(); }
+}
+const prompt = await open(undefined, undefined, async (page, url) => {
+  await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300); return [await top(page), await y(page)];
+});
+console.log(ENGINE, 'heading', id, '| prompt: top', prompt[0], 'scrollY', prompt[1]);
+for (let i = 0; i < 3; i += 1) {
+  const out = await open((f) => (isTextFont(f) ? sleep(1500) : undefined), undefined, async (page, url) => {
+    await page.goto(url + 'spec/#' + id, { waitUntil: 'commit' });
+    await page.waitForFunction(() => document.querySelector(':target') && !window.__isWaiting(), undefined, { polling: 'raf' });
+    const first = await top(page);
+    await sleep(500);
+    return { first, later: await top(page) };
+  });
+  console.log(ENGINE, 'late, the text fonts after 1.5 s | heading top in the first frame after the wait', out.first, 'and 500 ms later', out.later);
+}
+for (const how of ['reload', 'back']) {
+  for (let i = 0; i < 3; i += 1) {
+    const out = await open(undefined, 600, async (page, url) => {
+      await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300);
+      await page.mouse.move(640, 450); await page.mouse.wheel(0, -500); await sleep(500);
+      const before = await y(page);
+      if (how === 'reload') await page.reload({ waitUntil: 'commit' });
+      else { await page.goto(url + 'roadmap/'); await waitForFonts(page); await page.goBack({ waitUntil: 'commit' }); }
+      await sleep(1500); await waitForFonts(page); await sleep(300);
+      return { before, after: await y(page), top: await top(page), url: page.url().slice(-30) };
+    });
+    console.log(ENGINE, how, '| scrollY before', out.before, 'after', out.after, '| heading top after', out.top, '|', out.url);
+  }
+}
+await browser.close();

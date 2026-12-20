@@ -1,0 +1,41 @@
+// Each scroll event, the load event and the wait's attribute on a reload of /spec/ at a heading's address,
+// after a scroll of 500px up from the heading, with the text fonts after 1.5 s on the reload (LATE=0: at once),
+// as built and with scrollBy made a no-op, which removes the end of the wait's scroll.
+// Run from packages/site after a build: SITE_ENGINE=<engine> [MODE=back] node <this file>
+const W = process.cwd();
+const { readFile } = await import('node:fs/promises');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const isTextFont = (file) => /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(file);
+const browser = await launchBrowser();
+const y = (page) => page.evaluate(() => Math.round(scrollY));
+const MODE = process.env.MODE ?? 'reload';
+for (const noScroll of [false, true]) {
+  let isLate = false; let fontRequests = 0;
+  const server = await serveSite(DIST, undefined, { hold: (f) => { if (isLate && isTextFont(f)) { fontRequests++; return sleep(1500); } } });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }, { isCached: true });
+  await page.addInitScript((noScroll) => {
+    if (noScroll) window.scrollBy = () => {};
+    const log = (window.__log = []);
+    const t = () => Math.round(performance.now());
+    addEventListener('scroll', () => log.push([t(), 'scroll', Math.round(scrollY), Math.round(document.querySelector(':target')?.getBoundingClientRect().top ?? NaN), document.documentElement.dataset.fonts ?? 'ended']));
+    addEventListener('load', () => log.push([t(), 'load', Math.round(scrollY)]));
+    new MutationObserver(() => log.push([t(), 'fonts attr', document.documentElement.dataset.fonts ?? 'ended', Math.round(scrollY)])).observe(document.documentElement, { attributes: true, attributeFilter: ['data-fonts'] });
+  }, noScroll);
+  const url = server.url;
+  await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300);
+  await page.mouse.move(640, 450); await page.mouse.wheel(0, -500); await sleep(500);
+  const before = await y(page);
+  isLate = process.env.LATE !== '0';
+  if (MODE === 'back') { await page.goto(url + 'roadmap/'); await waitForFonts(page); await page.goBack({ waitUntil: 'commit' }); }
+  else await page.reload({ waitUntil: 'commit' });
+  await sleep(2500); await waitForFonts(page); await sleep(300);
+  const nav = await page.evaluate(() => performance.getEntriesByType('navigation')[0].type);
+  console.log(ENGINE, MODE, isLate ? 'late' : 'prompt', noScroll ? 'without the end scroll' : 'as built', '| nav', nav, '| text font requests held', fontRequests, '| scrollY before', before, 'after', await y(page));
+  console.log('  ', JSON.stringify(await page.evaluate(() => window.__log)));
+  await page.context().close(); await server.close();
+}
+await browser.close();

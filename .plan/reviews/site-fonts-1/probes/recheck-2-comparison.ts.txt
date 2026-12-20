@@ -1,0 +1,42 @@
+// The review's reading of CI's failure of 5 comparison rows in Chromium on a8174107f (verify 50609332715): each
+// compares a page with scripts disabled ('off') with its upgraded page, in a window as high as the upgraded page,
+// where the empty svg.page-loader of the repair of RD-183 property 8 is displayed, fixed in the middle of the window.
+// For each case it runs compareWithUpgraded REPEATS times as built, and as many with a rule that hides
+// svg.page-loader, and gives the keys whose images differ in each run. It also gives the SVG's box in the tall window,
+// and the boxes of the keys that differed.
+// Run from packages/site after a build with the snapshot: SITE_ENGINE=<engine> node <this file> [repeats]
+const W = process.cwd();
+const REPEATS = Number(process.argv[2] ?? 4);
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const { compareWithUpgraded, openState } = await import(W + '/tests/support/snapshot.ts');
+const HIDE_CHROME = 'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
+const HIDE_SVG = 'svg.page-loader { display: none !important; }';
+const CASES = [
+  { row: 'SR2 / 1280px', path: '', viewport: { width: 1280, height: 900 }, style: HIDE_CHROME },
+  { row: 'SR2 / 599px', path: '', viewport: { width: 599, height: 900 }, style: HIDE_CHROME },
+  { row: 'PL-3 / 800px', path: '', viewport: { width: 800, height: 800 }, style: '' },
+  { row: 'CG1 /components/ 599px', path: 'components/', viewport: { width: 599, height: 900 }, style: '' },
+];
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+for (const { row, path, viewport, style } of CASES) {
+  const upgraded = await openState(browser, server.url + path, 'on', viewport, {});
+  const height = await upgraded.evaluate(() => document.documentElement.scrollHeight);
+  await upgraded.context().close();
+  const off = await openState(browser, server.url + path, 'off', { width: viewport.width, height }, {});
+  const svg = await off.evaluate(() => { const b = document.querySelector('svg.page-loader').getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round).join(','); });
+  await off.context().close();
+  console.log(ENGINE, row, '| window height', height, '| svg.page-loader box', svg);
+  for (const [label, extra] of [['as built', ''], ['svg hidden', HIDE_SVG]]) {
+    const results = [];
+    for (let i = 0; i < REPEATS; i += 1) {
+      const options = style || extra ? { style: [style, extra].filter(Boolean).join(' ') } : {};
+      const { images, boxes } = await compareWithUpgraded(browser, server.url + path, 'off', viewport, options);
+      results.push(images.length + boxes.length === 0 ? 'none' : [...boxes, ...images].join(' + '));
+    }
+    console.log(ENGINE, row, '|', label, '|', results.join(' | '));
+  }
+}
+await server.close();
+await browser.close();

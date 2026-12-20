@@ -1,0 +1,26 @@
+# The fonts recipe at d2c33ac38, in slot f, from packages/site.
+# The tree had no change after the first run. The second part replaces check with sailing in src/picker/ThemeControls.astro,
+# builds, runs the recipe, and builds again; ThemeControls.astro and fonts/ were restored afterwards.
+## just fonts at the head
+17:17:27 [build] ✓ Completed in 1.65s.
+17:17:35   ├─ /spec/styles/icons.md (+6ms) 
+17:17:35   ├─ /spec/styles/icons/index.html (+12ms) 
+17:17:36 ✓ Completed in 7.02s.
+17:17:36 [build] ✓ Completed in 8.93s.
+17:17:37 [build] Complete!
+node src/fonts/write-fonts.ts
+fonts: 22 files and 85 icons written into /workspaces/worktrees/f/packages/site/fonts
+exit 0
+## with sailing in place of check in ThemeControls.astro
+1
+The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+astro build exit 1
+The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+just fonts exit 0
+ packages/site/fonts/fonts.json                      |   2 +-
+ packages/site/fonts/material-symbols-outlined.woff2 | Bin 12772 -> 13032 bytes
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+sailing true check false 85
+17:18:43 [build] Complete!
+astro build exit 0
+

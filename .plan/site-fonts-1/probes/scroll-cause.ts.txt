@@ -1,0 +1,38 @@
+// #860's first reading in WebKit, on the head with the end scroll of the wait removed: /spec/ at the address of
+// a heading below the first screen, in a window 1280px wide, with the text fonts at once and after 1.5 s. It
+// prints the heading's top in the window in the first frame that draws the page and 500 ms after the fonts.
+// scroll-cause.sh.txt runs it after a build with material-x's style files as on the head, and after one with
+// the files that #866 changed at their text before #866.
+// Run from packages/site after a build: SITE_ENGINE=webkit node <this file> <repeats>
+const W = process.cwd();
+const { readFile } = await import('node:fs/promises');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const isTextFont = (file) => /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(file);
+const browser = await launchBrowser();
+for (let repeat = 1; repeat <= Number(process.argv[2] ?? 1); repeat += 1) {
+  for (const delay of [0, 1500]) {
+    const server = await serveSite(DIST, undefined, { hold: (f) => (delay && isTextFont(f) ? sleep(delay) : undefined) });
+    const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+    await page.addInitScript(() => {
+      const record = () => {
+        const target = document.querySelector(':target');
+        if (target && !window.__isWaiting()) window.__first = target.getBoundingClientRect().top;
+        else requestAnimationFrame(record);
+      };
+      requestAnimationFrame(record);
+    });
+    await page.goto(server.url + 'spec/#' + id, { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.__first !== undefined);
+    await waitForFonts(page);
+    await sleep(500);
+    const [first, last] = await page.evaluate(() => [window.__first, document.querySelector(':target').getBoundingClientRect().top].map(Math.round));
+    console.log(ENGINE, 'repeat', repeat, '| text fonts after', delay, 'ms | heading top in the first drawn frame', first, '| after the fonts', last);
+    await page.context().close();
+    await server.close();
+  }
+}
+await browser.close();

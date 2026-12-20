@@ -38,8 +38,8 @@ import {
   waitForFonts,
 } from '../support/site.ts';
 import {
+  COMPARISON_TIMEOUT,
   compareWithUpgraded,
-  refuseOtherOrigins,
 } from '../support/snapshot.ts';
 import {
   attribute,
@@ -104,7 +104,10 @@ async function open(
 
 declare global {
   interface Window {
-    /** The top of each section of Home's first screen, in each frame. */
+    /**
+     * The top of each section of Home's first screen, in each frame that draws
+     * the page.
+     */
     __places?: ReadonlyArray<Readonly<Record<string, number>>>;
   }
 }
@@ -264,13 +267,17 @@ describe("HM1: Home's sections", () => {
     });
 
     try {
-      await refuseOtherOrigins(page.context(), arriving.url);
       await page.addInitScript(
         (names) => {
           const places: Array<Readonly<Record<string, number>>> = [];
           window.__places = places;
 
           const read = () => {
+            if (window.__isWaiting!()) {
+              requestAnimationFrame(read);
+              return;
+            }
+
             const place: Record<string, number> = {};
 
             for (const name of names) {
@@ -686,12 +693,10 @@ describe('HM8: the tiles', () => {
   });
 
   /**
-   * Home at `width`, with its tiles' elements defined. It has no icon font, as
-   * the row that reads the previews of `/components/` has none.
+   * Home at `width`, with its tiles' elements defined, in the site's fonts.
    */
   const openTiles = async (width: number): Promise<Page> => {
     const page = await openPage(browser, { viewport: { width, height: 900 } });
-    await refuseOtherOrigins(page.context(), server.url);
     await page.goto(server.url);
     await page.waitForFunction(
       () => !document.querySelector('.home-tiles :not(:defined)'),
@@ -1121,13 +1126,17 @@ describe('SR2: no jump, no flash', () => {
   for (const path of CONTENT_PAGES) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
-        it(`should draw the elements on /${path} at ${width}px, ${state}, as upgraded`, async () => {
-          await expect(compare(path, state, width)).resolves.toEqual({
-            animations: [],
-            boxes: [],
-            images: [],
-          });
-        });
+        it(
+          `should draw the elements on /${path} at ${width}px, ${state}, as upgraded`,
+          async () => {
+            await expect(compare(path, state, width)).resolves.toEqual({
+              animations: [],
+              boxes: [],
+              images: [],
+            });
+          },
+          COMPARISON_TIMEOUT,
+        );
       }
     }
   }

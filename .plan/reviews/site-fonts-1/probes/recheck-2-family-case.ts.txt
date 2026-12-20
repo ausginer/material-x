@@ -1,0 +1,29 @@
+// The review's reading of a family name in another case: on / at 1280px with every file at once, an element whose
+// font-family is the icon font's family in lower case, with the text close, beside one with the family as the site
+// writes it. It gives the drawn width of each text: 24px is the glyph, and a wider text is the name in letters.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>
+const W = process.cwd();
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+await page.goto(server.url);
+await waitForFonts(page);
+const widths = await page.evaluate(async () => {
+  const read = async (family) => {
+    const span = document.createElement('span');
+    span.style.cssText = 'position: fixed; top: 0; left: 0; font-size: 24px; font-family: ' + family;
+    span.textContent = 'close';
+    document.body.append(span);
+    await document.fonts.ready;
+    const width = span.getBoundingClientRect().width;
+    span.remove();
+    return Math.round(width);
+  };
+  return { asWritten: await read("'Material Symbols Outlined'"), lowerCase: await read("'material symbols outlined'") };
+});
+console.log(ENGINE, JSON.stringify(widths));
+await page.context().close();
+await server.close();
+await browser.close();

@@ -1,0 +1,596 @@
+# The output of the review's mutation batches at 415609e70 (probes/mutations.txt), failing rows only.
+
+## batch A: 3, 6, 9, 10, 11, 13
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 20 failed) 66133ms
+     × should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 14ms
+     × should load the four files that every page draws with, and nothing from another origin, on / 476ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1775ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5738ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1688ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5702ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1670ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5675ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1624ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5667ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1665ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5684ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 351ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 387ms
+     × should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1747ms
+     × should fail the build, naming the icon and the recipe 1ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 300ms
+     × should give the indicator the rotation alone from its first frame until after its upgrade 586ms
+     × should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled 184ms
+     × should write each one's text into the page's head, in their order 9ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 24 failed) 74261ms
+     × should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 14ms
+     × should load the four files that every page draws with, and nothing from another origin, on / 1538ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1869ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5830ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1791ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5831ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1731ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5772ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1765ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5806ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 2160ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5968ms
+     × should draw /components/'s text within 1 s with scripts disabled 360ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 343ms
+     × should draw /spec/'s text within 1 s with scripts disabled 380ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 363ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 461ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 405ms
+     × should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1794ms
+     × should fail the build, naming the icon and the recipe 1ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 357ms
+     × should give the indicator the rotation alone from its first frame until after its upgrade 666ms
+     × should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled 282ms
+     × should write each one's text into the page's head, in their order 4ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 20 failed | 6 skipped) 67040ms
+     × should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 10ms
+     × should load the four files that every page draws with, and nothing from another origin, on / 553ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1787ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5780ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1743ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5745ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1690ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5717ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1695ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5730ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1702ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5781ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 642ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 454ms
+     × should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1738ms
+     × should fail the build, naming the icon and the recipe 1ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 640ms
+     × should give the indicator the rotation alone from its first frame until after its upgrade 737ms
+     × should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled 201ms
+     × should write each one's text into the page's head, in their order 6ms
+AssertionError: 404.html: expected [ …(3) ] to have a length of 4 but got 3
+AssertionError: expected Set{ 'roboto-latin', …(2) } to deeply equal Set{ 'material-symbols-outlined', …(3) }
+AssertionError: expected 2 to be 3 // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { inside: +0, outside: 103 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected { inside: +0, outside: 355 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected [ 'span.home-accent by -41px', …(15) ] to deeply equal []
+AssertionError: expected '' to contain 'The icon font doesn\'t hold sailing: …'
+AssertionError: 400 100px "Roboto Mono": expected 430.60004882812495 to be less than 1
+AssertionError: expected [ 'rotation,turn,morph,pulse', …(1) ] to deeply equal [ 'rotation' ]
+AssertionError: expected [ [ 'rotation', 'turn', …(2) ] ] to deeply equal [ [ 'rotation' ] ]
+AssertionError: expected '<!DOCTYPE html><html lang="en"><head>…' to contain '<style>x-odd{background-color:rgb(1, …'
+AssertionError: 404.html: expected [ …(3) ] to have a length of 4 but got 3
+AssertionError: expected Set{ 'roboto-latin', …(2) } to deeply equal Set{ 'material-symbols-outlined', …(3) }
+AssertionError: expected 2 to be 3 // Object.is equality
+AssertionError: expected { inside: +0, outside: 105 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected { inside: +0, outside: 357 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected [ 'span.home-accent by -41px', …(15) ] to deeply equal []
+AssertionError: expected '' to contain 'The icon font doesn\'t hold sailing: …'
+AssertionError: 400 100px "Roboto Mono": expected 430.62812499999995 to be less than 1
+AssertionError: expected [ 'rotation,turn,morph,pulse', …(1) ] to deeply equal [ 'rotation' ]
+AssertionError: expected [ [ 'rotation', 'turn', …(2) ] ] to deeply equal [ [ 'rotation' ] ]
+AssertionError: expected '<!DOCTYPE html><html lang="en"><head>…' to contain '<style>x-odd{background-color:rgb(1, …'
+AssertionError: 404.html: expected [ …(3) ] to have a length of 4 but got 3
+AssertionError: expected Set{ 'roboto-latin', …(2) } to deeply equal Set{ 'material-symbols-outlined', …(3) }
+AssertionError: expected 2 to be 3 // Object.is equality
+AssertionError: expected { inside: +0, outside: 105 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected { inside: +0, outside: 357 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected [ 'span.home-accent by -41px', …(15) ] to deeply equal []
+AssertionError: expected '' to contain 'The icon font doesn\'t hold sailing: …'
+AssertionError: 400 100px "Roboto Mono": expected 430.62812499999995 to be less than 1
+AssertionError: expected [ 'rotation,turn,morph,pulse', …(1) ] to deeply equal [ 'rotation' ]
+AssertionError: expected [ [ 'rotation', 'turn', …(2) ] ] to deeply equal [ [ 'rotation' ] ]
+AssertionError: expected '<!DOCTYPE html><html lang="en"><head>…' to contain '<style>x-odd{background-color:rgb(1, …'
+ Test Files  3 failed (3)
+      Tests  64 failed | 41 passed | 6 skipped (111)
+## batch B: 2, 12
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 17 failed) 47286ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1721ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5691ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1668ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5695ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1684ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5695ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1682ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5688ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1709ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5759ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 713ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 444ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 471ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 274ms
+     × should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1784ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 171ms
+     × should draw no indicator while the fonts are held 363ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 20 failed) 52822ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1894ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5785ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1777ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5869ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1780ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5871ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1798ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5818ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 2103ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5808ms
+     × should draw /get-started/'s text within 5 s with scripts enabled 314ms
+     × should draw /get-started/'s text within 1 s with scripts disabled 343ms
+     × should draw /spec/'s text within 1 s with scripts disabled 523ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 693ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 540ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 671ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 431ms
+     × should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1839ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 241ms
+     × should draw no indicator while the fonts are held 679ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 16 failed | 6 skipped) 47077ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1848ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5836ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1759ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5745ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1831ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5735ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1756ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5747ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1754ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5813ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 802ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 444ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 465ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 268ms
+     × should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1689ms
+     × should draw no indicator while the fonts are held 328ms
+AssertionError: expected [ 'span.home-accent by 42px', …(7) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(16) ] to deeply equal []
+AssertionError: expected [ Array(8) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(9) ] to deeply equal []
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { inside: 239, outside: 304331 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected { inside: 720, outside: 306647 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected [ 'span.home-accent by -41px', …(12) ] to deeply equal []
+AssertionError: expected [] to deeply equal [ …(6) ]
+AssertionError: expected [ 'block', 'block' ] to deeply equal [ 'none', 'none' ]
+AssertionError: expected [ 'span.home-accent by 42px', …(12) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(16) ] to deeply equal []
+AssertionError: expected [ Array(8) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(9) ] to deeply equal []
+AssertionError: expected { inside: 227, outside: 304353 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected { inside: 720, outside: 312372 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected [ 'span.home-accent by -41px', …(12) ] to deeply equal []
+AssertionError: expected [ 'block', 'block' ] to deeply equal [ 'none', 'none' ]
+AssertionError: expected [ 'span.home-accent by 42px', …(7) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(16) ] to deeply equal []
+AssertionError: expected [ Array(8) ] to deeply equal []
+AssertionError: expected [ 'li. by 20px', 'a. by 20px', …(2) ] to deeply equal []
+AssertionError: expected { inside: 225, outside: 311463 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected { inside: 720, outside: 313573 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected [ 'span.home-accent by -41px', …(12) ] to deeply equal []
+AssertionError: expected [] to deeply equal [ …(6) ]
+AssertionError: expected [ 'block', 'block' ] to deeply equal [ 'none', 'none' ]
+ Test Files  3 failed (3)
+      Tests  53 failed | 52 passed | 6 skipped (111)
+## batch C: 4, 7, 14
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism -t FN[234]:
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 15 failed | 11 skipped) 220336ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5665ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5682ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5658ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5634ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5657ms
+     × should draw /'s text within 5 s with scripts enabled 30010ms
+     × should draw /get-started/'s text within 5 s with scripts enabled 30000ms
+     × should draw /components/'s text within 5 s with scripts enabled 30001ms
+     × should draw /roadmap/'s text within 5 s with scripts enabled 30001ms
+     × should draw /spec/'s text within 5 s with scripts enabled 30001ms
+     × should draw /spec/components/navigation-rail/'s text within 5 s with scripts enabled 30000ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 360ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 243ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 361ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 227ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 19 failed | 11 skipped) 223445ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5782ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5777ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5790ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5781ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 6091ms
+     × should draw /'s text within 5 s with scripts enabled 30013ms
+     × should draw /get-started/'s text within 5 s with scripts enabled 30002ms
+     × should draw /get-started/'s text within 1 s with scripts disabled 357ms
+     × should draw /components/'s text within 5 s with scripts enabled 30001ms
+     × should draw /roadmap/'s text within 5 s with scripts enabled 30000ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 352ms
+     × should draw /spec/'s text within 5 s with scripts enabled 30001ms
+     × should draw /spec/'s text within 1 s with scripts disabled 679ms
+     × should draw /spec/components/navigation-rail/'s text within 5 s with scripts enabled 30001ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 386ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 556ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 256ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 450ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 254ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 15 failed | 17 skipped) 219747ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5813ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5748ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5774ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5730ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5774ms
+     × should draw /'s text within 5 s with scripts enabled 30009ms
+     × should draw /get-started/'s text within 5 s with scripts enabled 30024ms
+     × should draw /components/'s text within 5 s with scripts enabled 30024ms
+     × should draw /roadmap/'s text within 5 s with scripts enabled 30024ms
+     × should draw /spec/'s text within 5 s with scripts enabled 30024ms
+     × should draw /spec/components/navigation-rail/'s text within 5 s with scripts enabled 30009ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 781ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 424ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 500ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 266ms
+AssertionError: expected 5075 to be less than 5000
+AssertionError: expected 5071 to be less than 5000
+AssertionError: expected 5069 to be less than 5000
+AssertionError: expected 5066 to be less than 5000
+AssertionError: expected 5089 to be less than 5000
+Error: Test timed out in 30000ms.
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { inside: 699, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected { inside: 678, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected 5172 to be less than 5000
+AssertionError: expected 5077 to be less than 5000
+AssertionError: expected 5072 to be less than 5000
+AssertionError: expected 5060 to be less than 5000
+AssertionError: expected 5136 to be less than 5000
+Error: Test timed out in 30000ms.
+AssertionError: expected { inside: 825, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected { inside: 708, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected 5060.699999988079 to be less than 5000
+AssertionError: expected 5072.199999988079 to be less than 5000
+AssertionError: expected 5049.5 to be less than 5000
+AssertionError: expected 5037.5 to be less than 5000
+AssertionError: expected 5047.899999976158 to be less than 5000
+Error: Test timed out in 30000ms.
+AssertionError: expected { inside: 680, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+AssertionError: expected '' to be '- progressbar "Loading"' // Object.is equality
+ Test Files  3 failed (3)
+      Tests  49 failed | 23 passed | 39 skipped (111)
+## batch D: 1
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism -t FN1:
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 2 failed | 34 skipped) 30196ms
+     × should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 7ms
+     × should load the four files that every page draws with, and nothing from another origin, on / 30001ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 2 failed | 34 skipped) 30610ms
+     × should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 7ms
+     × should load the four files that every page draws with, and nothing from another origin, on / 30002ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 2 failed | 34 skipped) 30086ms
+     × should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 7ms
+     × should load the four files that every page draws with, and nothing from another origin, on / 30001ms
+AssertionError: 404.html: expected '<!DOCTYPE html><html lang="en"><head>…' not to match /fonts\.(?:googleapis|gstatic)\.com/u
+Error: Test timed out in 30000ms.
+AssertionError: 404.html: expected '<!DOCTYPE html><html lang="en"><head>…' not to match /fonts\.(?:googleapis|gstatic)\.com/u
+Error: Test timed out in 30000ms.
+AssertionError: 404.html: expected '<!DOCTYPE html><html lang="en"><head>…' not to match /fonts\.(?:googleapis|gstatic)\.com/u
+Error: Test timed out in 30000ms.
+ Test Files  3 failed (3)
+      Tests  6 failed | 3 passed | 102 skipped (111)
+## batch E: 3, 5
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism -t FN[24]:
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 5 failed | 23 skipped) 41048ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5681ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5690ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5676ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5675ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5669ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 5 failed | 23 skipped) 44002ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5809ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5784ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5820ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5793ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 6038ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 9 failed | 23 skipped) 99926ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5781ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5696ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5686ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5693ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5720ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 1455ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 30011ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 1107ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 30002ms
+AssertionError: expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(11) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ …(12) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(13) ] to deeply equal []
+AssertionError: expected 5144 to be less than 5000
+AssertionError: expected 5066 to be less than 5000
+AssertionError: expected 5062 to be less than 5000
+AssertionError: expected 5065 to be less than 5000
+AssertionError: expected 5096 to be less than 5000
+AssertionError: expected 0 to be greater than 0
+Error: Test timed out in 30000ms.
+AssertionError: expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ …(11) ] to deeply equal []
+AssertionError: expected [ 'li. by 20px', 'a. by 20px', …(7) ] to deeply equal []
+ Test Files  3 failed (3)
+      Tests  19 failed | 23 passed | 69 skipped (111)
+## batch G: 3, 15
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism -t FN[24]:
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 7 failed | 23 skipped) 41257ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5756ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5721ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5732ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5686ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5697ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 408ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 420ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 7 failed | 23 skipped) 45049ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5845ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5808ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5864ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5850ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 6240ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 627ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 505ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 7 failed | 23 skipped) 41917ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5904ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5750ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5721ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5751ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5806ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 393ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 414ms
+AssertionError: expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(11) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ …(12) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(13) ] to deeply equal []
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ …(11) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(13) ] to deeply equal []
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ …(11) ] to deeply equal []
+AssertionError: expected [ 'li. by 20px', 'a. by 20px', …(7) ] to deeply equal []
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: expected '- progressbar "Loading"\n- banner:\n …' to be '- progressbar "Loading"' // Object.is equality
+ Test Files  3 failed (3)
+      Tests  21 failed | 21 passed | 69 skipped (111)
+## batch F: 8
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism -t FN4:
+ ❯ |rows| tests/rows/fonts.node.test.ts (37 tests | 2 failed | 33 skipped) 4754ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 1107ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 1105ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (37 tests | 2 failed | 33 skipped) 6720ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 1294ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 1177ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 2 failed | 33 skipped) 11030ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 6062ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 1232ms
+AssertionError: rotation in frame 24 of 41: expected 0 to be greater than or equal to 382.52
+AssertionError: rotation in frame 22 of 42: expected 0 to be greater than or equal to 349.3
+AssertionError: expected '- banner:\n  - link "ydinjs":\n    - …' to be '- progressbar "Loading"' // Object.is equality
+AssertionError: rotation in frame 21 of 43: expected 121 to be greater than or equal to 357
+AssertionError: rotation in frame 22 of 40: expected 0 to be greater than or equal to 349.92399995550517
+AssertionError: rotation in frame 22 of 42: expected 0 to be greater than or equal to 349.95799995306874
+ Test Files  3 failed (3)
+      Tests  6 failed | 6 passed | 99 skipped (111)
+## batch X1: X1
+vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --no-file-parallelism -t FN4:
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (37 tests | 1 failed | 33 skipped) 6339ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 1555ms
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 11 passed | 99 skipped (111)
+## batch L1: HM1, CC12a, CC16, SP17
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts tests/rows/components.node.test.ts tests/rows/spec-page.node.test.ts --no-file-parallelism -t '(HM1|CC12|CC16|SP17):'
+ ❯ |rows/firefox| tests/rows/components.node.test.ts (110 tests | 6 failed | 88 skipped) 61213ms
+     × should keep each page as wide as a 360px window, with every choice in reach 905ms
+     × should keep each page as wide as a 412px window, with every choice in reach 1060ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 987ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1361ms
+     × should draw each slider and linear progress indicator at least 120px wide at 360px 991ms
+     × should draw each slider and linear progress indicator at least 120px wide at 1280px 1003ms
+ ❯ |rows/firefox| tests/rows/spec-page.node.test.ts (39 tests | 1 failed | 38 skipped) 2142ms
+     × should scroll each table wider than the article in its own container, on components/navigation-rail at 599px 1381ms
+ ❯ |rows/webkit| tests/rows/components.node.test.ts (110 tests | 6 failed | 88 skipped) 68229ms
+     × should keep each page as wide as a 360px window, with every choice in reach 1525ms
+     × should keep each page as wide as a 412px window, with every choice in reach 1695ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1545ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1043ms
+     × should draw each slider and linear progress indicator at least 120px wide at 360px 1262ms
+     × should draw each slider and linear progress indicator at least 120px wide at 1280px 2092ms
+ ❯ |rows/webkit| tests/rows/spec-page.node.test.ts (39 tests | 1 failed | 38 skipped) 603ms
+     × should scroll each table wider than the article in its own container, on components/navigation-rail at 599px 493ms
+AssertionError: components/: expected 221 to be +0 // Object.is equality
+AssertionError: components/: expected 169 to be +0 // Object.is equality
+AssertionError: expected -237.26666259765625 to be greater than or equal to 5
+AssertionError: expected -100.20001220703125 to be greater than or equal to 5
+AssertionError: components/: expected 0 to be greater than or equal to 120
+AssertionError: expected { wide: true, …(2) } to deeply equal { wide: true, …(2) }
+AssertionError: components/: expected 221 to be +0 // Object.is equality
+AssertionError: components/: expected 169 to be +0 // Object.is equality
+AssertionError: expected -237.375 to be greater than or equal to 5
+AssertionError: expected -100.1875 to be greater than or equal to 5
+AssertionError: components/: expected 0 to be greater than or equal to 120
+AssertionError: expected { wide: true, …(2) } to deeply equal { wide: true, …(2) }
+ Test Files  4 failed | 2 passed (6)
+      Tests  14 failed | 48 passed | 356 skipped (418)
+## batch L1b: HM1
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts --no-file-parallelism -t 'HM1:'
+ Test Files  3 passed (3)
+      Tests  24 passed | 156 skipped (180)
+## batch L1c: HM1, NOFONTS
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts --no-file-parallelism -t 'HM1:'
+ Test Files  1 passed (1)
+      Tests  8 passed | 52 skipped (60)
+## batch L1d: HM1b
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts --no-file-parallelism -t 'HM1:'
+ ❯ |rows| tests/rows/home.node.test.ts (60 tests | 3 failed | 52 skipped) 3774ms
+     × should have the sections in order at 599px 575ms
+     × should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts 567ms
+     × should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts 552ms
+ ❯ |rows/firefox| tests/rows/home.node.test.ts (60 tests | 3 failed | 52 skipped) 7367ms
+     × should have the sections in order at 599px 1809ms
+     × should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts 735ms
+     × should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts 954ms
+ ❯ |rows/webkit| tests/rows/home.node.test.ts (60 tests | 3 failed | 52 skipped) 10489ms
+     × should have the sections in order at 599px 1755ms
+     × should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts 1705ms
+     × should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts 1657ms
+AssertionError: expected 0 to be greater than 100
+AssertionError: .home-hero: expected [ 355, 379 ] to have a length of 1 but got 2
+AssertionError: .home-hero: expected [ 265, 289 ] to have a length of 1 but got 2
+AssertionError: expected 0 to be greater than 100
+AssertionError: .home-hero: expected [ 355, 379 ] to have a length of 1 but got 2
+AssertionError: .home-hero: expected [ 265, 289 ] to have a length of 1 but got 2
+AssertionError: expected 0 to be greater than 100
+AssertionError: .home-hero: expected [ 355, 379 ] to have a length of 1 but got 2
+AssertionError: .home-hero: expected [ 265, 289 ] to have a length of 1 but got 2
+ Test Files  3 failed (3)
+      Tests  9 failed | 15 passed | 156 skipped (180)
+## batch L2: HM8, CC12b, CP6, PK12
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts tests/rows/components.node.test.ts tests/rows/picker.node.test.ts --no-file-parallelism -t '(HM8|CC12|CP6|PK12):'
+ ❯ |rows/firefox| tests/rows/components.node.test.ts (110 tests | 6 failed | 86 skipped) 158988ms
+     × should draw each tile in its column and each preview whole at 360px 2401ms
+     × should draw each tile in its column and each preview whole at 599px 1021ms
+     × should draw each tile in its column and each preview whole at 840px 1213ms
+     × should draw each tile in its column and each preview whole at 1280px 1622ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1296ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1165ms
+ ❯ |rows/firefox| tests/rows/home.node.test.ts (60 tests | 2 failed | 53 skipped) 6676ms
+     × should fill each row of tiles, 2 in a row, and draw each preview whole at 599px 1144ms
+     × should fill each row of tiles, 2 in a row, and draw each preview whole at 840px 992ms
+ ❯ |rows/firefox| tests/rows/picker.node.test.ts (58 tests | 3 failed | 44 skipped) 34458ms
+     × should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined 1525ms
+     × should show them in each frame that draws a control, with no transition, while the page arrives in parts 1230ms
+     × should show them in each frame that draws a control, with no transition, while its elements upgrade 1153ms
+ ❯ |rows/webkit| tests/rows/components.node.test.ts (110 tests | 6 failed | 86 skipped) 146373ms
+     × should draw each tile in its column and each preview whole at 360px 1125ms
+     × should draw each tile in its column and each preview whole at 599px 1152ms
+     × should draw each tile in its column and each preview whole at 840px 1270ms
+     × should draw each tile in its column and each preview whole at 1280px 1183ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1657ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1089ms
+ ❯ |rows/webkit| tests/rows/home.node.test.ts (60 tests | 2 failed | 53 skipped) 7066ms
+     × should fill each row of tiles, 2 in a row, and draw each preview whole at 599px 1977ms
+     × should fill each row of tiles, 2 in a row, and draw each preview whole at 840px 1217ms
+ ❯ |rows/webkit| tests/rows/picker.node.test.ts (58 tests | 4 failed | 44 skipped) 109241ms
+     × should show them in each frame that draws a control, with no transition, while the page arrives in parts 3300ms
+     × should show them in each frame that draws a control, with no transition, while its elements upgrade 3832ms
+     × should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 4736ms
+     × should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 3580ms
+AssertionError: expected [ …(18) ] to deeply equal []
+AssertionError: expected 0 to be greater than or equal to 5
+AssertionError: expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 2, 2, 2, 2 ]
+AssertionError: expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 2, 2, 2, 2 ]
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected 0 to be greater than 0
+AssertionError: expected [ { isDefined: false, …(5) }, …(2) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+AssertionError: expected [ …(18) ] to deeply equal []
+AssertionError: expected -0.375 to be greater than or equal to 5
+AssertionError: expected -0.1875 to be greater than or equal to 5
+AssertionError: expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 2, 2, 2, 2 ]
+AssertionError: expected 0 to be greater than 0
+AssertionError: expected [ { isDefined: false, …(5) }, …(2) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+AssertionError: expected [ { isDefined: false, …(1) }, …(3) ] to deeply equal [ { isDefined: false, …(1) }, …(2) ]
+AssertionError: expected [ { isDefined: false, …(5) }, …(2) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+ Test Files  6 failed (6)
+      Tests  23 failed | 67 passed | 366 skipped (456)
+## batch L3: CC12c
+vitest run -c vitest.config.ts tests/rows/components.node.test.ts --no-file-parallelism -t 'CC12:'
+ ❯ |rows| tests/rows/components.node.test.ts (110 tests | 5 failed | 90 skipped) 32823ms
+     × should keep each page as wide as a 360px window, with every choice in reach 1087ms
+     × should keep each page as wide as a 412px window, with every choice in reach 1065ms
+     × should keep each page as wide as a 599px window, with every choice in reach 941ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 915ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1031ms
+ ❯ |rows/firefox| tests/rows/components.node.test.ts (110 tests | 5 failed | 90 skipped) 49457ms
+     × should keep each page as wide as a 360px window, with every choice in reach 1528ms
+     × should keep each page as wide as a 412px window, with every choice in reach 1362ms
+     × should keep each page as wide as a 599px window, with every choice in reach 1525ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1172ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1532ms
+ ❯ |rows/webkit| tests/rows/components.node.test.ts (110 tests | 5 failed | 90 skipped) 49048ms
+     × should keep each page as wide as a 360px window, with every choice in reach 1871ms
+     × should keep each page as wide as a 412px window, with every choice in reach 1282ms
+     × should keep each page as wide as a 599px window, with every choice in reach 2564ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1413ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1196ms
+AssertionError: http://127.0.0.1:33029/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+AssertionError: expected -48.383331298828125 to be greater than or equal to 5
+AssertionError: expected 0 to be greater than or equal to 5
+AssertionError: http://127.0.0.1:44241/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+AssertionError: expected -48.015625 to be greater than or equal to 5
+AssertionError: expected -0.1875 to be greater than or equal to 5
+AssertionError: http://127.0.0.1:39249/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+AssertionError: expected -48.015625 to be greater than or equal to 5
+AssertionError: expected -0.1875 to be greater than or equal to 5
+ Test Files  3 failed (3)
+      Tests  15 failed | 45 passed | 270 skipped (330)
+## build 16 (the end of the wait leaves an attribute), astro build
+    throw new Error(`The snapshot failed:\n${failures.join('\n')}`);
+          ^
+
+Error: The snapshot failed:
+404.html: html: added data-fonts-ended=""
+components/app-bars/index.html: html: added data-fonts-ended=""
+components/badges/index.html: html: added data-fonts-ended=""
+components/button-groups/index.html: html: added data-fonts-ended=""
+components/buttons/index.html: html: added data-fonts-ended=""
+## build 17 (an icon that the font lacks, in Home's markup), astro build
+11:01:50 [build] ✓ Completed in 2.12s.
+11:01:52 [vite] ✓ built in 1.68s
+11:01:52 [vite] ✓ built in 650ms
+11:02:00 ✓ Completed in 7.50s.
+11:02:00 [build] ✓ Completed in 10.00s.
+11:03:39 [build] 112 page(s) built in 1m 51s
+11:03:39 [build] Complete!
+## rows with 17, Chromium, tests/rows
+     × should draw the elements on / at 1280px, off, as upgraded 7455ms
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+-   "images": [],
++   "images": [
++     "mx-connected-button-group #0",
+ Test Files  1 failed | 15 passed (16)
+      Tests  1 failed | 596 passed (597)

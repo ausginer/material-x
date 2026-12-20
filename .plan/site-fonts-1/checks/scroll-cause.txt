@@ -1,0 +1,30 @@
+# probes/scroll-cause.sh.txt with probes/scroll-cause.ts.txt, on repo/site-fonts-1 at f48b5aede with the end scroll
+# removed from wait-for-text-fonts.ts, and with the uncommitted (scripting: none) rule of svg.page-loader in
+# chrome.styles.css, which applies to no page with scripts enabled. WebKit of Playwright 1.65.0, 2026-12-20.
+# The prompt place of the heading is 64 in each form.
+f48b5aede0c1106e9d35a3f590c1b08bd565fb31
+== material-x's style files as on the head
+      Tests  1 passed | 39 skipped (40)
+material-x's build: position-try-fallbacks:var(--mx-w) flip-block
+webkit repeat 1 | text fonts after 0 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 1 | text fonts after 1500 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 2 | text fonts after 0 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 2 | text fonts after 1500 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 3 | text fonts after 0 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 3 | text fonts after 1500 ms | heading top in the first drawn frame 64 | after the fonts 64
+ .../src/menu/styles/default/main.styles.css        | 42 ++--------------------
+ .../src/search/styles/view/main.styles.css         | 10 ++----
+ .../src/select/styles/default/main.styles.css      |  5 +--
+ .../material-x/src/tooltip/styles/main.styles.css  | 26 --------------
+ .../src/tooltip/styles/plain/main.styles.css       |  2 +-
+ .../src/tooltip/styles/rich/main.styles.css        |  2 +-
+ 6 files changed, 9 insertions(+), 78 deletions(-)
+== the six style files of #866 at their text before #866
+      Tests  1 passed | 39 skipped (40)
+material-x's build: position-try-fallbacks:flip-block
+webkit repeat 1 | text fonts after 0 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 1 | text fonts after 1500 ms | heading top in the first drawn frame 65 | after the fonts 65
+webkit repeat 2 | text fonts after 0 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 2 | text fonts after 1500 ms | heading top in the first drawn frame 65 | after the fonts 65
+webkit repeat 3 | text fonts after 0 ms | heading top in the first drawn frame 64 | after the fonts 64
+webkit repeat 3 | text fonts after 1500 ms | heading top in the first drawn frame 65 | after the fonts 65

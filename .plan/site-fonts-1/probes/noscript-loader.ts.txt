@@ -1,0 +1,45 @@
+// RD-183 property 8's repair on the final form (the ruling on the remediation of the recheck, properties 1 and 3):
+// with scripts disabled and every font held, each of the six pages, as built and with the repair taken out by a
+// rule that hides svg.page-loader. For each it reads the first contentful paint within 1.5 s, the element at the
+// middle of the window, which a pointer there would hit, the page's accessibility tree, and whether the image at
+// 1.5 s is the same with the repair as without it.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>
+// A screenshot waits for the page's fonts by default, and these are held.
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1';
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const WITHOUT = '<style>svg.page-loader { display: none !important; }</style>';
+const PATHS = ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/'];
+async function read(path, isRepaired) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const page = await openPage(browser, { javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  if (!isRepaired) await page.route((url) => url.pathname.endsWith('/'), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</head>', () => WITHOUT + '</head>') });
+  });
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await sleep(1500);
+  const state = await page.evaluate(() => ({
+    fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
+    svgShown: document.querySelector('svg.page-loader').checkVisibility(),
+    indicatorShown: document.querySelector('mx-loading-indicator.page-loader').checkVisibility(),
+    middle: (() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return e ? e.localName + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') : null; })(),
+  }));
+  const tree = await page.locator('body').ariaSnapshot();
+  const image = state.fcp === null ? null : await page.screenshot();
+  await page.context().close();
+  await server.close();
+  return { ...state, tree, image };
+}
+for (const path of PATHS) {
+  const without = await read(path, false);
+  const repaired = await read(path, true);
+  const image = !without.image ? 'no frame without the repair' : !repaired.image ? 'NO FRAME WITH THE REPAIR' : Buffer.compare(without.image, repaired.image) === 0 ? 'same image' : 'IMAGE DIFFERS';
+  const fcp = (r) => (r.fcp === null ? 'none' : Math.round(r.fcp) + ' ms');
+  console.log(ENGINE, '/' + path, '| first contentful paint without', fcp(without), 'with', fcp(repaired), '| svg shown', repaired.svgShown, '| indicator shown', repaired.indicatorShown, '| middle without', without.middle, 'with', repaired.middle, '| accessibility tree', without.tree === repaired.tree ? 'same' : 'DIFFERS', '|', image);
+}
+await browser.close();

@@ -1,0 +1,89 @@
+# probes/recheck-fragment.ts.txt at d2c33ac38, in slot f, one engine at a time.
+# Each build is `aube exec just build` from packages/site.
+
+## The head
+chromium heading group-foundations | prompt: top 353 scrollY 957
+chromium wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 1053
+chromium wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 1053
+chromium wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 1053
+chromium key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+chromium key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+chromium key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+firefox heading group-foundations | prompt: top 352 scrollY 922
+firefox wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 955
+firefox wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 955
+firefox wheel at 500 ms | waiting true true | scrollY during 257 after 257 | heading top after 955
+firefox key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1212
+firefox key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1212
+firefox key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1212
+firefox reload | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+webkit heading group-foundations | prompt: top 353 scrollY 957
+webkit wheel at 500 ms | waiting true true | scrollY during 259 after 259 | heading top after 1051
+webkit wheel at 500 ms | waiting true true | scrollY during 259 after 259 | heading top after 1051
+webkit wheel at 500 ms | waiting true true | scrollY during 259 after 259 | heading top after 1051
+webkit key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+webkit key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+webkit key at 500 ms | waiting true true | scrollY during 0 after 0 | heading top after 1310
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+
+## The head, built again, and a build without the wait's scroll (S860 alone): reload and back only
+## without the wait's scroll
+chromium heading group-foundations | prompt: top 353 scrollY 957
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+firefox heading group-foundations | prompt: top 352 scrollY 922
+firefox reload | scrollY before 422 after 422 | heading top after 852 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 422 after 422 | heading top after 852 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 422 after 422 | heading top after 852 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 422 | heading top after 852 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 422 | heading top after 852 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 422 | heading top after 852 | rial-x/spec/#group-foundations
+webkit heading group-foundations | prompt: top 353 scrollY 957
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+## at the head
+chromium heading group-foundations | prompt: top 353 scrollY 957
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+chromium back | scrollY before 457 after 457 | heading top after 853 | rial-x/spec/#group-foundations
+firefox heading group-foundations | prompt: top 352 scrollY 922
+firefox reload | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+firefox back | scrollY before 422 after 922 | heading top after 352 | rial-x/spec/#group-foundations
+webkit heading group-foundations | prompt: top 353 scrollY 957
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations
+webkit back | scrollY before 457 after 957 | heading top after 353 | rial-x/spec/#group-foundations

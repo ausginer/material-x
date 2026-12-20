@@ -10,6 +10,7 @@ import { serveSite, type SiteServer } from '../support/serve.ts';
 import { DIST, launchBrowser } from '../support/site.ts';
 import {
   compareBoxes,
+  COMPARISON_TIMEOUT,
   compareWithUpgraded,
   defineAndRead,
   openState,
@@ -308,14 +309,18 @@ describe('PL-3: no jump and no flash', () => {
   for (const path of ['', 'components/']) {
     for (const width of [412, 800, 1280]) {
       for (const state of ['off', 'held'] as const) {
-        it(`should draw /${path} at ${width}px, ${state}, as upgraded`, async () => {
-          await expect(
-            compare(path, state, {
-              width,
-              height: 900,
-            }),
-          ).resolves.toEqual({ animations: [], boxes: [], images: [] });
-        });
+        it(
+          `should draw /${path} at ${width}px, ${state}, as upgraded`,
+          async () => {
+            await expect(
+              compare(path, state, {
+                width,
+                height: 900,
+              }),
+            ).resolves.toEqual({ animations: [], boxes: [], images: [] });
+          },
+          COMPARISON_TIMEOUT,
+        );
       }
     }
   }

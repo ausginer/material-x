@@ -113,9 +113,8 @@ export async function settle(page: Page): Promise<void> {
 
 /**
  * Refuses each request of `context` whose origin isn't `url`'s, as the
- * serialization does, and answers the served build's own. A page then draws
- * with the same fallback fonts in each state, where the site's remote fonts
- * draw its text in one of two rasterizations by when they arrive.
+ * serialization does, and answers the served build's own. A page then loads
+ * none of its remote images, such as the spec copy's.
  */
 export async function refuseOtherOrigins(
   context: BrowserContext,
@@ -152,8 +151,6 @@ export async function openState(
     viewport,
     javaScriptEnabled: state !== 'off',
   });
-  await refuseOtherOrigins(page.context(), url);
-
   if (state === 'held') {
     await page.addInitScript(holdDefinitions);
   }
@@ -488,6 +485,13 @@ export function defineAndRead(page: Page, order: Order): Promise<Reads> {
   }, order);
 }
 
+/**
+ * The time limit of a row that compares a page with its upgraded page. A page
+ * that differs takes six images in two pairs, which took up to 27.5 s in
+ * WebKit under a load of 30 on 12 cores.
+ */
+export const COMPARISON_TIMEOUT = 120_000;
+
 export type Difference = Readonly<{
   /** The animations that run on the page in `state`, from `readAnimations`. */
   animations: string[];
@@ -496,11 +500,33 @@ export type Difference = Readonly<{
 }>;
 
 /**
+ * Makes `page` draw itself anew. Chromium now and then draws the edge of a
+ * button that has just upgraded with colours that differ by up to 2 of 255
+ * from those of every later drawing, and the images are compared exactly.
+ */
+function redraw(page: Page): Promise<void> {
+  return page.evaluate(async () => {
+    const frame = () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+
+    document.body.style.display = 'none';
+    await frame();
+    await frame();
+    document.body.style.display = '';
+    await frame();
+    await frame();
+  });
+}
+
+/**
  * Compares `state` with the upgraded page: the animations that run before the
  * upgrade, which are none on a page that is at rest, the boxes, and the image
- * inside each box but those of `readEndless`. An image that differs counts
- * only when it differs again in a second pair of pages. The upgraded page
- * waits for its document's animations; the page in `state` waits for none.
+ * inside each box but those of `readEndless`. An image that differs counts only
+ * when it differs in three images of a pair, and again in three images of a
+ * second pair of pages. The upgraded page waits for its document's animations;
+ * the page in `state` waits for none.
  *
  * Both pages open in a window of `viewport`'s width that is as high as the
  * upgraded page, and each image is of that window. Over a page higher than
@@ -521,7 +547,11 @@ export async function compareWithUpgraded(
   await upgraded.context().close();
 
   const holding = { width: viewport.width, height };
-  const read = async () => {
+  /**
+   * Compares a pair of pages, the images inside the boxes of `keys` alone if
+   * it is given.
+   */
+  const read = async (keys?: readonly string[]) => {
     const [before, after] = await Promise.all([
       openState(browser, url, state, holding, options),
       openState(browser, url, 'on', holding, options),
@@ -529,25 +559,48 @@ export async function compareWithUpgraded(
 
     try {
       const animations = await before.evaluate(readAnimations, undefined);
-      const [boxesBefore, boxesAfter, endless, imageBefore, imageAfter] =
-        await Promise.all([
-          before.evaluate(readBoxes),
-          after.evaluate(readBoxes),
-          after.evaluate(readEndless),
+      const [boxesBefore, boxesAfter, endless] = await Promise.all([
+        before.evaluate(readBoxes),
+        after.evaluate(readBoxes),
+        after.evaluate(readEndless),
+      ]);
+      // A key is the host's, or one of the anchors in its root.
+      const drawn = Object.entries(boxesAfter).filter(
+        ([key]) =>
+          !endless.includes(/^\S+ #\d+/u.exec(key)![0]) &&
+          (!keys || keys.includes(key)),
+      );
+      // An image after the first compares only the keys that differed in
+      // every image before it.
+      const compareShots = async (compared: readonly string[] | null) => {
+        await redraw(after);
+        const [imageBefore, imageAfter] = await Promise.all([
           before.screenshot(),
           after.screenshot(),
         ]);
-      // A key is the host's, or one of the anchors in its root.
-      const drawn = Object.fromEntries(
-        Object.entries(boxesAfter).filter(
-          ([key]) => !endless.includes(/^\S+ #\d+/u.exec(key)![0]),
-        ),
-      );
+
+        return compareImages(
+          imageBefore,
+          imageAfter,
+          Object.fromEntries(
+            compared ? drawn.filter(([key]) => compared.includes(key)) : drawn,
+          ),
+        );
+      };
+      let images = await compareShots(null);
+
+      // Under load, Chromium now and then draws a label's glyphs otherwise in
+      // one image of a page, and not in the next (#857). A key counts when it
+      // differs in each image of the pair.
+      for (let shot = 1; shot < 3 && images.length > 0; shot += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one image after another
+        images = await compareShots(images);
+      }
 
       return {
         animations,
         boxes: compareBoxes(boxesBefore, boxesAfter),
-        images: compareImages(imageBefore, imageAfter, drawn),
+        images,
       };
     } finally {
       await Promise.all([before.context().close(), after.context().close()]);
@@ -560,12 +613,15 @@ export async function compareWithUpgraded(
     return first;
   }
 
-  const second = await read();
+  // WebKit draws some text in one of two antialiasing variants, which stays
+  // for the page's life, so another pair of pages tells it from a real
+  // difference.
+  const second = await read(first.images);
 
   return {
     animations: [...new Set([...first.animations, ...second.animations])],
     boxes: first.boxes,
-    images: first.images.filter((key) => second.images.includes(key)),
+    images: second.images,
   };
 }
 
@@ -643,7 +699,6 @@ export async function readArrivalAnimations(
   const found = new Set<string>();
 
   try {
-    await refuseOtherOrigins(page.context(), server.url);
     await page.goto(`${server.url}${path}`, { waitUntil: 'commit' });
 
     let loadedAt: number | null = null;
