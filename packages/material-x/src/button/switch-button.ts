@@ -52,11 +52,12 @@ const SwitchButtonConstructor: Composed<
  *
  * @summary Switch buttons expose button visuals with switch semantics.
  *
- * @attr {"outlined"|"elevated"|"tonal"} color - Visual style variant. Omit to
- * use the default filled style.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Button size. Omit to use
- * the default (small) size.
- * @attr {"round"|"square"} shape - Button shape. Omit to use round corners.
+ * @attr {"filled"|"outlined"|"elevated"|"tonal"} color - Visual style variant.
+ * Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
+ * Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Button shape. Without the attribute,
+ * `round`.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {boolean} error - Shows the error display: `:state(error)`, and the
  *   control announced as invalid. Material defines no error appearance for

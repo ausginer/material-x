@@ -1,0 +1,48 @@
+Source: 6d906d4a9, with a constructed sheet added last to useButtonCore's sheets in ButtonCore.ts.
+Run 1: ':host(:state(filled)) .host { background-color: rgb(255, 0, 0) !important } :host(:state(small)) .host { height: 99px !important } :host(:state(round)) .host { border-radius: 1px !important }'.
+Run 2: ':host(:state(small)) { --md-button-container-height: 99px !important } :host(:state(small)) .host { height: 99px !important }', because a label button's height follows --md-button-container-height and run 1's height reached only the icon buttons.
+Command, in packages/material-x, Chromium:
+aube exec just test-behavior tests/button/button-default-keywords.browser.test.ts tests/button-group/button-group-leave.browser.test.ts   (run 2: the first file alone)
+Lines of the run that name a failed row, and its summary:
+
+--- Run 1 ---
+     × should look as without color with color="filled" (#802) 1225ms
+     × should look as without shape with shape="round" (#802) 184ms
+     × should look as without color with color="filled" (#802) 214ms
+     × should look as without size with size="small" (#802) 232ms
+     × should look as without shape with shape="round" (#802) 244ms
+     × should look as without color with color="filled" (#802) 294ms
+     × should look as without shape with shape="round" (#802) 216ms
+     × should look as without color with color="filled" (#802) 302ms
+     × should look as without size with size="small" (#802) 327ms
+     × should look as without shape with shape="round" (#802) 216ms
+     × should look as without color with color="filled" (#802) 310ms
+     × should look as without shape with shape="round" (#802) 349ms
+     × should look as without color with color="filled" (#802) 264ms
+     × should look as without shape with shape="round" (#802) 311ms
+     × should look as without color with color="filled" (#802) 372ms
+     × should look as without size with size="small" (#802) 240ms
+     × should look as without shape with shape="round" (#802) 208ms
+     × should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802) 205ms
+     × should look as an mx-button without shape outside a group with shape="round" in a group with square (#802) 167ms
+     × should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802) 177ms
+     × should look as an mx-button without shape outside a group with shape="round" in a group with square (#802) 268ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  21 failed | 140 passed (161)
+
+--- Run 2 ---
+ ❯ |browser (chromium)| tests/button/button-default-keywords.browser.test.ts (27 tests | 9 failed) 5709ms
+     × should look as without size with size="small" (#802) 640ms
+     × should look as without size with size="small" (#802) 183ms
+     × should look as without size with size="small" (#802) 215ms
+     × should look as without size with size="small" (#802) 167ms
+     × should look as without size with size="small" (#802) 156ms
+     × should look as without size with size="small" (#802) 147ms
+     × should look as without size with size="small" (#802) 150ms
+     × should look as an mx-button without size outside a group with size="small" in a group with large (#802) 195ms
+     × should look as an mx-button without size outside a group with size="small" in a group with large (#802) 221ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  9 failed | 18 passed (27)
+   Duration  13.98s (tests 46%, import 35%, worker 15%, setup 4%)

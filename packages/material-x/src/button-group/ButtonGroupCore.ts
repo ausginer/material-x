@@ -2,21 +2,17 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
   Controlled,
-  converters,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait, type Composed } from '@ydinjs/core/traits/composition.js';
-import { Disableable } from '@ydinjs/core/traits/disableable.js';
-import { Valuable, type ValuableProps } from '@ydinjs/core/traits/valuable.js';
+import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import {
-  ButtonLike,
-  groupMembers,
-  type ButtonLikeTraits,
-  type ButtonCoreProps,
-  type GroupAttribute,
+import type {
+  ButtonLikeTraits,
+  ButtonCoreProps,
 } from '../button/ButtonCore.ts';
+import { GROUP_ATTRIBUTES, groupMembers } from '../button/useGroupMember.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 
@@ -69,12 +65,6 @@ export function useButtonGroupCore(
   return root;
 }
 
-const GROUP_ATTRIBUTES: readonly GroupAttribute[] = Object.keys({
-  ...converters(ButtonLike),
-  ...converters(Disableable),
-  ...converters(Valuable),
-});
-
 /**
  * Finds the group's members among the elements assigned to `slot`, and gives
  * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
@@ -94,16 +84,12 @@ export function useButtonGroupMembers(
 ): () => readonly ControlledElement[] {
   const getMembers = useChildren(host, slot, groupMembers, {
     join(child, member) {
-      for (const attr of GROUP_ATTRIBUTES) {
-        member.receive(attr, host.getAttribute(attr));
-      }
-
-      if (press) {
-        member.press = (pressed) => press(child, pressed);
-      }
+      member.join(
+        (attr) => host.getAttribute(attr),
+        press && ((pressed) => press(child, pressed)),
+      );
     },
     leave(_, member) {
-      member.press = undefined;
       member.leave();
     },
     update,

@@ -1,0 +1,343 @@
+# #868 feature proof — checks
+
+Reviewed head: 83d374cfa94d65d6304d5b3904801d40e4817a92 (material-x/group-own-value-1, slot i, clean, equal to origin).
+Base of the unit: 5c8e2e5b8. Host: shared, with other worktrees' browser runs; load average 47 to 67 on 12 cores during the runs.
+
+## 1. CI's verify on the head
+
+Run 50509609012, head 83d374cfa, conclusion failure. Jobs: scope, static, docs, measurements, system-deps (3) success; records and deploy skipped;
+chromium, firefox and webkit failure. In each of the three, the one failed file is packages/site/tests/rows/components.node.test.ts, rows CC5, CC6 and CC7.
+Summaries (chromium, firefox, webkit):
+ Test Files  1 failed | 387 passed (388)
+      Tests  3 failed | 13996 passed | 36 skipped (14035)
+ Test Files  1 failed | 275 passed | 2 skipped (278)
+      Tests  3 failed | 11139 passed | 12 expected fail | 459 skipped (11613)
+ Test Files  1 failed | 274 passed | 3 skipped (278)
+      Tests  3 failed | 10896 passed | 714 skipped (11613)
+The affected material-x files pass in each job:
+✓  browser/material-x (chromium)  tests/parent-child.browser.test.ts (30 tests) 2597ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-leave.browser.test.ts (134 tests) 7619ms
+✓  browser/material-x (chromium)  tests/parent-child-sequences.browser.test.ts (5 tests) 9576ms
+✓  browser/material-x (chromium)  tests/button/button-default-keywords.browser.test.ts (27 tests) 1370ms
+✓  node/material-x  tests/parent-child.node.test.ts (2 tests) 89ms
+✓  browser/material-x/firefox (firefox)  tests/parent-child.browser.test.ts (30 tests) 2610ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (134 tests) 7494ms
+✓  browser/material-x/firefox (firefox)  tests/parent-child-sequences.browser.test.ts (5 tests) 7532ms
+✓  browser/material-x/firefox (firefox)  tests/button/button-default-keywords.browser.test.ts (27 tests) 1373ms
+✓  browser/material-x/webkit (webkit)  tests/parent-child.browser.test.ts (30 tests) 2537ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (134 tests) 7358ms
+✓  browser/material-x/webkit (webkit)  tests/parent-child-sequences.browser.test.ts (5 tests) 9818ms
+✓  browser/material-x/webkit (webkit)  tests/button/button-default-keywords.browser.test.ts (27 tests) 1516ms
+Visual: 48 visual files pass in the chromium job, and 5 in each of firefox and webkit. None fails.
+Last verify runs on main: 4cc1edc5f success, 7037f6bd5 success.
+
+## 2. The site rows, locally, Chromium
+
+Command, in packages/site, after `aube exec just build` in packages/material-x at the head:
+aube exec just test tests/rows/components.node.test.ts
+Result: 3 failed | 114 passed (117), the same three rows as CI.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:984 > CC5: controls from the manifest > should give the control a value that a fixture manifest adds to color
+AssertionError: expected [ null, 'filled', 'outlined', …(4) ] to deeply equal [ null, 'outlined', 'elevated', …(3) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,8 @@
+  [
+    null,
++   "filled",
+    "outlined",
+    "elevated",
+    "text",
+    "tonal",
+    "fixture",
+
+ ❯ tests/rows/components.node.test.ts:997:54
+    995|     )!;
+    996|
+    997|     expect(color.choices!.map(({ value }) => value)).toEqual([
+       |                                                      ^
+    998|       null,
+    999|       'outlined',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1029 > CC6: a control changes the subject > should set color="tonal", remove it, and set disabled on the subject and in the code
+Error: locator.click: Error: strict mode violation: locator('.control [data-attribute="color"] mx-switch-button').filter({ hasText: 'Filled' }) resolved to 2 elements:
+    1) <mx-switch-button value="(absent)" data-snapshot-state="checked group-first">Filled</mx-switch-button> aka getByText('Filled').first()
+    2) <mx-switch-button value="filled">Filled</mx-switch-button> aka getByText('Filled').nth(1)
+
+Call log:
+  - waiting for locator('.control [data-attribute="color"] mx-switch-button').filter({ hasText: 'Filled' })
+
+ ❯ tests/rows/components.node.test.ts:1040:45
+    1038|       });
+    1039|
+    1040|       await choice(page, 'color', 'Filled').click();
+       |                                             ^
+    1041|       await expect(readSubject(page)).resolves.toEqual({
+    1042|         color: null,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1104 > CC7: variants > should draw a row for each controlled attribute with a choice, one labelled instance for each choice, its absence included
+AssertionError: expected [ [ 'Color', …(1) ], …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,11 @@
+  [
+    [
+      "Color",
+      [
+        "Filled",
++       "Filled",
+        "Outlined",
+        "Elevated",
+        "Text",
+        "Tonal",
+      ],
+@@ -12,10 +13,11 @@
+    [
+      "Size",
+      [
+        "Small",
+        "Xsmall",
++       "Small",
+        "Medium",
+        "Large",
+        "Xlarge",
+      ],
+    ],
+
+ ❯ tests/rows/components.node.test.ts:1129:7
+    1127|         instances.map((i) => i.label),
+    1128|       ]),
+    1129|     ).toEqual([
+       |       ^
+    1130|       ['Color', ['Filled', 'Outlined', 'Elevated', 'Text', 'Tonal']],
+    1131|       ['Size', ['Small', 'Xsmall', 'Medium', 'Large', 'Xlarge']],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+The site's controls come from packages/site/src/components/declarations.ts readControls: a choice for the absence first, labelled by the entry's
+`absences`, then one choice per literal of the attribute's manifest type. packages/site/src/components/content/ buttons.ts, button-groups.ts,
+icon-buttons.ts and split-button.ts set absences { color: 'Filled', size: 'Small' }. At the head, the manifest's types name "filled" and "small".
+
+## 3. Affected files unmutated, locally, Chromium
+
+aube exec just test-behavior tests/parent-child tests/button/ tests/button-group tests/switch tests/chip tests/select tests/list tests/navigation tests/tabs
+  1 failed | 1752 passed | 3 skipped (1756), 49 files. The failure: tests/list/sortable-list.browser.test.ts:1497, test timed out in 15000ms.
+  The file alone again: 237 passed (237).
+aube exec just test-spec tests/button/ tests/button-group tests/switch tests/chip tests/select tests/list tests/navigation tests/tabs
+  1 failed | 2175 passed (2176), 23 files. The failure: tests/list/sortable-list.spec.browser.test.ts:184, the ripple wave's opacity in a pointer drag
+  (expected 0.1, received 0.033292). The file alone: 4 failed, then 4 failed (the four "should render the state layer ... in a pointer drag" rows).
+  The same file with 5c8e2e5b8's useChildren.ts and ListItemCore.ts put back in the tree: 1 failed | 40 passed (a row of the same four).
+  The head's files again right after: 41 passed (41). CI passes the file at the head in chromium and webkit. Read as load, not the unit.
+aube exec just build, then aube exec just test tests/parent-child.node.test.ts: 2 passed (2).
+  button/ButtonCore.d.ts starts with `import "./useGroupMember.js";`, and button/useGroupMember.d.ts is `import "./ButtonCore.js";` alone.
+  No declaration names groupMembers, useChildren or Holder.
+
+## 4. Mutations, the three engines
+
+Command, in packages/material-x: MX_TEST_ENGINES=<engine> aube exec just test <files>, one engine at a time. Each source file restored with
+git checkout HEAD after each run; git status clean after all of them.
+
+groupFirst — src/button/useGroupMember.ts: `const value = this.#groupValues[attr] ?? this.#host[attr];`
+  files: tests/button-group/button-group-leave.browser.test.ts tests/button/button-default-keywords.browser.test.ts
+noDelete — src/button/useGroupMember.ts: `switchState(this.#innards, null, value);`
+  file: tests/button-group/button-group-leave.browser.test.ts
+holder — src/core/utils/Holder.ts: hold's body replaced by `this.#release = release;`
+  files: tests/parent-child-sequences.browser.test.ts tests/parent-child.browser.test.ts
+defaultStyle — src/button/ButtonCore.ts: a constructed sheet added last to useButtonCore's sheets:
+  :host(:state(filled)) .host { background-color: rgb(255, 0, 0) !important } :host(:state(small)) { --md-button-container-height: 99px !important } :host(:state(small)) .host { height: 99px !important } :host(:state(round)) .host { border-radius: 1px !important }
+  file: tests/button/button-default-keywords.browser.test.ts
+
+### groupFirst
+chromium: Test Files  2 failed (2); Tests  102 failed | 59 passed (161)
+firefox: Test Files  2 failed (2); Tests  102 failed | 59 passed (161)
+webkit: Test Files  2 failed (2); Tests  102 failed | 59 passed (161)
+The failed rows are the same in the three engines. Their titles, sorted:
+× should give mx-icon-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-icon-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-link-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-link-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-switch-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-switch-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-switch-icon-button with its own xsmall size in a large group only the xsmall state (#802)
+× should give mx-switch-icon-button with its own xsmall size in a large group only the xsmall state (#802)
+× should have only the state of its own color elevated in a group with filled (#802)
+× should have only the state of its own color elevated in a group with filled (#802)
+× should have only the state of its own color elevated in a group with outlined (#802)
+× should have only the state of its own color elevated in a group with outlined (#802)
+× should have only the state of its own color elevated in a group with text (#802)
+× should have only the state of its own color elevated in a group with text (#802)
+× should have only the state of its own color elevated in a group with tonal (#802)
+× should have only the state of its own color elevated in a group with tonal (#802)
+× should have only the state of its own color filled in a group with elevated (#802)
+× should have only the state of its own color filled in a group with elevated (#802)
+× should have only the state of its own color filled in a group with outlined (#802)
+× should have only the state of its own color filled in a group with outlined (#802)
+× should have only the state of its own color filled in a group with text (#802)
+× should have only the state of its own color filled in a group with text (#802)
+× should have only the state of its own color filled in a group with tonal (#802)
+× should have only the state of its own color filled in a group with tonal (#802)
+× should have only the state of its own color outlined in a group with elevated (#802)
+× should have only the state of its own color outlined in a group with elevated (#802)
+× should have only the state of its own color outlined in a group with filled (#802)
+× should have only the state of its own color outlined in a group with filled (#802)
+× should have only the state of its own color outlined in a group with text (#802)
+× should have only the state of its own color outlined in a group with text (#802)
+× should have only the state of its own color outlined in a group with tonal (#802)
+× should have only the state of its own color outlined in a group with tonal (#802)
+× should have only the state of its own color text in a group with elevated (#802)
+× should have only the state of its own color text in a group with elevated (#802)
+× should have only the state of its own color text in a group with filled (#802)
+× should have only the state of its own color text in a group with filled (#802)
+× should have only the state of its own color text in a group with outlined (#802)
+× should have only the state of its own color text in a group with outlined (#802)
+× should have only the state of its own color text in a group with tonal (#802)
+× should have only the state of its own color text in a group with tonal (#802)
+× should have only the state of its own color tonal in a group with elevated (#802)
+× should have only the state of its own color tonal in a group with elevated (#802)
+× should have only the state of its own color tonal in a group with filled (#802)
+× should have only the state of its own color tonal in a group with filled (#802)
+× should have only the state of its own color tonal in a group with outlined (#802)
+× should have only the state of its own color tonal in a group with outlined (#802)
+× should have only the state of its own color tonal in a group with text (#802)
+× should have only the state of its own color tonal in a group with text (#802)
+× should have only the state of its own colour in both groups (#802)
+× should have only the state of its own colour in both groups (#802)
+× should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802)
+× should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802)
+× should have only the state of its own size large in a group with medium (#802)
+× should have only the state of its own size large in a group with medium (#802)
+× should have only the state of its own size large in a group with small (#802)
+× should have only the state of its own size large in a group with small (#802)
+× should have only the state of its own size large in a group with xlarge (#802)
+× should have only the state of its own size large in a group with xlarge (#802)
+× should have only the state of its own size large in a group with xsmall (#802)
+× should have only the state of its own size large in a group with xsmall (#802)
+× should have only the state of its own size medium in a group with large (#802)
+× should have only the state of its own size medium in a group with large (#802)
+× should have only the state of its own size medium in a group with small (#802)
+× should have only the state of its own size medium in a group with small (#802)
+× should have only the state of its own size medium in a group with xlarge (#802)
+× should have only the state of its own size medium in a group with xlarge (#802)
+× should have only the state of its own size medium in a group with xsmall (#802)
+× should have only the state of its own size medium in a group with xsmall (#802)
+× should have only the state of its own size small in a group with large (#802)
+× should have only the state of its own size small in a group with large (#802)
+× should have only the state of its own size small in a group with medium (#802)
+× should have only the state of its own size small in a group with medium (#802)
+× should have only the state of its own size small in a group with xlarge (#802)
+× should have only the state of its own size small in a group with xlarge (#802)
+× should have only the state of its own size small in a group with xsmall (#802)
+× should have only the state of its own size small in a group with xsmall (#802)
+× should have only the state of its own size xlarge in a group with large (#802)
+× should have only the state of its own size xlarge in a group with large (#802)
+× should have only the state of its own size xlarge in a group with medium (#802)
+× should have only the state of its own size xlarge in a group with medium (#802)
+× should have only the state of its own size xlarge in a group with small (#802)
+× should have only the state of its own size xlarge in a group with small (#802)
+× should have only the state of its own size xlarge in a group with xsmall (#802)
+× should have only the state of its own size xlarge in a group with xsmall (#802)
+× should have only the state of its own size xsmall in a group with large (#802)
+× should have only the state of its own size xsmall in a group with large (#802)
+× should have only the state of its own size xsmall in a group with medium (#802)
+× should have only the state of its own size xsmall in a group with medium (#802)
+× should have only the state of its own size xsmall in a group with small (#802)
+× should have only the state of its own size xsmall in a group with small (#802)
+× should have only the state of its own size xsmall in a group with xlarge (#802)
+× should have only the state of its own size xsmall in a group with xlarge (#802)
+× should have the state of its own color while it is set, and the group's while it isn't (#802)
+× should have the state of its own color while it is set, and the group's while it isn't (#802)
+× should have the state of its own size while it is set, and the group's while it isn't (#802)
+× should have the state of its own size while it is set, and the group's while it isn't (#802)
+× should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802)
+× should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802)
+× should look as an mx-button without shape outside a group with shape="round" in a group with square (#802)
+× should look as an mx-button without shape outside a group with shape="round" in a group with square (#802)
+× should look as an mx-button without size outside a group with size="small" in a group with large (#802)
+× should look as an mx-button without size outside a group with size="small" in a group with large (#802)
+### noDelete
+chromium: Test Files  1 failed (1); Tests  12 failed | 122 passed (134)
+firefox: Test Files  1 failed (1); Tests  12 failed | 122 passed (134)
+webkit: Test Files  1 failed (1); Tests  12 failed | 122 passed (134)
+The failed rows are the same in the three engines. Their titles, sorted:
+× should have no colour, size or shape state without its own (#413)
+× should have no colour, size or shape state without its own (#413)
+× should have only the second group's colour once its values have reached it (#413)
+× should have only the second group's colour once its values have reached it (#413)
+× should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802)
+× should have only the state of its own round shape in a square group, and the group's square once its own is removed (#802)
+× should have the state of its own color while it is set, and the group's while it isn't (#802)
+× should have the state of its own color while it is set, and the group's while it isn't (#802)
+× should have the state of its own size while it is set, and the group's while it isn't (#802)
+× should have the state of its own size while it is set, and the group's while it isn't (#802)
+× should keep the group's square shape once its own is removed, and lose it once the group's is (#802)
+× should keep the group's square shape once its own is removed, and lose it once the group's is (#802)
+### holder
+chromium: Test Files  2 failed (2); Tests  12 failed | 23 passed (35)
+firefox: Test Files  2 failed (2); Tests  12 failed | 23 passed (35)
+webkit: Test Files  2 failed (2); Tests  12 failed | 23 passed (35)
+The failed rows are the same in the three engines. Their titles, sorted:
+× should have the select follow its label
+× should have the values of the parent it is assigned to in the button groups and their members
+× should have the values of the parent it is assigned to in the navigation bar and its items
+× should have the values of the parent it is assigned to in the select and its options
+× should have the values of the parent it is assigned to in the sortable list and its items
+× should have the values of the parent it is assigned to in the tabs and their tabs
+× should pair a panel by the second tabs' order
+× should take the button group's values
+× should take the navigation bar's layout
+× should take the sortable list's semantics
+× should take the tabs' variant, layout and tab stop
+× should take the values of the button group it moves to
+### defaultStyle
+chromium: Test Files  1 failed (1); Tests  27 failed (27)
+firefox: Test Files  1 failed (1); Tests  27 failed (27)
+webkit: Test Files  1 failed (1); Tests  27 failed (27)
+The failed rows are the same in the three engines. Their titles, sorted:
+× should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802)
+× should look as an mx-button without color outside a group with color="filled" in a group with tonal (#802)
+× should look as an mx-button without shape outside a group with shape="round" in a group with square (#802)
+× should look as an mx-button without shape outside a group with shape="round" in a group with square (#802)
+× should look as an mx-button without size outside a group with size="small" in a group with large (#802)
+× should look as an mx-button without size outside a group with size="small" in a group with large (#802)
+× should look as without color with color="filled" (#802)
+× should look as without color with color="filled" (#802)
+× should look as without color with color="filled" (#802)
+× should look as without color with color="filled" (#802)
+× should look as without color with color="filled" (#802)
+× should look as without color with color="filled" (#802)
+× should look as without color with color="filled" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without shape with shape="round" (#802)
+× should look as without size with size="small" (#802)
+× should look as without size with size="small" (#802)
+× should look as without size with size="small" (#802)
+× should look as without size with size="small" (#802)
+× should look as without size with size="small" (#802)
+× should look as without size with size="small" (#802)
+× should look as without size with size="small" (#802)
+
+A first attempt at defaultStyle passed the sheet as a string, which useCore casts to a CSSStyleSheet; the browser froze and the runs were discarded.
+groupFirst in WebKit was run again after a run that couldn't connect to the browser session ("no tests").
+
+## 5. Sizes
+
+aube exec just build in packages/core, then aube exec just size --json in packages/material-x:
+- at the head: equal, row for row (56 rows), to .plan/group-own-value-1/checks/size-unit.json;
+- with packages/material-x/src at 8b9915dac: equal to size-holder.json;
+- with packages/material-x/src at 5c8e2e5b8: equal to size-before.json.
+packages/material-x/src was restored to the head after the readings, and the build was run again at the head.
+The note's table agrees with the three files in every figure and difference, and lists every row that changes.

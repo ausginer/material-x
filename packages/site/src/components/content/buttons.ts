@@ -13,7 +13,7 @@ const entry: ContentEntry = {
 </mx-button>`,
   },
   omitted: ['type'],
-  absences: { color: 'Filled', size: 'Small' },
+  defaults: { color: 'filled', size: 'small', shape: 'round' },
   tokenSets: ['md.comp.button.filled', 'md.comp.button.medium'],
   accessibility: [
     {

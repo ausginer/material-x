@@ -22,9 +22,9 @@ export default meta;
 const HREF = 'https://m3.material.io/components/icon-buttons/overview';
 
 type PlaygroundArgs = Readonly<{
-  color: IconButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: IconButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   width: IconButtonWidth | 'default';
   icon: string;
   href: string;
@@ -66,9 +66,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return (
       <mx-link-icon-button
         aria-label="Open the page"
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
+        color={color}
+        size={size}
+        shape={shape}
         width={width === 'default' ? undefined : width}
         href={href}
         download={download ? '' : undefined}

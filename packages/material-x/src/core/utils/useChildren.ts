@@ -1,5 +1,6 @@
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
+import type { Holder } from './Holder.ts';
 import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
 
 /** What a parent does with its children, each with its receiver. */
@@ -27,13 +28,11 @@ export type ChildrenCallbacks<
 
 /**
  * The part of a child's accessor that keeps the release of the parent that
- * holds the child. Only `useChildren` reads or writes it: a join runs the
- * release that it keeps, then keeps the joining parent's, and the release
- * clears it. It is the only record of the parent that holds a child.
+ * holds the child.
  *
  * @internal
  */
-export type Held = { release?: (() => void) | undefined };
+export type Held = Readonly<{ holder: Holder }>;
 
 /**
  * Finds a parent's children among the elements assigned to `slot`: those that
@@ -84,7 +83,6 @@ export function useChildren<
   // The release that another parent's join runs.
   const release = (child: C): void => {
     const part = receivers.get(child)!;
-    part.release = undefined;
     held.delete(child);
     children = children.filter((element) => element !== child);
     leave?.(child, part);
@@ -92,10 +90,9 @@ export function useChildren<
   };
 
   const hold = (child: C, part: T): void => {
-    part.release?.();
-    part.release = () => {
+    part.holder.hold(() => {
       release(child);
-    };
+    });
     join?.(child, part);
   };
 
@@ -111,7 +108,7 @@ export function useChildren<
     for (const child of children) {
       if (!kept.has(child)) {
         const part = receivers.get(child)!;
-        part.release = undefined;
+        part.holder.free();
         leave?.(child, part);
       }
     }

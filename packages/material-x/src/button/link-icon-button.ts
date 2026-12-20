@@ -57,11 +57,12 @@ const LinkIconButtonConstructor: Composed<
  * @summary Link icon buttons are icon buttons that navigate: an anchor drawn
  * as `mx-icon-button`.
  *
- * @attr {"outlined"|"elevated"|"tonal"|"standard"} color - Visual style
- * variant. Omit to use the default filled style.
- * @attr {"xsmall"|"medium"|"large"|"xlarge"} size - Button size. Omit to use
- * the default (small) size.
- * @attr {"round"|"square"} shape - Button shape. Omit to use round corners.
+ * @attr {"filled"|"outlined"|"elevated"|"tonal"|"standard"} color - Visual
+ * style variant. Without the attribute, `filled`.
+ * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
+ * Without the attribute, `small`.
+ * @attr {"round"|"square"} shape - Button shape. Without the attribute,
+ * `round`.
  * @attr {"wide"|"narrow"} width - Container width style.
  * @attr {boolean} disabled - Disables interaction and removes navigation.
  * @attr {string} href - Link destination URL. Without it, the element isn't a

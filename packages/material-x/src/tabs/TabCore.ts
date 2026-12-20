@@ -9,6 +9,7 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { Holder } from '../core/utils/Holder.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -77,6 +78,7 @@ export function useTabBehavior(
   indicator.addEventListener('animationcancel', endMotion);
 
   const part: TabPart = {
+    holder: new Holder(),
     setTabStop(isTabStop) {
       setAttribute(target, 'tabindex', isTabStop ? null : '-1');
     },

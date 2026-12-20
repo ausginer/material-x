@@ -19,9 +19,9 @@ const meta: Meta = {
 export default meta;
 
 type PlaygroundArgs = Readonly<{
-  color: ButtonColor | 'filled';
-  size: ButtonSize | 'small';
-  shape: ButtonShape | 'round';
+  color: ButtonColor;
+  size: ButtonSize;
+  shape: ButtonShape;
   icon: string;
   label: string;
   disabled: boolean;
@@ -61,12 +61,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   },
   render({ color, size, shape, icon, label, disabled }) {
     return (
-      <mx-button
-        color={color === 'filled' ? undefined : color}
-        size={size === 'small' ? undefined : size}
-        shape={shape === 'round' ? undefined : shape}
-        disabled={disabled}
-      >
+      <mx-button color={color} size={size} shape={shape} disabled={disabled}>
         {icon && <mx-icon slot="icon">{icon}</mx-icon>}
         {label}
       </mx-button>

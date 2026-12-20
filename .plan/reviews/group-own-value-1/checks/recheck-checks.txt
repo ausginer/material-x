@@ -1,0 +1,78 @@
+# #868 recheck — checks
+
+Reviewed head: 93424cfab43e5899290529cdccefc7ca944efdd9 (material-x/group-own-value-1, slot i, clean, equal to origin).
+Repair reviewed: 5ef2a27d6..93424cfab (0ab3bfffe source and rows; 574f2531e and 93424cfab records).
+Host shared with other worktrees' runs.
+
+## 1. verify
+
+gh run list --branch material-x/group-own-value-1 --workflow verify: the latest run is 50522367599 on a5141b300 (failure, the site rows of the
+feature proof). No run exists on 0ab3bfffe, 574f2531e or 93424cfab. Read at 18:59 and again at 19:18 UTC; the head was pushed at 18:57.
+gh pr view 868: mergeable CONFLICTING, statusCheckRollup empty. verify runs on pull_request events, which GitHub doesn't start
+while the pull request's merge commit can't be made.
+git merge-tree --write-tree --name-only HEAD origin/main (origin/main at 65106b900):
+  CONFLICT (content): .plan/decisions/RD-172.md
+  CONFLICT (content): packages/site/src/components/content.ts
+  CONFLICT (content): packages/site/src/components/declarations.ts
+  auto-merged: packages/site/src/components/pages.ts, packages/site/tests/rows/components.node.test.ts
+The commit on main that changed the three files since the base 5c8e2e5b8: ac951dbd1 (#861, 2026-12-19T17:00:50Z), which implements
+repo:RD-191 property 1: ContentEntry.alwaysPresent, readControls leaving out the absence of such an attribute, checkContent refusing a
+markup that lacks one, and RD-172's line "Superseded in part 2026-12-17 ... by RD-191, on properties 7, 8 and 12".
+origin/main:packages/site/src/components/content/extended-fab.ts:17:  alwaysPresent: ['extended'],
+RD-191.md is not in 5c8e2e5b8, nor in a5141b300, where RD-195 was read.
+
+## 2. The site file, unmutated, Chromium
+
+In packages/site, with material-x's build of the head's source (material-x/src is unchanged since 83d374cfa):
+aube exec just test tests/rows/components.node.test.ts
+  Tests  121 passed (121)
+
+## 3. The plan's mutations
+
+Each written into the tree, run, and reverted with git checkout HEAD; git status clean after all of them.
+m1: declarations.ts `const keyword = defaults[name];` -> `const keyword: string | undefined = undefined;`
+m2: content.ts the literal check gets `&& defaults === null`
+m3: content.ts `if (attribute in absences)` gets `&& defaults === null`
+m4: content.ts `if (repeated !== undefined)` gets `&& defaults === null`
+M1 = m1 + m4 (as the implementer's record, because with m4 off the build refuses the real entries); M2 = m2; M3 = m3; M4 = m4.
+
+Chromium, aube exec just test tests/rows/components.node.test.ts -t <filter>:
+M1 (-t 'CC[567]:'):
+× should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order
+     × should give the choices of filled, small and round no value
+     × should give the control a value that a fixture manifest adds to color
+     × should set color="tonal", remove it by Filled, and set disabled on the subject and in the code
+     × should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute
+      Tests  5 failed | 5 passed | 111 skipped (121)
+M2 (-t 'CC11:'):
+× should refuse a default of color outside mx-button's type
+      Tests  1 failed | 10 passed | 110 skipped (121)
+M3 (-t 'CC11:'):
+× should refuse a default and a label for the absence of color
+      Tests  1 failed | 10 passed | 110 skipped (121)
+M4 (-t 'CC11:'):
+× should refuse Filled as the label of color's absence with no default of color
+      Tests  1 failed | 10 passed | 110 skipped (121)
+
+Firefox and WebKit, all four together, each failing rows of its own:
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t 'CC(5|6|7|11):'
+firefox (|rows/firefox|):
+× should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order
+     × should give the choices of filled, small and round no value
+     × should give the control a value that a fixture manifest adds to color
+     × should set color="tonal", remove it by Filled, and set disabled on the subject and in the code
+     × should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute
+     × should refuse a default of color outside mx-button's type
+     × should refuse a default and a label for the absence of color
+     × should refuse Filled as the label of color's absence with no default of color
+      Tests  8 failed | 13 passed | 100 skipped (121)
+webkit (|rows/webkit|):
+× should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order
+     × should give the choices of filled, small and round no value
+     × should give the control a value that a fixture manifest adds to color
+     × should set color="tonal", remove it by Filled, and set disabled on the subject and in the code
+     × should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute
+     × should refuse a default of color outside mx-button's type
+     × should refuse a default and a label for the absence of color
+     × should refuse Filled as the label of color's absence with no default of color
+      Tests  8 failed | 13 passed | 100 skipped (121)

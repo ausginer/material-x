@@ -102,6 +102,8 @@ Use the live example below to inspect interaction states:
 - `default` slot: icon content.
 - `impl` CSS part: internal native button element.
 
+In an `mx-button-group` or an `mx-connected-button-group`, the icon button's own `color`, `size` and `shape` win over the group's, and the group's apply where it sets none. In a group that sets one of them, the icon button takes its default look by setting the default's value: `filled`, `small` or `round`.
+
 ## Theming
 
 - Uses CSS custom properties for sizing, spacing, and icon layout overrides.
