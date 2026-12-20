@@ -1,0 +1,153 @@
+import { afterAll, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/fab/fab.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+// P-1 of .plan/toolbars-1/toolbars-plan.md. Plain custom elements stand for the
+// toolbars; the readings are collected and thrown at the end, one line each.
+const out: string[] = [];
+afterAll(() => {
+  throw new Error(`\n${out.join('\n')}`);
+});
+
+const containerSheet = new CSSStyleSheet();
+containerSheet.replaceSync(`
+  :host { display: block; }
+  .c { display: flex; gap: 4px; align-items: center; --_probe-x: rgb(1, 2, 3); }
+  :host([vertical]) .c { flex-direction: column; --_probe-target-block: 48px; }
+  :host(:not([vertical])) .c { --_probe-target-inline: 48px; }
+  slot[name='fab']::slotted(*) { --_probe-fab: rgb(4, 5, 6); }
+`);
+
+class ProbeContainer extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = '<div class="c" part="c"><slot></slot></div><slot name="fab"></slot>';
+    root.adoptedStyleSheets = [containerSheet];
+  }
+}
+customElements.define('probe-container', ProbeContainer);
+
+class ProbeToolbar extends HTMLElement {
+  constructor() {
+    super();
+    const internals = this.attachInternals();
+    internals.role = 'toolbar';
+    internals.ariaOrientation = this.getAttribute('data-orientation');
+    this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+  }
+}
+customElements.define('probe-toolbar', ProbeToolbar);
+
+// Read in each button's shadow tree, through a var() with a fallback.
+const readSheet = new CSSStyleSheet();
+readSheet.replaceSync(`
+  .host {
+    column-rule-color: var(--_probe-x, rgb(9, 9, 9));
+    text-decoration-color: var(--_probe-fab, rgb(9, 9, 9));
+  }
+`);
+// The 48px allowance, in CSS alone, from the container's property and the
+// icon button's own size.
+const allowanceSheet = new CSSStyleSheet();
+allowanceSheet.replaceSync(`
+  .host {
+    margin-inline: max(0px, (var(--_probe-target-inline, 0px) - (var(--_rest-leading-space) + var(--md-button-icon-size, var(--_icon-size)) + var(--_rest-trailing-space))) / 2);
+    margin-block: max(0px, (var(--_probe-target-block, 0px) - var(--_height)) / 2);
+  }
+`);
+
+function adopt(root: ShadowRoot, sheet: CSSStyleSheet): void {
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+}
+
+function innerHost(el: Element): HTMLElement {
+  adopt(el.shadowRoot!, readSheet);
+  return el.shadowRoot!.querySelector<HTMLElement>('.host')!;
+}
+
+function reading(label: string, el: Element): string {
+  const host = innerHost(el);
+  const style = getComputedStyle(host);
+  return `${label}: inherited "${style.getPropertyValue('--_probe-x').trim()}", var() reads ${style.columnRuleColor}; fab property "${style.getPropertyValue('--_probe-fab').trim()}", var() reads ${style.textDecorationColor}`;
+}
+
+async function mount(html: string): Promise<HTMLElement> {
+  const root = document.createElement('div');
+  root.id = 'probe';
+  root.innerHTML = html;
+  document.body.append(root);
+  await nextFrame();
+  await nextFrame();
+  return root;
+}
+
+const ICON = '<mx-icon>star</mx-icon>';
+
+it('1, 2: inheritance into nested buttons, and ::slotted() into the fab slot', async () => {
+  const root = await mount(`
+    <probe-container>
+      <mx-icon-button aria-label="A">${ICON}</mx-icon-button>
+      <mx-connected-button-group><mx-switch-icon-button aria-label="B">${ICON}</mx-switch-icon-button><mx-switch-icon-button aria-label="C">${ICON}</mx-switch-icon-button></mx-connected-button-group>
+      <mx-split-button>Split</mx-split-button>
+      <mx-fab slot="fab" aria-label="F">${ICON}</mx-fab>
+    </probe-container>
+    <mx-icon-button aria-label="Out">${ICON}</mx-icon-button>
+  `);
+  const split = root.querySelector('mx-split-button')!.shadowRoot!;
+  out.push(
+    `${server.browser} 1/2`,
+    reading('  icon button in the container', root.querySelector('probe-container > mx-icon-button')!),
+    reading('  switch icon button in a connected group in the container', root.querySelector('mx-switch-icon-button')!),
+    reading("  split button's leading mx-button", split.querySelector('.lead')!),
+    reading("  split button's trailing mx-icon-button", split.querySelector('.tail')!),
+    reading('  mx-fab in the fab slot', root.querySelector('mx-fab')!),
+    reading('  icon button outside the container', root.querySelector('#probe > mx-icon-button')!),
+  );
+  root.remove();
+});
+
+for (const vertical of [false, true]) {
+  for (const width of ['default', 'narrow', 'wide']) {
+    it(`3: allowance, ${vertical ? 'vertical' : 'horizontal'}, ${width}`, async () => {
+      const attr = width === 'default' ? '' : ` width="${width}"`;
+      const root = await mount(
+        `<probe-container${vertical ? ' vertical' : ''}>${Array.from({ length: 5 }, (_, i) => `<mx-icon-button aria-label="${i}"${attr}>${ICON}</mx-icon-button>`).join('')}</probe-container>`,
+      );
+      const buttons = [...root.querySelectorAll('mx-icon-button')];
+      for (const b of buttons) {
+        adopt(b.shadowRoot!, allowanceSheet);
+      }
+      await nextFrame();
+      const rects = buttons.map((b) => b.shadowRoot!.querySelector('.host')!.getBoundingClientRect());
+      const size = vertical ? rects[0]!.height : rects[0]!.width;
+      const distances = rects.slice(1).map((r, i) => (vertical ? r.top - rects[i]!.bottom : r.left - rects[i]!.right));
+      const expected = 4 + 2 * Math.max(0, (48 - size) / 2);
+      out.push(`${server.browser} 3 ${vertical ? 'vertical' : 'horizontal'} ${width}: box ${rects[0]!.width}x${rects[0]!.height}, distances ${distances.join(',')}, gap + allowance = ${expected}, ${distances.every((d) => Math.abs(d - expected) < 0.01) ? 'equal' : 'DIFFERENT'}`);
+      root.remove();
+    });
+  }
+}
+
+it('4: role and orientation through internals', async () => {
+  const root = await mount(`
+    <probe-toolbar aria-label="Horizontal toolbar" data-orientation="horizontal"><button>a</button></probe-toolbar>
+    <probe-toolbar aria-label="Vertical toolbar" data-orientation="vertical"><button>b</button></probe-toolbar>
+    <probe-toolbar aria-label="No orientation"><button>c</button></probe-toolbar>
+  `);
+  if (server.browser === 'chromium') {
+    const tree = await commands.readAccessibilityTree('#probe');
+    const show = (n: typeof tree): string => `${n.role} "${n.name}" orientation=${String(n.properties['orientation'] ?? '-')}`;
+    out.push(`${server.browser} 4: ${tree.children.map(show).join('; ')}`);
+  } else {
+    const els = [...root.querySelectorAll('probe-toolbar')];
+    out.push(`${server.browser} 4: tree not read; role attribute ${els.map((e) => e.getAttribute('role') ?? 'none').join(',')}`);
+  }
+  root.remove();
+});
