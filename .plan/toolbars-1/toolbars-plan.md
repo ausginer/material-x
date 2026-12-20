@@ -1,6 +1,6 @@
 # Toolbars: `mx-docked-toolbar` and `mx-floating-toolbar` — plan
 
-**Status: decided as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), with one question for the owner, [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll). Ready for an implementer once Q1 is answered: under its recommended answer, (a), nothing below changes.** Written by the architect on 2026-12-20, on the coordinator's task for #882, on `material-x/toolbars-1` from `main` at `5890ad549`. It is unit N7 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), a member of #481 and of #420. Where the decisions and this plan differ, the decisions govern. Size: large.
+**Status: decided as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), and the owner answered its question [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll) (a) on 2026-12-20: this unit doesn't hide the toolbars on scroll, and a later unit plans hiding on scroll for the toolbars and the flexible app bars together. Nothing below changes. Ready for an implementer, starting with the probe [P-1](#the-probe-that-comes-first).** Written by the architect on 2026-12-20, on the coordinator's task for #882, on `material-x/toolbars-1` from `main` at `5890ad549`. It is unit N7 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), a member of #481 and of #420. Where the decisions and this plan differ, the decisions govern. Size: large.
 
 The implementation waits for the site's units, which have priority. Nothing in this plan depends on them.
 
@@ -41,7 +41,7 @@ The implementation waits for the site's units, which have priority. Nothing in t
 #481 asks the architect to plan what its members share first. The [navigation report](../navigation-1/navigation-report.md#what-the-members-share) found the toolbar shares roving focus with tabs, which [`repo:RD-111`](../decisions/RD-111.md) built. This unit adds:
 
 - **Nothing with the bar and the rail.** A toolbar holds no navigation item. A page shows a toolbar or a navigation bar, never both, and puts a vertical floating toolbar opposite a rail. Both are the page's layout, which the documentation says.
-- **Hiding on scroll, with the flexible app bars (N8).** Material's docked and floating toolbars may move off screen as the page scrolls, and so may the medium and large flexible app bars. One mechanism serves the three, and [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll) recommends that it is planned once, for all of them, as a unit of its own.
+- **Hiding on scroll, with the flexible app bars (N8).** Material's docked and floating toolbars may move off screen as the page scrolls, and so may the medium and large flexible app bars. One mechanism serves the three, and it is planned once, for all of them, as a unit of its own: the owner's answer to [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll), (a), which also accepted that unit as a queue item.
 - **The button family's colour from a container,** which [`RD-199`](../decisions/RD-199.md) adds for the toolbars alone.
 
 ## The elements
@@ -83,7 +83,7 @@ The implementation waits for the site's units, which have priority. Nothing in t
 2. **One tab stop over the buttons that the toolbar holds** (`RD-198` property 3). Every other control in a toolbar, a connected group, a text field or the FAB among them, keeps its own tab stop and keys.
 3. **The toolbar holds its buttons for their tab stop** (`RD-198` property 4), through `RD-126`'s link.
 4. **The geometry is the sets'** (`RD-198` properties 5, 6, 11), with the docked toolbar's `arrangement` for the window size classes, and the spaces measured between the 48dp targets (property 8).
-5. **No scroll behaviour, no overflow and no position** (`RD-198` properties 5, 6, 9 and 10). Scroll behaviour is Q1.
+5. **No scroll behaviour, no overflow and no position** (`RD-198` properties 5, 6, 9 and 10). Scroll behaviour is a later unit, by the owner's answer to Q1.
 6. **A toolbar colours every button in it whose colour neither the button nor its group sets,** and its FAB, through inherited properties (`RD-199`).
 
 ## No prototype checkpoint
@@ -194,7 +194,7 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 The button family's and the FAB's element documentation gains the sentence of `RD-199` property 5.
 
-**The site** (`repo:RD-169` property 5, `repo:RD-172`): `'components/toolbars': ['mx-docked-toolbar', 'mx-floating-toolbar']` in `packages/site/src/components/elements.ts`, and a content entry `packages/site/src/components/content/toolbars.ts`: a summary, a preview, a playground whose subject is a floating toolbar with icon buttons and a FAB, the two colour sets' and the docked and floating sets' names, and accessibility notes on the keyboard, the name and the targets. The site's own `/spec/` toolbar stays in its container: moving it to a toolbar is the site's unit (`repo:RD-110` property 3).
+**The site** (`repo:RD-169` property 5, `repo:RD-172`): `'components/toolbars': ['mx-docked-toolbar', 'mx-floating-toolbar']` in `packages/site/src/components/elements.ts`, and a content entry `packages/site/src/components/content/toolbars.ts`: a summary, a preview, a playground whose subject is a floating toolbar with icon buttons and a FAB, the two colour sets' and the docked and floating sets' names, and accessibility notes on the keyboard, the name and the targets. The site's own `/spec/` toolbar stays in its container: moving it to a toolbar is the site's unit (`repo:RD-110` property 3), after this unit merges. The owner accepted that unit as a queue item on 2026-12-20.
 
 ## Work
 
@@ -232,6 +232,8 @@ Material lets a docked toolbar stay on screen or move off it as the page scrolls
 - **(c) (b), and the floating toolbar's collapse into its FAB.**
 
 **Recommendation: (a).** Hiding on scroll is optional in Material, and the same behaviour in three components is one mechanism, as #481 asks the architect to plan first. It needs its own decisions: which scroller, how far a scroll moves before the toolbar moves, and what focus inside a hidden toolbar does. (c) is a Compose behaviour that Material's page doesn't state for the web.
+
+**The owner's answer: (a),** on 2026-12-20. This unit doesn't hide the toolbars on scroll, and `RD-198` property 9 stands as written. The owner accepted two queue items with it: the unit that plans hiding on scroll for the docked and floating toolbars and the flexible app bars together, and the site's unit that moves `/spec/`'s toolbar to a toolbar after this unit merges. The coordinator opens their issues.
 
 ## Not read
 
