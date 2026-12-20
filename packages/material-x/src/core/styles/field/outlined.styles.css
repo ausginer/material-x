@@ -136,7 +136,7 @@
               var(--_leading-icon-gap, 0px)
           )
       )
-      calc(-1 * (var(--_field-height) / 2) - var(--_outline-width-max));
+      calc(-1 * (var(--_placement-height) / 2) - var(--_outline-width-max));
   }
 }
 
