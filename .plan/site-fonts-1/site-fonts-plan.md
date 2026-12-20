@@ -191,6 +191,28 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 - **The probe that confirms it,** committed in the unit's record: on the head with the scroll removed, and with material-x's style files that #866 changed at their text before #866, WebKit's first reading of #860 puts the heading about 98px too low. With those files as on the head, it puts the heading at its place.
 - **Stop and ask** when the probe doesn't confirm it, and the scroll stays meanwhile, or when a reading of #860 fails in an engine without the scroll.
 
+_The probe didn't confirm it. [The ruling on the end scroll](#the-ruling-on-the-end-scroll) replaces this ruling on #860._
+
+## The ruling on the end scroll
+
+**The scroll at the end of the wait is removed,** although [the probe](probes/scroll-cause.sh.txt) didn't confirm #858 as its cause ([report](site-fonts-report.md#860-the-end-scroll-stays-because-the-probe-doesnt-confirm-858)). On #804 r9, #767 r4 and #860 r1. Ruled by the architect on 2026-12-20, on the coordinator's task, at `7c67ab13a`. It doesn't change `RD-183`, `RD-185` or a finding's body.
+
+- **No reading on this head needs the scroll, in any engine.** Without it, #860's first reading passes in Chromium and Firefox, as the report read on the merged head, and in WebKit in 3 of 3 repeats, with material-x's style files as on the head and also with #866's six files at their text before #866 ([output](checks/scroll-cause.txt)). The reading of a reload doesn't need it either, because the scroll is what undid the restored place in `recheck-3`.
+- **WebKit keeps the heading at its place by itself now, and not because `load` comes right after the fonts.** The architect's [probe](probes/load-gap.ts.txt) held the icon font, which delays `load` and isn't in the wait, until 4 s. Without the scroll, the heading was at 64 or 65 against 64 in the first frame after the wait, and at 64 500 ms later, before `load`, in 3 of 3 repeats ([output](checks/load-gap.txt)). The scroll changed none of those numbers. So an icon font that comes after the text fonts, as on a slow connection, leaves no gap that only the scroll covers. A script after them wasn't read.
+- **A scroll that no reading needs is machinery** ([`CONTRIBUTING.md` §16](../../CONTRIBUTING.md#16-prefer-deleting-machinery-over-rebasing-syntax)), as the previous ruling said. It is about half of the wait's script, in the head of every page. Its first form was the fault of `recheck-3`, and its condition is tuned to Chromium's restore at `load`. A row that passes without it can't show that it still works, so a later change could break it unseen.
+- **#860's row stays as it is, and it guards the property.** It reads WebKit in each CI run of the rows, so a change that brings back the fault of `415609e70` and `d2c33ac38` fails its own run, and that change repairs it with its cause in hand. The first reading has no fault on this head: removing code fails it only when WebKit keeps a scroll made in the fallback fonts again. The report says so, and doesn't make one up.
+- **The cause of the earlier failures isn't known.** The previous ruling was wrong that only the icon check and the scroll's condition had changed in the site's sources since `d2c33ac38`. The merges of `origin/main` at `9b7c00b69` and `5c64f8214` changed 24 files in `packages/site/src`, among them `/spec/`'s own sources and the theme's scripts in the head. It was also wrong that WebKit's place comes from its scroll to the target at `load`: the probe reads it before `load`. Left: one of those changes, a change of material-x beyond #866's six style files, or a reading that no longer reproduces at `d2c33ac38` itself.
+- **Rejected: keep the scroll as insurance.** It covers a fault that no reading on this head shows, and nothing would keep it true.
+- **Rejected: bisect the merges before ruling.** It costs a build of material-x and the site for each step, and the ruling doesn't depend on it. The row finds the cause if the fault comes back.
+
+**What the repair holds:**
+
+1. The wait's script has no scroll at its end, and nothing that only the scroll used: the listeners of the visitor's input and of `scroll`, and their state. Its comment no longer names #860.
+2. #860's row is unchanged, and both of its readings pass in Chromium. The report also gives `fonts.node.test.ts` in Firefox and WebKit on the final form.
+3. No fault of the row is owed for item 1. The report says that #860's rows pass with the scroll as at `7c67ab13a` and without it.
+
+**Stop and ask** when a reading of #860 fails in an engine without the scroll.
+
 ## Measures for the report
 
 The report gives, gzipped, the HTML of Home and `/spec/` before and after. The throwaway build added about 6.4 kB to each page: 1.8 kB for the fonts' rules and the wait, and 4.6 kB for the indicator. Home grew from 33.4 kB to 39.9 kB, and `/spec/` from 17.3 kB to 23.7 kB. It also gives the scripts, which grew by about 4.5 kB, the icon font's size, and the time of the new rows in each engine's job.
