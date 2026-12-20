@@ -1,0 +1,437 @@
+# The architect's readings for #804's Q1, 2026-12-16, of the site's build at 4f53bc042, made that day
+# in a fresh worktree, with 136 cases an engine. probes/font-wait.ts.txt, run from packages/site.
+# Two local servers stand in for the site and for Google's font hosts, with Google's real files and
+# cache headers, and share a modelled connection: fast is 20 ms and 50 Mbit/s, slow 150 ms and
+# 1.6 Mbit/s, very slow 400 ms and 0.4 Mbit/s. The loader is a plain spinner, not mx-loading-indicator.
+# A line: the engine, the page and the window's width, the case, the form, the machine's load when
+# the case ended, and then, in ms from the navigation: the first paint, the first frame that shows
+# the page's text, the time for which the page waited, the largest move in px of an element of <main>
+# in the first 900px in each load, and the last frame that moved one by more than 8px. "heading" is the
+# width of a test line: 1881 in Roboto Flex (1753 in WebKit), 1684 in Arial, 1851 in the fitted face.
+# With scripts off, the last move's time and the test line aren't read.
+# held: Google never answers. files held: the style sheets come and the font files never do.
+# repeat: a second page within 10 minutes. next day: a second page once the site's and Google's
+# style sheets have to be asked for again.
+
+# chromium size-adjust of the fitted faces {"flex":110,"r400":99.9,"r500":100.7,"r700":94.2,"mono":100}
+# chromium files 4 bytes {"Roboto":43136,"Roboto Flex":84764,"Roboto Mono":12680,"Material Symbols Outlined":8248} fonts.css gzipped 152615 own rules gzipped 1999
+# index.html gzipped 34175 own 35916 in the CSS 33752 in each page 186815
+# spec/index.html gzipped 17535 own 19269 in the CSS 17126 in each page 170148
+chromium | / 412 | fast | today | load 7 | first paint 252 | content 252 | waited 0 | moves 41/41/41px | last jump 338 | heading 1881/1881/1881
+chromium | / 412 | fast | a fitted | load 7 | first paint 248 | content 248 | waited 0 | moves -2/-2/-2px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | a fitted, by a script | load 8 | first paint 288 | content 288 | waited 0 | moves -2/-2/-2px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | b optional | load 8 | first paint 276 | content 276 | waited 0 | moves 0/0/0px | last jump never | heading 1684/1684/1684
+chromium | / 412 | fast | idea as said | load 8 | first paint 224 | content 307 | waited 116 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | idea at best | load 8 | first paint 304 | content 290 | waited 143 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | own, no wait | load 9 | first paint 260 | content 260 | waited 0 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | own, fitted | load 9 | first paint 244 | content 244 | waited 0 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | own, indicator | load 9 | first paint 208 | content 208 | waited 0 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+chromium | / 412 | fast | own, in the CSS | load 9 | first paint 224 | content 244 | waited 0 | moves 41/41/-1px | last jump 265 | heading 1881/1881/1881
+chromium | / 412 | fast | own, in each page | load 8 | first paint 200 | content 200 | waited 0 | moves 41/41/41px | last jump 229 | heading 1881/1881/1881
+chromium | / 412 | slow | today | load 9 | first paint 1304 | content 1304 | waited 0 | moves 41/41px | last jump 2351 | heading 1881/1881
+chromium | / 412 | slow | a fitted | load 9 | first paint 1288 | content 1288 | waited 0 | moves -2/-2px | last jump never | heading 1881/1881
+chromium | / 412 | slow | a fitted, by a script | load 9 | first paint 1364 | content 1364 | waited 0 | moves -2/-2px | last jump never | heading 1881/1881
+chromium | / 412 | slow | b optional | load 8 | first paint 1308 | content 1308 | waited 0 | moves 0/0px | last jump never | heading 1684/1684
+chromium | / 412 | slow | idea as said | load 8 | first paint 1284 | content 2351 | waited 1100 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | slow | idea at best | load 8 | first paint 1040 | content 2160 | waited 1334 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | slow | own, no wait | load 7 | first paint 1336 | content 1336 | waited 0 | moves 41/41px | last jump 1773 | heading 1881/1881
+chromium | / 412 | slow | own, fitted | load 7 | first paint 1276 | content 1276 | waited 0 | moves -1/-1px | last jump never | heading 1881/1881
+chromium | / 412 | slow | own, indicator | load 6 | first paint 1440 | content 1748 | waited 496 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | slow | own, in the CSS | load 6 | first paint 1716 | content 1716 | waited 0 | moves 41/41px | last jump 1742 | heading 1881/1881
+chromium | / 412 | fast, repeat | today | load 6 | first paint 200 | content 200 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | slow | own, in each page | load 6 | first paint 1616 | content 1616 | waited 0 | moves 41/41px | last jump 1647 | heading 1881/1881
+chromium | / 412 | fast, repeat | a fitted | load 5 | first paint 196 | content 196 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | a fitted, by a script | load 5 | first paint 176 | content 176 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | b optional | load 5 | first paint 200 | content 200 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | idea as said | load 5 | first paint 184 | content 184 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | idea at best | load 5 | first paint 224 | content 224 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | own, no wait | load 5 | first paint 188 | content 188 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | own, fitted | load 5 | first paint 188 | content 188 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | own, indicator | load 5 | first paint 236 | content 236 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | own, in the CSS | load 5 | first paint 148 | content 148 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | fast, repeat | own, in each page | load 5 | first paint 164 | content 164 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | / 412 | slow, next day | today | load 5 | first paint 840 | content 840 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | a fitted | load 5 | first paint 844 | content 844 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | a fitted, by a script | load 5 | first paint 872 | content 872 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | b optional | load 5 | first paint 908 | content 908 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | idea as said | load 5 | first paint 856 | content 856 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | idea at best | load 5 | first paint 864 | content 864 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | own, no wait | load 5 | first paint 988 | content 988 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | own, fitted | load 5 | first paint 1080 | content 1080 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | own, indicator | load 5 | first paint 992 | content 992 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, next day | own, in the CSS | load 5 | first paint 840 | content 840 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, refused | today | load 5 | first paint 152 | content 152 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | slow, next day | own, in each page | load 5 | first paint 1616 | content 1616 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, refused | a fitted | load 5 | first paint 192 | content 192 | waited 0 | moves 0px | last jump never | heading 1851
+chromium | / 412 | fast, refused | a fitted, by a script | load 5 | first paint 168 | content 168 | waited 0 | moves 0px | last jump never | heading 1851
+chromium | / 412 | fast, refused | b optional | load 5 | first paint 152 | content 152 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, refused | idea as said | load 5 | first paint 200 | content 200 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, refused | idea at best | load 5 | first paint 196 | content 196 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, refused | own, no wait | load 5 | first paint 216 | content 216 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, refused | own, fitted | load 5 | first paint 192 | content 192 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, refused | own, indicator | load 4 | first paint 220 | content 220 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, refused | own, in the CSS | load 4 | first paint 224 | content 224 | waited 0 | moves 41px | last jump 226 | heading 1881
+chromium | / 412 | fast, refused | own, in each page | load 4 | first paint 208 | content 208 | waited 0 | moves 41px | last jump 220 | heading 1881
+chromium | / 412 | fast, held | today | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, held | a fitted | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1851
+chromium | / 412 | fast, held | a fitted, by a script | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held | b optional | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, held | idea as said | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, held | idea at best | load 4 | first paint 360 | content 3130 | waited 2952 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, held | own, no wait | load 4 | first paint 204 | content 204 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, held | own, fitted | load 4 | first paint 212 | content 212 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, held | own, indicator | load 4 | first paint 200 | content 200 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | fast, held | own, in the CSS | load 5 | first paint 232 | content 232 | waited 0 | moves 41px | last jump 247 | heading 1881
+chromium | / 412 | fast, held | own, in each page | load 5 | first paint 196 | content 196 | waited 0 | moves 41px | last jump 235 | heading 1881
+chromium | / 412 | fast, files held | today | load 5 | first paint 264 | content 264 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, files held | a fitted | load 5 | first paint 224 | content 224 | waited 0 | moves 0px | last jump never | heading 1851
+chromium | / 412 | fast, files held | a fitted, by a script | load 5 | first paint 272 | content 272 | waited 0 | moves 0px | last jump never | heading 1851
+chromium | / 412 | fast, files held | b optional | load 5 | first paint 244 | content 244 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, files held | idea as said | load 5 | first paint 208 | content never | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, files held | idea at best | load 5 | first paint 364 | content 3130 | waited 2936 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, files held | own, no wait | load 5 | first paint 320 | content 320 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, files held | own, fitted | load 5 | first paint 304 | content 304 | waited 0 | moves 0px | last jump never | heading 1851
+chromium | / 412 | fast, files held | own, indicator | load 4 | first paint 432 | content 3140 | waited 2879 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, files held | own, in the CSS | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held | own, in each page | load 4 | first paint 192 | content 192 | waited 0 | moves 41px | last jump 208 | heading 1881
+chromium | /spec/ 1280 | fast | today | load 4 | first paint 252 | content 252 | waited 0 | moves 97/97px | last jump 280 | heading 1881/1881
+chromium | /spec/ 1280 | fast | a fitted | load 4 | first paint 292 | content 292 | waited 0 | moves -3/-3px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | a fitted, by a script | load 6 | first paint 284 | content 284 | waited 0 | moves -3/-3px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | b optional | load 6 | first paint 512 | content 512 | waited 0 | moves 0/0px | last jump never | heading 1684/1684
+chromium | /spec/ 1280 | fast | idea as said | load 6 | first paint 480 | content 555 | waited 89 | moves 0/0px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | idea at best | load 6 | first paint 368 | content 342 | waited 148 | moves 0/0px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | own, no wait | load 6 | first paint 216 | content 216 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | own, fitted | load 6 | first paint 244 | content 244 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | own, indicator | load 5 | first paint 212 | content 212 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+chromium | /spec/ 1280 | fast | own, in the CSS | load 5 | first paint 236 | content 236 | waited 0 | moves 0/97px | last jump 196 | heading 1881/1881
+chromium | /spec/ 1280 | fast | own, in each page | load 5 | first paint 212 | content 212 | waited 0 | moves 97/97px | last jump 211 | heading 1881/1881
+chromium | /spec/ 1280 | slow | today | load 5 | first paint 1296 | content 1296 | waited 0 | moves 97px | last jump 1725 | heading 1881
+chromium | /spec/ 1280 | slow | a fitted | load 6 | first paint 1296 | content 1296 | waited 0 | moves -3px | last jump never | heading 1881
+chromium | /spec/ 1280 | slow | a fitted, by a script | load 6 | first paint 1316 | content 1316 | waited 0 | moves -3px | last jump never | heading 1881
+chromium | /spec/ 1280 | slow | b optional | load 6 | first paint 1276 | content 1276 | waited 0 | moves 0px | last jump never | heading 1684
+chromium | /spec/ 1280 | slow | idea as said | load 6 | first paint 1308 | content 2209 | waited 920 | moves 0px | last jump never | heading 1881
+chromium | /spec/ 1280 | slow | idea at best | load 6 | first paint 1028 | content 2136 | waited 1305 | moves 0px | last jump never | heading 1881
+chromium | /spec/ 1280 | slow | own, no wait | load 6 | first paint 960 | content 960 | waited 0 | moves 97px | last jump 1111 | heading 1881
+chromium | /spec/ 1280 | slow | own, fitted | load 6 | first paint 992 | content 992 | waited 0 | moves -3px | last jump never | heading 1881
+chromium | /spec/ 1280 | slow | own, indicator | load 6 | first paint 1156 | content 1748 | waited 768 | moves 0px | last jump never | heading 1881
+chromium | /spec/ 1280 | slow | own, in the CSS | load 6 | first paint 1660 | content 1660 | waited 0 | moves 97px | last jump 1657 | heading 1881
+chromium | /spec/ 1280 | slow | own, in each page | load 6 | first paint 1788 | content 1821 | waited 0 | moves 0px | last jump never | heading 1881
+chromium | / 412 | slow, scripts off | today | load 6 | first paint 1352 | content 1352 | waited 0 | moves 82px | last jump never | heading 
+chromium | / 412 | slow, scripts off | a fitted | load 6 | first paint 1284 | content 1284 | waited 0 | moves -2px | last jump never | heading 
+chromium | / 412 | slow, scripts off | a fitted, by a script | load 6 | first paint 1288 | content 1288 | waited 0 | moves -2px | last jump never | heading 
+chromium | / 412 | slow, scripts off | b optional | load 6 | first paint 1336 | content 1336 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | slow, scripts off | idea as said | load 6 | first paint 1324 | content 1324 | waited 0 | moves 82px | last jump never | heading 
+chromium | / 412 | slow, scripts off | idea at best | load 6 | first paint 1292 | content 1292 | waited 0 | moves 82px | last jump never | heading 
+chromium | / 412 | slow, scripts off | own, no wait | load 6 | first paint 1248 | content 1248 | waited 0 | moves 82px | last jump never | heading 
+chromium | / 412 | slow, scripts off | own, fitted | load 6 | first paint 1240 | content 1240 | waited 0 | moves -1px | last jump never | heading 
+chromium | / 412 | slow, scripts off | own, indicator | load 6 | first paint 1244 | content 1244 | waited 0 | moves 82px | last jump never | heading 
+chromium | / 412 | slow, scripts off | own, in the CSS | load 10 | first paint 2064 | content 2064 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | slow, scripts off | own, in each page | load 10 | first paint 2580 | content 2580 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | today | load 12 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | a fitted | load 12 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | a fitted, by a script | load 14 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | b optional | load 14 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | idea as said | load 16 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | idea at best | load 16 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | own, no wait | load 18 | first paint 608 | content 608 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | own, fitted | load 18 | first paint 504 | content 504 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | own, indicator | load 18 | first paint 432 | content 432 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | own, in the CSS | load 19 | first paint 488 | content 488 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, held, scripts off | own, in each page | load 19 | first paint 576 | content 576 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | today | load 20 | first paint 460 | content 460 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | a fitted | load 20 | first paint 472 | content 472 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | a fitted, by a script | load 23 | first paint 552 | content 552 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | b optional | load 23 | first paint 724 | content 724 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | idea as said | load 23 | first paint 624 | content 624 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | idea at best | load 25 | first paint 508 | content 508 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | own, no wait | load 25 | first paint 860 | content 860 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | own, fitted | load 27 | first paint 812 | content 812 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | own, indicator | load 27 | first paint 820 | content 820 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | own, in the CSS | load 27 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | fast, files held, scripts off | own, in each page | load 27 | first paint 456 | content 456 | waited 0 | moves 0px | last jump never | heading 
+chromium | / 412 | very slow | today | load 31 | first paint 3652 | content 3652 | waited 0 | moves 41px | last jump 7656 | heading 1881
+chromium | / 412 | very slow | idea at best | load 31 | first paint 2744 | content 4952 | waited 2497 | moves 0px | last jump never | heading 1684
+chromium | / 412 | very slow | own, indicator | load 25 | first paint 3764 | content 4786 | waited 1124 | moves 0px | last jump never | heading 1684
+chromium | / 412 | fast, held | today | load 14 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+
+# firefox size-adjust of the fitted faces {"flex":110,"r400":99.9,"r500":100.7,"r700":94.2,"mono":100}
+# firefox files 4 bytes {"Roboto":43136,"Roboto Flex":84764,"Roboto Mono":12680,"Material Symbols Outlined":8248} fonts.css gzipped 152615 own rules gzipped 1999
+# index.html gzipped 34175 own 35916 in the CSS 33752 in each page 186815
+# spec/index.html gzipped 17535 own 19269 in the CSS 17126 in each page 170148
+firefox | / 412 | fast | today | load 8 | first paint 370 | content 370 | waited 0 | moves 41/41/41px | last jump 591 | heading 1881/1881/1881
+firefox | / 412 | fast | a fitted | load 8 | first paint 441 | content 441 | waited 0 | moves 41/41/41px | last jump 635 | heading 1881/1881/1881
+firefox | / 412 | fast | a fitted, by a script | load 8 | first paint 455 | content 455 | waited 0 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+firefox | / 412 | fast | b optional | load 8 | first paint 369 | content 369 | waited 0 | moves -41/0/41px | last jump 528 | heading 1590/1684/1881
+firefox | / 412 | fast | idea as said | load 9 | first paint 562 | content 678 | waited 242 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+firefox | / 412 | fast | idea at best | load 9 | first paint 444 | content 554 | waited 339 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+firefox | / 412 | fast | own, no wait | load 9 | first paint 301 | content 301 | waited 0 | moves 41/41/0px | last jump 367 | heading 1881/1881/1881
+firefox | / 412 | fast | own, fitted | load 9 | first paint 257 | content 257 | waited 0 | moves 41/41/0px | last jump 321 | heading 1881/1881/1881
+firefox | / 412 | fast | own, indicator | load 8 | first paint 475 | content 474 | waited 104 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+firefox | / 412 | fast | own, in the CSS | load 8 | first paint 282 | content 282 | waited 0 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+firefox | / 412 | fast | own, in each page | load 9 | first paint 238 | content 238 | waited 0 | moves 0/0/0px | last jump never | heading 1881/1881/1881
+firefox | / 412 | slow | today | load 9 | first paint 1338 | content 1338 | waited 0 | moves 41/41px | last jump 2220 | heading 1881/1881
+firefox | / 412 | slow | a fitted | load 9 | first paint 1364 | content 1364 | waited 0 | moves 41/41px | last jump 2276 | heading 1881/1881
+firefox | / 412 | slow | a fitted, by a script | load 8 | first paint 1457 | content 1457 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | slow | b optional | load 8 | first paint 1420 | content 1420 | waited 0 | moves 0/0px | last jump never | heading 1684/1684
+firefox | / 412 | slow | idea as said | load 8 | first paint 1326 | content 2194 | waited 918 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | slow | idea at best | load 7 | first paint 1214 | content 2701 | waited 1697 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | slow | own, no wait | load 7 | first paint 1200 | content 1200 | waited 0 | moves 41/41px | last jump 1812 | heading 1881/1881
+firefox | / 412 | slow | own, fitted | load 6 | first paint 1157 | content 1157 | waited 0 | moves 41/41px | last jump 1780 | heading 1881/1881
+firefox | / 412 | slow | own, indicator | load 6 | first paint 1327 | content 1773 | waited 659 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | slow | own, in the CSS | load 6 | first paint 2080 | content 2080 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | today | load 5 | first paint 247 | content 247 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | slow | own, in each page | load 5 | first paint 1669 | content 1669 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | a fitted | load 5 | first paint 227 | content 227 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | a fitted, by a script | load 5 | first paint 256 | content 256 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | b optional | load 5 | first paint 222 | content 222 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | idea as said | load 5 | first paint 263 | content 263 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | idea at best | load 5 | first paint 255 | content 255 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | own, no wait | load 5 | first paint 219 | content 219 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | own, fitted | load 5 | first paint 192 | content 192 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | own, indicator | load 5 | first paint 180 | content 180 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | own, in the CSS | load 5 | first paint 394 | content 394 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | fast, repeat | own, in each page | load 5 | first paint 240 | content 240 | waited 0 | moves 0/0px | last jump never | heading 1881/1881
+firefox | / 412 | slow, next day | today | load 5 | first paint 868 | content 868 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | a fitted | load 5 | first paint 895 | content 895 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | a fitted, by a script | load 5 | first paint 880 | content 880 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | b optional | load 5 | first paint 1020 | content 1020 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | idea as said | load 5 | first paint 888 | content 888 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | idea at best | load 5 | first paint 872 | content 872 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | own, no wait | load 5 | first paint 1011 | content 1011 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | own, fitted | load 5 | first paint 1006 | content 1006 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | own, indicator | load 4 | first paint 1010 | content 1010 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | slow, next day | own, in the CSS | load 4 | first paint 860 | content 860 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, refused | today | load 4 | first paint 230 | content 230 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, refused | a fitted | load 4 | first paint 244 | content 244 | waited 0 | moves 0px | last jump never | heading 1851
+firefox | / 412 | slow, next day | own, in each page | load 4 | first paint 1650 | content 1650 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, refused | a fitted, by a script | load 4 | first paint 221 | content 221 | waited 0 | moves 0px | last jump never | heading 1851
+firefox | / 412 | fast, refused | b optional | load 4 | first paint 254 | content 254 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, refused | idea as said | load 4 | first paint 224 | content 224 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, refused | idea at best | load 4 | first paint 206 | content 205 | waited 55 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, refused | own, no wait | load 4 | first paint 228 | content 228 | waited 0 | moves 41px | last jump 258 | heading 1881
+firefox | / 412 | fast, refused | own, fitted | load 4 | first paint 211 | content 211 | waited 0 | moves 41px | last jump 248 | heading 1881
+firefox | / 412 | fast, refused | own, indicator | load 4 | first paint 301 | content 300 | waited 92 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, refused | own, in the CSS | load 4 | first paint 244 | content 244 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, refused | own, in each page | load 4 | first paint 243 | content 243 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, held | today | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, held | a fitted | load 5 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1851
+firefox | / 412 | fast, held | a fitted, by a script | load 5 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held | b optional | load 5 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, held | idea as said | load 5 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, held | idea at best | load 5 | first paint 367 | content 3167 | waited 3017 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, held | own, no wait | load 5 | first paint 215 | content 215 | waited 0 | moves 41px | last jump 261 | heading 1881
+firefox | / 412 | fast, held | own, fitted | load 5 | first paint 254 | content 254 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, held | own, indicator | load 5 | first paint 281 | content 280 | waited 109 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, held | own, in the CSS | load 5 | first paint 315 | content 315 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, held | own, in each page | load 5 | first paint 211 | content 211 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | / 412 | fast, files held | today | load 4 | first paint 261 | content 261 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | a fitted | load 4 | first paint 300 | content 300 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | a fitted, by a script | load 4 | first paint 321 | content 321 | waited 0 | moves 0px | last jump never | heading 1851
+firefox | / 412 | fast, files held | b optional | load 4 | first paint 330 | content 330 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | idea as said | load 4 | first paint 274 | content never | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | idea at best | load 6 | first paint 358 | content 3153 | waited 3002 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | own, no wait | load 6 | first paint 381 | content 381 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | own, fitted | load 6 | first paint 443 | content 443 | waited 0 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | own, indicator | load 6 | first paint 382 | content 3133 | waited 2971 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, files held | own, in the CSS | load 6 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held | own, in each page | load 5 | first paint 205 | content 205 | waited 0 | moves 0px | last jump never | heading 1881
+firefox | /spec/ 1280 | fast | today | load 5 | first paint 241 | content 241 | waited 0 | moves 60/60px | last jump 282 | heading 1881/1881
+firefox | /spec/ 1280 | fast | a fitted | load 5 | first paint 272 | content 272 | waited 0 | moves 60/60px | last jump 299 | heading 1881/1881
+firefox | /spec/ 1280 | fast | a fitted, by a script | load 5 | first paint 285 | content 285 | waited 0 | moves 60/60px | last jump 326 | heading 1881/1881
+firefox | /spec/ 1280 | fast | b optional | load 5 | first paint 288 | content 288 | waited 0 | moves 60/60px | last jump 320 | heading 1881/1881
+firefox | /spec/ 1280 | fast | idea as said | load 5 | first paint 302 | content 414 | waited 219 | moves -1/0px | last jump never | heading 1881/1881
+firefox | /spec/ 1280 | fast | idea at best | load 6 | first paint 304 | content 303 | waited 158 | moves -1/-1px | last jump never | heading 1881/1881
+firefox | /spec/ 1280 | fast | own, no wait | load 6 | first paint 202 | content 202 | waited 0 | moves 60/60px | last jump 214 | heading 1881/1881
+firefox | /spec/ 1280 | fast | own, fitted | load 6 | first paint 202 | content 202 | waited 0 | moves 60/60px | last jump 226 | heading 1881/1881
+firefox | /spec/ 1280 | fast | own, indicator | load 6 | first paint 220 | content 226 | waited 77 | moves 0/0px | last jump never | heading 1881/1881
+firefox | /spec/ 1280 | fast | own, in the CSS | load 6 | first paint 281 | content 281 | waited 0 | moves 1/1px | last jump never | heading 1881/1881
+firefox | /spec/ 1280 | fast | own, in each page | load 6 | first paint 373 | content 373 | waited 0 | moves 1/0px | last jump never | heading 1881/1881
+firefox | /spec/ 1280 | slow | today | load 6 | first paint 1335 | content 1335 | waited 0 | moves 60px | last jump 1719 | heading 1881
+firefox | /spec/ 1280 | slow | a fitted | load 6 | first paint 1336 | content 1336 | waited 0 | moves 60px | last jump 1734 | heading 1881
+firefox | /spec/ 1280 | slow | a fitted, by a script | load 6 | first paint 1331 | content 1331 | waited 0 | moves 60px | last jump 1757 | heading 1881
+firefox | /spec/ 1280 | slow | b optional | load 6 | first paint 1332 | content 1332 | waited 0 | moves -1px | last jump never | heading 1684
+firefox | /spec/ 1280 | slow | idea as said | load 6 | first paint 1302 | content 2179 | waited 901 | moves 0px | last jump never | heading 1881
+firefox | /spec/ 1280 | slow | idea at best | load 6 | first paint 1019 | content 2311 | waited 1488 | moves 0px | last jump never | heading 1881
+firefox | /spec/ 1280 | slow | own, no wait | load 6 | first paint 993 | content 993 | waited 0 | moves 60px | last jump 1128 | heading 1881
+firefox | /spec/ 1280 | slow | own, fitted | load 6 | first paint 977 | content 977 | waited 0 | moves 60px | last jump 1111 | heading 1881
+firefox | /spec/ 1280 | slow | own, indicator | load 6 | first paint 1160 | content 1768 | waited 807 | moves 0px | last jump never | heading 1881
+firefox | /spec/ 1280 | slow | own, in the CSS | load 6 | first paint 1899 | content 1899 | waited 0 | moves 1px | last jump never | heading 1881
+firefox | /spec/ 1280 | slow | own, in each page | load 6 | first paint 1602 | content 1602 | waited 0 | moves 1px | last jump never | heading 1881
+firefox | / 412 | slow, scripts off | today | load 6 | first paint 1307 | content 1307 | waited 0 | moves 82px | last jump never | heading 
+firefox | / 412 | slow, scripts off | a fitted | load 6 | first paint 1320 | content 1320 | waited 0 | moves 41px | last jump never | heading 
+firefox | / 412 | slow, scripts off | a fitted, by a script | load 6 | first paint 1308 | content 1308 | waited 0 | moves 41px | last jump never | heading 
+firefox | / 412 | slow, scripts off | b optional | load 10 | first paint 2104 | content 2104 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | slow, scripts off | idea as said | load 12 | first paint 1582 | content 1582 | waited 0 | moves 82px | last jump never | heading 
+firefox | / 412 | slow, scripts off | idea at best | load 14 | first paint 2313 | content 2313 | waited 0 | moves 82px | last jump never | heading 
+firefox | / 412 | slow, scripts off | own, no wait | load 16 | first paint 1391 | content 1391 | waited 0 | moves 82px | last jump never | heading 
+firefox | / 412 | slow, scripts off | own, fitted | load 18 | first paint 1937 | content 1937 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | slow, scripts off | own, indicator | load 19 | first paint 1409 | content 1409 | waited 0 | moves 82px | last jump never | heading 
+firefox | / 412 | slow, scripts off | own, in the CSS | load 20 | first paint 2023 | content 2023 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | slow, scripts off | own, in each page | load 20 | first paint 1852 | content 1852 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | today | load 23 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | a fitted | load 23 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | a fitted, by a script | load 25 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | b optional | load 27 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | idea as said | load 27 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | idea at best | load 27 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | own, no wait | load 27 | first paint 469 | content 469 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | own, fitted | load 28 | first paint 431 | content 431 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | own, indicator | load 28 | first paint 530 | content 530 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | own, in the CSS | load 29 | first paint 496 | content 496 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, held, scripts off | own, in each page | load 29 | first paint 486 | content 486 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | today | load 30 | first paint 364 | content 364 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | a fitted | load 30 | first paint 374 | content 374 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | a fitted, by a script | load 31 | first paint 531 | content 531 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | b optional | load 31 | first paint 344 | content 344 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | idea as said | load 31 | first paint 815 | content 815 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | idea at best | load 31 | first paint 390 | content 390 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | own, no wait | load 30 | first paint 845 | content 845 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | own, fitted | load 30 | first paint 363 | content 363 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | own, indicator | load 29 | first paint 860 | content 860 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | own, in the CSS | load 29 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | fast, files held, scripts off | own, in each page | load 27 | first paint 288 | content 288 | waited 0 | moves 0px | last jump never | heading 
+firefox | / 412 | very slow | today | load 21 | first paint 3397 | content 3397 | waited 0 | moves 41px | last jump 6941 | heading 1881
+firefox | / 412 | very slow | idea at best | load 19 | first paint 2581 | content 4727 | waited 2343 | moves 0px | last jump never | heading 1684
+firefox | / 412 | very slow | own, indicator | load 15 | first paint 3747 | content 4723 | waited 1178 | moves 0px | last jump never | heading 1684
+firefox | / 412 | fast, held | today | load 8 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 1684
+
+# webkit size-adjust of the fitted faces {"flex":110,"r400":99.8,"r500":100.6,"r700":94.2,"mono":100}
+# webkit files 4 bytes {"Roboto":43136,"Roboto Flex":84764,"Roboto Mono":12680,"Material Symbols Outlined":8248} fonts.css gzipped 152615 own rules gzipped 1999
+# index.html gzipped 34175 own 35916 in the CSS 33752 in each page 186815
+# spec/index.html gzipped 17535 own 19269 in the CSS 17126 in each page 170148
+webkit | / 412 | fast | today | load 7 | first paint 489 | content 489 | waited 0 | moves 41/41/41px | last jump 719 | heading 1753/1753/1753
+webkit | / 412 | fast | a fitted | load 7 | first paint 540 | content 540 | waited 0 | moves 41/41/41px | last jump 823 | heading 1753/1753/1753
+webkit | / 412 | fast | a fitted, by a script | load 9 | first paint 322 | content 322 | waited 0 | moves 41/41/41px | last jump 741 | heading 1753/1753/1753
+webkit | / 412 | fast | b optional | load 9 | first paint 522 | content 522 | waited 0 | moves 41/41/41px | last jump 783 | heading 1753/1753/1753
+webkit | / 412 | fast | idea as said | load 9 | first paint 563 | content 791 | waited 213 | moves 0/0/0px | last jump never | heading 1753/1753/1753
+webkit | / 412 | fast | idea at best | load 9 | first paint 689 | content 884 | waited 542 | moves 0/0/0px | last jump never | heading 1753/1753/1753
+webkit | / 412 | fast | own, no wait | load 9 | first paint 187 | content 187 | waited 0 | moves 82/41/82px | last jump 417 | heading 1753/1753/1753
+webkit | / 412 | fast | own, fitted | load 9 | first paint 317 | content 317 | waited 0 | moves 41/41/41px | last jump 429 | heading 1753/1753/1753
+webkit | / 412 | fast | own, in the CSS | load 9 | first paint 242 | content 242 | waited 0 | moves 41/41/41px | last jump 401 | heading 1753/1753/1753
+webkit | / 412 | fast | own, indicator | load 9 | first paint 341 | content 341 | waited 147 | moves 0/0/0px | last jump never | heading 1753/1753/1753
+webkit | / 412 | fast | own, in each page | load 9 | first paint 243 | content 243 | waited 0 | moves 41/41/41px | last jump 475 | heading 1753/1753/1753
+webkit | / 412 | slow | today | load 9 | first paint 1681 | content 1681 | waited 0 | moves 41/41px | last jump 3051 | heading 1753/1753
+webkit | / 412 | slow | a fitted | load 8 | first paint 1504 | content 1504 | waited 0 | moves 41/41px | last jump 2742 | heading 1753/1753
+webkit | / 412 | slow | a fitted, by a script | load 9 | first paint 1451 | content 1451 | waited 0 | moves 41/41px | last jump 2769 | heading 1753/1753
+webkit | / 412 | slow | b optional | load 8 | first paint 1456 | content 1456 | waited 0 | moves 41/41px | last jump 2664 | heading 1753/1753
+webkit | / 412 | slow | idea as said | load 8 | first paint 1439 | content 2860 | waited 1421 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | slow | idea at best | load 8 | first paint 1050 | content 2435 | waited 1388 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | slow | own, no wait | load 7 | first paint 1391 | content 1391 | waited 0 | moves 41/41px | last jump 1802 | heading 1753/1753
+webkit | / 412 | slow | own, fitted | load 7 | first paint 1483 | content 1483 | waited 0 | moves 41/41px | last jump 2057 | heading 1753/1753
+webkit | / 412 | slow | own, indicator | load 6 | first paint 1337 | content 1933 | waited 676 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | slow | own, in the CSS | load 6 | first paint 1849 | content 1849 | waited 0 | moves 41/41px | last jump 2016 | heading 1753/1753
+webkit | / 412 | fast, repeat | today | load 6 | first paint 244 | content 244 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | slow | own, in each page | load 5 | first paint 1784 | content 1784 | waited 0 | moves 41/41px | last jump 1900 | heading 1753/1753
+webkit | / 412 | fast, repeat | a fitted | load 5 | first paint 165 | content 165 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | a fitted, by a script | load 5 | first paint 175 | content 175 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | b optional | load 5 | first paint 186 | content 186 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | idea as said | load 5 | first paint 158 | content 357 | waited 199 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | idea at best | load 5 | first paint 372 | content 372 | waited 78 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | own, no wait | load 5 | first paint 192 | content 192 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | own, fitted | load 5 | first paint 178 | content 178 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | own, indicator | load 5 | first paint 147 | content 147 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | own, in the CSS | load 5 | first paint 223 | content 223 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | fast, repeat | own, in each page | load 5 | first paint 251 | content 251 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | / 412 | slow, next day | today | load 5 | first paint 1396 | content 1396 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | a fitted | load 5 | first paint 1378 | content 1378 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | a fitted, by a script | load 5 | first paint 1290 | content 1290 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | b optional | load 5 | first paint 1351 | content 1351 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | idea as said | load 5 | first paint 1461 | content 1461 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | idea at best | load 5 | first paint 1036 | content 1750 | waited 735 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | own, no wait | load 5 | first paint 1102 | content 1102 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | own, fitted | load 5 | first paint 1057 | content 1057 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | own, indicator | load 5 | first paint 1056 | content 1056 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, next day | own, in the CSS | load 5 | first paint 975 | content 975 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | fast, refused | today | load 5 | first paint 284 | content 284 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | slow, next day | own, in each page | load 5 | first paint 1744 | content 1744 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | fast, refused | a fitted | load 5 | first paint 340 | content 340 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, refused | a fitted, by a script | load 4 | first paint 313 | content 313 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, refused | b optional | load 4 | first paint 308 | content 308 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, refused | idea as said | load 4 | first paint 174 | content 174 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, refused | idea at best | load 4 | first paint 306 | content 306 | waited 18 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, refused | own, no wait | load 4 | first paint 178 | content 178 | waited 0 | moves 41px | last jump 327 | heading 1753
+webkit | / 412 | fast, refused | own, fitted | load 4 | first paint 192 | content 192 | waited 0 | moves 41px | last jump 397 | heading 1753
+webkit | / 412 | fast, refused | own, indicator | load 4 | first paint 443 | content 443 | waited 266 | moves 0px | last jump never | heading 1753
+webkit | / 412 | fast, refused | own, in the CSS | load 4 | first paint 256 | content 256 | waited 0 | moves 41px | last jump 476 | heading 1753
+webkit | / 412 | fast, refused | own, in each page | load 4 | first paint 227 | content 227 | waited 0 | moves 41px | last jump 410 | heading 1753
+webkit | / 412 | fast, held | today | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 246
+webkit | / 412 | fast, held | a fitted | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 246
+webkit | / 412 | fast, held | a fitted, by a script | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held | b optional | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 246
+webkit | / 412 | fast, held | idea as said | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 246
+webkit | / 412 | fast, held | idea at best | load 4 | first paint 332 | content 3287 | waited 2985 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, held | own, no wait | load 4 | first paint 196 | content 196 | waited 0 | moves 41px | last jump 430 | heading 1753
+webkit | / 412 | fast, held | own, fitted | load 5 | first paint 195 | content 195 | waited 0 | moves 41px | last jump 450 | heading 1753
+webkit | / 412 | fast, held | own, indicator | load 5 | first paint 214 | content 214 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | fast, held | own, in the CSS | load 5 | first paint 250 | content 250 | waited 0 | moves 41px | last jump 468 | heading 1753
+webkit | / 412 | fast, held | own, in each page | load 5 | first paint 338 | content 338 | waited 0 | moves 41px | last jump 574 | heading 1753
+webkit | / 412 | fast, files held | today | load 5 | first paint 542 | content 542 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | a fitted | load 5 | first paint 447 | content 447 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | a fitted, by a script | load 5 | first paint 444 | content 444 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | b optional | load 5 | first paint 427 | content 427 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | idea as said | load 5 | first paint 410 | content never | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | idea at best | load 4 | first paint 433 | content 3241 | waited 2944 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | own, no wait | load 4 | first paint 311 | content 311 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | own, fitted | load 4 | first paint 188 | content 188 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | own, indicator | load 4 | first paint 358 | content 3249 | waited 3055 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, files held | own, in the CSS | load 4 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held | own, in each page | load 4 | first paint 241 | content 241 | waited 0 | moves 41px | last jump 430 | heading 1753
+webkit | /spec/ 1280 | fast | today | load 6 | first paint 751 | content 751 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | a fitted | load 6 | first paint 640 | content 640 | waited 0 | moves -4/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | a fitted, by a script | load 6 | first paint 498 | content 498 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | b optional | load 6 | first paint 338 | content 338 | waited 0 | moves 96/0px | last jump 434 | heading 1753/1753
+webkit | /spec/ 1280 | fast | idea as said | load 6 | first paint 401 | content 401 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | idea at best | load 5 | first paint 416 | content 515 | waited 268 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | own, no wait | load 5 | first paint 247 | content 247 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | own, fitted | load 5 | first paint 245 | content 245 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | own, indicator | load 5 | first paint 253 | content 253 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | own, in the CSS | load 5 | first paint 303 | content 303 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | fast | own, in each page | load 6 | first paint 261 | content 261 | waited 0 | moves 0/0px | last jump never | heading 1753/1753
+webkit | /spec/ 1280 | slow | today | load 6 | first paint 2236 | content 2236 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | a fitted | load 6 | first paint 2246 | content 2246 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | a fitted, by a script | load 6 | first paint 2319 | content 2319 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | b optional | load 6 | first paint 2253 | content 2253 | waited 0 | moves 0px | last jump never | heading 1684
+webkit | /spec/ 1280 | slow | idea as said | load 6 | first paint 2229 | content 2229 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | idea at best | load 6 | first paint 2169 | content 2169 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | own, no wait | load 6 | first paint 1775 | content 1775 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | own, fitted | load 6 | first paint 1769 | content 1769 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | own, indicator | load 6 | first paint 1771 | content 1771 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | own, in the CSS | load 6 | first paint 1789 | content 1789 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | /spec/ 1280 | slow | own, in each page | load 6 | first paint 2084 | content 2084 | waited 0 | moves 0px | last jump never | heading 1753
+webkit | / 412 | slow, scripts off | today | load 6 | first paint 1431 | content 1431 | waited 0 | moves 82px | last jump never | heading 
+webkit | / 412 | slow, scripts off | a fitted | load 6 | first paint 1600 | content 1600 | waited 0 | moves 41px | last jump never | heading 
+webkit | / 412 | slow, scripts off | a fitted, by a script | load 6 | first paint 1499 | content 1499 | waited 0 | moves 41px | last jump never | heading 
+webkit | / 412 | slow, scripts off | b optional | load 6 | first paint 1446 | content 1446 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | slow, scripts off | idea as said | load 6 | first paint 1468 | content 1468 | waited 0 | moves 82px | last jump never | heading 
+webkit | / 412 | slow, scripts off | idea at best | load 6 | first paint 1414 | content 1414 | waited 0 | moves 82px | last jump never | heading 
+webkit | / 412 | slow, scripts off | own, no wait | load 6 | first paint 1372 | content 1372 | waited 0 | moves 82px | last jump never | heading 
+webkit | / 412 | slow, scripts off | own, fitted | load 10 | first paint 1927 | content 1927 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | slow, scripts off | own, indicator | load 10 | first paint 1613 | content 1613 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | slow, scripts off | own, in the CSS | load 14 | first paint 2302 | content 2302 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | slow, scripts off | own, in each page | load 14 | first paint 2223 | content 2223 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | today | load 16 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | a fitted | load 16 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | a fitted, by a script | load 18 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | b optional | load 18 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | idea as said | load 19 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | idea at best | load 19 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | own, no wait | load 20 | first paint 564 | content 564 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | own, fitted | load 20 | first paint 793 | content 793 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | own, indicator | load 23 | first paint 781 | content 781 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | own, in the CSS | load 23 | first paint 838 | content 838 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, held, scripts off | own, in each page | load 25 | first paint 1121 | content 1121 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | today | load 25 | first paint 989 | content 989 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | a fitted | load 27 | first paint 1475 | content 1475 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | a fitted, by a script | load 27 | first paint 1494 | content 1494 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | b optional | load 27 | first paint 832 | content 832 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | idea as said | load 27 | first paint 1006 | content 1006 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | idea at best | load 28 | first paint 856 | content 856 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | own, no wait | load 28 | first paint 826 | content 826 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | own, fitted | load 29 | first paint 1027 | content 1027 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | own, indicator | load 29 | first paint 905 | content 905 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | own, in the CSS | load 29 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | fast, files held, scripts off | own, in each page | load 30 | first paint 736 | content 736 | waited 0 | moves 0px | last jump never | heading 
+webkit | / 412 | very slow | today | load 29 | first paint 3984 | content 3984 | waited 0 | moves 41px | last jump 8214 | heading 1753
+webkit | / 412 | very slow | idea at best | load 29 | first paint 3001 | content 5055 | waited 2055 | moves 0px | last jump never | heading 1684
+webkit | / 412 | very slow | own, indicator | load 22 | first paint 3756 | content 4805 | waited 1109 | moves 0px | last jump never | heading 1684
+webkit | / 412 | fast, held | today | load 12 | first paint never | content never | waited 0 | moves 0px | last jump never | heading 246

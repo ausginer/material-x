@@ -15,7 +15,7 @@ const entry: ContentEntry = {
   <mx-button color="text">Details</mx-button>
 </mx-card>`,
   },
-  absences: { variant: 'Filled' },
+  defaults: { variant: 'filled' },
   tokenSets: ['md.comp.outlined-card'],
   accessibility: [
     {

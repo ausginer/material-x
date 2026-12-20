@@ -1,0 +1,24 @@
+# probes/load-gap.ts.txt on repo/site-fonts-1 at 7c67ab13a, run by the architect: the site's build of that head
+# (material-x's plain tooltip has position-try-fallbacks:var(--mx-w) flip-block, as after #866), as built and with the
+# end scroll's statement removed from /spec/index.html. WebKit of Playwright 1.65.0, 2026-12-20. The prompt place of the
+# heading is 64. With the icon font after 4 s, `load` comes about 2.5 s after the wait ends, and the heading is at its
+# place before it in both forms.
+7c67ab13a264a85f68ea10407f21a75cb195e12e
+webkit with the end scroll | repeat 1 | prompt                          | first frame 64 at 148 ms | 500 ms later 64 after load | at load 64 at 144 ms | 500 ms after load 64
+webkit with the end scroll | repeat 1 | text fonts 1.5 s                | first frame 65 at 1581 ms | 500 ms later 64 after load | at load 64 at 1571 ms | 500 ms after load 64
+webkit with the end scroll | repeat 1 | text fonts 1.5 s, icon font 4 s | first frame 64 at 1590 ms | 500 ms later 64 before load | at load 64 at 4067 ms | 500 ms after load 64
+webkit with the end scroll | repeat 2 | prompt                          | first frame 64 at 339 ms | 500 ms later 64 after load | at load 64 at 338 ms | 500 ms after load 64
+webkit with the end scroll | repeat 2 | text fonts 1.5 s                | first frame 65 at 1607 ms | 500 ms later 64 after load | at load 64 at 1601 ms | 500 ms after load 64
+webkit with the end scroll | repeat 2 | text fonts 1.5 s, icon font 4 s | first frame 64 at 1569 ms | 500 ms later 64 before load | at load 64 at 4058 ms | 500 ms after load 64
+webkit with the end scroll | repeat 3 | prompt                          | first frame 64 at 180 ms | 500 ms later 64 after load | at load 64 at 177 ms | 500 ms after load 64
+webkit with the end scroll | repeat 3 | text fonts 1.5 s                | first frame 65 at 1577 ms | 500 ms later 64 after load | at load 64 at 1571 ms | 500 ms after load 64
+webkit with the end scroll | repeat 3 | text fonts 1.5 s, icon font 4 s | first frame 65 at 1597 ms | 500 ms later 64 before load | at load 64 at 4044 ms | 500 ms after load 64
+webkit without the end scroll | repeat 1 | prompt                          | first frame 64 at 170 ms | 500 ms later 64 after load | at load 64 at 167 ms | 500 ms after load 64
+webkit without the end scroll | repeat 1 | text fonts 1.5 s                | first frame 65 at 1584 ms | 500 ms later 64 after load | at load 64 at 1574 ms | 500 ms after load 64
+webkit without the end scroll | repeat 1 | text fonts 1.5 s, icon font 4 s | first frame 64 at 1586 ms | 500 ms later 64 before load | at load 64 at 4059 ms | 500 ms after load 64
+webkit without the end scroll | repeat 2 | prompt                          | first frame 64 at 159 ms | 500 ms later 64 after load | at load 64 at 158 ms | 500 ms after load 64
+webkit without the end scroll | repeat 2 | text fonts 1.5 s                | first frame 65 at 1569 ms | 500 ms later 64 after load | at load 64 at 1564 ms | 500 ms after load 64
+webkit without the end scroll | repeat 2 | text fonts 1.5 s, icon font 4 s | first frame 64 at 1593 ms | 500 ms later 64 before load | at load 64 at 4070 ms | 500 ms after load 64
+webkit without the end scroll | repeat 3 | prompt                          | first frame 64 at 167 ms | 500 ms later 64 after load | at load 64 at 164 ms | 500 ms after load 64
+webkit without the end scroll | repeat 3 | text fonts 1.5 s                | first frame 65 at 1577 ms | 500 ms later 64 after load | at load 64 at 1566 ms | 500 ms after load 64
+webkit without the end scroll | repeat 3 | text fonts 1.5 s, icon font 4 s | first frame 64 at 1578 ms | 500 ms later 64 before load | at load 64 at 4050 ms | 500 ms after load 64

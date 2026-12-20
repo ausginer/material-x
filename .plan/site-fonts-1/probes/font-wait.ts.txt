@@ -1,0 +1,224 @@
+// The architect's probe of #804's Q1, 2026-12-16: what a visitor sees while Google's fonts load,
+// in eleven forms of the built page. Nothing here is the site's code.
+// Run with node from packages/site: SITE_ENGINE=<engine> node font-wait.ts <dir of the built site> <directory for the fonts' copy>
+import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { loadavg } from 'node:os';
+import { extname, join, resolve } from 'node:path';
+const { ENGINE, launchBrowser, openPage } = await import(resolve('tests/support/site.ts'));
+const [DIST, STORE] = process.argv.slice(2);
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+await mkdir(STORE, { recursive: true });
+
+// ---- Google's answers, fetched once and kept in STORE.
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
+async function google(url) {
+  const path = join(STORE, createHash('sha1').update(url).digest('hex'));
+  try { return await readFile(path); } catch {}
+  const body = Buffer.from(await (await fetch(url, { headers: { 'user-agent': UA } })).arrayBuffer());
+  await writeFile(path, body); return body;
+}
+
+// ---- The connection: a latency for each request and one bandwidth that both servers share.
+// The first request to an origin also pays for DNS, TCP and TLS, 3 round trips. The fonts' host
+// doesn't, because the page's preconnect opens it while the style sheet loads.
+const NETS = { fast: { rtt: 20, mbps: 50 }, slow: { rtt: 150, mbps: 1.6 }, 'very slow': { rtt: 400, mbps: 0.4 } };
+function link(state) {
+  let free = 0;
+  return async (response, status, headers, body, trips) => {
+    const { rtt, mbps } = NETS[state.net]; const perMs = (mbps * 1e6) / 8 / 1000;
+    await sleep(rtt * trips); response.writeHead(status, headers);
+    for (let i = 0; i < body.length; i += 4096) {
+      const part = body.subarray(i, i + 4096); const now = performance.now();
+      free = Math.max(free, now) + part.length / perMs;
+      if (free - now > 2) await sleep(free - now);
+      response.write(part);
+    }
+    response.end();
+  };
+}
+const listen = (handler) => new Promise((f) => { const s = createServer(handler); s.listen(0, '127.0.0.1', () => f(s)); });
+const TYPES = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+
+// ---- The forms of the page.
+const SPINNER = '<svg class="probe-wait" viewBox="0 0 48 48" role="progressbar" aria-label="Loading"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="80 40"/></svg>';
+const WAIT_CSS = 'html:not(.waits) .probe-wait{display:none}.waits body>:not(.probe-wait){visibility:hidden!important}.probe-wait{position:fixed;inset:0;margin:auto;inline-size:48px;block-size:48px;color:var(--md-sys-color-primary);animation:probe 1s linear infinite}@keyframes probe{to{rotate:1turn}}.late{--md-ref-typeface-brand:Arial!important;--md-ref-typeface-plain:Arial!important;--site-display-font:Arial!important;--site-code-font:monospace!important}';
+const FACES = ['1000 16px "Roboto Flex"', '400 16px Roboto', '500 16px Roboto', '700 16px Roboto', '400 16px "Roboto Mono"'];
+// Waits for the fonts' style sheets and then for each text font. A failed request ends the wait.
+const waitScript = (limit, delay, sheets = 2) => '<script>(()=>{const r=document.documentElement;r.classList.add("waits");const end=()=>r.classList.remove("waits");' +
+  (limit ? 'setTimeout(()=>{if(r.classList.contains("waits")){r.classList.add("late");end()}},' + limit + ');' : '') +
+  'window.__sheets=new Promise(f=>{let n=' + sheets + ';n||f();window.__sheet=()=>{--n||f()}});window.__sheets.then(()=>Promise.all(' + JSON.stringify(FACES) + '.map(function go(t){return document.fonts.load(t).then(l=>l.length||window.__refused?0:new Promise(f=>setTimeout(f,10)).then(()=>go(t)))}))).then(end,end)})()</script>' +
+  (delay ? '<style>.probe-wait{visibility:hidden;animation:probe 1s linear infinite,probe-show 1ms ' + delay + 'ms forwards!important}@keyframes probe-show{to{visibility:visible}}</style>' : '');
+const fitted = (f) => {
+  const face = (name, weight, fonts, size) => '@font-face{font-family:"' + name + '";font-weight:' + weight + ';src:' + fonts.map((x) => 'local("' + x + '")').join() + ';size-adjust:' + size + '%}';
+  const regular = ['Arial', 'Liberation Sans', 'LiberationSans'], bold = ['Arial Bold', 'Arial-BoldMT', 'Liberation Sans Bold', 'LiberationSans-Bold'], mono = ['Courier New', 'Liberation Mono', 'LiberationMono'];
+  return '<style>' + face('fit-flex', 1000, bold, f.flex) + face('fit-text', 400, regular, f.r400) + face('fit-text', 500, regular, f.r500) + face('fit-text', 700, bold, f.r700) + face('fit-mono', 400, mono, f.mono) +
+    ':root{--md-ref-typeface-brand:"Roboto","fit-text",Arial!important;--md-ref-typeface-plain:"Roboto","fit-text",Arial!important;--site-display-font:"Roboto Flex","fit-flex",Arial!important;--site-code-font:"Roboto Mono","fit-mono",monospace!important}</style>';
+};
+// The fonts on the site's own origin: Google's style sheets with their files' addresses changed.
+// 'preload' asks for the four Latin files in the page's head. 'baked' holds them as data.
+const ICONS_URL = (await readFile(join(DIST, 'index.html'), 'utf8')).match(/https:\/\/fonts\.googleapis\.com\/css2\?family=Material[^"]*/u)[0].replaceAll('&amp;', '&');
+const TEXT_URL = (await readFile(join(DIST, 'index.html'), 'utf8')).match(/https:\/\/fonts\.googleapis\.com\/css2\?family=Roboto[^"]*/u)[0].replaceAll('&amp;', '&');
+const sheets = (await google(TEXT_URL)).toString() + (await google(ICONS_URL)).toString();
+const latin = [...new Set([...sheets.matchAll(/\/\* latin \*\/[^}]*?url\(([^)]+)\)/gu)].map((m) => m[1]).concat(sheets.match(/https:\/\/fonts\.gstatic\.com\/l\/font[^)]*/u)[0]))];
+const FILES = new Map();
+for (const url of new Set(sheets.match(/https:\/\/fonts\.gstatic\.com[^)]*/gu))) FILES.set('fonts/' + createHash('sha1').update(url).digest('hex').slice(0, 12) + '.woff2', url);
+const own = (text) => { for (const [path, url] of FILES) text = text.replaceAll(url, '/material-x/' + path); return text.replace(/\/\*[^*]*\*\//gu, '').replace(/\s+/gu, ' '); };
+const baked = await (async () => { let text = sheets; for (const url of latin) text = text.replaceAll(url, 'data:font/woff2;base64,' + (await google(url)).toString('base64')); return own(text); })();
+// Google's sheet repeats the one Roboto file in its three weights, so the baked text holds one face for 400 to 700.
+const bakedOnce = (() => { const faces = baked.match(/@font-face \{[^}]*\}/gu); const seen = new Set(); const rest = baked.replace(/@font-face \{[^}]*\}/gu, '');
+  return faces.flatMap((f) => { const key = f.match(/url\(([^)]*)\)/u)[1]; if (/family: 'Roboto';/u.test(f)) { if (seen.has(key)) return []; seen.add(key); return [f.replace(/font-weight: \d+/u, 'font-weight: 400 700')]; } return [f]; }).join('') + rest; })();
+const preloads = [...FILES].filter(([, url]) => latin.includes(url)).map(([path]) => '<link rel="preload" as="font" type="font/woff2" crossorigin href="/material-x/' + path + '">').join('');
+const LINK = /<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com[^"]*)">/gu;
+function form(html, name, fit) {
+  const wait = (attributes, limit, delay) => html
+    .replace(LINK, (_, href) => attributes ? '<link rel="stylesheet" href="' + href + '" media="print" onload="this.media=\'all\';__sheet()" onerror="window.__refused=1;__sheet()"><noscript><link rel="stylesheet" href="' + href + '"></noscript>' : '<link rel="stylesheet" href="' + href + '" onload="__sheet()" onerror="window.__refused=1;__sheet()">')
+    .replace('<meta charset="utf-8">', () => '<meta charset="utf-8">' + waitScript(limit, delay) + '<style>' + WAIT_CSS + '</style>')
+    .replace(/<body[^>]*>/u, (tag) => tag + SPINNER);
+  switch (name) {
+    case 'today': return html;
+    case 'a fitted': return html.replace('</head>', () => fitted(fit) + '</head>');
+    case 'a fitted, by a script': return html.replace('</head>', () => fitted(fit) + '<script>for(const t of ["1000 16px fit-flex","400 16px fit-text","500 16px fit-text","700 16px fit-text"])document.fonts.load(t)</script></head>');
+    case 'b optional': return html.replace('display=swap', 'display=optional');
+    case 'idea as said': return wait(false, 0, 0);
+    case 'idea at best': return wait(true, 3000, 200);
+  }
+  // The site's own fonts: Google's links and preconnects go.
+  const bare = html.replace(LINK, '').replace(/<link rel="preconnect"[^>]*>/gu, '');
+  const before = (text) => bare.replace('<meta charset="utf-8">', () => '<meta charset="utf-8">' + text);
+  switch (name) {
+    case 'own, no wait': return before(preloads + '<style>' + own(sheets) + '</style>');
+    case 'own, fitted': return before(preloads + '<style>' + own(sheets) + '</style>').replace('</head>', () => fitted(fit) + '</head>');
+    case 'own, indicator': return before(preloads + '<style>' + own(sheets) + '</style>' + waitScript(3000, 200, 0) + '<style>' + WAIT_CSS + '</style>').replace(/<body[^>]*>/u, (tag) => tag + SPINNER);
+    case 'own, in the CSS': return before('<link rel="stylesheet" href="/material-x/fonts.css">');
+    case 'own, in each page': return before('<style>' + bakedOnce + '</style>');
+  }
+}
+
+async function start(name, net, fault, fit) {
+  const state = { net, isNextDay: fault === 'next day' }; const send = link(state); let first = true, firstFont = true;
+  const fonts = await listen(async (request, response) => {
+    const url = new URL(request.url, 'http://x'); const isSheet = url.pathname === '/css2';
+    if (fault === 'refused') return request.socket.destroy();
+    if (fault === 'held' || (fault === 'files held' && !isSheet)) return;
+    const origin = isSheet ? 'https://fonts.googleapis.com' : 'https://fonts.gstatic.com';
+    let body = await google(origin + request.url); const trips = isSheet && firstFont ? 4 : 1; if (isSheet) firstFont = false;
+    if (isSheet) body = gzipSync(body.toString().replaceAll('https://fonts.gstatic.com', 'http://127.0.0.1:' + fonts.address().port));
+    await send(response, 200, { 'content-type': isSheet ? 'text/css' : 'font/woff2', ...(isSheet && { 'content-encoding': 'gzip' }), 'access-control-allow-origin': '*', 'cache-control': isSheet ? (state.isNextDay ? 'private, max-age=0, stale-while-revalidate=604800' : 'private, max-age=86400, stale-while-revalidate=604800') : 'public, max-age=31536000' }, body, trips);
+  });
+  const at = 'http://127.0.0.1:' + fonts.address().port;
+  const site = await listen(async (request, response) => {
+    const path = decodeURIComponent(new URL(request.url, 'http://x').pathname).replace(/^\/material-x\//u, '');
+    try {
+      const isFont = path.startsWith('fonts'); if (isFont && fault === 'files held') return;
+      const trips = first ? 4 : 1; first = false; const etag = '"' + path + '"';
+      const cache = { etag, 'cache-control': state.isNextDay ? 'max-age=0' : 'max-age=600' };
+      if (request.headers['if-none-match'] === etag) return void await send(response, 304, cache, Buffer.alloc(0), trips);
+      if (path === 'fonts.css') return void await send(response, 200, { ...cache, 'content-type': 'text/css', 'content-encoding': 'gzip' }, gzipSync(bakedOnce), trips);
+      if (isFont) return void await send(response, 200, { ...cache, 'content-type': 'font/woff2' }, await google(FILES.get(path)), trips);
+      let path2 = join(DIST, path); if ((await stat(path2)).isDirectory()) path2 = join(path2, 'index.html');
+      let body = await readFile(path2); const type = extname(path2);
+      if (type === '.html') body = Buffer.from(form(body.toString(), name, fit).replaceAll('https://fonts.googleapis.com', at).replaceAll('https://fonts.gstatic.com', at));
+      await send(response, 200, { ...cache, 'content-type': TYPES[type] ?? 'application/octet-stream', 'content-encoding': 'gzip' }, gzipSync(body), trips);
+    } catch { response.writeHead(404).end(); }
+  });
+  return { state, reconnect() { first = true; firstFont = true; }, url: 'http://127.0.0.1:' + site.address().port + '/material-x/', close() { for (const s of [site, fonts]) { s.closeAllConnections(); s.close(); } } };
+}
+
+// ---- What the page shows, read in each frame.
+function record() {
+  const frames = window.__frames = [];
+  const read = () => {
+    const h1 = document.querySelector('main h1');
+    if (h1) {
+      const waits = document.documentElement.classList.contains('waits');
+      const tops = new Map();
+      if (!waits) for (const e of document.querySelectorAll('main, main *')) { const b = e.getBoundingClientRect(); if (b.width && b.height && b.top + scrollY < 900) tops.set(e, Math.round(b.top + scrollY)); }
+      const last = frames.at(-1);
+      let moved = 0; if (last && !waits) for (const [e, t] of tops) { const was = last.tops.get(e); if (was !== undefined && Math.abs(t - was) > Math.abs(moved)) moved = t - was; }
+      frames.push({ at: performance.now(), waits, moved, tops });
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+}
+const result = () => {
+  const frames = window.__frames ?? []; const paints = performance.getEntriesByType('paint').find((p) => p.name === 'first-contentful-paint')?.startTime ?? null;
+  const shown = frames.find((f) => !f.waits && (paints === null ? false : f.at >= paints - 34));
+  // The whole move of each element, from the first frame that shows it to the last.
+  const firsts = new Map(); let most = 0; const lastFrame = frames.at(-1);
+  for (const f of frames) if (shown && f.at >= shown.at) for (const [e, t] of f.tops) if (!firsts.has(e)) firsts.set(e, t);
+  if (lastFrame) for (const [e, t] of firsts) { const now = lastFrame.tops.get(e); if (now !== undefined && Math.abs(now - t) > Math.abs(most)) most = now - t; }
+  const jumps = frames.filter((f) => shown && f.at > shown.at && Math.abs(f.moved) > 8);
+  const width = (font) => { const h = document.createElement('span'); h.textContent = 'Material 3 Expressive, components'; h.style.cssText = 'position:absolute;white-space:nowrap;font:' + font; document.body.append(h); const w = h.getBoundingClientRect().width; h.remove(); return w; };
+  const css = getComputedStyle(document.documentElement); const family = css.getPropertyValue('--site-display-font');
+  const h1 = document.querySelector('main h1');
+  const firstWait = frames.find((f) => f.waits); const atWait = firstWait && shown ? shown.at - firstWait.at : 0;
+  return { paint: paints, wait: atWait, spinnerFrames: frames.filter((f) => f.waits && paints !== null && f.at >= paints - 1).length, text: shown?.at ?? null, jump: most, jumpAt: jumps.at(-1)?.at ?? null,
+    web: h1 ? Math.round(width('1000 100px ' + family)) : null, loaded: [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', '')))].filter((f) => !f.startsWith('fit')).length };
+};
+
+const browser = await launchBrowser();
+// The size of each fitted fallback: the width of Home's and /spec/'s text in the web font over its width in the fallback.
+async function fit() {
+  const server = await start('today', 'fast', null, null); const page = await openPage(browser); await page.goto(server.url + 'spec/'); await page.waitForTimeout(1500);
+  const out = await page.evaluate(async () => {
+    await Promise.all(['1000 16px "Roboto Flex"', '400 16px Roboto', '500 16px Roboto', '700 16px Roboto', '400 16px "Roboto Mono"'].map((t) => document.fonts.load(t)));
+    const text = [...document.querySelectorAll('main p, main li, main a')].map((e) => e.textContent.trim().replace(/\s+/gu, ' ')).join(' ').slice(0, 1500);
+    const width = (font, t) => { const s = document.createElement('span'); s.textContent = t; s.style.cssText = 'position:absolute;white-space:nowrap;letter-spacing:0;font:' + font; document.body.append(s); const w = s.getBoundingClientRect().width; s.remove(); return w; };
+    const ratio = (a, b, t = text) => Math.round((width(a, t) / width(b, t)) * 1000) / 10;
+    return { flex: 110, r400: ratio('400 20px Roboto', '400 20px Arial'), r500: ratio('500 20px Roboto', '400 20px Arial'), r700: ratio('700 20px Roboto', '700 20px Arial'), mono: ratio('400 20px "Roboto Mono"', '400 20px "Courier New"') };
+  });
+  await page.context().close(); server.close(); return out;
+}
+const FIT = await fit();
+console.log('#', ENGINE, 'size-adjust of the fitted faces', JSON.stringify(FIT));
+const gz = (text) => gzipSync(text).length;
+console.log('#', ENGINE, 'files', [...FILES].filter(([, u]) => latin.includes(u)).length, 'bytes', JSON.stringify(Object.fromEntries(await Promise.all(latin.map(async (u) => [sheets.slice(0, sheets.indexOf(u)).match(/font-family: '[^']*'/gu).at(-1).slice(14, -1), (await google(u)).length])))), 'fonts.css gzipped', gz(bakedOnce), 'own rules gzipped', gz(own(sheets)));
+for (const page of ['index.html', 'spec/index.html']) { const html = await readFile(join(DIST, page), 'utf8'); console.log('#', page, 'gzipped', gz(html), 'own', gz(form(html, 'own, no wait', FIT)), 'in the CSS', gz(form(html, 'own, in the CSS', FIT)), 'in each page', gz(form(html, 'own, in each page', FIT))); }
+const FORMS = ['today', 'a fitted', 'a fitted, by a script', 'b optional', 'idea as said', 'idea at best', 'own, no wait', 'own, fitted', 'own, indicator', 'own, in the CSS', 'own, in each page'];
+// The connection, the fault or the repeated visit, the time read in ms, the loads.
+const CASES = [['fast', null, 2500, 3], ['slow', null, 9000, 2], ['fast', 'repeat', 1500, 2], ['slow', 'next day', 5000, 1], ['fast', 'refused', 2500, 1], ['fast', 'held', 5000, 1], ['fast', 'files held', 5000, 1]];
+const median = (list) => { const l = list.filter((x) => x !== null).sort((a, b) => a - b); return l.length < list.length / 2 || !l.length ? null : Math.round(l[l.length >> 1]); };
+const show = (n) => n === null ? 'never' : String(Math.round(n));
+async function once(name, path, width, net, fault, time, isScripted = true) {
+  const isRepeat = fault === 'repeat' || fault === 'next day';
+  const server = await start(name, isRepeat ? 'fast' : net, fault, FIT);
+  const page = await openPage(browser, { viewport: { width, height: 900 }, javaScriptEnabled: isScripted });
+  try {
+    if (isScripted) await page.addInitScript(record);
+    if (isRepeat) { await page.goto(server.url + 'get-started/', { waitUntil: 'commit' }); await page.waitForTimeout(2500); server.state.net = net; server.reconnect(); }
+    if (isScripted) { await page.goto(server.url + path, { waitUntil: 'commit' }); await page.waitForTimeout(time); return await page.evaluate(result); }
+    // Scripts disabled: the place of each element is read from outside, about every 20 ms.
+    await page.goto(server.url + path, { waitUntil: 'commit' }); const began = performance.now(); const reads = []; let paint = null;
+    while (performance.now() - began < time) {
+      // A read of a box before the first paint would make Firefox lay the page out without its style sheets.
+      if (paint === null) { paint = await page.evaluate(() => performance.getEntriesByType('paint').find((p) => p.name === 'first-contentful-paint')?.startTime ?? null).catch(() => null); if (paint === null) { await sleep(15); continue; } }
+      const read = await page.evaluate(() => ({ paint: performance.getEntriesByType('paint').find((p) => p.name === 'first-contentful-paint')?.startTime ?? null, tops: [...document.querySelectorAll('main, main *')].map((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && b.top + scrollY < 900 ? Math.round(b.top + scrollY) : null; }) })).catch(() => null);
+      if (read?.paint != null) { paint ??= read.paint; reads.push(read.tops); } await sleep(15);
+    }
+    let jump = 0; const last = reads.at(-1) ?? []; for (const tops of reads) tops.forEach((t, i) => { if (t !== null && last[i] != null && Math.abs(last[i] - t) > Math.abs(jump)) jump = last[i] - t; });
+    return { paint, text: paint, wait: 0, jump, jumpAt: null, web: null, loaded: null };
+  } finally { await page.context().close(); server.close(); }
+}
+const units = [];
+const add = (name, path, width, net, fault, time, count, isScripted = true) => { const unit = async () => {
+  const runs = []; let error = '';
+  for (let i = 0; i < count; i++) try { runs.push(await once(name, path, width, net, fault, time, isScripted)); } catch (e) { error = String(e).split('\n')[0]; }
+  const label = [ENGINE, '/' + path + ' ' + width, net + (fault ? ', ' + fault : '') + (isScripted ? '' : ', scripts off'), name];
+  if (!runs.length) { console.log(label.concat(error).join(' | ')); return; }
+  const of = (key) => runs.map((r) => r[key]); const paint = median(of('paint')), text = median(runs.map((r) => r.text === null || r.paint === null ? null : r.wait ? r.text : Math.max(r.text, r.paint)));
+  console.log(label.concat('load ' + loadavg()[0].toFixed(0), 'first paint ' + show(paint), 'content ' + show(text), 'waited ' + show(median(of('wait'))), 'moves ' + of('jump').join('/') + 'px', 'last jump ' + show(median(of('jumpAt'))), 'heading ' + of('web').join('/')).join(' | '));
+}; unit.label = ['/' + path + ' ' + width, net + (fault ? ', ' + fault : '') + (isScripted ? '' : ', scripts off'), name].join(' | '); units.push(unit); };
+for (const [net, fault, time, count] of CASES) for (const name of FORMS) add(name, '', 412, net, fault, time, count);
+for (const [net, time, count] of [['fast', 2500, 2], ['slow', 9000, 1]]) for (const name of FORMS) add(name, 'spec/', 1280, net, null, time, count);
+for (const [net, fault, time] of [['slow', null, 8000], ['fast', 'held', 4000], ['fast', 'files held', 4000]]) for (const name of FORMS) add(name, '', 412, net, fault, time, 1, false);
+for (const name of ['today', 'idea at best', 'own, indicator']) add(name, '', 412, 'very slow', null, 20000, 1);
+add('today', '', 412, 'fast', 'held', 60000, 1);
+// ONLY, a regular expression on a unit's label, reads a part of the units.
+if (process.env.ONLY) { const only = new RegExp(process.env.ONLY, 'u'); for (let i = units.length - 1; i >= 0; i--) if (!only.test(units[i].label)) units.splice(i, 1); }
+let next = 0; const worker = async () => { while (next < units.length) await units[next++](); };
+await Promise.all([worker(), worker()]);
+await browser.close();

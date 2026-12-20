@@ -22,10 +22,10 @@ const HREF =
   'https://m3.material.io/components/floating-action-button/overview';
 
 type PlaygroundArgs = Readonly<{
-  color: FABColor | 'tertiary';
-  size: FABSize | 'small';
+  color: FABColor;
+  size: FABSize;
   tonal: boolean;
-  extended: FABExtended | 'no';
+  extended: FABExtended;
   icon: string;
   label: string;
   href: string;
@@ -34,7 +34,7 @@ type PlaygroundArgs = Readonly<{
 export const Playground: StoryObj<PlaygroundArgs> = {
   args: {
     color: 'tertiary',
-    size: 'small',
+    size: 'regular',
     tonal: false,
     extended: 'open',
     icon: 'arrow_forward',
@@ -46,9 +46,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
       control: 'inline-radio',
       options: ['tertiary', 'primary', 'secondary'],
     },
-    size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
+    size: { control: 'inline-radio', options: ['regular', 'medium', 'large'] },
     tonal: { control: 'boolean' },
-    extended: { control: 'inline-radio', options: ['no', 'closed', 'open'] },
+    extended: { control: 'inline-radio', options: ['none', 'open', 'closed'] },
     icon: { control: 'text' },
     label: { control: 'text' },
     href: { control: 'text' },
@@ -57,10 +57,10 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return (
       <mx-link-fab
         aria-label={extended === 'open' ? undefined : label}
-        color={color === 'tertiary' ? undefined : color}
-        size={size === 'small' ? undefined : size}
+        color={color}
+        size={size}
         tonal={tonal}
-        extended={extended === 'no' ? undefined : extended}
+        extended={extended}
         href={href}
       >
         <mx-icon slot="icon">{icon}</mx-icon>

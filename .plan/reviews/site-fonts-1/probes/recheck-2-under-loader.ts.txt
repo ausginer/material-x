@@ -1,0 +1,33 @@
+// Which keys of readBoxes overlap svg.page-loader in each case of recheck-2-comparison.ts.txt, in the 'off' page in a window as high
+// as the upgraded page, as compareWithUpgraded opens it. CI's failing keys are beside them in the review.
+// Run from packages/site after a build with the snapshot: SITE_ENGINE=<engine> node <this file>
+const W = process.cwd();
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const { openState } = await import(W + '/tests/support/snapshot.ts');
+const HIDE_CHROME = 'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
+const CASES = [
+  { row: 'SR2 / 1280px', path: '', viewport: { width: 1280, height: 900 }, style: HIDE_CHROME },
+  { row: 'SR2 / 599px', path: '', viewport: { width: 599, height: 900 }, style: HIDE_CHROME },
+  { row: 'PL-3 / 800px', path: '', viewport: { width: 800, height: 800 } },
+  { row: 'PL-3 / 1280px', path: '', viewport: { width: 1280, height: 800 } },
+  { row: 'CG1 /components/ 599px', path: 'components/', viewport: { width: 599, height: 900 } },
+];
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+for (const { row, path, viewport, style } of CASES) {
+  const upgraded = await openState(browser, server.url + path, 'on', viewport, {});
+  const height = await upgraded.evaluate(() => document.documentElement.scrollHeight);
+  await upgraded.context().close();
+  const off = await openState(browser, server.url + path, 'off', { width: viewport.width, height }, style ? { style } : {});
+  const out = await off.evaluate(() => {
+    const s = document.querySelector('svg.page-loader').getBoundingClientRect();
+    const boxes = window.__readBoxes();
+    const near = Object.entries(boxes).filter(([k, [x, y, w, h]]) => /^mx-(link-card|icon|slider) #[0-9]+$/u.test(k) && y < s.bottom + 400 && y + h > s.top - 400).map(([k, b]) => k + ' [' + b.map(Math.round).join(',') + ']');
+    return ['svg [' + [s.x, s.y + scrollY, s.width, s.height].map(Math.round).join(',') + ']', ...near];
+  });
+  await off.context().close();
+  console.log(ENGINE, row, '| svg and the cards, icons and sliders within 400px of it:', out.join(', '));
+}
+await server.close();
+await browser.close();

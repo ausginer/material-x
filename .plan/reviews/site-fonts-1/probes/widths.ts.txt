@@ -1,0 +1,89 @@
+// The review's probe of RD-183 properties 4 to 6 at the 23 widths of #804's evidence, on the six pages.
+// Every font file (the three text fonts and the icons) is answered once after DELAY ms; each file once, as
+// Firefox asks for a file once for each face. The page's places are recorded from the first frame that draws
+// its text, and compared with the places 500 ms after the fonts have come and the wait has ended.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <delay ms> [concurrency]
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const DELAY = Number(process.argv[2]);
+const CONCURRENCY = Number(process.argv[3] ?? 3);
+const PAGES = process.env.PROBE_PATHS !== undefined ? process.env.PROBE_PATHS.split(',') : ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/'];
+const WIDTHS = process.env.PROBE_WIDTHS ? process.env.PROBE_WIDTHS.split(',').map(Number) : [320, 344, 360, 375, 384, 390, 393, 402, 412, 414, 428, 430, 440, 480, 540, 599, 600, 700, 768, 840, 1024, 1280, 1440];
+
+function record() {
+  const places = new Map();
+  const state = { firstDrawnAt: null };
+  window.__probe = state;
+  const readPlaces = () => {
+    const tops = new Map();
+    for (const element of document.querySelectorAll('main, main *')) {
+      const { top, width, height } = element.getBoundingClientRect();
+      if (width > 0 && height > 0 && top + scrollY < 900) tops.set(element, top + scrollY);
+    }
+    return tops;
+  };
+  window.__moves = () => {
+    const now = readPlaces();
+    return [...places].flatMap(([element, before]) => {
+      const move = (now.get(element) ?? before) - before;
+      return Math.abs(move) > 8 ? [{ name: element.localName + (typeof element.className === 'string' && element.className ? '.' + element.className.split(' ')[0] : ''), move: Math.round(move) }] : [];
+    });
+  };
+  const read = () => {
+    const isDrawn = document.querySelector('main h1') !== null && !document.documentElement.hasAttribute('data-fonts');
+    if (isDrawn) {
+      state.firstDrawnAt ??= performance.now();
+      for (const [element, top] of readPlaces()) if (!places.has(element)) places.set(element, top);
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+}
+
+const browser = await launchBrowser();
+async function readOne(path, width) {
+  const answers = new Map();
+  const server = await serveSite(DIST, undefined, {
+    maxAge: 600,
+    hold: (file) => {
+      if (!file.endsWith('.woff2')) return undefined;
+      if (!answers.has(file)) answers.set(file, sleep(DELAY));
+      return answers.get(file);
+    },
+  });
+  const page = await openPage(browser, { viewport: { width, height: 900 } });
+  try {
+    await page.addInitScript(record);
+    await page.goto(server.url + path, { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.__probe?.firstDrawnAt != null, undefined, { timeout: 15000 });
+    await sleep(DELAY + 200);
+    await Promise.all(answers.values());
+    await waitForFonts(page);
+    await page.waitForTimeout(500);
+    const [moves, firstDrawnAt] = await page.evaluate(() => [window.__moves(), window.__probe.firstDrawnAt]);
+    const most = moves.reduce((a, b) => (Math.abs(b.move) > Math.abs(a?.move ?? 0) ? b : a), null);
+    return { path, width, firstDrawnAt: Math.round(firstDrawnAt), files: answers.size, count: moves.length, most };
+  } finally {
+    await Promise.all([page.context().close(), server.close()]);
+  }
+}
+const jobs = PAGES.flatMap((path) => WIDTHS.map((width) => [path, width]));
+const results = [];
+let next = 0;
+await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+  while (next < jobs.length) {
+    const [path, width] = jobs[next++];
+    try { results.push(await readOne(path, width)); } catch (error) { results.push({ path, width, error: String(error).split('\n')[0] }); }
+  }
+}));
+await browser.close();
+if (process.env.VERBOSE) for (const r of results.sort((a, b) => a.path.localeCompare(b.path) || a.width - b.width)) console.log(JSON.stringify(r));
+for (const path of PAGES) {
+  const rows = results.filter((r) => r.path === path).sort((a, b) => a.width - b.width);
+  const moved = rows.filter((r) => r.count > 0 || r.error);
+  const drawn = rows.filter((r) => r.firstDrawnAt != null).map((r) => r.firstDrawnAt);
+  console.log(ENGINE, 'delay', DELAY, '/' + path, '| first drawn', Math.min(...drawn) + '-' + Math.max(...drawn), 'ms | files', [...new Set(rows.map((r) => r.files))].join(','), '|',
+    moved.length ? moved.map((r) => r.error ? r.width + ': ' + r.error : r.width + ': ' + r.count + ' moved, most ' + r.most.move + 'px (' + r.most.name + ')').join('; ') : 'nothing moves by more than 8px at any of 23 widths');
+}

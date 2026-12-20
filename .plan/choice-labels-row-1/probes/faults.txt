@@ -1,0 +1,27 @@
+The faults of checks/witnesses.txt. In the file, the first text becomes the second. Then, from packages/site:
+MX_TEST_ENGINES=chromium aube exec just test tests/rows/components.node.test.ts -t <rows>
+
+=== a choice's label that may break
+rows: count.included | file: packages/site/src/styles/components.styles.css
+--- before
+  > mx-connected-button-group {
+    inline-size: max-content;
+  }
+--- after
+  > mx-connected-button-group {
+    max-inline-size: 100%;
+  }
+
+  mx-switch-button::part(impl) {
+    white-space: normal;
+  }
+
+=== the group's width removed
+rows: CC12 | file: packages/site/src/styles/components.styles.css
+--- before
+  > mx-connected-button-group {
+    inline-size: max-content;
+  }
+--- after
+  > mx-connected-button-group {
+  }

@@ -6,7 +6,7 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-export type MenuColor = 'vibrant';
+export type MenuColor = 'standard' | 'vibrant';
 
 @trait
 export class MenuLike extends AnyElement {

@@ -22,7 +22,7 @@ import type {
   SwitchProps,
 } from './SwitchCore.ts';
 
-export type IconButtonWidth = 'wide' | 'narrow';
+export type IconButtonWidth = 'narrow' | 'default' | 'wide';
 export type IconButtonColor = Exclude<ButtonColor, 'text'> | 'standard';
 
 /**

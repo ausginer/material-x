@@ -14,7 +14,7 @@ const entry: ContentEntry = {
   <mx-button slot="action" color="text">Undo</mx-button>
 </mx-snackbar>`,
   },
-  absences: { layout: 'Default' },
+  defaults: { layout: 'fit-content' },
   tokenSets: ['md.comp.snackbar'],
   accessibility: [
     {

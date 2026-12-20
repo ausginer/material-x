@@ -13,8 +13,8 @@ const entry: ContentEntry = {
 </mx-fab>`,
   },
   omitted: ['extended'],
-  absences: { color: 'Tertiary' },
-  tokenSets: ['md.comp.fab.small'],
+  defaults: { size: 'regular', color: 'tertiary', extended: 'none' },
+  tokenSets: ['md.comp.fab'],
   accessibility: [
     {
       icon: 'label',

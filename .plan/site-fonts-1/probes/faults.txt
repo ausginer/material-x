@@ -1,0 +1,304 @@
+The faults of checks/witnesses.txt. In the file, the first text becomes the second. Then, from packages/site:
+MX_TEST_ENGINES=<engine> aube exec just test <file> -t <rows>
+After the fault in packages/core, build that package, and build it again without the fault.
+
+=== a link to Google's fonts put back
+rows: FN1 | file: packages/site/src/layouts/Page.astro
+--- before
+    <link rel="stylesheet" href={url('theme.css')} />
+--- after
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" />
+    <link rel="stylesheet" href={url('theme.css')} />
+
+=== the wait removed
+rows: FN2 | file: packages/site/src/layouts/Page.astro
+--- before
+  `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
+
+--- after
+
+
+=== the rules left on after the limit
+rows: FN2 | file: packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+    rules.sheet!.disabled = true;
+
+--- after
+
+
+=== the limit removed
+rows: FN3 | file: packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+  }, 3000);
+--- after
+  }, 3000000);
+
+=== the <svg> removed, in WebKit
+rows: FN4, in webkit | file: packages/site/src/layouts/Page.astro
+--- before
+    <svg class="page-loader" width="48" height="48" aria-hidden="true"></svg>
+
+--- after
+
+
+=== opacity removed
+rows: FN4 | file: packages/site/src/styles/chrome.styles.css
+--- before
+  visibility: hidden;
+  opacity: 0;
+
+--- after
+  visibility: hidden;
+
+
+=== the 200 ms removed
+rows: FN4 | file: packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+  }, 200);
+--- after
+  }, 0);
+
+=== a forced style read in core's useShadowDOM
+rows: FN4 | file: packages/core/src/controllers/useShadowDOM.ts
+--- before
+  root.adoptedStyleSheets = styles as CSSStyleSheet[];
+
+--- after
+  void getComputedStyle(host).color;
+  root.adoptedStyleSheets = styles as CSSStyleSheet[];
+
+
+=== a wait for all to succeed
+rows: FN5 | file: packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+  void Promise.allSettled(fonts.map((font) => document.fonts.load(font))).then(
+    end,
+  );
+--- after
+  void Promise.all(fonts.map((font) => document.fonts.load(font))).then(
+    end,
+    end,
+  );
+
+=== the check of the icons removed
+rows: FN6 | file: packages/site/src/fonts/fonts.ts
+--- before
+  if (missing.length > 0) {
+--- after
+  if (missing.length > 1000) {
+
+=== a wrong file for a family
+rows: FN7 | file: packages/site/fonts/fonts.json
+--- before
+"roboto-mono-latin.woff2"
+--- after
+"roboto-latin.woff2"
+
+=== the indicator displayed by its own rule
+rows: FN8 | file: packages/site/src/styles/chrome.styles.css
+--- before
+.page-loader {
+  display: none;
+}
+--- after
+.page-loader {
+  display: block;
+}
+
+=== the document's sheets left out of the snapshot
+rows: FN9|FN10 | file: packages/site/src/snapshot/snapshot.ts
+--- before
+, ...serialization.sheets]
+--- after
+]
+
+=== the second sheet left out
+rows: FN10 | file: packages/site/src/snapshot/snapshot.ts
+--- before
+...serialization.sheets]
+--- after
+...serialization.sheets.slice(0, 1)]
+
+=== the comparison with the given text removed
+rows: FN10 | file: packages/site/src/snapshot/page.ts
+--- before
+      if (rulesOf(parsed) !== rulesOf(sheet)) {
+--- after
+      if (owner !== 'document' && rulesOf(parsed) !== rulesOf(sheet)) {
+
+=== no room kept for the shape row
+rows: HM1 | file: packages/site/src/styles/home.styles.css
+--- before
+    grid-template-rows: auto auto calc(112px + 24px);
+--- after
+    grid-template-rows: auto auto auto;
+
+=== a list of tiles with one column less
+rows: HM8 | file: packages/site/src/styles/home.styles.css
+--- before
+  @container (inline-size >= 412px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+--- after
+  @container (inline-size >= 412px) {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+
+=== the bar's controls displayed before the script after them has run
+rows: PK12 | file: packages/site/src/styles/home.styles.css
+--- before
+.recolour:not(:has(+ script + *)) .controls {
+  display: none;
+--- after
+.recolour:not(:has(+ script + *)) .controls {
+  opacity: 1;
+
+=== a rail at its own size in a preview
+rows: CP6 | file: packages/site/src/styles/tile.styles.css
+--- before
+  zoom: 0.65;
+--- after
+  zoom: 1;
+
+=== a row of choices without its own scroll
+rows: CC12 | file: packages/site/src/styles/components.styles.css
+--- before
+  padding: 8px;
+  overflow-x: auto;
+  box-sizing: border-box;
+
+  /*
+--- after
+  padding: 8px;
+  box-sizing: border-box;
+
+  /*
+
+=== a row of choices no wider than its area
+rows: CC12 | file: packages/site/src/styles/components.styles.css
+--- before
+    inline-size: max-content;
+
+--- after
+    inline-size: 100%;
+
+
+=== a slider's width from its own content in a preview
+rows: CC16 | file: packages/site/src/styles/tile.styles.css
+--- before
+  inline-size: 100%;
+
+--- after
+
+
+=== a wide table without its own scroll
+rows: SP17 | file: packages/site/src/styles/spec.styles.css
+--- before
+    max-inline-size: 100%;
+    overflow-x: auto;
+
+--- after
+    max-inline-size: 100%;
+
+
+=== the roots' styles left out of the snapshot
+rows: as upgraded | file: packages/site/src/snapshot/page.ts
+--- before
+    root.prepend(...styles);
+
+--- after
+    root.prepend(...styles.slice(1));
+
+
+=== a choice's label that breaks
+rows: CC12 | file: packages/site/src/styles/components.styles.css
+--- before
+    inline-size: max-content;
+
+--- after
+    inline-size: min-content;
+    white-space: normal;
+    max-inline-size: 60px;
+
+=== the build's check of the icons removed
+rows: FN6 | file: packages/site/src/fonts/icon-check.ts
+--- before
+        if (faults) {
+          throw
+--- after
+        if (faults && false) {
+          throw
+
+=== the check reading the font's own list in place of the built pages
+rows: FN6 | file: packages/site/src/fonts/icon-check.ts
+--- before
+          await readIconNames(fileURLToPath(dir)),
+--- after
+          { names: icons, unread: [] },
+
+=== an mx-icon's text not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+      if (node.nodeName === 'mx-icon') {
+--- after
+      if (node.nodeName === 'mx-icon-unread') {
+
+=== a data-icon value not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+        if (name === 'data-icon' && value) {
+--- after
+        if (name === 'data-icon-unread' && value) {
+
+=== a style rule's string not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+      names.add(string[2]!);
+--- after
+      void string;
+
+=== a content that names no icon not reported
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+      unread.add(content);
+--- after
+      void content;
+
+=== a rule that names the family in font not read
+rows: FN6 | file: packages/site/src/fonts/icons.ts
+--- before
+        /(?:^|;)\s*font(?:-family)?\s*:[^;]*Material Symbols/u.test(block),
+--- after
+        /(?:^|;)\s*font-family\s*:[^;]*Material Symbols/u.test(block),
+
+=== the second page's server sends no cache header (X1)
+rows: FN4 | file: packages/site/tests/rows/fonts.node.test.ts
+--- before
+{ hold, maxAge: 600 }
+--- after
+{ hold }
+
+=== the text fonts block the text
+rows: FN3 | file: packages/site/src/fonts/fonts.ts
+--- before
+    ...face.descriptors,
+--- after
+    ...face.descriptors,
+    'font-display': 'block',
+
+=== the indicator without its role
+rows: FN4 | file: packages/site/src/layouts/Page.astro
+--- before
+      role="progressbar"
+--- after
+
+=== the spec's styles of c71a1d9f7, before #767 property 3's repair
+rows: #838 in spec-page.node.test.ts | file: packages/site/src/styles/spec.styles.css
+--- before
+the file at the head
+--- after
+git show c71a1d9f7:packages/site/src/styles/spec.styles.css
+
+=== the wait's end doesn't scroll to the fragment's target
+rows: #860 in fonts.node.test.ts, WebKit | file: packages/site/src/fonts/wait-for-text-fonts.ts
+--- before
+      document.querySelector(':target')?.scrollIntoView();
+--- after

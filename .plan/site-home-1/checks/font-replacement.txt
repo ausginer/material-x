@@ -1,5 +1,5 @@
-# The architect's readings of the moves that Google's text fonts cause, 2026-12-16, at 7bde2988a
-# with the build of packages/site/dist from 09:04 that day.
+# The architect's readings of the moves that Google's text fonts cause, 2026-12-16, of the build
+# at 4f53bc042, made that day in a fresh worktree.
 # probes/font-replacement.ts.txt, run from packages/site with SITE_ENGINE set. Each entry is
 # a window width, the largest move in px of an element of <main> in the first 900px when the web
 # fonts replace the fallback, down when positive, and the first element that moves by it. Widths read: 320, 344, 360, 375, 384, 390, 393,

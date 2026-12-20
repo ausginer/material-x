@@ -1,0 +1,13 @@
+# repo/site-fonts-1 at 8edff62dd with the end scroll, its listeners and its state removed from wait-for-text-fonts.ts, the
+# final form, each run after a fresh build of material-x and the site. Playwright 1.65.0, 2026-12-20.
+# MX_TEST_ENGINES=<engine> vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --project rows/<engine>
+# The row skipped in WebKit is #860's reload reading, which leaves WebKit out.
+firefox:
+Test Files  1 passed (1)
+      Tests  40 passed (40)
+webkit:
+Test Files  1 passed (1)
+      Tests  39 passed | 1 skipped (40)
+# vitest run -c vitest.config.ts, the site's whole suite in Chromium:
+Test Files  20 passed (20)
+      Tests  693 passed (693)

@@ -1,0 +1,23 @@
+// The architect's probe of #804's option (a), 2026-12-16: which face draws a text while its web font
+// loads, when the list names a fallback face made from a local font with size-adjust.
+// Run with node from packages/site: SITE_ENGINE=<engine> node fitted-face.ts <a woff2 file>
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const { ENGINE, launchBrowser, openPage } = await import(resolve('tests/support/site.ts'));
+const font = await readFile(process.argv[2]);
+const LOCAL = ['Arial Bold', 'Arial-BoldMT', 'Liberation Sans Bold', 'LiberationSans-Bold'].map((x) => 'local("' + x + '")').join();
+const html = (form) => '<!doctype html><meta charset="utf-8"><style>@font-face{font-family:web;font-weight:1000;src:url(/web.woff2);font-display:swap}@font-face{font-family:fit;font-weight:1000;src:' + LOCAL + ';size-adjust:110%}p{font:1000 100px web,fit,Arial;white-space:nowrap;position:absolute;margin:0}i{position:absolute;opacity:0;font:1000 100px fit}</style>' +
+  (form === 'used alone in an element' ? '<i>Material</i>' : '') + (form === 'asked for by a script' ? '<script>document.fonts.load("1000 100px fit")</script>' : '') + '<p>Material 3 Expressive, components</p><div style="margin-top:200px;font:16px Arial">' + 'A page with text enough for a first frame. '.repeat(20) + '</div>';
+const browser = await launchBrowser();
+for (const form of ['as the list names it', 'used alone in an element', 'asked for by a script']) {
+  const server = createServer((request, response) => { if (request.url === '/web.woff2') setTimeout(() => response.writeHead(200, { 'content-type': 'font/woff2' }).end(font), 1500); else if (request.url === '/') response.writeHead(200, { 'content-type': 'text/html' }).end(html(form)); else response.writeHead(404).end(); });
+  await new Promise((f) => server.listen(0, '127.0.0.1', f));
+  const page = await openPage(browser);
+  await page.addInitScript(() => { const seen = window.seen = []; const read = () => { const p = document.querySelector('p'); if (p) { const w = Math.round(p.getBoundingClientRect().width); if (seen.at(-1)?.[1] !== w) seen.push([Math.round(performance.now()), w]); } requestAnimationFrame(read); }; requestAnimationFrame(read); });
+  await page.goto('http://127.0.0.1:' + server.address().port + '/', { waitUntil: 'commit' }); await page.waitForTimeout(3000);
+  const plain = await page.evaluate(() => { const s = document.querySelector('p'); const w = (f) => { s.style.fontFamily = f; return Math.round(s.getBoundingClientRect().width); }; return { arial: w('Arial'), fit: w('fit'), web: w('web') }; });
+  console.log(ENGINE, '|', form, '| widths by time', JSON.stringify(await page.evaluate(() => window.seen.slice(0, 4))), '|', JSON.stringify(plain));
+  await page.context().close(); server.closeAllConnections(); server.close();
+}
+await browser.close();

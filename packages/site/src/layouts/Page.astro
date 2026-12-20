@@ -1,7 +1,12 @@
 ---
-import { readComponentPages } from '../components/pages.ts';
+import {
+  AWAITED_FONTS,
+  ICON_FONT_RULES,
+  PRELOADED_FONTS,
+  TEXT_FONT_RULES,
+} from '../fonts/fonts.ts';
+import { waitForTextFonts } from '../fonts/wait-for-text-fonts.ts';
 import { starCount } from '../github.ts';
-import { readRoadmap } from '../roadmap/roadmap.ts';
 import {
   DESTINATIONS,
   GET_STARTED,
@@ -10,6 +15,12 @@ import {
   url,
 } from '../site.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
+import {
+  MARK_DOT_RADIUS,
+  MARK_SQUARES,
+  NAME_BOX,
+  NAME_OUTLINES,
+} from './logo.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
 import { applyStoredTheme } from '../theme/apply-stored-theme.ts';
 import { SCHEMES_DATA } from '../theme/schemes.ts';
@@ -35,71 +46,19 @@ type Props = {
 };
 
 const { title, section, indexMain = true, mainClass } = Astro.props;
-const schemeScript = [
+
+/** The id of the style element with the text fonts' rules. */
+const TEXT_FONTS_ID = 'text-fonts';
+/**
+ * The id of the footer, the first element after `<main>`, which the first
+ * frame waits for.
+ */
+const FOOTER_ID = 'site-footer';
+const headScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
+  `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
 ].join(';');
-// The icons of the chrome, of the picker, of the pages, of the roadmap's
-// cards and of the components' tiles and pages, in one request that every page
-// shares. Google's API takes the names sorted.
-const { columns, shipped } = await readRoadmap();
-const { pages: componentPages, tiles } = await readComponentPages();
-const icons = [
-  ...new Set([
-    'arrow_back',
-    'arrow_forward',
-    'article',
-    'auto_stories',
-    'check',
-    'code',
-    'construction',
-    'content_copy',
-    'dark_mode',
-    'data_object',
-    'database',
-    'download',
-    'extension',
-    'filter_list',
-    'flag',
-    'home',
-    'info',
-    'menu_book',
-    'open_in_new',
-    'palette',
-    'rocket_launch',
-    'rule',
-    'search',
-    'smart_toy',
-    'speed',
-    'star',
-    'verified',
-    'visibility',
-    'widgets',
-    // The close button of a failed copy's message, which a script adds.
-    'close',
-    ...[...columns.now, ...columns.next, ...columns.later, ...shipped].flatMap(
-      ({ icon }) => (icon ? [icon] : []),
-    ),
-    ...tiles.map(({ icon }) => icon),
-    // The icons that the components' elements draw in their own roots, in
-    // every state.
-    'check_indeterminate_small',
-    'check_small',
-    'keyboard_arrow_down',
-    'radio_button_checked',
-    'radio_button_unchecked',
-    ...componentPages.flatMap(({ entry }) => [
-      ...entry.accessibility.map(({ icon }) => icon),
-      // The icons that the previews and the playgrounds draw.
-      ...Array.from(
-        `${entry.preview}${entry.playground.markup}`.matchAll(
-          /<mx-icon\b[^>]*>\s*([a-z0-9_]+)\s*<\/mx-icon>/gu,
-        ),
-        (match) => match[1]!,
-      ),
-    ]),
-  ]),
-].sort();
 const githubLabel =
   starCount === null ? 'GitHub' : `GitHub ${starCount.toLocaleString('en')}`;
 ---
@@ -109,26 +68,72 @@ const githubLabel =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
+    {/* An engine that supports it draws no frame of the page before the
+    footer has been parsed, so a page that arrives in parts doesn't show the
+    chrome over an empty page, and a cross-fade from the page before ends on
+    the whole page. The link names the footer and not `<main>`, because
+    Chromium stops waiting at the named element's start tag. */}
+    <link rel="expect" href={`#${FOOTER_ID}`} blocking="render" />
+    <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
     <title>{section === 'home' ? title : `${title} · Material X`}</title>
-    <script is:inline set:html={schemeScript} />
+    {PRELOADED_FONTS.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    {/* The text fonts' rules are apart from the icon font's, because the wait
+    switches them off at its limit. Both are before the script that reads
+    them, and every style sheet from a file is after it, because a script waits
+    for those. */}
+    <style is:inline id={TEXT_FONTS_ID} set:html={TEXT_FONT_RULES}></style>
+    <style is:inline set:html={ICON_FONT_RULES}></style>
+    <script is:inline set:html={headScript} />
     <link rel="stylesheet" href={url('theme.css')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=${icons.join(',')}&display=block`}
-    />
     <slot name="head" />
   </head>
   <body>
+    {/* What the page shows while it waits for its fonts. WebKit draws no frame
+    of a page without content, and it counts this SVG, when it is larger than
+    32px square, and not the indicator. With scripts disabled, the empty SVG
+    stays displayed, because WebKit doesn't count text whose web font is still
+    loading, and every text of a page can be in one. */}
+    <svg class="page-loader" width="48" height="48" aria-hidden="true"></svg>
+    <mx-loading-indicator
+      class="page-loader"
+      role="progressbar"
+      aria-label="Loading"
+    ></mx-loading-indicator>
     <mx-top-app-bar role="banner">
-      <a class="logo" href={url('')}>
-        <span class="logo-name">ydin</span>js
+      {/* The name is drawn from outlines, so it needs no font. */}
+      <a class="logo" href={url('')} aria-label="ydinjs">
+        <svg
+          class="logo-mark"
+          width="32"
+          height="32"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          {MARK_SQUARES.map(({ inset, side, radius, strokeWidth, angle }) => (
+            <rect
+              x={inset}
+              y={inset}
+              width={side}
+              height={side}
+              rx={radius}
+              stroke-width={strokeWidth}
+              transform={`rotate(${angle} 50 50)`}
+            />
+          ))}
+          <circle cx="50" cy="50" r={MARK_DOT_RADIUS} />
+        </svg>
+        <svg
+          class="logo-name"
+          width={(NAME_BOX.width * 28) / NAME_BOX.height}
+          height="28"
+          viewBox={`0 ${NAME_BOX.top} ${NAME_BOX.width} ${NAME_BOX.height}`}
+          aria-hidden="true"
+        >
+          <path d={NAME_OUTLINES.ydin} />
+          <path class="logo-js" d={NAME_OUTLINES.js} />
+        </svg>
       </a>
       <mx-search-bar slot="trail" class="search" aria-keyshortcuts="Control+K">
         <mx-icon slot="icon">search</mx-icon>
@@ -220,7 +225,7 @@ const githubLabel =
           </slot>
           <slot />
         </main>
-        <footer>
+        <footer id={FOOTER_ID}>
           <p class="notices">
             Apache-2.0. Material Design is a design system by Google; ydinjs
             isn't affiliated with, sponsored by or endorsed by Google. Material

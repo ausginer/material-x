@@ -1,0 +1,131 @@
+# The second recheck's edits at a8174107f, in slot f, one engine at a time (probes/recheck-2-mutations.txt).
+# Playwright 1.65.0, 2026-12-20. Load average 5 to 17 on 12 cores while batch B ran.
+
+## Batch B: NOSCRIPT, SCROLL and RED, in Chromium (|rows|), Firefox and WebKit. Lines of passed rows are left out.
+ ❯ |rows| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 25019ms
+     × should draw the elements on / at 599px, off, as upgraded 3599ms
+     × should draw the elements on / at 599px, held, as upgraded 3457ms
+     × should draw the elements on / at 1280px, off, as upgraded 4009ms
+     × should draw the elements on / at 1280px, held, as upgraded 3994ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 2135ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 2151ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 2584ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 2939ms
+ ❯ |rows/firefox| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 45588ms
+     × should draw the elements on / at 599px, off, as upgraded 8702ms
+     × should draw the elements on / at 599px, held, as upgraded 5958ms
+     × should draw the elements on / at 1280px, off, as upgraded 6858ms
+     × should draw the elements on / at 1280px, held, as upgraded 7126ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 3384ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 3835ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 4215ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 4682ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (40 tests | 1 failed | 25 skipped) 30545ms
+     × should keep the place that the browser restores when the page at that address is reloaded 1139ms
+ ❯ |rows/webkit| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 76305ms
+     × should draw the elements on / at 599px, off, as upgraded 11938ms
+     × should draw the elements on / at 599px, held, as upgraded 12639ms
+     × should draw the elements on / at 1280px, off, as upgraded 13922ms
+     × should draw the elements on / at 1280px, held, as upgraded 16494ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 4030ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 4910ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 6846ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 5410ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (40 tests | 1 failed | 26 skipped) 28427ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 1133ms
+ FAIL  |rows/firefox| tests/rows/fonts.node.test.ts:956 > #860: an address with a fragment > should keep the place that the browser restores when the page at that address is reloaded
+AssertionError: after 910.5, before 410.5: expected 500 to be less than or equal to 3
+ ❯ tests/rows/fonts.node.test.ts:987:11
+ ❯ read tests/rows/fonts.node.test.ts:913:7
+ ❯ tests/rows/fonts.node.test.ts:959:7
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ ❯ tests/rows/home.node.test.ts:1132:54
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ ❯ tests/rows/home.node.test.ts:1132:54
+ FAIL  |rows/webkit| tests/rows/fonts.node.test.ts:461 > FN3: the text without an answer > should draw /roadmap/'s text within 1 s with scripts disabled
+AssertionError: expected Infinity to be less than 1000
+ ❯ tests/rows/fonts.node.test.ts:474:45
+ ❯ withPage tests/rows/fonts.node.test.ts:195:11
+ ❯ tests/rows/fonts.node.test.ts:462:7
+ ❯ tests/rows/fonts.node.test.ts:474:11
+ ❯ withPage tests/rows/fonts.node.test.ts:195:5
+ ❯ tests/rows/fonts.node.test.ts:462:7
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ ❯ tests/rows/home.node.test.ts:1132:54
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+ FAIL  |rows/webkit| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ ❯ tests/rows/home.node.test.ts:1132:54
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ ❯ tests/rows/home.node.test.ts:1132:54
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1129 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ ❯ tests/rows/home.node.test.ts:1132:54
+ Test Files  5 failed | 1 passed (6)
+      Tests  26 failed | 42 passed | 244 skipped (312)
+## O1a to O6 together: the build fails, with these lines of its output
+The icon font doesn't hold kayaking, sailing, skiing, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content "hiking"!important, which names no icon that src/fonts/icons.ts reads
+# No line names center (O2) or canoe (O6).
+
+## O6 alone
+10:07:42 [build] ✓ Completed in 439ms.
+10:07:45 ✓ Completed in 2.32s.
+10:07:45 [build] ✓ Completed in 3.09s.
+10:07:45 [build] Complete!
+exit 0
+.review-lower:before{content:"canoe";font-family:material symbols outlined}
+## The recipe
+## just fonts at the head
+10:07:07 ✓ Completed in 1.86s.
+
+10:07:07 [build] ✓ Completed in 2.38s.
+10:07:07 [site-snapshot] skipped: MX_SNAPSHOT=off
+10:07:07 [build] 112 page(s) built in 3.02s
+10:07:07 [build] Complete!
+node src/fonts/write-fonts.ts .astro/icon-reading.json
+fonts: 22 files and 86 icons written into /workspaces/worktrees/f/packages/site/fonts
+icons 86
+## O3 (sailing in picker.styles.css): astro build
+10:07:12 ✓ Completed in 1.87s.
+10:07:12 [build] ✓ Completed in 2.40s.
+10:07:12 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff
+## O3: just fonts
+    at async runHookInternal (file:///workspaces/worktrees/f/node_modules/astro/dist/integrations/hooks.js:36:3)
+    at async AstroBuilder.build (file:///workspaces/worktrees/f/node_modules/astro/dist/core/build/index.js:196:3)
+    at async runBuild (file:///workspaces/worktrees/f/node_modules/astro/dist/core/build/index.js:60:2)
+    at async runCommand (file:///workspaces/worktrees/f/node_modules/astro/dist/cli/index.js:178:4)
+node src/fonts/write-fonts.ts .astro/icon-reading.json
+fonts: 22 files and 87 icons written into /workspaces/worktrees/f/packages/site/fonts
+ M packages/site/fonts/fonts.json
+ M packages/site/fonts/material-symbols-outlined.woff2
+ M packages/site/src/picker/picker.styles.css
+icons 87 sailing true
+## O3: astro build after the recipe
+10:07:19 [build] ✓ Completed in 408ms.
+10:07:22 ✓ Completed in 2.62s.
+10:07:22 [build] ✓ Completed in 3.14s.
+exit 0
+## restored

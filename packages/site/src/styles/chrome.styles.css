@@ -25,6 +25,17 @@
   color-scheme: dark;
 }
 
+/*
+ * Between two pages, the whole page cross-fades as one image, for the 250ms
+ * that the user agent gives a view transition, and changes at once under
+ * reduced motion (`repo:RD-193`).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 body {
   margin: 0;
   color: var(--md-sys-color-on-surface);
@@ -40,26 +51,80 @@ code {
   font-family: var(--site-code-font);
 }
 
+/*
+ * The wait for the fonts, which the root's `data-fonts` marks
+ * (`wait-for-text-fonts.ts`). `visibility` takes the page out of the Tab order
+ * and of the accessibility tree. `opacity` hides the parts whose own root makes
+ * them visible, such as a selected tab's bar.
+ */
+
+.page-loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
+:root[data-fonts] body > :not(.page-loader) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+:root[data-fonts='late'] .page-loader {
+  display: block;
+}
+
+/*
+ * With scripts disabled, the empty SVG is displayed for WebKit, which draws no
+ * frame of a page whose every text is in a web font that is loading, and which
+ * counts the SVG while it is hidden. Hidden, it takes no pointer event, and
+ * Chromium composites none of the content under it apart from the page.
+ */
+@media (scripting: none) {
+  svg.page-loader {
+    display: block;
+    visibility: hidden;
+  }
+}
+
 /* The top app bar */
 
 body > mx-top-app-bar {
   block-size: var(--site-top-bar-height);
 }
 
-/* Inline-block, so the logo's box is its line's in the bar's headline too. */
+/*
+ * The logo (`repo:RD-192`): the mark, 32px high, and the name, as at 28px, 8px
+ * apart and centred on each other, in the theme's colours. A glyph of the name
+ * reaches past its box, as text does.
+ */
 .logo {
-  display: inline-block;
-  color: var(--md-sys-color-on-surface);
-  font-family: var(--site-display-font);
-  font-size: var(--md-sys-typescale-title-large-size);
-  font-weight: 400;
-  line-height: var(--md-sys-typescale-title-large-line-height);
-  letter-spacing: 0;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: fit-content;
+
+  svg {
+    overflow: visible;
+  }
+}
+
+.logo-mark {
+  fill: none;
+  stroke: var(--md-sys-color-on-surface);
+
+  circle {
+    fill: var(--md-sys-color-primary);
+    stroke: none;
+  }
 }
 
 .logo-name {
-  font-weight: 1000;
+  fill: var(--md-sys-color-on-surface);
+}
+
+.logo-js {
+  fill: var(--md-sys-color-on-surface-variant);
 }
 
 mx-link-button {

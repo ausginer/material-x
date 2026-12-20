@@ -1,0 +1,122 @@
+# #894 at cfabd285b7d1c34237f81388d03bef692bb8d340: the recheck's runs, on 2026-12-20 in slot f.
+# Code: ../probes/logo-frame-recheck-mutations.js.txt. Each mutation is a fresh build.
+
+# Unmutated: the site's whole suite in Chromium (MX_TEST_ENGINES=chromium aube exec just test, with its own build)
+Test Files  22 passed (22)
+      Tests  733 passed (733)
+
+# Unmutated: PC1 and the four rows served without the link, -t 'arrives in parts|PC1'. Firefox skips PC1.
+## chromium
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+✓ page-change.node.test.ts > PC1: the first frame should draw a page whose HTML pauses just before </main> only after the pause
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+✓ snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+(5 passed, 0 failed)
+## firefox
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+✓ snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+(4 passed, 0 failed)
+## webkit
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+✓ page-change.node.test.ts > PC1: the first frame should draw a page whose HTML pauses just before </main> only after the pause
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+✓ snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+(5 passed, 0 failed)
+
+# MA: the link naming <main id="site-main">, as at d9e599492. -t PC1
+## chromium
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 72, 48, 80 ] to deeply equal []
+Tests  1 failed | 124 skipped (125)
+## firefox
+Tests  125 skipped (125)
+## webkit
+✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+Tests  1 passed | 124 skipped (125)
+# WebKit ends the block at </main>'s end tag, after PC1's pause, so MA passes there. Firefox skips PC1.
+
+# MB: no rel="expect" link. -t PC1
+## chromium
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 68, 60, 84 ] to deeply equal []
+Tests  1 failed | 124 skipped (125)
+## firefox
+Tests  125 skipped (125)
+## webkit
+× tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+→ expected [ 54, 53, 219 ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 54, 53, 219 ] to deeply equal []
+Tests  1 failed | 124 skipped (125)
+
+# MK: PK12: the bar's controls displayed before the parser has passed the script after them. -t 'arrives in parts'. home.node.test.ts didn't load in this pass (its config had no
+# provide: { siteBuildFailure: null }), so only PK12's and PL-3's rows ran.
+## chromium
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 0 to be greater than 0
+Tests  1 failed | 1 passed | 123 skipped (125)
+## firefox
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 0 to be greater than 0
+Tests  1 failed | 1 passed | 123 skipped (125)
+## webkit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 0 to be greater than 0
+Tests  1 failed | 1 passed | 123 skipped (125)
+# The failing row is PK12's in each engine; PL-3's passes.
+
+# MH: HM1: the shape row's room placed by its order, with no row kept for it. -t 'arrives in parts'
+## chromium
+× home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+   → AssertionError: .home-hero: expected [ 355, 491 ] to have a length of 1 but got 2
+× home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+   → AssertionError: .home-hero: expected [ 265, 401 ] to have a length of 1 but got 2
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+✓ snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+(2 passed, 2 failed)
+## firefox
+× home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+   → AssertionError: .home-hero: expected [ 355, 491 ] to have a length of 1 but got 2
+× home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+   → AssertionError: .home-hero: expected [ 265, 401 ] to have a length of 1 but got 2
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+✓ snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+(2 passed, 2 failed)
+## webkit
+× home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+   → AssertionError: .home-hero: expected [ 355, 491 ] to have a length of 1 but got 2
+× home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+   → AssertionError: .home-hero: expected [ 265, 401 ] to have a length of 1 but got 2
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+✓ snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+(2 passed, 2 failed)
+
+# MP: PL-3: each root's <style>s placed after its nodes. -t 'arrives in parts'
+## chromium
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+× snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+   → Error: expected [ …(35) ] to deeply equal []
+(3 passed, 1 failed)
+## firefox
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+× snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+   → Error: expected [ …(24) ] to deeply equal []
+(3 passed, 1 failed)
+## webkit
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+✓ home.node.test.ts > HM1: Home's sections should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+✓ picker.node.test.ts > PK12: Home's bar should show them in each frame that draws a control, with no transition, while the page arrives in parts
+× snapshot.node.test.ts > PL-3: no jump and no flash should run no transition on a host or in a root of / while it arrives in parts, scripts off
+   → Error: expected [ Array(9) ] to deeply equal []
+(3 passed, 1 failed)
+# In MP's first pass, the one without home.node.test.ts, Firefox also failed PK12's row once, with "expected 0 to be
+# greater than 0": PL-3 with 21 animations and PK12. That pass's output was cut and not saved whole. In the pass above,
+# PK12's row passes in Firefox, as it does unmutated.
