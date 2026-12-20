@@ -1,0 +1,102 @@
+# The feature proof of #896 at 7f9677b8f, local runs, read by the reviewer on 2026-12-20 in slot c
+# (/workspaces/worktrees/c), in Chromium 158, Firefox 159 and WebKit 27.2 (Playwright's builds), on a
+# 12-thread machine, one engine at a time. Other sessions' builds and test runs shared the machine.
+# The load average is given where it was read.
+# Each mutation is in packages/site/src, built with `aube exec just build` in packages/site. The
+# scratch rows are probes/review-rows.ts.txt, run with its scratch config against that build.
+
+1. The head, unmutated
+
+chromium, `aube exec just test --project rows` (fresh builds), 17:05 to 17:15, load 2.07 at the start
+  Test Files 20 passed (20), Tests 718 passed (718)
+webkit, tests/rows/fonts.node.test.ts, scratch config
+  37 passed, 1 skipped (#860's skipIf webkit), 3 failed: FN6 x2 and FN10's "should fail the build of
+  a page that changes a rule of one", which read the outputs of refused builds that only the
+  global setup provides (each says "expected '' to contain ..."). Chromium's run above passes them.
+the body's witness of #895 as written (rest 700 ms after <main>, text fonts 100 ms late, .js
+refused), 5 runs in each engine, and the element at the window's centre after the wait (scripts on)
+  head chromium waitEnd 213 firstFrame 143 paint 239 rest 716
+  head chromium waitEnd 135 firstFrame 135 paint 187 rest 709
+  head chromium waitEnd 191 firstFrame 127 paint 219 rest 707
+  head chromium waitEnd 193 firstFrame 133 paint 220 rest 709
+  head chromium waitEnd 184 firstFrame 129 paint 210 rest 711
+  head chromium centre hit div.home-buttons svg block hidden fixed 616 426 48 48
+  head firefox waitEnd 408 firstFrame 305 paint 443 rest 752
+  head firefox waitEnd 158 firstFrame 64 paint 193 rest 708
+  head firefox waitEnd 152 firstFrame 50 paint 192 rest 711
+  head firefox waitEnd 163 firstFrame 43 paint 196 rest 707
+  head firefox waitEnd 158 firstFrame 51 paint 196 rest 709
+  head firefox centre hit div.home-buttons svg block hidden fixed 616 426 48 48
+  head webkit waitEnd 347 firstFrame 220 paint 359 rest 712
+  head webkit waitEnd 200 firstFrame 194 paint 305 rest 706
+  head webkit waitEnd 224 firstFrame 217 paint 328 rest 708
+  head webkit waitEnd 237 firstFrame 232 paint 444 rest 705
+  head webkit waitEnd 284 firstFrame 275 paint 416 rest 707
+  head webkit centre hit div.home-buttons svg block hidden fixed 616 426 48 48
+  5 of 5 pass in each engine. The SVG is displayed, hidden, fixed and 48px at the centre, and the
+  element hit there is Home's, in each engine.
+
+2. M1, the property's mechanism: chrome.styles.css of d862a7ba6 (the SVG displayed, hidden, only
+under @media (scripting: none)). Load about 14 to 20 (20.10 at 17:20:45).
+
+#895's row, tests/rows/fonts.node.test.ts -t '#895', 3 runs in each engine
+  chromium pass pass pass
+  firefox  pass pass pass
+  webkit   FAIL wait end 854 ms, paint 2910 ms, rest 2861 ms
+           FAIL wait end 1039 ms, paint 3130 ms, rest 3046 ms
+           FAIL wait end 804 ms, paint 2858 ms, rest 2818 ms
+the body's witness, 5 runs in each engine (chromium and firefox 5 of 5 pass, webkit 5 of 5 fail)
+  M1 chromium waitEnd 214 firstFrame 147 paint 245 rest 719
+  M1 chromium waitEnd 206 firstFrame 136 paint 239 rest 709
+  M1 chromium waitEnd 171 firstFrame 129 paint 196 rest 708
+  M1 chromium waitEnd 210 firstFrame 126 paint 243 rest 708
+  M1 chromium waitEnd 198 firstFrame 129 paint 234 rest 707
+  M1 chromium centre hit div.home-buttons svg none visible fixed 0 0 0 0
+  M1 firefox waitEnd 375 firstFrame 279 paint 407 rest 764
+  M1 firefox waitEnd 188 firstFrame 72 paint 213 rest 714
+  M1 firefox waitEnd 221 firstFrame 98 paint 271 rest 710
+  M1 firefox waitEnd 239 firstFrame 103 paint 284 rest 718
+  M1 firefox waitEnd 248 firstFrame 114 paint 287 rest 712
+  M1 firefox centre hit div.home-buttons svg none visible fixed 0 0 0 0
+  M1 webkit waitEnd 942 firstFrame 1009 paint 1010 rest 754
+  M1 webkit waitEnd 706 firstFrame 912 paint 913 rest 715
+  M1 webkit waitEnd 386 firstFrame 723 paint 724 rest 710
+  M1 webkit waitEnd 384 firstFrame 740 paint 743 rest 706
+  M1 webkit waitEnd 657 firstFrame 1182 paint 1183 rest 727
+  M1 webkit centre hit div.home-buttons svg none visible fixed 0 0 0 0
+  In WebKit the first animation frame and the first paint come together, after the rest. The first
+  WebKit run fails the body's own condition: its wait ended (942 ms) after the rest was sent (754 ms).
+
+3. M3, the SVG's size: width="24" height="24" in Page.astro, below the 32px square that its comment
+names. Load 8.3 to 9.2.
+
+#895's row
+  webkit   FAIL wait end 228 ms, paint 2239 ms, rest 2231 ms
+           FAIL wait end 236 ms, paint 2260 ms, rest 2239 ms
+           FAIL wait end 267 ms, paint 2283 ms, rest 2271 ms
+  chromium pass
+  firefox  pass
+
+4. M2, `visibility: hidden` removed from svg.page-loader (the SVG always displayed and visible)
+
+the element at the window's centre after the wait, scripts on
+  M2 chromium centre hit svg.page-loader svg block visible fixed 616 426 48 48
+  M2 firefox centre hit svg.page-loader svg block visible fixed 616 426 48 48
+  M2 webkit centre hit svg.page-loader svg block visible fixed 616 426 48 48
+chromium, `aube exec just test --project rows` (fresh builds), load 4.39 at the start, 6.80 at the end
+  Test Files 20 passed (20), Tests 718 passed (718): survives
+firefox, tests/rows, scratch config, load 1.73
+  Tests 8 failed | 660 passed | 12 skipped (680)
+webkit, tests/rows, scratch config, load 4.48
+  Tests 8 failed | 659 passed | 13 skipped (680)
+  In both, the 8 failures are the rows that read a refused build's output, which the scratch config
+  doesn't provide: CC11, FN6 x2, FN10, HM4, HM7, HM8 and RM4 ("should fail the build ..."). Every row
+  that opens a page passes: M2 survives in the three engines.
+
+5. CI: verify, run 50654085500 (pull_request) on 7f9677b8f26aaf2724b1ed33664f766dfc4199d5, success.
+Its jobs chromium, firefox and webkit each ran the whole suite of their engine (281 files).
+  webkit  job 156302113162: Test Files 277 passed | 4 skipped (281). rows/site/webkit: picker (58),
+          spec-page (63), home (64), fonts (41 | 1 skipped), snapshot-fixture (54 | 2 skipped) ...
+          17 site files, no failure.
+  firefox job 156302113204: Test Files 278 passed | 3 skipped (281). rows/site/firefox: picker (58),
+          home (64), fonts (41) ..., no failure.
