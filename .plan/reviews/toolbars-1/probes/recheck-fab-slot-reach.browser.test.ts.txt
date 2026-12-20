@@ -1,0 +1,25 @@
+// #897's recheck: which toolbar colour properties reach the FAB in a floating
+// toolbar's fab slot, and a button in its default slot (RD-199 property 4,
+// reviewer-4). Copied into tests/toolbar/ to run, and removed after.
+import { afterEach, expect, it } from 'vitest';
+import { renderToolbar } from './toolbar.fixtures.ts';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+it.each(['', 'color="vibrant"'])('reads the button colour properties on the FAB and on a button (%s)', async (attributes) => {
+  const toolbar = await renderToolbar(
+    'mx-floating-toolbar',
+    '<mx-icon-button aria-label="A"><mx-icon>star</mx-icon></mx-icon-button><mx-fab slot="fab" aria-label="F"><mx-icon>add</mx-icon></mx-fab>',
+    attributes,
+  );
+  const read = (element: Element) =>
+    ['--_toolbar-icon-color', '--_toolbar-button-container-color'].map((name) =>
+      getComputedStyle(element).getPropertyValue(name).trim(),
+    );
+  const fab = read(toolbar.querySelector('mx-fab')!);
+  const button = read(toolbar.querySelector('mx-icon-button')!);
+  console.log('REACH', attributes || 'standard', JSON.stringify({ fab, button }));
+  expect([fab.every((v) => v === ''), button.every((v) => v !== '')]).toEqual([true, true]);
+});
