@@ -130,3 +130,45 @@ While the named element isn't parsed, no section is shown, and the script can't 
 ### A note on the mechanism, the implementer's
 
 In WebKit, a frame recorded in `requestAnimationFrame` shows _Accessibility_ with _Playground_ drawn, because the observer's callback hasn't run yet. Read in a microtask after the frame's callback, the frame is right. A page with no `requestAnimationFrame` callback might paint before the observer's callback runs, so the frame recorder can't settle which state is painted. After the ruling, the repair displays the section and selects its tab in the same write while the page loads: the script's rule then displays an element's section only when the script has found the element. No frame then depends on when the callback runs. Its rows and the mutation that removes the marker's write are read after the ruling.
+
+## `RD-200` and `RD-201`: the repair
+
+**Implemented on 2026-12-20 by the implementer, on `repo/site-tabs-1`,** from `b0d7b24db`, on the coordinator's task: `#852 r2` with decisions at `b0d7b24db`, which means [`RD-200`](../decisions/RD-200.md) property 1 and its property 2 as [`RD-201`](../decisions/RD-201.md) amends it, under the plan's _Unit 3's second ruling_. It finishes the work in _"`RD-200`: stopped on its expression"_ above, with the ruling's option (a). Both decisions' status sentences now name #884.
+
+### What changed
+
+- **`section-bar.ts`.** The page passes the snapshot's marker name (`MARKER`) to the script. For each tab that has the marker and hasn't upgraded, the script moves `selected` in it along with `selected` and `aria-current`, keeps the tab's other states, and writes only when the value changes. **While the page parses and the address names an id that no parsed element has yet,** the script shows no section (its rule is empty) and takes the selection off every tab. A `MutationObserver` on the page's body runs it again once the element arrives, and the end of parsing runs it as before. So a section is shown and its tab selected in one run of the script, and no frame depends on when the observer's callback runs. At an address without a fragment nothing in the tabs changes. At an id in no section, the end of parsing shows _Playground_ and selects its tab, which leaves the tabs as built.
+- **`components.styles.css`.** Under `(scripting: enabled)`, the tabs have `opacity: 0` in their box until the parser has passed the script: `.section-bar:not(:has(+ style + script + *))`.
+- **`[name].astro`** gives the script `MARKER`.
+
+### The rows (#852 r2)
+
+In CC4, `openWithScripts` also records each frame's tabs: those with `aria-current`, and those drawn as selected, which are the ones whose indicator passes `checkVisibility` with opacity and visibility counted. It also records whether the page is still parsing.
+
+- **The drawn tab, in each frame** (`RD-200` property 1). Loads of `#tokens` and `#accessibility-title`, whole and in parts, with the script held, refused and served. The parts are cut after the tabs and after the named element. Also a press on _Tokens_ with the script held, refused and served. A frame that shows a section draws only that section's tab, and the tab with `aria-current` is that tab. A frame with no section draws no tab, or the address's tab. The loads in parts also read that the section is shown while the page is still parsing once its element has arrived, as _What a visitor sees_ in `RD-201` describes.
+- **The bare address** leaves every tab's attributes as the build wrote them, with the script held (`RD-201` property 1).
+- **An id in no section** (`#no-such-id`), whole and in parts, with the script held and served. The load ends with _Playground_ shown, its tab current, and every tab's attributes as built. No frame draws another tab (`RD-201` property 1).
+- **Which engines catch what.** A comment in the rows says it. An engine draws frames while the page parses as it chooses: Chromium draws a whole page before its sections arrive more often than Firefox and WebKit. So the whole loads catch a frame drawn too early in some engines alone, and the loads in parts catch it in each.
+
+### Discrimination
+
+[Readings](checks/tabs-rd200-mutations.txt), [runner and mutations](probes/tabs-rd200-mutations.js.txt). The unmutated rows: 39 of 39 in each engine.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| MA: no marker write | 14 drawn-tab rows: every load and press, held and refused, and the served loads | the same | the same |
+| MB: every tab unselected at an id in no section once parsed | the 4 rows of an id in no section | the same | the same |
+| MC: the tabs as built while the element isn't parsed (`RD-201`'s rejected reading) | 5: `#accessibility-title` whole held, refused and served, and in parts held and served | 2: `#accessibility-title` in parts, held and refused | the same as Firefox |
+| MD: no `opacity` rule before the script | 9: the loads in parts and the presses | 11: whole and in parts | 6: the loads in parts |
+| MF: no observer | 3: `#accessibility-title` in parts, held, refused and served | the same | the same |
+| M8: the first section as the fallback while the page parses | 3: `#tokens` in parts | 4 | 3 |
+| ME: the section shown while the element arrives, before the script selects its tab | none | none | none |
+
+- **MC, MD and M8 differ by engine** because of when each engine draws while a page parses, as the rows' comment says. The loads in parts catch MC and MD in each engine.
+- **ME reads nothing.** In these rows no engine drew a frame between the section being shown and the observer's callback. The earlier reading (`checks/tabs-rd200-pending.txt`) saw one in WebKit, read in `requestAnimationFrame` before the frame's microtasks. Showing the section and selecting its tab in one run keeps such a frame from being drawn at all, so the rows don't depend on its timing.
+
+### Verification
+
+- CC4 in Chromium, Firefox and WebKit, 39 of 39 each, unmutated and on a fresh build of the work. After that run, the press rows changed only the tab that they let a frame with no section draw: _Playground_ instead of none.
+- In Chromium, with the site's own config and global setup: `snapshot.node.test.ts` and `components.node.test.ts`, 197 of 197. With the fast config on a fresh `just build`, every other site file passed but the rows that read the global setup's fixture builds, which that config doesn't make.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `section-bar.ts`, `components.node.test.ts` and `components.styles.css` (ESLint ignores the `.css` file), and `just fmt` on `[name].astro`: no lint error. `just typecheck` in `packages/site`: 0 errors. `oxfmt` and `git diff --check` on the records.

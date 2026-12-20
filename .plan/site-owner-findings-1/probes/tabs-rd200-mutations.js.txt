@@ -1,0 +1,115 @@
+// The runner of ../checks/tabs-rd200-mutations.txt, adapted from the feature proof's
+// (../../reviews/site-owner-findings-1/probes/tabs-mutations.js.txt): node mutate.mjs <mutations.json> <out.txt>,
+// ENGINES=chromium,firefox,webkit. SB is packages/site/src/components/section-bar.ts and CSS
+// packages/site/src/styles/components.styles.css, with the repair's work.
+
+// ---- mutate.mjs
+import { readFileSync, writeFileSync, appendFileSync, existsSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+const SITE = "<repo>/packages/site";
+const FILES = { SB: SITE + '/src/components/section-bar.ts', CSS: SITE + '/src/styles/components.styles.css', ASTRO: SITE + '/src/pages/components/[name].astro' };
+const CONFIG = "<scratch>/vitest.fast.config.ts";
+const [list, out, ...only] = process.argv.slice(2);
+const muts = JSON.parse(readFileSync(list, 'utf8'));
+const say = (s) => { appendFileSync(out, s + '\n'); console.log(s); };
+const engines = (process.env.ENGINES ?? 'chromium,firefox,webkit').split(',');
+for (const m of muts) {
+  const [label, key, from, to, extra] = m;
+  if (only.length && !only.some((o) => label.startsWith(o + ' '))) continue;
+  const path = key ? FILES[key] : null;
+  const original = path ? readFileSync(path, 'utf8') : null;
+  try {
+    if (path) {
+      let text = original;
+      for (const [a, b] of [[from, to], ...(extra ? [extra] : [])]) {
+        const count = text.split(a).length - 1;
+        if (count !== 1) throw new Error(label + ': the text occurs ' + count + ' times');
+        text = text.replace(a, () => b);
+      }
+      writeFileSync(path, text);
+    }
+    const b = spawnSync('aube', ['exec', '--', 'astro', 'build'], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+    if (b.status !== 0) { say(label + ' BUILD FAILED\n' + (b.stdout + b.stderr).slice(-2000)); continue; }
+    for (const engine of engines) {
+      const json = `<scratch>/run-${engine}.json`;
+      if (existsSync(json)) rmSync(json);
+      const r = spawnSync('aube', ['exec', '--', 'vitest', 'run', '-c', CONFIG, 'tests/rows/components.node.test.ts', '-t', process.env.ROWS ?? 'CC4', '--reporter=json', '--outputFile=' + json], { cwd: SITE, encoding: 'utf8', env: { ...process.env, MX_TEST_ENGINES: engine }, maxBuffer: 1e8 });
+      if (!existsSync(json)) { say(label + ' [' + engine + '] NO REPORT exit=' + r.status + '\n' + (r.stdout + r.stderr).slice(-3000)); continue; }
+      const rep = JSON.parse(readFileSync(json, 'utf8'));
+      const failed = rep.testResults.flatMap((f) => f.assertionResults.filter((a) => a.status === 'failed').map((a) => a.title));
+      say(label + ' [' + engine + '] passed ' + rep.numPassedTests + ', failed ' + rep.numFailedTests + (failed.length ? '\n  ' + failed.join('\n  ') : ''));
+      if (label.startsWith('B0') && failed.length) {
+        const msgs = rep.testResults.flatMap((f) => f.assertionResults.filter((a) => a.status === 'failed').map((a) => a.title + ': ' + (a.failureMessages[0] ?? '').slice(0, 1500)));
+        say(msgs.join('\n'));
+      }
+    }
+  } finally {
+    if (path) writeFileSync(path, original);
+  }
+}
+say('end');
+
+
+// ---- vitest.fast.config.ts
+import { createSiteTestConfig } from '<repo>/.scripts/vitest-config.ts';
+const config = createSiteTestConfig(new URL('file://<repo>/packages/site/'));
+for (const project of config.test.projects) {
+  project.test.globalSetup = [];
+  project.test.provide = {
+    siteBuildFailure: null, fixtureFailOutput: null, roadmapFailOutput: null,
+    contentFailOutput: null, releaseFailOutput: null, excerptFailOutput: null, tilesFailOutput: null,
+  };
+}
+export default config;
+
+// ---- mutations.json, as [label, file, text, replacement]
+[
+ [
+  "B0 unmutated",
+  null,
+  null,
+  null
+ ],
+ [
+  "MA no marker write",
+  "SB",
+  "          tab.setAttribute(marker, next);\n",
+  ""
+ ],
+ [
+  "MB every tab unselected at an id in no section once parsed",
+  "SB",
+  "      const isCurrent = hrefs[index] === current;",
+  "      const isCurrent = hrefs[index] === current && (!name || section != null || hrefs.includes(location.hash));"
+ ],
+ [
+  "MC the tabs as built while the element isn't parsed",
+  "SB",
+  "    tabs.forEach((tab, index) => {\n      const isCurrent",
+  "    (isPending ? [] : tabs).forEach((tab, index) => {\n      const isCurrent"
+ ],
+ [
+  "MD no opacity rule before the script",
+  "CSS",
+  "  .section-bar:not(:has(+ style + script + *)) {\n    opacity: 0;\n  }\n",
+  ""
+ ],
+ [
+  "ME the section shown before its tab while the element arrives",
+  "SB",
+  "      rule.textContent = '';",
+  "      rule.textContent = `.component-section:is(#${id},:has(#${id})){display:block}`;"
+ ],
+ [
+  "MF no observer",
+  "SB",
+  "    if (isPending && document.getElementById(location.hash.slice(1))) {\n      show();\n    }",
+  ""
+ ],
+ [
+  "M8 the first section as the fallback while the page parses",
+  "SB",
+  "    const otherwiseFirst = isLoading\n      ? ''",
+  "    const otherwiseFirst = false\n      ? ''"
+ ]
+]

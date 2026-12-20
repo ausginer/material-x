@@ -62,6 +62,14 @@ const REPOSITORY = 'https://github.com/ausginer/material-x';
 const BASE = '/material-x/';
 const BUTTONS = 'components/buttons';
 
+/** One frame of a component page's tabs, as `openWithScripts` records it. */
+type TabFrame = Readonly<{
+  loading: boolean;
+  shown: readonly string[];
+  current: readonly string[];
+  drawn: readonly string[];
+}>;
+
 type Document5 = DefaultTreeAdapterMap['document'];
 
 let browser: Browser;
@@ -843,19 +851,40 @@ describe('CC4: the section bar', () => {
       });
     }
 
-    // Each frame's displayed sections, from the page's first frame.
+    // Each frame's displayed sections, from the page's first frame, and its
+    // tabs: those with `aria-current`, and those drawn as selected, whose
+    // indicator is drawn.
     await context.addInitScript(() => {
       const frames: string[][] = [];
+      const tabFrames: TabFrame[] = [];
       const record = () => {
-        frames.push(
-          [...document.querySelectorAll('.component-section')]
-            .filter((section) => getComputedStyle(section).display !== 'none')
-            .map(({ id }) => id),
-        );
+        const shown = [...document.querySelectorAll('.component-section')]
+          .filter((section) => getComputedStyle(section).display !== 'none')
+          .map(({ id }) => id);
+        const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+        const href = (tab: Element) => tab.getAttribute('href')!;
+
+        frames.push(shown);
+        tabFrames.push({
+          loading: document.readyState === 'loading',
+          shown,
+          current: tabs
+            .filter((tab) => tab.hasAttribute('aria-current'))
+            .map(href),
+          drawn: tabs
+            .filter((tab) =>
+              tab.shadowRoot?.querySelector('.indicator')?.checkVisibility({
+                opacityProperty: true,
+                visibilityProperty: true,
+              }),
+            )
+            .map(href),
+        });
         requestAnimationFrame(record);
       };
 
       Object.defineProperty(window, '__frames', { value: frames });
+      Object.defineProperty(window, '__tabFrames', { value: tabFrames });
       requestAnimationFrame(record);
     });
     // A held module script holds `DOMContentLoaded` too.
@@ -1138,6 +1167,184 @@ describe('CC4: the section bar', () => {
         await page.context().close();
       }
     });
+  }
+
+  /**
+   * The frames of `page` that draw a tab as selected other than the tab of
+   * the section shown, or of `hash` while no section is shown, or whose tab
+   * with `aria-current` isn't the one drawn (`repo:RD-200` property 1).
+   */
+  async function readWrongTabs(page: Page, hash: string) {
+    const frames = await page.evaluate(
+      () => (window as unknown as { __tabFrames: TabFrame[] }).__tabFrames,
+    );
+
+    return frames.filter(({ shown, current, drawn }) => {
+      if (shown.length === 0) {
+        return drawn.length > 0 && drawn.join() !== hash;
+      }
+
+      return (
+        shown.length !== 1 ||
+        drawn.join() !== `#${shown[0]}` ||
+        current.join() !== drawn.join()
+      );
+    });
+  }
+
+  /**
+   * A server that sends Buttons in parts, with a pause after the tabs and one
+   * inside the section of `id`, after the element that `id` names.
+   */
+  const serveInParts = (id: string) =>
+    serveSite(DIST, undefined, {
+      splitPage: (html) => {
+        const tabsEnd = html.indexOf('</mx-link-tabs>') + 15;
+        const named = html.indexOf(`id="${id}"`);
+        const inside = html.indexOf('>', html.indexOf('</', named)) + 1;
+
+        return [tabsEnd, inside];
+      },
+      pause: 200,
+    });
+
+  // The page's tabs draw the selection that `selected` and `aria-current`
+  // give only once they upgrade. Before it, the snapshot draws them from its
+  // marker, which the section bar's script moves with them. An engine draws
+  // frames while the page parses as it chooses: Chromium draws a whole page
+  // before its sections arrive more often than Firefox and WebKit, so the
+  // whole loads catch a frame drawn too early in some engines alone, and the
+  // loads in parts, which pause after the tabs and after the named element,
+  // catch it in each.
+  for (const script of ['held', 'refused', 'served'] as const) {
+    for (const [hash, tabHash, id] of [
+      ['#tokens', '#tokens', 'tokens'],
+      ['#accessibility-title', '#accessibility', 'accessibility-title'],
+    ] as const) {
+      for (const inParts of [false, true]) {
+        it(`should draw as selected only the tab of the section shown in each frame of a load of ${hash}${inParts ? ' that arrives in parts' : ''}, with the script ${script}`, async () => {
+          const site = inParts ? await serveInParts(id) : undefined;
+          const page = await openWithScripts(script, { hash, site });
+
+          try {
+            await page.waitForTimeout(800);
+
+            await expect(readView(page)).resolves.toMatchObject({
+              current: [tabHash],
+            });
+            await expect(readWrongTabs(page, tabHash)).resolves.toEqual([]);
+
+            // The section is shown once its element has arrived, before the
+            // rest of the page.
+            if (inParts) {
+              await expect(
+                page.evaluate(
+                  (shown) =>
+                    (
+                      window as unknown as { __tabFrames: TabFrame[] }
+                    ).__tabFrames.some(
+                      (frame) => frame.loading && frame.shown.join() === shown,
+                    ),
+                  tabHash.slice(1),
+                ),
+              ).resolves.toBe(true);
+            }
+          } finally {
+            await page.context().close();
+
+            await site?.close();
+          }
+        });
+      }
+    }
+
+    it(`should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script ${script}`, async () => {
+      const page = await openWithScripts(script);
+
+      try {
+        await page.waitForTimeout(500);
+        await scrollToBar(page);
+        await tab(page, 'tokens').locator('a').click({ force: true });
+        await page.waitForTimeout(500);
+
+        await expect(readView(page)).resolves.toMatchObject({
+          shown: ['tokens'],
+        });
+        await expect(readWrongTabs(page, '#playground')).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  /**
+   * The attributes of each tab, as the page has them and as the build wrote
+   * them, in no order.
+   */
+  async function readTabTags(page: Page) {
+    const html = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
+
+    return await page.evaluate((built) => {
+      const read = (root: Document) =>
+        [...root.querySelectorAll('.section-bar mx-link-tab')].map((tab) =>
+          Object.fromEntries(
+            [...tab.attributes].map(({ name, value }) => [name, value]),
+          ),
+        );
+
+      return {
+        live: read(document),
+        built: read(new DOMParser().parseFromString(built, 'text/html')),
+      };
+    }, html);
+  }
+
+  it('should leave the tabs as the build wrote them at an address without a fragment, with the script held (`repo:RD-201` property 1)', async () => {
+    const page = await openWithScripts('held');
+
+    try {
+      await page.waitForTimeout(500);
+
+      const { live, built } = await readTabTags(page);
+
+      expect(live).toEqual(built);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  // While the page parses, the script can't tell this id from one still to
+  // come, so it may select no tab until the page is parsed (`repo:RD-201`).
+  for (const script of ['held', 'served'] as const) {
+    for (const inParts of [false, true]) {
+      it(`should end a load of an id in no section${inParts ? ' that arrives in parts' : ''} with the tabs as the build wrote them and the playground shown, with the script ${script}`, async () => {
+        const site = inParts
+          ? await serveInParts('accessibility-title')
+          : undefined;
+        const page = await openWithScripts(script, {
+          hash: '#no-such-id',
+          site,
+        });
+
+        try {
+          await page.waitForTimeout(800);
+
+          await expect(readView(page)).resolves.toMatchObject({
+            shown: ['playground'],
+            current: ['#playground'],
+          });
+          await expect(readWrongTabs(page, '#playground')).resolves.toEqual([]);
+
+          const { live, built } = await readTabTags(page);
+
+          expect(live).toEqual(built);
+        } finally {
+          await page.context().close();
+
+          await site?.close();
+        }
+      });
+    }
   }
 
   it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {

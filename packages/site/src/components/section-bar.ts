@@ -19,8 +19,17 @@
  * was hidden, so the page scrolls to it once it is shown. Back and Forward
  * scroll as the browser restores them, so the page tells an entry that it has
  * already shown by its state, which a fragment navigation leaves `null`.
+ *
+ * The tabs show as selected the tab of the section shown (`repo:RD-200`).
+ * Before a tab upgrades, its declarative root draws its selection from the
+ * snapshot's `marker`, so the script moves the `selected` state there too.
+ * While the page loads, an address whose element isn't parsed yet may be in
+ * any section or in none, so no section is shown and no tab is selected until
+ * the element arrives or the page is parsed (`repo:RD-201`). The script then
+ * shows the section and selects its tab in one run, so no frame draws one
+ * without the other, whenever the observer's callback runs.
  */
-export function setUpSectionBar(): void {
+export function setUpSectionBar(marker: string): void {
   const tabs = [
     ...document.querySelectorAll<HTMLElement>('.section-bar mx-link-tab'),
   ];
@@ -29,6 +38,8 @@ export function setUpSectionBar(): void {
   const rule = document.currentScript!.previousElementSibling!;
   const firstShown = rule.textContent;
   const SHOWN = 'section';
+  // The address names an element that the parser hasn't reached yet.
+  let isPending = false;
 
   const show = () => {
     const name = location.hash.slice(1);
@@ -37,27 +48,36 @@ export function setUpSectionBar(): void {
     const section = name
       ? document.getElementById(name)?.closest('.component-section')
       : null;
-    let current = first;
+    const isLoading = document.readyState === 'loading';
+    let current: string | null = first;
 
     if (section) {
       current = `#${section.id}`;
     } else if (hrefs.includes(location.hash)) {
       current = location.hash;
+    } else if (name && isLoading) {
+      current = null;
     }
+
+    isPending = current === null;
 
     // While the page loads, an element that isn't parsed yet may still be in
     // a section, so the first section waits until the page is parsed.
-    const otherwiseFirst =
-      document.readyState === 'loading'
-        ? ''
-        : `,.component-body:not(:has(>#${id}.component-section,>.component-section #${id}))>${first}`;
+    const otherwiseFirst = isLoading
+      ? ''
+      : `,.component-body:not(:has(>#${id}.component-section,>.component-section #${id}))>${first}`;
 
-    rule.textContent = name
-      ? `.component-section:is(#${id},:has(#${id}))${otherwiseFirst}{display:block}`
-      : firstShown;
+    if (isPending) {
+      rule.textContent = '';
+    } else if (name) {
+      rule.textContent = `.component-section:is(#${id},:has(#${id}))${otherwiseFirst}{display:block}`;
+    } else {
+      rule.textContent = firstShown;
+    }
 
     tabs.forEach((tab, index) => {
       const isCurrent = hrefs[index] === current;
+      const states = tab.getAttribute(marker);
 
       tab.toggleAttribute('selected', isCurrent);
 
@@ -66,8 +86,27 @@ export function setUpSectionBar(): void {
       } else {
         tab.removeAttribute('aria-current');
       }
+
+      // The build's own load has no marker yet, and an upgraded tab draws
+      // from its custom states.
+      if (states !== null && !tab.matches(':defined')) {
+        const others = states
+          .split(' ')
+          .filter((state) => state !== 'selected');
+        const next = (isCurrent ? ['selected', ...others] : others).join(' ');
+
+        if (next !== states) {
+          tab.setAttribute(marker, next);
+        }
+      }
     });
   };
+  // Shows the section and its tab once the element of the address arrives.
+  const parsed = new MutationObserver(() => {
+    if (isPending && document.getElementById(location.hash.slice(1))) {
+      show();
+    }
+  });
 
   const followAddress = () => {
     const isNew = history.state === null;
@@ -107,9 +146,11 @@ export function setUpSectionBar(): void {
   }
 
   show();
+  parsed.observe(rule.parentElement!, { childList: true, subtree: true });
   document.addEventListener(
     'readystatechange',
     () => {
+      parsed.disconnect();
       // The element that the address names is parsed by now. While the entry
       // loads, Chromium and WebKit don't scroll to it.
       show();
