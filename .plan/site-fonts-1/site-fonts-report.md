@@ -175,6 +175,14 @@ On #804 r9, #767 r4 and #860 r1, with the decisions at `f48b5aede`, and [the rul
 - **The [probe](probes/scroll-cause.sh.txt) doesn't confirm #858 as the cause of the fault that the scroll repaired** ([output](checks/scroll-cause.txt)). With the end scroll removed, WebKit puts the heading at its place with material-x's style files as on the head, and also with the six style files that #866 changed at their text before #866. The built tooltip shows which form each build had. In both forms, #860's first row passes in WebKit, and the [reading](probes/scroll-cause.ts.txt) puts the heading at 64 or 65 with the text fonts after 1.5 s, against 64 with them at once, in 3 of 3 repeats. The ruling expected the heading about 98px too low before #866.
 - **So the ruling's _Stop and ask_ applies, and the scroll stays.** The code and #860's row are as at `f48b5aede`. The fault that the recheck's S860 read at `d2c33ac38` has another cause, or no longer appears for a reason other than #866, which this unit didn't read.
 
+### #860: the end scroll goes, on the ruling on the end scroll
+
+On [the ruling on the end scroll](site-fonts-plan.md#the-ruling-on-the-end-scroll), with the decisions at `8edff62dd`.
+
+- **The wait's script has no scroll at its end,** and none of what only the scroll used: the listeners of the visitor's input and of `scroll`, and their state. It has the form that it had before #860, and its comment no longer names #860.
+- **#860's row is unchanged.** On the final form, `fonts.node.test.ts` passes in Firefox, 40 rows, and in WebKit, 39 rows, with #860's reload reading skipped there as before. The site's whole suite passes in Chromium, 693 rows ([output](checks/end-scroll-removed.txt)).
+- **#860's rows pass with the scroll and without it.** With the scroll, as at `7c67ab13a`: the whole suite in Chromium, and `fonts.node.test.ts` in WebKit, as _Verification_ below says. Without it: the readings above. So no fault of the row is shown for the removal, as the ruling's item 3 says: the first reading fails only when WebKit keeps a scroll made in the fallback fonts again.
+
 ### Verification
 
 - The site's whole suite in Chromium: 693 rows in 20 files pass. `fonts.node.test.ts` in WebKit: 39 rows pass, and the reload reading of #860 is skipped there, as before.
@@ -183,7 +191,7 @@ On #804 r9, #767 r4 and #860 r1, with the decisions at `f48b5aede`, and [the rul
 
 ## What is open
 
-- **#860's end scroll:** the probe that the ruling names doesn't confirm #858 as the cause, so the scroll stays, and the architect rules on it, as _The ruling on the remediation_ says.
+- **The cause of #860's earlier failures in WebKit** isn't known, as the ruling on the end scroll says. #860's row reads WebKit in each run.
 - **For the review:** the six pages at the 23 widths, and the changes of `tests/support`, which every row uses.
 - **Firefox's indicator on a cached page,** which the review saw once, wasn't reproduced. The review's edit 8 wasn't run again.
 - **Not read:** Safari, a phone, and a system whose fallback font isn't Arial.
