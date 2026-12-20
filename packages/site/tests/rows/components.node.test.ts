@@ -1307,6 +1307,23 @@ describe('CC8: tokens', () => {
     }
   });
 
+  it("should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)", () => {
+    const sets = byClass(
+      pages.get('components/floating-action-button')!,
+      'token-set',
+    ).map((table) =>
+      text(
+        find(
+          find(table, ({ tagName }) => tagName === 'h3')!,
+          ({ tagName }) => tagName === 'code',
+        )!,
+      ),
+    );
+
+    expect(sets).toContain('md.comp.fab');
+    expect(sets).not.toContain('md.comp.fab.small');
+  });
+
   it("should draw a colour's swatch in its role's colour, in the light and the dark scheme", async () => {
     async function readSwatches(scheme: 'light' | 'dark') {
       const page = await openPage(browser, {
