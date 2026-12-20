@@ -1,8 +1,8 @@
 # `mx-bottom-sheet`, the standard and the modal bottom sheet — plan
 
-**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with four questions open to the owner and a prototype checkpoint before the production design.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and a prototype checkpoint before the production design.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next, in order:** the owner confirms the component in the web spec, as epic #420 says; he answers [the owner's questions](#the-owners-questions); an implementer builds [prototype P1](#prototype-p1) on this branch and stops; the owner evaluates it; the architect amends `RD-197` and this plan; the implementer builds the production element. Nothing in this plan depends on the site's units, which come first.
+**What comes next, in order:** an implementer builds [prototype P1](#prototype-p1) on this branch and stops; the owner evaluates it; the architect amends `RD-197` and this plan; the implementer builds the production element. The owner has confirmed the component in the web spec, answered [his questions](#the-owners-questions) and approved P1 ([his answers](#the-owners-answers-2026-12-20)). P1 starts after the site's units, or once every site unit is in review. Nothing in this plan depends on the site's units.
 
 ## Readings
 
@@ -212,7 +212,7 @@ At P1, the implementer stops when P1 is pushed, as [Prototype P1](#prototype-p1)
 
 ## The owner's questions
 
-`RD-197` writes the recommended option of each. None is answered yet.
+`RD-197` writes the recommended option of each, and the owner chose it for each on 2026-12-20 ([his answers](#the-owners-answers-2026-12-20)).
 
 ### Q1 — Are the standard and the modal sheet one element?
 
@@ -243,6 +243,16 @@ Material says that on expanded windows a bottom sheet _"can be swapped for a sid
 
 - **(a) Recommended: no. `mx-bottom-sheet` now, and the side sheet is its own element in its own unit.** The anatomies, the tokens and the behaviour differ, and Material calls it a swap of components. A page that adapts moves its content from one element to the other.
 - **(b) One element, `mx-sheet`, with a `layout`** for the side sheet in a later unit. A page that adapts changes an attribute. The tag is chosen now, and the element carries two anatomies.
+
+## The owner's answers, 2026-12-20
+
+Relayed by the coordinator, on this plan at `a549e9833`:
+
+- he confirms bottom sheets in the web spec, which is epic #420's step;
+- Q1 (a), Q2 (a), Q3 (a) and Q4 (a), each the recommended option. `RD-197` already writes each, so no property, row or task of this plan changes, and `RD-197`'s dated note records the answers;
+- he approves P1 for an implementer. It starts after the site's units, or once every site unit is in review.
+
+Before the answers, the status said _"with four questions open to the owner and a prototype checkpoint before the production design"_. _What comes next_ began _"the owner confirms the component in the web spec, as epic #420 says; he answers the owner's questions;"_ and ended _"Nothing in this plan depends on the site's units, which come first."_ The questions' lead ended _"None is answered yet."_
 
 ## Not read
 
