@@ -2,8 +2,23 @@
   display: contents;
 }
 
+/*
+ * In a floating toolbar's `fab` slot, the toolbar's elevation applies in
+ * every state, and a FAB with no `color` and no `tonal` takes the toolbar's
+ * colors (`repo:RD-199` property 3). The toolbar declares them on the host,
+ * so a FAB with a color unsets the colors below it.
+ */
 :host(:hover) .host {
-  --_level: var(--md-fab-hover-level, var(--_elevation-hovered));
+  --_level: var(
+    --md-fab-hover-level,
+    var(--_toolbar-fab-elevation, var(--_elevation-hovered))
+  );
+}
+
+:host(:is(:state(primary), :state(secondary), :state(tertiary), :state(tonal)))
+  .host {
+  --_toolbar-fab-container-color: initial;
+  --_toolbar-fab-icon-color: initial;
 }
 
 .host {
@@ -14,14 +29,20 @@
    * has none, and the layers drawn from the level would step (`repo:RD-168`
    * property 4). The layers are computed here from it.
    */
-  --_level: var(--md-fab-level, var(--_elevation-default));
+  --_level: var(
+    --md-fab-level,
+    var(--_toolbar-fab-elevation, var(--_elevation-default))
+  );
   transition: --_level var(--md-fab-unfold-duration, var(--_unfold-duration))
     var(--md-fab-unfold-easing, var(--_unfold-easing));
   /* `all: unset` resets the elevation stylesheet's penumbra. */
   box-shadow: var(--_elevation-penumbra);
   display: inline-flex;
   position: relative; /* For ripple */
-  background-color: var(--_container-color);
+  background-color: var(
+    --_toolbar-fab-container-color,
+    var(--_container-color)
+  );
   border-radius: var(--_container-shape);
   padding: calc(
       (
@@ -45,7 +66,7 @@
 }
 
 .icon::slotted(*) {
-  color: var(--_icon-color);
+  color: var(--_toolbar-fab-icon-color, var(--_icon-color));
   font-size: var(--md-fab-icon-size, var(--_icon-size));
 }
 

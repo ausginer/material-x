@@ -1,0 +1,32 @@
+/*
+ * An icon button that a toolbar holds takes the toolbar's target in its axis,
+ * 48px, with its box centred in it, so the toolbar's spaces separate the
+ * targets (`repo:RD-198` property 8). The toolbar declares the target on the
+ * button's host, which wins over the reset below, so a button nested in
+ * another of the toolbar's items takes none.
+ */
+.host {
+  margin-inline: max(
+    0px,
+    (
+        var(--_toolbar-target-inline-size, 0px) - var(--_rest-leading-space) -
+          var(--md-button-icon-size, var(--_icon-size)) -
+          var(--_rest-trailing-space)
+      ) /
+      2
+  );
+  margin-block: max(
+    0px,
+    (var(--_toolbar-target-block-size, 0px) - var(--_height)) / 2
+  );
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_toolbar-target-block-size: initial;
+    --_toolbar-target-inline-size: initial;
+  }
+}

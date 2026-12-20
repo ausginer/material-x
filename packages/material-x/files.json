@@ -52,6 +52,8 @@
     "tabs/link-tab",
     "text-field/multiline-text-field",
     "text-field/text-field",
+    "toolbar/docked-toolbar",
+    "toolbar/floating-toolbar",
     "tooltip/rich-tooltip",
     "tooltip/tooltip",
     "top-app-bar/top-app-bar"

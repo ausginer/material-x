@@ -35,7 +35,8 @@ const LinkFABConstructor: Composed<
  * @attr {"regular"|"medium"|"large"} size - Container size. Without the
  * attribute, `regular`.
  * @attr {"tertiary"|"primary"|"secondary"} color - Color variant. Without the
- * attribute, `tertiary`.
+ * attribute, `tertiary`. In a floating toolbar's `fab` slot, without the
+ * attribute or `tonal`, the toolbar's FAB colors.
  * @attr {"none"|"open"|"closed"} extended - Extended form: `none` draws a FAB
  * with its icon alone, `open` an extended FAB with its label, and `closed` an
  * extended FAB with its label hidden. Without the attribute, `none`.

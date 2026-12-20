@@ -36,6 +36,11 @@
   zoom: 0.65;
 }
 
+/* A floating toolbar with its FAB is wider than the area at its own size. */
+.tile-preview > mx-floating-toolbar {
+  zoom: 0.65;
+}
+
 /* Elements that take their width from their container. */
 .tile-preview > :is(mx-linear-progress-indicator, mx-slider, mx-tabs) {
   inline-size: 100%;

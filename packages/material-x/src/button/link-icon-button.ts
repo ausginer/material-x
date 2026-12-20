@@ -1,3 +1,4 @@
+import { setAttribute } from '@ydinjs/core/attribute.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -58,7 +59,8 @@ const LinkIconButtonConstructor: Composed<
  * as `mx-icon-button`.
  *
  * @attr {"filled"|"outlined"|"elevated"|"tonal"|"standard"} color - Visual
- * style variant. Without the attribute, `filled`.
+ * style variant. Without the attribute, `filled`. In a toolbar, without the
+ * attribute or a button group's color, the toolbar's colors.
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,
@@ -108,6 +110,14 @@ export default class LinkIconButton extends LinkIconButtonConstructor {
       anchor,
       root.querySelector<HTMLElement>('.ripple')!,
       setDisabled,
+      undefined,
+      // A disabled link has no `href` and no `tabindex`, so it can't take
+      // focus. Its tab stop is written again when it is enabled.
+      (isTabStop) => {
+        if (!this.disabled) {
+          setAttribute(anchor, 'tabindex', isTabStop ? null : '-1');
+        }
+      },
     );
 
     useIconButtonCore(this);

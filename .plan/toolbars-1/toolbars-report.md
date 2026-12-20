@@ -1,0 +1,78 @@
+# The toolbars' implementation report
+
+**Written 2026-12-20 by the implementer,** on `material-x/toolbars-1`, for #882, from the [plan](toolbars-plan.md) and [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md). The branch merged `main` at `57a653a31` before its first change. The owner answered Q1 with (a): the toolbars don't hide on scroll.
+
+## P-1
+
+[`probes/toolbar-platform.browser.test.ts.txt`](probes/toolbar-platform.browser.test.ts.txt), with its output in [`checks/toolbar-platform.txt`](checks/toolbar-platform.txt). It passed in Chromium, Firefox and WebKit before any element was written.
+
+- **Inheritance.** A private property declared on a toolbar host reaches an icon button in it, a switch icon button in a connected group in it, and both buttons of a split button in it, through their sheets' `var()`. Outside the toolbar the fallback applies.
+- **The FAB slot.** A property that the toolbar declares on `slot[name='fab']::slotted(*)` reaches the FAB in that slot and no button in the default slot.
+- **The allowance.** An icon button's box gets `max(0, 48 − its size) / 2` on each side from the toolbar's property and its own size, in CSS alone. With the 4px gap of the probe: a default 40px box is 12 from the next in both axes, a narrow 32px box 20 horizontally and 12 vertically, a wide 52px box 4 horizontally and 12 vertically. This is `RD-198` property 8. The plan's P-1 text says "gap plus 8 with default, narrow and wide widths", which holds for the default width and for the vertical axis only; the readings follow the decision, and the rows T1 to T4 assert the decision.
+- **Role and orientation.** In Chromium's tree, a host with the internals' role `toolbar` is a `toolbar` named by its `aria-label`, horizontal without an orientation and vertical with the internals' `ariaOrientation`. Firefox's and WebKit's trees weren't read: the feature proof reads them.
+
+## What changed
+
+- **`src/toolbar/`:** `ToolbarCore.ts`, `docked-toolbar.ts`, `floating-toolbar.ts`, their templates and traits, and `styles/`: the two colour sets in `color/`, shared by both toolbars and declared on the host; the docked and floating sets, the floating FAB set on the `fab` slot, and each element's sheet.
+- **`src/button/`:** `useGroupMember`'s `setTabStop` is required and its release gives the tab stop back for any parent, with `isCheckable` for the connected group. `ButtonCore` gives the default setter, and the link buttons a setter that keeps a disabled link's `tabindex`. The unscoped colour packages of `mx-button` and the icon button read each value through `var(--_toolbar-…, own value)`, and the default sheet resets every `--_toolbar-` colour property on a host with any colour state, so a button's own or its group's colour wins in any order. The icon button's sheet adds the 48px allowance and resets the target properties in a layer.
+- **`src/fab/`:** the FAB reads the toolbar's FAB colours under no colour state and the toolbar's elevation at rest and hovered.
+- **`@ydinjs/tproc`:** `TokenPackage.render` writes the declarations that a `renderDeclarations` callback returns, not the state's own. Before, a renderer could only choose selectors. A tproc row covers it, and material-x's compiled CSS changed only in the five button sheets that use it.
+- **Integration:** `files.json`, `package.json`'s exports and `files`, `react.ts`, `preflight-restore.css`, the button family's and the FAB's element documentation (`RD-199` property 5), the documentation pages and stories, and the site's mapping, content entry and Components page.
+
+## Rows
+
+- **Spec:** `tests/toolbar/docked-toolbar.spec.browser.test.ts` and `floating-toolbar.spec.browser.test.ts` hold T1 to T8, with T6 and T7 shared in `button-colors.ts`. T14 is in `tests/forced-colors/forced-colors.spec.browser.test.ts`, under that suite's existing condition: Playwright emulates forced colors in Chromium and Firefox, not WebKit. The plan's T14 row names "the existing emulation command", which carries that condition, so the row adds none of its own.
+- **Browser:** `tests/toolbar/toolbar.browser.test.ts` holds T9 to T13, with Chromium's tree under `describe.runIf`.
+- **Visual:** `tests/toolbar/toolbar.visual.browser.test.ts` holds V1 to V7. They weren't run locally, as baselines are recorded only by the workflow. A copy with `toBeVisible()` in place of the screenshots passed in Chromium.
+- **Suites that list elements:** axe (a row per toolbar state), traits baseline (snapshot updated with the two elements), private properties (`--_toolbar-` inherited on purpose by the button family and the FAB), parent–child and its sequences (both toolbars' links), and the node suites, which read `files.json`.
+- **Contracts:** `tests/support/visual-contracts.node.ts` registers `toolbar.docked`, `toolbar.docked.color.standard`, `toolbar.docked.color.vibrant`, `toolbar.floating`, `toolbar.floating.fab`, `toolbar.floating.color.standard` and `toolbar.floating.color.vibrant`.
+
+Every material-x project passed in Chromium after the listing suites took the toolbars. The site's rows passed against a fresh build.
+
+## Witnesses
+
+Each mutation ran alone in Chromium, and the tree was restored after it. The failing rows are in [`checks/witnesses.txt`](checks/witnesses.txt).
+
+| Mutation | Failing rows |
+| --- | --- |
+| The colour properties not declared | 44: T6, T7 and T8's colour rows, both toolbars |
+| No reset under a button's colour state | 2: T6's `color="filled"` rows. T6's tonal-group rows pass: the tonal package declares each colour itself, so it wins over the toolbar's without the reset |
+| `::slotted(*)` in place of the host | 5: T1's vibrant surface, T6's checked and `color="filled"` rows. T6's connected-group and split-button rows pass, against the plan's expectation: a custom property declared on a slotted item is inherited by what the item holds, so nested buttons still reach it |
+| The FAB elevation not declared | 3: T8's elevation rows |
+| A guard that accepts every element | 4: T12's arrow rows over a text field and a group |
+| The axis fixed horizontal | 2: T11's vertical rows |
+| The internals' role and orientation not given | 6: T9, Chromium's tree rows included |
+| A release that keeps the tab stop | 4: T13's removed-button rows and the parent–child rows |
+| The 48dp allowance removed | 13: T1, T2, T3 and T4's spacing rows |
+| `arrangement` ignored | 2: T1's `centered` rows |
+
+## Size
+
+Brotli bytes from `just size-reading` at `main`'s `57a653a31` and on this branch: [`checks/size-before.json`](checks/size-before.json) and [`checks/size-after.json`](checks/size-after.json).
+
+| Entry                       | Before | After | Change |
+| --------------------------- | -----: | ----: | -----: |
+| `toolbar/docked-toolbar`    |      — |  3071 |      — |
+| `toolbar/floating-toolbar`  |      — |  3525 |      — |
+| `button/button`             |   7667 |  7853 |   +186 |
+| `button/link-button`        |   7587 |  7797 |   +210 |
+| `button/switch-button`      |   8182 |  8355 |   +173 |
+| `button/icon-button`        |   7973 |  8199 |   +226 |
+| `button/link-icon-button`   |   7965 |  8217 |   +252 |
+| `button/switch-icon-button` |   8569 |  8823 |   +254 |
+| `button/split-button`       |  11239 | 11459 |   +220 |
+| `fab/fab`                   |   5146 |  5168 |    +22 |
+| `fab/link-fab`              |   5170 |  5191 |    +21 |
+| `complete`                  |  55448 | 56669 |  +1221 |
+
+No limit is crossed: each toolbar entry is under 6 KB, and the largest growth of a button-family entry is 254 B. A button entry grows by the reset rule of the 32 `--_toolbar-` colour properties under the colour states and the `var()` around each colour value; an icon button also by the allowance. `text-field/text-field` grows by 233 B because it bundles the icon button, and the button groups by 92 and 137 B through the button they read. The other entries moved by up to 60 B with no source change of theirs, as the shared chunks moved.
+
+## Observations
+
+- A toolbar-coloured `mx-button` keeps the filled button's hovered elevation of 1, from the default package. `RD-199` says nothing of it, and the toolbar's sets have no elevation for a button.
+- The floating set gives no shadow colour, so the floating toolbar resets `--_shadow-color` on its host and draws the elevation's default.
+
+## Not done here
+
+- Firefox's and WebKit's runs and trees: CI and the feature proof read them.
+- The visual baselines: the pull request opens with `record-baselines`.
