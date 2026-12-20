@@ -80,19 +80,34 @@ export default class LinkButton extends LinkButtonConstructor {
     const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
     useLinkable(this, anchor);
 
-    const setDisabled = useDisableableLinkable(this, anchor);
+    const setLinkDisabled = useDisableableLinkable(this, anchor);
+    // A disabled link has no `href` and no `tabindex`, so it can't take
+    // focus. The tab stop that its parent gives it while it is disabled, or
+    // gives back when it leaves that parent, is written when it is enabled.
+    let isDisabled = false;
+    let isTabStop = true;
+    const writeTabStop = () => {
+      setAttribute(anchor, 'tabindex', isTabStop ? null : '-1');
+    };
 
     useButtonBehavior(
       this,
       anchor,
       root.querySelector<HTMLElement>('.ripple')!,
-      setDisabled,
+      (disabled) => {
+        isDisabled = disabled;
+        setLinkDisabled(disabled);
+
+        if (!disabled) {
+          writeTabStop();
+        }
+      },
       undefined,
-      // A disabled link has no `href` and no `tabindex`, so it can't take
-      // focus. Its tab stop is written again when it is enabled.
-      (isTabStop) => {
-        if (!this.disabled) {
-          setAttribute(anchor, 'tabindex', isTabStop ? null : '-1');
+      (tabStop) => {
+        isTabStop = tabStop;
+
+        if (!isDisabled) {
+          writeTabStop();
         }
       },
     );

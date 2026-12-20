@@ -14,7 +14,7 @@
 ## What changed
 
 - **`src/toolbar/`:** `ToolbarCore.ts`, `docked-toolbar.ts`, `floating-toolbar.ts`, their templates and traits, and `styles/`: the two colour sets in `color/`, shared by both toolbars and declared on the host; the docked and floating sets, the floating FAB set on the `fab` slot, and each element's sheet.
-- **`src/button/`:** `useGroupMember`'s `setTabStop` is required and its release gives the tab stop back for any parent, with `isCheckable` for the connected group. `ButtonCore` gives the default setter, and the link buttons a setter that keeps a disabled link's `tabindex`. The unscoped colour packages of `mx-button` and the icon button read each value through `var(--_toolbar-…, own value)`, and the default sheet resets every `--_toolbar-` colour property on a host with any colour state, so a button's own or its group's colour wins in any order. The icon button's sheet adds the 48px allowance and resets the target properties in a layer.
+- **`src/button/`:** `useGroupMember`'s `setTabStop` is required and its release gives the tab stop back for any parent, with `isCheckable` for the connected group. `ButtonCore` gives the default setter. A link button's setter keeps the last tab stop that it is given, and writes it while the link is enabled and when the link is enabled again. The unscoped colour packages of `mx-button` and the icon button read each value through `var(--_toolbar-…, own value)`, and the default sheet resets every `--_toolbar-` colour property on a host with any colour state, so a button's own or its group's colour wins in any order. The icon button's sheet adds the 48px allowance and resets the target properties in a layer.
 - **`src/fab/`:** the FAB reads the toolbar's FAB colours under no colour state and the toolbar's elevation at rest and hovered.
 - **`@ydinjs/tproc`:** `TokenPackage.render` writes the declarations that a `renderDeclarations` callback returns, not the state's own. Before, a renderer could only choose selectors. A tproc row covers it, and material-x's compiled CSS changed only in the five button sheets that use it.
 - **Integration:** `files.json`, `package.json`'s exports and `files`, `react.ts`, `preflight-restore.css`, the button family's and the FAB's element documentation (`RD-199` property 5), the documentation pages and stories, and the site's mapping, content entry and Components page.
@@ -71,6 +71,16 @@ No limit is crossed: each toolbar entry is under 6 KB, and the largest growth of
 
 - A toolbar-coloured `mx-button` keeps the filled button's hovered elevation of 1, from the default package. `RD-199` says nothing of it, and the toolbar's sets have no elevation for a button.
 - The floating set gives no shadow colour, so the floating toolbar resets `--_shadow-color` on its host and draws the elevation's default.
+
+## Remediation of the feature proof
+
+The [feature proof](../reviews/toolbars-1/feature-proof-claude.md) at `181811b1e` returned `reviewer-1` and `reviewer-2` to the implementer. Both are repaired from `7403ad6d5`. The commands' output is in [`checks/feature-proof-remediation.txt`](checks/feature-proof-remediation.txt).
+
+- **`reviewer-1`, a link button's tab stop after the hold.** `mx-link-button` and `mx-link-icon-button` keep the last tab stop that their parent gives them, also while they are disabled, and the release's `setTabStop(true)` too. The anchor's `tabindex` is written from it while the link is enabled, and again when the link is enabled. Before, enabling wrote back the `tabindex` that `useDisableableLinkable` saved when the link was disabled, `-1` for a link that wasn't the toolbar's tab stop. A link's disabled state is now read from every source that `useButtonBehavior` gives, not from the host's own `disabled` alone. `useDisableableLinkable` is unchanged, because `mx-list-link-item` also uses it.
+- **The row.** T13 in `tests/toolbar/toolbar.browser.test.ts` gains a row for each link element in each toolbar: the link is disabled while the toolbar holds it, moved into the page and enabled. Then its anchor has no `tabindex`, and Tab from a button before it focuses it. With the link buttons' sources at `7403ad6d5`, the 4 rows fail in each of Chromium, Firefox and WebKit (`['-1', '-1', false]`), and no other row of the file fails.
+- **`reviewer-2`, T7 settled.** `button-colors.ts`'s `enter()` ends with `settleAnimations(button)` in place of one `nextFrame()`, so T7 reads the state layer after its opacity transition ends. The two toolbar spec files and `toolbar.browser.test.ts` pass in Firefox and WebKit: 298 rows, with 6 skipped, which are Chromium's tree. With the toolbar's state-layer tokens not declared, the 24 rows of T7 that use the toolbar's colour sets fail in each engine, 72 in all. The tonal rows pass, as they read the tonal icon button's own colours.
+- **Chromium, unmutated:** `tests/toolbar/`, `tests/button/` and both parent–child files, 1104 rows passed.
+- **Not measured again:** the size of the two link button entries, which the setter changes. CI's `measurements` job reads it.
 
 ## Not done here
 

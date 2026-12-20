@@ -2,7 +2,12 @@
 // properties 1 and 2): the rows of T6 and T7, which each toolbar's spec runs.
 import { describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
-import { expectedColor, nextFrame, paintedColor } from '../browser.ts';
+import {
+  expectedColor,
+  nextFrame,
+  paintedColor,
+  settleAnimations,
+} from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import { control, renderToolbar, type ToolbarTag } from './toolbar.fixtures.ts';
 
@@ -242,7 +247,7 @@ type State = 'hovered' | 'focused' | 'pressed';
 const STATES: readonly State[] = ['hovered', 'focused', 'pressed'];
 
 /** Brings `button` into `state` with real input. */
-async function enter(button: Element, state: State): Promise<void> {
+async function enter(button: HTMLElement, state: State): Promise<void> {
   const target = control(button);
 
   if (state === 'hovered') {
@@ -258,7 +263,9 @@ async function enter(button: Element, state: State): Promise<void> {
     await commands.pointerPress(left + width / 2, top + height / 2);
   }
 
-  await nextFrame();
+  // The state layers' opacity transitions run after the input, and the rows
+  // read the layer once they end.
+  await settleAnimations(button);
 }
 
 /** The state layer that `state` draws: the hover or focus layer, or the press's. */

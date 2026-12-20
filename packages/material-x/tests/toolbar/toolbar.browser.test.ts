@@ -1,4 +1,6 @@
 import { internals } from '@ydinjs/core/element.js';
+import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame, slotChanged } from '../browser.ts';
@@ -265,6 +267,34 @@ describe.each(TOOLBARS)('%s', (tag: ToolbarTag) => {
         null,
       ]);
     });
+
+    it.each(['mx-link-icon-button', 'mx-link-button'] as const)(
+      'should give %s, disabled while it holds it, then moved out and enabled, its own tab stop back',
+      async (linkTag) => {
+        const toolbar = await renderToolbar(
+          tag,
+          `${iconButton('A')}<${linkTag} href="#l" aria-label="L">L</${linkTag}>`,
+        );
+        const link = toolbar.querySelector(linkTag)!;
+        const before = control(link).getAttribute('tabindex');
+
+        link.disabled = true;
+        await nextFrame();
+        document.body.append(link);
+        await slotChanged();
+        link.disabled = false;
+        const start = document.createElement('button');
+        link.before(start);
+        start.focus();
+        await userEvent.keyboard(TAB);
+
+        expect([
+          before,
+          control(link).getAttribute('tabindex'),
+          focused() === link,
+        ]).toEqual(['-1', null, true]);
+      },
+    );
 
     it("should give a button moved into another toolbar that toolbar's tab stop", async () => {
       const first = await renderToolbar(tag, FIVE);
