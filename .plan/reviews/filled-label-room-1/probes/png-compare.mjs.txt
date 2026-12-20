@@ -1,0 +1,28 @@
+// Decodes two 8-bit PNGs and counts the pixels that differ, with their bounding box.
+// Run as two files: png.mjs (this first part) and cmp.mjs (the part after the marker).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { inflateSync, deflateSync } from 'node:zlib';
+export function decode(path) {
+  const b = readFileSync(path);
+  let o = 8, w=0,h=0,ct=0,bd=0; const idat=[];
+  while (o < b.length) { const len=b.readUInt32BE(o); const t=b.toString('ascii',o+4,o+8); const d=b.subarray(o+8,o+8+len);
+    if(t==='IHDR'){w=d.readUInt32BE(0);h=d.readUInt32BE(4);bd=d[8];ct=d[9];} if(t==='IDAT')idat.push(d); o+=12+len; }
+  const raw=inflateSync(Buffer.concat(idat)); const bpp={6:4,2:3,0:1,4:2}[ct]; const stride=w*bpp; const out=Buffer.alloc(h*stride);
+  for(let y=0;y<h;y++){const f=raw[y*(stride+1)]; for(let x=0;x<stride;x++){const r=raw[y*(stride+1)+1+x]; const a=x>=bpp?out[y*stride+x-bpp]:0; const up=y?out[(y-1)*stride+x]:0; const c=(y&&x>=bpp)?out[(y-1)*stride+x-bpp]:0; let v;
+    if(f===0)v=r; else if(f===1)v=r+a; else if(f===2)v=r+up; else if(f===3)v=r+((a+up)>>1); else {const p=a+up-c,pa=Math.abs(p-a),pb=Math.abs(p-up),pc=Math.abs(p-c); v=r+((pa<=pb&&pa<=pc)?a:(pb<=pc?up:c));}
+    out[y*stride+x]=v&255;}}
+  const rgba=Buffer.alloc(w*h*4); for(let i=0;i<w*h;i++){ if(bpp===4){out.copy(rgba,i*4,i*4,i*4+4);} else if(bpp===3){rgba[i*4]=out[i*3];rgba[i*4+1]=out[i*3+1];rgba[i*4+2]=out[i*3+2];rgba[i*4+3]=255;} else {rgba[i*4]=rgba[i*4+1]=rgba[i*4+2]=out[i*bpp];rgba[i*4+3]=255;} }
+  return {w,h,rgba};
+}
+const crc=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0;}return (buf)=>{let c=0xffffffff;for(const x of buf)c=t[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0;};})();
+export function encode(path,{w,h,rgba}){const raw=Buffer.alloc(h*(w*4+1));for(let y=0;y<h;y++){raw[y*(w*4+1)]=0;rgba.copy(raw,y*(w*4+1)+1,y*w*4,(y+1)*w*4);}
+  const chunk=(t,d)=>{const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const td=Buffer.concat([Buffer.from(t,'ascii'),d]);const c=Buffer.alloc(4);c.writeUInt32BE(crc(td));return Buffer.concat([l,td,c]);};
+  const ih=Buffer.alloc(13);ih.writeUInt32BE(w,0);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=6;
+  writeFileSync(path,Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]));}
+export function crop(img,x,y,cw,ch,scale=1){const o={w:cw*scale,h:ch*scale,rgba:Buffer.alloc(cw*ch*scale*scale*4)};for(let j=0;j<ch*scale;j++)for(let i=0;i<cw*scale;i++){const sx=x+Math.floor(i/scale),sy=y+Math.floor(j/scale);img.rgba.copy(o.rgba,(j*o.w+i)*4,(sy*img.w+sx)*4,(sy*img.w+sx)*4+4);}return o;}
+export function diff(a,b){let n=0,x0=1e9,y0=1e9,x1=-1,y1=-1;const rows=new Map();for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const i=(y*a.w+x)*4;if(a.rgba[i]!==b.rgba[i]||a.rgba[i+1]!==b.rgba[i+1]||a.rgba[i+2]!==b.rgba[i+2]){n++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);rows.set(y,(rows.get(y)||0)+1);}}return {n,box:[x0,y0,x1,y1],rows:[...rows.keys()]};}
+
+// ---- cmp.mjs ----
+import {decode,encode,crop,diff} from './png.mjs';
+const [a,b,out,...rest]=process.argv.slice(2);const A=decode(a),B=decode(b);console.log(A.w,A.h,B.w,B.h);const d=diff(A,B);console.log(JSON.stringify({n:d.n,box:d.box,rowsMin:d.rows.slice(0,5),rowsMax:d.rows.slice(-5)}));
+if(out){const [x,y,w,h]=rest.map(Number);encode(out+'-a.png',crop(A,x,y,w,h,4));encode(out+'-b.png',crop(B,x,y,w,h,4));}
