@@ -1,0 +1,227 @@
+/*
+ * The dialog is the element's box: a column of the drag handle and the
+ * content, fixed at the window's bottom edge, as wide as the window up to its
+ * maximum width and centred. It is as tall as its content, at most the
+ * collapsed limit, or the window less the top margin while expanded, and the
+ * content scrolls inside it. A modal sheet is in the top layer as a modal
+ * dialog, and a standard sheet as a manual popover, so the page's positioned
+ * content doesn't cover either.
+ *
+ * Opening slides the sheet up from below the window, and closing slides it
+ * down, on the spatial spring; a change of height moves the top edge on the
+ * same spring. While a pointer drags the handle, the height follows it, with
+ * no transition.
+ */
+:host {
+  --_expanded-max-height: calc(100% - var(--_container-top-margin));
+
+  display: contents;
+}
+
+.host {
+  --_level: var(--_standard-container-elevation);
+
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: min(
+    var(
+      --md-bottom-sheet-collapsed-max-height,
+      var(--_container-collapsed-max-height)
+    ),
+    var(--_expanded-max-height)
+  );
+  flex-direction: column;
+  overflow: visible;
+  border-radius: var(--_container-shape-top-left)
+    var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+    var(--_container-shape-bottom-left);
+  background-color: var(--_container-color);
+  color: inherit;
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  translate: 0 100%;
+  /* The exit: the closed sheet's transitions, through which it keeps its
+   * layout and its height. */
+  transition:
+    translate var(--_spatial-duration) var(--_spatial-easing),
+    max-block-size 0s linear var(--_spatial-duration),
+    display var(--_spatial-duration) allow-discrete,
+    overlay var(--_spatial-duration) allow-discrete;
+
+  /* The container's colour continues below the window's edge, where the
+   * spring's overshoot lifts the sheet. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    block-size: var(--_container-top-margin);
+    background-color: inherit;
+  }
+}
+
+.host:modal {
+  --_level: var(--_modal-container-elevation);
+}
+
+.host[open] {
+  display: flex;
+  translate: 0 0;
+  transition:
+    translate var(--_spatial-duration) var(--_spatial-easing),
+    max-block-size var(--_spatial-duration) var(--_spatial-easing);
+}
+
+/* While a pointer drags the handle, the height is the drag's. */
+.host.dragging {
+  max-block-size: min(var(--_drag-height), var(--_expanded-max-height));
+  transition: none;
+}
+
+/* The heights are read with no transition at a drag's start. */
+.host.measuring {
+  transition: none;
+}
+
+.host::backdrop {
+  background-color: transparent;
+}
+
+.host:modal::backdrop {
+  background-color: color-mix(
+    in srgb,
+    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--_exit-duration) var(--_exit-easing);
+}
+
+.host[open]:modal::backdrop {
+  opacity: 1;
+  transition: opacity var(--_enter-duration) var(--_enter-easing);
+}
+
+@starting-style {
+  .host[open] {
+    translate: 0 100%;
+  }
+
+  .host[open]:modal::backdrop {
+    opacity: 0;
+  }
+}
+
+:host(:state(expanded)) .host:not(.dragging) {
+  max-block-size: var(--_expanded-max-height);
+}
+
+/* The handle: a button as wide as the sheet, whose visible part is centred
+ * with the set's padding above and below it. Without `handle`, it isn't
+ * drawn and takes no focus. */
+.handle {
+  display: none;
+  flex: none;
+  box-sizing: content-box;
+  margin: 0;
+  border: 0;
+  padding-block: var(--_drag-handle-padding);
+  inline-size: 100%;
+  block-size: var(--_drag-handle-height);
+  border-radius: inherit;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: '';
+    display: block;
+    margin-inline: auto;
+    inline-size: var(--_drag-handle-width);
+    block-size: 100%;
+    border-radius: calc(var(--_drag-handle-height) / 2);
+    background-color: var(--_drag-handle-color);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  /* The focus indicator surrounds the visible part. */
+  &:focus-visible::before {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+}
+
+:host([handle]) .handle {
+  display: block;
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
+/* The content's scrolling doesn't reach the page. */
+.content {
+  display: block;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+
+:host([handle]) .content {
+  border-radius: 0;
+}
+
+/* A window wider than 640px leaves margins at the sheet's sides and top. */
+@media (width > 640px) {
+  :host {
+    --_container-top-margin: var(--_container-wide-top-margin);
+  }
+
+  .host {
+    max-inline-size: min(
+      var(--_container-max-width),
+      100% - 2 * var(--_container-wide-side-margin)
+    );
+  }
+}
+
+/* Forced colors replace the container's fill and its elevation, so the
+ * container keeps an edge, and the handle's visible part is drawn. */
+@media (forced-colors: active) {
+  .host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .handle::before {
+    background-color: CanvasText;
+  }
+}
+
+/* The private custom properties that the sheet sets only on its dialog or
+ * only during a drag, and the shadow colour that the elevation's layers read,
+ * which the host doesn't always declare, unset so that no ancestor's value
+ * reaches them. Every other declaration of the element stands above the
+ * layer (#217). */
+@layer {
+  :host {
+    --_drag-height: initial;
+    --_level: initial;
+    --_shadow-color: initial;
+  }
+}

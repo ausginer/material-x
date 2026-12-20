@@ -229,6 +229,159 @@
     ]
   },
   {
+    "tag": "mx-bottom-sheet",
+    "className": "BottomSheet",
+    "observedAttributes": [
+      "handle",
+      "handlelabel"
+    ],
+    "reflection": [
+      {
+        "name": "handle",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "handlelabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "BottomSheet"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "BottomSheet",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "expanded",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "handle",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "handlelabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "requestClose",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "returnValue",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "showModal",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:BottomSheetLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-button",
     "className": "Button",
     "observedAttributes": [
