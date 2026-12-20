@@ -24,6 +24,8 @@ import '../src/tabs/link-tab.ts';
 import '../src/tabs/link-tabs.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
 import { nextFrame, settleAnimations, slotChanged } from './browser.ts';
 
 // The default look or layout of every component's enumerated attribute but the
@@ -264,6 +266,43 @@ async function readSelect(element: HTMLElement): Promise<unknown> {
   return look;
 }
 
+const TOOLBAR_CONTENT = ['Bold', 'Italic', 'Underline']
+  .map(
+    (name) =>
+      `<mx-icon-button aria-label="${name}"><mx-icon>star</mx-icon></mx-icon-button>`,
+  )
+  .join('');
+
+/** The background colour of a toolbar's surface, and its first item's icon colour. */
+function readToolbarColor(toolbar: HTMLElement, surface: HTMLElement): unknown {
+  return [
+    readStyle(surface, ['background-color']),
+    readStyle(toolbar.querySelector('mx-icon')!, ['color']),
+  ];
+}
+
+/**
+ * The size of a toolbar's surface, and the rounded box of each item's control
+ * from the toolbar's top left corner.
+ */
+function readToolbarLayout(
+  toolbar: HTMLElement,
+  surface: HTMLElement,
+): unknown {
+  const { left, top } = toolbar.getBoundingClientRect();
+
+  return [
+    sizeOf(surface),
+    [...toolbar.children].map((item) => {
+      const box = part(item, '.host').getBoundingClientRect();
+
+      return [box.left - left, box.top - top, box.width, box.height].map(
+        Math.round,
+      );
+    }),
+  ];
+}
+
 const CASES: readonly Case[] = [
   {
     elements: ICON_BUTTONS,
@@ -442,6 +481,54 @@ const CASES: readonly Case[] = [
         sizeOf(part(element, '.track'))[1],
         sizeOf(part(element, '.handle'))[1],
       ]);
+    },
+  },
+  {
+    elements: ['mx-docked-toolbar'],
+    attr: 'color',
+    keyword: 'standard',
+    reads: "the surface's background colour and an item's icon colour",
+    attributes: { 'aria-label': 'Format' },
+    content: TOOLBAR_CONTENT,
+    async read(element) {
+      return await Promise.resolve(readToolbarColor(element, element));
+    },
+  },
+  {
+    elements: ['mx-docked-toolbar'],
+    attr: 'arrangement',
+    keyword: 'spaced',
+    reads: "the items' boxes in a toolbar wider than its items",
+    attributes: { 'aria-label': 'Format', style: 'inline-size: 600px' },
+    content: TOOLBAR_CONTENT,
+    async read(element) {
+      return await Promise.resolve(readToolbarLayout(element, element));
+    },
+  },
+  {
+    elements: ['mx-floating-toolbar'],
+    attr: 'color',
+    keyword: 'standard',
+    reads: "the container's background colour and an item's icon colour",
+    attributes: { 'aria-label': 'Format' },
+    content: TOOLBAR_CONTENT,
+    async read(element) {
+      return await Promise.resolve(
+        readToolbarColor(element, part(element, '.host')),
+      );
+    },
+  },
+  {
+    elements: ['mx-floating-toolbar'],
+    attr: 'layout',
+    keyword: 'horizontal',
+    reads: "the container's size and the items' boxes",
+    attributes: { 'aria-label': 'Format' },
+    content: TOOLBAR_CONTENT,
+    async read(element) {
+      return await Promise.resolve(
+        readToolbarLayout(element, part(element, '.host')),
+      );
     },
   },
   {

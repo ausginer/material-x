@@ -82,6 +82,14 @@ The [feature proof](../reviews/toolbars-1/feature-proof-claude.md) at `181811b1e
 - **Chromium, unmutated:** `tests/toolbar/`, `tests/button/` and both parent–child files, 1104 rows passed.
 - **Not measured again:** the size of the two link button entries, which the setter changes. CI's `measurements` job reads it.
 
+## The rulings on the feature proof
+
+The architect's [rulings](toolbars-plan.md#rulings-on-the-feature-proof-2026-12-20) on `reviewer-3` and `reviewer-4` give two steps, both done from `3e86ddec3`. The commands' output is in [`checks/feature-proof-rulings.txt`](checks/feature-proof-rulings.txt).
+
+- **T15, the default keywords.** `tests/default-keywords.browser.test.ts` has four cases in the suite's own shape. `mx-docked-toolbar`'s `color="standard"` reads the host's background colour and an item's icon colour. Its `arrangement="spaced"` reads the items' boxes from the toolbar's corner, in a 600px toolbar. `mx-floating-toolbar`'s `color="standard"` reads the container's background colour and an item's icon colour. Its `layout="horizontal"` reads the container's size and the items' boxes from the toolbar's corner. The items are three `mx-icon-button`s with no `color`.
+- **T15's mutations, in Chromium.** Each one makes the rule for the other keyword match any value of the attribute, and each fails its own case and no other row of the suite. The four rules are `:host([color])` for the docked colour set, `:host([arrangement])`, `:host([color]) .host` for the floating colour set and `[layout]` in the floating sheet's three vertical rules.
+- **`reviewer-4`.** `toolbar/styles/floating/tokens.ts` renders the standard colour set on the container, `.host`, and the vibrant one on `:host([color='vibrant']) .host`. It no longer renders them on the host, and its comment says why. The compiled sheet has the two blocks under those selectors. T1 to T13 pass in Chromium, Firefox and WebKit (298 rows in Firefox and WebKit, with 6 skipped, which are Chromium's tree). T14 passes in Chromium. No row is owed, as the ruling says.
+
 ## Not done here
 
 - Firefox's and WebKit's runs and trees: CI and the feature proof read them.
