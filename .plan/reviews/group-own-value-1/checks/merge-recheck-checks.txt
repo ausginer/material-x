@@ -1,0 +1,64 @@
+# #868 recheck of the merge with main — checks
+
+Reviewed head: 1556e3af431644fab5a6a25f6eb962f64b0b6fcc (material-x/group-own-value-1, slot i, clean, equal to origin).
+Reviewed since the recheck at 93424cfab: 9a4d061b5 (merge of origin/main 65106b900), 89fdcb0f7 (the plan's ruling), d10dbea98
+(#848's second row rewritten, merge-site-mutations.txt), 97bb1bce5 (the note), 1556e3af4 (RD-195's status sentence).
+The last commit that changed more than records is d10dbea98. Host shared with other worktrees' runs.
+
+## 1. verify and the merge state
+
+gh run view 50604958349: headSha 1556e3af431644fab5a6a25f6eb962f64b0b6fcc, conclusion success. Jobs scope, static, docs,
+measurements, chromium, firefox, webkit, verify: success; records and deploy: skipped.
+gh run view 50604958349 --job <id> --log, the affected files:
+  chromium (156148283567): tests/button-group/button-group-leave.browser.test.ts (134 tests) ✓,
+    tests/button/button-default-keywords.browser.test.ts (27 tests) ✓, rows/site tests/rows/components.node.test.ts (124 tests) ✓;
+    Test Files 389 passed (389)
+  firefox (156148283585): the same three files ✓ (134, 27, 124 tests); Test Files 276 passed | 3 skipped (279)
+  webkit (156148283563): the same three files ✓ (134, 27, 124 tests); Test Files 275 passed | 4 skipped (279)
+gh pr view 868: mergeable MERGEABLE, headRefOid 1556e3af4.
+git fetch; origin/main at 06323d474: git merge-tree --write-tree HEAD origin/main exits 0 (no conflict).
+git diff --stat 7984cd495 HEAD -- packages/material-x/src/button packages/material-x/src/button-group: empty. The merge changes
+no file of the button family or its groups.
+
+## 2. The site file, unmutated, Chromium
+
+In packages/material-x: aube exec just build (exit 0), from the head's source.
+In packages/site: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/rows/components.node.test.ts
+  Test Files  1 passed (1)
+       Tests  124 passed (124)
+
+## 3. The mutations, in the three engines
+
+The seven of .plan/group-own-value-1/checks/merge-site-mutations.txt, with the same edits and filters. Each was written into the
+tree alone, run, and reverted with git checkout; git status clean after all of them.
+Command: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t <filter>
+
+M1 declarations.ts `const keyword = defaults[name];` -> `const keyword: string | undefined = undefined;`, and content.ts
+   `if (repeated !== undefined) {` -> `... && false) {`; filter 'CC[567]:'
+M2 content.ts the literal check of a default gets `&& false`; filter 'CC11:'
+M3 content.ts `if (attribute in absences) {` gets `&& false`; filter 'CC11:'
+M4 content.ts `if (repeated !== undefined) {` gets `&& false`; filter 'CC11:'
+M5 declarations.ts `keyword === undefined && !alwaysPresent.includes(name)` -> `keyword === undefined`; filter '848'
+M6 content.ts `if (!written.some(([name]) => name === attribute)) {` gets `&& false`; filter '848'
+M7 declarations.ts `value: value === keyword ? null : value,` -> `value,`, and
+   `keyword === undefined && !alwaysPresent.includes(name)` -> `false`; filter '848'
+
+Each mutation failed the same rows in Chromium, Firefox and WebKit:
+M1: 5 failed | 5 passed | 114 skipped (124)
+  × should draw a control for each attribute of mx-button that is a union or a boolean, less the entry's, each keyword once in the type's order
+  × should give the choices of filled, small and round no value
+  × should give the control a value that a fixture manifest adds to color
+  × should set color="tonal", remove it by Filled, and set disabled on the subject and in the code
+  × should draw a row for each controlled attribute with a choice, one labelled instance for each choice, the default's without the attribute
+M2: 1 failed | 11 passed | 112 skipped (124)
+  × should refuse a default of color outside mx-button's type
+M3: 1 failed | 11 passed | 112 skipped (124)
+  × should refuse a default and a label for the absence of color
+M4: 1 failed | 11 passed | 112 skipped (124)
+  × should refuse Filled as the label of color's absence with no default of color
+M5: 1 failed | 2 passed | 121 skipped (124)
+  × should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+M6: 1 failed | 2 passed | 121 skipped (124)
+  × should refuse a playground whose subject lacks an attribute whose absence the entry doesn't offer (#848)
+M7: 1 failed | 2 passed | 121 skipped (124)
+  × should still offer the absence of Buttons' size, as its default's keyword
