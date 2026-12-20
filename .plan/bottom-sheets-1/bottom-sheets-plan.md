@@ -1,0 +1,253 @@
+# `mx-bottom-sheet`, the standard and the modal bottom sheet — plan
+
+**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with four questions open to the owner and a prototype checkpoint before the production design.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
+
+**What comes next, in order:** the owner confirms the component in the web spec, as epic #420 says; he answers [the owner's questions](#the-owners-questions); an implementer builds [prototype P1](#prototype-p1) on this branch and stops; the owner evaluates it; the architect amends `RD-197` and this plan; the implementer builds the production element. Nothing in this plan depends on the site's units, which come first.
+
+## Readings
+
+- **The page** [`components/bottom-sheets`](https://m3.material.io/components/bottom-sheets/specs), in the spec copy at release `2026-11-19_06-20-01`, with the store's values at `2026-12-01_23-50-07`:
+  - _Overview_: for compact and medium windows; two variants, standard and modal; the content is secondary; _"Bottom sheets can be dismissed in order to interact with the main content"_. _Differences from M2_: a 28dp top corner radius, a 640dp maximum width, and _"an optional drag handle with an accessible 48dp hit target"_.
+  - _Specs_: _"Modal bottom sheets are above a scrim while standard bottom sheets don't have a scrim. Besides this, both variants of bottom sheets have the same specs."_ Anatomy: container, drag handle (optional), scrim. Colour roles: scrim, on surface variant, surface container low. _Measurements_: _"Bottom sheets span the full window width up to 640dp. When the window width exceeds 640dp, bottom sheets adjust to have a top margin of 56dp and side margins of 56dp."_ The table: drag handle centred; drag handle padding top and bottom 22dp; top margin 72dp; top margin 56dp and start and end margins 56dp when the window is wider than 640dp; width full, up to 640dp; height variable.
+  - _Guidelines_, _Standard bottom sheets_: they _"co-exist with the screen's main UI region and allow for simultaneously viewing and interacting with both regions"_, such as an audio player; at full-screen height they contain a collapse icon in an app bar; _"A bottom sheet can have preset positions from full-screen height to preview"_ (a video's caption).
+  - _Guidelines_, _Modal bottom sheets_: _"Like dialogs, modal bottom sheets appear in front of app content, disabling all other app functionality when they appear, and remaining on screen until confirmed, dismissed, or a required action has been taken."_ _Visibility_: _"the initial vertical position of modal bottom sheets is capped at 50% of the screen height"_, and longer content _"can then be pulled across the full screen and scrolled internally"_. Dismissed by a menu item or action in the sheet, a tap on the scrim, a swipe down, or a close affordance in its app bar. _"Display a close affordance in a full-screen modal bottom sheet."_
+  - _Guidelines_, _Responsive layout_: full width on compact windows; a default maximum width on medium and expanded windows, _"However, this can be overridden if needed"_; on expanded windows, a bottom sheet _"can be swapped for a side sheet that shows similar content"_.
+  - _Guidelines_, _Behavior_: a collapsed and an expanded state, _"set by the system or toggled by the user"_. _Custom positioning_: _"The drag handle can be dragged or selected to change the bottom sheet height. Sheets should be able to cycle through preset heights and close completely without dragging. Selecting the drag handle should toggle through preset heights or close the sheet, while selecting the scrim should always close the bottom sheet."_ _Scrolling_: _"Bottom sheets should be scrollable when their content exceeds the initial viewable height"_. _Back_: Android's predictive back.
+  - _Accessibility_: users resize the sheet without touch gestures. _"The top 48dp portion of the bottom sheet is interactive when user-initiated resizing is available and the drag handle is present."_ The handle is in the Tab order. Its figure, under the heading _Initial focus_, shows the handle focused. _"Drag handles should cycle the bottom sheet through available heights when selected."_ Keyboard: Tab lands on the handle; Space or Enter _"Toggles between available heights"_. _Labeling_: _"Label only the drag handle. The accessibility role for the drag handle is 'button.'"_
+  - No motion is stated, other than videos without alt text.
+- **The store's set** `md.comp.sheet.bottom`: 13 tokens, 2 deprecated (`docked.drag-handle.opacity` and `docked.container.surface-tint-layer.color`). `docked.container.color` is `md.sys.color.surface-container-low`; `docked.container.shape` is `md.sys.shape.corner.extra-large.top`, 28px on the top corners; `docked.standard.container.elevation` and `docked.modal.container.elevation` are both level 1; `docked.drag-handle.width` 32px, `.height` 4px, `.color` `md.sys.color.on-surface-variant`; `focus.indicator.color` `md.sys.color.secondary`, `.thickness` 3px, `.outline.offset` 2px; `docked.minimized.container.shape` `md.sys.shape.corner.none`. No token gives a width, a margin, a height, a scrim opacity or a motion. `md.sys.color.scrim` is the store's only scrim token. `md.comp.sheet.side` is the side sheet's set, with a headline, actions and a divider, which the bottom sheet's set doesn't have.
+- **material-x at `20120038e`:**
+  - `mx-dialog` (`RD-151`) is a `<dialog class="host" part="impl">` opened by `showModal()`, with the host's own `cancel` and `close`, a reset of `returnValue` at each opening, its own initial focus over the slotted elements, and a scrim of `md.sys.color.scrim` at 0.32, the search view's literal.
+  - `mx-snackbar` and `mx-top-app-bar` draw above the page through a `popover="manual"` of their own shadow tree, in the top layer, _"where the page's styles don't move it"_.
+  - `mx-input-chip` names its shadow tree's remove button with `removelabel`, required, in the page's language.
+  - `mx-slider` tracks its own pointer. `@ydinjs/drag` is an optional peer dependency that only `list/sortable-list` imports.
+  - Elements fire `change` when the user changes their state, and not when the page sets it.
+- **This unit's probe,** in Playwright's Chromium 158, Firefox 159 and WebKit 27.2: [`probes/non-modal-dialog.ts`](probes/non-modal-dialog.ts), output in [`checks/non-modal-dialog.txt`](checks/non-modal-dialog.txt). A `<dialog>` in a shadow tree, fixed at the window's bottom, opened with `show()` from a focused page button. The three engines read the same:
+  - `closedBy` with the attribute absent is `none` after `show()` and `closerequest` after `showModal()`;
+  - `show()` moves focus into the dialog; `:modal` doesn't match; a page button stays clickable; **a positioned page element with `z-index: 1` covers the dialog**;
+  - with `closedby` absent, Escape inside the dialog and on the page, and a click outside, leave it open and fire nothing. With `closerequest`, Escape closes it with a cancelable `cancel`, and a click outside doesn't. With `any`, a click outside closes it too, after the page button has its `click`;
+  - `showModal()` on a dialog open with `show()`, and `show()` on one open with `showModal()`, throw `InvalidStateError`;
+  - `requestClose('x')` on a non-modal dialog fires a cancelable `cancel` and closes it with `"x"`, whatever its `closedby`.
+
+## The element
+
+|  |  |
+| --- | --- |
+| Tag, entry | `mx-bottom-sheet`, `bottom-sheet/bottom-sheet` in `files.json`, typed in `react.ts` |
+| Category | Native container: `<dialog class="host" part="impl">`, the shadow root's only root element. The host is `display: contents` |
+| Attributes | `handle`, boolean: draws the drag handle (Q3). `handlelabel`: the handle's accessible name, in the page's language. Required with `handle` |
+| Properties | `expanded`, read and set (Q2). `returnValue`, read and set. `open`, read-only |
+| Methods | `show()`, the standard sheet. `showModal()`, the modal sheet. `close(returnValue?)`, `requestClose(returnValue?)` |
+| Events | `cancel`, cancellable, at the host, before a close request closes the sheet. `close`, at the host, each time it closes. `change`, at the host, when the handle or a drag changes `expanded` |
+| Custom states | `expanded` |
+| Slots | Default: the content |
+| Part | `impl`, the dialog |
+| CSS properties | The collapsed height's limit, half the window's height by default. Its name is fixed after P1 |
+
+A page writes, for example:
+
+```html
+<mx-bottom-sheet id="share" handle handlelabel="Resize" aria-label="Share">
+  <mx-list>…</mx-list>
+</mx-bottom-sheet>
+```
+
+and calls `showModal()` from its share button's `click`, or `show()` for a sheet that stays beside the page, such as a player.
+
+**The order of the template** is the handle, then the content. It is the order of focus.
+
+## Decisions
+
+`RD-197` records each, with its reasons and what it rejects. In short:
+
+1. **One element; the opening method is the variant** (properties 1 and 2, Q1). `show()` is the standard sheet, `showModal()` the modal sheet, as on a native `<dialog>`.
+2. **`mx-dialog`'s open state, close reasons and initial focus** (properties 3, 4 and 7), so the two elements read the same to a page.
+3. **The standard sheet co-exists and doesn't close itself** (property 5). It is drawn above the page's content. The probe shows that a non-modal `<dialog>` alone isn't, so P1 tries how.
+4. **The modal sheet closes on Escape, the scrim and a dismissing drag,** each a close request whose `cancel` the page may prevent (property 6). No `closedby`: Material says that the scrim always closes it.
+5. **Two heights, collapsed and expanded** (property 8, Q2), with `expanded` and `change`.
+6. **The handle is the shadow tree's button,** named by `handlelabel` (property 9, Q3). It toggles the heights, and it is where a drag starts.
+7. **The drag** (property 10) moves the top edge, settles at the nearer height, and closes a modal sheet on a release well below the collapsed height. The sheet tracks the pointer itself.
+8. **Motion: a slide on the spatial spring, the scrim's fade on the effects** (property 12). Under reduced motion only the fade keeps its time.
+9. **Side sheets are their own element** (property 13, Q4).
+
+## Tokens
+
+| Set | Read | Not read |
+| --- | --- | --- |
+| `md.comp.sheet.bottom` | `docked.container.color`, `.shape`; `docked.standard.container.elevation`, `docked.modal.container.elevation`; `docked.drag-handle.width`, `.height`, `.color`; `focus.indicator.color`, `.thickness`, `.outline.offset` | `docked.minimized.container.shape`: the page describes no minimized sheet. The deprecated tokens |
+| By name | `md.sys.color.scrim`; `@ydinjs/tproc/default/motion-effects.js`'s expressive effects for the scrim's fade; `md.sys.motion.spring.default.spatial`'s stiffness and damping, or `expressive.default-spatial` and its duration, for the slide and the change of height, as P1 chooses | — |
+
+**Literals,** each with `source`, `reviewed` and `reason` in its row, from the _Measurements_ table unless the bullet says otherwise:
+
+- the maximum width, 640px (_Width_);
+- the side margins, 56px, and the top margin, 56px, in a window wider than 640px (_Start/end margin_ and _Top margin (window width > 640dp)_);
+- the top margin, 72px (_Top margin_);
+- the handle's padding, 22px above and below its visible part, which makes its button 48px tall (_Drag handle padding top/bottom_, and _Touch target area_ on the _Accessibility_ tab);
+- the collapsed height's limit, half the window's height (_Visibility_, _"capped at 50% of the screen height"_);
+- the scrim's opacity, 0.32, `mx-dialog`'s literal with its reason.
+
+## Prototype P1
+
+**Why a prototype.** The drag, the two heights, the standard sheet's layer and the slide are interaction. Their quality is judged by trying them with a finger, a mouse and a keyboard, and the choices among their mechanisms change the element's structure. The prototype tests whether this design is worth adopting before the rows and the full test suite make changing it expensive. The parts that follow `mx-dialog` (properties 3, 4, 6's close requests and 7) need no prototype, and P1 may take `mx-dialog`'s code for them.
+
+**The task, for an implementer on this branch:**
+
+1. `mx-bottom-sheet` at its normal source paths, `packages/material-x/src/bottom-sheet/`: the element, its template, its styles from `md.comp.sheet.bottom`, and a stories file with a page that has a scrolled list behind the sheet:
+   - a modal sheet with a short list, which has one height;
+   - a modal sheet with a long list, which has both heights;
+   - a standard sheet with a player row, beside a page that scrolls, with a positioned element of the page and a menu that opens over it;
+   - each with and without `handle`, and one opened expanded.
+2. **Probes, with their readings in this directory,** in Chromium, Firefox and WebKit, for the assumptions most likely to change the design:
+   - **The standard sheet's layer.** The candidates: a `popover="manual"` on the dialog, shown with the dialog's `show()`; a `popover="manual"` wrapper of the shadow tree; and a fixed dialog with a `z-index`. Read, for each: whether a positioned page element covers it; whether a popover and a modal dialog opened later draw over it; whether `open`, the role `dialog`, `close` and the return of focus still hold; and whether `showModal()` still works on the same dialog after the standard sheet closes.
+   - **The heights as a mechanism.** A sheet as tall as its expanded height and translated down, against a sheet whose height changes. Read whether the collapsed sheet's content can be scrolled to its end, the cost of one frame of a drag, and whether the change of height can run on a spring in the three engines.
+   - **The drag.** A pointer capture on the handle, by mouse, by Chromium's emulated touch and by Firefox's synthesized touch. Read that the page doesn't scroll during the drag, that a press on the handle without a move toggles `expanded` once, and the thresholds of a release that closes the sheet.
+   - **The exit.** Whether the slide down is drawn to its end in each engine, with `display` and `overlay` transitioned `allow-discrete`, as `mx-dialog`'s fade is.
+3. **A short report** in this directory: the variant chosen for each probe and why, the source paths, the commit, the launch command (`aube exec just docs-dev` from `packages/material-x`), what is missing, the known defects, and a Brotli reading of `bottom-sheet/bottom-sheet`. Observations and estimates are kept apart.
+
+**Not owed at P1:** the rows below, the visual baselines, the documentation page beyond the stories, the forced-colors rules, and the suites that list elements.
+
+**What the owner evaluates:** the API (one element and its methods, `expanded`, `handle` and `handlelabel`), the feel of the drag and the release, the heights, the standard sheet over the page, the slide, and the size. He answers whether to continue as designed, to change direction, or to stop. The architect then amends `RD-197` where P1 left a choice, and finishes the rows below.
+
+**The implementer stops at P1** and returns. P1 is committed and pushed on this branch at its normal source paths, and it adopts nothing for production.
+
+## Required properties and their witnesses
+
+**A draft.** P1 can change these rows, and the amendment after P1 fixes them. Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page. The rows name no engine, except where one engine alone can show a property, and then the property is also held by a row on its mechanism in every engine.
+
+| # | Property (`RD-197`) | Witness |
+| --- | --- | --- |
+| B1 | **The container.** `docked.container.color`, `.shape` on the top corners and square bottom corners, and the variant's elevation shadow. In a 412px window it is 412px wide; in an 800px window, 640px and centred; in a 700px window, 588px, 56px from each side. Its bottom is the window's bottom. | A spec row per window, per variant. |
+| B2 | **The heights.** With short content, collapsed and expanded are the content's height. With long content, in an 800px-tall window, collapsed is 400px, and expanded is 728px in a 412px-wide window and 744px in an 800px-wide window. The page's CSS property changes the collapsed limit. Content taller than the sheet scrolls inside, and its wheel past the end doesn't scroll the page. | A spec row per case, and a browser row with real wheel input. It fails without the top margin, without the limit, and without `overscroll-behavior` on the content. |
+| B3 | **`expanded`.** Setting it changes the height, and fires no `change`. Set before an opening, the sheet opens expanded. Each closing sets it to `false`. The custom state `expanded` matches while it is `true`. | A browser row. |
+| B4 | **The handle.** Without `handle`, no handle is drawn and nothing in the shadow tree takes focus. With `handle`, the visible part is `docked.drag-handle.width`, `.height` and `.color`, centred, 22px below the sheet's top; its button is 48px tall across the sheet; under keyboard focus it draws the set's focus indicator. | A spec row with and without `handle`, and in RTL. |
+| B5 | **The handle toggles.** A real click, Space and Enter on the handle each toggle `expanded`, and each fires one `change` at the host. Tab from before the sheet reaches the handle first, then the content. | Browser rows with real input. |
+| B6 | **The handle's role and name.** The handle is a `button` named by `handlelabel`. The sheet's role is `dialog`, named by a host `aria-label`, or by a host `aria-labelledby` that references a slotted heading. | In Chromium's tree, the roles and names. In every engine, a row on its mechanism. The feature proof reads Firefox's and WebKit's trees with a probe. |
+| B7 | **The standard sheet.** `show()` opens it: `open` is true, `:modal` doesn't match, a page button takes a real click, and no backdrop is drawn. A positioned page element with `z-index: 10` doesn't cover it, and a popover opened after it draws over it. Escape inside it and on the page, and a real click outside it, leave it open and fire nothing. | Browser rows with real input, and `elementFromPoint` over the sheet and over the later popover. It fails with the probe's plain non-modal dialog. |
+| B8 | **The modal sheet.** `showModal()` opens it: `:modal` matches `impl`, a page button can't take focus, and the backdrop is `md.sys.color.scrim` at 0.32. Escape, and a real click on the scrim, fire `cancel` at the host, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A real click on the sheet's own box leaves it open. | A spec row on the backdrop, and browser rows with real input. |
+| B9 | **The variants exclude each other.** `showModal()` on a sheet open with `show()`, and `show()` on a sheet open with `showModal()`, throw `InvalidStateError`. The method that opened the sheet, called again, does nothing: focus and `returnValue` stay. After `close()`, the other method opens the other variant. | A browser row. |
+| B10 | **Close reasons.** `close('ok')` closes either variant without `cancel`, with `"ok"`. `requestClose('x')` fires `cancel`, then closes with `"x"`, and a prevented `cancel` keeps it open. Each opening sets `returnValue` to `""`. The host fires `close` once per closing. The dialog's own events don't reach a listener on the document. | Browser rows, per variant. |
+| B11 | **Initial focus.** By either method: with `autofocus` on a slotted element, it; else the first slotted element that takes focus; else the dialog. Never the handle. | A browser row per case, per variant. It fails without the sheet's own step, in the engines that focus the dialog. |
+| B12 | **The drag.** A real pointer drag on the handle moves the sheet's top edge with the pointer, and the page doesn't scroll. A release nearer the expanded height expands it, and one nearer the collapsed height collapses it; each change fires one `change`. On a modal sheet, a release well below the collapsed height fires `cancel`, then closes the sheet; with `cancel` prevented, it settles collapsed. A standard sheet released there settles collapsed and stays open. A drag of the content scrolls the content and doesn't move the sheet. | Browser rows with real mouse input, and touch where the driver gives it. The thresholds are P1's. |
+| B13 | **`hidden`.** An open sheet with `hidden` stays open, and modal when it was, and shows again without it. | A browser row. `tests/core/hidden.browser.test.ts` opens the sheet before its rows. |
+| B14 | **Motion.** Opening slides the sheet up from below the window, and closing slides it down, on the spatial spring; a change of height moves the top edge on the same spring; the scrim fades on the effects. Under `prefers-reduced-motion: reduce`, the slide and the change of height take no time, and the fade keeps its time. During a drag, nothing transitions. | A browser row on the running animations and the computed transitions. `tests/reduced-motion.browser.test.ts` lists the sheet. |
+| B15 | **Forced colors.** The container draws a 1px `CanvasText` edge along its shape, and the handle's visible part is `CanvasText`. | A spec row under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
+
+**Witnesses for the implementer's report, drafted:**
+
+- the standard sheet drawn as the probe's plain non-modal dialog: B7's covering row fails;
+- the sheet's initial-focus step removed: B11 fails;
+- the reset of `returnValue` removed: B10 fails in Firefox, which runs that file only, as the [rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review) allows;
+- the host's `cancel` not forwarded to the dialog's: B8's and B12's prevented rows fail;
+- `closedby` other than `any` on the modal sheet: B8's scrim row fails;
+- `change` fired when the page sets `expanded`: B3 fails;
+- the top margin removed: B2 fails;
+- `touch-action` removed from the handle: B12's touch row fails where it runs;
+- the reduced-motion multiplier left off the slide: B14 fails.
+
+**Engines.** The layer, initial focus, the drag and the exit differ between engines, so the unit asks for a feature proof.
+
+## Visual rows
+
+`tests/bottom-sheet/bottom-sheet.visual.browser.test.ts`, drafted. The pull request opens with `record-baselines` once the rows are in.
+
+- **V1:** a modal sheet, collapsed, with `handle` and a list, over a page in a 412×915 window. The scrim is visible.
+- **V2:** V1 expanded.
+- **V3:** V1 in a 1200×800 window, at 640px and centred.
+- **V4:** a standard sheet with a player row over a page, in a 412×915 window, with no scrim.
+- **V5:** V1 with the handle under keyboard focus.
+- **V6:** V1 in forced colors.
+
+## Rows by layer
+
+| Layer | File | What |
+| --- | --- | --- |
+| node | `tests/support/visual-contracts.node.ts` and its test | The sheet's package registered from its `styles/tokens.ts` |
+| spec | `tests/bottom-sheet/bottom-sheet.spec.browser.test.ts` | B1, B2's sizes, B4, B8's backdrop, B15 |
+| browser | `tests/bottom-sheet/bottom-sheet.browser.test.ts`, `bottom-sheet-drag.browser.test.ts`, `bottom-sheet-motion.browser.test.ts` | B2's wheel, B3, B5 to B14 |
+| visual | `tests/bottom-sheet/bottom-sheet.visual.browser.test.ts` | V1 to V6 |
+| suites that list elements | `tests/axe.browser.test.ts` (both variants, open), `hidden.browser.test.ts`, `reduced-motion.browser.test.ts`, `traits-baseline.browser.test.ts`, `press-target`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The element, as each suite lists the others |
+
+The `test-component` and `test-visual-contract` skills govern placement and oracles.
+
+## Documentation pages
+
+**`src/bottom-sheet/bottom-sheet.mdx`** and **`bottom-sheet.stories.tsx`,** one page for both variants:
+
+- a modal sheet of actions, as an alternative to a menu on a phone, each action calling `close(value)`;
+- a modal sheet of a long list, with `handle`, that expands by the handle and by a drag;
+- a standard sheet beside the page, such as a player, that the page closes with `close()`;
+- `expanded` set by the page, from a button of its own when there is no handle, and before an opening;
+- unsaved input: the page prevents `cancel`;
+- naming: `aria-label`, or `aria-labelledby` on a slotted heading, and `handlelabel`;
+- the collapsed height's CSS property, and `::part(impl)` to change the maximum width;
+- a collapse or close button in an app bar at the expanded height, which the page slots;
+- on expanded windows, a side sheet in its place, once the package has one;
+- what isn't built: Android's predictive back, and a minimized standard sheet.
+
+## Work
+
+After P1's checkpoint and the amendment:
+
+1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), from P1's code where the owner keeps it.
+2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`.
+3. The rows above, the visual rows, and the documentation pages.
+4. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
+5. `RD-197`'s status sentence once the pull request has its number.
+
+How the template places the handle and the content, how the drag reaches the height, and whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's.
+
+## Size
+
+No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `bottom-sheet/bottom-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and adds 1139 B to `complete`. The sheet has `mx-dialog`'s mechanism without its layouts and header, and adds the handle, the pointer tracking, the two heights and the spring, so its reading is expected to be of the same order. A reading above 5 KB returns to the architect with the composition of the entry.
+
+## Stopping boundary
+
+At P1, the implementer stops when P1 is pushed, as [Prototype P1](#prototype-p1) says. In the production unit, the implementer stops and returns to the architect if any of these happen:
+
+- a row needs an engine condition, other than the Chromium tree rows, the forced-colors row in WebKit, and a touch row where the driver gives no touch;
+- the standard sheet can't be drawn above the page's positioned content while it keeps `open`, `close` and the return of focus;
+- a drag scrolls the page, or a press on the handle without a move doesn't toggle `expanded` exactly once, in an engine;
+- the slide can't be drawn to its end on exit in an engine, other than one that doesn't transition `overlay`;
+- the size reading is above 5 KB.
+
+## The owner's questions
+
+`RD-197` writes the recommended option of each. None is answered yet.
+
+### Q1 — Are the standard and the modal sheet one element?
+
+Material gives them the same specs, except the scrim. They differ in modality and in how they close.
+
+- **(a) Recommended: one element, `mx-bottom-sheet`.** `show()` opens the standard sheet and `showModal()` the modal sheet, as on a native `<dialog>`. The container, the handle, the heights, the drag and the motion are in one entry, and a page that knows `<dialog>` reads the API without the documentation. A sheet can't change its variant while it is open.
+- **(b) Two elements,** such as `mx-bottom-sheet` and `mx-modal-bottom-sheet`, which share a module. Each element's API names its variant. The shared code is in two entries' graphs, and a page that wants both writes two elements.
+
+### Q2 — Which heights does a sheet have?
+
+Material describes a collapsed and an expanded state, an initial height capped at half the screen, and the handle and Space or Enter toggling between the available heights. A standard sheet can also have _"preset positions from full-screen height to preview"_.
+
+- **(a) Recommended: two, collapsed and expanded.** Collapsed is the content's height, at most half the window, and a CSS property changes that limit, which also gives a standard sheet its preview height. Expanded is the content's height, at most the window less the top margin. One boolean, `expanded`, and the handle toggles it.
+- **(b) Heights that the page lists,** such as a CSS property of lengths, through which the handle and the drag cycle. Any number of positions, at the cost of a list to parse, an index in place of a boolean, and rows for each count.
+- **(c) One height,** the content's, at most the window less the top margin. No toggle: the handle only drags a modal sheet down to close it. The smallest, and it leaves out Material's collapsed and expanded states.
+
+### Q3 — How is the drag handle named?
+
+Material: _"Label only the drag handle"_, whose role is button. The package ships no text of its own.
+
+- **(a) Recommended: `handle` draws it and `handlelabel` names it,** as `mx-input-chip`'s `removelabel` names its remove button. The sheet draws its own handle from its tokens.
+- **(b) One attribute, `handlelabel`, whose presence draws the handle.** A handle can't exist without a name, but the attribute's name doesn't say that it adds a handle.
+- **(c) The page slots its own button** in a `handle` slot, which the sheet draws as the handle. The page names it as it names any button. The sheet styles a slotted element's look in depth, and the handle's target and focus indicator become the page's button's.
+
+### Q4 — Is the side sheet a layout of the same element?
+
+Material says that on expanded windows a bottom sheet _"can be swapped for a side sheet that shows similar content"_. `mx-dialog` is one element with two layouts because Material changes one dialog into the other. The side sheet has its own set, with a headline, actions and a divider, and no handle or heights.
+
+- **(a) Recommended: no. `mx-bottom-sheet` now, and the side sheet is its own element in its own unit.** The anatomies, the tokens and the behaviour differ, and Material calls it a swap of components. A page that adapts moves its content from one element to the other.
+- **(b) One element, `mx-sheet`, with a `layout`** for the side sheet in a later unit. A page that adapts changes an attribute. The tag is chosen now, and the element carries two anatomies.
+
+## Not read
+
+- The behaviour videos, which have no alt text, and Material's motion for sheets, which the copy doesn't state.
+- The redlines' images: the measurements table states each value that this plan uses.
+- `md.comp.sheet.bottom`'s values in contexts other than the rendered one.
+- Firefox's and WebKit's accessibility trees for the sheet and its handle. The feature proof reads them.
+- What a real phone's touch does with the drag. P1's touch readings are the drivers' emulation, and the owner's trial is the first reading on a device.

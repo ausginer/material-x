@@ -1,0 +1,52 @@
+$ node .plan/bottom-sheets-1/probes/non-modal-dialog.ts
+chromium 158.0.8127.18
+  closedBy, absent, show: none
+  closedBy, absent, showModal: closerequest
+  opened: focus d, :modal false, at #page page, over #cover cover
+  escape inside, closedby null: open true, events [], focus shadow in
+  escape on the page, closedby null: open true, events [], focus page
+  click on #page, closedby null: open true, events [page click], focus page
+  escape inside, closedby closerequest: open false, events [cancel cancelable, close], focus opener
+  escape on the page, closedby closerequest: open false, events [cancel cancelable, close], focus page
+  click on #page, closedby closerequest: open true, events [page click], focus page
+  escape inside, closedby any: open false, events [cancel cancelable, close], focus opener
+  escape on the page, closedby any: open false, events [cancel cancelable, close], focus page
+  click on #page, closedby any: open false, events [cancel cancelable, page click, close], focus page
+  switch, showModal() on a dialog open with show(): throws InvalidStateError
+  switch, show() on a dialog open with showModal(): throws InvalidStateError
+  requestClose('x'), closedby null: open false, events [cancel cancelable, close], focus opener, returnValue "x"
+  requestClose('x'), closedby closerequest: open false, events [cancel cancelable, close], focus opener, returnValue "x"
+firefox 159.0
+  closedBy, absent, show: none
+  closedBy, absent, showModal: closerequest
+  opened: focus d, :modal false, at #page page, over #cover cover
+  escape inside, closedby null: open true, events [], focus shadow in
+  escape on the page, closedby null: open true, events [], focus page
+  click on #page, closedby null: open true, events [page click], focus page
+  escape inside, closedby closerequest: open false, events [cancel cancelable, close], focus opener
+  escape on the page, closedby closerequest: open false, events [cancel cancelable, close], focus page
+  click on #page, closedby closerequest: open true, events [page click], focus page
+  escape inside, closedby any: open false, events [cancel cancelable, close], focus opener
+  escape on the page, closedby any: open false, events [cancel cancelable, close], focus page
+  click on #page, closedby any: open false, events [cancel cancelable, page click, close], focus page
+  switch, showModal() on a dialog open with show(): throws InvalidStateError
+  switch, show() on a dialog open with showModal(): throws InvalidStateError
+  requestClose('x'), closedby null: open false, events [cancel cancelable, close], focus opener, returnValue "x"
+  requestClose('x'), closedby closerequest: open false, events [cancel cancelable, close], focus opener, returnValue "x"
+webkit 27.2
+  closedBy, absent, show: none
+  closedBy, absent, showModal: closerequest
+  opened: focus d, :modal false, at #page page, over #cover cover
+  escape inside, closedby null: open true, events [], focus shadow in
+  escape on the page, closedby null: open true, events [], focus page
+  click on #page, closedby null: open true, events [page click], focus page
+  escape inside, closedby closerequest: open false, events [cancel cancelable, close], focus opener
+  escape on the page, closedby closerequest: open false, events [cancel cancelable, close], focus page
+  click on #page, closedby closerequest: open true, events [page click], focus page
+  escape inside, closedby any: open false, events [cancel cancelable, close], focus opener
+  escape on the page, closedby any: open false, events [cancel cancelable, close], focus page
+  click on #page, closedby any: open false, events [cancel cancelable, page click, close], focus page
+  switch, showModal() on a dialog open with show(): throws InvalidStateError
+  switch, show() on a dialog open with showModal(): throws InvalidStateError
+  requestClose('x'), closedby null: open false, events [cancel cancelable, close], focus opener, returnValue "x"
+  requestClose('x'), closedby closerequest: open false, events [cancel cancelable, close], focus opener, returnValue "x"
