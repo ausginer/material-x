@@ -150,7 +150,17 @@ Then a note on the unit in this directory, with the readings of _Checks_; the pu
 - **Nothing of material-x depends on it.** No package sheet reads a default's state (reading 3), `RD-194` property 5 names no custom state, and `mx-icon-button`'s documentation names none. A page selects the default width by its attribute or by its absence.
 - **A later unit** that styles the icon buttons' default width writes it on `:host`, as `button/styles/icon/tokens.ts` does now, and not on `:state(default)`, while the build compiles its sheets with that lightningcss. Reporting the fault to lightningcss is the owner's choice.
 
+### The merge with `main` at `fcb150092`
+
+**Added 2026-12-20 by the architect,** when the coordinator asked again for the acceptance at `7dad77350`. No `verify` run exists for `97f417b07`, `3aff2869f` or `7dad77350`: #878 and #885 merged into `main` as `fcb150092` and `a5cdfe4f3`, and `git merge-tree` of `fcb150092` with `7dad77350` conflicts in `packages/site/src/components/content/floating-action-button.ts`, so GitHub doesn't run the pull request's `verify`. `content.ts` and `extended-fab.ts` merge without a conflict. The acceptance waits for the merge, a recheck of it, and `verify` passing on the head.
+
+- **`floating-action-button.ts`** keeps the branch's `defaults`, with `size: 'regular'`, `color: 'tertiary'` and `extended: 'none'`, and no `absences`, and keeps `main`'s `tokenSets`, `['md.comp.fab']`, from #885.
+- **`extended-fab.ts`** keeps both sides' fields, as _Work list_ says.
+- **Reading 11 is closed** by #885. _Open_ in the note no longer lists it.
+- The site's rows pass on the merged tree, and the site builds, which runs `checkContent` on each entry.
+
 ## Revisions
 
 - **2026-12-20** — written.
 - **2026-12-20** — _Ruling on the feature proof_: `reviewer-1` and the observation on `:state(default)`.
+- **2026-12-20** — _The merge with `main` at `fcb150092`_.
