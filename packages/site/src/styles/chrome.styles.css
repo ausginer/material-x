@@ -64,14 +64,16 @@ code {
 }
 
 /*
- * The empty SVG is always displayed, and hidden, for WebKit, which draws no
- * frame of a page until it has counted enough content, and which counts the SVG
- * while it is hidden. WebKit counts no text whose web font is loading, and none
- * that it laid out during the wait, even after the wait has ended. Without the
- * SVG, a page with scripts disabled draws nothing while its fonts load, and a
- * wait that ends before WebKit's first frame leaves the page undrawn until all
- * its HTML has arrived. Hidden, it takes no pointer event, and Chromium
- * composites none of the content under it apart from the page.
+ * The empty SVG is always displayed, and hidden, for WebKit. Without it,
+ * WebKit drew nothing of a page with scripts disabled while its fonts loaded,
+ * and nothing of a page that it read during the wait, when the wait ended
+ * before its first frame, until all the page's HTML had arrived. With it,
+ * hidden, WebKit drew the page as it arrived, and with a 24px SVG it didn't.
+ * The inference is that WebKit draws no frame until it has counted enough
+ * content, counts the SVG while it is hidden, and doesn't count text whose web
+ * font is loading or that it laid out during the wait. Hidden, the SVG takes
+ * no pointer event, and Chromium composites none of the content under it apart
+ * from the page.
  */
 svg.page-loader {
   display: block;
