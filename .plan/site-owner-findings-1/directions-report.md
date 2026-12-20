@@ -76,3 +76,31 @@
 - CI's `verify` on the new head is the recheck's to read.
 
 **Not read:** a real pen, and a mouse that enters a FAB with a button held. Such a mouse doesn't hover by this reading, so the FAB stays closed until the mouse enters again with no button held, or presses it.
+
+## Repair of the recheck
+
+**On 2026-12-20, by the implementer, on the coordinator's task,** from `d23a7fccd`: `#853 r2`, with decisions at `d23a7fccd`, and `RD-191` unchanged. The [recheck](../reviews/site-owner-findings-1/directions-feature-proof-recheck-claude.md) at `9d7a707c3` and the architect's ruling in the [plan](site-owner-findings-plan.md)'s _The directions' recheck_ set the boundary: `recheck-1`, as `RD-191` property 3 states it for a mouse, with #853 r2's row of a mouse whose button is held.
+
+- **`recheck-1`.** `unfolding.ts` keeps the pointer that pressed the FAB, by its `pointerId`, from its `pointerdown` to the next `pointerup`. A `pointerup` by any other pointer reads that pointer as one that hovers, so a mouse that entered with its button held for a press that began outside the FAB opens it on the release and closes it when it leaves. Its press on the FAB after that doesn't toggle it, because the mouse hovers. A touch and a pen that can't hover lift after their own press on the FAB, and nothing changes for them. Before the release, the FAB is closed, which the ruling leaves open.
+- **Why the pressing pointer and not a flag.** The repair's first form cleared the press at each `pointerenter` and read a `pointerup` with no press since then as a pointer that hovers. Chromium's automation follows its pen with a mouse pointer that enters the FAB as the pen lifts ([readings](checks/directions-recheck-repair.txt), last section, with their [probe](probes/directions-pen-mouse.ts.txt)), so whether a press survived depended on when that mouse entered. With P2 on the first form, the pen that can't hover failed its row for _Right_ and _Down_ as well as the pen that hovers. A `pointerId` is the pointer's own, so another pointer's entry can't end a press, and a press whose `pointerup` was outside the FAB doesn't hold one back.
+- **The row of a mouse whose button is held,** in the three engines, in #853's describe: for each FAB, the mouse presses 12px above its box, which the row reads isn't the FAB, moves onto it with the button held and releases it there. It then clicks, moves to the window's corner, moves over the FAB, clicks, and moves to the corner again. After the release the box has grown to its side by at least 24px and not across, its other edges and the icon have stayed within 0.5px at each frame from before the release, and the label has a width and a height. After each click it is open as after the release, and after each move away it is closed as before. The rows, instances, labels, headings and neighbours stay within 0.5px of where they were before, at each reading. The row doesn't read the FAB between the press and the release.
+
+**Discrimination** ([transcript](checks/directions-recheck-repair.txt), [config](probes/directions-engine.config.ts.txt)), each with a fresh build:
+
+| Mutation | Engines | Rows that fail | Fields |
+| --- | --- | --- | --- |
+| N1: `unfolding.ts` as at `9d7a707c3`, `recheck-1` unrepaired | Chromium, Firefox, WebKit | the mouse whose button is held | `openAfterRelease`, `grows`, `openAfterClick`, `closedAfterLeaving`, `openAfterHoverAndClick`, `closedAfterLeavingAgain` for the three FABs |
+| P1: only a touch read as a pointer that can't hover, `unfolding.ts` as at `1c7e351c6` | Chromium | the pen that can't hover | `grows`, `labelDrawn` |
+| P2: every pen read as a pointer that can't hover | Chromium | the pen that hovers | `grows`, `labelDrawn` |
+| M4: a press toggles nothing | Chromium | touch, the pen that can't hover | `grows`, `labelDrawn` |
+| M4 | Firefox, WebKit | touch | the same |
+
+**Verification.**
+
+- #853's rows on the repair's build: Chromium 7 of 7, Firefox 5 of 5 and WebKit 5 of 5, the pens' two rows skipped in the last two.
+- `components.node.test.ts` whole in Chromium, through `just test` with a fresh build, after formatting: 127 of 127 rows passed.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on the two changed files: no error.
+- `just typecheck` in `packages/site`: 0 errors.
+- CI's `verify` on the new head is the recheck's to read.
+
+**Not read:** a real pen and a real mouse, and a pen that can't hover pressing beside a FAB and sliding onto it, which this repair reads as a pointer that hovers once it lifts there, and which then leaves.
