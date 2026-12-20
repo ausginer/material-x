@@ -1,8 +1,8 @@
 # `mx-bottom-sheet`, the standard and the modal bottom sheet — plan
 
-**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and a prototype checkpoint before the production design.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next, in order:** an implementer builds [prototype P1](#prototype-p1) on this branch and stops; the owner evaluates it; the architect amends `RD-197` and this plan; the implementer builds the production element. The owner has confirmed the component in the web spec, answered [his questions](#the-owners-questions) and approved P1 ([his answers](#the-owners-answers-2026-12-20)). P1 starts after the site's units, or once every site unit is in review. Nothing in this plan depends on the site's units.
+**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says, from P1's code with the drag of [the probe on `draggable`](probes/draggable-sheet/bottom-sheet.ts). The owner evaluated P1 on 2026-12-20 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)). `drag:DRD-83` and the rule on pointer gestures wait for his word, and neither stops the production unit.
 
 ## Readings
 
@@ -20,7 +20,7 @@
   - `mx-dialog` (`RD-151`) is a `<dialog class="host" part="impl">` opened by `showModal()`, with the host's own `cancel` and `close`, a reset of `returnValue` at each opening, its own initial focus over the slotted elements, and a scrim of `md.sys.color.scrim` at 0.32, the search view's literal.
   - `mx-snackbar` and `mx-top-app-bar` draw above the page through a `popover="manual"` of their own shadow tree, in the top layer, _"where the page's styles don't move it"_.
   - `mx-input-chip` names its shadow tree's remove button with `removelabel`, required, in the page's language.
-  - `mx-slider` tracks its own pointer. `@ydinjs/drag` is an optional peer dependency that only `list/sortable-list` imports.
+  - `mx-slider`'s native range drags, and its pointer listeners read only the press, for its look. `@ydinjs/drag` is an optional peer dependency that only `list/sortable-list` imports.
   - Elements fire `change` when the user changes their state, and not when the page sets it.
 - **This unit's probe,** in Playwright's Chromium 158, Firefox 159 and WebKit 27.2: [`probes/non-modal-dialog.ts`](probes/non-modal-dialog.ts), output in [`checks/non-modal-dialog.txt`](checks/non-modal-dialog.txt). A `<dialog>` in a shadow tree, fixed at the window's bottom, opened with `show()` from a focused page button. The three engines read the same:
   - `closedBy` with the attribute absent is `none` after `show()` and `closerequest` after `showModal()`;
@@ -42,7 +42,7 @@
 | Custom states | `expanded` |
 | Slots | Default: the content |
 | Part | `impl`, the dialog |
-| CSS properties | The collapsed height's limit, half the window's height by default. Its name is fixed after P1 |
+| CSS properties | `--md-bottom-sheet-collapsed-max-height`, the collapsed height's limit, half the window's height by default |
 
 A page writes, for example:
 
@@ -62,11 +62,11 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 
 1. **One element; the opening method is the variant** (properties 1 and 2, Q1). `show()` is the standard sheet, `showModal()` the modal sheet, as on a native `<dialog>`.
 2. **`mx-dialog`'s open state, close reasons and initial focus** (properties 3, 4 and 7), so the two elements read the same to a page.
-3. **The standard sheet co-exists and doesn't close itself** (property 5). It is drawn above the page's content. The probe shows that a non-modal `<dialog>` alone isn't, so P1 tries how.
+3. **The standard sheet co-exists and doesn't close itself** (property 5). It is drawn above the page's content: its dialog is also a manual popover, and the sheet returns focus itself (P1).
 4. **The modal sheet closes on Escape, the scrim and a dismissing drag,** each a close request whose `cancel` the page may prevent (property 6). No `closedby`: Material says that the scrim always closes it.
 5. **Two heights, collapsed and expanded** (property 8, Q2), with `expanded` and `change`.
 6. **The handle is the shadow tree's button,** named by `handlelabel` (property 9, Q3). It toggles the heights, and it is where a drag starts.
-7. **The drag** (property 10) moves the top edge, settles at the nearer height, and closes a modal sheet on a release well below the collapsed height. The sheet tracks the pointer itself.
+7. **The drag** (property 10) moves the top edge, settles at a height by the release's place and speed, and closes a modal sheet on a release well below the collapsed height or a fast one downward. It is a behavior on `@ydinjs/drag`'s `draggable`, which becomes a required peer dependency (property 14).
 8. **Motion: a slide on the spatial spring, the scrim's fade on the effects** (property 12). Under reduced motion only the fade keeps its time.
 9. **Side sheets are their own element** (property 13, Q4).
 
@@ -127,7 +127,7 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 | B9 | **The variants exclude each other.** `showModal()` on a sheet open with `show()`, and `show()` on a sheet open with `showModal()`, throw `InvalidStateError`. The method that opened the sheet, called again, does nothing: focus and `returnValue` stay. After `close()`, the other method opens the other variant. | A browser row. |
 | B10 | **Close reasons.** `close('ok')` closes either variant without `cancel`, with `"ok"`. `requestClose('x')` fires `cancel`, then closes with `"x"`, and a prevented `cancel` keeps it open. Each opening sets `returnValue` to `""`. The host fires `close` once per closing. The dialog's own events don't reach a listener on the document. | Browser rows, per variant. |
 | B11 | **Initial focus.** By either method: with `autofocus` on a slotted element, it; else the first slotted element that takes focus; else the dialog. Never the handle. | A browser row per case, per variant. It fails without the sheet's own step, in the engines that focus the dialog. |
-| B12 | **The drag.** A real pointer drag on the handle moves the sheet's top edge with the pointer, and the page doesn't scroll. A release nearer the expanded height expands it, and one nearer the collapsed height collapses it; each change fires one `change`. On a modal sheet, a release well below the collapsed height fires `cancel`, then closes the sheet; with `cancel` prevented, it settles collapsed. A standard sheet released there settles collapsed and stays open. A drag of the content scrolls the content and doesn't move the sheet. | Browser rows with real mouse input, and touch where the driver gives it. The thresholds are P1's. |
+| B12 | **The drag.** A real pointer drag on the handle moves the sheet's top edge with the pointer, and the page doesn't scroll. A press that travels less than 8px, sideways included, toggles `expanded` once, and one that travels 10px sideways changes nothing and doesn't toggle. P1's ten releases read as in [its checks](checks/drag.txt): from collapsed, down 150 or 190px slowly settles collapsed, down 220px slowly or 80px fast fires `cancel` and closes a modal sheet; from expanded, down 150px slowly stays expanded, down 200px slowly or 150px fast collapses with one `change`, and down 420px fast closes it. With `cancel` prevented, a closing release settles collapsed. A standard sheet released there settles collapsed and stays open. Escape during a drag leaves the sheet open at the height it had, and fires nothing. A press, then Escape, then the release, closes a modal sheet with `expanded` false and no `change`. A drag of the content scrolls the content and doesn't move the sheet. | Browser rows with real mouse input, and touch where the driver gives it, in a 412×800 window. |
 | B13 | **`hidden`.** An open sheet with `hidden` stays open, and modal when it was, and shows again without it. | A browser row. `tests/core/hidden.browser.test.ts` opens the sheet before its rows. |
 | B14 | **Motion.** Opening slides the sheet up from below the window, and closing slides it down, on the spatial spring; a change of height moves the top edge on the same spring; the scrim fades on the effects. Under `prefers-reduced-motion: reduce`, the slide and the change of height take no time, and the fade keeps its time. During a drag, nothing transitions. | A browser row on the running animations and the computed transitions. `tests/reduced-motion.browser.test.ts` lists the sheet. |
 | B15 | **Forced colors.** The container draws a 1px `CanvasText` edge along its shape, and the handle's visible part is `CanvasText`. | A spec row under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
@@ -143,6 +143,9 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 - the top margin removed: B2 fails;
 - `touch-action` removed from the handle: B12's touch row fails where it runs;
 - the reduced-motion multiplier left off the slide: B14 fails.
+- the behavior's `settle` treating Escape as a release: B12's Escape row fails;
+- the release's speed left at 0: B12's fast rows fail;
+- the behavior's `start` drawing nothing: B12's 10px sideways row expands the sheet.
 
 **Engines.** The layer, initial focus, the drag and the exit differ between engines, so the unit asks for a feature proof.
 
@@ -188,17 +191,17 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 After P1's checkpoint and the amendment:
 
-1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), from P1's code where the owner keeps it.
-2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`.
+1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), from P1's code, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The standard sheet returns focus when a `<form method="dialog">` closes it too.
+2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`. `package.json`'s `peerDependenciesMeta` stops marking `@ydinjs/drag` optional (property 14). `sortable-list`'s JSDoc, which calls it an optional peer that the consumer installs, says that it is a peer dependency, and `tests/package-entries.node.test.ts` reaches `@ydinjs/drag` from `bottom-sheet/bottom-sheet` as from `list/sortable-list`.
 3. The rows above, the visual rows, and the documentation pages.
 4. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
 5. `RD-197`'s status sentence once the pull request has its number.
 
-How the template places the handle and the content, how the drag reaches the height, and whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's.
+How the template places the handle and the content, how the behavior is written within `RD-197` property 10, and whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's. The release reads its time at the hooks until `drag:DRD-83` is in force.
 
 ## Size
 
-No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `bottom-sheet/bottom-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and adds 1139 B to `complete`. The sheet has `mx-dialog`'s mechanism without its layouts and header, and adds the handle, the pointer tracking, the two heights and the spring, so its reading is expected to be of the same order. A reading above 5 KB returns to the architect with the composition of the entry.
+No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `bottom-sheet/bottom-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and adds 1139 B to `complete`. On `draggable`, the probe's entry read 5837 B and `complete` 56573 B, against 55433 B without the sheet ([assessment](drag-assessment.md#size)). The entry holds drag's kernel, about 2.1 KB, which the sheet doesn't own. An entry above 6 KB, or a sheet that adds more than 1.3 KB to `complete`, returns to the architect with the composition of the entry.
 
 ## Stopping boundary
 
@@ -208,7 +211,8 @@ At P1, the implementer stops when P1 is pushed, as [Prototype P1](#prototype-p1)
 - the standard sheet can't be drawn above the page's positioned content while it keeps `open`, `close` and the return of focus;
 - a drag scrolls the page, or a press on the handle without a move doesn't toggle `expanded` exactly once, in an engine;
 - the slide can't be drawn to its end on exit in an engine, other than one that doesn't transition `overlay`;
-- the size reading is above 5 KB.
+- the entry's reading is above 6 KB, or the sheet adds more than 1.3 KB to `complete`;
+- the drag needs anything that `draggable`'s public API doesn't offer, or a capability.
 
 ## The owner's questions
 
@@ -253,6 +257,16 @@ Relayed by the coordinator, on this plan at `a549e9833`:
 - he approves P1 for an implementer. It starts after the site's units, or once every site unit is in review.
 
 Before the answers, the status said _"with four questions open to the owner and a prototype checkpoint before the production design"_. _What comes next_ began _"the owner confirms the component in the web spec, as epic #420 says; he answers the owner's questions;"_ and ended _"Nothing in this plan depends on the site's units, which come first."_ The questions' lead ended _"None is answered yet."_
+
+## The owner's evaluation of P1, 2026-12-20
+
+Relayed by the coordinator, on [P1's report](p1-report.md) at `7a9001b10`: he continues as planned for the API, the heights, the standard sheet's layer, the slide and the size. The drag waited for one question, whether it goes through `@ydinjs/drag`. [`drag-assessment.md`](drag-assessment.md) answers it with a probe, and `RD-197`'s amendment after P1 records the choices:
+
+- **The drag is a behavior on `draggable`,** and `@ydinjs/drag` becomes a required peer dependency (properties 10 and 14). It meets every reading of P1's drag in the three engines.
+- **P1's other choices stand:** the standard sheet's dialog is also a manual popover, the height changes as `max-block-size` while the slide is a `translate`, the collapsed content scrolls, the CSS property is `--md-bottom-sheet-collapsed-max-height`, and the exit is `mx-dialog`'s (properties 5, 8 and 12). P1's thresholds stand, with 8px of travel before a drag.
+- **For the owner:** `drag:DRD-83`, proposed, gives a `Drag` its sample's time, and the rule that a pointer gesture in the monorepo goes through `@ydinjs/drag` is his question in the assessment.
+
+Before the evaluation, the status said _"and a prototype checkpoint before the production design"_. _What comes next_ said _"an implementer builds [prototype P1](#prototype-p1) on this branch and stops; the owner evaluates it; the architect amends `RD-197` and this plan; the implementer builds the production element. The owner has confirmed the component in the web spec, answered [his questions](#the-owners-questions) and approved P1 ([his answers](#the-owners-answers-2026-12-20)). P1 starts after the site's units, or once every site unit is in review. Nothing in this plan depends on the site's units."_ The readings said _"`mx-slider` tracks its own pointer. `@ydinjs/drag` is an optional peer dependency that only `list/sortable-list` imports."_, and `mx-slider` tracks no travel. The element's CSS property row said _"The collapsed height's limit, half the window's height by default. Its name is fixed after P1"_. Decision 3 ended _"It is drawn above the page's content. The probe shows that a non-modal `<dialog>` alone isn't, so P1 tries how."_, and decision 7 ended _"The sheet tracks the pointer itself."_ B12 said _"A real pointer drag on the handle moves the sheet's top edge with the pointer, and the page doesn't scroll. A release nearer the expanded height expands it, and one nearer the collapsed height collapses it; each change fires one `change`. On a modal sheet, a release well below the collapsed height fires `cancel`, then closes the sheet; with `cancel` prevented, it settles collapsed. A standard sheet released there settles collapsed and stays open. A drag of the content scrolls the content and doesn't move the sheet."_, and its witness ended _"The thresholds are P1's."_ Work item 1 ended _"from P1's code where the owner keeps it."_, item 2 ended at `react.ts`, and the paragraph after the list said _"how the drag reaches the height"_. Size ended _"The sheet has `mx-dialog`'s mechanism without its layouts and header, and adds the handle, the pointer tracking, the two heights and the spring, so its reading is expected to be of the same order. A reading above 5 KB returns to the architect with the composition of the entry."_ The stopping boundary's last bullet was _"the size reading is above 5 KB"_. The last three witnesses didn't exist.
 
 ## Not read
 
