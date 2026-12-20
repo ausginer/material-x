@@ -87,7 +87,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     },
     extended: {
       control: 'inline-radio',
-      options: ['open', 'closed'],
+      options: ['none', 'open', 'closed'],
     },
     icon: {
       control: 'text',
