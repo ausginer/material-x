@@ -1,0 +1,54 @@
+#851 r1 feature proof: the probes, read on 2026-12-19 in slot e at d84cb1cec.
+
+## The implementer's probe, as built, in the three engines
+# .plan/site-owner-findings-1/probes/tables-built.ts.txt, copied into packages/site and run there after
+# `aube exec just build` of a clean tree: node <copy> <engine>. Its checks are #851 r1's properties 2 to 4.
+# It sends requests to other origins, so it reads the fonts that the container serves.
+
+chromium as built 360 {"pages":27,"tables":57,"scroll":51,"worst":88,"page":0,"breaks":10734,"wrapped":1150,"which":["app-bars#1:17/312T","badges#0:1/264H","badges#1:28/312T","button-groups#0:29/264H","button-groups#1:46/312T","button-groups#2:12/312T","buttons#0:12/264H","buttons#1:71/312T","buttons#2:51/312T","cards#1:71/312T","checkbox#0:38/264H","checkbox#1:71/312T","chips#0:46/264H","chips#1:79/312T","dialogs#0:9/264H","dialogs#1:79/312T","divider#0:21/264H","divider#1:37/312T","extended-fab#1:26/312T","icon-buttons#0:12/264H","icon-buttons#1:37/312T","icon-buttons#2:38/312T","lists#0:21/264H","lists#1:88/312T","loading-indicator#0:55/264H","loading-indicator#1:54/312T","menus#0:9/264H","menus#1:54/312T","navigation-bar#0:46/264H","navigation-bar#1:79/312T","navigation-rail#0:46/264H","navigation-rail#1:62/312T","progress-indicators#0:55/264H","progress-indicators#1:79/312T","radio-button#0:1/264H","radio-button#1:20/312T","search#1:88/312T","sliders#0:9/264H","sliders#1:88/312T","snackbar#0:38/264H","snackbar#1:62/312T","split-button#0:18/264H","split-button#1:12/312T","switch#0:9/264H","switch#1:79/312T","tabs#0:1/264H","tabs#1:71/312T","text-fields#0:38/264H","text-fields#1:79/312T","tooltips#0:21/264H","tooltips#1:79/312T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 412 {"pages":27,"tables":57,"scroll":20,"worst":36,"page":0,"breaks":10520,"wrapped":1150,"which":["buttons#1:19/364T","cards#1:19/364T","checkbox#1:19/364T","chips#1:27/364T","dialogs#1:27/364T","lists#1:36/364T","loading-indicator#0:3/316H","loading-indicator#1:2/364T","menus#1:2/364T","navigation-bar#1:27/364T","navigation-rail#1:10/364T","progress-indicators#0:3/316H","progress-indicators#1:27/364T","search#1:36/364T","sliders#1:36/364T","snackbar#1:10/364T","switch#1:27/364T","tabs#1:19/364T","text-fields#1:27/364T","tooltips#1:27/364T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 600 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":7870,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 840 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":9106,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1024 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":5054,"wrapped":1149,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1280 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":2905,"wrapped":1098,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1920 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":1165,"wrapped":683,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+
+firefox as built 360 {"pages":27,"tables":57,"scroll":53,"worst":100,"page":0,"breaks":10735,"wrapped":1150,"which":["app-bars#1:27/312T","badges#0:5/264H","badges#1:38/312T","button-groups#0:39/264H","button-groups#1:53/312T","button-groups#2:17/312T","buttons#0:22/264H","buttons#1:82/312T","buttons#2:63/312T","cards#0:4/264H","cards#1:82/312T","checkbox#0:48/264H","checkbox#1:82/312T","chips#0:57/264H","chips#1:91/312T","dialogs#0:14/264H","dialogs#1:91/312T","divider#0:31/264H","divider#1:47/312T","extended-fab#1:36/312T","icon-buttons#0:22/264H","icon-buttons#1:47/312T","icon-buttons#2:44/312T","lists#0:31/264H","lists#1:100/312T","loading-indicator#0:66/264H","loading-indicator#1:64/312T","menus#0:14/264H","menus#1:64/312T","navigation-bar#0:57/264H","navigation-bar#1:91/312T","navigation-rail#0:57/264H","navigation-rail#1:73/312T","progress-indicators#0:66/264H","progress-indicators#1:91/312T","radio-button#0:5/264H","radio-button#1:29/312T","search#0:4/264H","search#1:100/312T","sliders#0:14/264H","sliders#1:100/312T","snackbar#0:48/264H","snackbar#1:73/312T","split-button#0:23/264H","split-button#1:17/312T","switch#0:14/264H","switch#1:91/312T","tabs#0:5/264H","tabs#1:82/312T","text-fields#0:48/264H","text-fields#1:91/312T","tooltips#0:31/264H","tooltips#1:91/312T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+firefox as built 412 {"pages":27,"tables":57,"scroll":25,"worst":48,"page":0,"breaks":10673,"wrapped":1150,"which":["button-groups#1:1/364T","buttons#1:30/364T","buttons#2:11/364T","cards#1:30/364T","checkbox#1:30/364T","chips#0:5/316H","chips#1:39/364T","dialogs#1:39/364T","lists#1:48/364T","loading-indicator#0:14/316H","loading-indicator#1:12/364T","menus#1:12/364T","navigation-bar#0:5/316H","navigation-bar#1:39/364T","navigation-rail#0:5/316H","navigation-rail#1:21/364T","progress-indicators#0:14/316H","progress-indicators#1:39/364T","search#1:48/364T","sliders#1:48/364T","snackbar#1:21/364T","switch#1:39/364T","tabs#1:30/364T","text-fields#1:39/364T","tooltips#1:39/364T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+firefox as built 600 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":8649,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+firefox as built 840 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":9665,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+firefox as built 1024 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":5322,"wrapped":1149,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+firefox as built 1280 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":3096,"wrapped":1110,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+firefox as built 1920 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":1271,"wrapped":690,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+
+webkit as built 360 {"pages":27,"tables":57,"scroll":53,"worst":100,"page":0,"breaks":10735,"wrapped":1150,"which":["app-bars#1:27/312T","badges#0:5/264H","badges#1:38/312T","button-groups#0:39/264H","button-groups#1:53/312T","button-groups#2:18/312T","buttons#0:22/264H","buttons#1:82/312T","buttons#2:63/312T","cards#0:4/264H","cards#1:82/312T","checkbox#0:48/264H","checkbox#1:82/312T","chips#0:57/264H","chips#1:91/312T","dialogs#0:14/264H","dialogs#1:91/312T","divider#0:31/264H","divider#1:47/312T","extended-fab#1:36/312T","icon-buttons#0:22/264H","icon-buttons#1:47/312T","icon-buttons#2:44/312T","lists#0:31/264H","lists#1:100/312T","loading-indicator#0:66/264H","loading-indicator#1:64/312T","menus#0:14/264H","menus#1:64/312T","navigation-bar#0:57/264H","navigation-bar#1:91/312T","navigation-rail#0:57/264H","navigation-rail#1:73/312T","progress-indicators#0:66/264H","progress-indicators#1:91/312T","radio-button#0:5/264H","radio-button#1:29/312T","search#0:4/264H","search#1:100/312T","sliders#0:14/264H","sliders#1:100/312T","snackbar#0:48/264H","snackbar#1:73/312T","split-button#0:23/264H","split-button#1:18/312T","switch#0:14/264H","switch#1:91/312T","tabs#0:5/264H","tabs#1:82/312T","text-fields#0:48/264H","text-fields#1:91/312T","tooltips#0:31/264H","tooltips#1:91/312T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+webkit as built 412 {"pages":27,"tables":57,"scroll":25,"worst":48,"page":0,"breaks":10613,"wrapped":1150,"which":["button-groups#1:1/364T","buttons#1:30/364T","buttons#2:11/364T","cards#1:30/364T","checkbox#1:30/364T","chips#0:5/316H","chips#1:39/364T","dialogs#1:39/364T","lists#1:48/364T","loading-indicator#0:14/316H","loading-indicator#1:12/364T","menus#1:12/364T","navigation-bar#0:5/316H","navigation-bar#1:39/364T","navigation-rail#0:5/316H","navigation-rail#1:21/364T","progress-indicators#0:14/316H","progress-indicators#1:39/364T","search#1:48/364T","sliders#1:48/364T","snackbar#1:21/364T","switch#1:39/364T","tabs#1:30/364T","text-fields#1:39/364T","tooltips#1:39/364T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+webkit as built 600 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":8297,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+webkit as built 840 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":9105,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+webkit as built 1024 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":6107,"wrapped":1149,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+webkit as built 1280 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":4300,"wrapped":1099,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+webkit as built 1920 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":1918,"wrapped":693,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+
+## Whether a <wbr> breaks a line inside white-space: nowrap
+# ../probes/tables-wbr-nowrap.ts.txt, from packages/site: node <copy> <engine>. A 60px inline-block <code> with
+# white-space: nowrap holds md.<wbr>comp.<wbr>button.<wbr>filled, and another the same text without <wbr>.
+# A height above one line's means that the line broke.
+
+chromium {"withWbr":54,"without":18}
+firefox {"withWbr":16,"without":16}
+webkit {"withWbr":18,"without":18}
+
+## CI: verify run 50526210212 on d84cb1cec, completed, conclusion success
+# From its jobs' logs (gh run view 50526210212 --log --job <id>), escape sequences removed:
+-- firefox --
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (132 tests) 212978ms
+   ✓ #851: a component page's tables fit from 600px (12)
+ Test Files  275 passed | 3 skipped (278)
+-- webkit --
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (132 tests) 265289ms
+   ✓ #851: a component page's tables fit from 600px (12)
+ Test Files  274 passed | 4 skipped (278)
+-- chromium --
+ ✓  rows/site  tests/rows/components.node.test.ts (132 tests) 180107ms
+   ✓ #851: a component page's tables fit from 600px (12)
+ Test Files  388 passed (388)

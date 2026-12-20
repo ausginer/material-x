@@ -1,0 +1,13 @@
+// Screenshot of Buttons' second token table at a width (node shot.ts <engine> <width> <out>).
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+const [engine = 'chromium', width = '600', out = 'shot.png'] = process.argv.slice(2);
+const server = await serveSite('dist');
+const browser = await { chromium, firefox, webkit }[engine]!.launch();
+const page = await browser.newPage({ viewport: { width: Number(width), height: 900 } });
+await page.goto(server.url + 'components/buttons/#tokens');
+await page.evaluate(() => document.fonts.ready);
+const area = page.locator('.component-page .table-scroll').nth(1);
+await area.scrollIntoViewIfNeeded();
+await page.screenshot({ path: out, clip: { ...(await area.boundingBox())!, height: 500 } });
+await browser.close(); await server.close();

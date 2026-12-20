@@ -1,0 +1,258 @@
+/**
+ * #863's probe. Repeats the comparison of Home's rows of PL-3 and SR2 of `/`
+ * (`compareWithUpgraded` in `packages/site/tests/support/snapshot.ts`), one
+ * pair of pages at a time, and keeps each pair whose images differ: both
+ * screenshots, each differing box cropped from both, the pixels that differ,
+ * and the state of both pages when they were taken. It then waits, takes both
+ * pages again and compares each later image with the earlier one, so a
+ * difference that ends by itself names the page that changed.
+ *
+ * Copy it beside itself as `upgrade-diff.ts`, then, from the repository's root:
+ *
+ *   node .plan/home-upgrade-rows-1/probes/upgrade-diff.ts <out> <rounds> [tall]
+ *
+ * The rows' window is 900px high, and the image is of the whole page. With
+ * `tall`, the window is as high as the upgraded page at its width, so the
+ * page doesn't scroll, and the image is of the window, which holds the page.
+ *
+ * It reads `packages/site/dist` as the rows project's build leaves it.
+ */
+import { mkdir, writeFile, appendFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
+import type { Page } from 'playwright';
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+import { DIST, launchBrowser } from '../../../packages/site/tests/support/site.ts';
+import {
+  compareImages,
+  openState,
+  readAnimations,
+  readBoxes,
+  readEndless,
+  type Boxes,
+} from '../../../packages/site/tests/support/snapshot.ts';
+
+const require = createRequire(resolve(import.meta.dirname, '../../../packages/site/package.json'));
+const { PNG } = require('pngjs') as typeof import('pngjs');
+
+const [out = '', rounds = '10', mode = ''] = process.argv.slice(2);
+const isTall = mode === 'tall';
+await mkdir(out, { recursive: true });
+
+/** SR2's style: the chrome hidden. PL-3 has none. */
+const HIDE_CHROME =
+  'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
+
+const CASES = [
+  ...[412, 800, 1280].flatMap((width) =>
+    (['off', 'held'] as const).map((state) => ({ row: 'PL-3', width, state, style: undefined as string | undefined })),
+  ),
+  ...[599, 1280].flatMap((width) =>
+    (['off', 'held'] as const).map((state) => ({ row: 'SR2', width, state, style: HIDE_CHROME as string | undefined })),
+  ),
+];
+
+/** What a page holds when it is taken: fonts, animations, and the styles of each host and of its root's elements. */
+function readState(keys: string[]) {
+  const PROPS = ['color', 'background-color', 'border-top-color', 'outline-color', 'outline-style', 'box-shadow', 'opacity', 'visibility', 'font-family', 'font-weight', 'transform', 'translate', 'scale', 'clip-path', 'filter', 'mask-image', 'background-image', 'font-variation-settings'];
+  const counts = new Map<string, number>();
+  const hosts = new Map<string, Element>();
+  for (const host of document.querySelectorAll('*')) {
+    if (host.shadowRoot) {
+      const index = counts.get(host.localName) ?? 0;
+      counts.set(host.localName, index + 1);
+      hosts.set(`${host.localName} #${index}`, host);
+    }
+  }
+  const styles: Record<string, Record<string, string>> = {};
+  const describe = (element: Element, path: string) => {
+    const style = getComputedStyle(element);
+    styles[path] = Object.fromEntries(PROPS.map((p) => [p, style.getPropertyValue(p)]));
+    const before = getComputedStyle(element, '::before');
+    const after = getComputedStyle(element, '::after');
+    if (before.content !== 'none') styles[path + '::before'] = Object.fromEntries(PROPS.map((p) => [p, before.getPropertyValue(p)]));
+    if (after.content !== 'none') styles[path + '::after'] = Object.fromEntries(PROPS.map((p) => [p, after.getPropertyValue(p)]));
+  };
+  for (const key of keys) {
+    const host = hosts.get(/^\S+ #\d+/u.exec(key)![0]);
+    if (!host) continue;
+    describe(host, key);
+    const walk = (root: ShadowRoot, prefix: string) => {
+      [...root.querySelectorAll('*')].forEach((element, index) => {
+        const path = `${prefix} > ${element.localName}${element.className && typeof element.className === 'string' ? '.' + element.className.trim().replace(/\s+/g, '.') : ''}[${index}]`;
+        describe(element, path);
+        if (element.shadowRoot) walk(element.shadowRoot, path);
+      });
+    };
+    if (host.shadowRoot) walk(host.shadowRoot, key);
+    [...host.querySelectorAll('*')].forEach((element, index) => {
+      describe(element, `${key} light ${element.localName}[${index}]`);
+      if (element.shadowRoot) walk(element.shadowRoot, `${key} light ${element.localName}[${index}]`);
+    });
+  }
+  return {
+    now: performance.now(),
+    readyState: document.readyState,
+    fonts: [...document.fonts].map((f) => `${f.family} ${f.weight} ${f.style}: ${f.status}`),
+    fontsStatus: document.fonts.status,
+    active: document.activeElement?.localName ?? null,
+    hovered: [...document.querySelectorAll(':hover')].map((e) => e.localName),
+    styles,
+  };
+}
+
+const crop = (png: InstanceType<typeof PNG>, [x, y, width, height]: readonly number[]) => {
+  const left = Math.max(Math.floor(x!), 0);
+  const top = Math.max(Math.floor(y!), 0);
+  const right = Math.min(Math.ceil(x! + width!), png.width);
+  const bottom = Math.min(Math.ceil(y! + height!), png.height);
+  const result = new PNG({ width: right - left, height: bottom - top });
+  PNG.bitblt(png, result, left, top, right - left, bottom - top, 0, 0);
+  return PNG.sync.write(result);
+};
+
+/** The pixels that differ inside `box`: their count, their extent, and up to eight samples. */
+const pixels = (one: InstanceType<typeof PNG>, two: InstanceType<typeof PNG>, [x, y, width, height]: readonly number[]) => {
+  let count = 0;
+  let largest = 0;
+  let extent: number[] | null = null;
+  const samples: string[] = [];
+  for (let row = Math.max(Math.floor(y!), 0); row < Math.min(Math.ceil(y! + height!), one.height, two.height); row += 1) {
+    for (let column = Math.max(Math.floor(x!), 0); column < Math.min(Math.ceil(x! + width!), one.width, two.width); column += 1) {
+      const a = (row * one.width + column) * 4;
+      const b = (row * two.width + column) * 4;
+      const p = [...one.data.subarray(a, a + 4)];
+      const q = [...two.data.subarray(b, b + 4)];
+      if (p.some((v, i) => v !== q[i])) {
+        count += 1;
+        largest = Math.max(largest, ...p.map((v, i) => Math.abs(v - q[i]!)));
+        extent = extent ? [Math.min(extent[0]!, column), Math.min(extent[1]!, row), Math.max(extent[2]!, column), Math.max(extent[3]!, row)] : [column, row, column, row];
+        if (samples.length < 8) samples.push(`(${column},${row}) ${p.join(',')} vs ${q.join(',')}`);
+      }
+    }
+  }
+  return { count, largest, extent, samples };
+};
+
+const diffStyles = (one: Record<string, Record<string, string>>, two: Record<string, Record<string, string>>) => {
+  const lines: string[] = [];
+  for (const path of new Set([...Object.keys(one), ...Object.keys(two)])) {
+    const a = one[path];
+    const b = two[path];
+    if (!a || !b) { lines.push(`${path}: only in ${a ? 'first' : 'second'}`); continue; }
+    for (const p of Object.keys(a)) if (a[p] !== b[p]) lines.push(`${path} ${p}: ${a[p]} | ${b[p]}`);
+  }
+  return lines;
+};
+
+const loadavg = async () => (await import('node:fs/promises')).readFile('/proc/loadavg', 'utf8').then((t) => t.split(' ').slice(0, 3).join(' '));
+
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+
+/** The upgraded page's height at `width`, in a window 900px high. */
+const heights = new Map<number, number>();
+const readHeight = async (width: number) => {
+  if (!heights.has(width)) {
+    const page = await openState(browser, server.url, 'on', { width, height: 900 });
+    heights.set(width, await page.evaluate(() => document.documentElement.scrollHeight));
+    await page.context().close();
+  }
+  return heights.get(width)!;
+};
+const shoot = (page: Page) => page.screenshot({ fullPage: !isTall });
+let pairs = 0;
+let differing = 0;
+
+try {
+  for (let round = 1; round <= Number(rounds); round += 1) {
+    for (const { row, width, state, style } of CASES) {
+      const name = `${round}-${row}-${width}-${state}`;
+      const url = server.url;
+      const viewport = { width, height: isTall ? await readHeight(width) : 900 };
+      const opened = performance.now();
+      // oxlint-disable-next-line no-await-in-loop -- one pair at a time, as a row
+      const [before, after] = await Promise.all([
+        openState(browser, url, state, viewport, { style }),
+        openState(browser, url, 'on', viewport, { style }),
+      ]);
+      const ready = performance.now();
+      pairs += 1;
+      try {
+        const animations = await before.evaluate(readAnimations, undefined);
+        const [boxesBefore, boxesAfter, endless, imageBefore, imageAfter] = await Promise.all([
+          before.evaluate(readBoxes),
+          after.evaluate(readBoxes),
+          after.evaluate(readEndless),
+          shoot(before),
+          shoot(after),
+        ]);
+        const drawn: Boxes = Object.fromEntries(Object.entries(boxesAfter).filter(([key]) => !endless.includes(/^\S+ #\d+/u.exec(key)![0])));
+        const keys = compareImages(imageBefore, imageAfter, drawn);
+        if (keys.length === 0) continue;
+        differing += 1;
+        const [stateBefore, stateAfter, animationsAfter] = await Promise.all([
+          before.evaluate(readState, keys),
+          after.evaluate(readState, keys),
+          after.evaluate(readAnimations, undefined),
+        ]);
+        await setTimeout(1500);
+        const [imageBefore2, imageAfter2] = await Promise.all([
+          shoot(before),
+          shoot(after),
+        ]);
+        const [stateBefore2, stateAfter2] = await Promise.all([
+          before.evaluate(readState, keys),
+          after.evaluate(readState, keys),
+        ]);
+        const pngs = [imageBefore, imageAfter, imageBefore2, imageAfter2].map((b) => PNG.sync.read(b));
+        const [b1, a1, b2, a2] = pngs as [InstanceType<typeof PNG>, InstanceType<typeof PNG>, InstanceType<typeof PNG>, InstanceType<typeof PNG>];
+        const record = {
+          name,
+          load: await loadavg(),
+          openMs: Math.round(ready - opened),
+          height: viewport.height,
+          animationsBefore: animations,
+          animationsAfter,
+          keys,
+          later: {
+            stillDiffer: compareImages(imageBefore2, imageAfter2, drawn),
+            beforeChanged: compareImages(imageBefore, imageBefore2, drawn),
+            afterChanged: compareImages(imageAfter, imageAfter2, drawn),
+          },
+          perKey: Object.fromEntries(keys.map((key) => [key, {
+            box: drawn[key],
+            first: pixels(b1, a1, drawn[key]!),
+            beforeLater: pixels(b1, b2, drawn[key]!),
+            afterLater: pixels(a1, a2, drawn[key]!),
+          }])),
+          fonts: { before: stateBefore.fonts, after: stateAfter.fonts, beforeLater: stateBefore2.fonts, afterLater: stateAfter2.fonts },
+          styleDiff: {
+            firstBeforeVsAfter: diffStyles(stateBefore.styles, stateAfter.styles),
+            beforeVsLater: diffStyles(stateBefore.styles, stateBefore2.styles),
+            afterVsLater: diffStyles(stateAfter.styles, stateAfter2.styles),
+          },
+          focus: { before: [stateBefore.active, stateBefore.hovered], after: [stateAfter.active, stateAfter.hovered] },
+        };
+        await appendFile(resolve(out, 'differences.jsonl'), JSON.stringify(record) + '\n');
+        await Promise.all([
+          writeFile(resolve(out, `${name}-before.png`), imageBefore),
+          writeFile(resolve(out, `${name}-after.png`), imageAfter),
+          writeFile(resolve(out, `${name}-before-later.png`), imageBefore2),
+          writeFile(resolve(out, `${name}-after-later.png`), imageAfter2),
+          ...keys.flatMap((key, index) => [
+            writeFile(resolve(out, `${name}-k${index}-before.png`), crop(b1, drawn[key]!)),
+            writeFile(resolve(out, `${name}-k${index}-after.png`), crop(a1, drawn[key]!)),
+          ]),
+        ]);
+        console.log(`${name}: ${keys.join(', ')}; later ${JSON.stringify(record.later)}`);
+      } finally {
+        await Promise.all([before.context().close(), after.context().close()]);
+      }
+    }
+    console.log(`round ${round}: ${await loadavg()}; pairs ${pairs}, differing ${differing}`);
+  }
+} finally {
+  await Promise.all([browser.close(), server.close()]);
+}

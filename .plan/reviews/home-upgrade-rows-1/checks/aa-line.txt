@@ -1,0 +1,18 @@
+# #863's feature proof: what compareImages passes on a line one pixel wide
+
+Written on 2026-12-19 by probes/aa-line.ts.txt, at b09e5e378, with no browser.
+Each image is 40x21 grey pixels: an area above, a line one pixel wide at row
+10, and an area below. Only the line's level changes between the two images.
+
+between 200 and 120, line 160 to 152 (8 levels): passed
+between 200 and 120, line 160 to 144 (16 levels): passed
+between 200 and 120, line 160 to 136 (24 levels): passed
+between 200 and 120, line 160 to 128 (32 levels): passed
+between 200 and 120, line 160 to 127 (33 levels): counted
+between 200 and 120, line 160 to 112 (48 levels): counted
+between 200 and 200, line 160 to 152 (8 levels): counted
+between 200 and 200, line 160 to 144 (16 levels): counted
+between 200 and 200, line 160 to 136 (24 levels): counted
+between 200 and 200, line 160 to 128 (32 levels): counted
+between 200 and 200, line 160 to 127 (33 levels): counted
+between 200 and 200, line 160 to 112 (48 levels): counted

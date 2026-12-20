@@ -208,10 +208,14 @@
     color: var(--md-sys-color-on-surface-variant);
     font-weight: var(--md-sys-typescale-title-small-weight);
   }
+}
 
-  td:first-child {
-    white-space: nowrap;
-  }
+/*
+ * The text after a token's last dot or hyphen, with its copy button, which
+ * stays on that text's line (#851).
+ */
+.unbroken {
+  white-space: nowrap;
 }
 
 .table-scroll {
@@ -397,11 +401,6 @@
   margin-block: 0;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-medium-size);
-}
-
-/* A row is one line, and the table scrolls on its own when it is wider. */
-.token-table td {
-  white-space: nowrap;
 }
 
 .swatch-cell {

@@ -1,0 +1,50 @@
+# The rows of #871 r1 and #877 r0 in packages/material-x/tests/menu/menu.browser.test.ts, and the mutation that each finding's witness
+# names. Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux, one engine at a time. Read 2026-12-20 on
+# material-x/menu-rows-1 at 06323d474 with the rows added. The file has 91 rows, of which #769's engine conditions skip 2 in each engine.
+# The rows:
+#   #871  "should close on <keys>+Tab from an item when focus leaves it, and stay open when focus stays (#871)", one row for each of
+#         Alt, Shift+Alt and Meta, from an open menu. It reads whether the menu is open and whether it matches :focus-within a frame
+#         and a task after the key, and requires the two to be equal (repo:RD-188 property 1).
+#   #877  "should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to
+#         scroll (#877)". 1280x720, 15 items, the button's bottom at 68px. It pauses the entry's animations at their start, reads
+#         that the list has 1px to 24px to scroll and that its rendered height is less than its layout height, presses End,
+#         finishes the entry and reads that the last item's box is within the list's.
+# The mutations, each of 06323d474 and reverted after its runs:
+#   tab after modifiers   menu.ts: the keydown listener's check of Tab comes after its return for Alt, Ctrl and Meta
+#   scale as 1            revealItem.ts: `const scale = 1;` in place of the list's rendered height over its layout height
+# Chromium is the implementer's engine. Firefox and WebKit run here because the witnesses name them: Chromium moves no focus with
+# these modifiers, and the list's scale at the key matters in Firefox alone.
+
+# unmutated
+## chromium
+every row passes: 89 pass, 2 skipped
+## firefox
+every row passes: 89 pass, 2 skipped
+## webkit
+every row passes: 89 pass, 2 skipped
+
+# tab after modifiers (#871's witness: fails in an engine that CI runs)
+## chromium
+every row passes. No modifier moves focus, so the menu stays open with focus in it, as the property requires.
+## firefox
+× should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871)
+  expected { open: true, focusInMenu: false } to deeply equal { open: false, focusInMenu: false }
+## webkit
+× should close on Alt+Tab from an item when focus leaves it, and stay open when focus stays (#871)
+× should close on Shift+Alt+Tab from an item when focus leaves it, and stay open when focus stays (#871)
+  expected { open: true, focusInMenu: false } to deeply equal { open: false, focusInMenu: false }
+
+# scale as 1 (#877's witness: fails in Firefox)
+## chromium
+every row passes
+## firefox
+× should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to scroll (#877)
+  - "lastWithin": true,
+  + "lastWithin": false,
+  buttonBottom 68, scaled true and scrolls true as required
+## webkit
+every row passes
+
+# Not read
+Safari, where the file's TAB constant presses Alt. Shift+Meta+Tab in Firefox. Whether CI's Firefox and WebKit move focus with these
+keys as the local ones do: CI's run of the pull request reads the unmutated rows there, and the mutations were read only here.

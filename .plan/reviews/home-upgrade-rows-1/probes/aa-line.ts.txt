@@ -1,0 +1,21 @@
+// Reviewer's probe for #863: what compareImages passes on a straight line one
+// pixel wide, between a darker and a brighter area, and on one with the same
+// area on both sides, when only the line's colour changes.
+const { compareImages } = await import('<root>/packages/site/tests/support/snapshot.ts');
+const { PNG } = await import('<root>/node_modules/pngjs/lib/png.js');
+function image(top, line, bottom) {
+  const png = new PNG({ width: 40, height: 21 });
+  for (let y = 0; y < 21; y += 1) for (let x = 0; x < 40; x += 1) {
+    const v = y < 10 ? top : y === 10 ? line : bottom;
+    const i = (y * 40 + x) * 4;
+    png.data[i] = v; png.data[i + 1] = v; png.data[i + 2] = v; png.data[i + 3] = 255;
+  }
+  return PNG.sync.write(png);
+}
+const boxes = { 'el #0': [0, 0, 40, 21] };
+for (const [name, top, bottom] of [['between 200 and 120', 200, 120], ['between 200 and 200', 200, 200]]) {
+  for (const shift of [8, 16, 24, 32, 33, 48]) {
+    const r = compareImages(image(top, 160, bottom), image(top, 160 - shift, bottom), boxes);
+    console.log(name + ', line 160 to ' + (160 - shift) + ' (' + shift + ' levels): ' + (r.length ? 'counted' : 'passed'));
+  }
+}

@@ -1,0 +1,186 @@
+# #863's feature proof: mutations of Home's rows of SR2 and PL-3 of /, at b09e5e378
+
+Written by the reviewer on 2026-12-19. Each run is the 10 rows that
+.plan/home-upgrade-rows-1/probes/repeat.sh.txt selects:
+  tests/rows/snapshot.node.test.ts tests/rows/home.node.test.ts
+  -t 'draw (the elements on )?/ at [0-9]+px, (off|held), as upgraded'
+in one engine, with the rows project's default number of workers, against
+packages/site/dist built from b09e5e378, without a build (the implementer's
+nobuild.config.ts and nobuild-setup.ts). The runs are in a scratch worktree
+of b09e5e378. A scratch line in openState adds MX_MUTATION_STYLE to each page
+as a row's own style is added, and MA reads ANTIALIASED_CEILING from the
+environment. Neither is committed. Each "read" line is what the failed rows read.
+In each run of M1 to M4, all 10 rows failed with one identical difference,
+which vitest reports once. MA has two.
+
+## The mutations
+
+M1: label.dark > mx-switch:defined { translate: 1px 0; }
+M2: label.dark > mx-switch:not(:defined) { background-color: var(--md-sys-color-surface-container-high); }
+M3: label.dark > mx-switch:not(:defined) { box-shadow: inset 0 0 0 2px var(--md-sys-color-outline-variant); }
+M4: label.dark > mx-switch:not(:defined) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--md-sys-color-outline) 92%, white); }
+MA: ANTIALIASED_CEILING = 0 in packages/site/tests/support/snapshot.ts, so that every differing pixel counts, on an antialiased edge too
+
+M1 to M3 are #863 r4's three witnesses of property 3, as the implementer
+wrote them. M4 is the reviewer's: the switch's 2px outline recoloured by
+about 10 levels a channel, below ANTIALIASED_CEILING, only before the
+elements are defined. MA removes the antialiased edge's allowance.
+
+## Runs (1-minute, 5-minute and 15-minute load average before and after)
+
+chromium-M1: 0 passed, 10 failed; load 11.49 33.93 53.12 → 11.95 32.29 52.07; 24 s
+  read: boxes,images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+chromium-M2: 0 passed, 10 failed; load 11.95 32.29 52.07 → 12.19 30.76 51.04; 25 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+chromium-M3: 0 passed, 10 failed; load 12.19 30.76 51.04 → 12.76 29.11 49.85; 31 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+firefox-home-unmutated: 10 passed, 0 failed; load 11.96 28.14 49.20 → 17.96 27.95 48.46; 28 s
+firefox-M1: 0 passed, 10 failed; load 17.96 27.95 48.46 → 16.18 26.30 47.04; 38 s
+  read: boxes,images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+firefox-M2: 0 passed, 10 failed; load 16.18 26.30 47.04 → 13.70 24.54 45.68; 36 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+firefox-M3: 0 passed, 10 failed; load 13.70 24.54 45.68 → 14.50 23.29 44.26; 43 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+webkit-home-unmutated: 10 passed, 0 failed; load 14.50 23.29 44.26 → 14.84 22.57 43.35; 30 s
+webkit-M1: 0 passed, 10 failed; load 14.84 22.57 43.35 → 14.03 21.29 41.83; 53 s
+  read: boxes,images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+webkit-M2: 0 passed, 10 failed; load 14.03 21.29 41.83 → 15.47 20.61 40.53; 50 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+webkit-M3: 0 passed, 10 failed; load 15.47 20.61 40.53 → 15.27 19.82 39.31; 46 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+chromium-M4: 0 passed, 10 failed; load 11.43 18.55 38.37 → 16.03 19.00 37.89; 33 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+chromium-MA: 5 passed, 5 failed; load 16.03 19.00 37.89 → 19.43 19.52 37.46; 29 s
+  read: images :: mx-switch #0
+  read: images :: mx-link-card #5, mx-link-card #5 a #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+firefox-M4: 0 passed, 10 failed; load 19.43 19.52 37.46 → 19.26 19.68 36.49; 54 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+firefox-MA: 10 passed, 0 failed; load 19.26 19.68 36.49 → 19.55 19.67 36.04; 26 s
+webkit-M4: 0 passed, 10 failed; load 19.55 19.67 36.04 → 19.38 19.60 35.07; 53 s
+  read: images :: mx-switch #0
+  × PL-3 should draw / at 412px, off, as upgraded
+  × SR2 should draw the elements on / at 599px, off, as upgraded
+  × PL-3 should draw / at 412px, held, as upgraded
+  × SR2 should draw the elements on / at 599px, held, as upgraded
+  × PL-3 should draw / at 800px, off, as upgraded
+  × SR2 should draw the elements on / at 1280px, off, as upgraded
+  × PL-3 should draw / at 800px, held, as upgraded
+  × SR2 should draw the elements on / at 1280px, held, as upgraded
+  × PL-3 should draw / at 1280px, off, as upgraded
+  × PL-3 should draw / at 1280px, held, as upgraded
+webkit-MA: 10 passed, 0 failed; load 19.38 19.60 35.07 → 15.85 18.78 34.39; 26 s

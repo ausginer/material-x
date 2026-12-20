@@ -7,6 +7,7 @@
  * or the token tables, which the spec pages already index.
  */
 import type { GetStaticPaths } from 'astro';
+import BreakableCode from '../../components/BreakableCode.astro';
 import ComponentTree from '../../components/ComponentTree.astro';
 import { groupId, STATUS_TITLES } from '../../components/labels.ts';
 import { cutAtStartTags } from '../../components/markup.ts';
@@ -92,7 +93,11 @@ const valueOf = (attribute: string) =>
                   <code>{tag}</code>
                 </td>
                 <td>
-                  <code class="component-import">import '{module}';</code>
+                  <BreakableCode
+                    class="component-import"
+                    text={`import '${module}';`}
+                    isPath
+                  />
                 </td>
                 <td class="component-size">{formatSize(size)} kB</td>
               </tr>
@@ -272,16 +277,17 @@ const valueOf = (attribute: string) =>
                   {rows.map(({ name: token, value, resolved }) => (
                     <tr>
                       <td>
-                        <code>{token}</code>
-                        <button
-                          type="button"
-                          class="copy-token"
-                          aria-label={`Copy ${token}`}
-                          data-token={token}
-                        />
+                        <BreakableCode text={token}>
+                          <button
+                            type="button"
+                            class="copy-token"
+                            aria-label={`Copy ${token}`}
+                            data-token={token}
+                          />
+                        </BreakableCode>
                       </td>
                       <td>
-                        <code>{value}</code>
+                        <BreakableCode text={value} />
                       </td>
                       <td>
                         {'role' in resolved ? (
@@ -290,10 +296,10 @@ const valueOf = (attribute: string) =>
                               class="swatch"
                               style={`--swatch: var(${resolved.property})`}
                             />
-                            <code>{resolved.role}</code>
+                            <BreakableCode text={resolved.role} />
                           </span>
                         ) : (
-                          <code>{resolved.text}</code>
+                          <BreakableCode text={resolved.text} />
                         )}
                       </td>
                     </tr>

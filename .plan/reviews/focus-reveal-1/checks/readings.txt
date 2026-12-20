@@ -1,0 +1,147 @@
+# Reviewer's readings of #780 at 5641de88c
+
+## 1. Chromium, unmutated, the affected files
+
+At 5641de88cf97b33d1cc94984b4f1111e0d6181b2, from the repository root:
+
+    aube exec vitest run --project 'browser/material-x*' --project 'spec/material-x*' packages/material-x/tests/menu/ packages/material-x/tests/search/ packages/material-x/tests/select/
+
+ Test Files  15 passed (15)
+      Tests  869 passed | 5 skipped (874)
+
+## 2. The witnesses at e148763e1, in Firefox
+
+At e148763e1 with .plan/focus-reveal-1/probes/at-e148763e1.patch.txt applied. As committed, `git apply` refuses it: "error: corrupt patch at line 149". With a newline added at its end it applies, and the rows that it adds are the head's, character for character.
+
+    MX_TEST_ENGINES=firefox aube exec vitest run --project 'browser/material-x*' --project 'spec/material-x*' -t '#780' packages/material-x/tests/menu/menu.browser.test.ts packages/material-x/tests/search/search-view.browser.test.ts
+
+     × should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780) 801ms
+     × should keep the whole item that each ArrowDown and ArrowUp focuses within the results 1164ms
+     × should keep the whole first item within the results on ArrowDown in the field, with the results scrolled by 30px 333ms
+    "firstWithin": true,
+-   "lastWithin": true,
++   "lastWithin": false,
+    727|       lastWithin,
+    728|       firstWithin: isWithin(items[0]!),
+    651|     expect([focusedHost(), isWithin(items[0]!, view)]).toEqual([
+      Tests  3 failed | 108 skipped (111)
+
+## 3. End during the menu's entry
+
+The probe is probes/entry-scale.browser.test.ts.txt, inserted into the menu's browser file at 5641de88c: the witness's menu, opened by a press, and End pressed at the menu's `toggle`, before the entry's scale ends. It then finishes the entry and reads how far the last item's box passes the list's (cutBottom, cutTop: positive is cut). The row fails on purpose, to print the reading. "head" is 5641de88c; "Mk" reads the scale as 1; "Mc" removes Math.ceil.
+
+### firefox/head
+
+× PROBE: End during the entry, 15 items 1042ms
+× PROBE: End during the entry, 30 items 662ms
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8112911648220487,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8000000376760223,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+### firefox/Mk
+
+× PROBE: End during the entry, 15 items 502ms
+× PROBE: End during the entry, 30 items 574ms
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 12,
++   "cutTop": -616,
++   "scaleAtKey": 0.8000000376760223,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8000000376760223,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+### chromium/head
+
+× PROBE: End during the entry, 15 items 1335ms
+× PROBE: End during the entry, 30 items 340ms
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8591092898521895,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8590813154055749,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+### chromium/Mk
+
+× PROBE: End during the entry, 15 items 995ms
+× PROBE: End during the entry, 30 items 431ms
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8000000376760223,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8183406311788677,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+### webkit/head
+
+× PROBE: End during the entry, 15 items 1362ms
+× PROBE: End during the entry, 30 items 791ms
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8499474231107735,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 1.0001417560341916,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+### webkit/Mk
+
+× PROBE: End during the entry, 15 items 1874ms
+× PROBE: End during the entry, 30 items 557ms
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.9389810444396219,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.9483194233458719,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+### firefox/Mc
+
+× PROBE: End during the entry, 15 items 1758ms
+× PROBE: End during the entry, 30 items 1117ms
+AssertionError: expected { scaleAtKey: 0.81651230800299, …(3) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.81651230800299,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+AssertionError: expected { Object (scaleAtKey, cutBottom, ...) } to deeply equal { probe: true }
++   "cutBottom": 0,
++   "cutTop": -604,
++   "scaleAtKey": 0.8000000376760223,
+1174|     expect({ scaleAtKey, cutBottom: bottom - box.bottom, cutTop: box.t…
+
+## 4. Size, `aube exec just size` in packages/material-x
+
+| Row | 4cc1edc5f | 5641de88c |
+| --- | --- | --- |
+| menu/menu | 4.6 kB | 4.76 kB |
+| search/search-view | 4.44 kB | 4.56 kB |
+| select/select | 9.48 kB | 9.53 kB |
+| complete | 55.22 kB | 55.37 kB |
+
+Brotlied. Both runs exit 0.

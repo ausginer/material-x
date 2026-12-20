@@ -3208,3 +3208,262 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
     }
   }, 60_000);
 });
+
+describe("#851: a component page's tables fit from 600px", () => {
+  const PATHS = [
+    'components/buttons/',
+    'components/lists/',
+    'components/progress-indicators/',
+  ];
+
+  type Cell = Readonly<{
+    text: string;
+    /** An import line, a token table's cell, or an element's tag. */
+    kind: 'path' | 'token' | 'tag';
+    /** The indexes in `text` at which a line starts after the first. */
+    breaks: number[];
+    /** What a selection of the whole `<code>` copies. */
+    copied: string;
+    /** The copy button's full name, on a token's name. */
+    token: string | null;
+    /** Whether the copy button is on the line of the text's last letter. */
+    buttonOnLastLine: boolean | null;
+  }>;
+
+  type Reading = Readonly<{
+    /** Each table's overflow of its area, and its width less its area's. */
+    tables: Array<Readonly<{ overflow: number; wider: number }>>;
+    cells: Cell[];
+    /** What a press on the first copy button of a broken name puts on the clipboard. */
+    pressed: Readonly<{ token: string; copied: string }> | null;
+  }>;
+
+  /** Reads the tables of `path`'s page in `page`. */
+  async function readTables(page: Page, path: string): Promise<Reading> {
+    await load(page, path);
+    await page.evaluate(() => {
+      const copied: string[] = [];
+      Object.defineProperty(window, '__copied', { value: copied });
+      navigator.clipboard.writeText = (value: string) => {
+        copied.push(value);
+        return Promise.resolve();
+      };
+    });
+    const reading = await page.evaluate(() => {
+      const range = document.createRange();
+      const selection = getSelection()!;
+      const areas = [
+        ...document.querySelectorAll<HTMLElement>(
+          '.component-page .table-scroll',
+        ),
+      ];
+      const cells = [
+        ...document.querySelectorAll<HTMLElement>(
+          '.component-page .table-scroll td code',
+        ),
+      ].map((code) => {
+        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+        const breaks: number[] = [];
+        let text = '';
+        let top: number | null = null;
+        let last: DOMRect | undefined;
+
+        for (
+          let node = walker.nextNode() as Text | null;
+          node;
+          node = walker.nextNode() as Text | null
+        ) {
+          for (let index = 0; index < node.length; index += 1) {
+            range.setStart(node, index);
+            range.setEnd(node, index + 1);
+            const [rect] = range.getClientRects();
+
+            // A space at a break is collapsed to no width, at either line.
+            if (rect && rect.width > 0) {
+              if (top !== null && rect.top >= top + rect.height / 2) {
+                breaks.push(text.length);
+              }
+
+              ({ top } = rect);
+              last = rect;
+            }
+
+            text += node.data[index];
+          }
+        }
+
+        selection.selectAllChildren(code);
+        const copied = selection.toString();
+        const button = code.querySelector<HTMLElement>('.copy-token');
+        let buttonOnLastLine: boolean | null = null;
+
+        if (button && last) {
+          const box = button.getBoundingClientRect();
+          const middle = (box.top + box.bottom) / 2;
+          buttonOnLastLine =
+            middle >= last.top &&
+            middle <= last.bottom &&
+            box.left >= last.right - 1;
+        }
+
+        return {
+          text,
+          kind: code.classList.contains('component-import')
+            ? ('path' as const)
+            : code.closest('.token-table')
+              ? ('token' as const)
+              : ('tag' as const),
+          breaks,
+          copied,
+          token: button?.dataset['token'] ?? null,
+          buttonOnLastLine,
+        };
+      });
+      selection.removeAllRanges();
+
+      return {
+        tables: areas.map((area) => ({
+          overflow: area.scrollWidth - area.clientWidth,
+          wider: Math.ceil(
+            area.querySelector('table')!.getBoundingClientRect().width -
+              area.clientWidth,
+          ),
+        })),
+        cells,
+      };
+    });
+    const broken = reading.cells.find(
+      ({ token, breaks }) => token && breaks.length > 0,
+    );
+
+    if (!broken) {
+      return { ...reading, pressed: null };
+    }
+
+    await page
+      .getByRole('button', { name: `Copy ${broken.token}`, exact: true })
+      .click();
+
+    return {
+      ...reading,
+      pressed: {
+        token: broken.token!,
+        copied: await page.evaluate(() =>
+          (window as unknown as { __copied: string[] }).__copied.join(),
+        ),
+      },
+    };
+  }
+
+  const readings = new Map<number, Promise<Map<string, Reading>>>();
+
+  /** The three pages' readings at `width`, read once. */
+  function readAt(width: number): Promise<Map<string, Reading>> {
+    let reading = readings.get(width);
+
+    if (!reading) {
+      reading = (async () => {
+        const page = await openComponents(width);
+        const result = new Map<string, Reading>();
+
+        try {
+          for (const path of PATHS) {
+            // oxlint-disable-next-line no-await-in-loop -- one page at a time
+            result.set(path, await readTables(page, path));
+          }
+        } finally {
+          await page.context().close();
+        }
+
+        return result;
+      })();
+      readings.set(width, reading);
+    }
+
+    return reading;
+  }
+
+  /** Whether a line may start at `at` in `text`, by #851 property 2. */
+  function isAllowedBreak({ text, kind }: Cell, at: number) {
+    const before = text[at - 1];
+
+    if (before === ' ' || before === '-') {
+      return true;
+    }
+
+    return kind === 'path'
+      ? before === '/'
+      : kind === 'token' &&
+          before === '.' &&
+          /\bmd(?:\.[\w-]+)*\.$/u.test(text.slice(0, at));
+  }
+
+  for (const width of [600, 840, 1280]) {
+    it(`should keep each table inside its area at ${width}px`, async () => {
+      const wide = [...(await readAt(width))].flatMap(([path, { tables }]) =>
+        tables.flatMap(({ overflow, wider }, index) =>
+          overflow > 0 || wider > 0 ? [{ path, index, overflow, wider }] : [],
+        ),
+      );
+
+      expect(wide).toEqual([]);
+    }, 120_000);
+
+    it(`should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at ${width}px`, async () => {
+      const cells = [...(await readAt(width))].flatMap(([path, reading]) =>
+        reading.cells.map((cell) => ({ path, cell })),
+      );
+      const wrong = cells.flatMap(({ path, cell }) =>
+        cell.breaks
+          .filter((at) => !isAllowedBreak(cell, at))
+          .map((at) => [path, cell.text.slice(0, at), cell.text.slice(at)]),
+      );
+
+      expect(wrong).toEqual([]);
+      // The tables have lines to break at each width.
+      expect(
+        cells.filter(({ cell }) => cell.breaks.length > 0).length,
+      ).toBeGreaterThan(0);
+    }, 120_000);
+
+    it(`should copy each cell's text with no added character at ${width}px`, async () => {
+      const read = await readAt(width);
+      const added = [...read].flatMap(([path, { cells }]) =>
+        cells
+          .filter(({ text, kind, copied, token }) => {
+            if (token) {
+              return copied !== token;
+            }
+
+            return kind === 'path'
+              ? !/^import '\S+';$/u.test(copied)
+              : copied !== text || /\bmd(?:\.[\w-]+)*\.\s/u.test(copied);
+          })
+          .map(({ copied }) => [path, copied]),
+      );
+      const { pressed } = read.get(PATHS[0]!)!;
+
+      expect(added).toEqual([]);
+      expect(pressed).not.toBeNull();
+      expect(pressed!.copied).toBe(pressed!.token);
+    }, 120_000);
+
+    it(`should keep each copy button on the line of its name's last part at ${width}px`, async () => {
+      const names = [...(await readAt(width))].flatMap(([path, { cells }]) =>
+        cells
+          .filter(({ token }) => token)
+          .map(({ text, breaks, buttonOnLastLine }) => ({
+            path,
+            text,
+            broken: breaks.length > 0,
+            buttonOnLastLine,
+          })),
+      );
+
+      expect(names.filter(({ buttonOnLastLine }) => !buttonOnLastLine)).toEqual(
+        [],
+      );
+      expect(names.filter(({ broken }) => broken).length).toBeGreaterThan(0);
+    }, 120_000);
+  }
+});

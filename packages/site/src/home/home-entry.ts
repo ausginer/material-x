@@ -16,7 +16,7 @@ import '@ydinjs/material-x/text-field/text-field.js';
 import '../code/code-card.ts';
 import {
   bindControls,
-  initialSelection,
+  isPageSelection,
   selection,
 } from '../picker/controls.ts';
 import { loadPicker } from '../picker/load-picker.ts';
@@ -30,8 +30,8 @@ const { value: seed } = bar.querySelector<HTMLInputElement>(
   '.seeds input:checked',
 )!;
 
-if (seed !== initialSelection.seed) {
-  selection.value = { seed, variant: initialSelection.variant };
+if (seed !== selection.value.seed) {
+  selection.value = { seed, variant: selection.value.variant };
 }
 
 bindControls(bar);
@@ -39,7 +39,7 @@ bindControls(bar);
 // A pick of a seed or a variant gives the selection a new value, and the bar's
 // _Dark_ switch leaves it as it is (`repo:RD-187`).
 effect(() => {
-  if (selection.value !== initialSelection) {
+  if (!isPageSelection(selection.value)) {
     void loadPicker();
   }
 });

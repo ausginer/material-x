@@ -1,0 +1,241 @@
+# #863's repair: property 3's witnesses, on the repaired head, in Chromium
+
+Each mutation ran Home's rows of PL-3 and SR2 of `/` once, without a build, against the build of the repaired head. A scratch line in `openState` added the style to the row's own style on each page of each pair, and was removed after the runs. `label.dark > mx-switch` is Home's recolour bar's switch, `mx-switch #0` in the rows' keys. Vitest prints one difference for each group of failures whose messages are the same.
+
+## Mutation: move
+
+Style, added to each page of each pair as a row's style is: `label.dark > mx-switch:defined { translate: 1px 0; }`
+
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 3090ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded 3353ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 3215ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded 3052ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded 3099ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 3479ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded 3385ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 3590ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded 2729ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded 2616ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+-   "boxes": [],
+-   "images": [],
++   "boxes": [
++     "mx-switch #0",
++   ],
++   "images": [
++     "mx-switch #0",
++   ],
+  }
+
+ ❯ tests/rows/home.node.test.ts:1125:52
+    1123|       for (const state of ['off', 'held'] as const) {
+    1124|         it(`should draw the elements on /${path} at ${width}px, ${stat…
+    1125|           await expect(compare(path, state, width)).resolves.toEqual({
+       |                                                    ^
+    1126|             animations: [],
+    1127|             boxes: [],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+-   "boxes": [],
+-   "images": [],
++   "boxes": [
++     "mx-switch #0",
++   ],
++   "images": [
++     "mx-switch #0",
++   ],
+  }
+
+ ❯ tests/rows/snapshot.node.test.ts:317:12
+    315|               height: 900,
+    316|             }),
+    317|           ).resolves.toEqual({ animations: [], boxes: [], images: [] }…
+       |            ^
+    318|         });
+    319|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+## Mutation: colour
+
+Style, added to each page of each pair as a row's style is: `label.dark > mx-switch:not(:defined) { background-color: var(--md-sys-color-surface-container-high); }`
+
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded 3001ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 3039ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded 3039ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 3058ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded 3747ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 3995ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded 3022ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 3455ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded 3204ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded 2645ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-switch #0",
++   ],
+  }
+
+ ❯ tests/rows/home.node.test.ts:1125:52
+    1123|       for (const state of ['off', 'held'] as const) {
+    1124|         it(`should draw the elements on /${path} at ${width}px, ${stat…
+    1125|           await expect(compare(path, state, width)).resolves.toEqual({
+       |                                                    ^
+    1126|             animations: [],
+    1127|             boxes: [],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-switch #0",
++   ],
+  }
+
+ ❯ tests/rows/snapshot.node.test.ts:317:12
+    315|               height: 900,
+    316|             }),
+    317|           ).resolves.toEqual({ animations: [], boxes: [], images: [] }…
+       |            ^
+    318|         });
+    319|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+## Mutation: outline
+
+Style, added to each page of each pair as a row's style is: `label.dark > mx-switch:not(:defined) { box-shadow: inset 0 0 0 2px var(--md-sys-color-outline-variant); }`
+
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded 3360ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 3521ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded 2980ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 3273ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded 3597ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 3627ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded 3468ms
+ × |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 3845ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded 3509ms
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded 2854ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/home.node.test.ts:1124 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-switch #0",
++   ],
+  }
+
+ ❯ tests/rows/home.node.test.ts:1125:52
+    1123|       for (const state of ['off', 'held'] as const) {
+    1124|         it(`should draw the elements on /${path} at ${width}px, ${stat…
+    1125|           await expect(compare(path, state, width)).resolves.toEqual({
+       |                                                    ^
+    1126|             animations: [],
+    1127|             boxes: [],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-switch #0",
++   ],
+  }
+
+ ❯ tests/rows/snapshot.node.test.ts:317:12
+    315|               height: 900,
+    316|             }),
+    317|           ).resolves.toEqual({ animations: [], boxes: [], images: [] }…
+       |            ^
+    318|         });
+    319|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+

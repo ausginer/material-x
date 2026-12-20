@@ -1106,8 +1106,7 @@ describe('SR1: links before the script', () => {
 });
 
 describe('SR2: no jump, no flash', () => {
-  // The chrome is the rows G5's and PL-3's. A browser can draw the edge of a
-  // button in the top app bar in two ways over a page that scrolls.
+  // The chrome is the rows G5's and PL-3's.
   const HIDE_CHROME =
     'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
   const compare = (path: string, state: 'off' | 'held', width: number) =>

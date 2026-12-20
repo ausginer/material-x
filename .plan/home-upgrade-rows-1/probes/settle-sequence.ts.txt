@@ -1,0 +1,90 @@
+/**
+ * #863's second probe. Opens Home in a state, as `openState` does, and takes
+ * it again and again from the moment that the row would take it: a full-page
+ * image, an image of the window alone, and the boxes, with no pause between
+ * them, then once more after a pause. Each early image is compared with the
+ * late one inside each box that the late page draws, so the readings say
+ * whether a page goes on changing after the row has taken it, and whether
+ * only the full-page image differs.
+ *
+ * Copy it beside itself as `settle-sequence.ts`, then, from the repository's root:
+ *
+ *   node .plan/home-upgrade-rows-1/probes/settle-sequence.ts <out> <pages> [off|held|on] [width] [still]
+ *
+ * With `still`, the page gets a style that doesn't display Home's loading
+ * indicator, whose endless animation is the page's only one at rest.
+ */
+import { appendFile, mkdir, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+import { DIST, launchBrowser } from '../../../packages/site/tests/support/site.ts';
+import {
+  compareBoxes,
+  compareImages,
+  openState,
+  readBoxes,
+  type LoadState,
+} from '../../../packages/site/tests/support/snapshot.ts';
+
+const [out = '', pagesArg = '10', stateArg = 'off', widthArg = '1280', still = ''] = process.argv.slice(2);
+const style = still === 'still' ? 'mx-loading-indicator { display: none !important; }' : undefined;
+const state = stateArg as LoadState;
+const width = Number(widthArg);
+const SHOTS = 6;
+await mkdir(out, { recursive: true });
+
+const loadavg = async () => (await readFile('/proc/loadavg', 'utf8')).split(' ').slice(0, 3).join(' ');
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+let changed = 0;
+
+try {
+  for (let index = 1; index <= Number(pagesArg); index += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one page at a time
+    const page = await openState(browser, server.url, state, { width, height: 900 }, { style });
+    const started = performance.now();
+    try {
+      const shots: Array<{ at: number; full: Buffer; window: Buffer; boxes: Awaited<ReturnType<typeof readBoxes>> }> = [];
+      for (let shot = 0; shot < SHOTS; shot += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one shot after another
+        const [boxes, full, window] = await Promise.all([
+          page.evaluate(readBoxes),
+          page.screenshot({ fullPage: true }),
+          page.screenshot(),
+        ]);
+        shots.push({ at: Math.round(performance.now() - started), full, window, boxes });
+      }
+      await setTimeout(2000);
+      const [boxes, full, window] = await Promise.all([
+        page.evaluate(readBoxes),
+        page.screenshot({ fullPage: true }),
+        page.screenshot(),
+      ]);
+      const inWindow = Object.fromEntries(Object.entries(boxes).filter(([, [, y, , h]]) => y + h <= 900));
+      const readings = shots.map((s) => ({
+        at: s.at,
+        full: compareImages(s.full, full, boxes),
+        window: compareImages(s.window, window, inWindow),
+        boxes: compareBoxes(s.boxes, boxes),
+      }));
+      const differs = readings.some((r) => r.full.length || r.window.length || r.boxes.length);
+      const line = { page: index, state, width, load: await loadavg(), differs, readings: readings.filter((r) => r.full.length || r.window.length || r.boxes.length) };
+      await appendFile(resolve(out, 'sequence.jsonl'), JSON.stringify(line) + '\n');
+      if (differs) {
+        changed += 1;
+        await Promise.all([
+          writeFile(resolve(out, `${index}-late.png`), full),
+          ...shots.map((s, n) => writeFile(resolve(out, `${index}-shot${n}.png`), s.full)),
+        ]);
+        console.log(JSON.stringify(line));
+      }
+    } finally {
+      await page.context().close();
+    }
+  }
+  console.log(`pages ${pagesArg}, changed ${changed}, load ${await loadavg()}`);
+} finally {
+  await Promise.all([browser.close(), server.close()]);
+}

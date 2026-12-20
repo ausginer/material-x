@@ -1,0 +1,164 @@
+# Pairs of pages, as the rows open them (upgrade-diff probe)
+
+Each line of a section is a pair of pages, the page in its state and the upgraded page, whose images differ inside a box that the upgraded page draws, as `compareWithUpgraded` reads them (the first pair only). "max" is the largest difference of one channel, in levels of 255. "1.5 s later" compares each page's image taken 1.5 s after the first with its first image. Load is /proc/loadavg at the time of the line. Chromium, slot l, packages/site/dist built from origin/main 7b788707483d2fb81fd03d643b34eac5ab1a9dba. During every section, other slots ran suites on the machine, and from 15:41 to 16:20 the scratch load script ran the site's whole rows project in Chromium over and over.
+
+Readings A and B ran an earlier state of the probe, with the cases PL-3 of / at 800px and 1280px and SR2 of / at 1280px, off and held. Readings C and D ran the committed state, with every width of the two rows. In C, D and E, the two modes ran at the same time.
+
+## A. Window 900px high, full-page images, 2 rounds (12 pairs), 15:38
+
+1-PL-3-1280-held load 21.61 9.46 8.90: mx-top-app-bar #0 72 px; mx-link-button #2 a #0 72 px; 1.5 s later: still differ [], state page changed [mx-top-app-bar #0, mx-link-button #2 a #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-1280-off load 25.34 10.66 9.29: mx-connected-button-group #0 1810 px; mx-switch #0 562 px; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-1280-held load 28.01 12.15 9.81: mx-top-app-bar #0 72 px; mx-link-button #2 a #0 72 px; 1.5 s later: still differ [], state page changed [], upgraded page changed [mx-top-app-bar #0, mx-link-button #2 a #0]; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+
+## B. 900px and full-page against a window that holds the page, 6 rounds each (36 pairs each), 16:06
+
+### 900px, full-page
+
+round 1: 30.04 29.69 22.98; pairs 6, differing 1
+round 2: 27.70 29.16 22.95; pairs 12, differing 2
+round 3: 25.14 28.52 22.84; pairs 18, differing 2
+round 4: 23.38 27.97 22.75; pairs 24, differing 2
+round 5: 23.65 27.74 22.79; pairs 30, differing 3
+round 6: 23.98 27.61 22.82; pairs 36, differing 4
+
+1-SR2-1280-held window 900px load 30.92 29.85 23.00: mx-connected-button-group #0 1401 px; mx-switch #0 402 px; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-1280-off window 900px load 28.19 29.30 22.93: mx-top-app-bar #0 72 px; mx-link-button #2 a #0 72 px; 1.5 s later: still differ [mx-top-app-bar #0, mx-link-button #2 a #0], state page changed [mx-top-app-bar #0, mx-link-button #2 a #0], upgraded page changed [mx-top-app-bar #0, mx-link-button #2 a #0]; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-800-off window 900px load 23.11 27.84 22.73: mx-connected-button-group #0 1831 px; mx-switch #0 562 px; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-1280-off window 900px load 23.27 27.60 22.77: mx-top-app-bar #0 72 px; mx-link-button #2 a #0 72 px; 1.5 s later: still differ [], state page changed [mx-top-app-bar #0, mx-link-button #2 a #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+
+### Window that holds the page, image of the window
+
+round 1: 30.92 29.85 23.00; pairs 6, differing 0
+round 2: 27.93 29.23 22.94; pairs 12, differing 1
+round 3: 26.10 28.76 22.89; pairs 18, differing 1
+round 4: 23.85 28.14 22.78; pairs 24, differing 1
+round 5: 23.98 27.94 22.80; pairs 30, differing 2
+round 6: 23.27 27.60 22.77; pairs 36, differing 2
+
+2-PL-3-800-held window 7005px load 30.04 29.69 22.98: mx-link-card #5 42 px; mx-link-card #5 a #0 42 px; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-800-off window 7005px load 23.38 27.97 22.75: mx-link-card #5 42 px; mx-link-card #5 a #0 42 px; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+
+## C and D. Every width of the two rows, 8 rounds each (80 pairs each), 16:08 to 16:14
+
+### C. 900px, full-page images
+
+round 1: 22.88 26.36 22.63; pairs 10, differing 0
+round 2: 22.55 26.08 22.64; pairs 20, differing 0
+round 3: 24.21 26.21 22.75; pairs 30, differing 0
+round 4: 31.75 27.87 23.51; pairs 40, differing 2
+round 5: 38.39 30.91 24.94; pairs 50, differing 7
+round 6: 42.86 33.96 26.45; pairs 60, differing 11
+round 7: 36.39 33.26 26.45; pairs 70, differing 12
+round 8: 30.94 32.24 26.30; pairs 80, differing 12
+
+4-PL-3-1280-held window 900px load 27.30 26.71 23.01: mx-top-app-bar #0 72 px max 2; mx-link-button #2 a #0 72 px max 2; 1.5 s later: still differ [], state page changed [mx-top-app-bar #0, mx-link-button #2 a #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-1280-held window 900px load 31.21 27.69 23.43: mx-connected-button-group #0 1878 px max 170; mx-switch #0 636 px max 115; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-412-off window 900px load 32.33 28.05 23.59: mx-connected-button-group #0 986 px max 131; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-800-held window 900px load 34.61 28.93 24.01: mx-connected-button-group #0 1399 px max 170; mx-switch #0 402 px max 113; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-1280-held window 900px load 35.98 29.55 24.29: mx-top-app-bar #0 72 px max 2; mx-link-button #2 a #0 72 px max 2; mx-connected-button-group #0 885 px max 169; mx-switch #0 414 px max 113; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed [mx-top-app-bar #0, mx-link-button #2 a #0]; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-SR2-1280-off window 900px load 38.21 30.51 24.72: mx-connected-button-group #0 1828 px max 170; mx-switch #0 562 px max 115; 1.5 s later: still differ [mx-connected-button-group #0, mx-switch #0], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-SR2-1280-held window 900px load 39.03 30.91 24.91: mx-connected-button-group #0 360 px max 55; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-412-off window 900px load 38.68 31.09 25.03: mx-connected-button-group #0 1464 px max 170; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-800-off window 900px load 40.31 31.81 25.37: mx-connected-button-group #0 1399 px max 170; mx-switch #0 402 px max 113; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-1280-off window 900px load 44.88 33.37 26.02: mx-top-app-bar #0 72 px max 2; mx-link-button #2 a #0 72 px max 2; mx-connected-button-group #0 885 px max 169; mx-switch #0 414 px max 113; 1.5 s later: still differ [mx-top-app-bar #0, mx-link-button #2 a #0], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-1280-held window 900px load 43.87 33.54 26.15: mx-top-app-bar #0 72 px max 2; mx-link-button #2 a #0 72 px max 2; 1.5 s later: still differ [], state page changed [mx-top-app-bar #0, mx-link-button #2 a #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+7-PL-3-800-off window 900px load 39.27 33.62 26.45: mx-connected-button-group #0 1111 px max 130; mx-switch #0 402 px max 113; 1.5 s later: still differ [], state page changed [mx-connected-button-group #0, mx-switch #0], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+
+### D. Window that holds the page (412px: 9148px, 599px: 7246px, 800px: 7005px, 1280px: 4899px), image of the window
+
+round 1: 22.55 26.08 22.64; pairs 10, differing 5
+round 2: 27.30 26.71 23.01; pairs 20, differing 9
+round 3: 36.76 29.59 24.27; pairs 30, differing 13
+round 4: 40.31 31.81 25.37; pairs 40, differing 17
+round 5: 40.94 33.85 26.49; pairs 50, differing 21
+round 6: 32.42 32.55 26.36; pairs 60, differing 25
+round 7: 25.11 30.68 25.96; pairs 70, differing 30
+round 8: 22.69 29.66 25.78; pairs 80, differing 34
+
+1-PL-3-412-off window 9148px load 17.38 25.55 22.31: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-PL-3-412-held window 9148px load 18.39 25.62 22.35: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-PL-3-800-held window 7005px load 22.88 26.36 22.63: mx-link-card #5 42 px max 4; mx-link-card #5 a #0 42 px max 4; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-599-off window 7246px load 23.64 26.41 22.71: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-599-held window 7246px load 22.95 26.22 22.66: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-412-off window 9148px load 22.83 26.08 22.66: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-412-held window 9148px load 23.24 26.11 22.69: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-SR2-599-off window 7246px load 24.67 26.28 22.79: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-SR2-599-held window 7246px load 23.55 25.97 22.73: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-412-off window 9148px load 29.40 27.18 23.20: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-412-held window 9148px load 30.44 27.49 23.34: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-SR2-599-off window 7246px load 33.85 28.60 23.85: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-SR2-599-held window 7246px load 34.61 28.93 24.01: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-PL-3-412-off window 9148px load 35.98 29.55 24.29: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-PL-3-412-held window 9148px load 37.62 30.12 24.53: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-599-off window 7246px load 38.39 30.91 24.94: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-599-held window 7246px load 37.74 31.03 25.05: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-412-off window 9148px load 41.32 32.16 25.51: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-PL-3-412-held window 9148px load 42.70 32.75 25.78: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-SR2-599-off window 7246px load 42.86 33.67 26.27: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+5-SR2-599-held window 7246px load 42.86 33.96 26.45: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-412-off window 9148px load 39.27 33.62 26.45: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-PL-3-412-held window 9148px load 38.04 33.46 26.44: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-SR2-599-off window 7246px load 35.00 33.02 26.41: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+6-SR2-599-held window 7246px load 32.98 32.66 26.36: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+7-PL-3-412-off window 9148px load 30.94 32.24 26.30: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+7-PL-3-412-held window 9148px load 28.94 31.80 26.19: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+7-PL-3-800-held window 7005px load 28.23 31.61 26.15: mx-link-card #5 42 px max 4; mx-link-card #5 a #0 42 px max 4; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+7-SR2-599-off window 7246px load 27.20 31.26 26.10: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+7-SR2-599-held window 7246px load 25.11 30.68 25.96: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+8-PL-3-412-off window 9148px load 25.74 30.72 26.00: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+8-PL-3-412-held window 9148px load 25.76 30.64 26.00: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+8-SR2-599-off window 7246px load 23.97 30.03 25.88: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+8-SR2-599-held window 7246px load 23.97 30.03 25.88: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+
+## E. As D, with Chromium's switches for raster, 4 rounds each (40 pairs each), 16:16 to 16:19
+
+### --disable-gpu-rasterization
+
+round 1: 35.31 29.38 26.14; pairs 10, differing 5
+round 2: 27.37 28.34 25.97; pairs 20, differing 10
+round 3: 24.97 27.65 25.83; pairs 30, differing 14
+round 4: 18.00 25.67 25.23; pairs 40, differing 18
+
+1-PL-3-412-off window 9148px load 28.00 27.41 25.34: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-PL-3-412-held window 9148px load 27.61 27.36 25.35: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-PL-3-800-held window 7005px load 28.93 27.66 25.47: mx-link-card #5 42 px max 4; mx-link-card #5 a #0 42 px max 4; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-599-off window 7246px load 31.28 28.32 25.75: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-599-held window 7246px load 33.26 28.78 25.91: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-412-off window 9148px load 34.01 29.31 26.15: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-412-held window 9148px load 33.53 29.29 26.16: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-800-held window 7005px load 31.89 29.15 26.17: mx-link-card #5 42 px max 4; mx-link-card #5 a #0 42 px max 4; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-SR2-599-off window 7246px load 31.17 29.09 26.18: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-SR2-599-held window 7246px load 29.31 28.74 26.08: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-412-off window 9148px load 26.38 28.12 25.91: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-412-held window 9148px load 25.79 27.97 25.87: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-SR2-599-off window 7246px load 26.57 28.05 25.93: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-SR2-599-held window 7246px load 25.32 27.77 25.85: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-PL-3-412-off window 9148px load 24.34 27.48 25.78: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-PL-3-412-held window 9148px load 23.43 27.24 25.71: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-599-off window 7246px load 20.64 26.43 25.47: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-599-held window 7246px load 19.31 26.05 25.35: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+
+### --disable-gpu
+
+round 1: 35.16 29.25 26.08; pairs 10, differing 4
+round 2: 29.31 28.74 26.08; pairs 20, differing 8
+round 3: 25.32 27.77 25.85; pairs 30, differing 13
+round 4: 19.31 26.05 25.35; pairs 40, differing 17
+
+1-PL-3-412-off window 9148px load 28.00 27.41 25.34: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-PL-3-412-held window 9148px load 27.61 27.36 25.35: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-599-off window 7246px load 30.93 28.15 25.67: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+1-SR2-599-held window 7246px load 31.28 28.32 25.75: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-412-off window 9148px load 35.31 29.38 26.14: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-PL-3-412-held window 9148px load 34.01 29.31 26.15: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-SR2-599-off window 7246px load 32.14 29.24 26.21: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+2-SR2-599-held window 7246px load 31.17 29.09 26.18: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-412-off window 9148px load 29.31 28.74 26.08: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-412-held window 9148px load 27.37 28.34 25.97: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-PL-3-800-held window 7005px load 25.79 27.97 25.87: mx-link-card #5 42 px max 4; mx-link-card #5 a #0 42 px max 4; 1.5 s later: still differ [mx-link-card #5, mx-link-card #5 a #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-SR2-599-off window 7246px load 27.57 28.27 25.99: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+3-SR2-599-held window 7246px load 26.57 28.05 25.93: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-PL-3-412-off window 9148px load 24.97 27.65 25.83: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-PL-3-412-held window 9148px load 24.34 27.48 25.78: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-599-off window 7246px load 21.31 26.65 25.54: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true
+4-SR2-599-held window 7246px load 20.64 26.43 25.47: mx-switch #0 35 px max 16; 1.5 s later: still differ [mx-switch #0], state page changed [], upgraded page changed []; animations [] / []; computed styles of the hosts and their roots the same 1.5 s later: true

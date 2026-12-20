@@ -1,0 +1,62 @@
+# #863's feature proof: property 1's witness, repeated by the reviewer, at b09e5e378
+
+Written on 2026-12-19. 20 rounds in Chromium. Each round runs Home's 10 rows of
+SR2 and PL-3 of / once with the repaired instrument (post: b09e5e378's
+snapshot.ts and home.node.test.ts) and then once with the instrument before
+the repair (pre: cce2f3982's), in a scratch worktree of b09e5e378, with the
+rows project's default number of workers, without a build. One build of
+b09e5e378 serves both, as in the implementer's record. During all 40 runs,
+one loop ran the site's whole rows project in Chromium again and again
+from slot l's tree at b09e5e378 (as probes/load.sh.txt does, with its
+nobuild config). Other sessions ran suites in other slots too. The load
+average is the 1-minute, 5-minute and 15-minute figure, before → after each
+run, on 12 cores.
+
+post run 1: load 19.39 17.22 27.69 → 40.26 23.32 29.12 passed 10 failed 0 57s
+pre run 1: load 40.26 23.32 29.12 → 47.54 29.10 30.71 passed 10 failed 0 68s
+post run 2: load 47.54 29.10 30.71 → 54.66 33.94 32.28 passed 10 failed 0 53s
+pre run 2: load 54.66 33.94 32.28 → 52.96 35.51 32.85 passed 10 failed 0 29s
+post run 3: load 52.96 35.51 32.85 → 46.04 35.73 33.03 passed 10 failed 0 33s
+pre run 3: load 46.04 35.73 33.03 → 46.23 36.46 33.33 passed 10 failed 0 24s
+post run 4: load 46.23 36.46 33.33 → 42.60 36.82 33.59 passed 10 failed 0 39s
+pre run 4: load 42.60 36.82 33.59 → 38.67 36.36 33.52 passed 10 failed 0 26s
+post run 5: load 38.67 36.36 33.52 → 32.79 35.16 33.20 passed 10 failed 0 25s
+pre run 5: load 32.79 35.16 33.20 → 28.50 34.04 32.87 passed 10 failed 0 17s
+post run 6: load 28.50 34.04 32.87 → 27.10 33.38 32.68 passed 10 failed 0 20s
+pre run 6: load 27.10 33.38 32.68 → 25.01 32.63 32.44 passed 10 failed 0 16s
+post run 7: load 25.01 32.63 32.44 → 23.71 31.88 32.20 passed 10 failed 0 19s
+pre run 7: load 23.71 31.88 32.20 → 24.16 31.56 32.09 passed 10 failed 0 17s
+post run 8: load 24.16 31.56 32.09 → 22.10 30.60 31.76 passed 10 failed 0 19s
+pre run 8: load 22.10 30.60 31.76 → 22.16 30.10 31.58 passed 9 failed 1 17s :: PL-3 / at 1280px, off, as upgraded
+post run 9: load 22.16 30.10 31.58 → 23.65 29.79 31.43 passed 10 failed 0 27s
+pre run 9: load 23.65 29.79 31.43 → 27.47 30.12 31.49 passed 10 failed 0 29s
+post run 10: load 27.47 30.12 31.49 → 33.66 31.48 31.89 passed 10 failed 0 40s
+pre run 10: load 33.66 31.48 31.89 → 37.94 32.88 32.36 passed 10 failed 0 37s
+post run 11: load 37.94 32.88 32.36 → 36.43 33.07 32.44 passed 10 failed 0 35s
+pre run 11: load 36.43 33.07 32.44 → 33.26 32.64 32.32 passed 10 failed 0 26s
+post run 12: load 33.26 32.64 32.32 → 29.97 31.98 32.11 passed 10 failed 0 22s
+pre run 12: load 29.97 31.98 32.11 → 28.02 31.45 31.93 passed 10 failed 0 17s
+post run 13: load 28.02 31.45 31.93 → 26.32 30.73 31.68 passed 10 failed 0 23s
+pre run 13: load 26.32 30.73 31.68 → 23.33 29.79 31.35 passed 10 failed 0 17s
+post run 14: load 23.33 29.79 31.35 → 22.55 29.31 31.17 passed 10 failed 0 19s
+pre run 14: load 22.55 29.31 31.17 → 20.01 28.41 30.84 passed 10 failed 0 14s
+post run 15: load 20.01 28.41 30.84 → 18.47 27.67 30.56 passed 10 failed 0 16s
+pre run 15: load 18.47 27.67 30.56 → 19.11 27.19 30.34 passed 10 failed 0 17s
+post run 16: load 19.11 27.19 30.34 → 20.48 26.96 30.20 passed 10 failed 0 20s
+pre run 16: load 20.48 26.96 30.20 → 20.63 26.66 30.04 passed 10 failed 0 16s
+post run 17: load 20.63 26.66 30.04 → 20.95 26.45 29.92 passed 10 failed 0 18s
+pre run 17: load 20.95 26.45 29.92 → 20.61 26.09 29.75 passed 10 failed 0 14s
+post run 18: load 20.61 26.09 29.75 → 19.45 25.57 29.52 passed 10 failed 0 15s
+pre run 18: load 19.45 25.57 29.52 → 25.80 26.41 29.66 passed 9 failed 1 26s :: SR2 / at 1280px, off, as upgraded
+post run 19: load 25.80 26.41 29.66 → 33.74 28.30 30.17 passed 10 failed 0 37s
+pre run 19: load 33.74 28.30 30.17 → 36.54 29.47 30.50 passed 10 failed 0 29s
+post run 20: load 36.54 29.47 30.50 → 38.52 30.71 30.88 passed 10 failed 0 35s
+pre run 20: load 38.52 30.71 30.88 → 42.42 32.53 31.48 passed 9 failed 1 29s :: PL-3 / at 1280px, off, as upgraded
+
+## The rows that failed, and what they read
+
+pre run 8: PL-3 / at 1280px, off: images mx-top-app-bar #0, mx-link-button #2 a #0
+pre run 18: SR2 / at 1280px, off: images mx-connected-button-group #0
+pre run 20: PL-3 / at 1280px, off: images mx-top-app-bar #0, mx-link-button #2 a #0
+
+post: 20 of 20 runs passed. pre: 3 of 20 runs failed.

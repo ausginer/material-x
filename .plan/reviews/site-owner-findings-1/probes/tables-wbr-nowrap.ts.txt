@@ -1,0 +1,8 @@
+// Whether a <wbr> breaks a line inside white-space: nowrap, in one engine (node wbr-nowrap.ts <engine>).
+import { chromium, firefox, webkit } from 'playwright';
+const type = { chromium, firefox, webkit }[process.argv[2] ?? 'chromium']!;
+const browser = await type.launch();
+const page = await browser.newPage();
+await page.setContent('<code id="a" style="display:inline-block;inline-size:60px;white-space:nowrap">md.<wbr>comp.<wbr>button.<wbr>filled</code><br><code id="b" style="display:inline-block;inline-size:60px;white-space:nowrap">md.comp.button.filled</code>');
+console.log(process.argv[2], JSON.stringify(await page.evaluate(() => ({ withWbr: document.getElementById('a')!.getClientRects()[0]!.height, without: document.getElementById('b')!.getClientRects()[0]!.height }))));
+await browser.close();

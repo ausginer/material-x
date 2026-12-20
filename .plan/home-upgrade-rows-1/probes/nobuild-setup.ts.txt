@@ -1,0 +1,18 @@
+// #863's load: provides what the site's global setup provides, with no build.
+// The rows that read a failing build's output fail under it, which is load all
+// the same.
+import type { TestProject } from 'vitest/node';
+
+export function setup(project: TestProject): void {
+  for (const key of [
+    'siteBuildFailure',
+    'fixtureFailOutput',
+    'roadmapFailOutput',
+    'contentFailOutput',
+    'releaseFailOutput',
+    'excerptFailOutput',
+    'tilesFailOutput',
+  ]) {
+    project.provide(key as never, null as never);
+  }
+}
