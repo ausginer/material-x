@@ -1,93 +1,125 @@
 /**
- * The section bar's selection (`repo:RD-172` property 6, `repo:RD-160`): the
- * tab of the section in view is selected and current. A press on a tab, or an
- * address that names a section, decides the section until the visitor scrolls.
- * After that it is the last one that has reached the place where its tab's
- * link puts it, and the last of all at the page's end. The page's HTML selects
- * the first, so loading the page at its top changes nothing.
+ * The section bar's tabs and the section that they show (`repo:RD-190`). The
+ * page inlines this function's source in `.component-body`, before the
+ * sections, so it runs before the sections are parsed, needs neither the
+ * page's entry nor anything outside itself, and works while the entry loads
+ * or after it fails. Without scripts, and in print, no rule hides a section.
+ *
+ * The `<style>` before the script shows the first section, which the build
+ * wrote. The script rewrites it to show the section that the address names,
+ * or the one that holds the element it names, and the first section for any
+ * other address. A rule rather than a mark on the section, because the
+ * sections don't exist yet when the page loads, and a rule applies to each one
+ * as it is parsed, so no other section is drawn first.
+ *
+ * A press on a tab adds its address to the history without the link's scroll,
+ * so the tabs stay where they are, and Back and Forward to that entry leave
+ * the page where it is too. A fragment navigation from elsewhere, such as an
+ * edited address, has scrolled to nothing in Firefox and WebKit if its element
+ * was hidden, so the page scrolls to it once it is shown. Back and Forward
+ * scroll as the browser restores them, so the page tells an entry that it has
+ * already shown by its state, which a fragment navigation leaves `null`.
  */
-type Tab = HTMLElement & { selected: boolean };
+export function setUpSectionBar(): void {
+  const tabs = [
+    ...document.querySelectorAll<HTMLElement>('.section-bar mx-link-tab'),
+  ];
+  const hrefs = tabs.map((tab) => tab.getAttribute('href')!);
+  const [first] = hrefs as [string];
+  const rule = document.currentScript!.previousElementSibling!;
+  const firstShown = rule.textContent;
+  const SHOWN = 'section';
 
-export function setUpSectionBar(document: Document): void {
-  const tabs = [...document.querySelectorAll<Tab>('.section-bar mx-link-tab')];
+  const show = () => {
+    const name = location.hash.slice(1);
+    const id = CSS.escape(name);
+    // While the page loads, the element may not be parsed yet.
+    const section = name
+      ? document.getElementById(name)?.closest('.component-section')
+      : null;
+    let current = first;
 
-  if (tabs.length === 0) {
-    return;
-  }
+    if (section) {
+      current = `#${section.id}`;
+    } else if (hrefs.includes(location.hash)) {
+      current = location.hash;
+    }
 
-  const page = document.documentElement;
-  const sections = tabs.map((tab) =>
-    document.querySelector(tab.getAttribute('href')!)!,
-  );
-  // The section that a press or the address chose, until the visitor scrolls.
-  let chosen = sections.find(({ id }) => `#${id}` === location.hash);
+    // While the page loads, an element that isn't parsed yet may still be in
+    // a section, so the first section waits until the page is parsed.
+    const otherwiseFirst =
+      document.readyState === 'loading'
+        ? ''
+        : `,.component-body:not(:has(>#${id}.component-section,>.component-section #${id}))>${first}`;
 
-  const select = (section: Element) => {
+    rule.textContent = name
+      ? `.component-section:is(#${id},:has(#${id}))${otherwiseFirst}{display:block}`
+      : firstShown;
+
     tabs.forEach((tab, index) => {
-      const isCurrent = sections[index] === section;
+      const isCurrent = hrefs[index] === current;
 
-      if (tab.selected !== isCurrent) {
-        tab.selected = isCurrent;
+      tab.toggleAttribute('selected', isCurrent);
 
-        if (isCurrent) {
-          tab.setAttribute('aria-current', 'true');
-        } else {
-          tab.removeAttribute('aria-current');
-        }
+      if (isCurrent) {
+        tab.setAttribute('aria-current', 'true');
+      } else {
+        tab.removeAttribute('aria-current');
       }
     });
   };
 
-  // How far the section's start is below the place where its link puts it.
-  // Engines round a scroll position differently, so under 1px is none.
-  const offsetOf = (section: Element) => {
-    const offset =
-      section.getBoundingClientRect().top -
-      Number.parseFloat(getComputedStyle(section).scrollMarginBlockStart) -
-      Number.parseFloat(getComputedStyle(page).scrollPaddingBlockStart);
+  const followAddress = () => {
+    const isNew = history.state === null;
 
-    return Math.abs(offset) < 1 ? 0 : offset;
-  };
+    show();
 
-  const update = () => {
-    const isAtEnd = page.scrollHeight - page.clientHeight - scrollY < 1;
-
-    if (chosen) {
-      const offset = offsetOf(chosen);
-
-      // The link itself scrolls the page, to the section's place or, for a
-      // section that can't reach it, to the page's end.
-      if (offset === 0 || (isAtEnd && offset > 0)) {
-        return;
-      }
-
-      chosen = undefined;
+    if (isNew) {
+      history.replaceState(SHOWN, '');
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
-
-    select(
-      isAtEnd
-        ? sections.at(-1)!
-        : (sections.findLast((section) => offsetOf(section) <= 0) ??
-            sections[0]!),
-    );
   };
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', ({ ctrlKey, metaKey, shiftKey }) => {
-      // With one of these keys, the link opens elsewhere.
-      if (!(ctrlKey || metaKey || shiftKey)) {
-        chosen = sections[index]!;
-        select(chosen);
+    tab.addEventListener('click', (event) => {
+      const href = hrefs[index]!;
+
+      // With one of these keys, the link opens elsewhere or downloads.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
       }
+
+      event.preventDefault();
+
+      if (location.hash !== href) {
+        history.pushState(SHOWN, '', href);
+        // Back and Forward to this entry leave the page where it is, as a
+        // press does. Chromium would scroll to the section instead.
+        history.scrollRestoration = 'manual';
+      }
+
+      show();
     });
   });
 
-  if (chosen) {
-    select(chosen);
-  } else if (scrollY > 0) {
-    // The browser restored the visitor's place before this script ran.
-    update();
+  if (history.state === null) {
+    history.replaceState(SHOWN, '');
   }
 
-  document.addEventListener('scroll', update, { passive: true });
+  show();
+  document.addEventListener(
+    'readystatechange',
+    () => {
+      // The element that the address names is parsed by now. While the entry
+      // loads, Chromium and WebKit don't scroll to it.
+      show();
+
+      if (!scrollY) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+    },
+    { once: true },
+  );
+  addEventListener('popstate', followAddress);
+  addEventListener('hashchange', followAddress);
 }

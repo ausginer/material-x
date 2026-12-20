@@ -1,0 +1,19 @@
+# probes/tabs-hidden-variants.ts.txt, 2026-12-20, Chromium, the unit's build. For each page with Variants: the
+# elements of the instances whose boxes, from the section's start, differ after a press on Variants from a load of
+# #variants, out of all of them. real: the unit's display: none. offscreen: Variants laid out 99999px to the left and
+# 300px wide until the press. zero: Variants 0 by 0px with overflow hidden until the press.
+buttons {"real":"0/65","offscreen":"0/65","zero":"0/65"}
+tabs {"real":"0/58","offscreen":"0/58","zero":"0/58"}
+sliders {"real":"0/35","offscreen":"0/35","zero":"0/35"}
+progress-indicators {"none":true}
+button-groups {"real":"0/130","offscreen":"0/130","zero":"0/130"}
+navigation-bar {"real":"0/34","offscreen":"0/34","zero":"0/34"}
+navigation-rail {"none":true}
+chips {"none":true}
+split-button {"real":"0/143","offscreen":"0/143","zero":"0/143"}
+extended-fab {"real":"0/40","offscreen":"0/40","zero":"0/40"}
+loading-indicator {"none":true}
+text-fields {"none":true}
+menus {"real":"0/18","offscreen":"0/18","zero":"0/18"}
+lists {"none":true}
+switch {"none":true}

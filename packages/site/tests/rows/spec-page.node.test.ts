@@ -1050,7 +1050,8 @@ describe('#850: the message of a copy is in the window', () => {
     const outcome = refused ? 'refused' : 'allowed';
 
     it(`should show the message of the last token of Buttons in the window, with the clipboard ${outcome}`, async () => {
-      const page = await open('components/buttons/', refused);
+      // The address shows the token tables (`repo:RD-190`).
+      const page = await open('components/buttons/#tokens', refused);
 
       try {
         const last = await page

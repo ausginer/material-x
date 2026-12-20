@@ -1,0 +1,26 @@
+import { chromium } from '<repo>/node_modules/playwright/index.mjs';
+import { serveSite } from '<repo>/packages/site/tests/support/serve.ts';
+const server = await serveSite('<repo>/packages/site/dist');
+const readVariants = async () => { await document.fonts.ready; const section = document.querySelector('#variants'); if (!section) return []; const o = section.getBoundingClientRect(); const boxes = []; const walk = (root) => { for (const el of root.querySelectorAll('*')) { const { x, y, width, height } = el.getBoundingClientRect(); if (width || height) boxes.push(el.localName + ' ' + [x - o.x, y - o.y, width, height].map(Math.round).join()); if (el.shadowRoot) walk(el.shadowRoot); } }; for (const i of section.querySelectorAll('.variant-instance')) walk(i); return boxes; };
+const b = await chromium.launch({ channel: 'chromium' });
+const pages = ['buttons','tabs','sliders','progress-indicators','button-groups','navigation-bar','navigation-rail','chips','split-button','extended-fab','loading-indicator','text-fields','menus','lists','switch'];
+for (const n of pages) {
+  const res = {};
+  for (const mode of ['real', 'offscreen', 'zero']) {
+    const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    if (mode === 'offscreen') await p.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => {}); const s = document.createElement('style'); s.id = 'm'; s.textContent = '#variants{display:block!important;position:absolute!important;left:-99999px!important;inline-size:300px!important}'; document.documentElement.append(s); });
+    if (mode === 'zero') await p.addInitScript(() => { const s = document.createElement('style'); s.id = 'm'; s.textContent = '#variants{display:block!important;block-size:0!important;overflow:hidden!important;inline-size:0!important}'; document.documentElement.append(s); });
+    await p.goto(server.url + 'components/' + n + '/'); await p.waitForFunction(() => customElements.get('mx-link-tabs')); await p.waitForTimeout(500);
+    if (!(await p.$('.section-bar mx-link-tab[href="#variants"]'))) { res.none = true; await p.close(); break; }
+    await p.evaluate(() => document.getElementById('m')?.remove());
+    await p.locator('.section-bar mx-link-tab[href="#variants"]').click(); await p.waitForTimeout(600);
+    const pressed = await p.evaluate(readVariants);
+    await p.goto('about:blank'); await p.goto(server.url + 'components/' + n + '/#variants'); await p.waitForFunction(() => customElements.get('mx-link-tabs')); await p.waitForTimeout(600);
+    const loaded = await p.evaluate(readVariants);
+    const diff = pressed.filter((x, i) => x !== loaded[i]).length + Math.abs(pressed.length - loaded.length);
+    res[mode] = diff + '/' + loaded.length + (diff ? ' e.g. ' + pressed.find((x, i) => x !== loaded[i]) + ' vs ' + loaded.find((x, i) => x !== pressed[i]) : '');
+    await p.close();
+  }
+  console.log(n, JSON.stringify(res));
+}
+await b.close(); await server.close();

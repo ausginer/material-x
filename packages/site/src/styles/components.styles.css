@@ -259,9 +259,29 @@
 
 /* The sections */
 
-.component-section {
-  scroll-margin-block-start: calc(var(--site-top-bar-height) + 16px);
+/*
+ * A section's start, or an element in it that an address names, stops under
+ * the tabs: their 48px, the gap and 16px.
+ */
+.component-section,
+.component-section [id] {
+  scroll-margin-block-start: 80px;
+}
 
+/*
+ * One section at a time, which the section bar's inline script shows
+ * (`repo:RD-190`). Without scripts, and in print, the page shows them all. A
+ * section is at least as high as the window less the top bar and the tabs, so
+ * a press on a shorter one never moves the tabs.
+ */
+@media screen and (scripting: enabled) {
+  .component-section {
+    display: none;
+    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);
+  }
+}
+
+.component-section {
   h2 {
     margin-block: 16px;
     font-size: var(--md-sys-typescale-title-large-size);

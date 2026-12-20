@@ -16,6 +16,7 @@ import {
   type ComponentPage,
 } from '../../components/pages.ts';
 import { ABSENT } from '../../components/playground-values.ts';
+import { setUpSectionBar } from '../../components/section-bar.ts';
 import { formatSize } from '../../components/sizes.ts';
 import Page from '../../layouts/Page.astro';
 import { url } from '../../site.ts';
@@ -156,6 +157,8 @@ const valueOf = (attribute: string) =>
         </mx-link-tab>
       ))}
     </mx-link-tabs>
+    <style is:inline set:html={`#${sections[0]!.id}{display:block}`} />
+    <script is:inline set:html={`(${setUpSectionBar.toString()})()`} />
     <section
       id="playground"
       class="component-section"
