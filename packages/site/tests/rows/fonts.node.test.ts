@@ -457,35 +457,30 @@ describe('FN3: the text without an answer', () => {
     });
 
     // A screenshot has the text of a page that has drawn no frame, so the row
-    // reads the first contentful paint. WebKit draws no frame of /roadmap/
-    // while its fonts are held, because each text of that page is in a web
-    // font that is loading, so the reading leaves that page out there (#804).
-    it.skipIf(ENGINE === 'webkit' && path === 'roadmap/')(
-      `should draw /${path}'s text within 1 s with scripts disabled`,
-      async () => {
-        await withPage(
-          path,
-          { hold, context: { javaScriptEnabled: false } },
-          async (page) => {
-            // Nothing waits in such a page, so its first content is its text.
-            const readFirstPaint = () =>
-              page.evaluate(
-                () =>
-                  performance.getEntriesByName('first-contentful-paint')[0]
-                    ?.startTime ?? Infinity,
-              );
+    // reads the first contentful paint.
+    it(`should draw /${path}'s text within 1 s with scripts disabled`, async () => {
+      await withPage(
+        path,
+        { hold, context: { javaScriptEnabled: false } },
+        async (page) => {
+          // Nothing waits in such a page, so its first frame draws its text.
+          const readFirstPaint = () =>
+            page.evaluate(
+              () =>
+                performance.getEntriesByName('first-contentful-paint')[0]
+                  ?.startTime ?? Infinity,
+            );
 
-            await expect.poll(readFirstPaint).toBeLessThan(1000);
-            // Firefox counts a paint as the first contentful one a little
-            // before it draws the heading, whose font is held. A heading that
-            // a font holds back for longer fails.
-            await expect
-              .poll(() => drawsHeading(page), { timeout: 1000 })
-              .toBe(true);
-          },
-        );
-      },
-    );
+          await expect.poll(readFirstPaint).toBeLessThan(1000);
+          // Firefox counts a paint as the first contentful one a little
+          // before it draws the heading, whose font is held. A heading that
+          // a font holds back for longer fails.
+          await expect
+            .poll(() => drawsHeading(page), { timeout: 1000 })
+            .toBe(true);
+        },
+      );
+    });
   }
 });
 
@@ -775,14 +770,13 @@ describe('FN8: scripts disabled', () => {
 
         const start = performance.now();
 
+        // The empty SVG beside the indicator is displayed, and draws nothing.
         while (performance.now() - start < 1000) {
           // oxlint-disable-next-line no-await-in-loop -- one read after another
-          const displays = await page
-            .locator('.page-loader')
-            .evaluateAll((elements) =>
-              elements.map((element) => getComputedStyle(element).display),
-            );
-          expect(displays).toEqual(['none', 'none']);
+          const display = await page
+            .locator('mx-loading-indicator.page-loader')
+            .evaluate((element) => getComputedStyle(element).display);
+          expect(display).toBe('none');
         }
       },
     );

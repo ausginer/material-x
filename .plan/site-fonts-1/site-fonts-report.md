@@ -158,10 +158,32 @@ On #804 r9, #767 r4 and #860 r1, with the decisions at `cdbdabb94`, the [recheck
 - **#876 changed `compareWithUpgraded` on `main`:** both pages open in a window as high as the upgraded page, and each image is of that window. The merge keeps that, and this unit's three images in each pair. The boxes are read once before the images, which no longer change the window's height. The comment of the second pair now names WebKit's variant alone, since the button group's raster was read with full-page images, before #876. With RED, SR2's 8 rows fail on their images in Chromium, in 2.0 s to 3.9 s.
 - **After the merge,** the site's whole suite passes in Chromium: 693 rows in 20 files.
 
+## The ruling on the remediation
+
+On #804 r9, #767 r4 and #860 r1, with the decisions at `f48b5aede`, and [the ruling on the remediation of the recheck](site-fonts-plan.md#the-ruling-on-the-remediation-of-the-recheck).
+
+### `/roadmap/` in WebKit with scripts disabled
+
+- **With scripts disabled, the empty `svg.page-loader` stays displayed,** fixed in the middle of the window, with `pointer-events: none`, by a rule under `@media (scripting: none)` in `chrome.styles.css`, the layout's sheet that every page has. The indicator stays under `display: none`. The rules of the wait and of the repair share the element's place, and the comment at the element in `Page.astro` names both uses.
+- **FN3 reads the six pages in WebKit with scripts disabled,** and the comment that left `/roadmap/` out is gone. FN8 reads that the indicator isn't displayed, since the empty SVG beside it is.
+- **Fault:** with the rule removed, FN3 fails on `/roadmap/` in WebKit, `expected Infinity to be less than 1000`, and its other 11 rows pass ([output](checks/noscript-loader.txt)).
+- **On the final form, with scripts disabled and every font held** ([probe](probes/noscript-loader.ts.txt), [output](checks/noscript-loader.txt)): in Chromium, Firefox and WebKit, each page that draws without the repair has the same image with it, the same accessibility tree and the same element in the middle of the window. In WebKit, `/roadmap/` drew no frame without the repair, and its first contentful paint was at 82 ms with it. Each of the six pages drew within 476 ms in each engine.
+- **With scripts enabled, nothing changes:** the site's whole suite passes in Chromium, FN4 and FN9 included.
+
+### #860: the end scroll stays, because the probe doesn't confirm #858
+
+- **The [probe](probes/scroll-cause.sh.txt) doesn't confirm #858 as the cause of the fault that the scroll repaired** ([output](checks/scroll-cause.txt)). With the end scroll removed, WebKit puts the heading at its place with material-x's style files as on the head, and also with the six style files that #866 changed at their text before #866. The built tooltip shows which form each build had. In both forms, #860's first row passes in WebKit, and the [reading](probes/scroll-cause.ts.txt) puts the heading at 64 or 65 with the text fonts after 1.5 s, against 64 with them at once, in 3 of 3 repeats. The ruling expected the heading about 98px too low before #866.
+- **So the ruling's _Stop and ask_ applies, and the scroll stays.** The code and #860's row are as at `f48b5aede`. The fault that the recheck's S860 read at `d2c33ac38` has another cause, or no longer appears for a reason other than #866, which this unit didn't read.
+
+### Verification
+
+- The site's whole suite in Chromium: 693 rows in 20 files pass. `fonts.node.test.ts` in WebKit: 39 rows pass, and the reload reading of #860 is skipped there, as before.
+- `just fmt`, `just lint` and `just typecheck` in `packages/site` on the changed files. ESLint reports that it ignores `chrome.styles.css`, which no configuration covers. `Page.astro` has no formatter.
+- Not run: the other engines' whole suites, which CI runs.
+
 ## What is open
 
-- **`/roadmap/` in WebKit with scripts disabled and the fonts held** draws no frame, and FN3 leaves it out there. The architect rules on a repair, such as the candidate above.
-- **#860's first reading fails in no engine without the end's scroll** on this head, as _The remediation of the recheck_ says.
+- **#860's end scroll:** the probe that the ruling names doesn't confirm #858 as the cause, so the scroll stays, and the architect rules on it, as _The ruling on the remediation_ says.
 - **For the review:** the six pages at the 23 widths, and the changes of `tests/support`, which every row uses.
 - **Firefox's indicator on a cached page,** which the review saw once, wasn't reproduced. The review's edit 8 wasn't run again.
 - **Not read:** Safari, a phone, and a system whose fallback font isn't Arial.

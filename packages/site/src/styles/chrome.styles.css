@@ -49,6 +49,9 @@ code {
 
 .page-loader {
   display: none;
+  position: fixed;
+  inset: 0;
+  margin: auto;
 }
 
 :root[data-fonts] body > :not(.page-loader) {
@@ -58,9 +61,18 @@ code {
 
 :root[data-fonts='late'] .page-loader {
   display: block;
-  position: fixed;
-  inset: 0;
-  margin: auto;
+}
+
+/*
+ * With scripts disabled, the empty SVG is displayed for WebKit, which draws no
+ * frame of a page whose every text is in a web font that is loading. It draws
+ * nothing and takes no pointer event.
+ */
+@media (scripting: none) {
+  svg.page-loader {
+    display: block;
+    pointer-events: none;
+  }
 }
 
 /* The top app bar */
