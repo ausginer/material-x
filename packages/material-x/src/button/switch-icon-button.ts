@@ -45,7 +45,8 @@ const SwitchIconButtonConstructor: Composed<
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,
  * `round`.
- * @attr {"wide"|"narrow"} width - Container width style.
+ * @attr {"narrow"|"default"|"wide"} width - Container width style. Without the
+ * attribute, `default`.
  * @attr {string} value - Submitted form value.
  * @attr {boolean} checked - Current switch checked state.
  * @attr {boolean} disabled - Disables interaction and form participation.

@@ -1,0 +1,59 @@
+Read by the architect on 2026-12-19, in slot k at 1c7e351c6, with Playwright 1.65.0's Chromium, Firefox and WebKit,
+by probes/pen.mjs.txt. The pen is Chromium's Input.dispatchMouseEvent with pointerType 'pen', the touch Playwright's
+touchscreen.tap. Each line is an event on the element, its pointerType and its buttons.
+
+{
+ "chromium": {
+  "pen: a touch without a hover first, and a lift": [
+   "pointerover:pen:buttons 1",
+   "pointerenter:pen:buttons 1",
+   "pointerdown:pen:buttons 1",
+   "pointerup:pen:buttons 0",
+   "click:pen:buttons 0"
+  ],
+  "pen: then a move away": [
+   "pointerout:pen:buttons 0",
+   "pointerleave:pen:buttons 0"
+  ],
+  "pen: a hover": [
+   "pointerover:pen:buttons 0",
+   "pointerenter:pen:buttons 0",
+   "pointermove:pen:buttons 0"
+  ],
+  "pen: a move away from the hover": [
+   "pointerout:pen:buttons 0",
+   "pointerleave:pen:buttons 0"
+  ],
+  "touch: a tap": [
+   "pointerover:touch:buttons 1",
+   "pointerenter:touch:buttons 1",
+   "pointerdown:touch:buttons 1",
+   "pointerup:touch:buttons 0",
+   "pointerout:touch:buttons 0",
+   "pointerleave:touch:buttons 0",
+   "click:touch:buttons 0"
+  ]
+ },
+ "firefox": {
+  "touch: a tap": [
+   "pointerover:touch:buttons 1",
+   "pointerenter:touch:buttons 1",
+   "pointerdown:touch:buttons 1",
+   "pointerup:touch:buttons 0",
+   "pointerout:touch:buttons 0",
+   "pointerleave:touch:buttons 0",
+   "click:touch:buttons 0"
+  ]
+ },
+ "webkit": {
+  "touch: a tap": [
+   "pointerover:touch:buttons 1",
+   "pointerenter:touch:buttons 1",
+   "pointerdown:touch:buttons 1",
+   "pointerup:touch:buttons 0",
+   "pointerout:touch:buttons 0",
+   "pointerleave:touch:buttons 0",
+   "click:mouse:buttons 0"
+  ]
+ }
+}

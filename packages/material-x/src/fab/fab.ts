@@ -32,11 +32,13 @@ const FABConstructor: Composed<
  *
  * @summary Floating action buttons represent a promoted primary action.
  *
- * @attr {"medium"|"large"} size - Container size. Omit to use the default
- * size.
- * @attr {"primary"|"secondary"} color - Color variant. Omit to use the
- * tertiary default.
- * @attr {"open"|"closed"} extended - Extended label state.
+ * @attr {"regular"|"medium"|"large"} size - Container size. Without the
+ * attribute, `regular`.
+ * @attr {"tertiary"|"primary"|"secondary"} color - Color variant. Without the
+ * attribute, `tertiary`.
+ * @attr {"none"|"open"|"closed"} extended - Extended form: `none` draws a FAB
+ * with its icon alone, `open` an extended FAB with its label, and `closed` an
+ * extended FAB with its label hidden. Without the attribute, `none`.
  * @attr {boolean} tonal - Enables tonal style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  *

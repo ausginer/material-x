@@ -1,0 +1,34 @@
+# #894 at cfabd285b: #855 property 1 with the HTML held for 700ms at four places, on 2026-12-20 in slot f.
+# Probe: ../probes/logo-frame-expect.ts.txt, as in the feature proof, on a fresh build of the head. The first
+# contentful paint of /spec/, then /roadmap/ and /components/ reached from it, in ms. A paint under 700ms is a frame
+# drawn before the cut.
+{"engine":"chromium","afterMainStart":[744,736,784],"midMain":[728,788,924],"beforeMainEnd":[780,792,912],"afterMainEnd":[816,776,808]}
+{"engine":"webkit","afterMainStart":[765,791,1043],"midMain":[710,716,778],"beforeMainEnd":[706,706,711],"afterMainEnd":[710,713,733]}
+# At d9e599492, Chromium drew at 40ms to 120ms with the first three cuts (logo-frame-probes.txt).
+
+## The built pages: each of the 112 HTML pages with <link rel="expect"> has id="site-footer" once, one </main>, and
+## </main> followed at once by <footer id="site-footer">. No built page lacks the link.
+
+## CI: verify run 50654328649 on cfabd285b passed. The affected files:
+
+# firefox job
+✓  rows/site/firefox  tests/rows/picker.node.test.ts (58 tests) 81438ms
+✓  rows/site/firefox  tests/rows/home.node.test.ts (64 tests) 57359ms
+↓  rows/site/firefox  tests/rows/back-forward-cache.node.test.ts (8 tests | 8 skipped)
+✓  rows/site/firefox  tests/rows/logo.node.test.ts (12 tests) 12232ms
+✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 96733ms
+✓  rows/site/firefox  tests/rows/page-change.node.test.ts (4 tests | 3 skipped) 3804ms
+Test Files  280 passed | 3 skipped (283)
+Tests  11381 passed | 12 expected fail | 472 skipped (11865)
+
+# webkit job
+✓  rows/site/webkit  tests/rows/picker.node.test.ts (58 tests) 84251ms
+✓  rows/site/webkit  tests/rows/home.node.test.ts (64 tests) 64093ms
+↓  rows/site/webkit  tests/rows/back-forward-cache.node.test.ts (8 tests | 8 skipped)
+✓  rows/site/webkit  tests/rows/logo.node.test.ts (12 tests) 13126ms
+✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 89518ms
+✓  rows/site/webkit  tests/rows/page-change.node.test.ts (4 tests) 9432ms
+Test Files  279 passed | 4 skipped (283)
+Tests  11140 passed | 725 skipped (11865)
+
+# chromium job: passed.

@@ -86,27 +86,55 @@
   * row of the grid and displays container/active indicator for the field.
  */
 :host {
-  --_default-margin-block: calc(
+  --_field-height: var(
+    --md-text-field-container-height,
+    var(--_container-height)
+  );
+  --_field-line-height: var(
+    --md-text-field-input-line-height,
+    var(--_input-text-line-height)
+  );
+  /*
+   * The label at rest, the icons and an outlined field's input line are
+   * centred in this height, from the top edge. The rest of the field's height
+   * is below them. The multiline field's sheet limits it.
+   */
+  --_placement-height: var(--_field-height);
+  /* The room above and below a part of the input's line. */
+  --_input-margin-block: calc(
+      (var(--_placement-height) - var(--_field-line-height)) / 2
+    )
+    calc(
+      var(--_field-height) -
+        (var(--_placement-height) + var(--_field-line-height)) / 2
+    );
+  /* The room above the label at rest. */
+  --_label-margin-block: calc(
+    (var(--_placement-height) - var(--_label-text-line-height)) / 2
+  );
+  /*
+   * A filled field with a value has the populated label's band above the
+   * input's line. The band starts below the top edge by the focus padding, or
+   * by half of the room that the band and the line leave in the placement
+   * height where that is less. The rest of the height is below the line, so a
+   * multiline field grows downward and its label stays in place.
+   */
+  --_filled-padding-block-start: min(
+    var(--_container-focus-padding-block),
     (
-        var(--md-text-field-container-height, var(--_container-height)) -
-          var(--md-text-field-input-line-height, var(--_input-text-line-height))
+        var(--_placement-height) - var(--_label-text-populated-line-height) -
+          var(--_field-line-height)
       ) /
       2
   );
   --_filled-margin-block: calc(
-      (
-          (
-              var(--md-text-field-container-height, var(--_container-height)) -
-                var(
-                  --md-text-field-input-line-height,
-                  var(--_input-text-line-height)
-                )
-            ) /
-            2
-        ) +
-        var(--_container-focus-padding-block)
+      var(--_filled-padding-block-start) +
+        var(--_label-text-populated-line-height)
     )
-    var(--_container-focus-padding-block);
+    calc(
+      var(--_field-height) - var(--_filled-padding-block-start) -
+        var(--_label-text-populated-line-height) - var(--_field-line-height)
+    );
   --_padding-inline-start: var(
     --md-text-field-container-padding-inline,
     var(--_container-padding-inline)
@@ -250,10 +278,7 @@ slot:has-slotted {
   font-family: var(--_input-text-font);
   font-weight: var(--_input-text-weight);
   font-size: var(--_input-text-size);
-  line-height: var(
-    --md-text-field-input-line-height,
-    var(--_input-text-line-height)
-  );
+  line-height: var(--_field-line-height);
   letter-spacing: var(--_input-text-tracking);
   color: var(--_input-text-color);
 }
@@ -279,10 +304,7 @@ slot:has-slotted {
   font-family: var(--_input-text-font);
   font-weight: var(--_input-text-weight);
   font-size: var(--_input-text-size);
-  line-height: var(
-    --md-text-field-input-line-height,
-    var(--_input-text-line-height)
-  );
+  line-height: var(--_field-line-height);
   letter-spacing: var(--_input-text-tracking);
   text-wrap: nowrap;
 }
@@ -342,7 +364,7 @@ slot:has-slotted {
       --md-text-field-focus-easing,
       var(--_focus-easing)
     );
-    margin-block: var(--_default-margin-block);
+    margin-block: var(--_label-margin-block);
   }
 }
 
@@ -363,8 +385,8 @@ slot:has-slotted {
   /*
    * The label scales from its bottom edge, so its line box ends at its resting
    * bottom plus the translation, and is its resting line height scaled. The
-   * translation centres that box below the top padding, in the band of the
-   * populated line height (#162):
+   * translation centres that box in the band of the populated line height,
+   * which starts at the filled padding (#162):
    *
    *   padding + (populated line height + scale × line height) / 2
    *     − (margin + line height)
@@ -372,13 +394,13 @@ slot:has-slotted {
   .label :has-slotted {
     translate: 0
       calc(
-        var(--_container-focus-padding-block) +
+        var(--_filled-padding-block-start) +
           (
             var(--_label-text-populated-line-height) +
               var(--_label-text-populated-scale) *
               var(--_label-text-line-height)
           ) /
-          2 - var(--_default-margin-block) - var(--_label-text-line-height)
+          2 - var(--_label-margin-block) - var(--_label-text-line-height)
       );
     scale: var(--_label-text-populated-scale);
 
@@ -404,7 +426,21 @@ slot:has-slotted {
   grid-area: L;
   color: var(--_leading-icon-color);
   font-size: var(--md-text-field-leading-icon-size, var(--_leading-icon-size));
-  margin-block: var(--_default-margin-block);
+  margin-block: calc(
+      (
+          var(--_placement-height) -
+            var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
+        ) /
+        2
+    )
+    calc(
+      var(--_field-height) -
+        (
+          var(--_placement-height) +
+            var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
+        ) /
+        2
+    );
   margin-inline-end: var(--_leading-icon-gap, 0);
 }
 
@@ -415,7 +451,21 @@ slot:has-slotted {
     --md-text-field-trailing-icon-size,
     var(--_trailing-icon-size)
   );
-  margin-block: var(--_default-margin-block);
+  margin-block: calc(
+      (
+          var(--_placement-height) -
+            var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+        ) /
+        2
+    )
+    calc(
+      var(--_field-height) -
+        (
+          var(--_placement-height) +
+            var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+        ) /
+        2
+    );
   margin-inline-start: var(--_trailing-icon-gap, 0);
 }
 
@@ -423,20 +473,7 @@ slot:has-slotted {
  * Positioning
  * =========================== */
 .input {
-  margin-block: calc(
-      (
-          (
-              var(--md-text-field-container-height, var(--_container-height)) -
-                var(
-                  --md-text-field-input-line-height,
-                  var(--_input-text-line-height)
-                )
-            ) /
-            2
-        ) +
-        var(--_container-focus-padding-block)
-    )
-    var(--_container-focus-padding-block);
+  margin-block: var(--_filled-margin-block);
 }
 
 /* ===========================

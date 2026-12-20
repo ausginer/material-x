@@ -6,7 +6,7 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-export type SliderSize = 'small' | 'medium' | 'large' | 'xlarge';
+export type SliderSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 
 @trait
 export class SliderLike extends AnyElement {

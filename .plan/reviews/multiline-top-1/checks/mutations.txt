@@ -1,0 +1,319 @@
+Feature proof of #887 r0 on material-x/multiline-top-1 (PR #893), head
+5c8222f338c295b539f90c2fbaa58070bc87160f, read on 2026-12-20 in Playwright's
+pinned Chromium, Firefox and WebKit, one engine at a time:
+
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <files> -t '<pattern>'
+
+(vitest directly: `just test` passes its arguments to bash unquoted, so a
+pattern with '#' or '|' doesn't reach vitest.)
+
+Each mutation was applied to the working tree, run, and restored with
+`git checkout`; `git status` was clean after each.
+
+Files: TF = tests/text-field/text-field.browser.test.ts,
+SEL = tests/select/select.browser.test.ts.
+
+== U: unmutated ==
+
+Chromium, the 18 affected files (tests/text-field/ and tests/select/ without
+the visual file, forced-colors.spec, form-state-restore, entered-value,
+validatable, fieldset-disabled, slotted-content, axe, aria-own-value,
+manifest-exports.node):
+ Test Files  18 passed (18)
+      Tests  1965 passed | 5 skipped (1970)
+
+Chromium, TF + SEL:
+  -t '#887':                         Tests  12 passed | 449 skipped (461)
+  -t '#887|container height|#828':   Tests  113 passed | 348 skipped (461)
+These are the implementer's record's counts (12 rows; 113 passed).
+
+== M0: the witness ==
+the source files at 062b7f758 (main, #795 merged), tests as committed: field.styles.css, outlined.styles.css, TextFieldCore.ts and multiline-text-field.ts restored, styles/multiline/ removed
+TF, -t '#887'.
+
+-- chromium --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 3 passed | 262 skipped (274)
+
+-- firefox --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 3 passed | 262 skipped (274)
+
+-- webkit --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 3 passed | 262 skipped (274)
+
+== M1 ==
+styles/multiline/main.styles.css: the declaration of --_placement-height removed (the multiline field's limit; property 1's mechanism)
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 45 passed | 220 skipped (274)
+
+-- firefox --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 45 passed | 220 skipped (274)
+
+-- webkit --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 45 passed | 220 skipped (274)
+
+== M2 ==
+TextFieldCore.ts: the element's own sheets adopted before the field's sheets, [...styles, defaultStyles, outlinedStyles, notchedOutlineStyles] (adopted-sheet order)
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 45 passed | 220 skipped (274)
+
+-- firefox --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 45 passed | 220 skipped (274)
+
+-- webkit --
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  9 failed | 45 passed | 220 skipped (274)
+
+== M3 ==
+field.styles.css: --_placement-height is min(var(--_field-height), var(--_container-height)) on every element (property 2's mechanism: the placement height is the field's height for mx-text-field and mx-select)
+TF + SEL, -t '#887|#795'.
+
+-- chromium --
+     × should centre the label at rest, the leading icon and the arrow of the filled select at 72px
+     × should centre the label at rest, the leading icon and the arrow of the outlined select at 72px
+     × should centre the label at rest and the icons of the filled field at 72px
+     × should centre the label at rest and the icons of the outlined field at 72px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: label: expected -8 to be close to +0, received difference is 8, but expected 0.05
+AssertionError: [part=label] slot without icons: expected -8 to be close to +0, received difference is 8, but expected 0.05
+      Tests  4 failed | 72 passed | 385 skipped (461)
+
+-- firefox --
+     × should centre the label at rest and the icons of the filled field at 72px
+     × should centre the label at rest and the icons of the outlined field at 72px
+     × should centre the label at rest, the leading icon and the arrow of the filled select at 72px
+     × should centre the label at rest, the leading icon and the arrow of the outlined select at 72px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: label: expected -8 to be close to +0, received difference is 8, but expected 0.05
+AssertionError: label: expected -8 to be close to +0, received difference is 8, but expected 0.05
+AssertionError: [part=label] slot without icons: expected -8 to be close to +0, received difference is 8, but expected 0.05
+      Tests  4 failed | 72 passed | 385 skipped (461)
+
+-- webkit --
+     × should centre the label at rest, the leading icon and the arrow of the filled select at 72px
+     × should centre the label at rest, the leading icon and the arrow of the outlined select at 72px
+     × should centre the label at rest and the icons of the filled field at 72px
+     × should centre the label at rest and the icons of the outlined field at 72px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: label: expected -8 to be close to +0, received difference is 8, but expected 0.05
+AssertionError: [part=label] slot without icons: expected -8 to be close to +0, received difference is 8, but expected 0.05
+      Tests  4 failed | 72 passed | 385 skipped (461)
+
+== M4 ==
+outlined.styles.css: the outlined populated label's translation uses --_field-height / 2 again
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should place the label of an outlined field with a value on the top edge where it is by default, at 72px
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected -8 to be close to +0, received difference is 8, but expected 0.05
+AssertionError: a label and a value, without icons, [part=label] slot top: expected -41 to be close to -9, received difference is 32, but expected 0.05
+      Tests  3 failed | 51 passed | 220 skipped (274)
+
+== M5 ==
+field.styles.css: --_input-margin-block uses --_field-height in both values (the outlined input line centred in the field again)
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should run the value's line of the outlined field from 16px to 40px below the top edge in each state, with and without icons
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a label at rest, without icons, start: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, .input top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, .input top: expected 45 to be close to 13, received difference is 32, but expected 0.05
+      Tests  3 failed | 51 passed | 220 skipped (274)
+
+== M6 ==
+field.styles.css: each icon's margins use --_field-height in place of --_placement-height
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should place the middles of the icons of the filled field 28px below the top edge in each state
+     × should place the middles of the icons of the outlined field 28px below the top edge in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a label at rest, lead: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, with icons, [part=lead] top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  6 failed | 48 passed | 220 skipped (274)
+
+== M7 ==
+field.styles.css: --_label-margin-block uses --_field-height (the label at rest centred in the field again)
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should place the label of an outlined field with a value on the top edge where it is by default, at 72px
+     × should place the middle of the label at rest of the filled field 28px below the top edge, with and without icons
+     × should place the middle of the label at rest of the outlined field 28px below the top edge, with and without icons
+     × should place the label, the icons and the value of the filled field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with the default input line height, in each state
+     × should place the label, the icons and the value of the outlined field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 8 to be close to +0, received difference is 8, but expected 0.05
+AssertionError: without icons: expected 60 to be close to 28, received difference is 32, but expected 0.05
+AssertionError: a label at rest, without icons, [part=label] slot top: expected 48 to be close to 16, received difference is 32, but expected 0.05
+      Tests  7 failed | 47 passed | 220 skipped (274)
+
+== M8 ==
+field.styles.css: --_filled-padding-block-start's free height uses --_field-height
+TF, -t '#887|#795'.
+
+-- chromium --
+     × should place the label, the icons and the value of the filled field where they are at 56px, with an input line height of 30px, in each state
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a label at rest, without icons, .input top: expected 24 to be close to 21, received difference is 3, but expected 0.05
+      Tests  1 failed | 53 passed | 220 skipped (274)
+
+== Probe: tall-multiline.browser.test.ts.txt ==
+Copied to tests/text-field/zz-887-probe.browser.test.ts, run, then removed.
+-- chromium --
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+-- firefox --
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+-- webkit --
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+Under M1, Chromium:
+     × multiline at 72px matches 56px 4405ms
+     × multiline at 120px matches 56px 4328ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed (3)

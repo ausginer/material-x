@@ -1,0 +1,225 @@
+# The implementer's runs of 2026-12-19 for the remediation of #857's feature proof, with #860.
+# Each fault is one edit of the source, in probes/faults.txt; the site was built again with it, and the
+# rows named ran. Chromium, except where a heading names WebKit or Firefox.
+
+## Unchanged code, after the merge of origin/main at 7850fc2e6
+aube exec just test --project rows: Test Files 18 passed (18), Tests 645 passed (645)
+MX_TEST_ENGINES=webkit, fonts.node.test.ts: 33 passed, 6 skipped (FN3 with scripts disabled)
+MX_TEST_ENGINES=firefox, fonts.node.test.ts: 39 passed; FN3 and FN4 again: 16 passed
+
+## FN6: the build of tests/fixture/icon-page.astro, with each fault
+SITE_ICON_PAGE=$PWD/tests/fixture/icon-page.astro MX_SNAPSHOT=off aube exec -- astro build --outDir tests/fixture/dist/icon-page
+=== no fault
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== the check removed
+14:17:54 [build] Complete!
+=== the check reading a list in place of the pages
+14:17:59 [build] Complete!
+=== an mx-icon's text not read
+14:18:05 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold kayaking, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a data-icon value not read
+14:18:13 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold sailing, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a style rule's string not read
+The icon font doesn't hold kayaking, sailing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a content that names no icon not reported
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+
+## FN6 after the ruling on what the check reads: the rule with var(--icon) names the family in font
+=== no fault
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a rule that names the family in font not read
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+
+## The recipe after a failed build: ThemeControls.astro names sailing in place of check
+astro build: exit 1, "The icon font doesn't hold sailing: run `just fonts` in packages/site and commit its diff"
+just fonts: exit 0, fonts.json holds sailing and not check
+astro build: exit 0
+(ThemeControls.astro and fonts/ restored afterwards)
+
+## Batch 1: X1 (FN4's server without a cache header), HM1's room, spec.styles.css of c71a1d9f7 | exit 1
+× should have the sections in order at 599px 665ms
+     × should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts 545ms
+     × should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts 486ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 320px 316ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 600px 374ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 840px 370ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px 366ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px 288ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px 278ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px 260ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px 283ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px 358ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 1586ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1556ms
+     × should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 367ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: text fonts served: expected 6 to be 3 // Object.is equality
+AssertionError: expected 0 to be greater than 100
+AssertionError: .home-hero: expected [ 355, 379 ] to have a length of 1 but got 2
+AssertionError: .home-hero: expected [ 265, 289 ] to have a length of 1 but got 2
+AssertionError: expected { documentOverflow: 224, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 40, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 72, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 171, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: +0, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 19, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 16, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { Object (documentOverflow, text, ...) } to deeply equal { Object (documentOverflow, text, ...) }
+ Test Files  3 failed (3)
+      Tests  15 failed | 132 passed (147)
+(The #860 failure in this batch was the row's own: it read the prompt load before the target existed. The
+row now waits for the load; see the WebKit runs below.)
+
+## Batch 2: font-display block, the indicator without its role, the first sheet of each root left out | exit 1
+× should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts 518ms
+     × should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts 432ms
+     × should draw the elements on / at 599px, off, as upgraded 5206ms
+     × should draw the elements on / at 599px, held, as upgraded 4725ms
+     × should draw the elements on / at 1280px, off, as upgraded 6516ms
+     × should draw the elements on / at 1280px, held, as upgraded 6175ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 3079ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 3188ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 4187ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 4080ms
+     × should draw the surface alone on / for 200 ms, and then the moving indicator 682ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 993ms
+     × should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 654ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1005ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 164ms
+     × should give the indicator the rotation alone from its first frame until after its upgrade 598ms
+     × should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled 185ms
+       × should hold each sheet's given text in its root, with the marker for :state() 20ms
+       × should hold each sheet's given text in its root, with the marker for :state() 29ms
+     × should keep a declaration that Chromium doesn't parse 6ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(107) } to deeply equal { '18': [ …(2) ], …(106) }
+AssertionError: expected { …(161) } to deeply equal { '19': [ …(2) ], …(160) }
+AssertionError: expected '<!DOCTYPE html><html lang="en"><head>…' to contain '-moz-osx-font-smoothing:grayscale'
+AssertionError: expected '249,250,239' to be '76,102,43' // Object.is equality
+AssertionError: expected [ '', '' ] to deeply equal [ '- progressbar "Loading"', …(1) ]
+AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ]
+AssertionError: expected [ '', 'rotation' ] to deeply equal [ 'rotation' ]
+AssertionError: expected [ [] ] to deeply equal [ [ 'rotation' ] ]
+AssertionError: h1: expected [ 186, 178 ] to have a length of 1 but got 2
+AssertionError: h1: expected [ 118, 146 ] to have a length of 1 but got 2
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ Test Files  3 failed (3)
+      Tests  20 failed | 111 passed (131)
+
+## FN3 with font-display block, after FN3 polls the heading for 1 s | exit 1
+× should draw /'s text within 1 s with scripts disabled 1337ms
+     × should draw /get-started/'s text within 1 s with scripts disabled 1497ms
+     × should draw /components/'s text within 1 s with scripts disabled 1287ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 1254ms
+     × should draw /spec/'s text within 1 s with scripts disabled 1382ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 1260ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed | 27 skipped (39)
+
+## WebKit: #860 with the wait's end not scrolling to the target | exit 1
+× should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 2711ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: first 451, prompt 353: expected 98 to be less than or equal to 3
+ Test Files  1 failed (1)
+      Tests  1 failed | 38 skipped (39)
+
+## WebKit: #860 unchanged | exit 0
+Test Files  1 passed (1)
+      Tests  1 passed | 38 skipped (39)
+
+## reviewer-2: compareWithUpgraded on Home, 5 processes at once
+# probes/upgraded-comparison-repeat.ts.txt. Each line: one process, 12 or 24 comparisons of one state and width.
+### the comparison of this head (a key counts when it differs in three images of the same pair, and in a second pair)
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 1 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 {"animations
+chromium / held 1280px | 2 of 12 rows differ | 0 0 0 0 {"animations":[],"boxes":
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / held 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / off 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / held 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / off 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / held 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / off 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / held 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / off 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+chromium / held 1280px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 24 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+### the comparison before it, same load
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 1 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 {"animations":[],"boxes":[],"images":["mx-connected-button-group #0"]}
+chromium / held 1280px | 2 of 12 rows differ | 0 0 0 0 {"animations":[],"boxes":[],"images":["mx-connected-button-group #0","mx-switch #0"]} 0 0 0 0 0 0 {"animations":[],"boxes":[],"images":["mx-conne
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 1280px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / off 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0
+chromium / held 599px | 0 of 12 rows differ | 0 0 0 0 0 0 0 0 0 0 0 0

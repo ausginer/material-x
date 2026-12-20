@@ -1,0 +1,62 @@
+// The third recheck's reading of the repair of RD-183 property 8 on its final form (visibility: hidden) at 52f4203f7.
+// Part 1: each of the six pages with scripts disabled and every font held, in a window 1280x900, in four forms of
+// svg.page-loader: as built; not displayed (the repair taken out); displayed and visible (visibility: hidden
+// removed); and the form of a8174107f (visible, pointer-events: none). It reads the first contentful paint within
+// 1.5 s, the SVG's computed visibility, what a pointer at the middle of the window and at the SVG's corners hits,
+// the accessibility tree and the image at 1.5 s against the form without the SVG.
+// Part 2, a window as high as the page, is recheck-3-tall.ts.txt.
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1';
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const FORMS = {
+  built: '',
+  without: 'svg.page-loader { display: none !important; }',
+  visible: 'svg.page-loader { visibility: visible !important; }',
+  a8174107f: 'svg.page-loader { visibility: visible !important; pointer-events: none; }',
+};
+const PAGES = ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/'];
+function withRule(page, rule) {
+  if (!rule) return;
+  return page.route((u) => u.pathname.endsWith('/'), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</head>', () => '<style>' + rule + '</style></head>') });
+  });
+}
+async function read(path, rule) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const page = await openPage(browser, { javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  await withRule(page, rule);
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await sleep(1500);
+  const state = await page.evaluate(() => {
+    const svg = document.querySelector('svg.page-loader');
+    const box = svg.getBoundingClientRect();
+    const name = (e) => (e ? e.localName + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') : null);
+    const cs = getComputedStyle(svg);
+    return {
+      fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
+      display: cs.display, visibility: cs.visibility, box: [box.x, box.y, box.width, box.height].map(Math.round).join(','),
+      hits: [[innerWidth / 2, innerHeight / 2], [box.x + 1, box.y + 1], [box.right - 1, box.bottom - 1]].map(([x, y]) => name(document.elementFromPoint(x, y))),
+    };
+  });
+  const tree = await page.locator('body').ariaSnapshot();
+  const image = await page.screenshot();
+  await page.context().close();
+  await server.close();
+  return { ...state, tree, image };
+}
+const fcp = (r) => (r.fcp === null ? 'none' : Math.round(r.fcp) + 'ms');
+for (const path of PAGES) {
+  const r = {};
+  for (const [form, rule] of Object.entries(FORMS)) r[form] = await read(path, rule);
+  for (const form of Object.keys(FORMS)) {
+    const x = r[form];
+    console.log(ENGINE, '/' + path, '|', form, '| fcp', fcp(x), '|', x.display, x.visibility, x.box, '| hits', x.hits.join(' '),
+      '| tree', x.tree === r.without.tree ? 'same' : 'DIFFERS', '| image', Buffer.compare(x.image, r.without.image) === 0 ? 'same' : 'DIFFERS');
+  }
+}
+await browser.close();

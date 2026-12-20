@@ -1,0 +1,11 @@
+// The implementer's probe: where the heading of an address with a fragment is in each drawn frame, with the
+// four Latin files after 0 s, 1.5 s and 5 s. From packages/site, with a build: SITE_ENGINE=webkit node <file>
+import { resolve } from 'node:path'; import { setTimeout as wait } from 'node:timers/promises'; import { readFile } from 'node:fs/promises';
+const { serveSite } = await import(resolve('tests/support/serve.ts')); const { launchBrowser, openPage, ENGINE } = await import(resolve('tests/support/site.ts'));
+const html=await readFile('dist/spec/index.html','utf8'); const main=html.slice(html.indexOf('<main')); const ids=[...main.matchAll(/<h[23][^>]* id="?([^"\s>]+)/g)].map(m=>m[1]); const id=ids.at(-2)??ids.at(-1);
+const b=await launchBrowser(); const never=new Promise(()=>{});
+for (const [name,delay] of [['prompt',0],['1.5 s',1500],['5 s',5000]]) for (const addr of ['spec/#'+id,'spec/components/navigation-rail/#NAV']) { let a=addr; if(a.endsWith('#NAV')){ const h=await readFile('dist/spec/components/navigation-rail/index.html','utf8'); const m=h.slice(h.indexOf('<main')); const l=[...m.matchAll(/<h[23][^>]* id="?([^"\s>]+)/g)].map(x=>x[1]); a='spec/components/navigation-rail/#'+l[Math.floor(l.length/2)]; }
+ const s=await serveSite('dist',undefined,{hold:f=>delay&&/\/roboto[^/]*-latin\.[^/]+\.woff2$/.test(f)?wait(delay):undefined}); const p=await openPage(b,{viewport:{width:1280,height:900}});
+ await p.addInitScript(()=>{ window.__t=[]; const f=()=>{ const e=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))); if(e&&!window.__isWaiting()) window.__t.push([Math.round(performance.now()),Math.round(e.getBoundingClientRect().top),Math.round(scrollY)]); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+ await p.goto(s.url+a,{waitUntil:'commit'}); await p.waitForTimeout(delay+2500); const t=await p.evaluate(()=>window.__t); console.log(ENGINE,a,name,'first drawn',t[0]?.join(),'| last',t.at(-1)?.join(),'| tops',[...new Set(t.map(x=>x[1]))].join()); await p.context().close(); await s.close(); }
+await b.close();

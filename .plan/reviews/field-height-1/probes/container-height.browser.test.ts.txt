@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+
+// Review probe for #795 r1 at dddd8bba4: cases that the unit's rows leave out.
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'] as const;
+
+function icon(slot: string): HTMLElement {
+  const element = document.createElement('span');
+  element.slot = slot;
+  element.style.cssText = 'display: inline-block; inline-size: 1em; block-size: 1em;';
+  return element;
+}
+
+async function render(
+  tag: (typeof TAGS)[number],
+  properties: Record<string, string>,
+  { outlined = false, value = '', icons = false } = {},
+): Promise<HTMLElement> {
+  const el = document.createElement(tag) as HTMLElement & { value: string };
+  el.toggleAttribute('outlined', outlined);
+  for (const [k, v] of Object.entries(properties)) el.style.setProperty(k, v);
+  const label = document.createElement('span');
+  label.slot = 'label';
+  label.textContent = 'Fruit';
+  el.append(label);
+  if (tag === 'mx-select') {
+    const option = document.createElement('mx-option');
+    option.textContent = 'Apple';
+    el.append(option);
+    if (icons) el.append(icon('lead'));
+  } else if (icons) {
+    el.append(icon('lead'), icon('trail'));
+  }
+  document.body.append(el);
+  if (value) el.value = value;
+  await nextPaint();
+  await settleAnimations(el);
+  return el;
+}
+
+function centreOffset(el: HTMLElement, top: number, height: number): number {
+  const host = el.getBoundingClientRect();
+  return top + height / 2 - (host.top + host.height / 2);
+}
+
+function trailOffset(el: HTMLElement): number {
+  if (el.localName === 'mx-select') {
+    const arrow = getComputedStyle(el, '::after');
+    return centreOffset(el, el.getBoundingClientRect().top + Number.parseFloat(arrow.marginBlockStart), Number.parseFloat(arrow.blockSize));
+  }
+  const { top, height } = el.shadowRoot!.querySelector('[part=trail]')!.getBoundingClientRect();
+  return centreOffset(el, top, height);
+}
+
+function places(el: HTMLElement): [number, number, number] {
+  const { top } = el.getBoundingClientRect();
+  const label = el.shadowRoot!.querySelector('[part=label] slot')!.getBoundingClientRect();
+  const value = el.shadowRoot!.querySelector(el.localName === 'mx-select' ? '[part=field]' : '.input')!.getBoundingClientRect();
+  return [label.top + label.height / 2 - top, value.top - top, value.bottom - top];
+}
+
+const HEIGHTS = [
+  ['32px', { '--md-text-field-container-height': '32px' }, 32],
+  ['96px', { '--md-text-field-container-height': '96px' }, 96],
+  ['trailing icon 40px', { '--md-text-field-trailing-icon-size': '40px' }, 56],
+  ['72px, line 30px', { '--md-text-field-container-height': '72px', '--md-text-field-input-line-height': '30px' }, 72],
+  ['72px, leading icon 40px', { '--md-text-field-container-height': '72px', '--md-text-field-leading-icon-size': '40px' }, 72],
+] as const;
+
+describe.each(TAGS)('%s #795 review probe', (tag) => {
+  it.each(HEIGHTS.flatMap(([n, p, h]) => [false, true].map((o) => [n, o, p, h] as const)))(
+    'height %s outlined=%s',
+    async (_, outlined, properties, height) => {
+      for (const value of ['', 'Apple']) {
+        for (const icons of [false, true]) {
+          // oxlint-disable-next-line no-await-in-loop
+          const el = await render(tag, properties, { outlined, value, icons });
+          expect(el.getBoundingClientRect().height, `value=${value} icons=${icons}`).toBeCloseTo(height, 1);
+          if (icons && height >= 40) expect(trailOffset(el), 'trail').toBeCloseTo(0, 1);
+          el.remove();
+        }
+      }
+    },
+  );
+
+  it.each([
+    ['96px', { '--md-text-field-container-height': '96px' }, [16, 24, 48]],
+    ['72px, line 30px', { '--md-text-field-container-height': '72px', '--md-text-field-input-line-height': '30px' }, [16, 24, 54]],
+    ['48px', { '--md-text-field-container-height': '48px' }, [12, 20, 44]],
+  ] as const)('filled places %s', async (_, properties, expected) => {
+    const el = await render(tag, properties, { value: 'Apple' });
+    const got = places(el);
+    expect(got[0], 'label').toBeCloseTo(expected[0], 1);
+    expect(got[1], 'value start').toBeCloseTo(expected[1], 1);
+    expect(got[2], 'value end').toBeCloseTo(expected[2], 1);
+    el.remove();
+  });
+});

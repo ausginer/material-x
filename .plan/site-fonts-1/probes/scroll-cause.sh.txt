@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Whether #858 caused the fault that the end scroll of the wait repaired (#860). Run from the repository root,
+# with the end scroll removed from packages/site/src/fonts/wait-for-text-fonts.ts and a clean tree otherwise:
+#   bash <this file> <a copy of scroll-cause.ts.txt as a .ts file>
+# For each form of material-x's style files, it runs #860's first row in WebKit, whose run builds material-x and
+# the site, and then the probe three times against that build. The second form has the six style files that #866
+# (7037f6bd5) changed at their text before #866, and the script restores them at the end.
+set -euo pipefail
+probe="${1:?}"
+files=(
+  packages/material-x/src/menu/styles/default/main.styles.css
+  packages/material-x/src/search/styles/view/main.styles.css
+  packages/material-x/src/select/styles/default/main.styles.css
+  packages/material-x/src/tooltip/styles/main.styles.css
+  packages/material-x/src/tooltip/styles/plain/main.styles.css
+  packages/material-x/src/tooltip/styles/rich/main.styles.css
+)
+read_form() {
+  echo "== ${1:?}"
+  local out
+  # Vitest itself, because the recipe splits the name of the row into words.
+  out="$(cd packages/site && MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts \
+    tests/rows/fonts.node.test.ts --project rows/webkit -t 'should show the heading that it names' 2>&1 || true)"
+  # A run that read no row stops the script.
+  grep -E '^ +Tests ' <<< "${out:?}" || { echo "${out:?}"; exit 1; }
+  grep -E '(✓|×|FAIL|first -?[0-9.]+, prompt|last -?[0-9.]+, prompt)' <<< "${out:?}" || true
+  # Which form material-x's build has. The build renames the private properties, so it reads the plain
+  # tooltip's fallbacks, which #866 gave a var() in front of flip-block.
+  echo "material-x's build: $(grep -o 'position-try-fallbacks:[^;}]*' packages/material-x/tooltip/styles/plain/main.css.js)"
+  (cd packages/site && SITE_ENGINE=webkit node "${probe:?}" 3)
+}
+trap 'git checkout HEAD -- "${files[@]}"' EXIT
+read_form "material-x's style files as on the head"
+git checkout 7037f6bd5~1 -- "${files[@]}"
+git diff --stat HEAD -- "${files[@]}"
+read_form "the six style files of #866 at their text before #866"

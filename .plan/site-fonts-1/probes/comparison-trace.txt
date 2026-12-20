@@ -1,0 +1,11 @@
+The trace of compareWithUpgraded under load, for recheck-4. The probe is
+upgraded-comparison-repeat.ts.txt, run as five processes at once with 72 comparisons of each of its four
+states, in Chromium, against a build of the remediation of the recheck with one image in the second pair.
+For the run, tests/support/snapshot.ts wrote each pair whose first image differed to stderr:
+
+      const trace = [images.length];
+        trace.push(images.length);
+      if (trace[0] > 0) {
+        process.stderr.write(`PAIR ${shots} ${url} ${state} ${viewport.width} ${JSON.stringify(trace)} ${JSON.stringify(images)}\n`);
+
+A line is: PAIR <images in the pair> <url> <state> <width> <keys that differed after each image> <keys left>.

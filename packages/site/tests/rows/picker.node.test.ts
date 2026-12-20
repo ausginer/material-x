@@ -29,7 +29,7 @@ import {
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
-import { readAnimations, refuseOtherOrigins } from '../support/snapshot.ts';
+import { readAnimations } from '../support/snapshot.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -1029,7 +1029,7 @@ type Frame = Readonly<{
 
 declare global {
   interface Window {
-    /** The frames that display the bar's controls. */
+    /** The frames that draw the bar's controls. */
     __frames?: readonly Frame[];
     /** The count of frames with controls that aren't displayed. */
     __undisplayed?: number;
@@ -1139,7 +1139,7 @@ describe("PK12: Home's bar", () => {
     return page;
   };
 
-  /** Records each frame that displays the bar's controls, from the first. */
+  /** Records each frame that draws the bar's controls, from the first. */
   const recordFrames = async (page: Page): Promise<void> => {
     await page.addInitScript(
       `window.__readAnimations = ${readAnimations.toString()}`,
@@ -1152,6 +1152,11 @@ describe("PK12: Home's bar", () => {
       const read = () => {
         const bar = document.querySelector(selector);
         const controls = bar?.querySelector('.controls');
+
+        if (window.__isWaiting!()) {
+          requestAnimationFrame(read);
+          return;
+        }
 
         if (controls && !controls.checkVisibility()) {
           window.__undisplayed! += 1;
@@ -1243,8 +1248,12 @@ describe("PK12: Home's bar", () => {
 
   it('should show them in each frame that draws a control, with no transition, while the page arrives in parts', async () => {
     // A part ends after each control and after the bar, so that the engine
-    // draws between them.
+    // draws between them. The page has no `<link rel="expect">`, with which an
+    // engine that supports it draws none of those frames: the row reads the
+    // bar's frames as an engine without the link draws them, and as WebKit
+    // draws them once a stall passes its limit on the block.
     const arriving = await serveSite(DIST, undefined, {
+      isWithoutExpect: true,
       splitPage: (html) => {
         const start = html.indexOf('<section class="recolour"');
         const end = html.indexOf('</section>', start);
@@ -1378,7 +1387,6 @@ describe("PK12: Home's bar", () => {
       const entry =
         seed === STARTING_SEED ? null : entryOf(seed, STARTING_VARIANT);
 
-      await refuseOtherOrigins(page.context(), server.url);
       await recordFrames(page);
       await page.goto(server.url);
       await waitForChrome(page);
@@ -1465,7 +1473,6 @@ describe("PK12: Home's bar", () => {
       });
 
       await withPage(home, async (page) => {
-        await refuseOtherOrigins(page.context(), held.url);
         await recordFrames(page);
 
         if (stored) {

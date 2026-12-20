@@ -1,0 +1,29 @@
+# probes/noscript-loader.ts.txt on repo/site-fonts-1 at f48b5aede with the (scripting: none) rule of svg.page-loader in
+# chrome.styles.css, the final form, after a fresh build. Playwright 1.65.0, 2026-12-20. Each page with scripts
+# disabled and every font held, without the repair (svg.page-loader hidden by an added rule) and with it.
+chromium / | first contentful paint without 192 ms with 176 ms | svg shown true | indicator shown false | middle without div.home-buttons with div.home-buttons | accessibility tree same | same image
+chromium /get-started/ | first contentful paint without 204 ms with 180 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+chromium /components/ | first contentful paint without 176 ms with 160 ms | svg shown true | indicator shown false | middle without mx-link-card.tile with mx-link-card.tile | accessibility tree same | same image
+chromium /roadmap/ | first contentful paint without 192 ms with 180 ms | svg shown true | indicator shown false | middle without mx-card.roadmap-card with mx-card.roadmap-card | accessibility tree same | same image
+chromium /spec/ | first contentful paint without 180 ms with 148 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+chromium /spec/components/navigation-rail/ | first contentful paint without 188 ms with 172 ms | svg shown true | indicator shown false | middle without a with a | accessibility tree same | same image
+firefox / | first contentful paint without 283 ms with 85 ms | svg shown true | indicator shown false | middle without div.home-buttons with div.home-buttons | accessibility tree same | same image
+firefox /get-started/ | first contentful paint without 92 ms with 74 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+firefox /components/ | first contentful paint without 127 ms with 171 ms | svg shown true | indicator shown false | middle without mx-link-card.tile with mx-link-card.tile | accessibility tree same | same image
+firefox /roadmap/ | first contentful paint without 81 ms with 86 ms | svg shown true | indicator shown false | middle without mx-card.roadmap-card with mx-card.roadmap-card | accessibility tree same | same image
+firefox /spec/ | first contentful paint without 105 ms with 99 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+firefox /spec/components/navigation-rail/ | first contentful paint without 261 ms with 175 ms | svg shown true | indicator shown false | middle without a with a | accessibility tree same | same image
+webkit / | first contentful paint without 433 ms with 476 ms | svg shown true | indicator shown false | middle without div.home-buttons with div.home-buttons | accessibility tree same | same image
+webkit /get-started/ | first contentful paint without 130 ms with 142 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+webkit /components/ | first contentful paint without 224 ms with 213 ms | svg shown true | indicator shown false | middle without mx-link-card.tile with mx-link-card.tile | accessibility tree same | same image
+webkit /roadmap/ | first contentful paint without none with 82 ms | svg shown true | indicator shown false | middle without mx-card.roadmap-card with mx-card.roadmap-card | accessibility tree same | no frame without the repair
+webkit /spec/ | first contentful paint without 97 ms with 105 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+webkit /spec/components/navigation-rail/ | first contentful paint without 230 ms with 160 ms | svg shown true | indicator shown false | middle without a with a | accessibility tree same | same image
+
+# The fault, on the same tree with the @media (scripting: none) rule removed from chrome.styles.css:
+#   MX_TEST_ENGINES=webkit vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts --project rows/webkit -t FN3
+× should draw /roadmap/'s text within 1 s with scripts disabled 1125ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/fonts.node.test.ts:461 > FN3: the text without an answer > should draw /roadmap/'s text within 1 s with scripts disabled
+AssertionError: expected Infinity to be less than 1000
+      Tests  1 failed | 11 passed | 28 skipped (40)

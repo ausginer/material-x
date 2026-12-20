@@ -34,8 +34,8 @@ import { useCore } from '../core/utils/useCore.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
 import styles from './styles/main.css.ts' with { type: 'css' };
 
-export type DialogLayout = 'full-screen';
-export type DialogClosedBy = 'any';
+export type DialogLayout = 'basic' | 'full-screen';
+export type DialogClosedBy = 'closerequest' | 'any';
 
 @trait
 export class DialogLike extends AnyElement {
@@ -98,15 +98,16 @@ const DialogConstructor: Composed<
  * @summary Dialogs ask for a decision or show information that needs a
  * response: a modal dialog over the page, basic or full-screen.
  *
- * @attr {"full-screen"} layout - Fills the window, with the close button, the
- * headline and the actions in a header. Omit for a basic dialog. The page
- * chooses it by its window size class, and may change it while the dialog is
- * open.
+ * @attr {"basic"|"full-screen"} layout - `basic` draws a basic dialog, and
+ * `full-screen` fills the window, with the close button, the headline and the
+ * actions in a header. Without the attribute, `basic`. The page chooses it
+ * by its window size class, and may change it while the dialog is open.
  * @attr {boolean} alert - Gives the dialog the role `alertdialog`, described
  * by its content, for an urgent message.
- * @attr {"any"} closedby - Closes the dialog on a click outside it, as a close
- * request. Omitted, a click outside doesn't close it. In Safari, `any` closes
- * the dialog on a click outside from 27.3.
+ * @attr {"closerequest"|"any"} closedby - The native `closedby` of the
+ * dialog. `closerequest` closes it on a close request alone, and `any` also
+ * on a click outside it. Without the attribute, `closerequest`. In Safari,
+ * `any` closes the dialog on a click outside from 27.3.
  *
  * @slot - The content, which scrolls.
  * @slot close - The full-screen dialog's close button, such as an

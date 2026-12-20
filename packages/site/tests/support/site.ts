@@ -69,14 +69,46 @@ export function launchBrowser(): Promise<Browser> {
   return chromium.launch({ channel: 'chromium' });
 }
 
-/** A page in a context of its own, so no two pages share storage. */
+declare global {
+  interface Window {
+    /**
+     * Whether the page still waits for its fonts (`repo:RD-183` property 4). A
+     * frame of the wait draws nothing of the page, so a row that records a
+     * page's frames leaves it out.
+     */
+    __isWaiting?: () => boolean;
+  }
+}
+
+/**
+ * A page in a context of its own, so no two pages share storage. Its window has
+ * `__isWaiting`.
+ *
+ * It refuses each request to an origin other than a tests' server's, such as
+ * one for the spec copy's images, so that no row waits for the network. A route
+ * turns off the browser's cache, so a page with `isCached` refuses none.
+ */
 export async function openPage(
   browser: Browser,
   options: BrowserContextOptions = {},
+  { isCached = false }: Readonly<{ isCached?: boolean }> = {},
 ): Promise<Page> {
   const context = await browser.newContext({
     deviceScaleFactor: 1,
     ...options,
+  });
+
+  if (!isCached) {
+    await context.route(
+      ({ hostname, protocol }) =>
+        protocol.startsWith('http') && hostname !== '127.0.0.1',
+      (route) => route.abort('blockedbyclient'),
+    );
+  }
+
+  await context.addInitScript(() => {
+    window.__isWaiting = () =>
+      document.documentElement.hasAttribute('data-fonts');
   });
 
   return await context.newPage();
@@ -92,22 +124,33 @@ const CHROME_ELEMENTS = [
   'mx-top-app-bar',
 ];
 
-/** Waits until the chrome's elements are defined and the fonts have loaded. */
+/**
+ * Waits until the chrome's elements are defined, the fonts have loaded and the
+ * page is drawn.
+ */
 export async function waitForChrome(page: Page): Promise<void> {
-  await page.waitForFunction(async (names) => {
-    await document.fonts.ready;
-    return names.every((name) => customElements.get(name));
-  }, CHROME_ELEMENTS);
+  await page.waitForFunction(
+    (names) => names.every((name) => customElements.get(name)),
+    CHROME_ELEMENTS,
+  );
+  await waitForFonts(page);
 }
 
 /**
- * Waits until the fonts have loaded. Playwright evaluates in a world of its
+ * Waits until the fonts have loaded and the page's wait for them has ended.
+ * Playwright evaluates in a world of its
  * own, so this also runs in a page whose scripts are disabled. It polls the
  * status from Node, because Firefox never settles `document.fonts.ready` in
  * such a page.
  */
 export async function waitForFonts(page: Page): Promise<void> {
-  if ((await page.evaluate(() => document.fonts.status)) !== 'loaded') {
+  const isDone = await page.evaluate(
+    () =>
+      document.fonts.status === 'loaded' &&
+      !document.documentElement.hasAttribute('data-fonts'),
+  );
+
+  if (!isDone) {
     await setTimeout(50);
     await waitForFonts(page);
   }

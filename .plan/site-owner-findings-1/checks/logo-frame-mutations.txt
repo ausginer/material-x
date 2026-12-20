@@ -1,0 +1,331 @@
+# #854 and #855: the rows of logo.node.test.ts and page-change.node.test.ts, unmutated and with each mutation,
+# in Chromium, Firefox and WebKit. Read on 2026-12-20 in slot f, on repo/site-logo-frame-1 from main at 340be3173,
+# with the unit's implementation. The unmutated run is of the commit; the mutations were read before its last
+# change, which gives the mark's squares the owner's insets in place of computed ones, at most 0.01 units apart. Each mutation is a fresh `just build` of packages/site, and the
+# files run with SITE_ENGINE=<engine> and the config in ../probes/logo-frame-mutations.config.ts.txt, which runs
+# the two files against that build without the suite's global setup. Unmutated: each row. Mutated: each failing
+# row with its assertion, and the totals. Firefox skips PC1 and PC2's rows with no preference for reduced motion.
+
+# Unmutated
+
+## chromium
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should centre the name on the mark
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should be one link to Home named ydinjs
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+✓ tests/rows/logo.node.test.ts > LG3: at 360px > should hold the logo and the buttons in one row, and not scroll sideways
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should name the icon's file
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the light scheme
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+     Tests  16 passed (16)
+## firefox
+↓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+↓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+↓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should centre the name on the mark
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should be one link to Home named ydinjs
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+✓ tests/rows/logo.node.test.ts > LG3: at 360px > should hold the logo and the buttons in one row, and not scroll sideways
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should name the icon's file
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the light scheme
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+     Tests  13 passed | 3 skipped (16)
+## webkit
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+✓ tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should centre the name on the mark
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should be one link to Home named ydinjs
+✓ tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+✓ tests/rows/logo.node.test.ts > LG3: at 360px > should hold the logo and the buttons in one row, and not scroll sideways
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should name the icon's file
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the light scheme
+✓ tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+     Tests  16 passed (16)
+
+# M1: the logo in the file's colours as given: the mark's #1a1c16 and #4c662b, the name in the light theme's on-surface and on-surface-variant
+
+## chromium
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+     Tests  3 failed | 13 passed (16)
+## firefox
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+     Tests  3 failed | 10 passed | 3 skipped (16)
+## webkit
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+     Tests  3 failed | 13 passed (16)
+
+# M2: the name drawn as text in Roboto Flex, 28px, weights 680 and 380, tracking -0.02em
+
+## chromium
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: Canno… { log: [] }" instead of resolving
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: Canno… { log: [] }" instead of resolving
+AssertionError: expected 83 to be close to 70.3, received difference is 12.700000000000003, but expected 0.05
+AssertionError: expected { logo: [ 16, 16, 114.4, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 123, 32 ], …(2) }
+     Tests  6 failed | 10 passed (16)
+## firefox
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "Error: locator.evaluate: can't access pro… { log: [] }" instead of resolving
+AssertionError: promise rejected "Error: locator.evaluate: can't access pro… { log: [] }" instead of resolving
+AssertionError: expected 82.9 to be close to 70.3, received difference is 12.600000000000009, but expected 0.05
+AssertionError: expected { logo: [ 16, 16, 114.4, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 122.9, 32 ], …(2) }
+     Tests  6 failed | 7 passed | 3 skipped (16)
+## webkit
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: undef… { log: [] }" instead of resolving
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: undef… { log: [] }" instead of resolving
+AssertionError: expected 81.1 to be close to 70.3, received difference is 10.799999999999997, but expected 0.05
+AssertionError: expected { logo: [ 16, 16, 114.4, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 121.1, 32 ], …(2) }
+     Tests  6 failed | 10 passed (16)
+
+# M3: the expect link removed
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 44, 36, 28 ] to deeply equal []
+     Tests  1 failed | 15 passed (16)
+## firefox
+     Tests  13 passed | 3 skipped (16)
+## webkit
+× tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 35, 22, 30 ] to deeply equal []
+     Tests  1 failed | 15 passed (16)
+
+# M4: the fade removed: no @view-transition
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+     Tests  2 failed | 14 passed (16)
+## firefox
+     Tests  13 passed | 3 skipped (16)
+## webkit
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+     Tests  2 failed | 14 passed (16)
+
+# M5: the fade under reduced motion too: @view-transition outside the media query
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, [] ]
+     Tests  1 failed | 15 passed (16)
+## firefox
+     Tests  13 passed | 3 skipped (16)
+## webkit
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, [] ]
+     Tests  1 failed | 15 passed (16)
+
+# M6: the icon without its dark form: the prefers-color-scheme rule removed
+
+## chromium
+× tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
+     Tests  1 failed | 15 passed (16)
+## firefox
+× tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
+     Tests  1 failed | 12 passed | 3 skipped (16)
+## webkit
+× tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
+     Tests  1 failed | 15 passed (16)
+
+# M7, on the plan's _Unit 5's ruling_: a restored page requests a module of the picker on pageshow. palette.ts,
+# which every page loads, gets a pageshow listener that fetches /material-x/_astro/picker.Bp_eI55q.js with no-store when
+# persisted is true. back-forward-cache.node.test.ts, with the rows leaving out the restored page's icon, read on
+# a fresh build in Chromium, the one engine that runs it, and then unmutated on a fresh build.
+
+## chromium, mutated
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "http://127.0.0.1:<port>/material-x/_astro/picker.Bp_eI55q.js",
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "http://127.0.0.1:<port>/material-x/_astro/picker.Bp_eI55q.js",
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "http://127.0.0.1:<port>/material-x/_astro/picker.Bp_eI55q.js",
+     Tests  4 failed | 4 passed (8)
+
+## chromium, unmutated
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should show the default theme and the system's scheme reset on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show a theme and a scheme picked on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should show the default theme and the system's scheme reset on another page
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage
+✓ tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
+     Tests  8 passed (8)
+
+# Remediation of #894's feature proof: #855 property 1 with the link naming the footer, PC1 on #855 r2's witness,
+# and the rows that read a page in parts served without the link. The plan's "Unit 5's feature proof", items 1 to 3.
+# Read on 2026-12-20 in slot f, on repo/site-logo-frame-1 from 31e7f3cc2 with the remediation. Chromium, and WebKit
+# for the probe and PC1 only. Each run is against a fresh `just build` of packages/site, with SITE_ENGINE=<engine> and
+# `aube exec vitest run -c <config> --reporter=verbose`, where the config is the probe's (../probes/first-frame-footer.ts.txt)
+# with no global setup. Each mutation is an edit of the file's text, restored after its run. Only the rows that each run
+# names are listed; the others of the file are skipped by -t.
+
+## Unmutated: #855 property 1, the HTML held for 700ms at four places (probe ../probes/first-frame-footer.ts.txt)
+# The first contentful paint of /spec/, then /roadmap/ and /components/ reached from it, in ms.
+{"engine":"chromium","afterMainStart":[760,732,780],"midMain":[728,736,740],"beforeMainEnd":[740,736,740],"afterMainEnd":[728,720,744]}
+{"engine":"webkit","afterMainStart":[726,719,1004],"midMain":[716,789,1061],"beforeMainEnd":[720,732,718],"afterMainEnd":[722,722,717]}
+# Each paint is after the pause, in both engines, wherever the HTML pauses before </main>. At d9e599492, with the
+# link naming <main>, Chromium drew at 40ms to 120ms (../../reviews/site-owner-findings-1/checks/logo-frame-probes.txt).
+
+## Unmutated: page-change.node.test.ts
+### chromium
+ ✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+      Tests  5 passed (5)
+### webkit
+ ✓ tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+ ✓ tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+      Tests  5 passed (5)
+# The Tests lines count the probe too.
+
+## Unmutated: the four rows served without the link, chromium
+ ✓ tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+ ✓ tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+ ✓ tests/rows/snapshot.node.test.ts > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+# PK12's row passes in the whole suite below. In WebKit, its file filtered to the row:
+ ✓ tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+      Tests  1 passed | 57 skipped (58)
+
+## MA: the link naming <main id="site-main">, as at d9e599492
+# Page.astro: href={`#${FOOTER_ID}`} -> href="#site-main", and id="site-main" on <main>. chromium, -t PC1
+ × tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+   → expected [ 220, 256, 424 ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 skipped (4)
+
+## MB: no <link rel="expect">
+# Page.astro: the link removed. chromium, -t PC1
+ × tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause
+   → expected [ 392, 348, 472 ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 skipped (4)
+
+## MK: PK12, the bar's controls displayed before the parser has passed the script after them
+# home.styles.css: `display: none;` removed from `.recolour:not(:has(+ script + *)) .controls`, as the site-home
+# unit's witness (../../site-home-1/checks/witnesses.ts). chromium, -t 'while the page arrives in parts'
+ × tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+   → expected 0 to be greater than 0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 57 skipped (58)
+# The row's first assertion fails: every frame displays the controls, so none is counted as undisplayed.
+# MK2, the same mutation with that assertion removed from the row, so that its second assertion reads the frames:
+ FAIL  tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+AssertionError: expected [ { isDefined: true, …(5) }, …(6) ] to deeply equal [ { isDefined: false, …(5) } ]
+# The frames received, the first five of seven, abridged to their selections: the stored theme is Violet and Vibrant
+# with the dark scheme, and these frames show the default Green, then each control as it arrives.
+  seeds [green]; variants []; schemes []; texts []
+  seeds [green]; variants []; schemes []; texts []
+  seeds [green]; variants [tonal-spot]; schemes []; texts []
+  seeds [green]; variants [tonal-spot]; schemes [light]; texts []
+  seeds [green]; variants [tonal-spot]; schemes [light]; texts ["#63A002 · Tonal spot"]
+# The sixth frame has the switch buttons' transitions, among them "mx-switch-button > button: background-color".
+
+## MH: HM1, the old form of the grid under 600px: the shape row's room placed by its order, with no row kept for it
+# home.styles.css, as the site-home unit's witness (../../site-home-1/checks/witnesses.ts): the grid's rows replaced by
+# `> .home-eyebrow, > h1 { order: -2; }`, the hero's, the code card's and the bar's grid-row removed, and the room
+# `order: -1; block-size: 112px;` in place of `grid-row: 3; block-size: auto;`. chromium, -t 'while the page arrives in parts'
+ × tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+   → .home-hero: expected [ 355, 491 ] to have a length of 1 but got 2
+ × tests/rows/home.node.test.ts > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+   → .home-hero: expected [ 265, 401 ] to have a length of 1 but got 2
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 62 skipped (64)
+
+## MP: PL-3, each root's <style>s placed after its nodes
+# src/snapshot/page.ts: root.prepend(...styles) -> root.append(...styles). chromium, -t 'while it arrives in parts'
+ × tests/rows/snapshot.node.test.ts > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+   → expected [ …(35) ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 62 skipped (63)
+# 35 animations, the first three:
++   "mx-button > button: --mx-adr",
++   "mx-button > button: --mx-ads",
++   "mx-button > button: --mx-adt",

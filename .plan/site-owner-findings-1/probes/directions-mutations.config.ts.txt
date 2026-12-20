@@ -1,0 +1,11 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    include: ['tests/rows/components.node.test.ts'],
+    env: { SITE_ENGINE: 'chromium' },
+    testTimeout: 30_000,
+    hookTimeout: 60_000,
+    provide: { siteBuildFailure: null },
+  },
+});

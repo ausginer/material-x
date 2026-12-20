@@ -21,7 +21,7 @@ const entry: ContentEntry = {
   </mx-navigation-item>
 </mx-navigation-bar>`,
   },
-  absences: { layout: 'Vertical' },
+  defaults: { layout: 'vertical' },
   tokenSets: ['md.comp.navigation-bar'],
   accessibility: [
     {

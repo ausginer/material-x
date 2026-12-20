@@ -11,7 +11,7 @@ const entry: ContentEntry = {
 </mx-slider>`,
   },
   omitted: ['required'],
-  absences: { size: 'Extra small' },
+  defaults: { size: 'xsmall' },
   tokenSets: ['md.comp.slider'],
   accessibility: [
     {

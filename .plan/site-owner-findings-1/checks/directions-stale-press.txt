@@ -1,0 +1,204 @@
+The architect's reading of #878 at 1735015eb on repo/site-fab-directions-1, on 2026-12-20 in slot k, with Playwright's Chromium, Firefox and
+WebKit, one engine at a time, after the second recheck. The build is the slot's packages/site/dist that the second recheck made at 10:21 with
+unfolding.ts restored to 6852e3ae5 (1735015eb changes records only). Its pointerup listener reads `t!==a&&(e=!0,o())`, which is 6852e3ae5's
+comparison of the pressing pointer. The probe is probes/directions-stale-press.ts.txt, run as node <probe> <engine> from packages/site.
+
+C: the mouse moves over the FAB, presses, moves 12px above its box with the button held and releases there; moves to the window's corner; presses
+12px above the box, moves to its centre with the button held and releases there; clicks; moves to the corner. Each state is the three FABs'
+extended attributes 800ms after the step. Each event line is the FAB's index, the event, pointerType#pointerId, buttons, and the FAB's extended
+attribute after the page's own listener, which runs first. The release outside sends the FAB no pointerup.
+
+## chromium
+
+```text
+{
+ "engine": "chromium",
+ "fab0": {
+  "besideIsOutside": true,
+  "C_over": "open,closed,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_releasedOver": "closed,closed,closed",
+  "C_clicked": "open,closed,closed",
+  "C_away": "open,closed,closed",
+  "C_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed",
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> closed",
+   "0 pointerdown mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> closed",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> open"
+  ]
+ },
+ "fab1": {
+  "besideIsOutside": true,
+  "C_over": "open,open,closed",
+  "C_releasedOutside": "open,closed,closed",
+  "C_releasedOver": "open,closed,closed",
+  "C_clicked": "open,open,closed",
+  "C_away": "open,open,closed",
+  "C_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed",
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> closed",
+   "1 pointerdown mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> closed",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> open"
+  ]
+ },
+ "fab2": {
+  "besideIsOutside": true,
+  "C_over": "open,open,open",
+  "C_releasedOutside": "open,open,closed",
+  "C_releasedOver": "open,open,closed",
+  "C_clicked": "open,open,open",
+  "C_away": "open,open,open",
+  "C_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed",
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> closed",
+   "2 pointerdown mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> closed",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> open"
+  ]
+ }
+}
+```
+
+## firefox
+
+```text
+{
+ "engine": "firefox",
+ "fab0": {
+  "besideIsOutside": true,
+  "C_over": "open,closed,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_releasedOver": "closed,closed,closed",
+  "C_clicked": "open,closed,closed",
+  "C_away": "open,closed,closed",
+  "C_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed",
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> closed",
+   "0 pointerdown mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> closed",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> open"
+  ]
+ },
+ "fab1": {
+  "besideIsOutside": true,
+  "C_over": "open,open,closed",
+  "C_releasedOutside": "open,closed,closed",
+  "C_releasedOver": "open,closed,closed",
+  "C_clicked": "open,open,closed",
+  "C_away": "open,open,closed",
+  "C_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed",
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> closed",
+   "1 pointerdown mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> closed",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> open"
+  ]
+ },
+ "fab2": {
+  "besideIsOutside": true,
+  "C_over": "open,open,open",
+  "C_releasedOutside": "open,open,closed",
+  "C_releasedOver": "open,open,closed",
+  "C_clicked": "open,open,open",
+  "C_away": "open,open,open",
+  "C_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed",
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> closed",
+   "2 pointerdown mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> closed",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> open"
+  ]
+ }
+}
+```
+
+## webkit
+
+```text
+{
+ "engine": "webkit",
+ "fab0": {
+  "besideIsOutside": true,
+  "C_over": "open,closed,closed",
+  "C_releasedOutside": "closed,closed,closed",
+  "C_releasedOver": "closed,closed,closed",
+  "C_clicked": "open,closed,closed",
+  "C_away": "open,closed,closed",
+  "C_events": [
+   "0 pointerenter mouse#1 b0 -> open",
+   "0 pointerdown mouse#1 b1 -> open",
+   "0 pointerleave mouse#1 b1 -> closed",
+   "0 pointerenter mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> closed",
+   "0 pointerdown mouse#1 b1 -> closed",
+   "0 pointerup mouse#1 b0 -> closed",
+   "0 click mouse#1 b0 -> open",
+   "0 pointerleave mouse#1 b0 -> open"
+  ]
+ },
+ "fab1": {
+  "besideIsOutside": true,
+  "C_over": "open,open,closed",
+  "C_releasedOutside": "open,closed,closed",
+  "C_releasedOver": "open,closed,closed",
+  "C_clicked": "open,open,closed",
+  "C_away": "open,open,closed",
+  "C_events": [
+   "1 pointerenter mouse#1 b0 -> open",
+   "1 pointerdown mouse#1 b1 -> open",
+   "1 pointerleave mouse#1 b1 -> closed",
+   "1 pointerenter mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> closed",
+   "1 pointerdown mouse#1 b1 -> closed",
+   "1 pointerup mouse#1 b0 -> closed",
+   "1 click mouse#1 b0 -> open",
+   "1 pointerleave mouse#1 b0 -> open"
+  ]
+ },
+ "fab2": {
+  "besideIsOutside": true,
+  "C_over": "open,open,open",
+  "C_releasedOutside": "open,open,closed",
+  "C_releasedOver": "open,open,closed",
+  "C_clicked": "open,open,open",
+  "C_away": "open,open,open",
+  "C_events": [
+   "2 pointerenter mouse#1 b0 -> open",
+   "2 pointerdown mouse#1 b1 -> open",
+   "2 pointerleave mouse#1 b1 -> closed",
+   "2 pointerenter mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> closed",
+   "2 pointerdown mouse#1 b1 -> closed",
+   "2 pointerup mouse#1 b0 -> closed",
+   "2 click mouse#1 b0 -> open",
+   "2 pointerleave mouse#1 b0 -> open"
+  ]
+ }
+}
+```

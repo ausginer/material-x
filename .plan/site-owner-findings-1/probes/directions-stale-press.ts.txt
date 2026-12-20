@@ -1,0 +1,63 @@
+// The architect's probe of #878 at 1735015eb, after the second recheck: a mouse
+// presses on a FAB, slips off it and releases outside; then the witness's mouse
+// presses beside it, enters with the button held and releases over it.
+// node <file> <engine>, after a build of the site.
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+
+const engine = process.argv[2] ?? 'chromium';
+const server = await serveSite('<slot>/packages/site/dist');
+const browser = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+await page.goto(server.url + 'components/extended-fab/');
+await page.waitForFunction(() => customElements.get('mx-fab'));
+await page.evaluate(() => document.fonts.ready);
+await page.locator('.entry-row').scrollIntoViewIfNeeded();
+await page.evaluate(() => {
+  (window as any).events = [];
+  document.querySelectorAll('.entry-row mx-fab').forEach((fab, index) => {
+    for (const type of ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'click']) {
+      fab.addEventListener(type, (event: any) =>
+        (window as any).events.push(index + ' ' + type + ' ' + (event.pointerType ?? '') + '#' + (event.pointerId ?? '') + ' b' + (event.buttons ?? '') + ' -> ' + fab.getAttribute('extended')));
+    }
+  });
+});
+await page.waitForTimeout(800);
+const fabs = page.locator('.entry-row mx-fab');
+const state = async () => {
+  await page.waitForTimeout(800);
+  return page.evaluate(() => [...document.querySelectorAll('.entry-row mx-fab')].map((f) => f.getAttribute('extended')).join(','));
+};
+const out: Record<string, unknown> = { engine };
+for (const index of [0, 1, 2]) {
+  const box = (await fabs.nth(index).locator('[part="impl"]').boundingBox())!;
+  const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const beside = { x: center.x, y: box.y - 12 };
+  const r: Record<string, unknown> = {};
+  r.besideIsOutside = await page.evaluate(([i, p]: any) => !document.querySelectorAll('.entry-row mx-fab')[i]!.contains(document.elementFromPoint(p.x, p.y)), [index, beside]);
+  await page.evaluate(() => { (window as any).events = []; getSelection()?.removeAllRanges(); });
+  // C: over the FAB, press, slip off with the button held, release outside; then press beside, enter held, release over it.
+  await page.mouse.move(5, 5, { steps: 5 });
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  r.C_over = await state();
+  await page.mouse.down();
+  await page.mouse.move(beside.x, beside.y, { steps: 5 });
+  await page.mouse.up();
+  r.C_releasedOutside = await state();
+  await page.mouse.move(5, 5, { steps: 5 });
+  await page.evaluate(() => getSelection()?.removeAllRanges());
+  await page.mouse.move(beside.x, beside.y, { steps: 5 });
+  await page.mouse.down();
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  await page.mouse.up();
+  r.C_releasedOver = await state();
+  await page.mouse.down(); await page.mouse.up();
+  r.C_clicked = await state();
+  await page.mouse.move(5, 5, { steps: 5 });
+  r.C_away = await state();
+  r.C_events = await page.evaluate(() => (window as any).events);
+  out['fab' + index] = r;
+}
+console.log(JSON.stringify(out, null, 1));
+await browser.close();
+await server.close();

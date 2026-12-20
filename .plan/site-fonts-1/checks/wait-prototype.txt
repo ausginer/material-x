@@ -1,0 +1,213 @@
+# The architect's readings of four throwaway builds of #804's option (d), 2026-12-16, on 4f53bc042
+# (probes/wait-prototype.ts.txt and probes/wait-prototype-page.txt). Each build has the site's own fonts,
+# the wait with a 3 s limit and an indicator. The server answers at once except for what the case holds.
+#   mx       mx-loading-indicator, and a wait that ends when one font fails
+#   ring     a <div> drawn as a ring, and a wait until each font has loaded or failed
+#   mxsvg    mx with that wait, an undrawn <svg> beside the element, and opacity: 0 on the page
+#   ringsvg  the ring as an <svg>, with opacity: 0 on the page
+# Times are in ms from the navigation. shown: the first frame without the wait. loaderFrom and
+# loaderUntil: the first and the last frame that draw the indicator. definedIn: the frames in which the
+# indicator was a defined element (a <div> and an <svg> always are). move: the largest move in px of an
+# element of <main> in the first 900px after "shown". display: a test line's width, 1881 in Roboto Flex
+# (1753 in WebKit), 1684 in Arial and 1590 in Roboto.
+#
+# What they say:
+# - WebKit draws no frame during the wait in mx and ring: no indicator, and with the fonts after 5 s the
+#   page appears at 5.1 s and not at the limit. With an <svg> in the page it draws from about 250 ms, and
+#   the limit holds. Its count of pixels against the surface isn't usable, because its first pixel, which
+#   the count takes as the surface, has another colour. Its images show the indicator alone.
+# - With one file missing, mx ends the wait at once and Home jumps by 41px. The others wait.
+# - The 105 and 357 pixels outside the indicator in mx and ring are the bars of selected tabs, which have
+#   visibility: visible in their own roots. opacity: 0 on the page removes them.
+# - mx-loading-indicator is drawn and turns before it is defined, in each engine (definedIn 0).
+#
+# HTML gzipped, over the 85 pages, against the pages at 4f53bc042, min/median/max in bytes:
+#   ringsvg 1895/1938/2014, of which the fonts and the wait are all but about 200
+#   mxsvg   6233/6273/6360, of which the element's serialized root is 4434/4497/4553
+# The scripts that Home loads first, gzipped: 9,636 bytes, and 13,992 with mx-loading-indicator.
+# Google's files for the pages' families: 22, of 556,184 bytes together. The spec pages' notice has two
+# brackets, U+27E8 and U+27E9, that Google keeps in a file of 41,348 bytes, which those pages also load today.
+
+mx | chromium | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 917/105 | pixels that change in 170 ms or more 321/0 | {"shown":2547,"loaderFrom":373,"loaderUntil":2522,"boxes":"182,426,48,48","definedIn":"0/130","move":0,"display":1881,"attribute":null}
+mx | chromium | / 412 | fonts after 5 s | {"shown":3042,"loaderFrom":317,"loaderUntil":3000,"boxes":"182,426,48,48","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+mx | chromium | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":124,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":-40.7,"display":1590,"attribute":null}
+mx | chromium | / 412 | the other subsets after 1.5 s | {"shown":66,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mx | chromium | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | chromium | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 916/357 | pixels that change in 170 ms or more 318/0 | {"shown":2548,"loaderFrom":360,"loaderUntil":2537,"boxes":"616,426,48,48","definedIn":"0/131","move":0,"display":1881,"attribute":null}
+mx | chromium | /get-started/ 1280 | fonts after 5 s | {"shown":3034,"loaderFrom":340,"loaderUntil":3007,"boxes":"616,426,48,48","definedIn":"161/161","move":0,"display":1684,"attribute":null}
+mx | chromium | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":126,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":-1,"display":1590,"attribute":null}
+mx | chromium | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":44,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mx | chromium | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | chromium | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 918/0 | pixels that change in 170 ms or more 310/0 | {"shown":2590,"loaderFrom":402,"loaderUntil":2571,"boxes":"616,426,48,48","definedIn":"0/130","move":0,"display":1881,"attribute":null}
+mx | chromium | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3048,"loaderFrom":325,"loaderUntil":3008,"boxes":"616,426,48,48","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+mx | chromium | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":132,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1590,"attribute":null}
+mx | chromium | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":82,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mx | chromium | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | firefox | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 758/103 | pixels that change in 170 ms or more 136/0 | {"shown":2803,"loaderFrom":486,"loaderUntil":2775,"boxes":"182,426,48,48","definedIn":"0/138","move":0,"display":1881,"attribute":null}
+mx | firefox | / 412 | fonts after 5 s | {"shown":3049,"loaderFrom":231,"loaderUntil":3014,"boxes":"182,426,48,48","definedIn":"168/168","move":0,"display":1684,"attribute":null}
+mx | firefox | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":50,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":-40.7,"display":1590,"attribute":null}
+mx | firefox | / 412 | the other subsets after 1.5 s | {"shown":125,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mx | firefox | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | firefox | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 750/355 | pixels that change in 170 ms or more 145/0 | {"shown":2559,"loaderFrom":240,"loaderUntil":2522,"boxes":"616,426,48,48","definedIn":"0/137","move":0,"display":1881,"attribute":null}
+mx | firefox | /get-started/ 1280 | fonts after 5 s | {"shown":3039,"loaderFrom":243,"loaderUntil":3009,"boxes":"616,426,48,48","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+mx | firefox | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":75,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1590,"attribute":null}
+mx | firefox | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":81,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mx | firefox | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | firefox | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 749/0 | pixels that change in 170 ms or more 138/0 | {"shown":2557,"loaderFrom":233,"loaderUntil":2515,"boxes":"616,426,48,48","definedIn":"0/138","move":0,"display":1881,"attribute":null}
+mx | firefox | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3043,"loaderFrom":237,"loaderUntil":3004,"boxes":"616,426,48,48","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+mx | firefox | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":97,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":3.5,"display":1590,"attribute":null}
+mx | firefox | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":150,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mx | firefox | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | webkit | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/368495 | pixels that change in 170 ms or more 0/0 | {"shown":null,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mx | webkit | / 412 | fonts after 5 s | {"shown":5101,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1684,"attribute":null}
+mx | webkit | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":63,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":-40.7,"display":1590,"attribute":null}
+mx | webkit | / 412 | the other subsets after 1.5 s | {"shown":73,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mx | webkit | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | webkit | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/1149695 | pixels that change in 170 ms or more 0/0 | {"shown":null,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mx | webkit | /get-started/ 1280 | fonts after 5 s | {"shown":5058,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1684,"attribute":null}
+mx | webkit | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":108,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":-1,"display":1590,"attribute":null}
+mx | webkit | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":104,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mx | webkit | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mx | webkit | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/1149695 | pixels that change in 170 ms or more 0/0 | {"shown":null,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mx | webkit | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":5110,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1684,"attribute":null}
+mx | webkit | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":126,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":-1.5,"display":1590,"attribute":null}
+mx | webkit | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":95,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mx | webkit | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+
+ring | chromium | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 655/105 | pixels that change in 170 ms or more 764/0 | {"shown":2595,"loaderFrom":316,"loaderUntil":2533,"boxes":"9 boxes of the turning ring","definedIn":"134/134","move":0,"display":1881,"attribute":null}
+ring | chromium | / 412 | fonts after 5 s | {"shown":3042,"loaderFrom":324,"loaderUntil":3007,"boxes":"9 boxes of the turning ring","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+ring | chromium | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1245,"loaderFrom":349,"loaderUntil":1215,"boxes":"8 boxes of the turning ring","definedIn":"53/53","move":0,"display":1590,"attribute":null}
+ring | chromium | / 412 | the other subsets after 1.5 s | {"shown":67,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ring | chromium | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | chromium | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 655/357 | pixels that change in 170 ms or more 760/0 | {"shown":2536,"loaderFrom":325,"loaderUntil":2508,"boxes":"9 boxes of the turning ring","definedIn":"132/132","move":0,"display":1881,"attribute":null}
+ring | chromium | /get-started/ 1280 | fonts after 5 s | {"shown":3054,"loaderFrom":326,"loaderUntil":3009,"boxes":"9 boxes of the turning ring","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+ring | chromium | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1238,"loaderFrom":329,"loaderUntil":1212,"boxes":"8 boxes of the turning ring","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+ring | chromium | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":50,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ring | chromium | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | chromium | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 655/0 | pixels that change in 170 ms or more 761/0 | {"shown":2561,"loaderFrom":331,"loaderUntil":2514,"boxes":"9 boxes of the turning ring","definedIn":"132/132","move":0,"display":1881,"attribute":null}
+ring | chromium | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3053,"loaderFrom":329,"loaderUntil":3012,"boxes":"9 boxes of the turning ring","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+ring | chromium | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1240,"loaderFrom":332,"loaderUntil":1215,"boxes":"9 boxes of the turning ring","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+ring | chromium | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":71,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ring | chromium | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | firefox | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 535/103 | pixels that change in 170 ms or more 503/0 | {"shown":2759,"loaderFrom":438,"loaderUntil":2721,"boxes":"13 boxes of the turning ring","definedIn":"138/138","move":0,"display":1881,"attribute":null}
+ring | firefox | / 412 | fonts after 5 s | {"shown":3050,"loaderFrom":258,"loaderUntil":3008,"boxes":"13 boxes of the turning ring","definedIn":"166/166","move":0,"display":1684,"attribute":null}
+ring | firefox | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1264,"loaderFrom":242,"loaderUntil":1224,"boxes":"11 boxes of the turning ring","definedIn":"60/60","move":0,"display":1590,"attribute":null}
+ring | firefox | / 412 | the other subsets after 1.5 s | {"shown":75,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ring | firefox | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | firefox | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 534/355 | pixels that change in 170 ms or more 534/0 | {"shown":2556,"loaderFrom":239,"loaderUntil":2522,"boxes":"13 boxes of the turning ring","definedIn":"137/137","move":0,"display":1881,"attribute":null}
+ring | firefox | /get-started/ 1280 | fonts after 5 s | {"shown":3054,"loaderFrom":249,"loaderUntil":3017,"boxes":"11 boxes of the turning ring","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+ring | firefox | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1244,"loaderFrom":239,"loaderUntil":1221,"boxes":"12 boxes of the turning ring","definedIn":"60/60","move":0,"display":1590,"attribute":null}
+ring | firefox | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":90,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ring | firefox | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | firefox | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 533/0 | pixels that change in 170 ms or more 478/0 | {"shown":2589,"loaderFrom":251,"loaderUntil":2534,"boxes":"11 boxes of the turning ring","definedIn":"138/138","move":0,"display":1881,"attribute":null}
+ring | firefox | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3058,"loaderFrom":250,"loaderUntil":3016,"boxes":"13 boxes of the turning ring","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+ring | firefox | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1251,"loaderFrom":253,"loaderUntil":1219,"boxes":"10 boxes of the turning ring","definedIn":"59/59","move":0,"display":1590,"attribute":null}
+ring | firefox | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":85,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ring | firefox | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | webkit | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/368495 | pixels that change in 170 ms or more 0/0 | {"shown":null,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ring | webkit | / 412 | fonts after 5 s | {"shown":5101,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1684,"attribute":null}
+ring | webkit | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1321,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1590,"attribute":null}
+ring | webkit | / 412 | the other subsets after 1.5 s | {"shown":63,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ring | webkit | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | webkit | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/1149695 | pixels that change in 170 ms or more 0/0 | {"shown":null,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ring | webkit | /get-started/ 1280 | fonts after 5 s | {"shown":5038,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1684,"attribute":null}
+ring | webkit | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1244,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1590,"attribute":null}
+ring | webkit | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":66,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ring | webkit | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ring | webkit | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/1149695 | pixels that change in 170 ms or more 0/0 | {"shown":null,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ring | webkit | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":5129,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1684,"attribute":null}
+ring | webkit | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1288,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1590,"attribute":null}
+ring | webkit | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":103,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ring | webkit | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+
+mxsvg | chromium | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 920/0 | pixels that change in 170 ms or more 321/0 | {"shown":2565,"loaderFrom":388,"loaderUntil":2521,"boxes":"182,426,48,48","definedIn":"0/129","move":0,"display":1881,"attribute":null}
+mxsvg | chromium | / 412 | fonts after 5 s | {"shown":3043,"loaderFrom":322,"loaderUntil":3005,"boxes":"182,426,48,48","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+mxsvg | chromium | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1239,"loaderFrom":323,"loaderUntil":1206,"boxes":"182,426,48,48","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+mxsvg | chromium | / 412 | the other subsets after 1.5 s | {"shown":57,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mxsvg | chromium | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | chromium | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 920/0 | pixels that change in 170 ms or more 321/0 | {"shown":2549,"loaderFrom":373,"loaderUntil":2534,"boxes":"616,426,48,48","definedIn":"0/130","move":0,"display":1881,"attribute":null}
+mxsvg | chromium | /get-started/ 1280 | fonts after 5 s | {"shown":3044,"loaderFrom":337,"loaderUntil":3003,"boxes":"616,426,48,48","definedIn":"161/161","move":0,"display":1684,"attribute":null}
+mxsvg | chromium | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1234,"loaderFrom":335,"loaderUntil":1217,"boxes":"616,426,48,48","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+mxsvg | chromium | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":53,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mxsvg | chromium | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | chromium | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 918/0 | pixels that change in 170 ms or more 314/0 | {"shown":2574,"loaderFrom":389,"loaderUntil":2521,"boxes":"616,426,48,48","definedIn":"0/129","move":0,"display":1881,"attribute":null}
+mxsvg | chromium | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3066,"loaderFrom":368,"loaderUntil":3018,"boxes":"616,426,48,48","definedIn":"160/160","move":0,"display":1684,"attribute":null}
+mxsvg | chromium | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1253,"loaderFrom":327,"loaderUntil":1209,"boxes":"616,426,48,48","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+mxsvg | chromium | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":75,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mxsvg | chromium | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | firefox | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 758/0 | pixels that change in 170 ms or more 135/0 | {"shown":2790,"loaderFrom":463,"loaderUntil":2746,"boxes":"182,426,48,48","definedIn":"0/138","move":0,"display":1881,"attribute":null}
+mxsvg | firefox | / 412 | fonts after 5 s | {"shown":3033,"loaderFrom":250,"loaderUntil":2998,"boxes":"182,426,48,48","definedIn":"166/166","move":0,"display":1684,"attribute":null}
+mxsvg | firefox | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1278,"loaderFrom":253,"loaderUntil":1254,"boxes":"182,426,48,48","definedIn":"61/61","move":0,"display":1590,"attribute":null}
+mxsvg | firefox | / 412 | the other subsets after 1.5 s | {"shown":96,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mxsvg | firefox | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | firefox | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 748/0 | pixels that change in 170 ms or more 144/0 | {"shown":2555,"loaderFrom":234,"loaderUntil":2543,"boxes":"616,426,48,48","definedIn":"0/139","move":0,"display":1881,"attribute":null}
+mxsvg | firefox | /get-started/ 1280 | fonts after 5 s | {"shown":3034,"loaderFrom":237,"loaderUntil":3003,"boxes":"616,426,48,48","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+mxsvg | firefox | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1252,"loaderFrom":238,"loaderUntil":1221,"boxes":"616,426,48,48","definedIn":"60/60","move":0,"display":1590,"attribute":null}
+mxsvg | firefox | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":76,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mxsvg | firefox | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | firefox | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 758/0 | pixels that change in 170 ms or more 143/0 | {"shown":2606,"loaderFrom":262,"loaderUntil":2566,"boxes":"616,426,48,48","definedIn":"0/138","move":0,"display":1881,"attribute":null}
+mxsvg | firefox | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3047,"loaderFrom":257,"loaderUntil":3007,"boxes":"616,426,48,48","definedIn":"166/166","move":0,"display":1684,"attribute":null}
+mxsvg | firefox | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1263,"loaderFrom":243,"loaderUntil":1244,"boxes":"616,426,48,48","definedIn":"60/60","move":0,"display":1590,"attribute":null}
+mxsvg | firefox | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":138,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+mxsvg | firefox | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | webkit | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/368495 | pixels that change in 170 ms or more 187/0 | {"shown":2639,"loaderFrom":246,"loaderUntil":2500,"boxes":"182,426,48,48","definedIn":"0/127","move":0,"display":1753,"attribute":null}
+mxsvg | webkit | / 412 | fonts after 5 s | {"shown":3131,"loaderFrom":269,"loaderUntil":3008,"boxes":"182,426,48,48","definedIn":"165/165","move":0,"display":1684,"attribute":null}
+mxsvg | webkit | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1395,"loaderFrom":271,"loaderUntil":1205,"boxes":"182,426,48,48","definedIn":"59/59","move":0,"display":1590,"attribute":null}
+mxsvg | webkit | / 412 | the other subsets after 1.5 s | {"shown":66,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mxsvg | webkit | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | webkit | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/1149695 | pixels that change in 170 ms or more 161/0 | {"shown":2579,"loaderFrom":238,"loaderUntil":2507,"boxes":"616,426,48,48","definedIn":"0/139","move":0,"display":1753,"attribute":null}
+mxsvg | webkit | /get-started/ 1280 | fonts after 5 s | {"shown":3058,"loaderFrom":254,"loaderUntil":3006,"boxes":"616,426,48,48","definedIn":"171/171","move":0,"display":1684,"attribute":null}
+mxsvg | webkit | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1247,"loaderFrom":253,"loaderUntil":1202,"boxes":"616,426,48,48","definedIn":"59/59","move":0,"display":1590,"attribute":null}
+mxsvg | webkit | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":63,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mxsvg | webkit | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+mxsvg | webkit | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2304/1149695 | pixels that change in 170 ms or more 173/0 | {"shown":2776,"loaderFrom":262,"loaderUntil":2514,"boxes":"616,426,48,48","definedIn":"0/132","move":0,"display":1753,"attribute":null}
+mxsvg | webkit | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3075,"loaderFrom":254,"loaderUntil":3005,"boxes":"616,426,48,48","definedIn":"0/171","move":0,"display":1684,"attribute":null}
+mxsvg | webkit | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1281,"loaderFrom":241,"loaderUntil":1204,"boxes":"616,426,48,48","definedIn":"60/60","move":0,"display":1590,"attribute":null}
+mxsvg | webkit | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":88,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+mxsvg | webkit | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+
+ringsvg | chromium | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 581/0 | pixels that change in 170 ms or more 672/0 | {"shown":2548,"loaderFrom":319,"loaderUntil":2519,"boxes":"9 boxes of the turning ring","definedIn":"133/133","move":0,"display":1881,"attribute":null}
+ringsvg | chromium | / 412 | fonts after 5 s | {"shown":3063,"loaderFrom":331,"loaderUntil":3014,"boxes":"9 boxes of the turning ring","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+ringsvg | chromium | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1249,"loaderFrom":324,"loaderUntil":1208,"boxes":"9 boxes of the turning ring","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+ringsvg | chromium | / 412 | the other subsets after 1.5 s | {"shown":59,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ringsvg | chromium | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | chromium | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 589/0 | pixels that change in 170 ms or more 689/0 | {"shown":2538,"loaderFrom":334,"loaderUntil":2517,"boxes":"9 boxes of the turning ring","definedIn":"132/132","move":0,"display":1881,"attribute":null}
+ringsvg | chromium | /get-started/ 1280 | fonts after 5 s | {"shown":3047,"loaderFrom":322,"loaderUntil":3006,"boxes":"9 boxes of the turning ring","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+ringsvg | chromium | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1230,"loaderFrom":330,"loaderUntil":1213,"boxes":"9 boxes of the turning ring","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+ringsvg | chromium | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":56,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ringsvg | chromium | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | chromium | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 588/0 | pixels that change in 170 ms or more 677/0 | {"shown":2570,"loaderFrom":334,"loaderUntil":2516,"boxes":"9 boxes of the turning ring","definedIn":"132/132","move":0,"display":1881,"attribute":null}
+ringsvg | chromium | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3053,"loaderFrom":329,"loaderUntil":3011,"boxes":"9 boxes of the turning ring","definedIn":"162/162","move":0,"display":1684,"attribute":null}
+ringsvg | chromium | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1235,"loaderFrom":327,"loaderUntil":1210,"boxes":"9 boxes of the turning ring","definedIn":"54/54","move":0,"display":1590,"attribute":null}
+ringsvg | chromium | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":73,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ringsvg | chromium | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | firefox | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 467/0 | pixels that change in 170 ms or more 404/0 | {"shown":2811,"loaderFrom":490,"loaderUntil":2771,"boxes":"11 boxes of the turning ring","definedIn":"138/138","move":0,"display":1881,"attribute":null}
+ringsvg | firefox | / 412 | fonts after 5 s | {"shown":3037,"loaderFrom":234,"loaderUntil":2999,"boxes":"13 boxes of the turning ring","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+ringsvg | firefox | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1263,"loaderFrom":262,"loaderUntil":1229,"boxes":"11 boxes of the turning ring","definedIn":"59/59","move":0,"display":1590,"attribute":null}
+ringsvg | firefox | / 412 | the other subsets after 1.5 s | {"shown":130,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ringsvg | firefox | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | firefox | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 464/0 | pixels that change in 170 ms or more 420/0 | {"shown":2597,"loaderFrom":273,"loaderUntil":2556,"boxes":"12 boxes of the turning ring","definedIn":"135/135","move":0,"display":1881,"attribute":null}
+ringsvg | firefox | /get-started/ 1280 | fonts after 5 s | {"shown":3040,"loaderFrom":262,"loaderUntil":3011,"boxes":"10 boxes of the turning ring","definedIn":"166/166","move":0,"display":1684,"attribute":null}
+ringsvg | firefox | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1249,"loaderFrom":263,"loaderUntil":1241,"boxes":"11 boxes of the turning ring","definedIn":"59/59","move":0,"display":1590,"attribute":null}
+ringsvg | firefox | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":114,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ringsvg | firefox | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | firefox | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 469/0 | pixels that change in 170 ms or more 401/0 | {"shown":2578,"loaderFrom":260,"loaderUntil":2526,"boxes":"12 boxes of the turning ring","definedIn":"136/136","move":0,"display":1881,"attribute":null}
+ringsvg | firefox | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3064,"loaderFrom":267,"loaderUntil":3017,"boxes":"12 boxes of the turning ring","definedIn":"166/166","move":0,"display":1684,"attribute":null}
+ringsvg | firefox | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1273,"loaderFrom":252,"loaderUntil":1258,"boxes":"10 boxes of the turning ring","definedIn":"61/61","move":0,"display":1590,"attribute":null}
+ringsvg | firefox | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":112,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1881,"attribute":null}
+ringsvg | firefox | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | webkit | / 412 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 4489/366310 | pixels that change in 170 ms or more 451/0 | {"shown":2749,"loaderFrom":260,"loaderUntil":2635,"boxes":"30 boxes of the turning ring","definedIn":"128/128","move":0,"display":1753,"attribute":null}
+ringsvg | webkit | / 412 | fonts after 5 s | {"shown":3131,"loaderFrom":264,"loaderUntil":3007,"boxes":"31 boxes of the turning ring","definedIn":"167/167","move":0,"display":1684,"attribute":null}
+ringsvg | webkit | / 412 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1365,"loaderFrom":246,"loaderUntil":1298,"boxes":"21 boxes of the turning ring","definedIn":"56/56","move":0,"display":1590,"attribute":null}
+ringsvg | webkit | / 412 | the other subsets after 1.5 s | {"shown":45,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ringsvg | webkit | / 412 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | webkit | /get-started/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2809/1149190 | pixels that change in 170 ms or more 452/0 | {"shown":2544,"loaderFrom":232,"loaderUntil":2503,"boxes":"31 boxes of the turning ring","definedIn":"138/138","move":0,"display":1753,"attribute":null}
+ringsvg | webkit | /get-started/ 1280 | fonts after 5 s | {"shown":3059,"loaderFrom":239,"loaderUntil":2994,"boxes":"23 boxes of the turning ring","definedIn":"172/172","move":0,"display":1684,"attribute":null}
+ringsvg | webkit | /get-started/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1282,"loaderFrom":234,"loaderUntil":1233,"boxes":"25 boxes of the turning ring","definedIn":"62/62","move":0,"display":1590,"attribute":null}
+ringsvg | webkit | /get-started/ 1280 | the other subsets after 1.5 s | {"shown":71,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ringsvg | webkit | /get-started/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible
+ringsvg | webkit | /spec/components/navigation-rail/ 1280 | fonts after 2.5 s, scripts after 1.5 s | pixels other than the surface in/outside the indicator 2401/1149598 | pixels that change in 170 ms or more 454/0 | {"shown":2635,"loaderFrom":238,"loaderUntil":2565,"boxes":"26 boxes of the turning ring","definedIn":"137/137","move":0,"display":1753,"attribute":null}
+ringsvg | webkit | /spec/components/navigation-rail/ 1280 | fonts after 5 s | {"shown":3074,"loaderFrom":235,"loaderUntil":3002,"boxes":"31 boxes of the turning ring","definedIn":"173/173","move":0,"display":1684,"attribute":null}
+ringsvg | webkit | /spec/components/navigation-rail/ 1280 | Roboto Flex missing, Roboto after 1.2 s | {"shown":1360,"loaderFrom":237,"loaderUntil":1275,"boxes":"22 boxes of the turning ring","definedIn":"63/63","move":0,"display":1590,"attribute":null}
+ringsvg | webkit | /spec/components/navigation-rail/ 1280 | the other subsets after 1.5 s | {"shown":93,"loaderFrom":null,"loaderUntil":null,"boxes":"","definedIn":"0/0","move":0,"display":1753,"attribute":null}
+ringsvg | webkit | /spec/components/navigation-rail/ 1280 | scripts off, fonts after 1 s | the indicator is none | h1 is visible

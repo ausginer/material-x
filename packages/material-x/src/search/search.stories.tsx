@@ -6,6 +6,8 @@ import '../list/list-link-item.ts';
 import '../list/list.ts';
 import './search-bar.ts';
 import type SearchView from './search-view.ts';
+// oxlint-disable-next-line import/no-duplicates
+import type { SearchViewLayout } from './search-view.ts';
 import './search-view.ts';
 
 const meta: Meta = {
@@ -37,7 +39,7 @@ const ANCHOR_STYLE = `
 `;
 
 type SearchProps = Readonly<{
-  layout?: 'docked';
+  layout?: SearchViewLayout;
 }>;
 
 /**
@@ -123,12 +125,12 @@ function Search({ layout }: SearchProps): JSX.Element {
 }
 
 type PlaygroundArgs = Readonly<{
-  layout: 'full-screen' | 'docked';
+  layout: SearchViewLayout;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
   args: {
-    layout: 'docked',
+    layout: 'full-screen',
   },
   argTypes: {
     layout: {
@@ -136,9 +138,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
       options: ['full-screen', 'docked'],
     },
   },
-  render: ({ layout }) => (
-    <Search layout={layout === 'docked' ? layout : undefined} />
-  ),
+  render: ({ layout }) => <Search layout={layout} />,
 };
 
 export const Docked = (): JSX.Element => <Search layout="docked" />;
