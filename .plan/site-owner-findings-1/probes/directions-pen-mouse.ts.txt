@@ -1,0 +1,31 @@
+import { chromium } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const server = await serveSite('<slot>/packages/site/dist');
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+await page.goto(server.url + 'components/extended-fab/');
+await page.waitForFunction(() => customElements.get('mx-fab'));
+await page.evaluate(() => document.fonts.ready);
+await page.locator('.entry-row').scrollIntoViewIfNeeded();
+await page.evaluate(() => {
+  window.events = [];
+  document.querySelectorAll('.entry-row mx-fab').forEach((fab, index) => {
+    for (const type of ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'click']) {
+      fab.addEventListener(type, (e) => window.events.push(index + ' ' + type + ' ' + (e.pointerType ?? '') + ' b' + (e.buttons ?? '') + ' -> ' + fab.getAttribute('extended')));
+    }
+  });
+});
+const session = await page.context().newCDPSession(page);
+for (const index of [0, 1, 2]) {
+  const b = await page.locator('.entry-row mx-fab').nth(index).locator('[part="impl"]').boundingBox();
+  const c = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  const send = (type, at) => session.send('Input.dispatchMouseEvent', { type, ...at, pointerType: 'pen', button: type === 'mouseMoved' ? 'none' : 'left', buttons: type === 'mousePressed' ? 1 : 0, ...(type === 'mouseMoved' ? {} : { clickCount: 1 }), ...(type === 'mousePressed' ? { force: 0.5 } : {}) });
+  for (let k = 0; k < 2; k++) {
+    await send('mousePressed', c); await send('mouseReleased', c); await page.waitForTimeout(300);
+    await page.evaluate(() => window.events.push('-- away'));
+    await send('mouseMoved', { x: 0, y: 0 }); await page.waitForTimeout(300);
+    await page.evaluate(() => window.events.push('-- state ' + [...document.querySelectorAll('.entry-row mx-fab')].map(f => f.getAttribute('extended')).join(',')));
+  }
+}
+console.log((await page.evaluate(() => window.events)).join('\n'));
+await browser.close(); await server.close();

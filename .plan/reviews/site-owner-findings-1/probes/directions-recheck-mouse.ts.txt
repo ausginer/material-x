@@ -1,0 +1,66 @@
+// The recheck's probe of #878 at 9d7a707c3: a mouse whose entry into a FAB is
+// pressed, and a plain mouse. node <file> <engine>, from the slot's root, after
+// a build of the site.
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+
+const engine = process.argv[2] ?? 'chromium';
+const server = await serveSite('<slot>/packages/site/dist');
+const browser = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+await page.goto(server.url + 'components/extended-fab/');
+await page.waitForFunction(() => customElements.get('mx-fab'));
+await page.evaluate(() => document.fonts.ready);
+await page.locator('.entry-row').scrollIntoViewIfNeeded();
+await page.evaluate(() => {
+  (window as any).events = [];
+  document.querySelectorAll('.entry-row mx-fab').forEach((fab, index) => {
+    for (const type of ['pointerenter', 'pointerleave', 'pointerdown', 'click']) {
+      fab.addEventListener(type, (event: any) =>
+        (window as any).events.push(index + ' ' + type + ' ' + (event.pointerType ?? '') + ' buttons ' + (event.buttons ?? '')));
+    }
+  });
+});
+await page.waitForTimeout(800);
+const fabs = page.locator('.entry-row mx-fab');
+const state = async () => {
+  await page.waitForTimeout(800);
+  return page.evaluate(() => [...document.querySelectorAll('.entry-row mx-fab')].map((f) => f.getAttribute('extended')).join(','));
+};
+const out: Record<string, unknown> = { engine };
+const box = (await fabs.nth(1).locator('[part="impl"]').boundingBox())!;
+const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+const row = (await page.locator('.entry-row').boundingBox())!;
+const outside = { x: center.x, y: row.y - 30 };
+out.outsideIs = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.outerHTML.slice(0, 80), outside);
+
+// A plain mouse: over the Left FAB, a click, away.
+await page.mouse.move(5, 5);
+await page.mouse.move(center.x, center.y, { steps: 5 });
+out.plainOver = await state();
+await page.mouse.down(); await page.mouse.up();
+out.plainClicked = await state();
+await page.mouse.move(5, 5, { steps: 5 });
+out.plainAway = await state();
+
+// A mouse pressed outside the Left FAB, dragged onto it and released there.
+await page.evaluate(() => { (window as any).events = []; getSelection()?.removeAllRanges(); });
+await page.mouse.move(outside.x, outside.y, { steps: 5 });
+await page.mouse.down();
+await page.mouse.move(center.x, center.y, { steps: 5 });
+await page.mouse.up();
+out.draggedInReleased = await state();
+await page.mouse.down(); await page.mouse.up();
+out.thenClicked = await state();
+await page.mouse.move(5, 5, { steps: 5 });
+out.thenAway = await state();
+await page.mouse.move(center.x, center.y, { steps: 5 });
+out.overAgain = await state();
+await page.mouse.down(); await page.mouse.up();
+out.clickedAgain = await state();
+await page.mouse.move(5, 5, { steps: 5 });
+out.awayAgain = await state();
+out.events = await page.evaluate(() => (window as any).events);
+console.log(JSON.stringify(out, null, 1));
+await browser.close();
+await server.close();

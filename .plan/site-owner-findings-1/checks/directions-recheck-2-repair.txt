@@ -1,0 +1,3256 @@
+The second repair of recheck-1 and #853 r3's row of a mouse released over a button, on repo/site-fab-directions-1 at 68291d87b (ad69f7f7e merged
+with origin/main at 687fd89a5), with the repair in the working tree. Read by the implementer on 2026-12-20 in slot k, with Playwright's Chromium,
+Firefox and WebKit. For each mutation: its diff, a fresh build of the site (aube exec just build) unless the source is the previous mutation's, then
+the file's #853 rows (-t '#853') in each engine named, through probes/directions-engine.config.ts.txt with SITE_ENGINE set to the engine and
+vitest's diff expanded (diff: { expand: true }), so each failing object names its FAB and its way. Each output is the last 120 lines; the summary
+under each mutation lists, from the whole output, each FAB and way whose fields read false.
+
+## Unmutated, on the repair's build
+
+### chromium
+
+Fields false: none
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed | 132 skipped (139)
+   Start at  10:33:02
+   Duration  90.55s (tests 98%, import 2%)
+```
+
+### firefox
+
+Fields false: none
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 134 skipped (139)
+   Start at  10:34:32
+   Duration  83.90s (tests 97%, import 2%)
+```
+
+### webkit
+
+Fields false: none
+
+```text
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 134 skipped (139)
+   Start at  10:35:57
+   Duration  94.02s (tests 97%, import 3%)
+```
+
+## S6: unfolding.ts as at 6852e3ae5
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index b5caac2f4..be3484574 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -75,4 +75,4 @@ export function setUpUnfolding(document: Document): void {
+       togglesOnClick = false;
+     });
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 7f6e0778c..2e5980ce6 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3074,7 +3074,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+     );
+   }
+ 
+-  it('should open each FAB after a mouse that pressed beside it is released over it, and close it after the mouse leaves, with a click between', async () => {
++  /**
++   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
++   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
++   * and back, and `outside` presses on it, moves off and releases outside it,
++   * then presses beside it and moves onto it.
++   */
++  const RELEASES = ['beside', 'slip', 'outside'] as const;
++
++  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {
+       path: 'components/extended-fab/',
+       hasTouch: false,
+@@ -3095,6 +3103,8 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           .boundingBox())!;
+         const center = { x: x + width / 2, y: y + height / 2 };
+         const beside = { x: center.x, y: y - 12 };
++        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
++          page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+           await page.waitForTimeout(800);
+@@ -3109,6 +3119,24 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           await page.mouse.move(0, 0, { steps: 5 });
+           return await settle();
+         };
++        /** Brings the mouse onto the FAB with its button held, by `way`. */
++        const holdOver = async (way: (typeof RELEASES)[number]) => {
++          if (way === 'beside') {
++            await moveTo(beside);
++            await page.mouse.down();
++          } else {
++            await moveTo(center);
++            await page.mouse.down();
++            await moveTo(beside);
++
++            if (way === 'outside') {
++              await page.mouse.up();
++              await page.mouse.down();
++            }
++          }
++
++          await moveTo(center);
++        };
+ 
+         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+         const before = await settle();
+@@ -3120,93 +3148,98 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+               [at]!.contains(document.elementFromPoint(point.x, point.y)),
+           [ENTRY_FABS, index, beside] as const,
+         );
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(beside.x, beside.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.down();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const stop = await watch(page, index);
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.up();
+-        // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-        const released = await settle();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const frames = await stop();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clicked = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const left = await leave();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clickedAgain = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const leftAgain = await leave();
+         const staying = Object.values(STAYING[side]);
+-        const [grownWidth, grownHeight] = [2, 3].map(
+-          (at) => released.box[at]! - before.box[at]!,
+-        );
+-        /** The FAB is open as it is after the release. */
+-        const isOpen = ({ box, icon, label, others }: Reading) =>
+-          isSame(box, released.box) &&
+-          isSame(icon, before.icon) &&
+-          label[2] > 0 &&
+-          label[3] > 0 &&
+-          isSame(others.flat(), before.others.flat());
+         /** The FAB is closed as it was before, and nothing else has moved. */
+         const isClosed = ({ box, others }: Reading) =>
+           isSame(box, before.box) &&
+           isSame(others.flat(), before.others.flat());
+ 
+-        results.push({
+-          side,
+-          pressedBeside,
+-          grows:
+-            side === 'down'
+-              ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+-              : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+-          staysAtItsEdges: [released.box, ...frames].every((box) => {
+-            const at = box.length === 4 ? edges(box as Box) : box;
+-            return staying.every(
+-              (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+-            );
+-          }),
+-          iconDrift:
+-            Math.max(
+-              Math.hypot(
+-                released.icon[0] - before.icon[0],
+-                released.icon[1] - before.icon[1],
+-              ),
+-              ...frames.map((frame) => frame[4]!),
+-            ) <= 0.5,
+-          openAfterRelease: isOpen(released),
+-          openAfterClick: isOpen(clicked),
+-          closedAfterLeaving: isClosed(left),
+-          openAfterHoverAndClick: isOpen(clickedAgain),
+-          closedAfterLeavingAgain: isClosed(leftAgain),
+-        });
++        for (const way of RELEASES) {
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await holdOver(way);
++          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
++          await page.waitForTimeout(800);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const stop = await watch(page, index);
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await page.mouse.up();
++          // oxlint-disable-next-line no-await-in-loop -- read after it settles
++          const released = await settle();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const frames = await stop();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clicked = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const left = await leave();
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await moveTo(center);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clickedAgain = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const leftAgain = await leave();
++          const [grownWidth, grownHeight] = [2, 3].map(
++            (at) => released.box[at]! - before.box[at]!,
++          );
++          /** The FAB is open as it is after the release. */
++          const isOpen = ({ box, icon, label, others }: Reading) =>
++            isSame(box, released.box) &&
++            isSame(icon, before.icon) &&
++            label[2] > 0 &&
++            label[3] > 0 &&
++            isSame(others.flat(), before.others.flat());
++
++          results.push({
++            side,
++            way,
++            pressedBeside,
++            grows:
++              side === 'down'
++                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
++                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
++            staysAtItsEdges: [released.box, ...frames].every((box) => {
++              const at = box.length === 4 ? edges(box as Box) : box;
++              return staying.every(
++                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
++              );
++            }),
++            iconDrift:
++              Math.max(
++                Math.hypot(
++                  released.icon[0] - before.icon[0],
++                  released.icon[1] - before.icon[1],
++                ),
++                ...frames.map((frame) => frame[4]!),
++              ) <= 0.5,
++            openAfterRelease: isOpen(released),
++            openAfterClick: isOpen(clicked),
++            closedAfterLeaving: isClosed(left),
++            openAfterHoverAndClick: isOpen(clickedAgain),
++            closedAfterLeavingAgain: isClosed(leftAgain),
++          });
++        }
+       }
+ 
+       expect(results).toEqual(
+-        (['right', 'left', 'down'] as const).map((side) => ({
+-          side,
+-          pressedBeside: true,
+-          grows: true,
+-          staysAtItsEdges: true,
+-          iconDrift: true,
+-          openAfterRelease: true,
+-          openAfterClick: true,
+-          closedAfterLeaving: true,
+-          openAfterHoverAndClick: true,
+-          closedAfterLeavingAgain: true,
+-        })),
++        (['right', 'left', 'down'] as const).flatMap((side) =>
++          RELEASES.map((way) => ({
++            side,
++            way,
++            pressedBeside: true,
++            grows: true,
++            staysAtItsEdges: true,
++            iconDrift: true,
++            openAfterRelease: true,
++            openAfterClick: true,
++            closedAfterLeaving: true,
++            openAfterHoverAndClick: true,
++            closedAfterLeavingAgain: true,
++          })),
++        ),
+       );
+     } finally {
+       await page.context().close();
+     }
+-  }, 60_000);
++  }, 120_000);
+ });
+ 
+ describe("#851: a component page's tables fit from 600px", () => {```
+
+The build's exit code: 0
+
+### chromium
+
+Fields false: right/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; right/outside: openAfterClick; left/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/outside: openAfterClick; down/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/outside: openAfterClick
+
+```text
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  10:38:44
+   Duration  91.46s (tests 98%, import 2%)
+```
+
+### firefox
+
+Fields false: right/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; right/outside: openAfterClick; left/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/outside: openAfterClick; down/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/outside: openAfterClick
+
+```text
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:40:16
+   Duration  76.61s (tests 99%, import 1%)
+```
+
+### webkit
+
+Fields false: right/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; right/outside: openAfterClick; left/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/outside: openAfterClick; down/slip: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/outside: openAfterClick
+
+```text
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:41:33
+   Duration  78.70s (tests 98%, import 2%)
+```
+
+## S6 with the second way removed from the row
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index b5caac2f4..be3484574 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -75,4 +75,4 @@ export function setUpUnfolding(document: Document): void {
+       togglesOnClick = false;
+     });
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 7f6e0778c..15308ada2 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3074,7 +3074,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+     );
+   }
+ 
+-  it('should open each FAB after a mouse that pressed beside it is released over it, and close it after the mouse leaves, with a click between', async () => {
++  /**
++   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
++   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
++   * and back, and `outside` presses on it, moves off and releases outside it,
++   * then presses beside it and moves onto it.
++   */
++  const RELEASES = ['beside', 'outside'] as const;
++
++  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {
+       path: 'components/extended-fab/',
+       hasTouch: false,
+@@ -3095,6 +3103,8 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           .boundingBox())!;
+         const center = { x: x + width / 2, y: y + height / 2 };
+         const beside = { x: center.x, y: y - 12 };
++        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
++          page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+           await page.waitForTimeout(800);
+@@ -3109,6 +3119,24 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           await page.mouse.move(0, 0, { steps: 5 });
+           return await settle();
+         };
++        /** Brings the mouse onto the FAB with its button held, by `way`. */
++        const holdOver = async (way: (typeof RELEASES)[number]) => {
++          if (way === 'beside') {
++            await moveTo(beside);
++            await page.mouse.down();
++          } else {
++            await moveTo(center);
++            await page.mouse.down();
++            await moveTo(beside);
++
++            if (way === 'outside') {
++              await page.mouse.up();
++              await page.mouse.down();
++            }
++          }
++
++          await moveTo(center);
++        };
+ 
+         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+         const before = await settle();
+@@ -3120,93 +3148,98 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+               [at]!.contains(document.elementFromPoint(point.x, point.y)),
+           [ENTRY_FABS, index, beside] as const,
+         );
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(beside.x, beside.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.down();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const stop = await watch(page, index);
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.up();
+-        // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-        const released = await settle();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const frames = await stop();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clicked = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const left = await leave();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clickedAgain = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const leftAgain = await leave();
+         const staying = Object.values(STAYING[side]);
+-        const [grownWidth, grownHeight] = [2, 3].map(
+-          (at) => released.box[at]! - before.box[at]!,
+-        );
+-        /** The FAB is open as it is after the release. */
+-        const isOpen = ({ box, icon, label, others }: Reading) =>
+-          isSame(box, released.box) &&
+-          isSame(icon, before.icon) &&
+-          label[2] > 0 &&
+-          label[3] > 0 &&
+-          isSame(others.flat(), before.others.flat());
+         /** The FAB is closed as it was before, and nothing else has moved. */
+         const isClosed = ({ box, others }: Reading) =>
+           isSame(box, before.box) &&
+           isSame(others.flat(), before.others.flat());
+ 
+-        results.push({
+-          side,
+-          pressedBeside,
+-          grows:
+-            side === 'down'
+-              ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+-              : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+-          staysAtItsEdges: [released.box, ...frames].every((box) => {
+-            const at = box.length === 4 ? edges(box as Box) : box;
+-            return staying.every(
+-              (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+-            );
+-          }),
+-          iconDrift:
+-            Math.max(
+-              Math.hypot(
+-                released.icon[0] - before.icon[0],
+-                released.icon[1] - before.icon[1],
+-              ),
+-              ...frames.map((frame) => frame[4]!),
+-            ) <= 0.5,
+-          openAfterRelease: isOpen(released),
+-          openAfterClick: isOpen(clicked),
+-          closedAfterLeaving: isClosed(left),
+-          openAfterHoverAndClick: isOpen(clickedAgain),
+-          closedAfterLeavingAgain: isClosed(leftAgain),
+-        });
++        for (const way of RELEASES) {
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await holdOver(way);
++          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
++          await page.waitForTimeout(800);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const stop = await watch(page, index);
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await page.mouse.up();
++          // oxlint-disable-next-line no-await-in-loop -- read after it settles
++          const released = await settle();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const frames = await stop();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clicked = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const left = await leave();
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await moveTo(center);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clickedAgain = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const leftAgain = await leave();
++          const [grownWidth, grownHeight] = [2, 3].map(
++            (at) => released.box[at]! - before.box[at]!,
++          );
++          /** The FAB is open as it is after the release. */
++          const isOpen = ({ box, icon, label, others }: Reading) =>
++            isSame(box, released.box) &&
++            isSame(icon, before.icon) &&
++            label[2] > 0 &&
++            label[3] > 0 &&
++            isSame(others.flat(), before.others.flat());
++
++          results.push({
++            side,
++            way,
++            pressedBeside,
++            grows:
++              side === 'down'
++                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
++                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
++            staysAtItsEdges: [released.box, ...frames].every((box) => {
++              const at = box.length === 4 ? edges(box as Box) : box;
++              return staying.every(
++                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
++              );
++            }),
++            iconDrift:
++              Math.max(
++                Math.hypot(
++                  released.icon[0] - before.icon[0],
++                  released.icon[1] - before.icon[1],
++                ),
++                ...frames.map((frame) => frame[4]!),
++              ) <= 0.5,
++            openAfterRelease: isOpen(released),
++            openAfterClick: isOpen(clicked),
++            closedAfterLeaving: isClosed(left),
++            openAfterHoverAndClick: isOpen(clickedAgain),
++            closedAfterLeavingAgain: isClosed(leftAgain),
++          });
++        }
+       }
+ 
+       expect(results).toEqual(
+-        (['right', 'left', 'down'] as const).map((side) => ({
+-          side,
+-          pressedBeside: true,
+-          grows: true,
+-          staysAtItsEdges: true,
+-          iconDrift: true,
+-          openAfterRelease: true,
+-          openAfterClick: true,
+-          closedAfterLeaving: true,
+-          openAfterHoverAndClick: true,
+-          closedAfterLeavingAgain: true,
+-        })),
++        (['right', 'left', 'down'] as const).flatMap((side) =>
++          RELEASES.map((way) => ({
++            side,
++            way,
++            pressedBeside: true,
++            grows: true,
++            staysAtItsEdges: true,
++            iconDrift: true,
++            openAfterRelease: true,
++            openAfterClick: true,
++            closedAfterLeaving: true,
++            openAfterHoverAndClick: true,
++            closedAfterLeavingAgain: true,
++          })),
++        ),
+       );
+     } finally {
+       await page.context().close();
+     }
+-  }, 60_000);
++  }, 120_000);
+ });
+ 
+ describe("#851: a component page's tables fit from 600px", () => {```
+
+The build's exit code: not rebuilt: the same source as the previous build
+
+### chromium
+
+Fields false: right/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease
+
+```text
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(5) ] to deeply equal [ { side: 'right', …(10) }, …(5) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  10:42:52
+   Duration  74.65s (tests 98%, import 2%)
+```
+
+### firefox
+
+Fields false: right/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease
+
+```text
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(5) ] to deeply equal [ { side: 'right', …(10) }, …(5) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:44:07
+   Duration  62.46s (tests 97%, import 3%)
+```
+
+### webkit
+
+Fields false: right/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease
+
+```text
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: expected [ { side: 'right', …(10) }, …(5) ] to deeply equal [ { side: 'right', …(10) }, …(5) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+      "openAfterClick": true,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:45:10
+   Duration  62.23s (tests 97%, import 3%)
+```
+
+## N1: unfolding.ts as at 9d7a707c3
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index b5caac2f4..f86015446 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -3,7 +3,6 @@
+  * property 3). Each is closed at first. It opens while a pointer that can
+  * hover is over it or while it has the keyboard's focus, and closes after.
+  * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it after a press that began elsewhere hovers.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -15,8 +14,6 @@ export function setUpUnfolding(document: Document): void {
+     // Whether the last press came from a pointer that wasn't hovering over the
+     // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+     let togglesOnClick = false;
+-    // The pointer whose press on the FAB the next `pointerup` can end.
+-    let pressingPointer: number | undefined;
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -49,22 +46,8 @@ export function setUpUnfolding(document: Document): void {
+     });
+     // A touch leaves before its `click`, and in WebKit that `click` reports a
+     // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', ({ pointerId }) => {
++    fab.addEventListener('pointerdown', () => {
+       togglesOnClick = !isHovered;
+-      pressingPointer = pointerId;
+-    });
+-    // A pointer that entered with a button held for a press that began outside
+-    // the FAB, such as a mouse that selects text, is released over it without a
+-    // press on it, and hovers from then on. A pointer that can't hover lifts
+-    // after its own press on the FAB. Another pointer can enter during a press,
+-    // as a mouse follows Chromium's pen, so the press is the pointer's own.
+-    fab.addEventListener('pointerup', ({ pointerId }) => {
+-      if (pointerId !== pressingPointer) {
+-        isHovered = true;
+-        update();
+-      }
+-
+-      pressingPointer = undefined;
+     });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+@@ -75,4 +58,4 @@ export function setUpUnfolding(document: Document): void {
+       togglesOnClick = false;
+     });
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 7f6e0778c..2e5980ce6 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3074,7 +3074,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+     );
+   }
+ 
+-  it('should open each FAB after a mouse that pressed beside it is released over it, and close it after the mouse leaves, with a click between', async () => {
++  /**
++   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
++   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
++   * and back, and `outside` presses on it, moves off and releases outside it,
++   * then presses beside it and moves onto it.
++   */
++  const RELEASES = ['beside', 'slip', 'outside'] as const;
++
++  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {
+       path: 'components/extended-fab/',
+       hasTouch: false,
+@@ -3095,6 +3103,8 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           .boundingBox())!;
+         const center = { x: x + width / 2, y: y + height / 2 };
+         const beside = { x: center.x, y: y - 12 };
++        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
++          page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+           await page.waitForTimeout(800);
+@@ -3109,6 +3119,24 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           await page.mouse.move(0, 0, { steps: 5 });
+           return await settle();
+         };
++        /** Brings the mouse onto the FAB with its button held, by `way`. */
++        const holdOver = async (way: (typeof RELEASES)[number]) => {
++          if (way === 'beside') {
++            await moveTo(beside);
++            await page.mouse.down();
++          } else {
++            await moveTo(center);
++            await page.mouse.down();
++            await moveTo(beside);
++
++            if (way === 'outside') {
++              await page.mouse.up();
++              await page.mouse.down();
++            }
++          }
++
++          await moveTo(center);
++        };
+ 
+         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+         const before = await settle();
+@@ -3120,93 +3148,98 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+               [at]!.contains(document.elementFromPoint(point.x, point.y)),
+           [ENTRY_FABS, index, beside] as const,
+         );
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(beside.x, beside.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.down();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const stop = await watch(page, index);
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.up();
+-        // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-        const released = await settle();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const frames = await stop();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clicked = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const left = await leave();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clickedAgain = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const leftAgain = await leave();
+         const staying = Object.values(STAYING[side]);
+-        const [grownWidth, grownHeight] = [2, 3].map(
+-          (at) => released.box[at]! - before.box[at]!,
+-        );
+-        /** The FAB is open as it is after the release. */
+-        const isOpen = ({ box, icon, label, others }: Reading) =>
+-          isSame(box, released.box) &&
+-          isSame(icon, before.icon) &&
+-          label[2] > 0 &&
+-          label[3] > 0 &&
+-          isSame(others.flat(), before.others.flat());
+         /** The FAB is closed as it was before, and nothing else has moved. */
+         const isClosed = ({ box, others }: Reading) =>
+           isSame(box, before.box) &&
+           isSame(others.flat(), before.others.flat());
+ 
+-        results.push({
+-          side,
+-          pressedBeside,
+-          grows:
+-            side === 'down'
+-              ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+-              : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+-          staysAtItsEdges: [released.box, ...frames].every((box) => {
+-            const at = box.length === 4 ? edges(box as Box) : box;
+-            return staying.every(
+-              (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+-            );
+-          }),
+-          iconDrift:
+-            Math.max(
+-              Math.hypot(
+-                released.icon[0] - before.icon[0],
+-                released.icon[1] - before.icon[1],
+-              ),
+-              ...frames.map((frame) => frame[4]!),
+-            ) <= 0.5,
+-          openAfterRelease: isOpen(released),
+-          openAfterClick: isOpen(clicked),
+-          closedAfterLeaving: isClosed(left),
+-          openAfterHoverAndClick: isOpen(clickedAgain),
+-          closedAfterLeavingAgain: isClosed(leftAgain),
+-        });
++        for (const way of RELEASES) {
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await holdOver(way);
++          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
++          await page.waitForTimeout(800);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const stop = await watch(page, index);
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await page.mouse.up();
++          // oxlint-disable-next-line no-await-in-loop -- read after it settles
++          const released = await settle();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const frames = await stop();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clicked = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const left = await leave();
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await moveTo(center);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clickedAgain = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const leftAgain = await leave();
++          const [grownWidth, grownHeight] = [2, 3].map(
++            (at) => released.box[at]! - before.box[at]!,
++          );
++          /** The FAB is open as it is after the release. */
++          const isOpen = ({ box, icon, label, others }: Reading) =>
++            isSame(box, released.box) &&
++            isSame(icon, before.icon) &&
++            label[2] > 0 &&
++            label[3] > 0 &&
++            isSame(others.flat(), before.others.flat());
++
++          results.push({
++            side,
++            way,
++            pressedBeside,
++            grows:
++              side === 'down'
++                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
++                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
++            staysAtItsEdges: [released.box, ...frames].every((box) => {
++              const at = box.length === 4 ? edges(box as Box) : box;
++              return staying.every(
++                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
++              );
++            }),
++            iconDrift:
++              Math.max(
++                Math.hypot(
++                  released.icon[0] - before.icon[0],
++                  released.icon[1] - before.icon[1],
++                ),
++                ...frames.map((frame) => frame[4]!),
++              ) <= 0.5,
++            openAfterRelease: isOpen(released),
++            openAfterClick: isOpen(clicked),
++            closedAfterLeaving: isClosed(left),
++            openAfterHoverAndClick: isOpen(clickedAgain),
++            closedAfterLeavingAgain: isClosed(leftAgain),
++          });
++        }
+       }
+ 
+       expect(results).toEqual(
+-        (['right', 'left', 'down'] as const).map((side) => ({
+-          side,
+-          pressedBeside: true,
+-          grows: true,
+-          staysAtItsEdges: true,
+-          iconDrift: true,
+-          openAfterRelease: true,
+-          openAfterClick: true,
+-          closedAfterLeaving: true,
+-          openAfterHoverAndClick: true,
+-          closedAfterLeavingAgain: true,
+-        })),
++        (['right', 'left', 'down'] as const).flatMap((side) =>
++          RELEASES.map((way) => ({
++            side,
++            way,
++            pressedBeside: true,
++            grows: true,
++            staysAtItsEdges: true,
++            iconDrift: true,
++            openAfterRelease: true,
++            openAfterClick: true,
++            closedAfterLeaving: true,
++            openAfterHoverAndClick: true,
++            closedAfterLeavingAgain: true,
++          })),
++        ),
+       );
+     } finally {
+       await page.context().close();
+     }
+-  }, 60_000);
++  }, 120_000);
+ });
+ 
+ describe("#851: a component page's tables fit from 600px", () => {```
+
+The build's exit code: 0
+
+### chromium
+
+Fields false: right/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; right/slip: openAfterClick; right/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/slip: openAfterClick; left/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/slip: openAfterClick; down/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease
+
+```text
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  10:47:04
+   Duration  90.85s (tests 99%, import 1%)
+```
+
+### firefox
+
+Fields false: right/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; right/slip: openAfterClick; right/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/slip: openAfterClick; left/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/slip: openAfterClick; down/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease
+
+```text
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:48:35
+   Duration  79.09s (tests 97%, import 3%)
+```
+
+### webkit
+
+Fields false: right/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; right/slip: openAfterClick; right/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; left/slip: openAfterClick; left/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/beside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease; down/slip: openAfterClick; down/outside: closedAfterLeaving,closedAfterLeavingAgain,grows,openAfterClick,openAfterHoverAndClick,openAfterRelease
+
+```text
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "beside",
+    },
+    {
+      "closedAfterLeaving": true,
+      "closedAfterLeavingAgain": true,
+      "grows": true,
+      "iconDrift": true,
+-     "openAfterClick": true,
++     "openAfterClick": false,
+      "openAfterHoverAndClick": true,
+      "openAfterRelease": true,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "slip",
+    },
+    {
+-     "closedAfterLeaving": true,
+-     "closedAfterLeavingAgain": true,
+-     "grows": true,
++     "closedAfterLeaving": false,
++     "closedAfterLeavingAgain": false,
++     "grows": false,
+      "iconDrift": true,
+-     "openAfterClick": true,
+-     "openAfterHoverAndClick": true,
+-     "openAfterRelease": true,
++     "openAfterClick": false,
++     "openAfterHoverAndClick": false,
++     "openAfterRelease": false,
+      "pressedBeside": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+      "way": "outside",
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3222:23
+    3220|       }
+    3221|
+    3222|       expect(results).toEqual(
+       |                       ^
+    3223|         (['right', 'left', 'down'] as const).flatMap((side) =>
+    3224|           RELEASES.map((way) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:49:55
+   Duration  75.70s (tests 99%, import 1%)
+```
+
+## P1: only a touch read as a pointer that can't hover, unfolding.ts as at 1c7e351c6
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index b5caac2f4..5a0a26420 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -1,9 +1,8 @@
+ /**
+  * The extended FABs of an entry's own rows in _Variants_ (`repo:RD-191`
+  * property 3). Each is closed at first. It opens while a pointer that can
+- * hover is over it or while it has the keyboard's focus, and closes after.
+- * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it after a press that began elsewhere hovers.
++ * hover is over it or while it has the keyboard's focus, and closes after. A
++ * touch can't hover, so a press by touch opens it and the next one closes it.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -12,11 +11,9 @@ export function setUpUnfolding(document: Document): void {
+     let isHovered = false;
+     let isFocused = false;
+     let isPressed = false;
+-    // Whether the last press came from a pointer that wasn't hovering over the
+-    // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+-    let togglesOnClick = false;
+-    // The pointer whose press on the FAB the next `pointerup` can end.
+-    let pressingPointer: number | undefined;
++    // The pointer of the last press, which the `click` after it reads. A
++    // keyboard's `click` has none.
++    let pressedBy = '';
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -25,11 +22,8 @@ export function setUpUnfolding(document: Document): void {
+       );
+     };
+ 
+-    // A pointer that can't hover, a touch or such a pen, enters the FAB as it
+-    // touches it, with a button down. A pointer that hovers enters with none,
+-    // whatever its type.
+-    fab.addEventListener('pointerenter', ({ buttons }) => {
+-      isHovered = buttons === 0;
++    fab.addEventListener('pointerenter', ({ pointerType }) => {
++      isHovered = pointerType !== 'touch';
+       update();
+     });
+     fab.addEventListener('pointerleave', () => {
+@@ -47,32 +41,16 @@ export function setUpUnfolding(document: Document): void {
+       isFocused = false;
+       update();
+     });
+-    // A touch leaves before its `click`, and in WebKit that `click` reports a
+-    // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', ({ pointerId }) => {
+-      togglesOnClick = !isHovered;
+-      pressingPointer = pointerId;
+-    });
+-    // A pointer that entered with a button held for a press that began outside
+-    // the FAB, such as a mouse that selects text, is released over it without a
+-    // press on it, and hovers from then on. A pointer that can't hover lifts
+-    // after its own press on the FAB. Another pointer can enter during a press,
+-    // as a mouse follows Chromium's pen, so the press is the pointer's own.
+-    fab.addEventListener('pointerup', ({ pointerId }) => {
+-      if (pointerId !== pressingPointer) {
+-        isHovered = true;
+-        update();
+-      }
+-
+-      pressingPointer = undefined;
++    fab.addEventListener('pointerdown', ({ pointerType }) => {
++      pressedBy = pointerType;
+     });
+     fab.addEventListener('click', () => {
+-      if (togglesOnClick) {
++      if (pressedBy === 'touch') {
+         isPressed = !isPressed;
+         update();
+       }
+ 
+-      togglesOnClick = false;
++      pressedBy = '';
+     });
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 7f6e0778c..2e5980ce6 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3074,7 +3074,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+     );
+   }
+ 
+-  it('should open each FAB after a mouse that pressed beside it is released over it, and close it after the mouse leaves, with a click between', async () => {
++  /**
++   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
++   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
++   * and back, and `outside` presses on it, moves off and releases outside it,
++   * then presses beside it and moves onto it.
++   */
++  const RELEASES = ['beside', 'slip', 'outside'] as const;
++
++  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {
+       path: 'components/extended-fab/',
+       hasTouch: false,
+@@ -3095,6 +3103,8 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           .boundingBox())!;
+         const center = { x: x + width / 2, y: y + height / 2 };
+         const beside = { x: center.x, y: y - 12 };
++        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
++          page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+           await page.waitForTimeout(800);
+@@ -3109,6 +3119,24 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           await page.mouse.move(0, 0, { steps: 5 });
+           return await settle();
+         };
++        /** Brings the mouse onto the FAB with its button held, by `way`. */
++        const holdOver = async (way: (typeof RELEASES)[number]) => {
++          if (way === 'beside') {
++            await moveTo(beside);
++            await page.mouse.down();
++          } else {
++            await moveTo(center);
++            await page.mouse.down();
++            await moveTo(beside);
++
++            if (way === 'outside') {
++              await page.mouse.up();
++              await page.mouse.down();
++            }
++          }
++
++          await moveTo(center);
++        };
+ 
+         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+         const before = await settle();
+@@ -3120,93 +3148,98 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+               [at]!.contains(document.elementFromPoint(point.x, point.y)),
+           [ENTRY_FABS, index, beside] as const,
+         );
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(beside.x, beside.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.down();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const stop = await watch(page, index);
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.up();
+-        // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-        const released = await settle();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const frames = await stop();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clicked = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const left = await leave();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clickedAgain = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const leftAgain = await leave();
+         const staying = Object.values(STAYING[side]);
+-        const [grownWidth, grownHeight] = [2, 3].map(
+-          (at) => released.box[at]! - before.box[at]!,
+-        );
+-        /** The FAB is open as it is after the release. */
+-        const isOpen = ({ box, icon, label, others }: Reading) =>
+-          isSame(box, released.box) &&
+-          isSame(icon, before.icon) &&
+-          label[2] > 0 &&
+-          label[3] > 0 &&
+-          isSame(others.flat(), before.others.flat());
+         /** The FAB is closed as it was before, and nothing else has moved. */
+         const isClosed = ({ box, others }: Reading) =>
+           isSame(box, before.box) &&
+           isSame(others.flat(), before.others.flat());
+ 
+-        results.push({
+-          side,
+-          pressedBeside,
+-          grows:
+-            side === 'down'
+-              ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+-              : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+-          staysAtItsEdges: [released.box, ...frames].every((box) => {
+-            const at = box.length === 4 ? edges(box as Box) : box;
+-            return staying.every(
+-              (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+-            );
+-          }),
+-          iconDrift:
+-            Math.max(
+-              Math.hypot(
+-                released.icon[0] - before.icon[0],
+-                released.icon[1] - before.icon[1],
+-              ),
+-              ...frames.map((frame) => frame[4]!),
+-            ) <= 0.5,
+-          openAfterRelease: isOpen(released),
+-          openAfterClick: isOpen(clicked),
+-          closedAfterLeaving: isClosed(left),
+-          openAfterHoverAndClick: isOpen(clickedAgain),
+-          closedAfterLeavingAgain: isClosed(leftAgain),
+-        });
++        for (const way of RELEASES) {
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await holdOver(way);
++          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
++          await page.waitForTimeout(800);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const stop = await watch(page, index);
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await page.mouse.up();
++          // oxlint-disable-next-line no-await-in-loop -- read after it settles
++          const released = await settle();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const frames = await stop();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clicked = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const left = await leave();
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await moveTo(center);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clickedAgain = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const leftAgain = await leave();
++          const [grownWidth, grownHeight] = [2, 3].map(
++            (at) => released.box[at]! - before.box[at]!,
++          );
++          /** The FAB is open as it is after the release. */
++          const isOpen = ({ box, icon, label, others }: Reading) =>
++            isSame(box, released.box) &&
++            isSame(icon, before.icon) &&
++            label[2] > 0 &&
++            label[3] > 0 &&
++            isSame(others.flat(), before.others.flat());
++
++          results.push({
++            side,
++            way,
++            pressedBeside,
++            grows:
++              side === 'down'
++                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
++                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
++            staysAtItsEdges: [released.box, ...frames].every((box) => {
++              const at = box.length === 4 ? edges(box as Box) : box;
++              return staying.every(
++                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
++              );
++            }),
++            iconDrift:
++              Math.max(
++                Math.hypot(
++                  released.icon[0] - before.icon[0],
++                  released.icon[1] - before.icon[1],
++                ),
++                ...frames.map((frame) => frame[4]!),
++              ) <= 0.5,
++            openAfterRelease: isOpen(released),
++            openAfterClick: isOpen(clicked),
++            closedAfterLeaving: isClosed(left),
++            openAfterHoverAndClick: isOpen(clickedAgain),
++            closedAfterLeavingAgain: isClosed(leftAgain),
++          });
++        }
+       }
+ 
+       expect(results).toEqual(
+-        (['right', 'left', 'down'] as const).map((side) => ({
+-          side,
+-          pressedBeside: true,
+-          grows: true,
+-          staysAtItsEdges: true,
+-          iconDrift: true,
+-          openAfterRelease: true,
+-          openAfterClick: true,
+-          closedAfterLeaving: true,
+-          openAfterHoverAndClick: true,
+-          closedAfterLeavingAgain: true,
+-        })),
++        (['right', 'left', 'down'] as const).flatMap((side) =>
++          RELEASES.map((way) => ({
++            side,
++            way,
++            pressedBeside: true,
++            grows: true,
++            staysAtItsEdges: true,
++            iconDrift: true,
++            openAfterRelease: true,
++            openAfterClick: true,
++            closedAfterLeaving: true,
++            openAfterHoverAndClick: true,
++            closedAfterLeavingAgain: true,
++          })),
++        ),
+       );
+     } finally {
+       await page.context().close();
+     }
+-  }, 60_000);
++  }, 120_000);
+ });
+ 
+ describe("#851: a component page's tables fit from 600px", () => {```
+
+The build's exit code: 0
+
+### chromium
+
+Fields false: right/: grows,labelDrawn; left/: grows,labelDrawn; down/: grows,labelDrawn
+
+```text
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 90118ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 7698ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  10:52:05
+   Duration  91.43s (tests 99%, import 1%)
+```
+
+## P2: every pen read as a pointer that can't hover
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index b5caac2f4..97c168d2a 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -3,7 +3,7 @@
+  * property 3). Each is closed at first. It opens while a pointer that can
+  * hover is over it or while it has the keyboard's focus, and closes after.
+  * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it after a press that began elsewhere hovers.
++ * A pointer released over it hovers.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -15,8 +15,6 @@ export function setUpUnfolding(document: Document): void {
+     // Whether the last press came from a pointer that wasn't hovering over the
+     // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+     let togglesOnClick = false;
+-    // The pointer whose press on the FAB the next `pointerup` can end.
+-    let pressingPointer: number | undefined;
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -28,8 +26,8 @@ export function setUpUnfolding(document: Document): void {
+     // A pointer that can't hover, a touch or such a pen, enters the FAB as it
+     // touches it, with a button down. A pointer that hovers enters with none,
+     // whatever its type.
+-    fab.addEventListener('pointerenter', ({ buttons }) => {
+-      isHovered = buttons === 0;
++    fab.addEventListener('pointerenter', ({ buttons, pointerType }) => {
++      isHovered = buttons === 0 && pointerType !== 'pen';
+       update();
+     });
+     fab.addEventListener('pointerleave', () => {
+@@ -49,22 +47,15 @@ export function setUpUnfolding(document: Document): void {
+     });
+     // A touch leaves before its `click`, and in WebKit that `click` reports a
+     // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', ({ pointerId }) => {
++    fab.addEventListener('pointerdown', () => {
+       togglesOnClick = !isHovered;
+-      pressingPointer = pointerId;
+     });
+-    // A pointer that entered with a button held for a press that began outside
+-    // the FAB, such as a mouse that selects text, is released over it without a
+-    // press on it, and hovers from then on. A pointer that can't hover lifts
+-    // after its own press on the FAB. Another pointer can enter during a press,
+-    // as a mouse follows Chromium's pen, so the press is the pointer's own.
+-    fab.addEventListener('pointerup', ({ pointerId }) => {
+-      if (pointerId !== pressingPointer) {
+-        isHovered = true;
+-        update();
+-      }
+-
+-      pressingPointer = undefined;
++    // A pointer released over the FAB is over it with no button held, so it
++    // hovers until it leaves, wherever its press began. A pointer that can't
++    // hover leaves as it lifts.
++    fab.addEventListener('pointerup', () => {
++      isHovered = true;
++      update();
+     });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 7f6e0778c..2e5980ce6 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3074,7 +3074,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+     );
+   }
+ 
+-  it('should open each FAB after a mouse that pressed beside it is released over it, and close it after the mouse leaves, with a click between', async () => {
++  /**
++   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
++   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
++   * and back, and `outside` presses on it, moves off and releases outside it,
++   * then presses beside it and moves onto it.
++   */
++  const RELEASES = ['beside', 'slip', 'outside'] as const;
++
++  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {
+       path: 'components/extended-fab/',
+       hasTouch: false,
+@@ -3095,6 +3103,8 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           .boundingBox())!;
+         const center = { x: x + width / 2, y: y + height / 2 };
+         const beside = { x: center.x, y: y - 12 };
++        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
++          page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+           await page.waitForTimeout(800);
+@@ -3109,6 +3119,24 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           await page.mouse.move(0, 0, { steps: 5 });
+           return await settle();
+         };
++        /** Brings the mouse onto the FAB with its button held, by `way`. */
++        const holdOver = async (way: (typeof RELEASES)[number]) => {
++          if (way === 'beside') {
++            await moveTo(beside);
++            await page.mouse.down();
++          } else {
++            await moveTo(center);
++            await page.mouse.down();
++            await moveTo(beside);
++
++            if (way === 'outside') {
++              await page.mouse.up();
++              await page.mouse.down();
++            }
++          }
++
++          await moveTo(center);
++        };
+ 
+         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+         const before = await settle();
+@@ -3120,93 +3148,98 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+               [at]!.contains(document.elementFromPoint(point.x, point.y)),
+           [ENTRY_FABS, index, beside] as const,
+         );
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(beside.x, beside.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.down();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const stop = await watch(page, index);
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.up();
+-        // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-        const released = await settle();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const frames = await stop();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clicked = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const left = await leave();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clickedAgain = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const leftAgain = await leave();
+         const staying = Object.values(STAYING[side]);
+-        const [grownWidth, grownHeight] = [2, 3].map(
+-          (at) => released.box[at]! - before.box[at]!,
+-        );
+-        /** The FAB is open as it is after the release. */
+-        const isOpen = ({ box, icon, label, others }: Reading) =>
+-          isSame(box, released.box) &&
+-          isSame(icon, before.icon) &&
+-          label[2] > 0 &&
+-          label[3] > 0 &&
+-          isSame(others.flat(), before.others.flat());
+         /** The FAB is closed as it was before, and nothing else has moved. */
+         const isClosed = ({ box, others }: Reading) =>
+           isSame(box, before.box) &&
+           isSame(others.flat(), before.others.flat());
+ 
+-        results.push({
+-          side,
+-          pressedBeside,
+-          grows:
+-            side === 'down'
+-              ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+-              : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+-          staysAtItsEdges: [released.box, ...frames].every((box) => {
+-            const at = box.length === 4 ? edges(box as Box) : box;
+-            return staying.every(
+-              (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+-            );
+-          }),
+-          iconDrift:
+-            Math.max(
+-              Math.hypot(
+-                released.icon[0] - before.icon[0],
+-                released.icon[1] - before.icon[1],
+-              ),
+-              ...frames.map((frame) => frame[4]!),
+-            ) <= 0.5,
+-          openAfterRelease: isOpen(released),
+-          openAfterClick: isOpen(clicked),
+-          closedAfterLeaving: isClosed(left),
+-          openAfterHoverAndClick: isOpen(clickedAgain),
+-          closedAfterLeavingAgain: isClosed(leftAgain),
+-        });
++        for (const way of RELEASES) {
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await holdOver(way);
++          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
++          await page.waitForTimeout(800);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const stop = await watch(page, index);
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await page.mouse.up();
++          // oxlint-disable-next-line no-await-in-loop -- read after it settles
++          const released = await settle();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const frames = await stop();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clicked = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const left = await leave();
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await moveTo(center);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clickedAgain = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const leftAgain = await leave();
++          const [grownWidth, grownHeight] = [2, 3].map(
++            (at) => released.box[at]! - before.box[at]!,
++          );
++          /** The FAB is open as it is after the release. */
++          const isOpen = ({ box, icon, label, others }: Reading) =>
++            isSame(box, released.box) &&
++            isSame(icon, before.icon) &&
++            label[2] > 0 &&
++            label[3] > 0 &&
++            isSame(others.flat(), before.others.flat());
++
++          results.push({
++            side,
++            way,
++            pressedBeside,
++            grows:
++              side === 'down'
++                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
++                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
++            staysAtItsEdges: [released.box, ...frames].every((box) => {
++              const at = box.length === 4 ? edges(box as Box) : box;
++              return staying.every(
++                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
++              );
++            }),
++            iconDrift:
++              Math.max(
++                Math.hypot(
++                  released.icon[0] - before.icon[0],
++                  released.icon[1] - before.icon[1],
++                ),
++                ...frames.map((frame) => frame[4]!),
++              ) <= 0.5,
++            openAfterRelease: isOpen(released),
++            openAfterClick: isOpen(clicked),
++            closedAfterLeaving: isClosed(left),
++            openAfterHoverAndClick: isOpen(clickedAgain),
++            closedAfterLeavingAgain: isClosed(leftAgain),
++          });
++        }
+       }
+ 
+       expect(results).toEqual(
+-        (['right', 'left', 'down'] as const).map((side) => ({
+-          side,
+-          pressedBeside: true,
+-          grows: true,
+-          staysAtItsEdges: true,
+-          iconDrift: true,
+-          openAfterRelease: true,
+-          openAfterClick: true,
+-          closedAfterLeaving: true,
+-          openAfterHoverAndClick: true,
+-          closedAfterLeavingAgain: true,
+-        })),
++        (['right', 'left', 'down'] as const).flatMap((side) =>
++          RELEASES.map((way) => ({
++            side,
++            way,
++            pressedBeside: true,
++            grows: true,
++            staysAtItsEdges: true,
++            iconDrift: true,
++            openAfterRelease: true,
++            openAfterClick: true,
++            closedAfterLeaving: true,
++            openAfterHoverAndClick: true,
++            closedAfterLeavingAgain: true,
++          })),
++        ),
+       );
+     } finally {
+       await page.context().close();
+     }
+-  }, 60_000);
++  }, 120_000);
+ });
+ 
+ describe("#851: a component page's tables fit from 600px", () => {```
+
+The build's exit code: 0
+
+### chromium
+
+Fields false: right/: grows,labelDrawn; left/: grows,labelDrawn; down/: grows,labelDrawn
+
+```text
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 132 skipped) 89142ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 7762ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 132 skipped (139)
+   Start at  10:55:09
+   Duration  90.81s (tests 98%, import 2%)
+```
+
+## M4: a press toggles nothing
+
+```diff
+diff --git a/packages/site/src/components/unfolding.ts b/packages/site/src/components/unfolding.ts
+index b5caac2f4..ae0a17adc 100644
+--- a/packages/site/src/components/unfolding.ts
++++ b/packages/site/src/components/unfolding.ts
+@@ -3,7 +3,7 @@
+  * property 3). Each is closed at first. It opens while a pointer that can
+  * hover is over it or while it has the keyboard's focus, and closes after.
+  * Where the pointer can't hover, a press opens it and the next one closes it.
+- * A pointer released over it after a press that began elsewhere hovers.
++ * A pointer released over it hovers.
+  */
+ export function setUpUnfolding(document: Document): void {
+   for (const fab of document.querySelectorAll<HTMLElement>(
+@@ -15,8 +15,6 @@ export function setUpUnfolding(document: Document): void {
+     // Whether the last press came from a pointer that wasn't hovering over the
+     // FAB, which the `click` after it reads. A keyboard's `click` has no press.
+     let togglesOnClick = false;
+-    // The pointer whose press on the FAB the next `pointerup` can end.
+-    let pressingPointer: number | undefined;
+ 
+     const update = () => {
+       fab.setAttribute(
+@@ -49,26 +47,18 @@ export function setUpUnfolding(document: Document): void {
+     });
+     // A touch leaves before its `click`, and in WebKit that `click` reports a
+     // mouse, so the press decides.
+-    fab.addEventListener('pointerdown', ({ pointerId }) => {
++    fab.addEventListener('pointerdown', () => {
+       togglesOnClick = !isHovered;
+-      pressingPointer = pointerId;
+     });
+-    // A pointer that entered with a button held for a press that began outside
+-    // the FAB, such as a mouse that selects text, is released over it without a
+-    // press on it, and hovers from then on. A pointer that can't hover lifts
+-    // after its own press on the FAB. Another pointer can enter during a press,
+-    // as a mouse follows Chromium's pen, so the press is the pointer's own.
+-    fab.addEventListener('pointerup', ({ pointerId }) => {
+-      if (pointerId !== pressingPointer) {
+-        isHovered = true;
+-        update();
+-      }
+-
+-      pressingPointer = undefined;
++    // A pointer released over the FAB is over it with no button held, so it
++    // hovers until it leaves, wherever its press began. A pointer that can't
++    // hover leaves as it lifts.
++    fab.addEventListener('pointerup', () => {
++      isHovered = true;
++      update();
+     });
+     fab.addEventListener('click', () => {
+       if (togglesOnClick) {
+-        isPressed = !isPressed;
+         update();
+       }
+ 
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index 7f6e0778c..2e5980ce6 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -3074,7 +3074,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+     );
+   }
+ 
+-  it('should open each FAB after a mouse that pressed beside it is released over it, and close it after the mouse leaves, with a click between', async () => {
++  /**
++   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
++   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
++   * and back, and `outside` presses on it, moves off and releases outside it,
++   * then presses beside it and moves onto it.
++   */
++  const RELEASES = ['beside', 'slip', 'outside'] as const;
++
++  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+     const page = await openComponents(1280, {
+       path: 'components/extended-fab/',
+       hasTouch: false,
+@@ -3095,6 +3103,8 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           .boundingBox())!;
+         const center = { x: x + width / 2, y: y + height / 2 };
+         const beside = { x: center.x, y: y - 12 };
++        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
++          page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+           await page.waitForTimeout(800);
+@@ -3109,6 +3119,24 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+           await page.mouse.move(0, 0, { steps: 5 });
+           return await settle();
+         };
++        /** Brings the mouse onto the FAB with its button held, by `way`. */
++        const holdOver = async (way: (typeof RELEASES)[number]) => {
++          if (way === 'beside') {
++            await moveTo(beside);
++            await page.mouse.down();
++          } else {
++            await moveTo(center);
++            await page.mouse.down();
++            await moveTo(beside);
++
++            if (way === 'outside') {
++              await page.mouse.up();
++              await page.mouse.down();
++            }
++          }
++
++          await moveTo(center);
++        };
+ 
+         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+         const before = await settle();
+@@ -3120,93 +3148,98 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
+               [at]!.contains(document.elementFromPoint(point.x, point.y)),
+           [ENTRY_FABS, index, beside] as const,
+         );
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(beside.x, beside.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.down();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const stop = await watch(page, index);
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.up();
+-        // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-        const released = await settle();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const frames = await stop();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clicked = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const left = await leave();
+-        // oxlint-disable-next-line no-await-in-loop -- one move at a time
+-        await page.mouse.move(center.x, center.y, { steps: 5 });
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const clickedAgain = await click();
+-        // oxlint-disable-next-line no-await-in-loop -- read in order
+-        const leftAgain = await leave();
+         const staying = Object.values(STAYING[side]);
+-        const [grownWidth, grownHeight] = [2, 3].map(
+-          (at) => released.box[at]! - before.box[at]!,
+-        );
+-        /** The FAB is open as it is after the release. */
+-        const isOpen = ({ box, icon, label, others }: Reading) =>
+-          isSame(box, released.box) &&
+-          isSame(icon, before.icon) &&
+-          label[2] > 0 &&
+-          label[3] > 0 &&
+-          isSame(others.flat(), before.others.flat());
+         /** The FAB is closed as it was before, and nothing else has moved. */
+         const isClosed = ({ box, others }: Reading) =>
+           isSame(box, before.box) &&
+           isSame(others.flat(), before.others.flat());
+ 
+-        results.push({
+-          side,
+-          pressedBeside,
+-          grows:
+-            side === 'down'
+-              ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+-              : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+-          staysAtItsEdges: [released.box, ...frames].every((box) => {
+-            const at = box.length === 4 ? edges(box as Box) : box;
+-            return staying.every(
+-              (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+-            );
+-          }),
+-          iconDrift:
+-            Math.max(
+-              Math.hypot(
+-                released.icon[0] - before.icon[0],
+-                released.icon[1] - before.icon[1],
+-              ),
+-              ...frames.map((frame) => frame[4]!),
+-            ) <= 0.5,
+-          openAfterRelease: isOpen(released),
+-          openAfterClick: isOpen(clicked),
+-          closedAfterLeaving: isClosed(left),
+-          openAfterHoverAndClick: isOpen(clickedAgain),
+-          closedAfterLeavingAgain: isClosed(leftAgain),
+-        });
++        for (const way of RELEASES) {
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await holdOver(way);
++          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
++          await page.waitForTimeout(800);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const stop = await watch(page, index);
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await page.mouse.up();
++          // oxlint-disable-next-line no-await-in-loop -- read after it settles
++          const released = await settle();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const frames = await stop();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clicked = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const left = await leave();
++          // oxlint-disable-next-line no-await-in-loop -- one move at a time
++          await moveTo(center);
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const clickedAgain = await click();
++          // oxlint-disable-next-line no-await-in-loop -- read in order
++          const leftAgain = await leave();
++          const [grownWidth, grownHeight] = [2, 3].map(
++            (at) => released.box[at]! - before.box[at]!,
++          );
++          /** The FAB is open as it is after the release. */
++          const isOpen = ({ box, icon, label, others }: Reading) =>
++            isSame(box, released.box) &&
++            isSame(icon, before.icon) &&
++            label[2] > 0 &&
++            label[3] > 0 &&
++            isSame(others.flat(), before.others.flat());
++
++          results.push({
++            side,
++            way,
++            pressedBeside,
++            grows:
++              side === 'down'
++                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
++                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
++            staysAtItsEdges: [released.box, ...frames].every((box) => {
++              const at = box.length === 4 ? edges(box as Box) : box;
++              return staying.every(
++                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
++              );
++            }),
++            iconDrift:
++              Math.max(
++                Math.hypot(
++                  released.icon[0] - before.icon[0],
++                  released.icon[1] - before.icon[1],
++                ),
++                ...frames.map((frame) => frame[4]!),
++              ) <= 0.5,
++            openAfterRelease: isOpen(released),
++            openAfterClick: isOpen(clicked),
++            closedAfterLeaving: isClosed(left),
++            openAfterHoverAndClick: isOpen(clickedAgain),
++            closedAfterLeavingAgain: isClosed(leftAgain),
++          });
++        }
+       }
+ 
+       expect(results).toEqual(
+-        (['right', 'left', 'down'] as const).map((side) => ({
+-          side,
+-          pressedBeside: true,
+-          grows: true,
+-          staysAtItsEdges: true,
+-          iconDrift: true,
+-          openAfterRelease: true,
+-          openAfterClick: true,
+-          closedAfterLeaving: true,
+-          openAfterHoverAndClick: true,
+-          closedAfterLeavingAgain: true,
+-        })),
++        (['right', 'left', 'down'] as const).flatMap((side) =>
++          RELEASES.map((way) => ({
++            side,
++            way,
++            pressedBeside: true,
++            grows: true,
++            staysAtItsEdges: true,
++            iconDrift: true,
++            openAfterRelease: true,
++            openAfterClick: true,
++            closedAfterLeaving: true,
++            openAfterHoverAndClick: true,
++            closedAfterLeavingAgain: true,
++          })),
++        ),
+       );
+     } finally {
+       await page.context().close();
+     }
+-  }, 60_000);
++  }, 120_000);
+ });
+ 
+ describe("#851: a component page's tables fit from 600px", () => {```
+
+The build's exit code: 0
+
+### chromium
+
+Fields false: right/: grows,labelDrawn; left/: grows,labelDrawn; down/: grows,labelDrawn
+
+```text
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 2 failed | 132 skipped) 88822ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 7844ms
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 7717ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed | 132 skipped (139)
+   Start at  10:57:31
+   Duration  90.02s (tests 99%, import 1%)
+```
+
+### firefox
+
+Fields false: right/: grows,labelDrawn; left/: grows,labelDrawn; down/: grows,labelDrawn
+
+```text
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 75429ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 7978ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  10:59:01
+   Duration  76.59s (tests 99%, import 1%)
+```
+
+### webkit
+
+Fields false: right/: grows,labelDrawn; left/: grows,labelDrawn; down/: grows,labelDrawn
+
+```text
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ tests/rows/components.node.test.ts (139 tests | 1 failed | 134 skipped) 76763ms
+   ❯ #853: the extended FAB opens to the right, to the left and down (7)
+     × should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 8010ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:3057:27
+    3055|           }
+    3056|
+    3057|           expect(results).toEqual(
+       |                           ^
+    3058|             (['right', 'left', 'down'] as const).map((side) => ({
+    3059|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 134 skipped (139)
+   Start at  11:00:18
+   Duration  78.02s (tests 99%, import 1%)
+```

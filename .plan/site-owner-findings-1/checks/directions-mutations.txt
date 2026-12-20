@@ -1,0 +1,145 @@
+# #853's witness under six mutations, in Chromium, from repo/site-fab-directions-1 with each mutation applied to the working tree, the site rebuilt with `just build`, and the rows of #853 run with a config that reads that build (vitest -t "#853"). Each mutation was reverted after its run.
+# Per failing row: the fields of each FAB's reading that differ (+ received), with the FAB's side.
+
+## 1. no room in the row: packages/site/src/styles/components.styles.css
+-   .entry-row .variant-instance > * {
+-     inline-size: 160px;
+-   }
++   .entry-row .variant-instance > * {
++   }
+
+## 2. no opening script: packages/site/src/components/components-entry.ts
+-   setUpUnfolding(document);
++   
+
+## 3. the host read for the keyboard focus: packages/site/src/components/unfolding.ts
+-   !!fab.shadowRoot!.activeElement?.matches(':focus-visible')
++   fab.matches(':focus-visible')
+
+## 4. no toggle by touch: packages/site/src/components/unfolding.ts
+-   if (pressedBy === 'touch') {
++   if (pressedBy === 'none') {
+
+## 5. the left-opening FAB in left-to-right text: packages/site/src/components/content/extended-fab.ts
+-   markup: `<div dir="rtl">
++   markup: `<div dir="ltr" class="m">
+
+## 6. the downward FAB without its writing mode: packages/site/src/components/content/extended-fab.ts
+-   <div style="writing-mode: vertical-rl">
++   <div style="">
+
+# Results. Vitest prints one diff for the rows that fail alike, under their names together. In a diff, the keys are in alphabetical order, so the fields above a "side" line and the "staysAtItsEdges" below it are that FAB's.
+
+## 1. no room in the row
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+Tests  3 failed | 1 passed | 120 skipped (124)
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
++     "othersStill": false,
+      "side": "right",
++     "iconDrift": false,
++     "othersStill": false,
+      "side": "left",
++     "staysAtItsEdges": false,
++     "othersStill": false,
+      "side": "down",
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
++     "othersStill": false,
+      "side": "right",
++     "closesAgain": false,
++     "iconDrift": false,
++     "othersStill": false,
+      "side": "left",
++     "staysAtItsEdges": false,
++     "closesAgain": false,
++     "iconDrift": false,
++     "othersStill": false,
+      "side": "down",
++     "staysAtItsEdges": false,
+
+## 2. no opening script
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+Tests  3 failed | 1 passed | 120 skipped (124)
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
++     "grows": false,
++     "labelDrawn": false,
+      "side": "right",
++     "grows": false,
++     "labelDrawn": false,
+      "side": "left",
++     "grows": false,
++     "labelDrawn": false,
+      "side": "down",
+
+## 3. the host read for the keyboard focus
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+Tests  1 failed | 3 passed | 120 skipped (124)
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
++     "grows": false,
++     "labelDrawn": false,
+      "side": "right",
++     "grows": false,
++     "labelDrawn": false,
+      "side": "left",
++     "grows": false,
++     "labelDrawn": false,
+      "side": "down",
+
+## 4. no toggle by touch
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+Tests  1 failed | 3 passed | 120 skipped (124)
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
++     "grows": false,
++     "labelDrawn": false,
+      "side": "right",
++     "grows": false,
++     "labelDrawn": false,
+      "side": "left",
++     "grows": false,
++     "labelDrawn": false,
+      "side": "down",
+
+## 5. the left-opening FAB in left-to-right text
+× should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+Tests  4 failed | 120 skipped (124)
+
+### should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode
+-       "rtl",
++       "ltr",
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+      "side": "left",
++     "staysAtItsEdges": false,
+
+## 6. the downward FAB without its writing mode
+× should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+× should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+Tests  4 failed | 120 skipped (124)
+
+### should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode
+-       "writing-mode: vertical-rl",
++       "",
+
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+### should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
++     "grows": false,
+      "side": "down",

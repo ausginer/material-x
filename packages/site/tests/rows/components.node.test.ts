@@ -2813,6 +2813,501 @@ describe('#848: the extended FAB offers only its open and closed forms', () => {
   });
 });
 
+describe('#853: the extended FAB opens to the right, to the left and down', () => {
+  const fab = pages.get('components/extended-fab')!;
+  const ENTRY_FABS = '.entry-row mx-fab';
+
+  it('should add the row Directions to Variants: three closed FABs, labelled Right, Left and Down, in left-to-right text, right-to-left text and a vertical writing mode', () => {
+    const rows = byClass(fab, 'entry-row');
+    const items = rows.flatMap((row) =>
+      findAll(row, ({ tagName }) => tagName === 'li'),
+    );
+
+    expect({
+      rows: rows.map((row) =>
+        text(find(row, ({ tagName }) => tagName === 'h3')!),
+      ),
+      instances: items.map((item) => {
+        const instance = byClass(item, 'variant-instance')[0]!;
+        const context = find(instance, () => true)!;
+        const element = find(item, ({ tagName }) => tagName === 'mx-fab')!;
+
+        return [
+          text(byClass(item, 'variant-label')[0]!),
+          attribute(context, 'dir') ?? attribute(context, 'style'),
+          attribute(element, 'extended'),
+          text(element),
+        ];
+      }),
+    }).toEqual({
+      rows: ['Directions'],
+      instances: [
+        ['Right', 'ltr', 'closed', 'edit Compose'],
+        ['Left', 'rtl', 'closed', 'edit Compose'],
+        ['Down', 'writing-mode: vertical-rl', 'closed', 'edit Compose'],
+      ],
+    });
+  });
+
+  type Box = readonly [
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ];
+
+  type Reading = Readonly<{
+    box: Box;
+    icon: Box;
+    label: Box;
+    /** The rows, their instances and labels, and the page's headings. */
+    others: readonly Box[];
+  }>;
+
+  /** Reads the FAB at `index` of the row, in the page's coordinates. */
+  const read = (page: Page, index: number) =>
+    page.evaluate(
+      ([selector, at]): Reading => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const boxOf = (node: Element): Box => {
+          const { left, top, width, height } = node.getBoundingClientRect();
+          return [left + scrollX, top + scrollY, width, height];
+        };
+
+        return {
+          box: boxOf(element.shadowRoot!.querySelector('[part="impl"]')!),
+          icon: boxOf(element.querySelector('mx-icon')!),
+          label: boxOf(element.shadowRoot!.querySelector('slot:not([name])')!),
+          others: [
+            ...document.querySelectorAll(
+              '.variant-row > li, .variant-instance, .variant-label, h1, h2, h3, .neighbours',
+            ),
+          ].map(boxOf),
+        };
+      },
+      [ENTRY_FABS, index] as const,
+    );
+
+  /**
+   * Reads the FAB at `index` at each frame until `stop` is called: the
+   * farthest that its icon moves from where it was, and its box at each frame.
+   */
+  const watch = async (page: Page, index: number) => {
+    await page.evaluate(
+      ([selector, at]) => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const box = element.shadowRoot!.querySelector('[part="impl"]')!;
+        const icon = element.querySelector('mx-icon')!;
+        const start = icon.getBoundingClientRect();
+        const frames: number[][] = [];
+        const record = () => {
+          const { left, top, right, bottom } = box.getBoundingClientRect();
+          const now = icon.getBoundingClientRect();
+          frames.push([
+            left + scrollX,
+            top + scrollY,
+            right + scrollX,
+            bottom + scrollY,
+            Math.hypot(now.left - start.left, now.top - start.top),
+          ]);
+          (window as unknown as { frame: number }).frame =
+            requestAnimationFrame(record);
+        };
+
+        (window as unknown as { frames: number[][] }).frames = frames;
+        record();
+      },
+      [ENTRY_FABS, index] as const,
+    );
+
+    return () =>
+      page.evaluate(() => {
+        const state = window as unknown as {
+          frame: number;
+          frames: number[][];
+        };
+        cancelAnimationFrame(state.frame);
+        return state.frames;
+      });
+  };
+
+  /**
+   * Moves a pen through Chromium's `Input.dispatchMouseEvent`, at the center of
+   * the FAB at `target`: `over` it without touching, `press` on it, lifting
+   * after, or `away` to the window's corner.
+   */
+  const movePen = async (
+    page: Page,
+    target: Locator,
+    steps: ReadonlyArray<'over' | 'press' | 'away'>,
+  ) => {
+    const session = await page.context().newCDPSession(page);
+    const { x, y, width, height } = (await target
+      .locator('[part="impl"]')
+      .boundingBox())!;
+    const center = { x: x + width / 2, y: y + height / 2 };
+    const send = (
+      type: 'mouseMoved' | 'mousePressed' | 'mouseReleased',
+      at: Readonly<{ x: number; y: number }>,
+    ) =>
+      session.send('Input.dispatchMouseEvent', {
+        type,
+        ...at,
+        pointerType: 'pen',
+        button: type === 'mouseMoved' ? 'none' : 'left',
+        buttons: type === 'mousePressed' ? 1 : 0,
+        ...(type === 'mouseMoved' ? {} : { clickCount: 1 }),
+        ...(type === 'mousePressed' ? { force: 0.5 } : {}),
+      });
+
+    for (const step of steps) {
+      if (step === 'press') {
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mousePressed', center);
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mouseReleased', center);
+      } else {
+        // oxlint-disable-next-line no-await-in-loop -- one event at a time
+        await send('mouseMoved', step === 'over' ? center : { x: 0, y: 0 });
+      }
+    }
+
+    await session.detach();
+  };
+
+  type Way = Readonly<{
+    hasTouch: boolean;
+    /** The one engine whose automation has the way's pointer. */
+    onlyIn?: typeof ENGINE;
+    /** Prepares the FAB, before the first reading. */
+    prepare?: (page: Page, index: number) => Promise<void>;
+    open: (page: Page, target: Locator) => Promise<void>;
+    close: (page: Page, target: Locator) => Promise<void>;
+  }>;
+
+  const ways: Readonly<Record<string, Way>> = {
+    'a pointer that hovers': {
+      hasTouch: false,
+      open: (_, target) => target.hover(),
+      close: (page) => page.mouse.move(0, 0),
+    },
+    // The focus starts at the element before the FAB, and Tab moves it to the
+    // FAB, then on.
+    'the keyboard': {
+      hasTouch: false,
+      prepare: (page, index) =>
+        (index === 0
+          ? page.locator('.variant:not(.entry-row) mx-fab').last()
+          : page.locator(ENTRY_FABS).nth(index - 1)
+        ).evaluate((element) => {
+          (element as HTMLElement).focus();
+        }),
+      open: (page) => page.keyboard.press('Tab'),
+      close: (page) => page.keyboard.press('Tab'),
+    },
+    touch: {
+      hasTouch: true,
+      open: (_, target) => target.tap(),
+      close: (_, target) => target.tap(),
+    },
+    'a pen that hovers': {
+      hasTouch: false,
+      onlyIn: 'chromium',
+      open: (page, target) => movePen(page, target, ['over']),
+      close: (page, target) => movePen(page, target, ['away']),
+    },
+    // Chromium's pen doesn't leave after it lifts, so it moves away, as a pen
+    // that can't hover leaves.
+    "a pen that can't hover": {
+      hasTouch: false,
+      onlyIn: 'chromium',
+      open: (page, target) => movePen(page, target, ['press', 'away']),
+      close: (page, target) => movePen(page, target, ['press', 'away']),
+    },
+  };
+
+  const edges = ([left, top, width, height]: Box) => [
+    left,
+    top,
+    left + width,
+    top + height,
+  ];
+  const isSame = (a: readonly number[], b: readonly number[]) =>
+    a.every((value, at) => Math.abs(value - b[at]!) <= 0.5);
+
+  /** The edges that stay, by the side that the label opens to. */
+  const STAYING = {
+    right: { left: 0, top: 1 },
+    left: { right: 2, top: 1 },
+    down: { left: 0, top: 1 },
+  } as const;
+
+  for (const [
+    way,
+    { hasTouch, onlyIn, prepare, open, close },
+  ] of Object.entries(ways)) {
+    it.runIf(!onlyIn || onlyIn === ENGINE)(
+      `should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`,
+      async () => {
+        const page = await openComponents(1280, {
+          path: 'components/extended-fab/',
+          hasTouch,
+        });
+
+        try {
+          await page.evaluate(() => document.fonts.ready);
+          await page.locator('.entry-row').scrollIntoViewIfNeeded();
+          const results = [];
+
+          for (const [index, side] of (
+            ['right', 'left', 'down'] as const
+          ).entries()) {
+            const target = page.locator(ENTRY_FABS).nth(index);
+            // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+            await prepare?.(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const before = await read(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const stop = await watch(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await open(page, target);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const frames = await stop();
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const opened = await read(page, index);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await close(page, target);
+            // oxlint-disable-next-line no-await-in-loop -- read after it settles
+            await page.waitForTimeout(800);
+            // oxlint-disable-next-line no-await-in-loop -- read in order
+            const after = await read(page, index);
+            const staying = Object.values(STAYING[side]);
+            const [width, height] = [2, 3].map(
+              (at) => opened.box[at]! - before.box[at]!,
+            );
+
+            results.push({
+              side,
+              grows:
+                side === 'down'
+                  ? height! >= 24 && Math.abs(width!) <= 0.5
+                  : width! >= 24 && Math.abs(height!) <= 0.5,
+              staysAtItsEdges: [opened.box, ...frames].every((box) => {
+                const at = box.length === 4 ? edges(box as Box) : box;
+                return staying.every(
+                  (edge) =>
+                    Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+                );
+              }),
+              iconDrift:
+                Math.max(
+                  Math.hypot(
+                    opened.icon[0] - before.icon[0],
+                    opened.icon[1] - before.icon[1],
+                  ),
+                  ...frames.map((frame) => frame[4]!),
+                ) <= 0.5,
+              framesWhileOpening: frames.length > 2,
+              labelDrawn: opened.label[2] > 0 && opened.label[3] > 0,
+              othersStill:
+                isSame(before.others.flat(), opened.others.flat()) &&
+                isSame(before.others.flat(), after.others.flat()),
+              closesAgain: isSame(before.box, after.box),
+            });
+          }
+
+          expect(results).toEqual(
+            (['right', 'left', 'down'] as const).map((side) => ({
+              side,
+              grows: true,
+              staysAtItsEdges: true,
+              iconDrift: true,
+              framesWhileOpening: true,
+              labelDrawn: true,
+              othersStill: true,
+              closesAgain: true,
+            })),
+          );
+        } finally {
+          await page.context().close();
+        }
+      },
+      60_000,
+    );
+  }
+
+  /**
+   * The ways in which a mouse comes to a release over a FAB, in order: `beside`
+   * presses beside the FAB and moves onto it, `slip` presses on it, moves off
+   * and back, and `outside` presses on it, moves off and releases outside it,
+   * then presses beside it and moves onto it.
+   */
+  const RELEASES = ['beside', 'slip', 'outside'] as const;
+
+  it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
+    const page = await openComponents(1280, {
+      path: 'components/extended-fab/',
+      hasTouch: false,
+    });
+
+    try {
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('.entry-row').scrollIntoViewIfNeeded();
+      const results = [];
+
+      for (const [index, side] of (
+        ['right', 'left', 'down'] as const
+      ).entries()) {
+        const target = page.locator(ENTRY_FABS).nth(index);
+        // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+        const { x, y, width, height } = (await target
+          .locator('[part="impl"]')
+          .boundingBox())!;
+        const center = { x: x + width / 2, y: y + height / 2 };
+        const beside = { x: center.x, y: y - 12 };
+        const moveTo = (point: Readonly<{ x: number; y: number }>) =>
+          page.mouse.move(point.x, point.y, { steps: 5 });
+        /** Waits for the FAB to settle, then reads it. */
+        const settle = async () => {
+          await page.waitForTimeout(800);
+          return await read(page, index);
+        };
+        const click = async () => {
+          await page.mouse.down();
+          await page.mouse.up();
+          return await settle();
+        };
+        const leave = async () => {
+          await page.mouse.move(0, 0, { steps: 5 });
+          return await settle();
+        };
+        /** Brings the mouse onto the FAB with its button held, by `way`. */
+        const holdOver = async (way: (typeof RELEASES)[number]) => {
+          if (way === 'beside') {
+            await moveTo(beside);
+            await page.mouse.down();
+          } else {
+            await moveTo(center);
+            await page.mouse.down();
+            await moveTo(beside);
+
+            if (way === 'outside') {
+              await page.mouse.up();
+              await page.mouse.down();
+            }
+          }
+
+          await moveTo(center);
+        };
+
+        // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+        const before = await settle();
+        // oxlint-disable-next-line no-await-in-loop -- read in order
+        const pressedBeside = await page.evaluate(
+          ([selector, at, point]) =>
+            !document
+              .querySelectorAll(selector)
+              [at]!.contains(document.elementFromPoint(point.x, point.y)),
+          [ENTRY_FABS, index, beside] as const,
+        );
+        const staying = Object.values(STAYING[side]);
+        /** The FAB is closed as it was before, and nothing else has moved. */
+        const isClosed = ({ box, others }: Reading) =>
+          isSame(box, before.box) &&
+          isSame(others.flat(), before.others.flat());
+
+        for (const way of RELEASES) {
+          // oxlint-disable-next-line no-await-in-loop -- one move at a time
+          await holdOver(way);
+          // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
+          await page.waitForTimeout(800);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const stop = await watch(page, index);
+          // oxlint-disable-next-line no-await-in-loop -- one move at a time
+          await page.mouse.up();
+          // oxlint-disable-next-line no-await-in-loop -- read after it settles
+          const released = await settle();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const frames = await stop();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const clicked = await click();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const left = await leave();
+          // oxlint-disable-next-line no-await-in-loop -- one move at a time
+          await moveTo(center);
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const clickedAgain = await click();
+          // oxlint-disable-next-line no-await-in-loop -- read in order
+          const leftAgain = await leave();
+          const [grownWidth, grownHeight] = [2, 3].map(
+            (at) => released.box[at]! - before.box[at]!,
+          );
+          /** The FAB is open as it is after the release. */
+          const isOpen = ({ box, icon, label, others }: Reading) =>
+            isSame(box, released.box) &&
+            isSame(icon, before.icon) &&
+            label[2] > 0 &&
+            label[3] > 0 &&
+            isSame(others.flat(), before.others.flat());
+
+          results.push({
+            side,
+            way,
+            pressedBeside,
+            grows:
+              side === 'down'
+                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+            staysAtItsEdges: [released.box, ...frames].every((box) => {
+              const at = box.length === 4 ? edges(box as Box) : box;
+              return staying.every(
+                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+              );
+            }),
+            iconDrift:
+              Math.max(
+                Math.hypot(
+                  released.icon[0] - before.icon[0],
+                  released.icon[1] - before.icon[1],
+                ),
+                ...frames.map((frame) => frame[4]!),
+              ) <= 0.5,
+            openAfterRelease: isOpen(released),
+            openAfterClick: isOpen(clicked),
+            closedAfterLeaving: isClosed(left),
+            openAfterHoverAndClick: isOpen(clickedAgain),
+            closedAfterLeavingAgain: isClosed(leftAgain),
+          });
+        }
+      }
+
+      expect(results).toEqual(
+        (['right', 'left', 'down'] as const).flatMap((side) =>
+          RELEASES.map((way) => ({
+            side,
+            way,
+            pressedBeside: true,
+            grows: true,
+            staysAtItsEdges: true,
+            iconDrift: true,
+            openAfterRelease: true,
+            openAfterClick: true,
+            closedAfterLeaving: true,
+            openAfterHoverAndClick: true,
+            closedAfterLeavingAgain: true,
+          })),
+        ),
+      );
+    } finally {
+      await page.context().close();
+    }
+  }, 120_000);
+});
+
 describe("#851: a component page's tables fit from 600px", () => {
   const PATHS = [
     'components/buttons/',
