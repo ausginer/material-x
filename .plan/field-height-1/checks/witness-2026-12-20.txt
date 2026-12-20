@@ -25,11 +25,14 @@ outlined.styles.css and the select's styles/default/main.styles.css:
 Rows: "<tag> container height (#795)" in
 packages/material-x/tests/text-field/text-field.browser.test.ts, for
 mx-text-field and mx-multiline-text-field, and "mx-select container height
-(#795)" in packages/material-x/tests/select/select.browser.test.ts. 78 rows.
+(#795)" in packages/material-x/tests/select/select.browser.test.ts. 66 rows.
+The filter -t "container height" also runs 12 rows of #828's "filled label
+room", which pass before and after the repair, so each count below is 78 rows.
 
 Witness: the three style sheets at main (tests as committed),
 -t "container height", in each engine:
-  43 failed | 35 passed, and the same 43 rows in Chromium, Firefox and WebKit,
+  43 failed | 35 passed (23 of the 66 #795 rows and the 12 #828 rows), and
+  the same 43 rows in Chromium, Firefox and WebKit,
   with the same numbers:
   mx-multiline-text-field container height (#795) > should centre the label at rest and the icons of the filled field at 40px
   mx-multiline-text-field container height (#795) > should centre the label at rest and the icons of the filled field at 72px
@@ -108,8 +111,8 @@ Witness: the three style sheets at main (tests as committed),
   included. The filled select's row at 72px passes before the repair, as its
   height is right there.
 
-After the repair, same rows, each engine: 78 passed, in Chromium, Firefox and
-WebKit.
+After the repair, same rows, each engine: 78 passed (the 66 #795 rows and the
+12 #828 rows), in Chromium, Firefox and WebKit.
 
 Property 4: packages/material-x, aube exec just test (every project, visual
 and spec included, Chromium): 177 files, 9739 passed | 23 skipped.
