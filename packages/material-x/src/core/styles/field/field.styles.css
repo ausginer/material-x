@@ -74,8 +74,8 @@
   * - L — leading icon (optional)
   * - P — prefix (optional)
   * - I — Input field. Its first column has no width once the field is laid out,
-  *   and an outlined field's label sizes the field by it. The other two are
-  *   flexible while the field has a supporting text or a counter
+  *   and the label sizes the field by it. The other two are flexible while the
+  *   field has a supporting text or a counter
   * - S — suffix (optional)
   * - T — trailing icon (optional)
   * - z — the inline-end padding
@@ -125,7 +125,7 @@
     var(--_padding-inline-start) /* a */
     var(--_lead-column-size, 0) /* L */
     var(--_prefix-column-size, 0) /* P */
-    var(--_label-column-size, 0) /* I */
+    0% /* I */
     var(--_input-column-size, auto) /* I */
     var(--_input-column-size, auto) /* I */
     var(--_suffix-column-size, 0) /* S */
@@ -169,8 +169,12 @@ slot:has-slotted {
   );
 }
 
+/*
+ * The prefix's own minimum sizes its column. `min-content` would also take the
+ * label's, which spans the column.
+ */
 :host:has(.prefix:has-slotted) {
-  --_prefix-column-size: min-content;
+  --_prefix-column-size: minmax(auto, 0px);
 }
 
 :host:has(.suffix:has-slotted) {
@@ -294,6 +298,7 @@ slot:has-slotted {
 }
 
 .prefix {
+  min-inline-size: min-content;
   grid-area: P;
   color: var(--_input-text-prefix-color);
   margin-inline-end: var(
@@ -311,10 +316,20 @@ slot:has-slotted {
   );
 }
 
+/*
+ * The label is in the grid, so that a field that takes its width from its
+ * content has room for the label at rest. The label spans the prefix's column
+ * and the first input column. A percentage column is `auto` while the grid
+ * takes its width from its content, and `0%` is zero once the grid is laid
+ * out. So the label doesn't change the columns of a laid-out field, whatever
+ * its length. Its zero block size keeps its line height out of the row's.
+ */
 .label {
-  position: absolute;
-  grid-column: P / S; /* P I S */
-  max-width: min-content;
+  position: relative;
+  grid-area: 1 / P-start / auto / span 2;
+  place-self: start;
+  min-inline-size: 0;
+  block-size: 0;
 
   & :has-slotted {
     transform-origin: bottom left;

@@ -15,6 +15,42 @@ const entry: ContentEntry = {
   },
   defaults: { size: 'regular', color: 'tertiary', extended: 'none' },
   alwaysPresent: ['extended'],
+  // The text's direction and the writing mode give the side that the label
+  // opens to, and the FAB's icon stays where it is.
+  rows: [
+    {
+      name: 'Directions',
+      instances: [
+        {
+          label: 'Right',
+          markup: `<div dir="ltr">
+  <mx-fab extended="closed">
+    <mx-icon slot="icon">edit</mx-icon>
+    Compose
+  </mx-fab>
+</div>`,
+        },
+        {
+          label: 'Left',
+          markup: `<div dir="rtl">
+  <mx-fab extended="closed">
+    <mx-icon slot="icon">edit</mx-icon>
+    Compose
+  </mx-fab>
+</div>`,
+        },
+        {
+          label: 'Down',
+          markup: `<div style="writing-mode: vertical-rl">
+  <mx-fab extended="closed">
+    <mx-icon slot="icon">edit</mx-icon>
+    Compose
+  </mx-fab>
+</div>`,
+        },
+      ],
+    },
+  ],
   tokenSets: ['md.comp.extended-fab.small'],
   accessibility: [
     {

@@ -1,0 +1,511 @@
+# #853's rows under the implementer's six mutations, in Chromium, Firefox and WebKit, from repo/site-fab-directions-1 at 09d02709d, by the reviewer on 2026-12-19.
+# Each mutation was applied to the working tree exactly as checks/directions-mutations.txt of the unit's record shows it, the site was rebuilt with `just build`, and the rows of #853 ran with a config that reads that build (vitest -t '#853', SITE_ENGINE set per engine), one engine at a time. Each mutation was reverted after its runs, and the tree was rebuilt at the head.
+# Firefox and WebKit fail the three interaction rows unmutated, on the left FAB (reviewer-1). For a mutation, compare its fields with the unmutated reading of the same engine.
+# Per failing row: the fields of each FAB's reading that differ (- expected, + received), with the FAB's side. Vitest prints one diff for rows that fail alike, under their names together. Keys are in alphabetical order, so the fields above a "side" line and the "staysAtItsEdges" below it are that FAB's.
+
+## unmutated, firefox
+     × by a pointer that hovers 9623ms
+     × by the keyboard 7945ms
+     × by touch 8351ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## unmutated, webkit
+     × by a pointer that hovers 9890ms
+     × by the keyboard 9584ms
+     × by touch 10012ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 1. no room in the row, chromium
+     × by a pointer that hovers 8040ms
+     × by the keyboard 7813ms
+     × by touch 8088ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "right",
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "down",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "right",
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "down",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 1. no room in the row, firefox
+     × by a pointer that hovers 10090ms
+     × by the keyboard 8299ms
+     × by touch 8393ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "right",
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "down",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "right",
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "down",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 1. no room in the row, webkit
+     × by a pointer that hovers 8443ms
+     × by the keyboard 8150ms
+     × by touch 8210ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "right",
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "down",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "right",
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "left",
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "othersStill": true,
++     "othersStill": false,
+      "side": "down",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 2. no opening script, chromium
+     × by a pointer that hovers 7868ms
+     × by the keyboard 7654ms
+     × by touch 7924ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 2. no opening script, firefox
+     × by a pointer that hovers 9426ms
+     × by the keyboard 7788ms
+     × by touch 8244ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 2. no opening script, webkit
+     × by a pointer that hovers 8117ms
+     × by the keyboard 8007ms
+     × by touch 8090ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 3. the host read for the keyboard focus, chromium
+     × by the keyboard 7571ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  1 failed | 3 passed | 120 skipped (124)
+
+## 3. the host read for the keyboard focus, firefox
+     × by a pointer that hovers 9636ms
+     × by the keyboard 7961ms
+     × by touch 8050ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 3. the host read for the keyboard focus, webkit
+     × by a pointer that hovers 8133ms
+     × by the keyboard 7753ms
+     × by touch 8048ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 4. no toggle by touch, chromium
+     × by touch 7898ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  1 failed | 3 passed | 120 skipped (124)
+
+## 4. no toggle by touch, firefox
+     × by a pointer that hovers 9281ms
+     × by the keyboard 7827ms
+     × by touch 8030ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 4. no toggle by touch, webkit
+     × by a pointer that hovers 7998ms
+     × by the keyboard 7792ms
+     × by touch 8063ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "right",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "left",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "side": "down",
+      Tests  3 failed | 1 passed | 120 skipped (124)
+
+## 5. the left-opening FAB in left-to-right text, chromium
+     × built row
+     × by a pointer that hovers 7849ms
+     × by the keyboard 7571ms
+     × by touch 7888ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > built row
+-       "rtl",
++       "ltr",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  4 failed | 120 skipped (124)
+
+## 5. the left-opening FAB in left-to-right text, firefox
+     × built row
+     × by a pointer that hovers 9428ms
+     × by the keyboard 7864ms
+     × by touch 8053ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > built row
+-       "rtl",
++       "ltr",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  4 failed | 120 skipped (124)
+
+## 5. the left-opening FAB in left-to-right text, webkit
+     × built row
+     × by a pointer that hovers 8175ms
+     × by the keyboard 8018ms
+     × by touch 8158ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > built row
+-       "rtl",
++       "ltr",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+      Tests  4 failed | 120 skipped (124)
+
+## 6. the downward FAB without its writing mode, chromium
+     × built row
+     × by a pointer that hovers 7904ms
+     × by the keyboard 7716ms
+     × by touch 7896ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > built row
+-       "writing-mode: vertical-rl",
++       "",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "grows": true,
++     "grows": false,
+      "side": "down",
+      Tests  4 failed | 120 skipped (124)
+
+## 6. the downward FAB without its writing mode, firefox
+     × built row
+     × by a pointer that hovers 8934ms
+     × by the keyboard 7958ms
+     × by touch 8135ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > built row
+-       "writing-mode: vertical-rl",
++       "",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "grows": true,
++     "grows": false,
+      "side": "down",
+      Tests  4 failed | 120 skipped (124)
+
+## 6. the downward FAB without its writing mode, webkit
+     × built row
+     × by a pointer that hovers 8516ms
+     × by the keyboard 8059ms
+     × by touch 8269ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > built row
+-       "writing-mode: vertical-rl",
++       "",
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > by touch
+-     "iconDrift": true,
++     "iconDrift": false,
+      "side": "left",
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "grows": true,
++     "grows": false,
+      "side": "down",
+      Tests  4 failed | 120 skipped (124)

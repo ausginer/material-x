@@ -1,0 +1,55 @@
+The V8 failure of verify on f6ef3044d, read by the implementer on 2026-12-19.
+
+Row: tests/dialog/dialog.visual.browser.test.ts, "should match a scrolled
+full-screen dialog in forced colors (V8)". verify 50500348421, chromium job,
+attempts 1 and 2: 780 pixels differ. The two attempts' actual images are
+byte-identical (sha1 d6bf4818cc2f5ab53074e6cc9b13be0c14ae22a6).
+
+What differs: the labels "Location" and "Starts", the first two fields under the
+header, are drawn with subpixel (RGB) antialiasing in CI's image, and with
+grayscale antialiasing in the baseline. The same two labels lower in the form,
+and every other label, are grayscale in both. The header's text, "New event" and
+"Save", is subpixel in both: the runner draws subpixel text wherever Chromium
+allows it.
+
+Pixels with colour (max - min channel > 24), by 72px band from y 55:
+  baseline       header 875
+  CI actual      header 875, band 0 365, band 1 267
+
+Local reproduction, packages/material-x, the visual project in Chromium:
+  MX_TEST_VISUAL=1 MX_TEST_ENGINES=chromium FONTCONFIG_FILE=<probes/subpixel-fonts.conf.txt> \
+    aube exec vitest run -c vitest.config.ts --project 'visual*' \
+    tests/dialog/dialog.visual.browser.test.ts -t V8
+The fontconfig file asks for RGB subpixel rendering. Without it this container
+draws no text with subpixel antialiasing, the header included, and
+--enable-lcd-text doesn't change that. With it:
+  head f6ef3044d   fails; the actual image is pixel-identical to CI's (0 pixels
+                   differ), and differs from the baseline by 782 pixels in
+                   x 40..104, y 65..148, as CI's does.
+  the four sheets at 66437f1e8 (git checkout 66437f1e8 -- <sheets>, reverted
+                   after): passes, so the image matches the baseline.
+So the repair causes the difference, deterministically.
+
+Why: the layer probe (probes/v8-layers.diff.txt) reads the compositor's layers
+after the row's setup, with the same fontconfig. The labels that Chromium
+composites for overlap form one layer, apart from the dialog's content (the
+slot #content, its own layer). Its offset, in the same coordinates:
+  66437f1e8   LABEL layer at x 40, y 44,  66 x 920: from the label of "Location"
+  f6ef3044d   LABEL layer at x 40, y 204, 66 x 744: from the label of "Ends"
+Every other layer is the same in the two. At the head, the labels of "Location"
+and "Starts" are painted in the content's layer and not in the labels' layer.
+The repair makes the filled label position: relative with a block size of 0
+in the grid, where it was absolutely positioned over the field, and with it
+the labels' layer starts two labels later. Which overlap moves it wasn't
+read. In the
+content's layer Chromium draws text with subpixel antialiasing, and in the
+labels' layer it doesn't.
+
+Reading: the change follows from the unit's change of a style that V8 reads, and
+from no change of the environment. It changes only the antialiasing of two
+labels' glyphs: their position, size and colour are those of the baseline.
+test-architecture.md §What screenshots prove: a unit that changes a style that a
+visual row reads takes the record-baselines label, and the owner reviews the
+proposal. The label is added to #829 with the push of this reading, after
+git diff --quiet origin/main...origin/material-x/filled-label-room-1 -- .github/
+exited 0.

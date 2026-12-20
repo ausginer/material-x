@@ -379,6 +379,19 @@
   box-sizing: border-box;
 }
 
+/*
+ * An instance of an entry's own row sets the text's direction or the writing
+ * mode on its first element, which keeps room along its inline axis for an
+ * open extended FAB. The FAB stands at the element's start and opens into the
+ * room, so opening it moves nothing else. In Firefox and WebKit the list
+ * item around the instance computes `text-align` as `left`, the start of the
+ * left-to-right row, so the element states its own start.
+ */
+.entry-row .variant-instance > * {
+  inline-size: 160px;
+  text-align: start;
+}
+
 .variant-label {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);

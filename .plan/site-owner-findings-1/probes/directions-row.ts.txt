@@ -1,0 +1,28 @@
+
+import { chromium } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const server = await serveSite('<slot>/packages/site/dist');
+const b = await chromium.launch({ channel: 'chromium' });
+const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+await p.goto(server.url + 'components/extended-fab/');
+await p.waitForFunction(() => customElements.get('mx-fab'));
+await p.evaluate(() => document.fonts.ready);
+const row = p.locator('.entry-row');
+await row.scrollIntoViewIfNeeded();
+await row.screenshot({ path: '<scratch>/row-closed.png' });
+const fabs = p.locator('.entry-row mx-fab');
+for (let i = 0; i < 3; i++) await fabs.nth(i).evaluate((e) => e.setAttribute('extended', 'open'));
+await p.waitForTimeout(1000);
+await row.screenshot({ path: '<scratch>/row-open.png' });
+for (let i = 0; i < 3; i++) await fabs.nth(i).evaluate((e) => e.setAttribute('extended', 'closed'));
+await p.waitForTimeout(1000);
+// keyboard focus
+await p.locator('.variant:not(.entry-row) mx-fab').last().evaluate((e) => e.focus());
+await p.keyboard.press('Tab');
+const fv = await fabs.nth(0).evaluate((e) => [document.activeElement === e, e.matches(':focus'), e.matches(':focus-visible'), e.shadowRoot.activeElement?.matches(':focus-visible'), e.getAttribute('extended')]);
+await p.waitForTimeout(1000);
+const sizes = await fabs.evaluateAll((es) => es.map((e) => { const r = e.shadowRoot.querySelector('[part=impl]').getBoundingClientRect(); return [r.width, r.height]; }));
+console.log(JSON.stringify({ fv, sizes }));
+// The open forms' sizes in the report were read the same way, with the three
+// FABs open: [[133.4,56],[133.4,56],[56,133.4]] in Chromium.
+await b.close(); await server.close();

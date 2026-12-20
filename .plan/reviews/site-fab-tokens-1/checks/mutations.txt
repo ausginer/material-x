@@ -1,0 +1,65 @@
+Run on 2026-12-20 by the reviewer in slot c at e3c05b7ef, the head of repo/site-fab-tokens-1 and of #885, one engine at a time,
+from packages/site. Each run's global setup builds the site afresh. Other slots' runs shared the machine.
+
+== Chromium, unmutated
+$ aube exec just test --project rows tests/rows/components.node.test.ts tests/snapshot.node.test.ts tests/gates.node.test.ts
+ Test Files  3 passed (3)
+      Tests  174 passed (174)
+   Duration  366.42s (tests 99%, import 1%)
+
+== Mutations of packages/site/src/components/content/floating-action-button.ts, each restored with git checkout after its run
+M1: tokenSets: ['md.comp.fab.small']                       (the entry before the unit: removes the property's mechanism)
+M2: tokenSets: ['md.comp.fab', 'md.comp.fab.small']        (the regular set kept, the small set added)
+$ MX_TEST_ENGINES=<engine> aube exec just test --project rows[/<engine>] tests/rows/components.node.test.ts -t 881
+
+-- M1, chromium, exit=1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1310 > CC8: tokens > should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)
+AssertionError: expected [ 'md.comp.fab.small' ] to include 'md.comp.fab'
+      Tests  1 failed | 136 skipped (137)
+
+-- M1, firefox, exit=1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1310 > CC8: tokens > should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)
+AssertionError: expected [ 'md.comp.fab.small' ] to include 'md.comp.fab'
+      Tests  1 failed | 136 skipped (137)
+
+-- M1, webkit, exit=1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1310 > CC8: tokens > should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)
+AssertionError: expected [ 'md.comp.fab.small' ] to include 'md.comp.fab'
+      Tests  1 failed | 136 skipped (137)
+
+-- M2, chromium, exit=1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:1310 > CC8: tokens > should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)
+AssertionError: expected [ 'md.comp.fab', 'md.comp.fab.small' ] to not include 'md.comp.fab.small'
+      Tests  1 failed | 136 skipped (137)
+
+-- M2, firefox, exit=1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1310 > CC8: tokens > should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)
+AssertionError: expected [ 'md.comp.fab', 'md.comp.fab.small' ] to not include 'md.comp.fab.small'
+      Tests  1 failed | 136 skipped (137)
+
+-- M2, webkit, exit=1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1310 > CC8: tokens > should show the regular FAB's token set on the FAB page, and not the small FAB's, which mx-fab doesn't draw (#881)
+AssertionError: expected [ 'md.comp.fab', 'md.comp.fab.small' ] to not include 'md.comp.fab.small'
+      Tests  1 failed | 136 skipped (137)
+
+== The built page, unmutated, after aube exec just build at e3c05b7ef (probe: read-fab-page.mjs below)
+sets: ["md.comp.fab"]
+md.comp.fab.container.height present
+md.comp.fab.container.width present
+md.comp.fab.container.shape present
+md.comp.fab.small absent
+-- read-fab-page.mjs
+import { readFileSync } from 'node:fs';
+const html = readFileSync(process.argv[2], 'utf8');
+const sets = [...html.matchAll(/class="token-set"[\s\S]*?<h3[^>]*>[\s\S]*?<code[^>]*>([^<]*)<\/code>/g)].map(m => m[1]);
+console.log('sets:', JSON.stringify(sets));
+for (const name of ['md.comp.fab.container.height','md.comp.fab.container.width','md.comp.fab.container.shape','md.comp.fab.small']) {
+  const i = html.indexOf(name);
+  console.log(name, i < 0 ? 'absent' : 'present');
+}

@@ -1145,6 +1145,157 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
   });
 });
 
+describe.each(FIELD_TAGS)('%s filled label room (#828)', (tag) => {
+  type RoomInit = Readonly<{
+    label: string;
+    value?: string;
+    isOutlined?: boolean;
+    /** The host's inline size, which the field takes from its content by default. */
+    inlineSize?: string;
+    /** The inline size of the flex container that holds the field. */
+    containerSize?: string;
+    /** The slots that get a box as wide as an icon. */
+    boxes?: readonly string[];
+    /** The text of each slot that has one, by the slot's name. */
+    texts?: Readonly<Record<string, string>>;
+  }>;
+
+  async function renderField({
+    label,
+    value,
+    isOutlined = false,
+    inlineSize = 'auto',
+    containerSize = '1000px',
+    boxes = [],
+    texts = {},
+  }: RoomInit): Promise<FieldElement> {
+    const parent = document.createElement('div');
+    parent.style.cssText = `display: flex; align-items: start; inline-size: ${containerSize};`;
+    document.body.append(parent);
+
+    const field = createField(tag);
+    field.toggleAttribute('outlined', isOutlined);
+    field.style.inlineSize = inlineSize;
+    addSlottedContent(field, 'label', label);
+
+    for (const slot of boxes) {
+      addSlottedBox(field, slot);
+    }
+
+    for (const [slot, text] of Object.entries(texts)) {
+      addSlottedContent(field, slot, text);
+    }
+
+    if (value != null) {
+      field.value = value;
+    }
+
+    parent.append(field);
+    await nextPaint();
+
+    return field;
+  }
+
+  /** The inline offset of `part`'s start from the host's start. */
+  function getPartStart(field: HTMLElement, part: string): number {
+    return (
+      getShadowElement(field, `[part=${part}]`).getBoundingClientRect().left -
+      field.getBoundingClientRect().left
+    );
+  }
+
+  it.each([
+    ['alone', {}],
+    ['beside a leading icon', { boxes: ['lead'] }],
+    ['after a prefix', { texts: { prefix: 'USD' } }],
+    ['before a suffix', { texts: { suffix: 'kg' } }],
+    ['before a trailing icon', { boxes: ['trail'] }],
+  ] as const)(
+    "should end the label at rest %s in the value's cell when its content gives its width",
+    async (_, init) => {
+      const field = await renderField({ ...init, label: 'Email address' });
+      const label = field
+        .querySelector('[slot=label]')!
+        .getBoundingClientRect();
+
+      expect(label.width).toBeGreaterThan(0);
+      expect(label.right).toBeLessThanOrEqual(
+        getInput(field).getBoundingClientRect().right + 0.5,
+      );
+    },
+  );
+
+  const CONTENTS = [
+    ['a label alone', {}],
+    [
+      'icons, a prefix, a suffix, a supporting text and a counter',
+      {
+        boxes: ['lead', 'trail'],
+        texts: {
+          prefix: 'USD',
+          suffix: 'kg',
+          support: 'Supporting text',
+          counter: '0/100',
+        },
+      },
+    ],
+  ] as const;
+
+  it.each(
+    CONTENTS.flatMap(([content, init]) =>
+      ['1000px', '100px'].map(
+        (containerSize) => [content, containerSize, init] as const,
+      ),
+    ),
+  )(
+    'should be as wide as the outlined field with %s in a container %s wide, without a value and with one shorter and one longer than its label',
+    async (_, containerSize, init) => {
+      const values = [undefined, 'Ann', 'Ann Smith-Jones of the North'];
+      const read = async (isOutlined: boolean) =>
+        await Promise.all(
+          values.map(async (value) => {
+            const field = await renderField({
+              ...init,
+              label: 'Email address',
+              value,
+              isOutlined,
+              containerSize,
+            });
+
+            return field.getBoundingClientRect().width;
+          }),
+        );
+      const [filled, outlined] = await Promise.all([read(false), read(true)]);
+
+      for (const [index, width] of filled.entries()) {
+        expect(width).toBeCloseTo(outlined[index]!, 1);
+      }
+    },
+  );
+
+  it.each([
+    ['the value', 'field', []],
+    ['the value after a prefix', 'field', ['prefix']],
+    ['the value after a leading icon', 'field', ['lead']],
+    ['the suffix', 'suffix', ['suffix']],
+    ['the trailing icon', 'trail', ['trail']],
+  ] as const)(
+    'should place %s where a label of one letter does, with a label longer than a field 200px wide',
+    async (_, part, boxes) => {
+      const init = { value: 'a', boxes, inlineSize: '200px' };
+      const [short, long] = await Promise.all([
+        renderField({ ...init, label: 'A' }),
+        renderField({ ...init, label: LONG_LABEL }),
+      ]);
+
+      expect(getPartStart(long, part)).toBeCloseTo(
+        getPartStart(short, part),
+        1,
+      );
+    },
+  );
+});
+
 /** One word that has no break opportunity, so no column narrows it. */
 const LONG_WORD = 'Zugangsberechtigungsnachweis';
 

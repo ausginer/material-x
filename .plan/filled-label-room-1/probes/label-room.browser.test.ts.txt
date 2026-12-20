@@ -1,0 +1,60 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+
+// Ran as packages/material-x/tests/zz-label-room.browser.test.ts, with __SRC__ as 'before' (the sheets of 6b1084fb8) or 'after' (with probes/prototype.patch.txt), and with MX_TEST_ENGINES.
+const BOX = 'style="display:inline-block;width:24px;height:24px"';
+const EXTRA: Record<string, string> = {
+  '': '',
+  lead: `<span slot="lead" ${BOX}></span>`,
+  prefix: '<span slot="prefix">USD</span>',
+  suffix: '<span slot="suffix">kg</span>',
+  trail: `<span slot="trail" ${BOX}></span>`,
+  all: `<span slot="lead" ${BOX}></span><span slot="prefix">USD</span><span slot="suffix">kg</span><span slot="trail" ${BOX}></span>`,
+};
+const MODES: Record<string, string> = { fit: 'width:1000px;display:flex;align-items:start', rtl: 'direction:rtl;width:1000px;display:flex;align-items:start', fit100: 'width:100px;display:flex;align-items:start', w300: 'width:300px', w80: 'width:80px' };
+const LABELS = ['', 'Name', 'Email address', 'A rather long label that needs much room'];
+const SUPPORTS = ['', 'Supporting text'];
+const COUNTERS = ['', '0/100'];
+const VALUES = ['', 'Ann', 'Ann Smith-Jones of the Northern Department'];
+const round = (x: number) => Math.round(x * 100) / 100;
+const settle = async () => {
+  await nextPaint(); await nextPaint();
+  await Promise.all(document.getAnimations().map(async (a) => { a.finish(); await a.finished.catch(() => {}); }));
+};
+
+it('reads the room of a field for its label', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const rows: unknown[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const variant of ['filled', 'outlined']) for (const [mode, css] of Object.entries(MODES)) for (const [extra, html] of Object.entries(EXTRA)) {
+    const isSelect = tag === 'mx-select';
+    if (isSelect && !['', 'lead'].includes(extra)) continue;
+    const keys: string[][] = [];
+    for (const l of LABELS) for (const s of SUPPORTS) for (const c of isSelect ? [''] : COUNTERS) for (const v of VALUES) keys.push([l, s, c, v]);
+    document.body.innerHTML = keys.map(([l, s, c, v]) => `<div style="${css}"><${tag} ${variant === 'outlined' ? 'outlined' : ''} ${v ? `value="${v}"` : ''} ${mode.startsWith('w') ? 'style="width:100%"' : ''}>${l && `<span slot="label">${l}</span>`}${s && `<span slot="support">${s}</span>`}${c && `<span slot="counter">${c}</span>`}${html}${isSelect && v ? `<mx-option value="${v}">${v}</mx-option>` : ''}</${tag}></div>`).join('');
+    const els = [...document.body.querySelectorAll<HTMLElement>(tag)];
+    await settle();
+    els.forEach((e, i) => {
+      const h = e.getBoundingClientRect();
+      const rel = (n?: Element | null) => { const b = n?.getBoundingClientRect(); return b ? [round(b.left - h.left), round(b.right - h.left), round(b.top - h.top), round(b.height)] : null; };
+      const slotted = (n: string) => rel(e.querySelector(`[slot=${n}]`));
+      rows.push({ tag, variant, mode, extra, k: keys[i], w: round(h.width), h: round(h.height), input: rel(e.shadowRoot!.querySelector('.input')), label: slotted('label'), support: slotted('support'), counter: slotted('counter'), lead: slotted('lead'), prefix: slotted('prefix'), suffix: slotted('suffix'), trail: slotted('trail') });
+    });
+  }
+  const typed: unknown[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) for (const variant of ['filled', 'outlined']) {
+    document.body.innerHTML = `<div style="${MODES.fit}"><${tag} ${variant === 'outlined' ? 'outlined' : ''}><span slot="label">Email address</span></${tag}></div>`;
+    const e = document.body.querySelector<HTMLElement>(tag)!;
+    const widths: number[] = [];
+    const read = async () => { await settle(); widths.push(round(e.getBoundingClientRect().width)); };
+    await read();
+    await userEvent.click(e);
+    await read();
+    for (const c of 'ann@example.com') { await userEvent.keyboard(c === '@' ? '@' : c); await read(); }
+    typed.push({ tag, variant, widths });
+  }
+  await commands.writeFile('zz-out/label-__SRC__-' + server.browser + '.json', JSON.stringify({ rows, typed }));
+}, 600000);

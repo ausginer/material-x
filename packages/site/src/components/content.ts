@@ -72,9 +72,20 @@ export type ContentEntry = Readonly<{
    * the playground's markup gives the subject one of them.
    */
   alwaysPresent?: readonly string[];
+  /**
+   * Rows of _Variants_ after those of the attributes, for what no attribute
+   * chooses, such as the text's direction.
+   */
+  rows?: readonly VariantRow[];
   /** The names of the token sets in tproc's store, such as `md.comp.button`. */
   tokenSets: readonly string[];
   accessibility: readonly AccessibilityNote[];
+}>;
+
+/** A row that an entry adds to _Variants_: its name and labelled instances. */
+export type VariantRow = Readonly<{
+  name: string;
+  instances: ReadonlyArray<Readonly<{ label: string; markup: string }>>;
 }>;
 
 /** An entry with its file, relative to the site's root. */

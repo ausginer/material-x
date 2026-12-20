@@ -1,0 +1,230 @@
+Mutations of #828 r0's repair, read by the feature proof on 2026-12-19 at f6ef3044d,
+one engine at a time, with nothing else running.
+
+Command, in packages/material-x, for each engine and mutation:
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts \
+    tests/text-field/text-field.browser.test.ts tests/select/select.browser.test.ts \
+    -t 'label room|label and notch'
+The filter selects the rows of #828 ("filled label room") and of #748 ("outlined
+label and notch"). Each mutation was applied to the working tree and reverted with
+git checkout HEAD before the next.
+
+U  unmutated.
+M0 the four sheets at 66437f1e8, the merge before the repair (the implementer's witness).
+MA the label's column "0% /* I */" -> "max-content /* I */" (the implementer's A).
+MB the prefix's column "minmax(auto, 0px)" -> "min-content" (the implementer's B).
+MC the label's column "0% /* I */" -> "auto /* I */" (the implementer's C, called equivalent).
+MD the prefix's column without a prefix "var(--_prefix-column-size, 0)" ->
+   "var(--_prefix-column-size, min-content)": a column before the value that takes
+   the label's width. This review's.
+ME the label's "min-inline-size: 0" removed. This review's.
+
+Row titles below are the failing rows' own titles; a title appears once per tag
+that fails it.
+
+chromium U: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+chromium M0: Test Files  2 failed (2) ; Tests  21 failed | 55 passed | 293 skipped (369)
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should be as wide as the outlined select with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a leading icon and a supporting text in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest before a suffix in the value's cell when its content gives its width
+  - should end the label at rest before a trailing icon in the value's cell when its content gives its width
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest before a suffix in the value's cell when its content gives its width
+  - should end the label at rest before a trailing icon in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should end the label at rest after a prefix in the value's cell when its content gives its width
+  - should end the label at rest after a prefix in the value's cell when its content gives its width
+  - should be as wide as the outlined field with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 1000px wide, without a value and with one shorter and one longer than its label
+chromium MA: Test Files  2 failed (2) ; Tests  10 failed | 66 passed | 293 skipped (369)
+  - should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+  - should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+chromium MB: Test Files  1 failed | 1 passed (2) ; Tests  4 failed | 72 passed | 293 skipped (369)
+  - should place the value after a prefix where a label of one letter does, with a label as long as the field
+  - should place the value after a prefix where a label of one letter does, with a label as long as the field
+  - should place the value after a prefix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a prefix where a label of one letter does, with a label longer than a field 200px wide
+chromium MC: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+chromium MD: Test Files  2 failed (2) ; Tests  22 failed | 54 passed | 293 skipped (369)
+  - should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should place the value where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+chromium ME: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+
+firefox U: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+firefox M0: Test Files  2 failed (2) ; Tests  24 failed | 52 passed | 293 skipped (369)
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should be as wide as the outlined select with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a leading icon and a supporting text in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a leading icon and a supporting text in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should end the label at rest after a prefix in the value's cell when its content gives its width
+  - should end the label at rest before a suffix in the value's cell when its content gives its width
+  - should end the label at rest before a trailing icon in the value's cell when its content gives its width
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should end the label at rest after a prefix in the value's cell when its content gives its width
+  - should end the label at rest before a suffix in the value's cell when its content gives its width
+  - should end the label at rest before a trailing icon in the value's cell when its content gives its width
+  - should be as wide as the outlined field with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 100px wide, without a value and with one shorter and one longer than its label
+firefox MA: Test Files  2 failed (2) ; Tests  10 failed | 66 passed | 293 skipped (369)
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+  - should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide
+firefox MB: Test Files  1 failed | 1 passed (2) ; Tests  4 failed | 72 passed | 293 skipped (369)
+  - should place the value after a prefix where a label of one letter does, with a label as long as the field
+  - should place the value after a prefix where a label of one letter does, with a label as long as the field
+  - should place the value after a prefix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a prefix where a label of one letter does, with a label longer than a field 200px wide
+firefox MC: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+firefox MD: Test Files  2 failed (2) ; Tests  22 failed | 54 passed | 293 skipped (369)
+  - should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should place the value where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+firefox ME: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+
+webkit U: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+webkit M0: Test Files  2 failed (2) ; Tests  21 failed | 55 passed | 293 skipped (369)
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should be as wide as the outlined select with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined select with a leading icon and a supporting text in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should end the label at rest after a prefix in the value's cell when its content gives its width
+  - should end the label at rest before a suffix in the value's cell when its content gives its width
+  - should end the label at rest before a trailing icon in the value's cell when its content gives its width
+  - should end the label at rest alone in the value's cell when its content gives its width
+  - should end the label at rest beside a leading icon in the value's cell when its content gives its width
+  - should end the label at rest after a prefix in the value's cell when its content gives its width
+  - should end the label at rest before a suffix in the value's cell when its content gives its width
+  - should end the label at rest before a trailing icon in the value's cell when its content gives its width
+  - should be as wide as the outlined field with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 1000px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with a label alone in a container 100px wide, without a value and with one shorter and one longer than its label
+  - should be as wide as the outlined field with icons, a prefix, a suffix, a supporting text and a counter in a container 1000px wide, without a value and with one shorter and one longer than its label
+webkit MA: Test Files  2 failed (2) ; Tests  10 failed | 66 passed | 293 skipped (369)
+  - should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+  - should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+webkit MB: Test Files  1 failed | 1 passed (2) ; Tests  4 failed | 72 passed | 293 skipped (369)
+  - should place the value after a prefix where a label of one letter does, with a label as long as the field
+  - should place the value after a prefix where a label of one letter does, with a label as long as the field
+  - should place the value after a prefix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a prefix where a label of one letter does, with a label longer than a field 200px wide
+webkit MC: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
+webkit MD: Test Files  2 failed (2) ; Tests  22 failed | 54 passed | 293 skipped (369)
+  - should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a select 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should place the value after a leading icon where a label of one letter does, with a label as long as the field
+  - should place the suffix where a label of one letter does, with a label as long as the field
+  - should place the trailing icon where a label of one letter does, with a label as long as the field
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should be as wide with a value shorter than its label as without one when its content gives its width
+  - should place the value where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value where a label of one letter does, with a label longer than a field 200px wide
+  - should place the value after a leading icon where a label of one letter does, with a label longer than a field 200px wide
+  - should place the suffix where a label of one letter does, with a label longer than a field 200px wide
+  - should place the trailing icon where a label of one letter does, with a label longer than a field 200px wide
+webkit ME: Test Files  2 passed (2) ; Tests  76 passed | 293 skipped (369)
+
