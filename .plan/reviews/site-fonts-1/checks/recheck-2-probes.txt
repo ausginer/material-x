@@ -1,0 +1,68 @@
+# The second recheck's probes at a8174107f, in slot f, one engine at a time, against the build of the Chromium run of the
+# site's whole suite. Playwright 1.65.0, 2026-12-20.
+
+## probes/recheck-2-fragment.ts.txt, probes/recheck-2-roadmap.ts.txt
+### recheck-2-fragment chromium exit 0
+chromium heading group-foundations | prompt: top 64 scrollY 909
+chromium late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+chromium late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+chromium late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+chromium reload | scrollY before 409 after 409 | heading top after 564 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 409 after 409 | heading top after 564 | rial-x/spec/#group-foundations
+chromium reload | scrollY before 409 after 409 | heading top after 564 | rial-x/spec/#group-foundations
+chromium back | scrollY before 409 after 409 | heading top after 564 | rial-x/spec/#group-foundations
+chromium back | scrollY before 409 after 409 | heading top after 564 | rial-x/spec/#group-foundations
+chromium back | scrollY before 409 after 409 | heading top after 564 | rial-x/spec/#group-foundations
+### recheck-2-roadmap chromium exit 0
+chromium /roadmap/ | first contentful paint without 216 ms with 200 ms
+chromium /roadmap/ | svg with the repair {"shown":true,"box":"616,426,48,48","pointerEvents":"none","ariaHidden":"true"} | indicator shown false
+chromium /roadmap/ | hits without mx-card.roadmap-card mx-top-app-bar  | with mx-card.roadmap-card p p.card-links
+chromium /roadmap/ | accessibility tree same | image same bytes | tree mentions an svg or image: false
+### recheck-2-fragment firefox exit 0
+firefox heading group-foundations | prompt: top 64 scrollY 911
+firefox late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+firefox late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+firefox late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+firefox reload | scrollY before 411 after 411 | heading top after 564 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 411 after 411 | heading top after 564 | rial-x/spec/#group-foundations
+firefox reload | scrollY before 411 after 411 | heading top after 564 | rial-x/spec/#group-foundations
+firefox back | scrollY before 411 after 411 | heading top after 564 | rial-x/spec/#group-foundations
+firefox back | scrollY before 411 after 411 | heading top after 564 | rial-x/spec/#group-foundations
+firefox back | scrollY before 411 after 411 | heading top after 564 | rial-x/spec/#group-foundations
+### recheck-2-roadmap firefox exit 0
+firefox /roadmap/ | first contentful paint without 423 ms with 106 ms
+firefox /roadmap/ | svg with the repair {"shown":true,"box":"616,426,48,48","pointerEvents":"none","ariaHidden":"true"} | indicator shown false
+firefox /roadmap/ | hits without mx-card.roadmap-card mx-top-app-bar  | with mx-card.roadmap-card p p.card-links
+firefox /roadmap/ | accessibility tree same | image same bytes | tree mentions an svg or image: false
+### recheck-2-fragment webkit exit 0
+webkit heading group-foundations | prompt: top 64 scrollY 910
+webkit late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+webkit late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+webkit late, the text fonts after 1.5 s | heading top in the first frame after the wait 64 and 500 ms later 64
+webkit reload | scrollY before 410 after 910 | heading top after 64 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 410 after 910 | heading top after 64 | rial-x/spec/#group-foundations
+webkit reload | scrollY before 410 after 910 | heading top after 64 | rial-x/spec/#group-foundations
+webkit back | scrollY before 410 after 910 | heading top after 64 | rial-x/spec/#group-foundations
+webkit back | scrollY before 410 after 910 | heading top after 64 | rial-x/spec/#group-foundations
+webkit back | scrollY before 410 after 910 | heading top after 64 | rial-x/spec/#group-foundations
+### recheck-2-roadmap webkit exit 0
+webkit /roadmap/ | first contentful paint without none with 129 ms
+webkit /roadmap/ | svg with the repair {"shown":true,"box":"616,426,48,48","pointerEvents":"none","ariaHidden":"true"} | indicator shown false
+webkit /roadmap/ | hits without mx-card.roadmap-card mx-top-app-bar  | with mx-card.roadmap-card p p.card-links
+webkit /roadmap/ | accessibility tree same | image same bytes | tree mentions an svg or image: false
+
+## probes/recheck-2-close.ts.txt
+### recheck-2-close chromium exit 0
+chromium committed font | {"icon":"close","holder":"mx-icon","label":"Close","drawn":"24x28","font":"\"Material Symbols Outlined\" 24px","loaded":true,"faces":"loaded","visible":true}
+chromium font of d2c33ac38 | {"icon":"close","holder":"mx-icon","label":"Close","drawn":"120x28","font":"\"Material Symbols Outlined\" 24px","loaded":true,"faces":"loaded","visible":true}
+### recheck-2-close firefox exit 0
+firefox committed font | {"icon":"close","holder":"mx-icon","label":"Close","drawn":"24x28","font":"Material Symbols Outlined 24px","loaded":true,"faces":"loaded","visible":true}
+firefox font of d2c33ac38 | {"icon":"close","holder":"mx-icon","label":"Close","drawn":"120x28","font":"Material Symbols Outlined 24px","loaded":true,"faces":"loaded","visible":true}
+### recheck-2-close webkit exit 0
+webkit committed font | {"icon":"close","holder":"mx-icon","label":"Close","drawn":"24x28","font":"Material Symbols Outlined 24px","loaded":true,"faces":"loaded","visible":true}
+webkit font of d2c33ac38 | {"icon":"close","holder":"mx-icon","label":"Close","drawn":"120x28","font":"Material Symbols Outlined 24px","loaded":true,"faces":"loaded","visible":true}
+
+## probes/recheck-2-family-case.ts.txt, against the build of `just fonts` at the head
+chromium {"asWritten":25,"lowerCase":25}
+firefox {"asWritten":25,"lowerCase":25}
+webkit {"asWritten":25,"lowerCase":25}

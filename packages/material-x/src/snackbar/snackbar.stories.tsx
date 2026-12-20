@@ -4,6 +4,8 @@ import '../button/button.ts';
 import '../button/icon-button.ts';
 import '../icon/icon.ts';
 import type Snackbar from './snackbar.ts';
+// oxlint-disable-next-line import/no-duplicates
+import type { SnackbarLayout } from './snackbar.ts';
 import './snackbar.ts';
 
 const meta: Meta = {
@@ -42,7 +44,7 @@ function Close(): JSX.Element {
 type ShowProps = Readonly<{
   label: string;
   children: ReactNode;
-  layout?: 'stretch';
+  layout?: SnackbarLayout;
   timeout?: number;
 }>;
 
@@ -162,7 +164,7 @@ export const Reused = (): JSX.Element => {
 };
 
 type PlaygroundArgs = Readonly<{
-  layout: 'content' | 'stretch';
+  layout: SnackbarLayout;
   text: string;
   action: boolean;
   close: boolean;
@@ -171,20 +173,20 @@ type PlaygroundArgs = Readonly<{
 
 export const Playground: StoryObj<PlaygroundArgs> = {
   args: {
-    layout: 'content',
+    layout: 'fit-content',
     text: 'Photo archived',
     action: true,
     close: false,
     timeout: 0,
   },
   argTypes: {
-    layout: { control: 'inline-radio', options: ['content', 'stretch'] },
+    layout: { control: 'inline-radio', options: ['fit-content', 'stretch'] },
     timeout: { control: { type: 'number', min: 0, step: 1000 } },
   },
   render: ({ layout, text, action, close, timeout }) => (
     <Show
       label="Show"
-      layout={layout === 'stretch' ? layout : undefined}
+      layout={layout}
       timeout={timeout > 0 ? timeout : undefined}
     >
       {text}

@@ -1,0 +1,52 @@
+// The review's reading of /roadmap/ with scripts disabled and every font held, as built and with the repair of
+// RD-183 property 8 taken out by a rule that hides svg.page-loader (the ruling on the remediation of the
+// recheck, property 3). It reads the first contentful paint within 1.5 s, what a pointer at the middle of the
+// window and at the SVG's corners hits, the accessibility tree, and the image at 1.5 s, which a screenshot takes
+// also of a page that has drawn no frame. It writes the two images beside the output.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <out-dir> [path]
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1';
+const W = process.cwd();
+const OUT = process.argv[2];
+const PATH = process.argv[3] ?? 'roadmap/';
+const { writeFile } = await import('node:fs/promises');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const WITHOUT = '<style>svg.page-loader { display: none !important; }</style>';
+async function read(isRepaired) {
+  const server = await serveSite(DIST, undefined, { hold: (f) => (f.endsWith('.woff2') ? never : undefined) });
+  const page = await openPage(browser, { javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  if (!isRepaired) await page.route((url) => url.pathname.endsWith('/'), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</head>', () => WITHOUT + '</head>') });
+  });
+  await page.goto(server.url + PATH, { waitUntil: 'commit' });
+  await sleep(1500);
+  const state = await page.evaluate(() => {
+    const svg = document.querySelector('svg.page-loader');
+    const box = svg.getBoundingClientRect();
+    const name = (e) => (e ? e.localName + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') : null);
+    return {
+      fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
+      svg: { shown: svg.checkVisibility(), box: [box.x, box.y, box.width, box.height].map(Math.round).join(','), pointerEvents: getComputedStyle(svg).pointerEvents, ariaHidden: svg.getAttribute('aria-hidden') },
+      indicatorShown: document.querySelector('mx-loading-indicator.page-loader').checkVisibility(),
+      hits: [[innerWidth / 2, innerHeight / 2], [box.x + 1, box.y + 1], [box.right - 1, box.bottom - 1]].map(([x, y]) => name(document.elementFromPoint(x, y))),
+    };
+  });
+  const tree = await page.locator('body').ariaSnapshot();
+  const image = await page.screenshot();
+  await writeFile(OUT + '/' + ENGINE + '-' + PATH.replaceAll('/', '') + (isRepaired ? '-with' : '-without') + '.png', image);
+  await page.context().close();
+  await server.close();
+  return { ...state, tree, image };
+}
+const without = await read(false);
+const repaired = await read(true);
+const fcp = (r) => (r.fcp === null ? 'none' : Math.round(r.fcp) + ' ms');
+console.log(ENGINE, '/' + PATH, '| first contentful paint without', fcp(without), 'with', fcp(repaired));
+console.log(ENGINE, '/' + PATH, '| svg with the repair', JSON.stringify(repaired.svg), '| indicator shown', repaired.indicatorShown);
+console.log(ENGINE, '/' + PATH, '| hits without', without.hits.join(' '), '| with', repaired.hits.join(' '));
+console.log(ENGINE, '/' + PATH, '| accessibility tree', without.tree === repaired.tree ? 'same' : 'DIFFERS', '| image', Buffer.compare(without.image, repaired.image) === 0 ? 'same bytes' : 'DIFFERS', '| tree mentions an svg or image:', /\b(img|image|svg)\b/u.test(repaired.tree));
+await browser.close();

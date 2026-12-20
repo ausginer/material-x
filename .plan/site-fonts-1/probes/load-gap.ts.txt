@@ -1,0 +1,59 @@
+// Whether WebKit keeps a fragment's target at its place without the wait's end scroll (#860) only because the
+// `load` event follows the text fonts at once. /spec/ at the address of a heading below the first screen, in a
+// window 1280px wide, with the text fonts at once, after 1.5 s, and after 1.5 s with the icon font, which delays
+// `load` and isn't in the wait, after 4 s. It reads the heading's top in the window in the first frame after the
+// wait, 500 ms later and whether `load` had come by then, at `load`, and 500 ms after `load`.
+// It reads the build in `dist` as it is, and a copy whose /spec/index.html has the end scroll's statement removed.
+// Run from packages/site after a build: SITE_ENGINE=webkit node <this file> <repeats>
+const W = process.cwd();
+const { cp, mkdtemp, readFile, rm, writeFile } = await import('node:fs/promises');
+const { tmpdir } = await import('node:os');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const scroll = /if \(!hasInput && targetTop !== void 0 && scrollY === scrolledTo\) scrollBy\([^;]*;/gu;
+if (html.match(scroll)?.length !== 1) throw new Error('the end scroll is not once in /spec/index.html');
+const copy = await mkdtemp(tmpdir() + '/load-gap-');
+await cp(DIST, copy, { recursive: true });
+await writeFile(copy + '/spec/index.html', html.replace(scroll, ''));
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const isTextFont = (f) => /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(f);
+const isIconFont = (f) => /\/material-symbols-outlined\.[^/]+\.woff2$/u.test(f);
+const loads = {
+  'prompt': () => undefined,
+  'text fonts 1.5 s': (f) => (isTextFont(f) ? sleep(1500) : undefined),
+  'text fonts 1.5 s, icon font 4 s': (f) => (isTextFont(f) ? sleep(1500) : isIconFont(f) ? sleep(4000) : undefined),
+};
+const browser = await launchBrowser();
+for (const [form, dist] of [['with the end scroll', DIST], ['without the end scroll', copy]]) {
+  for (let repeat = 1; repeat <= Number(process.argv[2] ?? 1); repeat += 1) {
+    for (const [load, hold] of Object.entries(loads)) {
+      const server = await serveSite(dist, undefined, { hold });
+      const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+      await page.addInitScript(() => {
+        const t0 = performance.now();
+        const top = () => Math.round(document.querySelector(':target').getBoundingClientRect().top);
+        const record = () => {
+          if (document.querySelector(':target') && !window.__isWaiting()) {
+            window.__first = [top(), Math.round(performance.now() - t0)];
+            setTimeout(() => { window.__later = [top(), window.__load ? 'after' : 'before']; }, 500);
+          } else {
+            requestAnimationFrame(record);
+          }
+        };
+        requestAnimationFrame(record);
+        addEventListener('load', () => { window.__load = [top(), Math.round(performance.now() - t0)]; });
+      });
+      await page.goto(server.url + 'spec/#' + id, { waitUntil: 'commit' });
+      await page.waitForFunction(() => window.__later !== undefined && window.__load !== undefined, null, { timeout: 10000 });
+      await sleep(500);
+      const [first, later, atLoad, last] = await page.evaluate(() => [window.__first, window.__later, window.__load, Math.round(document.querySelector(':target').getBoundingClientRect().top)]);
+      console.log(ENGINE, form, '| repeat', repeat, '|', load.padEnd(31), '| first frame', first[0], 'at', first[1], 'ms | 500 ms later', later[0], later[1], 'load | at load', atLoad[0], 'at', atLoad[1], 'ms | 500 ms after load', last);
+      await page.context().close();
+      await server.close();
+    }
+  }
+}
+await browser.close();
+await rm(copy, { recursive: true });

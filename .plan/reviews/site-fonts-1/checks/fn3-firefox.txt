@@ -1,0 +1,18 @@
+# FN3 in Firefox at 415609e70, unmutated: MX_TEST_ENGINES=firefox aube exec just test tests/rows/fonts.node.test.ts -t FN3:
+     × should draw /roadmap/'s text within 1 s with scripts disabled 406ms
+     × should draw /spec/'s text within 1 s with scripts disabled 856ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 372ms
+AssertionError: expected false to be true // Object.is equality
+ ❯ tests/rows/fonts.node.test.ts:479:45
+ ❯ tests/rows/fonts.node.test.ts:466:9
+      Tests  3 failed | 9 passed | 25 skipped (37)
+# The same, with drawsHeading writing the window and the heading's box when it finds one colour (no other change)
+     × should draw /get-started/'s text within 1 s with scripts disabled 380ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 365ms
+     × should draw /spec/'s text within 1 s with scripts disabled 760ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 417ms
+AssertionError: expected false to be true // Object.is equality
+      Tests  4 failed | 8 passed | 25 skipped (37){"box":{"x":128,"y":112,"width":1120,"height":64},"url":"http://127.0.0.1:33943/material-x/get-started/","colors":["249,250,239"],"scroll":[0,0,1280,900]}
+{"box":{"x":120,"y":112,"width":1136,"height":64},"url":"http://127.0.0.1:39137/material-x/roadmap/","colors":["249,250,239"],"scroll":[0,0,1280,900]}
+{"box":{"x":120,"y":112,"width":792,"height":330},"url":"http://127.0.0.1:46791/material-x/spec/","colors":["249,250,239"],"scroll":[0,0,1280,900]}
+{"box":{"x":392,"y":266,"width":864,"height":64},"url":"http://127.0.0.1:44101/material-x/spec/components/navigation-rail/","colors":["249,250,239"],"scroll":[0,0,1280,900]}

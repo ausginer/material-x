@@ -6,6 +6,7 @@ import './link-tab.ts';
 import './link-tabs.ts';
 import './tab-panel.ts';
 import './tab.ts';
+import type { TabsLayout, TabsVariant } from './tabs-like.ts';
 import './tabs.ts';
 
 const meta: Meta = {
@@ -21,8 +22,8 @@ const DESTINATIONS = [
 ] as const;
 
 type TabsProps = Readonly<{
-  variant?: 'secondary';
-  layout?: 'scrollable';
+  variant?: TabsVariant;
+  layout?: TabsLayout;
   icons?: boolean;
   inlineSize: string;
 }>;
@@ -58,8 +59,8 @@ function Tabs({ variant, layout, icons, inlineSize }: TabsProps): JSX.Element {
 }
 
 type PlaygroundArgs = Readonly<{
-  variant: 'primary' | 'secondary';
-  layout: 'fixed' | 'scrollable';
+  variant: TabsVariant;
+  layout: TabsLayout;
   icons: boolean;
 }>;
 
@@ -80,12 +81,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     },
   },
   render: ({ variant, layout, icons }) => (
-    <Tabs
-      variant={variant === 'secondary' ? variant : undefined}
-      layout={layout === 'scrollable' ? layout : undefined}
-      icons={icons}
-      inlineSize="412px"
-    />
+    <Tabs variant={variant} layout={layout} icons={icons} inlineSize="412px" />
   ),
 };
 

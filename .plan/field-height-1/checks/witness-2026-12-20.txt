@@ -1,0 +1,120 @@
+#795 r1: the repair and its witnesses, read on 2026-12-20 on
+material-x/field-height-1, from main 5890ad549, in Chromium, Firefox and WebKit
+(MX_TEST_ENGINES=<engine>, Playwright's pinned builds).
+
+The repair, in packages/material-x/src/core/styles/field/field.styles.css,
+outlined.styles.css and the select's styles/default/main.styles.css:
+
+- The host declares --_field-height (--md-text-field-container-height or the
+  token) and --_field-line-height (--md-text-field-input-line-height or the
+  token).
+- A part of the input's line in an outlined field has (H - line) / 2 above and
+  below it (--_input-margin-block). The label at rest has
+  (H - label line) / 2 (--_label-margin-block), so it is centred whatever the
+  input's line height is.
+- A filled field's value has the populated label's band above it. The band
+  starts at --_filled-padding-block-start, min(focus padding,
+  (H - band - line) / 2), as #795 r1's property 2 says, and the rest of the
+  height is below the line. The populated label's translation centres it in
+  that band. --_container-focus-padding-block stays read.
+- Each icon and the select's arrow have (H - its size) / 2 above and below
+  them.
+- --_default-margin-block is gone. With none of the properties set, every
+  margin is the one before the repair: 16 / 24 / 8 / 16 at 56px.
+
+Rows: "<tag> container height (#795)" in
+packages/material-x/tests/text-field/text-field.browser.test.ts, for
+mx-text-field and mx-multiline-text-field, and "mx-select container height
+(#795)" in packages/material-x/tests/select/select.browser.test.ts. 66 rows.
+The filter -t "container height" also runs 12 rows of #828's "filled label
+room", which pass before and after the repair, so each count below is 78 rows.
+
+Witness: the three style sheets at main (tests as committed),
+-t "container height", in each engine:
+  43 failed | 35 passed (23 of the 66 #795 rows and the 12 #828 rows), and
+  the same 43 rows in Chromium, Firefox and WebKit,
+  with the same numbers:
+  mx-multiline-text-field container height (#795) > should centre the label at rest and the icons of the filled field at 40px
+  mx-multiline-text-field container height (#795) > should centre the label at rest and the icons of the filled field at 72px
+  mx-multiline-text-field container height (#795) > should centre the label at rest and the icons of the filled field with an input line height of 30px
+  mx-multiline-text-field container height (#795) > should centre the label at rest and the icons of the outlined field with an input line height of 30px
+  mx-multiline-text-field container height (#795) > should centre the label of a filled field with a value in its band and start the value where the band ends, at 40px
+  mx-multiline-text-field container height (#795) > should centre the label of a filled field with a value in its band and start the value where the band ends, at 72px
+  mx-multiline-text-field container height (#795) > should centre the label of a filled field with a value in its band and start the value where the band ends, with an input line height of 30px
+  mx-multiline-text-field container height (#795) > should make the filled container 40px high at 40px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should make the filled container 56px high with a leading icon of 40px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should make the filled container 56px high with an input line height of 20px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should make the filled container 56px high with an input line height of 30px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should make the filled container 72px high at 72px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should make the outlined container 56px high with a leading icon of 40px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should make the outlined container 56px high with an input line height of 20px, in each state, with and without icons
+  mx-multiline-text-field container height (#795) > should place the label of an outlined field with a value on the top edge where it is by default, with an input line height of 30px
+  mx-select container height (#795) > should centre the label at rest, the leading icon and the arrow of the filled select at 40px
+  mx-select container height (#795) > should centre the label at rest, the leading icon and the arrow of the filled select with an input line height of 30px
+  mx-select container height (#795) > should centre the label at rest, the leading icon and the arrow of the outlined select with an input line height of 30px
+  mx-select container height (#795) > should centre the label of a filled select with a value in its band and start the value where the band ends, at 40px
+  mx-select container height (#795) > should centre the label of a filled select with a value in its band and start the value where the band ends, at 72px
+  mx-select container height (#795) > should centre the label of a filled select with a value in its band and start the value where the band ends, with an input line height of 30px
+  mx-select container height (#795) > should make the filled container 40px high at 40px, in each state, with and without a leading icon
+  mx-select container height (#795) > should make the filled container 56px high with a leading icon of 40px, in each state, with and without a leading icon
+  mx-select container height (#795) > should make the filled container 56px high with an input line height of 20px beside the arrow, in each state, with and without a leading icon
+  mx-select container height (#795) > should make the filled container 56px high with an input line height of 30px, in each state, with and without a leading icon
+  mx-select container height (#795) > should make the outlined container 56px high with a leading icon of 40px, in each state, with and without a leading icon
+  mx-select container height (#795) > should make the outlined container 56px high with an input line height of 20px beside the arrow, in each state, with and without a leading icon
+  mx-select container height (#795) > should place the label of an outlined select with a value on the top edge where it is by default, with an input line height of 30px
+  mx-text-field container height (#795) > should centre the label at rest and the icons of the filled field at 40px
+  mx-text-field container height (#795) > should centre the label at rest and the icons of the filled field at 72px
+  mx-text-field container height (#795) > should centre the label at rest and the icons of the filled field with an input line height of 30px
+  mx-text-field container height (#795) > should centre the label at rest and the icons of the outlined field with an input line height of 30px
+  mx-text-field container height (#795) > should centre the label of a filled field with a value in its band and start the value where the band ends, at 40px
+  mx-text-field container height (#795) > should centre the label of a filled field with a value in its band and start the value where the band ends, at 72px
+  mx-text-field container height (#795) > should centre the label of a filled field with a value in its band and start the value where the band ends, with an input line height of 30px
+  mx-text-field container height (#795) > should make the filled container 40px high at 40px, in each state, with and without icons
+  mx-text-field container height (#795) > should make the filled container 56px high with a leading icon of 40px, in each state, with and without icons
+  mx-text-field container height (#795) > should make the filled container 56px high with an input line height of 20px, in each state, with and without icons
+  mx-text-field container height (#795) > should make the filled container 56px high with an input line height of 30px, in each state, with and without icons
+  mx-text-field container height (#795) > should make the filled container 72px high at 72px, in each state, with and without icons
+  mx-text-field container height (#795) > should make the outlined container 56px high with a leading icon of 40px, in each state, with and without icons
+  mx-text-field container height (#795) > should make the outlined container 56px high with an input line height of 20px, in each state, with and without icons
+  mx-text-field container height (#795) > should place the label of an outlined field with a value on the top edge where it is by default, with an input line height of 30px
+
+  The first assertion each failure reports:
+  AssertionError: a label at rest, without a leading icon: expected 48 to be close to 40, received difference is 8, but expected 0.05
+  AssertionError: a label at rest, without a leading icon: expected 59 to be close to 56, received difference is 3, but expected 0.05
+  AssertionError: a label at rest, without a leading icon: expected 60 to be close to 56, received difference is 4, but expected 0.05
+  AssertionError: a label at rest, with a leading icon: expected 72 to be close to 56, received difference is 16, but expected 0.05
+  AssertionError: label: expected 16 to be close to 8, received difference is 8, but expected 0.05
+  AssertionError: value start: expected 32 to be close to 24, received difference is 8, but expected 0.05
+  AssertionError: label: expected 16 to be close to 13, received difference is 3, but expected 0.05
+  AssertionError: label: expected -4 to be close to +0, received difference is 4, but expected 0.05
+  AssertionError: label: expected -4.5 to be close to +0, received difference is 4.5, but expected 0.05
+  AssertionError: label: expected -3 to be close to +0, received difference is 3, but expected 0.05
+  AssertionError: expected -3 to be close to +0, received difference is 3, but expected 0.05
+  AssertionError: a label at rest, without icons: expected 48 to be close to 40, received difference is 8, but expected 0.05
+  AssertionError: a label at rest, without icons: expected 64 to be close to 72, received difference is 8, but expected 0.05
+  AssertionError: a label at rest, without icons: expected 59 to be close to 56, received difference is 3, but expected 0.05
+  AssertionError: a label at rest, without icons: expected 54 to be close to 56, received difference is 2, but expected 0.05
+  AssertionError: a label at rest, with icons: expected 60 to be close to 56, received difference is 4, but expected 0.05
+  AssertionError: a label at rest, with icons: expected 72 to be close to 56, received difference is 16, but expected 0.05
+  AssertionError: [part=label] slot without icons: expected -4 to be close to +0, received difference is 4, but expected 0.05
+  AssertionError: [part=label] slot without icons: expected 4 to be close to +0, received difference is 4, but expected 0.05
+  AssertionError: [part=label] slot without icons: expected -4.5 to be close to +0, received difference is 4.5, but expected 0.05
+  AssertionError: [part=label] slot without icons: expected -3 to be close to +0, received difference is 3, but expected 0.05
+
+  Against #795 r1's witnesses: property 1 fails for the filled elements at
+  40px and with the line of 30px, the filled text fields at 72px (the filled
+  select passes there, its arrow giving it 72px), and every element with the
+  line of 20px and with the icon of 40px. Property 2's label rows fail at 40px
+  and with the line of 30px, and its value rows at 72px (32 for 24). Property
+  3 fails for the filled elements at 40px, the filled text fields at 72px, and
+  every element with the line of 30px, the outlined label with a value
+  included. The filled select's row at 72px passes before the repair, as its
+  height is right there.
+
+After the repair, same rows, each engine: 78 passed (the 66 #795 rows and the
+12 #828 rows), in Chromium, Firefox and WebKit.
+
+Property 4: packages/material-x, aube exec just test (every project, visual
+and spec included, Chromium): 177 files, 9739 passed | 23 skipped.
+
+Not read: Safari. The full suite in Firefox and WebKit (CI's verify reads it).

@@ -6,7 +6,7 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-export type CardVariant = 'elevated' | 'outlined';
+export type CardVariant = 'filled' | 'elevated' | 'outlined';
 
 @trait
 export class CardLike extends AnyElement {

@@ -1,0 +1,41 @@
+// The pointer events of a pen that touches without a hover first, of a pen that
+// hovers, and of a touch, on a plain element. Run from packages/site, as a .mjs.
+import pkg from 'playwright'; const { chromium, firefox, webkit } = pkg;
+const html = '<div id="t" style="position:absolute;left:100px;top:100px;width:100px;height:100px;background:red"></div>';
+const listen = () => {
+  window.log = [];
+  const t = document.getElementById('t');
+  for (const type of ['pointerover','pointerenter','pointerdown','pointermove','pointerup','pointerout','pointerleave','click'])
+    t.addEventListener(type, (e) => log.push(type + ':' + (e.pointerType ?? '') + ':buttons ' + e.buttons));
+};
+const take = (page) => page.evaluate(() => log.splice(0));
+const out = {};
+{
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.setContent(html); await page.evaluate(listen);
+  const s = await page.context().newCDPSession(page);
+  const ev = (type, x, y, extra = {}) => s.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', pointerType: 'pen', ...extra });
+  const r = {};
+  await ev('mousePressed', 150, 150, { buttons: 1, clickCount: 1, force: 0.5 });
+  await ev('mouseReleased', 150, 150, { buttons: 0, clickCount: 1 });
+  r['pen: a touch without a hover first, and a lift'] = await take(page);
+  await ev('mouseMoved', 10, 10, { button: 'none', buttons: 0 });
+  r['pen: then a move away'] = await take(page);
+  await ev('mouseMoved', 150, 150, { button: 'none', buttons: 0 });
+  r['pen: a hover'] = await take(page);
+  await ev('mouseMoved', 10, 10, { button: 'none', buttons: 0 });
+  r['pen: a move away from the hover'] = await take(page);
+  out.chromium = r;
+  await browser.close();
+}
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await type.launch();
+  const page = await browser.newPage({ hasTouch: true });
+  await page.setContent(html); await page.evaluate(listen);
+  await page.touchscreen.tap(150, 150);
+  await page.waitForTimeout(300);
+  (out[name] ??= {})['touch: a tap'] = await take(page);
+  await browser.close();
+}
+console.log(JSON.stringify(out, null, 1));

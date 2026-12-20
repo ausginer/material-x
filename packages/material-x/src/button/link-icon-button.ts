@@ -63,7 +63,8 @@ const LinkIconButtonConstructor: Composed<
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,
  * `round`.
- * @attr {"wide"|"narrow"} width - Container width style.
+ * @attr {"narrow"|"default"|"wide"} width - Container width style. Without the
+ * attribute, `default`.
  * @attr {boolean} disabled - Disables interaction and removes navigation.
  * @attr {string} href - Link destination URL. Without it, the element isn't a
  * link and isn't a tab stop.

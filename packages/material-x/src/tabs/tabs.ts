@@ -39,11 +39,12 @@ const TabsConstructor: Composed<
  *
  * @summary Tabs organize content into panels and show one at a time.
  *
- * @attr {"secondary"} variant - Draws secondary tabs, for a second level of
- * tabs below primary ones. Omit for primary tabs.
- * @attr {"scrollable"} layout - Makes each tab as wide as its label, and the
- * bar scroll when the tabs don't fit. Omit for fixed tabs, which share the
- * bar's width equally.
+ * @attr {"primary"|"secondary"} variant - `primary` draws primary tabs, and
+ * `secondary` secondary tabs, for a second level of tabs below primary ones.
+ * Without the attribute, `primary`.
+ * @attr {"fixed"|"scrollable"} layout - `fixed` gives the tabs equal shares
+ * of the bar's width, and `scrollable` makes each tab as wide as its label,
+ * and the bar scroll when the tabs don't fit. Without the attribute, `fixed`.
  *
  * @slot - The `mx-tab` elements.
  * @slot panel - The `mx-tab-panel` elements, in the order of their tabs.

@@ -16,7 +16,7 @@ const entry: ContentEntry = {
   <mx-tab-panel slot="panel"><pre tabindex="0">pnpm add @ydinjs/material-x</pre></mx-tab-panel>
 </mx-tabs>`,
   },
-  absences: { variant: 'Primary', layout: 'Fixed' },
+  defaults: { variant: 'primary', layout: 'fixed' },
   tokenSets: ['md.comp.primary-navigation-tab'],
   accessibility: [
     {

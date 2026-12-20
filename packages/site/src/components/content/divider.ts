@@ -17,7 +17,7 @@ const entry: ContentEntry = {
 </mx-list>`,
   },
   omitted: ['orientation'],
-  absences: { inset: 'Full width' },
+  defaults: { inset: 'full-width' },
   tokenSets: ['md.comp.divider'],
   accessibility: [
     {

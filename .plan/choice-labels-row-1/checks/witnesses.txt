@@ -1,0 +1,88 @@
+# The implementer's runs of 2026-12-20 for #859 r0, at fcb150092, in Chromium. Each fault is in
+# probes/faults.txt. The run builds the site with the fault.
+
+## a choice's label that may break | count.included | chromium | exit 1
+RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ |rows| tests/rows/components.node.test.ts (144 tests | 2 failed | 141 skipped) 18350ms
+   ❯ CC12: columns (20)
+     × should keep each choice's label, its count included, on one line at 360px 6944ms
+     × should keep each choice's label, its count included, on one line at 412px 5515ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+ FAIL  |rows| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: expected [ '/components/: In progress 0', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "/components/: In progress 0",
++   "/components/: Not started 6",
++   "/components/sliders/: Extra small",
++ ]
+
+ ❯ tests/rows/components.node.test.ts:1782:24
+    1780|         }
+    1781|
+    1782|         expect(broken).toEqual([]);
+       |                        ^
+    1783|       } finally {
+    1784|         await page.context().close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 141 skipped (144)
+   Start at  13:11:37
+   Duration  217.21s (tests 91%, import 9%)
+
+error: recipe `test` failed on line 33 with exit code 1
+
+## the group's width removed | CC12 | chromium | exit 1
+vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t CC12
+
+ RUN  v5.1.0 /workspaces/worktrees/k/packages/site
+
+ ❯ |rows| tests/rows/components.node.test.ts (144 tests | 2 failed | 124 skipped) 62384ms
+   ❯ CC12: columns (20)
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 945ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 864ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.125 to be greater than or equal to 5
+ ❯ tests/rows/components.node.test.ts:1839:24
+    1837|           expect(isLast).toBe(true);
+    1838|           expect(indicator).toBeGreaterThan(0);
+    1839|           expect(room).toBeGreaterThanOrEqual(indicator);
+       |                        ^
+    1840|         }
+    1841|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+ ❯ tests/rows/components.node.test.ts:1839:24
+    1837|           expect(isLast).toBe(true);
+    1838|           expect(indicator).toBeGreaterThan(0);
+    1839|           expect(room).toBeGreaterThanOrEqual(indicator);
+       |                        ^
+    1840|         }
+    1841|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed | 124 skipped (144)
+   Start at  13:15:40
+   Duration  182.32s (tests 98%, import 2%)
+
+error: recipe `test` failed on line 33 with exit code 1

@@ -1,0 +1,14 @@
+The fonts of the site's pages.
+
+`just fonts` in packages/site writes the font files and `fonts.json`, and only
+that recipe writes them. It asks Google Fonts (https://fonts.google.com) for
+them, and takes the icon font with the icons that the pages name alone.
+
+- Roboto, `roboto-*.woff2`, under the SIL Open Font License 1.1:
+  `LICENSE-roboto.txt`.
+- Roboto Flex, `roboto-flex-*.woff2`, under the SIL Open Font License 1.1:
+  `LICENSE-roboto-flex.txt`.
+- Roboto Mono, `roboto-mono-*.woff2`, under the SIL Open Font License 1.1:
+  `LICENSE-roboto-mono.txt`.
+- Material Symbols Outlined, `material-symbols-outlined.woff2`, under the
+  Apache License 2.0: `LICENSE-material-symbols.txt`.

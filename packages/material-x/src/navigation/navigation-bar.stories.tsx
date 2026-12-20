@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type JSX } from 'react';
 import '../badge/badge.ts';
 import '../icon/icon.ts';
+import type { NavigationLayout } from './navigation-bar-like.ts';
 import './navigation-bar.ts';
 import './navigation-item.ts';
 
@@ -19,7 +20,7 @@ const DESTINATIONS = [
 ] as const;
 
 type BarProps = Readonly<{
-  layout?: 'horizontal';
+  layout?: NavigationLayout;
   inlineSize: string;
 }>;
 
@@ -45,7 +46,7 @@ function Bar({ layout, inlineSize }: BarProps): JSX.Element {
 }
 
 type PlaygroundArgs = Readonly<{
-  layout: 'vertical' | 'horizontal';
+  layout: NavigationLayout;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
@@ -60,7 +61,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   },
   render: ({ layout }) => (
     <Bar
-      layout={layout === 'horizontal' ? layout : undefined}
+      layout={layout}
       inlineSize={layout === 'horizontal' ? '720px' : '400px'}
     />
   ),

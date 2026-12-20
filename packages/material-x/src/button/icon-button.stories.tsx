@@ -23,7 +23,7 @@ type PlaygroundArgs = Readonly<{
   color: IconButtonColor;
   size: ButtonSize;
   shape: ButtonShape;
-  width: IconButtonWidth | 'default';
+  width: IconButtonWidth;
   icon: string;
   disabled: boolean;
 }>;
@@ -68,7 +68,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
         color={color}
         size={size}
         shape={shape}
-        width={width === 'default' ? undefined : width}
+        width={width}
         disabled={disabled}
       >
         <mx-icon>{icon}</mx-icon>

@@ -1,0 +1,62 @@
+// The review's probe of #860's second sentence, and of a load that the browser restores: /spec/ at an address
+// that names a heading below the first screen, in a window 1280px wide, as #860's row opens it.
+// - prompt: every file at once; the heading's top in the window.
+// - wheel: the text fonts after 1.5 s; the visitor turns the wheel up by 600px at 500 ms, during the wait. The line
+//   gives scrollY after the wait, against the scrollY that the wheel left, read before the wait ended.
+// - key: the same with Home pressed at 500 ms.
+// - reload and back: every file at once, cached (max-age=600). The visitor scrolls 500px up from the heading by the
+//   wheel, then reloads, or opens /roadmap/ and goes back. The line gives scrollY before and 1.5 s after, and
+//   the heading's top after. Playwright's Chromium runs without the back-forward cache.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>
+const W = process.cwd();
+const { readFile } = await import('node:fs/promises');
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const isTextFont = (file) => file.endsWith('.woff2') && !file.includes('material-symbols');
+const browser = await launchBrowser();
+const top = (page) => page.evaluate(() => Math.round(document.querySelector(':target').getBoundingClientRect().top));
+const y = (page) => page.evaluate(() => Math.round(scrollY));
+async function open(hold, maxAge, body) {
+  const server = await serveSite(DIST, undefined, { hold, maxAge });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }, { isCached: true });
+  try { return await body(page, server.url); } finally { await page.context().close(); await server.close(); }
+}
+const prompt = await open(undefined, undefined, async (page, url) => {
+  await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300); return [await top(page), await y(page)];
+});
+console.log(ENGINE, 'heading', id, '| prompt: top', prompt[0], 'scrollY', prompt[1]);
+for (const how of ['wheel', 'key']) {
+  for (let i = 0; i < 3; i += 1) {
+    const out = await open((f) => (isTextFont(f) ? sleep(1500) : undefined), undefined, async (page, url) => {
+      await page.goto(url + 'spec/#' + id, { waitUntil: 'commit' });
+      await sleep(500);
+      const waiting = await page.evaluate(() => window.__isWaiting());
+      await page.mouse.move(640, 450);
+      if (how === 'wheel') await page.mouse.wheel(0, -600); else await page.keyboard.press('Home');
+      await sleep(300);
+      const during = await y(page);
+      const stillWaiting = await page.evaluate(() => window.__isWaiting());
+      await waitForFonts(page); await sleep(500);
+      return { waiting, stillWaiting, during, after: await y(page), top: await top(page) };
+    });
+    console.log(ENGINE, how, 'at 500 ms | waiting', out.waiting, out.stillWaiting, '| scrollY during', out.during, 'after', out.after, '| heading top after', out.top);
+  }
+}
+for (const how of ['reload', 'back']) {
+  for (let i = 0; i < 3; i += 1) {
+    const out = await open(undefined, 600, async (page, url) => {
+      await page.goto(url + 'spec/#' + id); await waitForFonts(page); await sleep(300);
+      await page.mouse.move(640, 450); await page.mouse.wheel(0, -500); await sleep(500);
+      const before = await y(page);
+      if (how === 'reload') await page.reload({ waitUntil: 'commit' });
+      else { await page.goto(url + 'roadmap/'); await waitForFonts(page); await page.goBack({ waitUntil: 'commit' }); }
+      await sleep(1500); await waitForFonts(page); await sleep(300);
+      return { before, after: await y(page), top: await top(page), url: page.url().slice(-30) };
+    });
+    console.log(ENGINE, how, '| scrollY before', out.before, 'after', out.after, '| heading top after', out.top, '|', out.url);
+  }
+}
+await browser.close();

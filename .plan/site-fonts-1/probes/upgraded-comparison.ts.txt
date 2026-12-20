@@ -1,0 +1,8 @@
+// The implementer's probe: how often the comparison of / with the upgraded page finds a difference.
+// From packages/site, with a build: node <file> dist <pairs> <at once> <width>
+import { resolve } from 'node:path';
+const { serveSite } = await import(resolve('tests/support/serve.ts')); const { launchBrowser } = await import(resolve('tests/support/site.ts')); const { compareWithUpgraded } = await import(resolve('tests/support/snapshot.ts'));
+const [dir,n,par,width]=[process.argv[2],+process.argv[3],+process.argv[4],+process.argv[5]];
+const b=await launchBrowser(); const s=await serveSite(dir); let bad=0,done=0; const seen={}; const t0=Date.now();
+await Promise.all(Array.from({length:par},async()=>{ while(done<n){ done++; try{ const d=await compareWithUpgraded(b,s.url,'off',{width,height:900}); if(d.images.length||d.boxes.length){bad++; const k=JSON.stringify(d); seen[k]=(seen[k]??0)+1;} }catch(e){ seen['threw '+String(e).slice(0,120)]=(seen['threw '+String(e).slice(0,120)]??0)+1; } } }));
+console.log(dir.split('/').at(-1),'n',n,'par',par,'w',width,'failed',bad,'s',(Date.now()-t0)/1000,JSON.stringify(seen,null,1)); await s.close(); await b.close();

@@ -40,6 +40,42 @@ code {
   font-family: var(--site-code-font);
 }
 
+/*
+ * The wait for the fonts, which the root's `data-fonts` marks
+ * (`wait-for-text-fonts.ts`). `visibility` takes the page out of the Tab order
+ * and of the accessibility tree. `opacity` hides the parts whose own root makes
+ * them visible, such as a selected tab's bar.
+ */
+
+.page-loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
+:root[data-fonts] body > :not(.page-loader) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+:root[data-fonts='late'] .page-loader {
+  display: block;
+}
+
+/*
+ * With scripts disabled, the empty SVG is displayed for WebKit, which draws no
+ * frame of a page whose every text is in a web font that is loading, and which
+ * counts the SVG while it is hidden. Hidden, it takes no pointer event, and
+ * Chromium composites none of the content under it apart from the page.
+ */
+@media (scripting: none) {
+  svg.page-loader {
+    display: block;
+    visibility: hidden;
+  }
+}
+
 /* The top app bar */
 
 body > mx-top-app-bar {

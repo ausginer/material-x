@@ -14,6 +14,8 @@ import '../list/list-button-item.ts';
 import '../list/list.ts';
 import '../text-field/text-field.ts';
 import type Dialog from './dialog.ts';
+// oxlint-disable-next-line import/no-duplicates
+import type { DialogClosedBy, DialogLayout } from './dialog.ts';
 import './dialog.ts';
 
 const meta: Meta = {
@@ -287,9 +289,9 @@ export const Adaptive = (): JSX.Element => {
 };
 
 type PlaygroundArgs = Readonly<{
-  layout: 'basic' | 'full-screen';
+  layout: DialogLayout;
   alert: boolean;
-  closedby: 'closerequest' | 'any';
+  closedby: DialogClosedBy;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
@@ -307,9 +309,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
       {(dialog) => (
         <mx-dialog
           ref={dialog}
-          layout={layout === 'full-screen' ? layout : undefined}
+          layout={layout}
           alert={alert}
-          closedby={closedby === 'any' ? closedby : undefined}
+          closedby={closedby}
         >
           <mx-icon-button
             slot="close"

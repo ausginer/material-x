@@ -6,11 +6,11 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-/** The variant of a set of tabs. Omitted, the tabs are primary. */
-export type TabsVariant = 'secondary';
+/** The variant of a set of tabs. Without the attribute, `primary`. */
+export type TabsVariant = 'primary' | 'secondary';
 
-/** The layout of a set of tabs. Omitted, the tabs are fixed. */
-export type TabsLayout = 'scrollable';
+/** The layout of a set of tabs. Without the attribute, `fixed`. */
+export type TabsLayout = 'fixed' | 'scrollable';
 
 @trait
 export class TabsLike extends AnyElement {

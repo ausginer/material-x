@@ -55,8 +55,9 @@
   box-sizing: border-box;
 
   /*
-   * As wide as its content, so that no label breaks and the row's padding
-   * follows the last choice.
+   * As wide as its choices, so that the row's padding follows the last choice
+   * and the row, scrolled to its end, shows that choice's focus indicator
+   * whole. Each choice keeps its own label on one line.
    */
   > mx-connected-button-group {
     inline-size: max-content;
@@ -377,6 +378,19 @@
   padding: 8px;
   overflow-x: auto;
   box-sizing: border-box;
+}
+
+/*
+ * An instance of an entry's own row sets the text's direction or the writing
+ * mode on its first element, which keeps room along its inline axis for an
+ * open extended FAB. The FAB stands at the element's start and opens into the
+ * room, so opening it moves nothing else. In Firefox and WebKit the list
+ * item around the instance computes `text-align` as `left`, the start of the
+ * left-to-right row, so the element states its own start.
+ */
+.entry-row .variant-instance > * {
+  inline-size: 160px;
+  text-align: start;
 }
 
 .variant-label {

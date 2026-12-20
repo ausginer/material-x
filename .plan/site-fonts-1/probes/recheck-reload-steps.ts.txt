@@ -1,0 +1,35 @@
+// The steps of #860's reload reading, each timed, repeated. Four processes at once give the load.
+// Run from packages/site after a build: SITE_ENGINE=chromium node <this file> <repeats>
+const W = process.cwd();
+const { readFile } = await import('node:fs/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const html = await readFile(DIST + '/spec/index.html', 'utf8');
+const id = [...html.slice(html.indexOf('<main')).matchAll(/<h[23][^>]* id="?([^"\s>]+)/gu)].at(-2)[1];
+const browser = await launchBrowser();
+const N = Number(process.argv[2] ?? 10);
+for (let i = 0; i < N; i++) {
+  const server = await serveSite(DIST);
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+  const t0 = Date.now(); const steps = [];
+  const step = async (name, fn) => { const s = Date.now(); try { const v = await fn(); steps.push(name + ' ' + (Date.now() - s)); return v; } catch (e) { steps.push(name + ' FAILED after ' + (Date.now() - s) + ': ' + String(e.message).split('\n')[0]); throw e; } };
+  try {
+    await step('goto', () => page.goto(server.url + 'spec/#' + id, { waitUntil: 'commit' }));
+    await step('load', () => page.waitForLoadState());
+    await step('fonts', () => waitForFonts(page));
+    const top = await page.evaluate(() => document.querySelector(':target').getBoundingClientRect().top);
+    const y0 = await page.evaluate(() => scrollY);
+    await step('move', () => page.mouse.move(640, 450));
+    await step('wheel', () => page.mouse.wheel(0, -500));
+    await step('scrolled', () => page.waitForFunction((t) => document.querySelector(':target').getBoundingClientRect().top >= t + 499, top, { timeout: 10000 }));
+    const before = await page.evaluate(() => scrollY);
+    await step('reload', () => page.reload({ timeout: 15000 }));
+    await step('fonts again', () => waitForFonts(page));
+    await page.waitForTimeout(500);
+    const after = await page.evaluate(() => scrollY);
+    console.log(ENGINE, i, 'ok', Date.now() - t0, 'ms | scrollY', y0, '->', before, '->', after, '|', steps.join(', '));
+  } catch (e) {
+    console.log(ENGINE, i, 'FAILED', Date.now() - t0, 'ms |', steps.join(', '), '| scrollY now', await page.evaluate(() => scrollY).catch(() => '?'));
+  } finally { await page.context().close(); await server.close(); }
+}
+await browser.close();

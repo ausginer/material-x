@@ -1,0 +1,66 @@
+The recheck's mutations of #857 at d2c33ac38. Each is one edit: in the file, the first text becomes the second,
+or the text is added at the end. From packages/site.
+
+A batch applies its edits, then runs, with one build:
+MX_TEST_ENGINES=chromium,firefox,webkit aube exec -- vitest run -c vitest.config.ts <files> --no-file-parallelism -t <rows>
+R2 builds packages/core with its edit first, and again without it after.
+
+FN6's faults and the review's own edits of the check build the site alone, with the check, and read its output:
+SITE_ICON_PAGE=$PWD/tests/fixture/icon-page.astro MX_SNAPSHOT=off aube exec -- astro build --outDir tests/fixture/dist/icon-page
+The review's own (O1a to O3) build without SITE_ICON_PAGE, into tests/fixture/dist/review-site.
+
+=== X1 | tests/rows/fonts.node.test.ts
+{ hold, maxAge: 600 }  ->  { hold }
+=== S860 | src/fonts/wait-for-text-fonts.ts
+the line  document.querySelector(':target')?.scrollIntoView();  removed
+=== C838 | src/styles/spec.styles.css
+the file as it is at c71a1d9f7
+=== 14 | src/layouts/Page.astro
+the line  role="progressbar"  removed
+=== FDB | src/fonts/fonts.ts
+    ...face.descriptors,  ->  ...face.descriptors, 'font-display': 'block',
+=== 8 | ../core/src/controllers/useShadowDOM.ts
+  root.adoptedStyleSheets = styles as CSSStyleSheet[];  ->  void getComputedStyle(host).color; root.adoptedStyleSheets = styles as CSSStyleSheet[];
+=== ROOTS | src/snapshot/page.ts
+    root.prepend(...styles);  ->  root.prepend(...styles.slice(1));
+=== RED, own | src/styles/chrome.styles.css, added
+mx-icon:not(:defined) { color: rgb(255 0 0); }
+
+Batches:
+R1: X1, S860, C838 | fonts.node.test.ts, spec-page.node.test.ts | -t 'second page whose fonts are cached|an address with a fragment|#838'
+R3: 14, FDB | fonts.node.test.ts | -t 'FN3|second page whose fonts are cached'
+R2: 8 | fonts.node.test.ts | -t 'second page whose fonts are cached'
+R4: ROOTS | home.node.test.ts, snapshot.node.test.ts | -t 'as upgraded'
+R5: RED | home.node.test.ts | -t 'SR2'
+
+FN6's faults, from probes/faults.txt of the implementer's record:
+the check removed; the check reading the font's own list in place of the built pages; an mx-icon's text not read;
+a data-icon value not read; a style rule's string not read; a content that names no icon not reported;
+a rule that names the family in font not read.
+
+The review's own edits of the check, each added at the end of the file named:
+=== O1a | src/styles/spec.styles.css
+.review-nested::before {
+  content: 'sailing';
+  font-family: 'Material Symbols Outlined';
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+=== O1b | src/styles/spec.styles.css
+.review-nested::before {
+  content: 'kayaking';
+  font-family: 'Material Symbols Outlined';
+
+  &:hover {
+    color: red;
+  }
+}
+=== O2 | src/styles/spec.styles.css, in place
+[data-icon]::before {\n  content: attr(data-icon);  ->  [data-icon]::before {\n  place-content: center;\n  content: attr(data-icon);
+=== O3 | src/picker/picker.styles.css, which src/picker/picker.ts imports with ?inline
+.review-inline::before {
+  content: 'sailing';
+  font-family: 'Material Symbols Outlined';
+}

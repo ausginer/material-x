@@ -92,9 +92,10 @@ function capitalize(text: string): string {
  * entry's `omitted` names (`repo:RD-195`). A union attribute has one choice
  * for each literal of its type, in the type's order. The choice of the
  * default's keyword that `defaults` names is the attribute's absence. An
- * attribute that `alwaysPresent` names has no choice for its absence. Any
- * other attribute gets a choice for its absence first, labelled as
- * `absences` names it, or _Default_.
+ * attribute that `alwaysPresent` names has no choice for its absence, and
+ * none for the default's keyword that `defaults` names, which selects the
+ * same state. Any other attribute gets a choice for its absence first,
+ * labelled as `absences` names it, or _Default_.
  */
 export function readControls(
   { attributes }: Pick<Declaration, 'attributes'>,
@@ -122,13 +123,15 @@ export function readControls(
     }
 
     const keyword = defaults[name];
-    const literals = type.split('|').map((literal) => {
+    const isPresent = alwaysPresent.includes(name);
+    const literals = type.split('|').flatMap((literal): Choice[] => {
       const value = literal.slice(1, -1);
 
-      return {
-        value: value === keyword ? null : value,
-        label: capitalize(value),
-      };
+      if (value !== keyword) {
+        return [{ value, label: capitalize(value) }];
+      }
+
+      return isPresent ? [] : [{ value: null, label: capitalize(value) }];
     });
 
     return [
@@ -136,7 +139,7 @@ export function readControls(
         attribute: name,
         label: capitalize(name),
         choices:
-          keyword === undefined && !alwaysPresent.includes(name)
+          keyword === undefined && !isPresent
             ? [{ value: null, label: absences[name] ?? 'Default' }, ...literals]
             : literals,
       },

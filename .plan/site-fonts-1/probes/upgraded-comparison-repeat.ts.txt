@@ -1,0 +1,18 @@
+// Run from packages/site with SITE_ENGINE=chromium: node <this file, as .mjs> <comparisons>. Five at once give the load.
+const W = process.cwd();
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser } = await import(W + '/tests/support/site.ts');
+const { compareWithUpgraded } = await import(W + '/tests/support/snapshot.ts');
+const N = Number(process.argv[2] ?? 6);
+const HIDE_CHROME = 'body > mx-top-app-bar, .frame > mx-navigation-rail, body > mx-navigation-bar { visibility: hidden; }';
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+for (const [state, width] of [['off', 1280], ['held', 1280], ['off', 599], ['held', 599]]) {
+  const out = [];
+  for (let i = 0; i < N; i++) {
+    const d = await compareWithUpgraded(browser, server.url, state, { width, height: 900 }, { style: HIDE_CHROME });
+    out.push(d.images.length + d.boxes.length + d.animations.length ? JSON.stringify(d) : 0);
+  }
+  console.log(ENGINE, '/', state, width + 'px |', out.filter((x) => x !== 0).length, 'of', N, 'rows differ |', out.join(' '));
+}
+await browser.close(); await server.close();

@@ -1,0 +1,18 @@
+// Images of the rows of choices at 360px, of the build in dist. From packages/site: node <file> <out dir>
+import { resolve } from 'node:path';
+const { serveSite } = await import(resolve('tests/support/serve.ts'));
+const { launchBrowser, openPage } = await import(resolve('tests/support/site.ts'));
+const out = process.argv[2];
+const browser = await launchBrowser();
+const server = await serveSite('dist');
+const page = await openPage(browser, { viewport: { width: 360, height: 900 } });
+for (const [name, path] of [['components', 'components/'], ['sliders', 'components/sliders/']]) {
+  await page.goto(server.url + path);
+  await page.waitForFunction(() => customElements.get('mx-connected-button-group'));
+  await page.waitForTimeout(500);
+  const rows = page.locator('.choices');
+  for (let i = 0; i < (await rows.count()); i++) {
+    await rows.nth(i).screenshot({ path: out + '/' + name + '-' + i + '.png' });
+  }
+}
+await page.context().close(); await server.close(); await browser.close();

@@ -1,0 +1,49 @@
+// The third recheck's part 2: four pages with scripts disabled in a window as high as the page, as the comparison
+// rows open it (#876), fonts served, read after the load event and 1 s. Each form is loaded twice: as built (B1, B2) and without the SVG (N1, N2). It
+// prints the pixels that differ, and their bounding box, for B1-B2 and N1-N2 (controls) and for B1-N1.
+// The comparison runs in a page of the same engine.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file as .ts>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser();
+const WITHOUT = 'svg.page-loader { display: none !important; }';
+async function shot(path, width, rule) {
+  const server = await serveSite(DIST);
+  const page = await openPage(browser, { javaScriptEnabled: false, viewport: { width, height: 900 } });
+  if (rule) await page.route((u) => u.pathname.endsWith('/'), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</head>', () => '<style>' + rule + '</style></head>') });
+  });
+  await page.goto(server.url + path, { timeout: 30000 });
+  await page.waitForLoadState('load');
+  await sleep(1000);
+  await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
+  await sleep(500);
+  const image = await page.screenshot({ timeout: 60000 });
+  const loader = await page.evaluate(() => { const b = document.querySelector('svg.page-loader').getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round).join(','); });
+  await page.context().close();
+  await server.close();
+  return { image, loader };
+}
+const dp = await openPage(browser, { viewport: { width: 800, height: 600 } });
+async function diff(a, b) {
+  return dp.evaluate(async ([a, b]) => {
+    const load = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); };
+    const [p, q] = [await load(a), await load(b)];
+    if (p.width !== q.width || p.height !== q.height) return 'size ' + p.width + 'x' + p.height + ' against ' + q.width + 'x' + q.height;
+    let n = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+    for (let i = 0; i < p.data.length; i += 4) {
+      if (p.data[i] !== q.data[i] || p.data[i + 1] !== q.data[i + 1] || p.data[i + 2] !== q.data[i + 2] || p.data[i + 3] !== q.data[i + 3]) {
+        n++; const k = i / 4, x = k % p.width, y = (k - x) / p.width; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
+    }
+    return n === 0 ? '0 px' : n + ' px in ' + x0 + ',' + y0 + ' to ' + x1 + ',' + y1;
+  }, [a.toString('base64'), b.toString('base64')]);
+}
+for (const [path, width] of [['', 1280], ['', 800], ['', 599], ['components/', 599]]) {
+  const b1 = await shot(path, width, ''), n1 = await shot(path, width, WITHOUT), b2 = await shot(path, width, ''), n2 = await shot(path, width, WITHOUT);
+  console.log(ENGINE, '/' + path, width + 'px | svg at', b1.loader, '| B1-B2', await diff(b1.image, b2.image), '| N1-N2', await diff(n1.image, n2.image), '| B1-N1', await diff(b1.image, n1.image), '| B2-N2', await diff(b2.image, n2.image));
+}
+await browser.close();
