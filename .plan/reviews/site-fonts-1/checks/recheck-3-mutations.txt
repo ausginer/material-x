@@ -1,0 +1,44 @@
+# The third recheck's edits of #857 at 52f4203f7. Each edit was reverted with git checkout after its run.
+
+=== NOSCRIPT | packages/site/src/styles/chrome.styles.css
+The comment that begins "With scripts disabled, the empty SVG" and its @media (scripting: none) rule removed.
+MX_TEST_ENGINES=<engine> aube exec just test tests/rows/fonts.node.test.ts -t FN3, one engine after another:
+chromium:
+ Test Files  1 passed (1)
+      Tests  12 passed | 28 skipped (40)
+firefox:
+ Test Files  1 passed (1)
+      Tests  12 passed | 28 skipped (40)
+webkit:
+     × should draw /roadmap/'s text within 1 s with scripts disabled 1151ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/fonts.node.test.ts:461 > FN3: the text without an answer > should draw /roadmap/'s text within 1 s with scripts disabled
+AssertionError: expected Infinity to be less than 1000
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed | 28 skipped (40)
+
+=== CASE | packages/site/src/fonts/icons.ts
+value.toLowerCase().includes('material symbols')  ->  value.includes('Material Symbols')
+aube exec just test tests/rows/fonts.node.test.ts -t FN6 (Chromium; the build doesn't depend on the engine):
+     × should fail the build of a page that names icons in its own markup, its style and a style sheet in its script, naming them and the recipe 27ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+- The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff
++ 12:39:32 [build] ✓ Completed in 263ms.
++ 12:39:32 [vite] ✓ built in 330ms
++ 12:39:32 [vite] ✓ built in 64ms
++ 12:39:34 ✓ Completed in 1.66s.
++ 12:39:34 [build] ✓ Completed in 2.08s.
++ The icon font doesn't hold kayaking, rowing, sailing: run `just fonts` in packages/site and commit its diff
+    705|       "The icon font doesn't hold kayaking, rowing, sailing, surfing: …
+      Tests  1 failed | 1 passed | 38 skipped (40)
+
+=== The site's whole suite in Chromium, unmutated, after a fresh build
+vitest run -c vitest.config.ts 
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/site
+
+
+ Test Files  20 passed (20)
+      Tests  693 passed (693)
+   Start at  11:50:36
+   Duration  392.19s (tests 98%, import 2%)
