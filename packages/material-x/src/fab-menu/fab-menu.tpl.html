@@ -1,0 +1,15 @@
+<mx-fab class="fab" part="fab" aria-expanded="false">
+  <slot class="icon" slot="icon"></slot>
+  <slot class="label"></slot>
+</mx-fab>
+<div class="surface" popover>
+  <button class="close" type="button" aria-expanded="true">
+    <svg class="glyph" viewBox="0 -960 960 960" aria-hidden="true">
+      <path
+        d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+      />
+    </svg>
+  </button>
+  <div class="items" tabindex="-1"><slot class="floating"></slot></div>
+</div>
+<mx-menu class="menu" popover><slot class="listed"></slot></mx-menu>

@@ -13,7 +13,7 @@ import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { revealItem } from '../core/utils/revealItem.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import MenuItem from './menu-item.ts';
+import './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
 import menuTemplate from './menu.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -163,21 +163,27 @@ export default class Menu extends MenuConstructor {
     ]);
 
     const slot = root.querySelector('slot')!;
-    const typeahead = new Typeahead<MenuItem>((item) =>
+    const typeahead = new Typeahead<HTMLElement>((item) =>
       menuItemLabels.get(item)!(),
     );
     const innards = internals(this);
-    // The menu's own items: the `mx-menu-item` elements of its flat content.
+    // The menu's own items: the elements of its flat content that have a
+    // label for its typeahead, which `mx-menu-item` and every element that
+    // shares its item core register.
     const getItems = () =>
       slot
         .assignedElements({ flatten: true })
-        .filter((element): element is MenuItem => element instanceof MenuItem);
+        .filter((element): element is HTMLElement =>
+          menuItemLabels.has(element),
+        );
 
     const onClick = (event: MouseEvent) => {
       const items = getItems();
 
       if (
-        !event.composedPath().some((node) => items.includes(node as MenuItem))
+        !event
+          .composedPath()
+          .some((node) => items.includes(node as HTMLElement))
       ) {
         return;
       }
@@ -244,14 +250,14 @@ export default class Menu extends MenuConstructor {
 
       const items = getItems();
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const index = items.indexOf(event.target as MenuItem);
+      const index = items.indexOf(event.target as HTMLElement);
 
       if (index < 0) {
         return;
       }
 
       const item = items[index]!;
-      let next: MenuItem | undefined;
+      let next: HTMLElement | undefined;
 
       if (key === 'ArrowDown') {
         next = items[(index + 1) % items.length];

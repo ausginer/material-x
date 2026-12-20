@@ -1,0 +1,198 @@
+/*
+ * The item is a native container: its button is its box. Its values are its
+ * FAB menu's tokens, which it inherits through the flat tree: the floating
+ * layout's from the FAB menu's host, and the menu layout's from `mx-menu`'s.
+ */
+:host {
+  display: contents;
+}
+
+.host {
+  all: unset;
+  --_level: var(--_fab-menu-menu-item-container-elevation);
+  --_shadow-color: var(--_fab-menu-list-item-container-shadow-color);
+  --_ripple-color: var(--_fab-menu-list-item-hovered-state-layer-color);
+  --_ripple-opacity: var(--_fab-menu-list-item-hovered-state-layer-opacity);
+  --_press-layer-opacity: var(
+    --_fab-menu-list-item-pressed-state-layer-opacity
+  );
+  --_icon-color: var(--_fab-menu-list-item-icon-color);
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  /* The button is the flex item of the column that holds the items, because
+   * the host has no box. */
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--_fab-menu-menu-item-icon-label-space);
+  block-size: var(--_fab-menu-menu-item-container-height);
+  padding-inline: var(--_fab-menu-menu-item-leading-space)
+    var(--_fab-menu-menu-item-trailing-space);
+  border-radius: var(--_fab-menu-menu-item-container-shape);
+  background-color: var(--_fab-menu-list-item-container-color);
+  color: var(--_fab-menu-list-item-label-text-color);
+  font-family: var(--_fab-menu-menu-item-label-text-font-name);
+  font-weight: var(--_fab-menu-menu-item-label-text-font-weight);
+  font-size: var(--_fab-menu-menu-item-label-text-font-size);
+  line-height: var(--_fab-menu-menu-item-label-text-line-height);
+  letter-spacing: var(--_fab-menu-menu-item-label-text-font-tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  /* `all: unset` resets the elevation stylesheet's penumbra. */
+  box-shadow: var(--_elevation-penumbra);
+  transition: --_level var(--_fab-menu-effects-duration)
+    var(--_fab-menu-effects-easing);
+
+  &::before,
+  &::after {
+    content: '';
+  }
+}
+
+:host(:hover) .host {
+  --_level: var(--_fab-menu-list-item-hovered-container-elevation);
+  --_icon-color: var(--_fab-menu-list-item-hovered-icon-color);
+
+  color: var(--_fab-menu-list-item-hovered-label-text-color);
+}
+
+.host:focus-visible {
+  --_level: var(--_fab-menu-list-item-focused-container-elevation);
+  --_icon-color: var(--_fab-menu-list-item-focused-icon-color);
+
+  color: var(--_fab-menu-list-item-focused-label-text-color);
+}
+
+.host:active {
+  --_level: var(--_fab-menu-list-item-pressed-container-elevation);
+  --_icon-color: var(--_fab-menu-list-item-pressed-icon-color);
+
+  color: var(--_fab-menu-list-item-pressed-label-text-color);
+}
+
+/*
+ * The floating layout's entry and exit. The FAB menu sets
+ * `--_fab-menu-item-shown` to 0 while it closes, and the item's order from the
+ * FAB, which delays it. PROTOTYPE: the motion candidate.
+ */
+:host(:not(:state(menu))) .host {
+  opacity: var(--_fab-menu-item-shown, 1);
+  scale: calc(0.6 + 0.4 * var(--_fab-menu-item-shown, 1));
+  translate: 0 calc(16px * (1 - var(--_fab-menu-item-shown, 1)));
+  transform-origin: bottom right;
+  transition:
+    --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing),
+    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
+      calc(var(--_fab-menu-item-order, 0) * 30ms),
+    scale var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
+      calc(var(--_fab-menu-item-order, 0) * 30ms),
+    translate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
+      calc(var(--_fab-menu-item-order, 0) * 30ms);
+
+  &:dir(rtl) {
+    transform-origin: bottom left;
+  }
+}
+
+@starting-style {
+  :host(:not(:state(menu))) .host {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 16px;
+  }
+}
+
+.icon::slotted(*) {
+  font-size: var(--_fab-menu-menu-item-icon-size);
+  color: var(--_icon-color);
+}
+
+:host .ripple::after {
+  opacity: var(--_press-layer-opacity);
+}
+
+/*
+ * The menu layout: the button is drawn as `mx-menu-item` draws its host, with
+ * the values that `mx-menu` passes to its content. PROTOTYPE: a copy of the
+ * menu item's sheet, keyed on the button rather than on the host.
+ */
+:host(:state(menu)) {
+  .host {
+    --_level: 0;
+    --_ripple-color: var(--_menu-item-hovered-state-layer-color);
+    --_ripple-opacity: var(--_menu-item-hovered-state-layer-opacity);
+    --_press-layer-opacity: var(--_menu-item-pressed-state-layer-opacity);
+    --_icon-color: var(--_menu-item-leading-icon-color);
+
+    display: flex;
+    gap: 0;
+    block-size: auto;
+    min-block-size: var(--_menu-item-height);
+    padding-block: var(--_menu-item-top-space) var(--_menu-item-bottom-space);
+    padding-inline: var(--_menu-item-leading-space)
+      var(--_menu-item-trailing-space);
+    border-radius: var(--_menu-item-shape);
+    background-color: transparent;
+    box-shadow: none;
+    font-family: var(--_menu-item-label-text-font);
+    font-weight: var(--_menu-item-label-text-weight);
+    font-size: var(--_menu-item-label-text-size);
+    line-height: var(--_menu-item-label-text-line-height);
+    letter-spacing: var(--_menu-item-label-text-tracking);
+    color: var(--_menu-item-label-text-color);
+    cursor: default;
+    user-select: none;
+  }
+
+  .host:hover {
+    --_icon-color: var(--_menu-item-hovered-leading-icon-color);
+
+    color: var(--_menu-item-hovered-label-text-color);
+  }
+
+  .host:focus {
+    --_icon-color: var(--_menu-item-focused-leading-icon-color);
+
+    color: var(--_menu-item-focused-label-text-color);
+  }
+
+  .host:focus-visible {
+    outline: var(--_menu-item-focus-indicator-thickness) solid
+      var(--_menu-item-focus-indicator-color);
+    outline-offset: var(--_menu-item-focus-indicator-outline-offset);
+  }
+
+  .host:active {
+    --_icon-color: var(--_menu-item-pressed-leading-icon-color);
+
+    color: var(--_menu-item-pressed-label-text-color);
+  }
+
+  .icon::slotted(*) {
+    margin-inline-end: var(--_menu-item-between-space);
+    font-size: var(--_menu-item-leading-icon-size);
+  }
+}
+
+/* The first and the last item of the menu round their outer corners. */
+:host(:state(menu):first-child) .host {
+  border-start-start-radius: var(--_menu-item-first-child-shape);
+  border-start-end-radius: var(--_menu-item-first-child-shape);
+}
+
+:host(:state(menu):last-child) .host {
+  border-end-start-radius: var(--_menu-item-last-child-shape);
+  border-end-end-radius: var(--_menu-item-last-child-shape);
+}
+
+slot {
+  display: contents;
+}
+
+@media (forced-colors: active) {
+  .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

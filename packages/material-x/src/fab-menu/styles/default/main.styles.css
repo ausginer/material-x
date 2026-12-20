@@ -1,0 +1,253 @@
+/*
+ * The host is a box as large as its FAB, and draws nothing of its own. A page
+ * places it where it would place the FAB.
+ */
+:host {
+  display: inline-flex;
+  vertical-align: top;
+}
+
+/* The open parts are anchored to the FAB's native button. */
+.fab::part(impl) {
+  anchor-name: --fab;
+}
+
+/* The FAB keeps its box while the floating layout is open, and is neither
+ * drawn, pressed nor in the accessibility tree. */
+:host(:state(open)) .fab {
+  visibility: hidden;
+}
+
+/*
+ * The floating layout's open part: a popover in the top layer, holding the
+ * close button and the items above it. It is placed above the FAB, its
+ * trailing edge on the FAB's, and its bottom one close button's height below
+ * the FAB's top, so that the close button's top trailing corner is the FAB's.
+ * It is no higher than the room above that point. Its box takes no press: the
+ * close button and the items do, and a press elsewhere is outside the FAB
+ * menu.
+ */
+.surface {
+  --_close-size: var(--_fab-menu-close-button-container-height);
+
+  box-sizing: border-box;
+  margin: 0 0 calc(-1 * var(--_close-size));
+  border: none;
+  padding: 0;
+  inset: auto;
+  position-anchor: --fab;
+  position-area: top span-left;
+  /* The FAB that anchors it is hidden while it is open, and an anchored box
+   * whose anchor isn't visible would be hidden too. */
+  position-visibility: always;
+  max-block-size: calc(100% + var(--_close-size));
+  overflow: visible;
+  background: none;
+  color: inherit;
+  pointer-events: none;
+  transition:
+    display var(--_fab-menu-spatial-duration) allow-discrete,
+    overlay var(--_fab-menu-spatial-duration) allow-discrete;
+}
+
+:host(:dir(rtl)) .surface {
+  position-area: top span-right;
+}
+
+.surface:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * The items' scroll container fills the open part, so the items scroll behind
+ * the close button, which is drawn over them. Its end padding keeps the last
+ * item `close-button.between-space` above the close button.
+ */
+.items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--_fab-menu-menu-item-between-space);
+  min-block-size: 0;
+  padding-block-end: calc(
+    var(--_close-size) + var(--_fab-menu-close-button-between-space)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+/*
+ * The items take presses, and enter from the FAB's corner, the nearest first.
+ * An item's host has no box, so the item draws its entry and exit from the
+ * values set here.
+ */
+.floating::slotted(*) {
+  pointer-events: auto;
+}
+
+.floating::slotted(:nth-last-child(2)) {
+  --_fab-menu-item-order: 1;
+}
+
+.floating::slotted(:nth-last-child(3)) {
+  --_fab-menu-item-order: 2;
+}
+
+.floating::slotted(:nth-last-child(4)) {
+  --_fab-menu-item-order: 3;
+}
+
+.floating::slotted(:nth-last-child(5)) {
+  --_fab-menu-item-order: 4;
+}
+
+.floating::slotted(:nth-last-child(n + 6)) {
+  --_fab-menu-item-order: 5;
+}
+
+.surface:not(:popover-open) .floating::slotted(*) {
+  --_fab-menu-item-shown: 0;
+}
+
+/*
+ * The close button. Its top trailing corner stays at the FAB's while it
+ * transforms: it opens as large as the FAB, in the FAB's shape and colours,
+ * and becomes the close button.
+ */
+.close {
+  all: unset;
+  --_level: var(--_fab-menu-close-button-container-elevation);
+  --_shadow-color: var(--_fab-menu-close-button-container-shadow-color);
+  --_state-layer-color: var(--_fab-menu-close-button-hovered-state-layer-color);
+  --_state-layer-opacity: 0;
+
+  box-sizing: border-box;
+  position: absolute;
+  /* Above the items that scroll behind it, which come after it in the tree
+   * so that focus reaches it first. */
+  z-index: 1;
+  inset-block-start: calc(100% - var(--_close-size));
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--_fab-menu-close-button-container-width);
+  block-size: var(--_fab-menu-close-button-container-height);
+  border-radius: var(--_fab-menu-close-button-container-shape);
+  background-color: var(--_fab-menu-close-button-container-color);
+  color: var(--_fab-menu-close-button-icon-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    inline-size var(--_fab-menu-spatial-duration)
+      var(--_fab-menu-spatial-easing),
+    block-size var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+    border-radius var(--_fab-menu-spatial-duration)
+      var(--_fab-menu-spatial-easing),
+    background-color var(--_fab-menu-effects-duration)
+      var(--_fab-menu-effects-easing),
+    --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+
+  /* The state layer. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--_state-layer-color);
+    opacity: var(--_state-layer-opacity);
+    pointer-events: none;
+  }
+
+  &:hover {
+    --_level: var(--_fab-menu-close-button-hovered-container-elevation);
+    --_state-layer-color: var(
+      --_fab-menu-close-button-hovered-state-layer-color
+    );
+    --_state-layer-opacity: var(
+      --_fab-menu-close-button-hovered-state-layer-opacity
+    );
+  }
+
+  &:focus-visible {
+    --_level: var(--_fab-menu-close-button-focused-container-elevation);
+    --_state-layer-color: var(
+      --_fab-menu-close-button-focused-state-layer-color
+    );
+    --_state-layer-opacity: var(
+      --_fab-menu-close-button-focused-state-layer-opacity
+    );
+
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+
+  &:active {
+    --_level: var(--_fab-menu-close-button-pressed-container-elevation);
+    --_state-layer-color: var(
+      --_fab-menu-close-button-pressed-state-layer-color
+    );
+    --_state-layer-opacity: var(
+      --_fab-menu-close-button-pressed-state-layer-opacity
+    );
+  }
+}
+
+.glyph {
+  inline-size: var(--_fab-menu-close-button-icon-size);
+  block-size: var(--_fab-menu-close-button-icon-size);
+  fill: currentcolor;
+  transition:
+    rotate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing),
+    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+}
+
+@starting-style {
+  .surface:popover-open .close {
+    inline-size: var(--_fab-menu-fab-container-width);
+    block-size: var(--_fab-menu-fab-container-height);
+    border-radius: var(--_fab-menu-fab-container-shape);
+    background-color: var(--_fab-menu-fab-container-color);
+  }
+
+  .surface:popover-open .glyph {
+    rotate: -90deg;
+    opacity: 0;
+  }
+}
+
+/* Closing reverses the transformation while the open part is drawn. */
+.surface:not(:popover-open) {
+  .close {
+    inline-size: var(--_fab-menu-fab-container-width);
+    block-size: var(--_fab-menu-fab-container-height);
+    border-radius: var(--_fab-menu-fab-container-shape);
+    background-color: var(--_fab-menu-fab-container-color);
+  }
+
+  .glyph {
+    rotate: -90deg;
+    opacity: 0;
+  }
+}
+
+/*
+ * The menu layout's menu, 4 from the FAB, on whichever side `mx-menu` takes.
+ * The page's recommended gap.
+ */
+.menu {
+  position-anchor: --fab;
+  margin-block: 4px;
+}
+
+@media (forced-colors: active) {
+  .close {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
