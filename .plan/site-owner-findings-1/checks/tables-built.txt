@@ -1,0 +1,19 @@
+# node .plan/site-owner-findings-1/probes/tables-built.ts.txt (copied into packages/site), Chromium,
+# on repo/site-tables-1 from ac951dbd1 with this unit's uncommitted sources, built with `just build`, 2026-12-19.
+# Fonts as the container serves them. "scroll": tables whose area scrolls sideways; "worst": the largest overflow in px.
+
+chromium as built 360 {"pages":27,"tables":57,"scroll":56,"worst":411,"page":0,"breaks":5312,"wrapped":1150,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 412 {"pages":27,"tables":57,"scroll":50,"worst":359,"page":0,"breaks":5309,"wrapped":1150,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 600 {"pages":27,"tables":57,"scroll":32,"worst":267,"page":0,"breaks":5182,"wrapped":1150,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 840 {"pages":27,"tables":57,"scroll":39,"worst":299,"page":0,"breaks":5226,"wrapped":1150,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1024 {"pages":27,"tables":57,"scroll":13,"worst":115,"page":0,"breaks":4622,"wrapped":1149,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1280 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":2690,"wrapped":1115,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1920 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":994,"wrapped":671,"badBreaks":0,"badCopies":0,"buttonsOff":0}
+
+chromium hyphens 360 {"pages":27,"tables":57,"scroll":55,"worst":233,"page":0,"breaks":10979,"wrapped":1150,"badBreaks":3027,"badCopies":0,"buttonsOff":632,"firstBadBreak":"app-bars [\"import '@ydinjs/material-\",\"x/top-app-bar/top-app-bar.js';\"]","firstButtonOff":"app-bars md.comp.app-bar.small.search.label-text.font"}
+chromium hyphens 412 {"pages":27,"tables":57,"scroll":25,"worst":181,"page":0,"breaks":10752,"wrapped":1150,"badBreaks":2901,"badCopies":0,"buttonsOff":605,"firstBadBreak":"app-bars [\"import '@ydinjs/material-\",\"x/top-app-bar/top-app-bar.js';\"]","firstButtonOff":"app-bars md.comp.app-bar.small.search.label-text.font"}
+chromium hyphens 600 {"pages":27,"tables":57,"scroll":4,"worst":89,"page":0,"breaks":7924,"wrapped":1150,"badBreaks":2297,"badCopies":0,"buttonsOff":455,"firstBadBreak":"app-bars [\"import '@ydinjs/material-x/top-\",\"app-bar/top-app-bar.js';\"]","firstButtonOff":"app-bars md.comp.app-bar.small.icon.size"}
+chromium hyphens 840 {"pages":27,"tables":57,"scroll":5,"worst":121,"page":0,"breaks":9064,"wrapped":1150,"badBreaks":2530,"badCopies":0,"buttonsOff":458,"firstBadBreak":"app-bars [\"import '@ydinjs/material-x/top-\",\"app-bar/top-app-bar.js';\"]","firstButtonOff":"app-bars md.comp.app-bar.small.icon.size"}
+chromium hyphens 1024 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":5230,"wrapped":1147,"badBreaks":1677,"badCopies":0,"buttonsOff":304,"firstBadBreak":"app-bars [\"import '@ydinjs/material-x/top-app-\",\"bar/top-app-bar.js';\"]","firstButtonOff":"app-bars md.comp.app-bar.small.search.label-text.font"}
+chromium hyphens 1280 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":2963,"wrapped":1064,"badBreaks":988,"badCopies":0,"buttonsOff":271,"firstBadBreak":"app-bars [\"md.comp.app-bar.small.search.label-\",\"text.font\"]","firstButtonOff":"app-bars md.comp.app-bar.small.subtitle.font"}
+chromium hyphens 1920 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":1114,"wrapped":676,"badBreaks":368,"badCopies":0,"buttonsOff":147,"firstBadBreak":"app-bars [\"md.comp.app-bar.small.search.label-\",\"text.font\"]","firstButtonOff":"app-bars md.comp.app-bar.small.title.font"}

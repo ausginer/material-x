@@ -1,0 +1,57 @@
+# #851 r1 on repo/site-tables-1 at 3d6ae7ec3, Chromium, 2026-12-19. Fonts as the container serves them;
+# the rows refuse other origins, so they read the fallback fonts.
+
+## The probe, as built: node .plan/site-owner-findings-1/probes/tables-built.ts.txt chromium (copied into packages/site)
+# Breaks are checked against r1's property 2: at a space, after a hyphen, after a dot of a token's name, after a slash of an import path.
+
+chromium as built 360 {"pages":27,"tables":57,"scroll":51,"worst":88,"page":0,"breaks":10734,"wrapped":1150,"which":["app-bars#1:17/312T","badges#0:1/264H","badges#1:28/312T","button-groups#0:29/264H","button-groups#1:46/312T","button-groups#2:12/312T","buttons#0:12/264H","buttons#1:71/312T","buttons#2:51/312T","cards#1:71/312T","checkbox#0:38/264H","checkbox#1:71/312T","chips#0:46/264H","chips#1:79/312T","dialogs#0:9/264H","dialogs#1:79/312T","divider#0:21/264H","divider#1:37/312T","extended-fab#1:26/312T","icon-buttons#0:12/264H","icon-buttons#1:37/312T","icon-buttons#2:38/312T","lists#0:21/264H","lists#1:88/312T","loading-indicator#0:55/264H","loading-indicator#1:54/312T","menus#0:9/264H","menus#1:54/312T","navigation-bar#0:46/264H","navigation-bar#1:79/312T","navigation-rail#0:46/264H","navigation-rail#1:62/312T","progress-indicators#0:55/264H","progress-indicators#1:79/312T","radio-button#0:1/264H","radio-button#1:20/312T","search#1:88/312T","sliders#0:9/264H","sliders#1:88/312T","snackbar#0:38/264H","snackbar#1:62/312T","split-button#0:18/264H","split-button#1:12/312T","switch#0:9/264H","switch#1:79/312T","tabs#0:1/264H","tabs#1:71/312T","text-fields#0:38/264H","text-fields#1:79/312T","tooltips#0:21/264H","tooltips#1:79/312T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 412 {"pages":27,"tables":57,"scroll":20,"worst":36,"page":0,"breaks":10520,"wrapped":1150,"which":["buttons#1:19/364T","cards#1:19/364T","checkbox#1:19/364T","chips#1:27/364T","dialogs#1:27/364T","lists#1:36/364T","loading-indicator#0:3/316H","loading-indicator#1:2/364T","menus#1:2/364T","navigation-bar#1:27/364T","navigation-rail#1:10/364T","progress-indicators#0:3/316H","progress-indicators#1:27/364T","search#1:36/364T","sliders#1:36/364T","snackbar#1:10/364T","switch#1:27/364T","tabs#1:19/364T","text-fields#1:27/364T","tooltips#1:27/364T"],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 600 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":7870,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 840 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":9106,"wrapped":1150,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1024 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":5054,"wrapped":1149,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1280 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":2905,"wrapped":1098,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+chromium as built 1920 {"pages":27,"tables":57,"scroll":0,"worst":0,"page":0,"breaks":1165,"wrapped":683,"which":[],"badBreaks":0,"badCopies":0,"buttonsOff":0}
+
+## The witness's mutations: aube exec vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t '#851'
+# Each mutation applied alone to the commit above, and restored with git checkout. Without a mutation: 12 of 12 rows pass.
+
+## M1: components.styles.css as at 16b3ec282
+packages/site/src/styles/components.styles.css | 28 +++++++++++++-------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+     × should keep each table inside its area at 600px
+     × should keep each table inside its area at 840px
+     × should keep each table inside its area at 1280px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 840px
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 1280px
+      Tests  3 failed | 9 passed | 120 skipped (132)
+
+## M2: overflow-wrap: anywhere on the cells
+packages/site/src/styles/components.styles.css | 5 +++++
+ 1 file changed, 5 insertions(+)
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 600px
+     × should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 840px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2950 > #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2950 > #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 840px
+      Tests  2 failed | 10 passed | 120 skipped (132)
+
+## M3: a space in place of each <wbr> (each `<wbr />` in BreakableCode.astro written as `' '`)
+     × should copy each cell's text with no added character at 600px
+     × should copy each cell's text with no added character at 840px
+     × should copy each cell's text with no added character at 1280px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2967 > #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2967 > #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 840px
+ FAIL  |rows| tests/rows/components.node.test.ts:2967 > #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+
+## M4: the elements' tags on one line
+packages/site/src/styles/components.styles.css | 4 ++++
+ 1 file changed, 4 insertions(+)
+     × should keep each table inside its area at 600px
+     × should keep each table inside its area at 840px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 600px
+ FAIL  |rows| tests/rows/components.node.test.ts:2940 > #851: a component page's tables fit from 600px > should keep each table inside its area at 840px
+      Tests  2 failed | 10 passed | 120 skipped (132)

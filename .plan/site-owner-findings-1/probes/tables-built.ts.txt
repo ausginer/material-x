@@ -1,0 +1,156 @@
+// #851: each component page's tables as built, at seven widths, in one engine
+// (`node tables-built.ts [chromium|firefox|webkit]`, run from packages/site
+// after `just build`). Per width: the tables that scroll sideways, the page's
+// overflow, the breaks at a place that #851 r1 property 2 doesn't allow (at a
+// space, after a hyphen, after a dot of a token's name or after a slash of an
+// import path are allowed), the
+// copied texts with an added character (property 3), and the copy buttons
+// that aren't on the line of their name's last part (property 4). With
+// `hyphens` after the engine, a hyphenated segment may also break after its
+// hyphens, as in the trial of #851's evidence. With `tags`, an element's tag in
+// the header's table also breaks after its hyphens, as #851 r1 allows. The
+// optional fourth argument is the built site's directory (default `dist`).
+// Each table that scrolls is listed as `page#table:overflow/areaWidth`, with H
+// for the header's table and T for a token table.
+import { readdir } from 'node:fs/promises';
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+
+const engine = process.argv[2] ?? 'chromium';
+const mode = process.argv[3] ?? 'built';
+const hyphens = mode === 'hyphens' || mode === 'tags';
+const root = process.argv[4] ?? 'dist';
+const type = { chromium, firefox, webkit }[engine]!;
+const server = await serveSite(root);
+const names = (await readdir(root + '/components', { withFileTypes: true }))
+  .filter((entry) => entry.isDirectory())
+  .map(({ name }) => name);
+const browser = await type.launch();
+const page = await browser.newPage();
+
+for (const width of [360, 412, 600, 840, 1024, 1280, 1920]) {
+  const sum = { pages: 0, tables: 0, scroll: 0, worst: 0, page: 0, breaks: 0, wrapped: 0, which: [] as string[], badBreaks: [] as string[], badCopies: [] as string[], buttonsOff: [] as string[] };
+  await page.setViewportSize({ width, height: 900 });
+
+  for (const name of names) {
+    await page.goto(server.url + 'components/' + name + '/', { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+
+    if (hyphens) {
+      await page.addStyleTag({
+        content:
+          '.component-page .unbroken { white-space: normal }' +
+          (mode === 'tags' ? ' .component-elements td:first-child { white-space: normal }' : ''),
+      });
+    }
+
+    const r = await page.evaluate(READ);
+    sum.pages += 1;
+    sum.tables += r.tables.length;
+    sum.scroll += r.tables.filter((x) => x > 0).length;
+    r.tables.forEach((x, index) => {
+      if (x > 0) sum.which.push(name + '#' + index + ':' + x + '/' + r.areas[index]);
+    });
+    sum.worst = Math.max(sum.worst, ...r.tables);
+    sum.page = Math.max(sum.page, r.page);
+    sum.breaks += r.breaks;
+    sum.wrapped += r.wrapped;
+    sum.badBreaks.push(...r.badBreaks.map((x) => name + ' ' + x));
+    sum.badCopies.push(...r.badCopies.map((x) => name + ' ' + x));
+    sum.buttonsOff.push(...r.buttonsOff.map((x) => name + ' ' + x));
+  }
+
+  console.log(engine, mode === 'built' ? 'as built' : mode, width, JSON.stringify({
+    ...sum,
+    badBreaks: sum.badBreaks.length,
+    firstBadBreak: sum.badBreaks[0],
+    badCopies: sum.badCopies.length,
+    firstBadCopy: sum.badCopies[0],
+    buttonsOff: sum.buttonsOff.length,
+    firstButtonOff: sum.buttonsOff[0],
+  }));
+}
+
+await browser.close();
+await server.close();
+
+function READ() {
+  const NAME_END = /\bmd(?:\.[\w-]+)*\.$/u;
+  const range = document.createRange();
+  const selection = getSelection()!;
+  const rectOf = (node: Text, index: number) => {
+    range.setStart(node, index);
+    range.setEnd(node, index + 1);
+    return range.getClientRects()[0];
+  };
+  const out = { areas: [] as string[], tables: [] as number[], page: document.documentElement.scrollWidth - innerWidth, breaks: 0, wrapped: 0, badBreaks: [] as string[], badCopies: [] as string[], buttonsOff: [] as string[] };
+
+  for (const area of document.querySelectorAll<HTMLElement>('.component-page .table-scroll')) {
+    out.tables.push(area.scrollWidth - area.clientWidth);
+    out.areas.push(area.clientWidth + (area.querySelector('.component-elements') ? 'H' : 'T'));
+  }
+
+  for (const code of document.querySelectorAll<HTMLElement>('.component-page .table-scroll td code')) {
+    const isPath = code.classList.contains('component-import');
+    const isTag = !isPath && !code.closest('.token-table');
+    const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    let text = '';
+    let top: number | null = null;
+    let last: DOMRect | undefined;
+    const breaks: number[] = [];
+
+    for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+      for (let index = 0; index < node.length; index += 1) {
+        const rect = rectOf(node, index);
+
+        // A space at a break is collapsed to no width, at either line.
+        if (rect && rect.width > 0) {
+          if (top !== null && rect.top >= top + rect.height / 2) {
+            breaks.push(text.length);
+          }
+
+          top = rect.top;
+          last = rect;
+        }
+
+        text += node.data[index];
+      }
+    }
+
+    out.breaks += breaks.length;
+
+    for (const at of breaks) {
+      const before = text[at - 1];
+      const allowed = before === ' ' || before === '-' || (isPath ? before === '/' : !isTag && before === '.' && NAME_END.test(text.slice(0, at)));
+
+      if (!allowed) {
+        out.badBreaks.push(JSON.stringify([text.slice(0, at), text.slice(at)]));
+      }
+    }
+
+    selection.selectAllChildren(code);
+    const copied = selection.toString();
+    const button = code.querySelector<HTMLElement>('.copy-token');
+    const expected = button ? button.dataset['token'] : text;
+
+    if (copied !== expected || /[\u{AD}\u{200B}-\u{200D}\u{2060}]/u.test(copied)) {
+      out.badCopies.push(JSON.stringify([copied, expected]));
+    }
+
+    if (button && last) {
+      const box = button.getBoundingClientRect();
+      const middle = (box.top + box.bottom) / 2;
+
+      if (breaks.length > 0) {
+        out.wrapped += 1;
+      }
+
+      if (middle < last.top || middle > last.bottom || box.left < last.right - 1) {
+        out.buttonsOff.push(text);
+      }
+    }
+  }
+
+  selection.removeAllRanges();
+  return out;
+}
