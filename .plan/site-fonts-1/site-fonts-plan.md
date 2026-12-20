@@ -164,6 +164,33 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 
 **Stop and ask** when no change holds both sentences of #860's property in an engine, such as a reload in WebKit with the text fonts late.
 
+## The ruling on the remediation of the recheck
+
+**Two questions of [the remediation of the recheck](site-fonts-report.md#the-remediation-of-the-recheck),** on #804 r9, #767 r4 and #860 r1. Ruled by the architect on 2026-12-20, on the coordinator's task, at `5c64f8214`. Neither changes `RD-183`, `RD-185` or a finding's body.
+
+**`/roadmap/` in WebKit with scripts disabled: `RD-183` property 8 doesn't hold there, and this unit repairs it.** With every font held, WebKit drew no frame of `/roadmap/` in 1.5 s, in 3 of 3 runs, and drew the other five pages within 205 ms ([readings](checks/recheck-remediation.txt)).
+
+- **The property asks for the text at once,** in the fallback fonts. A page that draws nothing until its fonts come is the blank page that #804 removes.
+- **The cause is the site's, and the site already meets it during the wait.** WebKit holds a page's first frame until the page has content that it counts, and it doesn't count text in a web font that is still loading. Each text of `/roadmap/` is in a text font, and the removal of any one of the rules that put it there draws the page. That is the report's inference from its [probe](probes/roadmap-first-paint.ts.txt). The wait meets the same cause with the empty `svg.page-loader`, and its comment in `Page.astro` says that WebKit counts it.
+- **#804 r9 already asks for the reading.** #866 merged before this unit, so this unit's row reads the six pages in WebKit with scripts disabled. The owner's choice of 2026-12-19, to leave `/roadmap/` out, was the row's form until this ruling.
+- **The repair holds four properties:**
+  1. With scripts disabled and every font and every request to another origin held, each of the six pages draws a frame within 1 s, in each engine. FN3 reads `/roadmap/` in WebKit, and the comment that leaves it out is removed. Fault: with the repair removed, FN3 fails on `/roadmap/` in WebKit.
+  2. It is in the layout that every page shares, and not on `/roadmap/` alone, because any page whose every text is in the text fonts has the same cause.
+  3. With scripts disabled, it draws nothing that a visitor sees, adds nothing to the accessibility tree and takes no pointer event. Each page that draws without it has the same image with it, in each engine. The unit commits that reading on the final form, and the review reads `/roadmap/` in WebKit once.
+  4. With scripts enabled, nothing changes: the rows of property 7 pass unchanged.
+- **Recommendation: the report's candidate,** in which the empty `svg.page-loader` stays displayed with scripts disabled, as during the wait. Its [probe](probes/candidate-svg.ts.txt) read it on the six pages in the three engines, in two forms, `@media (scripting: none)` and a `<noscript><style>` in the head. Each form meets the ruling, and the implementer chooses. The comment at the element names both uses.
+- **Rejected: `/roadmap/` left out, with #804 amended and a finding of its own.** Property 8 would be false on a page of the site, for a cause in the site, while the repair is one rule that a probe has read in each engine.
+- **Rejected: a text in a system font on every page, or no text font with scripts disabled.** Each changes the typefaces that `RD-139` property 7 and `RD-183` property 8 give a visitor.
+
+**#860: the scroll at the end of the wait is removed, once a probe confirms what it repaired.** On the merged head, #860's first reading passes in each engine without that scroll, and the report's readings keep the restored place without it in Chromium and Firefox.
+
+- **By inference, the fault that the scroll repaired came from #858.** WebKit failed the first reading without the scroll at `d2c33ac38` and passes it on the head. Between the two, Playwright stayed at 1.65.0, the site's sources changed only in the icon check and in the scroll's own condition, and #866 changed the styles of material-x's closed menu, select, tooltip and search view, which held WebKit's first frame (#858). The report found that WebKit now scrolls to the target again at the `load` event.
+- **A scroll that no reading needs is machinery** ([`CONTRIBUTING.md` §16](../../CONTRIBUTING.md#16-prefer-deleting-machinery-over-rebasing-syntax)). It is about half of the wait's script, with its five listeners and its state, in the head of every page, and its first form was the fault of `recheck-3`.
+- **The report's reason to keep it doesn't hold:** the `load` event doesn't come before the text fonts, because the head preloads them and a preload delays the event. A font that comes after the 3 s limit changes nothing on the page (`RD-183` property 5).
+- **#860's row stays as it is.** Both readings read the property, and the first fails in WebKit when a page brings back #858's hold of the first frame. The body names the commit at which each reading failed, and stays true.
+- **The probe that confirms it,** committed in the unit's record: on the head with the scroll removed, and with material-x's style files that #866 changed at their text before #866, WebKit's first reading of #860 puts the heading about 98px too low. With those files as on the head, it puts the heading at its place.
+- **Stop and ask** when the probe doesn't confirm it, and the scroll stays meanwhile, or when a reading of #860 fails in an engine without the scroll.
+
 ## Measures for the report
 
 The report gives, gzipped, the HTML of Home and `/spec/` before and after. The throwaway build added about 6.4 kB to each page: 1.8 kB for the fonts' rules and the wait, and 4.6 kB for the indicator. Home grew from 33.4 kB to 39.9 kB, and `/spec/` from 17.3 kB to 23.7 kB. It also gives the scripts, which grew by about 4.5 kB, the icon font's size, and the time of the new rows in each engine's job.
