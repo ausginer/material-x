@@ -52,7 +52,7 @@ CC4 in `packages/site/tests/rows/components.node.test.ts` replaces the rows of t
 | 7 | The script waits for `mx-link-tabs` to be defined | the loads and the presses with the script held and refused, and the served loads |
 | 8 | The HTML has no Tokens section | CC4's first row, and 10 rows that press or load Tokens |
 
-**Two mutations read nothing, and why.** A switch that sets the playground's `outerHTML` to itself keeps the subject's attributes, the code and the controls, because `outerHTML` writes the current state: it isn't a fault. A Variants section laid out off-screen at 300px wide, or at 0 by 0px, before the press draws every instance as a load of `#variants` does, on each of the eight pages with Variants among the fifteen that it read ([reading](checks/tabs-hidden-variants.txt), [probe](probes/tabs-hidden-variants.ts.txt)): each instance lays out again when shown. The instances' row therefore reads a section whose style depends on how it was shown.
+**Two mutations read nothing, and why.** A switch that sets the playground's `outerHTML` to itself keeps the subject's attributes, the code and the controls, because `outerHTML` writes the current state: it isn't a fault. A Variants section laid out off-screen at 300px wide, or at 0 by 0px, before the press draws every instance as a load of `#variants` does, on each of the eight pages with Variants among the fifteen that it read ([reading](checks/tabs-hidden-variants.txt), [probe](probes/tabs-hidden-variants.ts.txt)): each instance lays out again when shown. The instances' row therefore reads a section whose style depends on how it was shown. _(Corrected 2026-12-20, after the feature proof's `reviewer-3`: the first reading added its style from an init script, which throws in Chromium and WebKit, so it read the unmutated page. The reading cited now puts the style in the first load's served HTML, reports that it applied, and was read in Chromium, Firefox and WebKit.)_
 
 ## Verification
 
@@ -62,7 +62,37 @@ CC4 in `packages/site/tests/rows/components.node.test.ts` replaces the rows of t
 
 ## Limits and notes
 
-- **While the entry is held, the tabs' look:** the script sets `selected` and `aria-current` on tabs that aren't upgraded, and the rows read the attributes. The tab's selected drawing waits for the upgrade.
+- **While the entry is held, the tabs' look:** the script sets `selected` and `aria-current` on tabs that aren't upgraded, and the rows read the attributes. The tab's selected drawing waits for the upgrade. The feature proof's `reviewer-1` reads this as a defect, and its repair waits for the architect: see _Remediation_.
 - **_Find in page_** finds only the shown section's text, as `RD-190` accepts.
 - **The inline script costs each component page** its source, 2,074 bytes on Buttons before compression, as the layout's stored scheme does.
 - **`RD-190`'s status** names this pull request, #884.
+
+## Remediation of the feature proof
+
+**Remediated on 2026-12-20 by the implementer, on `repo/site-tabs-1`,** from `1189e692f`, on the coordinator's task: [the feature proof](../reviews/site-owner-findings-1/tabs-feature-proof-claude.md) at `0fd5ca6d1`, not accepted, with `#852 r0` and decisions at `c246f4efe`. `reviewer-2` and `reviewer-3` are repaired. **`reviewer-1` is stopped for the architect,** because its repair needs a decision.
+
+### `reviewer-1`: stopped for the architect
+
+The snapshot draws a tab's selection before the upgrade from the host's `data-snapshot-state`, the marker that carries the custom states (`repo:RD-143` property 2). The inline script moves `selected` and `aria-current` and not the marker. To draw the selection that it shows, the script would have to write the `selected` state into the marker of a tab that hasn't upgraded. That is a script that writes an element's state before the element upgrades, which [`repo:RD-182`](../decisions/RD-182.md) property 2 forbids to every script but Home's recolour bar: _"Another exception is a new decision."_ `RD-190` names no such exception, and its _Why_ asks only for _"a few inline lines"_ for the section. So the repair is the architect's, and nothing is committed for it.
+
+**The choices, for the architect:**
+
+- **(a) A second exception to `RD-182` property 2:** the section bar's inline script also writes `selected` into the marker of each tab that hasn't upgraded and has the build's declarative root. The build's own load has no root, so the serialized page is unchanged. It copies one name of material-x's, `selected`, as `RD-182` copies `checked`. **Read, not committed** ([reading](checks/tabs-drawn-candidate.txt), with its lines): on Buttons, with the entry held, refused and served, a load of `#tokens` and a press on _Tokens_ draw no frame with another tab drawn than the section shown, in Chromium, Firefox and WebKit. Without the lines the feature proof read 47 to 53 such frames held or refused, and 2 to 5 on a served load. A first attempt that wrote the marker on the build's load failed the build on every component page.
+- **(b) The drawing as a cost** that `RD-190` lists beside _Find in page_: the selection is drawn on Playground until the upgrade, for the page's life when the entry fails.
+- **(c) A change to `mx-link-tab` or to the snapshot,** such as a selection drawn from the `selected` attribute before the upgrade. Both are outside this unit.
+
+If (a) is chosen, the row that the recheck asks for reads the drawn tab in each frame of the held, refused and served loads and presses, and its mutation removes the marker's write.
+
+### `reviewer-2`: the rows say which engines need what they guard
+
+The Back row, the held loads and the address change in `components.node.test.ts` now say, in their comments, which engines need the mechanism that the row's mutation removes, as `section-bar.ts` and the feature proof give it: `scrollRestoration` only in Chromium (M6), the scroll at the end of parsing in Chromium and WebKit (M9), and the scroll after an address change in Firefox and WebKit, because Chromium shows the section at `popstate`, before its own scroll (M10). The rows' assertions don't change.
+
+### `reviewer-3`: the off-screen reading applies its condition
+
+[The probe](probes/tabs-hidden-variants.ts.txt) now puts its style in the served HTML of the first load alone, as the feature proof's corrected copy does, reports the section's display with it, and reports whether the comparison load carries it. [The reading](checks/tabs-hidden-variants.txt), of a build of `0fd5ca6d1`: in Chromium, Firefox and WebKit, the style applies (`display block`), the comparison load doesn't carry it, and on each of the 8 pages with Variants every element of the instances has the same box after the press as on a load of `#variants`. The paragraph _"Two mutations read nothing"_ cites it.
+
+### Verification of the remediation
+
+- The candidate of (a) and the off-screen reading, in the three engines, as above. The site was then built again from the head's source.
+- The rows' change is in comments alone. `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `components.node.test.ts`, and `just typecheck` in `packages/site`: no lint error, and 0 errors. `oxfmt` and `git diff --check` on the Markdown and the records. The rows weren't run again.
+- No mutation was run: no mechanism changed.

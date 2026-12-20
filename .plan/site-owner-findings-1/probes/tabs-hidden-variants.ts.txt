@@ -1,26 +1,48 @@
-import { chromium } from '<repo>/node_modules/playwright/index.mjs';
+// For each component page with Variants: the elements of the instances whose
+// boxes, from the section's start, differ after a press on Variants from a load
+// of #variants. real: the page as built. offscreen and zero: the first load's
+// HTML, as served, carries a style that lays Variants out 99999px to the left
+// and 300px wide, or 0 by 0px, and the probe removes it before the press. The
+// comparison load is served unchanged. Each mode reports the section's display
+// with the style, and whether the style is on the comparison load.
+// Run: node <this file> chromium|firefox|webkit
+import { createRequire } from 'node:module';
 import { serveSite } from '<repo>/packages/site/tests/support/serve.ts';
+const pw = createRequire('<repo>/packages/site/package.json')('playwright');
 const server = await serveSite('<repo>/packages/site/dist');
 const readVariants = async () => { await document.fonts.ready; const section = document.querySelector('#variants'); if (!section) return []; const o = section.getBoundingClientRect(); const boxes = []; const walk = (root) => { for (const el of root.querySelectorAll('*')) { const { x, y, width, height } = el.getBoundingClientRect(); if (width || height) boxes.push(el.localName + ' ' + [x - o.x, y - o.y, width, height].map(Math.round).join()); if (el.shadowRoot) walk(el.shadowRoot); } }; for (const i of section.querySelectorAll('.variant-instance')) walk(i); return boxes; };
-const b = await chromium.launch({ channel: 'chromium' });
+const STYLES = {
+  offscreen: '#variants{display:block!important;position:absolute!important;left:-99999px!important;inline-size:300px!important}',
+  zero: '#variants{display:block!important;block-size:0!important;overflow:hidden!important;inline-size:0!important}',
+};
+const engine = process.argv[2];
+const b = await pw[engine].launch();
 const pages = ['buttons','tabs','sliders','progress-indicators','button-groups','navigation-bar','navigation-rail','chips','split-button','extended-fab','loading-indicator','text-fields','menus','lists','switch'];
 for (const n of pages) {
   const res = {};
   for (const mode of ['real', 'offscreen', 'zero']) {
     const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
-    if (mode === 'offscreen') await p.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => {}); const s = document.createElement('style'); s.id = 'm'; s.textContent = '#variants{display:block!important;position:absolute!important;left:-99999px!important;inline-size:300px!important}'; document.documentElement.append(s); });
-    if (mode === 'zero') await p.addInitScript(() => { const s = document.createElement('style'); s.id = 'm'; s.textContent = '#variants{display:block!important;block-size:0!important;overflow:hidden!important;inline-size:0!important}'; document.documentElement.append(s); });
+    let once = mode !== 'real';
+    await p.route(/\/components\/[^/]+\/$/u, async (route) => {
+      if (!once) return route.continue();
+      once = false;
+      const response = await route.fetch();
+      const body = (await response.text()).replace('</head>', '<style id="m">' + STYLES[mode] + '</style></head>');
+      await route.fulfill({ response, body });
+    });
     await p.goto(server.url + 'components/' + n + '/'); await p.waitForFunction(() => customElements.get('mx-link-tabs')); await p.waitForTimeout(500);
     if (!(await p.$('.section-bar mx-link-tab[href="#variants"]'))) { res.none = true; await p.close(); break; }
+    const applied = await p.evaluate(() => document.getElementById('m') ? getComputedStyle(document.querySelector('#variants')).display : 'no style');
     await p.evaluate(() => document.getElementById('m')?.remove());
     await p.locator('.section-bar mx-link-tab[href="#variants"]').click(); await p.waitForTimeout(600);
     const pressed = await p.evaluate(readVariants);
     await p.goto('about:blank'); await p.goto(server.url + 'components/' + n + '/#variants'); await p.waitForFunction(() => customElements.get('mx-link-tabs')); await p.waitForTimeout(600);
+    const again = await p.evaluate(() => !!document.getElementById('m'));
     const loaded = await p.evaluate(readVariants);
     const diff = pressed.filter((x, i) => x !== loaded[i]).length + Math.abs(pressed.length - loaded.length);
-    res[mode] = diff + '/' + loaded.length + (diff ? ' e.g. ' + pressed.find((x, i) => x !== loaded[i]) + ' vs ' + loaded.find((x, i) => x !== pressed[i]) : '');
+    res[mode] = (mode === 'real' ? '' : 'display ' + applied + (again ? ', style on the comparison load' : '') + ', ') + diff + '/' + loaded.length + (diff ? ' e.g. ' + pressed.find((x, i) => x !== loaded[i]) + ' vs ' + loaded.find((x, i) => x !== pressed[i]) : '');
     await p.close();
   }
-  console.log(n, JSON.stringify(res));
+  console.log(engine, n, JSON.stringify(res));
 }
 await b.close(); await server.close();

@@ -1,19 +1,53 @@
-# probes/tabs-hidden-variants.ts.txt, 2026-12-20, Chromium, the unit's build. For each page with Variants: the
-# elements of the instances whose boxes, from the section's start, differ after a press on Variants from a load of
-# #variants, out of all of them. real: the unit's display: none. offscreen: Variants laid out 99999px to the left and
-# 300px wide until the press. zero: Variants 0 by 0px with overflow hidden until the press.
-buttons {"real":"0/65","offscreen":"0/65","zero":"0/65"}
-tabs {"real":"0/58","offscreen":"0/58","zero":"0/58"}
-sliders {"real":"0/35","offscreen":"0/35","zero":"0/35"}
-progress-indicators {"none":true}
-button-groups {"real":"0/130","offscreen":"0/130","zero":"0/130"}
-navigation-bar {"real":"0/34","offscreen":"0/34","zero":"0/34"}
-navigation-rail {"none":true}
-chips {"none":true}
-split-button {"real":"0/143","offscreen":"0/143","zero":"0/143"}
-extended-fab {"real":"0/40","offscreen":"0/40","zero":"0/40"}
-loading-indicator {"none":true}
-text-fields {"none":true}
-menus {"real":"0/18","offscreen":"0/18","zero":"0/18"}
-lists {"none":true}
-switch {"none":true}
+# probes/tabs-hidden-variants.ts.txt, 2026-12-20, Chromium, Firefox and WebKit, a build of 0fd5ca6d1 (head 1189e692f).
+# For each page with Variants: the elements of the instances whose boxes, from the section's start, differ after a
+# press on Variants from a load of #variants, out of all of them. real: the page as built. offscreen: the first
+# load's HTML carries a style that lays Variants out 99999px to the left and 300px wide until the press. zero: the
+# same with Variants 0 by 0px and overflow hidden. "display block" is the section's computed display with the style,
+# so the style applied. No mode reports the style on the comparison load, which is served unchanged.
+# This replaces a reading of 2026-12-20 whose init script threw in Chromium and WebKit, where documentElement is null
+# when it runs, and so read the unmutated page (#884's feature proof, reviewer-3).
+chromium buttons {"real":"0/65","offscreen":"display block, 0/65","zero":"display block, 0/65"}
+chromium tabs {"real":"0/58","offscreen":"display block, 0/58","zero":"display block, 0/58"}
+chromium sliders {"real":"0/35","offscreen":"display block, 0/35","zero":"display block, 0/35"}
+chromium progress-indicators {"none":true}
+chromium button-groups {"real":"0/130","offscreen":"display block, 0/130","zero":"display block, 0/130"}
+chromium navigation-bar {"real":"0/34","offscreen":"display block, 0/34","zero":"display block, 0/34"}
+chromium navigation-rail {"none":true}
+chromium chips {"none":true}
+chromium split-button {"real":"0/143","offscreen":"display block, 0/143","zero":"display block, 0/143"}
+chromium extended-fab {"real":"0/40","offscreen":"display block, 0/40","zero":"display block, 0/40"}
+chromium loading-indicator {"none":true}
+chromium text-fields {"none":true}
+chromium menus {"real":"0/18","offscreen":"display block, 0/18","zero":"display block, 0/18"}
+chromium lists {"none":true}
+chromium switch {"none":true}
+firefox buttons {"real":"0/65","offscreen":"display block, 0/65","zero":"display block, 0/65"}
+firefox tabs {"real":"0/58","offscreen":"display block, 0/58","zero":"display block, 0/58"}
+firefox sliders {"real":"0/35","offscreen":"display block, 0/35","zero":"display block, 0/35"}
+firefox progress-indicators {"none":true}
+firefox button-groups {"real":"0/130","offscreen":"display block, 0/130","zero":"display block, 0/130"}
+firefox navigation-bar {"real":"0/34","offscreen":"display block, 0/34","zero":"display block, 0/34"}
+firefox navigation-rail {"none":true}
+firefox chips {"none":true}
+firefox split-button {"real":"0/143","offscreen":"display block, 0/143","zero":"display block, 0/143"}
+firefox extended-fab {"real":"0/40","offscreen":"display block, 0/40","zero":"display block, 0/40"}
+firefox loading-indicator {"none":true}
+firefox text-fields {"none":true}
+firefox menus {"real":"0/18","offscreen":"display block, 0/18","zero":"display block, 0/18"}
+firefox lists {"none":true}
+firefox switch {"none":true}
+webkit buttons {"real":"0/65","offscreen":"display block, 0/65","zero":"display block, 0/65"}
+webkit tabs {"real":"0/58","offscreen":"display block, 0/58","zero":"display block, 0/58"}
+webkit sliders {"real":"0/35","offscreen":"display block, 0/35","zero":"display block, 0/35"}
+webkit progress-indicators {"none":true}
+webkit button-groups {"real":"0/130","offscreen":"display block, 0/130","zero":"display block, 0/130"}
+webkit navigation-bar {"real":"0/34","offscreen":"display block, 0/34","zero":"display block, 0/34"}
+webkit navigation-rail {"none":true}
+webkit chips {"none":true}
+webkit split-button {"real":"0/143","offscreen":"display block, 0/143","zero":"display block, 0/143"}
+webkit extended-fab {"real":"0/40","offscreen":"display block, 0/40","zero":"display block, 0/40"}
+webkit loading-indicator {"none":true}
+webkit text-fields {"none":true}
+webkit menus {"real":"0/18","offscreen":"display block, 0/18","zero":"display block, 0/18"}
+webkit lists {"none":true}
+webkit switch {"none":true}

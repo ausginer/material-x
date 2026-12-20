@@ -896,6 +896,9 @@ describe('CC4: the section bar', () => {
     }
   });
 
+  // Only Chromium scrolls to the section on Back and Forward unless the page
+  // sets `scrollRestoration` to `manual`. Firefox and WebKit leave the page
+  // where it is either way, so this row reads that setting in Chromium alone.
   it('should show the section of the address that Back and Forward return to, with the tabs in place', async () => {
     const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
@@ -995,7 +998,11 @@ describe('CC4: the section bar', () => {
       ['#accessibility-title', 'accessibility', '#accessibility-title'],
     ] as const) {
       it(`should draw only the section of ${hash} on a load, with the tabs and its start in the window, with the script ${script}`, async () => {
-        // The tabs begin below this window's end.
+        // The tabs begin below this window's end. With the script held,
+        // Chromium and WebKit don't scroll to the element that the address
+        // names, and the page's scroll at the end of parsing does. Firefox
+        // scrolls to it itself, so the held rows read that scroll in Chromium
+        // and WebKit alone.
         const page = await openWithScripts(script, { hash, height: LOW });
 
         try {
@@ -1075,7 +1082,11 @@ describe('CC4: the section bar', () => {
     const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
     try {
-      // From the page's end, where the tabs are above the window.
+      // From the page's end, where the tabs are above the window. Firefox and
+      // WebKit scroll to the element while its section is still hidden, which
+      // scrolls nowhere, and the page's scroll after the change does. Chromium
+      // shows the section at `popstate`, before its own scroll, so this row
+      // reads the page's scroll in Firefox and WebKit alone.
       await page.evaluate(() => {
         scrollTo(0, document.documentElement.scrollHeight);
         location.hash = '#accessibility-title';
