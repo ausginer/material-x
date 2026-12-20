@@ -1,0 +1,44 @@
+#848's first row in packages/site/tests/rows/components.node.test.ts, with readControls giving an attribute in both defaults and alwaysPresent its default's choice (value null), on 48936c666's source.
+Command: aube exec just test tests/rows/components.node.test.ts -t 848
+
+vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t 848
+ RUN  v5.1.0 /workspaces/worktrees/i/packages/site
+ ❯ |rows| tests/rows/components.node.test.ts (136 tests | 1 failed | 133 skipped) 351ms
+   ❯ #848: the extended FAB offers only its open and closed forms (2)
+     × should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/components.node.test.ts:2761 > #848: the extended FAB offers only its open and closed forms > should offer Open and Closed in the playground's control and in Variants, and draw every mx-fab with extended
+AssertionError: expected { control: [ 'extended', …(1) ], …(3) } to deeply equal { control: [ 'extended', …(1) ], …(3) }
+- Expected
++ Received
+  {
+    "control": [
+      "extended",
+      [
++       "None",
+        "Open",
+        "Closed",
+      ],
+    ],
+    "fabs": true,
+    "variants": [
++     "None",
+      "Open",
+      "Closed",
+    ],
+-   "withoutExtended": 0,
++   "withoutExtended": 1,
+  }
+ ❯ tests/rows/components.node.test.ts:2775:8
+    2773|         (element) => attribute(element, 'extended') === undefined,
+    2774|       ).length,
+    2775|     }).toEqual({
+       |        ^
+    2776|       control: ['extended', ['Open', 'Closed']],
+    2777|       variants: ['Open', 'Closed'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 133 skipped (136)
+   Start at  11:43:32
+   Duration  114.64s (import 77%, tests 16%, transform 7%, setup 1%)
+error: recipe `test` failed on line 33 with exit code 1
