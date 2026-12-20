@@ -1,0 +1,66 @@
+// Probe of the feature proof of #880 at 1ae69c7a3 (proof-1). To run it, copy it to
+// packages/material-x/tests/menu/probe-871.browser.test.ts and run, in the package,
+// MX_TEST_ENGINES=<engine> aube exec just test tests/menu/probe-871.browser.test.ts
+// Each row fails on purpose: the assertion's "Received" line is the reading. "atTaskEnd" is read in a task that a capturing
+// listener on the document queues at the keydown of Tab, so it runs after the browser's move of focus and before the menu's
+// check. "after" is read a frame and a task after the key, where #871's rows read.
+import { describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { AWAY, frameAndTask } from './menu-opener.ts';
+
+// Probe of the feature proof of #880: where focus is at the end of the key's
+// task, and the menu's state and :focus-within a frame and a task later, as
+// #871's rows read them.
+describe('probe #871', () => {
+  it.each([
+    ['Alt', '{Alt>}{Tab}{/Alt}'],
+    ['Shift+Alt', '{Shift>}{Alt>}{Tab}{/Alt}{/Shift}'],
+    ['Meta', '{Meta>}{Tab}{/Meta}'],
+  ])('%s+Tab', async (name, keys) => {
+    const button = document.createElement('button');
+    button.textContent = 'Edit';
+    button.setAttribute('popovertarget', 'menu');
+    const menu = document.createElement('mx-menu');
+    menu.id = 'menu';
+    for (const label of ['Cut', 'Copy', 'Paste', 'Delete']) {
+      const item = document.createElement('mx-menu-item');
+      item.textContent = label;
+      menu.append(item);
+    }
+    const opener = document.createElement('div');
+    opener.style.cssText = AWAY;
+    const after = document.createElement('button');
+    after.textContent = 'After';
+    opener.append(button, after);
+    document.body.append(opener, menu);
+    const toggled = new Promise((resolve) => {
+      menu.addEventListener('toggle', resolve, { once: true });
+    });
+    await userEvent.click(button);
+    await toggled;
+    for (let a = menu.getAnimations(); a.length > 0; a = menu.getAnimations()) {
+      for (const animation of a) animation.finish();
+    }
+    await frameAndTask();
+    const name0 = (el: Element | null) => el === null ? 'null' : el === document.body ? 'body' : (el.textContent ?? el.localName);
+    const before = name0(document.activeElement);
+    let atTaskEnd = '';
+    // Capturing on the document runs before the menu's listener, so this task
+    // comes before the menu's check, after the browser's move of focus.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Tab' && !atTaskEnd) {
+        atTaskEnd = 'queued';
+        setTimeout(() => {
+          atTaskEnd = name0(document.activeElement) + ' focusWithin=' + menu.matches(':focus-within') + ' open=' + menu.matches(':popover-open');
+        });
+      }
+    }, { capture: true });
+    await userEvent.keyboard(keys);
+    await frameAndTask();
+    const reading = { name, before, atTaskEnd, after: name0(document.activeElement) + ' focusWithin=' + menu.matches(':focus-within') + ' open=' + menu.matches(':popover-open') };
+    opener.remove();
+    menu.remove();
+    expect('PROBE ' + JSON.stringify(reading)).toBe('');
+  });
+});

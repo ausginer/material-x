@@ -595,6 +595,35 @@ describe('mx-menu and focus that leaves an item', () => {
     expect([isOpen(menu), document.activeElement]).toEqual([false, frame]);
   });
 
+  // Firefox moves focus with Meta+Tab and WebKit with Alt+Tab, and Chromium
+  // with neither (#871).
+  it.each([
+    ['Alt', '{Alt>}{Tab}{/Alt}'],
+    ['Shift+Alt', '{Shift>}{Alt>}{Tab}{/Alt}{/Shift}'],
+    ['Meta', '{Meta>}{Tab}{/Meta}'],
+  ])(
+    'should close on %s+Tab from an item when focus leaves it, and stay open when focus stays (#871)',
+    async (_, keys) => {
+      const { button, menu } = createMenu();
+      const opener = document.createElement('div');
+      opener.style.cssText = AWAY;
+      const after = document.createElement('button');
+      after.textContent = 'After';
+      button.before(opener);
+      opener.append(button, after);
+      await open(button, menu);
+
+      await userEvent.keyboard(keys);
+      await frameAndTask();
+      const focusInMenu = menu.matches(':focus-within');
+
+      expect({ open: isOpen(menu), focusInMenu }).toEqual({
+        open: focusInMenu,
+        focusInMenu,
+      });
+    },
+  );
+
   it('should close on Tab from an item when nothing follows its button', async () => {
     const { button, menu } = createMenu();
     button.style.cssText = AWAY;
@@ -1151,6 +1180,46 @@ describe('mx-menu placement', () => {
       scrolls: true,
       lastWithin: true,
       firstWithin: true,
+    });
+  });
+
+  // Firefox scales the list at the key, and `focus()` there leaves the item
+  // cut once the entry ends unless the scroll divides by the scale (#877).
+  it('should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to scroll (#877)', async () => {
+    const { button, menu, items } = createPlacedMenu(
+      createLabels(15),
+      'inset-block-start: 44px; inset-inline-start: 20px;',
+    );
+    const toggled = new Promise((resolve) => {
+      menu.addEventListener('toggle', resolve, { once: true });
+    });
+    await userEvent.click(button);
+    await toggled;
+    // The entry held at the scale at which it starts.
+    for (const animation of menu.getAnimations()) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+    const list = listOf(menu);
+    const room = list.scrollHeight - list.clientHeight;
+    const scaled = list.getBoundingClientRect().height < list.offsetHeight;
+
+    await userEvent.keyboard('{End}');
+    finishEntry(menu);
+    await nextFrame();
+    const { top, bottom } = items.at(-1)!.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+
+    expect({
+      buttonBottom: button.getBoundingClientRect().bottom,
+      scrolls: room >= 1 && room <= 24,
+      scaled,
+      lastWithin: top >= box.top && bottom <= box.bottom,
+    }).toEqual({
+      buttonBottom: 68,
+      scrolls: true,
+      scaled: true,
+      lastWithin: true,
     });
   });
 
