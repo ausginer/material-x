@@ -1,0 +1,83 @@
+# #895's witness after #894, read by the architect on 2026-12-21, on repo/site-wait-paint-1 with main at
+# 86a197412 merged (acff2cde1), in WebKit, Chromium and Firefox (Playwright 1.65.0's builds).
+# Probe: ../probes/cut-probe.ts.txt. Each line is one process, unless it says otherwise. "a..b..c" is the
+# least, the middle and the greatest, in ms. Other sessions' work shared the machine.
+#
+# The builds, all from the one that the site's rows build at acff2cde1. In every one but `built`, only the
+# HTML pages that the readings open are edited:
+#   built        as built: #895's repair and #894's logo
+#   old          without the repair: "svg.page-loader{visibility:hidden;display:block}" back inside
+#                "@media (scripting:none){...}", as on main
+#   svg24        the wait's SVG 24px square, the feature proof's M3
+#   ...nologo    the same, with #894's two logo SVGs replaced by <span class="logo-name">ydin</span>js, the
+#                logo before #894
+# A first build of `old` edited nothing, because the CSS is inlined in the pages. Its lines aren't here.
+
+0. The row at e7cce21ad, on acff2cde1, in chromium: fails, "wait end 146 ms, paint 2188 ms, rest 2149 ms".
+
+1. The cut and the link, in the three engines, 5 runs each.
+
+  built  chromium footer link: 5 of 5 paint before the rest; wait end 130..131..146, paint - wait end 48..59..74, rest - wait end 2000..2001..2003; footer read at the wait's end 5, paint after the wait's end 5
+  built  chromium main link: 0 of 5 paint before the rest; wait end 131..138..150, paint - wait end 2021..2027..2033, rest - wait end 2000..2001..2002; footer read at the wait's end 0, paint after the wait's end 5
+  built  chromium main nolink: 5 of 5 paint before the rest; wait end 137..203..224, paint - wait end 37..64..100, rest - wait end 2000..2001..2004; footer read at the wait's end 0, paint after the wait's end 5
+  built  firefox footer link: 5 of 5 paint before the rest; wait end 144..154..425, paint - wait end 20..30..44, rest - wait end 2001..2002..2006; footer read at the wait's end 5, paint after the wait's end 5
+  built  firefox main link: 5 of 5 paint before the rest; wait end 154..163..378, paint - wait end 30..44..53, rest - wait end 2002..2003..2004; footer read at the wait's end 0, paint after the wait's end 5
+  built  firefox main nolink: 5 of 5 paint before the rest; wait end 163..168..433, paint - wait end 15..22..41, rest - wait end 2001..2002..2006; footer read at the wait's end 0, paint after the wait's end 5
+  built  webkit footer link: 5 of 5 paint before the rest; wait end 236..251..348, paint - wait end 11..109..181, rest - wait end 2002..2002..2004; footer read at the wait's end 5, paint after the wait's end 5
+  built  webkit main link: 0 of 5 paint before the rest; wait end 206..228..324, paint - wait end 2006..2007..2009, rest - wait end 2002..2003..2004; footer read at the wait's end 0, paint after the wait's end 5
+  built  webkit main nolink: 5 of 5 paint before the rest; wait end 217..302..549, paint - wait end 22..113..222, rest - wait end 2002..2004..2005; footer read at the wait's end 0, paint after the wait's end 5
+  svg24  chromium footer link: 5 of 5 paint before the rest; wait end 128..132..147, paint - wait end 58..63..84, rest - wait end 2001..2002..2002; footer read at the wait's end 5, paint after the wait's end 5
+  svg24  chromium main nolink: 5 of 5 paint before the rest; wait end 140..151..219, paint - wait end 49..91..132, rest - wait end 2001..2001..2002; footer read at the wait's end 0, paint after the wait's end 5
+  svg24  firefox footer link: 5 of 5 paint before the rest; wait end 170..196..537, paint - wait end 29..35..40, rest - wait end 2001..2002..2003; footer read at the wait's end 5, paint after the wait's end 5
+  svg24  firefox main nolink: 5 of 5 paint before the rest; wait end 162..198..506, paint - wait end 33..45..57, rest - wait end 2000..2001..2003; footer read at the wait's end 0, paint after the wait's end 5
+  svg24  webkit footer link: 5 of 5 paint before the rest; wait end 212..315..467, paint - wait end 12..139..194, rest - wait end 2002..2003..2004; footer read at the wait's end 5, paint after the wait's end 5
+  svg24  webkit main nolink: 5 of 5 paint before the rest; wait end 258..391..567, paint - wait end 16..162..274, rest - wait end 2003..2003..2005; footer read at the wait's end 0, paint after the wait's end 5
+
+2. The repair and the logo, in webkit, 8 runs each, two processes at a time. The cell oldnologo, footer, link
+had no limit on its time and gave no line. Section 4 has it.
+
+  built  webkit footer link: 8 of 8 paint before the rest; wait end 197..339..460, paint - wait end 14..141..295, rest - wait end 2001..2003..2004; footer read at the wait's end 8, paint after the wait's end 8
+  built  webkit main nolink: 8 of 8 paint before the rest; wait end 222..392..708, paint - wait end 17..130..307, rest - wait end 2002..2003..2004; footer read at the wait's end 0, paint after the wait's end 8
+  builtnologo  webkit footer link: 8 of 8 paint before the rest; wait end 246..298..656, paint - wait end 19..149..263, rest - wait end 2001..2003..2007; footer read at the wait's end 8, paint after the wait's end 8
+  builtnologo  webkit main nolink: 8 of 8 paint before the rest; wait end 188..217..300, paint - wait end 12..106..136, rest - wait end 2002..2003..2004; footer read at the wait's end 0, paint after the wait's end 8
+  old  webkit footer link: 8 of 8 paint before the rest; wait end 358..461..787, paint - wait end 17..266..307, rest - wait end 2003..2004..2005; footer read at the wait's end 8, paint after the wait's end 8
+  old  webkit main nolink: 8 of 8 paint before the rest; wait end 255..515..628, paint - wait end 31..221..329, rest - wait end 2002..2003..2005; footer read at the wait's end 0, paint after the wait's end 8
+  oldnologo  webkit main nolink: 0 of 8 paint before the rest; wait end 210..434..524, paint - wait end 2009..2018..2028, rest - wait end 2002..2003..2004; footer read at the wait's end 0, paint after the wait's end 8
+  svg24  webkit footer link: 8 of 8 paint before the rest; wait end 272..333..498, paint - wait end 12..184..264, rest - wait end 2002..2003..2008; footer read at the wait's end 8, paint after the wait's end 8
+  svg24  webkit main nolink: 8 of 8 paint before the rest; wait end 222..378..690, paint - wait end 20..101..223, rest - wait end 2002..2004..2004; footer read at the wait's end 0, paint after the wait's end 8
+  svg24nologo  webkit footer link: 0 of 8 paint before the rest; wait end 190..282..338, paint - wait end 2017..2022..2034, rest - wait end 2002..2003..2004; footer read at the wait's end 8, paint after the wait's end 8
+  svg24nologo  webkit main nolink: 0 of 8 paint before the rest; wait end 204..316..398, paint - wait end 2013..2017..2021, rest - wait end 2002..2003..2005; footer read at the wait's end 0, paint after the wait's end 8
+
+3. Pages and windows without the repair, in webkit, three processes at a time, on a busy machine.
+Past 200 ms of the wait, the page shows the wait's own SVG, which WebKit counts too. So a line with long
+waits says less, and the oldnologo lines of the same batch are its control.
+
+  old  webkit / 1280px footer link: 4 of 4 paint before the rest; wait end 864..1055..1463, paint - wait end 392..666..714, rest - wait end 2004..2013..2018; footer read at the wait's end 4, paint after the wait's end 4
+  old  webkit / 360px footer link: 4 of 4 paint before the rest; wait end 1261..1457..2094, paint - wait end 55..440..751, rest - wait end 2007..2017..2020; footer read at the wait's end 4, paint after the wait's end 4
+  old  webkit /roadmap/ 1280px footer link: 4 of 4 paint before the rest; wait end 491..632..815, paint - wait end 141..183..244, rest - wait end 2007..2012..2014; footer read at the wait's end 4, paint after the wait's end 4
+  old  webkit /roadmap/ 360px footer link: 4 of 4 paint before the rest; wait end 521..698..750, paint - wait end 21..72..120, rest - wait end 2004..2017..2029; footer read at the wait's end 4, paint after the wait's end 4
+  old  webkit /spec/ 1280px footer link: 4 of 4 paint before the rest; wait end 447..762..802, paint - wait end 22..45..164, rest - wait end 2007..2012..2013; footer read at the wait's end 4, paint after the wait's end 4
+  old  webkit /spec/ 360px footer link: 4 of 4 paint before the rest; wait end 295..485..586, paint - wait end 15..51..105, rest - wait end 2007..2016..2018; footer read at the wait's end 4, paint after the wait's end 4
+  oldnologo  webkit / 1280px footer link: 3 without a reading; 2 of 2 paint before the rest; wait end 1293..1701..1701, paint - wait end 633..959..959, rest - wait end 2012..2015..2015; footer read at the wait's end 2, paint after the wait's end 2
+  oldnologo  webkit / 360px footer link: 2 of 4 paint before the rest; wait end 1346..1845..3421, paint - wait end 602..2230..2238, rest - wait end 2007..2021..2037; footer read at the wait's end 4, paint after the wait's end 4
+  oldnologo  webkit /spec/ 1280px footer link: 4 without a reading; 0 of 0 paint before the rest; wait end undefined..undefined..undefined, paint - wait end undefined..undefined..undefined, rest - wait end undefined..undefined..undefined; footer read at the wait's end 0, paint after the wait's end 0
+
+4. Neither the repair nor the logo, with the link, and the two controls, in webkit.
+
+  oldnologo  webkit / 1280px footer link, 8 runs: 8 with no first contentful paint 15 s after DOMContentLoaded
+  builtnologo  webkit /spec/ 1280px footer link: 4 of 4 paint before the rest; wait end 338..365..435, paint - wait end 59..90..110, rest - wait end 2006..2008..2017; footer read at the wait's end 4, paint after the wait's end 4
+  oldnologo  webkit /spec/ 1280px footer link: 4 without a reading, 4 of them with no paint 15 s after DOMContentLoaded; 0 of 0 paint before the rest; wait end undefined..undefined..undefined, paint - wait end undefined..undefined..undefined, rest - wait end undefined..undefined..undefined; footer read at the wait's end 0, paint after the wait's end 0
+  old  webkit / 1280px footer link, 8 runs: 8 of 8 paint before the rest; paint - wait end 17..133..259
+
+5. Under load, in webkit: 16 processes at once, 5 runs each. Here a range is the least and the greatest.
+
+  built footer link /: 80 of 80 paint before the rest, 0 lost; wait end 261..2179, paint - wait end 36..925
+  old footer link /: 80 of 80 paint before the rest, 0 lost; wait end 249..2521, paint - wait end 45..1764
+
+6. PK12's split of Home's bar under load, in webkit, 16 processes at once, 5 runs each. The probe is
+../probes/wait-paint-repair.ts.txt, with serveSite's isWithoutExpect, as PK12's row serves the page since #894.
+A run with no undisplayed frame is one in which PK12's row fails with "expected 0 to be greater than 0".
+
+  built PK12 bar split, no link, 16x5: 80 runs, 0 with no undisplayed frame; in those, wait end/last part/fcp:
+  old PK12 bar split, no link, 16x5: 80 runs, 0 with no undisplayed frame; in those, wait end/last part/fcp:
+  oldnologo PK12 bar split, no link, 16x5: 80 runs, 18 with no undisplayed frame; in those, wait end/last part/fcp: 254/876/1386 204/851/1230 323/857/1163 149/857/1570 342/848/1614 318/901/1217

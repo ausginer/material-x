@@ -1,6 +1,6 @@
 # #896's feature proof: the architect's rulings
 
-**Read on 2026-12-20 by the architect,** on the coordinator's task: the [feature proof](../reviews/site-wait-paint-1/feature-proof-claude.md) at `3275f5de8`, of the repair at `7f9677b8f`, against #895 r0. #895 is at revision 1 after these rulings.
+**Read on 2026-12-20 by the architect,** on the coordinator's task: the [feature proof](../reviews/site-wait-paint-1/feature-proof-claude.md) at `3275f5de8`, of the repair at `7f9677b8f`, against #895 r0. #895 is at revision 1 after these rulings. **The rulings [after #894](#after-894-the-witnesss-cut-moves-and-the-repair-goes) replace** the witness of `reviewer-1`, and `reviewer-3` and `reviewer-4` as a whole.
 
 ## `reviewer-1`: the witness departs from the body's. The departure is accepted, and #895 is amended
 
@@ -36,3 +36,56 @@ The implementer, on `repo/site-wait-paint-1`:
 2. rewords the two comments as `reviewer-4`'s ruling says.
 
 Then a recheck of the feature proof, on those two only.
+
+## After #894: the witness's cut moves, and the repair goes
+
+**Read on 2026-12-21 by the architect,** on the coordinator's task: #895's own row failed in `verify` run 50669220670, in Chromium and in WebKit, on the merge of `e7cce21ad` into `main` at `86a197412`. This branch contains that `main` from `acff2cde1` on. #895 is at revision 2 after this ruling. The readings are [cut.txt](checks/cut.txt), and their probe is [cut-probe.ts.txt](probes/cut-probe.ts.txt).
+
+### The cause: the row holds back the element that the first frame waits for
+
+- #894 put `<link rel="expect" href="#site-footer" blocking="render">` in every page. An engine that supports it draws no frame until the footer, the first element after `<main>`, has been parsed. That is #855 property 1.
+- The row's first part ends at `</main>`, and the footer comes with the rest, 2 s after the wait's end. So the first paint comes with the rest, as #855 asks: 0 of 5 runs paint before it in Chromium and in WebKit, and 5 of 5 in Firefox, which doesn't support the link.
+- With the cut after `</footer>`, or with the link removed, 5 of 5 runs paint before the rest in each engine.
+- **The site is right and the row is wrong.** #895 property 1 already allows for the link. `verify` 50664964991 passed because its `main` had no link.
+
+### The witness: the first part ends after `</footer>`, and the page keeps its link
+
+- **Ruling.** The row cuts the page after the footer's end tag. It doesn't use `isWithoutExpect`.
+- **Why.** The row then reads the page that visitors get, with the wait and the link together. PK12's row and the others that #894 changed need `isWithoutExpect`, because they read frames of a half-arrived `<main>`, which the link forbids. This row only needs HTML that is still to come, and the page has some after its footer.
+- **It still reads the fault.** On a build without the repair and with the logo as it was before #894, WebKit had no first contentful paint in 8 of 8 runs, up to 15 s after `DOMContentLoaded`.
+
+### The repair: #894's logo already does its work, so it goes
+
+- **What the readings say, in WebKit:**
+
+  | Build | Home, cut after `</footer>` | Home, cut after `</main>`, without the link | PK12's split under load, runs without its frame |
+  | --- | --- | --- | --- |
+  | Neither the repair nor the logo | 0 of 8 | 0 of 8 | 18 of 80 |
+  | The logo alone, as on `main` | 8 of 8, and 80 of 80 under load | 8 of 8 | 0 of 80 |
+  | The repair and the logo | 8 of 8, and 80 of 80 under load | 8 of 8 | 0 of 80 |
+
+- **The cause of that.** Since #894 the bar's logo is drawn from SVGs. With them, WebKit draws the page after the wait, also with the feature proof's 24px SVG (M3), which failed before #894. That WebKit counts the logo as it counted the wait's SVG fits the readings, and nobody read it inside WebKit. The logo is in the first bytes of every page's body. Home, Spec and Roadmap were read at 1280px and at 360px.
+- **Ruling.** `Page.astro` and `chrome.styles.css` go back to `main`'s text, and #896 changes nothing in `packages/site/src`.
+- **Why.** The repair changes no reading any more, so no row can hold it, and its comments would say what is no longer true. It also keeps an SVG over the centre of every page, which only `visibility: hidden` keeps from taking the pointer.
+- **The dependence on the logo is accepted, and the row guards it.** A logo that WebKit doesn't count brings the fault back, and the row then fails in WebKit. The row's comment says so, because nothing in the logo's own code shows it.
+- **Rejected: to keep the repair as a second safeguard.** It would make the page's drawing independent of the logo. But the row passes without it, so its loss would go unseen, and the row already catches the case that it would guard against.
+
+### Property 2 goes with the repair
+
+With `main`'s CSS the wait's SVG has `display: none` once the wait has ended, wherever scripts run. The property was minted for the exposure that the repair brought (`reviewer-3`), and its row can no longer fail with `visibility: hidden` removed. #895 revision 2 drops the property, and the row goes. `reviewer-4`'s comments go with the repair.
+
+### The closure acceptance of #895 no longer stands
+
+It named revision 1 and `e7cce21ad`, and it rested on a witness that fails on `main`. A new one follows the recheck.
+
+### Next
+
+The implementer, on `repo/site-wait-paint-1`, from this ruling's commit:
+
+1. puts `Page.astro` and `chrome.styles.css` back to `main`'s text, so that `git diff origin/main -- packages/site/src` is empty;
+2. moves the row's cut to after `</footer>`, with a name and a comment that say what the first part holds, that the link holds the first frame until the footer, and that WebKit's frame depends on the logo's SVGs;
+3. removes property 2's row;
+4. shows in WebKit that the row passes, and that it fails with the logo's two SVGs replaced by text;
+5. rewrites #896's title and description, which describe the repair.
+
+Then a recheck of those five, and `verify` on the head with `main` merged.
