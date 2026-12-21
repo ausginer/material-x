@@ -35,7 +35,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 - **Units 2 and 3 can run in parallel.** They share no source file.
 - **Unit 2 is early** because it changes one import and one decorator line in 27 classes, which units 4 to 7 also edit.
 - **Unit 5 comes after unit 4 and not at the end.** Its text names `ChildContext` and the include, so it is true only after units 2 and 4. The rules on hooks and names then govern units 6 and 7 as they are written.
-- **Units 1 to 7 come before the production of bottom sheets (#682) and the FAB menu (#883).** Unit 8 is Q1.
+- **Units 1 to 7 come before the production of bottom sheets (#682) and the FAB menu (#883).** Neither waits for unit 8, as the owner answered [Q1](#the-owners-question).
 
 ## Unit 1: the visible focus
 
@@ -181,7 +181,7 @@ The rest has no effect on a page.
 ## Open work that this touches
 
 - **#897, the toolbars:** merges first. Unit 4 moves their link.
-- **#682, bottom sheets, and #883, the FAB menu:** their plans name none of the things that change, and their components follow the new rules. The FAB menu's items draw by the layout of their menu ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/material-x/fab-menu-1/.plan/decisions/RD-196.md) property 9), which is a value that the parent gives, so that link is a `ChildContext`.
+- **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan doesn't yet: it has the FAB menu write each item's role and drawing on the item ([FM-D3](https://github.com/ausginer/material-x/blob/6cce59887/.plan/fab-menu-1/fab-menu-plan.md)), which `RD-204` property 1 excludes. The FAB menu's items draw by the layout of their menu ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/material-x/fab-menu-1/.plan/decisions/RD-196.md) property 9), which is a value that the parent gives, so that link is a `ChildContext`.
 - **#418, the select on a native input:** takes the select after unit 6.
 - **Issues whose text changes:** #257, the slider's press, is done by unit 7. #581, the documentation of the parts, has no subject after unit 2, and core's release then waits for nothing of #584. #567 lists `@withParts` in the macros' iteration 4, and it goes from there.
 
@@ -192,7 +192,9 @@ The rest has no effect on a page.
 - **(a) Both wait for unit 8.** **Cost:** they wait for one more design, implementation and review.
 - **(b) Both wait for units 1 to 7. Recommended.** The rules, the protocol and the lint are then there, and a new component that observes another one is found in its review, because the rule on observers isn't on yet. **Cost:** if one of them uses `useRovingTabindex`, unit 8 also moves that use.
 
-Until the answer, (a) applies, because it is what the owner said.
+**Answered 2026-12-21: (b),** the owner's, relayed by the coordinator. The production of #682 and #883 waits for units 1 to 7, and not for unit 8.
+
+**What the answer changed in this text.** The list under the units ended _"Unit 8 is Q1."_, and this section ended _"Until the answer, (a) applies, because it is what the owner said."_ The item on #682 and #883 in [Open work that this touches](#open-work-that-this-touches) said _"their plans name none of the things that change, and their components follow the new rules."_ That was wrong for both: #682's prototype code and #883's FM-D3 change.
 
 ## Readings and prototypes
 
