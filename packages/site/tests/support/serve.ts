@@ -29,7 +29,7 @@ export type ServeOptions = Readonly<{
   isWithoutExpect?: boolean;
   /**
    * The pause's length in ms, or a function that gets the part's index and
-   * resolves when the next part may follow.
+   * resolves when the next part may follow. A rejection cuts the page there.
    */
   pause?: number | ((part: number) => Promise<void>);
   /**
@@ -118,6 +118,13 @@ export async function serveSite(
         response.end();
       })
       .catch(async () => {
+        // The head of a page in parts says 200, and only a cut connection tells
+        // the client that the page isn't whole.
+        if (response.headersSent) {
+          response.destroy();
+          return;
+        }
+
         response
           .writeHead(404, { 'content-type': 'text/html' })
           .end(await readFile(join(root, '404.html')).catch(() => ''));
