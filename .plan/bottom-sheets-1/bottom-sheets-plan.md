@@ -2,7 +2,7 @@
 
 **Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1 and his two answers on the drag.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says. **It starts after the units of the owner's review of 2026-12-21 (#900),** units 1 to 8 of [their plan](https://github.com/ausginer/material-x/blob/30932f692/.plan/owner-review-2026-12-21/owner-review-plan.md) unless the owner answers its Q1 with (b), which leaves unit 8 for later. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan is open: the owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)).
+**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says. **It starts after the units of the owner's review of 2026-12-21 (#900),** units 1 to 7 of [their plan](https://github.com/ausginer/material-x/blob/30932f692/.plan/owner-review-2026-12-21/owner-review-plan.md), and doesn't wait for unit 8, as the owner answered its Q1 with (b) on 2026-12-21. The sheet doesn't use `useRovingTabindex`, so unit 8 has nothing to change in it. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan is open: the owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)).
 
 ## Readings
 
@@ -189,7 +189,7 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 ## Work
 
-After P1's checkpoint and the amendments. **First,** the branch merges `main` with #900's units, and then `@ydinjs/drag` gets `Drag.timeStamp`, as [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) says: the field, `draggable`'s documentation, its contract row, and the ceilings at their readings. Then:
+After P1's checkpoint and the amendments. **First,** the branch merges `main` with #900's units 1 to 7, and then `@ydinjs/drag` gets `Drag.timeStamp`, as [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) says: the field, `draggable`'s documentation, its contract row, and the ceilings at their readings. Then:
 
 1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), and `hooks/`, from P1's code, as [the review's rules](#what-the-owners-review-changes-here) have it, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. Where the probe reads `performance.now()`, the behavior reads `Drag.timeStamp`. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The standard sheet returns focus when a `<form method="dialog">` closes it too.
 2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`. `package.json`'s `peerDependenciesMeta` stops marking `@ydinjs/drag` optional (property 14). `sortable-list`'s JSDoc, which calls it an optional peer that the consumer installs, says that it is a peer dependency, and `tests/package-entries.node.test.ts` reaches `@ydinjs/drag` from `bottom-sheet/bottom-sheet` as from `list/sortable-list`.
@@ -200,6 +200,8 @@ After P1's checkpoint and the amendments. **First,** the branch merges `main` wi
 How the template places the handle and the content, how the behavior is written within `RD-197` property 10, and whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's. A hook or a function that both elements use is in `core/utils/`.
 
 **No row tells the input's time from the hook's on the sheet,** because without a long task the two read the same ([assessment](drag-assessment.md#what-doesnt-fit)). `DRD-83` property 4's row holds the field, and the feature proof reads in the source that the behavior uses it.
+
+**What drag's kernel does outside the sheet,** its listeners on the window and its reads of the document's focus, is the fourth exception of [`repo:RD-125`](../decisions/RD-125.md) property 2. The sheet's own code has one, the standard sheet's return of focus, which `RD-197` property 5 names.
 
 ## What the owner's review changes here
 
@@ -294,6 +296,10 @@ Relayed by the coordinator on 2026-12-21, on the [assessment](drag-assessment.md
 - **he adopted the rule on pointer gestures** as the assessment words it. `repo:RD-210` records it, and the sheet's drag already meets it.
 
 Before the answers and #900, the status ended _"and amended after his evaluation of prototype P1."_ _What comes next_ said _"the implementer builds the production element on this branch, as [Work](#work) says, from P1's code with the drag of [the probe on `draggable`](probes/draggable-sheet/bottom-sheet.ts). The owner evaluated P1 on 2026-12-20 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)). `drag:DRD-83` and the rule on pointer gestures wait for his word, and neither stops the production unit."_ Work began _"After P1's checkpoint and the amendment:"_, and its item 1 had neither `hooks/`, nor the review's rules, nor the sentence on `performance.now()`. Item 5 named `RD-197` alone. The paragraph after the list ended _"The release reads its time at the hooks until `drag:DRD-83` is in force."_, without the sentence on `core/utils/` and the paragraph on the input's time. The section on the review and the first paragraph of Size didn't exist.
+
+## The owner's answer on the review's units, 2026-12-21
+
+Relayed by the coordinator: he answered Q1 of the review's plan with (b), so the production of #682 waits for units 1 to 7 of #900 and not for unit 8. Before the answer, _What comes next_ said _"units 1 to 8 of their plan unless the owner answers its Q1 with (b), which leaves unit 8 for later."_, and Work said _"the branch merges `main` with #900's units"_. The same day, the architect amended `RD-125` property 2 for drag's kernel, and `RD-197` property 5 for the sheet's return of focus, and Work gained the paragraph on both.
 
 ## Not read
 
