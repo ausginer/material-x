@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: unit 4, _Directions_, is rechecked a second time and ruled on in [The directions' second recheck](#the-directions-second-recheck), and its remediation is the implementer's. Unit 1 is implemented by #861. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), the contradiction that its remediation stopped on in [Unit 3's second ruling](#unit-3s-second-ruling), and the case that the repair of its recheck left open in [Unit 3's third ruling](#unit-3s-third-ruling). Its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
+**Status: unit 4, _Directions_, is rechecked a second time and ruled on in [The directions' second recheck](#the-directions-second-recheck), and its remediation is the implementer's. Unit 1 is implemented by #861. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), the contradiction that its remediation stopped on in [Unit 3's second ruling](#unit-3s-second-ruling), the case that the repair of its recheck left open in [Unit 3's third ruling](#unit-3s-third-ruling), and its second recheck in [Unit 3's fourth ruling](#unit-3s-fourth-ruling). Its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -175,3 +175,47 @@ On the case that the implementer [left open](tabs-report.md#what-isnt-closed-a-s
 **What the implementer owes:** `RD-202`'s two properties, and the three items of #852 r3's witness that name them, with a mutation that draws the tabs once the parser has added the section bar's script, which is the rule at `cf0c8e0a3` alone, and one that holds the tabs without scripts and in print. The witness and the mutations of revision 2 stay owed. **What the recheck reads:** `recheck-1` and `recheck-2` as repaired, and `RD-202`, in the three engines, with those rows and mutations.
 
 **What this ruling replaced.** The status said _"Unit 3's feature proof is ruled on in Unit 3's ruling, and the contradiction that its remediation stopped on in Unit 3's second ruling. Its remediation is the implementer's."_, and the list of contracts didn't name `RD-202`.
+
+## Unit 3's fourth ruling
+
+On the [second recheck](../reviews/site-owner-findings-1/tabs-feature-proof-recheck-2-claude.md) of #884 at `da408b93a`, by the architect, 2026-12-21, on the coordinator's task. #852 is at revision 4 with it. No decision changes or is minted.
+
+### `recheck-3`: a row is owed
+
+- **The ruling.** #852's witness owes a row that reads the tabs after Back, after Forward and after an address change on the page: they are drawn, and the one drawn as selected is the tab of the section shown. #852 r4 has the text.
+- **Why.** `RD-202` property 2 says that no later run of the script restores the hold, and the [rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review) wants a row that fails when a required property's mechanism is removed. The reviewer's MI restores the hold on those three steps, and every row passes in each engine. The omission was #852 r3's, not the implementer's.
+- **What a regression would do.** After Back, a visitor would see no tabs at all, over a section that still switches. It would last until the next load.
+- **Why only those steps.** The script also runs again on a press and at the end of parsing. The drawn-tab rows read each frame after both, and a hidden bar fails them, because they need the shown section's tab drawn. So Back, Forward and an address change are the runs that no row reads.
+- **The size.** Two rows already make these steps, and `readView` reads the page after each. What is missing is the reading of the drawn tab.
+- **Rejected: the witness is complete as #852 r3 words it.** The head is right, but the clause would then have no row.
+
+### `recheck-4`: as the reviewer says
+
+The comment above the drawn-tab rows says that ME is caught in WebKit alone and why, and names the pauses that the loads in parts make. The reason is an inference from the readings, and the comment says so. It needs no text in #852, because the rule accepts the reason in the row.
+
+### HM1's row in WebKit: #895's fault, and no finding of its own
+
+- **The cause.** When the wait for the fonts ends after WebKit has read the first part of the page and before its first frame, WebKit draws no frame until all the HTML has arrived. HM1's row sends the next part only after a frame, so it waits until its limit of 30 s ([readings](checks/hm1-wait.txt), [probe](probes/hm1-wait.ts.txt)).
+- **The evidence.** With the CSS of both failed runs, and a browser of its own for each run, 8 of 12 runs stalled, and none of 12 with #896's CSS. With the fonts 100 ms late, every run stalled with the first CSS and none with the second. In CI, 2 of the 27 `webkit` jobs with the font wait and without #896's repair failed, and none of the 3 with it.
+- **No finding.** #895 property 1 is the property that fails, and #896 is its repair. #895 isn't amended: its text stays true, and a new revision would stop the unit that is working on revision 1.
+- **HM1's row doesn't change.** It fails on a real fault of the site.
+- **The unhandled `ERR_HTTP_HEADERS_SENT`** of both runs is a consequence of the timeout, and a small defect of the rows' server. It is registered as a finding of its own, tier C.
+
+### `main` on #884
+
+- **#884 conflicts with `main`** at `2174350cd`, in this plan's status and its last sections alone. GitHub makes no merge commit for a pull request with a conflict, so `verify` can't run on it until `main` is merged.
+- **`main` now has #855's `<link rel="expect">`** (#894), with which Chromium draws no frame before the footer is parsed, and WebKit none for about 5 s. The ruling on #894's `reviewer-3`, in `main`'s copy of this plan, applies to this unit too: each row whose subject is what a page draws while it arrives in parts serves the page with `isWithoutExpect`. In CC4 these are the rows on `serveInParts` and `serveInScript`, and _should draw no other section while the page of … arrives in parts_. The rows of whole loads keep the link, as the site has it. This is read from the source, and nobody has run CC4 with the link.
+- **`RD-202` stands with the link.** A stall inside the script's text is still drawn in an engine without the link, and in WebKit once the stall passes its limit.
+
+**What the implementer owes on #884,** in this order:
+
+1. **Merge `main`,** preferably once #896 is in it. Before that, HM1's and PK12's rows can still fail in `verify`'s `webkit` job for #895's fault. In the plan, keep both sides.
+2. **The rows in parts** serve the page with `isWithoutExpect`, and their comments say why.
+3. **`recheck-3`:** the row of #852 r4, with MI as its mutation.
+4. **`recheck-4`:** the comment, written from readings on the merged build. The link changes which frames a whole load draws, so ME runs again in the three engines, and so do MA and M8, whose counts depend on those frames.
+5. **The report** has a section on this remediation, and #884's description names `RD-200`, `RD-201` and `RD-202` and the rows and runs that the head has.
+6. **`verify`** passes on the new head.
+
+**What the recheck reads:** the merge, the two findings, the rows in parts with M1, MC and MF, which those rows catch, and `verify`. The source of the tabs doesn't change, so nothing else is read again.
+
+**What this ruling replaced.** The status said _"the contradiction that its remediation stopped on in Unit 3's second ruling, and the case that the repair of its recheck left open in Unit 3's third ruling. Its remediation is the implementer's."_
