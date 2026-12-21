@@ -13,6 +13,7 @@ import '../src/text-field/text-field.ts';
 import { nextFrame } from './browser.ts';
 import {
   control,
+  keysToEndOf,
   openFrame,
   serializePrerendered,
   type FrameWindow,
@@ -95,7 +96,7 @@ const ENTERED_CASES: readonly EnteredCase[] = [
     {
       tag,
       attributes: 'value="Ada"',
-      keys: '{End}bc',
+      keys: `${keysToEndOf('Ada')}bc`,
       entered: 'Adabc',
       initial: 'Ada',
       later: 'later',
@@ -192,7 +193,10 @@ describe.each(ENTERED_CASES)(
 describe('a prerendered text field emptied before its upgrade (#778)', () => {
   it('should stay empty after the upgrade', async () => {
     const prerendered = await prerender('mx-text-field', 'value="Ada"');
-    await enter(prerendered.element, '{End}{Backspace}{Backspace}{Backspace}');
+    await enter(
+      prerendered.element,
+      `${keysToEndOf('Ada')}{Backspace}{Backspace}{Backspace}`,
+    );
     upgrade(prerendered);
     const { element, form } = prerendered;
 
