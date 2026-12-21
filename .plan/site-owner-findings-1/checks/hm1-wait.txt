@@ -1,0 +1,107 @@
+# Why HM1's row "should keep each section of the first screen in its place from its first frame at 320px,
+# while the page arrives in parts" timed out in CI's webkit job, read by the architect on 2026-12-21 with
+# probes/hm1-wait.ts.txt, in Playwright's WebKit, Chromium and Firefox, on a 12-thread machine that other
+# slots were using lightly.
+# old: slot e's build of da408b93a, whose CSS displays the wait's SVG only with scripts disabled or once the
+#   indicator is due, as main's does at 2174350cd.
+# svg: a copy of that build whose index.html has #896's rule in its place,
+#   svg.page-loader{visibility:hidden;display:block}. Nothing else differs.
+# Neither build has <link rel="expect">, as in both failed runs, and as the row serves the page on main.
+# hold: how late each font file is answered, in ms. STALL: no frame drew the part within 6 s. The probe then
+# sends each remaining part 500 ms after the one before it.
+
+1. CI. verify's webkit jobs from 2026-12-20 whose build has #857's font wait, newest first, with the two rows.
+   27 jobs are without #896's repair, and 2 of them failed. 3 have it, and none failed. None of the 30
+   earlier jobs that were read failed, whose builds don't have the font wait. 5 more jobs gave no log.
+   The runs of 5.7 s to 6.1 s are of the unit of #855, whose link WebKit obeys for about 5 s.
+
+  50677423434 2026-12-20T20:42:22Z without #896 pass 320px 1305ms pass 599px 1428ms
+  50676462180 2026-12-20T20:33:03Z without #896 pass 320px 1416ms pass 599px 1532ms
+  50673741157 2026-12-20T20:07:25Z without #896 pass 320px 1057ms pass 599px 1067ms
+  50672642070 2026-12-20T19:57:15Z without #896 pass 320px 1276ms pass 599px 1239ms
+  50670132645 2026-12-20T19:32:34Z without #896 pass 320px 984ms pass 599px 1045ms
+  50669220670 2026-12-20T19:23:58Z with #896    pass 320px 826ms pass 599px 850ms
+  50666386838 2026-12-20T18:57:54Z without #896 pass 320px 1293ms pass 599px 1332ms
+  50664964991 2026-12-20T18:44:22Z with #896    pass 320px 1522ms pass 599px 1502ms
+  50664702353 2026-12-20T18:41:49Z without #896 FAIL 320px 30005ms pass 599px 815ms
+  50663943002 2026-12-20T18:34:43Z without #896 pass 320px 1129ms pass 599px 1265ms
+  50662580175 2026-12-20T18:22:06Z without #896 pass 320px 1089ms pass 599px 1030ms
+  50658467671 2026-12-20T17:43:58Z without #896 pass 320px 1318ms pass 599px 1294ms
+  50655145840 2026-12-20T17:12:58Z without #896 pass 320px 1309ms pass 599px 1528ms
+  50654328649 2026-12-20T17:05:17Z without #896 pass 320px 972ms pass 599px 783ms
+  50654085500 2026-12-20T17:03:02Z with #896    pass 320px 1541ms pass 599px 1496ms
+  50650267881 2026-12-20T16:27:18Z without #896 pass 320px 776ms pass 599px 918ms
+  50649349516 2026-12-20T16:19:02Z without #896 pass 320px 5715ms pass 599px 5931ms
+  50648518970 2026-12-20T16:11:09Z without #896 FAIL 320px 30006ms pass 599px 1080ms
+  50646610175 2026-12-20T15:53:23Z without #896 pass 320px 1001ms pass 599px 804ms
+  50646393079 2026-12-20T15:51:22Z without #896 pass 320px 789ms pass 599px 860ms
+  50642333525 2026-12-20T15:13:39Z without #896 pass 320px 1487ms pass 599px 1466ms
+  50642276513 2026-12-20T15:13:08Z without #896 pass 320px 6095ms pass 599px 6094ms
+  50641971046 2026-12-20T15:10:23Z without #896 pass 320px 1490ms pass 599px 1423ms
+  50641447288 2026-12-20T15:05:38Z without #896 pass 320px 1047ms pass 599px 930ms
+  50638277550 2026-12-20T14:35:38Z without #896 pass 320px 893ms pass 599px 803ms
+  50637704334 2026-12-20T14:30:19Z without #896 pass 320px 944ms pass 599px 863ms
+  50637478234 2026-12-20T14:28:11Z without #896 pass 320px 833ms pass 599px 738ms
+  50634625840 2026-12-20T14:01:07Z without #896 pass 320px 1389ms pass 599px 1507ms
+  50633873148 2026-12-20T13:53:41Z without #896 pass 320px 854ms pass 599px 941ms
+  50630388332 2026-12-20T13:19:39Z without #896 pass 320px 1367ms pass 599px 1503ms
+
+   50648518970 built d862a7ba6 merged into 31b474145, and 50664702353 built da408b93a merged into 57a653a31.
+   Both failed with "Test timed out in 30000ms." at home.node.test.ts:311.
+
+2. One browser for all the runs, 320px.
+
+webkit, old, hold 0
+  STALL attrEnd 96 firstFrame 7135 fcp 7135
+    no frame of part 1 in 6000 ms {"frames":0,"drawn":0,"attrEnd":96,"fcp":-1,"readyState":"loading","parsed":".code-card"}
+    after part 2 {"frames":0,"drawn":0,"attrEnd":96,"fcp":-1,"readyState":"loading","parsed":".recolour"}
+    after part 3 {"frames":0,"drawn":0,"attrEnd":96,"fcp":-1,"readyState":"loading","parsed":".home-shapes"}
+  ok attrEnd 41 firstFrame 64 fcp 64
+  ok attrEnd 31 firstFrame 46 fcp 47
+  ok attrEnd 34 firstFrame 50 fcp 51
+
+webkit, old, hold 100: 4 of 4 stall, each with no frame until every part was sent, as above
+  STALL attrEnd 157 firstFrame 7150 fcp 7151
+  STALL attrEnd 135 firstFrame 7133 fcp 7133
+  STALL attrEnd 138 firstFrame 7118 fcp 7119
+  STALL attrEnd 143 firstFrame 7140 fcp 7141
+
+webkit, svg, hold 100: 0 of 4 stall
+  ok attrEnd 185 firstFrame 95 fcp 187
+  ok attrEnd 137 firstFrame 68 fcp 150
+  ok attrEnd 139 firstFrame 79 fcp 163
+  ok attrEnd 134 firstFrame 75 fcp 147
+
+chromium, old, hold 100: 0 of 3 stall
+  ok attrEnd 160 firstFrame 146 fcp 188
+  ok attrEnd 153 firstFrame 135 fcp 176
+  ok attrEnd 129 firstFrame 143 fcp 160
+
+firefox, old, hold 100: 0 of 3 stall
+  ok attrEnd 626 firstFrame 292 fcp 645
+  ok attrEnd 260 firstFrame 72 fcp 276
+  ok attrEnd 279 firstFrame 91 fcp 294
+
+3. A browser of its own for each run, in webkit.
+
+old, 320px, hold 0: 8 of 12 stall
+  STALL attrEnd 102   ok attrEnd 100 firstFrame 143   ok attrEnd 69 firstFrame 112   STALL attrEnd 106
+  STALL attrEnd 84    STALL attrEnd 79   STALL attrEnd 99   STALL attrEnd 117   ok attrEnd 68 firstFrame 92
+  STALL attrEnd 114   STALL attrEnd 109  ok attrEnd 58 firstFrame 85
+svg, 320px, hold 0: 0 of 12 stall, firstFrame 56 to 103
+old, 599px, hold 100: 3 of 3 stall
+svg, 599px, hold 100: 0 of 3 stall
+
+In each stall the wait had ended, the first part was parsed, and WebKit ran no animation frame, until the
+whole HTML had arrived. The row sends the next part only after a frame, so it waits for ever, until its limit
+of 30 s. That is #895's fault. The row's width and its place in the file don't cause it: a new browser, and
+so later fonts, make it frequent.
+
+4. The second error of both runs, ERR_HTTP_HEADERS_SENT at tests/support/serve.ts:109, is a consequence.
+   When the row gives up, its page closes and the pause rejects. The server's handler of a failed answer then
+   writes the head of a 404, and the first part's head was already sent. probes/serve-pause.ts.txt, a pause
+   that rejects after the first part, at da408b93a:
+
+  unhandled rejection: ERR_HTTP_HEADERS_SENT Cannot write headers after they are sent to the client
+  status 200
+  body: the answer never ended in 2 s

@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: unit 4, _Directions_, is rechecked a second time and ruled on in [The directions' second recheck](#the-directions-second-recheck), and its remediation is the implementer's. Unit 1 is implemented by #861. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 5 is ruled on in [Unit 5's ruling](#unit-5s-ruling) and in [Unit 5's feature proof](#unit-5s-feature-proof), and its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md) and [`RD-193`](../decisions/RD-193.md). This document holds the readings, the design and the order.
+**Status: every unit is implemented. Unit 1, _Small repairs_, by #861; unit 2, _Tables_, by #879; unit 3, _Tabs_, by #884; unit 4, _Directions_, by #878; unit 5, _Logo and first frame_, by #894. The rulings on each unit are in the sections below, and none of them is open. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -140,6 +140,91 @@ On the implementer's [report](tables-report.md) at `c26394526`, by the architect
 - **The reading** ([`tables-tags.txt`](checks/tables-tags.txt), with the [probe](probes/tables-built.ts.txt) in its `tags` mode, of the branch's build at `c26394526`). With breaks after hyphens, the elements' tags included, no table scrolls at 600px, 840px, 1024px, 1280px or 1920px, in Chromium, Firefox and WebKit. At 412px 9 to 22 tables still scroll inside their area, by at most 30px. With the tags whole, Chromium has 4 header tables that scroll at 600px and 5 at 840px. Progress indicators' scrolls by 89px and 121px, held by `mx-circular-progress-indicator`. So the witness reads that page, and 840px, the narrowest area from 600px up.
 - **What the branch owes.** It keeps a part with a hyphen, and the header's tags, on one line, which revision 1 no longer asks. It then owes the witness of revision 1, with its mutations, and the site's suite.
 - **What this ruling replaced.** The status said _"unit 1 is proved and ruled on in Feature proof's rulings, and its remediation is the implementer's. The owner has answered the question."_ The paragraph on point 7 and #838 said _"On a component's page, a token's name may break, but only after a dot, so each part is whole."_ R7 didn't say that its breaks fell after hyphens.
+
+## Unit 3's ruling
+
+On `reviewer-1` of the [proof](../reviews/site-owner-findings-1/tabs-feature-proof-claude.md) of #884 at `0fd5ca6d1`, which the implementer [stopped for the architect](tabs-report.md#remediation-of-the-feature-proof) at `21dcde649`, by the architect, 2026-12-20, on the coordinator's task. #852 is at revision 1 with it. `reviewer-2` and `reviewer-3` are repaired at `21dcde649` and aren't ruled on here.
+
+- **The finding stands, and the ruling is the report's option (a).** [`RD-200`](../decisions/RD-200.md) records it: the tab drawn as selected is the tab of the section shown, before the tabs upgrade too, and the section bar's script is a second exception to `RD-182` property 2. Its _Why_ and _Rejected_ hold the reasons, and options (b) and (c) are among the rejected.
+- **Two cases that the candidate didn't read.** `RD-200`'s _Read beside it_ names them, from the source: an address that names an element inside a section leaves the selection on _Playground_ until the end of parsing, and a break in the HTML between the tabs and the script draws the tabs before it runs.
+
+**What the implementer owes:** `RD-200`'s two properties, and #852 r1's witness of them, with a mutation that removes the marker's write. **What the recheck reads:** `reviewer-1` in the three engines, with that row and its mutation.
+
+**What this ruling replaced.** The status said _"Unit 2 is ruled on in Unit 2's ruling, and its implementation continues. The owner has answered the question."_, and the list of contracts didn't name `RD-200`.
+
+## Unit 3's second ruling
+
+On the contradiction in `RD-200` that the implementer [stopped on](tabs-report.md#rd-200-stopped-on-its-expression) at `d7047a8ba`, by the architect, 2026-12-20, on the coordinator's task. #852 is at revision 2 with it.
+
+- **The ruling is the report's option (a).** [`RD-201`](../decisions/RD-201.md) records it and supersedes `RD-200` property 2's last sentence. Its _Why_ and _Rejected_ hold the reasons, and options (b) and (c) are among the rejected. A list of each section's ids, which the build would give the script, is neither asked for nor excluded.
+- **The implementer's note on the mechanism** stands as the implementer's: a repair that displays a section and marks its tab in one write while the page parses doesn't depend on when an observer's callback runs.
+
+**What the implementer owes:** `RD-200` property 1, `RD-200` property 2 as `RD-201` amends it, and #852 r2's witness of them, with a mutation that removes the marker's write and one that leaves every tab unselected at an id in no section once the page is parsed. **What the recheck reads:** `reviewer-1` in the three engines, with those rows and mutations.
+
+**What this ruling replaced.** The status said _"Unit 3's feature proof is ruled on in Unit 3's ruling, and its remediation is the implementer's."_, and the list of contracts didn't name `RD-201`.
+
+## Unit 3's third ruling
+
+On the case that the implementer [left open](tabs-report.md#what-isnt-closed-a-stall-inside-the-scripts-own-text) at `cf0c8e0a3`, after repairing the recheck's `recheck-1` and `recheck-2`, by the architect, 2026-12-20, on the coordinator's task. #852 is at revision 3 with it.
+
+- **The case breaks `RD-200` property 1.** While the HTML stalls inside the section bar's script, the tabs are drawn as built, and at an address of another section they mark _Playground_ over no section. WebKit drew it once on a whole load, so a row that reads each frame can fail on it in CI. Accepting it as a cost is among the rejected.
+- **The ruling closes it, and [`RD-202`](../decisions/RD-202.md) records it.** The tabs are held invisible in their box until the section bar's script has run, and the script ends the hold. This supersedes `RD-200` property 2's _"It writes no style and no box."_: the script still writes no style into a tab. `RD-202`'s _Why_ and _Rejected_ hold the reasons.
+- **The implementer's candidate isn't taken as written.** Rewriting the section's `<style>` without the hold would change, at the address without a fragment, the text that the build wrote, and the snapshot's check of the light DOM fails such a page (`RD-202` property 2). The mechanism that meets property 2 is the implementer's.
+- **Not read:** Home's recolour bar has a display rule of the shape that `recheck-1` found late in Chromium and WebKit. `RD-202` names it, and nothing here asks for it.
+
+**What the implementer owes:** `RD-202`'s two properties, and the three items of #852 r3's witness that name them, with a mutation that draws the tabs once the parser has added the section bar's script, which is the rule at `cf0c8e0a3` alone, and one that holds the tabs without scripts and in print. The witness and the mutations of revision 2 stay owed. **What the recheck reads:** `recheck-1` and `recheck-2` as repaired, and `RD-202`, in the three engines, with those rows and mutations.
+
+**What this ruling replaced.** The status said _"Unit 3's feature proof is ruled on in Unit 3's ruling, and the contradiction that its remediation stopped on in Unit 3's second ruling. Its remediation is the implementer's."_, and the list of contracts didn't name `RD-202`.
+
+## Unit 3's fourth ruling
+
+On the [second recheck](../reviews/site-owner-findings-1/tabs-feature-proof-recheck-2-claude.md) of #884 at `da408b93a`, by the architect, 2026-12-21, on the coordinator's task. #852 is at revision 4 with it. No decision changes or is minted.
+
+### `recheck-3`: a row is owed
+
+- **The ruling.** #852's witness owes a row that reads the tabs after Back, after Forward and after an address change on the page: they are drawn, and the one drawn as selected is the tab of the section shown. #852 r4 has the text.
+- **Why.** `RD-202` property 2 says that no later run of the script restores the hold, and the [rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review) wants a row that fails when a required property's mechanism is removed. The reviewer's MI restores the hold on those three steps, and every row passes in each engine. The omission was #852 r3's, not the implementer's.
+- **What a regression would do.** After Back, a visitor would see no tabs at all, over a section that still switches. It would last until the next load.
+- **Why only those steps.** The script also runs again on a press and at the end of parsing. The drawn-tab rows read each frame after both, and a hidden bar fails them, because they need the shown section's tab drawn. So Back, Forward and an address change are the runs that no row reads.
+- **The size.** Two rows already make these steps, and `readView` reads the page after each. What is missing is the reading of the drawn tab.
+- **Rejected: the witness is complete as #852 r3 words it.** The head is right, but the clause would then have no row.
+
+### `recheck-4`: as the reviewer says
+
+The comment above the drawn-tab rows says that ME is caught in WebKit alone and why, and names the pauses that the loads in parts make. The reason is an inference from the readings, and the comment says so. It needs no text in #852, because the rule accepts the reason in the row.
+
+### HM1's row in WebKit: #895's fault, and no finding of its own
+
+- **The cause.** When the wait for the fonts ends after WebKit has read the first part of the page and before its first frame, WebKit draws no frame until all the HTML has arrived. HM1's row sends the next part only after a frame, so it waits until its limit of 30 s ([readings](checks/hm1-wait.txt), [probe](probes/hm1-wait.ts.txt)).
+- **The evidence.** With the CSS of both failed runs, and a browser of its own for each run, 8 of 12 runs stalled, and none of 12 with #896's CSS. With the fonts 100 ms late, every run stalled with the first CSS and none with the second. In CI, 2 of the 27 `webkit` jobs with the font wait and without #896's repair failed, and none of the 3 with it.
+- **No finding.** #895 property 1 is the property that fails, and #896 is its repair. #895 isn't amended: its text stays true, and a new revision would stop the unit that is working on revision 1.
+- **HM1's row doesn't change.** It fails on a real fault of the site.
+- **The unhandled `ERR_HTTP_HEADERS_SENT`** of both runs is a consequence of the timeout, and a small defect of the rows' server. It is registered as #901, tier C, and #884 doesn't owe its repair.
+
+### `main` on #884
+
+- **#884 conflicts with `main`** at `2174350cd`, in this plan's status and its last sections alone. GitHub makes no merge commit for a pull request with a conflict, so `verify` can't run on it until `main` is merged.
+- **`main` now has #855's `<link rel="expect">`** (#894), with which Chromium draws no frame before the footer is parsed, and WebKit none for about 5 s. The ruling on #894's `reviewer-3`, in `main`'s copy of this plan, applies to this unit too: each row whose subject is what a page draws while it arrives in parts serves the page with `isWithoutExpect`. In CC4 these are the rows on `serveInParts` and `serveInScript`, and _should draw no other section while the page of … arrives in parts_. The rows of whole loads keep the link, as the site has it. This is read from the source, and nobody has run CC4 with the link.
+- **`RD-202` stands with the link.** A stall inside the script's text is still drawn in an engine without the link, and in WebKit once the stall passes its limit.
+
+**What the implementer owes on #884,** in this order:
+
+1. **Merge `main`,** preferably once #896 is in it. Before that, HM1's and PK12's rows can still fail in `verify`'s `webkit` job for #895's fault. In the plan, keep both sides.
+2. **The rows in parts** serve the page with `isWithoutExpect`, and their comments say why.
+3. **`recheck-3`:** the row of #852 r4, with MI as its mutation.
+4. **`recheck-4`:** the comment, written from readings on the merged build. The link changes which frames a whole load draws, so ME runs again in the three engines, and so do MA and M8, whose counts depend on those frames.
+5. **The report** has a section on this remediation, and #884's description names `RD-200`, `RD-201` and `RD-202` and the rows and runs that the head has.
+6. **`verify`** passes on the new head.
+
+**What the recheck reads:** the merge, the two findings, the rows in parts with M1, MC and MF, which those rows catch, and `verify`. The source of the tabs doesn't change, so nothing else is read again.
+
+**What this ruling replaced.** The status said _"the contradiction that its remediation stopped on in Unit 3's second ruling, and the case that the repair of its recheck left open in Unit 3's third ruling. Its remediation is the implementer's."_
+
+## Unit 3's closure
+
+On the [third recheck](../reviews/site-owner-findings-1/tabs-feature-proof-recheck-3-claude.md) of #884, which accepts the unit at `be24ab90a` with no finding, by the architect, 2026-12-21, on the coordinator's task. #852 stays at revision 4, and no decision changes or is minted. The acceptance is the architect's comment on #852.
+
+**What this replaced.** The status said that the remediation of units 3, 4 and 5 was the implementer's and that unit 2's implementation continued. #879, #878 and #894 had merged without a change to it.
 
 ## Unit 5's ruling
 

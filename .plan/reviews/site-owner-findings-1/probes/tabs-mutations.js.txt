@@ -1,0 +1,183 @@
+// The runner of ../checks/tabs-mutations.txt: node mutate.mjs <mutations.json> <out.txt>.
+// SB is packages/site/src/components/section-bar.ts, CSS packages/site/src/styles/components.styles.css and
+// ASTRO packages/site/src/pages/components/[name].astro, as at 0fd5ca6d1.
+
+// ---- mutate.mjs
+// node mutate.mjs <mutations.json> <out.txt> [labels...]: each mutation once in
+// the head's file, one astro build, CC4 in chromium, firefox and webkit one
+// after another, then the file restored.
+import { readFileSync, writeFileSync, appendFileSync, existsSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+const SITE = '/workspaces/worktrees/e/packages/site';
+const FILES = { SB: SITE + '/src/components/section-bar.ts', CSS: SITE + '/src/styles/components.styles.css', ASTRO: SITE + '/src/pages/components/[name].astro' };
+const CONFIG = '/tmp/claude-1000/s/311048712740/scratchpad/tabs/vitest.fast.config.ts';
+const [list, out, ...only] = process.argv.slice(2);
+const muts = JSON.parse(readFileSync(list, 'utf8'));
+const say = (s) => { appendFileSync(out, s + '\n'); console.log(s); };
+const engines = (process.env.ENGINES ?? 'chromium,firefox,webkit').split(',');
+for (const m of muts) {
+  const [label, key, from, to, extra] = m;
+  if (only.length && !only.some((o) => label.startsWith(o + ' '))) continue;
+  const path = key ? FILES[key] : null;
+  const original = path ? readFileSync(path, 'utf8') : null;
+  try {
+    if (path) {
+      let text = original;
+      for (const [a, b] of [[from, to], ...(extra ? [extra] : [])]) {
+        const count = text.split(a).length - 1;
+        if (count !== 1) throw new Error(label + ': the text occurs ' + count + ' times');
+        text = text.replace(a, () => b);
+      }
+      writeFileSync(path, text);
+    }
+    const b = spawnSync('aube', ['exec', '--', 'astro', 'build'], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+    if (b.status !== 0) { say(label + ' BUILD FAILED\n' + (b.stdout + b.stderr).slice(-2000)); continue; }
+    for (const engine of engines) {
+      const json = '/tmp/claude-1000/s/311048712740/scratchpad/tabs/run.json';
+      if (existsSync(json)) rmSync(json);
+      const r = spawnSync('aube', ['exec', '--', 'vitest', 'run', '-c', CONFIG, 'tests/rows/components.node.test.ts', '-t', process.env.ROWS ?? 'CC4', '--reporter=json', '--outputFile=' + json], { cwd: SITE, encoding: 'utf8', env: { ...process.env, MX_TEST_ENGINES: engine }, maxBuffer: 1e8 });
+      if (!existsSync(json)) { say(label + ' [' + engine + '] NO REPORT exit=' + r.status + '\n' + (r.stdout + r.stderr).slice(-3000)); continue; }
+      const rep = JSON.parse(readFileSync(json, 'utf8'));
+      const failed = rep.testResults.flatMap((f) => f.assertionResults.filter((a) => a.status === 'failed').map((a) => a.title));
+      say(label + ' [' + engine + '] passed ' + rep.numPassedTests + ', failed ' + rep.numFailedTests + (failed.length ? '\n  ' + failed.join('\n  ') : ''));
+      if (label.startsWith('B0') && failed.length) {
+        const msgs = rep.testResults.flatMap((f) => f.assertionResults.filter((a) => a.status === 'failed').map((a) => a.title + ': ' + (a.failureMessages[0] ?? '').slice(0, 1500)));
+        say(msgs.join('\n'));
+      }
+    }
+  } finally {
+    if (path) writeFileSync(path, original);
+  }
+}
+say('end');
+
+// ---- vitest.fast.config.ts
+// The site's row projects without the global setup's builds: the rows read
+// the dist that the caller built. For the feature proof's mutation runs only.
+import { createSiteTestConfig } from '/workspaces/worktrees/e/.scripts/vitest-config.ts';
+
+const config = createSiteTestConfig(new URL('file:///workspaces/worktrees/e/packages/site/'));
+for (const project of config.test.projects) {
+  project.test.globalSetup = [];
+  project.test.provide = {
+    siteBuildFailure: null, fixtureFailOutput: null, roadmapFailOutput: null,
+    contentFailOutput: null, releaseFailOutput: null, excerptFailOutput: null, tilesFailOutput: null,
+  };
+}
+export default config;
+
+// ---- mutations.json, as [label, file, text, replacement, second replacement]
+[
+ [
+  "B0 unmutated",
+  null,
+  null,
+  null
+ ],
+ [
+  "M1 no min-block-size (a repair that only hides)",
+  "CSS",
+  "    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);\n",
+  ""
+ ],
+ [
+  "M2 the press follows the link",
+  "SB",
+  "      event.preventDefault();\n\n      if (location.hash !== href) {\n        history.pushState(SHOWN, '', href);\n        // Back and Forward to this entry leave the page where it is, as a\n        // press does. Chromium would scroll to the section instead.\n        history.scrollRestoration = 'manual';\n      }\n\n      show();",
+  "      return;"
+ ],
+ [
+  "M3 aria-current stays",
+  "SB",
+  "        tab.removeAttribute('aria-current');",
+  "        // removed"
+ ],
+ [
+  "M4 no popstate or hashchange",
+  "SB",
+  "  addEventListener('popstate', followAddress);\n  addEventListener('hashchange', followAddress);",
+  ""
+ ],
+ [
+  "M5 a press with a modifier is cancelled too",
+  "SB",
+  "      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {\n        return;\n      }",
+  ""
+ ],
+ [
+  "M6 scrollRestoration stays auto",
+  "SB",
+  "        history.scrollRestoration = 'manual';",
+  ""
+ ],
+ [
+  "M7 :target alone",
+  "SB",
+  "    rule.textContent = name\n      ? ",
+  "    rule.textContent = name\n      ? '.component-section:is(:target,:has(:target)){display:block}.component-body:not(:has(>.component-section:target,>.component-section :target))>#playground{display:block}' || "
+ ],
+ [
+  "M7b :target alone during the load",
+  "SB",
+  "    rule.textContent = name\n      ? ",
+  "    rule.textContent = name && document.readyState === 'loading'\n      ? '.component-section:is(:target,:has(:target)){display:block}.component-body:not(:has(>.component-section:target,>.component-section :target))>#playground{display:block}'\n      : name\n      ? "
+ ],
+ [
+  "M8 the first section as the fallback while parsing",
+  "SB",
+  "      document.readyState === 'loading'\n        ? ''\n        : `",
+  "      false\n        ? ''\n        : `"
+ ],
+ [
+  "M9 no scroll at the end of parsing",
+  "SB",
+  "      if (!scrollY) {\n        document.getElementById(location.hash.slice(1))?.scrollIntoView();\n      }",
+  ""
+ ],
+ [
+  "M10 no scroll after an address change",
+  "SB",
+  "      history.replaceState(SHOWN, '');\n      document.getElementById(location.hash.slice(1))?.scrollIntoView();",
+  "      history.replaceState(SHOWN, '');"
+ ],
+ [
+  "M11b a switch puts back the playground's instance as built",
+  "SB",
+  "    tabs.forEach((tab, index) => {\n      const isCurrent",
+  "    const instance = document.querySelector('.playground-instance');\n    const built = (window as any).__built;\n    if (instance && built !== undefined) {\n      instance.innerHTML = built;\n    }\n\n    tabs.forEach((tab, index) => {\n      const isCurrent",
+  [
+   "      // The element that the address names is parsed by now. While the entry",
+   "      (window as any).__built = document.querySelector('.playground-instance')?.innerHTML;\n      // The element that the address names is parsed by now. While the entry"
+  ]
+ ],
+ [
+  "M12 the shown section styled by :target",
+  "CSS",
+  ".component-section {\n  h2 {",
+  ".component-section:target {\n  display: grid !important;\n}\n\n.component-section {\n  h2 {"
+ ],
+ [
+  "M13 the sections hidden in every medium",
+  "CSS",
+  "@media screen and (scripting: enabled) {\n  .component-section {\n    display: none;",
+  "@media all {\n  .component-section {\n    display: none;"
+ ],
+ [
+  "M14 the script waits for mx-link-tabs",
+  "SB",
+  "export function setUpSectionBar(): void {\n",
+  "export function setUpSectionBar(): void {\n  if (!customElements.get('mx-link-tabs')) {\n    const script = document.currentScript!;\n    customElements.whenDefined('mx-link-tabs').then(() => { Object.defineProperty(document, 'currentScript', { value: script, configurable: true }); setUpSectionBar(); delete (document as any).currentScript; });\n    return;\n  }\n"
+ ],
+ [
+  "M15 the HTML has no Tokens section",
+  "ASTRO",
+  "    {tokenTables.length > 0 && (\n      <section\n        id=\"tokens\"",
+  "    {false && tokenTables.length > 0 && (\n      <section\n        id=\"tokens\""
+ ],
+ [
+  "M11 the playground rebuilt by outerHTML on a switch",
+  "SB",
+  "    tabs.forEach((tab, index) => {\n      const isCurrent",
+  "    const playground = document.querySelector('.playground');\n    if (playground && document.readyState === 'complete') {\n      playground.outerHTML = playground.outerHTML;\n    }\n\n    tabs.forEach((tab, index) => {\n      const isCurrent"
+ ]
+]

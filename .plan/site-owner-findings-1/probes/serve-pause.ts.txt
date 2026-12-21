@@ -1,0 +1,11 @@
+// Whether a rejected pause of serveSite, after the page's first part was sent, is an unhandled rejection.
+// node serve-pause.ts <site dir> <dist dir>
+const [siteDir, dist] = process.argv.slice(2);
+const { serveSite } = await import(siteDir + '/tests/support/serve.ts');
+process.on('unhandledRejection', (error) => console.log('unhandled rejection: ' + error.code + ' ' + error.message));
+const server = await serveSite(dist, undefined, { splitPage: () => [1000], pause: () => Promise.reject(new Error('page.waitForFunction: Target page, context or browser has been closed')) });
+const answer = await fetch(server.url);
+console.log('status ' + answer.status);
+const body = await Promise.race([answer.text().then((text) => text.length + ' characters, and the answer ended', (error) => 'the answer was cut: ' + error.message), new Promise((resolve) => setTimeout(resolve, 2000, 'the answer never ended in 2 s'))]);
+console.log('body: ' + body);
+await server.close();

@@ -55,12 +55,15 @@ describe('G2: no client runtime', () => {
       // (`repo:RD-170` property 9).
       const isHome = path === 'index.html';
       const isGetStarted = path === 'get-started/index.html';
+      // A component's page shows its sections with an inline script
+      // (`repo:RD-190`).
+      const isComponentPage = /^components\/.+\//u.test(path);
       const hasEntry = isSpec || isComponents || isHome || isGetStarted;
 
       expect(html).not.toContain('astro-island');
       expect(scripts.map(([, attributes]) => attributes)).toEqual([
         '',
-        ...(isHome ? [''] : []),
+        ...(isHome || isComponentPage ? [''] : []),
         expect.stringMatching(ENTRY),
         ...(hasEntry ? [expect.stringMatching(ENTRY)] : []),
       ]);
