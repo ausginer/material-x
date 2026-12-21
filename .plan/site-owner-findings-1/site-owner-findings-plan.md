@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: unit 4, _Directions_, is rechecked a second time and ruled on in [The directions' second recheck](#the-directions-second-recheck), and its remediation is the implementer's. Unit 1 is implemented by #861. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), the contradiction that its remediation stopped on in [Unit 3's second ruling](#unit-3s-second-ruling), the case that the repair of its recheck left open in [Unit 3's third ruling](#unit-3s-third-ruling), and its second recheck in [Unit 3's fourth ruling](#unit-3s-fourth-ruling). Its remediation is the implementer's. Unit 5 is ruled on in [Unit 5's ruling](#unit-5s-ruling) and in [Unit 5's feature proof](#unit-5s-feature-proof), and its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
+**Status: every unit is implemented. Unit 1, _Small repairs_, by #861; unit 2, _Tables_, by #879; unit 3, _Tabs_, by #884; unit 4, _Directions_, by #878; unit 5, _Logo and first frame_, by #894. The rulings on each unit are in the sections below, and none of them is open. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -219,6 +219,12 @@ The comment above the drawn-tab rows says that ME is caught in WebKit alone and 
 **What the recheck reads:** the merge, the two findings, the rows in parts with M1, MC and MF, which those rows catch, and `verify`. The source of the tabs doesn't change, so nothing else is read again.
 
 **What this ruling replaced.** The status said _"the contradiction that its remediation stopped on in Unit 3's second ruling, and the case that the repair of its recheck left open in Unit 3's third ruling. Its remediation is the implementer's."_
+
+## Unit 3's closure
+
+On the [third recheck](../reviews/site-owner-findings-1/tabs-feature-proof-recheck-3-claude.md) of #884, which accepts the unit at `be24ab90a` with no finding, by the architect, 2026-12-21, on the coordinator's task. #852 stays at revision 4, and no decision changes or is minted. The acceptance is the architect's comment on #852.
+
+**What this replaced.** The status said that the remediation of units 3, 4 and 5 was the implementer's and that unit 2's implementation continued. #879, #878 and #894 had merged without a change to it.
 
 ## Unit 5's ruling
 
