@@ -28,6 +28,8 @@ import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
+import '../../src/toolbar/docked-toolbar.ts';
+import '../../src/toolbar/floating-toolbar.ts';
 import {
   capture,
   slotChanged,
@@ -308,6 +310,31 @@ describe.skipIf(server.browser === 'webkit')(
 
         expect(getComputedStyle(part).outlineStyle).toBe('none');
       });
+    });
+
+    describe('a toolbar (RD-198 property 12)', () => {
+      it.each([
+        {
+          name: 'mx-docked-toolbar',
+          html: `<mx-docked-toolbar aria-label="Actions"><mx-icon-button aria-label="Check">${ICON}</mx-icon-button></mx-docked-toolbar>`,
+          part: (element: HTMLElement) => element,
+        },
+        {
+          name: 'mx-floating-toolbar',
+          html: `<mx-floating-toolbar aria-label="Actions"><mx-icon-button aria-label="Check">${ICON}</mx-icon-button></mx-floating-toolbar>`,
+        },
+      ] satisfies Case[])(
+        "should give $name's container a 1px CanvasText edge inset by 1px",
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
+
+          expect([
+            ...readEdge(part),
+            getComputedStyle(part).outlineOffset,
+          ]).toEqual([...edge('CanvasText'), '-1px']);
+        },
+      );
     });
 
     describe('a selected state (RD-123 property 4)', () => {

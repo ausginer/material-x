@@ -1,0 +1,27 @@
+// Runs serve.node.test.ts on the existing build, with serve.ts changed in memory as MUTATION says.
+const SITE = '<repo>/packages/site';
+const REPAIR = /\n *\/\/ The head of a page in parts says 200[\s\S]*?\n {8}\}\n/u;
+const mutations: Record<string, (code: string) => string> = {
+  none: (code) => code,
+  'no-repair': (code) => code.replace(REPAIR, '\n'),
+  'end-not-cut': (code) => code.replace('response.destroy()', 'response.end()'),
+  'no-return': (code) => code.replace(/response\.destroy\(\);\s*return;/u, 'response.destroy();'),
+  'cut-all': (code) => code.replace('if (response.headersSent)', 'if (response)'),
+  'end-all': (code) => code.replace('if (response.headersSent)', 'if (response)').replace('response.destroy()', 'response.end()'),
+};
+const name = process.env['MUTATION'] ?? 'none';
+export default {
+  root: SITE,
+  plugins: [{
+    name: 'mutate', enforce: 'pre' as const,
+    transform(code: string, id: string) {
+      if (!id.endsWith('/tests/support/serve.ts')) return undefined;
+      const next = mutations[name]!(code);
+      if (name !== 'none' && next === code) throw new Error('The mutation changed nothing');
+      console.error(` applied: ${name}, ${code.length} to ${next.length} characters`);
+      return next;
+    },
+  }],
+  // The file cache's key doesn't have MUTATION, so a cached run would get another run's serve.ts.
+  test: { fsModuleCache: false, include: ['tests/rows/serve.node.test.ts'], testTimeout: 5000, env: { SITE_ENGINE: process.env['SITE_ENGINE'] ?? 'chromium' } },
+};

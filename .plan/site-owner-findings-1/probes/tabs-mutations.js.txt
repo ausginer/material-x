@@ -1,0 +1,112 @@
+// The mutations of #852's witness, as [label, file, text, replacement]. Each run
+// replaced the text once in a fresh copy, ran CC4, and restored the file.
+// SB is packages/site/src/components/section-bar.ts, CSS is
+// packages/site/src/styles/components.styles.css, both as at the first pass.
+[
+ [
+  "M1 no min-block-size (hide only)",
+  "CSS",
+  "    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);\n",
+  ""
+ ],
+ [
+  "M2 the link scrolls",
+  "SB",
+  "      event.preventDefault();\n\n      if (location.hash !== href) {\n        history.pushState(SHOWN, '', href);\n        // Back and Forward to this entry leave the page where it is, as a\n        // press does. Chromium would scroll to the section instead.\n        history.scrollRestoration = 'manual';\n      }\n\n      show();",
+  "      return;"
+ ],
+ [
+  "M3 aria-current stays",
+  "SB",
+  "        tab.removeAttribute('aria-current');",
+  "        // removed"
+ ],
+ [
+  "M4 no Back/Forward",
+  "SB",
+  "  addEventListener('popstate', followAddress);\n  addEventListener('hashchange', followAddress);",
+  ""
+ ],
+ [
+  "M5 modifier presses held too",
+  "SB",
+  "      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {\n        return;\n      }",
+  ""
+ ],
+ [
+  "M6 restored scroll on Back",
+  "SB",
+  "        history.scrollRestoration = 'manual';",
+  ""
+ ],
+ [
+  "M7 :target alone",
+  "SB",
+  "    rule.textContent = name\n      ? ",
+  "    rule.textContent = name\n      ? '.component-section:is(:target,:has(:target)){display:block}.component-body:not(:has(>.component-section:target,>.component-section :target))>#playground{display:block}' || "
+ ],
+ [
+  "M8 first section while loading",
+  "SB",
+  "${document.readyState === 'loading' ? '' : `",
+  "${false ? '' : `"
+ ],
+ [
+  "M9 no scroll on load",
+  "SB",
+  "      if (!scrollY) {\n        document.getElementById(location.hash.slice(1))?.scrollIntoView();\n      }",
+  ""
+ ],
+ [
+  "M10 no scroll on an address change",
+  "SB",
+  "      history.replaceState(SHOWN, '');\n      document.getElementById(location.hash.slice(1))?.scrollIntoView();",
+  "      history.replaceState(SHOWN, '');"
+ ],
+ [
+  "M11 playground rebuilt on a change",
+  "SB",
+  "    tabs.forEach((tab) => {\n      const isCurrent",
+  "    const playground = document.querySelector('.playground');\n    if (playground && document.readyState === 'complete') {\n      playground.outerHTML = playground.outerHTML;\n    }\n\n    tabs.forEach((tab) => {\n      const isCurrent"
+ ],
+ [
+  "M12 shown section styled by :target",
+  "CSS",
+  ".component-section {\n\n  h2 {",
+  ".component-section:target {\n  display: grid !important;\n}\n\n.component-section {\n\n  h2 {"
+ ],
+ [
+  "M13 hidden always (no media query)",
+  "CSS",
+  "@media screen and (scripting: enabled) {\n  .component-section {\n    display: none;",
+  "@media all {\n  .component-section {\n    display: none;"
+ ],
+ [
+  "M14 the entry runs it",
+  "SB",
+  "export function setUpSectionBar(): void {\n",
+  "export function setUpSectionBar(): void {\n  if (!customElements.get('mx-link-tabs')) {\n    const script = document.currentScript!;\n    customElements.whenDefined('mx-link-tabs').then(() => { Object.defineProperty(document, 'currentScript', { value: script, configurable: true }); setUpSectionBar(); delete (document as any).currentScript; });\n    return;\n  }\n"
+ ],
+ [
+  "M7b a load relies on :target alone",
+  "SB",
+  "    rule.textContent = name\n      ? ",
+  "    rule.textContent = name && document.readyState === 'loading'\n      ? '.component-section:is(:target,:has(:target)){display:block}.component-body:not(:has(>.component-section:target,>.component-section :target))>#playground{display:block}'\n      : name\n      ? "
+ ],
+ [
+  "M8 first section while loading",
+  "SB",
+  "${document.readyState === 'loading' ? '' : `",
+  "${false ? '' : `"
+ ],
+ [
+  "M11b a switch restores the instance as built",
+  "SB",
+  "    tabs.forEach((tab) => {\n      const isCurrent",
+  "    const instance = document.querySelector('.playground-instance');\n    const built = (window as any).__built;\n    if (instance && built !== undefined) {\n      instance.innerHTML = built;\n    }\n\n    tabs.forEach((tab) => {\n      const isCurrent",
+  [
+   "      // The element that the address names is parsed by now. While the entry",
+   "      (window as any).__built = document.querySelector('.playground-instance')?.innerHTML;\n      // The element that the address names is parsed by now. While the entry"
+  ]
+ ]
+]

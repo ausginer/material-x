@@ -1,0 +1,70 @@
+// The probe of #PK12's WebKit failure, read on 2026-12-20 for the coordinator's question about
+// run 50638277550. It serves a built site's Home with serveSite (tests/support/serve.ts), as PK12's
+// row "while the page arrives in parts" does, refuses the scripts as the row does, and records, for
+// each run: when the root's data-fonts left (attrEnd, by a MutationObserver), when 'late' was set,
+// the first requestAnimationFrame (firstFrame), the first contentful paint (fcp), the time the last
+// part was written (lastPart), DOMContentLoaded (dcl), and the count of frames outside the wait whose
+// bar controls existed and weren't displayed (undisplayed, the row's __undisplayed). Times are in ms
+// from just before page.goto.
+//
+// node wait-paint.ts <site dir> <engine> <runs> <font hold ms> <mode> <split>
+//   mode:  x       as built
+//          1       document.fonts.load resolves at once, so the wait ends at its start
+//          visible an adopted sheet keeps the page visible during the wait, which still runs
+//   split: bar     the row's parts, with 40 ms after each
+//          main    two parts: up to the end of <main>, then the rest after 700 ms
+// Run it with the repository's node_modules: the site dir is packages/site of a checkout with dist.
+
+// Probe for PK12 "while the page arrives in parts": when the font wait ends against when the parts arrive.
+// Usage: node pk12-probe.ts <site dir> <engine> <runs>
+const [siteDir, engine = 'webkit', runsArg = '10', holdArg = '0', noWait = '', split = 'bar'] = process.argv.slice(2);
+const pw = await import(siteDir + '/../../node_modules/playwright/index.js');
+const { serveSite } = await import(siteDir + '/tests/support/serve.ts');
+const browser = await (pw[engine] ?? pw.default[engine]).launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const rows = [];
+for (let run = 0; run < Number(runsArg); run++) {
+  const events = [];
+  const arriving = await serveSite(siteDir + '/dist', undefined, {
+    splitPage: (html) => { if (split === 'main') return [html.indexOf('</main>') + '</main>'.length];
+      const start = html.indexOf('<section class="recolour"');
+      const end = html.indexOf('</section>', start);
+      return [...html.slice(start, end).matchAll(/<(?:input|mx-connected-button-group|mx-switch)\b[^>]*>|<\/(?:label|mx-switch-button|p)>/gu)]
+        .map(({ 0: { length }, index }) => start + index + length).concat(end + '</section>'.length);
+    },
+    pause: async (part) => { events.push(['part', part, Date.now()]); await new Promise((r) => setTimeout(r, split === 'main' ? (part === 0 ? Number(process.env.REST ?? 700) : 0) : 40)); },
+    hold: (path) => { events.push(['req', path, Date.now()]); return /woff2$/.test(path) && Number(holdArg) ? new Promise((r) => setTimeout(r, Number(holdArg))) : undefined; },
+  });
+  const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+  const page = await context.newPage();
+  const origin = new URL(arriving.url).origin;
+  await page.route('**/*', (route) => { const u = new URL(route.request().url()); return (u.origin !== origin || u.pathname.endsWith('.js')) ? route.abort() : route.continue(); });
+  if (noWait === '1') await page.addInitScript(() => { document.fonts.load = () => Promise.resolve([]); });
+  if (noWait === 'svg') await page.addInitScript(() => { const s = new CSSStyleSheet(); s.replaceSync(':root[data-fonts] svg.page-loader { display: block; visibility: hidden }'); document.adoptedStyleSheets = [s]; });
+  if (noWait === 'visible') await page.addInitScript(() => { const s = new CSSStyleSheet(); s.replaceSync(':root[data-fonts] body > :not(.page-loader) { visibility: visible !important }'); document.adoptedStyleSheets = [s]; });
+  await page.addInitScript(() => {
+    const log = []; window.__log = log; window.__attrEnd = null; window.__fontsSettled = null; window.__late = null; new MutationObserver(() => { const v = document.documentElement.getAttribute('data-fonts'); if (v === 'late' && window.__late === null) window.__late = performance.timeOrigin + performance.now(); if (v === null && window.__attrEnd === null && window.__seenAttr) window.__attrEnd = performance.timeOrigin + performance.now(); if (v !== null) window.__seenAttr = true; }).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-fonts'] });    const read = () => {
+      const controls = document.querySelector('.recolour .controls');
+      log.push([performance.timeOrigin + performance.now(), document.documentElement.getAttribute('data-fonts'), !!controls, controls ? controls.checkVisibility() : null, document.fonts.status]);
+      requestAnimationFrame(read);
+    };
+    requestAnimationFrame(read);
+  });
+  const t0 = Date.now();
+  await page.goto(arriving.url);
+  await page.waitForFunction(() => !document.documentElement.hasAttribute('data-fonts') && document.readyState === 'complete', null, { timeout: 8000 }).catch(() => {});
+  await new Promise((r) => setTimeout(r, 100));
+  const log = await page.evaluate(() => window.__log); const [attrEnd, late, fcp, dcl, loadEnd] = await page.evaluate(() => [window.__attrEnd, window.__late, performance.getEntriesByType('paint').find(e => e.name === 'first-contentful-paint')?.startTime ?? null, performance.getEntriesByType('navigation')[0]?.domContentLoadedEventStart, performance.getEntriesByType('navigation')[0]?.loadEventStart]);
+  const fontsInfo = await page.evaluate(() => [...document.fonts].filter(f => f.status !== 'unloaded').map(f => f.family + ' ' + f.weight + ' ' + f.status).join(', '));
+  await context.close(); await arriving.close();
+  const rel = (t) => Math.round(t - t0);
+  const firstFrame = log[0] ? rel(log[0][0]) : null;
+  const waitEnd = log.find(([, w]) => w === null);
+  const partial = log.filter(([, w, has, vis]) => w === null && has && vis === false).length;
+  const partialInWait = log.filter(([, w, has, vis]) => w !== null && has && vis === false).length;
+  const parts = events.filter(e => e[0] === 'part');
+  const fontReqs = events.filter(e => e[0] === 'req' && /woff2$/.test(e[1])).map(e => rel(e[2]));
+  const nf = attrEnd && log.find(([t]) => t > attrEnd);
+  rows.push({ nextFrame: nf ? rel(nf[0]) : null, fcp: fcp && Math.round(fcp), dcl: Math.round(dcl), loadEnd: Math.round(loadEnd), attrEnd: attrEnd && rel(attrEnd), late: late && rel(late), run, firstFrame, frames: log.length, waitEnd: waitEnd ? rel(waitEnd[0]) : 'never', lastPart: parts.length ? rel(parts.at(-1)[2]) : null, firstPart: parts.length ? rel(parts[0][2]) : null, fontReqs: fontReqs.join(' '), undisplayed: partial, partialFramesInWait: partialInWait, sawLate: log.some(([, w]) => w === 'late'), fontsInfo });
+}
+await browser.close();
+for (const r of rows) console.log(JSON.stringify(r));

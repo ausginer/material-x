@@ -1,0 +1,336 @@
+# The implementer's uncommitted work on RD-200 at c71a6b8e8, stopped on the pending state (tabs-report.md,
+# "RD-200: stopped on its expression"). Kept in slot e's working tree as well.
+diff --git a/packages/site/src/components/section-bar.ts b/packages/site/src/components/section-bar.ts
+index 5e98466b0..b9f53f5e4 100644
+--- a/packages/site/src/components/section-bar.ts
++++ b/packages/site/src/components/section-bar.ts
+@@ -19,8 +19,14 @@
+  * was hidden, so the page scrolls to it once it is shown. Back and Forward
+  * scroll as the browser restores them, so the page tells an entry that it has
+  * already shown by its state, which a fragment navigation leaves `null`.
++ *
++ * The tabs show as selected the tab of the section shown (`repo:RD-200`).
++ * Before a tab upgrades, its declarative root draws its selection from the
++ * snapshot's `marker`, so the script moves the `selected` state there too.
++ * While the page loads, an address that names an element that isn't parsed
++ * yet names no tab, and the tabs stay as they are until the element arrives.
+  */
+-export function setUpSectionBar(): void {
++export function setUpSectionBar(marker: string): void {
+   const tabs = [
+     ...document.querySelectorAll<HTMLElement>('.section-bar mx-link-tab'),
+   ];
+@@ -29,6 +35,8 @@ export function setUpSectionBar(): void {
+   const rule = document.currentScript!.previousElementSibling!;
+   const firstShown = rule.textContent;
+   const SHOWN = 'section';
++  // The address names an element that the parser hasn't reached yet.
++  let isPending = false;
+ 
+   const show = () => {
+     const name = location.hash.slice(1);
+@@ -37,18 +45,22 @@ export function setUpSectionBar(): void {
+     const section = name
+       ? document.getElementById(name)?.closest('.component-section')
+       : null;
+-    let current = first;
++    const isLoading = document.readyState === 'loading';
++    let current: string | null = first;
+ 
+     if (section) {
+       current = `#${section.id}`;
+     } else if (hrefs.includes(location.hash)) {
+       current = location.hash;
++    } else if (name && isLoading) {
++      current = null;
+     }
+ 
++    isPending = current === null;
++
+     // While the page loads, an element that isn't parsed yet may still be in
+     // a section, so the first section waits until the page is parsed.
+-    const otherwiseFirst =
+-      document.readyState === 'loading'
++    const otherwiseFirst = isLoading
+         ? ''
+         : `,.component-body:not(:has(>#${id}.component-section,>.component-section #${id}))>${first}`;
+ 
+@@ -56,8 +68,13 @@ export function setUpSectionBar(): void {
+       ? `.component-section:is(#${id},:has(#${id}))${otherwiseFirst}{display:block}`
+       : firstShown;
+ 
++    if (isPending) {
++      return;
++    }
++
+     tabs.forEach((tab, index) => {
+       const isCurrent = hrefs[index] === current;
++      const states = tab.getAttribute(marker);
+ 
+       tab.toggleAttribute('selected', isCurrent);
+ 
+@@ -66,8 +83,28 @@ export function setUpSectionBar(): void {
+       } else {
+         tab.removeAttribute('aria-current');
+       }
++
++      // The build's own load has no marker yet, and an upgraded tab draws
++      // from its custom states.
++      if (states !== null && !tab.matches(':defined')) {
++        const others = states
++          .split(' ')
++          .filter((state) => state !== 'selected');
++        const next = (isCurrent ? ['selected', ...others] : others).join(' ');
++
++        if (next !== states) {
++          tab.setAttribute(marker, next);
++        }
++      }
+     });
+   };
++  // A mutation's callback runs before the engine draws the element that it
++  // added, so the tab is selected in the frame that shows its section.
++  const parsed = new MutationObserver(() => {
++    if (isPending && document.getElementById(location.hash.slice(1))) {
++      show();
++    }
++  });
+ 
+   const followAddress = () => {
+     const isNew = history.state === null;
+@@ -107,9 +144,11 @@ export function setUpSectionBar(): void {
+   }
+ 
+   show();
++  parsed.observe(rule.parentElement!, { childList: true, subtree: true });
+   document.addEventListener(
+     'readystatechange',
+     () => {
++      parsed.disconnect();
+       // The element that the address names is parsed by now. While the entry
+       // loads, Chromium and WebKit don't scroll to it.
+       show();
+diff --git a/packages/site/src/pages/components/[name].astro b/packages/site/src/pages/components/[name].astro
+index 1cfd0c611..66278edab 100644
+--- a/packages/site/src/pages/components/[name].astro
++++ b/packages/site/src/pages/components/[name].astro
+@@ -20,6 +20,7 @@ import { setUpSectionBar } from '../../components/section-bar.ts';
+ import { formatSize } from '../../components/sizes.ts';
+ import Page from '../../layouts/Page.astro';
+ import { url } from '../../site.ts';
++import { MARKER } from '../../snapshot/page.ts';
+ import { markdownPath, pagePath, readSpecCopy } from '../../spec/copy.ts';
+ import '../../styles/components.styles.css';
+ import '../../styles/spec.styles.css';
+@@ -158,7 +159,7 @@ const valueOf = (attribute: string) =>
+       ))}
+     </mx-link-tabs>
+     <style is:inline set:html={`#${sections[0]!.id}{display:block}`} />
+-    <script is:inline set:html={`(${setUpSectionBar.toString()})()`} />
++    <script is:inline set:html={`(${setUpSectionBar.toString()})(${JSON.stringify(MARKER)})`} />
+     <section
+       id="playground"
+       class="component-section"
+diff --git a/packages/site/src/styles/components.styles.css b/packages/site/src/styles/components.styles.css
+index 43f28ff7e..90946d9ee 100644
+--- a/packages/site/src/styles/components.styles.css
++++ b/packages/site/src/styles/components.styles.css
+@@ -279,6 +279,14 @@
+     display: none;
+     min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);
+   }
++
++  /*
++   * The tabs are drawn once the parser has passed the section bar's script,
++   * which selects the tab of the address (`repo:RD-200`), in their box.
++   */
++  .section-bar:not(:has(+ style + script + *)) {
++    opacity: 0;
++  }
+ }
+ 
+ .component-section {
+diff --git a/packages/site/tests/rows/components.node.test.ts b/packages/site/tests/rows/components.node.test.ts
+index a7d4550ad..12b5b39f9 100644
+--- a/packages/site/tests/rows/components.node.test.ts
++++ b/packages/site/tests/rows/components.node.test.ts
+@@ -62,6 +62,13 @@ const REPOSITORY = 'https://github.com/ausginer/material-x';
+ const BASE = '/material-x/';
+ const BUTTONS = 'components/buttons';
+ 
++/** One frame of a component page's tabs, as `openWithScripts` records it. */
++type TabFrame = Readonly<{
++  shown: readonly string[];
++  current: readonly string[];
++  drawn: readonly string[];
++}>;
++
+ type Document5 = DefaultTreeAdapterMap['document'];
+ 
+ let browser: Browser;
+@@ -843,19 +850,43 @@ describe('CC4: the section bar', () => {
+       });
+     }
+ 
+-    // Each frame's displayed sections, from the page's first frame.
++    // Each frame's displayed sections, from the page's first frame, and its
++    // tabs: those with `aria-current`, and those drawn as selected, whose
++    // indicator is drawn.
+     await context.addInitScript(() => {
+       const frames: string[][] = [];
++      const tabFrames: TabFrame[] = [];
+       const record = () => {
+-        frames.push(
+-          [...document.querySelectorAll('.component-section')]
+-            .filter((section) => getComputedStyle(section).display !== 'none')
+-            .map(({ id }) => id),
+-        );
++        const shown = [...document.querySelectorAll('.component-section')]
++          .filter((section) => getComputedStyle(section).display !== 'none')
++          .map(({ id }) => id);
++        const tabs = [
++          ...document.querySelectorAll('.section-bar mx-link-tab'),
++        ];
++        const href = (tab: Element) => tab.getAttribute('href')!;
++
++        frames.push(shown);
++        tabFrames.push({
++          shown,
++          current: tabs
++            .filter((tab) => tab.hasAttribute('aria-current'))
++            .map(href),
++          drawn: tabs
++            .filter((tab) =>
++              tab.shadowRoot
++                ?.querySelector('.indicator')
++                ?.checkVisibility({
++                  opacityProperty: true,
++                  visibilityProperty: true,
++                }),
++            )
++            .map(href),
++        });
+         requestAnimationFrame(record);
+       };
+ 
+       Object.defineProperty(window, '__frames', { value: frames });
++      Object.defineProperty(window, '__tabFrames', { value: tabFrames });
+       requestAnimationFrame(record);
+     });
+     // A held module script holds `DOMContentLoaded` too.
+@@ -1140,6 +1171,115 @@ describe('CC4: the section bar', () => {
+     });
+   }
+ 
++  /**
++   * The frames of `page` that draw a tab as selected other than the tab of
++   * the section shown, or of `hash` while no section is shown, or whose tab
++   * with `aria-current` isn't the one drawn (`repo:RD-200` property 1).
++   */
++  async function readWrongTabs(page: Page, hash: string) {
++    const frames = await page.evaluate(
++      () => (window as unknown as { __tabFrames: TabFrame[] }).__tabFrames,
++    );
++
++    return frames.filter(({ shown, current, drawn }) => {
++      if (shown.length === 0) {
++        return drawn.length > 0 && drawn.join() !== hash;
++      }
++
++      return (
++        shown.length !== 1 ||
++        drawn.join() !== `#${shown[0]}` ||
++        current.join() !== drawn.join()
++      );
++    });
++  }
++
++  /**
++   * A server that sends Buttons in parts, with a pause after the tabs and one
++   * inside the section of `id`, after the element that `id` names.
++   */
++  const serveInParts = (id: string) =>
++    serveSite(DIST, undefined, {
++      splitPage: (html) => {
++        const tabsEnd = html.indexOf('</mx-link-tabs>') + 15;
++        const named = html.indexOf(`id="${id}"`);
++        const inside = html.indexOf('>', html.indexOf('</', named)) + 1;
++
++        return [tabsEnd, inside];
++      },
++      pause: 200,
++    });
++
++  // The page's tabs draw the selection that `selected` and `aria-current`
++  // give only once they upgrade. Before it, the snapshot draws them from its
++  // marker, which the section bar's script moves with them.
++  for (const script of ['held', 'refused', 'served'] as const) {
++    for (const [hash, tabHash, id] of [
++      ['#tokens', '#tokens', 'tokens'],
++      ['#accessibility-title', '#accessibility', 'accessibility-title'],
++    ] as const) {
++      for (const inParts of [false, true]) {
++        it(`should draw as selected only the tab of the section shown in each frame of a load of ${hash}${inParts ? ' that arrives in parts' : ''}, with the script ${script}`, async () => {
++          const site = inParts ? await serveInParts(id) : server;
++          const page = await openWithScripts(script, { hash, site });
++
++          try {
++            await page.waitForTimeout(800);
++
++            await expect(readView(page)).resolves.toMatchObject({
++              current: [tabHash],
++            });
++            await expect(readWrongTabs(page, tabHash)).resolves.toEqual([]);
++          } finally {
++            await page.context().close();
++
++            if (inParts) {
++              await site.close();
++            }
++          }
++        });
++      }
++    }
++
++    it(`should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script ${script}`, async () => {
++      const page = await openWithScripts(script);
++
++      try {
++        await page.waitForTimeout(500);
++        await scrollToBar(page);
++        await tab(page, 'tokens').locator('a').click({ force: true });
++        await page.waitForTimeout(500);
++
++        await expect(readView(page)).resolves.toMatchObject({
++          shown: ['tokens'],
++        });
++        await expect(readWrongTabs(page, '')).resolves.toEqual([]);
++      } finally {
++        await page.context().close();
++      }
++    });
++  }
++
++  it("should leave the tabs as the build wrote them at an address that names no section, with the script held (`repo:RD-200` property 2)", async () => {
++    const page = await openWithScripts('held');
++    const html = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
++
++    try {
++      await page.waitForTimeout(500);
++
++      await expect(
++        page.evaluate(() =>
++          [...document.querySelectorAll('.section-bar mx-link-tab')].map(
++            (tab) =>
++              `<mx-link-tab ${[...tab.attributes].map(({ name, value }) => `${name}="${value}"`).join(' ')}>`,
++          ),
++        ),
++      ).resolves.toEqual(html.match(/<mx-link-tab [^>]*>/gu));
++    } finally {
++      await page.context().close();
++    }
++  });
++
+   it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {
+     const page = await openComponents(1280, {
+       path: `${BUTTONS}/`,

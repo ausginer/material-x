@@ -3,6 +3,7 @@ import { userEvent } from 'vitest/browser';
 import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
 import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/list/list-item.ts';
 import '../src/list/list.ts';
@@ -15,6 +16,8 @@ import '../src/select/select.ts';
 import '../src/tabs/tab-panel.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
 import { nextFrame, slotChanged } from './browser.ts';
 import { TAB } from './focus-indicator.ts';
 
@@ -175,6 +178,26 @@ describe('a child that leaves its parent', () => {
   });
 });
 
+describe.each(['mx-docked-toolbar', 'mx-floating-toolbar'])(
+  'a button that leaves %s',
+  (tag) => {
+    it('should have its own tab stop back when its slot attribute unassigns it', async () => {
+      const [, button] = render<HTMLElement>(
+        `<${tag}><mx-icon-button aria-label="A"></mx-icon-button><mx-icon-button aria-label="B"></mx-icon-button></${tag}>`,
+        'mx-icon-button',
+      );
+      await nextFrame();
+      const control = button!.shadowRoot!.querySelector('.host')!;
+      const before = control.getAttribute('tabindex');
+
+      button!.slot = 'none';
+      await slotChanged();
+
+      expect([before, control.getAttribute('tabindex')]).toEqual(['-1', null]);
+    });
+  },
+);
+
 /**
  * Moves the child that `selector` finds in the rendered `first` parent into
  * `second`, a parent that isn't in the document, and puts `second` in the
@@ -217,6 +240,21 @@ describe('a child moved into a parent that connects in the same task', () => {
       button.matches(':state(disabled)'),
     ]).toEqual([false, true, true]);
   });
+
+  it.each(['mx-docked-toolbar', 'mx-floating-toolbar'])(
+    "should take the tab stop of %s's hold",
+    async (tag) => {
+      const [, button] = await moveIntoConnecting(
+        `<${tag}><mx-icon-button aria-label="A"></mx-icon-button></${tag}>`,
+        `<${tag}><mx-icon-button aria-label="B"></mx-icon-button></${tag}>`,
+        'mx-icon-button',
+      );
+
+      expect(
+        button.shadowRoot!.querySelector('.host')!.getAttribute('tabindex'),
+      ).toBe('-1');
+    },
+  );
 
   it("should take the navigation bar's layout", async () => {
     const [, item] = await moveIntoConnecting(

@@ -99,7 +99,7 @@ export class TokenPackage {
       });
 
       for (const block of renderBlocks) {
-        const entries = Object.entries(node);
+        const entries = Object.entries(block.declarations);
 
         if (entries.length === 0) {
           continue;

@@ -1,4 +1,4 @@
-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { setAttribute, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
@@ -132,9 +132,10 @@ export function useButtonCore(
  * `disabled` attribute, which disables a `<button>`. `onGroupValue` takes the
  * group's `value`.
  *
- * `setTabStop` takes the button in or out of the tab order as its group's tab
- * stop. A button that gives it is one that a connected group's keys move
- * between, and it is in the tab order again when it leaves the group.
+ * `setTabStop` takes the button in or out of the tab order as the tab stop of
+ * the connected group or the toolbar that holds it, and by default writes the
+ * target's `tabindex`. The button is in the tab order again when it leaves
+ * that parent.
  *
  * The `focus-visible` custom state follows the target's `:focus-visible`,
  * which the host never matches, so that a group's styles can read it.
@@ -151,7 +152,11 @@ export function useButtonBehavior(
   setDisabled: (disabled: boolean) => void = (disabled) =>
     target.toggleAttribute('disabled', disabled),
   onGroupValue?: GroupValueCallback,
-  setTabStop?: (isTabStop: boolean) => void,
+  // The tab stop is the target's: a `tabindex` of -1 takes it out of the tab
+  // order, and the host's `tabindex` stays the page's.
+  setTabStop: (isTabStop: boolean) => void = (isTabStop) => {
+    setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+  },
 ): void {
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
@@ -197,8 +202,8 @@ export function useButtonBehavior(
       isGroupDisabled = disabled;
       updateDisabled();
     },
-    onGroupValue,
     setTabStop,
+    onGroupValue,
   );
 
   // After a pointer press, a key can make the focused control match

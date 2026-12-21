@@ -1,0 +1,47 @@
+// #897's second recheck: what the hovered state layer reads right after
+// settleAnimations, as T7 reads it, and whether a transition still runs then.
+// Copied into tests/toolbar/ to run, and removed after.
+import { afterEach, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { settleAnimations } from '../browser.ts';
+import { control, renderToolbar } from './toolbar.fixtures.ts';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+it.each(Array.from({ length: 60 }, (_, index) => index))('reads the settled hovered layer (%i)', async (index) => {
+  const toolbar = await renderToolbar(
+    'mx-floating-toolbar',
+    '<mx-switch-icon-button aria-label="S"><mx-icon>star</mx-icon></mx-switch-icon-button>',
+    '',
+  );
+  const button = toolbar.querySelector<HTMLElement>('mx-switch-icon-button')!;
+  const ripple = button.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+  const events: string[] = [];
+  for (const type of ['transitionrun', 'transitionstart', 'transitionend', 'transitioncancel']) {
+    ripple.addEventListener(type, (event) => {
+      const { propertyName, pseudoElement } = event as TransitionEvent;
+      events.push(`${type}:${pseudoElement}:${propertyName}@${Math.round(performance.now() - start)}`);
+    });
+  }
+  const opacity = () => getComputedStyle(ripple, '::before').opacity;
+  const list = () =>
+    button.shadowRoot!.getAnimations().map((a) => `${(a as CSSTransition).transitionProperty}:${a.playState}:${Math.round(Number(a.currentTime))}`);
+  const start = performance.now();
+  await userEvent.hover(control(button));
+  const hovered = Math.round(performance.now() - start);
+  await settleAnimations(button);
+  const settled = Math.round(performance.now() - start);
+  const read = opacity();
+  const running = list();
+  const hover = control(button).matches(':hover');
+  await new Promise((resolve) => {
+    setTimeout(resolve, 600);
+  });
+  const later = opacity();
+  if (read !== '0.08') {
+    console.log('UNSETTLED', index, JSON.stringify({ read, later, hover, running, hovered, settled, events }));
+  }
+  expect([read, later]).toEqual(['0.08', '0.08']);
+});

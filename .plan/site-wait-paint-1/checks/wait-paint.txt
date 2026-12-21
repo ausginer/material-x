@@ -1,0 +1,156 @@
+# Why PK12's row "while the page arrives in parts" fails now and then in WebKit, read by the
+# architect on 2026-12-20 with probes/wait-paint.ts.txt, of a build of main at 31b474145 (it has
+# #857's font wait), in WebKit 27.2, Chromium 158.0.8127.18 and Firefox 159.0, on a 12-thread
+# machine. "Under load" is 16 probes at once, 5 runs each, to stand for CI's parallel workers.
+# Times are in ms from the navigation. attrEnd: the wait ended. late: the indicator was due.
+# firstFrame: the first animation frame. fcp: the first contentful paint. lastPart: the last of the
+# bar's parts was written. dcl: DOMContentLoaded. undisplayed: the row's __undisplayed.
+
+CI. The row failed in run 50638277550 (merge queue of #890 on a6e4a4d18), job 156252589610, with
+"expected 0 to be greater than 0" at picker.node.test.ts:1278, in 1212 ms. It passed in each of the
+other eight runs with a WebKit job since #857 merged (50642333525, 50641971046, 50641447288,
+50637478234, 50637704334, 50634625840, 50633873148, 50630388332), in 1181 ms to 1466 ms. The time
+doesn't tell the two apart.
+
+1. The row's parts, as built.
+
+WebKit, one probe at a time
+  attrEnd 58 late - firstFrame 1002 fcp 1002 lastPart 816 dcl 1007 undisplayed 0
+  attrEnd 35 late - firstFrame 58 fcp 56 lastPart 809 dcl 983 undisplayed 44
+  attrEnd 43 late - firstFrame 77 fcp 75 lastPart 810 dcl 994 undisplayed 44
+  attrEnd 33 late - firstFrame 55 fcp 54 lastPart 810 dcl 920 undisplayed 44
+  attrEnd 52 late - firstFrame 76 fcp 74 lastPart 811 dcl 1013 undisplayed 44
+  attrEnd 47 late - firstFrame 97 fcp 95 lastPart 814 dcl 1062 undisplayed 42
+  attrEnd 66 late - firstFrame 122 fcp 120 lastPart 813 dcl 940 undisplayed 40
+  attrEnd 33 late - firstFrame 58 fcp 56 lastPart 817 dcl 952 undisplayed 45
+  attrEnd 53 late - firstFrame 84 fcp 82 lastPart 810 dcl 975 undisplayed 44
+  attrEnd 50 late - firstFrame 85 fcp 84 lastPart 809 dcl 977 undisplayed 42
+  attrEnd 47 late - firstFrame 92 fcp 91 lastPart 810 dcl 973 undisplayed 44
+  attrEnd 35 late - firstFrame 59 fcp 57 lastPart 808 dcl 1010 undisplayed 44
+
+WebKit under load, as built
+  25 of 80 runs have no undisplayed frame, as the row's failure does
+  attrEnd 248 late - firstFrame 1228 fcp 1222 lastPart 855 dcl 1234 undisplayed 0
+  attrEnd 343 late - firstFrame 1339 fcp 1335 lastPart 863 dcl 1347 undisplayed 0
+  attrEnd 305 late 305 firstFrame 1331 fcp 1325 lastPart 841 dcl 1343 undisplayed 0
+  attrEnd 177 late - firstFrame 1376 fcp 1369 lastPart 837 dcl 1395 undisplayed 0
+  attrEnd 474 late 474 firstFrame 1308 fcp 1290 lastPart 939 dcl 1311 undisplayed 0
+  attrEnd 219 late - firstFrame 1448 fcp 1441 lastPart 828 dcl 1455 undisplayed 0
+  attrEnd 335 late - firstFrame 1348 fcp 1341 lastPart 840 dcl 1356 undisplayed 0
+  attrEnd 267 late - firstFrame 1174 fcp 1167 lastPart 834 dcl 1182 undisplayed 0
+  attrEnd 239 late - firstFrame 1357 fcp 1342 lastPart 837 dcl 1354 undisplayed 0
+  attrEnd 174 late - firstFrame 1396 fcp 1383 lastPart 836 dcl 1395 undisplayed 0
+  attrEnd 240 late - firstFrame 1267 fcp 1262 lastPart 839 dcl 1270 undisplayed 0
+  attrEnd 227 late - firstFrame 1229 fcp 1226 lastPart 825 dcl 1240 undisplayed 0
+  attrEnd 380 late 380 firstFrame 1359 fcp 1347 lastPart 869 dcl 1365 undisplayed 0
+  attrEnd 205 late - firstFrame 1323 fcp 1322 lastPart 830 dcl 1333 undisplayed 0
+  attrEnd 303 late - firstFrame 1268 fcp 1263 lastPart 849 dcl 1277 undisplayed 0
+  attrEnd 252 late - firstFrame 1331 fcp 1324 lastPart 830 dcl 1340 undisplayed 0
+  attrEnd 216 late - firstFrame 1155 fcp 1147 lastPart 848 dcl 1161 undisplayed 0
+  attrEnd 168 late - firstFrame 987 fcp 984 lastPart 825 dcl 993 undisplayed 0
+  attrEnd 159 late - firstFrame 1133 fcp 1129 lastPart 820 dcl 1138 undisplayed 0
+  attrEnd 150 late - firstFrame 972 fcp 966 lastPart 818 dcl 972 undisplayed 0
+  attrEnd 261 late - firstFrame 1212 fcp 1208 lastPart 860 dcl 1225 undisplayed 0
+  attrEnd 136 late - firstFrame 1113 fcp 1109 lastPart 820 dcl 1120 undisplayed 0
+  attrEnd 167 late - firstFrame 1174 fcp 1165 lastPart 851 dcl 1181 undisplayed 0
+  attrEnd 148 late - firstFrame 1163 fcp 1161 lastPart 819 dcl 1179 undisplayed 0
+  attrEnd 232 late - firstFrame 1080 fcp 1067 lastPart 852 dcl 1076 undisplayed 0
+  the runs with the latest attrEnd that have undisplayed frames:
+    attrEnd 349 late - firstFrame 465 fcp 448 lastPart 912 dcl 1240 undisplayed 21
+    attrEnd 294 late - firstFrame 354 fcp 346 lastPart 870 dcl 1252 undisplayed 26
+    attrEnd 268 late - firstFrame 347 fcp 332 lastPart 885 dcl 1238 undisplayed 27
+
+WebKit under load, document.fonts.load resolved at once (the wait ends at its start)
+  0 of 80 runs have no undisplayed frame, as the row's failure does
+  the runs with the latest attrEnd that have undisplayed frames:
+    attrEnd 154 late - firstFrame 396 fcp 380 lastPart 926 dcl 1287 undisplayed 27
+    attrEnd 143 late - firstFrame 486 fcp 471 lastPart 919 dcl 1221 undisplayed 19
+    attrEnd 136 late - firstFrame 326 fcp 315 lastPart 894 dcl 1377 undisplayed 31
+
+WebKit under load, the wait runs and the page stays visible during it
+  0 of 80 runs have no undisplayed frame, as the row's failure does
+  the runs with the latest attrEnd that have undisplayed frames:
+    attrEnd 410 late - firstFrame 389 fcp 483 lastPart 872 dcl 1325 undisplayed 19
+    attrEnd 343 late - firstFrame 342 fcp 346 lastPart 867 dcl 1175 undisplayed 22
+    attrEnd 342 late - firstFrame 341 fcp 340 lastPart 846 dcl 1097 undisplayed 25
+
+In each WebKit run with no undisplayed frame, the wait had ended long before the last part and before
+any frame, and the first frame and the first contentful paint come only just before DOMContentLoaded,
+after the last part. Where late equals attrEnd, the indicator was due as the wait ended, and no frame
+drew it. Without the wait's hiding no run fails, with the same fonts and the same load.
+
+2. The row's parts, one probe at a time, with the font files answered late.
+
+webkit, fonts answered 100 ms late
+  attrEnd 154 late - firstFrame 936 fcp 934 lastPart 822 dcl 939 undisplayed 0
+  attrEnd 159 late - firstFrame 932 fcp 931 lastPart 812 dcl 935 undisplayed 0
+  attrEnd 137 late - firstFrame 956 fcp 954 lastPart 816 dcl 961 undisplayed 0
+  attrEnd 136 late - firstFrame 930 fcp 929 lastPart 809 dcl 932 undisplayed 0
+
+webkit, fonts answered 400 ms late
+  attrEnd 474 late 220 firstFrame 224 fcp 479 lastPart 819 dcl 924 undisplayed 20
+  attrEnd 471 late 214 firstFrame 220 fcp 474 lastPart 814 dcl 916 undisplayed 21
+  attrEnd 464 late 211 firstFrame 214 fcp 467 lastPart 807 dcl 914 undisplayed 21
+  attrEnd 441 late 214 firstFrame 222 fcp 462 lastPart 811 dcl 942 undisplayed 21
+
+chromium, fonts answered 100 ms late
+  attrEnd 204 late - firstFrame 137 fcp 228 lastPart 822 dcl 863 undisplayed 37
+  attrEnd 154 late - firstFrame 132 fcp 176 lastPart 812 dcl 852 undisplayed 40
+  attrEnd 140 late - firstFrame 166 fcp 188 lastPart 814 dcl 870 undisplayed 41
+  attrEnd 198 late - firstFrame 161 fcp 224 lastPart 820 dcl 884 undisplayed 38
+
+chromium, fonts answered 400 ms late
+  attrEnd 505 late 272 firstFrame 197 fcp 288 lastPart 841 dcl 944 undisplayed 21
+  attrEnd 448 late 233 firstFrame 146 fcp 240 lastPart 823 dcl 890 undisplayed 23
+  attrEnd 439 late 229 firstFrame 140 fcp 236 lastPart 812 dcl 894 undisplayed 22
+  attrEnd 444 late 227 firstFrame 141 fcp 236 lastPart 812 dcl 899 undisplayed 23
+
+firefox, fonts answered 100 ms late
+  attrEnd 697 late 622 firstFrame 510 fcp 712 lastPart 976 dcl 1065 undisplayed 17
+  attrEnd 257 late 225 firstFrame 71 fcp 274 lastPart 813 dcl 858 undisplayed 33
+  attrEnd 249 late 223 firstFrame 53 fcp 259 lastPart 811 dcl 861 undisplayed 34
+  attrEnd 255 late 225 firstFrame 61 fcp 264 lastPart 816 dcl 881 undisplayed 34
+
+firefox, fonts answered 400 ms late
+  attrEnd 1176 late 500 firstFrame 396 fcp 1176 lastPart 940 dcl 969 undisplayed 0
+  attrEnd 850 late 225 firstFrame 59 fcp 877 lastPart 813 dcl 879 undisplayed 0
+  attrEnd 859 late 226 firstFrame 48 fcp 873 lastPart 819 dcl 883 undisplayed 0
+  attrEnd 868 late 221 firstFrame 60 fcp 886 lastPart 813 dcl 867 undisplayed 0
+
+With the fonts 100 ms late, the wait ends after WebKit has read the page and before it has drawn any
+frame, and WebKit draws nothing until the page has arrived, in each run. With 400 ms, the indicator is
+drawn first, and WebKit then draws the page as it arrives. Chromium draws it as it arrives in both.
+In Firefox with 400 ms the wait itself ended after the last part, so no frame outside the wait had a
+part of the controls, which is the wait doing what it should.
+
+3. Home's whole <main> at once, and the rest of the HTML 700 ms later (restSent), one probe at a time.
+
+webkit, fonts answered 0 ms late
+  attrEnd 87 late - fcp 121 firstFrame 126 restSent 1423 dcl 1419
+  attrEnd 61 late - fcp 231 firstFrame 232 restSent 1408 dcl 1407
+  attrEnd 34 late - fcp 158 firstFrame 159 restSent 1406 dcl 1406
+  attrEnd 31 late - fcp 142 firstFrame 143 restSent 1405 dcl 1404
+
+webkit, fonts answered 100 ms late
+  attrEnd 249 late - fcp 1415 firstFrame 1418 restSent 1415 dcl 1413
+  attrEnd 185 late - fcp 1411 firstFrame 1411 restSent 1406 dcl 1406
+  attrEnd 186 late - fcp 1409 firstFrame 1409 restSent 1406 dcl 1406
+  attrEnd 234 late - fcp 1408 firstFrame 1408 restSent 1405 dcl 1405
+
+webkit, fonts answered 400 ms late
+  attrEnd 575 late 221 fcp 583 firstFrame 223 restSent 1414 dcl 1413
+  attrEnd 442 late 213 fcp 556 firstFrame 215 restSent 1406 dcl 1406
+  attrEnd 610 late 211 fcp 619 firstFrame 213 restSent 1406 dcl 1406
+  attrEnd 445 late 212 fcp 546 firstFrame 214 restSent 1405 dcl 1405
+
+chromium, fonts answered 100 ms late
+  attrEnd 217 late - fcp 240 firstFrame 143 restSent 1414 dcl 1417
+  attrEnd 135 late - fcp 204 firstFrame 135 restSent 1410 dcl 1411
+  attrEnd 171 late - fcp 196 firstFrame 130 restSent 1407 dcl 1408
+  attrEnd 191 late - fcp 232 firstFrame 128 restSent 1407 dcl 1409
+
+firefox, fonts answered 100 ms late
+  attrEnd 639 late 450 fcp 653 firstFrame 315 restSent 1456 dcl 1453
+  attrEnd 262 late 227 fcp 274 firstFrame 79 restSent 1412 dcl 1409
+  attrEnd 259 late 225 fcp 286 firstFrame 70 restSent 1413 dcl 1413
+  attrEnd 254 late 225 fcp 274 firstFrame 60 restSent 1413 dcl 1413

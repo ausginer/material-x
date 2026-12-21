@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
+import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/list/list-item.ts';
 import '../src/list/sortable-list.ts';
@@ -10,6 +11,8 @@ import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
 import { nextFrame } from './browser.ts';
 
 // PC-T11 (`repo:RD-126` properties 3 and 4): every sequence of one to three
@@ -142,7 +145,37 @@ const LINKS: readonly Link[] = [
       (parent as HTMLInputElement).value = 'x';
     },
   },
+  ...(['mx-docked-toolbar', 'mx-floating-toolbar'] as const).map(
+    (tag): Link => ({
+      name: `the ${tag} and its buttons`,
+      parents: {
+        A: `<${tag}><mx-icon-button aria-label="X"></mx-icon-button><mx-icon-button aria-label="A"></mx-icon-button></${tag}>`,
+        B: `<${tag}><mx-icon-button aria-label="B"></mx-icon-button></${tag}>`,
+        C: `<${tag}><mx-icon-button aria-label="C"></mx-icon-button></${tag}>`,
+      },
+      n: '<mx-icon-button aria-label="N"></mx-icon-button>',
+      observe: tabIndexOf,
+      // A held button is its toolbar's one tab stop when no other button of
+      // the toolbar is one, and a button that no toolbar holds is its own.
+      expected: ({ parents, x }, holder) => {
+        if (holder === null) {
+          return null;
+        }
+
+        const others = [...parents[holder].children].filter(
+          (element) => element !== x && tabIndexOf(element) === null,
+        );
+
+        return others.length > 0 ? '-1' : null;
+      },
+    }),
+  ),
 ];
+
+/** The tab index attribute of a button's control. */
+function tabIndexOf(button: Element): string | null {
+  return button.shadowRoot!.querySelector('.host')!.getAttribute('tabindex');
+}
 
 const OPERATIONS: readonly Operation[] = [
   'into A',

@@ -137,6 +137,15 @@ export function serializePrerendered(tag: string, attributes = ''): string {
   return html;
 }
 
+/**
+ * The keys that put the caret at the end of a text control that holds `value`,
+ * on one line, from any caret or selection. End doesn't: on macOS it scrolls
+ * and moves no caret.
+ */
+export function keysToEndOf(value: string): string {
+  return '{ArrowRight}'.repeat(value.length);
+}
+
 /** The control of an element's root: its `<input>` or `<textarea>`. */
 export function control(
   element: Element,

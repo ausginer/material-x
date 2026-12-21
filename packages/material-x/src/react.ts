@@ -280,6 +280,18 @@ import type {
   TextFieldEvents,
   TextFieldProperties,
 } from './text-field/TextFieldCore.ts';
+import type DockedToolbar from './toolbar/docked-toolbar.ts';
+import type {
+  DockedToolbarCSSProperties,
+  DockedToolbarEvents,
+  DockedToolbarProperties,
+} from './toolbar/docked-toolbar.ts';
+import type FloatingToolbar from './toolbar/floating-toolbar.ts';
+import type {
+  FloatingToolbarCSSProperties,
+  FloatingToolbarEvents,
+  FloatingToolbarProperties,
+} from './toolbar/floating-toolbar.ts';
 import type RichTooltip from './tooltip/rich-tooltip.ts';
 import type {
   RichTooltipCSSProperties,
@@ -493,6 +505,18 @@ type LinkTabsJSX = JSXWrapper<LinkTabs, LinkTabsProperties, LinkTabsEvents>;
 
 type LinkTabJSX = JSXWrapper<LinkTab, LinkTabProperties, LinkTabEvents>;
 
+type DockedToolbarJSX = JSXWrapper<
+  DockedToolbar,
+  DockedToolbarProperties,
+  DockedToolbarEvents
+>;
+
+type FloatingToolbarJSX = JSXWrapper<
+  FloatingToolbar,
+  FloatingToolbarProperties,
+  FloatingToolbarEvents
+>;
+
 type TooltipJSX = JSXWrapper<Tooltip, TooltipProperties, TooltipEvents>;
 type RichTooltipJSX = JSXWrapper<
   RichTooltip,
@@ -557,6 +581,8 @@ declare module 'react' {
       'mx-link-tab': LinkTabJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
+      'mx-docked-toolbar': DockedToolbarJSX;
+      'mx-floating-toolbar': FloatingToolbarJSX;
       'mx-tooltip': TooltipJSX;
       'mx-rich-tooltip': RichTooltipJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -606,6 +632,8 @@ declare module 'react' {
       LinkTabsCSSProperties,
       LinkTabCSSProperties,
       TextFieldCSSProperties,
+      DockedToolbarCSSProperties,
+      FloatingToolbarCSSProperties,
       TooltipCSSProperties,
       RichTooltipCSSProperties,
       TopAppBarCSSProperties {}

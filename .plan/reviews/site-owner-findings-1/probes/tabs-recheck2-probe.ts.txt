@@ -1,0 +1,100 @@
+// #884's second recheck: node <this file> chromium|firefox|webkit inside|script|sheet|stale [png]
+// MG and MI, the reviewer's mutations, for the runner of ../../../site-owner-findings-1/probes/tabs-rd202-mutations.js.txt:
+// [["MG recheck-1's rule alone, keyed on the first section",[["ASTRO","    <style\n      is:inline\n      set:html=\"@media screen and (scripting:enabled){.section-bar{opacity:0}}\"\n    />\n",""],["SB","  (\n    rule.previousElementSibling!.previousElementSibling as HTMLStyleElement\n  ).sheet!.disabled = true;\n",""],["CSS","    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);\n  }\n}","    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);\n  }\n\n  .section-bar:not(:has(+ style + script + *)) {\n    opacity: 0;\n  }\n}"]]],["MI a later run restores the hold: Back, Forward and an address change enable the hold's sheet",[["SB","  const followAddress = () => {\n    const isNew = history.state === null;\n","  const followAddress = () => {\n    const isNew = history.state === null;\n    (rule.previousElementSibling!.previousElementSibling as HTMLStyleElement).sheet!.disabled = false;\n"]]]]
+
+// Recheck probe for #884 at da408b93a (#852 r3): node probe.ts <engine> <mode>
+import { createRequire } from 'node:module';
+import { serveSite } from '<repo>/packages/site/tests/support/serve.ts';
+const require = createRequire('<repo>/packages/site/package.json');
+const pw = require('playwright');
+const DIST = '<repo>/packages/site/dist';
+const [engine, mode, shot] = process.argv.slice(2);
+const browser = await pw[engine].launch();
+const log = (...a) => console.log(a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '));
+const recorder = () => {
+  const frames = [];
+  const vis = (e) => e?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ?? false;
+  const record = () => {
+    const bar = document.querySelector('.section-bar');
+    const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+    const stage = document.getElementById('playground') ? 'after' : document.querySelector('.section-bar + style + script') ? 'inside' : bar ? 'tabs' : 'before';
+    frames.push([stage, document.readyState === 'loading' ? 'loading' : 'parsed',
+      'shown ' + [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none' && vis(s)).map((s) => s.id).join(),
+      'bar ' + (bar ? getComputedStyle(bar).opacity + (vis(bar) && tabs.some((t) => vis(t.shadowRoot?.querySelector('a'))) ? ' drawn' : ' hidden') : '-'),
+      'marked ' + tabs.filter((t) => vis(t.shadowRoot?.querySelector('.indicator'))).map((t) => t.getAttribute('href')).join(),
+      'current ' + tabs.filter((t) => t.hasAttribute('aria-current')).map((t) => t.getAttribute('href')).join()].join('|'));
+    requestAnimationFrame(record);
+  };
+  Object.defineProperty(window, '__frames', { value: frames });
+  requestAnimationFrame(record);
+};
+const runs = (f) => { const r = []; for (const k of f) { if (r.length && r.at(-1)[0] === k) r.at(-1)[1]++; else r.push([k, 1]); } return r.map(([k, n]) => k + ' x' + n).join(' ; '); };
+async function open(site, script, path, { record = true, media = 'screen' } = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  await context.route(({ origin }) => origin !== new URL(site.url).origin, (r) => r.abort());
+  if (script !== 'served') await context.route(/\/_astro\/.*\.js$/u, async (r) => { if (script === 'refused') await r.abort(); });
+  if (record) await context.addInitScript(recorder);
+  const page = await context.newPage();
+  await page.emulateMedia({ media });
+  await page.goto(site.url + path, { waitUntil: 'commit' });
+  return page;
+}
+// A wrong frame: a drawn bar whose marked tab isn't the shown section's, or over no section with a tab other than the address's.
+const wrong = (f, tab) => f.filter((k) => { const [, , s, b, m] = k.split('|'); if (!b.endsWith('drawn')) return false; const shown = s.slice(6); const marked = m.slice(7); return shown ? marked !== '#' + shown : marked !== '' && marked !== tab; });
+
+if (mode === 'inside') {
+  // recheck-1: one pause of 400ms after the Playground heading.
+  const site = await serveSite(DIST, undefined, { splitPage: (h) => { const n = h.indexOf('id="playground-title"'); return [h.indexOf('>', h.indexOf('</', n)) + 1]; }, pause: 400 });
+  for (const hash of ['', '#playground', '#playground-title']) for (const script of ['held', 'served']) {
+    const page = await open(site, script, 'components/buttons/' + hash);
+    await page.waitForTimeout(1500);
+    const f = await page.evaluate(() => window.__frames);
+    const gap = f.filter((k) => k.includes('shown playground') && k.includes('hidden'));
+    log('inside', JSON.stringify(hash), script, 'frames with Playground shown and the bar hidden:', gap.length, '| wrong:', wrong(f, '#playground').length, '|', runs(f));
+    await page.context().close();
+  }
+  await site.close();
+}
+if (mode === 'script') {
+  // RD-202 property 1: a pause of 1500ms in the middle of the section bar's script, and wrong frames after it.
+  const site = await serveSite(DIST, undefined, { splitPage: (h) => { const s = h.indexOf('<script', h.indexOf('</mx-link-tabs>')); const e = h.indexOf('</script>', s); return [Math.round((s + e) / 2)]; }, pause: 1500 });
+  for (const [hash, tab] of [['', '#playground'], ['#tokens', '#tokens'], ['#accessibility-title', '#accessibility'], ['#no-such-id', '#playground']]) for (const script of ['held', 'refused', 'served']) {
+    const page = await open(site, script, 'components/buttons/' + hash);
+    await page.waitForTimeout(2300);
+    const f = await page.evaluate(() => window.__frames);
+    const early = f.filter((k) => !k.startsWith('after') && k.includes(' drawn'));
+    log('script', JSON.stringify(hash), script, 'inside:', f.filter((k) => k.startsWith('inside')).length, '| bar drawn before the script ran:', early.length, '| wrong:', wrong(f, tab).length, '|', runs(f));
+    await page.context().close();
+  }
+  await site.close();
+}
+if (mode === 'sheet') {
+  // RD-202 property 2: the hold's element keeps its text, its sheet is disabled, and no later run enables it.
+  const site = await serveSite(DIST);
+  for (const script of ['held', 'served']) {
+    const page = await open(site, script, 'components/buttons/', { record: false });
+    await page.waitForSelector('#accessibility', { state: 'attached' });
+    await page.waitForTimeout(600);
+    const read = () => page.evaluate(() => { const s = document.querySelector('.section-bar').previousElementSibling; return { text: s.textContent, disabled: s.sheet.disabled, opacity: getComputedStyle(document.querySelector('.section-bar')).opacity }; });
+    const steps = { load: await read() };
+    await page.locator('.section-bar mx-link-tab[href="#tokens"] a').click({ force: true }); await page.waitForTimeout(300); steps.press = await read();
+    await page.goBack({ waitUntil: 'commit' }); await page.waitForTimeout(300); steps.back = await read();
+    await page.goForward({ waitUntil: 'commit' }); await page.waitForTimeout(300); steps.forward = await read();
+    await page.evaluate(() => { location.hash = '#accessibility-title'; }); await page.waitForTimeout(300); steps.address = await read();
+    log('sheet', script, steps);
+    await page.context().close();
+  }
+  await site.close();
+}
+if (mode === 'stale') {
+  // recheck-1 without any script of the probe's: a 3s pause after the Playground heading, read at 1.2s.
+  const site = await serveSite(DIST, undefined, { splitPage: (h) => { const n = h.indexOf('id="playground-title"'); return [h.indexOf('>', h.indexOf('</', n)) + 1]; }, pause: 3000 });
+  const page = await open(site, 'served', 'components/buttons/', { record: false });
+  await page.waitForTimeout(1200);
+  const r = await page.evaluate(() => { const bar = document.querySelector('.section-bar'); bar.scrollIntoView({ block: 'center' }); return { readyState: document.readyState, heading: !!document.getElementById('playground-title'), opacity: getComputedStyle(bar).opacity }; });
+  if (shot) await page.screenshot({ path: shot, timeout: 1500 }).catch((e) => log('no screenshot', String(e).slice(0, 60)));
+  log('stale', r);
+  await page.context().close();
+  await site.close();
+}
+await browser.close();

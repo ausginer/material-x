@@ -33,7 +33,7 @@ type Member = ControlledElement & Checkable & Valuable & Disableable;
  * Only the switch buttons, which are checkable, give one.
  */
 function canTakeTabStop(element: Element): element is Member {
-  return !!groupMembers.get(element)?.setTabStop;
+  return !!groupMembers.get(element)?.isCheckable;
 }
 
 const ConnectedButtonGroupConstructor: Composed<
@@ -100,7 +100,7 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       // the tab stop only to a member that it holds.
       applyTabStop(member, isTabStop) {
         if (members.includes(member)) {
-          groupMembers.get(member)!.setTabStop!(isTabStop);
+          groupMembers.get(member)!.setTabStop(isTabStop);
         }
       },
     });

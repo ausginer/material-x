@@ -1,0 +1,115 @@
+# #852 r4's witness (CC4 in packages/site/tests/rows/components.node.test.ts) on the merge 1fab311df of main at
+# 2174350cd, which has the <link rel="expect"> of #894. Read 2026-12-21 by the implementer on repo/site-tabs-1, in slot
+# e, while other slots ran tests. The rows are #852 r3's 60 and the 2 that r4 asks for. The rows that serve the page in
+# parts serve it without the link. Runner and config: ../probes/tabs-rd202-mutations.js.txt, whose mutations these are,
+# but for MI, the reviewer's: ../../reviews/site-owner-findings-1/probes/tabs-recheck2-probe.ts.txt. After these runs
+# only a comment of the rows changed.
+#
+# In Chromium, Firefox and WebKit: unmutated, MA, ME and M8.
+
+B0 unmutated [chromium] passed 62, failed 0
+B0 unmutated [firefox] passed 62, failed 0
+B0 unmutated [webkit] passed 62, failed 0
+MA no marker write [chromium] passed 45, failed 17
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script held
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served
+MA no marker write [firefox] passed 45, failed 17
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script held
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served
+MA no marker write [webkit] passed 45, failed 17
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script held
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served
+ME the section shown before its tab while the element arrives [chromium] passed 62, failed 0
+ME the section shown before its tab while the element arrives [firefox] passed 62, failed 0
+ME the section shown before its tab while the element arrives [webkit] passed 57, failed 5
+  should draw as selected only the tab of the section shown in each frame of a load of #playground-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+M8 the first section as the fallback while the page parses [chromium] passed 57, failed 5
+  should draw no other section while the page of #tokens arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script refused
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served
+M8 the first section as the fallback while the page parses [firefox] passed 59, failed 3
+  should draw no other section while the page of #tokens arrives in parts, with the script held
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script held
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+M8 the first section as the fallback while the page parses [webkit] passed 60, failed 2
+  should draw no other section while the page of #tokens arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script refused
+
+# In Chromium alone: M1, M2, MC, MF and MI.
+
+M1 the tabs drawn once the parser has added the section bar's script (cf0c8e0a3's rule alone) [chromium] passed 56, failed 6
+  should draw no tab while the page of the bare address stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script held
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script held
+  should draw no tab while the page of the bare address stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused
+  should draw no tab while the page of the bare address stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served
+  should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served
+M2 the hold also without scripts and in print [chromium] passed 60, failed 2
+  should draw the tabs with scripts disabled (`repo:RD-202` property 1)
+  should draw the tabs in print while the page stalls inside the section bar's script (`repo:RD-202` property 1)
+MC the tabs as built while the element isn't parsed [chromium] passed 59, failed 3
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+MF no observer [chromium] passed 56, failed 6
+  should draw as selected only the tab of the section shown in each frame of a load of #playground-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+  should draw as selected only the tab of the section shown in each frame of a load of #playground-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused
+  should draw as selected only the tab of the section shown in each frame of a load of #playground-title that arrives in parts, with the script served
+  should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+MI a later run restores the hold: Back, Forward and an address change enable the hold's sheet [chromium] passed 60, failed 2
+  should draw the tabs, and as selected only the tab of the section shown, after each step of Back and Forward (`repo:RD-202` property 2)
+  should draw the tabs, and as selected only the tab of the section shown, after the address changes on the page to that of an element in a section (`repo:RD-202` property 2)
+rebuilt unmutated: exit 0

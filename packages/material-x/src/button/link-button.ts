@@ -1,3 +1,4 @@
+import { setAttribute } from '@ydinjs/core/attribute.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -41,7 +42,8 @@ const LinkButtonConstructor: Composed<
  * styling.
  *
  * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Visual style
- * variant. Without the attribute, `filled`.
+ * variant. Without the attribute, `filled`. In a toolbar, without the
+ * attribute or a button group's color, the toolbar's colors.
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,
@@ -78,13 +80,36 @@ export default class LinkButton extends LinkButtonConstructor {
     const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
     useLinkable(this, anchor);
 
-    const setDisabled = useDisableableLinkable(this, anchor);
+    const setLinkDisabled = useDisableableLinkable(this, anchor);
+    // A disabled link has no `href` and no `tabindex`, so it can't take
+    // focus. The tab stop that its parent gives it while it is disabled, or
+    // gives back when it leaves that parent, is written when it is enabled.
+    let isDisabled = false;
+    let isTabStop = true;
+    const writeTabStop = () => {
+      setAttribute(anchor, 'tabindex', isTabStop ? null : '-1');
+    };
 
     useButtonBehavior(
       this,
       anchor,
       root.querySelector<HTMLElement>('.ripple')!,
-      setDisabled,
+      (disabled) => {
+        isDisabled = disabled;
+        setLinkDisabled(disabled);
+
+        if (!disabled) {
+          writeTabStop();
+        }
+      },
+      undefined,
+      (tabStop) => {
+        isTabStop = tabStop;
+
+        if (!isDisabled) {
+          writeTabStop();
+        }
+      },
     );
   }
 }

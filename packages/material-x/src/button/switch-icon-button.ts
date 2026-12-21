@@ -40,7 +40,8 @@ const SwitchIconButtonConstructor: Composed<
  * semantics.
  *
  * @attr {"filled"|"outlined"|"elevated"|"tonal"|"standard"} color - Visual
- * style variant. Without the attribute, `filled`.
+ * style variant. Without the attribute, `filled`. In a toolbar, without the
+ * attribute or a button group's color, the toolbar's colors.
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,

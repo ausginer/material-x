@@ -16,9 +16,11 @@ import {
   type ComponentPage,
 } from '../../components/pages.ts';
 import { ABSENT } from '../../components/playground-values.ts';
+import { setUpSectionBar } from '../../components/section-bar.ts';
 import { formatSize } from '../../components/sizes.ts';
 import Page from '../../layouts/Page.astro';
 import { url } from '../../site.ts';
+import { MARKER } from '../../snapshot/page.ts';
 import { markdownPath, pagePath, readSpecCopy } from '../../spec/copy.ts';
 import '../../styles/components.styles.css';
 import '../../styles/spec.styles.css';
@@ -145,6 +147,10 @@ const valueOf = (attribute: string) =>
         </mx-link-button>
       </div>
     </mx-card>
+    <style
+      is:inline
+      set:html="@media screen and (scripting:enabled){.section-bar{opacity:0}}"
+    />
     <mx-link-tabs class="section-bar" layout="scrollable" aria-label="Sections">
       {sections.map(({ id, title }, index) => (
         <mx-link-tab
@@ -156,6 +162,11 @@ const valueOf = (attribute: string) =>
         </mx-link-tab>
       ))}
     </mx-link-tabs>
+    <style is:inline set:html={`#${sections[0]!.id}{display:block}`} />
+    <script
+      is:inline
+      set:html={`(${setUpSectionBar.toString()})(${JSON.stringify(MARKER)})`}
+    />
     <section
       id="playground"
       class="component-section"
