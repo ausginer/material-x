@@ -1,6 +1,6 @@
 # `/spec/`'s toolbar is a material-x toolbar
 
-**Status: decided as [`repo:RD-212`](../decisions/RD-212.md) and [`repo:RD-213`](../decisions/RD-213.md). Ready for an implementer. One question is open for the owner, [Q1](../decisions/RD-212.md#q1--which-colours-do-the-toolbars-buttons-have), the buttons' colours, and it holds nothing up: until the answer, the implementer builds (a), today's colours.** Written by the architect on 2026-12-21, on the coordinator's task for #891, on `repo/site-spec-toolbar-1` from `main` at `7183c64d7`. Where the decisions and this plan differ, the decisions govern. Size: medium.
+**Status: decided as [`repo:RD-212`](../decisions/RD-212.md) and [`repo:RD-213`](../decisions/RD-213.md). Implemented by #915. The owner answered [Q1](../decisions/RD-212.md#q1-answered), the buttons' colours, with (b), and no question is open.** Written by the architect on 2026-12-21, on the coordinator's task for #891, on `repo/site-spec-toolbar-1` from `main` at `7183c64d7`. Where the decisions and this plan differ, the decisions govern. Size: medium.
 
 ## What a visitor sees change
 
@@ -11,9 +11,9 @@ On each page of the spec copy, and not on `/spec/` itself:
 - **In a narrow article the controls still wrap,** onto the same rows as today at each width that was read.
 - **Tab stops at two places in the toolbar, not four:** at the view choice, and at the actions, where the arrow keys move between _Copy as Markdown_, the download and _Original_.
 - **With scripts off,** Tab still reaches the download and _Original_. On the component pages it now reaches every link of the section bar, where it reached one.
-- **The colours** stay with Q1's (a), and change with (b).
+- **The colours** are Material's toolbar colours: the chosen view is pale green, _Copy as Markdown_ is dark green, and the download and _Original_ are grey.
 
-[Today](checks/today-1280.png), [with (a)](checks/colours-a-1280.png) and [with (b)](checks/colours-b-1280.png), at 1280px.
+[Today](checks/today-1280.png) and [with the unit](checks/unit-1280.png), at 1280px. Q1's other option was [(a)](checks/colours-a-1280.png).
 
 ## Readings
 
@@ -51,7 +51,13 @@ The rows of SP8, SP9, SP13, #838 and #850 pass unedited.
 
 **The colours** have no row. They are the attributes that Q1 names, and material-x's own rows read what each one draws.
 
-**Witnesses,** each a mutation that fails its row alone: the `<div>` in place of the toolbar (TB1); the toolbar without wrapping, and the choice without the space after it (TB2); each action in an element of its own (TB3); the serializer's rule removed (TB4). TB5's witness is a rule of the page that gives the undefined toolbar another padding, `mx-docked-toolbar:not(:defined)`. The toolbar's import removed from the entry fails TB1.
+**Witnesses,** each a mutation that fails the row it names:
+
+- **Alone:** the toolbar without wrapping, and the choice without the space after it (TB2); the serializer's rule removed (TB4); a rule of the page that gives the undefined toolbar another padding, `mx-docked-toolbar:not(:defined)` (TB5).
+- **With other rows:** the `<div>` in place of the toolbar (TB1), and each action in an element of its own (TB3).
+- **The build in place of a row:** with the toolbar's import removed from the entry, the snapshot refuses the build, because the toolbar is still undefined.
+
+The [ruling](#ruling-on-the-witnesses-2026-12-21) says why, and what the feature proof adds.
 
 **Tab and links.** An engine may skip links on Tab by its own setting. TB4 then uses the key that reaches links there. The WebKit build that the site's rows use reached them with Tab in the probe.
 
@@ -74,6 +80,17 @@ The report gives, and sets no ceiling (`documentation.md` §7): the HTML of `com
 - a rule of the page can't give the toolbar `RD-212` property 3 without reaching into its shadow tree;
 - `RD-213`'s rule makes a row of the snapshot fail that passes without it;
 - a link of a serialized root needs `tabindex="-1"` for another reason than a container's one tab stop.
+
+## Ruling on the witnesses, 2026-12-21
+
+By the architect, on the two differences that the [report](site-spec-toolbar-report.md#witnesses) names, read at `73416c1f0`. **The plan's statement was wrong and is changed above. The unit owes nothing.** The statement said that each mutation _"fails its row alone"_, and that _"The toolbar's import removed from the entry fails TB1"_.
+
+- **A witness shows that a row fails when its property is broken.** TB1 and TB3 do. That no other row fails with it isn't required, and here it can't be expected:
+  - The `<div>` removes the element whose layout, keys and upgrade TB2, TB3 and TB4 read.
+  - The page's own part in TB3's property is that the actions are the toolbar's own children, which TB1 reads too. The rest of the property is material-x's, and its rows are there.
+- **The import has a stronger guard than TB1.** The snapshot fails the build and names the element and each page, so the defect can't reach a row or a deploy. A row for it would repeat that check.
+
+**The feature proof adds one mutation:** the toolbar's `aria-label` removed. No mutation read the names of `RD-212` property 1 by themselves. By its source, TB1's accessibility row compares both names exactly, so it should fail, and the other rows should pass. If it passes, that is a finding.
 
 ## Found on the way
 
