@@ -1,0 +1,27 @@
+// The open page's load: a control for probe.ts, which runs no route.
+import { createRequire } from 'node:module';
+const [serve, site] = process.argv.slice(2) as [string, string];
+const { serveSite } = await import(serve);
+const playwright = createRequire(site + '/package.json')('playwright');
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+  for (const fails of [false, true]) for (const routed of [false, true]) {
+    const context = await browser.newContext();
+    if (routed) await context.route(({ hostname, protocol }: URL) => protocol.startsWith('http') && hostname !== '127.0.0.1', (r: any) => r.abort('blockedbyclient'));
+    const page = await context.newPage();
+    const open: Set<string> = new Set();
+    page.on('request', (r: any) => open.add(r.url()));
+    page.on('requestfinished', (r: any) => open.delete(r.url()));
+    let failed = '';
+    page.on('requestfailed', (r: any) => { open.delete(r.url()); if (r.isNavigationRequest()) failed = r.failure()?.errorText; });
+    const server = await serveSite(site + '/dist', undefined, {
+      isWithoutExpect: true, splitPage: (html: string) => [html.indexOf('<section class="recolour"')],
+      pause: async (part: number) => { await new Promise((r) => setTimeout(r, 500)); if (fails && part === 0) throw new Error('gone'); },
+    });
+    const start = Date.now();
+    const result = await page.goto(server.url, { timeout: 5000 }).then((r: any) => 'goto ' + r.status(), (e: any) => 'goto: ' + e.message.split('\n')[0]);
+    console.log(engine, fails ? 'pause rejects' : 'whole page', routed ? 'other origins refused' : 'no route', '|', result, 'after', Date.now() - start, 'ms | page request failed:', failed || 'no', '| still open:', [...open].map((u) => u.slice(0, 80)).join(' ') || 'none');
+    await context.close(); await server.close();
+  }
+  await browser.close();
+}

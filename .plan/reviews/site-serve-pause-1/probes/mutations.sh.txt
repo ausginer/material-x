@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# The mutations of serve.ts against serve.node.test.ts, one engine at a time.
+set -u
+cd "$1/packages/site"
+for engine in chromium firefox webkit; do
+  for m in none no-repair end-not-cut no-return cut-all end-all; do
+    echo "=== $engine, $m"
+    SITE_ENGINE=$engine MUTATION=$m NO_COLOR=1 aube exec -- vitest run -c "$2/mut.config.ts" 2>&1 | grep -E '^ applied|^ +(×|✓|Tests|Errors|Test Files)|^(AssertionError|Error|TypeError|Caused by)|promise resolved|HEADERS_SENT' 
+    echo "exit ${PIPESTATUS[0]}"
+  done
+done

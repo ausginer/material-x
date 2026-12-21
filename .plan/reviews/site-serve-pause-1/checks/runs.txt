@@ -1,0 +1,230 @@
+# The feature proof's runs for #906 at 9b1f29ea9, in slot i, on 2026-12-21. Other slots were running tests on
+# the same machine.
+
+1. The files whose rows give the server a pause or a hold, and the new file, unmutated, in Chromium, against a
+   fresh build: aube exec just test with the five files, in packages/site.
+
+vitest run -c vitest.config.ts tests/rows/serve.node.test.ts tests/rows/home.node.test.ts tests/rows/picker.node.test.ts tests/rows/page-change.node.test.ts tests/rows/fonts.node.test.ts
+
+ RUN  v5.1.0 <repo>/packages/site
+
+
+ Test Files  5 passed (5)
+      Tests  169 passed (169)
+   Start at  17:18:46
+   Duration  245.33s (tests 98%, import 2%)
+
+2. The mutations of serve.ts against serve.node.test.ts, on that build, with a row's limit at 5 s.
+   probes/mutations.sh.txt, with probes/mutations.config.ts.txt. The rows start no browser, so an engine's
+   name here is only the project's SITE_ENGINE.
+   "applied" gives the length of serve.ts before and after the mutation.
+     no-repair    without the new branch, as at 2174350cd
+     end-not-cut  response.end() in place of response.destroy()
+     no-return    without the return after the cut
+     cut-all      each failed answer is cut
+     end-all      each failed answer is ended
+   A first batch is void: Vitest's file cache gave each run the first run's serve.ts, and all of them passed.
+   This one runs with fsModuleCache off.
+
+=== chromium, none
+ applied: none, 4987 to 4987 characters
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+exit 0
+=== chromium, no-repair
+ applied: no-repair, 4987 to 4763 characters
+     × should cut a page whose pause rejects after its first part 5006ms
+Error: Test timed out in 5000ms.
+Error: Cannot write headers after they are sent to the client
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+     Errors  1 error
+exit 1
+=== chromium, end-not-cut
+ applied: end-not-cut, 4987 to 4983 characters
+     × should cut a page whose pause rejects after its first part 43ms
+AssertionError: promise resolved "{ done: true, value: undefined }" instead of rejecting
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+exit 1
+=== chromium, no-return
+ applied: no-return, 4987 to 4969 characters
+Error: Cannot write headers after they are sent to the client
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  1 error
+exit 1
+=== chromium, cut-all
+ applied: cut-all, 4987 to 4975 characters
+     × should answer a missing file with 404 and the site's 404.html 4ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 3ms
+TypeError: fetch failed
+Caused by: SocketError: other side closed
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+exit 1
+=== chromium, end-all
+ applied: end-all, 4987 to 4971 characters
+     × should cut a page whose pause rejects after its first part 76ms
+     × should answer a missing file with 404 and the site's 404.html 26ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 15ms
+AssertionError: promise resolved "{ done: true, value: undefined }" instead of rejecting
+AssertionError: expected [ 200, '' ] to deeply equal [ 404, …(1) ]
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+AssertionError: expected [ 200, '' ] to deeply equal [ 404, …(1) ]
+exit 1
+=== firefox, none
+ applied: none, 4987 to 4987 characters
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+exit 0
+=== firefox, no-repair
+ applied: no-repair, 4987 to 4763 characters
+     × should cut a page whose pause rejects after its first part 5034ms
+Error: Test timed out in 5000ms.
+Error: Cannot write headers after they are sent to the client
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+     Errors  1 error
+exit 1
+=== firefox, end-not-cut
+ applied: end-not-cut, 4987 to 4983 characters
+     × should cut a page whose pause rejects after its first part 81ms
+AssertionError: promise resolved "{ done: true, value: undefined }" instead of rejecting
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+exit 1
+=== firefox, no-return
+ applied: no-return, 4987 to 4969 characters
+Error: Cannot write headers after they are sent to the client
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  1 error
+exit 1
+=== firefox, cut-all
+ applied: cut-all, 4987 to 4975 characters
+     × should answer a missing file with 404 and the site's 404.html 6ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 4ms
+TypeError: fetch failed
+Caused by: SocketError: other side closed
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+exit 1
+=== firefox, end-all
+ applied: end-all, 4987 to 4971 characters
+     × should cut a page whose pause rejects after its first part 77ms
+     × should answer a missing file with 404 and the site's 404.html 23ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 19ms
+AssertionError: promise resolved "{ done: true, value: undefined }" instead of rejecting
+AssertionError: expected [ 200, '' ] to deeply equal [ 404, …(1) ]
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+AssertionError: expected [ 200, '' ] to deeply equal [ 404, …(1) ]
+exit 1
+=== webkit, none
+ applied: none, 4987 to 4987 characters
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+exit 0
+=== webkit, no-repair
+ applied: no-repair, 4987 to 4763 characters
+     × should cut a page whose pause rejects after its first part 5011ms
+Error: Test timed out in 5000ms.
+Error: Cannot write headers after they are sent to the client
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+     Errors  1 error
+exit 1
+=== webkit, end-not-cut
+ applied: end-not-cut, 4987 to 4983 characters
+     × should cut a page whose pause rejects after its first part 85ms
+AssertionError: promise resolved "{ done: true, value: undefined }" instead of rejecting
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+exit 1
+=== webkit, no-return
+ applied: no-return, 4987 to 4969 characters
+Error: Cannot write headers after they are sent to the client
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  1 error
+exit 1
+=== webkit, cut-all
+ applied: cut-all, 4987 to 4975 characters
+     × should answer a missing file with 404 and the site's 404.html 11ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 8ms
+TypeError: fetch failed
+Caused by: SocketError: other side closed
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+exit 1
+=== webkit, end-all
+ applied: end-all, 4987 to 4971 characters
+     × should cut a page whose pause rejects after its first part 56ms
+     × should answer a missing file with 404 and the site's 404.html 21ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 14ms
+AssertionError: promise resolved "{ done: true, value: undefined }" instead of rejecting
+AssertionError: expected [ 200, '' ] to deeply equal [ 404, …(1) ]
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+AssertionError: expected [ 200, '' ] to deeply equal [ 404, …(1) ]
+exit 1
+
+3. What a client gets when an answer fails: probes/failed-answers.ts.txt.
+
+serve.ts at 2174350cd
+pause rejects at once after part 0: never ended in 2 s; unhandled: ERR_HTTP_HEADERS_SENT; the next request: 200
+pause rejects 50 ms after part 0: never ended in 2 s; unhandled: ERR_HTTP_HEADERS_SENT; the next request: 200
+pause throws, not async: never ended in 2 s; unhandled: ERR_HTTP_HEADERS_SENT; the next request: 200
+pause rejects 50 ms after the last part: never ended in 2 s; unhandled: ERR_HTTP_HEADERS_SENT; the next request: 200
+isWithoutExpect alone, pause rejects after 50 ms: never ended in 2 s; unhandled: ERR_HTTP_HEADERS_SENT; the next request: 200
+splitPage throws: never ended in 2 s; unhandled: ERR_HTTP_HEADERS_SENT; the next request: 200
+hold rejects, page in parts: status 404, 253708 of 758120 characters, ended whole; unhandled: none; the next request: 404
+no failure, in parts: status 200, 758120 of 758120 characters, ended whole; unhandled: none; the next request: 200
+the client leaves, then the pause rejects: unhandled: ERR_HTTP_HEADERS_SENT
+chromium, the page closes: pause rejected (page.waitForFunction: Target page, context or browser has been closed); goto: page.goto: Target page, context or browser has been closed; unhandled: ERR_HTTP_HEADERS_SENT
+chromium, the wait times out in an open page: pause rejected (page.waitForFunction: Timeout 500ms exceeded.); goto: page.goto: Timeout 5000ms exceeded., the rest of the page is there: false; unhandled: ERR_HTTP_HEADERS_SENT
+firefox, the page closes: pause rejected (page.waitForFunction: Target page, context or browser has been closed); goto: page.goto: Target page, context or browser has been closed; unhandled: ERR_HTTP_HEADERS_SENT
+firefox, the wait times out in an open page: pause rejected (page.waitForFunction: Timeout 500ms exceeded.); goto: page.goto: Timeout 5000ms exceeded., the rest of the page is there: false; unhandled: ERR_HTTP_HEADERS_SENT
+webkit, the page closes: pause rejected (page.waitForFunction: Target page, context or browser has been closed); goto: page.goto: Target page, context or browser has been closed; unhandled: ERR_HTTP_HEADERS_SENT
+webkit, the wait times out in an open page: pause rejected (page.waitForFunction: Timeout 500ms exceeded.); goto: page.goto: Timeout 5000ms exceeded., the rest of the page is there: false; unhandled: ERR_HTTP_HEADERS_SENT
+
+serve.ts at 9b1f29ea9
+pause rejects at once after part 0: status 0, 0 of 758120 characters, cut (fetch failed); unhandled: none; the next request: 200
+pause rejects 50 ms after part 0: status 200, 100 of 758120 characters, cut (terminated); unhandled: none; the next request: 200
+pause throws, not async: status 0, 0 of 758120 characters, cut (fetch failed); unhandled: none; the next request: 200
+pause rejects 50 ms after the last part: status 200, 758120 of 758120 characters, cut (terminated); unhandled: none; the next request: 200
+isWithoutExpect alone, pause rejects after 50 ms: status 200, 758063 of 758120 characters, cut (terminated); unhandled: none; the next request: 200
+splitPage throws: status 0, 0 of 758120 characters, cut (fetch failed); unhandled: none; the next request: 200
+hold rejects, page in parts: status 404, 253708 of 758120 characters, ended whole; unhandled: none; the next request: 404
+no failure, in parts: status 200, 758120 of 758120 characters, ended whole; unhandled: none; the next request: 200
+the client leaves, then the pause rejects: unhandled: none
+chromium, the page closes: pause rejected (page.waitForFunction: Target page, context or browser has been closed); goto: page.goto: Target page, context or browser has been closed; unhandled: none
+chromium, the wait times out in an open page: pause rejected (page.waitForFunction: Timeout 500ms exceeded.); goto: page.goto: Timeout 5000ms exceeded., the rest of the page is there: false; unhandled: none
+firefox, the page closes: pause rejected (page.waitForFunction: Target page, context or browser has been closed); goto: page.goto: Target page, context or browser has been closed; unhandled: none
+firefox, the wait times out in an open page: pause rejected (page.waitForFunction: Timeout 500ms exceeded.); goto: page.goto: Timeout 5000ms exceeded., the rest of the page is there: false; unhandled: none
+webkit, the page closes: pause rejected (page.waitForFunction: Target page, context or browser has been closed); goto: page.goto: Target page, context or browser has been closed; unhandled: none
+webkit, the wait times out in an open page: pause rejected (page.waitForFunction: Timeout 500ms exceeded.); goto: page.goto: Timeout 5000ms exceeded., the rest of the page is there: false; unhandled: none
+
+4. An open page whose document is cut, against one that arrives whole, with serve.ts at 9b1f29ea9:
+   probes/open-page.ts.txt.
+
+chromium whole page no route | goto 200 after 1144 ms | page request failed: no | still open: none
+chromium whole page other origins refused | goto 200 after 1342 ms | page request failed: no | still open: none
+chromium pause rejects no route | goto: page.goto: Timeout 5000ms exceeded. after 5002 ms | page request failed: net::ERR_INCOMPLETE_CHUNKED_ENCODING | still open: none
+chromium pause rejects other origins refused | goto: page.goto: Timeout 5000ms exceeded. after 5004 ms | page request failed: net::ERR_INCOMPLETE_CHUNKED_ENCODING | still open: none
+firefox whole page no route | goto 200 after 1148 ms | page request failed: no | still open: none
+firefox whole page other origins refused | goto 200 after 1140 ms | page request failed: no | still open: none
+firefox pause rejects no route | goto: page.goto: Timeout 5000ms exceeded. after 5001 ms | page request failed: NS_ERROR_NET_PARTIAL_TRANSFER | still open: none
+firefox pause rejects other origins refused | goto: page.goto: Timeout 5000ms exceeded. after 5004 ms | page request failed: NS_ERROR_NET_PARTIAL_TRANSFER | still open: none
+webkit whole page no route | goto 200 after 1467 ms | page request failed: no | still open: http://127.0.0.1:42221/material-x/
+webkit whole page other origins refused | goto 200 after 1366 ms | page request failed: no | still open: http://127.0.0.1:41639/material-x/
+webkit pause rejects no route | goto: page.goto: Timeout 5000ms exceeded. after 5003 ms | page request failed: Connection terminated unexpectedly | still open: none
+webkit pause rejects other origins refused | goto: page.goto: Timeout 5000ms exceeded. after 5002 ms | page request failed: Connection terminated unexpectedly | still open: none
