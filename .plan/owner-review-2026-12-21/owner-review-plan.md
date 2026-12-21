@@ -22,7 +22,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 | Unit | Branch | What it does | After |
 | --- | --- | --- | --- |
-| 1 | `material-x/owner-review-1` | RD-203, except the button group's use of the registry. It repairs the tooltip's finding | #884, #896, #897 |
+| 1 | `material-x/owner-review-1` | RD-203, except the button group's use of the registry. It repairs #902 | #884, #896, #897 |
 | 2 | `repo/template-include-1` | RD-208 | 1 |
 | 3 | `repo/oxlint-plugin-1` | RD-209 properties 1, 3, 4 and 6, with every rule of property 2 written, tested and off | 1 |
 | 4 | `material-x/child-context-1` | RD-204. Turns on the rule on the first argument | 1, 2, 3 |
@@ -41,7 +41,9 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 **What changes.** `useFocusVisible` and its call in `useCore`. `ButtonCore` and `mx-input-chip` lose their listeners. `mx-split-button` delegates focus, and takes `FocusForwarding` for Firefox. The tooltip reads the selector of RD-203 property 5. The FAB, the navigation item and the search bar stop registering. The button family's registration stays for the button group until unit 4. Each component with the state gets its `@cssstate` line.
 
-**The tooltip's finding** holds what a user sees today and its witness.
+**The tooltips' documentation** names the limit that goes, in four places: `tooltip.ts:43`, `rich-tooltip.ts:69`, `tooltip.mdx:109` and `rich-tooltip.mdx:110`. Each then says that every focusable element of the package shows the tooltip on focus, and keeps the limit for a page's own element of `display: contents`.
+
+**The tooltip's finding, #902,** holds what a user sees today and its witness.
 
 **Rows owed besides it:**
 
