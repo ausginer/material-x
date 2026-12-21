@@ -43,7 +43,8 @@ const FABConstructor: Composed<
  * @attr {boolean} tonal - Enables tonal style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  *
- * @slot - Label content for extended FAB.
+ * @slot - The label. It is visible only while `extended` is `open`, and it
+ * names the FAB in each form when the page gives no other name.
  * @slot icon - Leading icon content.
  *
  * @csspart impl - Internal native button element.
