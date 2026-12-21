@@ -1,0 +1,172 @@
+#909 r2: settleAnimations gives a style its end value after a transition that
+ended by itself in WebKit.
+
+Read on material-x/settle-animations-1, cut from main at 38081aa17, with the
+rows of packages/material-x/tests/settle-animations.browser.test.ts. Another
+session ran a browser on the machine at the time.
+
+Each run is one file: in packages/material-x,
+  MX_TEST_ENGINES=<engine> aube exec just test tests/settle-animations.browser.test.ts --reporter=verbose
+
+The repeated runs use a scratch copy of the file, whose property 1 row has
+it.each over 60 numbers in place of it. They print the exit code, the count of
+each printed assertion message (Vitest prints one
+message for several failures), and the totals. The copy's other 2 rows make the 62.
+
+The last mutation removes this line from the helper's filter:
+  (animation.playState !== 'finished' || !settled.has(animation)) &&
+Without the row's own limit of 10 calls, the same mutation hung the whole
+Vitest run until a 150 s timeout stopped it, because the loop never leaves its
+microtasks. So the row throws at the eleventh call.
+
+The package's whole suite in Chromium, just test: 181 files passed, 9965 rows
+passed, 23 skipped. Format, lint of the two files and the package's typecheck
+pass.
+
+## Helper and rows as committed, Chromium
+
+exit 0
+vitest run -c vitest.config.ts tests/settle-animations.browser.test.ts --reporter=verbose
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 118ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 715ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  18:27:16
+   Duration  2.53s (tests 42%, import 29%, worker 22%, setup 8%)
+
+## Helper and rows as committed, WebKit
+
+exit 0
+vitest run -c vitest.config.ts tests/settle-animations.browser.test.ts --reporter=verbose
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 144ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 125ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 55ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  18:27:20
+   Duration  1.92s (import 36%, worker 33%, tests 22%, setup 8%)
+
+## The property 1 row repeated 60 times, helper as committed, WebKit
+
+exit 0
+      1       Tests  62 passed (62)
+      Tests  62 passed (62)
+
+## tests/browser.ts as at 2174350cd, WebKit
+
+exit 1
+vitest run -c vitest.config.ts tests/settle-animations.browser.test.ts --reporter=verbose
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 144ms
+ × |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 194ms
+   → expected '0.96' to be '1' // Object.is equality
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call
+AssertionError: expected '0.96' to be '1' // Object.is equality
+
+Expected: "1"
+Received: "0.96"
+
+ ❯ tests/settle-animations.browser.test.ts:104:45
+    102|   await settleAnimations(element);
+    103|
+    104|   expect(getComputedStyle(element).opacity).toBe('1');
+       |                                             ^
+    105| });
+    106|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      49ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:27:36
+   Duration  1.80s (import 35%, worker 29%, tests 28%, setup 8%)
+
+error: recipe `test` failed on line 73 with exit code 1
+
+## tests/browser.ts as at 2174350cd, Chromium
+
+exit 0
+vitest run -c vitest.config.ts tests/settle-animations.browser.test.ts --reporter=verbose
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 99ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 732ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  18:27:39
+   Duration  2.51s (tests 41%, import 27%, worker 26%, setup 6%)
+
+## The property 1 row repeated 60 times, tests/browser.ts as at 2174350cd, WebKit
+
+exit 1
+      1       Tests  60 failed | 2 passed (62)
+      1 AssertionError: expected '0.88' to be '1' // Object.is equality
+      1 AssertionError: expected '0.94' to be '1' // Object.is equality
+      2 AssertionError: expected '0.96' to be '1' // Object.is equality
+      1 AssertionError: expected '0.98' to be '1' // Object.is equality
+      Tests  60 failed | 2 passed (62)
+
+## Every listed finite animation finished again until the list is empty, Chromium
+
+exit 1
+vitest run -c vitest.config.ts tests/settle-animations.browser.test.ts --reporter=verbose
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 151ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 681ms
+ × |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 129ms
+   → The settling finishes the same animation endlessly
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill
+Error: The settling finishes the same animation endlessly
+ ❯ animation.finish tests/settle-animations.browser.test.ts:122:13
+    120|
+    121|     if (calls > 10) {
+    122|       throw new Error('The settling finishes the same animation endles…
+       |             ^
+    123|     }
+    124|
+ ❯ settleAnimations tests/browser.ts:185:17
+ ❯ tests/settle-animations.browser.test.ts:128:3
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      51ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:27:56
+   Duration  2.61s (tests 44%, import 26%, worker 24%, setup 6%)
+
+error: recipe `test` failed on line 73 with exit code 1
