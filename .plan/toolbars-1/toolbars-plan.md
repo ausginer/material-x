@@ -1,6 +1,6 @@
 # Toolbars: `mx-docked-toolbar` and `mx-floating-toolbar` — plan
 
-**Status: decided as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), and the owner answered its question [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll) (a) on 2026-12-20: this unit doesn't hide the toolbars on scroll, and a later unit plans hiding on scroll for the toolbars and the flexible app bars together. Nothing below changes. Ready for an implementer, starting with the probe [P-1](#the-probe-that-comes-first).** **Amended 2026-12-20** on the feature proof's `reviewer-3` and `reviewer-4` and the implementer's three flagged points, under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-20). T15 is added, and P-1's item 3 and one witness are corrected. Written by the architect on 2026-12-20, on the coordinator's task for #882, on `material-x/toolbars-1` from `main` at `5890ad549`. It is unit N7 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), a member of #481 and of #420. Where the decisions and this plan differ, the decisions govern. Size: large.
+**Status: decided as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), and the owner answered its question [Q1](#q1--does-this-unit-hide-the-toolbars-on-scroll) (a) on 2026-12-20: this unit doesn't hide the toolbars on scroll, and a later unit plans hiding on scroll for the toolbars and the flexible app bars together. Nothing below changes. Ready for an implementer, starting with the probe [P-1](#the-probe-that-comes-first).** **Amended 2026-12-20** on the feature proof's `reviewer-3` and `reviewer-4` and the implementer's three flagged points, under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-20). T15 is added, and P-1's item 3 and one witness are corrected. **Amended 2026-12-21** on the recheck's `recheck-1`, under [Ruling on the recheck](#ruling-on-the-recheck-2026-12-21): the floating toolbar's own colour is declared on its host, and the ruling on `reviewer-4` is corrected. Written by the architect on 2026-12-20, on the coordinator's task for #882, on `material-x/toolbars-1` from `main` at `5890ad549`. It is unit N7 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), a member of #481 and of #420. Where the decisions and this plan differ, the decisions govern. Size: large.
 
 The implementation waits for the site's units, which have priority. Nothing in this plan depends on them.
 
@@ -254,7 +254,7 @@ Written by the architect on the coordinator's task, on `material-x/toolbars-1` a
 
 ### reviewer-4: where the floating toolbar declares the buttons' colours
 
-**The code follows `RD-199` property 4, which stands.** The floating toolbar declares its colour set on its `container`: the buttons' `--_toolbar-` properties and the container's colour. It doesn't declare them on its host.
+**The code follows `RD-199` property 4, which stands.** The floating toolbar declares the buttons' `--_toolbar-` properties on its `container`, and not on its host. (**Corrected 2026-12-21 by the architect,** under [Ruling on the recheck](#ruling-on-the-recheck-2026-12-21). It said _"The floating toolbar declares its colour set on its `container`: the buttons' `--_toolbar-` properties and the container's colour. It doesn't declare them on its host."_ Property 4 places the buttons' and the FAB's values, and not the container's colour.)
 
 - **Each set is declared where its readers are.** Property 4 puts the buttons' set on the surface that holds the default slot and the FAB's set on the element in the `fab` slot. Declared on the host, the buttons' set also reaches the `fab` slot's subtree, which property 3 gives a set of its own. Nothing there reads it today, but a later FAB sheet that read a `--_toolbar-` name would take the buttons' values.
 - **Changing the decision would cost more than changing the code.** Naming the host would change what the decision requires of the code, which is substantive (`.agents/docs/documentation.md` §6). It would mint a decision that supersedes `RD-199`, for a difference that no page can see. Following the property takes only a change to the selectors that `toolbar/styles/floating/tokens.ts` passes to `createColorTokens`.
@@ -273,9 +273,48 @@ Written by the architect on the coordinator's task, on `material-x/toolbars-1` a
 With `reviewer-1` and `reviewer-2`, on this branch:
 
 1. **T15:** the four cases above, with their mutations' failing rows in the report.
-2. **`reviewer-4`:** `toolbar/styles/floating/tokens.ts` renders the standard colour set on the container and the vibrant one on the container under `:host([color='vibrant'])`, and its comment says so. T1 to T8 pass in the three engines.
+2. **`reviewer-4`:** `toolbar/styles/floating/tokens.ts` renders the standard colour set on the container and the vibrant one on the container under `:host([color='vibrant'])`, and its comment says so. T1 to T8 pass in the three engines. (**Amended 2026-12-21:** the container's colour goes on the host, as the [ruling on the recheck](#ruling-on-the-recheck-2026-12-21) says.)
 
 A recheck reads both, with `reviewer-1` and `reviewer-2`.
+
+## Ruling on the recheck (2026-12-21)
+
+Written by the architect on the coordinator's task, on `material-x/toolbars-1` at `d88ff3890`. It rules on `recheck-1` of #897's [recheck](../reviews/toolbars-1/recheck-claude.md), read at `ab26575f9`. `RD-198` and `RD-199` don't change.
+
+### recheck-1: where the floating toolbar declares its container's colour
+
+**On its host. The floating toolbar meets #217's rule, and the suite records no exception.** The buttons' `--_toolbar-` properties stay on the `container`.
+
+- **The error was in the ruling on `reviewer-4`, not in `RD-199`.** Property 4 names a place for the buttons' values and for the FAB's. It doesn't name one for the container's own colour, and `RD-198` property 7 says only that `container.color` colours the surface. The ruling added the container's colour to the set that moves, which neither decision asks for. It is corrected in place.
+- **The two kinds of property have different readers.** `--_container-color` is read by the toolbar's own sheet, so #217's rule applies: the host declares it unconditionally. The `--_toolbar-` properties are read by the buttons' sheets and by none of the toolbar's, so #217 asks nothing of the toolbar for them, and property 4 places them.
+- **The host already declares the container's other values,** its height, spaces, shape and elevation. The colour on the host puts nothing new within the `fab` slot's reach: a FAB and a button each declare `--_container-color` on their own hosts.
+- **An exception is rejected.** The suite's exceptions are for a property that an element reads from an ancestor on purpose, and this one isn't. Accepting a declaration on an inner element would also make the suite check that the declaration covers every reader, for one element that can meet the rule as it is.
+
+**Required properties.**
+
+1. `mx-floating-toolbar`'s `:host` declares `--_container-color` with the standard set's value, unconditionally, and `:host([color='vibrant'])` declares the vibrant set's.
+2. The buttons' `--_toolbar-` properties are declared on the `container`, the vibrant ones under `:host([color='vibrant'])`, and don't reach the `fab` slot.
+3. The docked toolbar keeps its whole colour set on its host, which is its surface.
+4. The colour packages keep `container.color` and the buttons' tokens in the one state that the visual contracts read, so T1's and T6's rows pass unedited. Only the rendering places them differently.
+
+**Witnesses.**
+
+- **#217's row** for `mx-floating-toolbar` in `tests/private-properties.browser.test.ts`, which exists and fails at `ab26575f9`. No row is added, and the suite's rule and its lists of names don't change.
+- **T15's floating `color` case** now covers two vibrant rules. It fails when either one alone matches any value of `color`: `:host([color])` for the container's colour, and `:host([color]) .host` for the buttons'. The report gives both mutations in place of the one that it has.
+- **Property 2's reach** has no row, as the ruling on `reviewer-4` says. The recheck's [probe](../reviews/toolbars-1/probes/recheck-fab-slot-reach.browser.test.ts.txt) reads it.
+
+**The ruling was probed** in Chromium, with the split made in the renderer of `toolbar/styles/color/tokens.ts` and then removed. The private-properties, default-keywords and toolbar files and the recheck's probe passed, 249 rows, and each of the two mutations failed T15's floating `color` case alone. A first version put `container.color` in a package state of its own and failed T1's four colour rows, which is why property 4 is stated. The output is in [`checks/recheck-ruling-probe.txt`](checks/recheck-ruling-probe.txt). The way is the implementer's.
+
+### The implementer's steps
+
+On this branch:
+
+1. **The split:** the four required properties, with the comments in `toolbar/styles/floating/tokens.ts` saying which values are on the host and which on the container, and why.
+2. **The suite's reason:** the text for `--_toolbar-` in `tests/private-properties.browser.test.ts` says that a toolbar declares its colours _"on its host or on its items"_. It names the floating toolbar's container too. Only that text changes.
+3. **The report:** T15's two mutations, #217's row passing, and the corrected description of `reviewer-4`'s change.
+4. **The checks:** the private-properties, default-keywords and toolbar files and the forced-colors file in Chromium, then `verify` on the pushed head for the three engines. No visual baseline changes, because nothing is drawn differently.
+
+A recheck then reads `recheck-1` and `verify` on the new head.
 
 ## Not read
 
