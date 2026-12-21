@@ -1,0 +1,108 @@
+Run on 2026-12-20 by the reviewer in slot k at 4d526ef3d, the head of repo/choice-labels-row-1 and of #890, one engine
+at a time, from packages/site. Each run's global setup builds the site afresh. Other slots' runs shared the machine.
+
+== Chromium, unmutated
+$ MX_TEST_ENGINES=chromium aube exec just test tests/rows/components.node.test.ts
+ Test Files  1 passed (1)
+      Tests  144 passed (144)
+   Duration  363.20s (tests 99%)
+
+== Mutations of packages/site/src/styles/components.styles.css, each restored with git checkout after its run.
+They are the implementer's faults of .plan/choice-labels-row-1/probes/faults.txt.
+labels:  the group's "inline-size: max-content" becomes "max-inline-size: 100%", and the rule
+         "mx-switch-button::part(impl) { white-space: normal; }" is added inside .choices
+nowidth: the group's declaration "inline-size: max-content" removed
+$ MX_TEST_ENGINES=<engine> aube exec just test tests/rows/components.node.test.ts -t CC12
+
+-- labels, chromium, exit=1
+     × should keep each choice's label, its count included, on one line at 360px 4077ms
+     × should keep each choice's label, its count included, on one line at 412px 4849ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 687ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 756ms
+ FAIL  |rows| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+ FAIL  |rows| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: expected [ '/components/: In progress 0', …(2) ] to deeply equal []
++   "/components/: In progress 0",
++   "/components/: Not started 6",
++   "/components/sliders/: Extra small",
+ FAIL  |rows| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.078125 to be greater than or equal to 5
+ FAIL  |rows| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed | 124 skipped (144)
+   Duration  170.87s (tests 98%, import 2%)
+
+-- labels, firefox, exit=1
+     × should keep each choice's label, its count included, on one line at 360px 5229ms
+     × should keep each choice's label, its count included, on one line at 412px 5087ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1080ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1485ms
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: expected [ '/components/: In progress 0', …(2) ] to deeply equal []
++   "/components/: In progress 0",
++   "/components/: Not started 6",
++   "/components/sliders/: Extra small",
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected 0 to be greater than or equal to 5
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed | 124 skipped (144)
+   Duration  221.81s (tests 98%, import 2%)
+
+-- labels, webkit, exit=1
+     × should keep each choice's label, its count included, on one line at 360px 7356ms
+     × should keep each choice's label, its count included, on one line at 412px 6829ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1204ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1046ms
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1753 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: expected [ '/components/: In progress 0', …(2) ] to deeply equal []
++   "/components/: In progress 0",
++   "/components/: Not started 6",
++   "/components/sliders/: Extra small",
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.0625 to be greater than or equal to 5
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed | 124 skipped (144)
+   Duration  218.63s (tests 98%, import 1%)
+
+-- nowidth, chromium, exit=1
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1054ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 864ms
+ FAIL  |rows| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.125 to be greater than or equal to 5
+ FAIL  |rows| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed | 124 skipped (144)
+   Duration  308.71s (tests 98%, import 2%)
+
+-- nowidth, firefox, exit=1
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1047ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1387ms
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+ FAIL  |rows/firefox| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected 0 to be greater than or equal to 5
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed | 124 skipped (144)
+   Duration  351.95s (tests 97%, import 3%)
+
+-- nowidth, webkit, exit=1
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 1632ms
+     × should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 1180ms
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.125 to be greater than or equal to 5
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1790 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed | 124 skipped (144)
+   Duration  225.48s (tests 99%, import 1%)
+
+== Images of the labels build at 360px, each taken after that engine's labels run, with the implementer's probe
+.plan/choice-labels-row-1/probes/choice-images.ts.txt run as SITE_ENGINE=<engine> node <probe> <dir>, exit 0 in each engine.
+checks/labels-fault-components-360-<engine>.png: the filter's row; "In progress" is on two lines.
+checks/labels-fault-sliders-360-<engine>.png: the sliders' row; "Extra small" is on two lines.

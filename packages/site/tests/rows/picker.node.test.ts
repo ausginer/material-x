@@ -1248,8 +1248,12 @@ describe("PK12: Home's bar", () => {
 
   it('should show them in each frame that draws a control, with no transition, while the page arrives in parts', async () => {
     // A part ends after each control and after the bar, so that the engine
-    // draws between them.
+    // draws between them. The page has no `<link rel="expect">`, with which an
+    // engine that supports it draws none of those frames: the row reads the
+    // bar's frames as an engine without the link draws them, and as WebKit
+    // draws them once a stall passes its limit on the block.
     const arriving = await serveSite(DIST, undefined, {
+      isWithoutExpect: true,
       splitPage: (html) => {
         const start = html.indexOf('<section class="recolour"');
         const end = html.indexOf('</section>', start);
