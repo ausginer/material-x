@@ -999,9 +999,11 @@ describe('#895: a wait that ends before the first frame', () => {
   // The first part holds the page up to the end of its footer. The page's
   // `<link rel="expect">` names the footer, and an engine that supports the
   // link draws no frame before it has parsed it. WebKit's frame after the wait
-  // depends on the two SVGs of the logo in the top app bar: with text in their
-  // place, WebKit reports no first contentful paint, even once the whole page
-  // has arrived, and this row fails.
+  // depends on the SVG of the logo's name in the top app bar, and the SVG of
+  // the logo's mark alone isn't enough. With text in place of the name's SVG,
+  // WebKit first paints when the rest arrives, and this row fails. With text in
+  // place of both SVGs, WebKit reports no first contentful paint, even once the
+  // whole page has arrived, and this row fails too.
   it('should draw / before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
     const { promise: waitEnded, resolve: endWait } =
       Promise.withResolvers<undefined>();
