@@ -1,0 +1,15 @@
+
+import {createRequire} from 'node:module';
+import http from 'node:http'; import {readFile,stat} from 'node:fs/promises'; import path from 'node:path';
+const require=createRequire('/workspaces/worktrees/k/packages/site/package.json');
+const {chromium}=require('playwright');
+const DIST='/workspaces/worktrees/k/packages/site/dist';
+const [,, name, widths='360,412,599,600,840,1000,1280,1600', scheme='light']=process.argv;
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.md':'text/markdown'};
+const srv=http.createServer(async(q,r)=>{let p=path.join(DIST,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/^\/material-x/,''));try{if((await stat(p)).isDirectory())p+='/index.html';const b=await readFile(p);r.writeHead(200,{'content-type':types[path.extname(p)]??'text/plain'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(0);
+
+const port=srv.address().port;const {firefox}=require('playwright');
+for(const [n,E] of [['chromium',chromium],['firefox',firefox]]){const b=await E.launch();const c=await b.newContext({viewport:{width:1280,height:900}});let go;const gate=new Promise(r=>go=r);await c.route('**/*',async x=>{const u=new URL(x.request().url());if(u.port!=port)return x.abort();if(u.pathname.endsWith('.js'))await gate;x.continue()});const p=await c.newPage();await p.goto('http://localhost:'+port+'/material-x/spec/components/navigation-rail/',{waitUntil:'commit'});await p.waitForTimeout(3500);
+await p.locator('.breadcrumbs a').last().focus();const seen=[];for(let i=0;i<4;i++){await p.keyboard.press('Tab');seen.push(await p.evaluate(()=>document.activeElement.className||document.activeElement.localName))}
+await p.locator('.download a').focus();const def=await p.evaluate(()=>!!customElements.get('mx-docked-toolbar'));go();await p.waitForTimeout(1500);
+console.log(n,'held tabs',seen.join(' '),'defined-before',def,'after',await p.evaluate(()=>[document.activeElement.className,document.activeElement.shadowRoot?.activeElement?.localName,...['.copy-markdown','.download','.spec-toolbar > mx-link-button'].map(s=>document.querySelector(s).shadowRoot.querySelector('.host').getAttribute('tabindex'))].join('|')));await b.close()}srv.close();
