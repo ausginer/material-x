@@ -1,0 +1,65 @@
+/**
+ * `mx-split-button` as it is, and with a shadow root that delegates focus:
+ * what `focus()` on the host reaches, what Tab and Shift+Tab reach, what a
+ * click focuses, and what the host matches.
+ */
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import { nextFrame } from './browser.ts';
+import { SHIFT_TAB, TAB } from './focus-indicator.ts';
+import { click, deepActiveElement } from './tooltip/tooltip.fixtures.ts';
+
+const native = Element.prototype.attachShadow;
+
+function where(): string {
+  const active = deepActiveElement();
+  const root = active?.getRootNode();
+  const holder = root instanceof ShadowRoot ? root.host : active;
+  return holder?.className || holder?.id || holder?.localName || 'none';
+}
+
+it('reads a split button', { timeout: 120_000 }, async () => {
+  const rows: string[] = [];
+
+  for (const delegates of [false, true]) {
+    Element.prototype.attachShadow = function attachShadow(init) {
+      return native.call(
+        this,
+        delegates && this.localName === 'mx-split-button'
+          ? { ...init, delegatesFocus: true }
+          : init,
+      );
+    };
+    document.body.innerHTML =
+      '<button id="before">B</button><mx-split-button secondarylabel="More">Send</mx-split-button><button id="after">A</button>';
+    await nextFrame();
+    const host = document.querySelector('mx-split-button')!;
+    const cells: string[] = [`root.delegatesFocus=${host.shadowRoot!.delegatesFocus}`];
+    host.focus();
+    cells.push(`focus()=${where()}`);
+    document.querySelector<HTMLElement>('#before')!.focus();
+    const order: string[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      await userEvent.keyboard(TAB);
+      order.push(where());
+    }
+    cells.push(`Tab=${order.join('>')}`);
+    order.length = 0;
+    for (let i = 0; i < 3; i += 1) {
+      await userEvent.keyboard(SHIFT_TAB);
+      order.push(where());
+    }
+    cells.push(`Shift+Tab=${order.join('>')}`);
+    for (const part of ['lead', 'tail']) {
+      (document.activeElement as HTMLElement).blur();
+      const inner = host.shadowRoot!.querySelector(`.${part}`)!;
+      await click(inner.shadowRoot!.querySelector('.host')!);
+      cells.push(`click ${part}=${where()} host:focus=${host.matches(':focus')} host:focus-visible=${host.matches(':focus-visible')}`);
+    }
+    rows.push(cells.join('\n    '));
+  }
+
+  Element.prototype.attachShadow = native;
+  throw new Error(`== ${server.browser}\n${rows.join('\n')}\n==`);
+});

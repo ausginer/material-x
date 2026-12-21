@@ -1,0 +1,29 @@
+--- /workspaces/material-x/packages/material-x/tests/list/sortable-list.browser.test.ts	2026-12-17 14:50:19.492093951 +0000
++++ packages/material-x/tests/list/sortable-list.browser.test.ts	2026-12-21 15:13:08.517459175 +0000
+@@ -2676,7 +2676,7 @@
+ 
+     await userEvent.keyboard('{ArrowDown}');
+     await expect
+-      .poll(() => isDragged(item), { interval: 10, timeout: 2000 })
++      .poll(() => !item.isConnected || isDragged(item), { interval: 10, timeout: 2000 })
+       .toBe(false);
+     const early = performance.now() - proposed < 400;
+     return [announcementOf(list), early];
+--- /workspaces/material-x/packages/material-x/tests/parent-child.node.test.ts	2026-12-07 13:22:00.592793972 +0000
++++ packages/material-x/tests/parent-child.node.test.ts	2026-12-21 15:13:10.439511268 +0000
+@@ -42,14 +42,7 @@
+  * The package-internal accessors of `repo:RD-126` property 5, and the menu's
+  * accessor to its items' labels (#573).
+  */
+-const ACCESSORS = [
+-  'groupMembers',
+-  'menuItemLabels',
+-  'optionReceivers',
+-  'listItems',
+-  'navigationItems',
+-  'useChildren',
+-];
++const ACCESSORS = ['groupContext','listItemContext','optionContext','navigationContext','tabContext','linkTabContext','panelContext','chipContext'];
+ 
+ describe('the published declarations', () => {
+   it('should name no accessor of a parent to its children', async () => {

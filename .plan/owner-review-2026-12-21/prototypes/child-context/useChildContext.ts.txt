@@ -1,0 +1,94 @@
+import type { ControlledElement } from '@ydinjs/core/element.js';
+import type { EmptyObject } from 'type-fest';
+import { Holder } from './Holder.ts';
+import { useConnectionAnnouncement } from './useConnectionAnnouncement.ts';
+
+/**
+ * What a child does with each value that its parent gives. A value is
+ * `undefined` while no parent gives it, so a parameter's default is what the
+ * child has outside a parent.
+ */
+export type ChildTakers<V extends object> = Readonly<{
+  [K in keyof V]?: (value: V[K] | undefined, old: V[K] | undefined) => void;
+}>;
+
+/** The link of one child to the parent that holds it. */
+export type ChildLink<V extends object, A extends object = EmptyObject> = {
+  /** Keeps the release of the parent that holds the child. */
+  readonly holder: Holder;
+  /** The questions and the commands that the child answers. */
+  readonly actions: A;
+  /** The parent's callback for a change that the child reports. */
+  onChange?: (() => void) | undefined;
+  /** Whether the child does something with the value. */
+  takes(name: keyof V): boolean;
+  /** Gives the child the values that differ from those it has. */
+  give(values: Partial<V>): void;
+  /** Takes back everything that the parent gave. */
+  withdraw(): void;
+};
+
+/**
+ * One kind of link between a parent and its children: the values `V` that the
+ * parent gives, and the actions `A` of the child. It maps each child to its
+ * own link, so it also says which elements are the children.
+ *
+ * @internal
+ */
+export type ChildContext<
+  V extends object,
+  A extends object = EmptyObject,
+> = WeakMap<Element, ChildLink<V, A>>;
+
+/**
+ * Makes `host` a possible child in `context`. The child names no parent and
+ * asks for nothing: a parent finds it with `useChildren` and gives it values,
+ * and each goes to its function in `takers`. When the parent releases the
+ * child, each value that it gave becomes `undefined`.
+ *
+ * @internal
+ * @returns The function that reports a change to the parent, if any.
+ */
+export function useChildContext<
+  V extends object,
+  A extends object = EmptyObject,
+>(
+  host: ControlledElement,
+  context: ChildContext<V, A>,
+  takers: ChildTakers<V>,
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  actions: A = {} as A,
+): () => void {
+  let given: Partial<V> = {};
+
+  const link: ChildLink<V, A> = {
+    holder: new Holder(),
+    actions,
+    takes: (name) => name in takers,
+    give(values) {
+      for (const name in values) {
+        const old = given[name];
+        const value = values[name];
+
+        if (value !== old) {
+          given[name] = value;
+          takers[name]?.(value, old);
+        }
+      }
+    },
+    withdraw() {
+      const values = given;
+      link.onChange = undefined;
+      given = {};
+
+      for (const name in values) {
+        takers[name]?.(undefined, values[name]);
+      }
+    },
+  };
+
+  context.set(host, link);
+  useConnectionAnnouncement(host);
+
+  return () => link.onChange?.();
+}

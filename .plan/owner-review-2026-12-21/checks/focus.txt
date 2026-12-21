@@ -1,0 +1,366 @@
+The focus probe, probes/focus.browser.test.ts.txt, at 2174350cd, run from
+packages/material-x/tests/ in each engine on 2026-12-21. The probe ends with an
+error that holds its rows.
+
+open    the tooltip around the element is open
+host    the element's host matches :focus-visible
+own     its root's active element matches :focus-visible
+nested  the same, or the active element has the state focus-visible
+real    the deepest focused element matches :focus-visible
+
+"own" and "nested" are read in the tooltip's own focusin listener, from a state
+that listeners on the element's shadow root set.
+
+== chromium
+button delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=true own=false nested=false real=true
+mx-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-link-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-link-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-switch-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-switch-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-split-button delegates=false
+    tab: open=false host=false own=false nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=true real=true
+mx-button-card delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-link-card delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-checkbox delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=true own=false nested=false real=true
+mx-radio delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=true own=false nested=false real=true
+mx-switch delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=true own=false nested=false real=true
+mx-assist-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-filter-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-suggestion-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-input-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-fab delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-link-fab delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-list-button-item delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-list-link-item delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-navigation-item delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-search-bar delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-select delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=true own=false nested=false real=true
+mx-slider delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-tab delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-link-tab delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=true nested=true real=true
+mx-text-field delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=true nested=true real=true
+    click+key: host=false own=true nested=true real=true
+mx-multiline-text-field delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=true nested=true real=true
+    click+key: host=false own=true nested=true real=true
+
+== firefox
+button delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-switch-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-switch-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-split-button delegates=false
+    tab: open=false host=false own=false nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-button-card delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-card delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-checkbox delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-radio delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-switch delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-assist-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-filter-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-suggestion-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-input-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-fab delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-fab delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-list-button-item delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-list-link-item delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-navigation-item delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-search-bar delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-select delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-slider delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-tab delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-tab delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-text-field delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=true nested=true real=true
+    click+key: host=false own=true nested=true real=true
+mx-multiline-text-field delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=true nested=true real=true
+    click+key: host=false own=true nested=true real=true
+
+== webkit
+button delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-switch-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-switch-icon-button delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-split-button delegates=false
+    tab: open=false host=false own=false nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-button-card delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-card delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-checkbox delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-radio delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-switch delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-assist-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-filter-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-suggestion-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-input-chip delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-fab delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-fab delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-list-button-item delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-list-link-item delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-navigation-item delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-search-bar delegates=true
+    tab: open=true host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-select delegates=false
+    tab: open=true host=true own=false nested=false real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-slider delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-tab delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-link-tab delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=false nested=false real=false
+    click+key: host=false own=false nested=false real=false
+mx-text-field delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=true nested=true real=true
+    click+key: host=false own=true nested=true real=true
+mx-multiline-text-field delegates=true
+    tab: open=false host=false own=true nested=true real=true
+    click: host=false own=true nested=true real=true
+    click+key: host=false own=true nested=true real=true
