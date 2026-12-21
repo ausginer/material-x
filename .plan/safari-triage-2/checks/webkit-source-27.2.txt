@@ -1,0 +1,102 @@
+WebKit's source at the tag WebKit-7625.2.8.18.3. The runner's Safari 27.2 is build 21625.2.8.18.4, one patch later. GitHub has no tag of Safari 27.3's build (read 2026-12-21).
+
+A number in a calculation is multiplied by the zoom. Source/WebCore/style/calc/StyleCalculationTree+Evaluation.cpp, lines 88-101:
+double evaluate(const Number& number, double, const ZoomFactor& usedZoom)
+{
+    return number.value * usedZoom.value;
+}
+
+double evaluate(const Percentage& percentage, double percentResolutionLength, const ZoomFactor&)
+{
+    return percentResolutionLength * percentage.value / 100.0;
+}
+
+double evaluate(const Dimension& root, double, const ZoomFactor& usedZoom)
+{
+    return root.value * usedZoom.value;
+}
+
+It is on. Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml, lines 2862-2874:
+EvaluationTimeZoomEnabled:
+  category: css
+  type: bool
+  status: stable
+  humanReadableName: "Evaluation time zoom enabled"
+  humanReadableDescription: "Enables used zoom value to be applied during layout and avoid applying at style-build time"
+  defaultValue:
+    WebKitLegacy:
+      default: true
+    WebKit:
+      default: true
+    WebCore:
+      default: true
+
+The zoom of a length is the style's used zoom. Source/WebCore/style/computed/StyleComputedStyleBase+GettersInlines.h, lines 320-331:
+inline ZoomFactor ComputedStyleBase::usedZoomForLength() const
+{
+    static constexpr ZoomFactor unzoomed(1.0f);
+    if (!inheritedFlags().isZoomed)
+        return unzoomed;
+
+    if (useSVGZoomRulesForLength())
+        return unzoomed;
+
+    if (evaluationTimeZoomEnabled())
+        return ZoomFactor(usedZoom());
+
+
+The page zoom of the browser is the root of that zoom. Source/WebCore/style/StyleResolveForDocument.cpp, line 64:
+    documentStyle.setZoom(!document.printing() ? renderView->frame().pageZoomFactor() : 1);
+
+A number times a sum of plain values is folded into the sum before that, so no number is left. Source/WebCore/css/calc/CSSCalcTree+Simplification.cpp, line 750:
+        // 9.3. If root contains only two children, one of which is a number (not a percentage or dimension) and the other of which is a Sum whose children are all numeric values, multiply all of the Sum’s children by the number, then return the Sum.
+
+Repaired on WebKit's main by aab8f084ccb2 (2026-09-15, https://commits.webkit.org/321191@main):
+    "A number is dimensionless, so stop applying zoom to it."
+
+The first focus of a text input selects its whole value, and of a textarea puts the caret at the start.
+Source/WebCore/html/HTMLInputElement.cpp, lines 463-475:
+void HTMLInputElement::setDefaultSelectionAfterFocus(SelectionRestorationMode restorationMode, SelectionRevealMode revealMode)
+{
+    ASSERT(isTextField());
+    unsigned start = 0;
+    auto direction = SelectionHasNoDirection;
+    RefPtr frame = document().frame();
+    if (frame && frame->editor().behavior().shouldMoveSelectionToEndWhenFocusingTextInput()) {
+        start = std::numeric_limits<unsigned>::max();
+        direction = SelectionHasForwardDirection;
+    }
+    unsigned end = restorationMode == SelectionRestorationMode::PlaceCaretAtStart ? start : std::numeric_limits<unsigned>::max();
+    setSelectionRange(start, end, direction, revealMode, Element::defaultFocusTextStateChangeIntent());
+}
+Source/WebCore/editing/EditingBehavior.h, line 96:
+    bool shouldMoveSelectionToEndWhenFocusingTextInput() const { return m_type == EditingBehaviorType::iOS; }
+Source/WebCore/html/HTMLTextAreaElement.cpp, lines 232-242:
+void HTMLTextAreaElement::updateFocusAppearance(SelectionRestorationMode restorationMode, SelectionRevealMode revealMode)
+{
+    if (restorationMode == SelectionRestorationMode::RestoreOrSelectAll && hasCachedSelection())
+        restoreCachedSelection(revealMode, Element::defaultFocusTextStateChangeIntent());
+    else {
+        // If this is the first focus, set a caret at the beginning of the text.  
+        // This matches some browsers' behavior; see bug 11746 Comment #15.
+        // http://bugs.webkit.org/show_bug.cgi?id=11746#c15
+        setSelectionRange(0, 0, SelectionHasNoDirection, revealMode, Element::defaultFocusTextStateChangeIntent());
+    }
+}
+
+Without close watchers, each cancel of Escape is cancelable. Source/WebCore/html/HTMLDialogElement.cpp, lines 327-335:
+void HTMLDialogElement::queueCancelTask()
+{
+    queueTaskKeepingNodeAlive(*this, TaskSource::UserInteraction, [](auto& dialog) {
+        Ref cancelEvent = Event::create(eventNames().cancelEvent, Event::CanBubble::No, Event::IsCancelable::Yes);
+        dialog.dispatchEvent(cancelEvent);
+        if (!cancelEvent->defaultPrevented())
+            dialog.close(nullString());
+    });
+}
+
+Vitest's WebdriverIO provider, node_modules/@vitest/browser-webdriverio/dist/index.js, lines 194-196:
+		let key = keyDef.key;
+		const special = Key[key];
+		if (special) key = special;
+WebdriverIO's Key has Command and no Meta, and it refuses a key of more than one character (webdriverio/build/node.js, line 4167).
