@@ -1,8 +1,8 @@
 # `mx-bottom-sheet`, the standard and the modal bottom sheet — plan
 
-**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1 and his two answers on the drag.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says, from P1's code with the drag of [the probe on `draggable`](probes/draggable-sheet/bottom-sheet.ts). The owner evaluated P1 on 2026-12-20 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)). `drag:DRD-83` and the rule on pointer gestures wait for his word, and neither stops the production unit.
+**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says. **It starts after the units of the owner's review of 2026-12-21 (#900),** units 1 to 8 of [their plan](https://github.com/ausginer/material-x/blob/30932f692/.plan/owner-review-2026-12-21/owner-review-plan.md) unless the owner answers its Q1 with (b), which leaves unit 8 for later. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan is open: the owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)).
 
 ## Readings
 
@@ -189,17 +189,35 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 ## Work
 
-After P1's checkpoint and the amendment:
+After P1's checkpoint and the amendments. **First,** the branch merges `main` with #900's units, and then `@ydinjs/drag` gets `Drag.timeStamp`, as [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) says: the field, `draggable`'s documentation, its contract row, and the ceilings at their readings. Then:
 
-1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), from P1's code, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The standard sheet returns focus when a `<form method="dialog">` closes it too.
+1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), and `hooks/`, from P1's code, as [the review's rules](#what-the-owners-review-changes-here) have it, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. Where the probe reads `performance.now()`, the behavior reads `Drag.timeStamp`. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The standard sheet returns focus when a `<form method="dialog">` closes it too.
 2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`. `package.json`'s `peerDependenciesMeta` stops marking `@ydinjs/drag` optional (property 14). `sortable-list`'s JSDoc, which calls it an optional peer that the consumer installs, says that it is a peer dependency, and `tests/package-entries.node.test.ts` reaches `@ydinjs/drag` from `bottom-sheet/bottom-sheet` as from `list/sortable-list`.
 3. The rows above, the visual rows, and the documentation pages.
 4. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
-5. `RD-197`'s status sentence once the pull request has its number.
+5. `RD-197`'s and `DRD-83`'s status sentences once the pull request has its number.
 
-How the template places the handle and the content, how the behavior is written within `RD-197` property 10, and whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's. The release reads its time at the hooks until `drag:DRD-83` is in force.
+How the template places the handle and the content, how the behavior is written within `RD-197` property 10, and whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's. A hook or a function that both elements use is in `core/utils/`.
+
+**No row tells the input's time from the hook's on the sheet,** because without a long task the two read the same ([assessment](drag-assessment.md#what-doesnt-fit)). `DRD-83` property 4's row holds the field, and the feature proof reads in the source that the behavior uses it.
+
+## What the owner's review changes here
+
+The owner's review of 2026-12-21 (#900) decided `repo:RD-203` to `repo:RD-209`, read at `30932f692` on `material-x/owner-review-1`. They change how the element's code is written. They change no property of `RD-197`, no row and nothing that a page sees.
+
+| Decision | For the sheet |
+| --- | --- |
+| [`RD-203`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-203.md), the state `focus-visible` | Nothing. The sheet's root doesn't delegate focus, so the sheet has no such state. The handle draws its own focus indicator |
+| [`RD-204`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-204.md), `ChildContext` | Nothing. The sheet has no parent and no children of the package, and calls `internals` only on itself |
+| [`RD-205`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-205.md), hooks | **Changes the code.** P1's and the probe's constructors hold two behaviours, and each becomes a hook in `bottom-sheet/hooks/`: the handle's press and drag, and what the dialog's `cancel`, `close` and `focusin` do. The constructor finds the elements and connects the hooks |
+| [`RD-206`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-206.md), names | **Changes the code.** The constructor assigns `dialog` and `content` straight to their private fields, and `#open` and `#hidePopover` read `this.#dialog` with no local variable beside it. P1's `returnTo` in `#hidePopover` narrows a type, which is no reason for a variable any more |
+| [`RD-207`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-207.md), observers | Nothing. The sheet has no observer of its own. `useARIA` and `useARIAReferences`, which it calls, are among the exceptions, and `handle` and `handlelabel` come from its trait |
+| [`RD-208`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-208.md), includes | Nothing. The template has no shared part |
+| [`RD-209`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-209.md), lint | `just lint` checks these rules on the sheet. An exception is a suppression with its reason |
 
 ## Size
+
+**The figures below are from `7a9001b10`,** before #900's units and `drag:DRD-83`. The production unit reads them again on its own tree. `DRD-83`'s estimate adds 29 B to the kernel, and what the two hooks add isn't read. The limits at the end stay.
 
 No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `bottom-sheet/bottom-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and adds 1139 B to `complete`. On `draggable`, the probe's entry read 5837 B and `complete` 56573 B, against 55433 B without the sheet ([assessment](drag-assessment.md#size)). The entry holds drag's kernel, about 2.1 KB, which the sheet doesn't own. An entry above 6 KB, or a sheet that adds more than 1.3 KB to `complete`, returns to the architect with the composition of the entry.
 
@@ -267,6 +285,15 @@ Relayed by the coordinator, on [P1's report](p1-report.md) at `7a9001b10`: he co
 - **For the owner:** `drag:DRD-83`, proposed, gives a `Drag` its sample's time, and the rule that a pointer gesture in the monorepo goes through `@ydinjs/drag` is his question in the assessment.
 
 Before the evaluation, the status said _"and a prototype checkpoint before the production design"_. _What comes next_ said _"an implementer builds [prototype P1](#prototype-p1) on this branch and stops; the owner evaluates it; the architect amends `RD-197` and this plan; the implementer builds the production element. The owner has confirmed the component in the web spec, answered [his questions](#the-owners-questions) and approved P1 ([his answers](#the-owners-answers-2026-12-20)). P1 starts after the site's units, or once every site unit is in review. Nothing in this plan depends on the site's units."_ The readings said _"`mx-slider` tracks its own pointer. `@ydinjs/drag` is an optional peer dependency that only `list/sortable-list` imports."_, and `mx-slider` tracks no travel. The element's CSS property row said _"The collapsed height's limit, half the window's height by default. Its name is fixed after P1"_. Decision 3 ended _"It is drawn above the page's content. The probe shows that a non-modal `<dialog>` alone isn't, so P1 tries how."_, and decision 7 ended _"The sheet tracks the pointer itself."_ B12 said _"A real pointer drag on the handle moves the sheet's top edge with the pointer, and the page doesn't scroll. A release nearer the expanded height expands it, and one nearer the collapsed height collapses it; each change fires one `change`. On a modal sheet, a release well below the collapsed height fires `cancel`, then closes the sheet; with `cancel` prevented, it settles collapsed. A standard sheet released there settles collapsed and stays open. A drag of the content scrolls the content and doesn't move the sheet."_, and its witness ended _"The thresholds are P1's."_ Work item 1 ended _"from P1's code where the owner keeps it."_, item 2 ended at `react.ts`, and the paragraph after the list said _"how the drag reaches the height"_. Size ended _"The sheet has `mx-dialog`'s mechanism without its layouts and header, and adds the handle, the pointer tracking, the two heights and the spring, so its reading is expected to be of the same order. A reading above 5 KB returns to the architect with the composition of the entry."_ The stopping boundary's last bullet was _"the size reading is above 5 KB"_. The last three witnesses didn't exist.
+
+## The owner's answers on the drag, 2026-12-20
+
+Relayed by the coordinator on 2026-12-21, on the [assessment](drag-assessment.md) at `9c19d0edd`:
+
+- **he approved `drag:DRD-83`.** The production unit implements it first, and `RD-197` property 10 reads the release's speed from `Drag.timeStamp`;
+- **he adopted the rule on pointer gestures** as the assessment words it. `repo:RD-210` records it, and the sheet's drag already meets it.
+
+Before the answers and #900, the status ended _"and amended after his evaluation of prototype P1."_ _What comes next_ said _"the implementer builds the production element on this branch, as [Work](#work) says, from P1's code with the drag of [the probe on `draggable`](probes/draggable-sheet/bottom-sheet.ts). The owner evaluated P1 on 2026-12-20 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)). `drag:DRD-83` and the rule on pointer gestures wait for his word, and neither stops the production unit."_ Work began _"After P1's checkpoint and the amendment:"_, and its item 1 had neither `hooks/`, nor the review's rules, nor the sentence on `performance.now()`. Item 5 named `RD-197` alone. The paragraph after the list ended _"The release reads its time at the hooks until `drag:DRD-83` is in force."_, without the sentence on `core/utils/` and the paragraph on the input's time. The section on the review and the first paragraph of Size didn't exist.
 
 ## Not read
 

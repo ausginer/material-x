@@ -1,6 +1,8 @@
-#### DRD-83 — A `Drag` carries the time of the sample that wrote its coordinates: proposed
+#### DRD-83 — A `Drag` carries the time of the sample that wrote its coordinates
 
-**Status:** proposed on 2026-12-20 by the architect, for the owner's approval. Not in force. It changes the kernel and grows every size row that holds it, which `DRD-68` property 4 stops until the owner approves. `.scripts/next-id.sh` handed out the number.
+**Status:** decided on 2026-12-20: the architect proposed it, and the owner approved it the same day (the note below). It changes the kernel and grows every size row that holds it. **Unimplemented:** the production unit of `mx-bottom-sheet`, #682, implements it before the sheet reads the field. `.scripts/next-id.sh` handed out the number.
+
+**Approved 2026-12-20 by the owner,** as proposed, relayed by the coordinator and recorded by the architect on 2026-12-21. No property changes. `DRD-68` property 3 applies to the growth, so the unit moves each ceiling to its reading and asks for no further approval. The same unit implements the field and its first use, because the sheet is the only behavior that needs it. It also adds the field to `Drag` in the [contract](../contract.md), with a row in the contract's change record. **What this note changed:** the heading ended _": proposed"_. The status said _"proposed on 2026-12-20 by the architect, for the owner's approval. Not in force. It changes the kernel and grows every size row that holds it, which `DRD-68` property 4 stops until the owner approves."_ The last bullet of _Rejected_ said _"which the sheet reads until this is decided"_. The entry ended _"**If the owner declines,** nothing in drag changes, and `mx-bottom-sheet` keeps reading the time at its hooks, as `repo:RD-197` property 10 says."_
 
 **Proposed 2026-12-20 by the architect,** on `material-x/bottom-sheets-1` at `7a9001b10`, from the [assessment of the sheet's drag](../../../../.plan/bottom-sheets-1/drag-assessment.md). `repo:RD-197`, as amended that day, makes `mx-bottom-sheet`'s drag a behavior on `draggable`. Its release reads the pointer's speed: a fast downward release closes the modal sheet, and a fast release up or down expands or collapses it. A behavior's hooks receive no event, and a `Drag` carries no time, so the sheet reads `performance.now()` in its hooks. That is the time the hook runs, not the time of the input.
 
@@ -23,6 +25,4 @@
 - **The event as an argument of `move` and `drop`.** A hook would hold a DOM event that the kernel reads on the window in the capture phase, and a command has none. `Drag` is where a hook reads the operation's input.
 - **A speed on `Drag`, computed by the kernel.** The window and the weighting are the behavior's policy, and every composition would pay for them on each sample.
 - **A listener of the behavior's own for the time.** It repeats the kernel's listening, and doesn't see what the kernel reads on the window, such as a release outside the root.
-- **The time at the hook,** which the sheet reads until this is decided.
-
-**If the owner declines,** nothing in drag changes, and `mx-bottom-sheet` keeps reading the time at its hooks, as `repo:RD-197` property 10 says.
+- **The time at the hook,** which the sheet's probe reads.

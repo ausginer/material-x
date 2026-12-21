@@ -1,6 +1,6 @@
 # The sheet's drag and `@ydinjs/drag` — assessment after P1
 
-**Status: decided.** `repo:RD-197` is amended: the sheet's drag is a behavior on `draggable`, `@ydinjs/drag` becomes a required peer dependency of `@ydinjs/material-x`, and the choices P1 held are fixed. [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) proposes that a `Drag` carry its sample's time, for the owner's approval. The rule that a pointer gesture goes through `@ydinjs/drag` is the owner's question, below. Written by the architect on 2026-12-20 in slot g, on `material-x/bottom-sheets-1` at `7a9001b10`, on the coordinator's task after the owner's evaluation of [P1](p1-report.md).
+**Status: decided.** `repo:RD-197` is amended: the sheet's drag is a behavior on `draggable`, `@ydinjs/drag` becomes a required peer dependency of `@ydinjs/material-x`, and the choices P1 held are fixed. The owner answered both questions that it left him on 2026-12-20: he approved [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md), by which a `Drag` carries its sample's time, and adopted [the rule](#the-owners-question-a-pointer-gesture-goes-through-ydinjsdrag) that a pointer gesture goes through `@ydinjs/drag`, which is `repo:RD-210`. Written by the architect on 2026-12-20 in slot g, on `material-x/bottom-sheets-1` at `7a9001b10`, on the coordinator's task after the owner's evaluation of [P1](p1-report.md).
 
 ## The question
 
@@ -34,7 +34,7 @@ The owner evaluated P1 through Mx Architect Explainer and approved continuing as
 
 ## What doesn't fit
 
-1. **The release's speed.** A behavior's hooks receive no event, and a `Drag` carries no time. The probe reads `performance.now()` in its hooks, which is the time the hook runs, not the time of the input. Without a long task the two differ by a nearly constant delay, and the probe's releases read as P1's. During a long task, moves and the release queue and then run together: their hook times are close, so the measured speed and the pause before the release are wrong. Not measured. **`drag:DRD-83` proposes `Drag.timeStamp`,** the time of the sample that wrote `x` and `y`. The sheet reads hook time until it is implemented.
+1. **The release's speed.** A behavior's hooks receive no event, and a `Drag` carries no time. The probe reads `performance.now()` in its hooks, which is the time the hook runs, not the time of the input. Without a long task the two differ by a nearly constant delay, and the probe's releases read as P1's. During a long task, moves and the release queue and then run together: their hook times are close, so the measured speed and the pause before the release are wrong. Not measured. **`drag:DRD-83` proposes `Drag.timeStamp`,** the time of the sample that wrote `x` and `y`. The sheet's production unit implements it first, so the sheet never reads hook time.
 2. **The sample that activates reaches `start`, not `move`.** A behavior that renders only in `move` draws nothing for the first sample. The probe's first run did that, and the sideways press settled at the content's height. Not a defect of the kernel: `start` is where an operation's first drawing goes, and the probe's `start` renders. `DRD-83` adds the sentence to `draggable`'s documentation.
 3. **Parts of the kernel the sheet doesn't use:** the verdict, the focus restore and the keyboard command. They weigh 327 B of the kernel's 2150 B Brotli.
 
@@ -87,6 +87,10 @@ The owner proposed the rule. The architect recommends it, with this scope:
 > **A pointer gesture in the monorepo is a behavior on `@ydinjs/drag`'s `draggable`, not pointer tracking written in place.** A pointer gesture is a press whose travel the code follows after a threshold: a drag, a resize, a swipe or a fling. Out of scope: a reaction to a press or a hover with no travel, such as a ripple, a pressed look or a tooltip, and the drag of a native control, such as `mx-slider`'s range. A gesture that `draggable` can't express is a decision in drag's record before it is written anywhere.
 
 **Why it needs his word.** It binds every package, and makes `@ydinjs/drag` a dependency of any package that has a gesture. It is a rule of `CONTRIBUTING.md` Part I, whose change has its own documentation pull request. `RD-197`'s amendment doesn't depend on it: the sheet is on `draggable` for the reasons above.
+
+**Answered 2026-12-20, relayed by the coordinator and recorded on 2026-12-21:** the owner adopted the rule as worded above. `repo:RD-210` records it, and its documentation pull request puts it in `CONTRIBUTING.md` Part I.
+
+**What the answers changed in this text.** The status said _"`drag:DRD-83` proposes that a `Drag` carry its sample's time, for the owner's approval. The rule that a pointer gesture goes through `@ydinjs/drag` is the owner's question, below."_ The first item of [What doesn't fit](#what-doesnt-fit) ended _"The sheet reads hook time until it is implemented."_
 
 ## Not read
 
