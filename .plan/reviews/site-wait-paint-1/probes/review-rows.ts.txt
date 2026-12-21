@@ -1,0 +1,107 @@
+// The reviewer's scratch rows of the feature proof of #896, run from packages/site/tests/review-scratch/
+// with a scratch config (below) against the build in dist, and removed after the review.
+//   import { defineConfig } from 'vitest/config';
+//   export default defineConfig({ test: { include: ['tests/rows/**/*.node.test.ts',
+//     'tests/review-scratch/*.node.test.ts'], testTimeout: 30000, hookTimeout: 60000,
+//     fileParallelism: false, provide: { siteBuildFailure: null } } });
+// run as: REVIEW_TAG=<tag> SITE_ENGINE=<engine> aube exec -- vitest run -c vitest.review.config.ts <file>
+// The config provides none of the build-failure outputs that the global setup provides, so the rows
+// that read a refused build ("should fail the build ...") fail under it, in every engine.
+
+/**
+ * Scratch rows of the feature proof of #896, not committed. The body's witness of #895 as written:
+ * Home with its whole <main> in a first part and the rest 700 ms later, the text fonts 100 ms late.
+ * And whether the empty SVG takes a pointer event at the window's centre after the wait.
+ */
+import { appendFileSync } from 'node:fs';
+import { setTimeout } from 'node:timers/promises';
+const note = (...a: unknown[]) => appendFileSync(process.env['REVIEW_OUT'] ?? '/tmp/claude-1000/s/695734365013/scratchpad/readings.txt', a.join(' ') + '\n');
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { serveSite } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+
+const isTextFont = (path: string) =>
+  /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(path);
+const RUNS = Number(process.env['REVIEW_RUNS'] ?? 5);
+const REFUSE = process.env['REVIEW_REFUSE_JS'] !== '0';
+
+let browser: Browser;
+beforeAll(async () => { browser = await launchBrowser(); });
+afterAll(async () => { await browser.close(); });
+
+describe('#895 body witness', () => {
+  for (let run = 0; run < RUNS; run++) {
+    it(`run ${run}: the paint and the wait's end are before the rest, sent 700 ms after <main>`, async () => {
+      let restSent = Infinity;
+      const server = await serveSite(DIST, undefined, {
+        splitPage: (html) => [html.indexOf('</main>') + '</main>'.length],
+        pause: async (part) => {
+          if (part === 0) {
+            await setTimeout(700);
+            restSent = Date.now();
+          }
+        },
+        hold: (file) => (isTextFont(file) ? setTimeout(100) : undefined),
+      });
+      const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+      try {
+        if (REFUSE) {
+          await page.route(({ pathname }) => pathname.endsWith('.js'), (route) => route.abort());
+        }
+        await page.addInitScript(() => {
+          (window as any).__firstFrame = null;
+          requestAnimationFrame(() => { (window as any).__firstFrame = performance.timeOrigin + performance.now(); });
+          new MutationObserver((_, observer) => {
+            if (!window.__isWaiting!()) {
+              (window as any).__waitEnd = performance.timeOrigin + performance.now();
+              observer.disconnect();
+            }
+          }).observe(document, { subtree: true, attributeFilter: ['data-fonts'] });
+        });
+        const start = Date.now();
+        await page.goto(server.url, { waitUntil: 'commit' });
+        await page.waitForLoadState('domcontentloaded');
+        const readPaint = () => page.evaluate(() => {
+          const [paint] = performance.getEntriesByName('first-contentful-paint');
+          return paint ? performance.timeOrigin + paint.startTime : null;
+        });
+        await expect.poll(readPaint).not.toBeNull();
+        const [waitEnd, firstFrame] = await page.evaluate(() => [(window as any).__waitEnd, (window as any).__firstFrame]);
+        const paint = (await readPaint())!;
+        const rel = (t: number) => Math.round(t - start);
+        const line = `${ENGINE} waitEnd ${rel(waitEnd)} firstFrame ${rel(firstFrame)} paint ${rel(paint)} rest ${rel(restSent)}`;
+        note(process.env['REVIEW_TAG'] ?? '', line);
+        expect(waitEnd, line).toBeLessThan(restSent);
+        expect(paint, line).toBeLessThan(restSent);
+      } finally {
+        await Promise.all([page.context().close(), server.close()]);
+      }
+    });
+  }
+});
+
+describe('the empty SVG and the pointer', () => {
+  it('should leave the window centre to the page after the wait, with scripts', async () => {
+    const server = await serveSite(DIST);
+    const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+    try {
+      await page.goto(server.url);
+      await page.waitForFunction(() => !window.__isWaiting!());
+      const hit = await page.evaluate(() => {
+        const element = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+        return element ? element.localName + '.' + element.getAttribute('class') : null;
+      });
+      const svg = await page.evaluate(() => {
+        const svg = document.querySelector('svg.page-loader')!;
+        const style = getComputedStyle(svg);
+        const r = svg.getBoundingClientRect();
+        return [style.display, style.visibility, style.position, r.x, r.y, r.width, r.height].join(' ');
+      });
+      note(process.env['REVIEW_TAG'] ?? '', ENGINE, 'centre hit', hit, 'svg', svg);
+      expect(hit).not.toMatch(/page-loader/u);
+    } finally {
+      await Promise.all([page.context().close(), server.close()]);
+    }
+  });
+});

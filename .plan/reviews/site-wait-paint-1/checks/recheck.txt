@@ -1,0 +1,27 @@
+# The recheck of #896 at 443f90762, read by the reviewer on 2026-12-20 in slot c, in Chromium 158,
+# Firefox 159 and WebKit 27.2 (Playwright's builds), on a 12-thread machine, one engine at a time.
+# Each run is a fresh build by the projects' global setup, from packages/site, as:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts [-t '#895']
+# Other sessions' work shared the machine; the load average is given at the start and the end.
+
+1. The head, unmutated, chromium, the whole file. Load 4.30 to 11.28.
+  Test Files  1 passed (1)
+  Tests  42 passed (42)
+
+2. M2: `visibility: hidden` removed from svg.page-loader in chrome.styles.css, -t '#895'.
+chromium, load 11.28 to 6.99
+  × should leave the centre of the window to the page's own elements once the wait on / has ended 300ms
+  AssertionError: expected 'svg.page-loader' not to match /\bpage-loader\b/u
+  Test Files  1 failed (1)
+  Tests  1 failed | 1 passed | 40 skipped (42)
+firefox, load 6.99 to 4.58
+  × should leave the centre of the window to the page's own elements once the wait on / has ended 449ms
+  AssertionError: expected 'svg.page-loader' not to match /\bpage-loader\b/u
+  Test Files  1 failed (1)
+  Tests  1 failed | 1 passed | 40 skipped (42)
+webkit, load 4.58 to 5.33
+  × should leave the centre of the window to the page's own elements once the wait on / has ended 785ms
+  AssertionError: expected 'svg.page-loader' not to match /\bpage-loader\b/u
+  Test Files  1 failed (1)
+  Tests  1 failed | 1 passed | 40 skipped (42)
+  In each engine the row of property 2 fails on svg.page-loader, and the row of property 1 passes.

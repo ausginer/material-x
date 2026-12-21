@@ -1,0 +1,95 @@
+// The probe of #895's witness after #894, read on 2026-12-21 for the architect's ruling. It opens Home as
+// the row "should draw / before the rest of its HTML arrives when its wait ends after the engine has read
+// <main>" does (packages/site/tests/rows/fonts.node.test.ts), with the scripts refused, the text fonts
+// 100 ms late and the rest of the HTML 2 s after the wait's end, and varies where the first part ends and
+// whether the page keeps its <link rel="expect">.
+//
+// node cut-probe.ts <site dir> <engine> <runs> <parallel> <cut> <link> [<path> [<window width>]]
+//   cut:  main     the first part ends after </main>, as the row at e7cce21ad
+//         footer   it ends after </footer>, the footer being the element that the link names
+//   link: link     the page as built
+//         nolink   without the link (serveSite's isWithoutExpect)
+// Run it with the repository's dependencies, from packages/site/tests/rows/.
+import { setTimeout } from 'node:timers/promises';
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from '../support/serve.ts';
+import { openPage } from '../support/site.ts';
+
+const [dir, engine, runs, parallel, cut, link, path = '', width = '1280'] = process.argv.slice(2) as [string, 'chromium' | 'firefox' | 'webkit', string, string, 'main' | 'footer', string, string?, string?];
+const browser = await { chromium: () => chromium.launch({ channel: 'chromium' }), firefox: () => firefox.launch(), webkit: () => webkit.launch() }[engine]();
+const END = `</${cut}>`;
+
+async function run() {
+  const { promise: waitEnded, resolve: endWait } = Promise.withResolvers<undefined>();
+  let rest = Infinity;
+  const server = await serveSite(dir, undefined, {
+    isWithoutExpect: link === 'nolink',
+    splitPage: (html) => [html.indexOf(END) + END.length],
+    pause: async (part) => {
+      if (part === 0) {
+        await waitEnded;
+        await setTimeout(2000);
+        rest = Date.now();
+      }
+    },
+    hold: (file) => (/\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(file) ? setTimeout(100) : undefined),
+  });
+  const page = await openPage(browser, { viewport: { width: Number(width), height: 900 } });
+  await page.route(({ pathname }) => pathname.endsWith('.js'), (route) => route.abort());
+  await page.exposeFunction('__reportWaitEnd', endWait);
+  await page.addInitScript(() => {
+    const w = window as any;
+    const now = () => performance.timeOrigin + performance.now();
+    new MutationObserver((_, observer) => {
+      if (document.querySelector('footer')) w.__footer ??= now();
+    }).observe(document, { subtree: true, childList: true });
+    new MutationObserver((_, observer) => {
+      if (!w.__isWaiting()) {
+        w.__waitEnd = now();
+        w.__footerAtEnd = !!document.querySelector('footer');
+        void w.__reportWaitEnd();
+        observer.disconnect();
+      }
+    }).observe(document, { subtree: true, attributeFilter: ['data-fonts'] });
+  });
+  page.setDefaultTimeout(25_000);
+  const start = Date.now();
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await page.waitForLoadState('domcontentloaded');
+  const read = () => page.evaluate(() => {
+    const [p] = performance.getEntriesByName('first-contentful-paint');
+    const w = window as any;
+    return p ? { paint: performance.timeOrigin + p.startTime, waitEnd: w.__waitEnd, footer: w.__footer, footerAtEnd: w.__footerAtEnd } : null;
+  });
+  let r = await read();
+  const limit = Date.now() + 15_000;
+  while (!r) {
+    if (Date.now() > limit) {
+      never++;
+      await page.context().close();
+      return null;
+    }
+    await setTimeout(50);
+    r = await read();
+  }
+  await page.context().close();
+  void server.close();
+  const t = (v: number) => Math.round(v - start);
+  return { end: t(r.waitEnd), paint: t(r.paint), rest: t(rest), footer: t(r.footer), footerAtEnd: r.footerAtEnd, pass: r.paint < rest, after: r.paint > r.waitEnd };
+}
+
+const results: Awaited<ReturnType<typeof run>>[] = [];
+let left = Number(runs);
+let lost = 0;
+let never = 0;
+await Promise.all(Array.from({ length: Number(parallel) }, async () => {
+  while (left-- > 0) {
+    const r = await Promise.race([run().catch(() => null), setTimeout(30_000, null)]);
+    if (r) results.push(r); else lost++;
+  }
+}));
+await Promise.race([browser.close(), setTimeout(5000)]);
+const span = (f: (r: (typeof results)[number]) => number) => { const v = results.map(f).sort((a, b) => a - b); return `${v[0]}..${v[v.length >> 1]}..${v.at(-1)}`; };
+console.log(`${engine} /${path} ${width}px ${cut} ${link}: ${lost ? `${lost} without a reading, ${never} of them with no paint 15 s after DOMContentLoaded; ` : ''}${results.filter((r) => r.pass).length} of ${results.length} paint before the rest; wait end ${span((r) => r.end)}, paint - wait end ${span((r) => r.paint - r.end)}, rest - wait end ${span((r) => r.rest - r.end)}; footer read at the wait's end ${results.filter((r) => r.footerAtEnd).length}, paint after the wait's end ${results.filter((r) => r.after).length}`);
+
+process.exit(0);

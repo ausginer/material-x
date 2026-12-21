@@ -1,7 +1,8 @@
 /**
  * The rows of the site's own fonts and of a page's wait for them, FN1 to FN10
  * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`), and
- * the row of an address with a fragment (#860), in the engine of the project.
+ * the rows of an address with a fragment (#860) and of a wait that ends before
+ * the first frame (#895), in the engine of the project.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -79,6 +80,10 @@ declare global {
     __findMoves?: () => readonly string[];
     /** Where `:target` is in the window in the first frame that draws it. */
     __targetTop?: number;
+    /** The time at which the wait for the fonts ended, since the epoch. */
+    __waitEnd?: number;
+    /** Tells the row that the wait for the fonts has ended. */
+    __reportWaitEnd?: () => Promise<void>;
   }
 }
 
@@ -988,4 +993,83 @@ describe('#860: an address with a fragment', () => {
       });
     },
   );
+});
+
+describe('#895: a wait that ends before the first frame', () => {
+  // The first part holds the page up to the end of its footer. The page's
+  // `<link rel="expect">` names the footer, and an engine that supports the
+  // link draws no frame before it has parsed it. WebKit's frame after the wait
+  // depends on the SVG of the logo's name in the top app bar, and the SVG of
+  // the logo's mark alone isn't enough. With text in place of the name's SVG,
+  // WebKit first paints when the rest arrives, and this row fails. With text in
+  // place of both SVGs, WebKit reports no first contentful paint, even once the
+  // whole page has arrived, and this row fails too.
+  it('should draw / before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
+    const { promise: waitEnded, resolve: endWait } =
+      Promise.withResolvers<undefined>();
+    let restSent = Infinity;
+    const server = await serveSite(DIST, undefined, {
+      splitPage: (html) => [html.indexOf('</footer>') + '</footer>'.length],
+      // The rest of the page 2 s after the wait has ended, and the page's end
+      // with it. A busy machine can delay the wait's end past any fixed time,
+      // and WebKit's next frame by more than 0.8 s.
+      pause: async (part) => {
+        if (part === 0) {
+          await waitEnded;
+          await setTimeout(2000);
+          restSent = Date.now();
+        }
+      },
+      hold: (file) => (isTextFont(file) ? setTimeout(100) : undefined),
+    });
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+
+    try {
+      // Without scripts, so that the elements' upgrade adds no work to the
+      // frames that the row reads.
+      await page.route(
+        ({ pathname }) => pathname.endsWith('.js'),
+        (route) => route.abort(),
+      );
+      await page.exposeFunction('__reportWaitEnd', endWait);
+      await page.addInitScript(() => {
+        new MutationObserver((_, observer) => {
+          if (!window.__isWaiting!()) {
+            window.__waitEnd = performance.timeOrigin + performance.now();
+            void window.__reportWaitEnd!();
+            observer.disconnect();
+          }
+        }).observe(document, {
+          subtree: true,
+          attributeFilter: ['data-fonts'],
+        });
+      });
+
+      const start = Date.now();
+      await page.goto(server.url, { waitUntil: 'commit' });
+      await page.waitForLoadState('domcontentloaded');
+
+      const readPaint = () =>
+        page.evaluate(() => {
+          const [paint] = performance.getEntriesByName(
+            'first-contentful-paint',
+          );
+          return paint ? performance.timeOrigin + paint.startTime : null;
+        });
+
+      await expect.poll(readPaint).not.toBeNull();
+
+      const waitEnd = await page.evaluate(() => window.__waitEnd!);
+      const paint = (await readPaint())!;
+
+      expect(
+        paint,
+        `wait end ${Math.round(waitEnd - start)} ms, paint ${Math.round(paint - start)} ms, rest ${restSent - start} ms`,
+      ).toBeLessThan(restSent);
+    } finally {
+      await Promise.all([page.context().close(), server.close()]);
+    }
+  });
 });
