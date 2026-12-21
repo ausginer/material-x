@@ -2,8 +2,7 @@
  * The rows of the site's own fonts and of a page's wait for them, FN1 to FN10
  * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`), and
  * the rows of an address with a fragment (#860) and of a wait that ends before
- * the first frame and its pointer events once it has ended (#895), in the
- * engine of the project.
+ * the first frame (#895), in the engine of the project.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -997,12 +996,18 @@ describe('#860: an address with a fragment', () => {
 });
 
 describe('#895: a wait that ends before the first frame', () => {
-  it('should draw / before the rest of its HTML arrives when its wait ends after the engine has read <main>', async () => {
+  // The first part holds the page up to the end of its footer. The page's
+  // `<link rel="expect">` names the footer, and an engine that supports the
+  // link draws no frame before it has parsed it. WebKit's frame after the wait
+  // depends on the two SVGs of the logo in the top app bar: with text in their
+  // place, WebKit reports no first contentful paint, even once the whole page
+  // has arrived, and this row fails.
+  it('should draw / before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
     const { promise: waitEnded, resolve: endWait } =
       Promise.withResolvers<undefined>();
     let restSent = Infinity;
     const server = await serveSite(DIST, undefined, {
-      splitPage: (html) => [html.indexOf('</main>') + '</main>'.length],
+      splitPage: (html) => [html.indexOf('</footer>') + '</footer>'.length],
       // The rest of the page 2 s after the wait has ended, and the page's end
       // with it. A busy machine can delay the wait's end past any fixed time,
       // and WebKit's next frame by more than 0.8 s.
@@ -1061,33 +1066,6 @@ describe('#895: a wait that ends before the first frame', () => {
         paint,
         `wait end ${Math.round(waitEnd - start)} ms, paint ${Math.round(paint - start)} ms, rest ${restSent - start} ms`,
       ).toBeLessThan(restSent);
-    } finally {
-      await Promise.all([page.context().close(), server.close()]);
-    }
-  });
-
-  // The wait's empty SVG stays displayed at the centre of the window after the
-  // wait, and only its `visibility: hidden` keeps it from taking the pointer.
-  it("should leave the centre of the window to the page's own elements once the wait on / has ended", async () => {
-    const server = await serveSite(DIST);
-    const page = await openPage(browser, {
-      viewport: { width: 1280, height: 900 },
-    });
-
-    try {
-      await page.goto(server.url);
-      await page.waitForFunction(() => !window.__isWaiting!());
-
-      const hit = await page.evaluate(() => {
-        const element = document.elementFromPoint(
-          innerWidth / 2,
-          innerHeight / 2,
-        )!;
-
-        return `${element.localName}.${element.getAttribute('class')}`;
-      });
-
-      expect(hit).not.toMatch(/\bpage-loader\b/u);
     } finally {
       await Promise.all([page.context().close(), server.close()]);
     }
