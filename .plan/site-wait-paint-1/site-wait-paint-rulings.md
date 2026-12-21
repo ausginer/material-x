@@ -1,6 +1,6 @@
 # #896's feature proof: the architect's rulings
 
-**Read on 2026-12-20 by the architect,** on the coordinator's task: the [feature proof](../reviews/site-wait-paint-1/feature-proof-claude.md) at `3275f5de8`, of the repair at `7f9677b8f`, against #895 r0. #895 is at revision 1 after these rulings. **The rulings [after #894](#after-894-the-witnesss-cut-moves-and-the-repair-goes) replace** the witness of `reviewer-1`, and `reviewer-3` and `reviewer-4` as a whole.
+**Read on 2026-12-20 by the architect,** on the coordinator's task: the [feature proof](../reviews/site-wait-paint-1/feature-proof-claude.md) at `3275f5de8`, of the repair at `7f9677b8f`, against #895 r0. #895 is at revision 1 after these rulings. **The rulings [after #894](#after-894-the-witnesss-cut-moves-and-the-repair-goes) replace** the witness of `reviewer-1`, and `reviewer-3` and `reviewer-4` as a whole. **The ruling on [`reviewer-5`](#reviewer-5-webkits-frame-depends-on-the-names-svg-and-the-comment-says-so-before-the-merge) corrects** what "After #894" says of the logo's two SVGs.
 
 ## `reviewer-1`: the witness departs from the body's. The departure is accepted, and #895 is amended
 
@@ -89,3 +89,26 @@ The implementer, on `repo/site-wait-paint-1`, from this ruling's commit:
 5. rewrites #896's title and description, which describe the repair.
 
 Then a recheck of those five, and `verify` on the head with `main` merged.
+
+## `reviewer-5`: WebKit's frame depends on the name's SVG, and the comment says so before the merge
+
+**Read on 2026-12-21 by the architect,** on the coordinator's task: the [second recheck](../reviews/site-wait-paint-1/recheck-2-claude.md) at `a51621a0a`, of the unit at `8746f0394`, against #895 r2.
+
+- **Ruling.** The finding is right, and it is corrected on this branch before the merge. The error is this record's: step 2 of "After #894" asked for a comment that names the logo's SVGs, and its readings had only replaced the two together.
+- **What the readings show, in WebKit** ([recheck-2.txt](../reviews/site-wait-paint-1/checks/recheck-2.txt)):
+  - Without the mark's SVG, the row passes, 2 of 2, and the probe paints before the rest, 5 of 5.
+  - With the name's SVG replaced by text and the mark kept, the row fails, 2 of 2, and the paint comes with the rest, 5 of 5.
+  - With both replaced by text, WebKit reports no first contentful paint, 5 of 5.
+- **Why before the merge.** Nothing in the logo's code shows the dependence, so the row's comment is where a maintainer learns it, and "After #894" accepted the dependence on that condition. A comment that names the mark too misstates which change brings the fault back. The correction is a few words, and after the merge it would need a pull request of its own.
+- **Required property.** The row's comment and #896's description say that WebKit's frame after the wait depends on the SVG of the logo's name, and that the mark's SVG alone isn't enough. They say it as observed, and give no reason for it, because nobody read why WebKit counts one and not the other. What either says of the failure names the replacement that it was read with.
+- **#895 stays at revision 2.** Its body says that the logo is drawn from SVGs and that the row fails with the two replaced by text. Both are true, and its property and its witness don't change.
+- **The rest of the recheck is accepted.** Property 1 is guarded by its row, which fails in WebKit without the logo's SVGs (M4, M6).
+
+### The closure acceptance waits for the correction
+
+The comment changes the head, and an acceptance names the commit that merges. In this order:
+
+1. **The implementer,** on `repo/site-wait-paint-1` from this ruling's commit, corrects the comment in `packages/site/tests/rows/fonts.node.test.ts` and #896's description. The commit changes only that comment, so it owes no new run of the row in WebKit.
+2. **The reviewer** rechecks only that: the commit's diff is the comment alone, and the comment and the description say what the readings show.
+3. **`verify`** passes on the head. Its run reads the merge with `main`, so the branch needs no merge of `main` for #897, which changes none of this unit's files.
+4. **The architect** accepts #895 r2 for closure at that head.
