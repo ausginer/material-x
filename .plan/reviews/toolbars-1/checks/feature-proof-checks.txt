@@ -1,0 +1,693 @@
+#897's feature proof: commands, readings, mutations and probes.
+
+Files were read at 181811b1eca185b5e3e506d40a1b1057ca7c359f (material-x/toolbars-1, slot h, clean, equal to origin). Each mutation and probe edit was restored with git checkout, and git status was clean after each.
+
+## 1. Affected files, unmutated, Chromium
+
+cd packages/material-x && MX_TEST_ENGINES=chromium aube exec just test <files>
+
+The files: every test file that imports src/button, src/fab, src/button-group or src/toolbar (rg -l), the toolbar's spec and browser files, private-properties, axe, preflight-restore (browser and node), package-entries, manifest-exports, parent-child (node), and tests/support/visual-contracts.node.test.ts. Visual files excluded.
+
+tests/aria-own-value.browser.test.ts
+tests/button-group/button-group-disabled.browser.test.ts
+tests/button-group/button-group-first-frame.browser.test.ts
+tests/button-group/button-group-focus.spec.browser.test.ts
+tests/button-group/button-group-late-switch.browser.test.ts
+tests/button-group/button-group-leave.browser.test.ts
+tests/button-group/button-group-order.browser.test.ts
+tests/button-group/button-group-rtl.browser.test.ts
+tests/button-group/button-group-rtl.spec.browser.test.ts
+tests/button-group/button-group-switch-order.browser.test.ts
+tests/button-group/button-group-target.browser.test.ts
+tests/button-group/button-group.browser.test.ts
+tests/button-group/button-group.spec.browser.test.ts
+tests/button/SwitchCore.browser.test.ts
+tests/button/button-default-keywords.browser.test.ts
+tests/button/button-disabled-press.browser.test.ts
+tests/button/button-label-breaks.browser.test.ts
+tests/button/button.browser.test.ts
+tests/button/button.color.spec.browser.test.ts
+tests/button/button.override.spec.browser.test.ts
+tests/button/button.spec.browser.test.ts
+tests/button/icon-button-width.browser.test.ts
+tests/button/link-icon-button.browser.test.ts
+tests/button/link-icon-button.spec.browser.test.ts
+tests/button/outline-width.spec.browser.test.ts
+tests/button/press-wave.spec.browser.test.ts
+tests/button/press.browser.test.ts
+tests/button/press.node.test.ts
+tests/button/press.spec.browser.test.ts
+tests/button/split-button.browser.test.ts
+tests/button/split-button.spec.browser.test.ts
+tests/card/card.browser.test.ts
+tests/card/interactive-card.spec.browser.test.ts
+tests/core/animations/ripple-wiring.browser.test.ts
+tests/core/animations/ripple.browser.test.ts
+tests/core/elevation.spec.browser.test.ts
+tests/core/focus-layer.spec.browser.test.ts
+tests/core/hover-layer.spec.browser.test.ts
+tests/core/press-target.spec.browser.test.ts
+tests/core/shadow-tree-lint.node.test.ts
+tests/core/traits/focus-forwarding.browser.test.ts
+tests/core/utils/useARIAReferences.browser.test.ts
+tests/custom-states-collected.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/fab/fab-disabled-press.browser.test.ts
+tests/fab/fab-extended-transition.browser.test.ts
+tests/fab/fab-hover.browser.test.ts
+tests/fab/fab.spec.browser.test.ts
+tests/fab/link-fab.browser.test.ts
+tests/fab/link-fab.spec.browser.test.ts
+tests/fieldset-disabled.browser.test.ts
+tests/forced-colors/forced-colors.spec.browser.test.ts
+tests/form-state-restore.browser.test.ts
+tests/icon/icon.browser.test.ts
+tests/list/list-item-actions.browser.test.ts
+tests/list/list-item-overflow.spec.browser.test.ts
+tests/list/list-item-press.spec.browser.test.ts
+tests/list/list-item.spec.browser.test.ts
+tests/list/list-roles.browser.test.ts
+tests/list/press-registration.browser.test.ts
+tests/list/sortable-list.browser.test.ts
+tests/menu/menu-anchor.browser.test.ts
+tests/parent-child-sequences.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/reduced-motion-document.browser.test.ts
+tests/reduced-motion.browser.test.ts
+tests/slotted-content.browser.test.ts
+tests/switch/press-registration.browser.test.ts
+tests/tooltip/tooltip.browser.test.ts
+tests/tooltip/tooltip.spec.browser.test.ts
+tests/top-app-bar/top-app-bar.browser.test.ts
+tests/traits-baseline.browser.test.ts
+tests/validatable.browser.test.ts
+tests/toolbar/toolbar.browser.test.ts
+tests/toolbar/docked-toolbar.spec.browser.test.ts
+tests/toolbar/floating-toolbar.spec.browser.test.ts
+tests/private-properties.browser.test.ts
+tests/axe.browser.test.ts
+tests/preflight-restore.browser.test.ts
+tests/preflight-restore.node.test.ts
+tests/package-entries.node.test.ts
+tests/manifest-exports.node.test.ts
+tests/parent-child.node.test.ts
+tests/support/visual-contracts.node.test.ts
+
+ Test Files  84 passed (84)
+      Tests  4558 passed (4558)
+   Duration  280.77s (tests 96%, import 3%, worker 1%)
+
+## 2. CI: verify 50663943002 on 181811b1e
+
+chromium job 156332968563: fail
+      Tests  8 failed | 14416 passed | 36 skipped (14460)
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a docked toolbar in forced colors
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a floating toolbar in forced colors
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a right-to-left floating toolbar
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a standard floating toolbar
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a standard spaced docked toolbar
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a vertical floating toolbar
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a vibrant centered docked toolbar
+ FAIL   visual/material-x (chromium)  tests/toolbar/toolbar.visual.browser.test.ts > toolbar visual regression > should match a vibrant floating toolbar
+ Test Files  1 failed | 394 passed (395)
+No existing reference screenshot found.
+hot found.
+firefox job 156332968537: fail
+      Tests  8 failed | 11527 passed | 12 expected fail | 476 skipped (12023)
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/firefox (firefox)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ Test Files  2 failed | 279 passed | 3 skipped (284)
+##[error]AssertionError: expected [ [ 26, 28, 22, +0 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.1 ], …(1) ]
+##[error]AssertionError: expected [ [ 53, 78, 22, +0 ], …(1) ] to deeply equal [ [ 53, 78, 22, 0.1 ], …(1) ]
+##[error]AssertionError: expected [ [ 64, 74, 51, +0 ], …(1) ] to deeply equal [ [ 64, 74, 51, 0.1 ], …(1) ]
+##[error]AssertionError: expected [ [ 68, 72, 61, +0 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.1 ], …(1) ]
+AssertionError: expected [ [ 26, 28, 22, +0 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 53, 78, 22, +0 ], …(1) ] to deeply equal [ [ 53, 78, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 64, 74, 51, +0 ], …(1) ] to deeply equal [ [ 64, 74, 51, 0.1 ], …(1) ]
+AssertionError: expected [ [ 68, 72, 61, +0 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.1 ], …(1) ]
+webkit job 156332968547: fail
+      Tests  8 failed | 11281 passed | 734 skipped (12023)
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL   spec/material-x/webkit (webkit)  tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ Test Files  2 failed | 278 passed | 4 skipped (284)
+##[error]AssertionError: expected [ [ 26, 28, 22, +0 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.1 ], …(1) ]
+##[error]AssertionError: expected [ [ 53, 78, 22, +0 ], …(1) ] to deeply equal [ [ 53, 78, 22, 0.1 ], …(1) ]
+##[error]AssertionError: expected [ [ 64, 74, 51, +0 ], …(1) ] to deeply equal [ [ 64, 74, 51, 0.1 ], …(1) ]
+##[error]AssertionError: expected [ [ 68, 72, 61, +0 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.1 ], …(1) ]
+AssertionError: expected [ [ 26, 28, 22, +0 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 53, 78, 22, +0 ], …(1) ] to deeply equal [ [ 53, 78, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 64, 74, 51, +0 ], …(1) ] to deeply equal [ [ 64, 74, 51, 0.1 ], …(1) ]
+AssertionError: expected [ [ 68, 72, 61, +0 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.1 ], …(1) ]
+static, docs, measurements: pass.
+
+## 3. The toolbar files unmutated in Firefox and WebKit, locally
+
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/forced-colors/forced-colors.spec.browser.test.ts
+
+Firefox, run 1: Tests  8 failed | 393 passed | 3 skipped (404)
+WebKit, run 1:  Tests  8 failed | 178 passed | 218 skipped (404)
+
+Firefox, run 2:
+      Tests  12 failed | 389 passed | 3 skipped (404)
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > should draw a tonal icon button's hovered state layer in the tonal icon button's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > should draw a tonal icon button's hovered state layer in the tonal icon button's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+AssertionError: expected [ 64, 74, 51, 0.05 ] to deeply equal [ 64, 74, 51, 0.08 ]
+AssertionError: expected [ 64, 74, 51, 0.06 ] to deeply equal [ 64, 74, 51, 0.08 ]
+AssertionError: expected [ [ 26, 28, 22, +0 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 26, 28, 22, 0.07 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.08 ], …(1) ]
+AssertionError: expected [ [ 53, 78, 22, +0 ], …(1) ] to deeply equal [ [ 53, 78, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 64, 74, 51, +0 ], …(1) ] to deeply equal [ [ 64, 74, 51, 0.1 ], …(1) ]
+AssertionError: expected [ [ 68, 72, 61, +0 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.1 ], …(1) ]
+AssertionError: expected [ [ 68, 72, 61, 0.05 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.08 ], …(1) ]
+WebKit, run 2:
+      Tests  7 failed | 179 passed | 218 skipped (404)
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+AssertionError: expected [ [ 26, 28, 22, +0 ], …(1) ] to deeply equal [ [ 26, 28, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 53, 78, 22, +0 ], …(1) ] to deeply equal [ [ 53, 78, 22, 0.1 ], …(1) ]
+AssertionError: expected [ [ 64, 74, 51, +0 ], …(1) ] to deeply equal [ [ 64, 74, 51, 0.1 ], …(1) ]
+AssertionError: expected [ [ 68, 72, 61, +0 ], …(1) ] to deeply equal [ [ 68, 72, 61, 0.1 ], …(1) ]
+
+## 4. T7 rows with the state layer settled
+
+Probe edit of tests/toolbar/button-colors.ts, restored after: enter() ends with
+  await nextFrame();
+  await settleAnimations(button as HTMLElement);
+as tests/core/focus-layer.spec.browser.test.ts settles its layers. Files: the two toolbar spec files.
+
+webkit: Tests  103 passed (103)
+firefox: Tests  103 passed (103)
+chromium: Tests  103 passed (103)
+
+The same edit was applied during every mutation run of section 5, and only there.
+
+## 5. Mutations, in Chromium, Firefox and WebKit
+
+Each was applied alone, run with MX_TEST_ENGINES=<engine> aube exec just test <files>, and restored. The control (no mutation, section 4's edit applied) passed in each engine: chromium 404 passed; firefox 401 passed, 3 skipped; webkit 186 passed, 218 skipped (the forced-colors suite skips WebKit).
+
+A first form of the ::slotted mutation (the button colours on a second path of the colour package, rendered on ::slotted(*)) is not a valid mutation: tproc rendered no declaration for that path, so it only removed the properties (52 rows, the 50 of "colors" and the four color="filled" rows). It is left out. "slotted-all" below is the implementer's form.
+
+### allowance: the 48dp allowance removed
+
+Edits:
+- packages/material-x/src/button/styles/icon/main.styles.css: "var(--_toolbar-target-inline-size, 0px)" -> "0px"
+- packages/material-x/src/button/styles/icon/main.styles.css: "var(--_toolbar-target-block-size, 0px)" -> "0px"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  13 failed | 135 passed (148)
+firefox: Tests  13 failed | 132 passed | 3 skipped (148)
+webkit: Tests  13 failed | 132 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > ltr > should keep its minimum spacing between targets when its items overflow it
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:121 > mx-docked-toolbar box > rtl > should keep its minimum spacing between targets when its items overflow it
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > ltr > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > rtl > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > ltr > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:95 > mx-docked-toolbar box > rtl > should put the first and the last target at its leading and trailing spaces, with equal spaces between, when spaced
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, ltr > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:120 > mx-floating-toolbar container > horizontal, rtl > should put its first and last targets at its leading and trailing spaces, and its between space between targets
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:145 > mx-floating-toolbar container > should exchange the axes when vertical: the set's vertical width, the spaces along the block axis, and items centred in the inline axis
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:219 > mx-floating-toolbar spaces between targets > horizontal > should give each box under the target half the difference on each side, and the wide one none
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:219 > mx-floating-toolbar spaces between targets > vertical > should give each box under the target half the difference on each side, and the wide one none
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, ltr > should be as wide as its content and as tall as the set's horizontal height
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:94 > mx-floating-toolbar container > horizontal, rtl > should be as wide as its content and as tall as the set's horizontal height
+Firefox: the same rows
+WebKit: the same rows
+
+### arrangement: `arrangement` ignored
+
+Edits:
+- packages/material-x/src/toolbar/styles/docked/main.styles.css: ":host([arrangement='centered']) {" -> ":host([arrangement='never']) {"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  2 failed | 146 passed (148)
+firefox: Tests  2 failed | 143 passed | 3 skipped (148)
+webkit: Tests  2 failed | 143 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > ltr > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:136 > mx-docked-toolbar box > rtl > should put its targets its maximum spacing apart, with equal distances to both edges, when centered
+Firefox: the same rows
+WebKit: the same rows
+
+### fab-gap: the FAB's between-space not applied
+
+Edits:
+- packages/material-x/src/toolbar/styles/floating/main.styles.css: "  gap: var(--_fab-between-space);\n" -> ""
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  4 failed | 144 passed (148)
+firefox: Tests  4 failed | 141 passed | 3 skipped (148)
+webkit: Tests  4 failed | 141 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:281 > mx-floating-toolbar FAB's place > horizontal, ltr > should put the FAB after the container, the FAB set's between space from it, centred on it
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:281 > mx-floating-toolbar FAB's place > horizontal, rtl > should put the FAB after the container, the FAB set's between space from it, centred on it
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:281 > mx-floating-toolbar FAB's place > vertical, ltr > should put the FAB after the container, the FAB set's between space from it, centred on it
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:281 > mx-floating-toolbar FAB's place > vertical, rtl > should put the FAB after the container, the FAB set's between space from it, centred on it
+Firefox: the same rows
+WebKit: the same rows
+
+### colors: the toolbars' button and FAB colour properties not declared
+
+Edits:
+- packages/material-x/src/toolbar/styles/color/tokens.ts: "  if (tokenName === 'container.shape') {" -> "  if (tokenName !== 'container.color') {"
+- packages/material-x/src/toolbar/styles/floating/tokens.ts: "  if (color && token) {" -> "  if (color && token && false) {"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  50 failed | 98 passed (148)
+firefox: Tests  50 failed | 95 passed | 3 skipped (148)
+webkit: Tests  50 failed | 95 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:320 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with neither color nor tonal in the FAB set's standard colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:320 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with neither color nor tonal in the FAB set's vibrant colors
+Firefox: the same rows
+WebKit: the same rows
+
+### reset: no reset of the toolbar's colours under a button's colour state
+
+Edits:
+- packages/material-x/src/button/styles/default/main.css.ts: "[tokens, renderToolbarColorReset(), css]" -> "[tokens, css]"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  4 failed | 144 passed (148)
+firefox: Tests  4 failed | 141 passed | 3 skipped (148)
+webkit: Tests  4 failed | 141 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an icon button with color=filled in the filled icon button's colors
+Firefox: the same rows
+WebKit: the same rows
+
+### slotted: the button colours declared through ::slotted(*), the surface's on the host
+
+Edits:
+- packages/material-x/src/toolbar/styles/color/tokens.ts: "    path: 'default',\n    tokenName:" -> "    path: tokenName === 'container.color' ? 'default' : 'buttons',\n    tokenName:"
+- packages/material-x/src/toolbar/styles/color/tokens.ts: "(path, declarations) => ({ path, declarations, selectors: [on] });" -> "(path, declarations) => ({ path, declarations, selectors: [path === 'buttons' ? (on === ':host' ? '::slotted(*)' : on + ' ::slotted(*)') : on] });"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  52 failed | 96 passed (148)
+firefox: Tests  52 failed | 93 passed | 3 skipped (148)
+webkit: Tests  52 failed | 93 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a disabled icon button's icon in the set's disabled color, with no container
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a split button's leading button with no color in the set's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an icon button with no color in the set's button container and icon colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an mx-button with no color's label in the set's label color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw the members of a connected group with no color in the set's colors, checked and unchecked
+Firefox: the same rows
+WebKit: the same rows
+
+### fab-elevation: the FAB's elevation property not declared
+
+Edits:
+- packages/material-x/src/toolbar/styles/floating/tokens.ts: "if (tokenName === 'container.elevation') {" -> "if (tokenName === 'never.container.elevation') {"
+- packages/material-x/src/toolbar/styles/floating/tokens.ts: "if (tokenName === 'medium.container.elevation') {" -> "if (tokenName === 'never.medium.container.elevation') {"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  3 failed | 145 passed (148)
+firefox: Tests  3 failed | 142 passed | 3 skipped (148)
+webkit: Tests  3 failed | 142 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:344 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's container elevation, at rest and hovered
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:366 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's medium container elevation for a medium FAB
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:382 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with color=primary in its own colors, at the FAB set's elevation
+Firefox: the same rows
+WebKit: the same rows
+
+### fab-own-color: no reset of the toolbar's FAB colours under a FAB's own colour
+
+Edits:
+- packages/material-x/src/fab/styles/default/main.styles.css: "  --_toolbar-fab-container-color: initial;\n  --_toolbar-fab-icon-color: initial;\n" -> ""
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  1 failed | 147 passed (148)
+firefox: Tests  1 failed | 144 passed | 3 skipped (148)
+webkit: Tests  1 failed | 144 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:382 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with color=primary in its own colors, at the FAB set's elevation
+Firefox: the same rows
+WebKit: the same rows
+
+### guard: a guard that accepts every assigned element
+
+Edits:
+- packages/material-x/src/toolbar/ToolbarCore.ts: "return groupMembers.has(element);" -> "return !!element;"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  4 failed | 144 passed (148)
+firefox: Tests  4 failed | 141 passed | 3 skipped (148)
+webkit: Tests  4 failed | 141 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/toolbar.browser.test.ts:198 > mx-docked-toolbar > other controls > should skip the text field and the group with the arrows
+- tests/toolbar/toolbar.browser.test.ts:198 > mx-floating-toolbar > other controls > should skip the text field and the group with the arrows
+- tests/toolbar/toolbar.browser.test.ts:210 > mx-docked-toolbar > other controls > should leave the arrows and Home and End in a text field to the field's caret
+- tests/toolbar/toolbar.browser.test.ts:210 > mx-floating-toolbar > other controls > should leave the arrows and Home and End in a text field to the field's caret
+Firefox: the same rows
+WebKit: the same rows
+
+### every-stop: every button a tab stop
+
+Edits:
+- packages/material-x/src/toolbar/ToolbarCore.ts: "groupMembers.get(button)!.setTabStop(isTabStop);" -> "groupMembers.get(button)!.setTabStop(isTabStop || true);"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  12 failed | 136 passed (148)
+firefox: Tests  12 failed | 133 passed | 3 skipped (148)
+webkit: Tests  12 failed | 133 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/toolbar.browser.test.ts:134 > mx-docked-toolbar > keyboard > should leave on Tab from any button, and enter again at the button that had focus last
+- tests/toolbar/toolbar.browser.test.ts:134 > mx-floating-toolbar > keyboard > should leave on Tab from any button, and enter again at the button that had focus last
+- tests/toolbar/toolbar.browser.test.ts:182 > mx-docked-toolbar > other controls > should leave a text field and a connected group their own tab stops, in document order
+- tests/toolbar/toolbar.browser.test.ts:182 > mx-floating-toolbar > other controls > should leave a text field and a connected group their own tab stops, in document order
+- tests/toolbar/toolbar.browser.test.ts:254 > mx-docked-toolbar > hold > should give a removed button its own tab stop back
+- tests/toolbar/toolbar.browser.test.ts:254 > mx-floating-toolbar > hold > should give a removed button its own tab stop back
+- tests/toolbar/toolbar.browser.test.ts:269 > mx-docked-toolbar > hold > should give a button moved into another toolbar that toolbar's tab stop
+- tests/toolbar/toolbar.browser.test.ts:269 > mx-floating-toolbar > hold > should give a button moved into another toolbar that toolbar's tab stop
+- tests/toolbar/toolbar.browser.test.ts:281 > mx-docked-toolbar > hold > should hold buttons defined before it the same way
+- tests/toolbar/toolbar.browser.test.ts:281 > mx-floating-toolbar > hold > should hold buttons defined before it the same way
+- tests/toolbar/toolbar.browser.test.ts:63 > mx-docked-toolbar > keyboard > should have one tab stop over its buttons
+- tests/toolbar/toolbar.browser.test.ts:63 > mx-floating-toolbar > keyboard > should have one tab stop over its buttons
+Firefox: the same rows
+WebKit: the same rows
+
+### axis: the axis fixed horizontal
+
+Edits:
+- packages/material-x/src/toolbar/floating-toolbar.ts: "isVertical(host) ? 'vertical' : 'horizontal'," -> "host ? 'horizontal' : 'horizontal',"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  2 failed | 146 passed (148)
+firefox: Tests  2 failed | 143 passed | 3 skipped (148)
+webkit: Tests  2 failed | 143 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/toolbar.browser.test.ts:313 > mx-floating-toolbar > keyboard, vertical > should move with ArrowDown and ArrowUp and wrap, and move nothing with ArrowLeft and ArrowRight, in ltr text
+- tests/toolbar/toolbar.browser.test.ts:313 > mx-floating-toolbar > keyboard, vertical > should move with ArrowDown and ArrowUp and wrap, and move nothing with ArrowLeft and ArrowRight, in rtl text
+Firefox: the same rows
+WebKit: the same rows
+
+### role: the internals' role not given
+
+Edits:
+- packages/material-x/src/toolbar/ToolbarCore.ts: "{ role: 'toolbar' }" -> "{}"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  5 failed | 143 passed (148)
+firefox: Tests  2 failed | 143 passed | 3 skipped (148)
+webkit: Tests  2 failed | 143 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-docked-toolbar  as a toolbar named by its aria-label, horizontal
+- tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar  as a toolbar named by its aria-label, horizontal
+- tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar layout="vertical" as a toolbar named by its aria-label, vertical
+- tests/toolbar/toolbar.browser.test.ts:44 > mx-docked-toolbar > role > should give its internals the role toolbar, and write no role attribute
+- tests/toolbar/toolbar.browser.test.ts:44 > mx-floating-toolbar > role > should give its internals the role toolbar, and write no role attribute
+Firefox: differs from Chromium in:
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-docked-toolbar  as a toolbar named by its aria-label, horizontal
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar  as a toolbar named by its aria-label, horizontal
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar layout="vertical" as a toolbar named by its aria-label, vertical
+WebKit: differs from Chromium in:
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-docked-toolbar  as a toolbar named by its aria-label, horizontal
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar  as a toolbar named by its aria-label, horizontal
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar layout="vertical" as a toolbar named by its aria-label, vertical
+
+### orientation: the internals' orientation not given
+
+Edits:
+- packages/material-x/src/toolbar/floating-toolbar.ts: "innards.ariaOrientation = 'horizontal';" -> "void innards;"
+- packages/material-x/src/toolbar/floating-toolbar.ts: "innards.ariaOrientation = isVertical(this) ? 'vertical' : 'horizontal';" -> "void innards;"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  2 failed | 146 passed (148)
+firefox: Tests  1 failed | 144 passed | 3 skipped (148)
+webkit: Tests  1 failed | 144 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/toolbar.browser.test.ts:298 > mx-floating-toolbar > orientation > should give its internals' ariaOrientation its layout, through a change
+- tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar layout="vertical" as a toolbar named by its aria-label, vertical
+Firefox: differs from Chromium in:
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar layout="vertical" as a toolbar named by its aria-label, vertical
+WebKit: differs from Chromium in:
+  - tests/toolbar/toolbar.browser.test.ts:359 > Chromium's tree > should expose mx-floating-toolbar layout="vertical" as a toolbar named by its aria-label, vertical
+
+### release: a release that keeps the tab stop
+
+Edits:
+- packages/material-x/src/toolbar/ToolbarCore.ts: "member.setTabStop(true);" -> "void member;"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts
+
+chromium: Tests  4 failed | 185 passed (189)
+firefox: Tests  4 failed | 182 passed | 3 skipped (189)
+webkit: Tests  4 failed | 182 passed | 3 skipped (189)
+Failing rows in Chromium:
+- tests/parent-child.browser.test.ts:184 > a button that leaves mx-docked-toolbar > should have its own tab stop back when its slot attribute unassigns it
+- tests/parent-child.browser.test.ts:184 > a button that leaves mx-floating-toolbar > should have its own tab stop back when its slot attribute unassigns it
+- tests/toolbar/toolbar.browser.test.ts:254 > mx-docked-toolbar > hold > should give a removed button its own tab stop back
+- tests/toolbar/toolbar.browser.test.ts:254 > mx-floating-toolbar > hold > should give a removed button its own tab stop back
+Firefox: the same rows
+WebKit: the same rows
+
+### forced: the forced-colors edge removed
+
+Edits:
+- packages/material-x/src/toolbar/styles/docked/main.styles.css: "@media (forced-colors: active) {" -> "@media (forced-colors: never) {"
+- packages/material-x/src/toolbar/styles/floating/main.styles.css: "@media (forced-colors: active) {" -> "@media (forced-colors: never) {"
+Files: tests/forced-colors/forced-colors.spec.browser.test.ts
+
+chromium: Tests  2 failed | 213 passed (215)
+firefox: Tests  2 failed | 213 passed (215)
+webkit: Tests  215 skipped (215)
+Failing rows in Chromium:
+- tests/forced-colors/forced-colors.spec.browser.test.ts:327 > forced colors > a toolbar (RD-198 property 12) > should give mx-docked-toolbar's container a 1px CanvasText edge inset by 1px
+- tests/forced-colors/forced-colors.spec.browser.test.ts:327 > forced colors > a toolbar (RD-198 property 12) > should give mx-floating-toolbar's container a 1px CanvasText edge inset by 1px
+Firefox: the same rows
+WebKit: differs from Chromium in:
+  - tests/forced-colors/forced-colors.spec.browser.test.ts:327 > forced colors > a toolbar (RD-198 property 12) > should give mx-docked-toolbar's container a 1px CanvasText edge inset by 1px
+  - tests/forced-colors/forced-colors.spec.browser.test.ts:327 > forced colors > a toolbar (RD-198 property 12) > should give mx-floating-toolbar's container a 1px CanvasText edge inset by 1px
+
+### slotted-all: the colour sets declared on ::slotted(*) in place of the host
+
+Edits:
+- packages/material-x/src/toolbar/styles/docked/tokens.ts: "createColorTokens(':host', \":host([color='vibrant'])\")" -> "createColorTokens('::slotted(*)', \":host([color='vibrant']) ::slotted(*)\")"
+- packages/material-x/src/toolbar/styles/floating/tokens.ts: "createColorTokens(':host', \":host([color='vibrant'])\")" -> "createColorTokens('slot:not([name])::slotted(*)', \":host([color='vibrant']) slot:not([name])::slotted(*)\")"
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts tests/toolbar/floating-toolbar.spec.browser.test.ts tests/toolbar/toolbar.browser.test.ts
+
+chromium: Tests  12 failed | 136 passed (148)
+firefox: Tests  12 failed | 133 passed | 3 skipped (148)
+webkit: Tests  12 failed | 133 passed | 3 skipped (148)
+Failing rows in Chromium:
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/docked-toolbar.spec.browser.test.ts:194 > mx-docked-toolbar box > should fill its surface with the vibrant set's container color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw a checked switch icon button in the set's selected colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant buttons > should draw an icon button with color=filled in the filled icon button's colors
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:199 > mx-floating-toolbar container > should fill its container with the standard set's container color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:199 > mx-floating-toolbar container > should fill its container with the vibrant set's container color
+- tests/toolbar/floating-toolbar.spec.browser.test.ts:435 > mx-floating-toolbar FAB's colors and elevation > should give a FAB in the default slot no FAB values
+Firefox: the same rows
+WebKit: the same rows
+
+## 6. A link button's tab stop through the hold (probe: probes/review-link-probe.browser.test.ts.txt, copied into tests/toolbar/ to run, removed after)
+
+# chromium
+mx-docked-toolbar moved-out {"inToolbar":"-1","after":"-1","reachedIsLink":false}
+mx-floating-toolbar moved-out {"inToolbar":"-1","after":"-1","reachedIsLink":false}
+     × a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own 291ms
+     × a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own 225ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+     57|     console.log(tag, 'moved-out', JSON.stringify({ inToolbar, after: c…
+      Tests  2 failed | 4 passed (6)
+# firefox
+mx-docked-toolbar moved-out {"inToolbar":"-1","after":"-1","reachedIsLink":false}
+mx-floating-toolbar moved-out {"inToolbar":"-1","after":"-1","reachedIsLink":false}
+     × a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own 373ms
+     × a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own 263ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+     57|     console.log(tag, 'moved-out', JSON.stringify({ inToolbar, after: c…
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+     57|     console.log(tag, 'moved-out', JSON.stringify({ inToolbar, after: c…
+      Tests  2 failed | 4 passed (6)
+# webkit
+mx-docked-toolbar moved-out {"inToolbar":"-1","after":"-1","reachedIsLink":false}
+mx-floating-toolbar moved-out {"inToolbar":"-1","after":"-1","reachedIsLink":false}
+     × a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own 393ms
+     × a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own 213ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+     57|     console.log(tag, 'moved-out', JSON.stringify({ inToolbar, after: c…
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+     57|     console.log(tag, 'moved-out', JSON.stringify({ inToolbar, after: c…
+      Tests  2 failed | 4 passed (6)
+
+The two other rows of the probe (a link that is the tab stop, disabled then enabled in the toolbar; one that isn't, the same) pass in each engine.
+
+## 7. Each engine's own tree (probe: probes/toolbar-tree.ts; control: probes/firefox-orientation-control.ts)
+
+cd packages/material-x && aube exec -- nx run @ydinjs/material-x:build --skipNxCache (from the clean head), then node .plan/reviews/toolbars-1/probes/toolbar-tree.ts <repo>/packages <engine>
+
+# chromium 158.0.8127.18
+  docked               {"role":"toolbar","name":"Edit","orientation":"horizontal","below":["button \"A\"","button \"B\"","button \"A\"","button \"B\""]}
+  floating             {"role":"toolbar","name":"Edit","orientation":"horizontal","below":["button \"A\"","button \"B\""]}
+  floating vertical    {"role":"toolbar","name":"Edit","orientation":"vertical","below":["button \"A\"","button \"B\""]}
+  floating, then vertical {"role":"toolbar","name":"Edit","orientation":"vertical","below":["button \"A\"","button \"B\""]}
+  vertical, then horizontal {"role":"toolbar","name":"Edit","orientation":"horizontal","below":["button \"A\"","button \"B\""]}
+# firefox 159.0
+  docked               [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"horizontal","below":["pushbutton \"A\"","pushbutton \"B\""]}]
+  floating             [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"horizontal","below":["pushbutton \"A\"","pushbutton \"B\""]}]
+  floating vertical    [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"vertical","below":["pushbutton \"A\"","pushbutton \"B\""]}]
+  floating, then vertical [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"horizontal","below":["pushbutton \"A\"","pushbutton \"B\""]}]
+  vertical, then horizontal [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"vertical","below":["pushbutton \"A\"","pushbutton \"B\""]}]
+# webkit 27.2
+  docked               {"role":"toolbar","name":"Edit","below":["group \"A\" <mx-icon-button aria-label=\"A\">","generic <mx-icon>","group \"B\" <mx-icon-button aria-label=\"B\">","generic <mx-icon>","button \"A\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"A\">","button \"B\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"B\" tabindex=\"-1\">"]}
+  floating             {"role":"toolbar","name":"Edit","below":["group \"A\" <mx-icon-button aria-label=\"A\">","generic <mx-icon>","group \"B\" <mx-icon-button aria-label=\"B\">","generic <mx-icon>","button \"A\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"A\">","button \"B\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"B\" tabindex=\"-1\">"]}
+  floating vertical    {"role":"toolbar","name":"Edit","below":["group \"A\" <mx-icon-button aria-label=\"A\">","generic <mx-icon>","group \"B\" <mx-icon-button aria-label=\"B\">","generic <mx-icon>","button \"A\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"A\">","button \"B\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"B\" tabindex=\"-1\">"]}
+  floating, then vertical {"role":"toolbar","name":"Edit","below":["group \"A\" <mx-icon-button aria-label=\"A\">","generic <mx-icon>","group \"B\" <mx-icon-button aria-label=\"B\">","generic <mx-icon>","button \"A\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"A\">","button \"B\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"B\" tabindex=\"-1\">"]}
+  vertical, then horizontal {"role":"toolbar","name":"Edit","below":["group \"A\" <mx-icon-button aria-label=\"A\">","generic <mx-icon>","group \"B\" <mx-icon-button aria-label=\"B\">","generic <mx-icon>","button \"A\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"A\">","button \"B\" <button class=\"host\" part=\"impl\" type=\"button\" commandfor=\"\" command=\"--activate\" aria-label=\"B\" tabindex=\"-1\">"]}
+
+Firefox control, without material-x:
+# firefox 159.0
+  internals horizontal [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"horizontal","below":["pushbutton \"A\"","text leaf \"A\""]}]
+  internals vertical   [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"vertical","below":["pushbutton \"A\"","text leaf \"A\""]}]
+  internals, then vertical [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"horizontal","below":["pushbutton \"A\"","text leaf \"A\""]}]
+  internals vertical, then horizontal [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"vertical","below":["pushbutton \"A\"","text leaf \"A\""]}]
+  attribute, then vertical [{"role":"toolbar","name":"Edit","xmlRoles":"toolbar","orientation":"horizontal","below":["pushbutton \"A\"","text leaf \"A\""]}]
+
+## 8. The tproc change's reach
+
+The head's build of packages/material-x (every built directory) against a build with TokenPackage.ts's line 102 back to Object.entries(node), tproc and material-x rebuilt with --skipNxCache; diff -rq, source maps left out:
+
+Files build-old/button/styles/default/disabled.css.js and build-head/button/styles/default/disabled.css.js differ
+Files build-old/button/styles/default/main.css.js and build-head/button/styles/default/main.css.js differ
+Files build-old/button/styles/default/switch.css.js and build-head/button/styles/default/switch.css.js differ
+Files build-old/button/styles/icon/main.css.js and build-head/button/styles/icon/main.css.js differ
+Files build-old/button/styles/icon/switch.css.js and build-head/button/styles/icon/switch.css.js differ
+
+## 9. Baselines
+
+Proposal #898, head baselines/material-x/toolbars-1 at 55aed548962f0e7682adddf266bf3717f925f137, base material-x/toolbars-1, eight added images, recorded by baselines run 50663896689 on 3a078013979e4595c987c558dd77305dff8aec59. The pass read m3-spec/pages/components/toolbars.md from /workspaces/worktrees/c, which cmp finds identical to slot h's copy.

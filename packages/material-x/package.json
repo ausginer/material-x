@@ -40,6 +40,7 @@
     "switch",
     "tabs",
     "text-field",
+    "toolbar",
     "tooltip",
     "top-app-bar"
   ],
@@ -252,6 +253,14 @@
     "./text-field/text-field.js": {
       "types": "./text-field/text-field.d.ts",
       "default": "./text-field/text-field.js"
+    },
+    "./toolbar/docked-toolbar.js": {
+      "types": "./toolbar/docked-toolbar.d.ts",
+      "default": "./toolbar/docked-toolbar.js"
+    },
+    "./toolbar/floating-toolbar.js": {
+      "types": "./toolbar/floating-toolbar.d.ts",
+      "default": "./toolbar/floating-toolbar.js"
     },
     "./tooltip/rich-tooltip.js": {
       "types": "./tooltip/rich-tooltip.d.ts",

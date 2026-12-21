@@ -36,8 +36,9 @@ export type GroupValueCallback = (
 ) => void;
 
 /**
- * A button's membership of a button group: what the group that holds the
- * button gives it, and what the button gives that group.
+ * A button's membership of the parent that holds it, a button group or a
+ * toolbar: what that parent gives the button, and what the button gives it. A
+ * toolbar gives only its tab stop.
  *
  * Each of `color`, `size` and `shape` has one custom state, the button's own
  * value when its attribute is set, else the group's, and none when neither is
@@ -49,10 +50,16 @@ export class GroupMember {
   readonly holder: Holder = new Holder();
   /**
    * Takes the member in or out of the tab order, inside its own shadow tree,
-   * as the group's tab stop or not. Only a member that a connected group can
-   * give its tab stop has it.
+   * as the tab stop of the parent that holds it or not: a connected group or a
+   * toolbar.
    */
-  readonly setTabStop?: ((isTabStop: boolean) => void) | undefined;
+  readonly setTabStop: (isTabStop: boolean) => void;
+  /**
+   * Whether the member is a switch button, the only member that takes its
+   * group's `value`, and the only one that a connected group's keys move
+   * between.
+   */
+  readonly isCheckable: boolean;
 
   readonly #host: ButtonCore;
   readonly #innards: ElementInternals;
@@ -77,14 +84,15 @@ export class GroupMember {
   constructor(
     host: ButtonCore,
     onGroupDisabled: (disabled: boolean) => void,
+    setTabStop: (isTabStop: boolean) => void,
     onGroupValue?: GroupValueCallback,
-    setTabStop?: (isTabStop: boolean) => void,
   ) {
     this.#host = host;
     this.#innards = internals(host);
     this.#onGroupDisabled = onGroupDisabled;
     this.#onGroupValue = onGroupValue;
     this.setTabStop = setTabStop;
+    this.isCheckable = !!onGroupValue;
   }
 
   /**
@@ -146,7 +154,7 @@ export class GroupMember {
     this.#onGroupDisabled(false);
     this.#groupValues.value = null;
     // A button outside a group is in the tab order, as a tab stop is.
-    this.setTabStop?.(true);
+    this.setTabStop(true);
   }
 
   /**
@@ -160,7 +168,7 @@ export class GroupMember {
 
 /**
  * The membership of each member of the button family, which a button group
- * finds its members by. It maps an element to its own membership.
+ * and a toolbar find their buttons by. It maps an element to its own membership.
  *
  * @internal
  */
@@ -178,21 +186,21 @@ export const groupMembers: WeakMap<Element, GroupMember> = new WeakMap<
  *
  * `onGroupDisabled` takes whether the group's `disabled` is set, and
  * `onGroupValue` the group's `value`. `setTabStop` takes the button in or out
- * of the tab order as a connected group's tab stop.
+ * of the tab order as the tab stop of a connected group or a toolbar.
  *
  * @returns The button's membership, whose `press` takes the button's press.
  */
 export function useGroupMember(
   host: ButtonCore,
   onGroupDisabled: (disabled: boolean) => void,
+  setTabStop: (isTabStop: boolean) => void,
   onGroupValue?: GroupValueCallback,
-  setTabStop?: (isTabStop: boolean) => void,
 ): GroupMember {
   const member = new GroupMember(
     host,
     onGroupDisabled,
-    onGroupValue,
     setTabStop,
+    onGroupValue,
   );
   groupMembers.set(host, member);
 

@@ -1,0 +1,480 @@
+{
+  "rows": [
+    {
+      "package": "box-quad",
+      "row": "index",
+      "brotli": 1182,
+      "gzip": null,
+      "limit": 1182
+    },
+    {
+      "package": "core",
+      "row": "element",
+      "brotli": 285,
+      "gzip": null,
+      "limit": 340
+    },
+    {
+      "package": "material-x",
+      "row": "badge/badge",
+      "brotli": 1540,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/button",
+      "brotli": 7667,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/icon-button",
+      "brotli": 7973,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/link-button",
+      "brotli": 7587,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/link-icon-button",
+      "brotli": 7965,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/switch-button",
+      "brotli": 8182,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/switch-icon-button",
+      "brotli": 8569,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button/split-button",
+      "brotli": 11239,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button-group/button-group",
+      "brotli": 5305,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "button-group/connected-button-group",
+      "brotli": 5718,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "card/card",
+      "brotli": 1566,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "card/link-card",
+      "brotli": 4093,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "card/button-card",
+      "brotli": 3998,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "checkbox/checkbox",
+      "brotli": 5532,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "chip/assist-chip",
+      "brotli": 4537,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "chip/chip-set",
+      "brotli": 3911,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "chip/filter-chip",
+      "brotli": 5097,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "chip/input-chip",
+      "brotli": 5489,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "chip/suggestion-chip",
+      "brotli": 4546,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "dialog/dialog",
+      "brotli": 3714,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "divider/divider",
+      "brotli": 1181,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "fab/fab",
+      "brotli": 5146,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "fab/link-fab",
+      "brotli": 5170,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "icon/icon",
+      "brotli": 926,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "loading-indicator/loading-indicator",
+      "brotli": 4426,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "menu/menu",
+      "brotli": 4771,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "menu/menu-item",
+      "brotli": 2216,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "navigation/navigation-bar",
+      "brotli": 1855,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "navigation/navigation-item",
+      "brotli": 4552,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "navigation/navigation-rail",
+      "brotli": 2710,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "progress-indicator/linear-progress-indicator",
+      "brotli": 3099,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "progress-indicator/circular-progress-indicator",
+      "brotli": 3660,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "list/list",
+      "brotli": 802,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "list/list-item",
+      "brotli": 3255,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "list/list-button-item",
+      "brotli": 7385,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "list/list-link-item",
+      "brotli": 7623,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "list/sortable-list",
+      "brotli": 10616,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "radio/radio",
+      "brotli": 4813,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "search/search-bar",
+      "brotli": 3776,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "search/search-view",
+      "brotli": 4579,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "select/option",
+      "brotli": 2418,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "select/select",
+      "brotli": 9618,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "slider/slider",
+      "brotli": 4568,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "snackbar/snackbar",
+      "brotli": 2594,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "switch/switch",
+      "brotli": 6807,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tabs/tabs",
+      "brotli": 3912,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tabs/tab",
+      "brotli": 4905,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tabs/tab-panel",
+      "brotli": 888,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tabs/link-tabs",
+      "brotli": 3496,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tabs/link-tab",
+      "brotli": 4981,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "text-field/multiline-text-field",
+      "brotli": 5500,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "text-field/text-field",
+      "brotli": 11779,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tooltip/rich-tooltip",
+      "brotli": 3219,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "tooltip/tooltip",
+      "brotli": 2487,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "top-app-bar/top-app-bar",
+      "brotli": 1794,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "material-x",
+      "row": "complete",
+      "brotli": 55448,
+      "gzip": null,
+      "limit": null
+    },
+    {
+      "package": "drag",
+      "row": "draggable alone",
+      "brotli": 2142,
+      "gzip": 2386,
+      "limit": 2142
+    },
+    {
+      "package": "drag",
+      "row": "draggable + lift",
+      "brotli": 3997,
+      "gzip": 4458,
+      "limit": 3997
+    },
+    {
+      "package": "drag",
+      "row": "example: resize handle",
+      "brotli": 3213,
+      "gzip": 3572,
+      "limit": 3213
+    },
+    {
+      "package": "drag",
+      "row": "example: drop zone",
+      "brotli": 4636,
+      "gzip": 5153,
+      "limit": 4636
+    },
+    {
+      "package": "drag",
+      "row": "example: canvas group",
+      "brotli": 3211,
+      "gzip": 3543,
+      "limit": 3211
+    },
+    {
+      "package": "drag",
+      "row": "freeDrag",
+      "brotli": 5068,
+      "gzip": 5631,
+      "limit": 5068
+    },
+    {
+      "package": "drag",
+      "row": "freeDrag + bounds + landing",
+      "brotli": 5543,
+      "gzip": 6152,
+      "limit": 5543
+    },
+    {
+      "package": "drag",
+      "row": "sortable + y",
+      "brotli": 6758,
+      "gzip": 7476,
+      "limit": 6758
+    },
+    {
+      "package": "drag",
+      "row": "sortable + xy",
+      "brotli": 6707,
+      "gzip": 7434,
+      "limit": 6707
+    },
+    {
+      "package": "drag",
+      "row": "complete",
+      "brotli": 7644,
+      "gzip": 8447,
+      "limit": 7644
+    }
+  ]
+}

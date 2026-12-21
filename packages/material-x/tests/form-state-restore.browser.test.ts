@@ -13,6 +13,7 @@ import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
 import {
   control,
+  keysToEndOf,
   openFrame,
   serializePrerendered,
   whenAt,
@@ -212,10 +213,14 @@ const ATTRIBUTE_EDITS: Readonly<
     Readonly<{ value: string; keys: string; entered: string | number }>
   >
 > = {
-  'mx-text-field': { value: 'Ada', keys: '{End}bc', entered: 'Adabc' },
+  'mx-text-field': {
+    value: 'Ada',
+    keys: `${keysToEndOf('Ada')}bc`,
+    entered: 'Adabc',
+  },
   'mx-multiline-text-field': {
     value: 'Ada',
-    keys: '{End}bc',
+    keys: `${keysToEndOf('Ada')}bc`,
     entered: 'Adabc',
   },
   'mx-slider': { value: '30', keys: '{ArrowRight}{ArrowRight}', entered: 32 },

@@ -88,4 +88,23 @@ describe('TokenPackageProcessor', () => {
     });
     expect(pkg.render()).toBe(':host {\n  --_container-color: red;\n}');
   });
+
+  it("should render the declarations that the renderer gives, in place of the state's", () => {
+    useStore(createTokenSet());
+
+    const pkg = new TokenPackageProcessor('md.comp.test')
+      .append('default', { 'container.color': 'red', 'container.width': 3 })
+      .renderDeclarations((path, declarations) => ({
+        path,
+        selectors: [':host'],
+        declarations: {
+          'container.color': `var(--_other, ${String(declarations['container.color'])})`,
+        },
+      }))
+      .build();
+
+    expect(pkg.render()).toBe(
+      ':host {\n  --_container-color: var(--_other, red);\n}',
+    );
+  });
 });

@@ -1,0 +1,147 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './floating-toolbar.stories';
+
+export const TAG = 'mx-floating-toolbar';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/toolbar/floating-toolbar.js';`;
+export const usageSnippet = `<mx-floating-toolbar aria-label="Formatting">
+  <mx-icon-button aria-label="Bold"><mx-icon>format_bold</mx-icon></mx-icon-button>
+  <mx-icon-button aria-label="Italic"><mx-icon>format_italic</mx-icon></mx-icon-button>
+  <mx-icon-button aria-label="Underline"><mx-icon>format_underlined</mx-icon></mx-icon-button>
+  <mx-fab slot="fab" aria-label="Add"><mx-icon slot="icon">add</mx-icon></mx-fab>
+</mx-floating-toolbar>`;
+export const placementSnippet = `mx-floating-toolbar {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-start: 50%;
+  translate: -50%;
+}
+
+mx-floating-toolbar[layout='vertical'] {
+  inset-block: auto 24px;
+  inset-inline: auto 24px;
+  translate: none;
+}`;
+export const flatSnippet = `mx-floating-toolbar::part(container) {
+  box-shadow: none;
+}`;
+
+<Meta of={Stories} />
+
+# Floating toolbar
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Examples
+
+### Horizontal, with a FAB
+
+<Canvas of={Stories.Horizontal} />
+
+### Vertical and vibrant
+
+<Canvas of={Stories.VerticalVibrant} />
+
+## Playground
+
+<LinkTo kind="Floating toolbar" story="Playground">
+  Playground
+</LinkTo>
+
+## When to use it
+
+- A floating toolbar holds contextual actions over the content, such as the formatting of a text being edited. A <LinkTo kind="Docked toolbar">docked toolbar</LinkTo> holds global ones across the bottom of the window.
+- Don't show a toolbar and a <LinkTo kind="Navigation bar">navigation bar</LinkTo> on the same screen.
+
+## Position and layout
+
+- The toolbar is as large as its content, and doesn't position itself. Material places a horizontal toolbar 16px from the window's edges, and a vertical one 24px, opposite a <LinkTo kind="Navigation rail">navigation rail</LinkTo> on larger windows:
+
+<Source code={placementSnippet} language="css" />
+
+- Omitted, `layout` is `horizontal`. `layout="vertical"` stacks the buttons, and the arrow keys of the block axis move between them. Don't use a vertical toolbar in compact windows.
+- Don't put square icon buttons in a floating toolbar, or wide ones in a vertical toolbar.
+
+## FAB
+
+The `fab` slot takes an `mx-fab`, which follows the container in the toolbar's axis and is centered on it. A FAB with neither `color` nor `tonal` takes the toolbar's FAB colors, and every FAB in the slot the toolbar's lower elevation. The FAB is a Tab stop of its own, after the buttons.
+
+## Color
+
+- `color` chooses the toolbar's color set: `standard`, the default, on the surface container, or `vibrant`, on the primary container.
+- A button in the toolbar takes the toolbar's colors, at rest, selected, in each state and disabled, unless it has a `color` of its own or is in a button group that has one. A button nested in a connected button group or a split button with no `color` takes them too.
+- Emphasize one action at most: a filled icon button, `color="filled"`, or the floating toolbar's FAB, never both.
+
+## Actions that don't fit
+
+Put the actions that don't fit in an `mx-menu` that an icon button at the trailing end opens. The toolbar doesn't move actions into a menu itself.
+
+## Dividers
+
+Separate groups of actions with an <LinkTo kind="Divider">`mx-divider`</LinkTo> with `orientation="vertical"`, or a horizontal one in a vertical toolbar. The divider is no button, and the arrow keys pass over it.
+
+## Styling
+
+The `container` part is the toolbar's surface. On a background that already sets the toolbar apart, drop its shadow:
+
+<Source code={flatSnippet} language="css" />
+
+## Accessibility
+
+- **Role and name:** the toolbar has the role `toolbar`. Name it with `aria-label`, such as `"Formatting"`, and name each icon button with its own `aria-label`.
+- **Keyboard:** Tab reaches the toolbar's buttons once, at the button that had focus last, or the first. The arrow keys of the toolbar's axis move between its buttons and wrap, and Home and End move to the first and the last. A disabled or hidden button is skipped. Enter and Space activate the focused button.
+- **Other controls:** a text field, a button group or any other control in the toolbar is a Tab stop of its own, and keeps its own arrow keys. A toolbar of buttons alone is the one that the keyboard reaches best.
+- **Targets:** each button of the toolbar has a 48px target in the toolbar's axis. A small icon button gets the difference as space on each side, and the toolbar's spaces are spaces between targets. A button that is already 48px or larger gets none.
+
+## Anatomy
+
+- `mx-floating-toolbar`:
+  - `container` part: the surface, whose default slot takes the buttons and other controls;
+  - `fab` slot: an `mx-fab`.
+
+## Theming
+
+Uses Material 3 Expressive toolbar tokens and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/toolbars/overview](https://m3.material.io/components/toolbars/overview)
+- Deltas:
+  - The toolbar doesn't hide or collapse into its FAB as the page scrolls. A page that needs it hides the toolbar with its own script.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

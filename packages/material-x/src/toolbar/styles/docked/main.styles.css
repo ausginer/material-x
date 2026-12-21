@@ -1,0 +1,47 @@
+/*
+ * The host is the toolbar's surface: as wide as its containing block, with
+ * its items centred in the block axis (`repo:RD-198` property 5). `spaced`
+ * puts the first item at the inline start and the last at the inline end, and
+ * `centered` puts them together in the middle.
+ */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--_container-min-spacing);
+  box-sizing: border-box;
+  min-block-size: var(--_container-height);
+  padding-inline: var(--_container-leading-space)
+    var(--_container-trailing-space);
+  border-radius: var(--_container-shape-top-left)
+    var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+    var(--_container-shape-bottom-left);
+  background-color: var(--_container-color);
+}
+
+:host([arrangement='centered']) {
+  justify-content: center;
+  column-gap: var(--_container-max-spacing);
+}
+
+/*
+ * The toolbar's items take 48px of its axis, the target that Material's
+ * figures space them by: "All elements need a minimum 48x48dp target area"
+ * (`components/toolbars`, Guidelines, Anatomy). An icon button reads it on
+ * its host, which an element nested in an item doesn't have
+ * (`repo:RD-198` property 8).
+ */
+::slotted(*) {
+  --_toolbar-target-inline-size: 48px;
+}
+
+/*
+ * Forced colors replace the surface's fill, so the toolbar keeps an edge, as
+ * the filled card does.
+ */
+@media (forced-colors: active) {
+  :host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

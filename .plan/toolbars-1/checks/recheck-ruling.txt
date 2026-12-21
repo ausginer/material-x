@@ -1,0 +1,51 @@
+Steps of the architect's ruling on recheck-1, on material-x/toolbars-1 from 252944c3b, 2026-12-21. From packages/material-x: MX_TEST_ENGINES=chromium aube exec just test <files>. Each mutation was applied alone to src/toolbar/styles/color/tokens.ts, and the file was restored. Lines are vitest's summary and failing rows.
+
+## Unmutated
+
+Files: tests/private-properties.browser.test.ts tests/default-keywords.browser.test.ts tests/toolbar/ tests/forced-colors/forced-colors.spec.browser.test.ts
+
+ Test Files  6 passed (6)
+      Tests  462 passed (462)
+
+## The recheck's probe, copied into tests/toolbar/ and removed after
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## Compiled sheets, just debug
+
+docked/main.css.ts: identical before and after.
+floating/main.css.ts, diff before and after:
+
+42a43,46
+> :host {
+>   --_container-color: var(--md-sys-color-surface-container, #eeefe3);
+> }
+> 
+141d144
+<   --_container-color: var(--md-sys-color-surface-container, #eeefe3);
+144a148,151
+> :host([color='vibrant']) {
+>   --_container-color: var(--md-sys-color-primary-container, #cdeda3);
+> }
+> 
+161d167
+<   --_container-color: var(--md-sys-color-primary-container, #cdeda3);
+
+## Mutation: the container's vibrant colour on :host([color]) in the floating sheet
+
+Files: tests/default-keywords.browser.test.ts tests/private-properties.browser.test.ts tests/toolbar/
+
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:549 > mx-floating-toolbar color > should read the container's background colour and an item's icon colour with color="standard" as without color (#872)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 246 passed (247)
+
+## Mutation: the buttons' vibrant colours on :host([color]) .host
+
+Files: the same
+
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:549 > mx-floating-toolbar color > should read the container's background colour and an item's icon colour with color="standard" as without color (#872)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 246 passed (247)

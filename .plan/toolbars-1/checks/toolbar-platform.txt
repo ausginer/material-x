@@ -1,0 +1,45 @@
+# toolbar-platform.browser.test.ts.txt (P-1 of toolbars-plan.md) at b5ff174c6, run from packages/material-x/tests/ with MX_TEST_ENGINES=<engine> aube exec just test, on 2026-12-20. Item 4's tree is Chromium's own (readAccessibilityTree); Firefox's and WebKit's trees weren't read. In item 3, "distances" are between adjacent .host boxes, and "gap + allowance" is 4 + (48 - box) when the box is under 48px in the axis, else 4.
+chromium 1/2
+  icon button in the container: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  switch icon button in a connected group in the container: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  split button's leading mx-button: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  split button's trailing mx-icon-button: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  mx-fab in the fab slot: inherited "", var() reads rgb(9, 9, 9); fab property "rgb(4, 5, 6)", var() reads rgb(4, 5, 6)
+  icon button outside the container: inherited "", var() reads rgb(9, 9, 9); fab property "", var() reads rgb(9, 9, 9)
+chromium 3 horizontal default: box 40x40, distances 12,12,12,12, gap + allowance = 12, equal
+chromium 3 horizontal narrow: box 32x40, distances 20,20,20,20, gap + allowance = 20, equal
+chromium 3 horizontal wide: box 52x40, distances 4,4,4,4, gap + allowance = 4, equal
+chromium 3 vertical default: box 40x40, distances 12,12,12,12, gap + allowance = 12, equal
+chromium 3 vertical narrow: box 32x40, distances 12,12,12,12, gap + allowance = 12, equal
+chromium 3 vertical wide: box 52x40, distances 12,12,12,12, gap + allowance = 12, equal
+chromium 4: toolbar "Horizontal toolbar" orientation=horizontal; toolbar "Vertical toolbar" orientation=vertical; toolbar "No orientation" orientation=horizontal
+
+firefox 1/2
+  icon button in the container: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  switch icon button in a connected group in the container: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  split button's leading mx-button: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  split button's trailing mx-icon-button: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  mx-fab in the fab slot: inherited "", var() reads rgb(9, 9, 9); fab property "rgb(4, 5, 6)", var() reads rgb(4, 5, 6)
+  icon button outside the container: inherited "", var() reads rgb(9, 9, 9); fab property "", var() reads rgb(9, 9, 9)
+firefox 3 horizontal default: box 40x40, distances 12,12,12,12, gap + allowance = 12, equal
+firefox 3 horizontal narrow: box 32x40, distances 20,20,20,20, gap + allowance = 20, equal
+firefox 3 horizontal wide: box 52x40, distances 4,4,4,4, gap + allowance = 4, equal
+firefox 3 vertical default: box 40x40, distances 12,12,12,12, gap + allowance = 12, equal
+firefox 3 vertical narrow: box 32x40, distances 12,12,12,12, gap + allowance = 12, equal
+firefox 3 vertical wide: box 52x40, distances 12,12,12,12, gap + allowance = 12, equal
+firefox 4: tree not read; role attribute none,none,none
+
+webkit 1/2
+  icon button in the container: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  switch icon button in a connected group in the container: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  split button's leading mx-button: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  split button's trailing mx-icon-button: inherited "rgb(1, 2, 3)", var() reads rgb(1, 2, 3); fab property "", var() reads rgb(9, 9, 9)
+  mx-fab in the fab slot: inherited "", var() reads rgb(9, 9, 9); fab property "rgb(4, 5, 6)", var() reads rgb(4, 5, 6)
+  icon button outside the container: inherited "", var() reads rgb(9, 9, 9); fab property "", var() reads rgb(9, 9, 9)
+webkit 3 horizontal default: box 40x40, distances 12,12,12,12, gap + allowance = 12, equal
+webkit 3 horizontal narrow: box 32x40, distances 20,20,20,20, gap + allowance = 20, equal
+webkit 3 horizontal wide: box 52x40, distances 4,4,4,4, gap + allowance = 4, equal
+webkit 3 vertical default: box 40x40, distances 12,12,12,12, gap + allowance = 12, equal
+webkit 3 vertical narrow: box 32x40, distances 12,12,12,12, gap + allowance = 12, equal
+webkit 3 vertical wide: box 52x40, distances 12,12,12,12, gap + allowance = 12, equal
+webkit 4: tree not read; role attribute none,none,none

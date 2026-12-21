@@ -39,6 +39,7 @@ import '@ydinjs/material-x/tabs/tab.js';
 import '@ydinjs/material-x/tabs/tab-panel.js';
 import '@ydinjs/material-x/tabs/tabs.js';
 import '@ydinjs/material-x/text-field/text-field.js';
+import '@ydinjs/material-x/toolbar/floating-toolbar.js';
 import '@ydinjs/material-x/tooltip/tooltip.js';
 import { setUpTokenCopy } from '../spec/token-copy.ts';
 import { setUpPlayground } from './playground.ts';

@@ -1,0 +1,28 @@
+// Applies one named mutation to the files of #904. The runner takes it out with git checkout.
+import { readFileSync, writeFileSync } from 'node:fs';
+const root = process.argv[2] + '/packages/material-x/tests/';
+const FRAME = root + 'support/frame-page.ts';
+const MENU = root + 'menu/menu.browser.test.ts';
+function edit(file: string, from: string, to: string): void {
+  const text = readFileSync(file, 'utf8');
+  if (text.split(from).length !== 2) throw new Error('not exactly one: ' + from);
+  writeFileSync(file, text.replace(from, () => to));
+}
+const optionTab = (): void =>
+  edit(MENU, "const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';", "const TAB = '{Alt>}{Tab}{/Alt}';");
+const skipIn = (engine: string) => (): void =>
+  edit(MENU, "server.browser === 'safari' && key === 'Meta'", "server.browser === '" + engine + "' && key === 'Meta'");
+const MUTATIONS: Record<string, () => void> = {
+  'no-keys': () => edit(FRAME, "return '{ArrowRight}'.repeat(value.length);", "return ''.repeat(value.length);"),
+  'one-key-short': () => edit(FRAME, 'repeat(value.length)', 'repeat(value.length - 1)'),
+  'option-tab': optionTab,
+  'option-tab-every-key': () => {
+    optionTab();
+    edit(MENU, "      if (event.key === 'Tab') {\n        answer(event);\n      }", '      answer(event);');
+  },
+  'no-answer': () => edit(MENU, "if (event.key === 'Tab') {\n        answer(event);", "if (event.key === 'Never') {\n        answer(event);"),
+  'skip-chromium': skipIn('chromium'),
+  'skip-firefox': skipIn('firefox'),
+  'skip-webkit': skipIn('webkit'),
+};
+MUTATIONS[process.argv[3]!]!();

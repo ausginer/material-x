@@ -1,0 +1,108 @@
+# #901's rows, packages/site/tests/rows/serve.node.test.ts, read on 2026-12-21 against three states of
+# packages/site/tests/support/serve.ts. The rows use no browser. The runs take a scratch configuration that
+# reads an existing build of the site, with a row's limit at 5 s in place of the project's 30 s.
+
+1. The repair.
+
+exit 0
+ RUN  v5.1.0 <repo>/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  17:16:12
+   Duration  1.29s (import 72%, tests 14%, transform 13%, worker 1%)
+
+2. serve.ts as it is at 2174350cd.
+
+exit 1
+
+ RUN  v5.1.0 <repo>/packages/site
+
+ ❯ tests/rows/serve.node.test.ts (3 tests | 1 failed) 5067ms
+   ❯ serveSite (3)
+     × should cut a page whose pause rejects after its first part 5009ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/serve.node.test.ts > serveSite > should cut a page whose pause rejects after its first part
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/rows/serve.node.test.ts:30:3
+     28| describe('serveSite', () => {
+     29|   // An error that the server leaves unhandled fails the run.
+     30|   it('should cut a page whose pause rejects after its first part', asy…
+       |   ^
+     31|     const pause = Promise.withResolvers<never>();
+     32|     const url = await serve({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot write headers after they are sent to the client
+ ❯ ServerResponse.writeHead node:_http_server:422:11
+ ❯ tests/support/serve.ts:122:12
+    120|       .catch(async () => {
+    121|         response
+    122|           .writeHead(404, { 'content-type': 'text/html' })
+       |            ^
+    123|           .end(await readFile(join(root, '404.html')).catch(() => ''));
+    124|       });
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:104:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_HTTP_HEADERS_SENT' }
+This error originated in "tests/rows/serve.node.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "should cut a page whose pause rejects after its first part". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+     Errors  1 error
+   Start at  17:16:14
+   Duration  6.34s (tests 84%, import 16%, transform 1%)
+[exit 1]
+
+3. A server that only cuts every failed answer: the repair, with `if (response)` in place of
+   `if (response.headersSent)`.
+
+exit 1
+
+ RUN  v5.1.0 <repo>/packages/site
+
+ ❯ tests/rows/serve.node.test.ts (3 tests | 2 failed) 61ms
+   ❯ serveSite (3)
+     × should answer a missing file with 404 and the site's 404.html 5ms
+     × should answer a file whose hold rejects with 404 and the site's 404.html 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/serve.node.test.ts > serveSite > should answer a missing file with 404 and the site's 404.html
+ FAIL  tests/rows/serve.node.test.ts > serveSite > should answer a file whose hold rejects with 404 and the site's 404.html
+TypeError: fetch failed
+Caused by: SocketError: other side closed
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 33024, remoteAddress: '127.0.0.1', remotePort: 37149, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 189, bytesRead: 0 } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:16:21
+   Duration  890ms (import 87%, tests 10%, transform 2%, worker 1%)
+[exit 1]
+
+4. The site's whole suite, `aube exec just test` in packages/site, in Chromium, with the repair. While it
+   ran, the type of the pause's promise in the row file changed from `void` to `never`, and nothing else did.
+
+ Test Files  23 passed (23)
+      Tests  736 passed (736)
+   Duration  742.21s
