@@ -50,6 +50,23 @@ Ask the owner about goals, scope, priorities and product tradeoffs. Route techni
 
 Keep durable results in their owning repository records, using qualified addresses such as `drag:DRD-13` or `repo:RD-1`. Do not create another decision ledger or import another project's identifier scheme. The work queue is not one: it holds what is next and whom it waits on, never a decision or a reason. Stop at an owner decision, a lack-of-progress checkpoint or the authorized completion boundary. Starting another phase and releasing each require authorization. A merge is armed as [Arm a pull request](#arm-a-pull-request) says, or is the owner's.
 
+## The owner's questions
+
+**`owner-stack.md`, in the main checkout's root, lists what waits for the owner's answer or act.** It is in the owner's language, and git ignores it there. Each question is a section `## <id> — <title>` that he can answer without reading anything else first. The owner edits the file by hand. The coordinator adds a question before asking it or waiting for the answer, and removes it once it is answered. A Claude coordinator changes the file only with `.scripts/coordinator.sh edit` (`repo:RD-214`).
+
+## Follow the pull requests
+
+**`.scripts/coordinator.sh wait` is how you follow every pull request** (`repo:RD-214`). It covers all of the repository's pull requests, so it takes no list of them, and it ends with a report of what changed. `.scripts/coordinator.sh status` reads the present state. Each event asks for this:
+
+- **`opened`:** nothing by itself, except for a baselines proposal, which owes an [inspection](#route-one-bounded-task).
+- **`head`:** nothing by itself.- **`verify`:** passed, continue with the unit's next step or arm it. Failed, route it to the implementer.
+- **`conflict`:** merge `main` into the branch, or route the resolution, as [Around an armed pull request](#arm-a-pull-request) says.
+- **`dequeued`:** the pull request is open and unarmed, unless `queued` says that it is in the queue again. Read the reason and the failed jobs, and arm it again or route the failure.
+- **`merged`:** it goes in the merge digest, and what waited for it can go on.
+- **`closed`:** find out why when you didn't expect it, and what the unit still owes.
+
+An auto-merge that someone switches off is no event. `status` shows it.
+
 ## Arm a pull request
 
 **You alone arm a pull request, and only one whose base is `main`** (`repo:RD-96`). To arm is to run `gh pr merge --auto <number>`. `main` requires a merge queue, so `gh` enqueues the pull request once its required checks pass, and the queue lands it by its own merge method, squash. If the owner removes the queue and the fallback of `repo:RD-96` property 12 applies, the command is `gh pr merge --auto --squash <number>`. No other role arms, enqueues or merges a pull request. Never merge directly, never pass `--admin`, and never arm a pull request whose base is another branch, such as the upper pull request of a stack or a baselines proposal.
