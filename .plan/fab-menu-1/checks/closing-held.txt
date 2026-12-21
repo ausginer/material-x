@@ -1,0 +1,411 @@
+The same source with ../probes/closing-held.patch.txt, 2026-12-21. Probe: ../probes/closing-held.browser.test.ts.txt.
+The patch is evidence that the properties can be met in the three engines. It is not production code.
+
+=== chromium, each way of closing (an earlier run, whose vertical placement was wrong and is corrected in the runs below; the frames of the motion are what it shows)
+## close regular
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,-464.0
+28ms open=false closing=true disp=flex close=56.0/26.2 op=1.00 glyph=0.39 fabOpacity=0 items=1.00|0.98|0.39 focus=fab corner d=0.0,-464.0
+78ms open=false closing=true disp=flex close=56.0/21.5 op=1.00 glyph=0.04 fabOpacity=0 items=0.58|0.16|0.04 focus=fab corner d=0.0,-464.0
+128ms open=false closing=true disp=flex close=56.0/18.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.06|0.01|0.00 focus=fab corner d=0.0,-464.0
+178ms open=false closing=true disp=flex close=56.0/16.4 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+228ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+278ms open=false closing=true disp=flex close=56.0/15.8 op=0.89 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+328ms open=false closing=true disp=flex close=56.0/15.9 op=0.12 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+378ms open=false closing=true disp=flex close=56.0/16.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+428ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+478ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+528ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+578ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+## close large
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,-424.0
+23ms open=false closing=true disp=flex close=62.0/28.0 op=1.00 glyph=0.39 fabOpacity=0 items=1.00|0.98|0.39 focus=fab corner d=0.0,-424.0
+73ms open=false closing=true disp=flex close=77.8/28.0 op=1.00 glyph=0.04 fabOpacity=0 items=0.58|0.16|0.04 focus=fab corner d=0.0,-424.0
+123ms open=false closing=true disp=flex close=89.3/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.06|0.01|0.00 focus=fab corner d=0.0,-424.0
+173ms open=false closing=true disp=flex close=94.7/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+223ms open=false closing=true disp=flex close=96.4/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+273ms open=false closing=true disp=flex close=96.6/28.0 op=0.88 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+323ms open=false closing=true disp=flex close=96.4/28.0 op=0.12 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+374ms open=false closing=true disp=flex close=96.1/28.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+423ms open=false closing=false disp=flex close=96.0/28.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=58.3,184.0
+473ms open=false closing=false disp=flex close=96.0/28.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=58.3,184.0
+523ms open=false closing=false disp=flex close=96.0/28.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=58.3,184.0
+573ms open=false closing=false disp=flex close=96.0/28.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=58.3,184.0
+## close escape
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=fab corner d=0.0,-464.0
+47ms open=false closing=true disp=flex close=56.0/24.6 op=1.00 glyph=0.19 fabOpacity=0 items=1.00|0.65|0.19 focus=fab corner d=0.0,-464.0
+98ms open=false closing=true disp=flex close=56.0/20.1 op=1.00 glyph=0.02 fabOpacity=0 items=0.30|0.07|0.02 focus=fab corner d=0.0,-464.0
+148ms open=false closing=true disp=flex close=56.0/17.3 op=1.00 glyph=0.00 fabOpacity=0 items=0.03|0.01|0.00 focus=fab corner d=0.0,-464.0
+199ms open=false closing=true disp=flex close=56.0/16.1 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+248ms open=false closing=true disp=flex close=56.0/15.8 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+297ms open=false closing=true disp=flex close=56.0/15.8 op=0.53 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+348ms open=false closing=true disp=flex close=56.0/15.9 op=0.05 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+398ms open=false closing=true disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+447ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+497ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+547ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+597ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+## close item
+0ms open=true closing=false disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=1 items=1.00|1.00|1.00 focus=close corner d=0.0,-464.0
+26ms open=false closing=true disp=flex close=56.0/27.5 op=1.00 glyph=0.73 fabOpacity=0 items=1.00|1.00|0.73 focus=fab corner d=0.0,-464.0
+76ms open=false closing=true disp=flex close=56.0/23.0 op=1.00 glyph=0.08 fabOpacity=0 items=0.94|0.34|0.08 focus=fab corner d=0.0,-464.0
+126ms open=false closing=true disp=flex close=56.0/18.9 op=1.00 glyph=0.01 fabOpacity=0 items=0.14|0.03|0.01 focus=fab corner d=0.0,-464.0
+176ms open=false closing=true disp=flex close=56.0/16.8 op=1.00 glyph=0.00 fabOpacity=0 items=0.01|0.00|0.00 focus=fab corner d=0.0,-464.0
+226ms open=false closing=true disp=flex close=56.0/16.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+275ms open=false closing=true disp=flex close=56.0/15.8 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+326ms open=false closing=true disp=flex close=56.0/15.9 op=0.26 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+375ms open=false closing=true disp=flex close=56.0/15.9 op=0.02 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+426ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+475ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+526ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+575ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=98.3,184.0
+## close outside
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=BUTTON corner d=0.0,-464.0
+49ms open=false closing=true disp=flex close=56.0/24.6 op=1.00 glyph=0.19 fabOpacity=0 items=1.00|0.65|0.19 focus=BUTTON corner d=0.0,-464.0
+99ms open=false closing=true disp=flex close=56.0/20.1 op=1.00 glyph=0.02 fabOpacity=0 items=0.30|0.07|0.02 focus=BUTTON corner d=0.0,-464.0
+149ms open=false closing=true disp=flex close=56.0/17.3 op=1.00 glyph=0.00 fabOpacity=0 items=0.03|0.01|0.00 focus=BUTTON corner d=0.0,-464.0
+199ms open=false closing=true disp=flex close=56.0/16.1 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+249ms open=false closing=true disp=flex close=56.0/15.8 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+299ms open=false closing=true disp=flex close=56.0/15.8 op=0.52 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+349ms open=false closing=true disp=flex close=56.0/15.9 op=0.05 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+399ms open=false closing=true disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+449ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=98.3,184.0
+499ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=98.3,184.0
+549ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=98.3,184.0
+599ms open=false closing=false disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=98.3,184.0
+
+=== firefox, each way of closing (an earlier run, whose vertical placement was wrong and is corrected in the runs below; the frames of the motion are what it shows)
+## close regular
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,-464.0
+34ms open=false closing=true disp=flex close=56.0/26.1 op=1.00 glyph=0.37 fabOpacity=0 items=1.00|0.97|0.37 focus=fab corner d=0.0,-464.0
+83ms open=false closing=true disp=flex close=56.0/21.4 op=1.00 glyph=0.04 fabOpacity=0 items=0.57|0.16|0.04 focus=fab corner d=0.0,-464.0
+134ms open=false closing=true disp=flex close=56.0/18.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.06|0.01|0.00 focus=fab corner d=0.0,-464.0
+184ms open=false closing=true disp=flex close=56.0/16.4 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+234ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+283ms open=false closing=true disp=flex close=56.0/15.8 op=0.88 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+334ms open=false closing=true disp=flex close=56.0/15.9 op=0.12 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+383ms open=false closing=true disp=flex close=56.0/16.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+438ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+483ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+533ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+583ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+## close large
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,-424.0
+16ms open=false closing=true disp=flex close=57.7/28.0 op=1.00 glyph=0.74 fabOpacity=0 items=1.00|1.00|0.74 focus=fab corner d=0.0,-424.0
+67ms open=false closing=true disp=flex close=72.6/28.0 op=1.00 glyph=0.08 fabOpacity=0 items=0.94|0.34|0.08 focus=fab corner d=-0.0,-424.0
+117ms open=false closing=true disp=flex close=86.2/28.0 op=1.00 glyph=0.01 fabOpacity=0 items=0.14|0.03|0.01 focus=fab corner d=-0.0,-424.0
+166ms open=false closing=true disp=flex close=93.4/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.01|0.00|0.00 focus=fab corner d=-0.0,-424.0
+217ms open=false closing=true disp=flex close=96.1/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+266ms open=false closing=true disp=flex close=96.6/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=-0.0,-424.0
+316ms open=false closing=true disp=flex close=96.4/28.0 op=0.26 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+367ms open=false closing=true disp=flex close=96.2/28.0 op=0.02 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-0.0,-424.0
+416ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+467ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+517ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+567ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## close escape
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=fab corner d=0.0,-464.0
+35ms open=false closing=true disp=flex close=56.0/24.7 op=1.00 glyph=0.19 fabOpacity=0 items=1.00|0.66|0.19 focus=fab corner d=0.0,-464.0
+85ms open=false closing=true disp=flex close=56.0/20.1 op=1.00 glyph=0.02 fabOpacity=0 items=0.30|0.07|0.02 focus=fab corner d=0.0,-464.0
+134ms open=false closing=true disp=flex close=56.0/17.3 op=1.00 glyph=0.00 fabOpacity=0 items=0.03|0.01|0.00 focus=fab corner d=0.0,-464.0
+185ms open=false closing=true disp=flex close=56.0/16.2 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+236ms open=false closing=true disp=flex close=56.0/15.8 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+284ms open=false closing=true disp=flex close=56.0/15.8 op=0.54 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+335ms open=false closing=true disp=flex close=56.0/15.9 op=0.05 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+386ms open=false closing=true disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+435ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+485ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+535ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+585ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+## close item
+0ms open=true closing=false disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=1 items=1.00|1.00|1.00 focus=close corner d=0.0,-464.0
+17ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=fab corner d=0.0,-464.0
+67ms open=false closing=true disp=flex close=56.0/24.6 op=1.00 glyph=0.18 fabOpacity=0 items=1.00|0.64|0.18 focus=fab corner d=0.0,-464.0
+116ms open=false closing=true disp=flex close=56.0/20.1 op=1.00 glyph=0.02 fabOpacity=0 items=0.30|0.07|0.02 focus=fab corner d=0.0,-464.0
+167ms open=false closing=true disp=flex close=56.0/17.3 op=1.00 glyph=0.00 fabOpacity=0 items=0.03|0.01|0.00 focus=fab corner d=0.0,-464.0
+217ms open=false closing=true disp=flex close=56.0/16.1 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+267ms open=false closing=true disp=flex close=56.0/15.8 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+317ms open=false closing=true disp=flex close=56.0/15.8 op=0.52 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+367ms open=false closing=true disp=flex close=56.0/15.9 op=0.05 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+417ms open=false closing=true disp=flex close=56.0/16.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+467ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+516ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+567ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+## close outside
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=BUTTON corner d=0.0,-464.0
+36ms open=false closing=true disp=flex close=56.0/26.2 op=1.00 glyph=0.39 fabOpacity=0 items=1.00|0.98|0.39 focus=BUTTON corner d=0.0,-464.0
+86ms open=false closing=true disp=flex close=56.0/21.4 op=1.00 glyph=0.04 fabOpacity=0 items=0.58|0.16|0.04 focus=BUTTON corner d=0.0,-464.0
+136ms open=false closing=true disp=flex close=56.0/18.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.06|0.01|0.00 focus=BUTTON corner d=0.0,-464.0
+186ms open=false closing=true disp=flex close=56.0/16.4 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+237ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+286ms open=false closing=true disp=flex close=56.0/15.8 op=0.90 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+336ms open=false closing=true disp=flex close=56.0/15.9 op=0.12 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+386ms open=false closing=true disp=flex close=56.0/16.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+436ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+486ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+536ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+586ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+
+=== webkit, each way of closing (an earlier run, whose vertical placement was wrong and is corrected in the runs below; the frames of the motion are what it shows)
+## close regular
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,-464.0
+49ms open=false closing=true disp=flex close=56.0/24.8 op=1.00 glyph=0.20 fabOpacity=0 items=1.00|0.67|0.20 focus=fab corner d=0.0,-464.0
+98ms open=false closing=true disp=flex close=56.0/20.4 op=1.00 glyph=0.02 fabOpacity=0 items=0.34|0.08|0.02 focus=fab corner d=0.0,-464.0
+146ms open=false closing=true disp=flex close=56.0/17.5 op=1.00 glyph=0.00 fabOpacity=0 items=0.03|0.01|0.00 focus=fab corner d=0.0,-464.0
+194ms open=false closing=true disp=flex close=56.0/16.2 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+242ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+291ms open=false closing=true disp=flex close=56.0/15.8 op=0.72 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+339ms open=false closing=true disp=flex close=56.0/15.9 op=0.09 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+387ms open=false closing=true disp=flex close=56.0/16.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+435ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+484ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+532ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+580ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+## close large
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,-424.0
+48ms open=false closing=true disp=flex close=66.6/28.0 op=1.00 glyph=0.19 fabOpacity=0 items=1.00|0.70|0.19 focus=fab corner d=0.0,-424.0
+94ms open=false closing=true disp=flex close=80.5/28.0 op=1.00 glyph=0.02 fabOpacity=0 items=0.37|0.09|0.02 focus=fab corner d=0.0,-424.0
+142ms open=false closing=true disp=flex close=90.6/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.04|0.01|0.00 focus=fab corner d=0.0,-424.0
+190ms open=false closing=true disp=flex close=95.0/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+239ms open=false closing=true disp=flex close=96.4/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+288ms open=false closing=true disp=flex close=96.6/28.0 op=0.76 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+336ms open=false closing=true disp=flex close=96.3/28.0 op=0.10 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+384ms open=false closing=true disp=flex close=96.1/28.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-424.0
+432ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+480ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+529ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+577ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## close escape
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=fab corner d=0.0,-464.0
+33ms open=false closing=true disp=flex close=56.0/26.2 op=1.00 glyph=0.38 fabOpacity=0 items=1.00|0.98|0.38 focus=fab corner d=0.0,-464.0
+81ms open=false closing=true disp=flex close=56.0/21.7 op=1.00 glyph=0.04 fabOpacity=0 items=0.61|0.17|0.04 focus=fab corner d=0.0,-464.0
+130ms open=false closing=true disp=flex close=56.0/18.2 op=1.00 glyph=0.00 fabOpacity=0 items=0.07|0.02|0.00 focus=fab corner d=0.0,-464.0
+181ms open=false closing=true disp=flex close=56.0/16.5 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+226ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+274ms open=false closing=true disp=flex close=56.0/15.8 op=0.89 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+323ms open=false closing=true disp=flex close=56.0/15.9 op=0.13 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+371ms open=false closing=true disp=flex close=56.0/15.9 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+419ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+467ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+515ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+564ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+## close item
+0ms open=true closing=false disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=1 items=1.00|1.00|1.00 focus=close corner d=0.0,-464.0
+46ms open=false closing=true disp=flex close=56.0/26.2 op=1.00 glyph=0.37 fabOpacity=0 items=1.00|0.98|0.37 focus=fab corner d=0.0,-464.0
+188ms open=false closing=true disp=flex close=56.0/16.6 op=1.00 glyph=0.00 fabOpacity=0 items=0.01|0.00|0.00 focus=fab corner d=0.0,-464.0
+238ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+286ms open=false closing=true disp=flex close=56.0/15.8 op=0.99 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+334ms open=false closing=true disp=flex close=56.0/15.9 op=0.20 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+382ms open=false closing=true disp=flex close=56.0/15.9 op=0.02 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,-464.0
+431ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+478ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+527ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+575ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-648.0
+## close outside
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=BUTTON corner d=0.0,-464.0
+44ms open=false closing=true disp=flex close=56.0/24.9 op=1.00 glyph=0.21 fabOpacity=0 items=1.00|0.70|0.21 focus=BUTTON corner d=0.0,-464.0
+92ms open=false closing=true disp=flex close=56.0/20.5 op=1.00 glyph=0.02 fabOpacity=0 items=0.35|0.09|0.02 focus=BUTTON corner d=0.0,-464.0
+140ms open=false closing=true disp=flex close=56.0/17.6 op=1.00 glyph=0.00 fabOpacity=0 items=0.03|0.01|0.00 focus=BUTTON corner d=0.0,-464.0
+189ms open=false closing=true disp=flex close=56.0/16.3 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+237ms open=false closing=true disp=flex close=56.0/15.9 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+285ms open=false closing=true disp=flex close=56.0/15.8 op=0.76 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+333ms open=false closing=true disp=flex close=56.0/15.9 op=0.10 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+382ms open=false closing=true disp=flex close=56.0/16.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=0.0,-464.0
+430ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+478ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+526ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+574ms open=false closing=false disp=none close=0.0/16.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=BUTTON corner d=-1264.0,-648.0
+
+=== chromium, the final patch: large, right to left, reopening, directions, scrolling with and without scroll padding, stacking
+## close large
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,0.0
+70ms open=false closing=true disp=flex close=72.7/28.0 op=1.00 glyph=0.08 fabOpacity=0 items=0.93|0.34|0.08 focus=fab corner d=0.0,0.0
+173ms open=false closing=true disp=flex close=93.4/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.01|0.00|0.00 focus=fab corner d=0.0,0.0
+300ms open=false closing=true disp=flex close=96.6/28.0 op=0.89 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+387ms open=false closing=true disp=flex close=96.1/28.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+487ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+586ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## close large rtl wrapper
+0ms open=false closing=true disp=flex close=57.8/28.0 op=1.00 glyph=0.72 fabOpacity=0 items=1.00|1.00|0.72 focus=fab corner d=-38.2,0.0
+98ms open=false closing=true disp=flex close=86.2/28.0 op=1.00 glyph=0.01 fabOpacity=0 items=0.14|0.03|0.01 focus=fab corner d=-9.8,0.0
+198ms open=false closing=true disp=flex close=96.1/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.1,0.0
+298ms open=false closing=true disp=flex close=96.4/28.0 op=0.26 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.4,0.0
+398ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+498ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+598ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## reopen: hit during closing MX-ICON state true
+after reopening open= true closing= false close 1208.0,648.0,1264.0,704.0 fab 1208.0,648.0,1264.0,704.0 inert false focus close
+## dir page=ltr wrap=- regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 201.7,136.0,356.0,192.0 ; 201.7,196.0,356.0,252.0 ; 201.7,256.0,356.0,312.0 corner 0
+## dir page=ltr wrap=- medium fab 300.0,320.0,380.0,400.0 close 324.0,320.0,380.0,376.0 items 225.7,136.0,380.0,192.0 ; 225.7,196.0,380.0,252.0 ; 225.7,256.0,380.0,312.0 corner 0
+## dir page=ltr wrap=- large fab 300.0,320.0,396.0,416.0 close 340.0,320.0,396.0,376.0 items 241.7,136.0,396.0,192.0 ; 241.7,196.0,396.0,252.0 ; 241.7,256.0,396.0,312.0 corner 0
+## dir page=rtl wrap=- regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=- medium fab 300.0,320.0,380.0,400.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=- large fab 300.0,320.0,396.0,416.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl medium fab 300.0,320.0,380.0,400.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl large fab 300.0,320.0,396.0,416.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=ltr regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 201.7,136.0,356.0,192.0 ; 201.7,196.0,356.0,252.0 ; 201.7,256.0,356.0,312.0 corner 0
+## dir page=rtl wrap=ltr medium fab 300.0,320.0,380.0,400.0 close 324.0,320.0,380.0,376.0 items 225.7,136.0,380.0,192.0 ; 225.7,196.0,380.0,252.0 ; 225.7,256.0,380.0,312.0 corner 0
+## dir page=rtl wrap=ltr large fab 300.0,320.0,396.0,416.0 close 340.0,320.0,396.0,376.0 items 241.7,136.0,396.0,192.0 ; 241.7,196.0,396.0,252.0 ; 241.7,256.0,396.0,312.0 corner 0
+## pad true 360
+## scroll height 344 420 top 0 surface 229.7,0.0,384.0,344.0
+tab 0 focused true item 0.0 56.0 close.top 288.0 CLEAR
+tab 1 focused true item 60.0 116.0 close.top 288.0 CLEAR
+tab 2 focused true item 120.0 176.0 close.top 288.0 CLEAR
+tab 3 focused true item 180.0 236.0 close.top 288.0 CLEAR
+tab 4 focused true item 224.0 280.0 close.top 288.0 CLEAR
+tab 5 focused true item 224.0 280.0 close.top 288.0 CLEAR
+after last tab open= false after
+## pad false 360
+## scroll height 344 420 top 0 surface 229.7,0.0,384.0,344.0
+tab 0 focused true item 0.0 56.0 close.top 288.0 CLEAR
+tab 1 focused true item 60.0 116.0 close.top 288.0 CLEAR
+tab 2 focused true item 120.0 176.0 close.top 288.0 CLEAR
+tab 3 focused true item 180.0 236.0 close.top 288.0 CLEAR
+tab 4 focused true item 240.0 296.0 close.top 288.0 UNDER
+tab 5 focused true item 288.0 344.0 close.top 288.0 UNDER
+after last tab open= false after
+## stack [] open 342.0,824.0,398.0,880.0 closing 342.0,824.0,398.0,880.0 item0 244.2,640.3,398.0,696.1
+## stack [overflow:hidden;position:relative;width:100px;height:100px;z-index:0] open 342.0,824.0,398.0,880.0 closing 342.0,824.0,398.0,880.0 item0 243.7,640.0,398.0,696.0
+## stack [transform:translate(0,0);overflow:hidden;width:300px;height:100px] open 252.0,52.0,308.0,108.0 closing 252.0,52.0,308.0,108.0 item0 153.7,0.0,308.0,56.0
+
+=== firefox, the final patch: large, right to left, reopening, directions, scrolling with and without scroll padding, stacking
+## close large
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,0.0
+104ms open=false closing=true disp=flex close=82.4/28.0 op=1.00 glyph=0.02 fabOpacity=0 items=0.29|0.07|0.02 focus=fab corner d=0.0,0.0
+201ms open=false closing=true disp=flex close=95.5/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+301ms open=false closing=true disp=flex close=96.5/28.0 op=0.52 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+400ms open=false closing=true disp=flex close=96.1/28.0 op=0.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-0.0,0.0
+517ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## close large rtl wrapper
+0ms open=false closing=true disp=flex close=62.5/28.0 op=1.00 glyph=0.36 fabOpacity=0 items=1.00|0.96|0.36 focus=fab corner d=-33.5,0.0
+125ms open=false closing=true disp=flex close=93.6/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.01|0.00|0.00 focus=fab corner d=-2.4,0.0
+304ms open=false closing=true disp=flex close=96.3/28.0 op=0.05 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.3,0.0
+428ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+527ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## reopen: hit during closing MX-ICON state true
+after reopening open= true closing= false close 1208.0,648.0,1264.0,704.0 fab 1208.0,648.0,1264.0,704.0 inert false focus close
+## dir page=ltr wrap=- regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 201.7,136.0,356.0,192.0 ; 201.7,196.0,356.0,252.0 ; 201.7,256.0,356.0,312.0 corner 0
+## dir page=ltr wrap=- medium fab 300.0,320.0,380.0,400.0 close 324.0,320.0,380.0,376.0 items 225.7,136.0,380.0,192.0 ; 225.7,196.0,380.0,252.0 ; 225.7,256.0,380.0,312.0 corner 0
+## dir page=ltr wrap=- large fab 300.0,320.0,396.0,416.0 close 340.0,320.0,396.0,376.0 items 241.7,136.0,396.0,192.0 ; 241.7,196.0,396.0,252.0 ; 241.7,256.0,396.0,312.0 corner 0
+## dir page=rtl wrap=- regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=- medium fab 300.0,320.0,380.0,400.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=- large fab 300.0,320.0,396.0,416.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl medium fab 300.0,320.0,380.0,400.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl large fab 300.0,320.0,396.0,416.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=ltr regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 201.7,136.0,356.0,192.0 ; 201.7,196.0,356.0,252.0 ; 201.7,256.0,356.0,312.0 corner 0
+## dir page=rtl wrap=ltr medium fab 300.0,320.0,380.0,400.0 close 324.0,320.0,380.0,376.0 items 225.7,136.0,380.0,192.0 ; 225.7,196.0,380.0,252.0 ; 225.7,256.0,380.0,312.0 corner 0
+## dir page=rtl wrap=ltr large fab 300.0,320.0,396.0,416.0 close 340.0,320.0,396.0,376.0 items 241.7,136.0,396.0,192.0 ; 241.7,196.0,396.0,252.0 ; 241.7,256.0,396.0,312.0 corner 0
+## pad true 360
+## scroll height 344 420 top 0 surface 229.7,0.0,384.0,344.0
+tab 0 focused true item 0.0 56.0 close.top 288.0 CLEAR
+tab 1 focused true item 60.0 116.0 close.top 288.0 CLEAR
+tab 2 focused true item 120.0 176.0 close.top 288.0 CLEAR
+tab 3 focused true item 180.0 236.0 close.top 288.0 CLEAR
+tab 4 focused true item 240.0 296.0 close.top 288.0 UNDER
+tab 5 focused true item 224.0 280.0 close.top 288.0 CLEAR
+after last tab open= false after
+## pad false 360
+## scroll height 344 420 top 0 surface 229.7,0.0,384.0,344.0
+tab 0 focused true item 0.0 56.0 close.top 288.0 CLEAR
+tab 1 focused true item 60.0 116.0 close.top 288.0 CLEAR
+tab 2 focused true item 120.0 176.0 close.top 288.0 CLEAR
+tab 3 focused true item 180.0 236.0 close.top 288.0 CLEAR
+tab 4 focused true item 240.0 296.0 close.top 288.0 UNDER
+tab 5 focused true item 300.0 356.0 close.top 288.0 UNDER
+after last tab open= false after
+## stack [] open 342.0,824.0,398.0,880.0 closing 342.0,824.0,398.0,880.0 item0 243.7,640.0,398.0,696.0
+## stack [overflow:hidden;position:relative;width:100px;height:100px;z-index:0] open 342.0,824.0,398.0,880.0 closing 342.0,824.0,398.0,880.0 item0 243.7,640.0,398.0,696.0
+## stack [transform:translate(0,0);overflow:hidden;width:300px;height:100px] open 252.0,52.0,308.0,108.0 closing 252.0,52.0,308.0,108.0 item0 153.7,24.0,308.0,80.0
+
+=== webkit, the final patch: large, right to left, reopening, directions, scrolling with and without scroll padding, stacking
+## close large
+0ms open=false closing=true disp=flex close=56.0/28.0 op=1.00 glyph=1.00 fabOpacity=0 items=1.00|1.00|1.00 focus=close corner d=0.0,0.0
+95ms open=false closing=true disp=flex close=80.8/28.0 op=1.00 glyph=0.02 fabOpacity=0 items=0.35|0.09|0.02 focus=fab corner d=0.0,0.0
+196ms open=false closing=true disp=flex close=95.3/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+292ms open=false closing=true disp=flex close=96.5/28.0 op=0.70 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+388ms open=false closing=true disp=flex close=96.1/28.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.0,0.0
+518ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## close large rtl wrapper
+0ms open=false closing=true disp=flex close=56.7/28.0 op=1.00 glyph=0.67 fabOpacity=0 items=1.00|1.00|0.67 focus=fab corner d=-39.3,0.0
+158ms open=false closing=true disp=flex close=94.2/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=-1.8,0.0
+251ms open=false closing=true disp=flex close=96.6/28.0 op=1.00 glyph=0.00 fabOpacity=0 items=0.00|0.00|0.00 focus=fab corner d=0.6,0.0
+359ms open=false closing=true disp=flex close=96.2/28.0 op=0.01 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=0.2,0.0
+510ms open=false closing=false disp=none close=0.0/28.0 op=1.00 glyph=0.00 fabOpacity=1 items=0.00|0.00|0.00 focus=fab corner d=-1264.0,-608.0
+## reopen: hit during closing MX-ICON state true
+after reopening open= true closing= false close 1208.0,648.0,1264.0,704.0 fab 1208.0,648.0,1264.0,704.0 inert false focus close
+## dir page=ltr wrap=- regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 201.7,136.0,356.0,192.0 ; 201.7,196.0,356.0,252.0 ; 201.7,256.0,356.0,312.0 corner 0
+## dir page=ltr wrap=- medium fab 300.0,320.0,380.0,400.0 close 324.0,320.0,380.0,376.0 items 225.7,136.0,380.0,192.0 ; 225.7,196.0,380.0,252.0 ; 225.7,256.0,380.0,312.0 corner 0
+## dir page=ltr wrap=- large fab 300.0,320.0,396.0,416.0 close 340.0,320.0,396.0,376.0 items 241.7,136.0,396.0,192.0 ; 241.7,196.0,396.0,252.0 ; 241.7,256.0,396.0,312.0 corner 0
+## dir page=rtl wrap=- regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=- medium fab 300.0,320.0,380.0,400.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=- large fab 300.0,320.0,396.0,416.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl medium fab 300.0,320.0,380.0,400.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=ltr wrap=rtl large fab 300.0,320.0,396.0,416.0 close 300.0,320.0,356.0,376.0 items 300.0,136.0,454.3,192.0 ; 300.0,196.0,454.3,252.0 ; 300.0,256.0,454.3,312.0 corner 0
+## dir page=rtl wrap=ltr regular fab 300.0,320.0,356.0,376.0 close 300.0,320.0,356.0,376.0 items 201.7,136.0,356.0,192.0 ; 201.7,196.0,356.0,252.0 ; 201.7,256.0,356.0,312.0 corner 0
+## dir page=rtl wrap=ltr medium fab 300.0,320.0,380.0,400.0 close 324.0,320.0,380.0,376.0 items 225.7,136.0,380.0,192.0 ; 225.7,196.0,380.0,252.0 ; 225.7,256.0,380.0,312.0 corner 0
+## dir page=rtl wrap=ltr large fab 300.0,320.0,396.0,416.0 close 340.0,320.0,396.0,376.0 items 241.7,136.0,396.0,192.0 ; 241.7,196.0,396.0,252.0 ; 241.7,256.0,396.0,312.0 corner 0
+## pad true 360
+## scroll height 344 420 top 0 surface 229.7,0.0,384.0,344.0
+tab 0 focused true item 0.0 56.0 close.top 288.0 CLEAR
+tab 1 focused true item 60.0 116.0 close.top 288.0 CLEAR
+tab 2 focused true item 120.0 176.0 close.top 288.0 CLEAR
+tab 3 focused true item 180.0 236.0 close.top 288.0 CLEAR
+tab 4 focused true item 224.0 280.0 close.top 288.0 CLEAR
+tab 5 focused true item 224.0 280.0 close.top 288.0 CLEAR
+after last tab open= false after
+## pad false 360
+## scroll height 344 420 top 0 surface 229.7,0.0,384.0,344.0
+tab 0 focused true item 0.0 56.0 close.top 288.0 CLEAR
+tab 1 focused true item 60.0 116.0 close.top 288.0 CLEAR
+tab 2 focused true item 120.0 176.0 close.top 288.0 CLEAR
+tab 3 focused true item 180.0 236.0 close.top 288.0 CLEAR
+tab 4 focused true item 240.0 296.0 close.top 288.0 UNDER
+tab 5 focused true item 288.0 344.0 close.top 288.0 UNDER
+after last tab open= false after
+## stack [] open 342.0,824.0,398.0,880.0 closing 342.0,824.0,398.0,880.0 item0 243.7,640.0,398.0,696.0
+## stack [overflow:hidden;position:relative;width:100px;height:100px;z-index:0] open 342.0,824.0,398.0,880.0 closing 342.0,824.0,398.0,880.0 item0 243.7,640.0,398.0,696.0
+## stack [transform:translate(0,0);overflow:hidden;width:300px;height:100px] open 252.0,52.0,308.0,108.0 closing 252.0,52.0,308.0,108.0 item0 153.7,24.0,308.0,80.0
+
+=== chromium, a label without extended, and focus() with a root that delegates focus (../probes/focus-and-label.browser.test.ts.txt)
+FAB width, no label 56
+FAB width, label, no extended 102.59375
+FAB width, label, extended=none 102.59375
+closed focus(): MX-FAB-MENU>fab inner host
+Tab from before: MX-FAB-MENU>fab
+Tab again: after
+open: MX-FAB-MENU>close
+script focus out, open= true after
+open focus(): MX-FAB-MENU>close
+Tab: One
+Shift+Tab: MX-FAB-MENU>close
+item press closes, open= false MX-FAB-MENU>fab
+
+=== firefox, a label without extended, and focus() with a root that delegates focus (../probes/focus-and-label.browser.test.ts.txt)
+FAB width, no label 56
+FAB width, label, no extended 102.58332824707031
+FAB width, label, extended=none 102.58332824707031
+closed focus(): MX-FAB-MENU>fab inner host
+Tab from before: MX-FAB-MENU>fab
+Tab again: after
+open: MX-FAB-MENU>close
+script focus out, open= true after
+open focus(): MX-FAB-MENU>close
+Tab: One
+Shift+Tab: MX-FAB-MENU>close
+item press closes, open= false MX-FAB-MENU>fab
+
+=== webkit, a label without extended, and focus() with a root that delegates focus (../probes/focus-and-label.browser.test.ts.txt)
+FAB width, no label 56
+FAB width, label, no extended 102.59375
+FAB width, label, extended=none 102.59375
+closed focus(): MX-FAB-MENU>fab inner host
+Tab from before: MX-FAB-MENU>fab
+Tab again: after
+open: MX-FAB-MENU>close
+script focus out, open= true after
+open focus(): MX-FAB-MENU>close
+Tab: One
+Shift+Tab: MX-FAB-MENU>close
+item press closes, open= false MX-FAB-MENU>fab

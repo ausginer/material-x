@@ -1,0 +1,130 @@
+diff --git src/fab-menu/fab-menu.ts packages/material-x/src/fab-menu/fab-menu.ts
+index 291790965..292e3348f 100644
+--- src/fab-menu/fab-menu.ts
++++ packages/material-x/src/fab-menu/fab-menu.ts
+@@ -90,7 +90,7 @@ export default class FABMenu extends FABMenuConstructor {
+       [template],
+       {},
+       [elevationStyles, focusStyles, defaultStyles],
+-      { slotAssignment: 'manual' },
++      { slotAssignment: 'manual', delegatesFocus: true },
+     );
+
+     const fab = root.querySelector<HTMLElement>('.fab')!;
+@@ -200,6 +200,8 @@ export default class FABMenu extends FABMenuConstructor {
+
+         if (part === surface) {
+           toggleState(innards, 'open', willOpen);
++          toggleState(innards, 'closing', !willOpen);
++          surface.inert = !willOpen;
+         }
+
+         fab.setAttribute('aria-expanded', String(willOpen));
+@@ -215,6 +217,18 @@ export default class FABMenu extends FABMenuConstructor {
+       });
+     }
+
++    surface.addEventListener('toggle', (event) => {
++      if ((event as ToggleEvent).newState === 'closed') {
++        void Promise.allSettled(
++          surface.getAnimations({ subtree: true }).map(async (a) => a.finished),
++        ).then(() => {
++          if (!surface.matches(':popover-open')) {
++            toggleState(innards, 'closing', false);
++          }
++        });
++      }
++    });
++
+     const noteOpen = () => {
+       wasOpen = menu.matches(':popover-open');
+     };
+diff --git src/fab-menu/styles/default/main.styles.css packages/material-x/src/fab-menu/styles/default/main.styles.css
+index 05d8aee72..bffdfaa15 100644
+--- src/fab-menu/styles/default/main.styles.css
++++ packages/material-x/src/fab-menu/styles/default/main.styles.css
+@@ -18,6 +18,15 @@
+   visibility: hidden;
+ }
+
++:host(:state(closing)) .fab::part(impl) {
++  animation: fab-held calc(var(--_fab-menu-spatial-duration) - var(--_fab-menu-effects-duration)) step-end;
++}
++
++@keyframes fab-held {
++  from { opacity: 0; }
++  to { opacity: 0; }
++}
++
+ /*
+  * The floating layout's open part: a popover in the top layer, holding the
+  * close button and the items above it. It is placed above the FAB, its
+@@ -36,7 +45,7 @@
+   padding: 0;
+   inset: auto;
+   position-anchor: --fab;
+-  position-area: top span-left;
++  position: fixed;
+   /* The FAB that anchors it is hidden while it is open, and an anchored box
+    * whose anchor isn't visible would be hidden too. */
+   position-visibility: always;
+@@ -46,17 +55,34 @@
+   color: inherit;
+   pointer-events: none;
+   transition:
+-    display var(--_fab-menu-spatial-duration) allow-discrete,
+     overlay var(--_fab-menu-spatial-duration) allow-discrete;
+ }
+
+-:host(:dir(rtl)) .surface {
+-  position-area: top span-right;
+-}
+-
+-.surface:popover-open {
++:host(:state(open)) .surface,
++:host(:state(closing)) .surface {
+   display: flex;
+   flex-direction: column;
++  justify-content: flex-end;
++  top: 0;
++  right: anchor(right);
++  bottom: calc(anchor(top) - var(--_close-size));
++  margin: 0;
++  block-size: auto;
++  max-block-size: none;
++}
++
++:host(:state(open):dir(rtl)) .surface,
++:host(:state(closing):dir(rtl)) .surface {
++  right: auto;
++  left: anchor(left);
++}
++
++:host(:state(closing)) .surface .close {
++  opacity: 0;
++  pointer-events: none;
++}
++:host(:state(closing)) .floating::slotted(*) {
++  pointer-events: none;
+ }
+
+ /*
+@@ -74,6 +100,9 @@
+     var(--_close-size) + var(--_fab-menu-close-button-between-space)
+   );
+   overflow-y: auto;
++  scroll-padding-block-end: calc(
++    var(--_close-size) + var(--_fab-menu-close-button-between-space)
++  );
+   overscroll-behavior: contain;
+   scrollbar-width: none;
+ }
+@@ -150,6 +179,8 @@
+       var(--_fab-menu-spatial-easing),
+     background-color var(--_fab-menu-effects-duration)
+       var(--_fab-menu-effects-easing),
++    opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
++      calc(var(--_fab-menu-spatial-duration) - var(--_fab-menu-effects-duration)),
+     --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+
+   /* The state layer. */

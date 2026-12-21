@@ -1,0 +1,441 @@
+The FAB menu of prototype P1 as delivered (proto/fab-menu-1 at 334a849c6), on origin/main b23549615, 2026-12-21.
+Probes: ../probes/closing.browser.test.ts.txt, ../probes/display-exit.browser.test.ts.txt, ../probes/removed-while-open.browser.test.ts.txt. Frames after the close; every fifth frame after the first ten.
+
+=== chromium, regular-plain-button
+0ms  open=true  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+5ms  open=false  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=0deg/1.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=8
+7ms  open=false  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=0deg/1.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=8
+13ms  open=false  disp=flex  overlay=auto  close=56.0/27.4672px/rgb(56, 102, 99)  glyph=-3.99592deg/0.73  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 0.73,0.98224,0px 0.710387px  anims=8
+29ms  open=false  disp=flex  overlay=auto  close=56.0/26.212px/rgb(56, 102, 99)  glyph=-13.4098deg/0.39  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 0.98,0.999152,0px 0.0339038px | 0.39,0.940401,0px 2.38396px  anims=8
+46ms  open=false  disp=flex  overlay=auto  close=56.0/24.6403px/rgb(56, 102, 99)  glyph=-25.1974deg/0.19  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 0.65,0.975341,0px 0.98637px | 0.19,0.888011,0px 4.47954px  anims=8
+66ms  open=false  disp=flex  overlay=auto  close=56.0/23.0021px/rgb(56, 102, 99)  glyph=-37.4842deg/0.08  fab=visible/rgb(56, 102, 99)  items=0.94,0.996819,0px 0.127228px | 0.34,0.930474,0px 2.78106px | 0.08,0.833403,0px 6.66387px  anims=8
+79ms  open=false  disp=flex  overlay=auto  close=56.0/21.4554px/rgb(56, 102, 99)  glyph=-49.0842deg/0.04  fab=visible/rgb(56, 102, 99)  items=0.58,0.967505,0px 1.29978px | 0.16,0.87725,0px 4.91px | 0.04,0.781848,0px 8.72608px  anims=8
+96ms  open=false  disp=flex  overlay=auto  close=56.0/20.0904px/rgb(56, 102, 99)  glyph=-59.322deg/0.02  fab=visible/rgb(56, 102, 99)  items=0.30,0.92026,0px 3.1896px | 0.07,0.822946,0px 7.08216px | 0.02,0.736347,0px 10.5461px  anims=8
+114ms  open=false  disp=flex  overlay=auto  close=56.0/18.9405px/rgb(56, 102, 99)  glyph=-67.946deg/0.01  fab=visible/rgb(56, 102, 99)  items=0.14,0.866053,0px 5.35787px | 0.03,0.772104,0px 9.11585px | 0.01,0.698018,0px 12.0793px  anims=8
+132ms  open=false  disp=flex  overlay=auto  close=56.0/18.0251px/rgb(56, 102, 99)  glyph=-74.8117deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.06,0.812488,0px 7.50046px | 0.01,0.728062,0px 10.8775px | 0.00,0.667503,0px 13.2999px  anims=8
+214ms  open=false  disp=flex  overlay=auto  close=56.0/15.9785px/rgb(56, 102, 99)  glyph=-90.1611deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.635894,0px 14.5642px | 0.00,0.611524,0px 15.539px | 0.00,0.599284,0px 16.0286px  anims=7
+299ms  open=false  disp=flex  overlay=auto  close=56.0/15.8444px/rgb(56, 102, 99)  glyph=-91.1672deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.595517,0px 16.1793px | 0.00,0.594119,0px 16.2352px | 0.00,0.594812,0px 16.2075px  anims=7
+380ms  open=false  disp=flex  overlay=auto  close=56.0/15.9598px/rgb(56, 102, 99)  glyph=-90.3015deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.595835,0px 16.1666px | 0.00,0.597256,0px 16.1097px | 0.00,0.59866,0px 16.0536px  anims=7
+462ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+545ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+629ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== chromium, large-tonal-button
+0ms  open=true  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+7ms  open=false  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=0deg/1.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=6
+8ms  open=false  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=0deg/1.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=6
+14ms  open=false  disp=flex  overlay=auto  close=57.8/28px/rgb(56, 102, 99)  glyph=-4.02598deg/0.72  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 0.72,0.982107,0px 0.715729px  anims=6
+31ms  open=false  disp=flex  overlay=auto  close=61.9/28px/rgb(56, 102, 99)  glyph=-13.3868deg/0.39  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 0.98,0.999176,0px 0.0329751px | 0.39,0.940503,0px 2.37987px  anims=6
+48ms  open=false  disp=flex  overlay=auto  close=67.2/28px/rgb(56, 102, 99)  glyph=-25.2453deg/0.19  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 0.65,0.975184,0px 0.992639px | 0.19,0.887799,0px 4.48806px  anims=6
+65ms  open=false  disp=flex  overlay=auto  close=72.6/28px/rgb(56, 102, 99)  glyph=-37.46deg/0.08  fab=visible/rgb(188, 236, 231)  items=0.94,0.996856,0px 0.125774px | 0.34,0.930576,0px 2.77697px | 0.08,0.833511,0px 6.65956px  anims=6
+81ms  open=false  disp=flex  overlay=auto  close=77.8/28px/rgb(56, 102, 99)  glyph=-49.1287deg/0.04  fab=visible/rgb(188, 236, 231)  items=0.58,0.967349,0px 1.30605px | 0.16,0.877033,0px 4.91869px | 0.04,0.78165,0px 8.73398px  anims=6
+99ms  open=false  disp=flex  overlay=auto  close=82.4/28px/rgb(56, 102, 99)  glyph=-59.3594deg/0.02  fab=visible/rgb(188, 236, 231)  items=0.29,0.920047,0px 3.19811px | 0.07,0.822737,0px 7.09053px | 0.02,0.73618,0px 10.5528px  anims=6
+117ms  open=false  disp=flex  overlay=auto  close=86.2/28px/rgb(56, 102, 99)  glyph=-67.9307deg/0.01  fab=visible/rgb(188, 236, 231)  items=0.14,0.866165,0px 5.35339px | 0.03,0.772201,0px 9.11198px | 0.01,0.698086,0px 12.0766px  anims=6
+131ms  open=false  disp=flex  overlay=auto  close=89.3/28px/rgb(56, 102, 99)  glyph=-74.8364deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.06,0.812279,0px 7.50883px | 0.01,0.727907,0px 10.8837px | 0.00,0.667394,0px 13.3042px  anims=6
+213ms  open=false  disp=flex  overlay=auto  close=96.1/28px/rgb(56, 102, 99)  glyph=-90.1589deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.63593,0px 14.5628px | 0.00,0.611544,0px 15.5382px | 0.00,0.599294,0px 16.0282px  anims=5
+297ms  open=false  disp=flex  overlay=auto  close=96.5/28px/rgb(56, 102, 99)  glyph=-91.1684deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.595528,0px 16.1789px | 0.00,0.594119,0px 16.2353px | 0.00,0.594807,0px 16.2077px  anims=5
+381ms  open=false  disp=flex  overlay=auto  close=96.1/28px/rgb(56, 102, 99)  glyph=-90.3008deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.595838,0px 16.1665px | 0.00,0.597259,0px 16.1096px | 0.00,0.598663,0px 16.0535px  anims=5
+463ms  open=false  disp=none  overlay=none  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+546ms  open=false  disp=none  overlay=none  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+630ms  open=false  disp=none  overlay=none  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== chromium, regular-plain-escape
+0ms  open=true  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+0ms  open=false  disp=flex  overlay=auto  close=56.0/27.4662px/rgb(56, 102, 99)  glyph=-4.00321deg/0.73  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 0.73,0.982208,0px 0.711682px  anims=8
+18ms  open=false  disp=flex  overlay=auto  close=56.0/26.212px/rgb(56, 102, 99)  glyph=-13.4098deg/0.39  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 0.98,0.999152,0px 0.0339038px | 0.39,0.940401,0px 2.38396px  anims=8
+33ms  open=false  disp=flex  overlay=auto  close=56.0/24.6403px/rgb(56, 102, 99)  glyph=-25.1974deg/0.19  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 0.65,0.975341,0px 0.98637px | 0.19,0.888011,0px 4.47954px  anims=8
+50ms  open=false  disp=flex  overlay=auto  close=56.0/22.9926px/rgb(56, 102, 99)  glyph=-37.5555deg/0.08  fab=visible/rgb(56, 102, 99)  items=0.93,0.996712,0px 0.131504px | 0.34,0.930173,0px 2.79309px | 0.08,0.833086,0px 6.67654px  anims=8
+67ms  open=false  disp=flex  overlay=auto  close=56.0/21.4554px/rgb(56, 102, 99)  glyph=-49.0842deg/0.04  fab=visible/rgb(56, 102, 99)  items=0.58,0.967505,0px 1.29978px | 0.16,0.87725,0px 4.91px | 0.04,0.781848,0px 8.72608px  anims=8
+83ms  open=false  disp=flex  overlay=auto  close=56.0/20.0904px/rgb(56, 102, 99)  glyph=-59.322deg/0.02  fab=visible/rgb(56, 102, 99)  items=0.30,0.92026,0px 3.1896px | 0.07,0.822946,0px 7.08216px | 0.02,0.736347,0px 10.5461px  anims=8
+99ms  open=false  disp=flex  overlay=auto  close=56.0/18.9345px/rgb(56, 102, 99)  glyph=-67.991deg/0.01  fab=visible/rgb(56, 102, 99)  items=0.14,0.865724,0px 5.37105px | 0.03,0.771819,0px 9.12724px | 0.01,0.697818,0px 12.0873px  anims=8
+117ms  open=false  disp=flex  overlay=auto  close=56.0/18.0251px/rgb(56, 102, 99)  glyph=-74.8117deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.06,0.812488,0px 7.50046px | 0.01,0.728062,0px 10.8775px | 0.00,0.667503,0px 13.2999px  anims=8
+133ms  open=false  disp=flex  overlay=auto  close=56.0/17.3063px/rgb(56, 102, 99)  glyph=-80.2028deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.03,0.762425,0px 9.503px | 0.01,0.691217,0px 12.3513px | 0.00,0.643543,0px 14.2583px  anims=7
+150ms  open=false  disp=flex  overlay=auto  close=56.0/16.7738px/rgb(56, 102, 99)  glyph=-84.1963deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.01,0.719844,0px 11.2062px | 0.00,0.661939,0px 13.5224px | 0.00,0.625794,0px 14.9682px  anims=7
+233ms  open=false  disp=flex  overlay=auto  close=56.0/15.8411px/rgb(56, 102, 99)  glyph=-91.1921deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.609607,0px 15.6157px | 0.00,0.598437,0px 16.0625px | 0.00,0.594702,0px 16.2119px  anims=7
+317ms  open=false  disp=flex  overlay=auto  close=56.0/15.8894px/rgb(56, 102, 99)  glyph=-90.8295deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.594129,0px 16.2348px | 0.00,0.59494,0px 16.2024px | 0.00,0.596313,0px 16.1475px  anims=7
+399ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+482ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+565ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+649ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== chromium, regular-plain-item
+0ms  open=true  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+0ms  open=true  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+1ms  open=true  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+9ms  open=false  disp=flex  overlay=auto  close=56.0/28px/rgb(56, 102, 99)  glyph=0deg/1.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=8
+27ms  open=false  disp=flex  overlay=auto  close=56.0/27.4712px/rgb(56, 102, 99)  glyph=-3.96587deg/0.73  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 0.73,0.982374,0px 0.705044px  anims=8
+45ms  open=false  disp=flex  overlay=auto  close=56.0/26.218px/rgb(56, 102, 99)  glyph=-13.3651deg/0.39  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 0.98,0.999197,0px 0.0321011px | 0.39,0.9406,0px 2.37602px  anims=8
+61ms  open=false  disp=flex  overlay=auto  close=56.0/24.6371px/rgb(56, 102, 99)  glyph=-25.2221deg/0.19  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 0.65,0.97526,0px 0.9896px | 0.19,0.887902,0px 4.48393px  anims=8
+78ms  open=false  disp=flex  overlay=auto  close=56.0/22.9989px/rgb(56, 102, 99)  glyph=-37.5085deg/0.08  fab=visible/rgb(56, 102, 99)  items=0.94,0.996783,0px 0.128682px | 0.34,0.930371,0px 2.78515px | 0.08,0.833296,0px 6.66818px  anims=8
+94ms  open=false  disp=flex  overlay=auto  close=56.0/21.4524px/rgb(56, 102, 99)  glyph=-49.1071deg/0.04  fab=visible/rgb(56, 102, 99)  items=0.58,0.967425,0px 1.30301px | 0.16,0.877138,0px 4.91448px | 0.04,0.781746,0px 8.73015px  anims=8
+113ms  open=false  disp=flex  overlay=auto  close=56.0/20.0878px/rgb(56, 102, 99)  glyph=-59.3413deg/0.02  fab=visible/rgb(56, 102, 99)  items=0.29,0.92015,0px 3.19399px | 0.07,0.822838,0px 7.08647px | 0.02,0.736261,0px 10.5496px  anims=8
+127ms  open=false  disp=flex  overlay=auto  close=56.0/18.9385px/rgb(56, 102, 99)  glyph=-67.9613deg/0.01  fab=visible/rgb(56, 102, 99)  items=0.14,0.865941,0px 5.36235px | 0.03,0.772007,0px 9.11972px | 0.01,0.69795,0px 12.082px  anims=8
+209ms  open=false  disp=flex  overlay=auto  close=56.0/16.1465px/rgb(56, 102, 99)  glyph=-88.9009deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.657074,0px 13.717px | 0.00,0.623185,0px 15.0726px | 0.00,0.604885,0px 15.8046px  anims=7
+293ms  open=false  disp=flex  overlay=auto  close=56.0/15.825px/rgb(56, 102, 99)  glyph=-91.3129deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.597786,0px 16.0886px | 0.00,0.594419,0px 16.2232px | 0.00,0.594165,0px 16.2334px  anims=7
+376ms  open=false  disp=flex  overlay=auto  close=56.0/15.9366px/rgb(56, 102, 99)  glyph=-90.4752deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.59507,0px 16.1972px | 0.00,0.596471,0px 16.1411px | 0.00,0.597888,0px 16.0845px  anims=7
+459ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+542ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+625ms  open=false  disp=none  overlay=none  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== firefox, regular-plain-button
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+2ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+5ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+7ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+17ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+34ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+49ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+67ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+83ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+100ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+117ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+200ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+284ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+366ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+449ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+533ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+617ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== firefox, large-tonal-button
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+2ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+5ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+8ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+17ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+34ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+50ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+68ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+84ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+100ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+117ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+200ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+284ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+368ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+450ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+533ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+618ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== firefox, regular-plain-escape
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+0ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+1ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+15ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+32ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+48ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+66ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+82ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+99ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+115ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+132ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+215ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+298ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+382ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+465ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+548ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+632ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== firefox, regular-plain-item
+1ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+1ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+1ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+3ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+17ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+33ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+49ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+67ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+82ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+100ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+117ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+200ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+283ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+368ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+450ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+533ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+616ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== webkit, regular-plain-button
+1ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+2ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+17ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+33ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+49ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+65ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+82ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+98ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+114ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+130ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+147ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+227ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+308ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+389ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+471ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+551ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+631ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+
+=== webkit, large-tonal-button
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+1ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+17ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+35ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+50ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+66ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+82ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+98ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+114ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+130ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+147ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+227ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+308ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+388ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+469ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+550ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+631ms  open=false  disp=none  overlay=  close=0.0/28px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(188, 236, 231)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+
+=== webkit, regular-plain-escape
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+0ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+15ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+30ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+47ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+63ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+79ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+95ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+111ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+128ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+144ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+225ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+305ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+386ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+467ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+548ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+629ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 0.00,0.6,0px 16px | 0.00,0.6,0px 16px  anims=0
+
+=== webkit, regular-plain-item
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+0ms  open=true  disp=flex  overlay=  close=56.0/28px/rgb(56, 102, 99)  glyph=none/1.00  fab=hidden/rgb(56, 102, 99)  items=1.00,1,0px | 1.00,1,0px | 1.00,1,0px  anims=0
+16ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+32ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+48ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+64ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+80ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+97ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+113ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+129ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+145ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+226ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+307ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+388ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+469ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+550ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+630ms  open=false  disp=none  overlay=  close=0.0/16px/rgb(56, 102, 99)  glyph=-90deg/0.00  fab=visible/rgb(56, 102, 99)  items=0.00,0.6,0px 16px | 1.00,1,0px | 1.00,1,0px  anims=0
+
+=== chromium, what holds the exit; the last entry is mx-menu
+## as is
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+13ms disp=flex op=1.0 close=27.4657px item=1.0
+30ms disp=flex op=1.0 close=26.2098px item=1.0
+46ms disp=flex op=1.0 close=24.6379px item=0.7
+63ms disp=flex op=1.0 close=22.9997px item=0.3
+...
+397ms disp=flex op=1.0 close=15.9832px item=0.0
+413ms disp=none op=1.0 close=16px item=0.0
+## no overlay in the list
+transition: display 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+23ms disp=flex op=1.0 close=27.4662px item=1.0
+40ms disp=flex op=1.0 close=26.2105px item=1.0
+56ms disp=flex op=1.0 close=24.629px item=0.6
+73ms disp=flex op=1.0 close=23.0005px item=0.3
+...
+406ms disp=flex op=1.0 close=15.9832px item=0.0
+423ms disp=none op=1.0 close=16px item=0.0
+## own opacity transition
+transition: opacity 0.412s linear, display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+7ms disp=flex op=1.0 close=27.4708px item=1.0
+23ms disp=flex op=0.9 close=26.2174px item=1.0
+40ms disp=flex op=0.9 close=24.6364px item=0.7
+57ms disp=flex op=0.8 close=22.9982px item=0.3
+...
+391ms disp=flex op=0.0 close=15.9832px item=0.0
+408ms disp=none op=0.0 close=16px item=0.0
+## no position-visibility
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+11ms disp=flex op=1.0 close=27.4673px item=1.0
+28ms disp=flex op=1.0 close=26.2211px item=1.0
+45ms disp=flex op=1.0 close=24.6308px item=0.7
+61ms disp=flex op=1.0 close=23.0022px item=0.3
+...
+395ms disp=flex op=1.0 close=15.9831px item=0.0
+412ms disp=none op=1.0 close=16px item=0.0
+## no position-area
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+12ms disp=flex op=1.0 close=27.4698px item=1.0
+30ms disp=flex op=1.0 close=26.2159px item=1.0
+46ms disp=flex op=1.0 close=24.6348px item=0.7
+63ms disp=flex op=1.0 close=22.9967px item=0.3
+...
+396ms disp=flex op=1.0 close=15.9832px item=0.0
+412ms disp=none op=1.0 close=16px item=0.0
+## fab stays visible
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+13ms disp=flex op=1.0 close=27.4663px item=1.0
+30ms disp=flex op=1.0 close=26.2197px item=1.0
+47ms disp=flex op=1.0 close=24.6389px item=0.7
+63ms disp=flex op=1.0 close=23.0007px item=0.3
+...
+396ms disp=flex op=1.0 close=15.9832px item=0.0
+413ms disp=none op=1.0 close=16px item=0.0
+## animation keeps
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+13ms disp=flex op=1.0 close=27.4688px item=1.0
+30ms disp=flex op=1.0 close=26.2145px item=1.0
+47ms disp=flex op=1.0 close=24.6333px item=0.7
+64ms disp=flex op=1.0 close=22.9952px item=0.3
+...
+397ms disp=flex op=1.0 close=15.9832px item=0.0
+413ms disp=none op=1.0 close=16px item=0.0
+## literal display rule
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=flex op=1.0 close=28px item=1.0
+12ms disp=flex op=1.0 close=27.4653px item=1.0
+29ms disp=flex op=1.0 close=26.2092px item=1.0
+45ms disp=flex op=1.0 close=24.6373px item=0.7
+62ms disp=flex op=1.0 close=22.9992px item=0.3
+...
+395ms disp=flex op=1.0 close=15.9832px item=0.0
+412ms disp=none op=1.0 close=16px item=0.0
+## mx-menu
+transition: opacity 0.138s linear(0 0%, 0.0021 0.781%, 0.0081 1.563%, 0.0174 2.344%, 0.0297 3.125%, 0.0444 3.906%, 0.0612 4.688%, 0.1 6.25%, 0.1436 7.813%, 0.1903 9.375%, 0.2875 12.5%, 0.3835 15.625%, 0.4735 18.75%, 0.5154 20.313%, 0.555 21.875%, 0.5923 23.438
+0ms disp=flex op=1.0 
+12ms disp=flex op=0.7 
+29ms disp=flex op=0.4 
+45ms disp=flex op=0.2 
+62ms disp=flex op=0.1 
+...
+79ms disp=flex op=0.0 
+346ms disp=none op=0.0 
+
+=== firefox, what holds the exit; the last entry is mx-menu
+## as is
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## no overlay in the list
+transition: display 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## own opacity transition
+transition: opacity 0.412s linear, display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=0.0 close=16px item=0.0
+...
+0ms disp=none op=0.0 close=16px item=0.0
+## no position-visibility
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## no position-area
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## fab stays visible
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## animation keeps
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## literal display rule
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+## mx-menu
+transition: opacity 0.138s linear(0 0%, 0.0021 0.781%, 0.0081 1.563%, 0.0174 2.344%, 0.0297 3.125%, 0.0444 3.906%, 0.0612 4.688%, 0.1 6.25%, 0.1436 7.813%, 0.1903 9.375%, 0.2875 12.5%, 0.3835 15.625%, 0.4735 18.75%, 0.5154 20.313%, 0.555 21.875%, 0.5923 23.438
+0ms disp=none op=0.0 
+...
+0ms disp=none op=0.0 
+
+=== webkit, what holds the exit; the last entry is mx-menu
+## as is
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+2ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+2ms disp=none op=1.0 close=16px item=1.0
+## no overlay in the list
+transition: display 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+17ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+17ms disp=none op=1.0 close=16px item=1.0
+## own opacity transition
+transition: opacity 0.412s linear, display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=0.0 close=16px item=0.0
+13ms disp=none op=0.0 close=16px item=1.0
+...
+0ms disp=none op=0.0 close=16px item=0.0
+13ms disp=none op=0.0 close=16px item=1.0
+## no position-visibility
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+3ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+3ms disp=none op=1.0 close=16px item=1.0
+## no position-area
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+14ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+14ms disp=none op=1.0 close=16px item=1.0
+## fab stays visible
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+15ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+15ms disp=none op=1.0 close=16px item=1.0
+## animation keeps
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+11ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+11ms disp=none op=1.0 close=16px item=1.0
+## literal display rule
+transition: display 0.412s allow-discrete, overlay 0.412s allow-discrete
+0ms disp=none op=1.0 close=16px item=0.0
+13ms disp=none op=1.0 close=16px item=1.0
+...
+0ms disp=none op=1.0 close=16px item=0.0
+13ms disp=none op=1.0 close=16px item=1.0
+## mx-menu
+transition: opacity 0.138s linear(0 0%, 0.0021 0.781%, 0.0081 1.563%, 0.0174 2.344%, 0.0297 3.125%, 0.0444 3.906%, 0.0612 4.688%, 0.1 6.25%, 0.1436 7.813%, 0.1903 9.375%, 0.2875 12.5%, 0.3835 15.625%, 0.4735 18.75%, 0.5154 20.313%, 0.555 21.875%, 0.5923 23.438
+0ms disp=none op=0.0 
+...
+0ms disp=none op=0.0 
+
+=== chromium, removed while open
+removed while open, put back: open=false state open=true fab visibility=hidden aria-expanded=true
+
+=== firefox, removed while open
+removed while open, put back: open=false state open=true fab visibility=hidden aria-expanded=true
+
+=== webkit, removed while open
+removed while open, put back: open=false state open=true fab visibility=hidden aria-expanded=true

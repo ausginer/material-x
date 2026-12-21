@@ -1,0 +1,15 @@
+
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('x', async () => {
+  const out: string[] = [];
+  const w = document.createElement('div');
+  w.innerHTML = '<mx-fab-menu aria-label="A" style="position:fixed;right:16px;bottom:16px"><mx-fab-menu-item>One</mx-fab-menu-item></mx-fab-menu>';
+  document.body.append(w); const m = w.querySelector('mx-fab-menu')!; const root = m.shadowRoot!; const fab = root.querySelector<HTMLElement>('.fab')!; const surface = root.querySelector<HTMLElement>('.surface')!;
+  await nextFrame(); fab.click(); await wait(600); m.remove(); await wait(50); w.append(m); await wait(600);
+  out.push('removed while open, put back: open=' + surface.matches(':popover-open') + ' state open=' + m.matches(':state(open)') + ' fab visibility=' + getComputedStyle(fab).visibility + ' aria-expanded=' + fab.getAttribute('aria-expanded'));
+  w.remove(); await commands.writeFile('__probe__/re-' + server.browser + '.txt', out.join('\n')); expect(1).toBe(1);
+});

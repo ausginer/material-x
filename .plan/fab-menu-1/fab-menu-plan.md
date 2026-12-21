@@ -1,15 +1,15 @@
 # `mx-fab-menu` and `mx-fab-menu-item` — plan
 
-**Planned 2026-12-20 by the architect, on `material-x/fab-menu-1`,** for #883, a member of epic #420, requested by the coordinator. Read at `origin/main` `5890ad549`. The decision is [`repo:RD-196`](../decisions/RD-196.md), proposed on this branch, and this plan restates none of its properties. The labels `FM-…` are local to this plan. The implementation waits for the site's units, and nothing here depends on when it starts, except #872, which has merged (_Dependencies_). **Revised 2026-12-20** on the owner's answers to Q1 and Q2 ([_The owner's answers_](#the-owners-answers)), and `RD-196` with it, and **again on 2026-12-20** on his answer to Q3 and his acceptance of `floating` as the default and of an extended FAB in both layouts, which change none of `RD-196`'s properties.
+**Planned 2026-12-20 by the architect, on `material-x/fab-menu-1`,** for #883, a member of epic #420, requested by the coordinator. Read at `origin/main` `5890ad549`. The decision is [`repo:RD-196`](../decisions/RD-196.md), proposed on this branch, and this plan restates none of its properties. The labels `FM-…` are local to this plan. The implementation waits for the site's units, and nothing here depends on when it starts, except #872, which has merged (_Dependencies_). **Revised 2026-12-20** on the owner's answers to Q1 and Q2 ([_The owner's answers_](#the-owners-answers)), and `RD-196` with it, and **again on 2026-12-20** on his answer to Q3 and his acceptance of `floating` as the default and of an extended FAB in both layouts, which change none of `RD-196`'s properties. **Amended 2026-12-21** on his evaluation of the prototype P1, and `RD-196` with it: the element is the floating form alone, and the closing animation is owed.
 
 ## The answer in short
 
-- **One element draws both of the page's forms, and its `layout` chooses which** (the owner's answer to Q1, `RD-196` properties 1 and 14). `floating`, the default, is the expressive FAB menu: a close button in the FAB's place, above pill items, with its own token sets. `menu` is the web form: the FAB opens an `mx-menu`, and nothing transforms. No window width chooses the layout: the page does, as it chooses `mx-dialog`'s.
-- **`mx-fab-menu` holds its own `mx-fab`** in both layouts, and writes its `size`, `color`, `extended` and `tonal` on it (`RD-196` properties 2 and 3).
-- **The floating layout** opens a popover of its shadow tree in which a close button takes the FAB's place above the items, with the page's own focus and keys: focus moves to the close button, `Tab` goes through the items from the top, and the items are buttons (`RD-196` properties 4 to 11).
-- **The menu layout** opens an `mx-menu` of its shadow tree, 4 from the FAB, with the menu's keys, focus, role, drawing and motion for the FAB menu's items (`RD-196` property 13). How `mx-menu` takes those items is the prototype's to find.
-- **The prototype comes first** (the owner's answer to Q2), and builds both layouts.
-- **In the menu layout, a press on the FAB opens the menu** (the owner's answer to [Q3](#q3--does-the-menu-layout-open-on-a-press), `RD-196` property 13).
+- **`mx-fab-menu` is the page's expressive FAB menu alone:** a close button in the FAB's place, above pill items, with its own token sets (`RD-196` property 1). It has `size`, `color` and `tonal`, an `icon` slot, and its items. `layout`, `extended` and the `label` slot are gone.
+- **The page's web form is `mx-fab` with `mx-menu`,** which the FAB menu's documentation shows as an example with an extended FAB (property 13). No element changes for it.
+- **The prototype's motion and other choices are accepted,** except the closing animation, which has to be done (property 11). The prototype has none in Firefox and WebKit, and in Chromium the FAB comes back at once under it.
+- **The production unit doesn't touch `src/menu/` or `src/fab/`,** and the FAB menu's slots are ordinary ones. Nothing needs manual slot assignment, a `MutationObserver` or a `ChildContext`.
+- **It waits for units 1 to 7 of the owner's review** (#900), and not for unit 8.
+- **The owner tries the closing on the unit's branch** before its feature proof, because no prototype has shown it to him.
 
 ## The owner's answers
 
@@ -24,9 +24,17 @@ Later on 2026-12-20, relayed by the coordinator:
 - **Q3 (a):** the menu layout opens on a press of the FAB, as the page says, and nothing transforms. `RD-196` property 13 stands as written.
 - **The owner accepts** `floating` as the default layout (`RD-196` property 14 and its _Why_) and an extended FAB in both layouts (`RD-196` property 2 and its _Why_).
 
+On 2026-12-21, after P1, relayed by the coordinator:
+
+- **`mx-fab-menu` is the floating form alone,** and `layout="menu"` goes. The web form is `mx-fab` with `mx-menu`, shown as an example in the FAB menu's documentation. This replaces his answer (c) to Q1: he had understood the two forms as two states of the pill items, and not as a real menu.
+- **`extended` and the `label` slot go from `mx-fab-menu`.** This replaces his acceptance of an extended FAB in both layouts. The example keeps the extended FAB, as the page's web figures draw it.
+- **The story "Web Figure"** becomes that example, with a name that says so.
+- **The cost that he accepts:** a page that wants both forms changes its markup, and not an attribute.
+- **He likes the rest of the prototype,** its motion and its other choices included, with one exception: the closing animation doesn't work, and it has to be done. He saw it in Firefox and in Brave. In Brave an animation runs, but against the FAB, which comes back at once, wide and with its label. He supposed that the repair of `mx-fab`'s `extended="none"` may solve it. [Reading 17](#readings-of-the-prototype) tests that.
+
 ## Inputs
 
-`repo:RD-13`, `RD-20`, `RD-24`, `RD-79`, `RD-81`, `RD-86`, `RD-90`, `RD-91`, `RD-125`, `RD-147`, `RD-148`, `RD-171`, `RD-179`, `RD-194`, `RD-195`; #883 and #420; #872's plan, `.plan/default-keywords-1/default-keywords-plan.md` on `material-x/default-keywords-1` at `806110930`; `architecture.md` §Components; `src/fab/` and `src/menu/` at `5890ad549`; the spec copy's `components/fab-menu` page at its release `2026-11-19_06-20-01`, with its images; the token sets `md.comp.fab-menu` and its six colour sets at the store's release `2026-12-01_23-50-07`.
+`repo:RD-13`, `RD-20`, `RD-24`, `RD-79`, `RD-81`, `RD-86`, `RD-90`, `RD-91`, `RD-125`, `RD-147`, `RD-148`, `RD-171`, `RD-179`, `RD-194`, `RD-195`; #883 and #420; #872's plan, `.plan/default-keywords-1/default-keywords-plan.md` on `material-x/default-keywords-1` at `806110930`; `architecture.md` §Components; `src/fab/` and `src/menu/` at `5890ad549`; the spec copy's `components/fab-menu` page at its release `2026-11-19_06-20-01`, with its images; the token sets `md.comp.fab-menu` and its six colour sets at the store's release `2026-12-01_23-50-07`. Since the amendment of 2026-12-21: the [report of P1](https://github.com/ausginer/material-x/blob/db42192a4/.plan/fab-menu-1/fab-menu-p1-report.md) and its source on `proto/fab-menu-1` at `db42192a4`; `repo:RD-188`; and `repo:RD-203` to `RD-209` with their [plan](https://github.com/ausginer/material-x/blob/material-x/owner-review-1/.plan/owner-review-2026-12-21/owner-review-plan.md) on `material-x/owner-review-1` at `cc0d55a31`.
 
 ## Readings
 
@@ -51,27 +59,67 @@ All in the spec copy and its images, unless a reading names another place.
 13. **`mx-menu`** at `5890ad549`: its keys, focus, typeahead and activation apply to the `mx-menu-item` elements of its flat content alone, which it finds with `instanceof MenuItem` (`menu.ts`, `RD-91` property 7.1). Its place is `position-area: bottom span-right` with fallbacks, and its margin is 0, so a gap is the composing tree's rule (`RD-91` property 7.4). `mx-select` holds one over its slot (`RD-91` property 8). `mx-menu-item` has the slots `lead`, the default and `trail`, and `support`.
 14. **`mx-fab`'s `FABLike`** (`src/fab/fab-like.ts`) is the four attributes `size`, `color`, `extended` and `tonal`, which the FAB menu writes on its FAB (`RD-196` property 2). #872 gives `extended` the keyword `none` for its default.
 
+## Readings of the prototype
+
+By the architect on 2026-12-21, in Chromium, Firefox and WebKit, with the prototype's source on `origin/main` at `b23549615`. The [first file](checks/closing-prototype.txt) reads the prototype as delivered. The [second](checks/closing-held.txt) reads it with a [patch](probes/closing-held.patch.txt) that shows that the properties can be met. The probes are in [`probes/`](probes/).
+
+15. **The report's variant 9, _"Closing reverses the same transitions"_, doesn't hold.** Its frames start at the press that opens, so nothing read the closing. In Firefox and WebKit the open part is `display: none` in the frame of the close. Those engines don't animate `display`, by a transition or by a keyframe, and `mx-menu` leaves at once there for the same reason.
+16. **In Chromium the closing runs, and looks wrong.** The FAB is drawn from the first frame of the close, under the close button, so a large FAB has its full outline at once. The close icon has faded by about 130ms, an empty button stays until about 410ms, and the FAB's icon then appears in one frame. With `tonal`, the close button keeps the solid colour until that frame.
+17. **The label is a second fault beside it.** With text in the `label` slot and no `extended`, or `extended="none"`, the FAB is 102.6 wide in place of 56, in the three engines. The first story always gave the label, which is the wide FAB that the owner saw. Readings 15 and 16 have no label, so the repair of `extended="none"` doesn't repair them.
+18. **A state of the FAB menu's own gives the closing in the three engines.** From the close until the motion has ended, it keeps the open part drawn and the FAB undrawn but focusable. The close button then fades out over the FAB for the last 138ms. The close button's corner stays at the FAB's in every frame, focus is on the FAB from the first frames, and a press on the FAB in the middle opens the FAB menu again. That holds for each way of closing.
+19. **Insets that read the anchor place the open part right** where the FAB menu's direction isn't the page's, for the three sizes and the four pairs of directions, in the three engines. The report's variant 3, `position-area`, fails there in Firefox (its A1).
+20. **`Tab` leaves an item under the close button.** With six items in a window 360 high, the fifth and the sixth item have focus while they are partly or wholly behind it, in the three engines. A `scroll-padding` as high as the close button and its gap repairs it in Chromium and WebKit. Firefox still leaves the fifth 8 under the close button, because it doesn't scroll to an element of which enough is in view. `core/utils/revealItem.ts` exists for that.
+21. **A FAB menu that is removed while it is open stays broken.** Connected again, its popover is closed, but its FAB is still hidden and expanded, in the three engines. The browser fires no `beforetoggle` for a popover that leaves the document.
+22. **A root that delegates focus works for the host:** `focus()` focuses the FAB when the FAB menu is closed and the close button when it is open, in the three engines, and the order of `Tab` doesn't change.
+
 ## Design
 
 ### FM-D1 — The files
 
-- `src/fab-menu/fab-menu.ts` (`mx-fab-menu`) and `src/fab-menu/fab-menu-item.ts` (`mx-fab-menu-item`), each an entry in `files.json`, `react.ts` and `package.json`'s `files`, with their templates, their styles under `src/fab-menu/styles/`, `fab-menu.mdx` and `fab-menu.stories.tsx`.
-- **The traits.** `size`, `color`, `extended` and `tonal` are `mx-fab`'s `FABLike`, reused, because it is those four attributes and their types (reading 14). `layout` is a trait of its own module (`RD-79`), with the type `FABMenuLayout`, `'floating' | 'menu'`.
-- **The tokens** are one package of `md.comp.fab-menu`, and one for each colour, scoped by `color`'s custom state, with `tertiary`'s on `:host` as `RD-194` property 2 has a default. The items inherit them through the flat tree, as `mx-menu`'s items inherit the menu's. They apply in the floating layout. The menu layout's tokens are `mx-menu`'s and `mx-menu-item`'s, and its one literal is the gap of 4.
+- `src/fab-menu/fab-menu.ts` (`mx-fab-menu`) and `src/fab-menu/fab-menu-item.ts` (`mx-fab-menu-item`), each an entry in `files.json`, `react.ts` and `package.json`'s `files`, with their templates, their styles under `src/fab-menu/styles/`, their hooks under `src/fab-menu/hooks/`, `fab-menu.mdx` and `fab-menu.stories.tsx`.
+- **The traits.** `size`, `color` and `tonal` are a trait of the FAB menu's own module (`RD-79`), with `mx-fab`'s types `FABSize` and `FABColor`. `mx-fab`'s `FABLike` isn't reused, because it also has `extended`.
+- **The tokens** are one package of `md.comp.fab-menu`, and one for each colour, scoped by `color`'s custom state, with `tertiary`'s on `:host` as `RD-194` property 2 has a default. The items inherit them through the flat tree. The values that the close button starts from are `md.comp.fab`'s for each `size` and `color`, the `tonal` ones included.
 
 ### FM-D2 — What each part draws
 
 - **The host** is a host box (`RD-196` property 2), as large as its FAB, and draws nothing of its own. A page positions it, and FM-T5's rows do.
-- **The FAB** is the shadow tree's `mx-fab`, as `mx-fab` draws it, with the `icon` slot and the `label` slot in its own.
-- **The close button** is a native `<button>` of the open part, with the close glyph of reading 10, the tokens of `RD-196` property 10, a state layer, a ripple and the focus indicator, as `mx-fab`'s button has them.
-- **An item in the floating layout** is a native `<button>` in the item's shadow tree, with the `icon` slot and the label's slot in one row, the tokens of `RD-196` property 10, a state layer, a ripple and the focus indicator.
-- **The menu layout's open part** is the shadow tree's `mx-menu`, as it draws, over the FAB menu's slot of items, and **an item in it** draws as an `mx-menu-item` with its icon in the leading place. Which of `RD-196` property 13's two ways gives the item that drawing is P1's reading A8.
+- **The FAB** is the shadow tree's `mx-fab`, as `mx-fab` draws it, with the FAB menu's `icon` slot in its own. Nothing is in its default slot, so the finding on `extended="none"` doesn't reach the FAB menu.
+- **The close button** is a native `<button>` of the open part, with the close glyph of reading 10, the tokens of `RD-196` property 10, a state layer, a ripple and the focus indicator, as `mx-fab`'s button has them. The prototype's has no ripple.
+- **An item** is a native `<button>` in the item's shadow tree, with the `icon` slot and the label's slot in one row, the tokens of `RD-196` property 10, a state layer, a ripple and the focus indicator.
 
 ### FM-D3 — What the element does
 
-In the floating layout, `RD-196` properties 4 to 8 and 12, on the FAB's `click`, the close button's `click`, an item's `click` at the host, the popover's `toggle` and the host's `focusout`. In the menu layout, property 13, on the FAB's `click` with the second-press guard of `RD-179`, and the menu's own listeners for the rest. A change of `layout` (property 14) closes the open part, and each item's role and drawing follow it: the FAB menu writes them on its slotted items, which are the elements that `RD-125` lets it take account of. The FAB's `aria-expanded` and the close button's are written in the shadow tree. The FAB menu's own sheet may anchor the open part to its FAB's part `impl`, which is the shadow tree's own element and the part `mx-fab` exports (`RD-171` property 1, for a tree that holds the FAB).
+`RD-196` properties 4 to 8 and 11. These parts of the prototype's mechanism are for the implementer to keep or to replace, as long as the properties hold:
+
+- **The slots are named and default ones.** `icon` goes to the FAB's `icon` slot, and everything else to the open part. The prototype assigned its children by hand only because an item went to one of two places.
+- **The FAB menu gives its items nothing from script.** An item draws the opening and the closing from values that it inherits, and its delay from its place among the items alone. An icon written after the items changes no delay.
+- **The closing state** is private to the FAB menu's modules. It starts at the close and ends when the motion has ended, whatever ends it: the last frame, a new opening, or the removal of the FAB menu. The open part is inert in it.
+- **A rule that reads the anchor by `anchor()` applies only while the FAB menu is open or closing.** In WebKit, a closed element with one keeps the page from drawing until every image has loaded (#858).
+
+### FM-D4 — What the owner's review changes in the prototype's code
+
+| Decision | In the FAB menu |
+| --- | --- |
+| `RD-203` | The FAB menu's root and the item's delegate focus, so `useCore` gives both the state `focus-visible`, and both document it with `@cssstate`. The FAB menu's holds while its FAB, a component itself, has the state |
+| `RD-204` | No call of `internals` on another element, and no `ChildContext`, because the FAB menu gives its items no value. `fabMenuItemReceivers` and the change to `menuItemLabels` go |
+| `RD-205` | The constructor finds the elements and connects hooks. The open part, with its opening, closing and return of focus, is a hook with its own state in `src/fab-menu/hooks/` |
+| `RD-206` | The aliases of the prototype's constructor go, and a kept state has its reason |
+| `RD-207` | No `MutationObserver`. The host's name follows `observedAttributes`, or the shared ARIA hooks that the package's other hosts use, for `aria-label` and `aria-labelledby` alike. The prototype forwards only `aria-label` |
+| `RD-208` | The ripple's markup comes by `<!--#include "path"-->` |
+| `RD-209` | `just lint` passes with the rules that are on by then |
+
+The FAB menu doesn't use `useRovingTabindex`, so unit 8 has nothing to move here.
+
+### FM-D5 — The example of the web form
+
+- **The story** is in `fab-menu.stories.tsx` and takes the place of "Web Figure". It is named for what it shows, **FAB with a Menu**.
+- **It draws the page's figure:** an extended `mx-fab` at the window's top leading corner that opens an `mx-menu` of four `mx-menu-item` elements, each with an icon in `lead`. The menu is below the FAB, 4 from it, with its leading edge on the FAB's.
+- **It opens the menu by `RD-179`'s pattern,** as `menu.mdx` shows it for `mx-button`: a rule on the FAB's part `impl`, the listeners, and a second press that closes. The FAB has `aria-haspopup="menu"`, and the page keeps its `aria-expanded` in step with the menu. The menu has a name.
+- **`fab-menu.mdx`** shows it in a section of its own with its markup, and says what `RD-196` property 13 requires. It says that a FAB menu isn't opened from an extended FAB, as the page says.
 
 ## The prototype checkpoint
+
+**Done 2026-12-21.** P1 is on `proto/fab-menu-1` at `db42192a4`, with its [report](https://github.com/ausginer/material-x/blob/db42192a4/.plan/fab-menu-1/fab-menu-p1-report.md), and the owner evaluated it ([_The owner's answers_](#the-owners-answers)). `RD-196`'s amendment settles its variants. The rest of this section is the task as it was given, both layouts included.
 
 **A prototype comes before the production design,** as the owner answered [Q2](#q2--does-a-prototype-come-first), and as [Architecture prototypes](../../.agents/docs/agent-workflow.md#architecture-prototypes) says. Four things are new to the package, and the owner judges them by using them:
 
@@ -102,38 +150,48 @@ If any of the assumptions below fails, `RD-196` properties 4 to 7, 13 or 14 chan
 
 ## Stages
 
-1. **P1,** as the owner answered Q2, then the owner's evaluation and the architect's amendment.
-2. **The production unit** on this branch: the elements, their JSDoc, `fab-menu.mdx` with both layouts and the guidance of `RD-196` properties 2 and 14, the stories, the rows below, the entries of FM-D1, and the site's files: `components/fab-menu` in `packages/site/src/components/elements.ts`, and the content entry and icon that the site's `checkContent` then requires, with the keywords of `repo:RD-195` property 2.
+1. **P1,** the owner's evaluation and the architect's amendment. Done 2026-12-21.
+2. **The production unit** on this branch, after units 1 to 7 of the owner's review: the elements, their JSDoc, `fab-menu.mdx`, the stories, the rows below, the entries of FM-D1, and the site's files: `components/fab-menu` in `packages/site/src/components/elements.ts`, and the content entry that the site's `checkContent` then requires, with the keywords of `repo:RD-195` property 2. The page's icon is already in `icons.ts`. It starts from the design and not from the prototype's files, and may take code from them.
+3. **The owner tries the closing** in the unit's Storybook, in Firefox and in a Chromium browser, for each size and with `tonal`. The implementer's return names the launch command. The feature proof starts after his answer. If he wants the timing changed, the architect amends `RD-196` property 11.
 
 ## Tests by layer
 
-The rows name no engine, and CI runs each in Chromium, Firefox and WebKit. Each witness removes the mechanism, and its row fails. A row's page places the FAB menu at a corner of the window, with `position: fixed`, unless the row says otherwise. FM-T1 to FM-T7 are the floating layout's, with no `layout` on the host.
+The rows name no engine, and CI runs each in Chromium, Firefox and WebKit. Each witness removes the mechanism, and its row fails. A row's page places the FAB menu at a corner of the window, with `position: fixed`, unless the row says otherwise. FM-T8 and FM-T9 were the menu layout's and are withdrawn. Their numbers aren't used again.
 
 - **`fab-menu/fab-menu.browser.test.ts`**
-  - **FM-T1, opening** (properties 4 and 6): a press, `Enter` and `Space` on the FAB each open the FAB menu, with focus on the close button. While it is open, the FAB takes no press, and the host's box is the same as when it is closed. **Witness:** without the focus move, the press row fails.
-  - **FM-T2, the order of focus** (property 6): `Tab` from the close button focuses the items from the top, and `Tab` from the last item leaves the FAB menu and closes it. `Shift+Tab` from the close button closes it. An arrow key moves no focus. **Witness:** with the close button after the slot in the shadow tree, the order row fails.
+  - **FM-T1, opening** (properties 2, 4 and 6): a press, `Enter` and `Space` on the FAB each open the FAB menu, with focus on the close button. While it is open, the FAB takes no press, and the host's box is the same as when it is closed. `focus()` on the host focuses the FAB when it is closed, and the close button when it is open. **Witness:** without the focus move, the press row fails.
+  - **FM-T2, the order of focus** (property 6): `Tab` from the close button focuses the items from the top, and `Tab` from the last item leaves the FAB menu and closes it. `Shift+Tab` from the close button closes it. A script's move of focus to an element outside leaves it open. An arrow key moves no focus. **Witness:** with the close button after the slot in the shadow tree, the order row fails.
   - **FM-T3, closing** (property 7): a press on the close button, `Escape` and an item's press each close it and leave focus on the FAB. A press outside closes it. An item's `click` cancelled by a listener on the document leaves it open, and one stopped on the item before it reaches the host leaves it open. A press on the close button opens nothing on its release. **Witness:** without the close on an item's `click`, the item row fails.
-  - **FM-T4, the attributes** (properties 2 and 3): `size`, `color`, `extended` and `tonal` on the host are the inner FAB's, both ways, the `label` slot's text is the extended FAB's label, and `color` sets the close button's container colour and an item's. **Witness:** with `color` not written on the FAB, the colour row fails.
-  - **FM-T5, placement** (property 5): the close button's top trailing corner is the FAB's for each size, left to right and right to left. The last item's bottom is the close button's top less `close-button.between-space`, and the items are `menu-item.between-space` apart, each as wide as its content, aligned on the close button's trailing edge. **Witness:** without the anchor, the `large` row fails.
-  - **FM-T6, scrolling** (property 5): with six items in a window too short for them, the items scroll, the first can be scrolled into view, and at the close button's centre the element at that point is the close button while an item is under it. **Witness:** with the items' scroll container ending above the close button, the row that finds an item under the close button fails.
+  - **FM-T4, the attributes** (properties 2 and 3): `size`, `color` and `tonal` on the host are the inner FAB's, both ways, and `color` sets the close button's container colour and an item's. **Witness:** with `color` not written on the FAB, the colour row fails.
+  - **FM-T5, placement** (property 5): the close button's top trailing corner is the FAB's for each size, in a left-to-right and a right-to-left page, and in a part of each whose direction is the other. It stays there after the window's size changes while the FAB menu is open. The last item's bottom is the close button's top less `close-button.between-space`, and the items are `menu-item.between-space` apart, each as wide as its content, aligned on the close button's trailing edge. A press beside an item, inside the open part's box, reaches the page under it. **Witness:** without the anchor, the `large` row fails.
+  - **FM-T6, scrolling** (properties 5 and 6): with six items in a window too short for them, the items scroll, the first can be scrolled into view, and at the close button's centre the element at that point is the close button while an item is under it. `Tab` through the six leaves each focused item's box clear of the close button's. **Witnesses:** with the items' scroll container ending above the close button, the row that finds an item under the close button fails. Without the reveal of the focused item, the `Tab` row fails.
   - **FM-T7, the layering** (property 4): inside an ancestor with `overflow: hidden` and below a later `position: fixed` sibling with a `z-index`, the element at each item's centre is that item. **Witness:** without `popover` on the open part, the row fails.
-  - **FM-T8, the menu layout** (properties 9 and 13), with `layout="menu"`: a press, `Enter` and `Space` on the FAB open the menu with focus on the first item, and the FAB stays drawn and takes the second press, which closes the menu. `ArrowDown` moves focus to the next item, an item's press closes the menu, and `Escape` returns focus to the FAB. The menu's top is 4 below the FAB's bottom, and at the window's bottom corner its bottom is 4 above the FAB's top. Each item's box is as `mx-menu-item`'s rows read it, its icon leading. **Witness:** without the composition of A8's answer, the `ArrowDown` row fails.
-  - **FM-T9, the change of layout** (property 14): `layout` changed from `floating` to `menu` while the FAB menu is open closes it, with focus on the FAB, and the next press opens the menu with no close button. Changed back, the next press opens the close button. An item has a tab stop in the floating layout and none in the menu layout. **Witness:** without the close on the change, the first row fails.
-- **`fab-menu/fab-menu-a11y.browser.test.ts`:** properties 8 and 13, in Chromium's tree by CDP and in the three engines through the elements' roles and states, as `menu-a11y.browser.test.ts` does. Floating: the FAB a button named by the host's `aria-label`, collapsed; open, the close button a button with the same name, expanded, and the FAB not in the tree; each item a button named by its label. Menu: the FAB a button with a popup of type `menu`, collapsed and then expanded, and in the tree while the menu is open; the menu a `menu`; each item a `menuitem` named by its label. An item's role follows a change of `layout`.
-- **`fab-menu/fab-menu.spec.browser.test.ts`** (`test-visual-contract`): each token of `RD-196` property 10 compares with the drawn value, in each colour set, the states' elevations and state layers included, through the package's `effective` for a selected token. The close glyph's size is the token's. In the menu layout, the gap of 4 is a literal with `RD-86` property 2's provenance, citing the page's Specs tab, _Measurements_, _"4dp is recommended"_.
-- **`fab-menu/fab-menu.visual.browser.test.ts`:** closed, and open with three items, for each colour, in both directions, in the floating layout; and the menu layout open from an extended FAB, as the page's web figure draws it, in both directions. The owner records the baselines (`RD-13`).
-- **The motion,** as P1's amendment states it, with `RD-148`'s row under `reduce`.
+  - **FM-T10, the closing animation** (property 11.2 and 11.3), after a press on the close button, `Escape`, an item's press, a press outside and `Tab` out, and for `large` and `tonal`. Read in each frame from the close to the end:
+    - at least one frame draws the close button between its own size and the FAB's, with its corner at the FAB's, and one draws an item partly transparent;
+    - the FAB isn't drawn in a frame in which the close button hasn't the FAB's size and shape;
+    - the item furthest from the FAB is never less transparent than one nearer to it;
+    - at the end the FAB is drawn, with the close button's last colour as its own, and the open part has no box.
+
+    **Witnesses:** without the closing state, the first item fails. With the FAB drawn from the close on, the second fails.
+
+  - **FM-T11, during closing** (properties 7 and 11.4): focus is on the FAB, which is announced as collapsed. The close button and the items take no press and no focus. A press on the FAB opens the FAB menu again, with focus on the close button and the FAB hidden after the motion has ended. **Witness:** with the end of the first closing not checked against the new opening, the last reading fails.
+  - **FM-T12, removal** (property 7): a FAB menu that is removed while it is open, and one that is removed while it is closing, is closed when it is connected again, with its FAB drawn and collapsed, and a press opens it. **Witness:** with the state cleared by the popover's events alone, the first row fails.
+- **`fab-menu/fab-menu-a11y.browser.test.ts`:** property 8, in Chromium's tree by CDP and in the three engines through the elements' roles and states, as `menu-a11y.browser.test.ts` does. The FAB is a button named by the host's `aria-label`, and in another row by its `aria-labelledby`, collapsed. Open, the close button is a button with the same name, expanded, and the FAB isn't in the tree. Each item is a button named by its label.
+- **`fab-menu/fab-menu.spec.browser.test.ts`** (`test-visual-contract`): each token of `RD-196` property 10 compares with the drawn value, in each colour set, the states' elevations and state layers included, through the package's `effective` for a selected token. The close glyph's size is the token's. The motion's springs and durations compare with tproc's motion table, by `RD-86` property 2.
+- **`fab-menu/fab-menu.visual.browser.test.ts`:** closed, and open with three items, for each colour, in both directions. The owner records the baselines (`RD-13`).
+- **The package's sweeps** take the two elements: `first-paint.browser.test.ts` with a closed FAB menu, for FM-D3's last item; `reduced-motion.browser.test.ts`, where the opening and the closing move nothing and still fade (`RD-148`); `forced-colors`; and `RD-203`'s rows on the state `focus-visible`.
 - **Node:** `package-entries` with the two entries, the runtime-shape snapshot of `traits-baseline`, and the site's rows for the new component.
+- **The example of the web form owes no row.** It is `RD-179`'s pattern, whose rows exist, and the unit's return says that the implementer opened it in the three engines: below the FAB, 4 from it, closed by a second press.
 
 ## Size
 
-No limit applies before the first release (`RD-24`). The implementer reports Brotli for `fab-menu/fab-menu`, `fab-menu/fab-menu-item` and `complete`, by composition (`CONTRIBUTING.md` §15).
+No limit applies before the first release (`RD-24`). The implementer reports Brotli for `fab-menu/fab-menu`, `fab-menu/fab-menu-item` and `complete`, by composition (`CONTRIBUTING.md` §15). The prototype's figures are 10.28 kB, 3.85 kB and 57.47 kB, with both layouts and before the owner's review.
 
 ## What the unit delivers
 
 On this branch, one pull request, with `Closes #883`, opened with `record-baselines`:
 
-- `packages/material-x/src/fab-menu/`: the two elements, their styles and tokens, the trait module, their JSDoc, `fab-menu.mdx` and `fab-menu.stories.tsx`;
+- `packages/material-x/src/fab-menu/`: the two elements, their styles and tokens, the trait module, their JSDoc, the hooks, `fab-menu.mdx` and `fab-menu.stories.tsx`;
 - `files.json`, `react.ts`, `package.json`'s `files`;
 - the site's files of stage 2;
 - the rows above;
@@ -142,14 +200,14 @@ On this branch, one pull request, with `Closes #883`, opened with `record-baseli
 ## Out of scope
 
 - An item that is a link, and an item that expands into another surface by a container transform (Guidelines, _Behavior_, _Expanding_), which is the page's own motion.
-- Any change to `mx-fab`. A change to `mx-menu` only as P1's amendment states it, under `RD-91`, with the select's rows.
-- A selected item in the menu layout, which the page's web figure draws and `mx-menu` doesn't have yet (`RD-91` property 2).
-- A layout chosen by the element from the window's size (`RD-196` property 14).
+- Any change to `mx-fab` or `mx-menu`. The finding on `mx-fab`'s `extended="none"` is its own, and nothing here waits for it.
+- A closing animation for `mx-menu`, `mx-dialog`, the snackbar and the tooltips in Firefox and WebKit. `RD-151`, `RD-152` and `RD-155` accept that they leave at once.
 - `architecture.md`'s host boxes, `accessibility.md` and the README's list: a documentation unit after the merge, with its own pull request.
 
 ## Dependencies
 
-- **#872 merges first** (pull request #889). It merged on 2026-12-20 as `a6e4a4d18`, and this branch has `origin/main` merged in since. `RD-196` properties 2 and 14 take `mx-fab`'s types and keywords and add `layout`'s, and `RD-194` property 3 has every `@attr` line name them. Starting P1 after #872 keeps one source of the keywords.
+- **Units 1 to 7 of the owner's review** (#900) merge first, as the owner answered its [Q1](https://github.com/ausginer/material-x/blob/material-x/owner-review-1/.plan/owner-review-2026-12-21/owner-review-plan.md#the-owners-question). The unit merges `main` into this branch after them.
+- **#872** (pull request #889) merged on 2026-12-20 as `a6e4a4d18`, and gave `mx-fab` the keywords that `RD-196` property 2 takes.
 - **The site's units,** by the owner's order. Nothing in this plan depends on them.
 
 ## Questions for the owner
@@ -158,7 +216,7 @@ On this branch, one pull request, with `Closes #883`, opened with `record-baseli
 
 The page has the expressive FAB menu and a web form (readings 1 and 7), and the epic has the owner confirm a component in the web spec before its implementation.
 
-**Answered 2026-12-20: (c), with the owner's change** that an attribute chooses the form, not the window's width ([_The owner's answers_](#the-owners-answers)). `RD-196` properties 1, 13 and 14 apply it. The options as they were put:
+**Answered 2026-12-20: (c), with the owner's change** that an attribute chooses the form, not the window's width ([_The owner's answers_](#the-owners-answers)). **Replaced 2026-12-21, after P1:** (a). The web form is `mx-fab` with `mx-menu`, and `RD-196` properties 1 and 13 apply it. The options as they were put:
 
 - **(a) The expressive FAB menu as `mx-fab-menu`,** and the web form as `mx-fab` with `mx-menu`, which the FAB menu's page shows. **Recommended:** it is the form that the page specifies, with its anatomy, its measurements and its six token sets, and the one that `repo:RD-90` property 2 makes an element. The web form needs no element: the package already opens an `mx-menu` from a button (`RD-171`, `RD-179`), and the page gives it only a gap of 4.
 - **(b) The web form alone:** no new element, and `fab-menu.mdx` with a story of `mx-fab` and `mx-menu`. Nothing draws the FAB menu's token sets, and the epic's item closes with no element, an exception to `RD-90` property 2 that `RD-90` property 4 makes the owner's.
@@ -175,20 +233,20 @@ The page has the expressive FAB menu and a web form (readings 1 and 7), and the 
 
 The owner's reading has the desktop form _"the menu simply unfolded by default, with nothing dynamic about it"_. The page has the FAB open the menu (reading 11), and `RD-196` property 13 follows the page.
 
-**Answered 2026-12-20: (a).** `RD-196` property 13 stands. The options as they were put:
+**Answered 2026-12-20: (a).** The menu layout is gone since 2026-12-21, and the example of the web form opens on a press in the same way. The options as they were put:
 
 - **(a) The FAB opens the menu on a press, and nothing transforms.** **Recommended:** the page says so twice, its guidelines conceal the actions until they're needed, and it is `mx-menu` from a button, which the package and its users already know. _Nothing dynamic_ holds: the FAB stays, and the menu has only its own entry and exit.
 - **(b) The menu is drawn open while the FAB menu is in the page,** with no press, as a list below the FAB. The FAB then opens nothing, a menu that is always open has no closing and no `Escape`, and a page that wants that draws a list or buttons. `RD-196` property 13 would be rewritten, and A8 and FM-T8 with it.
 
 ## Record entries
 
-- **[`repo:RD-196`](../decisions/RD-196.md)** — proposed, and revised on the owner's answers to Q1 and Q2. `.scripts/next-id.sh` handed out the number on 2026-12-20.
+- **[`repo:RD-196`](../decisions/RD-196.md)** — proposed, revised on the owner's answers to Q1 and Q2, and amended on his evaluation of P1. `.scripts/next-id.sh` handed out the number on 2026-12-20.
 
 ## Proposed queue items
 
 For the coordinator, in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form:
 
-1. **#883 is blocked by #872.** Resolved: #872 merged as `a6e4a4d18`.
+1. **#883 is blocked by #872.** Resolved: #872 merged as `a6e4a4d18`. It is blocked by unit 7 of #900 now.
 2. **After the merge, a documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-fab-menu` and `mx-fab-menu-item`. When done, each lists them. Size: small._
 
 ## Revisions
@@ -196,3 +254,4 @@ For the coordinator, in [`work-queue.md`](../../.agents/docs/work-queue.md)'s fo
 - **2026-12-20** — written.
 - **2026-12-20** — revised on the owner's answers to Q1, (c) with the form chosen by an attribute, and Q2, (a), with `RD-196`: _The answer in short_, _The owner's answers_, readings 7 and 11 to 14, FM-D1 to FM-D3, the prototype checkpoint and P1's build and readings A7 to A9, the stages, FM-T4, FM-T8, FM-T9 and the accessibility, spec and visual rows, _Out of scope_, _Dependencies_, the answers under Q1 and Q2, and Q3.
 - **2026-12-20** — on the owner's answer to Q3, (a), and his acceptance of `floating` as the default and of an extended FAB in both layouts: the header, _The answer in short_, _The owner's answers_, reading 11, P1's starting point, _Dependencies_, the proposed queue items and the answer under Q3. `RD-196` gained a paragraph, and none of its properties changed.
+- **2026-12-21** — amended on the owner's evaluation of P1, with `RD-196`: the header, _The answer in short_, _The owner's answers_, _Inputs_, the _Readings of the prototype_, FM-D1 to FM-D5, a note on the prototype checkpoint, the stages, all of _Tests by layer_, _Size_, _Out of scope_, _Dependencies_, the notes under Q1 and Q3, and the first queue item. **What went:** the `layout` trait and `FABLike` as the FAB menu's trait; the FAB's `label` slot; the menu layout's part, drawing and listeners; the writing of each item's role and drawing by the FAB menu, which FM-D3 had; `extended` and `label` in FM-T4; FM-T8, the menu layout, and FM-T9, the change of layout; the menu layout in the accessibility, spec and visual rows; and from _Out of scope_ a selected item in the menu layout and a layout chosen from the window's size. The text before it is this file at `6cce59887`.
