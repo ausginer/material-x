@@ -2,7 +2,7 @@
 
 **Implemented on 2026-12-21 by the implementer,** on `material-x/search-view-zoom-1` from `main` at `2174350cd`, for [#903](https://github.com/ausginer/material-x/issues/903) r1. [`repo:RD-113`](../decisions/RD-113.md) property 6 governs it, and no decision changes.
 
-**The Safari run that #903 asks for is not started.** It waits for the owner's answer on spending one of his two runs. Until it is read, no reading shows the repair in Safari 27.2.
+**The repair holds in Safari 27.2.** The row under the zoom, which failed there at `2174350cd`, passes on this branch. See [_The Safari run_](#the-safari-run).
 
 ## What is implemented
 
@@ -18,7 +18,17 @@ At `69028ca15`, in Chromium:
 - **With `199%` for `200%`,** both cases of the row with the tolerance fail, with 477.59375px where 480px is expected. The window file's row under the zoom fails too, with the same height. The other 174 rows of the window file and the spec file pass.
 - **Format, lint and typecheck:** no error. ESLint ignores the CSS file.
 
-These rows don't show the repair, because the three engines of `verify` pass the row under the zoom with and without it.
+These rows don't show the repair, because the three engines of `verify` pass the row under the zoom with and without it. The Safari run does.
+
+**`verify`** passed at `612e9e6e6`, in [run 50858030195](https://github.com/ausginer/material-x/actions/runs/50858030195), with the visual rows and Firefox and WebKit.
+
+## The Safari run
+
+[Run 50871695897](https://github.com/ausginer/material-x/actions/runs/50871695897) at `612e9e6e6`, on Safari 27.2 and macOS 26.7.3 (25G342), the versions of the run that found the fault. The job took 37 minutes. [`safari-run.txt`](checks/safari-run.txt) has the results of each project and the failed rows.
+
+- **The row _"should be two thirds of the window tall with 30 results"_ passes,** with the other 58 rows of `search-view-window.browser.test.ts`. This agrees with what #903 inferred from WebKit's source, that this Safari folds `200% / 3` into one percentage before it applies the zoom.
+- **28 rows fail, and each is known:** the 15 of #787 and the 13 of #904, whose repair isn't in this branch. They are the failures of [run 50800932436](https://github.com/ausginer/material-x/actions/runs/50800932436) without #903's row, compared by name and by the first line of each error. No other row fails.
+- **Four earlier runs gave no reading,** because GitHub assigned no macOS runner and no step ran: 50858123908, 50861243618, 50864227947 and 50868003280.
 
 ## Size
 
@@ -33,5 +43,5 @@ The other 54 rows don't move. The view's sheet, `main.css.js`, is the only built
 
 ## Not run
 
-- Safari, as above.
-- Firefox and WebKit, the visual rows and the other suites, which CI runs.
+- The browser's own zoom (⌘+) in Safari, which its driver can't set, Safari 27.3 and Safari on iOS.
+- Firefox, WebKit, the visual rows and the other suites locally. CI ran them.
