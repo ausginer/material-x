@@ -1,0 +1,25 @@
+// Run as a module at the repository's root, after a build of core and
+// material-x.
+import { chromium } from 'playwright';
+import { rolldown } from 'rolldown';
+const build=async(mods,min)=>{const b=await rolldown({input:'\0e',plugins:[{name:'e',resolveId:i=>i==='\0e'?i:null,load:i=>i==='\0e'?mods.map(m=>"import '"+process.cwd()+"/packages/material-x/"+m+".js';").join('\n'):null}]});return (await b.generate({format:'esm',minify:min})).output[0].code};
+const all=['toolbar/docked-toolbar','button/button','button/icon-button','icon/icon'];
+const V={
+ 'as the witness':{}, 'read at once':{wait:0}, 'quirks mode':{doctype:''}, 'minified bundle':{min:true},
+ 'mx-icon not defined':{mods:all.filter(m=>m!=='icon/icon')},
+ 'mx-icon-button not defined':{mods:all.filter(m=>m!=='button/icon-button')},
+ 'page reset * {margin:0;padding:0}':{css:'*{margin:0;padding:0}'},
+ 'page reset on ::part(impl)':{css:'mx-icon-button::part(impl){margin:0;padding:0}'},
+ 'page tokens at 0':{css:':root{--md-button-leading-space:0px;--md-button-trailing-space:0px}'},
+};
+const b=await chromium.launch();
+for(const arr of ['spaced','centered']) for(const [n,o] of Object.entries(V)) for(const r of ['none','part']){
+ const p=await b.newPage({viewport:{width:1280,height:400}});
+ await p.setContent((o.doctype??'<!doctype html>')+'<style>body{margin:0}'+(o.css??'')+(r==='part'?'mx-docked-toolbar > .key::part(impl){margin-inline:auto}':'')+'</style><mx-docked-toolbar arrangement="'+arr+'">'+[1,2,3,4,5].map(i=>'<mx-icon-button '+(i===3?'class="key"':'')+' aria-label="'+i+'"><mx-icon>x</mx-icon></mx-icon-button>').join('')+'</mx-docked-toolbar>');
+ await p.addScriptTag({type:'module',content:await build(o.mods??all,o.min)});
+ await p.waitForFunction(()=>document.querySelector('mx-docked-toolbar').matches(':defined'));
+ await p.waitForTimeout(o.wait??300);
+ console.log(arr+' | '+n+' | '+r+': '+await p.evaluate(()=>[...document.querySelector('mx-docked-toolbar').children].map(e=>{const q=(e.shadowRoot?.querySelector('[part~=impl]')??e).getBoundingClientRect();return Math.round((q.left+q.width/2)*100)/100+' (w '+Math.round(q.width*100)/100+')'}).join(', ')));
+ await p.close();
+}
+await b.close();
