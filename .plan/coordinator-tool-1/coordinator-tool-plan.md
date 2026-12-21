@@ -1,6 +1,6 @@
 # The coordinator's command
 
-**Status: decided 2026-12-21 as [`repo:RD-214`](../decisions/RD-214.md), not implemented.** `RD-214` has the required properties and the reasons. This plan has the interface, the work, the witnesses and the readings. For #917.
+**Status: decided 2026-12-21 as [`repo:RD-214`](../decisions/RD-214.md). Step 1 is implemented by #923, and step 2 is not implemented.** `RD-214` has the required properties and the reasons. This plan has the interface, the work, the witnesses and the readings. For #917.
 
 **Two steps, two units, two pull requests.** Step 1 is `wait`, `status` and `edit`, on this branch, `repo/coordinator-tool-1`, and it is urgent. Step 2 is `arm`, on its own branch from `main` after step 1 merges. Step 1 needs nothing of step 2.
 
