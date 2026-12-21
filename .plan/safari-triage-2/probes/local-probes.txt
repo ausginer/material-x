@@ -5,7 +5,7 @@ Each probe is a copy of a test file with this change, run at 2174350cd. The copi
 +++ b/option-tab
 @@ -18,5 +18,5 @@
  } from './menu-place.ts';
- 
+
 -const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 +const TAB = '{Alt>}{Tab}{/Alt}';
  const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
@@ -14,11 +14,11 @@ Each probe is a copy of a test file with this change, run at 2174350cd. The copi
 +++ b/option-tab-only
 @@ -18,5 +18,5 @@
  } from './menu-place.ts';
- 
+
 -const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 +const TAB = '{Alt>}{Tab}{/Alt}';
  const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
- 
+
 @@ -542,4 +542,5 @@
      const { after, menu } = await openWithNested();
      menu.addEventListener('keydown', (event) => {
@@ -107,7 +107,7 @@ Each probe is a copy of a test file with this change, run at 2174350cd. The copi
    const content = document.createElement('div');
 @@ -716,4 +719,5 @@
      });
- 
+
 +    console.log('PROBE', JSON.stringify([dialog.getBoundingClientRect().top, dialog.getBoundingClientRect().height, dialog.getBoundingClientRect().bottom, innerHeight]));
      expect(dialog.getBoundingClientRect().height).toBeCloseTo(
        (innerHeight * 2) / 3,
