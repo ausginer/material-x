@@ -1,0 +1,43 @@
+The architect's probe for the ruling on recheck-1, on material-x/toolbars-1 at d88ff3890, 2026-12-21. Each version was applied to the tree, the files ran, and the tree was restored (git status clean).
+Command, from packages/material-x: MX_TEST_ENGINES=chromium aube exec just test <files>. Lines are vitest's summary and failing rows, sorted.
+probes/recheck-fab-slot-reach.browser.test.ts.txt of the recheck was copied into tests/toolbar/ for the first run of each version, and removed after.
+
+## Version 1: container.color in a package state of its own, 'surface', rendered on :host and :host([color='vibrant'])
+
+Files: tests/private-properties.browser.test.ts tests/default-keywords.browser.test.ts tests/toolbar/
+
+Tests  4 failed | 245 passed (249)
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts:194 > mx-docked-toolbar box > should fill its surface with the standard set's container color
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts:194 > mx-docked-toolbar box > should fill its surface with the vibrant set's container color
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts:199 > mx-floating-toolbar container > should fill its container with the standard set's container color
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts:199 > mx-floating-toolbar container > should fill its container with the vibrant set's container color
+ Test Files  2 failed | 4 passed (6)
+Error: Missing token "container.color" in state "default" of contract "toolbar.docked.color.standard"
+Error: Missing token "container.color" in state "default" of contract "toolbar.floating.color.standard"
+
+## Version 2: one state, 'default', and the renderer returns two blocks
+
+createColorTokens' renderer puts container.color in a block on :host (:host([color='vibrant']) for the vibrant set) and every other token in a block on .host (:host([color='vibrant']) .host).
+
+Files: the same
+
+Tests  249 passed (249)
+ Test Files  6 passed (6)
+
+### Mutation: the container's vibrant colour on :host([color])
+
+File: tests/default-keywords.browser.test.ts
+
+Tests  1 failed | 29 passed (30)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:549 > mx-floating-toolbar color > should read the container's background colour and an item's icon colour with color="standard" as without color (#872)
+ Test Files  1 failed (1)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+### Mutation: the buttons' vibrant colours on :host([color]) .host
+
+File: tests/default-keywords.browser.test.ts
+
+Tests  1 failed | 29 passed (30)
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:549 > mx-floating-toolbar color > should read the container's background colour and an item's icon colour with color="standard" as without color (#872)
+ Test Files  1 failed (1)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]

@@ -627,7 +627,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(27);
+    expect(withPage).toHaveLength(28);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {

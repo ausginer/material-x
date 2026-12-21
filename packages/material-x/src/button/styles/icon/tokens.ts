@@ -33,6 +33,7 @@ import {
   pressAtRest,
   notDisabledTokenSelector,
   omitSelectedShape,
+  readToolbarColors,
 } from '../utils.ts';
 
 export const DEFAULTS = ['small', 'filled'] as const;
@@ -74,6 +75,14 @@ function variantScope(variant: string) {
   return undefined;
 }
 
+/** A default variant's colors read a toolbar's, as the default button's do. */
+function createVariantRenderer(variant: string): DeclarationBlockRenderer {
+  const scope = variantScope(variant);
+  const renderer = createScopedDeclarationRenderer(scope);
+
+  return scope ? renderer : readToolbarColors(renderer);
+}
+
 const createPackage = (
   setName: string,
   renderer: DeclarationBlockRenderer,
@@ -95,7 +104,7 @@ export const variantTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =
 
       return createPackage(
         setName,
-        createScopedDeclarationRenderer(variantScope(variant)),
+        createVariantRenderer(variant),
         (processor) =>
           processor
             .select(mainTokenSelector)
@@ -127,7 +136,7 @@ export const variantSwitchTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =
 
       return createPackage(
         setName,
-        createScopedDeclarationRenderer(variantScope(variant)),
+        createVariantRenderer(variant),
         (processor) =>
           processor
             .select(

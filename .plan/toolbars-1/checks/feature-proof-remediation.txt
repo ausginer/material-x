@@ -1,0 +1,109 @@
+Remediation of #897's feature proof (reviewer-1, reviewer-2), on material-x/toolbars-1 from 7403ad6d5. Each mutation was applied alone to the tree, the files named ran with MX_TEST_ENGINES=chromium,firefox,webkit, and the tree was restored. Lines are vitest's summary and failing rows.
+
+## reviewer-1: the link buttons' sources at 7403ad6d5, with the new T13 row
+
+Files: tests/toolbar/toolbar.browser.test.ts
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/toolbar/toolbar.browser.test.ts:272 > mx-docked-toolbar > hold > should give mx-link-icon-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser (chromium)| tests/toolbar/toolbar.browser.test.ts:272 > mx-docked-toolbar > hold > should give mx-link-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser (chromium)| tests/toolbar/toolbar.browser.test.ts:272 > mx-floating-toolbar > hold > should give mx-link-icon-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser (chromium)| tests/toolbar/toolbar.browser.test.ts:272 > mx-floating-toolbar > hold > should give mx-link-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+ FAIL  |browser/firefox (firefox)| tests/toolbar/toolbar.browser.test.ts:272 > mx-docked-toolbar > hold > should give mx-link-icon-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser/firefox (firefox)| tests/toolbar/toolbar.browser.test.ts:272 > mx-docked-toolbar > hold > should give mx-link-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser/firefox (firefox)| tests/toolbar/toolbar.browser.test.ts:272 > mx-floating-toolbar > hold > should give mx-link-icon-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser/firefox (firefox)| tests/toolbar/toolbar.browser.test.ts:272 > mx-floating-toolbar > hold > should give mx-link-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+ FAIL  |browser/webkit (webkit)| tests/toolbar/toolbar.browser.test.ts:272 > mx-docked-toolbar > hold > should give mx-link-icon-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser/webkit (webkit)| tests/toolbar/toolbar.browser.test.ts:272 > mx-docked-toolbar > hold > should give mx-link-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser/webkit (webkit)| tests/toolbar/toolbar.browser.test.ts:272 > mx-floating-toolbar > hold > should give mx-link-icon-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+ FAIL  |browser/webkit (webkit)| tests/toolbar/toolbar.browser.test.ts:272 > mx-floating-toolbar > hold > should give mx-link-button, disabled while it holds it, then moved out and enabled, its own tab stop back
+AssertionError: expected [ '-1', '-1', false ] to deeply equal [ '-1', null, true ]
+ Test Files  3 failed (3)
+      Tests  12 failed | 129 passed | 6 skipped (147)
+## reviewer-2: the toolbar's state-layer tokens not declared, with T7 settled
+
+The mutation: groupColorTokens in src/toolbar/styles/color/tokens.ts returns null for every token whose name holds "state-layer".
+
+Files: tests/toolbar/docked-toolbar.spec.browser.test.ts, tests/toolbar/floating-toolbar.spec.browser.test.ts
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 72 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec (chromium)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/firefox (firefox)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/docked-toolbar.spec.browser.test.ts > mx-docked-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > standard button states > checked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > unchecked > should draw the pressed state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the hovered state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the focused state layer and icon in the set's colors
+ FAIL  |spec/webkit (webkit)| tests/toolbar/floating-toolbar.spec.browser.test.ts > mx-floating-toolbar > vibrant button states > checked > should draw the pressed state layer and icon in the set's colors
+ Test Files  6 failed (6)
+      Tests  72 failed | 237 passed (309)
+## Unmutated
+
+- MX_TEST_ENGINES=chromium: tests/toolbar/, tests/button/, tests/parent-child.browser.test.ts, tests/parent-child-sequences.browser.test.ts: Test Files 23 passed (23), Tests 1104 passed (1104).
+- MX_TEST_ENGINES=firefox,webkit: the two toolbar spec files and tests/toolbar/toolbar.browser.test.ts: Test Files 6 passed (6), Tests 298 passed | 6 skipped (304). The skipped rows are Chromium's tree, under describe.runIf.

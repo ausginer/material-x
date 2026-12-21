@@ -1,0 +1,42 @@
+Steps of the architect's rulings on #897's feature proof (reviewer-3, reviewer-4), on material-x/toolbars-1 from 3e86ddec3. Each mutation was applied alone to the tree, the file named ran, and the tree was restored. Lines are vitest's summary and failing rows.
+
+## T15: each rule for the other keyword matching any value of the attribute
+
+MX_TEST_ENGINES=chromium, tests/default-keywords.browser.test.ts.
+
+### docked-color
+
+File: packages/material-x/src/toolbar/styles/docked/tokens.ts, perl -pi -e "s/:host\(\[color='vibrant'\]\)/:host([color])/g"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:552 > mx-docked-toolbar color > should read the surface's background colour and an item's icon colour with color="standard" as without color (#872)
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+### docked-arrangement
+
+File: packages/material-x/src/toolbar/styles/docked/main.styles.css, perl -pi -e "s/\[arrangement='centered'\]/[arrangement]/g"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:552 > mx-docked-toolbar arrangement > should read the items' boxes in a toolbar wider than its items with arrangement="spaced" as without arrangement (#872)
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+### floating-color
+
+File: packages/material-x/src/toolbar/styles/floating/tokens.ts, perl -pi -e "s/:host\(\[color='vibrant'\]\) \.host/:host([color]) .host/g"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:552 > mx-floating-toolbar color > should read the container's background colour and an item's icon colour with color="standard" as without color (#872)
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+### floating-layout
+
+File: packages/material-x/src/toolbar/styles/floating/main.styles.css, perl -pi -e "s/\[layout='vertical'\]/[layout]/g"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/default-keywords.browser.test.ts:552 > mx-floating-toolbar layout > should read the container's size and the items' boxes with layout="horizontal" as without layout (#872)
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+## Unmutated, with the floating toolbar's colour sets on its container
+
+- MX_TEST_ENGINES=chromium: tests/default-keywords.browser.test.ts, tests/toolbar/, tests/forced-colors/forced-colors.spec.browser.test.ts: Test Files 5 passed (5) Tests 397 passed (397)
+- MX_TEST_ENGINES=firefox,webkit: tests/toolbar/docked-toolbar.spec.browser.test.ts, tests/toolbar/floating-toolbar.spec.browser.test.ts, tests/toolbar/toolbar.browser.test.ts: Test Files 6 passed (6) Tests 298 passed | 6 skipped (304). The skipped rows are Chromium's tree, under describe.runIf.

@@ -68,6 +68,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
     'mx-tab-panel',
   ],
   'components/text-fields': ['mx-text-field', 'mx-multiline-text-field'],
+  'components/toolbars': ['mx-docked-toolbar', 'mx-floating-toolbar'],
   'components/tooltips': ['mx-tooltip', 'mx-rich-tooltip'],
 };
 

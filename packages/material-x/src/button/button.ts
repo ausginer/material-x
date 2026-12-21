@@ -42,7 +42,8 @@ const ButtonConstructor: Composed<
  * and toolbars.
  *
  * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Visual style
- * variant. Without the attribute, `filled`.
+ * variant. Without the attribute, `filled`. In a toolbar, without the
+ * attribute or a button group's color, the toolbar's colors.
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,

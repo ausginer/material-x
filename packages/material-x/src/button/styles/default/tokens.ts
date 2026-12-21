@@ -10,6 +10,7 @@ import {
   createScopedDeclarationRenderer,
   pressAtRest,
   disabledTokenSelector,
+  readToolbarColors,
   fixFullShape,
   groupButtonTokens,
   mainTokenSelector,
@@ -52,7 +53,8 @@ const specialSelectedTokens = {
   'focus-layer.color': `${GENERAL_SET_NAME}.selected.focused.state-layer.color`,
 };
 
-const renderer = createScopedDeclarationRenderer();
+// The button family's default color reads a toolbar's.
+const renderer = readToolbarColors(createScopedDeclarationRenderer());
 
 const createPackage = (
   set: Sets,

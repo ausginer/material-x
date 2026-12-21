@@ -8,6 +8,8 @@
 
 **Dated 2026-12-04 by the architect, on `core/roving-focus-1`:** N5 is planned in [`roving-focus-plan.md`](../roving-focus-1/roving-focus-plan.md) as [`repo:RD-111`](../decisions/RD-111.md). The plan doesn't keep two of this report's sentences. _"Material advises against looping"_, under _Selection and keyboard_, took the tabs page's sentence about a set that scrolls round to be about arrow keys, and `RD-111` keeps wrapping. N5's _"The connected button group's behaviour doesn't change"_ has one exception, which `RD-111` property 7 states.
 
+**Dated 2026-12-20 by the architect, on `material-x/toolbars-1`:** N7 is planned in [`toolbars-plan.md`](../toolbars-1/toolbars-plan.md) as [`repo:RD-198`](../decisions/RD-198.md) and [`repo:RD-199`](../decisions/RD-199.md), for #882. It keeps the toolbar's colours from reaching its buttons by context, which _Tokens_ below proposed, because `repo:RD-126` dropped context: they reach them through inherited custom properties. Hiding on scroll is its Q1, which the owner answered (a) the same day: a later unit plans it for the toolbars and the flexible app bars together.
+
 ## The answer in short
 
 - **The navigation bar and the navigation rail share one item:** an icon that fills when selected, a label, a pill-shaped active indicator, a badge on the icon, and a destination. The bar already uses both of the item's layouts, vertical and horizontal, so **the bar's unit builds the shared item, and the rail reuses it.** No unit with no element of its own comes first.
