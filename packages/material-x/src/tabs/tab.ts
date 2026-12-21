@@ -47,6 +47,9 @@ const TabConstructor: Composed<
  * the label.
  *
  * @csspart impl - The native button.
+ *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
  */
 @withParts($ripple)
 export default class Tab extends TabConstructor {

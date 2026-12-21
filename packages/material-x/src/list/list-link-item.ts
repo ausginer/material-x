@@ -66,6 +66,9 @@ const ListLinkItemConstructor: Composed<
  *
  * @csspart impl - Internal native anchor element.
  *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the item is activated, with the item as its
  *   target, or the element of `lead`, `trail` or the label that the user
  *   pressed. A `click` on an element of `actions` bubbles through the item too,

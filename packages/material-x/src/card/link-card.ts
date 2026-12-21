@@ -67,6 +67,9 @@ const LinkCardConstructor: Composed<
  *
  * @csspart impl - Internal native anchor element, the card's box.
  *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-card-container-color - Overrides the container color.
  * @cssprop --md-card-container-shape - Overrides the container corner radius.
  * @cssprop --md-card-outline-color - Overrides the outline color of the

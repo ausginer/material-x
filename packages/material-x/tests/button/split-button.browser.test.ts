@@ -6,7 +6,7 @@ import '../../src/button/split-button.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
 import { nextFrame, pressFocuses, settleAnimations, srgb } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   addMenuListeners,
   ANCHOR_RULE,
@@ -759,5 +759,116 @@ describe('mx-split-button menu', () => {
       open: false,
       focused: isFocused,
     });
+  });
+});
+
+describe('mx-split-button focus', () => {
+  /** A split button between two page buttons, the first of which has focus. */
+  async function createBetween(): Promise<
+    HTMLElementTagNameMap['mx-split-button']
+  > {
+    const splitButton = createSplitButton({ secondarylabel: 'More' });
+    const before = document.createElement('button');
+    before.id = 'before';
+    splitButton.before(before);
+    const after = document.createElement('button');
+    after.id = 'after';
+    splitButton.after(after);
+    await nextFrame();
+    before.focus();
+
+    return splitButton;
+  }
+
+  /** The part that has focus, or the `id` of the page's focused element. */
+  function focused(splitButton: HTMLElement): string | null {
+    return (
+      splitButton.shadowRoot!.activeElement?.getAttribute('part') ??
+      document.activeElement!.id
+    );
+  }
+
+  /** What has focus after each of three presses of `key`. */
+  async function stops(
+    splitButton: HTMLElement,
+    key: string,
+  ): Promise<ReadonlyArray<string | null>> {
+    const order: Array<string | null> = [];
+
+    for (let i = 0; i < 3; i += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- one key press per step
+      await userEvent.keyboard(key);
+      order.push(focused(splitButton));
+    }
+
+    return order;
+  }
+
+  it('should focus the native button of the leading part on focus()', async () => {
+    const splitButton = await createBetween();
+    splitButton.focus();
+
+    expect([
+      focused(splitButton),
+      getNativeButton(splitButton, 'leading').matches(':focus'),
+    ]).toEqual(['leading', true]);
+  });
+
+  it('should take Tab to the leading part, the trailing part and the page', async () => {
+    const splitButton = await createBetween();
+
+    expect(await stops(splitButton, TAB)).toEqual([
+      'leading',
+      'trailing',
+      'after',
+    ]);
+  });
+
+  it('should take Shift+Tab to the trailing part, the leading part and the page', async () => {
+    const splitButton = await createBetween();
+    document.querySelector<HTMLElement>('#after')!.focus();
+
+    expect(await stops(splitButton, SHIFT_TAB)).toEqual([
+      'trailing',
+      'leading',
+      'before',
+    ]);
+  });
+
+  it('should focus nothing on a click between the parts or beside them', async () => {
+    const splitButton = await createBetween();
+    const lead = getNativeButton(
+      splitButton,
+      'leading',
+    ).getBoundingClientRect();
+    const tail = getNativeButton(
+      splitButton,
+      'trailing',
+    ).getBoundingClientRect();
+    const y = lead.top + lead.height / 2;
+    const focusedAfter = [];
+
+    for (const x of [(lead.right + tail.left) / 2, tail.right + 20]) {
+      document.querySelector<HTMLElement>('#before')!.focus();
+      // oxlint-disable-next-line no-await-in-loop -- one press per place
+      await commands.pointerPress(x, y);
+      // oxlint-disable-next-line no-await-in-loop -- one press per place
+      await commands.pointerRelease();
+      focusedAfter.push(document.activeElement!.localName);
+    }
+
+    expect(focusedAfter).toEqual(['body', 'body']);
+  });
+
+  it.each(PARTS)('should focus the %s part on a click on it', async (part) => {
+    const splitButton = await createBetween();
+    const { left, top, width, height } = getNativeButton(
+      splitButton,
+      part,
+    ).getBoundingClientRect();
+    await commands.pointerPress(left + width / 2, top + height / 2);
+    await commands.pointerRelease();
+
+    expect(focused(splitButton)).toBe(part);
   });
 });

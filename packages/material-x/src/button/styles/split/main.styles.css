@@ -26,6 +26,20 @@
   --_menu-icon-offset: 0px;
 }
 
+/*
+ * Only the two buttons take a press. The group is as wide as a block container
+ * makes it, and the root delegates focus, so in Chromium and WebKit a press
+ * beside or between the buttons would focus the leading one.
+ */
+.host {
+  pointer-events: none;
+}
+
+.lead,
+.tail {
+  pointer-events: auto;
+}
+
 .lead {
   --_leading-space: var(--_leading-button-leading-space);
   --_trailing-space: var(--_leading-button-trailing-space);

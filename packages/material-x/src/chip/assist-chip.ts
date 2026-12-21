@@ -38,6 +38,9 @@ const AssistChipConstructor: Composed<
  *
  * @csspart impl - The native button: the chip's box and its focus target.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the chip is activated.
  */
 @withParts($ripple)

@@ -63,6 +63,9 @@ const SwitchIconButtonConstructor: Composed<
  * @csspart impl - Internal native button with the switch role: the visual
  * container and the focus target.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.

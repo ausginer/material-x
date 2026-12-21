@@ -1,0 +1,65 @@
+Unit 1's readings, on material-x/owner-review-1 on 2026-12-21, run from
+packages/material-x/tests/ with Vitest 5.1.0.
+
+== The focus that leaves, by probes/focus-leaves.browser.test.ts.txt
+
+s is the state focus-visible, r the real :focus-visible of the focused element
+in the component. The four cells are before the change, at once, after a
+frame and after three frames. The brackets hold the events that the
+component's root got. The probe ran before useFocusVisible had its
+disconnected callback. A component without a disabled attribute keeps its
+focus, as its row shows.
+
+-- chromium: s equals r in every cell. Each row ends [focusout], except
+   the rows of the components without a disabled attribute.
+
+-- firefox and webkit, the same in both engines:
+disabled, every component that has the attribute: s=1 r=1 | s=1 r=1 | s=1 r=1 | s=0 r=0 [focusout]
+remove   mx-button, mx-split-button, mx-link-card, mx-input-chip, mx-slider, mx-text-field:
+         s=1 r=1 | s=1 r=0 | s=1 r=0 | s=1 r=0 []
+reinsert the same six: s=1 r=1 | s=1 r=0 | s=1 r=0 | s=1 r=0 []
+inert, hidden, display: none, the same six: s=1 r=1 | s=1 r=1 | s=1 r=1 | s=0 r=0 [focusout]
+
+So Firefox and WebKit fire no focusout when the focused element leaves the
+document, and the state stayed on. useFocusVisible reads the state again in
+the host's disconnected callback.
+
+== A click beside and between the split button's buttons, by
+   probes/split-button-gap.browser.test.ts.txt
+
+In a block container the group, the split button's .host, is as wide as the
+container: 24 to 1256 px, with the leading button at 24 to 84 and the
+trailing one at 86 to 134. A click at 85 (the gap), 640 and 1254:
+
+delegatesFocus  chromium      firefox  webkit
+true            leading       nothing  leading
+false           nothing       nothing  nothing
+
+The owner chose on 2026-12-21 that the click focuses nothing. The split
+button's sheet takes pointer events off the group and gives them to the two
+buttons. Then, in Chromium and WebKit, each of the three clicks hits the
+element behind the split button and focuses nothing. The row "should focus
+nothing on a click between the parts or beside them" of
+button/split-button.browser.test.ts holds it.
+
+== Mutations, each run alone against the unit's head, in Chromium unless named
+
+useFocusVisible tests :focus-visible alone:
+  7 rows of mx-split-button fail in useFocusVisible.browser.test.ts, and the
+  tooltip's Tab row onto it.
+no keydown listener: 22 rows "after a key that follows a click" fail.
+no disconnected callback, in WebKit: the 24 rows "that leaves the document" fail.
+listeners on the host in place of the root: the input chip's row of a click
+  from one button to the other fails.
+the tooltip tests :focus-visible alone: 25 Tab rows of the tooltip fail, and
+  the icon button's row of T9.
+no useFocusForwarding on the split button, in Firefox: its focus() row fails.
+no pointer-events on the split button's group: its click row fails.
+
+== just size, size-limit's figures in bytes, the merged base without the unit
+   and the unit
+
+Every entry grows by 30 to 140, because useCore imports useFocusVisible, which
+brings in internals, use and toggleState. The entries that drop a listener of
+their own grow less: input-chip +34, text-field +9, icon-button -2.
+complete: 56567 -> 56610 (+43). Each row is within its limit.

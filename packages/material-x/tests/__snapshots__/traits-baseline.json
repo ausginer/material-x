@@ -7381,7 +7381,7 @@
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
-      "FocusForwarding": false
+      "FocusForwarding": true
     },
     "statics": [
       {
@@ -7423,6 +7423,11 @@
             "enumerable": false
           },
           {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
             "key": "open",
             "kind": "get+set",
             "enumerable": false
@@ -7449,6 +7454,11 @@
           },
           {
             "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           },

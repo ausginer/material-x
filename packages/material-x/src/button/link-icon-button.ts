@@ -78,6 +78,9 @@ const LinkIconButtonConstructor: Composed<
  *
  * @csspart impl - Internal native anchor element.
  *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.
