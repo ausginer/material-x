@@ -7,7 +7,7 @@ export const dockedTokens: ReadonlySignal<TokenPackage> = computed(() =>
   t.set('md.comp.toolbar.docked').build(),
 );
 
-const colorTokens = createColorTokens(':host', ":host([color='vibrant'])");
+const colorTokens = createColorTokens();
 
 /** The standard color set, on the host, which is the docked toolbar's surface. */
 export const standardColorTokens: ReadonlySignal<TokenPackage> = colorTokens[0];

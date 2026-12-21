@@ -6,6 +6,9 @@ import { toolbarColorProperty } from '../../../button/styles/utils.ts';
 
 const STANDARD_SET_NAME = 'md.comp.toolbar.standard';
 const VIBRANT_SET_NAME = 'md.comp.toolbar.vibrant';
+const CONTAINER_COLOR = 'container.color';
+const HOST = ':host';
+const VIBRANT_HOST = ":host([color='vibrant'])";
 
 /*
  * The set's `container.color` is the toolbar's surface. Every other token
@@ -21,7 +24,7 @@ const groupColorTokens: Grouper = (tokenName) => {
   return {
     path: 'default',
     tokenName:
-      tokenName === 'container.color'
+      tokenName === CONTAINER_COLOR
         ? tokenName
         : toolbarColorProperty(tokenName),
   };
@@ -36,24 +39,40 @@ const DISABLED_TOKENS = {
 };
 
 /**
- * The two color sets, each rendered on `selector` for `standard` and on
- * `vibrantSelector` for `vibrant`. The vibrant set declares only what
- * differs from the standard one.
+ * The standard and the vibrant color sets. The host declares the surface's
+ * color. The element that `container` selects in the shadow tree declares the
+ * buttons' colors, or the host does without it. The vibrant set declares only
+ * what differs from the standard one.
  */
 export function createColorTokens(
-  selector: string,
-  vibrantSelector: string,
+  container?: string,
 ): readonly [ReadonlySignal<TokenPackage>, ReadonlySignal<TokenPackage>] {
   const render =
-    (on: string): DeclarationBlockRenderer =>
-    (path, declarations) => ({ path, declarations, selectors: [on] });
+    (host: string, buttons: string): DeclarationBlockRenderer =>
+    (path, declarations) => {
+      if (host === buttons) {
+        return { path, declarations, selectors: [host] };
+      }
+
+      const { [CONTAINER_COLOR]: containerColor, ...buttonColors } =
+        declarations;
+
+      return [
+        {
+          path,
+          declarations: { [CONTAINER_COLOR]: containerColor! },
+          selectors: [host],
+        },
+        { path, declarations: buttonColors, selectors: [buttons] },
+      ];
+    };
 
   const standard = computed(() =>
     t
       .set(STANDARD_SET_NAME)
       .group(groupColorTokens)
       .append('default', DISABLED_TOKENS)
-      .renderDeclarations(render(selector))
+      .renderDeclarations(render(HOST, container ?? HOST))
       .build(),
   );
 
@@ -64,7 +83,12 @@ export function createColorTokens(
       .extend((m) => {
         m.state('default').extends(standard.value.effective('default'));
       })
-      .renderDeclarations(render(vibrantSelector))
+      .renderDeclarations(
+        render(
+          VIBRANT_HOST,
+          container ? `${VIBRANT_HOST} ${container}` : VIBRANT_HOST,
+        ),
+      )
       .build(),
   );
 

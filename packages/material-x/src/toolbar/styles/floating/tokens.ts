@@ -89,16 +89,14 @@ export const fabTokens: ReadonlySignal<TokenPackage> = computed(() =>
 );
 
 /*
- * The color sets are on the container, the surface that holds the default
- * slot, so the buttons' properties don't reach the `fab` slot, which takes
- * the FAB set (`repo:RD-199` properties 3 and 4).
+ * The container's own color is on the host, with its size, shape and
+ * elevation, because the toolbar's own sheet reads it. The buttons' colors are
+ * on the container, which holds the default slot, so they don't reach the
+ * `fab` slot, which takes the FAB set (`repo:RD-199` properties 3 and 4).
  */
-const colorTokens = createColorTokens(
-  '.host',
-  ":host([color='vibrant']) .host",
-);
+const colorTokens = createColorTokens('.host');
 
-/** The standard color set, on the container, which it and its items read. */
+/** The standard color set, on the host and the container. */
 export const standardColorTokens: ReadonlySignal<TokenPackage> = colorTokens[0];
 
 /** The vibrant color set's differences from the standard one. */
