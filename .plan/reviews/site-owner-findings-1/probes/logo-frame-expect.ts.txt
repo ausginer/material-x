@@ -1,0 +1,52 @@
+import { writeFile } from 'node:fs/promises';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import { serveSite } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser } from '../support/site.ts';
+
+let browser: Browser;
+beforeAll(async () => { browser = await launchBrowser(); });
+afterAll(async () => { await browser.close(); });
+
+async function readFirstPaint(page: Page, url: string): Promise<number> {
+  await page.goto(url);
+  await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length);
+  return await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]!.startTime);
+}
+
+const mainOpenEnd = (html: string) => html.indexOf('>', html.indexOf('<main ')) + 1;
+const SPLITS: Record<string, (html: string) => number> = {
+  afterMainStart: mainOpenEnd,
+  midMain: (html) => html.indexOf('<', Math.floor((mainOpenEnd(html) + html.lastIndexOf('</main>')) / 2)),
+  beforeMainEnd: (html) => html.lastIndexOf('</main>'),
+  afterMainEnd: (html) => html.lastIndexOf('</main>') + '</main>'.length,
+};
+
+it('reads the first paint with the HTML held at each split', async () => {
+  const out: Record<string, unknown> = { engine: ENGINE };
+  for (const [name, split] of Object.entries(SPLITS)) {
+    const server = await serveSite(DIST, undefined, {
+      splitPage: (html) => { const at = split(html); return at < 0 ? [] : [at]; },
+      pause: 700,
+    });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    try {
+      const page = await context.newPage();
+      const paints: number[] = [];
+      for (const path of ['spec/', 'roadmap/', 'components/']) {
+        paints.push(Math.round(await readFirstPaint(page, server.url + path)));
+      }
+      out[name] = paints;
+      if (name === 'afterMainStart') {
+        const shot = await context.newPage();
+        await shot.goto(server.url + 'spec/', { waitUntil: 'commit' });
+        await shot.waitForTimeout(400);
+        await shot.screenshot({ path: process.env['PROBE_SHOT']! + '-' + ENGINE + '.png' });
+      }
+    } finally {
+      await context.close();
+      await server.close();
+    }
+  }
+  await writeFile(process.env['PROBE_OUT']!, JSON.stringify(out) + '\n', { flag: 'a' });
+}, 60_000);

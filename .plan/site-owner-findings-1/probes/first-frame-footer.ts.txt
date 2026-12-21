@@ -1,0 +1,55 @@
+// The implementer's reading of #855 property 1 with the link naming the footer, 2026-12-20, slot f, for the
+// remediation of #894's feature proof. It is the review's probe ../../reviews/site-owner-findings-1/probes/logo-frame-expect.ts.txt
+// without its screenshot. Copied into packages/site/tests/rows/ for the run and removed after it, on a fresh build
+// of the remediation, one engine at a time:
+//   SITE_ENGINE=<engine> PROBE_OUT=<file> aube exec vitest run -c <config> tests/rows/expect-probe.node.test.ts
+// where the config is
+//   { test: { root: '<slot>/packages/site', include: [<files>], testTimeout: 120_000, hookTimeout: 120_000,
+//     fileParallelism: false, provide: { siteBuildFailure: null } } }
+// with no global setup.
+import { writeFile } from 'node:fs/promises';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import { serveSite } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser } from '../support/site.ts';
+
+let browser: Browser;
+beforeAll(async () => { browser = await launchBrowser(); });
+afterAll(async () => { await browser.close(); });
+
+async function readFirstPaint(page: Page, url: string): Promise<number> {
+  await page.goto(url);
+  await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length);
+  return await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]!.startTime);
+}
+
+const mainOpenEnd = (html: string) => html.indexOf('>', html.indexOf('<main ')) + 1;
+const SPLITS: Record<string, (html: string) => number> = {
+  afterMainStart: mainOpenEnd,
+  midMain: (html) => html.indexOf('<', Math.floor((mainOpenEnd(html) + html.lastIndexOf('</main>')) / 2)),
+  beforeMainEnd: (html) => html.lastIndexOf('</main>'),
+  afterMainEnd: (html) => html.lastIndexOf('</main>') + '</main>'.length,
+};
+
+it('reads the first paint with the HTML held at each split', async () => {
+  const out: Record<string, unknown> = { engine: ENGINE };
+  for (const [name, split] of Object.entries(SPLITS)) {
+    const server = await serveSite(DIST, undefined, {
+      splitPage: (html) => { const at = split(html); return at < 0 ? [] : [at]; },
+      pause: 700,
+    });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    try {
+      const page = await context.newPage();
+      const paints: number[] = [];
+      for (const path of ['spec/', 'roadmap/', 'components/']) {
+        paints.push(Math.round(await readFirstPaint(page, server.url + path)));
+      }
+      out[name] = paints;
+    } finally {
+      await context.close();
+      await server.close();
+    }
+  }
+  await writeFile(process.env['PROBE_OUT']!, JSON.stringify(out) + '\n', { flag: 'a' });
+}, 60_000);

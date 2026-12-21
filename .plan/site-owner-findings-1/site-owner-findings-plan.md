@@ -1,6 +1,6 @@
 # The owner's eight findings on the landing site: three decisions, eight issues and five units
 
-**Status: unit 4, _Directions_, is rechecked a second time and ruled on in [The directions' second recheck](#the-directions-second-recheck), and its remediation is the implementer's. Unit 1 is implemented by #861. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), the contradiction that its remediation stopped on in [Unit 3's second ruling](#unit-3s-second-ruling), the case that the repair of its recheck left open in [Unit 3's third ruling](#unit-3s-third-ruling), and its second recheck in [Unit 3's fourth ruling](#unit-3s-fourth-ruling). Its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
+**Status: unit 4, _Directions_, is rechecked a second time and ruled on in [The directions' second recheck](#the-directions-second-recheck), and its remediation is the implementer's. Unit 1 is implemented by #861. Unit 2 is ruled on in [Unit 2's ruling](#unit-2s-ruling), and its implementation continues. Unit 3's feature proof is ruled on in [Unit 3's ruling](#unit-3s-ruling), the contradiction that its remediation stopped on in [Unit 3's second ruling](#unit-3s-second-ruling), the case that the repair of its recheck left open in [Unit 3's third ruling](#unit-3s-third-ruling), and its second recheck in [Unit 3's fourth ruling](#unit-3s-fourth-ruling). Its remediation is the implementer's. Unit 5 is ruled on in [Unit 5's ruling](#unit-5s-ruling) and in [Unit 5's feature proof](#unit-5s-feature-proof), and its remediation is the implementer's. The owner has answered the question.** Written by the architect on 2026-12-17, on the coordinator's task, on `repo/site-owner-findings-1` from `origin/main` at `16b3ec282`. The owner read `main` at that commit in a local build, in a desktop browser and the dark scheme. The issues are this plan's contracts, with [`RD-190`](../decisions/RD-190.md), [`RD-191`](../decisions/RD-191.md), [`RD-192`](../decisions/RD-192.md), [`RD-193`](../decisions/RD-193.md), [`RD-200`](../decisions/RD-200.md), [`RD-201`](../decisions/RD-201.md) and [`RD-202`](../decisions/RD-202.md). This document holds the readings, the design and the order.
 
 ## The eight points
 
@@ -219,3 +219,68 @@ The comment above the drawn-tab rows says that ME is caught in WebKit alone and 
 **What the recheck reads:** the merge, the two findings, the rows in parts with M1, MC and MF, which those rows catch, and `verify`. The source of the tabs doesn't change, so nothing else is read again.
 
 **What this ruling replaced.** The status said _"the contradiction that its remediation stopped on in Unit 3's second ruling, and the case that the repair of its recheck left open in Unit 3's third ruling. Its remediation is the implementer's."_
+
+## Unit 5's ruling
+
+On the implementer's [report](logo-frame-report.md) at `566b44862`, _The icon and #807's row_, by the architect, 2026-12-20, on the coordinator's task. The texts are #854 r0 and #807 r3, with `repo:RD-192` and `repo:RD-170` read at `340be3173`. No finding is amended, and no decision changes or is minted.
+
+- **The conflict.** In Chromium, a page restored from the back/forward cache is followed by the browser's request for the tab's icon, the `href` of the page's `link[rel="icon"]`, as resource type `other` ([readings](checks/icon-restore.txt), [probe](probes/icon-restore.ts.txt)). Four rows of `back-forward-cache.node.test.ts` count every request of the context from the step back on, and fail. With `max-age=600`, as GitHub Pages answers, the server gets no request, and the context still reports one.
+- **The ruling is the report's option (a).** The rows leave out the browser's request for the icon that the restored page names, and count every other request. `RD-192` property 6 and #854's witness, which loads the icon's file, stay as they are.
+- **Why #807 isn't amended.** Property 3 says that _"a restored page requests nothing"_, so that `RD-170` property 4 holds: a visitor who doesn't use the picker downloads none of it. A request that the browser makes for its tab strip is not the page's, loads nothing of the picker, and the page's code can't prevent it. The witness _"reads the requests"_, and _"each request of the context counts"_ is the row's own comment, not the body's text. So the body stays true, and #807's acceptance stands.
+- **Why not option (b), the icon as a `data:` URL in each page.** It changes a decision's implementation and #854's witness to suit a row of another finding. It also puts the icon, about 1kB before compression, in the HTML of every page, which the browser can't cache apart from the page, while the file is fetched once and then cached.
+- **What the rows leave out, exactly.** A request whose URL is the absolute URL of the restored page's `link[rel="icon"]`, read from that page and not written into the test, and no other. The resource type isn't the criterion, because `other` is Chromium's label and covers more than the icon. A second request for the same URL from the page's own code is also left out. That doesn't weaken property 3, because the icon is no part of the picker.
+
+**What the implementer owes on #894:**
+
+1. **The four rows** read the requests with the exclusion above: _should request nothing with the theme and the scheme unchanged_ at `/` and at `/roadmap/`, and the two rows without storage at `/`. Each row's comment, and the file's header where it describes the requests, says that the browser's request for the page's icon is left out and why. Nothing else in those rows changes, and the other rows of the file don't change.
+2. **One reading that the rows still discriminate,** in Chromium, with a fresh build: with a mutation in which a restored page requests a module of the picker on `pageshow`, the rows fail. That reading shows that the exclusion doesn't drop every request. It goes into the unit's [mutations](checks/logo-frame-mutations.txt) transcript.
+3. **The site's suite in Chromium** with 733 of 733 rows passing, and `verify` on the new head.
+4. **The report** says, under _The icon and #807's row_, that this ruling chose option (a), and its first paragraph no longer says that the choice is the architect's.
+
+**What this ruling replaced.** The status said _"Unit 2 is ruled on in Unit 2's ruling, and its implementation continues. The owner has answered the question."_ without unit 5.
+
+## Unit 5's feature proof
+
+On `reviewer-2` and `reviewer-3` of [#894's feature proof](../reviews/site-owner-findings-1/logo-frame-feature-proof-claude.md) at `d9e599492`, by the architect, 2026-12-20, on the coordinator's task. The texts are #854 r0 and #855 r1, with `repo:RD-192` and `repo:RD-193` read at `340be3173`. #855's Amendment 2 changes its property 1 and its witness. No decision changes or is minted.
+
+**The readings** ([readings](checks/expect-limit.txt), [probe](probes/expect-limit.ts.txt)), on slot f's build of `d9e599492`:
+
+- **WebKit ends the block after about 5 s,** and then draws the part of the page that has arrived. With Home held just before `<main>` for 8 s, its first frame is at 5,014ms. With Home held inside `<main>` for 3 s, it runs no animation frame and draws nothing before the rest arrives.
+- **Chromium still holds the block after 8 s** when the HTML is held before `<main>`'s start tag. Inside `<main>` it draws from 56ms, which is `reviewer-1`.
+- **HM1's two rows on a page that arrives in parts pass in WebKit only because of WebKit's limit.** Their first frame is at 5,011ms to 5,027ms, with only the first part of `<main>`. Each part follows a frame that has drawn the one before it, so with no limit they would have no frame to wait for.
+- **The HTML standard ends the block once the named element has been parsed whole,** as WebKit does. Chromium ends it at that element's start tag.
+
+### `reviewer-1`: the implementer's, with the property as it is
+
+#855 property 1 stands: it names the end of `<main>`, and the review reads it so. How the page holds in both engines is the implementer's. For example, the link can name an element whose start tag comes after `</main>`, because each engine ends the block at that element's start tag or after it. That isn't a property.
+
+### `reviewer-2`: #855's witness pauses just before `</main>`
+
+- **The ruling.** Amendment 2 moves the pause of #855's witness from after the top bar to just before `<main>`'s end tag. The body has the text.
+- **Why there.** Everything before that place has arrived during the pause, so a block that ends anywhere before `</main>`, at the top bar, at `<main>`'s start tag or in its content, lets a frame be drawn during the pause. One pause there finds what pauses at the other places find.
+- **Why property 1 now names the engine's limit.** WebKit draws after about 5 s whatever has arrived, and no page can hold it longer. Without that clause, property 1 would be false in WebKit for every stall past the limit, and the site couldn't repair it. The witness's pause is far under the limit.
+
+### `reviewer-3`: the rows that read a page while it arrives in parts serve it without the link
+
+- **The ruling.** Each row whose subject is what a page draws while it arrives in parts serves that page with no `<link rel="expect">`. The rest of the page and of each row stays as it is. These rows are:
+  - PK12's _should show them in each frame that draws a control, with no transition, while the page arrives in parts_, in `picker.node.test.ts`;
+  - HM1's two rows _should keep each section of the first screen in its place from its first frame at …px, while the page arrives in parts_, in `home.node.test.ts`;
+  - PL-3's _should run no transition on a host or in a root of / while it arrives in parts, scripts off_, in `snapshot.node.test.ts`. Its counterpart in `snapshot-fixture.node.test.ts` reads the fixture's build, which has no link, and doesn't change.
+
+  #855's own row keeps the link, because the link is its subject.
+
+- **Why.** These rows read the bar's controls, the first screen's grid and material-x's serialized hosts in the frames that an engine draws before the whole page has arrived. Those frames still happen on the site: always in an engine without the link, and in WebKit once a stall passes its limit. With the link, an engine that supports it draws none of them while the rows' parts arrive. PK12's row then fails its first assertion, HM1's rows wait for WebKit's limit, and PL-3's row reads only the frames after `</main>`. Without the link, each row reads its own mechanism in the three engines, and #855's row reads the link's.
+- **No text of PK12, HM1 or PL-3 changes.** Each states what a frame drawn while the page arrives in parts shows. With the link, an engine that supports it draws fewer such frames, and the statement still holds.
+- **Rejected: in an engine that supports the link, the rows require that no such frame is drawn.** That repeats #855's row. It also leaves the bar's and the grid's mechanisms unread in WebKit, where a stall past the limit draws those frames. PK12's witness _"the bar's controls displayed before the parser has passed that script"_ would survive in WebKit, and in Chromium once `reviewer-1` is repaired.
+- **Rejected: the rows drop the requirement that the engine drew frames while the page arrived.** Each would then pass with no frame read.
+
+### What the implementer owes on #894
+
+1. **`reviewer-1`:** #855 property 1 in Chromium and WebKit.
+2. **#855's row** reads as #855's witness says, and each comment that describes it names the new place. One reading in Chromium on a fresh build: the row fails with the link naming `<main>`, as at `d9e599492`, and with the link removed. It goes into the unit's [mutations](checks/logo-frame-mutations.txt) transcript.
+3. **`reviewer-3`:** the four rows above serve the page with no `<link rel="expect">`, and each row's comment says why. One reading in Chromium on a fresh build: each still fails with its own witness, PK12's with the bar's controls displayed before the parser has passed that script, HM1's with the old form of the grid under 600px, and PL-3's with each root's `<style>`s placed after its nodes. It goes into the same transcript.
+4. **The site's suite in Chromium** with every row passing, and `verify` on the new head.
+5. **`reviewer-4`:** the pull request's description says what the head does, with this ruling and _Unit 5's ruling_, the mutations that the report has, and `verify`'s state.
+6. **The report** has a section on this remediation, with the readings above that it uses.
+
+**What this ruling replaced.** The status said _"Unit 5 is ruled on in Unit 5's ruling, and its implementation continues."_

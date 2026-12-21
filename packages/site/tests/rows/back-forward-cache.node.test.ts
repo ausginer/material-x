@@ -1,7 +1,8 @@
 /*
  * A page that the browser restores from its back/forward cache has the theme
  * and the scheme that a load of it would have, and so do its controls, and an
- * unchanged one requests nothing (#807). Where reading `localStorage` throws,
+ * unchanged one requests nothing (#807), apart from the browser's request for
+ * the tab's icon, which the page's code doesn't make. Where reading `localStorage` throws,
  * the restored page keeps the theme and the scheme picked on it, the default
  * theme included. Playwright's Firefox and WebKit load
  * the page again on a step back, and Playwright turns Chromium's cache off, so
@@ -142,6 +143,25 @@ async function leaveAndReturn(
       location.pathname === pathname && window.pageShows !== undefined,
     new URL(`${server.url}${path}`).pathname,
   );
+}
+
+/**
+ * `requests` without the URL of the restored page's `link[rel="icon"]`. On a
+ * restore, Chromium requests the tab's icon for its tab strip, from the cache
+ * when the answer allows it, and the page's code can't prevent the request.
+ * It loads nothing of the picker, so #807's "requests nothing" doesn't count
+ * it. Every other request counts. A request of the page's own code for the
+ * icon's URL is left out too, and the icon is no part of the picker.
+ */
+async function readPageRequests(
+  page: Page,
+  requests: readonly string[],
+): Promise<string[]> {
+  const icon = await page.evaluate(
+    () => document.querySelector<HTMLLinkElement>('link[rel="icon"]')!.href,
+  );
+
+  return requests.filter((url) => url !== icon);
 }
 
 type Restored = Readonly<{
@@ -314,13 +334,14 @@ describe.runIf(ENGINE === 'chromium')(
           entry: entryOf('coral', 'vibrant'),
           scheme: 'dark',
         });
-        let requests = 0;
+        const requests: string[] = [];
 
         try {
           await leaveAndReturn(page, path, (second) => {
-            // From the step back on, each request of the context counts.
-            second.context().on('request', () => {
-              requests += 1;
+            // From the step back on, each request of the context counts, apart
+            // from the browser's request for the page's icon (`readPageRequests`).
+            second.context().on('request', (request) => {
+              requests.push(request.url());
             });
           });
           // A module that the restore loaded would reach the server by now.
@@ -332,7 +353,7 @@ describe.runIf(ENGINE === 'chromium')(
             inlineRoles: data.roles.length,
             topSwitch: true,
           });
-          expect(requests).toBe(0);
+          await expect(readPageRequests(page, requests)).resolves.toEqual([]);
         } finally {
           await page.context().close();
         }
@@ -341,7 +362,7 @@ describe.runIf(ENGINE === 'chromium')(
 
     it('should keep a theme and a scheme picked on it at / without storage', async () => {
       const page = await open('', denyStorage);
-      let requests = 0;
+      const requests: string[] = [];
 
       try {
         await openPicker(page);
@@ -350,9 +371,10 @@ describe.runIf(ENGINE === 'chromium')(
         await page.keyboard.press('Escape');
         await page.locator('mx-switch-icon-button.scheme').click();
         await leaveAndReturn(page, '', (second) => {
-          // From the step back on, each request of the context counts.
-          second.context().on('request', () => {
-            requests += 1;
+          // From the step back on, each request of the context counts, apart
+          // from the browser's request for the page's icon (`readPageRequests`).
+          second.context().on('request', (request) => {
+            requests.push(request.url());
           });
         });
         // A module that the restore loaded would reach the server by now.
@@ -367,7 +389,7 @@ describe.runIf(ENGINE === 'chromium')(
         await expect(
           readAllControls(page, ['#picker', '.recolour']),
         ).resolves.toEqual([CORAL_DARK, CORAL_DARK]);
-        expect(requests).toBe(0);
+        await expect(readPageRequests(page, requests)).resolves.toEqual([]);
       } finally {
         await page.context().close();
       }
@@ -375,7 +397,7 @@ describe.runIf(ENGINE === 'chromium')(
 
     it('should keep the default theme picked on it after another at / without storage', async () => {
       const page = await open('', denyStorage);
-      let requests = 0;
+      const requests: string[] = [];
 
       try {
         await openPicker(page);
@@ -383,9 +405,10 @@ describe.runIf(ENGINE === 'chromium')(
         await page.locator('#picker input[value="green"]').click();
         await page.keyboard.press('Escape');
         await leaveAndReturn(page, '', (second) => {
-          // From the step back on, each request of the context counts.
-          second.context().on('request', () => {
-            requests += 1;
+          // From the step back on, each request of the context counts, apart
+          // from the browser's request for the page's icon (`readPageRequests`).
+          second.context().on('request', (request) => {
+            requests.push(request.url());
           });
         });
         // A module that the restore loaded would reach the server by now.
@@ -400,7 +423,7 @@ describe.runIf(ENGINE === 'chromium')(
         await expect(
           readAllControls(page, ['#picker', '.recolour']),
         ).resolves.toEqual([STARTING, STARTING]);
-        expect(requests).toBe(0);
+        await expect(readPageRequests(page, requests)).resolves.toEqual([]);
       } finally {
         await page.context().close();
       }

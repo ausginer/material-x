@@ -1,0 +1,16 @@
+
+import { chromium } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const server = await serveSite('<slot>/packages/site/dist');
+const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+for (const path of ['', 'roadmap/']) {
+const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+const p = await ctx.newPage();
+await p.goto(server.url + path); await p.waitForTimeout(800);
+await p.goto(server.url + 'components/'); await p.waitForTimeout(800);
+const reqs: string[] = []; const before = server.requests.length; ctx.on('request', (r) => reqs.push(r.url() + ' ' + r.resourceType() + ' ' + r.isNavigationRequest()));
+await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(800);
+const resp = []; console.log(path, JSON.stringify(reqs), JSON.stringify(server.requests.slice(before)), await p.evaluate(() => performance.getEntriesByType('navigation')[0]?.type));
+await ctx.close(); }
+await b.close(); await server.close();
+// The run with `{ maxAge: 600 }`, as GitHub Pages answers, passes it as serveSite's third argument.

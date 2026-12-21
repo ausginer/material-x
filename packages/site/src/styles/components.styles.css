@@ -55,8 +55,9 @@
   box-sizing: border-box;
 
   /*
-   * As wide as its content, so that no label breaks and the row's padding
-   * follows the last choice.
+   * As wide as its choices, so that the row's padding follows the last choice
+   * and the row, scrolled to its end, shows that choice's focus indicator
+   * whole. Each choice keeps its own label on one line.
    */
   > mx-connected-button-group {
     inline-size: max-content;

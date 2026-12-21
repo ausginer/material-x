@@ -1,0 +1,40 @@
+# #894 at d9e5994923409de705b28349b9103dffda926a45: the review's readings, on 2026-12-20 in slot f.
+
+## The first paint with the HTML held inside <main> (#855 property 1)
+
+# Probe: ../probes/logo-frame-expect.ts.txt, copied into packages/site/tests/rows/ for the run and removed after it,
+# on a fresh build of the head. The server sends each page in two parts, cut at the place named, and holds the
+# second for 700ms. Each value is the first contentful paint, in ms, of /spec/, then /roadmap/ and /components/ reached
+# from it. A paint under 700ms is a frame drawn before the cut.
+#   afterMainStart: just after <main id="site-main" …>'s start tag
+#   midMain: at the first tag after the middle of <main>'s content
+#   beforeMainEnd: just before </main>
+#   afterMainEnd: just after </main>
+# The first run had the last two cuts only.
+{"engine":"chromium","beforeMainEnd":[60,44,120],"afterMainEnd":[56,44,76]}
+{"engine":"webkit","beforeMainEnd":[708,706,707],"afterMainEnd":[54,40,157]}
+{"engine":"chromium","afterMainStart":[44,44,40],"midMain":[40,56,60],"beforeMainEnd":[52,52,76],"afterMainEnd":[52,44,84]}
+{"engine":"webkit","afterMainStart":[728,714,788],"midMain":[710,707,771],"beforeMainEnd":[703,703,704],"afterMainEnd":[51,31,131]}
+
+# The screenshot logo-frame-main-start-chromium.png is /spec/ in Chromium 400ms after the response began, with the
+# cut afterMainStart: the top bar and the rail over an empty page. WebKit's screenshot at the same moment was taken once
+# rendering was unblocked, so it shows the whole page and isn't kept.
+
+## CI: verify run 50642276513 on d9e599492, the affected files
+
+# firefox job (passed: 280 files passed, 3 skipped)
+✓  rows/site/firefox  tests/rows/picker.node.test.ts (58 tests) 85277ms
+↓  rows/site/firefox  tests/rows/back-forward-cache.node.test.ts (8 tests | 8 skipped)
+✓  rows/site/firefox  tests/rows/logo.node.test.ts (12 tests) 12828ms
+✓  rows/site/firefox  tests/rows/page-change.node.test.ts (4 tests | 3 skipped) 3829ms
+
+# webkit job (failed: 1 of 11855 rows)
+❯  rows/site/webkit  tests/rows/picker.node.test.ts (58 tests | 1 failed) 108379ms
+↓  rows/site/webkit  tests/rows/back-forward-cache.node.test.ts (8 tests | 8 skipped)
+✓  rows/site/webkit  tests/rows/logo.node.test.ts (12 tests) 18527ms
+✓  rows/site/webkit  tests/rows/page-change.node.test.ts (4 tests) 11440ms
+FAIL   rows/site/webkit  tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/rows/picker.node.test.ts:1278:10
+
+# chromium job: passed.

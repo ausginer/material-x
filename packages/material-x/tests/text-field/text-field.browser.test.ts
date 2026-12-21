@@ -1325,68 +1325,79 @@ const HEIGHT_CASES = [
   ],
 ] as const;
 
-describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
-  type HeightInit = Readonly<{
-    properties: Readonly<Record<string, string>>;
-    isOutlined?: boolean;
-    hasLabel?: boolean;
-    value?: string;
-    hasIcons?: boolean;
-    isFocused?: boolean;
-  }>;
+type HeightInit = Readonly<{
+  properties: Readonly<Record<string, string>>;
+  isOutlined?: boolean;
+  hasLabel?: boolean;
+  value?: string;
+  hasIcons?: boolean;
+  isFocused?: boolean;
+}>;
 
-  /**
-   * A box of 1em in each slot of an icon, which is as large as the size that
-   * the slot's font size gives an icon.
-   */
-  function addSlottedIcon(field: HTMLElement, slot: string): void {
-    const element = document.createElement('span');
-    element.slot = slot;
-    element.style.cssText =
-      'display: inline-block; inline-size: 1em; block-size: 1em;';
-    field.append(element);
-  }
+/**
+ * A box of 1em in each slot of an icon, which is as large as the size that
+ * the slot's font size gives an icon.
+ */
+function addSlottedIcon(field: HTMLElement, slot: string): void {
+  const element = document.createElement('span');
+  element.slot = slot;
+  element.style.cssText =
+    'display: inline-block; inline-size: 1em; block-size: 1em;';
+  field.append(element);
+}
 
-  async function renderField({
+async function renderHeightField(
+  tag: FieldTag,
+  {
     properties,
     isOutlined = false,
     hasLabel = true,
     value,
     hasIcons = false,
     isFocused = false,
-  }: HeightInit): Promise<FieldElement> {
-    const field = createField(tag);
-    field.toggleAttribute('outlined', isOutlined);
+  }: HeightInit,
+): Promise<FieldElement> {
+  const field = createField(tag);
+  field.toggleAttribute('outlined', isOutlined);
 
-    for (const [name, propertyValue] of Object.entries(properties)) {
-      field.style.setProperty(name, propertyValue);
-    }
-
-    if (hasLabel) {
-      addSlottedContent(field, 'label', 'Email address');
-    }
-
-    if (hasIcons) {
-      addSlottedIcon(field, 'lead');
-      addSlottedIcon(field, 'trail');
-    }
-
-    if (value != null) {
-      field.value = value;
-    }
-
-    document.body.append(field);
-
-    if (isFocused) {
-      getInput(field).focus();
-    }
-
-    await nextPaint();
-    await settleAnimations(field);
-
-    return field;
+  for (const [name, propertyValue] of Object.entries(properties)) {
+    field.style.setProperty(name, propertyValue);
   }
 
+  if (hasLabel) {
+    addSlottedContent(field, 'label', 'Email address');
+  }
+
+  if (hasIcons) {
+    addSlottedIcon(field, 'lead');
+    addSlottedIcon(field, 'trail');
+  }
+
+  if (value != null) {
+    field.value = value;
+  }
+
+  document.body.append(field);
+
+  if (isFocused) {
+    getInput(field).focus();
+  }
+
+  await nextPaint();
+  await settleAnimations(field);
+
+  return field;
+}
+
+/** The states of a field that the container height rows read. */
+const STATES = [
+  ['a label at rest', {}],
+  ['a label and a value', { value: 'Ann' }],
+  ['a value without a label', { hasLabel: false, value: 'Ann' }],
+  ['a focused label', { isFocused: true }],
+] as const;
+
+describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
   /** The block offset of an element's centre from the host's centre. */
   function getCentreOffset(field: HTMLElement, element: Element): number {
     const host = field.getBoundingClientRect();
@@ -1394,13 +1405,6 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
 
     return top + height / 2 - (host.top + host.height / 2);
   }
-
-  const STATES = [
-    ['a label at rest', {}],
-    ['a label and a value', { value: 'Ann' }],
-    ['a value without a label', { hasLabel: false, value: 'Ann' }],
-    ['a focused label', { isFocused: true }],
-  ] as const;
 
   it.each(
     HEIGHT_CASES.flatMap(([name, properties, height]) =>
@@ -1421,7 +1425,7 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
       for (const [state, init] of STATES) {
         for (const hasIcons of [false, true]) {
           // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
-          const field = await renderField({
+          const field = await renderHeightField(tag, {
             ...init,
             properties,
             isOutlined,
@@ -1454,7 +1458,7 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
   )(
     'should centre the label of a filled field with a value in its band and start the value where the band ends, %s',
     async (_, properties, labelMiddle, valueStart, valueEnd) => {
-      const field = await renderField({ properties, value: 'Ann' });
+      const field = await renderHeightField(tag, { properties, value: 'Ann' });
       const { top } = field.getBoundingClientRect();
       const label = getShadowElement(
         field,
@@ -1472,7 +1476,10 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
   );
 
   it.each(
-    PLACE_CASES.flatMap(([name, properties]) =>
+    // #887 places the parts of a multiline field above 56px at the top.
+    PLACE_CASES.filter(
+      ([, , height]) => tag === 'mx-text-field' || height <= 56,
+    ).flatMap(([name, properties]) =>
       [false, true].map(
         (isOutlined) =>
           [
@@ -1489,7 +1496,7 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
       const [bare, withIcons] = await Promise.all(
         [false, true].map(
           async (hasIcons) =>
-            await renderField({ properties, isOutlined, hasIcons }),
+            await renderHeightField(tag, { properties, isOutlined, hasIcons }),
         ),
       );
       const parts = [
@@ -1514,7 +1521,7 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
       const [field, reference] = await Promise.all(
         [properties, {}].map(
           async (fieldProperties) =>
-            await renderField({
+            await renderHeightField(tag, {
               properties: fieldProperties,
               isOutlined: true,
               value: 'Ann',
@@ -1533,6 +1540,200 @@ describe.each(FIELD_TAGS)('%s container height (#795)', (tag) => {
       };
 
       expect(getLabelCentre(field!)).toBeCloseTo(getLabelCentre(reference!), 1);
+    },
+  );
+});
+
+/**
+ * The cases of #887: an input line height that the field takes by default and
+ * one of 30px, at 120px and at the reference height of 56px.
+ */
+const TALL_LINE_CASES = [
+  ['with the default input line height', {}],
+  [
+    'with an input line height of 30px',
+    { '--md-text-field-input-line-height': '30px' },
+  ],
+] as const;
+
+describe('mx-multiline-text-field above 56px (#887)', () => {
+  const TALL = { '--md-text-field-container-height': '120px' } as const;
+  const VARIANTS = [
+    ['filled', false],
+    ['outlined', true],
+  ] as const;
+
+  /** The block offsets of an element's edges from the host's top edge. */
+  function readBlockEdges(
+    field: HTMLElement,
+    element: Element,
+  ): readonly [number, number] {
+    const { top } = field.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+
+    return [box.top - top, box.bottom - top];
+  }
+
+  /** The block offset of an element's middle from the host's top edge. */
+  function readMiddle(field: HTMLElement, element: Element): number {
+    const [top, bottom] = readBlockEdges(field, element);
+
+    return (top + bottom) / 2;
+  }
+
+  /** Each state of `STATES`, with and without icons, named for a message. */
+  const CASES: ReadonlyArray<
+    readonly [string, Omit<HeightInit, 'properties'>]
+  > = STATES.flatMap(([state, init]) =>
+    [false, true].map(
+      (hasIcons) =>
+        [
+          `${state}, ${hasIcons ? 'with' : 'without'} icons`,
+          { ...init, hasIcons },
+        ] as const,
+    ),
+  );
+
+  it.each(VARIANTS)(
+    'should keep the %s container 120px high in each state, with and without icons',
+    async (_, isOutlined) => {
+      for (const [name, init] of CASES) {
+        // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+        const field = await renderHeightField('mx-multiline-text-field', {
+          ...init,
+          properties: TALL,
+          isOutlined,
+        });
+
+        expect(field.getBoundingClientRect().height, name).toBeCloseTo(120, 1);
+
+        field.remove();
+      }
+    },
+  );
+
+  it.each(VARIANTS)(
+    'should place the middle of the label at rest of the %s field 28px below the top edge, with and without icons',
+    async (_, isOutlined) => {
+      for (const hasIcons of [false, true]) {
+        // oxlint-disable-next-line no-await-in-loop -- the fields are read one at a time
+        const field = await renderHeightField('mx-multiline-text-field', {
+          properties: TALL,
+          isOutlined,
+          hasIcons,
+        });
+
+        expect(
+          readMiddle(field, getShadowElement(field, '[part=label] slot')),
+          `${hasIcons ? 'with' : 'without'} icons`,
+        ).toBeCloseTo(28, 1);
+
+        field.remove();
+      }
+    },
+  );
+
+  it.each(VARIANTS)(
+    'should place the middles of the icons of the %s field 28px below the top edge in each state',
+    async (_, isOutlined) => {
+      for (const [state, init] of STATES) {
+        // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+        const field = await renderHeightField('mx-multiline-text-field', {
+          ...init,
+          properties: TALL,
+          isOutlined,
+          hasIcons: true,
+        });
+
+        for (const part of ['lead', 'trail']) {
+          expect(
+            readMiddle(field, getShadowElement(field, `[part=${part}]`)),
+            `${state}, ${part}`,
+          ).toBeCloseTo(28, 1);
+        }
+
+        field.remove();
+      }
+    },
+  );
+
+  it.each([
+    ['filled', 24, 48, false],
+    ['outlined', 16, 40, true],
+  ] as const)(
+    "should run the value's line of the %s field from %ipx to %ipx below the top edge in each state, with and without icons",
+    async (_, start, end, isOutlined) => {
+      for (const [name, init] of CASES) {
+        // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+        const field = await renderHeightField('mx-multiline-text-field', {
+          ...init,
+          properties: TALL,
+          isOutlined,
+        });
+        const [top, bottom] = readBlockEdges(field, getInput(field));
+
+        expect(top, `${name}, start`).toBeCloseTo(start, 1);
+        expect(bottom, `${name}, end`).toBeCloseTo(end, 1);
+
+        field.remove();
+      }
+    },
+  );
+
+  it.each(
+    VARIANTS.flatMap(([variant, isOutlined]) =>
+      TALL_LINE_CASES.map(
+        ([lineCase, properties]) =>
+          [variant, lineCase, isOutlined, properties] as const,
+      ),
+    ),
+  )(
+    'should place the label, the icons and the value of the %s field where they are at 56px, %s, in each state',
+    async (_, __, isOutlined, properties) => {
+      for (const [name, init] of CASES) {
+        // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+        const tall = await renderHeightField('mx-multiline-text-field', {
+          ...init,
+          properties: { ...properties, ...TALL },
+          isOutlined,
+        });
+        const selectors = [
+          ...(init.hasLabel === false ? [] : ['[part=label] slot']),
+          ...(init.hasIcons ? ['[part=lead]', '[part=trail]'] : []),
+          '.input',
+        ];
+        const read = (field: HTMLElement) =>
+          selectors.map((selector) =>
+            readBlockEdges(field, getShadowElement(field, selector)),
+          );
+        const tallEdges = read(tall);
+        tall.remove();
+
+        // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+        const reference = await renderHeightField('mx-multiline-text-field', {
+          ...init,
+          properties: {
+            ...properties,
+            '--md-text-field-container-height': '56px',
+          },
+          isOutlined,
+        });
+        const referenceEdges = read(reference);
+        reference.remove();
+
+        for (const [index, edges] of tallEdges.entries()) {
+          const [top, bottom] = referenceEdges[index]!;
+
+          expect(edges[0], `${name}, ${selectors[index]} top`).toBeCloseTo(
+            top,
+            1,
+          );
+          expect(edges[1], `${name}, ${selectors[index]} bottom`).toBeCloseTo(
+            bottom,
+            1,
+          );
+        }
+      }
     },
   );
 });
