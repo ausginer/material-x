@@ -269,3 +269,37 @@ The unmutated rows: 60 of 60 in each engine.
 ### Not read
 
 Home's recolour bar, which `RD-202` names and doesn't ask for.
+
+## The second recheck's `recheck-3` and `recheck-4`, and `main` merged again
+
+**Repaired on 2026-12-21 by the implementer, on `repo/site-tabs-1`,** from `ef2dda63d`, on the coordinator's task: [the second recheck](../reviews/site-owner-findings-1/tabs-feature-proof-recheck-2-claude.md) at `da408b93a`, with `#852 r4` and decisions at `ef2dda63d`, and the plan's [_Unit 3's fourth ruling_](site-owner-findings-plan.md#unit-3s-fourth-ruling). [Readings](checks/tabs-rd202-served-row.txt). The source of the tabs doesn't change: only the rows do.
+
+- **`main` at `2174350cd` is merged** in `1fab311df`. The plan was the only conflict, and it keeps both sides: the status names units 3 and 5, and _Unit 5's ruling_ and _Unit 5's feature proof_ follow unit 3's rulings. The ruling's step 1 preferred to wait for #896. The coordinator's task drops that, because a later ruling on #895 finds that #894's logo, which is on `main`, already removes the fault that made HM1's and PK12's rows fail in WebKit.
+- **The rows in parts** serve the page with `isWithoutExpect`, and their comments say why: `serveInParts`, `serveInScript`, and _should draw no other section while the page of … arrives in parts_. The rows of whole loads keep the link.
+- **`recheck-3`:** two new rows read the last frame that the page recorded after each step. One takes four steps Back and two Forward between the tabs' addresses, and the other changes the address on the page to `#accessibility-title`, both with the page's script served. The tabs are drawn, and the only tab drawn as selected is the tab of the section shown and the one with `aria-current`.
+- **`recheck-4`:** the comment above the drawn-tab rows names the three pauses of the loads in parts, and says that ME is caught in WebKit alone, with the reason as an inference from the readings. It no longer says that Chromium draws a whole page before its sections arrive more often than the other engines.
+
+### Discrimination
+
+The unmutated rows: 62 of 62 in each engine. MA, ME and M8 ran in the three engines, because the link changes the frames that their counts depend on. The others ran in Chromium, which shows each of them.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| MI: Back, Forward and an address change enable the hold again | the 2 new rows | not run | not run |
+| MA: no marker write | 17: 14 drawn-tab rows and the 3 stall rows of `#tokens` | the same | the same |
+| ME: the section shown before its tab while the element arrives | none | none | 5: `#playground-title` in parts, held; `#accessibility-title` in parts, held, refused and served, and whole, refused |
+| M8: the first section as the fallback while the page parses | 5 | 3 | 2 |
+| M1: `cf0c8e0a3`'s rule alone | the 6 stall rows | not run | not run |
+| M2: the hold also without scripts and in print | 2: without scripts, and in print | not run | not run |
+| MC: the tabs as built while the element isn't parsed | 3: `#accessibility-title` in parts | not run | not run |
+| MF: no observer | 6: `#playground-title` and `#accessibility-title` in parts | not run | not run |
+
+- **M8 fails no whole load** in any engine. The rows that catch it serve the page in parts.
+- **M8 and ME still differ by engine,** as the rows' comment says of when an engine draws while a page parses.
+
+### Verification
+
+- CC4 in Chromium, Firefox and WebKit, 62 of 62 each, unmutated, with the mutations above. After those runs only the drawn-tab rows' comment changed.
+- In Chromium, the site's whole suite with its own config and global setup, on the finished rows: 22 files, 789 of 789 rows. material-x was built again for the merge.
+- `just fmt`, `just lint-fix`, `just fmt` and `just lint` on `components.node.test.ts`: no lint error. `just typecheck` in `packages/site`: 0 errors.
+- `verify` on the head is reported in the closing message, not here.

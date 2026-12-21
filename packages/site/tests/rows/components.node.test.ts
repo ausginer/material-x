@@ -1131,8 +1131,13 @@ describe('CC4: the section bar', () => {
   ] as const) {
     it(`should draw no other section while the page of ${hash} arrives in parts, with the script held`, async () => {
       // A pause before each section, so that the engine draws the page
-      // before the section that the address names has arrived.
+      // before the section that the address names has arrived. The page has no
+      // `<link rel="expect">`, with which an engine that supports it draws none
+      // of these frames: the row reads them as an engine without the link draws
+      // them, and as WebKit draws them once a stall passes its limit on the
+      // block.
       const parts = await serveSite(DIST, undefined, {
+        isWithoutExpect: true,
         splitPage: (html) =>
           [...html.matchAll(/<section /gu)].map(({ index }) => index),
         pause: 200,
@@ -1247,10 +1252,14 @@ describe('CC4: the section bar', () => {
   /**
    * A server that sends Buttons in parts, with a pause after the tabs, one
    * after the section bar's script, and one inside the section of `id`, after
-   * the element that `id` names.
+   * the element that `id` names. The page has no `<link rel="expect">`, with
+   * which an engine that supports it draws no frame at these pauses: the rows
+   * read those frames as an engine without the link draws them, and as WebKit
+   * draws them once a stall passes its limit on the block.
    */
   const serveInParts = (id: string) =>
     serveSite(DIST, undefined, {
+      isWithoutExpect: true,
       splitPage: (html) => {
         const tabsEnd = html.indexOf('</mx-link-tabs>') + 15;
         const scriptEnd = html.indexOf('</script>', tabsEnd) + 9;
@@ -1265,11 +1274,15 @@ describe('CC4: the section bar', () => {
   // The page's tabs draw the selection that `selected` and `aria-current`
   // give only once they upgrade. Before it, the snapshot draws them from its
   // marker, which the section bar's script moves with them. An engine draws
-  // frames while the page parses as it chooses: Chromium draws a whole page
-  // before its sections arrive more often than Firefox and WebKit, so the
-  // whole loads catch a frame drawn too early in some engines alone, and the
-  // loads in parts, which pause after the tabs and after the named element,
-  // catch it in each.
+  // frames while the page parses as it chooses, so a whole load may have no
+  // frame that is drawn too early. The loads in parts give each engine frames
+  // in between: they pause after the tabs, after the section bar's script and
+  // after the element that names the section.
+  //
+  // A script that shows the section as its element arrives, and selects its
+  // tab only in the observer's callback, fails these rows in WebKit alone. The
+  // readings suggest the reason: WebKit can draw a frame after the parser adds
+  // the element and before that callback, and Chromium and Firefox don't.
   for (const script of ['held', 'refused', 'served'] as const) {
     for (const [hash, tabHash, id] of [
       ['', '#playground', 'playground-title'],
@@ -1406,10 +1419,12 @@ describe('CC4: the section bar', () => {
   /**
    * A server that sends Buttons in parts, with a pause inside the text of the
    * section bar's script that outlasts the page's wait for its fonts
-   * (`repo:RD-183`), whose end is a script's write.
+   * (`repo:RD-183`), whose end is a script's write. The page has no
+   * `<link rel="expect">`, for the reason that `serveInParts` gives.
    */
   const serveInScript = () =>
     serveSite(DIST, undefined, {
+      isWithoutExpect: true,
       splitPage: (html) => {
         const start = html.indexOf('<script', html.indexOf('</mx-link-tabs>'));
         const end = html.indexOf('</script>', start);
@@ -1520,6 +1535,88 @@ describe('CC4: the section bar', () => {
       );
 
       await expect(page.evaluate(findChanges, written)).resolves.toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  /**
+   * The tabs in the last frame that `openWithScripts` recorded on `page`,
+   * after at least one more frame.
+   */
+  const readDrawnTabs = async (page: Page) => {
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          // The recorder's callback may run after this one in the next frame,
+          // and has run by the frame after it.
+          requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+          });
+        }),
+    );
+
+    return (await readTabFrames(page)).at(-1);
+  };
+
+  /** What `readDrawnTabs` reads with `id`'s section shown. */
+  const drawnTabs = (id: string) => ({
+    bar: true,
+    shown: [id],
+    current: [`#${id}`],
+    drawn: [`#${id}`],
+  });
+
+  // The section bar's script runs again on each of these steps, and a run that
+  // held the tabs again would leave the section shown without its tabs.
+  it('should draw the tabs, and as selected only the tab of the section shown, after each step of Back and Forward (`repo:RD-202` property 2)', async () => {
+    const page = await openWithScripts('served');
+
+    try {
+      await waitForFonts(page);
+
+      for (const id of PRESSES) {
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await tab(page, id).click();
+      }
+
+      for (const [step, id] of [
+        ['back', 'variants'],
+        ['back', 'accessibility'],
+        ['back', 'tokens'],
+        ['back', 'playground'],
+        ['forward', 'tokens'],
+        ['forward', 'accessibility'],
+      ] as const) {
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        await (step === 'back' ? page.goBack() : page.goForward());
+        // oxlint-disable-next-line no-await-in-loop -- read after the step
+        expect(await readDrawnTabs(page), `${step} to ${id}`).toMatchObject(
+          drawnTabs(id),
+        );
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should draw the tabs, and as selected only the tab of the section shown, after the address changes on the page to that of an element in a section (`repo:RD-202` property 2)', async () => {
+    const page = await openWithScripts('served');
+
+    try {
+      await waitForFonts(page);
+      await page.evaluate(() => {
+        location.hash = '#accessibility-title';
+      });
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector('#accessibility')!)
+            .display !== 'none',
+      );
+
+      await expect(readDrawnTabs(page)).resolves.toMatchObject(
+        drawnTabs('accessibility'),
+      );
     } finally {
       await page.context().close();
     }
