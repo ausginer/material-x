@@ -1,0 +1,161 @@
+# Probe: ../probes/menu-exit.browser.test.ts.txt, for #916. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-21,
+# at b23549615. The run's three tests passed, which says only that the probe ran. Vitest's own lines and tproc's notices are left out.
+# Each entry reads the frames after the close, for 0.7 s; the entry OPENING reads those after the opening. framesAfter: the frames read. drawn:
+# those in which the element has a box. lastDrawn: the last of them, after the first frame that is read as closed. partlyFaded: the drawn ones
+# whose opacity is between 0.01 and 0.99. animations: the properties and keyframes that ran on the element. Its first three frames follow.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+## mx-menu OPENING: framesAfter=45 drawn=45 lastDrawn=733ms partlyFaded=6 animations=[menu-fade,menu-grow]
+    0ms flex op=0.00 scale=1 0.8 vis=true h=74
+    20ms flex op=0.27 scale=1 0.818257 vis=true h=75
+    36ms flex op=0.61 scale=1 0.859014 vis=true h=79
+## mx-menu Escape: framesAfter=44 drawn=21 lastDrawn=336ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=92
+    20ms flex op=0.72 scale=1 0.981682 vis=true h=90
+    36ms flex op=0.39 scale=1 0.941182 vis=true h=87
+## mx-menu item press: framesAfter=44 drawn=21 lastDrawn=335ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=92
+    19ms flex op=0.72 scale=1 0.981551 vis=true h=90
+    36ms flex op=0.39 scale=1 0.941283 vis=true h=87
+## mx-menu press outside: framesAfter=45 drawn=21 lastDrawn=335ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=92
+    19ms flex op=0.73 scale=1 0.981694 vis=true h=90
+    35ms flex op=0.39 scale=1 0.941199 vis=true h=87
+## mx-menu Tab: framesAfter=43 drawn=21 lastDrawn=334ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=92
+    16ms flex op=0.73 scale=1 0.981837 vis=true h=90
+    35ms flex op=0.39 scale=1 0.941115 vis=true h=87
+## mx-menu hidePopover(): framesAfter=43 drawn=20 lastDrawn=315ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=0.73 scale=1 0.981849 vis=true h=90
+    18ms flex op=0.39 scale=1 0.941131 vis=true h=87
+    32ms flex op=0.19 scale=1 0.8948 vis=true h=82
+## mx-select Escape: framesAfter=44 drawn=21 lastDrawn=338ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=92
+    20ms flex op=0.73 scale=1 0.981796 vis=true h=90
+    36ms flex op=0.39 scale=1 0.941059 vis=true h=87
+## mx-select option press: framesAfter=45 drawn=21 lastDrawn=335ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=92
+    18ms flex op=0.72 scale=1 0.981674 vis=true h=90
+    36ms flex op=0.39 scale=1 0.941171 vis=true h=87
+split open=true
+## split button + mx-menu Escape: framesAfter=44 drawn=21 lastDrawn=335ms partlyFaded=6 animations=[display,opacity,overlay,scale,menu-anchored]
+    0ms flex op=1.00 scale=1 vis=true h=48
+    18ms flex op=0.73 scale=1 0.98169 vis=true h=47
+    34ms flex op=0.39 scale=1 0.940913 vis=true h=45
+## plain popover: framesAfter=44 drawn=19 lastDrawn=297ms partlyFaded=17 animations=[display,opacity,overlay]
+    0ms block op=1.00 scale=none vis=true h=33
+    13ms block op=0.94 scale=none vis=true h=33
+    30ms block op=0.89 scale=none vis=true h=33
+## plain div display+opacity: framesAfter=43 drawn=17 lastDrawn=266ms partlyFaded=17 animations=[display,opacity]
+    0ms block op=0.94 scale=none vis=true h=19
+    16ms block op=0.89 scale=none vis=true h=19
+    33ms block op=0.83 scale=none vis=true h=19
+## plain div opacity only (control): framesAfter=43 drawn=43 lastDrawn=700ms partlyFaded=17 animations=[opacity]
+    0ms block op=0.94 scale=none vis=true h=19
+    17ms block op=0.89 scale=none vis=true h=19
+    33ms block op=0.83 scale=none vis=true h=19
+supports: transition-behavior=true overlay=true
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+## mx-menu OPENING: framesAfter=44 drawn=44 lastDrawn=715ms partlyFaded=6 animations=[menu-fade,menu-grow]
+    0ms flex op=0.00 scale=1 0.8 vis=true h=74
+    17ms flex op=0.26 scale=1 0.817169 vis=true h=75
+    33ms flex op=0.61 scale=1 0.858638 vis=true h=79
+## mx-menu Escape: framesAfter=43 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    33ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu item press: framesAfter=44 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu press outside: framesAfter=44 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    33ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu Tab: framesAfter=43 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    15ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu hidePopover(): framesAfter=43 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    17ms none op=0.00 scale=1 0.8 vis=false h=0
+    33ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-select Escape: framesAfter=43 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    17ms none op=0.00 scale=1 0.8 vis=false h=0
+    33ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-select option press: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    13ms none op=0.00 scale=1 0.8 vis=false h=0
+    31ms none op=0.00 scale=1 0.8 vis=false h=0
+split open=true
+## split button + mx-menu Escape: framesAfter=43 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    17ms none op=0.00 scale=1 0.8 vis=false h=0
+    33ms none op=0.00 scale=1 0.8 vis=false h=0
+## plain popover: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=none vis=false h=0
+    0ms none op=0.00 scale=none vis=false h=0
+    16ms none op=0.00 scale=none vis=false h=0
+## plain div display+opacity: framesAfter=43 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=none vis=false h=0
+    18ms none op=0.00 scale=none vis=false h=0
+    34ms none op=0.00 scale=none vis=false h=0
+## plain div opacity only (control): framesAfter=43 drawn=43 lastDrawn=700ms partlyFaded=17 animations=[opacity]
+    0ms block op=0.95 scale=none vis=true h=19
+    17ms block op=0.89 scale=none vis=true h=19
+    34ms block op=0.83 scale=none vis=true h=19
+supports: transition-behavior=true overlay=false
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+## mx-menu OPENING: framesAfter=45 drawn=45 lastDrawn=713ms partlyFaded=7 animations=[menu-fade,menu-grow,scale]
+    0ms flex op=0.13 scale=1 0.807213 vis=true h=74
+    26ms flex op=0.65 scale=1 0.866387 vis=true h=80
+    30ms flex op=0.71 scale=1 0.877583 vis=true h=81
+## mx-menu Escape: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    17ms none op=0.00 scale=1 0.8 vis=false h=0
+    31ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu item press: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu press outside: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu Tab: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    14ms none op=0.00 scale=1 0.8 vis=false h=0
+    30ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-menu hidePopover(): framesAfter=44 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-select Escape: framesAfter=44 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    27ms none op=0.00 scale=1 0.8 vis=false h=0
+    33ms none op=0.00 scale=1 0.8 vis=false h=0
+## mx-select option press: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    16ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+split open=true
+## split button + mx-menu Escape: framesAfter=45 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=1 0.8 vis=false h=0
+    15ms none op=0.00 scale=1 0.8 vis=false h=0
+    32ms none op=0.00 scale=1 0.8 vis=false h=0
+## plain popover: framesAfter=44 drawn=0 lastDrawn=- partlyFaded=0 animations=[]
+    0ms none op=0.00 scale=none vis=false h=0
+    16ms none op=0.00 scale=none vis=false h=0
+    32ms none op=0.00 scale=none vis=false h=0
+## plain div display+opacity: framesAfter=44 drawn=18 lastDrawn=274ms partlyFaded=18 animations=[display,opacity]
+    0ms block op=0.95 scale=none vis=true h=19
+    16ms block op=0.89 scale=none vis=true h=19
+    32ms block op=0.84 scale=none vis=true h=19
+## plain div opacity only (control): framesAfter=44 drawn=44 lastDrawn=692ms partlyFaded=18 animations=[opacity]
+    0ms block op=0.95 scale=none vis=true h=19
+    16ms block op=0.89 scale=none vis=true h=19
+    32ms block op=0.84 scale=none vis=true h=19
+supports: transition-behavior=true overlay=false
