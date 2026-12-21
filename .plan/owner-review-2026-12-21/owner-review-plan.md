@@ -161,7 +161,7 @@ If the diff is too large for one review, the unit splits in two: the hooks, and 
 
 ## Unit 8: the observers of the light DOM
 
-**Its design is a task of the architect's,** given after unit 4 merges, on RD-207 property 6's terms. It decides how `useRovingTabindex` takes items from a parent and hears of their changes. It reads the toolbars and the FAB menu as they are then.
+**Its design is a task of the architect's,** given after unit 4 merges, on RD-207 property 6's terms. It decides how `useRovingTabindex` takes items from a parent and hears of their changes. It reads the toolbars as they are then. The FAB menu doesn't use `useRovingTabindex`, so unit 8 moves nothing in it.
 
 **What moves** (RD-207 property 4): `connected-button-group.ts:160` (`hidden`), `useSortable.ts:133` (`disabled`), and `useRovingTabindex.ts:347` for the tabs, the chip set, the connected group and the toolbars. The item of a sortable list already follows its own `disabled`, and a plain list's items carry no sortable code (RD-126 property 8), so the item reports the change and the list acts on it.
 
@@ -181,7 +181,7 @@ The rest has no effect on a page.
 ## Open work that this touches
 
 - **#897, the toolbars:** merges first. Unit 4 moves their link.
-- **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan doesn't yet: it has the FAB menu write each item's role and drawing on the item ([FM-D3](https://github.com/ausginer/material-x/blob/6cce59887/.plan/fab-menu-1/fab-menu-plan.md)), which `RD-204` property 1 excludes. The FAB menu's items draw by the layout of their menu ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/material-x/fab-menu-1/.plan/decisions/RD-196.md) property 9), which is a value that the parent gives, so that link is a `ChildContext`.
+- **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan says it in [FM-D4](https://github.com/ausginer/material-x/blob/170ecc058/.plan/fab-menu-1/fab-menu-plan.md#fm-d4--what-the-owners-review-changes-in-the-prototypes-code). The FAB menu has one form, and its item is always a button ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/170ecc058/.plan/decisions/RD-196.md) properties 1 and 9). The FAB menu gives its items no value, so the two need no `ChildContext`.
 - **#418, the select on a native input:** takes the select after unit 6.
 - **Issues whose text changes:** #257, the slider's press, is done by unit 7. #581, the documentation of the parts, has no subject after unit 2, and core's release then waits for nothing of #584. #567 lists `@withParts` in the macros' iteration 4, and it goes from there.
 
@@ -195,6 +195,8 @@ The rest has no effect on a page.
 **Answered 2026-12-21: (b),** the owner's, relayed by the coordinator. The production of #682 and #883 waits for units 1 to 7, and not for unit 8.
 
 **What the answer changed in this text.** The list under the units ended _"Unit 8 is Q1."_, and this section ended _"Until the answer, (a) applies, because it is what the owner said."_ The item on #682 and #883 in [Open work that this touches](#open-work-that-this-touches) said _"their plans name none of the things that change, and their components follow the new rules."_ That was wrong for both: #682's prototype code and #883's FM-D3 change.
+
+**What #883's amendment of 2026-12-21 changed in this text.** On the owner's evaluation of its prototype, the FAB menu lost its second form, in which it wrote each item's role and drawing. The item on #883 said that its plan didn't yet name what the new rules change, and that its link to the items is a `ChildContext`. [Unit 8](#unit-8-the-observers-of-the-light-dom) had its design read the FAB menu too.
 
 ## Readings and prototypes
 
