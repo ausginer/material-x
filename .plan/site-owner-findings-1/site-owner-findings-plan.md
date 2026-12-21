@@ -199,7 +199,7 @@ The comment above the drawn-tab rows says that ME is caught in WebKit alone and 
 - **The evidence.** With the CSS of both failed runs, and a browser of its own for each run, 8 of 12 runs stalled, and none of 12 with #896's CSS. With the fonts 100 ms late, every run stalled with the first CSS and none with the second. In CI, 2 of the 27 `webkit` jobs with the font wait and without #896's repair failed, and none of the 3 with it.
 - **No finding.** #895 property 1 is the property that fails, and #896 is its repair. #895 isn't amended: its text stays true, and a new revision would stop the unit that is working on revision 1.
 - **HM1's row doesn't change.** It fails on a real fault of the site.
-- **The unhandled `ERR_HTTP_HEADERS_SENT`** of both runs is a consequence of the timeout, and a small defect of the rows' server. It is registered as a finding of its own, tier C.
+- **The unhandled `ERR_HTTP_HEADERS_SENT`** of both runs is a consequence of the timeout, and a small defect of the rows' server. It is registered as #901, tier C, and #884 doesn't owe its repair.
 
 ### `main` on #884
 
