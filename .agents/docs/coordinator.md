@@ -57,7 +57,7 @@ Keep durable results in their owning repository records, using qualified address
 **Arm a pull request when every condition holds:**
 
 1. it isn't a draft;
-2. the unit's feature proof, or its last recheck, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict;
+2. the unit's feature proof, or its last recheck, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict. A pull request that changes [only records](#a-pull-request-that-changes-only-records) needs no review;
 3. `verify` passed on the head;
 4. no question of the owner's is open on the unit, and the owner has had your [architect summary](#explain-architectural-decisions-before-implementation) of the unit, when the unit had an architect report. Having written it to him is enough: don't wait for an answer, also when the change is visible to users;
 5. it isn't owner-reserved;
@@ -76,22 +76,36 @@ Decide 2 to 4 from what is pushed, as `repo:RD-77` property 5 decides `.github/`
 
 ```sh
 git fetch origin main <head> &&
-  paths="$(git diff --name-only origin/main...origin/<head>)" &&
+  paths="$(git diff --no-renames --name-only origin/main...origin/<head>)" &&
   versions="$(git diff origin/main...origin/<head> -- 'packages/*/package.json')" &&
   ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/(cl|clear-session)\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
   ! grep -qE '^[-+][[:space:]]*"version":' <<< "$versions"
 ```
 
-It exits 0 only when the fetch and both diffs succeed and no reserved path or version change is in the pull request. Any other exit makes the pull request owner-reserved, a failed fetch or diff included.
+It exits 0 only when the fetch and both diffs succeed and no reserved path or version change is in the pull request. Any other exit makes the pull request owner-reserved, a failed fetch or diff included. `--no-renames` lists a moved file at both of its paths. Without it, a file moved out of a reserved path is listed only at its new one.
 
 **`hold` is the owner's label.** The owner adds and removes it, and you add it only when the owner tells you to in chat. It is a coordination signal, and GitHub doesn't enforce it. Disarm a pull request that has it with `gh pr merge --disable-auto <number>`. A pull request that the queue already holds is removed with the queue's _Remove from queue_ on GitHub, because `gh` can't remove one.
 
 **Around an armed pull request:**
 
-- **The audit comment.** When you arm a pull request, comment on it with the head _A_, the review that accepted it, by path or link, and the `verify` run on the head. End the comment with `— COORDINATOR`.
+- **The audit comment.** When you arm a pull request, comment on it with the head _A_, the review that accepted it, by path or link, and the `verify` run on the head. For a pull request that changes only records, give the head and the `verify` run, and say that it changes only records, in place of the review. End the comment with `— COORDINATOR`.
 - **Nothing is routed to an armed branch.** Disarm the pull request before you route a task that pushes to its branch, and when a question of the owner's opens on the unit.
-- **Bringing `main` into a branch and retargeting a stack stay yours.** Merge `main` into a branch only when no session has an open task on that branch. A merge without a conflict keeps the acceptance. When the merge conflicts, disarm the pull request, and route the resolution to the implementer and then to a recheck.
+- **Bringing `main` into a branch and retargeting a stack stay yours.** Merge `main` into a branch only when no session has an open task on that branch. A merge without a conflict keeps the acceptance. When the merge conflicts, disarm the pull request, and route the resolution to the implementer and then to a recheck. When the pull request changes only records, route it to the role that wrote them, with no recheck.
 - **The merge digest.** Your next message to the owner lists each pull request that merged since the last digest, with its commit on `main`.
 - **A merged mistake is undone by a revert pull request,** never by a push to `main` or a rewrite. You may arm a revert without a review, once `verify` passes on it, when its diff is exactly `git revert` of one squash commit that you armed yourself. Every other revert meets the conditions above.
 
 **A release freezes arming.** From the owner's word that a release starts until his word that the release run has started, arm nothing, and disarm each armed pull request that the queue doesn't hold yet. The owner merges the release pull request once the queue is empty, so `main` stays at its merge commit until the tag's run starts (`repo:RD-27`, [releasing.md](releasing.md#one-release)).
+
+### A pull request that changes only records
+
+**A pull request whose every changed path is in the repository's `.plan/` or in a package's `.plan/` needs no review before you arm it** (`repo:RD-215`). It doesn't matter what the files are: evidence, a plan, a review or a decision. Condition 2 doesn't apply to it, and the other conditions do. So an open question of the owner's holds a pull request with a decision, and so does an architect summary that you haven't written yet.
+
+Run this in place of the command above, in the same way:
+
+```sh
+git fetch origin main <head> &&
+  paths="$(git diff --no-renames --name-only origin/main...origin/<head>)" &&
+  ! grep -qvE '^(packages/[^/]+/)?\.plan/' <<< "$paths"
+```
+
+It exits 0 only when the fetch and the diff succeed and every changed path is a record, so none is a path that the owner-reserved list names. The label `hold` still reserves the pull request. After any other exit, the pull request needs its review, and you run the command above.
