@@ -1,6 +1,6 @@
 import {
   setAttribute,
-  type AttributePrimitive,
+  type AttributeValue,
   type ConverterOf,
   type NullablePrimitive,
 } from '../attribute.ts';
@@ -35,9 +35,8 @@ export function transfer(
   return (_, value) => setAttribute(target, attribute, transform(value));
 }
 
-export type ConvertedUpdateCallback<
-  T extends AttributePrimitive = AttributePrimitive,
-> = (oldValue: NullablePrimitive<T>, newValue: NullablePrimitive<T>) => void;
+export type ConvertedUpdateCallback<T extends AttributeValue = AttributeValue> =
+  (oldValue: NullablePrimitive<T>, newValue: NullablePrimitive<T>) => void;
 
 /**
  * Wraps an update callback with a converter, passing typed values instead of
@@ -48,7 +47,7 @@ export type ConvertedUpdateCallback<
  *
  * @returns Update callback that deserializes both values before forwarding.
  */
-export function via<T extends AttributePrimitive = AttributePrimitive>(
+export function via<T extends AttributeValue = AttributeValue>(
   { from }: ConverterOf<T>,
   callback: ConvertedUpdateCallback<T>,
 ): UpdateCallback {

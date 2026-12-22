@@ -1,0 +1,82 @@
+<dialog class="host" part="impl" closedby="any" aria-labelledby="label">
+  <div class="label" id="label"><slot name="label"></slot></div>
+  <div class="headline">
+    <span class="empty"><slot name="empty"></slot></span>
+    <span class="date" hidden></span>
+  </div>
+  <mx-icon-button class="switch" color="standard">
+    <mx-icon class="edit" aria-hidden="true">edit</mx-icon>
+    <mx-icon class="today" aria-hidden="true">calendar_today</mx-icon>
+  </mx-icon-button>
+  <div class="toolbar">
+    <button
+      type="button"
+      class="menu-button"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+    >
+      <span class="month-label"></span>
+      <mx-icon class="arrow" aria-hidden="true">arrow_drop_down</mx-icon>
+    </button>
+    <mx-icon-button class="previous" color="standard"
+      ><mx-icon class="direction" aria-hidden="true"
+        >chevron_left</mx-icon
+      ></mx-icon-button
+    >
+    <mx-icon-button class="next" color="standard"
+      ><mx-icon class="direction" aria-hidden="true"
+        >chevron_right</mx-icon
+      ></mx-icon-button
+    >
+  </div>
+  <div class="view calendar">
+    <div class="months" part="months">
+      <div class="track">
+        <!--#month-->
+        <!--#month-->
+        <!--#month-->
+      </div>
+    </div>
+  </div>
+  <div class="view years" role="listbox" hidden>
+    <div class="track">
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+    </div>
+  </div>
+  <div class="view inputs" hidden>
+    <mx-text-field class="field" outlined>
+      <span class="field-label" slot="label"></span>
+      <span class="hint" slot="support"></span>
+      <span class="error" slot="support" role="alert" hidden
+        ><slot name="error"></slot
+      ></span>
+    </mx-text-field>
+  </div>
+  <mx-button class="cancel" color="text"><slot name="cancel"></slot></mx-button>
+  <mx-button class="confirm" color="text"
+    ><slot name="confirm"></slot
+  ></mx-button>
+</dialog>

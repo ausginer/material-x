@@ -1,0 +1,82 @@
+# React 19.3.1, chromium
+A7 server render, PlainDate: <mx-docked-date-picker name="day"></mx-docked-date-picker>
+A7 server render, string: <mx-docked-date-picker value="2025-08-17"></mx-docked-date-picker>
+A7 server render, null: <mx-docked-date-picker></mx-docked-date-picker>
+A7 server render, function: <mx-docked-date-picker></mx-docked-date-picker>
+  page error: date.withCalendar is not a function
+A7 client: {
+ "a PlainDate": [
+  "2025-08-17",
+  "08/17/2025",
+  null
+ ],
+ "a string": null,
+ "the same PlainDate at each render": [
+  [
+   "2025-08-17",
+   "08/17/2025",
+   null
+  ],
+  [
+   "2025-08-20",
+   "08/20/2025",
+   null
+  ],
+  [
+   "2025-08-20",
+   "08/20/2025",
+   null
+  ]
+ ],
+ "an equal and new PlainDate at each render": [
+  [
+   "2025-08-17",
+   "08/17/2025",
+   null
+  ],
+  [
+   "2025-08-17",
+   "08/17/2025",
+   null
+  ],
+  [
+   "2025-08-17",
+   "08/17/2025",
+   null
+  ]
+ ],
+ "the page keeps the date from change": [
+  [
+   "2025-08-17",
+   "08/17/2025",
+   null
+  ],
+  [
+   "2025-08-20",
+   "08/20/2025",
+   null
+  ],
+  [
+   "2025-08-20",
+   "08/20/2025",
+   null
+  ]
+ ],
+ "hydration of the server’s markup": [
+  [
+   "null",
+   "",
+   null
+  ],
+  [
+   "null",
+   "",
+   null
+  ],
+  [
+   "2025-08-20",
+   "08/20/2025",
+   null
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+# chromium 158.0.8127.18
+A2 range, ArrowDown ×9: mx-modal-date-range-picker > div.day[Tuesday, February 23, 2027], in view: true
+A2 range, PageDown ×1: mx-modal-date-range-picker > div.day[Tuesday, March 23, 2027], in view: true
+A2 range, PageDown ×5: mx-modal-date-range-picker > div.day[Monday, August 23, 2027], in view: true
+A2 range, PageUp ×3: mx-modal-date-range-picker > div.day[Sunday, May 23, 2027], in view: true
+A2 range, Shift+PageDown ×3: mx-modal-date-range-picker > div.day[Thursday, May 23, 2030], in view: true
+A2 range, ArrowUp ×12: mx-modal-date-range-picker > div.day[Thursday, February 28, 2030], in view: true
+A2 range, presses after which no day had focus: []
+A2 range, 4800px of wheel, the focused day scrolled away: mx-modal-date-range-picker > div.day[Friday, March 28, 2031], in view: false
+A2 range, Shift+Y: mx-modal-date-range-picker > div.option
+A2 range, Enter on the next year: mx-modal-date-range-picker > div.day[Sunday, March 28, 2032], in view: true

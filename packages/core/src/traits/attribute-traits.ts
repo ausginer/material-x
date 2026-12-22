@@ -1,6 +1,6 @@
 // oxlint-disable typescript/no-empty-object-type
 import type { AbstractConstructor, WritableKeysOf } from 'type-fest';
-import type { AttributePrimitive, ConverterOf } from '../attribute.ts';
+import type { AttributeValue, ConverterOf } from '../attribute.ts';
 import type { ControlledElement } from '../element.ts';
 import { bound, type Bound } from './composition.ts';
 
@@ -31,7 +31,7 @@ type AttributeKeys<T> = Extract<
  * @typeParam M - The member's type.
  */
 export type ConverterFor<M> = ConverterOf<
-  NonNullable<M> & AttributePrimitive
+  Extract<NonNullable<M>, AttributeValue>
 > & {
   readonly from: (value: string | null) => M;
 };

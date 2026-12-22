@@ -1,0 +1,194 @@
+/*
+ * A month: a row of weekdays over six weeks of days. A day is a cell of the
+ * grid, and its circle is drawn by `::after`, with the selection and the state
+ * layer. The range's indicator is `::before`, under the circle.
+ */
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+  color: var(--_weekdays-label-text-color);
+  font-family: var(--_weekdays-label-text-font);
+  font-size: var(--_weekdays-label-text-size);
+  font-weight: var(--_weekdays-label-text-weight);
+  line-height: 48px;
+  letter-spacing: var(--_weekdays-label-text-tracking);
+  text-align: center;
+}
+
+.day {
+  --_day-state-color: var(--_date-unselected-hover-state-layer-color);
+
+  position: relative;
+  isolation: isolate;
+  block-size: 48px;
+  outline: none;
+  color: var(--_date-unselected-label-text-color);
+  font-family: var(--_date-label-text-font);
+  font-size: var(--_date-label-text-size);
+  font-weight: var(--_date-label-text-weight);
+  line-height: 48px;
+  letter-spacing: var(--_date-label-text-tracking);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+
+  &::after {
+    --_day-state-layer: color-mix(
+      in srgb,
+      var(--_day-state-color) calc(var(--_day-state-opacity, 0) * 100%),
+      transparent
+    );
+
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc((100% - var(--_date-state-layer-height)) / 2);
+    inset-inline: calc((100% - var(--_date-state-layer-height)) / 2);
+    border-radius: 50%;
+    box-sizing: border-box;
+    background-image: linear-gradient(
+      var(--_day-state-layer),
+      var(--_day-state-layer)
+    );
+  }
+
+  &[aria-current] {
+    --_day-state-color: var(--_date-today-hover-state-layer-color);
+
+    color: var(--_date-today-label-text-color);
+
+    &::after {
+      border: var(--_date-today-container-outline-width) solid
+        var(--_date-today-container-outline-color);
+    }
+  }
+
+  &.in-range {
+    --_day-state-color: var(
+      --_range-selection-date-in-range-hover-state-layer-color
+    );
+
+    color: var(--_range-selection-date-in-range-label-text-color);
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -2;
+      inset-block: calc(
+        (100% - var(--_range-selection-active-indicator-container-height)) / 2
+      );
+      inset-inline: 0;
+      background-color: var(
+        --_range-selection-active-indicator-container-color
+      );
+    }
+  }
+
+  &.range-start::before {
+    inset-inline-start: 50%;
+  }
+
+  &.range-end::before {
+    inset-inline-end: 50%;
+  }
+
+  &.selected {
+    --_day-state-color: var(--_date-selected-hover-state-layer-color);
+
+    color: var(--_date-selected-label-text-color);
+
+    &::after {
+      background-color: var(--_date-selected-container-color);
+    }
+  }
+
+  /* Material gives no disabled date, so it has the opacity of its other
+   * disabled content. */
+  &[aria-disabled] {
+    color: color-mix(in srgb, currentColor 38%, transparent);
+    cursor: default;
+  }
+
+  &.outside {
+    pointer-events: none;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  &:not([aria-disabled]) {
+    &:hover {
+      --_day-state-opacity: var(--_date-hover-state-layer-opacity);
+    }
+
+    &:focus-visible {
+      --_day-state-opacity: var(--_date-focus-state-layer-opacity);
+    }
+
+    &:active {
+      --_day-state-opacity: var(--_date-pressed-state-layer-opacity);
+    }
+  }
+
+  &:focus-visible::after {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: 1px;
+  }
+}
+
+/* A list's scroll container, whose few options stand at their own rows. */
+.track {
+  position: relative;
+}
+
+.option {
+  position: absolute;
+  box-sizing: border-box;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The button that opens a list. */
+.menu-button {
+  all: unset;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  block-size: 40px;
+  padding-inline: 8px 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+  }
+}
+
+.arrow {
+  --md-icon-size: 18px;
+}
+
+.menu-button[aria-expanded='true'] .arrow {
+  rotate: 180deg;
+}
+
+/* The chevrons point along the text. */
+:host(:dir(rtl)) .direction {
+  scale: -1 1;
+}

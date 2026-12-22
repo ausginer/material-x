@@ -1,0 +1,181 @@
+<!--#notched-outline-->
+<input id="field" class="input txt" part="field" autocomplete="off" />
+<label id="label" for="field" class="label" part="label">
+  <slot name="label"></slot>
+</label>
+<mx-icon-button
+  class="toggle"
+  color="standard"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+>
+  <mx-icon aria-hidden="true">calendar_today</mx-icon>
+</mx-icon-button>
+<div class="texts">
+  <div id="support" class="support" part="support">
+    <slot name="support"><span class="hint"></span></slot>
+  </div>
+</div>
+<div
+  class="popup host"
+  part="calendar"
+  popover="auto"
+  role="dialog"
+  tabindex="-1"
+>
+  <div class="header">
+    <mx-icon-button class="previous" color="standard" data-unit="months"
+      ><mx-icon class="direction" aria-hidden="true"
+        >chevron_left</mx-icon
+      ></mx-icon-button
+    >
+    <button
+      type="button"
+      class="menu-button month-button"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+    >
+      <span class="month-label"></span>
+      <mx-icon class="arrow" aria-hidden="true">arrow_drop_down</mx-icon>
+    </button>
+    <mx-icon-button class="next" color="standard" data-unit="months"
+      ><mx-icon class="direction" aria-hidden="true"
+        >chevron_right</mx-icon
+      ></mx-icon-button
+    >
+    <span class="space"></span>
+    <mx-icon-button class="previous" color="standard" data-unit="years"
+      ><mx-icon class="direction" aria-hidden="true"
+        >chevron_left</mx-icon
+      ></mx-icon-button
+    >
+    <button
+      type="button"
+      class="menu-button year-button"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+    >
+      <span class="year-label"></span>
+      <mx-icon class="arrow" aria-hidden="true">arrow_drop_down</mx-icon>
+    </button>
+    <mx-icon-button class="next" color="standard" data-unit="years"
+      ><mx-icon class="direction" aria-hidden="true"
+        >chevron_right</mx-icon
+      ></mx-icon-button
+    >
+  </div>
+  <div class="days">
+    <!--#month-->
+    <div class="actions">
+      <mx-button class="clear" color="text"
+        ><slot name="clear"></slot
+      ></mx-button>
+      <mx-button class="cancel" color="text"
+        ><slot name="cancel"></slot
+      ></mx-button>
+      <mx-button class="confirm" color="text"
+        ><slot name="confirm"></slot
+      ></mx-button>
+    </div>
+  </div>
+  <div class="list months-list" role="listbox" hidden>
+    <div class="track">
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+    </div>
+  </div>
+  <div class="list years-list" role="listbox" hidden>
+    <div class="track">
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+      <div class="option" role="option">
+        <mx-icon class="check" aria-hidden="true">check</mx-icon
+        ><span class="option-label"></span>
+      </div>
+    </div>
+  </div>
+</div>

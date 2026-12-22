@@ -1,0 +1,6 @@
+# firefox 159.0, {"width":412,"height":839}
+A5 tap on the field: mx-docked-date-picker > input.input.txt
+A5 boxes: {"open":true,"field":[352,376],"calendar":{"top":392,"bottom":804,"left":46,"right":406},"window":[412,839],"aboveKeyboard":539}
+A6 mx-docked-date-picker, first opening, script/first frame in ms: 45/55, 41/52, 49/60
+A6 mx-modal-date-picker, first opening, script/first frame in ms: 117/128, 70/86, 84/98
+A6 mx-modal-date-range-picker, first opening, script/first frame in ms: 91/103, 129/157, 118/138

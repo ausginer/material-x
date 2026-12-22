@@ -1,0 +1,160 @@
+/*
+ * What the range picker adds to the dialog. Its months scroll vertically under
+ * one row of weekdays, and each has a title and a block size of its own that
+ * holds six weeks. Full-screen, which is the default, the close button and the
+ * confirm action are in the header. Basic, the actions are at the bottom.
+ */
+.host {
+  grid-template:
+    'label label label' 36px
+    'headline headline switch'
+    calc(var(--_range-selection-header-container-height) - 36px)
+    'view view view' minmax(0, 1fr)
+    'space cancel confirm' auto / minmax(0, 1fr) auto auto;
+}
+
+.headline {
+  font-family: var(--_range-selection-header-headline-font);
+  font-size: var(--_range-selection-header-headline-size);
+  font-weight: var(--_range-selection-header-headline-weight);
+  line-height: var(--_range-selection-header-headline-line-height);
+  letter-spacing: var(--_range-selection-header-headline-tracking);
+  padding-block-end: 22px;
+}
+
+.close {
+  display: none;
+
+  &::part(impl) {
+    grid-area: close;
+    align-self: center;
+    margin-inline-start: 4px;
+  }
+}
+
+.calendar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-inline: 12px;
+}
+
+.months.vertical {
+  block-size: 336px;
+  overflow: hidden auto;
+
+  .track {
+    block-size: calc(var(--_rows) * 336px);
+  }
+
+  .month {
+    position: absolute;
+    inset-block-start: calc(var(--_row) * 336px);
+    inset-inline: 0;
+    box-sizing: border-box;
+    block-size: 336px;
+    padding-inline: 12px;
+  }
+
+  .title {
+    padding: 14px 12px;
+    color: var(--_range-selection-month-subhead-color);
+    font-family: var(--_range-selection-month-subhead-font);
+    font-size: var(--_range-selection-month-subhead-size);
+    font-weight: var(--_range-selection-month-subhead-weight);
+    line-height: var(--_range-selection-month-subhead-line-height);
+    letter-spacing: var(--_range-selection-month-subhead-tracking);
+  }
+
+  /* The row of names over the scroll container shows them. The grid keeps its
+   * own for assistive technology. */
+  .weekdays {
+    position: absolute;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* The indicator runs to the container's edges at the ends of a week. */
+  .day.in-range:first-child:not(.range-start)::before {
+    inset-inline-start: -12px;
+  }
+
+  .day.in-range:last-child:not(.range-end)::before {
+    inset-inline-end: -12px;
+  }
+}
+
+:host(:not([layout='basic'])) {
+  --_level: var(--_range-selection-container-elevation);
+
+  .host {
+    inset: 0;
+    margin: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    border-radius: var(--_range-selection-container-shape);
+    grid-template:
+      'close . confirm' 56px
+      'label label label' 20px
+      'headline headline switch'
+      calc(var(--_range-selection-header-container-height) - 76px)
+      'view view view' minmax(0, 1fr) / auto minmax(0, 1fr) auto;
+  }
+
+  .host::before {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+
+  .headline {
+    padding-block-end: 8px;
+  }
+
+  .label,
+  .headline {
+    padding-inline-start: 24px;
+  }
+
+  .switch::part(impl) {
+    margin-block-end: 2px;
+  }
+
+  .close {
+    display: contents;
+  }
+
+  .cancel {
+    display: none;
+  }
+
+  .confirm::part(impl) {
+    align-self: center;
+    margin-block: 0;
+  }
+
+  .months.vertical {
+    block-size: auto;
+  }
+
+  .view {
+    inline-size: 100%;
+    max-inline-size: 412px;
+    min-block-size: 0;
+    margin-inline: auto;
+  }
+
+  .calendar {
+    block-size: 100%;
+  }
+}
+
+.view[hidden],
+.month[hidden] {
+  display: none;
+}

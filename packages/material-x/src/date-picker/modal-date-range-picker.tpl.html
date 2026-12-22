@@ -1,0 +1,83 @@
+<dialog class="host" part="impl" closedby="any" aria-labelledby="label">
+  <mx-icon-button class="close" color="standard"
+    ><mx-icon aria-hidden="true">close</mx-icon></mx-icon-button
+  >
+  <div class="label" id="label"><slot name="label"></slot></div>
+  <div class="headline">
+    <span class="empty"><slot name="empty"></slot></span>
+    <span class="date" hidden></span>
+  </div>
+  <mx-icon-button class="switch" color="standard">
+    <mx-icon class="edit" aria-hidden="true">edit</mx-icon>
+    <mx-icon class="today" aria-hidden="true">calendar_today</mx-icon>
+  </mx-icon-button>
+  <div class="view calendar">
+    <div class="names" aria-hidden="true">
+      <span class="weekday name"></span>
+      <span class="weekday name"></span>
+      <span class="weekday name"></span>
+      <span class="weekday name"></span>
+      <span class="weekday name"></span>
+      <span class="weekday name"></span>
+      <span class="weekday name"></span>
+    </div>
+    <div class="months vertical" part="months">
+      <div class="track">
+        <!--#month-->
+        <!--#month-->
+        <!--#month-->
+        <!--#month-->
+        <!--#month-->
+        <!--#month-->
+      </div>
+    </div>
+  </div>
+  <div class="view years" role="listbox" hidden>
+    <div class="track">
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+      <div class="option" role="option"><span class="option-label"></span></div>
+    </div>
+  </div>
+  <div class="view inputs" hidden>
+    <mx-text-field class="field" outlined>
+      <slot name="start" slot="label"></slot>
+      <span class="hint" slot="support"></span>
+      <span class="error" slot="support" role="alert" hidden
+        ><slot name="error"></slot
+      ></span>
+    </mx-text-field>
+    <mx-text-field class="field" outlined>
+      <slot name="end" slot="label"></slot>
+      <span class="hint" slot="support"></span>
+      <span class="error" slot="support" role="alert" hidden
+        ><slot name="error"></slot
+      ></span>
+    </mx-text-field>
+  </div>
+  <mx-button class="cancel" color="text"><slot name="cancel"></slot></mx-button>
+  <mx-button class="confirm" color="text"
+    ><slot name="confirm"></slot
+  ></mx-button>
+</dialog>

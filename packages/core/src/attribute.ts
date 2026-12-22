@@ -4,14 +4,20 @@
 export type AttributePrimitive = boolean | number | string;
 
 /**
+ * Values that an attribute converter reads and writes: a primitive, or an
+ * object that a component's own converter makes of the attribute's text.
+ */
+export type AttributeValue = AttributePrimitive | object;
+
+/**
  * Nullable shape produced by attribute-backed values.
  *
  * `boolean` attributes are presence-based and therefore stay non-nullable,
- * while `number` and `string` attributes may be absent.
+ * while the other attributes may be absent.
  *
  * @typeParam T - The primitive value represented by the attribute.
  */
-export type NullablePrimitive<T extends AttributePrimitive> = T extends boolean
+export type NullablePrimitive<T extends AttributeValue> = T extends boolean
   ? T
   : T | null;
 
@@ -23,7 +29,7 @@ export type NullablePrimitive<T extends AttributePrimitive> = T extends boolean
  *
  * @typeParam T - The primitive value represented by the attribute.
  */
-type WritablePrimitive<T extends AttributePrimitive> = T extends boolean
+type WritablePrimitive<T extends AttributeValue> = T extends boolean
   ? T
   : T | null | undefined;
 
@@ -38,7 +44,7 @@ type WritablePrimitive<T extends AttributePrimitive> = T extends boolean
  *
  * @typeParam T - The primitive value represented by the converter.
  */
-export interface ConverterOf<T extends AttributePrimitive> {
+export interface ConverterOf<T extends AttributeValue> {
   readonly from: (value: string | null) => NullablePrimitive<T>;
   readonly to: (value: WritablePrimitive<T>) => string | null;
 }
