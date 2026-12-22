@@ -1,0 +1,44 @@
+
+import { readFileSync, writeFileSync, appendFileSync, rmSync, cpSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+const S='/workspaces/worktrees/k/packages/site';
+const ASTRO=S+'/src/pages/spec/[...address].astro', CSS=S+'/src/styles/spec.styles.css', PAGE=S+'/src/snapshot/page.ts';
+const rep=(a,b,all)=>t=>{ if(!t.includes(a)) throw new Error('no match '+a); return all? t.replaceAll(a,b): t.replace(a,b); };
+const chain=(...fs)=>t=>fs.reduce((x,f)=>f(x),t);
+const M={
+ none:null,
+ ariaLabel:[ASTRO, rep(' aria-label="Page tools"','')],
+ viewLabel:[ASTRO, rep('      aria-label="View"\n','')],
+ div:[ASTRO, chain(rep('<mx-docked-toolbar slot="lead" class="spec-toolbar" aria-label="Page tools">','<div slot="lead" class="spec-toolbar">'),rep('</mx-docked-toolbar>','</div>'))],
+ nowrap:[CSS, rep('.spec-toolbar {\n  flex-wrap: wrap;','.spec-toolbar {')],
+ nospace:[CSS, rep('  margin-inline-end: auto;\n','')],
+ wrapped:[ASTRO, chain(rep('<mx-button class="copy-markdown"','<span><mx-button class="copy-markdown"'),rep('    </mx-button>\n','    </mx-button></span>\n'),rep('<mx-link-icon-button\n      class="download"','<span><mx-link-icon-button\n      class="download"'),rep('</mx-link-icon-button>','</mx-link-icon-button></span>'),rep('<mx-link-button href={page.tabs[0]?.url}>','<span><mx-link-button href={page.tabs[0]?.url}>'),rep('    </mx-link-button>\n  </mx-docked','    </mx-link-button></span>\n  </mx-docked'))],
+ serializer:[PAGE, rep("link.removeAttribute('tabindex');",'')],
+ undefinedpad:[CSS, t=>t+'\nmx-docked-toolbar:not(:defined) {\n  padding-inline: 24px;\n}\n'],
+ justify:[CSS, rep('  justify-content: start;\n  row-gap','  row-gap')],
+ radius:[CSS, rep('  padding-block: 12px;\n  border-radius: 32px;','  padding-block: 12px;')],
+ allTabindex:[PAGE, rep('\'a[href][tabindex="-1"]\'','\'[tabindex="-1"]\'')],
+};
+const [,,names,engines,filter='TB',files='spec-page,snapshot.node']=process.argv;
+const LOG='/tmp/claude-1000/s/678763450161/scratchpad/mut/results.txt';
+const sh=(c,a,o={})=>spawnSync(c,a,{cwd:S,encoding:'utf8',maxBuffer:1<<28,...o});
+for(const n of names.split(',')){
+  const m=M[n]; let src;
+  try{
+    if(m){src=readFileSync(m[0],'utf8'); writeFileSync(m[0],m[1](src));}
+    const t0=Date.now();
+    const b=sh('aube',['exec','just','build']);
+    appendFileSync(LOG,'\n== '+n+' == build exit '+b.status+' '+Math.round((Date.now()-t0)/1000)+'s\n');
+    if(b.status!==0){appendFileSync(LOG,(b.stdout+b.stderr).slice(-1500)+'\n');continue;}
+    rmSync('/tmp/claude-1000/s/678763450161/scratchpad/dist-'+n,{recursive:true,force:true}); cpSync(S+'/dist','/tmp/claude-1000/s/678763450161/scratchpad/dist-'+n,{recursive:true});
+    for(const e of engines.split(',')){
+      const args=['exec','--','vitest','run','-c','/tmp/claude-1000/s/678763450161/scratchpad/mut/vitest.config.ts','--root',S,...files.split(','),...(filter==='ALL'?[]:['-t',filter])];
+      const r=sh('aube',args,{env:{...process.env,MX_TEST_ENGINES:e}});
+      const out=(r.stdout+r.stderr).replace(/\x1b\[[0-9;]*m/g,'');
+      writeFileSync('/tmp/claude-1000/s/678763450161/scratchpad/mut/'+n+'-'+e+'.txt',out);
+      const lines=out.split('\n').filter(l=>/^\s+×|^\s+Tests |^\s+Test Files |Error: .*fail/.test(l));
+      appendFileSync(LOG,'-- '+e+' exit '+r.status+'\n'+[...new Set(lines)].join('\n')+'\n');
+    }
+  } finally { if(m&&src!==undefined) writeFileSync(m[0],src); }
+}
+appendFileSync(LOG,'\nDONE '+names+'\n');

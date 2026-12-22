@@ -360,19 +360,22 @@
   }
 }
 
+/*
+ * Material rounds a docked toolbar on a large screen. The article is narrower
+ * than the controls in one row in some windows, so they wrap there.
+ */
 .spec-toolbar {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  justify-content: start;
+  row-gap: 8px;
   margin-block-start: 16px;
-  padding: 8px;
-  border-radius: 28px;
-  background-color: var(--md-sys-color-surface-container);
+  padding-block: 12px;
+  border-radius: 32px;
 }
 
-.copy-markdown {
-  margin-inline-start: auto;
+/* The free space of the choice's row comes after it, before the actions. */
+.spec-view {
+  margin-inline-end: auto;
 }
 
 .stamps {
