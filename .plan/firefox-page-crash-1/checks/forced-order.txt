@@ -1,0 +1,26 @@
+The order of arrival that crashes the page, forced. Read on 2026-12-22 in the development container, one browser at a time.
+
+force-crash.ts, a page without Vitest, 5 loads each, Playwright 1.65.0 (build 1572):
+
+Firefox 159.0, preference on, copy.js held 300 ms: 5 of 5 loads crashed, 0 added the import map and went on
+Firefox 159.0, preference off, copy.js held 300 ms: 0 of 5 loads crashed, 5 added the import map and went on
+Firefox 159.0, preference default, copy.js held 300 ms: 0 of 5 loads crashed, 5 added the import map and went on
+Firefox 159.0, preference on, copy.js held 0 ms: 0 of 5 loads crashed, 5 added the import map and went on
+
+The same with playwright-core 1.66.1 (build 1589), installed outside the repository:
+
+Firefox 162.0.1, preference on, copy.js held 300 ms: 0 of 5 loads crashed, 5 added the import map and went on
+Firefox 162.0.1, preference off, copy.js held 300 ms: 0 of 5 loads crashed, 5 added the import map and went on
+
+open-pages.ts, Vitest's own page, Firefox 159.0:
+
+PROBE_HOLD=300, 5 openings asked, run 3 times: each run crashed at its first opening (exit 3), 2 files held 300 ms
+PROBE_HOLD=300 PROBE_IMPORT_MAPS=off, 20 openings asked: OPENED 20 no crash, 40 files held 300 ms
+
+drag's rows on its source, Firefox 159.0, with dom.multiple_import_maps.enabled off in the engine's launch options in .scripts/vitest-config.ts, an edit that isn't committed. support/oracles.source.ts mocks a module there with vi.mock:
+
+MX_TEST_ENGINES=firefox vitest run --project '*browser*' --project '*source*'
+Test Files  34 passed (34)
+Tests  648 passed | 10 skipped (658)
+
+Not read: the other packages' rows with the preference off, and the reason that Firefox gave in the forced crashes.
