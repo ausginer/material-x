@@ -17,6 +17,7 @@
     "button",
     "button-group",
     "card",
+    "carousel",
     "checkbox",
     "chip",
     "dialog",
@@ -97,6 +98,22 @@
     "./card/button-card.js": {
       "types": "./card/button-card.d.ts",
       "default": "./card/button-card.js"
+    },
+    "./carousel/carousel.js": {
+      "types": "./carousel/carousel.d.ts",
+      "default": "./carousel/carousel.js"
+    },
+    "./carousel/carousel-item.js": {
+      "types": "./carousel/carousel-item.d.ts",
+      "default": "./carousel/carousel-item.js"
+    },
+    "./carousel/carousel-button-item.js": {
+      "types": "./carousel/carousel-button-item.d.ts",
+      "default": "./carousel/carousel-button-item.js"
+    },
+    "./carousel/carousel-link-item.js": {
+      "types": "./carousel/carousel-link-item.d.ts",
+      "default": "./carousel/carousel-link-item.js"
     },
     "./checkbox/checkbox.js": {
       "types": "./checkbox/checkbox.d.ts",

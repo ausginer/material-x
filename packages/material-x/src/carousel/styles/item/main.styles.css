@@ -1,0 +1,129 @@
+/*
+ * The host is a cell of the carousel's scroll, and `.host` the item's visible
+ * box, which the carousel places by an animation and which otherwise fills the
+ * cell. The box can be out of its own cell and over another item's, so the cell
+ * takes no pointer.
+ */
+:host {
+  --_level: var(--_container-elevation);
+  display: block;
+  position: relative;
+  min-inline-size: 0;
+  pointer-events: none;
+}
+
+/*
+ * It draws its three shadows in one list, because its `overflow` clips its
+ * pseudo-elements' shadows. It is a size container, by which the label fades
+ * and a page's `@container` rules follow the item's width.
+ */
+.host {
+  all: unset;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  overflow: clip;
+  container-type: inline-size;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+}
+
+/* The visual keeps the large width, centred, so the box crops both sides. */
+.content {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--_content-width, 100%);
+  margin-inline-start: calc(var(--_content-width, 100%) / -2);
+
+  ::slotted(:is(img, picture, video)) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.label {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: block;
+  padding: 16px;
+  opacity: progress(
+    100cqi,
+    var(--_label-hidden-width, 0px),
+    var(--_label-shown-width, 1px)
+  );
+}
+
+:host .host:focus-visible > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity);
+}
+
+:host(:state(disabled)) .host {
+  opacity: var(--_container-opacity);
+}
+
+:host(:state(carousel-full-screen)) .host {
+  border-radius: 0;
+}
+
+/* Prototype P1 only: a pressed item gets wider, and its neighbours give way. */
+:host {
+  --_grow-start: 0px;
+  --_grow-end: 0px;
+  transition:
+    --_grow-start 200ms ease-out,
+    --_grow-end 200ms ease-out;
+}
+
+:host(:state(carousel-pressed)) {
+  --_grow-start: 4px;
+  --_grow-end: 4px;
+}
+
+:host(:state(carousel-before-pressed)) {
+  --_grow-end: -4px;
+}
+
+:host(:state(carousel-after-pressed)) {
+  --_grow-start: -4px;
+}
+
+/* Forced colors replace the fill and the elevation, so the item keeps an edge. */
+@media (forced-colors: active) {
+  .host {
+    border: 1px solid CanvasText;
+  }
+
+  :host(:state(disabled)) .host {
+    border-color: GrayText;
+    opacity: 1;
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_container-opacity: initial;
+    --_content-width: initial;
+    --_label-hidden-width: initial;
+    --_label-shown-width: initial;
+  }
+}

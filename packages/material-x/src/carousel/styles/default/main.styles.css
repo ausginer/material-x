@@ -1,0 +1,108 @@
+/*
+ * The host is the scroll container. In the three arranged layouts, its slot is
+ * a grid of cells of the large width, one for each item, which never move
+ * within the content. They are what snaps, and each item draws its box in
+ * its cell from the scroll position.
+ *
+ * An item that enters or leaves is cut at the inline padding, less the room of
+ * the focus indicator. A scroll container clips at its padding box, so the rest
+ * of the padding is a transparent border. Under reduced motion the items run
+ * to the host's edges, and the border has no width.
+ */
+:host {
+  --_cut: calc(
+    (
+        16px - var(--_focus-indicator-thickness) -
+          var(--_focus-indicator-outline-offset)
+      ) *
+      var(--_motion, 1)
+  );
+  --_padding: calc(16px - var(--_cut));
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-inline-width: var(--_cut);
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--_padding);
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+}
+
+:host(:focus-visible) {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+/*
+ * The cells and the padding have a size before the first arrangement. Without
+ * one, Firefox snaps to a later item and keeps it.
+ */
+slot {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--_cell-width, 100%);
+  column-gap: 8px;
+  box-sizing: border-box;
+  inline-size: max-content;
+  block-size: 100%;
+  padding-block: 8px;
+  padding-inline: var(--_padding)
+    calc(var(--_padding) + var(--_end-space, 0px) * var(--_motion, 1));
+}
+
+::slotted(*) {
+  scroll-snap-align: start;
+}
+
+/* One swipe moves one item. */
+:host(:is(:state(hero), :state(center-aligned-hero), :state(full-screen)))
+  ::slotted(*) {
+  scroll-snap-stop: always;
+}
+
+:host(:is(:state(uncontained), :state(full-screen))) {
+  --_cut: 0px;
+}
+
+:host(:state(uncontained)) {
+  scroll-snap-type: none;
+
+  /*
+   * A page gives an item its width with `inline-size` or `aspect-ratio`. The
+   * definite block size is what the ratio takes the width from.
+   */
+  ::slotted(*) {
+    aspect-ratio: 1;
+    block-size: 100%;
+  }
+
+  slot {
+    display: flex;
+    padding-inline-end: var(--_padding);
+  }
+}
+
+:host(:state(full-screen)) {
+  overflow: hidden auto;
+  overscroll-behavior: auto;
+  overscroll-behavior-block: contain;
+  scroll-padding: 0;
+  scroll-snap-type: block mandatory;
+
+  slot {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-auto-rows: 100%;
+    gap: 16px;
+    inline-size: 100%;
+    padding: 0;
+  }
+}
+
+/* Forced colors would draw the transparent border. */
+@media (forced-colors: active) {
+  :host {
+    border-color: Canvas;
+  }
+}

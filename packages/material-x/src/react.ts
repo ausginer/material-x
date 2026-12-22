@@ -76,6 +76,30 @@ import type {
   LinkCardEvents,
   LinkCardProperties,
 } from './card/link-card.ts';
+import type CarouselButtonItem from './carousel/carousel-button-item.ts';
+import type {
+  CarouselButtonItemCSSProperties,
+  CarouselButtonItemEvents,
+  CarouselButtonItemProperties,
+} from './carousel/carousel-button-item.ts';
+import type CarouselItem from './carousel/carousel-item.ts';
+import type {
+  CarouselItemCSSProperties,
+  CarouselItemEvents,
+  CarouselItemProperties,
+} from './carousel/carousel-item.ts';
+import type CarouselLinkItem from './carousel/carousel-link-item.ts';
+import type {
+  CarouselLinkItemCSSProperties,
+  CarouselLinkItemEvents,
+  CarouselLinkItemProperties,
+} from './carousel/carousel-link-item.ts';
+import type {
+  CarouselCSSProperties,
+  CarouselEvents,
+  CarouselProperties,
+} from './carousel/carousel.ts';
+import type Carousel from './carousel/carousel.ts';
 import type Checkbox from './checkbox/checkbox.ts';
 import type {
   CheckboxCSSProperties,
@@ -422,6 +446,23 @@ type ButtonCardJSX = JSXWrapper<
   ButtonCardEvents
 >;
 
+type CarouselJSX = JSXWrapper<Carousel, CarouselProperties, CarouselEvents>;
+type CarouselItemJSX = JSXWrapper<
+  CarouselItem,
+  CarouselItemProperties,
+  CarouselItemEvents
+>;
+type CarouselButtonItemJSX = JSXWrapper<
+  CarouselButtonItem,
+  CarouselButtonItemProperties,
+  CarouselButtonItemEvents
+>;
+type CarouselLinkItemJSX = JSXWrapper<
+  CarouselLinkItem,
+  CarouselLinkItemProperties,
+  CarouselLinkItemEvents
+>;
+
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
 type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
@@ -542,6 +583,10 @@ declare module 'react' {
       'mx-card': CardJSX;
       'mx-link-card': LinkCardJSX;
       'mx-button-card': ButtonCardJSX;
+      'mx-carousel': CarouselJSX;
+      'mx-carousel-item': CarouselItemJSX;
+      'mx-carousel-button-item': CarouselButtonItemJSX;
+      'mx-carousel-link-item': CarouselLinkItemJSX;
       'mx-checkbox': CheckboxJSX;
       'mx-assist-chip': AssistChipJSX;
       'mx-chip-set': ChipSetJSX;
@@ -603,6 +648,10 @@ declare module 'react' {
       CardCSSProperties,
       LinkCardCSSProperties,
       ButtonCardCSSProperties,
+      CarouselCSSProperties,
+      CarouselItemCSSProperties,
+      CarouselButtonItemCSSProperties,
+      CarouselLinkItemCSSProperties,
       CheckboxCSSProperties,
       DividerCSSProperties,
       FABCSSProperties,

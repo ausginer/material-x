@@ -1,0 +1,27 @@
+== chromium 158.0.8127.18
+width, wheel, main thread idle: scrolled 900px, 104 different frames, items off their place by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+width, wheel, main thread busy: scrolled 900px, 40 different frames, items off their place by more than 3px in 0, median 0.4px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+width, touch, main thread idle: scrolled 372px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 8px
+width, touch, main thread busy: scrolled 361px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 8px
+mask, wheel, main thread idle: scrolled 900px, 109 different frames, items off their place by more than 3px in 0, median 0.4px, greatest 0.8px; ends that move back 0, by up to 0px; gaps 8 to 9px
+mask, wheel, main thread busy: scrolled 900px, 43 different frames, items off their place by more than 3px in 0, median 0.4px, greatest 0.8px; ends that move back 0, by up to 0px; gaps 8 to 9px
+mask, touch, main thread idle: scrolled 370px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+mask, touch, main thread busy: scrolled 361px, 47 different frames, items off their place by more than 3px in 0, median 0.3px, greatest 0.7px; ends that move back 0, by up to 0px; gaps 8 to 9px
+== firefox 159.0
+width, wheel, main thread idle: scrolled 900px, 78 different frames, items off their place by more than 3px in 34, median 1.8px, greatest 7.3px; ends that move back 14, by up to 7px; gaps 8 to 10px
+0 0 0 0 7 0 0 5 6 0 2 5 6 0 1 0 5 2 0 0 6 1 4 5 0 0 2 5 6 0 1 7 5 2 0 6 7 1 1 5 6 0 2 5 6 0 1 6 5 2 0 5 7 1 4 5 0 1 6 5 2 0 6 0 0 2 5 6 0 6 4 6 0 6 1 2 2 2
+width, wheel, main thread busy: scrolled 900px, 154 different frames, items off their place by more than 3px in 47, median 1.2px, greatest 7.3px; ends that move back 52, by up to 8px; gaps 8 to 10px
+0 0 0 5 0 0 6 5 0 1 6 4 0 0 0 6 5 0 0 0 6 2 5 1 0 0 0 0 0 2 0 1 1 1 1 0 0 0 1 1 1 1 0 1 1 1 0 1 0 0 2 0 1 1 0 0 0 0 5 2 2 7 0 1 1 6 0 0 0 0 5 6 1 1 4 5 1 1 1 6 5 1 6 7 0 0 6 2 5 1 1 7 0 0 6 2 5 1 1 1 7 0 0 0 0 6 1 1 5 1 1 5 1 1 1 6 6 0 5 6 2 2 7 5 1 6 7 0 0 4 6 2 2 2 7 0 1 6 0 0 0 0 5 0 1 4 6 1 7 5 1 1 6 2
+mask, wheel, main thread idle: scrolled 900px, 77 different frames, items off their place by more than 3px in 27, median 1.3px, greatest 4.6px; ends that move back 0, by up to 0px; gaps 7 to 14px
+0 0 0 2 0 4 3 0 4 4 1 1 4 4 0 0 3 0 2 0 4 0 1 3 5 0 1 1 4 4 0 1 0 4 0 0 4 3 1 1 5 4 1 2 4 4 0 1 3 4 1 0 0 3 1 0 0 4 1 2 0 4 0 1 0 4 0 0 0 3 4 0 0 1 2 2 2
+mask, wheel, main thread busy: scrolled 900px, 157 different frames, items off their place by more than 3px in 26, median 1.2px, greatest 4.5px; ends that move back 20, by up to 3px; gaps 7 to 14px
+0 0 1 2 4 4 0 1 1 1 0 0 4 0 0 0 4 0 2 2 2 2 4 4 1 0 3 0 0 0 4 2 2 4 1 1 1 1 2 0 0 0 0 0 1 1 0 1 1 1 0 2 0 0 2 2 4 0 1 1 4 0 0 3 4 2 0 4 1 1 1 4 3 0 0 0 4 1 1 1 0 1 1 1 1 1 1 1 1 0 1 2 0 1 1 4 0 0 0 0 2 3 4 1 1 1 1 0 3 0 0 0 4 1 1 0 1 1 1 1 0 1 0 0 1 2 2 0 1 2 0 0 0 0 1 2 2 0 1 1 4 0 0 0 4 0 1 1 1 3 4 1 0 4 1 0 2
+== webkit 27.2
+width, wheel, main thread idle: scrolled 900px, 91 different frames, items off their place by more than 3px in 0, median 1.2px, greatest 2.1px; ends that move back 1, by up to 2px; gaps 8 to 10px
+0 0 0 1 1 1 0 0 2 0 0 1 2 2 1 0 1 2 0 1 0 1 1 1 1 0 2 1 2 0 2 0 1 2 0 1 0 1 1 1 1 1 2 1 2 0 1 2 1 2 0 1 0 1 1 1 0 0 1 1 2 0 1 0 1 2 0 2 0 1 1 0 1 0 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+width, wheel, main thread busy: scrolled 900px, 152 different frames, items off their place by more than 3px in 0, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+0 0 0 1 2 2 0 0 0 2 2 1 1 1 1 2 2 2 0 1 2 2 0 2 0 2 1 1 2 2 0 1 0 2 0 0 0 0 1 1 1 1 1 0 1 1 1 0 1 0 2 1 2 1 1 1 1 1 2 0 0 0 2 1 1 1 1 2 1 0 0 1 1 2 0 0 0 0 1 1 1 1 0 1 1 1 1 1 1 0 1 2 0 1 1 2 0 0 1 2 1 1 1 0 1 1 0 2 0 0 1 1 1 0 0 1 0 0 1 0 0 1 0 2 0 1 1 1 0 0 0 1 1 1 0 0 0 0 0 1 1 0 0 0 1 0 2 1 0 1 2 2
+mask, wheel, main thread idle: scrolled 900px, 79 different frames, items off their place by more than 3px in 0, median 0.6px, greatest 1.8px; ends that move back 0, by up to 0px; gaps 8 to 10px
+0 0 0 0 1 0 1 0 0 1 0 0 1 0 0 1 0 1 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 0 1 0 1 0 0 1 1 1 1 1 0 1 0 1 0 1 2 0 1 0 1 1 0 1 1 2 0 2 0 1 1 0 1 0 1 1 0 1 0 1 0 2 2 2 2
+mask, wheel, main thread busy: scrolled 900px, 161 different frames, items off their place by more than 3px in 0, median 0.7px, greatest 2.2px; ends that move back 0, by up to 0px; gaps 8 to 10px
+0 0 0 1 1 0 1 0 0 1 1 1 0 2 2 2 0 0 0 0 2 2 0 0 1 1 1 0 1 1 1 1 0 1 1 1 1 1 1 1 0 1 1 1 1 0 0 0 0 0 2 1 1 1 1 0 2 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 2 1 1 2 1 0 1 1 1 0 1 1 0 0 1 1 1 0 0 0 1 1 1 1 1 0 0 0 1 1 0 1 1 1 1 0 1 2 0 0 1 1 2 0 1 1 1 0 0 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 0 1 1 1 2 2
