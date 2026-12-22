@@ -11,7 +11,7 @@ Every edited `.ts`, `.tsx`, `.css` or `.html` file, in this order:
 1. format with `aube exec just fmt <changed files>`;
 2. lint and autofix with `aube exec just lint-fix <changed files>`;
 3. format again with `aube exec just fmt <changed files>`;
-4. confirm with `aube exec just lint <changed files>`. If an error survives, list it — do not resolve lint errors by hand; report them and continue;
+4. confirm with `aube exec just lint <changed files>`. For each error that is left, follow [the rule below](#a-lint-error-that-the-autofix-leaves);
 5. typecheck with `aube exec just typecheck` in the affected package. The root recipe checks all packages and builds their prerequisites. Ignore errors in files you did not touch, unless your change caused them.
 
 **`fmt` runs on both sides of `lint-fix` because an autofix can write unformatted text**: oxlint's `func-names` autofix turns an anonymous `function (` into `function  name(` with a double space. Step 4 reads the file after `fmt` has written last, so a lint result never comes from a state that was later rewritten.
@@ -35,6 +35,17 @@ aube exec -- eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts 
 ```
 
 Source and tooling changes owe their applicable typechecks and tests. An implementer runs them, witnesses included, in Chromium, and doesn't wait for CI's other engines; a feature proof runs Chromium and reads the other two from CI's run, as the [rule](test-architecture.md#engines-in-development-and-in-review) says. Use the component and visual-contract skills when the changed tests require them. Record a check failure and its scope; do not turn incomplete verification into acceptance.
+
+### A lint error that the autofix leaves
+
+`verify`'s `static` job runs `lint`, so a branch with a lint error can't merge (`repo:RD-211`). Repair by hand each error that your unit causes:
+
+- **Repair the code that the rule reports.** The repair keeps the behavior and the public types that the unit's contract gives. Then run steps 1 to 5 again on the file, and run again the tests and witnesses that the repair can affect.
+- **Disable the rule only where the code is right as it is and the rule can't see why.** Disable that rule alone, for the smallest range that covers the error, and give the reason in the comment after `--`.
+- **Stop and report the error when its repair needs a decision:** a change of behavior, of a public type, of a rule's configuration, or of a structure that the unit's contract or plan settles.
+- **Report an error that your unit doesn't cause, and don't repair it.** A formatting error on a file that `fmt` calls correct is reported too, as above.
+
+A repair is part of the diff, and the review reads it there. The handoff names only the errors that you report.
 
 ### Markdown
 

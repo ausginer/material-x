@@ -1,0 +1,19 @@
+# #895's row with its first part cut after </footer>, read by the implementer on 2026-12-21, on
+# repo/site-wait-paint-1 after ccb127db0, with packages/site/src as on main at 2174350cd (the ruling "After
+# #894"). Each build is the one that the row's run makes from the source. Other sessions' work shared the
+# machine. The probe is ../probes/cut-probe.ts.txt, run on the same build as the row, 5 runs, one at a time.
+
+1. The source as committed, Chromium: tests/rows/fonts.node.test.ts, the whole file.
+
+  Test Files  1 passed (1), Tests  41 passed (41)
+
+2. The source as committed, WebKit, the row alone (MX_TEST_ENGINES=webkit, -t ends.before.the.first.frame).
+
+  Tests  1 passed | 40 skipped (41), the row in 2869 ms
+  webkit / 1280px footer link: 5 of 5 paint before the rest; wait end 469..502..564, paint - wait end 171..190..318, rest - wait end 2003..2003..2005; footer read at the wait's end 5, paint after the wait's end 5
+
+3. WebKit, the row alone, with the logo's two SVGs in Page.astro replaced by text. In the built Home, the logo is
+   <a class="logo" href="/material-x/" aria-label="ydinjs"><span class="logo-name">ydin</span>js</a>
+
+  Tests  1 failed | 40 skipped (41), at the poll for the first contentful paint: "expected null not to be null"
+  webkit / 1280px footer link: 5 without a reading, 5 of them with no paint 15 s after DOMContentLoaded

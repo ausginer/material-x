@@ -1,0 +1,55 @@
+The witnesses of #904's repair, on Linux, in Playwright's engines, on the working tree of the repair on d2d9a95ae.
+Each mutation is one edit of the repaired files, taken out again. The group is "mx-menu and focus that leaves an item".
+
+== repaired: entered-value, form-state-restore and menu.browser.test.ts, Chromium
+ Test Files  3 passed (3)
+      Tests  142 passed | 2 skipped (144)
+
+== the same, Firefox
+ Test Files  3 passed (3)
+      Tests  142 passed | 2 skipped (144)
+
+== the same, WebKit
+ Test Files  3 passed (3)
+      Tests  142 passed | 2 skipped (144)
+
+== property 1: keysToEndOf gives no key, so nothing stands in the place of End. entered-value and form-state-restore, WebKit
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 363ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 228ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 225ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 191ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 230ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 176ms
+ × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 470ms
+ × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 330ms
+AssertionError: expected { value: 'bc', formValue: 'bc', …(2) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bc' to be 'Adabc' // Object.is equality
+AssertionError: expected 'bc' to be 'Adabc' // Object.is equality
+AssertionError: expected { value: 'bcAda', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'bc', 'bc' ] to deeply equal [ 'Adabc', 'Adabc' ]
+AssertionError: expected [ 'bcAda', 'bcAda' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  8 failed | 45 passed (53)
+
+== property 2: TAB is Option-Tab ('{Alt>}{Tab}{/Alt}'). The group, WebKit
+ Test Files  1 passed (1)
+      Tests  18 passed | 73 skipped (91)
+
+== property 2: the same, and onTab answers every key. The group, WebKit
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:556 > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it 313ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:684 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 226ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:703 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 505ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:734 > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab 202ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed | 73 skipped (91)
+
+== property 3: the condition names Chromium in the place of Safari. The group, Chromium
+ ↓ |browser (chromium)| tests/menu/menu.browser.test.ts:620 > mx-menu and focus that leaves an item > should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871) 53ms [the driver has no key named Meta]
+ Test Files  1 passed (1)
+      Tests  17 passed | 74 skipped (91)

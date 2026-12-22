@@ -1,0 +1,73 @@
+Readings of the probes (../probes/local-probes.txt) at 2174350cd, on Linux, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 (build 2388).
+
+== option-tab, WebKit
+× |browser/material-x/webkit (webkit)| tests/menu/zz-alt.browser.test.ts:541 > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it 825ms
+× |browser/material-x/webkit (webkit)| tests/menu/zz-alt.browser.test.ts:664 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 1123ms
+× |browser/material-x/webkit (webkit)| tests/menu/zz-alt.browser.test.ts:683 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 1189ms
+× |browser/material-x/webkit (webkit)| tests/menu/zz-alt.browser.test.ts:714 > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab 502ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+Test Files  1 failed (1)
+Tests  4 failed | 14 passed | 73 skipped (91)
+
+== option-tab-only, WebKit
+Test Files  1 passed (1)
+Tests  18 passed | 73 skipped (91)
+
+== no-end-entered-value and no-end-form-state-restore, WebKit
+× |browser/material-x/webkit (webkit)| tests/zz-entered.browser.test.ts:146 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 616ms
+× |browser/material-x/webkit (webkit)| tests/zz-entered.browser.test.ts:163 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 432ms
+× |browser/material-x/webkit (webkit)| tests/zz-entered.browser.test.ts:171 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 477ms
+× |browser/material-x/webkit (webkit)| tests/zz-entered.browser.test.ts:146 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 298ms
+× |browser/material-x/webkit (webkit)| tests/zz-entered.browser.test.ts:163 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 289ms
+× |browser/material-x/webkit (webkit)| tests/zz-entered.browser.test.ts:171 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 289ms
+× |browser/material-x/webkit (webkit)| tests/zz-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 624ms
+× |browser/material-x/webkit (webkit)| tests/zz-restore.browser.test.ts:259 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 401ms
+AssertionError: expected { value: 'bc', formValue: 'bc', …(2) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bc' to be 'Adabc' // Object.is equality
+AssertionError: expected { value: 'bcAda', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'bc', 'bc' ] to deeply equal [ 'Adabc', 'Adabc' ]
+AssertionError: expected [ 'bcAda', 'bcAda' ] to deeply equal [ 'Adabc', 'Adabc' ]
+Test Files  2 failed (2)
+Tests  8 failed | 45 passed (53)
+
+== manual-popover, WebKit
+× |browser/material-x/webkit (webkit)| tests/tooltip/zz-manual.browser.test.ts:289 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error 311ms
+AssertionError: expected { before: [ …(2) ], …(3) } to deeply equal { before: [ …(2) ], …(3) }
+Test Files  1 failed (1)
+Tests  1 failed | 2 passed | 55 skipped (58)
+
+== zoomed-numbers, WebKit: the view's top, height and bottom, and the window's height, in px
+PROBE [12,720,732,720]
+× |browser/material-x/webkit (webkit)| tests/search/zz-old-webkit.browser.test.ts:715 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results 351ms
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+Test Files  1 failed (1)
+Tests  1 failed | 3 passed | 55 skipped (59)
+
+== candidate-height, chromium, search-view-window.browser.test.ts
+Test Files  1 passed (1)
+Tests  59 passed (59)
+
+== candidate-height, firefox, search-view-window.browser.test.ts
+Test Files  1 passed (1)
+Tests  59 passed (59)
+
+== candidate-height, webkit, search-view-window.browser.test.ts
+Test Files  1 passed (1)
+Tests  59 passed (59)
+
+== candidate-height in main.styles.css, chromium, search-view.spec.browser.test.ts
+× |spec/material-x (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll 358ms
+× |spec/material-x (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll 133ms
+AssertionError: expected [ 479.984375, true, 'auto' ] to deeply equal [ 480, true, 'auto' ]
+Test Files  1 failed (1)
+Tests  2 failed | 116 passed (118)
+
+== candidate-height in main.styles.css, firefox, search-view.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  118 passed (118)
+
+== candidate-height in main.styles.css, webkit, search-view.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  117 passed | 1 skipped (118)

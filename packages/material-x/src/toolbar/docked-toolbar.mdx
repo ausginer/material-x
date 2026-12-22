@@ -38,7 +38,7 @@ function update() {
 }
 medium.addEventListener('change', update);
 update();`;
-export const keyActionSnippet = `mx-docked-toolbar > .key {
+export const keyActionSnippet = `mx-docked-toolbar > .key::part(impl) {
   margin-inline: auto;
 }`;
 export const roundedSnippet = `mx-docked-toolbar {
@@ -98,7 +98,7 @@ The toolbar is as wide as its containing block, and doesn't position itself. The
 
 <Source code={arrangementSnippet} language="js" />
 
-- A key action in the middle, with the others at the edges, is the page's CSS:
+- A key action in the middle, with the others at the edges, is the page's CSS. The host of a button or an icon button has no box, so the page gives the margin to the `impl` part of the one with the class `key`:
 
 <Source code={keyActionSnippet} language="css" />
 

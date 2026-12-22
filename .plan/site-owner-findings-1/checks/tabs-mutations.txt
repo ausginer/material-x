@@ -1,0 +1,144 @@
+# #852's witness (CC4 in packages/site/tests/rows/components.node.test.ts) against each mutation
+# Read 2026-12-20 on repo/site-tabs-1 from c246f4efe with the unit's uncommitted work, by the implementer.
+# Each run: MX_TEST_ENGINES=<engines> aube exec vitest run -c vitest.config.ts tests/rows/components.node.test.ts -t CC4
+# in packages/site, after the global setup's fresh build. "Tests N" is the count of failed rows; |rows| is Chromium.
+# The mutations are in ../probes/tabs-mutations.js.txt.
+
+## Baseline, the first 17 rows
+M0 baseline [chromium,firefox,webkit] Tests  51 passed | 378 skipped (429)
+
+## First pass
+M1 no min-block-size (hide only) [chromium] Tests 2 failed
+  |rows| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows| should show the section of the address that Back and Forward return to, with the tabs in place
+M2 the link scrolls [chromium] Tests 4 failed
+  |rows| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows| should show the section of the address that Back and Forward return to, with the tabs in place
+  |rows| should show the section of a pressed tab with the script held
+  |rows| should show the section of a pressed tab with the script refused
+M3 aria-current stays [chromium] Tests 12 failed
+  |rows| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows| should show the section of the address that Back and Forward return to, with the tabs in place
+  |rows| should show the section of a tab opened in a new browser tab
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script served
+  |rows| should show the section that holds the element of an address changed on the page, with the tabs and the element in the window
+  |rows| should show the section of a pressed tab with the script held
+  |rows| should show the section of a pressed tab with the script refused
+M4 no Back/Forward [chromium] Tests 3 failed
+  |rows| should show the section of the address that Back and Forward return to, with the tabs in place
+  |rows| should keep the playground's subject, controls and code after a change, another tab and Back
+  |rows| should show the section that holds the element of an address changed on the page, with the tabs and the element in the window
+M5 modifier presses held too [chromium] Tests 1 failed
+  |rows| should show the section of a tab opened in a new browser tab
+M6 restored scroll on Back [chromium] Tests 1 failed
+  |rows| should show the section of the address that Back and Forward return to, with the tabs in place
+M7 :target alone [chromium,firefox,webkit] Tests 25 failed
+  |rows/firefox| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows/firefox| should show the section of a pressed tab with the script held
+  |rows/firefox| should show the section of a pressed tab with the script refused
+  |rows/firefox| should draw the instances of Variants after a press as on a load of #variants
+  |rows/webkit| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows/webkit| should show the section of the address that Back and Forward return to, with the tabs in place
+  |rows/webkit| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows/webkit| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows/webkit| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows/webkit| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script refused
+  |rows/webkit| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows/webkit| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script served
+  |rows/webkit| should show the section of a pressed tab with the script held
+  |rows/webkit| should show the section of a pressed tab with the script refused
+  |rows/webkit| should draw the instances of Variants after a press as on a load of #variants
+  |rows| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script served
+  |rows| should show the section of a pressed tab with the script held
+  |rows| should show the section of a pressed tab with the script refused
+  |rows| should draw the instances of Variants after a press as on a load of #variants
+M8 first section while loading [chromium] Tests  17 passed | 126 skipped (143)
+
+M9 no scroll on load [chromium] Tests 2 failed
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+M10 no scroll on an address change [chromium] Tests  17 passed | 126 skipped (143)
+
+M11 playground rebuilt on a change [chromium] Tests  17 passed | 126 skipped (143)
+
+M12 shown section styled by :target [chromium] Tests 1 failed
+  |rows| should draw the instances of Variants after a press as on a load of #variants
+M13 hidden always (no media query) [chromium] Tests 2 failed
+  |rows| should show every section in order with scripts disabled, and a tab should lead to its section
+  |rows| should show every section in order in print
+M14 the entry runs it [chromium] Tests 8 failed
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script served
+  |rows| should show the section of a pressed tab with the script held
+  |rows| should show the section of a pressed tab with the script refused
+
+## M10 in Firefox and WebKit
+M10 no scroll on an address change [firefox,webkit] Tests 2 failed
+  |rows/firefox| should show the section that holds the element of an address changed on the page, with the tabs and the element in the window
+  |rows/webkit| should show the section that holds the element of an address changed on the page, with the tabs and the element in the window
+
+## Second pass, with the two rows of a page that arrives in parts, and refused loads
+B1 baseline [chromium,firefox,webkit] Tests  57 passed | 378 skipped (435)
+
+M7b a load relies on :target alone [chromium,firefox,webkit] Tests 18 failed
+  |rows/firefox| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows/firefox| should draw no other section while the page of #accessibility-title arrives in parts, with the script held
+  |rows/webkit| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows/webkit| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows/webkit| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows/webkit| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script refused
+  |rows/webkit| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows/webkit| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script served
+  |rows/webkit| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows/webkit| should draw no other section while the page of #accessibility-title arrives in parts, with the script held
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script served
+  |rows| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows| should draw no other section while the page of #accessibility-title arrives in parts, with the script held
+M8 first section while loading [chromium,firefox,webkit] Tests 7 failed
+  |rows/firefox| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows/firefox| should draw no other section while the page of #accessibility-title arrives in parts, with the script held
+  |rows/webkit| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows/webkit| should draw no other section while the page of #accessibility-title arrives in parts, with the script held
+  |rows| should draw only the section of #accessibility-title on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows| should draw no other section while the page of #accessibility-title arrives in parts, with the script held
+M11b a switch restores the instance as built [chromium] Tests 1 failed
+  |rows| should keep the playground's subject, controls and code after a change, another tab and Back
+
+## Property 8: [name].astro writes no Tokens section ({false && tokenTables.length > 0 && (…)
+M15 the HTML leaves out Tokens [chromium] Tests 11 failed
+  |rows| should link its tabs to the page's sections in order, without tabs for sections a page leaves out
+  |rows| should show the section of each pressed tab in place of the other one, with its address, from a scrolled page
+  |rows| should show the section of the address that Back and Forward return to, with the tabs in place
+  |rows| should show the section of a tab opened in a new browser tab
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script held
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script refused
+  |rows| should draw only the section of #tokens on a load, with the tabs and its start in the window, with the script served
+  |rows| should draw no other section while the page of #tokens arrives in parts, with the script held
+  |rows| should show the section of a pressed tab with the script held
+  |rows| should show the section of a pressed tab with the script refused
+  |rows| should show every section in order with scripts disabled, and a tab should lead to its section
+
+## Final, after the last edit of section-bar.ts (a rewrite of the same rule, and of the current tab's choice)
+CC4 [firefox,webkit] Tests  38 passed | 252 skipped (290)
+Whole suite [chromium] Test Files  19 passed (19), Tests  678 passed (678)

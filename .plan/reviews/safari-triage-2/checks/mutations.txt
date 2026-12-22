@@ -1,0 +1,317 @@
+The feature proof of #904's repair, at 1d7c9bb90, on Linux, in Playwright's engines, one run at a time. The machine was shared with other slots' runs.
+Each mutation is one edit of ../probes/mutate.ts.txt, taken out again. The group is "mx-menu and focus that leaves an item" of menu.browser.test.ts.
+no-keys and one-key-short ran entered-value and form-state-restore. The others ran the group. unmutated ran the three files. probe is ../probes/keys-to-end.browser.test.ts.txt.
+
+== unmutated, chromium
+ ↓ |browser (chromium)| tests/menu/menu.browser.test.ts:1297 > mx-menu placement > ltr in a page that is rtl > should read Firefox’s misplaced menu (#769)
+ ↓ |browser (chromium)| tests/menu/menu.browser.test.ts:1297 > mx-menu placement > rtl in a page that is ltr > should read Firefox’s misplaced menu (#769)
+ Test Files  3 passed (3)
+      Tests  142 passed | 2 skipped (144)
+
+== probe, chromium
+PROBE input first focus [0,0]
+PROBE textarea first focus [0,0]
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+
+== probe, firefox
+PROBE input first focus [0,0]
+PROBE textarea first focus [0,0]
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+
+== probe, webkit
+PROBE input first focus [0,3]
+PROBE textarea first focus [0,0]
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+
+== no-keys, chromium
+ × |browser (chromium)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 429ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 315ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 310ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 259ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 203ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 236ms
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 473ms
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 416ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:194 > a prerendered text field emptied before its upgrade (#778) > should stay empty after the upgrade 306ms
+AssertionError: expected { value: 'bcAda', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'Ada', true, 'Ada' ] to deeply equal [ '', false, '' ]
+AssertionError: expected [ 'bcAda', 'bcAda' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  9 failed | 44 passed (53)
+
+== no-keys, firefox
+ × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 1158ms
+ × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 806ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 503ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 523ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 424ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 333ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 423ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 546ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:194 > a prerendered text field emptied before its upgrade (#778) > should stay empty after the upgrade 485ms
+AssertionError: expected { value: 'bcAda', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'Ada', true, 'Ada' ] to deeply equal [ '', false, '' ]
+AssertionError: expected [ 'bcAda', 'bcAda' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  9 failed | 44 passed (53)
+
+== no-keys, webkit
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 368ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 255ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 307ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 233ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 186ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 183ms
+ × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 504ms
+ × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 387ms
+AssertionError: expected { value: 'bc', formValue: 'bc', …(2) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bc' to be 'Adabc' // Object.is equality
+AssertionError: expected 'bc' to be 'Adabc' // Object.is equality
+AssertionError: expected { value: 'bcAda', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected 'bcAda' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'bc', 'bc' ] to deeply equal [ 'Adabc', 'Adabc' ]
+AssertionError: expected [ 'bcAda', 'bcAda' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  8 failed | 45 passed (53)
+
+== one-key-short, chromium
+ × |browser (chromium)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 345ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 263ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 265ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 222ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 252ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 266ms
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 462ms
+ × |browser (chromium)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 371ms
+ × |browser (chromium)| tests/entered-value.browser.test.ts:194 > a prerendered text field emptied before its upgrade (#778) > should stay empty after the upgrade 257ms
+AssertionError: expected { value: 'Adbca', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'Adbca' to be 'Adabc' // Object.is equality
+AssertionError: expected 'Adbca' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'a', true, 'a' ] to deeply equal [ '', false, '' ]
+AssertionError: expected [ 'Adbca', 'Adbca' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  9 failed | 44 passed (53)
+
+== one-key-short, firefox
+ × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore 1082ms
+ × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 813ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 499ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it 763ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 623ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 379ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 436ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 612ms
+ × |browser/firefox (firefox)| tests/entered-value.browser.test.ts:194 > a prerendered text field emptied before its upgrade (#778) > should stay empty after the upgrade 528ms
+AssertionError: expected { value: 'Adbca', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'Adbca' to be 'Adabc' // Object.is equality
+AssertionError: expected 'Adbca' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'a', true, 'a' ] to deeply equal [ '', false, '' ]
+AssertionError: expected [ 'Adbca', 'Adbca' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  9 failed | 44 passed (53)
+
+== one-key-short, webkit
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:147 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event 348ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:164 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it 248ms
+ × |browser/webkit (webkit)| tests/entered-value.browser.test.ts:172 > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute 180ms
+ × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:264 > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore 406ms
+AssertionError: expected { value: 'Adbca', …(3) } to strictly equal { value: 'Adabc', …(3) }
+AssertionError: expected 'Adbca' to be 'Adabc' // Object.is equality
+AssertionError: expected 'Adbca' to be 'Adabc' // Object.is equality
+AssertionError: expected [ 'Adbca', 'Adbca' ] to deeply equal [ 'Adabc', 'Adabc' ]
+ Test Files  2 failed (2)
+      Tests  4 failed | 49 passed (53)
+
+== option-tab, chromium
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:519 > mx-menu and focus that leaves an item > should close on Shift+Tab to its button, which keeps focus 350ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:528 > mx-menu and focus that leaves an item > should close on Tab from slotted content to an element outside it 155ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:538 > mx-menu and focus that leaves an item > should stay open on Tab from an item to slotted content 215ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:595 > mx-menu and focus that leaves an item > should close on Tab from an item into a frame, which keeps focus 157ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:647 > mx-menu and focus that leaves an item > should close on Tab from an item when nothing follows its button 140ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:658 > mx-menu and focus that leaves an item > should open on a press on its button after Tab moved focus out, and close on the next 273ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:672 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 158ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:684 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 289ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:703 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 306ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:722 > mx-menu and focus that leaves an item > should close on Tab to slotted content whose focusin listener moves focus out of it 147ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <iframe …(1)></iframe> ]
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ false, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ false, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  10 failed | 8 passed | 73 skipped (91)
+
+== option-tab, firefox
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:519 > mx-menu and focus that leaves an item > should close on Shift+Tab to its button, which keeps focus 447ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:528 > mx-menu and focus that leaves an item > should close on Tab from slotted content to an element outside it 401ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:538 > mx-menu and focus that leaves an item > should stay open on Tab from an item to slotted content 347ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:595 > mx-menu and focus that leaves an item > should close on Tab from an item into a frame, which keeps focus 252ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:647 > mx-menu and focus that leaves an item > should close on Tab from an item when nothing follows its button 160ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:658 > mx-menu and focus that leaves an item > should open on a press on its button after Tab moved focus out, and close on the next 510ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:672 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 365ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:684 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 376ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:703 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 267ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:722 > mx-menu and focus that leaves an item > should close on Tab to slotted content whose focusin listener moves focus out of it 329ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <iframe …(1)></iframe> ]
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ false, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ false, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  10 failed | 8 passed | 73 skipped (91)
+
+== option-tab, webkit
+ Test Files  1 passed (1)
+      Tests  18 passed | 73 skipped (91)
+
+== option-tab-every-key, chromium
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:517 > mx-menu and focus that leaves an item > should close on Shift+Tab to its button, which keeps focus 382ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:526 > mx-menu and focus that leaves an item > should close on Tab from slotted content to an element outside it 137ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:536 > mx-menu and focus that leaves an item > should stay open on Tab from an item to slotted content 166ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:593 > mx-menu and focus that leaves an item > should close on Tab from an item into a frame, which keeps focus 156ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:645 > mx-menu and focus that leaves an item > should close on Tab from an item when nothing follows its button 142ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:656 > mx-menu and focus that leaves an item > should open on a press on its button after Tab moved focus out, and close on the next 312ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:670 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 173ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:682 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 323ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:701 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 317ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:720 > mx-menu and focus that leaves an item > should close on Tab to slotted content whose focusin listener moves focus out of it 140ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <iframe …(1)></iframe> ]
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  10 failed | 8 passed | 73 skipped (91)
+
+== option-tab-every-key, firefox
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:517 > mx-menu and focus that leaves an item > should close on Shift+Tab to its button, which keeps focus 558ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:526 > mx-menu and focus that leaves an item > should close on Tab from slotted content to an element outside it 353ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:536 > mx-menu and focus that leaves an item > should stay open on Tab from an item to slotted content 317ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:593 > mx-menu and focus that leaves an item > should close on Tab from an item into a frame, which keeps focus 252ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:645 > mx-menu and focus that leaves an item > should close on Tab from an item when nothing follows its button 175ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:656 > mx-menu and focus that leaves an item > should open on a press on its button after Tab moved focus out, and close on the next 356ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:670 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 311ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:682 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 448ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:701 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 280ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:720 > mx-menu and focus that leaves an item > should close on Tab to slotted content whose focusin listener moves focus out of it 263ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <iframe …(1)></iframe> ]
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  10 failed | 8 passed | 73 skipped (91)
+
+== option-tab-every-key, webkit
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:554 > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it 316ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:682 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 204ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:701 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 267ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:732 > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab 206ms
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed | 73 skipped (91)
+
+== no-answer, chromium
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:556 > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it 305ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:577 > mx-menu and focus that leaves an item > should close on a press on its button after a Tab that the page cancels 234ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:672 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 171ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:684 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 322ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:703 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 319ms
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:734 > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab 172ms
+AssertionError: expected [ true, <button></button> ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], false ] to deeply equal [ [ true, …(1) ], false ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ true, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  6 failed | 12 passed | 73 skipped (91)
+
+== no-answer, firefox
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:556 > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it 277ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:577 > mx-menu and focus that leaves an item > should close on a press on its button after a Tab that the page cancels 536ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:672 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 197ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:684 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 380ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:703 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 397ms
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:734 > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab 178ms
+AssertionError: expected [ true, <button></button> ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], false ] to deeply equal [ [ true, …(1) ], false ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ true, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  6 failed | 12 passed | 73 skipped (91)
+
+== no-answer, webkit
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:556 > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it 276ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:577 > mx-menu and focus that leaves an item > should close on a press on its button after a Tab that the page cancels 203ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:672 > mx-menu and focus that leaves an item > should close on Tab after a listener moves focus to the last button of its slotted content 146ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:684 > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next 200ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:703 > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next 201ms
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:734 > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab 135ms
+AssertionError: expected [ true, <button></button> ] to deeply equal [ true, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], false ] to deeply equal [ [ true, …(1) ], false ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ false, <button></button> ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ [ true, <button></button> ], …(1) ] to deeply equal [ [ false, <button></button> ], …(1) ]
+AssertionError: expected [ true, <button></button> ] to deeply equal [ true, <button></button> ]
+ Test Files  1 failed (1)
+      Tests  6 failed | 12 passed | 73 skipped (91)
+
+== skip-chromium, chromium
+ ↓ |browser (chromium)| tests/menu/menu.browser.test.ts:620 > mx-menu and focus that leaves an item > should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871) 52ms [the driver has no key named Meta]
+ Test Files  1 passed (1)
+      Tests  17 passed | 74 skipped (91)
+
+== skip-firefox, firefox
+ ↓ |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:620 > mx-menu and focus that leaves an item > should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871) 73ms [the driver has no key named Meta]
+ Test Files  1 passed (1)
+      Tests  17 passed | 74 skipped (91)
+
+== skip-webkit, webkit
+ ↓ |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:620 > mx-menu and focus that leaves an item > should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871) 49ms [the driver has no key named Meta]
+ Test Files  1 passed (1)
+      Tests  17 passed | 74 skipped (91)
+
+== verify run 50856950334 on 1d7c9bb90, concluded success: the affected files in each engine's job
+✓  browser/material-x (chromium)  tests/menu/menu.browser.test.ts (91 tests | 2 skipped) 13854ms
+✓  browser/material-x (chromium)  tests/form-state-restore.browser.test.ts (21 tests) 7118ms
+✓  browser/material-x (chromium)  tests/entered-value.browser.test.ts (32 tests) 6465ms
+✓  browser/material-x/firefox (firefox)  tests/menu/menu.browser.test.ts (91 tests | 2 skipped) 12938ms
+✓  browser/material-x/firefox (firefox)  tests/form-state-restore.browser.test.ts (21 tests) 7130ms
+✓  browser/material-x/firefox (firefox)  tests/entered-value.browser.test.ts (32 tests) 6237ms
+✓  browser/material-x/webkit (webkit)  tests/menu/menu.browser.test.ts (91 tests | 2 skipped) 13016ms
+✓  browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts (21 tests) 7228ms
+✓  browser/material-x/webkit (webkit)  tests/entered-value.browser.test.ts (32 tests) 6529ms

@@ -1,0 +1,57 @@
+// Run as a module at the repository's root, after a build of core and
+// material-x, with Storybook on port 6116:
+//   node <this file> <directory for the images> docked-toolbar--docs
+import { chromium, firefox, webkit } from 'playwright';
+import { rolldown } from 'rolldown';
+import { execFileSync } from 'node:child_process';
+const SB='http://127.0.0.1:6116', SHOTS=process.argv[2];
+const mods=['toolbar/docked-toolbar','button/button','button/icon-button','button/link-icon-button','button/link-button','button/switch-icon-button','button/switch-button','button/split-button','icon/icon'];
+const bundle=await rolldown({input:'\0e',plugins:[{name:'e',resolveId:i=>i==='\0e'?i:null,load:i=>i==='\0e'?mods.map(m=>"import '"+process.cwd()+"/packages/material-x/"+m+".js';").join('\n'):null}]});
+const {output:[{code}]}=await bundle.generate({format:'esm'});
+const OLD=/keyActionSnippet = .([^\x60]*)\x60/.exec(execFileSync('git',['show','7183c64d7:packages/material-x/src/toolbar/docked-toolbar.mdx'],{encoding:'utf8'}))[1];
+// The rule as the rendered page shows it: the text of its code block.
+let shown;
+{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1280,height:900}});
+  const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
+  await p.goto(SB+'/iframe.html?viewMode=docs&id='+process.argv[3]);
+  await p.locator('#arrangement').waitFor({timeout:90000});
+  const pre=p.locator('pre',{hasText:'.key'}); await pre.first().waitFor({timeout:60000});
+  console.log('code blocks with .key:',await pre.count()); shown=await pre.first().innerText();
+  console.log('rendered rule:',JSON.stringify(shown));
+  const li=p.locator('li',{hasText:'A key action in the middle'}); console.log('rendered sentence:',await li.innerText());
+  console.log('page errors:',JSON.stringify(errs));
+  await li.scrollIntoViewIfNeeded(); await p.screenshot({path:SHOTS+'/docs.png'}); await b.close(); }
+const ib=(i,a='')=>'<mx-icon-button '+a+' aria-label="'+i+'"><mx-icon>x</mx-icon></mx-icon-button>';
+const K='class="key"';
+const keys={
+ 'mx-icon-button':ib(3,K), 'mx-button':'<mx-button '+K+'>Reply</mx-button>',
+ 'mx-icon-button filled large':ib(3,K+' color="filled" size="large"'),
+ 'mx-button long':'<mx-button '+K+' size="medium">Reply to everyone</mx-button>',
+ 'mx-link-icon-button':'<mx-link-icon-button '+K+' href="#" aria-label="3"><mx-icon>x</mx-icon></mx-link-icon-button>',
+ 'mx-link-button':'<mx-link-button '+K+' href="#">Reply</mx-link-button>',
+ 'mx-switch-icon-button':'<mx-switch-icon-button '+K+' aria-label="3"><mx-icon>x</mx-icon></mx-switch-icon-button>',
+ 'mx-switch-button':'<mx-switch-button '+K+'>Reply</mx-switch-button>'};
+const five=k=>[ib(1),ib(2),k,ib(4),ib(5)].join('');
+const cases=[];
+for(const arr of ['', 'arrangement="spaced"','arrangement="centered"']) for(const [n,k] of Object.entries(keys)){
+  cases.push([n,arr,1280,'shown',five(k)]);
+  if(n==='mx-icon-button'||n==='mx-button') cases.push([n,arr,1280,'old',five(k)],[n,arr,1280,'none',five(k)]);
+}
+for(const arr of ['','arrangement="centered"']) for(const w of [600,412,360,320,280]) for(const r of ['none','shown']) cases.push(['mx-icon-button',arr,w,r,five(keys['mx-icon-button'])]);
+cases.push(['3 before, 1 after','',1280,'shown',[ib(1),ib(2),ib(3),ib(4,K),ib(5)].join('')]);
+for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+  const b=await engine.launch(); console.log('== '+name+' '+b.version());
+  for(const [n,arr,w,r,html] of cases){
+    const p=await b.newPage({viewport:{width:w,height:400}});
+    const css=r==='shown'?shown:r==='old'?OLD:'';
+    await p.setContent('<!doctype html><style>body{margin:0}'+css+'</style><mx-docked-toolbar aria-label="Actions" '+arr+'>'+html+'</mx-docked-toolbar>');
+    await p.addScriptTag({type:'module',content:code});
+    await p.waitForFunction(()=>[...document.querySelectorAll('mx-docked-toolbar, mx-docked-toolbar > *')].every(e=>e.matches(':defined')));
+    await p.waitForTimeout(150);
+    const x=await p.evaluate(()=>{const t=document.querySelector('mx-docked-toolbar');return {o:t.scrollWidth-t.clientWidth,b:[...t.children].map(e=>{const q=e.shadowRoot.querySelector('[part~=impl]').getBoundingClientRect();return [q.left,q.right].map(v=>Math.round(v*100)/100)})}});
+    console.log([n,arr||'omitted',w,r].join(' | ')+': centres '+x.b.map(q=>Math.round((q[0]+q[1])*50)/100).join(' ')+' ; edges '+x.b.map(q=>q.join('-')).join(' ')+(x.o?' ; overflow '+x.o:''));
+    if(name==='chromium'&&w===1280&&n==='mx-button'&&r!=='none') await p.screenshot({path:SHOTS+'/tb-'+r+'-'+(arr.includes('cent')?'centered':'spaced')+'.png',clip:{x:0,y:0,width:1280,height:70}});
+    await p.close();
+  }
+  await b.close();
+}

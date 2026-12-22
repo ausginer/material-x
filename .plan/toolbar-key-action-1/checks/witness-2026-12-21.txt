@@ -1,0 +1,73 @@
+#912 r0, property 1: the key-action example of docked-toolbar.mdx, read on
+2026-12-21 on material-x/toolbar-key-action-1, from main eb362e4f8, with
+material-x's build at that commit (probes/key-action.mjs.txt), in Playwright's
+pinned Chromium, Firefox and WebKit.
+
+A window 1280px wide, an mx-docked-toolbar with five items, the third with
+class="key". Each line gives the centre and the width of each item's box, its
+part "impl", in px, in the items' order. The rules are read from the page's
+keyActionSnippet: "before" is the one at 7183c64d7, "after" this branch's, and
+"none" is no rule.
+
+Result: "before" gives the same centres as "none" in every case, so the witness
+fails with it. "after" puts the key action's centre at 640px (within 0.02px),
+the first two items at 40 and 92 (spaced) or 40 and 120 (centered), and the
+last two mirrored. The space between two items on one side is the
+arrangement's own: 4px or 32px between their 48px targets. Right-to-left text
+mirrors the order. It is an extra reading, which the property doesn't ask for.
+
+The issue's table has other centres (28, 56 and 28, 84), which fit boxes 24px
+wide. An mx-icon-button's box is 40px wide here, so the numbers differ and the
+conclusions are the same.
+
+== chromium 158.0.8127.18
+key mx-icon-button, spaced, none, ltr: centres 40 340 640 940 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, before, ltr: centres 40 340 640 940 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, after, ltr: centres 40 92 640 1188 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, after, rtl: centres 1240 1188 640 92 40 | widths 40 40 40 40 40
+key mx-icon-button, centered, none, ltr: centres 480 560 640 720 800 | widths 40 40 40 40 40
+key mx-icon-button, centered, before, ltr: centres 480 560 640 720 800 | widths 40 40 40 40 40
+key mx-icon-button, centered, after, ltr: centres 40 120 640 1160 1240 | widths 40 40 40 40 40
+key mx-icon-button, centered, after, rtl: centres 1240 1160 640 120 40 | widths 40 40 40 40 40
+key mx-button, spaced, none, ltr: centres 40 335.52 640.01 944.48 1240 | widths 40 40 65.95 40 40
+key mx-button, spaced, before, ltr: centres 40 335.52 640.01 944.48 1240 | widths 40 40 65.95 40 40
+key mx-button, spaced, after, ltr: centres 40 92 640.01 1188 1240 | widths 40 40 65.95 40 40
+key mx-button, spaced, after, rtl: centres 1240 1188 639.99 92 40 | widths 40 40 65.95 40 40
+key mx-button, centered, none, ltr: centres 471.02 551.02 639.99 728.97 808.97 | widths 40 40 65.95 40 40
+key mx-button, centered, before, ltr: centres 471.02 551.02 639.99 728.97 808.97 | widths 40 40 65.95 40 40
+key mx-button, centered, after, ltr: centres 40 120 640.01 1160 1240 | widths 40 40 65.95 40 40
+key mx-button, centered, after, rtl: centres 1240 1160 639.99 120 40 | widths 40 40 65.95 40 40
+== firefox 159.0
+key mx-icon-button, spaced, none, ltr: centres 40 340 640 940 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, before, ltr: centres 40 340 640 940 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, after, ltr: centres 40 92 640 1188 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, after, rtl: centres 1240 1188 640 92 40 | widths 40 40 40 40 40
+key mx-icon-button, centered, none, ltr: centres 480 560 640 720 800 | widths 40 40 40 40 40
+key mx-icon-button, centered, before, ltr: centres 480 560 640 720 800 | widths 40 40 40 40 40
+key mx-icon-button, centered, after, ltr: centres 40 120 640 1160 1240 | widths 40 40 40 40 40
+key mx-icon-button, centered, after, rtl: centres 1240 1160 640 120 40 | widths 40 40 40 40 40
+key mx-button, spaced, none, ltr: centres 40 335.62 639.98 944.37 1240 | widths 40 40 65.5 40 40
+key mx-button, spaced, before, ltr: centres 40 335.62 639.98 944.37 1240 | widths 40 40 65.5 40 40
+key mx-button, spaced, after, ltr: centres 40 92 640 1188 1240 | widths 40 40 65.5 40 40
+key mx-button, spaced, after, rtl: centres 1240 1188 640 92 40 | widths 40 40 65.5 40 40
+key mx-button, centered, none, ltr: centres 471.25 551.25 640 728.75 808.75 | widths 40 40 65.5 40 40
+key mx-button, centered, before, ltr: centres 471.25 551.25 640 728.75 808.75 | widths 40 40 65.5 40 40
+key mx-button, centered, after, ltr: centres 40 120 640 1160 1240 | widths 40 40 65.5 40 40
+key mx-button, centered, after, rtl: centres 1240 1160 640 120 40 | widths 40 40 65.5 40 40
+== webkit 27.2
+key mx-icon-button, spaced, none, ltr: centres 40 340 640 940 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, before, ltr: centres 40 340 640 940 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, after, ltr: centres 40 92 640 1188 1240 | widths 40 40 40 40 40
+key mx-icon-button, spaced, after, rtl: centres 1240 1188 640 92 40 | widths 40 40 40 40 40
+key mx-icon-button, centered, none, ltr: centres 480 560 640 720 800 | widths 40 40 40 40 40
+key mx-icon-button, centered, before, ltr: centres 480 560 640 720 800 | widths 40 40 40 40 40
+key mx-icon-button, centered, after, ltr: centres 40 120 640 1160 1240 | widths 40 40 40 40 40
+key mx-icon-button, centered, after, rtl: centres 1240 1160 640 120 40 | widths 40 40 40 40 40
+key mx-button, spaced, none, ltr: centres 40 335.63 640 944.38 1240 | widths 40 40 65.5 40 40
+key mx-button, spaced, before, ltr: centres 40 335.63 640 944.38 1240 | widths 40 40 65.5 40 40
+key mx-button, spaced, after, ltr: centres 40 92 640 1188 1240 | widths 40 40 65.5 40 40
+key mx-button, spaced, after, rtl: centres 1240 1188 640 92 40 | widths 40 40 65.5 40 40
+key mx-button, centered, none, ltr: centres 471.25 551.25 640 728.75 808.75 | widths 40 40 65.5 40 40
+key mx-button, centered, before, ltr: centres 471.25 551.25 640 728.75 808.75 | widths 40 40 65.5 40 40
+key mx-button, centered, after, ltr: centres 40 120 640 1160 1240 | widths 40 40 65.5 40 40
+key mx-button, centered, after, rtl: centres 1240 1160 640 120 40 | widths 40 40 65.5 40 40

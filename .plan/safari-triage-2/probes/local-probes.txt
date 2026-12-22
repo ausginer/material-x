@@ -1,0 +1,124 @@
+Each probe is a copy of a test file with this change, run at 2174350cd. The copies are taken out again.
+
+== option-tab: menu.browser.test.ts pressing Option-Tab (Alt+Tab) in Playwright's WebKit, as the Safari rows do
+--- a/menu/menu.browser.test.ts
++++ b/option-tab
+@@ -18,5 +18,5 @@
+ } from './menu-place.ts';
+
+-const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
++const TAB = '{Alt>}{Tab}{/Alt}';
+ const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
+== option-tab-only: the same, and the page's listeners answer only the keydown of Tab
+--- a/menu/menu.browser.test.ts
++++ b/option-tab-only
+@@ -18,5 +18,5 @@
+ } from './menu-place.ts';
+
+-const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
++const TAB = '{Alt>}{Tab}{/Alt}';
+ const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
+
+@@ -542,4 +542,5 @@
+     const { after, menu } = await openWithNested();
+     menu.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab') return;
+       event.preventDefault();
+       after.focus();
+@@ -564,4 +565,5 @@
+       const { button, items, menu } = await openWithNested();
+       menu.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab') return;
+         if (cancelled) {
+           event.preventDefault();
+@@ -652,5 +654,6 @@
+   it('should close on Tab after a listener moves focus to the last button of its slotted content', async () => {
+     const { after, menu, nested } = await openWithNested();
+-    menu.addEventListener('keydown', () => {
++    menu.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab') return;
+       nested.focus();
+     });
+@@ -667,5 +670,6 @@
+     last.textContent = 'Last';
+     after.after(last);
+-    menu.addEventListener('keydown', () => {
++    menu.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab') return;
+       after.focus();
+     });
+@@ -686,5 +690,6 @@
+     last.textContent = 'Last';
+     after.after(last);
+-    items[0]!.addEventListener('keydown', () => {
++    items[0]!.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab') return;
+       after.focus();
+     });
+@@ -715,4 +720,5 @@
+     const { after, menu } = await openWithNested();
+     menu.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab') return;
+       after.focus();
+       event.preventDefault();
+== no-end-entered-value: entered-value.browser.test.ts without the press of End
+--- a/entered-value.browser.test.ts
++++ b/no-end-entered-value
+@@ -96,5 +96,5 @@
+       tag,
+       attributes: 'value="Ada"',
+-      keys: '{End}bc',
++      keys: 'bc',
+       entered: 'Adabc',
+       initial: 'Ada',
+== no-end-form-state-restore: form-state-restore.browser.test.ts without the press of End
+--- a/form-state-restore.browser.test.ts
++++ b/no-end-form-state-restore
+@@ -213,8 +213,8 @@
+   >
+ > = {
+-  'mx-text-field': { value: 'Ada', keys: '{End}bc', entered: 'Adabc' },
++  'mx-text-field': { value: 'Ada', keys: 'bc', entered: 'Adabc' },
+   'mx-multiline-text-field': {
+     value: 'Ada',
+-    keys: '{End}bc',
++    keys: 'bc',
+     entered: 'Adabc',
+   },
+== manual-popover: the row of #799 with a manual popover, as an engine without hint reads it
+--- a/tooltip/tooltip.browser.test.ts
++++ b/manual-popover
+@@ -289,4 +289,5 @@
+   it('should stay closed when the anchor loses the returned focus in the same task, with no error', async () => {
+     const host = await createTooltip(NATIVE_BUTTON);
++    popoverOf(host).popover = 'manual';
+     const anchor = anchorOf(host);
+     const other = document.createElement('div');
+== zoomed-numbers: the height as WebKit 27.2 computes it at a zoom of 1.5: each number of the calc() times 1.5
+--- a/search/search-view-window.browser.test.ts
++++ b/zoomed-numbers
+@@ -34,4 +34,7 @@
+   document.documentElement.dir = dir;
+   const view = await createView({ layout: 'docked', results, anchorWidth });
++  const extra = new CSSStyleSheet();
++  extra.replaceSync(`:host([layout='docked']) .host[open] { max-block-size: calc(min(200%, (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) * 3 * 1.5) / 3 * 1.5); }`);
++  view.view.shadowRoot!.adoptedStyleSheets.push(extra);
+   view.opener.style.cssText = `margin: 0; position: absolute; ${anchor}`;
+   const content = document.createElement('div');
+@@ -716,4 +719,5 @@
+     });
+
++    console.log('PROBE', JSON.stringify([dialog.getBoundingClientRect().top, dialog.getBoundingClientRect().height, dialog.getBoundingClientRect().bottom, innerHeight]));
+     expect(dialog.getBoundingClientRect().height).toBeCloseTo(
+       (innerHeight * 2) / 3,
+== candidate-height: the height without a number in the calc()
+--- a/search/search-view-window.browser.test.ts
++++ b/candidate-height
+@@ -34,4 +34,7 @@
+   document.documentElement.dir = dir;
+   const view = await createView({ layout: 'docked', results, anchorWidth });
++  const extra = new CSSStyleSheet();
++  extra.replaceSync(`:host([layout='docked']) .host[open] { max-block-size: min(200% / 3, 100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))); }`);
++  view.view.shadowRoot!.adoptedStyleSheets.push(extra);
+   view.opener.style.cssText = `margin: 0; position: absolute; ${anchor}`;
+   const content = document.createElement('div');

@@ -501,6 +501,21 @@ describe('mx-menu and focus that leaves an item', () => {
     return { ...fixture, after, nested };
   }
 
+  /**
+   * Answers Tab on `target` as a page does, by `answer`. The keydown of a
+   * modifier pressed with Tab, such as Option in Safari, gets no answer.
+   */
+  function onTab(
+    target: HTMLElement,
+    answer: (event: KeyboardEvent) => void,
+  ): void {
+    target.addEventListener('keydown', (event) => {
+      if (event.key === 'Tab') {
+        answer(event);
+      }
+    });
+  }
+
   it('should close on Shift+Tab to its button, which keeps focus', async () => {
     const { button, menu } = await openWithNested();
 
@@ -540,7 +555,7 @@ describe('mx-menu and focus that leaves an item', () => {
 
   it('should stay open when the page cancels Tab and moves focus out of it', async () => {
     const { after, menu } = await openWithNested();
-    menu.addEventListener('keydown', (event) => {
+    onTab(menu, (event) => {
       event.preventDefault();
       after.focus();
     });
@@ -562,7 +577,7 @@ describe('mx-menu and focus that leaves an item', () => {
     'should close on a press on its button after a Tab %s',
     async (_, keys, cancelled) => {
       const { button, items, menu } = await openWithNested();
-      menu.addEventListener('keydown', (event) => {
+      onTab(menu, (event) => {
         if (cancelled) {
           event.preventDefault();
         }
@@ -597,13 +612,18 @@ describe('mx-menu and focus that leaves an item', () => {
 
   // Firefox moves focus with Meta+Tab and WebKit with Alt+Tab, and Chromium
   // with neither (#871).
-  it.each([
+  it.for([
     ['Alt', '{Alt>}{Tab}{/Alt}'],
     ['Shift+Alt', '{Shift>}{Alt>}{Tab}{/Alt}{/Shift}'],
     ['Meta', '{Meta>}{Tab}{/Meta}'],
-  ])(
+  ] as const)(
     'should close on %s+Tab from an item when focus leaves it, and stay open when focus stays (#871)',
-    async (_, keys) => {
+    async ([key, keys], { skip }) => {
+      // WebdriverIO, which drives Safari, has no key named `Meta`.
+      skip(
+        server.browser === 'safari' && key === 'Meta',
+        'the driver has no key named Meta',
+      );
       const { button, menu } = createMenu();
       const opener = document.createElement('div');
       opener.style.cssText = AWAY;
@@ -651,7 +671,7 @@ describe('mx-menu and focus that leaves an item', () => {
 
   it('should close on Tab after a listener moves focus to the last button of its slotted content', async () => {
     const { after, menu, nested } = await openWithNested();
-    menu.addEventListener('keydown', () => {
+    onTab(menu, () => {
       nested.focus();
     });
 
@@ -666,7 +686,7 @@ describe('mx-menu and focus that leaves an item', () => {
     const last = document.createElement('button');
     last.textContent = 'Last';
     after.after(last);
-    menu.addEventListener('keydown', () => {
+    onTab(menu, () => {
       after.focus();
     });
 
@@ -685,7 +705,7 @@ describe('mx-menu and focus that leaves an item', () => {
     const last = document.createElement('button');
     last.textContent = 'Last';
     after.after(last);
-    items[0]!.addEventListener('keydown', () => {
+    onTab(items[0]!, () => {
       after.focus();
     });
 
@@ -713,7 +733,7 @@ describe('mx-menu and focus that leaves an item', () => {
 
   it('should stay open when the page moves focus out of it and then cancels Tab', async () => {
     const { after, menu } = await openWithNested();
-    menu.addEventListener('keydown', (event) => {
+    onTab(menu, (event) => {
       after.focus();
       event.preventDefault();
     });

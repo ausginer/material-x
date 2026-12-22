@@ -36,6 +36,7 @@ import {
   readEntries,
   readReading,
 } from '../../src/roadmap/roadmap.ts';
+import { findChanges } from '../../src/snapshot/page.ts';
 import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -69,6 +70,21 @@ const FIXTURE_DIST = resolve(SITE, 'tests/fixture/dist/roadmap');
 const REPOSITORY = 'https://github.com/ausginer/material-x';
 const BASE = '/material-x/';
 const BUTTONS = 'components/buttons';
+
+/** One frame of a component page's tabs, as `openWithScripts` records it. */
+type TabFrame = Readonly<{
+  loading: boolean;
+  /**
+   * Where the parser is against the section bar's script: before it adds the
+   * script, inside its text, or past its end tag, where the script has run.
+   */
+  stage: 'before' | 'inside' | 'after';
+  /** Whether the frame draws the tabs: the bar and its tabs are visible. */
+  bar: boolean;
+  shown: readonly string[];
+  current: readonly string[];
+  drawn: readonly string[];
+}>;
 
 type Document5 = DefaultTreeAdapterMap['document'];
 
@@ -729,6 +745,11 @@ describe('CC3: sizes', () => {
   });
 });
 
+/**
+ * The section bar's tabs show one section at a time in their place (#852,
+ * `repo:RD-190`). These rows read Buttons, whose sections are, in order, 624px,
+ * 764px, 3,521px and 236px high at 1280px.
+ */
 describe('CC4: the section bar', () => {
   it("should link its tabs to the page's sections in order, without tabs for sections a page leaves out", () => {
     for (const [address, document] of pages) {
@@ -756,144 +777,448 @@ describe('CC4: the section bar', () => {
     ).toEqual(['Playground', 'Tokens', 'Accessibility']);
   });
 
-  /** The sections of the selected tabs and of the current ones. */
-  async function readSection(page: Page) {
-    return await page.evaluate(async () => {
-      // The page's scroll event comes with a frame.
-      for (let frame = 0; frame < 3; frame += 1) {
-        // oxlint-disable-next-line no-await-in-loop -- one frame after another
-        await new Promise((resolve) => {
-          requestAnimationFrame(resolve);
-        });
-      }
+  /** The window's height, and the tabs' place in it after a scroll. */
+  const HEIGHT = 900;
+  const BAR = 200;
+  const TOP_BAR = 64;
+  const LOW = 600;
 
-      const tabs = [
-        ...document.querySelectorAll<HTMLElement & { selected: boolean }>(
-          '.section-bar mx-link-tab',
-        ),
-      ];
+  /**
+   * The sections that the page displays, the tabs with `aria-current`, the
+   * tabs' place in the window and the address.
+   */
+  async function readView(page: Page) {
+    return await page.evaluate(() => {
       const href = (tab: Element) => tab.getAttribute('href');
 
       return {
-        selected: tabs.filter(({ selected }) => selected).map(href),
-        current: tabs
+        shown: [...document.querySelectorAll('.component-section')]
+          .filter((section) => getComputedStyle(section).display !== 'none')
+          .map(({ id }) => id),
+        current: [...document.querySelectorAll('.section-bar mx-link-tab')]
           .filter((tab) => tab.getAttribute('aria-current') === 'true')
           .map(href),
-        marked: tabs.filter((tab) => tab.hasAttribute('aria-current')).length,
+        marked: document.querySelectorAll(
+          '.section-bar mx-link-tab[aria-current]',
+        ).length,
+        bar: Math.round(
+          document.querySelector('.section-bar')!.getBoundingClientRect().top,
+        ),
+        hash: location.hash,
       };
     });
   }
 
-  const only = (id: string) => ({
-    selected: [`#${id}`],
+  /** What `readView` reads with `id`'s section shown, at `hash`. */
+  const view = (id: string, hash: string, bar: number) => ({
+    shown: [id],
     current: [`#${id}`],
     marked: 1,
+    bar,
+    hash,
   });
 
-  const scroll = (page: Page, top: number) =>
-    page.evaluate((y) => {
-      scrollTo(0, y);
-    }, top);
+  /**
+   * Scrolls the page so that the tabs' top is about `BAR` px down the window,
+   * and returns their place as `readView` reads it. WebKit scrolls by whole
+   * pixels from a fractional place.
+   */
+  const scrollToBar = (page: Page) =>
+    page.evaluate((top) => {
+      const bar = document.querySelector('.section-bar')!;
+
+      scrollBy(0, bar.getBoundingClientRect().top - top);
+
+      return Math.round(bar.getBoundingClientRect().top);
+    }, BAR);
+
+  const tab = (page: Page, id: string) =>
+    page.locator(`.section-bar mx-link-tab[href="#${id}"]`);
+
+  /** A press on each tab, Tokens before the shorter Accessibility. */
+  const PRESSES = ['tokens', 'accessibility', 'variants', 'playground'];
 
   /**
-   * Loads the page at `id`, and returns where its link puts the page and how
-   * far below that place the section stays.
+   * `/components/buttons/` with its module scripts held, which never arrive,
+   * refused, or served.
    */
-  async function loadAt(page: Page, path: string, id: string) {
-    await page.goto('about:blank');
-    await load(page, `${path}#${id}`);
-    const section = await readSection(page);
-    const place = await page.evaluate(
-      (name) => [
-        scrollY,
-        document.querySelector(`#${name}`)!.getBoundingClientRect().top,
-      ],
-      id,
+  async function openWithScripts(
+    script: 'held' | 'refused' | 'served',
+    {
+      hash = '',
+      height = HEIGHT,
+      site = server,
+      media = 'screen',
+    }: Readonly<{
+      hash?: string;
+      height?: number;
+      site?: SiteServer;
+      media?: 'screen' | 'print';
+    }> = {},
+  ): Promise<Page> {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height },
+    });
+    const context = page.context();
+
+    await page.emulateMedia({ media });
+
+    await context.route(
+      ({ origin }) => origin !== new URL(site.url).origin,
+      (route) => route.abort(),
     );
 
-    return { section, top: place[0]!, box: place[1]! };
+    if (script !== 'served') {
+      await context.route(/\/_astro\/.*\.js$/u, async (route) => {
+        if (script === 'refused') {
+          await route.abort();
+        }
+      });
+    }
+
+    // Each frame's displayed sections, from the page's first frame, and its
+    // tabs: those with `aria-current`, and those drawn as selected, whose
+    // indicator is drawn. A frame of the tabs counts the sections that it
+    // draws, so not those of a page that waits for its fonts
+    // (`repo:RD-183`), whose parts have `opacity: 0`.
+    await context.addInitScript(() => {
+      const frames: string[][] = [];
+      const tabFrames: TabFrame[] = [];
+      const record = () => {
+        const shown = [...document.querySelectorAll('.component-section')]
+          .filter((section) => getComputedStyle(section).display !== 'none')
+          .map(({ id }) => id);
+        const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+        const href = (tab: Element) => tab.getAttribute('href')!;
+        const bar = document.querySelector('.section-bar');
+        const isVisible = (element: Element | null | undefined) =>
+          element?.checkVisibility({
+            opacityProperty: true,
+            visibilityProperty: true,
+          }) ?? false;
+        let stage: TabFrame['stage'] = 'before';
+
+        // The parser runs the script at its end tag, before it adds the
+        // first section.
+        if (document.getElementById('playground')) {
+          stage = 'after';
+        } else if (document.querySelector('.section-bar + style + script')) {
+          stage = 'inside';
+        }
+
+        frames.push(shown);
+        tabFrames.push({
+          loading: document.readyState === 'loading',
+          stage,
+          // A tab's host is `display: contents`, and its link is its box.
+          bar:
+            isVisible(bar) &&
+            tabs.some((tab) => isVisible(tab.shadowRoot?.querySelector('a'))),
+          shown: shown.filter((id) =>
+            document.getElementById(id)!.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }),
+          ),
+          current: tabs
+            .filter((tab) => tab.hasAttribute('aria-current'))
+            .map(href),
+          drawn: tabs
+            .filter((tab) =>
+              tab.shadowRoot?.querySelector('.indicator')?.checkVisibility({
+                opacityProperty: true,
+                visibilityProperty: true,
+              }),
+            )
+            .map(href),
+        });
+        requestAnimationFrame(record);
+      };
+
+      Object.defineProperty(window, '__frames', { value: frames });
+      Object.defineProperty(window, '__tabFrames', { value: tabFrames });
+      requestAnimationFrame(record);
+    });
+    // A held module script holds `DOMContentLoaded` too.
+    await page.goto(`${site.url}${BUTTONS}/${hash}`, {
+      waitUntil: 'commit',
+    });
+    await page.waitForSelector('#accessibility', { state: 'attached' });
+
+    if (script === 'served') {
+      await page.waitForFunction(() => customElements.get('mx-link-tabs'));
+    }
+
+    return page;
   }
 
-  // On Divider, the last two sections can't reach the window's top.
-  for (const path of [BUTTONS, 'components/divider']) {
-    it(`should select the section that /${path}/'s address names, and the one of a pressed tab, until a scroll`, async () => {
-      const page = await openComponents(1280, { path: `${path}/` });
+  it('should show the section of each pressed tab in place of the other one, with its address, from a scrolled page', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
-      try {
-        for (const id of ids(path)) {
-          // oxlint-disable-next-line no-await-in-loop -- one load at a time
-          const { section } = await loadAt(page, `${path}/`, id);
-          expect(section, `loaded at ${id}`).toEqual(only(id));
-        }
+    try {
+      await expect(readView(page)).resolves.toMatchObject({
+        shown: ['playground'],
+        current: ['#playground'],
+        marked: 1,
+        hash: '',
+      });
+      const bar = await scrollToBar(page);
 
-        await load(page, `${path}/`);
-
-        for (const id of ids(path)) {
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await page.locator(`.section-bar mx-link-tab[href="#${id}"]`).click();
-          // oxlint-disable-next-line no-await-in-loop -- read after the press
-          expect(await readSection(page), `pressed ${id}`).toEqual(only(id));
-        }
-
-        await scroll(page, 0);
-        await expect(readSection(page)).resolves.toEqual(only('playground'));
-      } finally {
-        await page.context().close();
-      }
-    });
-
-    it(`should select the last section that has reached its place after a scroll on /${path}/, and the last of all at the end`, async () => {
-      const page = await openComponents(1280, { path: `${path}/` });
-
-      try {
-        const places = new Map<string, number>();
-        const end = await page.evaluate(
-          () => document.documentElement.scrollHeight - innerHeight,
+      for (const id of PRESSES) {
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await tab(page, id).click();
+        // oxlint-disable-next-line no-await-in-loop -- read after the press
+        expect(await readView(page), `pressed ${id}`).toEqual(
+          view(id, `#${id}`, bar),
         );
-        let line = 0;
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
 
-        for (const id of ids(path)) {
-          // oxlint-disable-next-line no-await-in-loop -- one load at a time
-          const { top, box } = await loadAt(page, `${path}/`, id);
+  // Only Chromium scrolls to the section on Back and Forward unless the page
+  // sets `scrollRestoration` to `manual`. Firefox and WebKit leave the page
+  // where it is either way, so this row reads that setting in Chromium alone.
+  it('should show the section of the address that Back and Forward return to, with the tabs in place', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
-          // The first section's place is every one's.
-          line ||= box;
+    try {
+      const bar = await scrollToBar(page);
 
-          if (Math.abs(box - line) < 1 && top < end - 2) {
-            places.set(id, top);
-          }
-        }
+      for (const id of PRESSES) {
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await tab(page, id).click();
+      }
 
-        expect(
-          ids(path)
-            .slice(-2)
-            .some((id) => places.has(id)),
-        ).toBe(path === BUTTONS);
+      const steps = [
+        ['back', view('variants', '#variants', bar)],
+        ['back', view('accessibility', '#accessibility', bar)],
+        ['back', view('tokens', '#tokens', bar)],
+        ['back', view('playground', '', bar)],
+        ['forward', view('tokens', '#tokens', bar)],
+        ['forward', view('accessibility', '#accessibility', bar)],
+      ] as const;
 
-        await scroll(page, 0);
-        await expect(readSection(page)).resolves.toEqual(only('playground'));
+      for (const [step, expected] of steps) {
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        await (step === 'back' ? page.goBack() : page.goForward());
+        // oxlint-disable-next-line no-await-in-loop -- read after the step
+        expect(await readView(page), step).toEqual(expected);
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
 
-        const reached = [...places];
+  it('should show the section of a tab opened in a new browser tab', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
 
-        // Down to each place, and back to just before it.
-        for (const [at, [id, top]] of reached.entries()) {
-          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
-          await scroll(page, top);
-          // oxlint-disable-next-line no-await-in-loop -- read after the scroll
-          expect(await readSection(page), `down to ${id}`).toEqual(only(id));
-          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
-          await scroll(page, top - 4);
-          // oxlint-disable-next-line no-await-in-loop -- read after the scroll
-          expect(await readSection(page), `back from ${id}`).toEqual(
-            only(reached[at - 1]?.[0] ?? 'playground'),
+    try {
+      const [opened] = await Promise.all([
+        page.context().waitForEvent('page'),
+        tab(page, 'tokens').click({ modifiers: ['ControlOrMeta'] }),
+      ]);
+
+      await opened.waitForLoadState('load');
+      await expect(readView(page)).resolves.toMatchObject({
+        shown: ['playground'],
+        hash: '',
+      });
+      await expect(readView(opened)).resolves.toMatchObject({
+        shown: ['tokens'],
+        current: ['#tokens'],
+        hash: '#tokens',
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should keep the playground's subject, controls and code after a change, another tab and Back", async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const readPlayground = () =>
+      page.evaluate(() => ({
+        subject: document.querySelector('.playground-instance > mx-button')!
+          .outerHTML,
+        code: document.querySelector('.code-block')!.textContent,
+        checked: [
+          ...document.querySelectorAll<HTMLElement & { checked: boolean }>(
+            '.control mx-switch-button, .control mx-switch',
+          ),
+        ].map(({ checked }) => checked),
+      }));
+
+    try {
+      await page
+        .locator('.control [data-attribute="color"] mx-switch-button')
+        .filter({ hasText: 'Tonal' })
+        .click();
+      await page
+        .locator('.control mx-switch[data-attribute="disabled"]')
+        .click();
+      const changed = await readPlayground();
+
+      expect(changed.code).toContain('color="tonal" disabled');
+
+      await tab(page, 'tokens').click();
+      await page.goBack();
+
+      await expect(readView(page)).resolves.toMatchObject({
+        shown: ['playground'],
+      });
+      await expect(readPlayground()).resolves.toEqual(changed);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const script of ['held', 'refused', 'served'] as const) {
+    for (const [hash, id, target] of [
+      ['#tokens', 'tokens', '#tokens'],
+      ['#accessibility-title', 'accessibility', '#accessibility-title'],
+    ] as const) {
+      it(`should draw only the section of ${hash} on a load, with the tabs and its start in the window, with the script ${script}`, async () => {
+        // The tabs begin below this window's end. With the script held,
+        // Chromium and WebKit don't scroll to the element that the address
+        // names, and the page's scroll at the end of parsing does. Firefox
+        // scrolls to it itself, so the held rows read that scroll in Chromium
+        // and WebKit alone.
+        const page = await openWithScripts(script, { hash, height: LOW });
+
+        try {
+          // The page settles while the script is held.
+          await page.waitForTimeout(1000);
+
+          const read = await readView(page);
+          const frames = await page.evaluate(
+            () => (window as unknown as { __frames: string[][] }).__frames,
           );
-        }
+          const [bar, start] = await page.evaluate(
+            (selector) =>
+              [
+                document.querySelector('.section-bar')!,
+                document.querySelector(selector)!,
+              ].map((element) => {
+                const { top, bottom } = element.getBoundingClientRect();
+                return [top, bottom] as const;
+              }),
+            target,
+          );
 
-        await scroll(page, end + 100);
-        await expect(readSection(page)).resolves.toEqual(only('accessibility'));
-        await scroll(page, end - 4);
-        await expect(readSection(page)).resolves.toEqual(
-          only(reached.at(-1)?.[0] ?? 'playground'),
+          expect(read).toMatchObject({
+            shown: [id],
+            current: [`#${id}`],
+            marked: 1,
+            hash,
+          });
+          expect(
+            frames.filter((shown) => shown.length > 0 && shown.join() !== id),
+          ).toEqual([]);
+          expect(bar![0]).toBeGreaterThanOrEqual(TOP_BAR - 1);
+          expect(start![0]).toBeGreaterThanOrEqual(bar![1]);
+          expect(start![0]).toBeLessThan(LOW);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+
+  for (const [hash, id] of [
+    ['#tokens', 'tokens'],
+    ['#accessibility-title', 'accessibility'],
+  ] as const) {
+    it(`should draw no other section while the page of ${hash} arrives in parts, with the script held`, async () => {
+      // A pause before each section, so that the engine draws the page
+      // before the section that the address names has arrived. The page has no
+      // `<link rel="expect">`, with which an engine that supports it draws none
+      // of these frames: the row reads them as an engine without the link draws
+      // them, and as WebKit draws them once a stall passes its limit on the
+      // block.
+      const parts = await serveSite(DIST, undefined, {
+        isWithoutExpect: true,
+        splitPage: (html) =>
+          [...html.matchAll(/<section /gu)].map(({ index }) => index),
+        pause: 200,
+      });
+      const page = await openWithScripts('held', { hash, site: parts });
+
+      try {
+        await page.waitForTimeout(500);
+
+        const frames = await page.evaluate(
+          () => (window as unknown as { __frames: string[][] }).__frames,
+        );
+
+        await expect(readView(page)).resolves.toMatchObject({
+          shown: [id],
+          hash,
+        });
+        expect(
+          frames.filter((shown) => shown.length > 0 && shown.join() !== id),
+        ).toEqual([]);
+      } finally {
+        await Promise.all([page.context().close(), parts.close()]);
+      }
+    });
+  }
+
+  it('should show the section that holds the element of an address changed on the page, with the tabs and the element in the window', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+
+    try {
+      // From the page's end, where the tabs are above the window. Firefox and
+      // WebKit scroll to the element while its section is still hidden, which
+      // scrolls nowhere, and the page's scroll after the change does. Chromium
+      // shows the section at `popstate`, before its own scroll, so this row
+      // reads the page's scroll in Firefox and WebKit alone.
+      await page.evaluate(() => {
+        scrollTo(0, document.documentElement.scrollHeight);
+        location.hash = '#accessibility-title';
+      });
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector('#accessibility')!)
+            .display !== 'none',
+      );
+
+      const [bar, heading] = await page.evaluate(() =>
+        ['.section-bar', '#accessibility-title'].map((selector) => {
+          const { top, bottom } = document
+            .querySelector(selector)!
+            .getBoundingClientRect();
+          return [top, bottom] as const;
+        }),
+      );
+
+      await expect(readView(page)).resolves.toMatchObject({
+        shown: ['accessibility'],
+        current: ['#accessibility'],
+        hash: '#accessibility-title',
+      });
+      expect(bar![0]).toBeGreaterThanOrEqual(TOP_BAR - 1);
+      expect(heading![0]).toBeGreaterThanOrEqual(bar![1]);
+      expect(heading![0]).toBeLessThan(HEIGHT);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const script of ['held', 'refused'] as const) {
+    it(`should show the section of a pressed tab with the script ${script}`, async () => {
+      const page = await openWithScripts(script);
+
+      try {
+        await page.waitForTimeout(500);
+        const bar = await scrollToBar(page);
+        // Until it upgrades, the tab's host draws no box, and WebKit draws no
+        // frame while a module script is held, so Playwright never finds the
+        // link stable.
+        await tab(page, 'tokens').locator('a').click({ force: true });
+
+        await expect(readView(page)).resolves.toEqual(
+          view('tokens', '#tokens', bar),
         );
       } finally {
         await page.context().close();
@@ -901,7 +1226,254 @@ describe('CC4: the section bar', () => {
     });
   }
 
-  it('should hold each tab as a link with its href, with scripts disabled', async () => {
+  /**
+   * The frames of `page` that draw a tab as selected other than the tab of
+   * the section shown, or of `hash` while no section is shown, or whose tab
+   * with `aria-current` isn't the one drawn (`repo:RD-200` property 1).
+   */
+  async function readWrongTabs(page: Page, hash: string) {
+    const frames = await page.evaluate(
+      () => (window as unknown as { __tabFrames: TabFrame[] }).__tabFrames,
+    );
+
+    return frames.filter(({ shown, current, drawn }) => {
+      if (shown.length === 0) {
+        return drawn.length > 0 && drawn.join() !== hash;
+      }
+
+      return (
+        shown.length !== 1 ||
+        drawn.join() !== `#${shown[0]}` ||
+        current.join() !== drawn.join()
+      );
+    });
+  }
+
+  /**
+   * A server that sends Buttons in parts, with a pause after the tabs, one
+   * after the section bar's script, and one inside the section of `id`, after
+   * the element that `id` names. The page has no `<link rel="expect">`, with
+   * which an engine that supports it draws no frame at these pauses: the rows
+   * read those frames as an engine without the link draws them, and as WebKit
+   * draws them once a stall passes its limit on the block.
+   */
+  const serveInParts = (id: string) =>
+    serveSite(DIST, undefined, {
+      isWithoutExpect: true,
+      splitPage: (html) => {
+        const tabsEnd = html.indexOf('</mx-link-tabs>') + 15;
+        const scriptEnd = html.indexOf('</script>', tabsEnd) + 9;
+        const named = html.indexOf(`id="${id}"`);
+        const inside = html.indexOf('>', html.indexOf('</', named)) + 1;
+
+        return [tabsEnd, scriptEnd, inside];
+      },
+      pause: 200,
+    });
+
+  // The page's tabs draw the selection that `selected` and `aria-current`
+  // give only once they upgrade. Before it, the snapshot draws them from its
+  // marker, which the section bar's script moves with them. An engine draws
+  // frames while the page parses as it chooses, so a whole load may have no
+  // frame that is drawn too early. The loads in parts give each engine frames
+  // in between: they pause after the tabs, after the section bar's script and
+  // after the element that names the section.
+  //
+  // A script that shows the section as its element arrives, and selects its
+  // tab only in the observer's callback, fails these rows in WebKit alone. The
+  // readings suggest the reason: WebKit can draw a frame after the parser adds
+  // the element and before that callback, and Chromium and Firefox don't.
+  for (const script of ['held', 'refused', 'served'] as const) {
+    for (const [hash, tabHash, id] of [
+      ['', '#playground', 'playground-title'],
+      ['#playground-title', '#playground', 'playground-title'],
+      ['#tokens', '#tokens', 'tokens'],
+      ['#accessibility-title', '#accessibility', 'accessibility-title'],
+    ] as const) {
+      for (const inParts of [false, true]) {
+        it(`should draw as selected only the tab of the section shown in each frame of a load of ${hash || 'the bare address'}${inParts ? ' that arrives in parts' : ''}, with the script ${script}`, async () => {
+          const site = inParts ? await serveInParts(id) : undefined;
+          const page = await openWithScripts(script, { hash, site });
+
+          try {
+            await page.waitForTimeout(800);
+
+            await expect(readView(page)).resolves.toMatchObject({
+              current: [tabHash],
+            });
+            await expect(readWrongTabs(page, tabHash)).resolves.toEqual([]);
+
+            // The section is shown once its element has arrived, before the
+            // rest of the page.
+            if (inParts) {
+              await expect(
+                page.evaluate(
+                  (shown) =>
+                    (
+                      window as unknown as { __tabFrames: TabFrame[] }
+                    ).__tabFrames.some(
+                      (frame) => frame.loading && frame.shown.join() === shown,
+                    ),
+                  tabHash.slice(1),
+                ),
+              ).resolves.toBe(true);
+            }
+          } finally {
+            await page.context().close();
+
+            await site?.close();
+          }
+        });
+      }
+    }
+
+    it(`should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script ${script}`, async () => {
+      const page = await openWithScripts(script);
+
+      try {
+        await page.waitForTimeout(500);
+        await scrollToBar(page);
+        await tab(page, 'tokens').locator('a').click({ force: true });
+        await page.waitForTimeout(500);
+
+        await expect(readView(page)).resolves.toMatchObject({
+          shown: ['tokens'],
+        });
+        await expect(readWrongTabs(page, '#playground')).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  /**
+   * The attributes of each tab, as the page has them and as the build wrote
+   * them, in no order.
+   */
+  async function readTabTags(page: Page) {
+    const html = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
+
+    return await page.evaluate((built) => {
+      const read = (root: Document) =>
+        [...root.querySelectorAll('.section-bar mx-link-tab')].map((tab) =>
+          Object.fromEntries(
+            [...tab.attributes].map(({ name, value }) => [name, value]),
+          ),
+        );
+
+      return {
+        live: read(document),
+        built: read(new DOMParser().parseFromString(built, 'text/html')),
+      };
+    }, html);
+  }
+
+  it('should leave the tabs as the build wrote them at an address without a fragment, with the script held (`repo:RD-201` property 1)', async () => {
+    const page = await openWithScripts('held');
+
+    try {
+      await page.waitForTimeout(500);
+
+      const { live, built } = await readTabTags(page);
+
+      expect(live).toEqual(built);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  // While the page parses, the script can't tell this id from one still to
+  // come, so it may select no tab until the page is parsed (`repo:RD-201`).
+  for (const script of ['held', 'served'] as const) {
+    for (const inParts of [false, true]) {
+      it(`should end a load of an id in no section${inParts ? ' that arrives in parts' : ''} with the tabs as the build wrote them and the playground shown, with the script ${script}`, async () => {
+        const site = inParts
+          ? await serveInParts('accessibility-title')
+          : undefined;
+        const page = await openWithScripts(script, {
+          hash: '#no-such-id',
+          site,
+        });
+
+        try {
+          await page.waitForTimeout(800);
+
+          await expect(readView(page)).resolves.toMatchObject({
+            shown: ['playground'],
+            current: ['#playground'],
+          });
+          await expect(readWrongTabs(page, '#playground')).resolves.toEqual([]);
+
+          const { live, built } = await readTabTags(page);
+
+          expect(live).toEqual(built);
+        } finally {
+          await page.context().close();
+
+          await site?.close();
+        }
+      });
+    }
+  }
+
+  /**
+   * A server that sends Buttons in parts, with a pause inside the text of the
+   * section bar's script that outlasts the page's wait for its fonts
+   * (`repo:RD-183`), whose end is a script's write. The page has no
+   * `<link rel="expect">`, for the reason that `serveInParts` gives.
+   */
+  const serveInScript = () =>
+    serveSite(DIST, undefined, {
+      isWithoutExpect: true,
+      splitPage: (html) => {
+        const start = html.indexOf('<script', html.indexOf('</mx-link-tabs>'));
+        const end = html.indexOf('</script>', start);
+
+        return [Math.round((start + end) / 2)];
+      },
+      pause: 1000,
+    });
+
+  /** The frames that `openWithScripts` recorded on `page`. */
+  const readTabFrames = (page: Page) =>
+    page.evaluate(
+      () => (window as unknown as { __tabFrames: TabFrame[] }).__tabFrames,
+    );
+
+  // The parser adds the section bar's script at its start tag and runs it at
+  // its end tag, so the tabs as built would mark Playground over no section
+  // while the HTML stalls between the two (`repo:RD-202` property 1).
+  for (const script of ['held', 'refused', 'served'] as const) {
+    for (const [hash, tabHash] of [
+      ['', '#playground'],
+      ['#tokens', '#tokens'],
+    ] as const) {
+      it(`should draw no tab while the page of ${hash || 'the bare address'} stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script ${script}`, async () => {
+        const site = await serveInScript();
+        const page = await openWithScripts(script, { hash, site });
+
+        try {
+          await page.waitForTimeout(800);
+          const frames = await readTabFrames(page);
+
+          expect(frames.some(({ stage }) => stage === 'inside')).toBe(true);
+          expect(
+            frames.filter(({ stage, bar }) => stage !== 'after' && bar),
+          ).toEqual([]);
+          await expect(readWrongTabs(page, tabHash)).resolves.toEqual([]);
+          await expect(readView(page)).resolves.toMatchObject({
+            current: [tabHash],
+          });
+        } finally {
+          await page.context().close();
+
+          await site.close();
+        }
+      });
+    }
+  }
+
+  it('should draw the tabs with scripts disabled (`repo:RD-202` property 1)', async () => {
     const page = await openComponents(1280, {
       path: `${BUTTONS}/`,
       javaScriptEnabled: false,
@@ -910,16 +1482,246 @@ describe('CC4: the section bar', () => {
     try {
       await expect(
         page.evaluate(() =>
-          [...document.querySelectorAll('.section-bar mx-link-tab')].map(
-            (tab) => tab.shadowRoot?.querySelector('a')?.getAttribute('href'),
+          [
+            document.querySelector('.section-bar')!,
+            // A tab's host is `display: contents`, and its link is its box.
+            ...[...document.querySelectorAll('.section-bar mx-link-tab')].map(
+              (tab) => tab.shadowRoot!.querySelector('a')!,
+            ),
+          ].every((element) =>
+            element.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }),
           ),
         ),
-      ).resolves.toEqual([
-        '#playground',
-        '#variants',
-        '#tokens',
-        '#accessibility',
-      ]);
+      ).resolves.toBe(true);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should draw the tabs in print while the page stalls inside the section bar's script (`repo:RD-202` property 1)", async () => {
+    const site = await serveInScript();
+    const page = await openWithScripts('held', { site, media: 'print' });
+
+    try {
+      const frames = await readTabFrames(page);
+
+      expect(frames.some(({ stage, bar }) => stage === 'inside' && bar)).toBe(
+        true,
+      );
+    } finally {
+      await page.context().close();
+
+      await site.close();
+    }
+  });
+
+  it("should leave every node and attribute of the page's light DOM as the build wrote it at an address without a fragment, once the section bar's script has run, with the script held (`repo:RD-202` property 2)", async () => {
+    const page = await openWithScripts('held');
+
+    try {
+      // The end of the wait for the fonts removes its attribute.
+      await page.waitForFunction(
+        () => !document.documentElement.hasAttribute('data-fonts'),
+      );
+      const built = await readFile(`${DIST}/${BUTTONS}/index.html`, 'utf8');
+      // The light DOM that the build wrote, without the declarative roots,
+      // which the running page holds as shadow roots.
+      const written = await page.evaluate(
+        (html) => Document.parseHTMLUnsafe(html).documentElement.outerHTML,
+        built,
+      );
+
+      await expect(page.evaluate(findChanges, written)).resolves.toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  /**
+   * The tabs in the last frame that `openWithScripts` recorded on `page`,
+   * after at least one more frame.
+   */
+  const readDrawnTabs = async (page: Page) => {
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          // The recorder's callback may run after this one in the next frame,
+          // and has run by the frame after it.
+          requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+          });
+        }),
+    );
+
+    return (await readTabFrames(page)).at(-1);
+  };
+
+  /** What `readDrawnTabs` reads with `id`'s section shown. */
+  const drawnTabs = (id: string) => ({
+    bar: true,
+    shown: [id],
+    current: [`#${id}`],
+    drawn: [`#${id}`],
+  });
+
+  // The section bar's script runs again on each of these steps, and a run that
+  // held the tabs again would leave the section shown without its tabs.
+  it('should draw the tabs, and as selected only the tab of the section shown, after each step of Back and Forward (`repo:RD-202` property 2)', async () => {
+    const page = await openWithScripts('served');
+
+    try {
+      await waitForFonts(page);
+
+      for (const id of PRESSES) {
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await tab(page, id).click();
+      }
+
+      for (const [step, id] of [
+        ['back', 'variants'],
+        ['back', 'accessibility'],
+        ['back', 'tokens'],
+        ['back', 'playground'],
+        ['forward', 'tokens'],
+        ['forward', 'accessibility'],
+      ] as const) {
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        await (step === 'back' ? page.goBack() : page.goForward());
+        // oxlint-disable-next-line no-await-in-loop -- read after the step
+        expect(await readDrawnTabs(page), `${step} to ${id}`).toMatchObject(
+          drawnTabs(id),
+        );
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should draw the tabs, and as selected only the tab of the section shown, after the address changes on the page to that of an element in a section (`repo:RD-202` property 2)', async () => {
+    const page = await openWithScripts('served');
+
+    try {
+      await waitForFonts(page);
+      await page.evaluate(() => {
+        location.hash = '#accessibility-title';
+      });
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector('#accessibility')!)
+            .display !== 'none',
+      );
+
+      await expect(readDrawnTabs(page)).resolves.toMatchObject(
+        drawnTabs('accessibility'),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should show every section in order with scripts disabled, and a tab should lead to its section', async () => {
+    const page = await openComponents(1280, {
+      path: `${BUTTONS}/`,
+      javaScriptEnabled: false,
+    });
+
+    try {
+      await expect(readView(page)).resolves.toMatchObject({
+        shown: ids(BUTTONS),
+      });
+      await expect(
+        page.evaluate(() =>
+          [...document.querySelectorAll('.section-bar mx-link-tab')].map(
+            (link) => link.shadowRoot?.querySelector('a')?.getAttribute('href'),
+          ),
+        ),
+      ).resolves.toEqual(ids(BUTTONS).map((id) => `#${id}`));
+
+      await tab(page, 'tokens').click();
+      await expect(
+        page.evaluate(() => [
+          location.hash,
+          Math.round(
+            document.querySelector('#tokens')!.getBoundingClientRect().top,
+          ),
+        ]),
+      ).resolves.toEqual(['#tokens', TOP_BAR + 80]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should show every section in order in print', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+
+    try {
+      await tab(page, 'tokens').click();
+      await page.emulateMedia({ media: 'print' });
+
+      await expect(readView(page)).resolves.toMatchObject({
+        shown: ids(BUTTONS),
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  /**
+   * The box of each element in the instances of the Variants section, their
+   * roots' included, from the section's start.
+   */
+  function readVariants(page: Page) {
+    return page.evaluate(async () => {
+      await document.fonts.ready;
+      const section = document.querySelector('#variants')!;
+      const origin = section.getBoundingClientRect();
+      const boxes: string[] = [];
+      const walk = (root: ParentNode) => {
+        for (const element of root.querySelectorAll('*')) {
+          const { x, y, width, height } = element.getBoundingClientRect();
+
+          // A host or a slot without a box of its own is at the window's
+          // origin.
+          if (width === 0 && height === 0) {
+            continue;
+          }
+
+          boxes.push(
+            `${element.localName} ${[x - origin.x, y - origin.y, width, height].map((value) => Math.round(value)).join()}`,
+          );
+
+          if (element.shadowRoot) {
+            walk(element.shadowRoot);
+          }
+        }
+      };
+
+      for (const instance of section.querySelectorAll('.variant-instance')) {
+        walk(instance);
+      }
+
+      return boxes;
+    });
+  }
+
+  it('should draw the instances of Variants after a press as on a load of #variants', async () => {
+    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+
+    try {
+      await tab(page, 'variants').click();
+      // The instances' transitions end.
+      await page.waitForTimeout(500);
+      const pressed = await readVariants(page);
+
+      await page.goto('about:blank');
+      await load(page, `${BUTTONS}/#variants`);
+      await page.waitForTimeout(500);
+
+      expect(pressed.length).toBeGreaterThan(0);
+      await expect(readVariants(page)).resolves.toEqual(pressed);
     } finally {
       await page.context().close();
     }
@@ -1157,7 +1959,7 @@ describe('CC7: variants', () => {
     try {
       for (const { address } of withPage) {
         // oxlint-disable-next-line no-await-in-loop -- one page at a time
-        await load(page, `${address}/`);
+        await load(page, `${address}/#variants`);
         // oxlint-disable-next-line no-await-in-loop -- read after the load
         const empty = await page.evaluate(() => {
           const { subject: tag } =
@@ -1370,7 +2172,7 @@ describe('CC8: tokens', () => {
   });
 
   it("should copy each row's token's full name", async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+    const page = await openComponents(1280, { path: `${BUTTONS}/#tokens` });
 
     try {
       await page.evaluate(() => {
@@ -2134,6 +2936,7 @@ describe("CC14: the instance's state", () => {
       await expect.poll(() => panels.nth(1).isVisible()).toBe(true);
       await expect(panels.nth(0).isVisible()).resolves.toBe(false);
 
+      await page.locator('.section-bar mx-link-tab[href="#variants"]').click();
       await page
         .locator('.variant-instance')
         .nth(1)
@@ -2204,16 +3007,31 @@ describe('CC16: width', () => {
           ['components/sliders/', 6],
           ['components/progress-indicators/', 1],
         ] as const) {
-          // oxlint-disable-next-line no-await-in-loop -- one page at a time
-          await load(page, path);
-          // oxlint-disable-next-line no-await-in-loop -- read after the load
-          const widths = await page.evaluate(() =>
-            [
-              ...document.querySelectorAll(
-                ':is(.tile-preview, .playground-instance, .variant-instance) :is(mx-slider, mx-linear-progress-indicator)',
-              ),
-            ].map((element) => element.getBoundingClientRect().width),
-          );
+          const widths: number[] = [];
+
+          // A component page shows its playground, and its variants at their
+          // address.
+          for (const [hash, areas] of path === 'components/'
+            ? [['', '.tile-preview']]
+            : [
+                ['', '.playground-instance'],
+                ['#variants', '.variant-instance'],
+              ]) {
+            // oxlint-disable-next-line no-await-in-loop -- one page at a time
+            await load(page, `${path}${hash}`);
+            widths.push(
+              // oxlint-disable-next-line no-await-in-loop -- read after the load
+              ...(await page.evaluate(
+                (selector) =>
+                  [
+                    ...document.querySelectorAll(
+                      `:is(${selector}) :is(mx-slider, mx-linear-progress-indicator)`,
+                    ),
+                  ].map((element) => element.getBoundingClientRect().width),
+                areas!,
+              )),
+            );
+          }
 
           expect(widths.length, path).toBeGreaterThanOrEqual(count);
           expect(Math.min(...widths), path).toBeGreaterThanOrEqual(120);
@@ -2404,6 +3222,9 @@ describe('CG1: no jump, no flash, no runtime', () => {
     }
   }
 
+  const EVERY_SECTION =
+    '.component-section { display: block !important; min-block-size: 0 !important; }';
+
   /** The differences of the page's own elements from the upgraded page. */
   async function comparePage(
     path: string,
@@ -2412,10 +3233,15 @@ describe('CG1: no jump, no flash, no runtime', () => {
   ) {
     const [keys, { animations, boxes, images }] = await Promise.all([
       readPageKeys(path),
-      compareWithUpgraded(browser, `${server.url}${path}`, state, {
-        width,
-        height: 900,
-      }),
+      compareWithUpgraded(
+        browser,
+        `${server.url}${path}`,
+        state,
+        { width, height: 900 },
+        // With scripts disabled, a component page shows every section, and
+        // with them one (`repo:RD-190`), so both show every section.
+        state === 'off' ? { style: EVERY_SECTION } : {},
+      ),
     ]);
     // A key is the host's, or one of the anchors in its root.
     const isPage = (key: string) => keys.includes(/^\S+ #\d+/u.exec(key)![0]);
@@ -2881,11 +3707,14 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
           box: boxOf(element.shadowRoot!.querySelector('[part="impl"]')!),
           icon: boxOf(element.querySelector('mx-icon')!),
           label: boxOf(element.shadowRoot!.querySelector('slot:not([name])')!),
+          // A hidden section's elements have no box (`repo:RD-190`).
           others: [
             ...document.querySelectorAll(
               '.variant-row > li, .variant-instance, .variant-label, h1, h2, h3, .neighbours',
             ),
-          ].map(boxOf),
+          ]
+            .filter((node) => node.checkVisibility())
+            .map(boxOf),
         };
       },
       [ENTRY_FABS, index] as const,
@@ -3053,7 +3882,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       `should open each FAB to its side, its icon still and nothing else moving, and close it, by ${way}`,
       async () => {
         const page = await openComponents(1280, {
-          path: 'components/extended-fab/',
+          path: 'components/extended-fab/#variants',
           hasTouch,
         });
 
@@ -3153,7 +3982,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
 
   it('should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between', async () => {
     const page = await openComponents(1280, {
-      path: 'components/extended-fab/',
+      path: 'components/extended-fab/#variants',
       hasTouch: false,
     });
 
@@ -3342,7 +4171,8 @@ describe("#851: a component page's tables fit from 600px", () => {
 
   /** Reads the tables of `path`'s page in `page`. */
   async function readTables(page: Page, path: string): Promise<Reading> {
-    await load(page, path);
+    // The address shows the token tables (`repo:RD-190`).
+    await load(page, `${path}#tokens`);
     await page.evaluate(() => {
       const copied: string[] = [];
       Object.defineProperty(window, '__copied', { value: copied });

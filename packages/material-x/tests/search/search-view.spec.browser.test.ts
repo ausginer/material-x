@@ -315,12 +315,13 @@ describe.each(['ltr', 'rtl'] as const)('mx-search-view docked, %s', (dir) => {
   it('should be two thirds of the window with many results, which scroll', async () => {
     const { dialog, results } = await openDocked(500, 30);
 
+    // An engine can round the height down by one layout unit.
     expect([
       dialog.getBoundingClientRect().height,
       results.scrollHeight > results.clientHeight,
       getComputedStyle(results).overflowY,
     ]).toEqual([
-      innerHeight * LITERALS.dockedHeight.value.maxFraction,
+      expect.closeTo(innerHeight * LITERALS.dockedHeight.value.maxFraction, 1),
       true,
       'auto',
     ]);
