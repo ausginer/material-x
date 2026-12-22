@@ -16,7 +16,7 @@ The row for the elevation passes, because `getComputedStyle(box, '::before').box
 
 - The template's element has the class `container` and keeps the part `container`.
 - The toolbar no longer adopts the shared elevation sheet. Its own sheet sets `--_level` on the host, renders `elevationTokens` there, and gives the container the list of the three layers. `mx-rich-tooltip`, `mx-dialog` and `mx-snackbar` draw their surfaces' elevation the same way.
-- The container stays `position: relative`, which the shared sheet gave it. Without it, a toolbar in the page's flow would paint its shadow under the background of the content that follows it.
+- The container stays `position: relative`, which the shared sheet gave it. Without it, a toolbar that is an item of a page's flex or grid container would paint its shadow under the background of the next item. The host is `inline-flex`, so in a block container its shadow is over the background of the block that follows in either case.
 
 **Why this and not the `content` of the two boxes.** Property 3 of `RD-161` takes the class away anyway, and the shared sheet selects by the class. A pseudo-element's shadow also stays when the page sets `box-shadow: none` on the part, which is the rule in the toolbar's documentation. With one list on the part, that rule removes the whole shadow with no code for it.
 
@@ -34,7 +34,7 @@ A row is in Chromium, Firefox and WebKit through CI.
 2. **`mx-floating-toolbar::part(container) { box-shadow: none; }` removes the whole shadow.** Row: the page has the documented rule, and the container draws none of the three layers. Witness: it holds on the source of `55f1570bb`, and fails when the layers are painted by the container's pseudo-elements.
 3. **A row that expects an elevation layer from a pseudo-element fails when that pseudo-element isn't generated.** The tests read such a layer through one function, which gives `none` for a pseudo-element whose `content` computes to `none`. It serves `renderedLayers`, the interactive cards' shadow, the chips' shadow and the card's row in `tests/default-keywords.browser.test.ts`, which are all the places that read an elevation layer from a pseudo-element. Witness: without the `content` in the sheets of the FAB, of the elevated button, of the elevated chip and of the interactive card, a row of each fails.
    - A row that expects no visible layer passes without the boxes, because nothing is painted. The filled `mx-button` at level 0, which generates no boxes, is such a case. The issue's _"a row that reads"_ means a row that expects a layer, and its witness is the FAB's.
-4. **The container is painted over the content in the flow that follows the toolbar,** as on `main`. Row: content after the toolbar overlaps the container, and the point where they overlap hits the toolbar. Witness: it fails without `position: relative`.
+4. **In a page's flex or grid container, the toolbar's container is painted over the item that follows the toolbar,** as on `main`. Row: in a flex column, the next item overlaps the container, and the point where they overlap hits the toolbar. Witness: it fails without `position: relative`, and holds on the source of `55f1570bb`.
 5. **No element of `mx-floating-toolbar` has the class `host`,** and no sheet of it selects the class (`RD-161` property 3). Witness: the template and the sheets, read.
 6. **Nothing else changes.** The sizes, spaces, colours, corners, forced-colors edge and the FAB's own colours and elevation are as on `main`: the existing rows pass, with only their selector for the container changed. The forced-colors baseline of the floating toolbar and the docked toolbar's baselines don't change.
 
@@ -53,3 +53,7 @@ It is project documentation, with a pull request of its own that the coordinator
 > The container that `mx-floating-toolbar` draws has the class too, which is a defect ([#949](https://github.com/ausginer/material-x/issues/949)).
 
 The sentence before it, _"The class `host` is only on an element that stands for the host in the shadow tree: …"_, then states the rule with no exception. That pull request closes #949.
+
+## Amendment 1, 2026-12-22, after the code started
+
+Property 4 said _"over the content in the flow that follows the toolbar"_, with a row in a block container, and the design gave the same reason for `position: relative`. Both were wrong: the mutation without `position: relative` passed that row, because the host is `inline-flex` and is painted over the background of a block that follows it. The declaration has an effect when the toolbar is an item of a flex or grid container. The property, its row and the reason now name that case.
