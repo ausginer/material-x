@@ -1,0 +1,51 @@
+// Random source maps from an earlier plugin: a rolldown build with one source of the flattener against one with another. The build with only the warning must succeed whenever the other one does, and each report must arrive.
+// Run from packages/vite-traits-plugin: node <this file> <the plugin to read> <the plugin to compare with> <maps> <seed>.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { basename, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+const [head, other] = await Promise.all([2, 3].map(async (i) => (await import(pathToFileURL(resolve(process.argv[i]!)).href)).viteTraitsPlugin));
+const HEAD = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n";
+const ERROR = HEAD + "@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\nclass Base extends HTMLElement {\n  static readonly names: readonly ['a'] = ['a'];\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n";
+const WARNING = HEAD + "@trait\nexport class First extends AnyElement { static readonly variant: string = 'a'; }\n@trait\nexport class Second extends AnyElement { static readonly variant: string = 'b'; }\nclass Base extends HTMLElement {}\nconst B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);\nexport class C extends B {}\n";
+let seed = Number(process.argv[5]);
+const rnd = (n: number) => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return (seed >>> 8) % n; };
+const pick = <T,>(a: readonly T[]) => a[rnd(a.length)]!;
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const vlq = (n: number) => { let v = n < 0 ? (-n << 1) | 1 : n << 1; let s = ''; do { let d = v & 31; v >>>= 5; if (v) d |= 32; s += CHARS[d]; } while (v); return s; };
+const dir = await mkdtemp(join(process.cwd(), 'gen-random-'));
+const file = join(dir, 'consumer.ts');
+const NAMES = [file, file + '?x', 'consumer.ts', './consumer.ts', pathToFileURL(file).href, basename(dir) + '/consumer.ts', join(dir, 'other.tpl'), 'other.tpl', '', '?', '#', '%', 'a%zz', 'file:', 'file:///%2F', 'file://host/x.ts', 'http://[', 'webpack:///./x.ts', 'data:,x', 'node:fs', '\0virtual', '//x/y', null];
+const ROOTS = [undefined, undefined, undefined, '', '..', '/', dir, pathToFileURL(dir).href, 'https://x.y', 'http://[', 'a:b'];
+const map = (code: string) => {
+  const sources = Array.from({ length: 1 + rnd(3) }, () => pick(NAMES));
+  const text = () => pick([null, '', 'x', code, code, '\n'.repeat(60), code.replaceAll('\n', '\r\n'), code + code]);
+  const contents = pick([undefined, null, [], sources.map(text), sources.map(text), sources.map(text), [text()]]);
+  let src = 0, line = 0, col = 0;
+  const step = pick([1, 1, 3, 1000]); const skip = rnd(4); const down = pick([0, 0, 0, 3, 100]); const right = pick([0, 0, 0, 5, 300]);
+  const mappings = code.split('\n').map((l, i) => { if (skip === 0 && rnd(2)) { return ''; } let gen = 0; const out: string[] = []; const s = rnd(sources.length); for (let c = 0; c <= l.length; c += step) { if (rnd(20) === 0) { out.push(vlq(c - gen)); gen = c; continue; } out.push(vlq(c - gen) + vlq(s - src) + vlq(i + down - line) + vlq(c + right - col)); gen = c; src = s; line = i + down; col = c + right; } return out.join(','); }).join(';');
+  return { version: 3, names: [], sources, sourcesContent: contents, sourceRoot: pick(ROOTS), mappings };
+};
+const run = async (plugin: any, hook: string, code: string, given: any) => {
+  await writeFile(file, code); const warned: string[] = [];
+  const give = (id: string) => id === file ? { code, map: structuredClone(given) } : null;
+  const before = hook === 'load' ? { name: 'before', load: give } : { name: 'before', transform: (_: string, id: string) => give(id) };
+  try { const b = await rolldown({ input: file, plugins: [before, plugin()] as any, external: [/^@ydinjs/], onLog: (_: any, x: any) => { warned.push(x.message); } }); await b.generate({}); return { end: 'ok', warned }; } catch (e: any) { return { end: String((e.errors?.[0] ?? e).message), warned }; }
+};
+const count: Record<string, number> = {}; const bad: string[] = [];
+const add = (k: string) => { count[k] = (count[k] ?? 0) + 1; };
+try {
+  for (let n = 0; n < Number(process.argv[4]); n += 1) {
+    const hook = pick(['load', 'transform']);
+    for (const [kind, code] of [['error', ERROR], ['warning', WARNING]] as const) {
+      const given = map(code); const a = await run(head, hook, code, given); const b = await run(other, hook, code, given);
+      const reported = kind === 'error' ? b.end.includes('(static-kind)') : b.end === 'ok' && b.warned.some((w) => w.includes('trait-member-conflict'));
+      if (!reported) { add(kind + ': the host refuses the map, at the other commit too' + (a.end === 'ok' ? ', and not here' : '')); continue; }
+      const fine = kind === 'error' ? a.end.includes("trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge") : a.end === 'ok' && a.warned.some((w) => w.includes("both supply variant; Second's wins"));
+      add(kind + ': ' + (fine ? 'reported' : 'LOST'));
+      if (!fine && bad.length < 5) { bad.push(a.end + ' ' + JSON.stringify({ hook, ...given, mappings: given.mappings.length })); }
+    }
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+console.log(count); for (const b of bad) { console.log(b); }
+process.exit(0);
