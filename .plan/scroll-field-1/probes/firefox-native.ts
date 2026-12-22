@@ -60,21 +60,44 @@ const wheel = async (count: number, isDown: boolean, gap: number) => {
   await page.waitForTimeout(1500);
   return page.evaluate(() => {
     const all = (window as any).log.splice(0);
+    let outer = 0;
+    for (
+      let parent = document.querySelector('mx-scroll-field')!.parentElement;
+      parent && parent !== document.documentElement;
+      parent = parent.parentElement
+    ) {
+      outer += parent.scrollTop;
+    }
     const count = (kind: string) =>
       all.filter((type: string) => type === kind).length;
-    return `${document.querySelector('mx-scroll-field')!.value}, ${count('input')} input, ${count('change')} change, page at ${Math.round(scrollY)}`;
+    return `${document.querySelector('mx-scroll-field')!.value}, ${count('input')} input, ${count('change')} change, page at ${Math.round(scrollY)}, containers at ${Math.round(outer)}`;
   });
 };
 
-await open('in-long-page');
-line('5 notches up from 32, past the first', await wheel(5, false, 60));
-await page.waitForTimeout(2000);
-line('5 up that start from the first, 30', await wheel(5, false, 60));
-await page.evaluate(() => {
-  document.querySelector('mx-scroll-field')!.value = 200;
-});
-await page.waitForTimeout(2000);
-line('5 down that start from the last, 200', await wheel(5, true, 60));
+for (const story of ['in-long-page', 'in-scrolling-container']) {
+  await open(story);
+  line(
+    `${story}, 5 notches up from 32, past the first`,
+    await wheel(5, false, 60),
+  );
+  await page.waitForTimeout(2000);
+  line(
+    `${story}, 5 up that start from the first, 30`,
+    await wheel(5, false, 60),
+  );
+  await page.waitForTimeout(2000);
+  line(`${story}, 1 down from the first`, await wheel(1, true, 60));
+  await page.evaluate(() => {
+    document.querySelector('mx-scroll-field')!.value = 200;
+  });
+  await page.waitForTimeout(2000);
+  line(
+    `${story}, 5 down that start from the last, 200`,
+    await wheel(5, true, 60),
+  );
+  await page.waitForTimeout(2000);
+  line(`${story}, 1 up from the last`, await wheel(1, false, 60));
+}
 await open('long-list');
 for (const gap of [30, 60, 120, 160, 220, 320]) {
   line(`40 notches down, ${gap}ms apart`, await wheel(40, true, gap));

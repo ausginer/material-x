@@ -145,7 +145,7 @@ export function useTyping(
 
     if (typed.index !== null) {
       if (typed.index !== index) {
-        index = typed.index;
+        ({ index } = typed);
         isMoved = true;
         input(index);
       }

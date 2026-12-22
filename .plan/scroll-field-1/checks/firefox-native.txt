@@ -1,9 +1,16 @@
-firefox 159.0, native wheel, 5 notches up from 32, past the first: 30, 2 input, 1 change, page at 342
-firefox 159.0, native wheel, 5 up that start from the first, 30: 30, 0 input, 0 change, page at 342
-firefox 159.0, native wheel, 5 down that start from the last, 200: 200, 0 input, 0 change, page at 342
-firefox 159.0, native wheel, 40 notches down, 30ms apart: 5060, 45 input, 1 change, page at 0
-firefox 159.0, native wheel, 40 notches down, 60ms apart: 5129, 68 input, 1 change, page at 0
-firefox 159.0, native wheel, 40 notches down, 120ms apart: 5206, 77 input, 1 change, page at 0
-firefox 159.0, native wheel, 40 notches down, 160ms apart: 5285, 79 input, 1 change, page at 0
-firefox 159.0, native wheel, 40 notches down, 220ms apart: 5366, 81 input, 1 change, page at 0
-firefox 159.0, native wheel, 40 notches down, 320ms apart: 5447, 81 input, 1 change, page at 0
+firefox 159.0, native wheel, in-long-page, 5 notches up from 32, past the first: 30, 2 input, 1 change, page at 342, containers at 0
+firefox 159.0, native wheel, in-long-page, 5 up that start from the first, 30: 30, 0 input, 0 change, page at 342, containers at 0
+firefox 159.0, native wheel, in-long-page, 1 down from the first: 32, 2 input, 1 change, page at 342, containers at 0
+firefox 159.0, native wheel, in-long-page, 5 down that start from the last, 200: 200, 0 input, 0 change, page at 342, containers at 0
+firefox 159.0, native wheel, in-long-page, 1 up from the last: 198, 2 input, 1 change, page at 342, containers at 0
+firefox 159.0, native wheel, in-scrolling-container, 5 notches up from 32, past the first: 30, 2 input, 1 change, page at 0, containers at 74
+firefox 159.0, native wheel, in-scrolling-container, 5 up that start from the first, 30: 30, 0 input, 0 change, page at 0, containers at 74
+firefox 159.0, native wheel, in-scrolling-container, 1 down from the first: 32, 2 input, 1 change, page at 0, containers at 74
+firefox 159.0, native wheel, in-scrolling-container, 5 down that start from the last, 200: 200, 0 input, 0 change, page at 0, containers at 74
+firefox 159.0, native wheel, in-scrolling-container, 1 up from the last: 198, 2 input, 1 change, page at 0, containers at 74
+firefox 159.0, native wheel, 40 notches down, 30ms apart: 5060, 50 input, 1 change, page at 0, containers at 0
+firefox 159.0, native wheel, 40 notches down, 60ms apart: 5129, 66 input, 1 change, page at 0, containers at 0
+firefox 159.0, native wheel, 40 notches down, 120ms apart: 5206, 77 input, 1 change, page at 0, containers at 0
+firefox 159.0, native wheel, 40 notches down, 160ms apart: 5283, 77 input, 1 change, page at 0, containers at 0
+firefox 159.0, native wheel, 40 notches down, 220ms apart: 5364, 81 input, 1 change, page at 0, containers at 0
+firefox 159.0, native wheel, 40 notches down, 320ms apart: 5445, 81 input, 1 change, page at 0, containers at 0
