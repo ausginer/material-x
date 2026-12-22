@@ -1,0 +1,20 @@
+// What readWebKitAccessibility returns for a FAB in a frame that hides it, in
+// WebKit. Copy it to packages/material-x/tests/fab/hidden.browser.test.ts. Its
+// one test fails in order to print the readings.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import { nextFrame } from '../browser.ts';
+const FRAMES = { plain: '', 'aria-hidden': 'aria-hidden="true"', inert: 'inert', 'visibility: hidden': 'style="visibility: hidden"', 'display: none': 'style="display: none"', 'plain again': '' };
+it('readings', async () => {
+  const lines: string[] = [];
+  for (const tag of ['mx-fab', 'mx-link-fab']) {
+    for (const [kind, attr] of Object.entries(FRAMES)) {
+      document.body.innerHTML = `<div ${attr}><${tag} href="#">Create <b>file</b></${tag}></div>`;
+      await nextFrame();
+      lines.push(tag + ', ' + kind + ': ' + JSON.stringify(await commands.readWebKitAccessibility(tag, '.host')));
+    }
+  }
+  expect(lines.join('\n')).toBe('');
+});

@@ -1,0 +1,46 @@
+// Probe: what FocusForwarding changes on its three users whose host has a box: focus() of the component, and HTMLElement's own focus() on the
+// same host, which is delegatesFocus alone. Readings: ../checks/boxed-focus.txt.
+// Run: copy to packages/material-x/tests/boxed-focus.browser.test.ts, build the workspace's packages that material-x needs, then, in
+// packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/boxed-focus.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const CHIP = '<mx-input-chip id="host" removelabel="Remove">Label</mx-input-chip>';
+const FORMS: Record<string, string> = {
+  'mx-button (control)': '<mx-button id="host">Label</mx-button>',
+  'mx-button-card': '<mx-button-card id="host">Label</mx-button-card>',
+  'mx-link-card': '<mx-link-card id="host" href="#">Label</mx-link-card>',
+  'mx-input-chip': CHIP,
+  'mx-input-chip removeonly': '<mx-input-chip id="host" removeonly removelabel="Remove">Label</mx-input-chip>',
+  'mx-input-chip in a set': '<mx-chip-set aria-label="Set"><mx-input-chip removelabel="First">First</mx-input-chip>' + CHIP + '</mx-chip-set>',
+};
+const active = () => { const e = document.activeElement; return e === document.body ? 'body' : (e?.id || e?.localName) + '>' + (e?.shadowRoot?.activeElement?.className ?? '-'); };
+
+it('reads', async () => {
+  for (const [label, html] of Object.entries(FORMS)) {
+    for (const way of ['own', 'native'] as const) {
+      for (const from of ['outside', 'the last control inside'] as const) {
+        document.body.innerHTML = '<input id="before">' + html;
+        await nextFrame(); await nextFrame();
+        const host = document.querySelector<HTMLElement>('#host')!;
+        if (from === 'outside') document.querySelector<HTMLElement>('#before')!.focus();
+        else [...host.shadowRoot!.querySelectorAll<HTMLElement>('.host, .primary, .remove')].at(-1)!.focus();
+        const before = active();
+        if (way === 'own') host.focus();
+        else HTMLElement.prototype.focus.call(host);
+        await nextFrame();
+        rows.push('F ' + label + ', ' + way + ' focus() from ' + from + ': ' + before + ' -> ' + active());
+      }
+    }
+  }
+});
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });

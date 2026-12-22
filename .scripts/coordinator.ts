@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
  * Does the coordinator's mechanical work: it edits the coordinator's two files,
- * reads the state of the pull requests and the slots, and waits for a change of
- * a pull request. It reports facts and decides nothing. `USAGE` has the
- * interface.
+ * reads the state of the pull requests and the slots, waits for a change of a
+ * pull request, and arms the pull requests that its caller names. `USAGE` has
+ * the interface.
  *
  * A call that succeeds prints one JSON document on one line and nothing else. An
  * error is text on standard error. Exit 64 refuses the call, for its form or its
- * content, and exit 1 is a failure of `gh`, `git` or a file.
+ * content, and exit 1 is a failure of `gh`, `git` or a file. `arm` prints its
+ * JSON with exit 1 too, when it didn't arm every pull request with its comment.
  */
+import { arm } from './coordinator-arm.ts';
 import {
   findCheckout,
   readSlots,
@@ -49,6 +51,7 @@ const REFUSED = 64;
 const USAGE = `usage: .scripts/coordinator.sh edit '<operations>'
        .scripts/coordinator.sh status
        .scripts/coordinator.sh wait [<report>]
+       .scripts/coordinator.sh arm '<pull requests>'
 
 A call that succeeds prints one line of JSON and nothing else. An error is text
 on standard error, with exit 64 for a refused call and exit 1 when gh, git or a
@@ -98,6 +101,28 @@ background. "wait <report>" confirms that report and waits for the next one.
   dequeued { reason, at, verify | null, queued }, merged { commit }, closed
   The verify of dequeued is the queue run's, and queued says whether the pull
   request is in the queue again.
+
+arm: checks each pull request, and arms those that pass, in the order given.
+<pull requests> is one JSON array of any of:
+
+  { pr, accepted, review }  accepted is the head that the review accepted, as a
+                            full SHA, and review is the sentence of the comment
+                            that names the review
+  { pr, records: true }     it changes only records, and has no review
+
+  It checks that the pull request is open, no draft, not from a fork, not armed
+  and into main; that verify passed on the head; that it isn't owner-reserved;
+  that no baselines proposal into its branch is open and none is being recorded;
+  and that each commit after accepted is a clean merge of main or changes only
+  records, or that the pull request changes only records. The review's verdict,
+  the owner's open questions and a release freeze are the caller's to check.
+  A wrong form refuses the whole call. A pull request that is refused doesn't
+  hold the others: the exit is then 1, with the same JSON. It is 1 too when a
+  comment couldn't be written.
+
+  { pullRequests: Array<{ pr, armed: true, head, verify, comment: string | null }
+      | { pr, armed: false, refused: string[] }> }
+  verify and comment are URLs. refused has every condition that isn't met.
 `;
 
 async function status(): Promise<Status> {
@@ -162,6 +187,17 @@ async function run(args: readonly string[]): Promise<unknown> {
       await findCheckout(),
       argument === undefined ? undefined : Number(argument),
     );
+  }
+
+  if (command === 'arm' && argument !== undefined && rest.length === 0) {
+    requireCoordinator(command);
+    const armed = await arm(argument);
+
+    if (armed.pullRequests.some((one) => !one.armed || one.comment === null)) {
+      process.exitCode = 1;
+    }
+
+    return armed;
   }
 
   throw new Refusal(USAGE);

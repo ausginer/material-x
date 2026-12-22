@@ -1,0 +1,1138 @@
+diff --git a/packages/material-x/src/button/button.tpl.html b/packages/material-x/src/button/button.tpl.html
+index 24150df..37218b2 100644
+--- a/packages/material-x/src/button/button.tpl.html
++++ b/packages/material-x/src/button/button.tpl.html
+@@ -2,5 +2,5 @@
+   <span class="press-target"></span>
+   <slot class="icon" name="icon"></slot>
+   <slot></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/button/button.ts b/packages/material-x/src/button/button.ts
+index 2745b2f..22b6c62 100644
+--- a/packages/material-x/src/button/button.ts
++++ b/packages/material-x/src/button/button.ts
+@@ -4,7 +4,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Nameable,
+@@ -13,7 +12,6 @@ import {
+ } from '@ydinjs/core/traits/nameable.js';
+ import { type Typeable, useTypeable } from '@ydinjs/core/traits/typeable.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import buttonTemplate from './button.tpl.html' with { type: 'html' };
+ import {
+   type ButtonCoreTraits,
+@@ -71,7 +69,6 @@ const ButtonConstructor: Composed<
+  *   listener has cancelled it, so a capture listener above the element sees it
+  *   and then its replacement.
+  */
+-@withParts($ripple)
+ export default class Button extends ButtonConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/button/icon-button.tpl.html b/packages/material-x/src/button/icon-button.tpl.html
+index 1e2bddd..f17e46b 100644
+--- a/packages/material-x/src/button/icon-button.tpl.html
++++ b/packages/material-x/src/button/icon-button.tpl.html
+@@ -1,5 +1,5 @@
+ <button type="button" class="host" part="impl">
+   <span class="press-target"></span>
+   <slot class="icon"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/button/icon-button.ts b/packages/material-x/src/button/icon-button.ts
+index 15c34eb..6548be6 100644
+--- a/packages/material-x/src/button/icon-button.ts
++++ b/packages/material-x/src/button/icon-button.ts
+@@ -4,9 +4,7 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import { useButtonCore, useButtonBehavior } from './ButtonCore.ts';
+ import iconButtonTemplate from './icon-button.tpl.html' with { type: 'html' };
+ import {
+@@ -57,7 +55,6 @@ const IconButtonConstructor: Composed<
+  *   listener has cancelled it, so a capture listener above the element sees it
+  *   and then its replacement.
+  */
+-@withParts($ripple)
+ export default class IconButton extends IconButtonConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/button/link-button.tpl.html b/packages/material-x/src/button/link-button.tpl.html
+index dfd5cdd..f6c9521 100644
+--- a/packages/material-x/src/button/link-button.tpl.html
++++ b/packages/material-x/src/button/link-button.tpl.html
+@@ -2,5 +2,5 @@
+   <span class="press-target"></span>
+   <slot class="icon" name="icon"></slot>
+   <slot></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </a>
+diff --git a/packages/material-x/src/button/link-button.ts b/packages/material-x/src/button/link-button.ts
+index 7410525..89cbf78 100644
+--- a/packages/material-x/src/button/link-button.ts
++++ b/packages/material-x/src/button/link-button.ts
+@@ -2,7 +2,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -11,7 +10,6 @@ import {
+   type LinkableProps,
+ } from '@ydinjs/core/traits/linkable.js';
+ import type { EmptyObject, Simplify } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type ButtonCoreTraits,
+   useButtonBehavior,
+@@ -65,7 +63,6 @@ const LinkButtonConstructor: Composed<
+  *
+  * @event click - Fired when the link button is activated.
+  */
+-@withParts($ripple)
+ export default class LinkButton extends LinkButtonConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/button/link-icon-button.tpl.html b/packages/material-x/src/button/link-icon-button.tpl.html
+index 413c2f3..dd83780 100644
+--- a/packages/material-x/src/button/link-icon-button.tpl.html
++++ b/packages/material-x/src/button/link-icon-button.tpl.html
+@@ -1,5 +1,5 @@
+ <a class="host" part="impl">
+   <span class="press-target"></span>
+   <slot class="icon"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </a>
+diff --git a/packages/material-x/src/button/link-icon-button.ts b/packages/material-x/src/button/link-icon-button.ts
+index 3467832..4fc685c 100644
+--- a/packages/material-x/src/button/link-icon-button.ts
++++ b/packages/material-x/src/button/link-icon-button.ts
+@@ -2,7 +2,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -11,7 +10,6 @@ import {
+   type LinkableProps,
+ } from '@ydinjs/core/traits/linkable.js';
+ import type { EmptyObject, Simplify } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type ButtonCoreTraits,
+   useButtonBehavior,
+@@ -86,7 +84,6 @@ const LinkIconButtonConstructor: Composed<
+  *
+  * @event click - Fired when the link is activated.
+  */
+-@withParts($ripple)
+ export default class LinkIconButton extends LinkIconButtonConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/button/switch-button.tpl.html b/packages/material-x/src/button/switch-button.tpl.html
+index 761020d..2eefef7 100644
+--- a/packages/material-x/src/button/switch-button.tpl.html
++++ b/packages/material-x/src/button/switch-button.tpl.html
+@@ -2,5 +2,5 @@
+   <span class="press-target"></span>
+   <slot class="icon" name="icon"></slot>
+   <slot></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/button/switch-button.ts b/packages/material-x/src/button/switch-button.ts
+index 52f1ca4..922aa46 100644
+--- a/packages/material-x/src/button/switch-button.ts
++++ b/packages/material-x/src/button/switch-button.ts
+@@ -2,9 +2,7 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type ButtonColor,
+   type ButtonCoreProps,
+@@ -93,7 +91,6 @@ const SwitchButtonConstructor: Composed<
+  * is controlled: activation doesn't change `checked`.
+  * @event change - Fired after `input` when the switch is activated.
+  */
+-@withParts($ripple)
+ export default class SwitchButton extends SwitchButtonConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/button/switch-icon-button.tpl.html b/packages/material-x/src/button/switch-icon-button.tpl.html
+index 2756271..846dd58 100644
+--- a/packages/material-x/src/button/switch-icon-button.tpl.html
++++ b/packages/material-x/src/button/switch-icon-button.tpl.html
+@@ -1,5 +1,5 @@
+ <button type="button" class="host" part="impl" role="switch">
+   <span class="press-target"></span>
+   <slot class="icon"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/button/switch-icon-button.ts b/packages/material-x/src/button/switch-icon-button.ts
+index ec26195..ba18194 100644
+--- a/packages/material-x/src/button/switch-icon-button.ts
++++ b/packages/material-x/src/button/switch-icon-button.ts
+@@ -2,9 +2,7 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import { useButtonCore } from './ButtonCore.ts';
+ import {
+   type SwitchIconButtonCoreTraits,
+@@ -81,7 +79,6 @@ const SwitchIconButtonConstructor: Composed<
+  * is controlled: activation doesn't change `checked`.
+  * @event change - Fired after `input` when the switch is activated.
+  */
+-@withParts($ripple)
+ export default class SwitchIconButton extends SwitchIconButtonConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/card/button-card.tpl.html b/packages/material-x/src/card/button-card.tpl.html
+index 34e6470..24d5b21 100644
+--- a/packages/material-x/src/card/button-card.tpl.html
++++ b/packages/material-x/src/card/button-card.tpl.html
+@@ -1,4 +1,4 @@
+ <button type="button" class="host" part="impl">
+   <slot></slot><span class="outline"></span>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/card/button-card.ts b/packages/material-x/src/card/button-card.ts
+index 4f48001..b40ae2b 100644
+--- a/packages/material-x/src/card/button-card.ts
++++ b/packages/material-x/src/card/button-card.ts
+@@ -2,9 +2,7 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import template from './button-card.tpl.html' with { type: 'html' };
+ import {
+   type InteractiveCardCoreCSSProperties,
+@@ -68,7 +66,6 @@ const ButtonCardConstructor: Composed<
+  *
+  * @event click - Fired when the card is activated.
+  */
+-@withParts($ripple)
+ export default class ButtonCard extends ButtonCardConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/card/link-card.tpl.html b/packages/material-x/src/card/link-card.tpl.html
+index 2d750f0..ae42c09 100644
+--- a/packages/material-x/src/card/link-card.tpl.html
++++ b/packages/material-x/src/card/link-card.tpl.html
+@@ -1,4 +1,4 @@
+ <a class="host" part="impl">
+   <slot></slot><span class="outline"></span>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </a>
+diff --git a/packages/material-x/src/card/link-card.ts b/packages/material-x/src/card/link-card.ts
+index e7086f6..2fe3e75 100644
+--- a/packages/material-x/src/card/link-card.ts
++++ b/packages/material-x/src/card/link-card.ts
+@@ -2,7 +2,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -10,7 +9,6 @@ import {
+   type LinkableProps,
+ } from '@ydinjs/core/traits/linkable.js';
+ import type { Simplify } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type InteractiveCardCoreCSSProperties,
+   type InteractiveCardCoreEvents,
+@@ -80,7 +78,6 @@ const LinkCardConstructor: Composed<
+  *
+  * @event click - Fired when the card is activated.
+  */
+-@withParts($ripple)
+ export default class LinkCard extends LinkCardConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/checkbox/checkbox.tpl.html b/packages/material-x/src/checkbox/checkbox.tpl.html
+index 1fd62de..6919866 100644
+--- a/packages/material-x/src/checkbox/checkbox.tpl.html
++++ b/packages/material-x/src/checkbox/checkbox.tpl.html
+@@ -10,5 +10,5 @@
+   <span class="press-target"></span>
+   <span class="indicator"></span>
+   <mx-icon class="icon">check</mx-icon>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/checkbox/checkbox.ts b/packages/material-x/src/checkbox/checkbox.ts
+index 6adec90..f81c0ad 100644
+--- a/packages/material-x/src/checkbox/checkbox.ts
++++ b/packages/material-x/src/checkbox/checkbox.ts
+@@ -6,11 +6,10 @@ import {
+   use,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject } from 'type-fest';
+-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type CheckableCoreTraits,
+   useCheckableBehavior,
+@@ -111,7 +110,6 @@ const CheckboxConstructor: Composed<
+  *   It doesn't bubble and is cancelable.
+  * @event input - Fired after `click` when the user activates the checkbox.
+  */
+-@withParts($ripple)
+ export default class Checkbox extends CheckboxConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/chip/assist-chip.ts b/packages/material-x/src/chip/assist-chip.ts
+index 72030a8..3139d4e 100644
+--- a/packages/material-x/src/chip/assist-chip.ts
++++ b/packages/material-x/src/chip/assist-chip.ts
+@@ -2,10 +2,8 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import chipTemplate from './chip.tpl.html' with { type: 'html' };
+ import {
+   type ChipCoreProps,
+@@ -40,7 +38,6 @@ const AssistChipConstructor: Composed<
+  *
+  * @event click - Fired when the chip is activated.
+  */
+-@withParts($ripple)
+ export default class AssistChip extends AssistChipConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/chip/chip.tpl.html b/packages/material-x/src/chip/chip.tpl.html
+index 3aa71d5..7d46d1e 100644
+--- a/packages/material-x/src/chip/chip.tpl.html
++++ b/packages/material-x/src/chip/chip.tpl.html
+@@ -2,5 +2,5 @@
+   <span class="press-target"></span>
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/chip/filter-chip.tpl.html b/packages/material-x/src/chip/filter-chip.tpl.html
+index 9524230..2321353 100644
+--- a/packages/material-x/src/chip/filter-chip.tpl.html
++++ b/packages/material-x/src/chip/filter-chip.tpl.html
+@@ -5,5 +5,5 @@
+   </svg>
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/chip/filter-chip.ts b/packages/material-x/src/chip/filter-chip.ts
+index c36a81c..9d73dec 100644
+--- a/packages/material-x/src/chip/filter-chip.ts
++++ b/packages/material-x/src/chip/filter-chip.ts
+@@ -7,7 +7,6 @@ import {
+   internals,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type {
+   Selectable,
+@@ -15,7 +14,6 @@ import type {
+ } from '@ydinjs/core/traits/selectable.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type ChipCoreProps,
+   type ChipCoreTraits,
+@@ -68,7 +66,6 @@ const FilterChipConstructor: Composed<
+  *   `selected`.
+  * @event change - Fired after `input`.
+  */
+-@withParts($ripple)
+ export default class FilterChip extends FilterChipConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/chip/input-chip.tpl.html b/packages/material-x/src/chip/input-chip.tpl.html
+index f641c6c..80a6b5e 100644
+--- a/packages/material-x/src/chip/input-chip.tpl.html
++++ b/packages/material-x/src/chip/input-chip.tpl.html
+@@ -3,7 +3,7 @@
+   <slot class="avatar" name="avatar"></slot>
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+ <button type="button" class="remove" part="remove">
+   <span class="press-target"></span>
+diff --git a/packages/material-x/src/chip/input-chip.ts b/packages/material-x/src/chip/input-chip.ts
+index 6bfb129..2c3ece1 100644
+--- a/packages/material-x/src/chip/input-chip.ts
++++ b/packages/material-x/src/chip/input-chip.ts
+@@ -10,7 +10,6 @@ import {
+   internals,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import {
+   AnyElement,
+   attribute,
+@@ -27,7 +26,7 @@ import type {
+ } from '@ydinjs/core/traits/disableable.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple, useRipple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+ import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
+ import {
+@@ -93,7 +92,6 @@ const InputChipConstructor: Composed<
+  * @event remove - Fired when the person asks to remove the chip. It bubbles
+  *   and isn't cancelable. The chip doesn't remove itself.
+  */
+-@withParts($ripple)
+ export default class InputChip extends InputChipConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/chip/suggestion-chip.ts b/packages/material-x/src/chip/suggestion-chip.ts
+index c8d8bc3..04f2e12 100644
+--- a/packages/material-x/src/chip/suggestion-chip.ts
++++ b/packages/material-x/src/chip/suggestion-chip.ts
+@@ -2,10 +2,8 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import chipTemplate from './chip.tpl.html' with { type: 'html' };
+ import {
+   type ChipCoreProps,
+@@ -40,7 +38,6 @@ const SuggestionChipConstructor: Composed<
+  *
+  * @event click - Fired when the chip is activated.
+  */
+-@withParts($ripple)
+ export default class SuggestionChip extends SuggestionChipConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/core/animations/notched-outline/notched-outline.ts b/packages/material-x/src/core/animations/notched-outline/notched-outline.ts
+deleted file mode 100644
+index e673f38..0000000
+--- a/packages/material-x/src/core/animations/notched-outline/notched-outline.ts
++++ /dev/null
+@@ -1,12 +0,0 @@
+-import { definePart, type Part } from '@ydinjs/core/parts.js';
+-import notchedOutlineTemplate from './notched-outline.tpl.html' with { type: 'html' };
+-
+-/**
+- * The notched outline's element, `<div class="notched-outline">` with its
+- * three sections, which a template places with `<!--#notched-outline-->` and
+- * the class lists with `@withParts($notchedOutline)`.
+- */
+-export const $notchedOutline: Part<'notched-outline'> = definePart(
+-  'notched-outline',
+-  notchedOutlineTemplate,
+-);
+diff --git a/packages/material-x/src/core/animations/ripple/ripple.ts b/packages/material-x/src/core/animations/ripple/ripple.ts
+index b83d48a..149b0d8 100644
+--- a/packages/material-x/src/core/animations/ripple/ripple.ts
++++ b/packages/material-x/src/core/animations/ripple/ripple.ts
+@@ -15,9 +15,7 @@ import {
+   use,
+   type ControlledElement,
+ } from '@ydinjs/core/element.js';
+-import { definePart, type Part } from '@ydinjs/core/parts.js';
+ import { identity } from '../../utils/fns.ts';
+-import rippleTemplate from './ripple.tpl.html' with { type: 'html' };
+ import css from './styles/main.css.ts' with { type: 'css' };
+ 
+ type Point = Readonly<{
+@@ -185,11 +183,6 @@ function shouldReactToEvent(
+   return isTouch(event) || isPrimaryButton;
+ }
+ 
+-/**
+- * The ripple's element, `<div class="ripple">`, which a template places with
+- * `<!--#ripple-->` and the class lists with `@withParts($ripple)`.
+- */
+-export const $ripple: Part<'ripple'> = definePart('ripple', rippleTemplate);
+ 
+ /**
+  * Draws the press ripple on `rippleElement`, the component's own `.ripple`
+diff --git a/packages/material-x/src/core/polyfills/aria-notify/aria-notify.ts b/packages/material-x/src/core/polyfills/aria-notify/aria-notify.ts
+index 44c48b5..7409662 100644
+--- a/packages/material-x/src/core/polyfills/aria-notify/aria-notify.ts
++++ b/packages/material-x/src/core/polyfills/aria-notify/aria-notify.ts
+@@ -1,17 +1,6 @@
+ import type { ControlledElement } from '@ydinjs/core/element.js';
+-import { definePart, type Part } from '@ydinjs/core/parts.js';
+ import css from './aria-notify.ctr.css' with { type: 'css' };
+-import ariaNotifyTemplate from './aria-notify.tpl.html' with { type: 'html' };
+ 
+-/**
+- * The polite live region, `<div class="aria-notify" aria-live="polite">`,
+- * which a template places with `<!--#aria-notify-->` and the class lists with
+- * `@withParts($ariaNotify)`.
+- */
+-export const $ariaNotify: Part<'aria-notify'> = definePart(
+-  'aria-notify',
+-  ariaNotifyTemplate,
+-);
+ 
+ /**
+  * Makes `region`, a polite live region of `host`'s shadow tree with the class
+diff --git a/packages/material-x/src/fab/fab.tpl.html b/packages/material-x/src/fab/fab.tpl.html
+index 309d53b..8346028 100644
+--- a/packages/material-x/src/fab/fab.tpl.html
++++ b/packages/material-x/src/fab/fab.tpl.html
+@@ -1,5 +1,5 @@
+ <button class="host" type="button" part="impl">
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/fab/fab.ts b/packages/material-x/src/fab/fab.ts
+index 63cb1b1..c9fa982 100644
+--- a/packages/material-x/src/fab/fab.ts
++++ b/packages/material-x/src/fab/fab.ts
+@@ -3,14 +3,12 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type {
+   Disableable,
+   DisableableProps,
+ } from '@ydinjs/core/traits/disableable.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import type { FABLike, FABLikeProps } from './fab-like.ts';
+ import template from './fab.tpl.html' with { type: 'html' };
+@@ -60,7 +58,6 @@ const FABConstructor: Composed<
+  *
+  * @event click - Fired when the FAB is activated.
+  */
+-@withParts($ripple)
+ export default class FAB extends FABConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/fab/link-fab.tpl.html b/packages/material-x/src/fab/link-fab.tpl.html
+index 78bbeb1..49ebf05 100644
+--- a/packages/material-x/src/fab/link-fab.tpl.html
++++ b/packages/material-x/src/fab/link-fab.tpl.html
+@@ -1,5 +1,5 @@
+ <a class="host" part="impl">
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </a>
+diff --git a/packages/material-x/src/fab/link-fab.ts b/packages/material-x/src/fab/link-fab.ts
+index bb29e13..c9e3d84 100644
+--- a/packages/material-x/src/fab/link-fab.ts
++++ b/packages/material-x/src/fab/link-fab.ts
+@@ -2,7 +2,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -10,7 +9,6 @@ import {
+   type LinkableProps,
+ } from '@ydinjs/core/traits/linkable.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import type { FABLike, FABLikeProps } from './fab-like.ts';
+ import { useFABBehavior, useFABCore } from './FABCore.ts';
+@@ -62,7 +60,6 @@ const LinkFABConstructor: Composed<
+  *
+  * @event click - Fired when the link is activated.
+  */
+-@withParts($ripple)
+ export default class LinkFAB extends LinkFABConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/list/list-button-item.tpl.html b/packages/material-x/src/list/list-button-item.tpl.html
+index 5a04980..424548e 100644
+--- a/packages/material-x/src/list/list-button-item.tpl.html
++++ b/packages/material-x/src/list/list-button-item.tpl.html
+@@ -6,6 +6,6 @@
+     <slot class="support" name="support"></slot>
+   </div>
+   <slot class="trail" name="trail"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+ <slot class="actions" name="actions"></slot>
+diff --git a/packages/material-x/src/list/list-button-item.ts b/packages/material-x/src/list/list-button-item.ts
+index bb2524b..e888fc3 100644
+--- a/packages/material-x/src/list/list-button-item.ts
++++ b/packages/material-x/src/list/list-button-item.ts
+@@ -2,10 +2,8 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import template from './list-button-item.tpl.html' with { type: 'html' };
+ import {
+   type ListInteractiveItemCoreTraits,
+@@ -60,7 +58,6 @@ const ListButtonItemConstructor: Composed<
+  *   pressed. A `click` on an element of `actions` bubbles through the item too,
+  *   with that element as its target: tell them apart by the target.
+  */
+-@withParts($ripple)
+ export default class ListButtonItem extends ListButtonItemConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/list/list-link-item.tpl.html b/packages/material-x/src/list/list-link-item.tpl.html
+index 1dd4b7a..da2f782 100644
+--- a/packages/material-x/src/list/list-link-item.tpl.html
++++ b/packages/material-x/src/list/list-link-item.tpl.html
+@@ -6,6 +6,6 @@
+     <slot class="support" name="support"></slot>
+   </div>
+   <slot class="trail" name="trail"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </a>
+ <slot class="actions" name="actions"></slot>
+diff --git a/packages/material-x/src/list/list-link-item.ts b/packages/material-x/src/list/list-link-item.ts
+index 023e59d..5743d90 100644
+--- a/packages/material-x/src/list/list-link-item.ts
++++ b/packages/material-x/src/list/list-link-item.ts
+@@ -3,7 +3,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -12,7 +11,6 @@ import {
+   type LinkableProps,
+ } from '@ydinjs/core/traits/linkable.js';
+ import type { EmptyObject, Simplify } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import template from './list-link-item.tpl.html' with { type: 'html' };
+ import {
+   type ListInteractiveItemCoreTraits,
+@@ -71,7 +69,6 @@ const ListLinkItemConstructor: Composed<
+  *   pressed. A `click` on an element of `actions` bubbles through the item too,
+  *   with that element as its target: tell them apart by the target.
+  */
+-@withParts($ripple)
+ export default class ListLinkItem extends ListLinkItemConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/list/sortable-list.tpl.html b/packages/material-x/src/list/sortable-list.tpl.html
+index bfdaa6b..9f16d77 100644
+--- a/packages/material-x/src/list/sortable-list.tpl.html
++++ b/packages/material-x/src/list/sortable-list.tpl.html
+@@ -1,2 +1,2 @@
+ <slot></slot>
+-<!--#aria-notify-->
++<!--#include "../core/polyfills/aria-notify/aria-notify.tpl.html"-->
+diff --git a/packages/material-x/src/list/sortable-list.ts b/packages/material-x/src/list/sortable-list.ts
+index 9f965c3..0b66fa0 100644
+--- a/packages/material-x/src/list/sortable-list.ts
++++ b/packages/material-x/src/list/sortable-list.ts
+@@ -2,10 +2,8 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ariaNotify } from '../core/polyfills/aria-notify/aria-notify.ts';
+ import { type ListCoreCSSProperties, useListCore } from './ListCore.ts';
+ import type { ReorderEvent } from './ReorderEvent.ts';
+ import template from './sortable-list.tpl.html' with { type: 'html' };
+@@ -98,7 +96,6 @@ const SortableListConstructor: Composed<
+  * @cssprop --md-list-container-color - Overrides the list container color.
+  * @cssprop --md-list-container-shape - Overrides the list container shape.
+  */
+-@withParts($ariaNotify)
+ export default class SortableList extends SortableListConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/navigation/navigation-item.tpl.html b/packages/material-x/src/navigation/navigation-item.tpl.html
+index 95cfbb5..68eab60 100644
+--- a/packages/material-x/src/navigation/navigation-item.tpl.html
++++ b/packages/material-x/src/navigation/navigation-item.tpl.html
+@@ -1,5 +1,5 @@
+ <a class="host" part="impl">
+-  <span class="indicator"><!--#ripple--></span>
++  <span class="indicator"><!--#include "../core/animations/ripple/ripple.tpl.html"--></span>
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+   <slot class="badge" name="badge"></slot>
+diff --git a/packages/material-x/src/navigation/navigation-item.ts b/packages/material-x/src/navigation/navigation-item.ts
+index 995d9a5..2833744 100644
+--- a/packages/material-x/src/navigation/navigation-item.ts
++++ b/packages/material-x/src/navigation/navigation-item.ts
+@@ -6,7 +6,6 @@ import {
+   internals,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -19,7 +18,7 @@ import type {
+ } from '@ydinjs/core/traits/selectable.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject, Simplify } from 'type-fest';
+-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type FocusForwarding,
+   useFocusForwarding,
+@@ -80,7 +79,6 @@ const NavigationItemConstructor: Composed<
+  * `font-variation-settings`, `'FILL' 1` by default. Set it for an icon font
+  * that has no fill axis.
+  */
+-@withParts($ripple)
+ export default class NavigationItem extends NavigationItemConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/radio/radio.tpl.html b/packages/material-x/src/radio/radio.tpl.html
+index c434fbf..96b09a1 100644
+--- a/packages/material-x/src/radio/radio.tpl.html
++++ b/packages/material-x/src/radio/radio.tpl.html
+@@ -10,5 +10,5 @@
+   <span class="press-target"></span>
+   <mx-icon class="off">radio_button_unchecked</mx-icon>
+   <mx-icon class="on">radio_button_checked</mx-icon>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/radio/radio.ts b/packages/material-x/src/radio/radio.ts
+index 454b5a1..28e363d 100644
+--- a/packages/material-x/src/radio/radio.ts
++++ b/packages/material-x/src/radio/radio.ts
+@@ -2,10 +2,9 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type CheckableCoreTraits,
+   useCheckableBehavior,
+@@ -86,7 +85,6 @@ const RadioConstructor: Composed<
+  *   It doesn't bubble and is cancelable.
+  * @event input - Fired after `click` when the user activates an unchecked radio.
+  */
+-@withParts($ripple)
+ export default class Radio extends RadioConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/search/search-bar.tpl.html b/packages/material-x/src/search/search-bar.tpl.html
+index efb04df..844b028 100644
+--- a/packages/material-x/src/search/search-bar.tpl.html
++++ b/packages/material-x/src/search/search-bar.tpl.html
+@@ -2,5 +2,5 @@
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+   <slot class="trail" name="trail"></slot>
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+ </button>
+diff --git a/packages/material-x/src/search/search-bar.ts b/packages/material-x/src/search/search-bar.ts
+index b52cf50..6f65db2 100644
+--- a/packages/material-x/src/search/search-bar.ts
++++ b/packages/material-x/src/search/search-bar.ts
+@@ -3,10 +3,9 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+ import {
+   type FocusForwarding,
+@@ -54,7 +53,6 @@ const SearchBarConstructor: Composed<
+  *
+  * @event click - Fired when the bar is activated.
+  */
+-@withParts($ripple)
+ export default class SearchBar extends SearchBarConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/select/select.tpl.html b/packages/material-x/src/select/select.tpl.html
+index b13a6a1..4322005 100644
+--- a/packages/material-x/src/select/select.tpl.html
++++ b/packages/material-x/src/select/select.tpl.html
+@@ -1,4 +1,4 @@
+-<!--#notched-outline-->
++<!--#include "../core/animations/notched-outline/notched-outline.tpl.html"-->
+ <slot name="lead" class="lead" part="lead"></slot>
+ <span class="label" part="label" aria-hidden="true">
+   <slot name="label"></slot>
+diff --git a/packages/material-x/src/select/select.ts b/packages/material-x/src/select/select.ts
+index ff5a47a..1c7e2e6 100644
+--- a/packages/material-x/src/select/select.ts
++++ b/packages/material-x/src/select/select.ts
+@@ -9,7 +9,6 @@ import {
+   use,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type {
+   Disableable,
+@@ -27,7 +26,6 @@ import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
+ import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
+-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+ import { useChildren } from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+@@ -213,7 +211,6 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
+  * @event invalid - Fired at the host when a validity check finds it invalid.
+  *   It doesn't bubble and is cancelable.
+  */
+-@withParts($notchedOutline)
+ export default class Select extends SelectConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/switch/switch.tpl.html b/packages/material-x/src/switch/switch.tpl.html
+index 79819ae..3430181 100644
+--- a/packages/material-x/src/switch/switch.tpl.html
++++ b/packages/material-x/src/switch/switch.tpl.html
+@@ -11,6 +11,6 @@
+   <span class="handle"
+     ><slot class="selected-icon" name="selected-icon"></slot
+     ><slot class="unselected-icon" name="unselected-icon"></slot>
+-    <!--#ripple--></span
++    <!--#include "../core/animations/ripple/ripple.tpl.html"--></span
+   >
+ </button>
+diff --git a/packages/material-x/src/switch/switch.ts b/packages/material-x/src/switch/switch.ts
+index 2bb9858..8559ebb 100644
+--- a/packages/material-x/src/switch/switch.ts
++++ b/packages/material-x/src/switch/switch.ts
+@@ -2,11 +2,10 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type { EmptyObject } from 'type-fest';
+ import { usePress } from '../core/animations/press/press.ts';
+-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
++import { useRipple } from '../core/animations/ripple/ripple.ts';
+ import {
+   type CheckableCoreProps,
+   type CheckableCoreTraits,
+@@ -93,7 +92,6 @@ const SwitchConstructor: Composed<
+  * @event invalid - Fired at the switch when a validity check finds it
+  *   invalid. It doesn't bubble and is cancelable.
+  */
+-@withParts($ripple)
+ export default class Switch extends SwitchConstructor {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/tabs/link-tab.tpl.html b/packages/material-x/src/tabs/link-tab.tpl.html
+index ff45ddf..d752c61 100644
+--- a/packages/material-x/src/tabs/link-tab.tpl.html
++++ b/packages/material-x/src/tabs/link-tab.tpl.html
+@@ -1,5 +1,5 @@
+ <a class="host" part="impl">
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+   <slot class="badge" name="badge"></slot>
+diff --git a/packages/material-x/src/tabs/link-tab.ts b/packages/material-x/src/tabs/link-tab.ts
+index 22f6940..55acc74 100644
+--- a/packages/material-x/src/tabs/link-tab.ts
++++ b/packages/material-x/src/tabs/link-tab.ts
+@@ -3,7 +3,6 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import {
+   type Linkable,
+@@ -15,7 +14,6 @@ import type {
+   SelectableProps,
+ } from '@ydinjs/core/traits/selectable.js';
+ import type { EmptyObject, Simplify } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import template from './link-tab.tpl.html' with { type: 'html' };
+ import { useTabBehavior, useTabCore } from './TabCore.ts';
+@@ -56,7 +54,6 @@ const LinkTabConstructor: Composed<
+  *
+  * @csspart impl - The native anchor.
+  */
+-@withParts($ripple)
+ export default class LinkTab extends LinkTabConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/tabs/tab.tpl.html b/packages/material-x/src/tabs/tab.tpl.html
+index ff2cd03..07de2d7 100644
+--- a/packages/material-x/src/tabs/tab.tpl.html
++++ b/packages/material-x/src/tabs/tab.tpl.html
+@@ -1,5 +1,5 @@
+ <button type="button" role="tab" aria-selected="false" class="host" part="impl">
+-  <!--#ripple-->
++  <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+   <slot class="icon" name="icon"></slot>
+   <slot class="label"></slot>
+   <slot class="badge" name="badge"></slot>
+diff --git a/packages/material-x/src/tabs/tab.ts b/packages/material-x/src/tabs/tab.ts
+index debcf9c..009b619 100644
+--- a/packages/material-x/src/tabs/tab.ts
++++ b/packages/material-x/src/tabs/tab.ts
+@@ -3,14 +3,12 @@ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+-import { withParts } from '@ydinjs/core/parts.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+ import type {
+   Selectable,
+   SelectableProps,
+ } from '@ydinjs/core/traits/selectable.js';
+ import type { EmptyObject } from 'type-fest';
+-import { $ripple } from '../core/animations/ripple/ripple.ts';
+ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import template from './tab.tpl.html' with { type: 'html' };
+ import { useTabBehavior, useTabCore } from './TabCore.ts';
+@@ -48,7 +46,6 @@ const TabConstructor: Composed<
+  *
+  * @csspart impl - The native button.
+  */
+-@withParts($ripple)
+ export default class Tab extends TabConstructor {
+   constructor() {
+     super();
+diff --git a/packages/material-x/src/text-field/multiline-text-field.tpl.html b/packages/material-x/src/text-field/multiline-text-field.tpl.html
+index 1797c79..74b9608 100644
+--- a/packages/material-x/src/text-field/multiline-text-field.tpl.html
++++ b/packages/material-x/src/text-field/multiline-text-field.tpl.html
+@@ -1,2 +1,2 @@
+-<!--#notched-outline-->
++<!--#include "../core/animations/notched-outline/notched-outline.tpl.html"-->
+ <textarea id="field" class="input txt" part="field" rows="1"></textarea>
+diff --git a/packages/material-x/src/text-field/multiline-text-field.ts b/packages/material-x/src/text-field/multiline-text-field.ts
+index ea10fa0..2264265 100644
+--- a/packages/material-x/src/text-field/multiline-text-field.ts
++++ b/packages/material-x/src/text-field/multiline-text-field.ts
+@@ -1,5 +1,3 @@
+-import { withParts } from '@ydinjs/core/parts.js';
+-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+ import multilineTextFieldTemplate from './multiline-text-field.tpl.html' with { type: 'html' };
+ import multilineStyles from './styles/multiline/main.css.ts' with { type: 'css' };
+ import { TextFieldCore } from './TextFieldCore.ts';
+@@ -86,7 +84,6 @@ export type {
+  * @event input - Fired when the textarea value changes.
+  * @event change - Fired when value is committed.
+  */
+-@withParts($notchedOutline)
+ export default class MultilineTextField extends TextFieldCore {
+   static override formAssociated = true;
+ 
+diff --git a/packages/material-x/src/text-field/text-field.tpl.html b/packages/material-x/src/text-field/text-field.tpl.html
+index e6fcd3f..5036eba 100644
+--- a/packages/material-x/src/text-field/text-field.tpl.html
++++ b/packages/material-x/src/text-field/text-field.tpl.html
+@@ -1,2 +1,2 @@
+-<!--#notched-outline-->
++<!--#include "../core/animations/notched-outline/notched-outline.tpl.html"-->
+ <input id="field" class="input txt" part="field" />
+diff --git a/packages/material-x/src/text-field/text-field.ts b/packages/material-x/src/text-field/text-field.ts
+index 9a37bb5..1c2fe56 100644
+--- a/packages/material-x/src/text-field/text-field.ts
++++ b/packages/material-x/src/text-field/text-field.ts
+@@ -4,8 +4,6 @@ import {
+   useAttributes,
+ } from '@ydinjs/core/controllers/useAttributes.js';
+ import '../icon/icon.ts';
+-import { withParts } from '@ydinjs/core/parts.js';
+-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+ import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
+ import { input, TextFieldCore } from './TextFieldCore.ts';
+ 
+@@ -91,7 +89,6 @@ export type {
+  * @event input - Fired when the input value changes.
+  * @event change - Fired when value is committed.
+  */
+-@withParts($notchedOutline)
+ export default class TextField extends TextFieldCore {
+   static override formAssociated = true;
+ 
+diff --git a/packages/vite-custom-element-assets/src/html.ts b/packages/vite-custom-element-assets/src/html.ts
+index c5d3da6..1a74822 100644
+--- a/packages/vite-custom-element-assets/src/html.ts
++++ b/packages/vite-custom-element-assets/src/html.ts
+@@ -7,7 +7,6 @@ import {
+   toEncodedMap,
+ } from '@jridgewell/gen-mapping';
+ import minifier from '@minify-html/node';
+-import type { PartSource } from '@ydinjs/vite-traits-plugin/parts.js';
+ import { type SourceMapInput, RolldownMagicString } from 'rolldown';
+ // eslint-disable-next-line import-x/no-unresolved
+ import * as sorcery from 'sorcery';
+@@ -25,50 +24,35 @@ const MINIFY_CONFIG = {
+   allow_removing_spaces_between_attributes: true,
+ } as const;
+ 
+-/** A marker, `<!--#name-->`, and the name it captures. */
+-const MARKER = /<!--#([a-z][a-z\d-]*)-->/gu;
++/** An include, `<!--#include "path"-->`, and the path it captures. */
++const INCLUDE = /<!--#include "([^"]+)"-->/gu;
+ 
+ /**
+- * `source` with each marker of `parts` replaced by the part's markup, whose own
+- * markers its sub-parts fill first. One pass over each text replaces only the
+- * markers of the parts that text lists, so a marker in a part's markup that
+- * isn't one of its sub-parts stays, as does any marker of no listed part. The
+- * minifier removes every marker left.
++ * `source` with each include replaced by the file at its path, which is
++ * relative to `file`, with that file's own includes replaced first.
+  *
+- * @param file - The composed template, whose directory the parts' paths are
+- *   relative to.
+  * @param read - Reads a file, which the host then watches.
+  */
+-export async function composeParts(
++export async function includeHTML(
+   source: string,
+   file: string,
+-  parts: readonly PartSource[],
+   read: (file: string) => Promise<string>,
++  parents: readonly string[] = [],
+ ): Promise<string> {
+-  const dir = dirname(file);
+-  const fill = async (
+-    text: string,
+-    listed: readonly PartSource[],
+-  ): Promise<string> => {
+-    const markup = new Map(
+-      await Promise.all(
+-        listed.map(
+-          async (part) =>
+-            [
+-              part.name,
+-              await fill(await read(resolve(dir, part.path)), part.parts),
+-            ] as const,
+-        ),
+-      ),
+-    );
+-
+-    return text.replace(
+-      MARKER,
+-      (marker, name: string) => markup.get(name) ?? marker,
+-    );
+-  };
++  const chain = [...parents, file];
++  const texts = await Promise.all(
++    source.matchAll(INCLUDE).map(async ([, path]) => {
++      const target = resolve(dirname(file), path!);
++
++      if (chain.includes(target)) {
++        throw new Error(`${file}: "${path}" includes itself`);
++      }
++
++      return await includeHTML(await read(target), target, read, chain);
++    }),
++  );
+ 
+-  return await fill(source, parts);
++  return source.replace(INCLUDE, () => texts.shift()!);
+ }
+ 
+ function locAtEndOf(text: string): { line: number; column: number } {
+diff --git a/packages/vite-custom-element-assets/src/index.ts b/packages/vite-custom-element-assets/src/index.ts
+index 38f268a..9940b9d 100644
+--- a/packages/vite-custom-element-assets/src/index.ts
++++ b/packages/vite-custom-element-assets/src/index.ts
+@@ -1,5 +1,4 @@
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+-import { parsePartsParameter } from '@ydinjs/vite-traits-plugin/parts.js';
+ import {
+   RolldownMagicString,
+   VERSION,
+@@ -13,7 +12,7 @@ import {
+   evaluate,
+   releaseGeneration,
+ } from './css/generation.ts';
+-import { compileHTML, composeParts } from './html.ts';
++import { compileHTML, includeHTML } from './html.ts';
+ import { loadPropList } from './utils.ts';
+ 
+ export type ConstructCSSTokensOptions = Readonly<{
+@@ -140,9 +139,8 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
+           return await this.fs.readFile(file, { encoding: 'utf8' });
+         };
+         const source = await read(cleanId);
+-        const parts = parsePartsParameter(id);
+         const { code, map } = await compileHTML(
+-          parts ? await composeParts(source, cleanId, parts, read) : source,
++          await includeHTML(source, cleanId, read),
+           cleanId,
+         );
+ 

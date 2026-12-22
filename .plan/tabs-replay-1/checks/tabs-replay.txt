@@ -1,0 +1,47 @@
+# Probe: ../probes/tabs-replay.browser.test.ts.txt, for #745. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22,
+# at 2e73bdca6, whose packages/material-x/src/tabs is that of main at a6a375170. The probe always fails, because its readings are in the failure's
+# message. Vitest's own lines are left out.
+# Secondary tabs 800px wide are in the first panel of primary tabs. The page selects the fourth tab after the first, and the tabs then leave: by the
+# primary tab's panel (panel), by display: none on the container (display) or by removal from the document (remove). Then they return.
+# replayed: the indicator is out of its place on one of the six frames after the return. "with the motion started before": of the runs whose
+# animationstart came before the tabs left. state kept: the tab still has the motion's custom state just before the return. at the return and
+# frames after it: the indicator's distance from its place, in px, in the return's task and on each frame, in one run. settled: 26 frames later.
+
+ENGINE chromium
+tabs, panel, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -545 -423 -283 -158 -59 6; settled: 0
+tabs, panel, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, display, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -546 -423 -284 -157 -59 6; settled: 0
+tabs, display, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, remove, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -545 -424 -283 -157 -59 6; settled: 0
+tabs, remove, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+link-tabs, display, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -545 -423 -284 -158 -59 6; settled: 0
+tabs, remove, after animationstart, 0 frames away: replayed 0 of 8; replayed with the motion started before: 0 of 8; state kept while away: 8; at the return: -600; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, panel, after animationstart, 10 frames away, no animationcancel listener: replayed 6 of 6; replayed with the motion started before: 6 of 6; state kept while away: 6; at the return: -600; frames after it: -545 -423 -284 -158 -59 6; settled: 0
+tabs, panel, next frame, 1 frames away: replayed 0 of 30; replayed with the motion started before: 0 of 30; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, panel, next frame, 1 frames away, selected from a timer: replayed 30 of 30; replayed with the motion started before: 0 of 0; state kept while away: 30; at the return: -600; frames after it: -545 -423 -283 -157 -59 6; settled: 0
+
+ENGINE firefox
+tabs, panel, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -543 -425 -282 -159 -58 5; settled: 0
+tabs, panel, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, display, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -543 -424 -281 -159 -59 5; settled: 0
+tabs, display, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, remove, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -542 -416 -281 -152 -58 8; settled: 0
+tabs, remove, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+link-tabs, display, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -543 -424 -281 -159 -59 8; settled: 0
+tabs, remove, after animationstart, 0 frames away: replayed 0 of 8; replayed with the motion started before: 0 of 8; state kept while away: 8; at the return: -600; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, panel, after animationstart, 10 frames away, no animationcancel listener: replayed 6 of 6; replayed with the motion started before: 6 of 6; state kept while away: 6; at the return: -600; frames after it: -543 -425 -282 -159 -58 8; settled: 0
+tabs, panel, next frame, 1 frames away: replayed 0 of 30; replayed with the motion started before: 0 of 30; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, panel, next frame, 1 frames away, selected from a timer: replayed 30 of 30; replayed with the motion started before: 0 of 0; state kept while away: 30; at the return: -600; frames after it: -543 -424 -281 -159 -58 8; settled: 0
+
+ENGINE webkit
+tabs, panel, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -537 -434 -300 -176 -76 -7; settled: 0
+tabs, panel, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, display, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -549 -434 -300 -176 -76 -7; settled: 0
+tabs, display, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, remove, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -543 -426 -292 -169 -71 -3; settled: 0
+tabs, remove, after animationstart, 10 frames away: replayed 0 of 6; replayed with the motion started before: 0 of 6; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+link-tabs, display, same task, 10 frames away: replayed 6 of 6; replayed with the motion started before: 0 of 0; state kept while away: 6; at the return: -600; frames after it: -549 -434 -300 -176 -76 -7; settled: 0
+tabs, remove, after animationstart, 0 frames away: replayed 0 of 8; replayed with the motion started before: 0 of 8; state kept while away: 8; at the return: -600; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, panel, after animationstart, 10 frames away, no animationcancel listener: replayed 6 of 6; replayed with the motion started before: 6 of 6; state kept while away: 6; at the return: -600; frames after it: -543 -434 -300 -176 -76 -3; settled: 0
+tabs, panel, next frame, 1 frames away: replayed 0 of 30; replayed with the motion started before: 0 of 30; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0
+tabs, panel, next frame, 1 frames away, selected from a timer: replayed 0 of 30; replayed with the motion started before: 0 of 30; state kept while away: 0; at the return: 0; frames after it: 0 0 0 0 0 0; settled: 0

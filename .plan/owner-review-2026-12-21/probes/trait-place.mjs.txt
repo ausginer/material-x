@@ -1,0 +1,106 @@
+// A flattener error about a trait's member, where the trait is in another module
+// than the one that is built: what place does the build's error give? Run from
+// packages/macros after building core:
+//   node <this file>
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+
+const at = (path) => import(pathToFileURL(join(process.cwd(), path)).href);
+const { buildWithTsdown, buildWithVite, removeTree, writeTree } =
+  await at('tests/fixtures.ts');
+const { macros } = await at('src/vite.ts');
+const { viteTraitsPlugin } = await at('../vite-traits-plugin/src/plugin.ts');
+
+const trait = `import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+
+@trait
+export class Refused extends AnyElement {
+  static {}
+}
+`;
+const consumer = `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Refused } from './refused.ts';
+
+const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [String(new C())];
+`;
+// A call macro and an \`@attribute\` accessor above the refused member, so that the
+// flattener reads a text whose lines and columns aren't the file's.
+const rewritten = `import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
+import { Str } from '@ydinjs/core/attribute.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+import { long } from './long.ts';
+
+@trait
+export class Refused extends AnyElement {
+  @attribute(Str) accessor first!: string | null;
+  @attribute(Str) accessor second!: string | null;
+  text(): string { return long(); } static {}
+}
+`;
+const files = (text) => ({
+  'base.ts':
+    'export class Base {\n  static observedAttributes: readonly string[] = [];\n}\n',
+  'long.ts': 'export function long(): string {\n  throw new Error();\n}\n',
+  'long.macro.ts':
+    'export const long = {\n  call(context) {\n    context.replace("[\\n1,\\n2,\\n].join()");\n  },\n};\n',
+  'refused.ts': text,
+  'consumer.ts': consumer,
+});
+
+const BUNDLERS = {
+  vite: (dir, plugins) => buildWithVite(dir, 'consumer.ts', plugins),
+  tsdown: (dir, plugins) =>
+    buildWithTsdown(dir, ['consumer.ts'], {
+      dts: false,
+      plugins,
+      deps: { neverBundle: [/^@ydinjs\/core/u] },
+    }),
+};
+const ORDERS = {
+  'macros first': () => [macros(), viteTraitsPlugin()],
+  'flattener first': () => [viteTraitsPlugin(), macros()],
+};
+
+const CASES = {
+  'as it is': trait,
+  // The padding moves the member past the consumer's end.
+  'after 100 lines': '// padding\n'.repeat(100) + trait,
+  'after a call macro and two accessors': rewritten,
+};
+
+for (const [name, text] of Object.entries(CASES)) {
+  const tree = files(text);
+  const offset = tree['refused.ts'].indexOf('static {}');
+  const lines = text.slice(0, offset).split('\n');
+  console.log(
+    `\n## ${name}: the member is at refused.ts:${lines.length}:${lines.at(-1).length + 1}, offset ${offset}; consumer.ts has ${consumer.length} characters`,
+  );
+  for (const [bundler, build] of Object.entries(BUNDLERS)) {
+    for (const [order, plugins] of Object.entries(ORDERS)) {
+      const dir = await writeTree(tree);
+      const clean = (text) =>
+        stripVTControlCharacters(String(text)).replaceAll(dir, '<tree>');
+      try {
+        await build(dir, plugins());
+        console.log(`\n# ${bundler}, ${order}: the build succeeded`);
+      } catch (error) {
+        const { id, pos, loc, frame } = error.errors?.[0] ?? error;
+        console.log(`\n# ${bundler}, ${order}`);
+        console.log(
+          clean(error.message)
+            .split('\n')
+            .filter((line) => !line.startsWith('    at '))
+            .join('\n'),
+        );
+        console.log('fields:', clean(JSON.stringify({ id, pos, loc, frame })));
+      } finally {
+        await removeTree(dir);
+      }
+    }
+  }
+}

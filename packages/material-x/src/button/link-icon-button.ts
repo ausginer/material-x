@@ -3,7 +3,6 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -12,7 +11,6 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type ButtonCoreTraits,
   useButtonBehavior,
@@ -78,6 +76,9 @@ const LinkIconButtonConstructor: Composed<
  *
  * @csspart impl - Internal native anchor element.
  *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.
@@ -88,7 +89,6 @@ const LinkIconButtonConstructor: Composed<
  *
  * @event click - Fired when the link is activated.
  */
-@withParts($ripple)
 export default class LinkIconButton extends LinkIconButtonConstructor {
   constructor() {
     super();

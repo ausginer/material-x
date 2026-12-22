@@ -107,7 +107,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Anchors and layout
 
-The rich tooltip takes the same anchors as the plain tooltip: one that takes focus itself, such as a `<button>`, and the package's buttons, FABs, navigation items and search bars show it on focus. A page's own element of `display: contents`, and `mx-split-button`, show it on hover, a long press or a click only.
+The rich tooltip takes the same anchors as the plain tooltip: every focusable element of the package, and every other anchor that takes focus itself, such as a `<button>`, shows it on focus. A page's own element of `display: contents` shows it on hover, a long press or a click only.
 
 The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order`, its margins, and `position` and its insets, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
 

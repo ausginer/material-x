@@ -1,0 +1,71 @@
+The rows of packages/material-x/tests/fab/fab-label.browser.test.ts for reviewer-3,
+2026-12-22, on material-x/fab-label-1 from 2cc852237, in WebKit and Chromium.
+"not extended" is extended="none", no extended, and open then none, on both elements.
+K2 is `aria-hidden="true"` on the frame that `mount` makes.
+
+=== With the repair, WebKit ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text / not extended: 6 passed, 0 failed
+should be its label, text / closed: 2 passed, 0 failed
+should be its label, an element / not extended: 6 passed, 0 failed
+should be its label, an element / closed: 2 passed, 0 failed
+should be its label, text and an element / not extended: 6 passed, 0 failed
+should be its label, text and an element / closed: 2 passed, 0 failed
+should be its label, two elements / not extended: 6 passed, 0 failed
+should be its label, two elements / closed: 2 passed, 0 failed
+
+=== With the repair, Chromium ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text / not extended: 6 passed, 0 failed
+should be its label, text / closed: 2 passed, 0 failed
+should be its label, an element / not extended: 6 passed, 0 failed
+should be its label, an element / closed: 2 passed, 0 failed
+should be its label, text and an element / not extended: 6 passed, 0 failed
+should be its label, text and an element / closed: 2 passed, 0 failed
+should be its label, two elements / not extended: 6 passed, 0 failed
+should be its label, two elements / closed: 2 passed, 0 failed
+
+=== K2, WebKit ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text / not extended: 0 passed, 6 failed
+should be its label, text / closed: 0 passed, 2 failed
+should be its label, an element / not extended: 0 passed, 6 failed
+should be its label, an element / closed: 0 passed, 2 failed
+should be its label, text and an element / not extended: 0 passed, 6 failed
+should be its label, text and an element / closed: 0 passed, 2 failed
+should be its label, two elements / not extended: 0 passed, 6 failed
+should be its label, two elements / closed: 0 passed, 2 failed
+
+=== K2, Chromium ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text / not extended: 0 passed, 6 failed
+should be its label, text / closed: 0 passed, 2 failed
+should be its label, an element / not extended: 0 passed, 6 failed
+should be its label, an element / closed: 0 passed, 2 failed
+should be its label, text and an element / not extended: 0 passed, 6 failed
+should be its label, text and an element / closed: 0 passed, 2 failed
+should be its label, two elements / not extended: 0 passed, 6 failed
+should be its label, two elements / closed: 0 passed, 2 failed
+
+=== What readWebKitAccessibility returns, by what hides the FAB's frame, WebKit ===
+The probe is probes/hidden.browser.test.ts.txt.
+mx-fab, plain: {"role":"button","name":"Create file"}
+mx-fab, aria-hidden: null
+mx-fab, inert: null
+mx-fab, visibility: hidden: null
+mx-fab, display: none: null
+mx-fab, plain again: {"role":"button","name":"Create file"}
+mx-link-fab, plain: {"role":"link","name":"Create file"}
+mx-link-fab, aria-hidden: null
+mx-link-fab, inert: null
+mx-link-fab, visibility: hidden: null
+mx-link-fab, display: none: null
+mx-link-fab, plain again: {"role":"link","name":"Create file"}

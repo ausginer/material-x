@@ -72,8 +72,12 @@ const component = (await readComponentStates()).find(
       </li>
     </ol>
   </nav>
-  <div slot="lead" class="spec-toolbar">
-    <mx-connected-button-group class="spec-view" value="rendered">
+  <mx-docked-toolbar slot="lead" class="spec-toolbar" aria-label="Page tools">
+    <mx-connected-button-group
+      class="spec-view"
+      aria-label="View"
+      value="rendered"
+    >
       <mx-switch-button value="rendered" checked="">
         <mx-icon slot="icon">article</mx-icon>
         Rendered
@@ -83,7 +87,7 @@ const component = (await readComponentStates()).find(
         Markdown
       </mx-switch-button>
     </mx-connected-button-group>
-    <mx-button class="copy-markdown" color="tonal">
+    <mx-button class="copy-markdown" color="filled">
       <mx-icon slot="icon" class="copy-icon">
         content_copy
       </mx-icon>
@@ -94,18 +98,17 @@ const component = (await readComponentStates()).find(
     </mx-button>
     <mx-link-icon-button
       class="download"
-      color="standard"
       href={markdown}
       download={fileName}
       aria-label={`Download ${fileName}`}
     >
       <mx-icon>download</mx-icon>
     </mx-link-icon-button>
-    <mx-link-button color="text" href={page.tabs[0]?.url}>
+    <mx-link-button href={page.tabs[0]?.url}>
       <mx-icon slot="icon">open_in_new</mx-icon>
       Original
     </mx-link-button>
-  </div>
+  </mx-docked-toolbar>
   <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>
   <ul slot="lead" class="stamps" aria-label="Stamps">
     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}

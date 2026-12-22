@@ -6,11 +6,14 @@ const controls = new WeakMap<HTMLElement, HTMLElement>();
 
 /**
  * Makes `host.focus()` focus the control that {@link useFocusForwarding}
- * registered, the element that delegating focus picks. Firefox doesn't delegate
- * focus from a host whose box is `display: contents`, which every adopter's host
- * is, so the shadow root's `delegatesFocus` alone leaves focus where it was
- * there (`repo:RF-33`). The shadow root still delegates focus, and this trait
- * goes once Firefox delegates through such a host.
+ * registered.
+ *
+ * An adopter whose shadow root delegates focus registers the element that
+ * delegating focus picks. Firefox doesn't delegate focus from a host whose box
+ * is `display: contents`, so `delegatesFocus` alone leaves focus where it was
+ * there (`repo:RF-33`). Such an adopter needs the trait until Firefox delegates
+ * through its host. `mx-split-button`, whose shadow root doesn't delegate focus,
+ * needs it in every engine (`repo:RD-203`).
  *
  * `focus()` is a method of the prototype, so a subclass overrides it and
  * reaches the control through `super.focus()`.

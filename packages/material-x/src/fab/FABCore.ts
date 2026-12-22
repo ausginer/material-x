@@ -11,7 +11,6 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -79,7 +78,6 @@ export function useFABBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
-  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 

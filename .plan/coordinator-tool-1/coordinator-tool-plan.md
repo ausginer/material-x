@@ -1,6 +1,6 @@
 # The coordinator's command
 
-**Status: decided 2026-12-21 as [`repo:RD-214`](../decisions/RD-214.md). Step 1 is implemented by #923, and step 2 is not implemented.** `RD-214` has the required properties and the reasons. This plan has the interface, the work, the witnesses and the readings. For #917.
+**Status: decided 2026-12-21 as [`repo:RD-214`](../decisions/RD-214.md). Step 1 is implemented by #923, and step 2 by #943.** `RD-214` has the required properties and the reasons. This plan has the interface, the work, the witnesses and the readings. For #917.
 
 **Two steps, two units, two pull requests.** Step 1 is `wait`, `status` and `edit`, on this branch, `repo/coordinator-tool-1`, and it is urgent. Step 2 is `arm`, on its own branch from `main` after step 1 merges. Step 1 needs nothing of step 2.
 
@@ -100,7 +100,9 @@ type Report = {
 ### `arm '<pull requests>'`, in step 2
 
 ```ts
-type Arm = { pr: number; accepted: string; review: string };
+type Arm =
+  | { pr: number; accepted: string; review: string }
+  | { pr: number; records: true };
 
 type Armed = {
   pullRequests: Array<
@@ -116,7 +118,23 @@ type Armed = {
 };
 ```
 
-`accepted` is the head _A_ as a full SHA, and `review` is the sentence of the audit comment that names what accepted it. The pull requests are armed in the order given.
+- **The argument** is one JSON array, and one call can hold both kinds. The pull requests are armed in the order given.
+- **`accepted`** is the head _A_ as a full SHA, and **`review`** is the sentence of the audit comment that names what accepted it.
+- **`records: true`** says that the pull request changes only records and has no review (`RD-215`). `arm` checks it and writes the comment's sentence itself: the head, the `verify` run, and that the pull request changes only records.
+- **A wrong form refuses the whole call,** with exit 64 and before anything is read: an entry with neither kind's fields or with both, `records` with a value other than `true`, an unknown field, or a number given twice.
+
+```js
+const armed = JSON.parse(
+  (
+    await $`${c} arm ${JSON.stringify([
+      { pr: 919, records: true },
+      { pr: 908, accepted, review },
+    ])}`.nothrow()
+  ).stdout,
+);
+```
+
+`.nothrow()`, because a refusal exits 1 with the same JSON.
 
 ### One turn in a REPL script
 
@@ -189,12 +207,17 @@ The usage text and the coordinator's definition stay as they are, because both a
 
 ## Step 2
 
-1. **`arm`** (`RD-214` property 7), with `RD-96`'s properties 2 and 3 as they stand when the step starts. An open question of the owner's, on pull requests that change only evidence, may amend them first.
+1. **`arm`** (`RD-214` property 7), with `RD-96`'s properties 2 and 3 as amended 2026-12-22, and `RD-215`'s properties 2, 4 and 5.
+   - **A record** is a path in the repository's `.plan/` or in a `packages/<package>/.plan/`. One definition serves `records: true` and the commits after _A_.
+   - **`records: true`** passes when the pull request changes at least one path and every changed path is a record. The refusal names the others.
+   - **Changed paths** are read without rename detection and separated by NUL, in every check. Without `-z`, git prints a path that isn't ASCII in quotes, and no pattern for a reserved path matches it.
+   - **A package's `package.json`** is `packages/<package>/package.json` and nothing deeper. As a git pathspec, `packages/*/package.json` also matches one that is evidence in a `.plan/`.
+   - **The commits after _A_** are those on the head's first-parent line back to _A_. An _A_ that isn't on that line is a refusal, such as after a force-push.
    - **A merge of `main` without a conflict** is a commit with two parents, the second on `origin/main`, whose tree is what `git merge-tree --write-tree <parent 1> <parent 2>` gives with exit 0.
    - **A pull request that is armed, queued, closed or from a fork** is refused, and so is one whose base isn't `main`.
    - **The owner-reserved paths** come from the pushed head, and that head is the one that is armed.
-2. **`coordinator.md` §Arm a pull request:** conditions 2 and 6 and the reserved list as `RD-96` amends them, the command in place of the shell check, and which conditions stay the coordinator's. Two cases stay by hand, with `gh pr merge --auto`: a revert of the coordinator's own squash commit, and what the owner tells it to arm without a review.
-3. **The records:** the status sentences of `RD-214` and `RD-96`. The pull request says `Closes #917` and `Refs #464`.
+2. **`coordinator.md` §Arm a pull request:** conditions 2 and 6 and the reserved list as `RD-96` amends them, the command in place of the shell check, and which conditions stay the coordinator's. §A pull request that changes only records gets `records: true` in place of its shell check, and condition 2 links it for the commits after _A_. Two cases stay by hand, with `gh pr merge --auto`: a revert of the coordinator's own squash commit, and what the owner tells it to arm without a review.
+3. **The records:** the status sentences of `RD-214` and `RD-96`, those of their amendments of 2026-12-22 included. `RD-215` stays as it is. The pull request says `Closes #917` and `Refs #464`.
 
 **After the merge, the coordinator** deletes `arm-reviewed.sh` and `reserved.sh`, and closes #464 if nothing else of it is open.
 
@@ -204,11 +227,15 @@ The usage text and the coordinator's definition stay as they are, because both a
 | --- | --- | --- |
 | A-1 | a pull request that meets each condition is armed with its head in `--match-head-commit`, and gets the comment with _A_, the review, the run and the stamp | the head isn't passed |
 | A-2 | each condition alone, broken: refused with that condition named, and no call that writes to GitHub | a check is dropped |
-| A-3 | after _A_: a clean merge of `main` and a commit under `.plan/` pass; a resolved merge, a merge of another branch and a source commit are refused | a merge is taken by its parents alone |
-| A-4 | each owner-reserved path and a changed `version` are refused, `.scripts/coordinator.ts` included; `.scripts/finding.ts` isn't | the list loses a path |
+| A-3 | after _A_: a clean merge of `main` and a commit that changes only records pass; a resolved merge, a merge of another branch, a source commit, a commit that moves a source file into `.plan/`, a commit in a `.plan/` elsewhere, such as `packages/x/src/.plan/`, and an _A_ that the head's history doesn't have are refused | a merge is taken by its parents alone, a move is read at its new path only, or `.plan/` counts at any depth |
+| A-4 | each owner-reserved path and a changed `version` are refused, `.scripts/coordinator.ts`, a file moved out of a reserved path and a reserved path that isn't ASCII included; `.scripts/finding.ts` and a `package.json` in a `.plan/` aren't | the list loses a path, or a path is compared as git quotes it |
 | A-5 | a failed fetch, a failed diff and an unreadable answer are refusals | a failed read passes as "nothing reserved" |
-| A-6 | two pull requests, the first refused: the second is armed, the exit is 1, and the JSON has both | one refusal ends the call |
+| A-6 | two pull requests, the first refused: the second is armed, the exit is 1, standard error is empty, and the JSON has both | one refusal ends the call, or its text spoils the JSON |
 | A-7 | the comment fails after the arming: `armed: true`, `comment: null`, and exit 1 | the failure hides that the pull request is armed |
+| A-8 | one call with both kinds: a pull request with `records: true`, whose paths are in the repository's `.plan/` and in a package's, is armed with its head in `--match-head-commit`; its comment has the head, the run, that it changes only records, and the stamp | the second kind skips the head or the comment |
+| A-9 | `records: true` is refused, with the paths named, for a source path beside the records, a source file moved into `.plan/`, and a `.plan/` elsewhere; and refused for a draft, for `hold` and for a failed `verify` | the claim is believed, or it switches off another condition |
+| A-10 | a pull request that changes only records, given with an `accepted` that a source commit follows on its branch, is refused | the paths decide which rule applies, and not the caller |
+| A-11 | each wrong form of the interface, beside a correct entry: exit 64, and no call of `gh` | the correct entry is armed before the form of the others is read |
 
 **`arm` isn't tried on a live pull request before its merge.** A wrong refusal costs a manual arming, and a wrong arming can land.
 
@@ -226,3 +253,4 @@ Read by the architect on 2026-12-21, with `gh` 2.104.0, git 2.47.3 and Node.js 2
 8. **`git merge-tree` tells the two kinds of merge apart.** Of the 12 newest merge commits, 5 have the tree that it gives. The other 7 differ, and the three of those that were checked had conflicts.
 9. **What follows the accepted head in practice.** #896, #908 and #911 each have one commit after it, which changes only files under `.plan/reviews/`.
 10. **The files.** The note is 6.4 KB in six sections, five of them of list items, and none of its items has an id in the form of `RD-214` property 4. Every section of `owner-stack.md` starts with `## <id> — `.
+11. **How git lists a changed path,** read on 2026-12-22 in a scratch repository, with git 2.47.3. A commit that moved `src/a.ts` into `.plan/` was one path to `git show --name-only`, and two with `--no-renames`. `.agents/docs/é.md` was printed as `".agents/docs/\303\251.md"`, which the reserved-path pattern of `coordinator.md` doesn't match, and `-z` printed it as it is. The pathspec `packages/*/package.json` matched `packages/x/.plan/ev/package.json`, and `:(glob)packages/*/package.json` didn't.

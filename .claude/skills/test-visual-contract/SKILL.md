@@ -33,7 +33,7 @@ Prefer, in order: `DOMRect` geometry → computed CSS properties on the rendered
 
 ## The bridge: getting tproc values into the browser
 
-tproc is Node-only (top-level async DB load). Browser tests reach it through a Vitest Browser command, **not** by importing the DB.
+tproc's token store is Node-only, because it reads its files from disk, and so is every tproc module that imports the store. Browser tests get such a module's values through a Vitest Browser command, **not** by importing it. The motion table, `@ydinjs/tproc/default/motion-effects.js`, needs no command: its build writes the values as literals, so it reads no store, and a browser test imports it directly.
 
 - Node side: `packages/material-x/tests/support/visual-contracts.node.ts` — defines `resolveTokenContract` and the contract registry (`BUTTON_SIZE_CONTRACTS`, …). This is the live source of truth for **which contract IDs exist** — read it; do not maintain a list of IDs anywhere else.
 - Browser side: `commands.resolveTokenContract({ contract, state, tokens })` and `commands.resolveMaterialTokens({ tokens })` from `vitest/browser`, typed in `tests/support/browser-commands.ts`. The first reads a registered package; the second resolves Material tokens by name, for the rows in [Where a row's expectation comes from](#where-a-rows-expectation-comes-from).
@@ -100,6 +100,6 @@ It proves that the component selected the intended production package and effect
 
 ## Validating or debugging the upstream source
 
-When you suspect the _input_ is wrong — a token resolves to an unexpected value, a token is deprecated, or you need to see what upstream tokens exist — inspect the raw M3 DB with the **use-tokens-db** skill (`db.getValue`, reference trees, deprecation, tag enumeration).
+When you suspect the _input_ is wrong — a token resolves to an unexpected value, a token is deprecated, or you need to see what upstream tokens exist — inspect tproc's token store with the **use-tokens-db** skill (`store.select()` for a value and its reference tree, `store.isTokenDeprecated()`, `store.tagGroups`).
 
-Use it for investigation only. The raw DB is **not** an independent oracle for a contract: tproc reads that same DB, so asserting a rendered value against `db.getValue` is as circular as reading back the generated custom property. Contract expectations come from the bridge: `resolveTokenContract` → `effective` for a selected token, and `resolveMaterialTokens` for a Material token name that the package gives by hand. A literal or a formula that the package gives comes from the row, with its provenance. Raw-DB queries help you decide whether a _disagreement_ is an upstream/tproc problem or a runtime/CSS one.
+Use it for investigation only. The store is **not** an independent oracle for a contract: tproc reads that same store, so asserting a rendered value against `store.select()` is as circular as reading back the generated custom property. Contract expectations come from the bridge: `resolveTokenContract` → `effective` for a selected token, and `resolveMaterialTokens` for a Material token name that the package gives by hand. A literal or a formula that the package gives comes from the row, with its provenance. Store queries help you decide whether a _disagreement_ is an upstream/tproc problem or a runtime/CSS one.

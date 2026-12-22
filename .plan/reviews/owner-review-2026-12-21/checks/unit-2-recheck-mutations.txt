@@ -1,0 +1,19 @@
+Mutations of the recheck of b9e0af6bd, 2026-12-22, in Node, which has no engine.
+Each alone, in packages/vite-traits-plugin/src/plugin.ts, with the plugin built
+again before the rows of macros, which read the built plugin.
+
+                                                       vite-traits-plugin  macros
+unmutated, before and after                            298 passed          246 passed
+F  an error of the loader's lowering keeps its offset
+   and gets no place (the fault of reviewer-1)         7 failed            8 failed
+G  its place isn't mapped through the macros'
+   expansion                                           298 passed          4 failed
+H  a module read for its declarations gets no place    1 failed            4 failed
+I  the place is in the message, and the offset stays   7 failed            246 passed
+J  the place is one line too low                       7 failed            8 failed
+
+# material-x's built files
+Built with the plugin.ts of 705d89c95 and with that of b9e0af6bd, everything else
+at b9e0af6bd: 656 files, .js, .d.ts, maps, .css and custom-elements.json. The
+sha256 of the list of their sha256 is the same:
+6d6f06f3e337a7936a6e2a4712a68644b3457cca1362a1f8d3660f9e334f8d11
