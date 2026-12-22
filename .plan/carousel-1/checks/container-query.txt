@@ -1,0 +1,69 @@
+== chromium
+labels added later 
+  rest 186ok 122ok 56ok 56ok 56ok 56ok
+  s=0.5 121ok 154ok 89ok 56ok 56ok 56ok
+  s=0.5 later 121ok 154ok 89ok 56ok 56ok 56ok
+  s=1 56ok 186ok 122ok 56ok 56ok 56ok
+  s=1 later 56ok 186ok 122ok 56ok 56ok 56ok
+  s=2.3 56ok 56ok 147ok 141ok 76ok 56ok
+  s=2.3 later 56ok 56ok 147ok 141ok 76ok 56ok
+  s=3 56ok 56ok 56ok 186ok 122ok 56ok
+  s=3 later 56ok 56ok 56ok 186ok 122ok 56ok
+labels before the first frame 
+  rest 186ok 122ok 56ok 56ok 56ok 56ok
+  s=0.5 121ok 154ok 89ok 56ok 56ok 56ok
+  s=0.5 later 121ok 154ok 89ok 56ok 56ok 56ok
+  s=1 56ok 186ok 122ok 56ok 56ok 56ok
+  s=1 later 56ok 186ok 122ok 56ok 56ok 56ok
+  s=2.3 56ok 56ok 147ok 141ok 76ok 56ok
+  s=2.3 later 56ok 56ok 147ok 141ok 76ok 56ok
+  s=3 56ok 56ok 56ok 186ok 122ok 56ok
+  s=3 later 56ok 56ok 56ok 186ok 122ok 56ok
+tabindex=-1 on the host, first Tab: body
+tabindex=0, no item focusable: focus on p-carousel, ArrowRight rests at stop 1.00
+== firefox
+labels added later 
+  rest 186ok 122ok 56ok 56ok 56ok 56ok
+  s=0.5 121ok 154ok 89ok 56ok 56ok 56ok
+  s=0.5 later 121ok 154ok 89ok 56ok 56ok 56ok
+  s=1 56ok 186ok 122ok 56ok 56ok 56ok
+  s=1 later 56ok 186ok 122ok 56ok 56ok 56ok
+  s=2.3 56ok 56ok 147ok 141ok 76ok 56ok
+  s=2.3 later 56ok 56ok 147ok 141ok 76ok 56ok
+  s=3 56ok 56ok 56ok 186ok 122ok 56ok
+  s=3 later 56ok 56ok 56ok 186ok 122ok 56ok
+labels before the first frame 
+  rest 186ok 122ok 56ok 56ok 56ok 56ok
+  s=0.5 121ok 154ok 89ok 56ok 56ok 56ok
+  s=0.5 later 121ok 154ok 89ok 56ok 56ok 56ok
+  s=1 56ok 186ok 122ok 56ok 56ok 56ok
+  s=1 later 56ok 186ok 122ok 56ok 56ok 56ok
+  s=2.3 56ok 56ok 147ok 141ok 76ok 56ok
+  s=2.3 later 56ok 56ok 147ok 141ok 76ok 56ok
+  s=3 56ok 56ok 56ok 186ok 122ok 56ok
+  s=3 later 56ok 56ok 56ok 186ok 122ok 56ok
+tabindex=-1 on the host, first Tab: body
+tabindex=0, no item focusable: focus on p-carousel, ArrowRight rests at stop 1.00
+== webkit
+labels added later 
+  rest 186ok 122ok 56ok 56ok 56ok 56ok
+  s=0.5 121ok 154ok 89ok 56ok 56ok 56ok
+  s=0.5 later 121ok 154ok 89ok 56ok 56ok 56ok
+  s=1 56ok 186ok 122ok 56ok 56ok 56ok
+  s=1 later 56ok 186ok 122ok 56ok 56ok 56ok
+  s=2.3 56ok 56ok 147ok 141ok 76ok 56ok
+  s=2.3 later 56ok 56ok 147ok 141ok 76ok 56ok
+  s=3 56ok 56ok 56ok 186ok 122ok 56ok
+  s=3 later 56ok 56ok 56ok 186ok 122ok 56ok
+labels before the first frame 
+  rest 186ok 122ok 56ok 56ok 56ok 56ok
+  s=0.5 121ok 154ok 89ok 56ok 56ok 56ok
+  s=0.5 later 121ok 154ok 89ok 56ok 56ok 56ok
+  s=1 56ok 186ok 122ok 56ok 56ok 56ok
+  s=1 later 56ok 186ok 122ok 56ok 56ok 56ok
+  s=2.3 56ok 56ok 147ok 141ok 76ok 56ok
+  s=2.3 later 56ok 56ok 147ok 141ok 76ok 56ok
+  s=3 56ok 56ok 56ok 186ok 122ok 56ok
+  s=3 later 56ok 56ok 56ok 186ok 122ok 56ok
+tabindex=-1 on the host, first Tab: body
+tabindex=0, no item focusable: focus on p-carousel, ArrowRight rests at stop 1.00

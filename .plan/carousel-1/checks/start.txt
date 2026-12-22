@@ -1,0 +1,12 @@
+chromium fallbacks: cell size and padding -> starts at stop 0 0 0 0 0
+chromium fallbacks: padding only -> starts at stop 0 0 0 0 0
+chromium fallbacks: cell size only -> starts at stop 0 0 0 0 0
+chromium fallbacks: none -> starts at stop 0 0 0 0 0
+firefox fallbacks: cell size and padding -> starts at stop 0 0 0 0 0
+firefox fallbacks: padding only -> starts at stop 0 0 0 0 0
+firefox fallbacks: cell size only -> starts at stop 0 0 0 0 0
+firefox fallbacks: none -> starts at stop 2 2 2 2 2
+webkit fallbacks: cell size and padding -> starts at stop 0 0 0 0 0
+webkit fallbacks: padding only -> starts at stop 0 0 0 0 0
+webkit fallbacks: cell size only -> starts at stop 0 0 0 0 0
+webkit fallbacks: none -> starts at stop 0 0 0 0 0
