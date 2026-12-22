@@ -321,7 +321,8 @@ function hostLoader(
      * `file:line:column` of the file as written, each from 1, as an editor
      * opens it. The place is mapped back through the lowering of layer (b),
      * and then through the macros' expansion when the loader read the module
-     * for its code. An error with an offset is reported only from such a read.
+     * for its code. An error with an offset is reported from such a read, or
+     * from the `.d.ts` of a module in built JavaScript, read as written.
      */
     place: async (file, pos) => {
       const expansion = expansions.get(file);
@@ -640,9 +641,9 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           ? emit(result.magic, cleanId, meta, kind, this.meta.rolldownVersion)
           : null;
       } catch (error) {
-        // An error about a trait of another module is at an offset of that
-        // module's text. Rolldown gives a transform's error the id of the
-        // module being transformed, and prints a `loc` as a line of that
+        // An error about a trait or a base's static in another file is at an
+        // offset of that file's text. Rolldown gives a transform's error the id
+        // of the module being transformed, and prints a `loc` as a line of that
         // module, so the message names the place, and the error has no
         // position.
         if (

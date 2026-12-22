@@ -949,6 +949,113 @@ export type Greeters = [typeof Greeter];
   },
 );
 
+/** A base with `member` after a macro's expansion and on an accessor's line. */
+const baseTree = (member: string): Tree => ({
+  ...REFUSED,
+  'named.ts': `import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+
+@trait
+export class Named extends AnyElement {
+  static readonly names: readonly string[] = ['a'];
+}
+`,
+  'base.ts': `import { Str } from '@ydinjs/core/attribute.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+import { long } from './long.ts';
+
+export const size: number = long();
+@trait
+export class Open extends AnyElement {
+  @attribute(Str) accessor open!: string | null;
+  @attribute(Str) accessor label!: string | null; } export class Base { count(): number { return long(); } ${member}
+}
+`,
+  'base-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Named } from './named.ts';
+
+const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [String(new C())];
+`,
+});
+
+/** A base's static that the flattener refuses, and what the message says. */
+const REFUSED_STATICS = [
+  [
+    'type',
+    "static readonly names: readonly ['a'] = ['a'];",
+    "is declared as a tuple, which doesn't merge",
+  ],
+  [
+    'value',
+    'static readonly names = new Map();',
+    "has a value whose kind can't be read",
+  ],
+] as const;
+
+describe.each(Object.entries(BUNDLERS))(
+  "the flattener's error about the kind of a base's static, in a module whose macros it expanded, with %s (#942)",
+  (_, bundle) => {
+    describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
+      it.each(REFUSED_STATICS)(
+        'should name the place in the file as written, for a refused %s',
+        async (___, member, detail) => {
+          const files = baseTree(member);
+          const dir = await tree(files);
+
+          await expect(
+            failure(bundle(dir, 'base-consumer.ts', plugins())),
+          ).resolves.toContain(
+            `Base.names ${detail}, at ${placeIn(dir, files, 'base.ts', member)}`,
+          );
+        },
+      );
+    });
+  },
+);
+
+describe("the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942)", () => {
+  it.each(REFUSED_STATICS)(
+    "should name the place in the file as written, with no position in the component's module, for a refused %s",
+    async (_, member, detail) => {
+      const files = baseTree(member);
+      const dir = await tree(files);
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [macros(), viteTraitsPlugin()],
+        server: { middlewareMode: true },
+      });
+
+      try {
+        const error: unknown = await server
+          .transformRequest('/base-consumer.ts')
+          .then(
+            () => null,
+            (caught: unknown) => caught,
+          );
+        const { message, pos, loc } = error as Readonly<{
+          message: string;
+          pos?: unknown;
+          loc?: unknown;
+        }>;
+
+        expect([message, pos, loc]).toEqual([
+          `trait-flattener (static-kind): Base.names ${detail}, at ${placeIn(dir, files, 'base.ts', member)}`,
+          undefined,
+          undefined,
+        ]);
+      } finally {
+        await server.close();
+      }
+    },
+  );
+});
+
 describe("the flattener on Vite's dev server", () => {
   it("should serve the component a new expansion of a trait's call after the call macro's module changes", async () => {
     const dir = await tree({ ...TRAITS, ...CALLING_TRAITS });

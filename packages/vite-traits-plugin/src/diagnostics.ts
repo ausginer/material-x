@@ -89,8 +89,8 @@ export class FlattenerError extends Error {
   /** Offset in the module's source, when known. */
   readonly pos: number | undefined;
   /**
-   * The module the offset is in, for an error about a trait's member. The trait
-   * can be in another module than the one being transformed.
+   * The file the offset is in, for an error about a trait's member or a base's
+   * static, which can be in another file than the one being transformed.
    */
   readonly id: string | undefined;
 
