@@ -1,0 +1,79 @@
+# node .plan/time-pickers-1/probes/platform.ts <engine>, 2026-12-22, at a016182f9
+
+chromium version: 158.0.8127.18
+chromium intl: 
+  en-US: h12, AM / PM, hour, minute, AM/PM
+  en-GB: h23, am / pm, hour, minute, am/pm
+  de: h23, AM / PM, Stunde, Minute, Tageshälfte
+  ru: h23, AM / PM, час, минута, AM/PM
+  ja: h23, 午前 / 午後, 時, 分, 午前/午後
+  ko: h12, 오전 / 오후, 시, 분, 오전/오후
+  ar: h12, ص / م, الساعات, الدقائق, ص/م
+  hi: h12, am / pm, घंटा, मिनट, पूर्वाह्न/अपराह्न
+  Temporal: object, 2026-12-22 with "07:30" = 2026-12-22T07:30:00, String(PlainTime 07:30) = 07:30:00
+chromium scroll, at the start: hour 7 (drawn 07, row 30), minute 0 (drawn 00, row 30), scrollends [0:row 30 off 0.5; 1:row 30 off 0.5], page 0
+chromium scroll, wheel of 100px on the minutes: hour 7 (drawn 07, row 30), minute 2 (drawn 02, row 30), scrollends [1:row 32 off 0.5; 1:row 30 off 0.5], page 0
+chromium scroll, 6 wheels of 120px in 240ms: hour 7 (drawn 07, row 30), minute 14 (drawn 14, row 30), scrollends [1:row 42 off 0.5; 1:row 30 off 0.5], page 0
+chromium scroll, a click on the row below the hour: hour 8 (drawn 08, row 30), minute 14 (drawn 14, row 30), scrollends [0:row 31 off 0.5; 0:row 30 off 0.5], page 0
+chromium controls, the click on the hour focuses: INPUT hour
+chromium controls, focus() on the host reaches: INPUT hour
+chromium scroll, two ArrowDown on the hour: hour 10 (drawn 10, row 30), minute 14 (drawn 14, row 30), scrollends [0:row 32 off 0.5; 0:row 30 off 0.5], page 0
+chromium hidden, hidden and shown: hour 10 (drawn 10, row 30), minute 14 (drawn 14, row 30), scrollends [], page 0
+chromium hidden, placed at 3 while hidden, then shown: hour 3 (drawn 03, row 30), minute 14 (drawn 14, row 30), scrollends [], page 0
+chromium hidden, created in a closed dialog, then opened: value 7 (drawn 02, row 1), and placed after the opening 7 (drawn 07, row 30)
+chromium page, 12 wheels of 30px that start below the field: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 360
+chromium page, a wheel of 300px that starts on the field: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 300
+chromium controls, Tab: range hour > range minute > radio AM > ArrowDown: PM checked, focus PM > outside
+chromium tree: button "before", StaticText "before", radiogroup "AM/PM", slider "hour" = 3, slider "minute" = 14, radio "AM", radio "PM"
+chromium fling, 100px at 800px/s: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 102
+chromium fling, 100px at 2000px/s: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 205
+chromium fling, 100px at 4000px/s: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 306
+chromium fling, 100px at 8000px/s: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 407
+firefox version: 159.0
+firefox intl: 
+  en-US: h12, AM / PM, hour, minute, AM/PM
+  en-GB: h23, am / pm, hour, minute, am/pm
+  de: h23, AM / PM, Stunde, Minute, Tageshälfte
+  ru: h23, AM / PM, час, минута, AM/PM
+  ja: h23, 午前 / 午後, 時, 分, 午前/午後
+  ko: h12, 오전 / 오후, 시, 분, 오전/오후
+  ar: h12, ص / م, الساعات, الدقائق, ص/م
+  hi: h12, am / pm, घंटा, मिनट, पूर्वाह्न/अपराह्न
+  Temporal: object, 2026-12-22 with "07:30" = 2026-12-22T07:30:00, String(PlainTime 07:30) = 07:30:00
+firefox scroll, at the start: hour 7 (drawn 07, row 30), minute 0 (drawn 00, row 30), scrollends [0:row 30 off 0; 1:row 30 off 0], page 0
+firefox scroll, wheel of 100px on the minutes: hour 7 (drawn 07, row 30), minute 2 (drawn 02, row 30), scrollends [1:row 32 off 0; 1:row 30 off 0], page 0
+firefox scroll, 6 wheels of 120px in 240ms: hour 7 (drawn 07, row 30), minute 14 (drawn 14, row 30), scrollends [1:row 32 off 0; 1:row 30 off 0; 1:row 32 off 0; 1:row 30 off 0; 1:row 32 off 0; 1:row 30 off 0; 1:row 32 off 0; 1:row 30 off 0; 1:row 32 off 0; 1:row 30 off 0; 1:row 32 off 0; 1:row 30 off 0], page 0
+firefox scroll, a click on the row below the hour: hour 8 (drawn 08, row 30), minute 14 (drawn 14, row 30), scrollends [0:row 31 off 0; 0:row 30 off 0], page 0
+firefox controls, the click on the hour focuses: INPUT hour
+firefox controls, focus() on the host reaches: INPUT hour
+firefox scroll, two ArrowDown on the hour: hour 10 (drawn 10, row 30), minute 14 (drawn 14, row 30), scrollends [0:row 32 off 0; 0:row 30 off 0], page 0
+firefox hidden, hidden and shown: hour 10 (drawn 10, row 30), minute 14 (drawn 14, row 30), scrollends [], page 0
+firefox hidden, placed at 3 while hidden, then shown: hour 3 (drawn 03, row 30), minute 14 (drawn 14, row 30), scrollends [], page 0
+firefox hidden, created in a closed dialog, then opened: value 7 (drawn 02, row 1), and placed after the opening 7 (drawn 07, row 30)
+firefox page, 12 wheels of 30px that start below the field: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 360
+firefox page, a wheel of 300px that starts on the field: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 300
+firefox controls, Tab: range hour > range minute > radio AM > ArrowDown: PM checked, focus PM > outside
+webkit version: 27.2
+webkit intl: 
+  en-US: h12, AM / PM, hour, minute, AM/PM
+  en-GB: h23, am / pm, hour, minute, am/pm
+  de: h23, AM / PM, Stunde, Minute, Tageshälfte
+  ru: h23, AM / PM, час, минута, AM/PM
+  ja: h23, 午前 / 午後, 時, 分, 午前/午後
+  ko: h12, 오전 / 오후, 시, 분, 오전/오후
+  ar: h12, ص / م, الساعات, الدقائق, ص/م
+  hi: h12, am / pm, घंटा, मिनट, पूर्वाह्न/अपराह्न
+  Temporal: object, 2026-12-22 with "07:30" = 2026-12-22T07:30:00, String(PlainTime 07:30) = 07:30:00
+webkit scroll, at the start: hour 7 (drawn 07, row 30), minute 0 (drawn 00, row 30), scrollends [0:row 30 off 0.5; 1:row 30 off 0.5], page 0
+webkit scroll, wheel of 100px on the minutes: hour 7 (drawn 07, row 30), minute 2 (drawn 02, row 30), scrollends [1:row 32 off 0.5; 1:row 30 off 0.5], page 0
+webkit scroll, 6 wheels of 120px in 240ms: hour 7 (drawn 07, row 30), minute 14 (drawn 14, row 30), scrollends [1:row 42 off -8.5; 1:row 30 off 0.5], page 0
+webkit scroll, a click on the row below the hour: hour 8 (drawn 08, row 30), minute 14 (drawn 14, row 30), scrollends [0:row 31 off 0.5; 0:row 30 off 0.5], page 0
+webkit controls, the click on the hour focuses: INPUT hour
+webkit controls, focus() on the host reaches: INPUT hour
+webkit scroll, two ArrowDown on the hour: hour 10 (drawn 10, row 30), minute 14 (drawn 14, row 30), scrollends [0:row 32 off 0.5; 0:row 30 off 0.5], page 0
+webkit hidden, hidden and shown: hour 10 (drawn 10, row 30), minute 14 (drawn 14, row 30), scrollends [], page 0
+webkit hidden, placed at 3 while hidden, then shown: hour 3 (drawn 03, row 30), minute 14 (drawn 14, row 30), scrollends [], page 0
+webkit hidden, created in a closed dialog, then opened: value 7 (drawn 02, row 1), and placed after the opening 7 (drawn 07, row 30)
+webkit page, 12 wheels of 30px that start below the field: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 360
+webkit page, a wheel of 300px that starts on the field: hour 7 (drawn 02, row 1), minute 0 (drawn 31, row 1), scrollends [], page 300
+webkit controls, Tab: range hour > range minute > radio AM > ArrowDown: PM checked, focus PM > outside
