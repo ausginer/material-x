@@ -397,6 +397,8 @@ export async function baseStaticKind(
       `${where}: the base's class chain can't be read to find its kind`,
       site.declarator.start,
     );
+  const refuseKind = (detail: string): never =>
+    fail(CODE.STATIC_KIND, `${where} ${detail}`);
   let module = ctx;
   let heritage = unwrapTS(base as Expression);
   for (;;) {
@@ -425,14 +427,14 @@ export async function baseStaticKind(
     const type = types?.get(key);
     if (scope && type) {
       // oxlint-disable-next-line no-await-in-loop
-      return (await kindOfType(r.loader, scope, type, where)) ?? null;
+      return (await kindOfType(r.loader, scope, type, refuseKind)) ?? null;
     }
     if (
       runtime?.type === 'PropertyDefinition' &&
       runtime.value &&
       (types === null || types.has(key))
     ) {
-      return kindOfValue(runtime.value, where);
+      return kindOfValue(runtime.value, refuseKind);
     }
     if (types?.has(key)) {
       return null;

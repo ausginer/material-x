@@ -1,0 +1,190 @@
+Readings of 2026-12-22 at 314a947e5, whose packages are main's at a6a375170, before #925. Chromium's accessibility tree.
+The probes are ../probes/recheck-names.browser.test.ts.txt and ../probes/recheck-surfaces.browser.test.ts.txt, run as files of packages/material-x/tests/.
+
+# Names and descriptions
+In the first table, mx-dialog and mx-search-view have no node because the probe opened them and reads only the subtree of a wrapper, which an open modal
+dialog makes inert. The second part reads them from the whole tree. mx-tab-panel has none because the panel isn't displayed.
+# aria-label="OWN" on the host of each element: the roles of the nodes of that name, and the elements of the shadow tree that have the attribute
+mx-badge | generic | copies=
+mx-button-group | group | copies=
+mx-connected-button-group | group | copies=
+mx-button | generic, button | copies=button.host
+mx-icon-button | generic, button | copies=button.host
+mx-link-button | generic, link | copies=a.host
+mx-link-icon-button | generic, link | copies=a.host
+mx-split-button | generic | copies=
+mx-switch-button | generic, switch | copies=button.host
+mx-switch-icon-button | generic, switch | copies=button.host
+mx-button-card | generic, button | copies=button.host
+mx-card | generic | copies=
+mx-link-card | generic, link | copies=a.host
+mx-checkbox | checkbox | copies=
+mx-assist-chip | generic, button | copies=button.host
+mx-chip-set | toolbar | copies=
+mx-filter-chip | generic, button | copies=button.host
+mx-input-chip | generic, button | copies=button.primary
+mx-suggestion-chip | generic, button | copies=button.host
+mx-dialog |  | copies=dialog.host
+mx-divider | generic | copies=
+mx-fab | generic, button | copies=button.host
+mx-link-fab | generic, link | copies=a.host
+mx-icon | generic | copies=
+mx-list-button-item | listitem, button | copies=button.host
+mx-list-item | listitem | copies=
+mx-list-link-item | listitem, link | copies=a.host
+mx-list | list | copies=
+mx-sortable-list | list | copies=
+mx-loading-indicator | progressbar | copies=
+mx-menu-item | menuitem | copies=
+mx-menu | menu | copies=
+mx-navigation-bar | navigation | copies=
+mx-navigation-item | generic, link | copies=a.host
+mx-navigation-rail | navigation | copies=
+mx-linear-progress-indicator | progressbar | copies=
+mx-radio | radio | copies=
+mx-search-bar | generic, button | copies=button.host
+mx-search-view |  | copies=dialog.host,input.field
+mx-option | option | copies=
+mx-select | combobox | copies=
+mx-slider | generic, slider | copies=input.input press-target
+mx-snackbar | status | copies=
+mx-switch | switch | copies=
+mx-link-tab | generic, link | copies=a.host
+mx-link-tabs | navigation | copies=
+mx-tab-panel |  | copies=
+mx-tab | generic, tab | copies=button.host
+mx-tabs | generic, tablist | copies=div.bar
+mx-multiline-text-field | generic, textbox | copies=textarea.input txt
+mx-text-field | generic, textbox | copies=input.input txt
+mx-docked-toolbar | toolbar | copies=
+mx-floating-toolbar | toolbar | copies=
+mx-rich-tooltip | generic | copies=
+mx-tooltip | generic | copies=
+mx-top-app-bar | generic | copies=
+mx-circular-progress-indicator | progressbar | copies=
+## select alone
+group "" desc=""
+ combobox "L" desc="SUP"
+  generic "" desc=""
+  generic "" desc=""
+## select in tooltip
+group "" desc=""
+ generic "" desc=""
+  combobox "L" desc="TIP"
+   generic "" desc=""
+   generic "" desc=""
+## multiline in tooltip
+group "" desc=""
+ generic "" desc=""
+  generic "" desc="TIP"
+   generic "" desc=""
+   generic "" desc=""
+   textbox "L" desc=""
+    generic "" desc=""
+   LabelText "" desc=""
+    generic "" desc=""
+   generic "" desc=""
+## filter chip in tooltip
+group "" desc=""
+ generic "" desc=""
+  generic "" desc="TIP"
+   button "C" desc=""
+    generic "" desc=""
+    generic "" desc=""
+## suggestion chip in tooltip
+group "" desc=""
+ generic "" desc=""
+  generic "" desc="TIP"
+   button "C" desc=""
+    generic "" desc=""
+    generic "" desc=""
+## menu item, slots in reverse order, icon and image in lead
+group "" desc=""
+ menu "" desc=""
+  menuitem "LABEL SUPPORT TRAIL" desc=""
+   generic "" desc=""
+   generic "" desc=""
+  menuitem "PIC LABEL" desc=""
+   image "PIC" desc=""
+   generic "" desc=""
+## option, every slot
+group "" desc=""
+ listbox "" desc=""
+  option "LABEL TRAIL" desc=""
+   generic "" desc=""
+   generic "" desc=""
+## search bar
+group "" desc=""
+ generic "" desc=""
+  button "Hint KEY" desc=""
+   generic "" desc=""
+   generic "" desc=""
+ generic "" desc=""
+  button "Hint" desc=""
+   generic "" desc=""
+   generic "" desc=""
+## fab
+group "" desc=""
+ generic "" desc=""
+ generic "ZZ" desc=""
+  button "ZZ" desc=""
+   generic "" desc=""
+   generic "" desc=""
+   generic "" desc=""
+   generic "" desc=""
+ generic "" desc=""
+  button "" desc=""
+   generic "" desc=""
+   generic "" desc=""
+   generic "" desc=""
+   generic "" desc=""
+ generic "" desc=""
+  button "Compose" desc=""
+   generic "" desc=""
+   image "Compose" desc=""
+   generic "" desc=""
+   generic "" desc=""
+## groups
+group "" desc=""
+ generic "" desc=""
+ group "" desc=""
+  generic "" desc=""
+   button "A" desc=""
+    generic "" desc=""
+ group "ZZ" desc=""
+  generic "" desc=""
+   button "A" desc=""
+    generic "" desc=""
+ group "CG" desc=""
+  generic "" desc=""
+   button "A" desc=""
+    generic "" desc=""
+
+# mx-dialog and mx-search-view with aria-label="OWN" on the host: every node of the whole tree that has that name
+## dialog open=false native open=false modal=false 
+full tree: 10 nodes; named OWN: generic
+#wrap:
+group "" desc=""
+ generic "OWN" desc=""
+## dialog open=true native open=true modal=true 
+full tree: 14 nodes; named OWN: dialog
+#wrap:
+ "" desc=""
+## search view open=false native open=false modal=false 
+full tree: 8 nodes; named OWN: generic
+#wrap:
+group "" desc=""
+ generic "OWN" desc=""
+## search view open=true native open=true modal=true 
+full tree: 9 nodes; named OWN: dialog, searchbox
+#wrap:
+ "" desc=""
+## search view docked open=false native open=false modal=false 
+full tree: 8 nodes; named OWN: generic
+#wrap:
+group "" desc=""
+ generic "OWN" desc=""
+## search view docked open=true native open=true modal=true 
+full tree: 9 nodes; named OWN: dialog, searchbox
+#wrap:
+ "" desc=""

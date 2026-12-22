@@ -1,0 +1,239 @@
+The place that a flattener error about a trait's member gives, where the trait is
+in another module than the one that is built. Read by the architect on
+2026-12-22 at cd8ac593c, in Node, with the probes trait-place.mjs and
+trait-place-dev.mjs of ../probes/.
+
+=== 1. At cd8ac593c: Vite's build and tsdown, both plugin orders
+
+## as it is: the member is at refused.ts:6:3, offset 182; consumer.ts has 304 characters
+
+# vite, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":182}
+
+# vite, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":182}
+
+# tsdown, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":182}
+
+# tsdown, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":182}
+
+## after 100 lines: the member is at refused.ts:106:3, offset 1282; consumer.ts has 304 characters
+
+# vite, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":1282}
+
+# vite, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":1282}
+
+# tsdown, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":1282}
+
+# tsdown, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":1282}
+
+## after a call macro and two accessors: the member is at refused.ts:10:37, offset 411; consumer.ts has 304 characters
+
+# vite, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":692}
+
+# vite, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":692}
+
+# tsdown, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":692}
+
+# tsdown, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block
+fields: {"id":"<tree>/consumer.ts","pos":692}
+
+=== 2. At cd8ac593c: Vite's dev server
+
+## the member is at offset 182 of refused.ts; consumer.ts has 304 characters
+trait-flattener (trait-member): Refused: a trait has no static block
+id, pos, loc: {"id":"<tree>/consumer.ts","pos":182,"loc":{"file":"<tree>/consumer.ts","line":5,"column":25}}
+3  |  import type { Refused } from './refused.ts';
+4  |  
+5  |  const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+   |                           ^
+6  |  class C extends B {}
+7  |  export const result: readonly string[] = [String(new C())];
+
+## the member is at offset 1282 of refused.ts; consumer.ts has 304 characters
+trait-flattener (trait-member): Refused: a trait has no static block
+id, pos, loc: {"id":"<tree>/consumer.ts","pos":1282}
+undefined
+
+=== 3. The same two probes with a trial edit of analyzeSite in
+packages/vite-traits-plugin/src/plugin.ts, which was reverted. The call of
+normalizeTraitClass became:
+
+    try {
+      traits.push(await normalizeTraitClass(r, ref));
+    } catch (error) {
+      if (error instanceof FlattenerError && error.pos !== undefined) {
+        fail(error.code, error.message, error.pos, ref.ctx.id);
+      }
+      throw error;
+    }
+
+## as it is: the member is at refused.ts:6:3, offset 182; consumer.ts has 304 characters
+
+# vite, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:6:3
+fields: {"id":"<tree>/consumer.ts"}
+
+# vite, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:6:3
+fields: {"id":"<tree>/consumer.ts"}
+
+# tsdown, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:6:3
+fields: {"id":"<tree>/consumer.ts"}
+
+# tsdown, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:6:3
+fields: {"id":"<tree>/consumer.ts"}
+
+## after 100 lines: the member is at refused.ts:106:3, offset 1282; consumer.ts has 304 characters
+
+# vite, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:106:3
+fields: {"id":"<tree>/consumer.ts"}
+
+# vite, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:106:3
+fields: {"id":"<tree>/consumer.ts"}
+
+# tsdown, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:106:3
+fields: {"id":"<tree>/consumer.ts"}
+
+# tsdown, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:106:3
+fields: {"id":"<tree>/consumer.ts"}
+
+## after a call macro and two accessors: the member is at refused.ts:10:37, offset 411; consumer.ts has 304 characters
+
+# vite, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:10:37
+fields: {"id":"<tree>/consumer.ts"}
+
+# vite, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:10:37
+fields: {"id":"<tree>/consumer.ts"}
+
+# tsdown, macros first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:10:37
+fields: {"id":"<tree>/consumer.ts"}
+
+# tsdown, flattener first
+Build failed with 1 error:
+
+[plugin trait-flattener] <tree>/consumer.ts
+RolldownError: trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:10:37
+fields: {"id":"<tree>/consumer.ts"}
+
+--- Vite's dev server
+
+## the member is at offset 182 of refused.ts; consumer.ts has 304 characters
+trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:6:3
+id, pos, loc: {"id":"<tree>/consumer.ts"}
+undefined
+
+## the member is at offset 1282 of refused.ts; consumer.ts has 304 characters
+trait-flattener (trait-member): Refused: a trait has no static block, at <tree>/refused.ts:106:3
+id, pos, loc: {"id":"<tree>/consumer.ts"}
+undefined
+
+--- The plugin's own suite with the trial edit
+
+
+ RUN  v5.1.0 <repo>/packages/vite-traits-plugin
+
+
+ Test Files  13 passed (13)
+      Tests  314 passed (314)
+   Start at  06:57:22
+   Duration  1.84s (tests 49%, import 27%, transform 23%, worker 1%)

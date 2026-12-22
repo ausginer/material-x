@@ -2,10 +2,8 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './list-button-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
@@ -63,7 +61,6 @@ const ListButtonItemConstructor: Composed<
  *   pressed. A `click` on an element of `actions` bubbles through the item too,
  *   with that element as its target: tell them apart by the target.
  */
-@withParts($ripple)
 export default class ListButtonItem extends ListButtonItemConstructor {
   constructor() {
     super();

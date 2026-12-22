@@ -16,6 +16,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import { SCRATCH_GIT_ENV } from './scratch-git.ts';
+
+Object.assign(process.env, SCRATCH_GIT_ENV);
 
 type Result = Readonly<{ code: number; out: string; err: string }>;
 

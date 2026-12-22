@@ -15,7 +15,6 @@
  * checker could resolve.
  */
 import type { Expression, TSType, TSTypeReference } from '@oxc-project/types';
-import { CODE, fail } from '../diagnostics.ts';
 import type { StaticKind } from '../ir.ts';
 import { type ModuleLoader, unwrapTS } from '../syntax.ts';
 import { resolveAlias, type DeclarationScope } from './declarations.ts';
@@ -32,6 +31,9 @@ const SIMPLE_KEYWORDS = new Set([
 ]);
 const EMPTY_KEYWORDS = new Set(['TSNullKeyword', 'TSUndefinedKeyword']);
 
+/** Fails for a static whose kind can't merge, with what is wrong with it. */
+type Refuse = (detail: string) => never;
+
 /** What a declared type is, for a diagnostic. */
 function describe(type: TSType): string {
   return type.type.replace(/^TS/u, '');
@@ -41,19 +43,16 @@ function describe(type: TSType): string {
  * The kind of a declared type, or `null` for a type that is only `null` or
  * `undefined`.
  *
- * @param where - What the diagnostic names, `Trait.key`.
+ * @param refuse - Fails with `static-kind`, for the static, with a detail.
  */
 export async function kindOfType(
   loader: ModuleLoader,
   scope: DeclarationScope,
   type: TSType,
-  where: string,
+  refuse: Refuse,
 ): Promise<StaticKind | null> {
-  const refuse = (shape: string): never =>
-    fail(
-      CODE.STATIC_KIND,
-      `${where} is declared as ${shape}, which doesn't merge`,
-    );
+  const refuseShape = (shape: string): never =>
+    refuse(`is declared as ${shape}, which doesn't merge`);
 
   if (type.type === 'TSArrayType') {
     return 'array';
@@ -62,36 +61,36 @@ export async function kindOfType(
     return 'object';
   }
   if (type.type === 'TSParenthesizedType') {
-    return await kindOfType(loader, scope, type.typeAnnotation, where);
+    return await kindOfType(loader, scope, type.typeAnnotation, refuse);
   }
   if (type.type === 'TSTypeOperator') {
     if (type.operator !== 'readonly') {
-      return refuse(`a ${type.operator} type`);
+      return refuseShape(`a ${type.operator} type`);
     }
     return type.typeAnnotation.type === 'TSArrayType'
       ? 'array'
-      : refuse('a tuple');
+      : refuseShape('a tuple');
   }
   if (type.type === 'TSTupleType') {
-    return refuse('a tuple');
+    return refuseShape('a tuple');
   }
   if (type.type === 'TSUnionType') {
     const kinds = new Set<StaticKind>();
     for (const member of type.types) {
       // oxlint-disable-next-line no-await-in-loop
-      const kind = await kindOfType(loader, scope, member, where);
+      const kind = await kindOfType(loader, scope, member, refuse);
       if (kind !== null) {
         kinds.add(kind);
       }
     }
     if (kinds.size > 1) {
-      refuse('a mixed union');
+      refuseShape('a mixed union');
     }
     return kinds.values().next().value ?? null;
   }
   if (type.type === 'TSTypeReference') {
     // oxlint-disable-next-line no-use-before-define -- an alias's kind is its type's
-    return await kindOfReference(loader, scope, type, where);
+    return await kindOfReference(loader, scope, type, refuse);
   }
   if (SIMPLE_KEYWORDS.has(type.type)) {
     return 'simple';
@@ -100,7 +99,7 @@ export async function kindOfType(
     return null;
   }
 
-  return refuse(describe(type));
+  return refuseShape(describe(type));
 }
 
 /** The kind of a type reference: a known generic, or an alias followed. */
@@ -108,15 +107,12 @@ async function kindOfReference(
   loader: ModuleLoader,
   scope: DeclarationScope,
   type: TSTypeReference,
-  where: string,
+  refuse: Refuse,
 ): Promise<StaticKind | null> {
-  const refuse = (shape: string): never =>
-    fail(
-      CODE.STATIC_KIND,
-      `${where} is declared as ${shape}, which doesn't merge`,
-    );
+  const refuseShape = (shape: string): never =>
+    refuse(`is declared as ${shape}, which doesn't merge`);
   if (type.typeName.type !== 'Identifier') {
-    return refuse('a qualified type');
+    return refuseShape('a qualified type');
   }
   const { name } = type.typeName;
   const args = type.typeArguments?.params ?? [];
@@ -127,27 +123,29 @@ async function kindOfReference(
     return 'object';
   }
   if (name === 'Readonly' && args.length === 1) {
-    const inner = await kindOfType(loader, scope, args[0]!, where);
+    const inner = await kindOfType(loader, scope, args[0]!, refuse);
     return inner === 'array' || inner === 'object'
       ? inner
-      : refuse('Readonly of a simple type');
+      : refuseShape('Readonly of a simple type');
   }
   const alias =
     args.length === 0 ? await resolveAlias(loader, scope, name) : null;
   if (!alias) {
-    return refuse(`${name}, a class instance or an alias that can't be read`);
+    return refuseShape(
+      `${name}, a class instance or an alias that can't be read`,
+    );
   }
 
-  return await kindOfType(loader, alias.scope, alias.type, where);
+  return await kindOfType(loader, alias.scope, alias.type, refuse);
 }
 
 /**
  * The kind of a static's literal value, for a static with no declared type,
  * such as layer (b)'s generated `observedAttributes`.
  *
- * @param where - What the diagnostic names, `Trait.key`.
+ * @param refuse - Fails with `static-kind`, for the static, with a detail.
  */
-export function kindOfValue(value: Expression, where: string): StaticKind {
+export function kindOfValue(value: Expression, refuse: Refuse): StaticKind {
   const node = unwrapTS(value);
   if (
     value.type === 'TSAsExpression' &&
@@ -156,10 +154,7 @@ export function kindOfValue(value: Expression, where: string): StaticKind {
     value.typeAnnotation.typeName.name === 'const' &&
     node.type === 'ArrayExpression'
   ) {
-    return fail(
-      CODE.STATIC_KIND,
-      `${where} is an \`as const\` array, which is a tuple`,
-    );
+    return refuse('is an `as const` array, which is a tuple');
   }
   if (node.type === 'ArrayExpression') {
     return 'array';
@@ -175,8 +170,5 @@ export function kindOfValue(value: Expression, where: string): StaticKind {
     return 'simple';
   }
 
-  return fail(
-    CODE.STATIC_KIND,
-    `${where} has a value whose kind can't be read`,
-  );
+  return refuse("has a value whose kind can't be read");
 }

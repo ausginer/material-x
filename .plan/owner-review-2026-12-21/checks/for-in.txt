@@ -1,0 +1,38 @@
+The readings of repo:RD-216, on repo/oxlint-plugin-1 at 792d2d536, 2026-12-22.
+
+== 1. The speed of a for...in, in V8 (Node 26.13.1)
+
+probes/for-in.ts.txt, one process for each line, on a machine with other work.
+A median of 15 rounds, for one loop over one object that reads each value.
+"literal" is an object literal, "assigned" an empty object with its keys added
+one by one, and "dictionary" one from which a key was deleted.
+
+run 1
+literal      3 keys for…in 16 ns             Object.keys 45 ns        Object.entries 46 ns    
+literal      8 keys for…in 19 ns             Object.keys 81 ns        Object.entries 80 ns    
+literal     30 keys for…in 185 ns            Object.keys 460 ns       Object.entries 403 ns   
+assigned     3 keys for…in 11 ns             Object.keys 32 ns        Object.entries 35 ns    
+assigned     8 keys for…in 18 ns             Object.keys 68 ns        Object.entries 69 ns    
+assigned    30 keys for…in 984 ns            Object.keys 737 ns       Object.entries 3576 ns  
+dictionary   3 keys for…in 127 ns            Object.keys 88 ns        Object.entries 387 ns   
+dictionary   8 keys for…in 215 ns            Object.keys 143 ns       Object.entries 777 ns   
+dictionary  30 keys for…in 860 ns            Object.keys 722 ns       Object.entries 3188 ns  
+run 2
+literal      3 keys for…in 12 ns             Object.keys 33 ns        Object.entries 36 ns    
+literal      8 keys for…in 21 ns             Object.keys 80 ns        Object.entries 79 ns    
+literal     30 keys for…in 191 ns            Object.keys 472 ns       Object.entries 379 ns   
+assigned     3 keys for…in 12 ns             Object.keys 33 ns        Object.entries 36 ns    
+assigned     8 keys for…in 19 ns             Object.keys 75 ns        Object.entries 69 ns    
+assigned    30 keys for…in 967 ns            Object.keys 680 ns       Object.entries 3185 ns  
+dictionary   3 keys for…in 154 ns            Object.keys 113 ns       Object.entries 533 ns   
+dictionary   8 keys for…in 437 ns            Object.keys 339 ns       Object.entries 1534 ns  
+dictionary  30 keys for…in 1334 ns           Object.keys 944 ns       Object.entries 4530 ns
+
+== 2. What the linters say at 792d2d536
+
+A scratch file in packages/drag/src with a for...in over a
+Readonly<Record<string, number>> on line 3 and one over a readonly number[] on
+line 6, linted with drag's own configurations, and removed:
+
+oxlint 1.93.0  6:3 typescript(no-for-in-array). Line 3 passes
+ESLint         6:3 @typescript-eslint/no-for-in-array. Line 3 passes
