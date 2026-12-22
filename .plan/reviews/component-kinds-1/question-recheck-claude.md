@@ -2,14 +2,14 @@
 
 **Read at:** `d7730954c` on `repo/kinds-question-1`. The delta is that one commit since the [review](question-claude.md), which changes `architecture.md`, `RD-226` and `RD-81`.
 
-**Verdict: accepted, once `verify` passes on `d7730954c`.** `question-1` to `question-4` are closed. The new text of question 3 gives each element that reaches it the kind that `RD-226` states. There is no new finding.
+**Verdict: accepted.** `question-1` to `question-4` are closed. The new text of question 3 gives each element that reaches it the kind that `RD-226` states. There is no new finding.
 
 ## Scope
 
 - **Read:** each changed line, the five questions, the item _Host box_, and the whole of `RD-226`'s check.
 - **Asked again:** question 3 alone, because no other question changed. The elements are the ones in the table below, those that aren't on `main` included. I read their templates, decisions and prototypes for the review, and no source has changed since.
 - **Not run:** no browser. Only Markdown changes, so the unit has no rows, mutations or baselines.
-- **CI:** `verify`'s [run 51073903960](https://github.com/ausginer/material-x/actions/runs/51073903960) on `d7730954c` was in progress when this was written.
+- **CI:** `verify`'s [run 51073903960](https://github.com/ausginer/material-x/actions/runs/51073903960) on `d7730954c`: success, with Chromium, Firefox and WebKit.
 - **Checks:** `oxfmt --check` and `git diff --check` pass on the four files of the branch. The new link to the review resolves.
 
 ## Question 3, asked again
