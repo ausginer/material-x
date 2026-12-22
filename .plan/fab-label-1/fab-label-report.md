@@ -4,6 +4,8 @@
 
 **Repaired 2026-12-22 by the implementer,** from `11905f7ae`, for `reviewer-1` and `reviewer-2` of the [feature proof](../reviews/fab-label-1/feature-proof-claude.md), under #914 r1 and the [ruling](review-ruling.md). _The repair after the feature proof_ has the changes and their readings.
 
+**Completed 2026-12-22 by the implementer,** from `923542ccc`, for the place that #914 r2 adds to property 4. _The site's FAB entry_ has it.
+
 **Repaired again 2026-12-22 by the implementer,** from `2cc852237`, for `reviewer-3` of the [recheck](../reviews/fab-label-1/recheck-claude.md), in the tests alone. _The repair after the recheck_ has it. The other sections describe the unit as the proof read it, except where they name a repair.
 
 ## What changed
@@ -19,7 +21,7 @@
 1. **Its icon alone.** For each element, each `size`, and a label as text and as an element, the rows compare the FAB with the same FAB with an empty default slot. They compare the container's box, the icon's box and the painted pixels, with `extended="none"`, without `extended`, and after a change from `open` to `none`.
 2. **Its name.** The rows read the button's or the link's name in Chromium's accessibility tree, for the same three forms and both kinds of label.
 3. **`open` and `closed` as before.** The existing rows of `tests/fab/` pass unchanged. [`checks/motion.txt`](checks/motion.txt) also reads each change between the forms, with and without the rule: every change to `open` or `closed` starts the same transitions and has the same widths. Only the width of a FAB that isn't extended differs, 96px and not 142.6px. The [probe](probes/motion.browser.test.ts.txt) isn't a row.
-4. **The documentation:** the three places above, and the four of the repair.
+4. **The documentation:** the three places above, the four of the repair, and the site's FAB entry.
 
 ## Witnesses
 
@@ -77,6 +79,15 @@ The four places of #914 r1 property 4 that the unit hadn't changed:
 - **The witness, K2:** with `aria-hidden="true"` on the frame that the rows mount, all 32 name rows fail in WebKit and in Chromium. Without it, all 140 rows of the file pass in each ([`checks/hidden.txt`](checks/hidden.txt)).
 - **What else hides a FAB:** a [probe](probes/hidden.browser.test.ts.txt) reads `null` for both elements in a frame with `aria-hidden="true"`, `inert`, `visibility: hidden` or `display: none`, and the role and the name in a plain frame before and after them.
 - **Checks:** material-x's typecheck passes, and format and lint pass on the three changed files. `fab-label.browser.test.ts` is the only file that uses the command, so no other file ran.
+
+## The site's FAB entry
+
+#914 r2 names one more place for property 4, and its text is the only change:
+
+- **`packages/site/src/components/content/floating-action-button.ts`, item _Name_:** a FAB with no label in its default slot needs an `aria-label`. It said that a FAB that shows only an icon needs one.
+- **The search:** every line that has `fab` or `floating action` together with a name, a label or an icon, and every _"only an icon"_, in `packages/site`, `packages/material-x/src` and material-x's README. Then the text of `extended-fab.mdx`, and each line about a FAB in the navigation rail's, the toolbars', the tooltips' and the dialog's pages. No other text says that a FAB that shows only an icon needs an `aria-label`, or contradicts the `@slot` line.
+- **Read and left as they are:** _Accessibility_ of `extended-fab.mdx` asks for a clear label and says nothing of `aria-label`. The navigation rail's example, the site's own rail and the story _Link FAB_ give a closed FAB an `aria-label` equal to its label, which a page may do.
+- **Checks:** the site's typecheck passes, and format and lint pass on the file. No row is owed.
 
 ## Limits
 
