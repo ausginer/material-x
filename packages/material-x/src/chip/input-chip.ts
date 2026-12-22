@@ -35,6 +35,7 @@ import {
 } from '../core/traits/focus-forwarding.ts';
 import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { usePressParts } from '../core/utils/usePressParts.ts';
 import { chipContext } from './ChipCore.ts';
 import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
 import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
@@ -69,6 +70,9 @@ const InputChipConstructor: Composed<
  * button, Enter or Space on it, and Backspace or Delete on either button fire
  * `remove`, and the chip changes nothing. With `removeonly`, the remove
  * button is the chip's one action.
+ *
+ * A press that starts on one of the two buttons and ends on the other
+ * activates neither, and the chip's parent gets a `click` for it.
  *
  * The arrow keys move between the two buttons, mirrored in right-to-left
  * text.
@@ -110,6 +114,8 @@ export default class InputChip extends InputChipConstructor {
     const remove = root.querySelector<HTMLButtonElement>('.remove')!;
     const innards = internals(this);
 
+    // The chip's edge, which is its own box, is the primary button's part.
+    usePressParts(this, [remove]);
     useARIA(this, primary);
     useFocusForwarding(this, primary);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, this, primary);

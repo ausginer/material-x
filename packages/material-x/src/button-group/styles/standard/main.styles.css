@@ -5,8 +5,9 @@
   /*
    * A pressed member's inline spaces that face a neighbour grow by the
    * multiplier, and each neighbour's space that faces it shrinks by it. The
-   * member draws them from its press and from its neighbours' presses, which
-   * the group moves (`repo:RD-156` property 5).
+   * member draws them from its press and from its neighbours' presses. The
+   * group tells the member which neighbours are pressed, and the member moves
+   * the values (`repo:RD-156` property 5).
    */
   ::slotted(*) {
     --_width-multiplier: var(

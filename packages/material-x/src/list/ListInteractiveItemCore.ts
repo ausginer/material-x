@@ -19,6 +19,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { giveClickToParent } from '../core/utils/usePressParts.ts';
 import {
   type ListItemCoreTraits,
   useListItemCore,
@@ -119,12 +120,7 @@ export function useInteractiveListItemBehavior(
     'click',
     (event) => {
       if (event.isTrusted && event.detail > 0 && isOnSpace(event)) {
-        event.stopImmediatePropagation();
-        // An ancestor's own action, such as a `<summary>`'s, runs for a stopped
-        // click too, and would run again for the parent's.
-        event.preventDefault();
-        // A capture listener above the host may have removed it.
-        host.parentNode?.dispatchEvent(new PointerEvent('click', event));
+        giveClickToParent(host, event);
       }
     },
     { capture: true },
