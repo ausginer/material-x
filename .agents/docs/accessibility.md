@@ -45,7 +45,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Missing requirements
 
-- **An `aria-label` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). It is so for every native container and native control of the package that copies the attribute to its control. `[Docs]`
+- **An `aria-label` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). It is so for every component of the package that copies the attribute to an element of its shadow tree, `mx-tabs` included. `[Docs]`
 
 ## Button Group
 
@@ -57,7 +57,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Missing requirements
 
-- There is no labeling mechanism on the host (`aria-label` or `aria-labelledby`) or in templates, so groups can be exposed without an accessible name unless the consumer provides one (`src/button-group/button-group.ts`, `src/button-group/button-group.tpl.html`). [Docs]
+- **The page names the group,** with `aria-label` or `aria-labelledby` on the host. Without either, the group has no name. `[Docs]`
 
 ## Card
 
@@ -107,7 +107,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - **The page names the set,** with `aria-label` or `aria-labelledby`. `[Docs]`
 - **An input chip needs `removelabel`.** Without it, the remove button has no name. `[Docs]`
 - **The page removes a chip and announces the removal.** The chip only fires `remove`. `[Docs]`
-- **`aria-labelledby` and `aria-describedby` on a chip don't reach its button.** The chips copy their ids into the shadow tree, where they don't resolve, so the button keeps the label's name. An `aria-label` does reach it, the primary button in an input chip (`src/chip/ChipCore.ts`, `src/chip/input-chip.ts`).
+- **`aria-labelledby` and `aria-describedby` on a chip don't reach its button** ([#950](https://github.com/ausginer/material-x/issues/950)). The chips copy their ids into the shadow tree, where they don't resolve, so the button keeps the label's name. The text of a tooltip around a chip doesn't describe the button either. An `aria-label` does reach it, the primary button in an input chip (`src/chip/ChipCore.ts`, `src/chip/input-chip.ts`).
 - A leading icon other than an `mx-icon` and an avatar are part of the chip's name, unless the page gives them `aria-hidden="true"` or `alt=""`. `[Docs]`
 
 ## Dialog
@@ -153,7 +153,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Missing requirements
 
-- **A FAB with nothing in its default slot needs an `aria-label`.** Without it, the FAB has no name, because its icon's content is part of no name. `[Docs]`
+- **A FAB with nothing in its default slot needs an `aria-label`.** Without it, only an `aria-labelledby` on the host, or an icon that has a name, such as an `mx-icon` with `role="img"` and `aria-label`, names the FAB. `[Docs]`
 
 ## Icon
 
@@ -236,7 +236,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Fulfilled requirements
 
-- `mx-menu` has the `menu` role and each `mx-menu-item` the `menuitem` role, through their internals, and a `role` that the page sets on the menu stands. An item is named by its label. A disabled item is `aria-disabled` and still takes focus, so that a screen reader finds it (`src/menu/menu.ts`, `src/menu/menu-item.ts`, [`repo:RD-91`](../../.plan/decisions/RD-91.md); `tests/menu/menu-a11y.browser.test.ts`).
+- `mx-menu` has the `menu` role and each `mx-menu-item` the `menuitem` role, through their internals, and a `role` that the page sets on the menu stands. An item is named by all its text: its label, then its supporting text and its `trail` text, such as a shortcut. A disabled item is `aria-disabled` and still takes focus, so that a screen reader finds it (`src/menu/menu.ts`, `src/menu/menu-item.ts`, [`repo:RD-91`](../../.plan/decisions/RD-91.md); `tests/menu/menu-a11y.browser.test.ts`).
 - Opening focuses the first item. `ArrowDown` and `ArrowUp` move through the items and wrap, `Home` and `End` reach the first and the last, and a typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item (`tests/menu/menu.browser.test.ts`).
 - The menu closes on an activation, unless the page prevents it, and on `Escape`, and focus returns to the element that had it. `Tab` moves focus on and closes the menu once focus leaves it ([`repo:RD-188`](../../.plan/decisions/RD-188.md)).
 - In forced colors, the menu's surface has an edge, and a disabled item is drawn in `GrayText`.
@@ -307,7 +307,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 ### Fulfilled requirements
 
-- `mx-search-bar` renders a native `<button aria-haspopup="dialog">` as `.host`, named by its hinted text. The host's `aria-*` attributes reach it, as in the Button section (`src/search/search-bar.ts`, `src/search/search-bar.tpl.html`, [`repo:RD-113`](../../.plan/decisions/RD-113.md); `tests/search/search-bar.browser.test.ts`).
+- `mx-search-bar` renders a native `<button aria-haspopup="dialog">` as `.host`, named by its hinted text and the text in `trail`, such as a shortcut's hint, unless the page gives that `aria-hidden`. The host's `aria-*` attributes reach it, as in the Button section (`src/search/search-bar.ts`, `src/search/search-bar.tpl.html`, [`repo:RD-113`](../../.plan/decisions/RD-113.md); `tests/search/search-bar.browser.test.ts`).
 - `mx-search-view` renders a native modal `<dialog>` that holds a native `<input>` with the `searchbox` role. `placeholder` names the field and the dialog, and the host's `aria-label` or `aria-labelledby` names both instead. The host's `aria-describedby` describes the field (`src/search/search-view.ts`; `tests/search/search-view.browser.test.ts`).
 - Opening focuses the field, and closing returns focus to the element that had it. Escape closes the view, with or without text in the field.
 - The interactive items of the results' lists are one tab stop. `ArrowDown` in the field focuses the first, `ArrowDown` and `ArrowUp` move between them across the lists, and `ArrowUp` on the first returns to the field.
@@ -322,7 +322,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 ### Fulfilled requirements
 
-- `mx-select` itself is the `combobox`, through its internals, with a `listbox` popup and its expanded state. Each `mx-option` is an `option` with its selected and disabled states. Focus stays on the select, and the active option is its active descendant (`src/select/select.ts`, `src/select/option.ts`, [`repo:RD-72`](../../.plan/decisions/RD-72.md); `tests/select/select-a11y.browser.test.ts`).
+- `mx-select` itself is the `combobox`, through its internals, with a `listbox` popup and its expanded state. Each `mx-option` is an `option` with its selected and disabled states, named by its label and its `trail` text. Focus stays on the select, and the active option is its active descendant (`src/select/select.ts`, `src/select/option.ts`, [`repo:RD-72`](../../.plan/decisions/RD-72.md); `tests/select/select-a11y.browser.test.ts`).
 - The name comes from the first of these that is present: the host's `aria-labelledby`, its `aria-label`, the `label` slot, a `<label>`. The `support` slot describes the select, unless the host has `aria-describedby`. The value is the selected option's label.
 - The select is one tab stop, by `tabindex="0"` unless the page sets one. The arrows, `Enter`, `Space`, `Home`, `End` and a typed character open the menu. While it is open, the arrows, `Home`, `End`, `PageUp`, `PageDown` and typed characters move the active option, past a disabled one. `Enter`, `Space` and `Tab` choose it, and `Escape` chooses nothing (`tests/select/select.browser.test.ts`).
 - `error` is announced as invalid and `required` as required, unless the host has an `aria-invalid` or an `aria-required`. A disabled select, its own or a `<fieldset>`'s, takes no focus and no press.
@@ -412,7 +412,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 - **The page names the set,** and gives a tab that shows only an icon an `aria-label`. `[Docs]`
 - **A panel without a focusable element is no tab stop** unless the page gives it `tabindex="0"`. `[Docs]`
-- An `aria-label` on a tab also names the host's own node between the tab list and the tab, which axe reports ([#148](https://github.com/ausginer/material-x/issues/148); `tests/axe.browser.test.ts`).
+- An `aria-label` on `mx-tabs` or on a tab also names the host's own node. A tab's is between the tab list and the tab, which axe reports ([#148](https://github.com/ausginer/material-x/issues/148); `tests/axe.browser.test.ts`).
 
 ## Text Field
 
@@ -456,6 +456,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 ### Missing requirements
 
+- **The description doesn't reach the control of a chip ([#950](https://github.com/ausginer/material-x/issues/950)), a text field or a split button ([#951](https://github.com/ausginer/material-x/issues/951)).** In a tooltip, a text field and a select also lose the description that their own `support` slot gives (#951).
 - **A page's own anchor of `display: contents` doesn't show the tooltip on focus,** only on hover and a long press (`repo:RD-155` property 12). `[Docs]`
 - **A rich tooltip's actions aren't part of the description.** They are reached by Tab. `[Docs]`
 - In an engine without `popover="hint"`, such as Safari before 27.3, Escape and a press outside don't close a transient tooltip, and two can be open together (`repo:RD-155` property 12). `[Docs]`
