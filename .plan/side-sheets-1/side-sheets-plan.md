@@ -1,14 +1,15 @@
 # `mx-side-sheet`, the standard and the modal side sheet — plan
 
-**Status: designed as [`repo:RD-221`](../decisions/RD-221.md), with three questions open to the owner.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with the owner's answers to Q1, Q2 and Q3, and one question open to him, [Q4](#q4--may-the-sheets-have-an-element-of-their-own-around-the-dialog).** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the owner answers [his questions](#the-owners-questions), and the architect records the answers. Production then starts on this branch, after units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). No prototype comes first ([why](#no-prototype)).
+**What comes next:** the owner answers Q4, and the architect records the answer. Production then starts on this branch, after units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). No prototype comes first ([why](#no-prototype)).
 
 ## What a page and its users see
 
 - **On a wide window,** a side sheet opens at the end of the page, and the page's content narrows to make room for it. Both stay usable. The page closes the sheet, and the content widens again.
 - **On a narrow window,** the same sheet slides in over a dimmed page. Escape, a click on the dimmed page or the sheet's close button closes it.
 - **When the window changes its size,** as when a tablet is turned, an open sheet changes from one form to the other. It stays open, and a person who is typing in it goes on typing.
+- **A sheet leaves with its motion in every browser,** and what a person opened over it, such as a dialog or a snackbar, stays over it meanwhile.
 - **The page writes one element** and calls `show()` or `showModal()`, as with a native `<dialog>`.
 
 ## Readings
@@ -26,13 +27,18 @@
 - **This unit's probes,** in Playwright's Chromium 158, Firefox 159 and WebKit 27.2:
   - [`probes/in-flow-dialog.ts`](probes/in-flow-dialog.ts), output in [`checks/in-flow-dialog.txt`](checks/in-flow-dialog.txt). A dialog opened with `show()` as a flex item, a grid item, and in a sticky column of a scrolled document takes 256px, and the body the rest, on the left in RTL. As its inline size opens on the spring, no frame has a gap or an overlap between the body and the sheet, and the page can't scroll sideways. The native dialog returns focus. **Closing in CSS alone draws no frame in Firefox and WebKit.** A page's width on `::part(impl)` takes the opening's motion away. A sheet opened as the document loads takes focus, with a focus ring in Chromium. One frame's layout with a body of 400 paragraphs took 1.1 to 2.3 ms in this run.
   - [`probes/held-exit.ts`](probes/held-exit.ts), output in [`checks/held-exit.txt`](checks/held-exit.txt). A closing that the sheet holds itself is drawn to its end in the three engines, for `close()`, Escape and a click on the scrim, and a press on the sheet's place during it reaches the page. With the dialog shown as a manual popover while it closes, the modal sheet also stays over a page element with `z-index: 10`, and its scrim fades. The change of variant in one task keeps the field's focus and caret, fires nothing at the host, and moves nothing. WebKit scrolls a focused field into view if it was scrolled out of it.
+  - [`probes/closing-order.ts`](probes/closing-order.ts), output in [`checks/closing-order.txt`](checks/closing-order.txt), on 2026-12-22 after the owner's answers. It has the side sheet and the bottom sheet, each standard and modal. The three engines read the same:
+    - with `held-exit.ts`'s popover, shown at the close, a closing modal sheet covers a modal dialog, a manual popover and an `auto` popover that were opened over it. With the dialog in a layer that is shown from the opening on, all three stay over it, and so does a dialog opened during the closing;
+    - the layer gives what the popover gave: the closing is drawn for `close()`, Escape and the scrim, over a page element with `z-index: 10`, its scrim fades, a press reaches the page, and the change of variant keeps the focus, the caret and the scroll position. The ARIA snapshot has the dialog and nothing for the layer;
+    - a standard bottom sheet in the layer returns focus natively, in Chromium too, where P1's dialog that is itself a popover doesn't;
+    - `showModal()` throws `InvalidStateError` in the `beforetoggle` of another popover that closes, where a plain dialog opens, because the layer is a popover.
 
 ## The element
 
 |  |  |
 | --- | --- |
 | Tag, entry | `mx-side-sheet`, `side-sheet/side-sheet` in `files.json`, typed in `react.ts` |
-| Category | Native container: `<dialog class="host" part="impl">`, the shadow root's only root element. The host is `display: contents` |
+| Category | Native container: `<dialog class="host" part="impl">`, in a `<div popover="manual">` of the shadow tree, the layer, which is the root element (Q4). The host is `display: contents` |
 | Attributes | `detached`, boolean: 16px from each edge, with rounded corners. `divider`, boolean: the line above the actions, and at a docked standard sheet's start edge |
 | Properties | `open`, read-only. `returnValue`, read and set |
 | Methods | `show(options?)`, with `initial` (Q3). `showModal()`. `close(returnValue?)`, `requestClose(returnValue?)` |
@@ -97,7 +103,7 @@ The bottom sheet needed one for its drag, its two heights and its layer, which t
 
 ## Required properties and their witnesses
 
-Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page. The rows name no engine, except where one engine alone can show a property, and then a row on its mechanism holds the property in every engine.
+Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page. The rows name no engine, except where one engine alone can show a property, and then a row on its mechanism holds the property in every engine. A row on what covers what during closing reads the drawn pixels: the closing sheet takes no press, so `elementFromPoint` finds what is under it as if the sheet weren't there.
 
 | # | Property (`RD-221`) | Witness |
 | --- | --- | --- |
@@ -118,11 +124,14 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | S15 | **Reduced motion** (12). Under `reduce`, the size and the slide take no time, the fade keeps its time, and the closed sheet has no box afterwards. | A browser row. `tests/reduced-motion.browser.test.ts` lists the sheet. |
 | S16 | **`hidden`** (3). An open sheet with `hidden` isn't drawn, stays open, and shows again without it. The body has the whole layout meanwhile. | A browser row, and `tests/core/hidden.browser.test.ts`. |
 | S17 | **Forced colors** (11). A modal and a detached sheet draw a 1px `CanvasText` edge, a docked standard sheet none, and the dividers are `CanvasText`. | A spec row under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
+| S18 | **The order above the page** (12). A modal dialog, a manual popover and an `mx-snackbar`, each opened over the open modal sheet and overlapping it: at a fixed time of the closing, the overlap shows the thing above, and not the sheet or its scrim. The same for a dialog opened during closing. With the popover still open, `showModal()` during closing puts the sheet over it. | Browser rows that read the overlap's pixels. |
+| S19 | **An opening inside another popover's change** (5). In the `beforetoggle` of a popover that closes, `showModal()` throws `InvalidStateError`: a closed sheet stays closed, a standard one stays open as it was, and a call after the event opens the modal sheet. | A browser row. |
 
 **Witnesses for the implementer's report:**
 
 - the closing left to transitions of `display` and `overlay`: S13 fails in Firefox and WebKit, which run that file only;
-- the popover left out of the modal sheet's closing: S13's covering row fails;
+- the layer hidden at the close and not at the end of the closing: S13's covering row fails;
+- the dialog shown as a popover at the close, in place of the layer: S18 fails;
 - the sheet's content sized by the dialog's current width: S12's content row fails;
 - the change of variant without the focus put back: S8 fails;
 - the change's native `close` forwarded to the host: S8 fails;
@@ -148,7 +157,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The sheet's package registered from its `styles/tokens.ts` |
 | spec | `tests/side-sheet/side-sheet.spec.browser.test.ts` | S1 to S4, S6's scrim, S17 |
-| browser | `tests/side-sheet/side-sheet.browser.test.ts`, `side-sheet-motion.browser.test.ts` | S2's wheel, S5 to S11, S16; S12 to S15 |
+| browser | `tests/side-sheet/side-sheet.browser.test.ts`, `side-sheet-motion.browser.test.ts` | S2's wheel, S5 to S11, S16, S19; S12 to S15, S18 |
 | visual | `tests/side-sheet/side-sheet.visual.browser.test.ts` | V1 to V5 |
 | suites that list elements | `axe` (both variants, open), `hidden`, `reduced-motion`, `traits-baseline`, `preflight-restore`, `package-entries`, `manifest-exports` | The element, as each suite lists the others |
 
@@ -167,6 +176,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - `--md-side-sheet-container-width`, and why not a width on `::part(impl)`;
 - the actions in the order in which the page wants the focus. Material's figure focuses _Cancel_ before _Save_, which it draws first;
 - Safari before 27.3: a click on the scrim does nothing (`RD-151` property 13);
+- `showModal()` throws while another popover, such as a menu, is opening or closing: the page calls it from that popover's `toggle` listener, as `mx-snackbar`'s page says of `show()`;
 - what isn't built: predictive back, resizing by a drag, and a sheet at the start edge.
 
 `mx-bottom-sheet`'s page links to it where it says that a side sheet can replace it.
@@ -184,7 +194,7 @@ First, the branch merges `main` with #900's units 1 to 7, #682 and #883. Then, i
 **What the owner's review asks of the code** (`repo:RD-203` to `repo:RD-209`, read at `ece26da81`):
 
 - the closing, the variant with its change, and what the dialog's events do for the host are hooks in `side-sheet/hooks/`, each with its state (`RD-205`). The constructor finds the elements and connects them;
-- what `mx-dialog`, `mx-bottom-sheet` and this sheet share, such as the initial focus, the host's `cancel` and `close` and the scrim's literal, is in `core/utils/` once (`RD-205` property 4). The held closing is written so that `mx-bottom-sheet` can use it (Q2);
+- what `mx-dialog`, `mx-bottom-sheet` and this sheet share, such as the initial focus, the host's `cancel` and `close` and the scrim's literal, is in `core/utils/` once (`RD-205` property 4). The layer and the held closing are one mechanism for both sheets (Q2). `mx-bottom-sheet` comes first and has it, so this unit uses it from there;
 - the host's `aria-label` is followed through `observedAttributes` (`RD-207`), and the constructor assigns each element to its private field, with no second name (`RD-206`);
 - the sheet has no parent and no children of the package, so it has no `ChildContext` (`RD-204`). Its root doesn't delegate focus, so it has no `focus-visible` state (`RD-203`).
 
@@ -199,14 +209,14 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 The implementer stops and returns to the architect if any of these happen:
 
 - a row needs an engine condition, other than S10's Chromium tree row and S17 in WebKit;
-- the closing can't be drawn to its end for one of the ways of closing, or the modal sheet can't stay above the page while it closes;
+- the closing can't be drawn to its end for one of the ways of closing, the modal sheet can't stay above the page while it closes, or what was opened above it can't stay above it;
 - the change of variant loses focus or the caret, or shows a frame without the sheet;
 - the shared code would change what `mx-dialog` or `mx-bottom-sheet` does;
 - a size limit above is passed.
 
 ## The owner's questions
 
-`RD-221` writes the recommended option of each. None is answered yet.
+`RD-221` writes the recommended option of each. The owner chose it for Q1, Q2 and Q3 on 2026-12-22 ([his answers](#the-owners-answers-2026-12-22)). Q4 is open.
 
 ### Q1 — Are the standard and the modal side sheet one element?
 
@@ -228,6 +238,23 @@ A page that remembers an open sheet opens it again on each load. `show()` moves 
 - **(a) Recommended: an option, `show({ initial: true })`,** which opens the sheet with no move of focus and no motion.
 - **(b) Nothing for now.** The page calls `show()`, and each load moves focus and narrows the content. An option can come later without breaking a page.
 - **(c) An `open` attribute** that only gives the state at the start, as `checked` does on a native checkbox. It needs no script. But `open` on a native `<dialog>` is the current state, so a page would expect the attribute to follow the sheet, which `RD-151` rejects.
+
+### Q4 — May the sheets have an element of their own around the dialog?
+
+It is for `mx-side-sheet` and `mx-bottom-sheet`. The owner's rule for these components (`repo:RD-159` property 1) makes the `<dialog>` the outermost element of the shadow tree. His answer of 2026-12-22 asks that what was opened above a sheet stays above it while the sheet closes. When a dialog closes, the browser takes it out of the layer above the page, and shown again it comes back on top of everything. An invisible element around it, which stays above the page until the motion ends, keeps its place.
+
+- **(a) Recommended: yes, as an exception for the two sheets.** It keeps the order in the three browser engines. A page sees no difference: `::part(impl)` is still the dialog, and assistive technologies see only the dialog. It has two costs. `showModal()` throws when a page calls it in the middle of another popover's opening or closing, as `mx-snackbar`'s `show()` does. And the scrim is the element's, so a page can't restyle it through `::part(impl)::backdrop`, which no documentation of `mx-dialog` offers either.
+- **(b) No, and a modal sheet leaves at once in every browser.** Nothing is ever covered, and the rule stays without an exception. A sheet can't find out whether something is above it, so it would have to leave at once each time, which gives up Q2 (a) for the modal sheets.
+- **(c) No, and a modal sheet covers what was opened above it** for about 0.4 seconds while it leaves. A snackbar that a sheet's own button shows would appear only after that.
+
+## The owner's answers, 2026-12-22
+
+He gave them with Mx Architect Explainer, and the coordinator relayed them, on this plan at `21e81bdc4`:
+
+- **Q1 (a), Q2 (a) and Q3 (a),** each the recommended option, which `RD-221` already wrote. Q2 is for both sheets, and so is Q3's option: `mx-bottom-sheet`'s standard sheet gets `initial` with the meaning of `RD-221` property 6. `repo:RD-197` is amended for both on `material-x/bottom-sheets-1`;
+- **a requirement:** anything in the top layer that was opened above a sheet stays above it while the sheet closes, and a sheet that can't keep that leaves at once in that case. The [probe](checks/closing-order.txt) shows that the layer keeps it in every case that it reads, so no case is left in which the sheet leaves at once. The layer needs Q4.
+
+**What the plan said before the answers.** The status said _"designed as `repo:RD-221`, with three questions open to the owner"_, and _What comes next_ began _"the owner answers his questions, and the architect records the answers."_ The category row said _"`<dialog class="host" part="impl">`, the shadow root's only root element"_. S18, S19 and their witness didn't exist, and the witness on the covering row was _"the popover left out of the modal sheet's closing"_. The questions' lead said _"None is answered yet."_ The code's second rule said _"The held closing is written so that `mx-bottom-sheet` can use it (Q2)"_. The stopping boundary's second bullet ended _"or the modal sheet can't stay above the page while it closes"_.
 
 ## Not read
 
