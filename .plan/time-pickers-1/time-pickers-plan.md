@@ -1,8 +1,8 @@
 # `mx-time-picker` and `mx-modal-time-picker` — plan
 
-**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. No question is open.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. P1 is built and waits for the owner's evaluation ([report](prototype-p1.md)). One question is open, on the kind of component ([Q6](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md#the-owners-questions) of the scroll field's plan).** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the owner confirmed the component for epic #420 and answered [the questions](#the-owners-questions). An implementer now builds [prototype P1](#prototype-p1) on this branch and stops, and the owner evaluates it. The architect amends `RD-219` and this plan, and the implementer builds the production elements. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1 needs none of them, except as [its task](#prototype-p1) says.
+**What comes next:** the owner said on 2026-12-22, after he looked at P1, that Material's scroll field has to be a component of its own and that the time pickers are built on it. So the scroll field (#956, [`repo:RD-225`](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/decisions/RD-225.md), [plan](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md)) comes first, with a prototype of its own, and `RD-219`'s second amendment says what changes here. The rest of the owner's evaluation of P1 is still to come. The architect then amends `RD-219` and this plan again, and the implementer builds the production elements. **Production starts after** the scroll field, which itself waits for units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1's fields aren't repaired: their hooks move to the scroll field's prototype.
 
 ## Readings
 
@@ -13,7 +13,7 @@
   - _Behavior_: scroll values _"snap into place when released"_, and a tap on the value above or below goes to it. The dial opens on the hour, and goes to the minutes once the hour is chosen. **OK** confirms. **Cancel** and the scrim _"dismisses the changes and closes the modal"_. Errors are below the picker, with the invalid field in the error colours.
   - _Adaptive design_: scroll and input fields fill their container evenly. A dial picker swaps its orientation, or becomes another picker, and isn't cut off or scrolled.
   - _Accessibility_: targets of 48dp. Up and down move to the previous and the next option of a scroll field. On the dial, Right and Down go clockwise, and Left and Up counter-clockwise. Enter on a field moves to the dial, and Enter confirms. The first focus is on the hour. AM and PM are a radio group.
-- **The store.** `md.comp.time-pickers` is the expressive set, 56 tokens and none deprecated. It gives no colour, type, shape or outline for the hour and minute fields, no error or disabled value, and no elevation. `md.comp.time-input` and `md.comp.time-picker` are the baseline sets, which `repo:RD-90` property 1 leaves out.
+- **The store.** `md.comp.time-pickers` is the expressive set, 56 tokens and none deprecated. It gives no colour, type, shape or outline for the hour and minute fields, because they are `md.comp.scroll-field`'s, no error value and no elevation. `md.comp.time-input` and `md.comp.time-picker` are the baseline sets, which `repo:RD-90` property 1 leaves out.
 - **material-x at `a016182f9`:** `mx-slider` is a native range whose value is the user's (`RD-55`). `mx-dialog` (`RD-151`) opens, closes and reports as the time picker's dialog has to. The package ships no text of its own, and a page's attribute, such as `removelabel`, names a part. `repo:RD-197` makes `@ydinjs/drag` a required peer with the bottom sheet.
 - **`Temporal`** exists in the three engines and in Node.js 26.13.1. Safari has it from 27.3 (the owner and the coordinator, 2026-12-22), and the macOS image of the scheduled Safari run doesn't have that version yet. The pickers need it (`repo:RD-217`).
 - **`Temporal.PlainTime`** in Playwright's three engines: [`probes/plain-time.ts`](probes/plain-time.ts), output in [`checks/plain-time.txt`](checks/plain-time.txt). They read the same. `String()` of 07:30 is `07:30:00`, and `toString({ smallestUnit: 'minute' })` is `07:30`. `PlainTime.from()` takes `07:30:15` and an ISO date with a time, and throws for `7:30`, `24:00`, `07:60` and an empty text.
@@ -33,7 +33,7 @@
 |  | `mx-time-picker` | `mx-modal-time-picker` |
 | --- | --- | --- |
 | Entry | `time-picker/time-picker` | `time-picker/modal-time-picker` |
-| Category | Native control, with two inputs | Native container, a `<dialog>` |
+| Category | Open (`RD-219` property 16) | Native container, a `<dialog>` |
 | Attributes | `value`, `mode="scroll\|input"`, `hourcycle="auto\|h12\|h23"`, `inputlabel`, `pickerlabel`, `name`, `disabled`, `error` | `value`, `mode="dial\|scroll\|input"`, `hourcycle`, `orientation="auto\|vertical\|horizontal"`, `inputlabel`, `pickerlabel` |
 | Read too | The nearest `lang`, and the host's `aria-label` and `aria-labelledby` | The nearest `lang`, and the host's `aria-label` |
 | Properties | Each attribute's, and `Validatable`'s | Each attribute's, `open` (read-only) and `returnValue` |
@@ -41,7 +41,7 @@
 | Events | `input`, `change`, `invalid` | `change`, `cancel`, `close` |
 | Custom states | `focus-visible` (`repo:RD-203`), `error` | — |
 | Slots | `support` | `confirm`, `cancel` |
-| Parts | `impl`, the hour's input | `impl`, the dialog |
+| Parts | — | `impl`, the dialog |
 
 A page writes, for example:
 
@@ -82,25 +82,21 @@ start.addEventListener('close', () => {
 
 **`md.comp.time-pickers`,** every token. `dial.vertical.scroll-field.container.width` is the field's width beside a 24-hour vertical dial, whose redline has no period selector. `scroll-field.container.width` and `.height` are minimums in the page and sizes in the dialog.
 
-**By name,** where the set gives nothing. The colours are from the page's _Color_ lists and its _States_ image. The types and the field's shape are measured on the _Measurements_ images: digits 40.5px tall for the chosen value, about four fifths of that for the values beside it, and a corner of 16px. P1 checks them beside the images.
+**The fields' looks are `mx-scroll-field`'s,** by the tokens of its plan: the container's colour and shape, the two types, the colours, the outline, the states and the error. The picker sets three things on a field: its width, its height, and the distance between two values, `inline.scroll-field.items.gap`, in the page.
+
+**By name,** where the set gives nothing. The colours are from the page's _Color_ lists and its _States_ image.
 
 | Part | Token |
 | --- | --- |
-| Field container | `md.sys.color.surface-container-lowest` |
-| Field shape | `md.sys.shape.corner.large` |
-| Chosen value | `md.sys.typescale.emphasized.display-large`, `md.sys.color.on-surface` |
-| Values above and below | `md.sys.typescale.display-medium`, `md.sys.color.outline` |
-| Active input field and pressed toggle | A 2px outline and the value in `md.sys.color.primary` |
-| Error | `md.sys.color.error-container`, `on-error-container`, and `error` for the outline |
+| The dial's hour and minute | As a scroll field, and the pressed one as a typed field: they are toggle buttons of the picker's own, and not fields |
 | `support` | `md.sys.typescale.body-small`, `md.sys.color.on-surface-variant`, and `error` with `error` |
 | Scrim and elevation of the dialog | `md.sys.color.scrim` at 0.32 and `md.comp.dialog.container.elevation`, as `mx-dialog` |
 
 **Literals,** each with `source`, `reviewed` and `reason` in its row:
 
 - the height of the fields in the page in 12 hours, 140px at least (_Inline time picker_'s image), which holds the two periods and the toggle. In 24 hours it is the token's 120px, as the image of the 24-hour scroll picker draws it;
-- the distance between two values, 60px in a field of 140px and 52px in one of 120px, from the same images. At 60px it is `inline.scroll-field.items.gap` between the digits themselves;
 - the radius of the dial's rings to the middle of a number, 101px and 73px, from the images of the dial;
-- the disabled opacity, 0.38, which the _States_ image shows with no number. The row cites the disabled content of another control's set;
+- the disabled opacity of the period, 0.38, which the _States_ image shows with no number. The row cites the disabled content of another control's set;
 - the 24px at the dial's centre that chooses nothing, which is this plan's own.
 
 **Icons:** `keyboard`, `schedule` and `swipe_vertical`, each in an `mx-icon`. The dialog's buttons are `mx-button` with `color="text"`.
@@ -138,29 +134,28 @@ start.addEventListener('close', () => {
 
 ## Required properties and their witnesses
 
-**A draft,** which the amendment after P1 fixes. Rows name no engine. A spec row compares with tproc's values, or with a literal that cites the official page.
+**A draft,** which the amendment after the owner's evaluation fixes. How a field scrolls, repeats, is typed in and is drawn is the scroll field's rows, S1 to S13 of its plan. The rows here read what the picker adds. Rows name no engine. A spec row compares with tproc's values, or with a literal that cites the official page.
 
 | # | Property (`RD-219`) | Witness |
 | --- | --- | --- |
 | T1 | **The value** (3, 4). The attributes `07:30` and `07:30:59`, and a written `PlainTime` of 07:30:59, give a `PlainTime` that equals 07:30. Without the attribute, with `7:30`, `24:00` and an empty one, and after `null` is written, it equals 00:00. The attribute is followed until a user's change or a write, and again after a form reset. The form submits `HH:mm` in both clocks, and `00:00` for an untouched picker | A browser row per case. It fails if the seconds are kept or rounded, and if the form gets `String(value)` |
-| T2 | **The events** (14). A real wheel, a press on the next value, a key, a chosen period and typed digits fire `input` with the new value and then `change`. The page's write, the first drawing, and a picker that is hidden and shown fire neither | Browser rows with real input. The first fails if `change` is `scrollend` alone |
-| T3 | **The field is right when it is drawn** (7). Created in a closed dialog, in a closed popover and under `hidden`, and changed there, the field draws its value in the middle once it is shown | A browser row per case, which reads the row at the field's middle. It fails without the placing at the first box |
-| T4 | **The values repeat** (7). From 59, the next is 00, and the hour stays. From 11 in the morning, the next is 12, and the period stays. In 24 hours, 23 is followed by 00 | A browser row with real keys and a real wheel |
-| T5 | **Typing** (8). `1`, `9` in 12 hours leaves 1. `6`, `0` in the minutes leaves 6. An emptied field keeps the value and shows it after the focus leaves. Two digits in the hour focus the minute | Browser rows with real keys |
+| T2 | **The events** (14). A real wheel, a press on the next value, a key, a chosen period and typed digits fire `input` with the new value and then `change`. The page's write, the first drawing, and a picker that is hidden and shown fire neither. Each change fires one event at the picker, and none of the fields' own reaches the page | Browser rows with real input. It fails if a field's event leaves the picker |
+| T4 | **From one end to the other** (7). From 59, the next minute is 00, and the hour stays. From 11 in the morning, the next hour is 12, and the period stays. In 24 hours, 23 is followed by 00. A change of the clock keeps the time | A browser row with real keys |
+| T5 | **Typing** (8). In `input`, two digits in the hour focus the minute, also when they are the hour that it had. Typed digits change the hour of the shown period | Browser rows with real keys |
 | T6 | **The mode** (5). The toggle switches it and keeps the time and the attribute, returns to the mode before `input`, and has `inputlabel` or `pickerlabel` as its name. A write of `mode`, and the next opening of the modal picker, start again from `mode` | A browser row per element |
 | T7 | **The clock and the names** (6). With `lang` of a 12-hour and of a 24-hour language on the picker, on an ancestor and on the host of a shadow root around it, with `hourcycle` against each, and after the picker's own `lang` changes: the period selector, its two texts, and the names of the fields equal `Intl`'s | A browser row. It fails if the browser's language is used in place of `lang` |
-| T8 | **Keyboard and roles** (13). Tab goes through the hour, the minute, the period and the toggle. The arrows act as property 13 says, also in right-to-left text | Browser rows with real keys, and Chromium's tree for the roles and names |
+| T8 | **Keyboard and roles** (13). Tab goes through the hour, the minute, the period and the toggle. Enter on a field of the dialog opens it for typing in `scroll`, and the Enter after it doesn't press OK. In `input`, Enter is OK | Browser rows with real keys, and Chromium's tree for the roles and names |
 | T9 | **The dial** (9). A real press at each number chooses it, in both rings, and goes to the minutes. A real drag chooses 07 minutes. A press at the centre chooses nothing. Escape during a drag returns to the time before it, and the dialog stays open. The hand crosses from 11 to 1 by the shorter arc | Browser rows with real input |
 | T10 | **OK, _Cancel_ and dismissal** (10, 11). OK sets `value`, fires `change` and then `close`, and `returnValue` is `"confirm"`. An OK on an unchanged time fires `close` alone, with the same `returnValue`. _Cancel_, Escape and the scrim fire `cancel` and close with `""`, and `value` stays. A prevented `cancel` keeps the dialog and its time. The next opening starts from `value` | Browser rows with real input |
 | T11 | **The first focus** (10) is the hour, in each mode | A browser row |
 | T12 | **The orientation and the room** (12). `auto` is vertical at 412×915 and 599×800, and horizontal at 600×800 and 1200×800. In a phone's landscape window, whose height is P1's reading, and at 412×400, the dialog shows the scroll fields. `vertical` at 1200×400 and `horizontal` at 412×915 show them too, and each keyword holds at 1200×800. In every window, nothing of the dialog is outside it and nothing in it scrolls but the fields | A spec row per window. It fails if `auto` goes by the height, if a dial scrolls, or if a set `orientation` keeps a dial that doesn't fit |
-| T13 | **Sizes and colours.** Each token of the set, the names and the literals above, in both clocks and orientations. The fields share a wider container evenly. AM, PM and the toggle take presses in 48px (`repo:RD-95`) | Spec rows |
-| T14 | **`error`, `support` and `disabled`** (15). The fields draw the error colours, are announced as invalid and are described by the slot's text. Disabled, no input changes the value | A spec row and a browser row |
+| T13 | **Sizes and colours.** Each token of the set, the names and the literals above, in both clocks and orientations. The fields have the picker's width, height and distance between values, and share a wider container evenly. AM, PM and the toggle take presses in 48px (`repo:RD-95`) | Spec rows |
+| T14 | **`error`, `support` and `disabled`** (15). Both fields get `error` and are described by the slot's text. Disabled, no input changes the value | A spec row and a browser row |
 | T15 | **Reduced motion and forced colors.** The hand, the periods' corners and the field's own scrolling take no time. The fields, the dial and the dialog have an edge, and the hand and the chosen period are in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
 | T16 | **The window changes under an open dialog** (12). From 412×915 to the landscape window and back, with the minute pressed and another time in progress: the scroll fields and then the dial show that time, the minute has the focus, `mode` stays, and no event fires. OK then gives that time | A browser row. It fails if the mode is chosen at the opening alone |
 | T17 | **No `Temporal` at import** (`RD-217` 5). Each entry imports in Node with `globalThis.Temporal` deleted | A Node row |
 
-**Mutations for the implementer's report:** the placing at the first box removed (T3), `change` fired from each `scrollend` (T2), `lang` ignored (T7), the drag treated as a release on Escape (T9), `value` written before OK (T10), the room read once at the opening (T16), and the hand turned by the plain difference of the angles (T9).
+**Mutations for the implementer's report:** the fields' events let out of the picker (T2), `lang` ignored (T7), the drag treated as a release on Escape (T9), `value` written before OK (T10), the room read once at the opening (T16), and the hand turned by the plain difference of the angles (T9).
 
 **Visual rows,** drafted: the scroll and the input picker in 12 and 24 hours; the dialog with a vertical and a horizontal dial in 12 and 24 hours, and in `input`; an error; keyboard focus on the hour and on the dial; and forced colors. The pull request opens with `record-baselines`.
 
@@ -168,7 +163,7 @@ start.addEventListener('close', () => {
 
 After P1's checkpoint and the amendments, the branch merges `main` with the units that production waits for. Then:
 
-1. `src/time-picker/`: the two elements, their templates and styles, the hooks in `hooks/`, and one included template for the fields and one for the period selector. The hook that opens and closes a dialog is `core/utils/`'s when `mx-dialog` uses it too.
+1. `src/time-picker/`: the two elements, their templates and styles, the hooks in `hooks/`, and one included template for the row of the two `mx-scroll-field` elements and one for the period selector. No code of a field's own is in this directory. The hook that opens and closes a dialog is `core/utils/`'s when `mx-dialog` uses it too.
 2. `files.json`, `react.ts` and the exports through the usual build. If the date pickers' first unit isn't on `main` by then, this unit widens core's converter types (`RD-217` property 6) and brings that decision's file from `material-x/date-pickers-1`.
 3. The rows, the visual rows, and the suites that list elements. A prerendered picker keeps what the user entered before its script ran, as `repo:RD-189` says of the slider, and has a row there.
 4. **`time-picker.mdx` and `modal-time-picker.mdx`:** which picker to choose, and that a page prefers the one in the page; `lang` and `hourcycle`; `returnValue` at `close`; the browser floor and the `tsconfig` library (`RD-217` property 8); that times are compared with `equals()`; the scroll picker in a popover; a date and a time together with `toPlainDateTime()`; a page's own rule with `error` and `support`; a menu or a button group where only some times are allowed; and the known limits. It also has these three notes: a picker in the page never follows a later change of an ancestor's `lang`; a picker has no empty state, so a form without a `value` submits `00:00`, and a page with an optional time needs a control of its own for _no time_; and `pickerlabel` names neither the dial nor the scroll fields, because the window decides which one the button opens. `architecture.md`'s paragraph on controlled components names the time pickers, and `RD-125`'s list of exceptions gets `RD-219` property 6.
