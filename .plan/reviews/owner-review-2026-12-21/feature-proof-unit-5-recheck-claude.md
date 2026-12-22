@@ -63,3 +63,19 @@ These follow from the rules, and the plan's lists don't name them:
 - **`ydin/no-alias`** over a copy of nine packages' source, outside the repository.
 - **No test, no mutation and no engine ran:** the unit changes no code. It has no baselines proposal and owes none.
 - **`verify` was still running on `9e291c90d`** when I wrote this.
+
+## The last change, at `719b0d144`
+
+**Read on 2026-12-22:** the delta `9e291c90d..719b0d144` alone, on the coordinator's task.
+
+**Verdict: accepted at `719b0d144`,** with `verify` still running there, and nothing merges before it passes. Both findings are repaired, and I found nothing new.
+
+| Finding | State | Reading |
+| --- | --- | --- |
+| `recheck-1`: other packages | **Repaired** | Outside `core` and `material-x`, the older variables stay, in the text, in `RD-206` property 6 and in the plan. That covers the 16 statements and drag. A new variable follows the rule in every package |
+| `recheck-2`: the title of `RD-206` | **Repaired** | The title limits a second name for a value, as property 1 does. No other document repeats the old one |
+
+- **The second sentence in _Shape_** now says _"in place of the first case"_, as `RD-206` property 1 does.
+- **The Change record is true.** The second part of the four rows says that the decision doesn't call these points the owner's, which is all that the records show. The two rules that the rows left out are there: a size measurement, and what a hook returns and what stays in the constructor.
+- **The plan's unit 7** has the three places that this report named. The two for `event.target` are at the lines that it gives.
+- **`contributing-text.md` and `CONTRIBUTING.md`** agree word for word, by the script. `oxfmt --check` and `git diff --check` pass. No test, mutation or engine ran.
