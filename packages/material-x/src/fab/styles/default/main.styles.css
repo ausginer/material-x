@@ -74,14 +74,16 @@
  * Only an extended FAB draws its label. In any other, the label has a box of
  * no size out of the flow, which clips its content and gives the container
  * nothing to lay out. It isn't `display: none`, because the label's content
- * still names the FAB. Its opacity stays 1, so that a FAB that becomes an open
- * one starts no fade.
+ * still names the FAB. Its text stays on one line, as in a closed FAB, because
+ * WebKit leaves a space at a line's end between two text runs out of the name.
+ * Its opacity stays 1, so that a FAB that becomes an open one starts no fade.
  */
 :host(:not(:state(extended))) .label {
   display: block;
   position: absolute;
   inline-size: 0;
   block-size: 0;
+  white-space: nowrap;
   overflow: hidden;
 }
 

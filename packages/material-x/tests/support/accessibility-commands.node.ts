@@ -1,11 +1,13 @@
 /**
- * Chromium's own accessibility tree, read through CDP. Node side;
- * `tests/support/browser-commands.ts` declares the command for the browser.
+ * What Chromium and WebKit expose to an assistive technology, read from the
+ * browser. Node side; `tests/support/browser-commands.ts` declares the commands
+ * for the browser.
  *
- * The tree is the browser's, not one computed in page script, so it shows
- * what Chromium exposes for shadow trees, slots and `display: contents`.
- * Playwright opens a CDP session only in Chromium, so the command fails in
- * Firefox and WebKit, and it throws for a provider other than Playwright.
+ * The readings are the browser's, not computed in page script, so they show
+ * what it exposes for shadow trees, slots and `display: contents`. Each command
+ * works in its own engine alone, and throws for a provider other than
+ * Playwright: `readAccessibilityTree` reads Chromium's tree through CDP, and
+ * `readWebKitAccessibility` one element through WebKit's inspector.
  */
 import { defineBrowserCommand } from '@vitest/browser';
 import type { BrowserCommand } from 'vitest/node';
@@ -17,6 +19,18 @@ interface CdpSession {
 interface Page {
   context(): { newCDPSession(page: unknown): Promise<CdpSession> };
 }
+
+/**
+ * Playwright has no public API for a session with WebKit's inspector, so this
+ * is the one that its own implementation of the page holds.
+ */
+type WebKitPage = Readonly<{
+  _connection: Readonly<{
+    toImpl(
+      page: unknown,
+    ): Readonly<{ delegate: Readonly<{ _session: CdpSession }> }>;
+  }>;
+}>;
 
 type Context = Readonly<{
   provider: Readonly<{ name: string }>;
@@ -62,6 +76,9 @@ export type AccessibilityNode = Readonly<{
   properties: Readonly<Record<string, unknown>>;
   children: readonly AccessibilityNode[];
 }>;
+
+/** What WebKit exposes for one element. */
+export type WebKitAccessibility = Readonly<{ role: string; name: string }>;
 
 const sessions = new WeakMap<Page, CdpSession>();
 
@@ -178,6 +195,46 @@ export const accessibilityBrowserCommands: Readonly<
           ignored: true,
         },
       );
+    },
+  ),
+  /**
+   * What WebKit exposes for the first element that matches `selector` in the
+   * shadow tree of the first element of the test's document that matches
+   * `host`.
+   */
+  readWebKitAccessibility: defineBrowserCommand<[string, string]>(
+    async (context, host, selector): Promise<WebKitAccessibility> => {
+      const { provider, page, frame } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error(
+          `readWebKitAccessibility has no implementation for the ${provider.name} provider`,
+        );
+      }
+
+      const session = (page as unknown as WebKitPage)._connection.toImpl(page)
+        .delegate._session;
+      const url = JSON.stringify((await frame()).url());
+      const {
+        result: { objectId },
+      } = (await session.send('Runtime.evaluate', {
+        expression: `[...document.querySelectorAll('iframe')]
+          .find(({ contentWindow }) => contentWindow.location.href === ${url})
+          .contentDocument.querySelector(${JSON.stringify(host)})
+          .shadowRoot.querySelector(${JSON.stringify(selector)})`,
+      })) as { result: { objectId: string } };
+      // The inspector gives a node an id only once it has the document.
+      await session.send('DOM.getDocument');
+      const { nodeId } = (await session.send('DOM.requestNode', {
+        objectId,
+      })) as { nodeId: number };
+      const {
+        properties: { role, label },
+      } = (await session.send('DOM.getAccessibilityPropertiesForNode', {
+        nodeId,
+      })) as { properties: Readonly<{ role: string; label: string }> };
+
+      return { role, name: label };
     },
   ),
 };

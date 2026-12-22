@@ -2,6 +2,8 @@
 
 **Implemented 2026-12-21 by the implementer, on `material-x/fab-label-1`,** on the coordinator's task for #914 r0, from `8d5851b49`. [`repo:RD-191`](../decisions/RD-191.md), amended at that commit, no longer rejects the rule. No property of it changes, so its status sentences stay as they are.
 
+**Repaired 2026-12-22 by the implementer,** from `11905f7ae`, for `reviewer-1` and `reviewer-2` of the [feature proof](../reviews/fab-label-1/feature-proof-claude.md), under #914 r1 and the [ruling](review-ruling.md). _The repair after the feature proof_ has the changes and their readings. The other sections describe the unit as the proof read it, except where they name the repair.
+
 ## What changed
 
 - **`packages/material-x/src/fab/styles/default/main.styles.css`:** one rule, `:host(:not(:state(extended))) .label`. It gives the label's slot a box of no size, out of the flow, that clips its content. The rule applies to no `open` or `closed` FAB, and both elements use the sheet.
@@ -15,7 +17,7 @@
 1. **Its icon alone.** For each element, each `size`, and a label as text and as an element, the rows compare the FAB with the same FAB with an empty default slot. They compare the container's box, the icon's box and the painted pixels, with `extended="none"`, without `extended`, and after a change from `open` to `none`.
 2. **Its name.** The rows read the button's or the link's name in Chromium's accessibility tree, for the same three forms and both kinds of label.
 3. **`open` and `closed` as before.** The existing rows of `tests/fab/` pass unchanged. [`checks/motion.txt`](checks/motion.txt) also reads each change between the forms, with and without the rule: every change to `open` or `closed` starts the same transitions and has the same widths. Only the width of a FAB that isn't extended differs, 96px and not 142.6px. The [probe](probes/motion.browser.test.ts.txt) isn't a row.
-4. **The documentation:** the three places above.
+4. **The documentation:** the three places above, and the four of the repair.
 
 ## Witnesses
 
@@ -38,8 +40,33 @@
 - **Size,** in Brotli bytes: `fab/fab` 5168 to 5190, `fab/link-fab` 5191 to 5226, `complete` 56567 to 56593. The other 55 rows don't move.
 - **No visual row changes.** The FABs in the visual files that have a label are `open` or `closed`.
 
+## The repair after the feature proof
+
+### `reviewer-1`: the name in WebKit
+
+- **The cause:** the label's box has no size, so its text broke into a line for each word. WebKit leaves out of the name the space where a line ends between two text runs. A closed FAB's label has `white-space: nowrap`, and this rule didn't.
+- **The repair:** the rule has `white-space: nowrap` too. The label stays in the accessibility tree, and no documentation gets an exception.
+- **The rows:** `fab-label.browser.test.ts` reads the name in WebKit as well as in Chromium, for four labels: text, an element, text and an element, and two elements. It reads each of the three forms that aren't extended, and a closed FAB, on both elements: 32 rows in each engine, in place of 12 in Chromium alone. Firefox still runs none of them.
+- **The command behind them:** `readWebKitAccessibility`, in `tests/support/accessibility-commands.node.ts`, asks WebKit's inspector, as the proof's probe did. Playwright has no public API for that session, so the command uses the one inside Playwright's own page object. A Playwright update can break it, and the rows then fail.
+- **The witness, N1:** without `white-space: nowrap`, the rows of the two labels with more than one text run fail in WebKit, 12 of 12, and every row passes in Chromium. With `display: none` (M2), all 24 rows of a FAB that isn't extended fail in WebKit, and 18 in Chromium, where text alone still passes ([`checks/names.txt`](checks/names.txt)).
+- **Other markup:** a [probe](probes/label-markup.browser.test.ts.txt) reads 14 more labels on both elements, in plain, right-to-left, vertical and `pre-wrap` contexts, in WebKit and Chromium. They include line breaks, inline blocks, nested elements, an image, a long label, Japanese and Arabic. Each of the 112 names is the same with `none` as while closed ([`checks/label-markup.txt`](checks/label-markup.txt)).
+
+### `reviewer-2`: the documentation
+
+The four places of #914 r1 property 4 that the unit hadn't changed:
+
+- **`packages/material-x/src/fab/link-fab.mdx`, _Accessibility_, item _Name_:** the label names the link FAB in each form, and a link FAB with nothing in its default slot needs `aria-label`.
+- **`packages/material-x/src/fab/link-fab.mdx`, _Anatomy_:** what the `default` slot is, as `fab.mdx` says it.
+- **`packages/material-x/src/fab/fab.mdx`, _Accessibility_, item _Name_:** the need for `aria-label` depends on an empty default slot, and not on what the FAB draws.
+- **`packages/site/src/components/content/extended-fab.ts`, item _Name_:** the label names the extended FAB, open and closed.
+
+### Checks of the repair
+
+- **Chromium:** the 57 behavior and spec files that render a FAB or a component that holds one, or that use the accessibility commands, pass, 3,150 rows. **WebKit:** `fab-label.browser.test.ts` alone passes, 140 rows.
+- The typechecks of material-x and the site pass, and format and lint pass on the changed files. The `.mdx` files have no formatter.
+- **Size,** in Brotli bytes, built without the declaration and with it: `fab/fab` 5190 to 5178, `fab/link-fab` 5226 to 5233, `complete` 56593 to 56617. The other 55 rows don't move.
+
 ## Limits
 
-- Firefox and WebKit weren't run locally. CI's `verify` runs them.
+- Firefox wasn't run locally, and WebKit only for `fab-label.browser.test.ts` and the repair's probe. CI's `verify` runs them.
 - Safari, and a FAB with a label in a floating toolbar's `fab` slot, weren't read, as in #914.
-- Section _Accessibility_ of `link-fab.mdx` says that only an open extended link FAB is named by its label, and otherwise to set `aria-label`. The label names it in each form. That sentence isn't one of property 4's three places, so it stays.

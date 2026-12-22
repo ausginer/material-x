@@ -1,0 +1,82 @@
+// The name of an `mx-fab` and an `mx-link-fab` for 14 kinds of label markup, in
+// four contexts, while `closed`, `none` and `open`. Copy it to
+// packages/material-x/tests/fab/ as `zz-probe.browser.test.ts`, and run it with
+// MX_TEST_ENGINES=webkit or chromium. It writes its table to the file `OUT`.
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+
+const OUT = `zz-probe-${server.browser}.txt`;
+const LABELS = {
+  'four runs': 'One <i>two</i> <b>three</b> four',
+  'a line break': 'Create<br>file',
+  'a line break between elements': '<b>Create</b><br> <b>file</b>',
+  'elements with no space': '<b>Create</b><i>file</i>',
+  'inline blocks':
+    '<span style="display:inline-block">Create</span> <span style="display:inline-block">file</span>',
+  'nested elements': '<span>Create <b>a <i>new</i></b> file</span>',
+  'a count': 'Inbox <span>(3)</span>',
+  'a long label':
+    'Create <b>a very long label of many words</b> that <i>would break</i> often',
+  'an image': 'Create <img alt="big" src="data:,"> file',
+  'lines of markup': '\n Create\n <b>file</b>\n <i>now</i>\n',
+  'a no-break space': 'Create&nbsp;<b>file</b>',
+  Japanese: '作成 <b>ファイル</b>',
+  Arabic: 'إنشاء <b>ملف</b>',
+  'a hyphen': 'Re-<b>open</b> it',
+};
+const CONTEXTS = {
+  plain: '',
+  'right-to-left': 'direction: rtl',
+  vertical: 'writing-mode: vertical-rl',
+  'pre-wrap': 'white-space: pre-wrap',
+};
+
+const find = (node: any, role: string): string | undefined =>
+  node.role === role
+    ? node.name
+    : node.children
+        .map((child: any) => find(child, role))
+        .find((name: unknown) => name !== undefined);
+
+const read = async (tag: string) =>
+  server.browser === 'webkit'
+    ? (await commands.readWebKitAccessibility(tag, '.host')).name
+    : find(
+        await commands.readAccessibilityTree('#frame'),
+        tag === 'mx-fab' ? 'button' : 'link',
+      );
+
+it('should name the FAB as while closed', async () => {
+  const lines: string[] = [];
+  let differing = 0;
+
+  for (const tag of ['mx-fab', 'mx-link-fab']) {
+    for (const [context, style] of Object.entries(CONTEXTS)) {
+      for (const [kind, label] of Object.entries(LABELS)) {
+        const names: Array<string | undefined> = [];
+
+        for (const extended of ['closed', 'none', 'open']) {
+          document.body.innerHTML = `<div id="frame" style="${style}"><${tag} href="#" extended="${extended}"><mx-icon slot="icon">add</mx-icon>${label}</${tag}></div>`;
+          await nextFrame();
+          names.push(await read(tag));
+        }
+
+        const same = names[0] === names[1];
+        differing += same ? 0 : 1;
+        lines.push(
+          `${same ? 'same' : 'DIFF'}  ${tag}, ${context}, ${kind}: ${JSON.stringify(names)}`,
+        );
+      }
+    }
+  }
+
+  await commands.writeFile(
+    OUT,
+    `${server.browser}: ${lines.length} labels, ${differing} named otherwise while none than while closed. Names: closed, none, open.\n${lines.join('\n')}\n`,
+  );
+  expect(differing).toBe(0);
+}, 200_000);

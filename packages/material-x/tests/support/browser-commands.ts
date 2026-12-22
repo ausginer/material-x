@@ -1,4 +1,7 @@
-import type { AccessibilityNode } from './accessibility-commands.node.ts';
+import type {
+  AccessibilityNode,
+  WebKitAccessibility,
+} from './accessibility-commands.node.ts';
 import type {
   MaterialTokenRequest,
   MaterialTokenResponse,
@@ -67,5 +70,14 @@ declare module 'vitest/browser' {
       selector: string,
       withText?: boolean,
     ): Promise<AccessibilityNode>;
+    /**
+     * What WebKit exposes for the first element that matches `selector` in the
+     * shadow tree of the first element of the test's document that matches
+     * `host`.
+     */
+    readWebKitAccessibility(
+      host: string,
+      selector: string,
+    ): Promise<WebKitAccessibility>;
   }
 }

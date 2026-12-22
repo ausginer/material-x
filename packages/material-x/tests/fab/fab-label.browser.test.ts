@@ -23,7 +23,7 @@ const FORMS = [
   ['after a change from open to none', ['open', 'none']],
 ] as const;
 
-type Extended = (typeof FORMS)[number][1][number];
+type Extended = (typeof FORMS)[number][1][number] | 'closed';
 type FAB = Readonly<{
   frame: HTMLElement;
   box: HTMLElement;
@@ -140,37 +140,55 @@ describe.each(CASES)(
   },
 );
 
-function collectNames(node: AccessibilityNode, role: string): string[] {
+/** The labels whose names are read, with the name that a closed FAB has. */
+const NAMED_LABELS = [
+  ...LABELS.map(([kind, label]) => [kind, label, 'Create'] as const),
+  ['text and an element', 'Create <b>file</b>', 'Create file'],
+  ['two elements', '<b>Create</b> <span>file</span>', 'Create file'],
+] as const;
+
+type Accessibility = Readonly<{ role: string; name: string }>;
+
+function collectByRole(node: AccessibilityNode, role: string): Accessibility[] {
   return [
-    ...(node.role === role ? [node.name] : []),
-    ...node.children.flatMap((child) => collectNames(child, role)),
+    ...(node.role === role ? [{ role, name: node.name }] : []),
+    ...node.children.flatMap((child) => collectByRole(child, role)),
   ];
 }
 
-// Only Chromium exposes its accessibility tree to the test.
-describe.runIf(server.browser === 'chromium')(
-  'accessible name of a FAB that is not extended',
+/** Every button or link that the engine exposes for the mounted FAB. */
+async function readAccessibility(
+  tag: (typeof TAGS)[number],
+  role: string,
+): Promise<readonly Accessibility[]> {
+  return server.browser === 'webkit'
+    ? [await commands.readWebKitAccessibility(tag, '.host')]
+    : collectByRole(await commands.readAccessibilityTree('#frame'), role);
+}
+
+// Firefox exposes no accessibility name to the test.
+describe.runIf(server.browser === 'chromium' || server.browser === 'webkit')(
+  'accessible name of a FAB that draws its icon alone',
   () => {
     // Chromium also takes bare text in a `display: none` slot into the name,
-    // and an element there not, so only the element shows that the label is
-    // hidden another way.
+    // and an element there not, so there only a label with an element shows
+    // that it is hidden another way. WebKit takes neither. Only WebKit's name loses a
+    // space between two text runs where the label breaks into lines.
     it.each(
       TAGS.flatMap((tag) =>
-        LABELS.flatMap(([kind, label]) =>
-          FORMS.map(([form, forms]) => ({ tag, kind, label, form, forms })),
+        NAMED_LABELS.flatMap(([kind, label, name]) =>
+          [...FORMS, ['when closed', ['closed']] as const].map(
+            ([form, forms]) => ({ tag, kind, label, name, form, forms }),
+          ),
         ),
       ),
     )(
       'should be its label, $kind, for $tag $form',
-      async ({ tag, label, forms }) => {
+      async ({ tag, label, name, forms }) => {
         await mount(tag, 'regular', label, forms);
+        const role = tag === 'mx-fab' ? 'button' : 'link';
 
-        expect(
-          collectNames(
-            await commands.readAccessibilityTree('#frame'),
-            tag === 'mx-fab' ? 'button' : 'link',
-          ),
-        ).toEqual(['Create']);
+        expect(await readAccessibility(tag, role)).toEqual([{ role, name }]);
       },
     );
   },
