@@ -1,0 +1,44 @@
+
+import {createRequire} from 'node:module'; import http from 'node:http'; import {readFile,stat} from 'node:fs/promises'; import {readdirSync} from 'node:fs'; import path from 'node:path';
+const require=createRequire('/workspaces/worktrees/k/packages/site/package.json'); const pw=require('playwright');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json'};
+const serve=D=>new Promise(res=>{const s=http.createServer(async(q,r)=>{let p=path.join(D,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/^\/material-x/,''));try{if((await stat(p)).isDirectory())p+='/index.html';const b=await readFile(p);r.writeHead(200,{'content-type':types[path.extname(p)]??'text/plain'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(0,'127.0.0.1',()=>res({s,u:'http://127.0.0.1:'+s.address().port+'/material-x/'}))});
+const [,,what,eng]=process.argv; const SP='/tmp/claude-1000/s/678763450161/scratchpad';
+const b=await pw[eng].launch(eng==='chromium'?{channel:'chromium'}:{});
+const open=async(u,o={},init)=>{const c=await b.newContext({viewport:{width:1280,height:900},...o});await c.route(({hostname,protocol})=>protocol.startsWith('http')&&hostname!=='127.0.0.1',r=>r.abort());const p=await c.newPage();if(init)await p.addInitScript(init);await p.goto(u);return p};
+const RAIL='spec/components/navigation-rail/';
+const A=await serve(SP+'/'+(process.env.DIST??'dist-none'));
+const active=p=>p.evaluate(()=>{let a=document.activeElement;const n=a.className||a.localName+':'+a.textContent.trim().replace(/\s+/g,' ').slice(-20);return a.closest('.spec-article')?'article':n});
+if(what==='widths'){const seen={};const bad=[];
+ const p=await open(A.u+RAIL);await p.waitForFunction(()=>customElements.get('mx-docked-toolbar'));
+ for(let w=320;w<=1700;w+=7){await p.setViewportSize({width:w,height:900});await p.waitForTimeout(30);
+  const r=await p.evaluate(()=>{const t=document.querySelector('.spec-toolbar');const T=t.getBoundingClientRect();const cs=[...t.children].map(e=>{const d=getComputedStyle(e).display==='contents'?e.shadowRoot.querySelector('.host'):e;const q=d.getBoundingClientRect();const m=parseFloat(getComputedStyle(d).marginInlineEnd)||0;return{l:q.left-T.left-(e.className==='download'?m:0),r:T.right-q.right-(e.className==='download'?m:0),t:q.top-T.top,b:T.bottom-q.bottom,x:q.left,h:q.height}});return{h:T.height,cs,over:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+  const rows=Object.values(Object.groupBy(r.cs,c=>Math.round(c.t)));const key=rows.map(x=>x.length).join('+');(seen[key]??=[]).push(w);
+  const f=[];const near=(a,b)=>Math.abs(a-b)<0.6;
+  if(!near(r.h,24+rows.length*40+(rows.length-1)*8))f.push('height '+r.h);
+  rows.forEach((x,i)=>{if(!near(x[0].l,16)&&!near(x[0].l,12))f.push('start '+i+' '+x[0].l);
+    for(let j=1;j<x.length;j++){const pr=x[j-1],gap=(x[j].l)-((pr.l)+(x[j-1].w??0));}});
+  if(rows.length===1&&!near(r.cs[3].r,16))f.push('end '+r.cs[3].r);
+  if(r.cs.some(c=>c.r<(w<330?0:15.4)||c.l<11))f.push('inside '+JSON.stringify(r.cs.map(c=>c.r)));
+  if(r.over)f.push('over '+r.over); if(f.length)bad.push([w,f]);}
+ console.log(eng,'arrangements',JSON.stringify(Object.fromEntries(Object.entries(seen).map(([k,v])=>[k,v[0]+'..'+v.at(-1)+' n'+v.length]))),'bad',JSON.stringify(bad).slice(0,1500));
+}
+if(what==='keys'){
+ const p=await open(A.u+RAIL);await p.waitForFunction(()=>customElements.get('mx-docked-toolbar'));await p.waitForTimeout(300);
+ await p.locator('.breadcrumbs a').last().focus();const s=[];
+ for(const k of ['Tab','ArrowRight','Tab','ArrowRight','ArrowRight','ArrowRight','ArrowLeft','Home','End','Tab','Shift+Tab','Shift+Tab']){await p.keyboard.press(k);s.push(k+'>'+await active(p))}
+ console.log(eng,'keys',s.join(' | '));
+ for(const [u,sel] of [['components/buttons/','.section-bar mx-link-tab']]){
+  const q=await open(A.u+u,{},()=>{const h=[];const d=customElements.define.bind(customElements);customElements.define=(...a)=>{h.push(a)};window.rel=()=>h.forEach(a=>d(...a))});await q.waitForTimeout(800);
+  await q.locator(sel).nth(1).locator('a').focus();const rd=()=>q.evaluate(s=>[...document.querySelectorAll(s)].map(e=>[e.shadowRoot.activeElement?.localName??'',e.shadowRoot.querySelector('a').getAttribute('tabindex')].join()),sel);
+  const before=await rd();await q.evaluate(()=>window.rel());await q.waitForTimeout(500);console.log(eng,'section bar upgrade',JSON.stringify([before,await rd()]));}
+}
+if(what==='upgraded'){
+ const B=await serve(SP+'/dist-serializer');const pages=readdirSync(SP+'/dist-none',{recursive:true}).filter(f=>f.endsWith('index.html')).map(f=>f.slice(0,-10));
+ const rd=async u=>{const p=await open(u);await p.waitForFunction(()=>{const un=r=>[...r.querySelectorAll('*')].some(e=>(e.localName.includes('-')&&!e.matches(':defined'))||(e.shadowRoot&&un(e.shadowRoot)));return !un(document)},null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(150);const r=await p.evaluate(()=>{const o=[];const w=r=>{for(const e of r.querySelectorAll('*')){if(e.hasAttribute('tabindex')||e.localName==='a')o.push((r.host?.localName??'')+'>'+e.localName+' '+e.getAttribute('tabindex')+' '+(e.getAttribute('href')??''));if(e.shadowRoot)w(e.shadowRoot)}};w(document);return o});await p.context().close();return r};
+ let diff=[],n=0,neg=0;for(const g of pages){const [x,y]=[await rd(A.u+g),await rd(B.u+g)];n++;neg+=x.filter(l=>/>a -1 /.test(l)).length;if(JSON.stringify(x)!==JSON.stringify(y))diff.push([g,x.length,y.length,x.filter((v,i)=>v!==y[i]).slice(0,3)])}
+ console.log(eng,'upgraded pages',n,'links at -1',neg,'differ from no-rule build',JSON.stringify(diff));B.s.close();
+}
+if(what==='shots'){for(const [w,sch] of [[1280,'light'],[360,'light'],[320,'light'],[1280,'dark'],[1280,'rtl'],[600,'rtl']]){const p=await open(A.u+RAIL,{viewport:{width:w,height:900},colorScheme:sch==='dark'?'dark':'light'});await p.waitForTimeout(800);if(sch==='rtl')await p.evaluate(()=>document.documentElement.dir='rtl');await p.waitForTimeout(300);await p.locator('.spec-toolbar').screenshot({path:SP+'/shot-'+(process.env.DIST??'dist-none')+'-'+eng+'-'+w+'-'+sch+'.png'})}
+ const p=await open(A.u+RAIL);await p.waitForTimeout(800);console.log(JSON.stringify(await p.evaluate(()=>{const t=document.querySelector('.spec-toolbar');const c=getComputedStyle(t);return{radius:c.borderRadius,bg:c.backgroundColor,surf:getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-surface-container'),kids:[...t.querySelectorAll('mx-switch-button,mx-button,mx-link-icon-button,mx-link-button')].map(e=>{const h=e.shadowRoot.querySelector('.host');const s=getComputedStyle(h);return [e.className||e.textContent.trim().split(/\s+/).at(-1),s.backgroundColor,s.color]})}})))}
+await b.close();A.s.close();

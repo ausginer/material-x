@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# The recheck's runs, one engine at a time: run.sh <engine>...
+set -u
+S=/tmp/claude-1000/s/180554414985/scratchpad
+cd /workspaces/worktrees/e/packages/material-x
+OUT="${S:?}/out"; mkdir -p "$OUT"
+SHEET=src/fab/styles/default/main.styles.css
+CMD=tests/support/accessibility-commands.node.ts
+cp "$SHEET" "$S/sheet.orig"; cp "$CMD" "$S/cmd.orig"
+run() { local e=$1 n=$2; shift 2
+  MX_TEST_ENGINES=$e NO_COLOR=1 timeout 400 aube exec just test "$@" --reporter=json --outputFile="$OUT/$e-$n.json" > "$OUT/$e-$n.log" 2>&1
+  echo "$e $n exit $?"; }
+restore() { cp "$S/sheet.orig" "$SHEET"; cp "$S/cmd.orig" "$CMD"; rm -f tests/fab/zz-*.browser.test.ts; }
+trap restore EXIT
+F=tests/fab/fab-label.browser.test.ts
+for e in "$@"; do
+  if [ $e = chromium ]; then run $e base tests/fab/; else run $e base $F; fi
+  cp "$S/content.browser.test.ts" tests/fab/zz-content.browser.test.ts; run $e content tests/fab/zz-content.browser.test.ts; rm -f tests/fab/zz-content.browser.test.ts
+  if [ $e != firefox ]; then cp "$S/recheck.browser.test.ts" tests/fab/zz-recheck.browser.test.ts; run $e recheck tests/fab/zz-recheck.browser.test.ts; rm -f tests/fab/zz-recheck.browser.test.ts; fi
+  for m in N1 M1 M2 M3 M5; do node "$S/mutate.mjs" $m "$S/sheet.orig" "$SHEET"; run $e $m $F; cp "$S/sheet.orig" "$SHEET"; done
+  if [ $e = webkit ]; then sed -i 's/_connection\.toImpl(page)/_connection.toImplGone(page)/' "$CMD"; run $e K1 $F; cp "$S/cmd.orig" "$CMD"; fi
+done

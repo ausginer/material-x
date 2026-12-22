@@ -136,7 +136,7 @@ async function createFixture(): Promise<Fixture> {
   await git(base, ['init', '-q', '-b', 'main', main]);
   await mkdir(join(main, '.scripts'));
   await Promise.all(
-    ['entry.ts', 'next-id.sh', 'next-id.ts'].map(
+    ['entry.ts', 'lock.ts', 'next-id.sh', 'next-id.ts'].map(
       async (name) =>
         await copyFile(
           join(REPOSITORY, '.scripts', name),

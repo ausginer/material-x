@@ -1,0 +1,81 @@
+// A reviewer's probe of #914, property 1, beyond the rows. Copy it to
+// packages/material-x/tests/fab/zz-probe.browser.test.ts and run
+// `MX_TEST_ENGINES=<engine> aube exec just test-behavior tests/fab/zz-probe.browser.test.ts`.
+import { afterEach, describe, expect, it } from 'vitest';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/navigation/navigation-rail.ts';
+import '../../src/toolbar/floating-toolbar.ts';
+import { capture, nextFrame, settleAnimations } from '../browser.ts';
+
+const ICON =
+  '<span slot="icon" style="display: inline-block; inline-size: 1em; block-size: 1em; background: currentcolor"></span>';
+const CONTENTS = {
+  'long text': 'A long label that is wider than any FAB '.repeat(4),
+  'a large font': '<span style="font-size: 80px; line-height: 2">Create</span>',
+  'a block with a border and a shadow':
+    '<div style="inline-size: 60px; block-size: 60px; border: 4px solid red; box-shadow: 0 0 20px 10px blue; outline: 5px solid lime">x</div>',
+  'an absolutely positioned child':
+    '<span style="position: absolute; inset: -20px; background: red">x</span>',
+  'an SVG':
+    '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="red" d="M0 0h24v24H0z"/></svg>',
+  'an mx-icon': '<mx-icon>add</mx-icon>',
+  'text and elements': 'Create <b>one</b> <i>file</i>',
+} as const;
+const WRAPS = {
+  plain: (fab: string) => fab,
+  rtl: (fab: string) => `<div dir="rtl">${fab}</div>`,
+  vertical: (fab: string) => `<div style="writing-mode: vertical-rl">${fab}</div>`,
+  'a floating toolbar': (fab: string) =>
+    `<mx-floating-toolbar aria-label="T">${fab.replace(' FAB', ' slot="fab"')}</mx-floating-toolbar>`,
+  'a navigation rail': (fab: string) =>
+    `<mx-navigation-rail>${fab.replace(' FAB', ' slot="fab"')}</mx-navigation-rail>`,
+} as const;
+const CHANGES = [['none'], [null], ['closed', 'none'], ['closed', null], ['open', 'none']] as const;
+
+afterEach(() => document.body.replaceChildren());
+
+async function read(tag: string, wrap: keyof typeof WRAPS, label: string, forms: readonly (string | null)[]) {
+  const frame = document.createElement('div');
+  frame.style.cssText =
+    'position: fixed; inset: 20px auto auto 20px; inline-size: 360px; block-size: 300px; background: white; overflow: auto';
+  frame.innerHTML = WRAPS[wrap](`<${tag} FAB href="#">${ICON}${label}</${tag}>`);
+  const fab = frame.querySelector<HTMLElement>(tag)!;
+  fab.style.setProperty('--md-fab-unfold-duration', '0s');
+  document.body.append(frame);
+  for (const form of forms) {
+    if (form === null) fab.removeAttribute('extended');
+    else fab.setAttribute('extended', form);
+    await nextFrame();
+  }
+  await settleAnimations(frame);
+  await nextFrame();
+  const box = fab.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+  const icon = fab.querySelector('[slot=icon]')!.getBoundingClientRect();
+  const image = await capture(frame);
+  const out = {
+    box: [box.x, box.y, box.width, box.height],
+    icon: [icon.x, icon.y, icon.width, icon.height],
+    scroll: [frame.scrollWidth, frame.scrollHeight],
+    image,
+  };
+  frame.remove();
+  return out;
+}
+
+describe.each(['mx-fab', 'mx-link-fab'])('%s', (tag) => {
+  describe.each(Object.keys(WRAPS) as (keyof typeof WRAPS)[])('in %s', (wrap) => {
+    it.each(Object.entries(CONTENTS))('draws its icon alone with %s', async (_, label) => {
+      const seen: unknown[] = [];
+      for (const forms of CHANGES) {
+        const a = await read(tag, wrap, label, forms);
+        const b = await read(tag, wrap, '', forms);
+        const diff = a.image.data.filter((c, i) => c !== b.image.data[i]).length;
+        seen.push([forms.join('>'), a.box, a.icon, a.scroll, diff]);
+        expect.soft([a.box, a.icon, a.scroll, diff], String(forms)).toEqual([b.box, b.icon, b.scroll, 0]);
+        expect(a.box[2]).toBeGreaterThan(0);
+      }
+    });
+  });
+});
