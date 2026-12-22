@@ -1,8 +1,8 @@
 # `mx-bottom-sheet`, the standard and the modal bottom sheet — plan
 
-**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1 and his two answers on the drag.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-197`](../decisions/RD-197.md), with the owner's answers to its four questions, and amended after his evaluation of prototype P1, his two answers on the drag and his answers on the side sheets, which are for this sheet too. One question is open to him, [Q4 of the side sheets' plan](https://github.com/ausginer/material-x/blob/bb4c1d925/.plan/side-sheets-1/side-sheets-plan.md), for both sheets.** Written by the architect on 2026-12-20, on the coordinator's task for #682, a member of epic #420, on `material-x/bottom-sheets-1` from `main` at `20120038e`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the implementer builds the production element on this branch, as [Work](#work) says. **It starts after the units of the owner's review of 2026-12-21 (#900),** units 1 to 7 of [their plan](https://github.com/ausginer/material-x/blob/30932f692/.plan/owner-review-2026-12-21/owner-review-plan.md), and doesn't wait for unit 8, as the owner answered its Q1 with (b) on 2026-12-21. The sheet doesn't use `useRovingTabindex`, so unit 8 has nothing to change in it. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan is open: the owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)).
+**What comes next:** the owner answers that Q4, and the architect records the answer. Then the implementer builds the production element on this branch, as [Work](#work) says. **It starts after the units of the owner's review of 2026-12-21 (#900),** units 1 to 7 of [their plan](https://github.com/ausginer/material-x/blob/30932f692/.plan/owner-review-2026-12-21/owner-review-plan.md), and doesn't wait for unit 8, as the owner answered its Q1 with (b) on 2026-12-21. The sheet doesn't use `useRovingTabindex`, so unit 8 has nothing to change in it. [What the review changes here](#what-the-owners-review-changes-here) says how the element's code follows its rules. No question of this plan itself is open: the owner evaluated P1 ([his evaluation](#the-owners-evaluation-of-p1-2026-12-20)), approved `drag:DRD-83` and adopted the rule on pointer gestures ([his answers](#the-owners-answers-on-the-drag-2026-12-20)). His answers on the side sheets are [below](#the-owners-answers-on-both-sheets-2026-12-22).
 
 ## Readings
 
@@ -28,16 +28,17 @@
   - with `closedby` absent, Escape inside the dialog and on the page, and a click outside, leave it open and fire nothing. With `closerequest`, Escape closes it with a cancelable `cancel`, and a click outside doesn't. With `any`, a click outside closes it too, after the page button has its `click`;
   - `showModal()` on a dialog open with `show()`, and `show()` on one open with `showModal()`, throw `InvalidStateError`;
   - `requestClose('x')` on a non-modal dialog fires a cancelable `cancel` and closes it with `"x"`, whatever its `closedby`.
+- **The side sheets' probe of 2026-12-22,** in the same engines, which has a standard and a modal bottom sheet too: [`closing-order.ts`](https://github.com/ausginer/material-x/blob/bb4c1d925/.plan/side-sheets-1/probes/closing-order.ts), output in [`closing-order.txt`](https://github.com/ausginer/material-x/blob/bb4c1d925/.plan/side-sheets-1/checks/closing-order.txt). With the dialog in a layer that is shown from the opening until the end of the motion, in the three engines: the closing is drawn to its end for `close()`, Escape and the scrim, over a page element with `z-index: 10`; a modal dialog and two popovers that were opened over the sheet stay over it; the native dialog returns focus; and an opening with no motion leaves focus where it is. `showModal()` throws in the `beforetoggle` of another popover that closes. `show()` wasn't read there. It shows the same layer, so the same is expected of it.
 
 ## The element
 
 |  |  |
 | --- | --- |
 | Tag, entry | `mx-bottom-sheet`, `bottom-sheet/bottom-sheet` in `files.json`, typed in `react.ts` |
-| Category | Native container: `<dialog class="host" part="impl">`, the shadow root's only root element. The host is `display: contents` |
+| Category | Native container: `<dialog class="host" part="impl">`, in a `<div popover="manual">` of the shadow tree, the layer, which is the root element. The host is `display: contents` |
 | Attributes | `handle`, boolean: draws the drag handle (Q3). `handlelabel`: the handle's accessible name, in the page's language. Required with `handle` |
 | Properties | `expanded`, read and set (Q2). `returnValue`, read and set. `open`, read-only |
-| Methods | `show()`, the standard sheet. `showModal()`, the modal sheet. `close(returnValue?)`, `requestClose(returnValue?)` |
+| Methods | `show(options?)`, the standard sheet, with `initial` for a sheet that is open when the page loads. `showModal()`, the modal sheet. `close(returnValue?)`, `requestClose(returnValue?)` |
 | Events | `cancel`, cancellable, at the host, before a close request closes the sheet. `close`, at the host, each time it closes. `change`, at the host, when the handle or a drag changes `expanded` |
 | Custom states | `expanded` |
 | Slots | Default: the content |
@@ -62,12 +63,12 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 
 1. **One element; the opening method is the variant** (properties 1 and 2, Q1). `show()` is the standard sheet, `showModal()` the modal sheet, as on a native `<dialog>`.
 2. **`mx-dialog`'s open state, close reasons and initial focus** (properties 3, 4 and 7), so the two elements read the same to a page.
-3. **The standard sheet co-exists and doesn't close itself** (property 5). It is drawn above the page's content: its dialog is also a manual popover, and the sheet returns focus itself (P1).
+3. **The standard sheet co-exists and doesn't close itself** (property 5). It is drawn above the page's content, as the modal sheet is: the dialog is in a layer, a manual popover of the shadow tree (property 2). `show({ initial: true })` opens it with no move of focus and no motion (property 7).
 4. **The modal sheet closes on Escape, the scrim and a dismissing drag,** each a close request whose `cancel` the page may prevent (property 6). No `closedby`: Material says that the scrim always closes it.
 5. **Two heights, collapsed and expanded** (property 8, Q2), with `expanded` and `change`.
 6. **The handle is the shadow tree's button,** named by `handlelabel` (property 9, Q3). It toggles the heights, and it is where a drag starts.
 7. **The drag** (property 10) moves the top edge, settles at a height by the release's place and speed, and closes a modal sheet on a release well below the collapsed height or a fast one downward. It is a behavior on `@ydinjs/drag`'s `draggable`, which becomes a required peer dependency (property 14).
-8. **Motion: a slide on the spatial spring, the scrim's fade on the effects** (property 12). Under reduced motion only the fade keeps its time.
+8. **Motion: a slide on the spatial spring, the scrim's fade on the effects** (property 12). Under reduced motion only the fade keeps its time. The sheet holds its own closing in every browser, and what was opened above it stays above it meanwhile.
 9. **Side sheets are their own element** (property 13, Q4).
 
 ## Tokens
@@ -124,13 +125,16 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 | B6 | **The handle's role and name.** The handle is a `button` named by `handlelabel`. The sheet's role is `dialog`, named by a host `aria-label`, or by a host `aria-labelledby` that references a slotted heading. | In Chromium's tree, the roles and names. In every engine, a row on its mechanism. The feature proof reads Firefox's and WebKit's trees with a probe. |
 | B7 | **The standard sheet.** `show()` opens it: `open` is true, `:modal` doesn't match, a page button takes a real click, and no backdrop is drawn. A positioned page element with `z-index: 10` doesn't cover it, and a popover opened after it draws over it. Escape inside it and on the page, and a real click outside it, leave it open and fire nothing. | Browser rows with real input, and `elementFromPoint` over the sheet and over the later popover. It fails with the probe's plain non-modal dialog. |
 | B8 | **The modal sheet.** `showModal()` opens it: `:modal` matches `impl`, a page button can't take focus, and the backdrop is `md.sys.color.scrim` at 0.32. Escape, and a real click on the scrim, fire `cancel` at the host, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A real click on the sheet's own box leaves it open. | A spec row on the backdrop, and browser rows with real input. |
-| B9 | **The variants exclude each other.** `showModal()` on a sheet open with `show()`, and `show()` on a sheet open with `showModal()`, throw `InvalidStateError`. The method that opened the sheet, called again, does nothing: focus and `returnValue` stay. After `close()`, the other method opens the other variant. | A browser row. |
-| B10 | **Close reasons.** `close('ok')` closes either variant without `cancel`, with `"ok"`. `requestClose('x')` fires `cancel`, then closes with `"x"`, and a prevented `cancel` keeps it open. Each opening sets `returnValue` to `""`. The host fires `close` once per closing. The dialog's own events don't reach a listener on the document. | Browser rows, per variant. |
-| B11 | **Initial focus.** By either method: with `autofocus` on a slotted element, it; else the first slotted element that takes focus; else the dialog. Never the handle. | A browser row per case, per variant. It fails without the sheet's own step, in the engines that focus the dialog. |
+| B9 | **The variants exclude each other.** `showModal()` on a sheet open with `show()`, and `show()` on a sheet open with `showModal()`, throw `InvalidStateError`. So do both on a closed sheet in the `beforetoggle` of another popover that closes, and the sheet stays closed and opens after that event. The method that opened the sheet, called again, does nothing: focus and `returnValue` stay. After `close()`, the other method opens the other variant. | A browser row. |
+| B10 | **Close reasons.** `close('ok')` closes either variant without `cancel`, with `"ok"`. `requestClose('x')` fires `cancel`, then closes with `"x"`, and a prevented `cancel` keeps it open. Each opening sets `returnValue` to `""`. The host fires `close` once per closing. A standard sheet that closes with focus in it returns focus to the opener, and one that closes with focus on the page leaves it there. The dialog's own events don't reach a listener on the document. | Browser rows, per variant. |
+| B11 | **Initial focus.** By either method: with `autofocus` on a slotted element, it; else the first slotted element that takes focus; else the dialog. Never the handle. `show({ initial: true })` leaves focus where it is, and no animation runs. A later close has its motion. | A browser row per case, per variant, and one for `initial`. It fails without the sheet's own step, in the engines that focus the dialog. |
 | B12 | **The drag.** A real pointer drag on the handle moves the sheet's top edge with the pointer, and the page doesn't scroll. A press that travels less than 8px, sideways included, toggles `expanded` once, and one that travels 10px sideways changes nothing and doesn't toggle. P1's ten releases read as in [its checks](checks/drag.txt): from collapsed, down 150 or 190px slowly settles collapsed, down 220px slowly or 80px fast fires `cancel` and closes a modal sheet; from expanded, down 150px slowly stays expanded, down 200px slowly or 150px fast collapses with one `change`, and down 420px fast closes it. With `cancel` prevented, a closing release settles collapsed. A standard sheet released there settles collapsed and stays open. Escape during a drag leaves the sheet open at the height it had, and fires nothing. A press, then Escape, then the release, closes a modal sheet with `expanded` false and no `change`. A drag of the content scrolls the content and doesn't move the sheet. | Browser rows with real mouse input, and touch where the driver gives it, in a 412×800 window. |
 | B13 | **`hidden`.** An open sheet with `hidden` stays open, and modal when it was, and shows again without it. | A browser row. `tests/core/hidden.browser.test.ts` opens the sheet before its rows. |
 | B14 | **Motion.** Opening slides the sheet up from below the window, and closing slides it down, on the spatial spring; a change of height moves the top edge on the same spring; the scrim fades on the effects. Under `prefers-reduced-motion: reduce`, the slide and the change of height take no time, and the fade keeps its time. During a drag, nothing transitions. | A browser row on the running animations and the computed transitions. `tests/reduced-motion.browser.test.ts` lists the sheet. |
 | B15 | **Forced colors.** The container draws a 1px `CanvasText` edge along its shape, and the handle's visible part is `CanvasText`. | A spec row under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
+| B16 | **The closing,** per variant. For `close()`, and for Escape, the scrim and a dismissing drag of the modal sheet: frames are drawn between the open place, or the drag's, and the closed one, and the sheet's height doesn't change in them. At a fixed time of the closing, the sheet covers a page element with `z-index: 10`, the modal sheet's scrim is partly faded, a real click at the sheet's place reaches the page, and nothing in the sheet takes focus. `close` has fired and focus is on the opener before the motion ends. After it, the sheet has no box. Under `reduce`, the slide takes no time. | Browser rows. They fail in Firefox and WebKit with an exit in CSS alone. |
+| B17 | **The order above the page,** per variant. A modal dialog, a manual popover and an `mx-snackbar`, each opened over the open sheet and overlapping it: at a fixed time of the closing, the overlap shows the thing above, and not the sheet or its scrim. The same for a dialog opened during closing. | Browser rows that read the overlap's pixels: the closing sheet takes no press, so `elementFromPoint` finds the thing above in any case. |
+| B18 | **Interrupted.** The method that opened the sheet, called during closing, continues from the drawn place, and with the manual popover of B17 still open, puts the sheet over it. The other method opens at once. A sheet removed while it closes, and connected again, is closed with no box, and opens as before. | Browser rows. |
 
 **Witnesses for the implementer's report, drafted:**
 
@@ -143,6 +147,10 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 - the top margin removed: B2 fails;
 - `touch-action` removed from the handle: B12's touch row fails where it runs;
 - the reduced-motion multiplier left off the slide: B14 fails.
+- the closing left to transitions of `display` and `overlay`: B16 fails in Firefox and WebKit, which run that file only;
+- the layer hidden at the close and not at the end of the closing: B16's covering row fails;
+- the modal sheet's dialog shown as a popover at the close, in place of the layer: B17 fails;
+- `initial` ignored: B11's row fails;
 - the behavior's `settle` treating Escape as a release: B12's Escape row fails;
 - the release's speed left at 0: B12's fast rows fail;
 - the behavior's `start` drawing nothing: B12's 10px sideways row expands the sheet.
@@ -166,7 +174,7 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The sheet's package registered from its `styles/tokens.ts` |
 | spec | `tests/bottom-sheet/bottom-sheet.spec.browser.test.ts` | B1, B2's sizes, B4, B8's backdrop, B15 |
-| browser | `tests/bottom-sheet/bottom-sheet.browser.test.ts`, `bottom-sheet-drag.browser.test.ts`, `bottom-sheet-motion.browser.test.ts` | B2's wheel, B3, B5 to B14 |
+| browser | `tests/bottom-sheet/bottom-sheet.browser.test.ts`, `bottom-sheet-drag.browser.test.ts`, `bottom-sheet-motion.browser.test.ts` | B2's wheel, B3, B5 to B14, B16 to B18 |
 | visual | `tests/bottom-sheet/bottom-sheet.visual.browser.test.ts` | V1 to V6 |
 | suites that list elements | `tests/axe.browser.test.ts` (both variants, open), `hidden.browser.test.ts`, `reduced-motion.browser.test.ts`, `traits-baseline.browser.test.ts`, `press-target`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The element, as each suite lists the others |
 
@@ -178,7 +186,8 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 - a modal sheet of actions, as an alternative to a menu on a phone, each action calling `close(value)`;
 - a modal sheet of a long list, with `handle`, that expands by the handle and by a drag;
-- a standard sheet beside the page, such as a player, that the page closes with `close()`;
+- a standard sheet beside the page, such as a player, that the page closes with `close()`, and one that is open when the page loads, with `initial`. Nothing had focus before that sheet, so the page moves focus itself when it closes with focus in it;
+- `show()` and `showModal()` throw while another popover, such as a menu, is opening or closing: the page calls them from that popover's `toggle` listener, as `mx-snackbar`'s page says of `show()`;
 - `expanded` set by the page, from a button of its own when there is no handle, and before an opening;
 - unsaved input: the page prevents `cancel`;
 - naming: `aria-label`, or `aria-labelledby` on a slotted heading, and `handlelabel`;
@@ -191,7 +200,7 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 After P1's checkpoint and the amendments. **First,** the branch merges `main` with #900's units 1 to 7, and then `@ydinjs/drag` gets `Drag.timeStamp`, as [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) says: the field, `draggable`'s documentation, its contract row, and the ceilings at their readings. Then:
 
-1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), and `hooks/`, from P1's code, as [the review's rules](#what-the-owners-review-changes-here) have it, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. Where the probe reads `performance.now()`, the behavior reads `Drag.timeStamp`. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The standard sheet returns focus when a `<form method="dialog">` closes it too.
+1. `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), and `hooks/`, from P1's code, as [the review's rules](#what-the-owners-review-changes-here) have it, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. Where the probe reads `performance.now()`, the behavior reads `Drag.timeStamp`. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The dialog is in the layer (`RD-197` property 2), and P1's `popover` on the dialog and its return of focus go. The layer and the held closing are one mechanism, written so that `mx-side-sheet` uses it too, in `core/utils/`.
 2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`. `package.json`'s `peerDependenciesMeta` stops marking `@ydinjs/drag` optional (property 14). `sortable-list`'s JSDoc, which calls it an optional peer that the consumer installs, says that it is a peer dependency, and `tests/package-entries.node.test.ts` reaches `@ydinjs/drag` from `bottom-sheet/bottom-sheet` as from `list/sortable-list`.
 3. The rows above, the visual rows, and the documentation pages.
 4. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
@@ -201,7 +210,7 @@ How the template places the handle and the content, how the behavior is written 
 
 **No row tells the input's time from the hook's on the sheet,** because without a long task the two read the same ([assessment](drag-assessment.md#what-doesnt-fit)). `DRD-83` property 4's row holds the field, and the feature proof reads in the source that the behavior uses it.
 
-**What drag's kernel does outside the sheet,** its listeners on the window and its reads of the document's focus, is the fourth exception of [`repo:RD-125`](../decisions/RD-125.md) property 2. The sheet's own code has one, the standard sheet's return of focus, which `RD-197` property 5 names.
+**What drag's kernel does outside the sheet,** its listeners on the window and its reads of the document's focus, is the fourth exception of [`repo:RD-125`](../decisions/RD-125.md) property 2. The sheet's own code needs none, because the native dialog returns focus.
 
 ## What the owner's review changes here
 
@@ -211,8 +220,8 @@ The owner's review of 2026-12-21 (#900) decided `repo:RD-203` to `repo:RD-209`, 
 | --- | --- |
 | [`RD-203`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-203.md), the state `focus-visible` | Nothing. The sheet's root doesn't delegate focus, so the sheet has no such state. The handle draws its own focus indicator |
 | [`RD-204`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-204.md), `ChildContext` | Nothing. The sheet has no parent and no children of the package, and calls `internals` only on itself |
-| [`RD-205`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-205.md), hooks | **Changes the code.** P1's and the probe's constructors hold two behaviours, and each becomes a hook in `bottom-sheet/hooks/`: the handle's press and drag, and what the dialog's `cancel`, `close` and `focusin` do. The constructor finds the elements and connects the hooks |
-| [`RD-206`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-206.md), names | **Changes the code.** The constructor assigns `dialog` and `content` straight to their private fields, and `#open` and `#hidePopover` read `this.#dialog` with no local variable beside it. P1's `returnTo` in `#hidePopover` narrows a type, which is no reason for a variable any more |
+| [`RD-205`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-205.md), hooks | **Changes the code.** P1's and the probe's constructors hold two behaviours, and each becomes a hook in `bottom-sheet/hooks/`: the handle's press and drag, and what the dialog's `cancel` and `close` do, with the held closing. The constructor finds the elements and connects the hooks |
+| [`RD-206`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-206.md), names | **Changes the code.** The constructor assigns `dialog` and `content` straight to their private fields, and `#open` reads `this.#dialog` with no local variable beside it. P1's `#hidePopover` goes with the sheet's own return of focus |
 | [`RD-207`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-207.md), observers | Nothing. The sheet has no observer of its own. `useARIA` and `useARIAReferences`, which it calls, are among the exceptions, and `handle` and `handlelabel` come from its trait |
 | [`RD-208`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-208.md), includes | Nothing. The template has no shared part |
 | [`RD-209`](https://github.com/ausginer/material-x/blob/30932f692/.plan/decisions/RD-209.md), lint | `just lint` checks these rules on the sheet. An exception is a suppression with its reason |
@@ -221,7 +230,7 @@ The owner's review of 2026-12-21 (#900) decided `repo:RD-203` to `repo:RD-209`, 
 
 **The figures below are from `7a9001b10`,** before #900's units and `drag:DRD-83`. The production unit reads them again on its own tree. `DRD-83`'s estimate adds 29 B to the kernel, and what the two hooks add isn't read. The limits at the end stay.
 
-No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `bottom-sheet/bottom-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and adds 1139 B to `complete`. On `draggable`, the probe's entry read 5837 B and `complete` 56573 B, against 55433 B without the sheet ([assessment](drag-assessment.md#size)). The entry holds drag's kernel, about 2.1 KB, which the sheet doesn't own. An entry above 6 KB, or a sheet that adds more than 1.3 KB to `complete`, returns to the architect with the composition of the entry.
+No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `bottom-sheet/bottom-sheet` and `complete`, and `complete` without the sheet, by composition (`CONTRIBUTING.md` §15). `mx-dialog` read 3832 B and adds 1139 B to `complete`. On `draggable`, the probe's entry read 5837 B and `complete` 56573 B, against 55433 B without the sheet ([assessment](drag-assessment.md#size)). The entry holds drag's kernel, about 2.1 KB, which the sheet doesn't own. The held closing and `initial` aren't in these figures. They are estimated at 0.2 to 0.4 KB, which no reading supports yet, less what the return of focus took. An entry above 6.4 KB, or a sheet that adds more than 1.7 KB to `complete`, returns to the architect with the composition of the entry.
 
 ## Stopping boundary
 
@@ -230,8 +239,8 @@ At P1, the implementer stops when P1 is pushed, as [Prototype P1](#prototype-p1)
 - a row needs an engine condition, other than the Chromium tree rows, the forced-colors row in WebKit, and a touch row where the driver gives no touch;
 - the standard sheet can't be drawn above the page's positioned content while it keeps `open`, `close` and the return of focus;
 - a drag scrolls the page, or a press on the handle without a move doesn't toggle `expanded` exactly once, in an engine;
-- the slide can't be drawn to its end on exit in an engine, other than one that doesn't transition `overlay`;
-- the entry's reading is above 6 KB, or the sheet adds more than 1.3 KB to `complete`;
+- the closing can't be drawn to its end in an engine, for one of the ways of closing, the sheet can't stay above the page while it closes, or what was opened above it can't stay above it;
+- the entry's reading is above 6.4 KB, or the sheet adds more than 1.7 KB to `complete`;
 - the drag needs anything that `draggable`'s public API doesn't offer, or a capability.
 
 ## The owner's questions
@@ -300,6 +309,18 @@ Before the answers and #900, the status ended _"and amended after his evaluation
 ## The owner's answer on the review's units, 2026-12-21
 
 Relayed by the coordinator: he answered Q1 of the review's plan with (b), so the production of #682 waits for units 1 to 7 of #900 and not for unit 8. Before the answer, _What comes next_ said _"units 1 to 8 of their plan unless the owner answers its Q1 with (b), which leaves unit 8 for later."_, and Work said _"the branch merges `main` with #900's units"_. The same day, the architect amended `RD-125` property 2 for drag's kernel, and `RD-197` property 5 for the sheet's return of focus, and Work gained the paragraph on both.
+
+## The owner's answers on both sheets, 2026-12-22
+
+He gave them with Mx Architect Explainer, on the [side sheets' plan](https://github.com/ausginer/material-x/blob/bb4c1d925/.plan/side-sheets-1/side-sheets-plan.md), and the coordinator relayed them:
+
+- **its Q2 (a):** the closing runs with its motion in every browser, for the side sheets and the bottom sheets. `RD-197` property 12 accepted that the bottom sheet leaves at once in Firefox and WebKit, and is amended;
+- **its Q3 (a), for this sheet too:** `show({ initial: true })` opens a standard sheet that is open when the page loads;
+- **a requirement for both sheets:** anything in the top layer that was opened above a sheet stays above it while the sheet closes, and a sheet that can't keep that leaves at once in that case. The layer keeps it in every case that the probe reads.
+
+**P1's report** stays as it was written. Its choice for the standard sheet's layer and its exit are replaced by `RD-197` properties 2, 5 and 12.
+
+**What the plan said before the answers.** The status ended _"and amended after his evaluation of prototype P1 and his two answers on the drag."_, and _What comes next_ began _"the implementer builds the production element"_. The category row said _"the shadow root's only root element"_, and the methods' row _"`show()`, the standard sheet."_ Decision 3 ended _"It is drawn above the page's content: its dialog is also a manual popover, and the sheet returns focus itself (P1)."_, and decision 8 at _"only the fade keeps its time."_ B9 to B11 had no popover that closes, no focus at the close and no `initial`. B16 to B18 and their witnesses didn't exist, and neither did the documentation's bullet on the throw. Work item 1 ended _"The standard sheet returns focus when a `<form method="dialog">` closes it too."_, and the paragraph on drag's kernel _"The sheet's own code has one, the standard sheet's return of focus, which `RD-197` property 5 names."_ The review's rows named the `focusin` listener and `#hidePopover`. The size limits were 6 KB and 1.3 KB. The stopping boundary allowed an engine that doesn't transition `overlay` to draw no exit.
 
 ## Not read
 
