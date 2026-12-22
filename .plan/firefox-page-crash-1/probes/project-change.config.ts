@@ -7,7 +7,13 @@
  *
  * - `PROBE_PAIRS`: how many pairs, 20 by default.
  * - `PROBE_CONSUMER`: the consumer project's file, without its suffix,
- *   `classes` by default, which is the shortest one.
+ *   `sortable` by default, which the suite loads first. Only its first test
+ *   runs.
+ * - `PROBE_HISTORY=1`: the suite's Firefox projects that come before the change
+ *   run first, once, in the same Firefox.
+ *
+ * The consumer project doesn't build drag, as the suite's does, so that several
+ * runs can share one checkout: build drag first, with `just _test-builds`.
  */
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,9 +25,11 @@ import {
   DRAG_SHIPPED_BROWSER_TESTS,
 } from '../../../.scripts/vitest-config.ts';
 import { dragBrowserCommands } from '../../../packages/drag/tests/support/commands.node.ts';
+import workspaceConfig from '../../../vitest.config.ts';
 
 const PAIRS = Number(process.env['PROBE_PAIRS'] ?? 20);
-const CONSUMER = process.env['PROBE_CONSUMER'] ?? 'classes';
+const CONSUMER = process.env['PROBE_CONSUMER'] ?? 'sortable';
+const HISTORY = process.env['PROBE_HISTORY'] === '1';
 
 const root = new URL('../../../packages/drag/', import.meta.url);
 
@@ -45,6 +53,24 @@ function readProject(name: string): UserConfig {
   return project;
 }
 
+/** What the suite runs in Firefox before the change, in its order. */
+async function readHistory(): Promise<UserConfig[]> {
+  const config = (await workspaceConfig({
+    command: 'serve',
+    mode: 'test',
+  })) as UserConfig;
+  const projects = config.test!.projects as UserConfig[];
+  const end = projects.findIndex(
+    ({ test }) => test!.name === 'shipped/drag/firefox',
+  );
+
+  return projects
+    .slice(0, end)
+    .filter(({ test }) => String(test!.name).endsWith('/firefox'));
+}
+
+const history = HISTORY ? await readHistory() : [];
+
 function copy(name: string, order: number, include?: string[]): UserConfig {
   const project = readProject(name);
 
@@ -54,7 +80,18 @@ function copy(name: string, order: number, include?: string[]): UserConfig {
       ...project.test,
       name: `${String(order).padStart(4, '0')}/${name}`,
       include: include ?? project.test!.include!,
-      sequence: { ...project.test!.sequence, groupOrder: order },
+      ...(include && {
+        globalSetup: [],
+        provide: { buildFailure: null },
+        setupFiles: [
+          ...(project.test!.setupFiles as string[]),
+          fileURLToPath(new URL('first-test-only.ts', import.meta.url)),
+        ],
+      }),
+      sequence: {
+        ...project.test!.sequence,
+        groupOrder: history.length + order,
+      },
     },
   };
 }
@@ -62,12 +99,21 @@ function copy(name: string, order: number, include?: string[]): UserConfig {
 export default defineConfig({
   root: fileURLToPath(root),
   test: {
-    projects: Array.from({ length: PAIRS }, (_, pair) => [
-      copy('shipped/firefox', pair * 2 + 1),
-      copy('consumer/firefox', pair * 2 + 2, [
-        `tests/${CONSUMER}.browser.test.ts`,
-      ]),
-    ]).flat(),
+    projects: [
+      ...history.map((project, index) => ({
+        ...project,
+        test: {
+          ...project.test,
+          sequence: { ...project.test!.sequence, groupOrder: index + 1 },
+        },
+      })),
+      ...Array.from({ length: PAIRS }, (_, pair) => [
+        copy('shipped/firefox', pair * 2 + 1),
+        copy('consumer/firefox', pair * 2 + 2, [
+          `tests/${CONSUMER}.browser.test.ts`,
+        ]),
+      ]).flat(),
+    ],
     attachmentsDir: resolve(
       fileURLToPath(root),
       '../../node_modules/.cache/firefox-page-crash',
