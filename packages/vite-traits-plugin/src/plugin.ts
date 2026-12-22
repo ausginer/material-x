@@ -4,8 +4,8 @@ import {
   type SourceMapPayload,
   type SourceMapping,
 } from 'node:module';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, isAbsolute, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   RolldownMagicString,
   VERSION,
@@ -261,13 +261,39 @@ type HostDiagnostic = Readonly<{
 }>;
 
 /**
+ * What a build's host gives of the source map of a module. Rolldown declares a
+ * text for each source, but a map from another plugin can lack some or all.
+ */
+type HostSourceMap = Readonly<{
+  sources: readonly string[];
+  sourcesContent?: ReadonlyArray<string | null>;
+  sourceRoot?: string;
+}>;
+
+/**
+ * The file that `source`, a name in a source map of module `id`, stands for:
+ * a path, or a URL when the map gives one, with no query. `root` is the map's
+ * `sourceRoot`, which a host can leave beside names that it has made absolute.
+ */
+function sourceFile(id: string, source: string, root = ''): string {
+  const name = source.split('?', 1)[0]!;
+  if (isAbsolute(name)) {
+    return resolve(name);
+  }
+  const full = root && !URL.canParse(name) ? `${root}/${name}` : name;
+
+  return URL.parse(full)?.href ?? resolve(dirname(id), full);
+}
+
+/**
  * The diagnostic at offset `pos` of `code`, the text of module `id` that
  * `context`'s transform got, with its place as written.
  *
  * Vite's dev server maps the place of an offset back itself, and makes the
  * frame from `code`. In a build, the host's source map gives the place. It
- * covers every plugin that changed the text before, and has nothing for the
- * place after a plugin that gave no map. The diagnostic then has no position.
+ * covers every plugin that changed the text before, so it can lack a text or a
+ * name, and has nothing for the place after a plugin that gave no map. The
+ * diagnostic then has less of a position, or none, and always its message.
  */
 function hostDiagnostic(
   context: TransformPluginContext,
@@ -280,12 +306,13 @@ function hostDiagnostic(
   if (pos === undefined || kind === 'serve') {
     return { ...diagnostic, pos };
   }
-  const map = context.getCombinedSourcemap();
+  const payload: unknown = context.getCombinedSourcemap();
   const { originalSource, originalLine, originalColumn } = new SourceMap(
-    map as unknown as SourceMapPayload,
+    payload as SourceMapPayload,
   ).findEntry(...placeIn(code, pos)) as Partial<SourceMapping>;
+  // A source that the map gives no name has an empty one.
   if (
-    originalSource === undefined ||
+    !originalSource ||
     originalLine === undefined ||
     originalColumn === undefined
   ) {
@@ -293,24 +320,28 @@ function hostDiagnostic(
   }
   // A map with several sources can put the place in another one. Rolldown
   // prints a `loc` after the module's own file, so the message names the place.
-  if (originalSource !== id) {
-    const file = resolve(dirname(id), originalSource);
-    if (file !== id) {
-      return {
-        message: diagnosticText(
-          name,
-          `${message}, at ${file}:${originalLine + 1}:${originalColumn + 1}`,
-        ),
-        id,
-      };
-    }
+  const { sources, sourcesContent, sourceRoot } = payload as HostSourceMap;
+  const file = sourceFile(id, originalSource, sourceRoot);
+  if (file !== id && file !== pathToFileURL(id).href) {
+    return {
+      message: diagnosticText(
+        name,
+        `${message}, at ${file}:${originalLine + 1}:${originalColumn + 1}`,
+      ),
+      id,
+    };
   }
   const loc = { file: id, line: originalLine + 1, column: originalColumn };
-  const text = map.sourcesContent[map.sources.indexOf(originalSource)];
+  const text = sourcesContent?.[sources.indexOf(originalSource)];
+  if (text == null) {
+    return { ...diagnostic, loc };
+  }
+  // A text without the place is of another file than the place, and nothing
+  // says which of the two is the module's.
+  const line = text.split(/\r?\n/u)[originalLine];
 
-  // A map with several sources may come without the module's text.
-  return text === undefined
-    ? { ...diagnostic, loc }
+  return line === undefined || originalColumn > line.length
+    ? diagnostic
     : {
         ...diagnostic,
         pos: offsetOf(text, originalLine, originalColumn),
