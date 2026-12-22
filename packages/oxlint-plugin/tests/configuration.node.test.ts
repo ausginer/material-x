@@ -10,6 +10,11 @@ const OVERLOAD = `export class A {
   read(): number { return 0; }
 }
 `;
+const AMBIENT = `export declare class A {
+  read(this: void): number;
+  write(): void;
+}
+`;
 const ADDING = `export const div = document.createElement('div');
 `;
 
@@ -32,6 +37,26 @@ describe('bind-overload', () => {
         lint(configuration, OVERLOAD, 'tests/button/button.browser.test.ts'),
       ]),
     ).resolves.toEqual([['bind-overload@3'], ['bind-overload@3']]);
+  });
+
+  it.each(['src/fixture.mts', 'src/fixture.cts'])(
+    'should be on in %s',
+    async (path) => {
+      await expect(
+        lint(configurationOf('packages/drag'), OVERLOAD, path),
+      ).resolves.toEqual(['bind-overload@3']);
+    },
+  );
+
+  it('should be off in a declaration file', async () => {
+    const configuration = configurationOf('packages/drag');
+
+    await expect(
+      Promise.all([
+        lint(configuration, AMBIENT, 'src/fixture.d.ts'),
+        lint(configuration, AMBIENT, 'src/fixture.ts'),
+      ]),
+    ).resolves.toEqual([[], ['bind-overload@3']]);
   });
 });
 

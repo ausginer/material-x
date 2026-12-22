@@ -68,3 +68,8 @@ ydin/no-added-nodes off in material-x's file             1 row fails
 tokens.ts not excluded in material-x's file              1 row fails
 no-alias counts a let                                    1 row fails
 no-alias counts a module's constant                      1 row fails
+
+After the feature proof's reviewer-2, with the package's 30 rows:
+the overload rule's override loses .mts                  1 row fails
+the overload rule's override loses .cts                  1 row fails
+the overload rule's override reads .d.ts                 1 row fails

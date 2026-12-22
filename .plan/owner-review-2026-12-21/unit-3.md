@@ -17,10 +17,10 @@
 
 ## ESLint's `no-restricted-syntax` is off
 
-`eslint-config-vaadin` sets the rule against `for…in`, labels and `with`. RD-150's entry replaced that list for every TypeScript file, so removing the entry alone would have turned the ban on. The root `eslint.config.ts` turns the rule off, and the repository refuses what it refused before.
+`eslint-config-vaadin` sets the rule against `for…in`, labels and `with`. RD-150's entry replaced that list for every TypeScript file, so removing the entry alone would have turned the list on again. The root `eslint.config.ts` turns the rule off, and the repository refuses what it refused before: oxlint's `no-labels` and `no-with` refuse labels and `with`, and `for…in` over an object is allowed ([`repo:RD-216`](../decisions/RD-216.md)).
 
 ## Verification
 
 - The root `just lint`, `just typecheck` and `just fmt-check` exit 0.
-- The package's 27 rows, and the `repo` project, pass. No browser ran, because the unit changes no source that a browser loads.
+- The package's 30 rows, and the `repo` project, pass. No browser ran, because the unit changes no source that a browser loads.
 - The witness of the move and the mutations in the readings.

@@ -30,9 +30,10 @@ const config: readonly Config[] = defineConfig(
       // oxlint runs `typescript/unbound-method`, the one form of the check
       // (`repo:RD-150`).
       '@typescript-eslint/unbound-method': 'off',
-      // `eslint-config-vaadin` bans `for…in`, labels and `with` through this
-      // rule, and the repository doesn't take the ban. Its own rules on syntax
-      // are in `packages/oxlint-plugin` (`repo:RD-209`).
+      // `eslint-config-vaadin` refuses `for…in`, labels and `with` through this
+      // rule. The repository allows `for…in` (`repo:RD-216`), and oxlint's
+      // `no-labels` and `no-with` refuse the other two. The repository's own
+      // rules on syntax are in `packages/oxlint-plugin` (`repo:RD-209`).
       'no-restricted-syntax': 'off',
     },
   },
