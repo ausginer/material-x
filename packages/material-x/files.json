@@ -38,6 +38,7 @@
     "list/list-link-item",
     "list/sortable-list",
     "radio/radio",
+    "scroll-field/scroll-field",
     "search/search-bar",
     "search/search-view",
     "select/option",

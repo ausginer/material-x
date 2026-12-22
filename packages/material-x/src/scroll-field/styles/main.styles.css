@@ -1,0 +1,215 @@
+/*
+ * The host is the container. The scroll container fills it, and its cells are a
+ * drawing. The range over them has the role, the name, the focus and the keys,
+ * and lets every press through. The text field covers all of it while it is
+ * drawn, and the scroll container keeps its box, and so its position, under it.
+ *
+ * `--_items-gap` is the space between two numbers. A component that has scroll
+ * fields sets it on the element for another distance.
+ */
+:host {
+  /* The numbers are drawn about 40px high when chosen and 32px otherwise. */
+  --_row-height: calc(var(--_items-gap) + 36px);
+
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  block-size: var(--_container-min-height);
+  min-block-size: var(--_container-min-height);
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_item-selected-color);
+  text-align: center;
+}
+
+.text,
+.scroller::before,
+.scroller i {
+  font-family: var(--_item-selected-label-text-type-font-name);
+  font-size: var(--_item-selected-label-text-type-font-size);
+  font-weight: var(--_item-selected-label-text-type-font-weight);
+  letter-spacing: var(--_item-selected-label-text-type-font-tracking);
+}
+
+.scroller {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden scroll;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: inherit;
+  outline: none;
+  /* Firefox scrolls by lines of this font at each notch of a wheel. */
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* The first and the last number of a list can stand in the middle. */
+  &::before,
+  &::after {
+    content: '';
+    display: block;
+    box-sizing: border-box;
+    block-size: calc(50% - var(--_row-height) / 2);
+  }
+
+  /* The longest number gives the field its width. */
+  &::before {
+    content: attr(data-longest);
+    min-inline-size: var(--_container-2-digits-min-width);
+    padding-inline: 16px;
+    overflow: clip;
+    line-height: 0;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+
+  &.three::before {
+    min-inline-size: var(--_container-3-digits-min-width);
+  }
+
+  &.four::before {
+    min-inline-size: var(--_container-4-digits-min-width);
+    padding-inline: 24px;
+  }
+
+  i {
+    display: block;
+    block-size: var(--_row-height);
+    contain: strict;
+    direction: ltr;
+    font-style: normal;
+    line-height: var(--_row-height);
+    scroll-snap-align: center;
+    transition: font-size var(--_selection-duration) var(--_selection-easing);
+    white-space: nowrap;
+
+    &::before {
+      content: attr(data-text);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  i:not(.chosen) {
+    color: var(--_item-unselected-color);
+    font-family: var(--_item-unselected-label-text-type-font-name);
+    font-size: var(--_item-unselected-label-text-type-font-size);
+    font-weight: var(--_item-unselected-label-text-type-font-weight);
+    letter-spacing: var(--_item-unselected-label-text-type-font-tracking);
+  }
+}
+
+/* Outside the container, the first and the last number that it draws take a
+ * press up to 48px from their edge in it. */
+.target {
+  position: absolute;
+  inset-block: min(
+    0px,
+    mod(50% - var(--_row-height) / 2, var(--_row-height)) - 48px
+  );
+  inset-inline: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.range,
+.text {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.range {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text {
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  caret-color: var(--_active-caret-color);
+  direction: ltr;
+  text-align: center;
+
+  &:focus {
+    color: var(--_active-item-selected-color);
+    box-shadow: inset 0 0 0 var(--_active-container-outline-width)
+      var(--_active-container-outline-color);
+  }
+
+  &:disabled {
+    color: var(--_active-item-selected-disabled-color);
+    box-shadow: inset 0 0 0 var(--_active-container-outline-width)
+      var(--_active-container-disabled-outline-color);
+  }
+
+  &:not([hidden]) ~ .scroller {
+    visibility: hidden;
+  }
+
+  &:not([hidden]) ~ .target {
+    display: none;
+  }
+}
+
+:host(:state(error)) .text {
+  background-color: var(--_error-container-color);
+  color: var(--_error-item-color);
+  box-shadow: inset 0 0 0 var(--_active-container-outline-width)
+    var(--_error-outline-color);
+}
+
+:host(:hover) {
+  background-image: linear-gradient(
+    color-mix(
+        in srgb,
+        var(--_state-layer-color)
+          calc(var(--_hovered-state-layer-opacity) * 100%),
+        transparent
+      )
+      0 0
+  );
+}
+
+:host(:state(focus-visible)) {
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-outline-outer-offset);
+  background-image: linear-gradient(
+    color-mix(
+        in srgb,
+        var(--_state-layer-color)
+          calc(var(--_focused-state-layer-opacity) * 100%),
+        transparent
+      )
+      0 0
+  );
+}
+
+:host(:disabled) {
+  background-image: none;
+  opacity: var(--_container-disabled-opacity);
+  pointer-events: none;
+
+  .scroller {
+    overflow: hidden;
+  }
+}

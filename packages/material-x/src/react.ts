@@ -209,6 +209,11 @@ import type {
   RadioProperties,
 } from './radio/radio.ts';
 import type {
+  ScrollFieldEvents,
+  ScrollFieldProperties,
+} from './scroll-field/scroll-field.ts';
+import type ScrollField from './scroll-field/scroll-field.ts';
+import type {
   SearchBarEvents,
   SearchBarProperties,
 } from './search/search-bar.ts';
@@ -481,6 +486,12 @@ type NavigationItemJSX = JSXWrapper<
   NavigationItemEvents
 >;
 
+type ScrollFieldJSX = JSXWrapper<
+  ScrollField,
+  ScrollFieldProperties,
+  ScrollFieldEvents
+>;
+
 type SearchBarJSX = JSXWrapper<SearchBar, SearchBarProperties, SearchBarEvents>;
 
 type SearchViewJSX = JSXWrapper<
@@ -558,6 +569,7 @@ declare module 'react' {
       'mx-list-link-item': ListLinkItemJSX;
       'mx-sortable-list': SortableListJSX;
       'mx-radio': RadioJSX;
+      'mx-scroll-field': ScrollFieldJSX;
       'mx-search-bar': SearchBarJSX;
       'mx-search-view': SearchViewJSX;
       'mx-select': SelectJSX;
