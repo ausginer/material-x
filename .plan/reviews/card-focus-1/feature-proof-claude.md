@@ -75,3 +75,42 @@ M3's difference is the Firefox behavior that the trait works around, and the row
 
 - Safari itself.
 - The neighbours of the change, such as other users of the trait. That is the integrity lens.
+
+## Recheck at `34ae0f680`, 2026-12-22
+
+**Files were read at:** `34ae0f680`, the head of `material-x/card-focus-1`, in slot `h`. **Diff reviewed:** `ff4c2a881..34ae0f680`: the repair of `fp-1` in `34ae0f680` and the plan's texts in `c6446b388`. No file under `src/` changed.
+
+**Verdict: accepted at `34ae0f680` in Chromium.** Firefox and WebKit wait for `verify` run 51096567895, which was still in those jobs when this was written. `fp-1`, `fp-2` and `fp-3` are closed. `fp-4` is new, Tier C, about the plan, and blocks nothing.
+
+- **`fp-1`, closed.** The two assertions are gone. The `static` job of run 51096567895 passes on this head. Locally, the lint and the typecheck of the whole package pass.
+- **`fp-2`, closed, Tier C.** The plan and the pull request now name both situations. I agree with the author's argument, for the reason below.
+- **`fp-3`, closed.** The plan's sentence on Tab and a press now names this proof's readings.
+
+### The author's argument on `fp-2`
+
+**The argument:** content that takes the focus isn't correct use of an interactive card, a scroll container included, so the finding stays Tier C. **Accepted.** This answers the question that the proof routed.
+
+- **The term is older than this unit.** `repo:RD-120` property 3 made the card _"one target and one tab stop"_ in #547. So it isn't a precondition made up to excuse the removal, which `CONTRIBUTING.md` §1.1 warns of.
+- **A page's author can find it and meet it.** The JSDoc of both elements says that the native element is the card's _"only tab stop"_, and the component page says _"The card is one tab stop"_. `inert` content meets it.
+- **What decides it: where the scroll container makes a difference, it already breaks that term.** In Chromium and Firefox it is a second tab stop, with the trait and without it. In WebKit it takes no focus, and nothing differs.
+- **The weak point is real and doesn't change the answer.** No sentence names a scroll container. The tab stop it adds is visible to its author on the first Tab.
+- **Two of the plan's supports carry less than it says.** Property 6 is about interactive content, and a scroll container isn't clearly that. Property 9 leaves out _"a card that scrolls its content"_, which reads as the card itself. Property 3 is enough without them.
+- **If it stays:** the focus stays on the content. That differs from `main` only for a page outside the documentation, and I still know no such page.
+
+**The plan's rule is simpler than a list of cases, and I accept it:** a card's `focus()` is `HTMLElement`'s, on a host that has a box and delegates focus. The author proposed it first, in `c6446b388`. This proof had only asked that each case be named. The rule does what #952 asks. Its two terms are tested: M2 removes the delegation and M3 removes the box, and rows fail for each in the three engines.
+
+**Rounds:** one, the author's argument and this answer. No message went to the author's session, because there is no disagreement.
+
+### `fp-4`: the plan's second term doesn't cover its own example of a heading
+
+- **Behavior.** The plan says that the two situations _"each break one of the two terms"_, the second being that the native element is the card's only tab stop. Its reading 3 gives a heading with `tabindex="-1"` as an example. Such a heading is no tab stop, so the card still has one, and the term isn't broken.
+- **What excludes the heading** is HTML: a `<button>` and an `<a href>` allow no descendant with a `tabindex` attribute. So the plan's conclusion is right, and its reason is incomplete.
+- **Whom it reaches by correct use.** Nobody who uses the package. It can mislead a later reader of the plan.
+- **If it stays.** Nothing changes in the package. The repair can wait for the plan's next edit.
+
+### Runs of the recheck
+
+- **Run by me, in Chromium, at `34ae0f680`:** the spec project's `tests/card`, 165 of 165, and the browser project's `tests/card` with the traits baseline, 53 of 53.
+- **Read, and not run again:** the author's [probe](../../card-focus-1/probes/card-focus-hosts.browser.test.ts.txt) and its [readings](../../card-focus-1/checks/card-focus-hosts.txt). They agree with this proof's own readings where the two overlap, and the source hasn't changed since. `display: none` and `inert` on the card, and a link card without `href` whose content has the focus, are the author's readings alone.
+- **Mutations:** none repeated. The remediation changes no source and no assertion of a test, so M1 to M4 stand.
+- **WebKit on the earlier head:** the `webkit` job of run 51090700497 passed on `ff4c2a881`, with the cards' files and the traits baseline. Its `firefox` job was cancelled. The run on this head replaces both.
