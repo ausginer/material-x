@@ -214,6 +214,55 @@ function originalPlace(
   return [segment[2]!, segment[3]!];
 }
 
+/** The place, `[line, column]` from 0, of offset `pos` in `text`. */
+function placeIn(text: string, pos: number): [number, number] {
+  const lines = text.slice(0, pos).split('\n');
+
+  return [lines.length - 1, lines.at(-1)!.length];
+}
+
+/**
+ * A place, `[line, column]` from 0, of module `file` with its macros expanded
+ * by `expansion`, or as written without one, as `file:line:column` of the file
+ * as written, each from 1, as an editor opens it.
+ */
+function writtenPlace(
+  file: string,
+  place: [number, number],
+  expansion: Expansion | undefined,
+): string {
+  const [line, column] = expansion
+    ? originalPlace(expansion.map.mappings, ...place)
+    : place;
+
+  return `${file}:${line + 1}:${column + 1}`;
+}
+
+/**
+ * {@link lowered} for a module that another one reads. Layer (b)'s errors are
+ * at offsets of `code`, the text before the lowering, so their message names
+ * the place in the module, and they have no position in the module that reads
+ * it.
+ *
+ * @param expansion - The expansion that `code` is of, when it is of one.
+ */
+function loweredForReader(
+  id: string,
+  code: string,
+  expansion?: Expansion,
+): string {
+  try {
+    return lowered(id, code);
+  } catch (error) {
+    if (error instanceof FlattenerError) {
+      const place = writtenPlace(id, placeIn(code, error.pos!), expansion);
+      throw new FlattenerError(error.code, `${error.message}, at ${place}`);
+    }
+
+    throw error;
+  }
+}
+
 /**
  * A loader through the host's resolver, and Node's for `@ydinjs/*` packages.
  * It reads a module for its code with the build's macros expanded, when the
@@ -263,37 +312,29 @@ function hostLoader(
         expansions.set(id, expansion);
       }
 
-      return lowered(id, expansion?.code ?? code);
+      return loweredForReader(id, expansion?.code ?? code, expansion);
     },
-    loadDeclared: async (id) => lowered(id, await readFile(id, 'utf8')),
+    loadDeclared: async (id) =>
+      loweredForReader(id, await readFile(id, 'utf8')),
     /**
      * Offset `pos` of the text that the loader read from module `file`, as
      * `file:line:column` of the file as written, each from 1, as an editor
      * opens it. The place is mapped back through the lowering of layer (b),
      * and then through the macros' expansion when the loader read the module
-     * for its code. An error is reported only from such a read.
+     * for its code. An error with an offset is reported only from such a read.
      */
     place: async (file, pos) => {
       const expansion = expansions.get(file);
       const code = expansion?.code ?? (await readFile(file, 'utf8'));
       const magic = lowering(file, code);
-      const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
-      let line = lines.length - 1;
-      let column = lines.at(-1)!.length;
+      const place = magic
+        ? originalPlace(
+            magic.generateDecodedMap({ hires: true }).mappings,
+            ...placeIn(magic.toString(), pos),
+          )
+        : placeIn(code, pos);
 
-      if (magic) {
-        [line, column] = originalPlace(
-          magic.generateDecodedMap({ hires: true }).mappings,
-          line,
-          column,
-        );
-      }
-
-      if (expansion) {
-        [line, column] = originalPlace(expansion.map.mappings, line, column);
-      }
-
-      return `${file}:${line + 1}:${column + 1}`;
+      return writtenPlace(file, place, expansion);
     },
   };
 }

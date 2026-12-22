@@ -898,6 +898,11 @@ describe.each(Object.entries(BUNDLERS))(
           'name(): string { return nameOf(long); } text(): string { return inherited(); }',
           'inherited();',
         ],
+        [
+          "of an @attribute that its lowering refuses, on a macro call's line",
+          'count(): number { return long(); } @attribute(Str) accessor made: string | null = null;',
+          '@attribute(Str) accessor made',
+        ],
       ])(
         'should be at the place in the file as written, %s',
         async (___, members, at = 'static {}') => {
@@ -914,6 +919,33 @@ describe.each(Object.entries(BUNDLERS))(
         },
       );
     });
+  },
+);
+
+describe.each(Object.entries(BUNDLERS))(
+  "the flattener's diagnostic in a module that it reads as written, with %s",
+  (_, bundle) => {
+    it.each(Object.entries(ORDERS))(
+      'should be at the place in the file, %s',
+      async (__, plugins) => {
+        const files: Tree = {
+          ...REFUSED,
+          'greeter.ts': TRAITS['greeter.ts']!,
+          'declared.ts': `import type { Greeter } from './greeter.ts';
+${refusedTrait('count(): number { return long(); } accessor plain!: string | null;')}
+export type Greeters = [typeof Greeter];
+`,
+          'alias-consumer.ts': DECLARED['alias-consumer.ts']!,
+        };
+        const dir = await tree(files);
+
+        await expect(
+          failure(bundle(dir, 'alias-consumer.ts', plugins())),
+        ).resolves.toContain(
+          `, at ${placeIn(dir, files, 'declared.ts', 'accessor plain')}`,
+        );
+      },
+    );
   },
 );
 

@@ -47,12 +47,12 @@ afterAll(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-/** Writes the trait's module `text` and its consumer into a fresh directory. */
-async function tree(text: string): Promise<string> {
+/** Writes the trait's module `text` and its `consumer` into a fresh directory. */
+async function tree(text: string, consumer = CONSUMER): Promise<string> {
   count += 1;
   const dir = await mkdtemp(join(root, `case-${count}-`));
   await writeFile(join(dir, 'refused.ts'), text);
-  await writeFile(join(dir, 'consumer.ts'), CONSUMER);
+  await writeFile(join(dir, 'consumer.ts'), consumer);
 
   return dir;
 }
@@ -169,38 +169,139 @@ describe("a build's error about a trait of another module", () => {
   });
 });
 
-describe("the dev server's error about a trait of another module", () => {
-  it("should name the member's place, and show no line of the component's module", async () => {
-    const text = refused('static {}');
-    const dir = await tree(text);
-    const server = await createServer({
-      root: dir,
-      configFile: false,
-      logLevel: 'silent',
-      plugins: [viteTraitsPlugin()],
-      server: { middlewareMode: true },
-    });
+/** Each code that the lowering of `@attribute` fails with, and its place. */
+const REFUSED_ATTRIBUTES = [
+  [
+    'attribute-accessor',
+    `${ACCESSORS} accessor plain!: string | null;`,
+    'accessor plain',
+  ],
+  [
+    'attribute-decorator',
+    `${ACCESSORS} @attribute(make()) accessor made!: string;`,
+    'make()',
+  ],
+] as const;
 
-    try {
-      const error: unknown = await server.environments.client
-        .transformRequest('/consumer.ts')
-        .then(
-          () => null,
-          (caught: unknown) => caught,
-        );
+/** Modules that read `refused.ts` other than to compose its trait. */
+const READERS = [
+  [
+    "a converters() call that reads the trait's table",
+    `import { converters } from '@ydinjs/core/traits/attribute-traits.js';
+import { Refused } from './refused.ts';
+
+export const table = converters(Refused);
+`,
+  ],
+  [
+    'a component whose base class is in the module',
+    `import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './refused.ts';
+
+@trait
+export class Named extends bound<object>() {
+  static readonly names: readonly string[] = ['a'];
+}
+
+const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+export class C extends B {}
+`,
+  ],
+  [
+    "a component whose trait list is the module's tuple alias",
+    `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import type { List } from './refused.ts';
+
+class Base {}
+
+const B: Composed<typeof Base, List> = compose(Base);
+export class C extends B {}
+`,
+  ],
+] as const;
+
+describe("a build's error about @attribute in another module (#931)", () => {
+  it.each(REFUSED_ATTRIBUTES)(
+    'should name the place of %s, and have no position in the module that reads it',
+    async (code, members, at) => {
+      const text = refused(members);
+      const dir = await tree(text);
+      const error = await failure(dir);
 
       expect(error).toMatchObject({
-        message: `${NO_STATIC_BLOCK}, at ${placeOf(dir, text, 'static {}')}`,
+        message: expect.stringMatching(
+          new RegExp(
+            `\\(${code}\\).*, at ${RegExp.escape(placeOf(dir, text, at))}$`,
+            'u',
+          ),
+        ) as string,
+        id: join(dir, 'consumer.ts'),
       });
-      expect([
-        (error as Rollupish).loc,
-        (error as Rollupish).frame,
-        (error as Rollupish).pos,
-      ]).toEqual([undefined, undefined, undefined]);
-    } finally {
-      await server.close();
-    }
+      expect([error['loc'], error['pos']]).toEqual([undefined, undefined]);
+    },
+  );
+
+  it.each(READERS)('should name the place for %s', async (_, consumer) => {
+    const text = refused(
+      '@attribute(make()) accessor made!: string;',
+      'export class Base {}\nexport type List = [typeof Refused];\n',
+    );
+    const dir = await tree(text, consumer);
+    const error = await failure(dir);
+
+    expect([
+      (error['message'] as string).split(', at ').at(-1),
+      error['pos'],
+    ]).toEqual([placeOf(dir, text, 'make()'), undefined]);
   });
+});
+
+describe("the dev server's error about a trait of another module", () => {
+  it.each([
+    ['trait-member', 'static {}', 'static {}'] as const,
+    ...REFUSED_ATTRIBUTES,
+  ])(
+    "should name the place of %s, and show no line of the component's module",
+    async (code, members, at) => {
+      const text = refused(members);
+      const dir = await tree(
+        text,
+        `${CONSUMER}${'// A comment.\n'.repeat(40)}`,
+      );
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [viteTraitsPlugin()],
+        server: { middlewareMode: true },
+      });
+
+      try {
+        const error: unknown = await server.environments.client
+          .transformRequest('/consumer.ts')
+          .then(
+            () => null,
+            (caught: unknown) => caught,
+          );
+
+        expect(error).toMatchObject({
+          message: expect.stringMatching(
+            new RegExp(
+              `\\(${code}\\).*, at ${RegExp.escape(placeOf(dir, text, at))}$`,
+              'u',
+            ),
+          ) as string,
+        });
+        expect([
+          (error as Rollupish).loc,
+          (error as Rollupish).frame,
+          (error as Rollupish).pos,
+        ]).toEqual([undefined, undefined, undefined]);
+      } finally {
+        await server.close();
+      }
+    },
+  );
 });
 
 /** The fields of an error that Vite's overlay reads a place from. */
