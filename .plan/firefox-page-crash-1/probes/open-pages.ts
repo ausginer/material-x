@@ -8,6 +8,12 @@
  *
  *   MX_TEST_ENGINES=firefox DEBUG='pw:browser*' node open-pages.ts <openings>
  *
+ * - `PROBE_HOLD`: how many ms Vitest's server holds back the two files through
+ *   which the page's main script reaches `/@vite/client`, 0 by default. 300 gives
+ *   the order that `force-crash.ts` forces, so the first page crashes.
+ * - `PROBE_IMPORT_MAPS=off`: turns `dom.multiple_import_maps.enabled` off, which
+ *   Vitest turns on.
+ *
  * It prints one line at the end, or at the first crash, which ends the run with
  * exit 3: how many pages opened, and what the page that crashed had done. A page
  * that doesn't open in 30 s ends the run with exit 4.
@@ -30,6 +36,35 @@ const internals = project as any;
 await internals._initBrowserProvider();
 
 const { provider } = internals.browser;
+
+if (process.env['PROBE_IMPORT_MAPS'] === 'off') {
+  provider.options.launchOptions = {
+    ...provider.options.launchOptions,
+    firefoxUserPrefs: { 'dom.multiple_import_maps.enabled': false },
+  };
+}
+
+const HOLD = Number(process.env['PROBE_HOLD'] ?? 0);
+let held = 0;
+
+if (HOLD > 0) {
+  internals.browser.vite.middlewares.stack.unshift({
+    route: '',
+    handle: (request: { url: string }, _: unknown, next: () => void) => {
+      if (
+        /\/(?:defineProperty-|vitest_internal_traces\.js)[^/]*\?v=/u.test(
+          request.url,
+        )
+      ) {
+        held += 1;
+        setTimeout(next, HOLD);
+      } else {
+        next();
+      }
+    },
+  });
+}
+
 const sessions = (vitest as any)._browserSessions;
 let opened = 0;
 let exitCode = 0;
@@ -78,7 +113,9 @@ for (; opened < COUNT && exitCode === 0; opened += 1) {
   sessions.close(sessionId);
 }
 
-console.log(`OPENED ${opened} ${outcome}`);
+console.log(
+  `OPENED ${opened} ${outcome}${HOLD > 0 ? `, ${held} files held ${HOLD} ms` : ''}`,
+);
 await Promise.race([
   vitest.close(),
   new Promise((resolve) => {
