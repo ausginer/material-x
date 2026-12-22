@@ -1,0 +1,12 @@
+probes/windows-macros.ts.txt at 55f1570bb (main), rolldown 1.3.2, Vite 8.4.0-beta.1, Node 26.13.1, Linux, 2026-12-22
+Not a run on Windows: the plugin gets Windows' forms of a path on Linux.
+
+## paths as /x/y (control)
+  allow: []              FAILS: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`; the macro didn't run
+  allow: ["dependency"]  expands to "export const a = \"marked\";\n"; the macro RAN
+## paths as C:/x/y
+  allow: []              expands to "export const a = \"marked\";\n"; the macro RAN
+  allow: ["dependency"]  expands to "export const a = \"marked\";\n"; the macro RAN
+## paths as C:\x\y
+  allow: []              expands to "export const a = \"marked\";\n"; the macro RAN
+  allow: ["dependency"]  expands to "export const a = \"marked\";\n"; the macro RAN
