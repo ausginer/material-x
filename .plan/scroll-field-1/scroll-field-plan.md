@@ -1,8 +1,8 @@
 # `mx-scroll-field` — plan
 
-**Status: decided as [`repo:RD-225`](../decisions/RD-225.md), with a prototype checkpoint before the production design. [Six questions](#the-owners-questions) wait for the owner.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-225`](../decisions/RD-225.md), with a prototype checkpoint before the production design. The owner answered [Q1](#the-owners-questions) on 2026-12-22, and Q2 to Q6 wait for him.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the owner answers Q1, because it can change the structure. Then an implementer builds [P1](#prototype-p1) and stops, and the owner evaluates it. The architect amends `RD-225` and this plan, and the implementer builds the production element. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it.
+**What comes next:** an implementer builds [P1](#prototype-p1) with the recommended answers to Q2 to Q5, and stops, and the owner evaluates it. The architect amends `RD-225` and this plan, and the implementer builds the production element. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it.
 
 ## Readings
 
@@ -19,7 +19,8 @@
 - **Google's Android version** ([release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3), read 2026-12-22): 1.6.0-alpha01 of 2026-11-18 _"Reduced the gap between items to 16dp and lowered ScrollFieldDefaults.ScrollFieldHeight from 200dp to 120dp"_. The store has the new gap and the old height. Its list is a count of items, each of which the caller draws, so it takes words too.
 - **The distance between two values** is `items.gap` between the digits themselves. The chosen digits are about 40px high and the others about 32px, by the time pickers' redlines. With 16px that gives 52px between two middles, and with the time pickers' `inline.scroll-field.items.gap` of 24px it gives 60px. Both are the distances that the time pickers' plan measured on images.
 - **What the time pickers' prototype already read** in three engines ([report](https://github.com/ausginer/material-x/blob/a8af367c1/.plan/time-pickers-1/prototype-p1.md), at `a8af367c1`), and this plan doesn't ask again: a field first drawn hidden, a page's write during a movement, 70 quick keys, the range's adjustment, a list that loops, and three repairs for WebKit. Its [hooks](https://github.com/ausginer/material-x/tree/a8af367c1/packages/material-x/src/time-picker/hooks) are the starting code.
-- **What it didn't read,** because a time doesn't need it: a list that ends, a step other than 1, decimals, three and four digits, negative numbers, a typed number that is still too small, and an element inside another element's shadow tree. It also left a defect of the events: Firefox gave 40 `change` events for one long movement of the wheel.
+- **Escape in a modal dialog.** A prevented `keydown` keeps a native modal dialog open in the three engines, with the focus on a button inside it ([output](../snackbar-1/checks/snackbar-status.txt), `repo:RD-152`). That isn't the limit of `repo:RD-151` on a page that prevents `cancel` again and again. **Not read:** the same with the focus in a text field, and for several such typings one after the other.
+- **What the time pickers' prototype didn't read,** because a time doesn't need it: a list that ends, a step other than 1, decimals, three and four digits, negative numbers, a typed number that is still too small, and an element inside another element's shadow tree. It also left a defect of the events: Firefox gave 40 `change` events for one long movement of the wheel.
 - **Not read anywhere yet:** a fling on a phone, a real Safari and a screen reader.
 
 **So the element needs a prototype of its own,** and a smaller one than the time pickers'.
@@ -81,13 +82,14 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 
 **Why.** The time pickers' prototype answers for two digits that loop. The structure here can still fail on a list that ends, because the rows that don't exist change how far the container scrolls, and on the use of the element inside another one, on which the time pickers' rework rests. The owner also has to feel the ends, the Enter key and the two heights.
 
-**The task, for an implementer in the worktree that the coordinator assigns, from this branch.** It starts from the time pickers' three field hooks at `a8af367c1`, with their WebKit repairs, and writes its hooks as `repo:RD-205` says. If the owner hasn't answered Q2 to Q6, it builds the recommended answers.
+**The task, for an implementer in the worktree that the coordinator assigns, on `proto/scroll-field-1`, created from this branch.** It starts from the time pickers' three field hooks at `a8af367c1`, with their WebKit repairs, and writes its hooks as `repo:RD-205` says. **The scrolling hook knows rows and no numbers** (`RD-225` property 16): the numbers, the native range and the typing are in other modules, and it imports none of them. It builds the recommended answers to Q2 to Q5.
 
 1. **The element at its source path,** `packages/material-x/src/scroll-field/`, with styles from `md.comp.scroll-field` and a stories file:
    - a weight with a decimal step, a temperature from −30 to 50, a year with four digits, calories in steps of 10, and a timer of three fields with labels below them;
    - the same field at 120px and at 200px, and one that fills a wide and high container;
    - a field with the page's button for its mode, and two fields with one button;
    - `loop` beside a list that ends; `lang="de"` with a decimal; right-to-left text; a field in a form that prints what it submits; a field in a long page and in a scrolling container;
+   - a field in a native modal `<dialog>` with a line that prints the dialog's events, once in `scroll` and once in `input`;
    - **a stand-in for the time picker:** an element with two fields, a colon and a button in its own shadow tree, which prints its time.
 2. **Probes, with their readings in this directory,** in Chromium, Firefox and WebKit:
    - **the ends:** a wheel, keys, a press and a page's write that reach the first and the last value, and start from them. The field rests on a value, shows nothing past the end, and the page doesn't scroll;
@@ -95,6 +97,7 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
    - **the exact number:** each value of 0 to 10 in steps of 0.1, by keys and by a wheel;
    - **typing:** the refused and the pending texts of property 7, with a list from 50 to 250, with steps of 10, with a decimal in both separators, and with a negative number;
    - **Enter and Space:** the focus and what the accessibility tree says before, during and after the typing, and that a form isn't submitted by the Enter that ends it;
+   - **Escape, inside a native modal `<dialog>`:** after a typed number and after the start of one, the value, the focus and the events, and the dialog still open. The next Escape closes it. The same three times in a row in one dialog, and with `mode="input"`, where the first Escape closes the dialog;
    - **one `change` for one movement:** 40 notches of a wheel, and the shortest standing time that gives it in each engine;
    - **inside another shadow tree:** `focus()` on the outer element, Tab, the names, the error's text, the size that the outer element gives, and that the outer form gets no value of the inner fields;
    - **React 19:** a `value` written at each render leaves the user's value.
@@ -102,7 +105,7 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 
 **Not owed at P1:** the rows below, the visual baselines, the documentation beyond the stories, forced colors, the restoring of a value, and the suites that list elements.
 
-**What the owner evaluates:** on a phone, a fling and the end of a list; 120px against 200px; ArrowUp as _previous_ for a weight; Enter as the way to type; a page whose field takes the wheel; and the attributes. The implementer stops at P1.
+**What the owner evaluates:** on a phone, a fling and the end of a list; 120px against 200px; ArrowUp as _previous_ for a weight; Enter as the way to type, and Escape as the way back; a page whose field takes the wheel; and the attributes. The implementer stops at P1.
 
 ## Required properties and their witnesses
 
@@ -116,7 +119,7 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 | S4 | **How a number is drawn** (4). `mindigits`, 2.0 between 1.9 and 2.1, and the separator of the nearest `lang` across a shadow root | A browser row |
 | S5 | **The mode** (5). A write changes it and keeps the value. `focus()` after it, in the same task, focuses the new control. No act of the user writes the attribute | Browser rows with real input |
 | S6 | **Typing** (7). A list from 1 to 12, one from 50 to 250, one in steps of 10, a decimal with a comma and with a point, and a negative number: the refused character, the value while the text is only a start, and the text after the focus leaves | Browser rows with real keys |
-| S7 | **Keyboard** (8). Each key of property 8 in both kinds of list and both directions of text. Enter and Space open the typing, and Enter and the loss of focus end it | Browser rows with real keys |
+| S7 | **Keyboard** (8). Each key of property 8 in both kinds of list and both directions of text. Enter and Space open the typing, and Enter and the loss of focus end it. Escape ends it with the value from before it, also inside an open modal dialog, which stays open and closes on the next Escape. In `input`, the first Escape closes the dialog | Browser rows with real keys |
 | S8 | **The accessible control** (9). One slider with its value and bounds, then one text field. Its name from each source and in their order, its description and its value's text | Browser rows, and the tree for the roles |
 | S9 | **The events** (11). A wheel, a key, a press, an adjustment and typed digits fire `input` with the new value and then `change`. A long movement of the wheel fires one `change`. A page's write, the first drawing, and a field that is hidden and shown fire neither | Browser rows with real input. It fails if `change` is `scrollend` alone |
 | S10 | **The form** (10). The submitted text with `mindigits` and in a language with a comma, a disabled fieldset, the reset, the restored value and one entered before the script | Browser rows, and the suites that list form controls |
@@ -124,7 +127,7 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 | S12 | **The looks.** Each token in the eight states of the page, and the error | Spec rows |
 | S13 | **Reduced motion and forced colors.** The field's own scrolling and the growth of the value take no time. The field has an edge, and the typed one in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
 
-**Mutations for the implementer's report:** the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), and the refusal by the range of numbers alone (S6).
+**Mutations for the implementer's report:** the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), and the refusal by the range of numbers alone (S6).
 
 **Visual rows,** drafted: the three sizes; the first value of a list; the typed field; a disabled field in both modes; an error; keyboard focus in both modes; a high field; forced colors. The pull request opens with `record-baselines`.
 
@@ -132,14 +135,14 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 
 After P1's checkpoint and the amendment, the branch merges `main` with the units that production waits for. Then:
 
-1. `src/scroll-field/`: the element, its template and styles, and its hooks in `hooks/`.
+1. `src/scroll-field/`: the element, its template and styles, and its hooks in `hooks/`. The scrolling hook moves to a shared place when the second element (#957) uses it, and not before.
 2. `files.json`, `react.ts` and the exports through the usual build.
 3. The rows, the visual rows, and the suites that list elements.
 4. **`scroll-field.mdx`:** when to use a slider, a text field or a time picker instead; the page's button and its two lines of code; several fields with labels; the unit in the name or in `aria-valuetext`; `error` with the page's message; long lists and `step`; the width and the height; and the known limits.
 5. `architecture.md`: the controlled principle's paragraph names the scroll field, and so do the category _Native control_ and the list of components. `RD-125`'s list of exceptions gets the language, if Q5 is (a).
 6. A report here, and `RD-225`'s status sentence once the pull request has its number.
 
-**The implementer stops and returns to the architect if** a list that ends can't rest on its last value in an engine, one movement can't be told from two, or the time picker's stand-in needs something of the field's shadow tree.
+**The implementer stops and returns to the architect if** a list that ends can't rest on its last value in an engine, one movement can't be told from two, an engine closes the dialog on a prevented Escape, the scrolling hook needs to know a number, or the time picker's stand-in needs something of the field's shadow tree.
 
 ## With the time pickers (#939)
 
@@ -156,6 +159,8 @@ Material's pictures have a field for the unit beside the number, F or C, and a l
 - **(a) Recommended: numbers now, and words as a second element later,** which shares the code and has a planning item of its own. A field of numbers has `min`, `max` and `step`, and its value is a number. A field of words has a list of options in the page, and its value is a text, like a select's. Until then a page chooses the unit with a select or a button group, which Material suggests beside scroll fields. The cost: the pictures with a unit or with ISO values can't be built exactly yet.
 - **(b) Both elements in this unit.** The whole page of Material is covered at once. The time pickers wait longer, and they don't need words.
 - **(c) One element for both.** One name to learn. Its value would be a number in one page and a text in another, and half of its attributes would have no meaning in each.
+
+**Answer, 2026-12-22: (a),** with Mx Architect Explainer, and relayed by the coordinator. The second element is #957, and values at uneven distances are its too.
 
 ### Q2 — Does the field keep the number that the user chose?
 
