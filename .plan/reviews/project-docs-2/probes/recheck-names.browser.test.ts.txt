@@ -1,0 +1,93 @@
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/badge/badge.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/card/card.ts';
+import '../src/card/link-card.ts';
+import '../src/card/button-card.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/dialog/dialog.ts';
+import '../src/divider/divider.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/icon/icon.ts';
+import '../src/loading-indicator/loading-indicator.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
+import '../src/progress-indicator/linear-progress-indicator.ts';
+import '../src/progress-indicator/circular-progress-indicator.ts';
+import '../src/list/list.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/sortable-list.ts';
+import '../src/radio/radio.ts';
+import '../src/search/search-bar.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/switch/switch.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/top-app-bar/top-app-bar.ts';
+import { nextFrame } from './browser.ts';
+const TAGS = ["mx-badge","mx-button-group","mx-connected-button-group","mx-button","mx-icon-button","mx-link-button","mx-link-icon-button","mx-split-button","mx-switch-button","mx-switch-icon-button","mx-button-card","mx-card","mx-link-card","mx-checkbox","mx-assist-chip","mx-chip-set","mx-filter-chip","mx-input-chip","mx-suggestion-chip","mx-dialog","mx-divider","mx-fab","mx-link-fab","mx-icon","mx-list-button-item","mx-list-item","mx-list-link-item","mx-list","mx-sortable-list","mx-loading-indicator","mx-menu-item","mx-menu","mx-navigation-bar","mx-navigation-item","mx-navigation-rail","mx-linear-progress-indicator","mx-radio","mx-search-bar","mx-search-view","mx-option","mx-select","mx-slider","mx-snackbar","mx-switch","mx-link-tab","mx-link-tabs","mx-tab-panel","mx-tab","mx-tabs","mx-multiline-text-field","mx-text-field","mx-docked-toolbar","mx-floating-toolbar","mx-rich-tooltip","mx-tooltip","mx-top-app-bar","mx-circular-progress-indicator"];
+const flat = (n: any, d = 0): string => `${' '.repeat(d)}${n.role} "${n.name}" desc="${n.description ?? ''}"\n` + n.children.map((c: any) => flat(c, d + 1)).join('');
+const named = (n: any, name: string): string[] => [...(n.name === name ? [n.role] : []), ...n.children.flatMap((c: any) => named(c, name))];
+const read = async (html: string, act?: (w: HTMLElement) => void) => {
+  const w = document.createElement('div'); w.id = 'wrap'; w.setAttribute('role', 'group'); w.innerHTML = html; document.body.append(w);
+  await nextFrame(); act?.(w); await nextFrame(); await nextFrame(); await nextFrame();
+  const t = await commands.readAccessibilityTree('#wrap'); w.remove(); return t as any;
+};
+it('recheck', async () => {
+  let out = '# aria-label="OWN" on the host of each element: the roles of the nodes of that name, and the elements of the shadow tree that have the attribute\n';
+  for (const t of TAGS) {
+    let copies = '';
+    const open = (w: HTMLElement) => { const e = w.querySelector(t) as any; if (['mx-dialog', 'mx-search-view', 'mx-snackbar', 'mx-menu'].includes(t)) { try { (e.show ?? e.showModal ?? e.showPopover).call(e); } catch (x) { copies += 'open failed: ' + x; } }
+      copies += [...e.shadowRoot.querySelectorAll('[aria-label="OWN"]')].map((x: any) => x.localName + '.' + x.className).join(); };
+    const html = t === 'mx-tab-panel' ? '<mx-tabs><mx-tab slot="tab">T</mx-tab><mx-tab-panel aria-label="OWN">P</mx-tab-panel></mx-tabs>' : '<' + t + ' aria-label="OWN" href="#">Txt</' + t + '>';
+    try { const tree = await read(html, open); out += t + ' | ' + named(tree, 'OWN').join(', ') + ' | copies=' + copies + '\n'; } catch (x) { out += t + ' | ERROR ' + x + '\n'; }
+  }
+  const S = '<span slot="supporting-text">TIP</span>';
+  const cases: Record<string, string> = {
+    'select alone': '<mx-select><span slot="label">L</span><span slot="support">SUP</span><mx-option>A</mx-option></mx-select>',
+    'select in tooltip': '<mx-tooltip><mx-select><span slot="label">L</span><span slot="support">SUP</span><mx-option>A</mx-option></mx-select>' + S + '</mx-tooltip>',
+    'multiline in tooltip': '<mx-tooltip><mx-multiline-text-field><span slot="label">L</span><span slot="support">SUP</span></mx-multiline-text-field>' + S + '</mx-tooltip>',
+    'filter chip in tooltip': '<mx-tooltip><mx-filter-chip>C</mx-filter-chip>' + S + '</mx-tooltip>',
+    'suggestion chip in tooltip': '<mx-tooltip><mx-suggestion-chip>C</mx-suggestion-chip>' + S + '</mx-tooltip>',
+    'menu item, slots in reverse order, icon and image in lead': '<div role="menu"><mx-menu-item><span slot="trail">TRAIL</span><span slot="support">SUPPORT</span>LABEL<mx-icon slot="lead">star</mx-icon></mx-menu-item><mx-menu-item><img slot="lead" alt="PIC">LABEL</mx-menu-item></div>',
+    'option, every slot': '<div role="listbox"><mx-option><mx-icon slot="lead">star</mx-icon>LABEL<span slot="support">SUPPORT</span><span slot="trail">TRAIL</span></mx-option></div>',
+    'search bar': '<mx-search-bar><mx-icon slot="lead">search</mx-icon>Hint<span slot="trail">KEY</span></mx-search-bar><mx-search-bar>Hint<span slot="trail" aria-hidden="true">KEY</span></mx-search-bar>',
+    'fab': '<span id="z">ZZ</span><mx-fab aria-labelledby="z"><mx-icon slot="icon">add</mx-icon></mx-fab><mx-fab><mx-icon slot="icon">add</mx-icon></mx-fab><mx-fab><mx-icon slot="icon" role="img" aria-label="Compose">edit</mx-icon></mx-fab>',
+    'groups': '<span id="z">ZZ</span><mx-button-group><mx-button>A</mx-button></mx-button-group><mx-connected-button-group aria-labelledby="z"><mx-button>A</mx-button></mx-connected-button-group><mx-connected-button-group aria-label="CG"><mx-button>A</mx-button></mx-connected-button-group>',
+  };
+  for (const [k, h] of Object.entries(cases)) out += '## ' + k + '\n' + flat(await read(h));
+  await commands.writeFile('./zz-947-recheck.txt', out);
+});

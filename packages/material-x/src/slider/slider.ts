@@ -141,6 +141,9 @@ const UNMIRRORED_ARIA: readonly string[] = [
  *
  * @csspart impl - Internal native range input. It is transparent.
  *
+ * @cssstate focus-visible - The native range input matches `:focus-visible`, which
+ * the element itself never does.
+ *
  * @cssprop --md-slider-active-track-color - Overrides the active track's
  *   color.
  * @cssprop --md-slider-inactive-track-color - Overrides the inactive track's

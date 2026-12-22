@@ -2,22 +2,6 @@ import { defineConfig, globalIgnores, type Config } from 'eslint/config';
 import oxlint from 'eslint-plugin-oxlint';
 import base from './eslint.base.config.ts';
 
-/**
- * A class member that follows a `this: void` overload and is neither another
- * `this: void` overload nor an implementation with `@bind`: the overload says
- * that the method works detached, and only `@bind` on the implementation right
- * below it makes that true (`repo:RD-150` property 4). Another overload, an
- * implementation without the decorator, or another member between the overload
- * and its implementation is reported. A configuration that sets `no-restricted-syntax`
- * for some files replaces this list for them, so it includes this entry.
- */
-export const bindOverloadRestriction = {
-  selector:
-    "MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition:not(MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'], MethodDefinition[value.type='FunctionExpression']:has(> Decorator[expression.name='bind']))",
-  message:
-    'The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).',
-} as const;
-
 const config: readonly Config[] = defineConfig(
   ...base,
   ...oxlint.buildFromOxlintConfigFile('./.oxlintrc.json'),
@@ -46,12 +30,11 @@ const config: readonly Config[] = defineConfig(
       // oxlint runs `typescript/unbound-method`, the one form of the check
       // (`repo:RD-150`).
       '@typescript-eslint/unbound-method': 'off',
-    },
-  },
-  {
-    files: ['**/*.{ts,tsx,mts,cts}'],
-    rules: {
-      'no-restricted-syntax': ['error', bindOverloadRestriction],
+      // `eslint-config-vaadin` refuses `for…in`, labels and `with` through this
+      // rule. The repository allows `for…in` (`repo:RD-216`), and oxlint's
+      // `no-labels` and `no-with` refuse the other two. The repository's own
+      // rules on syntax are in `packages/oxlint-plugin` (`repo:RD-209`).
+      'no-restricted-syntax': 'off',
     },
   },
 );

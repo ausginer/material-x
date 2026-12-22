@@ -24,7 +24,6 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -137,13 +136,9 @@ export function useButtonCore(
  * target's `tabindex`. The button is in the tab order again when it leaves
  * that parent.
  *
- * The `focus-visible` custom state follows the target's `:focus-visible`,
- * which the host never matches, so that a group's styles can read it.
- *
  * The button's press moves the target's `--_press`, because the host has no
  * box (`repo:RD-156`, `repo:RD-168` property 2). It ends when the button is
- * disabled, and the group that holds the button takes it through the button's
- * membership.
+ * disabled, and the button reports it to the group that holds it.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -162,7 +157,6 @@ export function useButtonBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
-  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 
@@ -176,7 +170,7 @@ export function useButtonBehavior(
     target,
     target,
     () => isDisabled,
-    (pressed) => member.press(pressed),
+    (pressed) => setPressed(pressed),
   );
 
   const updateDisabled = () => {
@@ -196,8 +190,9 @@ export function useButtonBehavior(
     updateDisabled();
   });
 
-  const member = useGroupMember(
+  const setPressed = useGroupMember(
     host,
+    target,
     (disabled) => {
       isGroupDisabled = disabled;
       updateDisabled();
@@ -205,16 +200,4 @@ export function useButtonBehavior(
     setTabStop,
     onGroupValue,
   );
-
-  // After a pointer press, a key can make the focused control match
-  // `:focus-visible` without a `focusin`. In a `keydown`, the control already
-  // matches as the key makes it, and a listener of the host's ancestors runs
-  // after this one.
-  const updateFocusVisible = () => {
-    toggleState(innards, 'focus-visible', target.matches(':focus-visible'));
-  };
-
-  host.addEventListener('focusin', updateFocusVisible);
-  host.addEventListener('focusout', updateFocusVisible);
-  host.addEventListener('keydown', updateFocusVisible);
 }

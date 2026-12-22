@@ -4,8 +4,6 @@ import {
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import '../icon/icon.ts';
-import { withParts } from '@ydinjs/core/parts.js';
-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
 
@@ -68,6 +66,9 @@ export type {
  * @csspart support - Supporting text presenter container.
  * @csspart counter - Counter presenter container.
  *
+ * @cssstate focus-visible - The native input matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-text-field-container-height - Overrides field height.
  * @cssprop --md-text-field-input-line-height - Overrides input line height.
  * @cssprop --md-text-field-container-padding-inline - Overrides horizontal
@@ -91,7 +92,6 @@ export type {
  * @event input - Fired when the input value changes.
  * @event change - Fired when value is committed.
  */
-@withParts($notchedOutline)
 export default class TextField extends TextFieldCore {
   static override formAssociated = true;
 

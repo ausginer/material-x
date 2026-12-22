@@ -3,18 +3,16 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Selectable,
   SelectableProps,
 } from '@ydinjs/core/traits/selectable.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import template from './tab.tpl.html' with { type: 'html' };
 import { useTabBehavior, useTabCore } from './TabCore.ts';
-import { tabParts } from './utils.ts';
+import { tabContext } from './utils.ts';
 
 export type TabProperties = SelectableProps;
 export type TabEvents = EmptyObject;
@@ -47,8 +45,10 @@ const TabConstructor: Composed<
  * the label.
  *
  * @csspart impl - The native button.
+ *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
  */
-@withParts($ripple)
 export default class Tab extends TabConstructor {
   constructor() {
     super();
@@ -56,21 +56,20 @@ export default class Tab extends TabConstructor {
     const root = useTabCore(this, template);
     const button = root.querySelector<HTMLButtonElement>('.host')!;
 
-    const part = useTabBehavior(
+    useTabBehavior(
       this,
       button,
       root.querySelector<HTMLElement>('.indicator')!,
       root.querySelector<HTMLElement>('.ripple')!,
       root.querySelectorAll('slot'),
-      tabParts,
+      tabContext,
       (selected) => {
         setOwnARIA(button, 'aria-selected', String(selected));
       },
+      (panel) => {
+        button.ariaControlsElements = panel ? [panel] : null;
+      },
     );
-
-    part.setPanel = (panel) => {
-      button.ariaControlsElements = panel ? [panel] : null;
-    };
   }
 }
 

@@ -1,5 +1,4 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -22,8 +21,7 @@ const HIDE_DELAY = 1500;
  * order, and the slots of the actions.
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
- * at once when the anchor takes focus and its native element, or the anchor
- * when it registers none, matches `:focus-visible`, or in a task after another
+ * at once when the anchor takes a visible focus, or in a task after another
  * popover's opening or closing gave the anchor that focus, and 500 ms into a
  * touch held on the anchor. That touch's `touchend` is cancelled, so its
  * release neither clicks the anchor nor closes the tooltip. It hides 1500 ms
@@ -194,9 +192,9 @@ export function useTooltipBehavior(
       update();
     }
   });
-  // The anchor's focus shows the tooltip when its native element, which a
-  // host without a box registers because the host never matches it, or the
-  // anchor matches `:focus-visible`. Focus in the tooltip keeps it open.
+  // The anchor's focus shows the tooltip when it is visible. A component that
+  // takes focus through its shadow tree never matches `:focus-visible` and has
+  // the custom state in its place. Focus in the tooltip keeps it open.
   host.addEventListener('focusin', ({ target }) => {
     if (!isTransient()) {
       return;
@@ -204,7 +202,7 @@ export function useTooltipBehavior(
 
     focused =
       !isInAnchor(target) ||
-      (nativeElements.get(anchor!) ?? anchor!).matches(':focus-visible');
+      anchor!.matches(':is(:focus-visible, :state(focus-visible))');
     update();
 
     if (focused) {

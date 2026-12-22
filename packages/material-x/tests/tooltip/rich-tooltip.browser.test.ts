@@ -8,6 +8,7 @@ import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/menu/menu.ts';
 import '../../src/menu/menu-item.ts';
 import { nextFrame, pressFocuses, slotChanged } from '../browser.ts';
+import { PRESSABLE, SELF_FOCUSED, TEXT_FIELDS } from '../focusable.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
@@ -336,6 +337,18 @@ describe('mx-rich-tooltip, persistent (T12)', () => {
 
     expect([before, host.open]).toEqual([true, true]);
   });
+});
+
+describe('mx-rich-tooltip around each focusable element (#902)', () => {
+  it.each([...SELF_FOCUSED, ...PRESSABLE, ...TEXT_FIELDS])(
+    'should show on a real Tab onto %s',
+    async (_, anchor) => {
+      const host = await createRichTooltip({ anchor });
+      await tabOnto(host);
+
+      expect(host.open).toBe(true);
+    },
+  );
 });
 
 describe('mx-rich-tooltip focus order (T14)', () => {

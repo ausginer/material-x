@@ -1,5 +1,3 @@
-import { withParts } from '@ydinjs/core/parts.js';
-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import multilineTextFieldTemplate from './multiline-text-field.tpl.html' with { type: 'html' };
 import multilineStyles from './styles/multiline/main.css.ts' with { type: 'css' };
 import { TextFieldCore } from './TextFieldCore.ts';
@@ -60,6 +58,9 @@ export type {
  * @csspart support - Supporting text presenter container.
  * @csspart counter - Counter presenter container.
  *
+ * @cssstate focus-visible - The native textarea matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-text-field-container-height - Overrides field height. Above
  * the container height token, 56px, the label, the first line and the icons
  * stay where they are at that height, and the rest of the height is below
@@ -86,7 +87,6 @@ export type {
  * @event input - Fired when the textarea value changes.
  * @event change - Fired when value is committed.
  */
-@withParts($notchedOutline)
 export default class MultilineTextField extends TextFieldCore {
   static override formAssociated = true;
 

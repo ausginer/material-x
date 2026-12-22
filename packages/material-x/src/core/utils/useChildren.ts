@@ -1,42 +1,50 @@
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
-import type { Holder } from './Holder.ts';
+import type { ChildContext, ChildLink } from './useChildContext.ts';
 import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
 
-/** What a parent does with its children, each with its receiver. */
-export type ChildrenCallbacks<
-  T,
+/** What a parent does when its children change. */
+export type ChildrenCallbacks<C extends ControlledElement = ControlledElement> =
+  Readonly<{
+    /**
+     * Runs after each read, with the children in their slot's order. The array
+     * is the parent's own: until the next read or release replaces it, each
+     * join by announcement appends the joined child to it. A holder that
+     * compares it with a later array, or gives it to code that needs it
+     * unchanged, copies it.
+     */
+    update?: (children: readonly C[]) => void;
+    /**
+     * Runs after a child that announced its connection joins after the last
+     * child, with that child. `update` runs at the read that the join queues.
+     */
+    append?: (child: C) => void;
+    /** Runs when a child reports a change. */
+    change?: (child: C) => void;
+  }>;
+
+/** A parent's children, and what it gives them. */
+export type Children<
+  V extends object,
+  A extends object,
   C extends ControlledElement = ControlledElement,
 > = Readonly<{
-  /** Gives the parent's values to an element that became a child. */
-  join?: (child: C, receiver: T) => void;
-  /** Takes back the parent's values from an element that stopped being one. */
-  leave?: (child: C, receiver: T) => void;
+  /** The children, in their slot's order. The array is the parent's own. */
+  get: () => readonly C[];
+  /** Gives values to every child, and to each child that joins later. */
+  give: (values: Partial<V>) => void;
   /**
-   * Runs after each read, with the children in their slot's order. The array
-   * is the parent's own: until the next read or release replaces it, each join
-   * by announcement appends the joined child to it. A holder that compares it
-   * with a later array, or gives it to code that needs it unchanged, copies it.
+   * Gives values to one child, if the parent holds it. An element that the
+   * parent doesn't hold yet, or that another parent holds since, gets nothing.
    */
-  update?: (children: readonly C[]) => void;
-  /**
-   * Runs after a child that announced its connection joins after the last
-   * child, with that child. `update` runs at the read that the join queues.
-   */
-  append?: (child: C) => void;
+  giveTo: (child: C, values: Partial<V>) => void;
+  /** The actions of one child. */
+  actionsOf: (child: C) => A;
 }>;
 
 /**
- * The part of a child's accessor that keeps the release of the parent that
- * holds the child.
- *
- * @internal
- */
-export type Held = Readonly<{ holder: Holder }>;
-
-/**
  * Finds a parent's children among the elements assigned to `slot`: those that
- * have a receiver in `receivers`, which a child of the same copy of the package
+ * have a link in `context`, which a child of the same copy of the package
  * registers at construction. Every other assigned element is slotted content,
  * and the parent gives it nothing.
  *
@@ -59,21 +67,23 @@ export type Held = Readonly<{ holder: Holder }>;
  * at a time: a join first runs the release of the parent that holds the
  * child, which takes the child out of that parent's children, takes back its
  * values and runs its `update`. So a parent's children are always the
- * elements it holds.
+ * elements it holds. A child that leaves or that another parent takes loses
+ * every value of this one, so a parent has nothing to clean up on it.
  *
  * @internal
- * @returns The children, in their slot's order. The array is the parent's
- * own, as `update` receives it.
  */
 export function useChildren<
-  T extends Held,
+  V extends object,
+  A extends object,
   C extends ControlledElement = ControlledElement,
 >(
   host: ControlledElement,
   slot: HTMLSlotElement,
-  receivers: WeakMap<Element, T>,
-  { join, leave, update, append }: ChildrenCallbacks<T, C>,
-): () => readonly C[] {
+  context: ChildContext<V, A>,
+  { update, append, change }: ChildrenCallbacks<C> = {},
+): Children<V, A, C> {
+  // The values that every child has.
+  const shared: Partial<V> = {};
   let children: C[] = [];
   // The children as a set, so a join and a read find a child in constant time.
   let held = new Set<C>();
@@ -82,40 +92,40 @@ export function useChildren<
 
   // The release that another parent's join runs.
   const release = (child: C): void => {
-    const part = receivers.get(child)!;
     held.delete(child);
     children = children.filter((element) => element !== child);
-    leave?.(child, part);
+    context.get(child)!.withdraw();
     update?.(children);
   };
 
-  const hold = (child: C, part: T): void => {
-    part.holder.hold(() => {
+  const hold = (child: C, link: ChildLink<V, A>): void => {
+    link.holder.hold(() => {
       release(child);
     });
-    join?.(child, part);
+    link.give(shared);
+    link.onChange = () => change?.(child);
   };
 
   const read = (): void => {
     queued = false;
 
-    // Only an element of class `C` registers in `receivers`.
+    // Only an element of class `C` registers in `context`.
     const next = slot
       .assignedElements()
-      .filter((element): element is C => receivers.has(element));
+      .filter((element): element is C => context.has(element));
     const kept = new Set(next);
 
     for (const child of children) {
       if (!kept.has(child)) {
-        const part = receivers.get(child)!;
-        part.holder.free();
-        leave?.(child, part);
+        const link = context.get(child)!;
+        link.holder.free();
+        link.withdraw();
       }
     }
 
     for (const child of next) {
       if (!held.has(child)) {
-        hold(child, receivers.get(child)!);
+        hold(child, context.get(child)!);
       }
     }
 
@@ -131,9 +141,9 @@ export function useChildren<
     CHILD_CONNECTED,
     (event) => {
       const child = event.target as C;
-      const part = receivers.get(child);
+      const link = context.get(child);
 
-      if (!part || held.has(child) || child.assignedSlot !== slot) {
+      if (!link || held.has(child) || child.assignedSlot !== slot) {
         return;
       }
 
@@ -149,7 +159,7 @@ export function useChildren<
         return;
       }
 
-      hold(child, part);
+      hold(child, link);
       children.push(child);
       held.add(child);
       append?.(child);
@@ -169,5 +179,22 @@ export function useChildren<
   slot.addEventListener('slotchange', read);
   useConnected(host, read);
 
-  return () => children;
+  const giveTo = (child: C, values: Partial<V>): void => {
+    if (held.has(child)) {
+      context.get(child)!.give(values);
+    }
+  };
+
+  return {
+    get: () => children,
+    give(values) {
+      Object.assign(shared, values);
+
+      for (const child of children) {
+        giveTo(child, values);
+      }
+    },
+    giveTo,
+    actionsOf: (child) => context.get(child)!.actions,
+  };
 }

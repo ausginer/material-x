@@ -114,6 +114,9 @@ const SearchViewConstructor: Composed<
  * @csspart impl - The native dialog element.
  * @csspart field - The search field.
  *
+ * @cssstate focus-visible - The search field matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event close - Fired each time the view closes.
  * @event input - Fired as the user types in the field.
  */

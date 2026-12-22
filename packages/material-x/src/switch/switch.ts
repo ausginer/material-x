@@ -2,11 +2,10 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
 import { usePress } from '../core/animations/press/press.ts';
-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreProps,
   type CheckableCoreTraits,
@@ -93,7 +92,6 @@ const SwitchConstructor: Composed<
  * @event invalid - Fired at the switch when a validity check finds it
  *   invalid. It doesn't bubble and is cancelable.
  */
-@withParts($ripple)
 export default class Switch extends SwitchConstructor {
   static override formAssociated = true;
 

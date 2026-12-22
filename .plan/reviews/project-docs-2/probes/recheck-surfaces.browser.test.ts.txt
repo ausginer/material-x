@@ -1,0 +1,26 @@
+import { it } from 'vitest';
+import { cdp, commands } from 'vitest/browser';
+import '../src/dialog/dialog.ts';
+import '../src/search/search-view.ts';
+import '../src/button/button.ts';
+import { nextFrame } from './browser.ts';
+const flat = (n: any, d = 0): string => n == null ? 'null\n' : `${' '.repeat(d)}${n.role} "${n.name}" desc="${n.description ?? ''}"\n` + n.children.map((c: any) => flat(c, d + 1)).join('');
+it('surfaces', async () => {
+  let out = '';
+  for (const [k, h] of Object.entries({
+    dialog: '<mx-dialog aria-label="OWN">Text<mx-button slot="actions">OK</mx-button></mx-dialog>',
+    'search view': '<mx-search-view aria-label="OWN">Text</mx-search-view>',
+    'search view docked': '<mx-search-view layout="docked" aria-label="OWN">Text</mx-search-view>',
+  })) for (const open of [false, true]) {
+    document.body.innerHTML = '<div id="wrap" role="group">' + h + '</div>';
+    const e = document.querySelector('#wrap')!.firstElementChild as any; await nextFrame();
+    let err = '';
+    if (open) { try { e.showModal(); } catch (x) { err = String(x); } await new Promise((r) => setTimeout(r, 700)); }
+    out += '## ' + k + ' open=' + open + ' native open=' + e.shadowRoot.querySelector('dialog').open + ' modal=' + e.shadowRoot.querySelector('dialog').matches(':modal') + ' ' + err + '\n';
+    { const c = cdp() as any; const { frameTree } = await c.send('Page.getFrameTree'); const all = (f: any): any[] => [f.frame, ...(f.childFrames ?? []).flatMap(all)];
+      for (const f of all(frameTree)) { try { const { nodes } = await c.send('Accessibility.getFullAXTree', { frameId: f.id }); const hit = nodes.filter((n: any) => !n.ignored && n.name?.value === 'OWN'); if (hit.length || f.url === location.href) out += 'full tree: ' + nodes.length + ' nodes; named OWN: ' + hit.map((n: any) => n.role?.value).join(', ') + '\n'; } catch (x) { out += 'cdp ' + x + '\n'; } } }
+    for (const s of ['#wrap']) { try { out += s + ':\n' + flat(await commands.readAccessibilityTree(s)); } catch (x) { out += s + ' ERR ' + x + '\n'; } }
+    try { e.close?.(); } catch {}
+  }
+  await commands.writeFile('./zz-947-surfaces.txt', out);
+});

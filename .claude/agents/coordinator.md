@@ -45,10 +45,11 @@ What `status` prints isn't in the note: a pull request's head, `verify`, conflic
 
 ## The coordinator's command
 
-`.scripts/coordinator.sh` edits your two files (`edit`), reads the open pull requests and the slots (`status`), and waits for the next change of a pull request (`wait`). It reports facts, and you decide. Without an argument it prints its interface. Four facts for a script that calls it:
+`.scripts/coordinator.sh` edits your two files (`edit`), reads the open pull requests and the slots (`status`), waits for the next change of a pull request (`wait`), and arms the pull requests that you name (`arm`). You decide what to do and which ones to arm. Without an argument it prints its interface. Five facts for a script that calls it:
 
 - **One call takes many operations,** as one JSON argument: `${c} edit ${JSON.stringify([…])}`. One script can edit, read `status` and start `wait`. Each prints one line of JSON.
 - **A batch of `edit` is all or nothing, across both files.** On exit 64 nothing has changed, and the error names each operation that failed: correct the batch and send it whole. The result's `previous` has what each `replace` and `remove` took away. Read it, because the owner may have written into the entry.
+- **Arm with `arm`,** several pull requests in one call and with `.nothrow()`, because a refusal exits 1 with its reasons in the JSON. It checks what a script can decide and writes the audit comment. [`coordinator.md` §Arm with the command](../../.agents/docs/coordinator.md#arm-with-the-command) says what you check first, and which two cases you arm by hand.
 - **Run `wait` in the background, one at a time,** such as with `.timeout(5000)`. It ends with a numbered report. Act on the report or write what it asks for in the note, and then start `wait <report>`, which confirms it. An unconfirmed report is printed again at once.
 - **Read the first line of a background task's file,** `JSON.parse((await file(path).lines())[0])`, because the harness adds its own lines after it.
 
