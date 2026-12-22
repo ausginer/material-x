@@ -1,6 +1,6 @@
 # `mx-time-picker` and `mx-modal-time-picker` — plan
 
-**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. P1 is built and waits for the owner's evaluation ([report](prototype-p1.md)). One question is open, on the kind of component ([Q6](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md#the-owners-questions) of the scroll field's plan).** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with the owner's answers of 2026-12-22 and a prototype checkpoint before the production design. P1 is built and waits for the owner's evaluation ([report](prototype-p1.md)). No question is open: the owner answered the one on the kind of component on 2026-12-22 (`RD-219` property 16).** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
 **What comes next:** the owner said on 2026-12-22, after he looked at P1, that Material's scroll field has to be a component of its own and that the time pickers are built on it. So the scroll field (#956, [`repo:RD-225`](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/decisions/RD-225.md), [plan](https://github.com/ausginer/material-x/blob/material-x/scroll-field-1/.plan/scroll-field-1/scroll-field-plan.md)) comes first, with a prototype of its own, and `RD-219`'s second amendment says what changes here. The rest of the owner's evaluation of P1 is still to come. The architect then amends `RD-219` and this plan again, and the implementer builds the production elements. **Production starts after** the scroll field, which itself waits for units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1's fields aren't repaired: their hooks move to the scroll field's prototype.
 
@@ -33,7 +33,7 @@
 |  | `mx-time-picker` | `mx-modal-time-picker` |
 | --- | --- | --- |
 | Entry | `time-picker/time-picker` | `time-picker/modal-time-picker` |
-| Category | Open (`RD-219` property 16) | Native container, a `<dialog>` |
+| Category | Composite, whose host is its box (`repo:RD-226`) | Native container, a `<dialog>` |
 | Attributes | `value`, `mode="scroll\|input"`, `hourcycle="auto\|h12\|h23"`, `inputlabel`, `pickerlabel`, `name`, `disabled`, `error` | `value`, `mode="dial\|scroll\|input"`, `hourcycle`, `orientation="auto\|vertical\|horizontal"`, `inputlabel`, `pickerlabel` |
 | Read too | The nearest `lang`, and the host's `aria-label` and `aria-labelledby` | The nearest `lang`, and the host's `aria-label` |
 | Properties | Each attribute's, and `Validatable`'s | Each attribute's, `open` (read-only) and `returnValue` |
