@@ -8,7 +8,12 @@ import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/list.ts';
 import { ReorderEvent } from '../../src/list/sortable-list.ts';
-import { nextFrame, resolveComputed, whenFontsReady } from '../browser.ts';
+import {
+  nextFrame,
+  resolveComputed,
+  slotChanged,
+  whenFontsReady,
+} from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 
 type ListTag = 'mx-list' | 'mx-sortable-list';
@@ -2675,8 +2680,12 @@ describe('mx-sortable-list when other items change during the commit wait', () =
     item.focus();
 
     await userEvent.keyboard('{ArrowDown}');
+    // An item that is out of the list has no drag state while its drag waits.
     await expect
-      .poll(() => isDragged(item), { interval: 10, timeout: 2000 })
+      .poll(() => !item.isConnected || isDragged(item), {
+        interval: 10,
+        timeout: 2000,
+      })
       .toBe(false);
     const early = performance.now() - proposed < 400;
     return [announcementOf(list), early];
@@ -2699,6 +2708,41 @@ describe('mx-sortable-list when other items change during the commit wait', () =
       expect(early).toBe(row.early);
     },
   );
+});
+
+// `repo:RD-204` property 9.
+describe('an item that leaves mx-sortable-list while its drag waits for the commit', () => {
+  it('should have no drag state out of the list, and have it again after its return', async () => {
+    const [list, items] = await createList(['A', 'B', 'C', 'D']);
+    const [, b, c] = items;
+    b!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const before = isDragged(b!);
+
+    b!.remove();
+    await slotChanged();
+    const out = isDragged(b!);
+    // Its old place, which doesn't end the wait.
+    list.insertBefore(b!, c!);
+    await slotChanged();
+    const returned = isDragged(b!);
+    await expect.poll(() => isDragged(b!), { timeout: 2000 }).toBe(false);
+
+    expect([before, out, returned]).toEqual([true, false, true]);
+  });
+
+  it('should have no drag state in another list', async () => {
+    const [, [, b]] = await createList(['A', 'B', 'C']);
+    const [second] = await createList(['Z']);
+    b!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const before = isDragged(b!);
+
+    second.append(b!);
+    await slotChanged();
+
+    expect([before, isDragged(b!)]).toEqual([true, false]);
+  });
 });
 
 describe('mx-sortable-list scrollable overflow', () => {

@@ -3,8 +3,6 @@ import {
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { Spring } from '@ydinjs/core/utils/spring.js';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -19,14 +17,6 @@ import standardStyles from './styles/standard/main.css.ts' with { type: 'css' };
 export type ButtonGroupProperties = ButtonGroupCoreProps;
 export type ButtonGroupEvents = ButtonGroupCoreEvents;
 export type ButtonGroupCSSProperties = ButtonGroupCoreCSSProperties;
-
-/** A member's springs of its neighbours' presses, and their targets. */
-type Squeeze = {
-  readonly before: Spring;
-  readonly after: Spring;
-  isBefore: boolean;
-  isAfter: boolean;
-};
 
 const ButtonGroupConstructor: Composed<
   ControlledElementConstructor,
@@ -64,97 +54,25 @@ export default class ButtonGroup extends ButtonGroupConstructor {
       [standardStyles],
     );
 
-    // Each member's press, and the presses that its neighbours give it, as
-    // its `--_squeeze-before` and `--_squeeze-after` springs move them
-    // (`repo:RD-156` property 5). The springs move the member's native
-    // element, which has a box where the member's host has none
-    // (`repo:RD-168` property 3).
-    const pressed = new Set<ControlledElement>();
-    const squeezes = new Map<ControlledElement, Squeeze>();
+    // Tells each member whether its neighbours are pressed, and the member
+    // moves its own sides (`repo:RD-156` property 5).
+    const settle = () => {
+      const current = members.get();
+      const isPressed = (index: number) =>
+        !!current[index] && members.actionsOf(current[index]).isPressed();
 
-    const squeeze = (member: ControlledElement): Squeeze => {
-      let entry = squeezes.get(member);
-
-      if (!entry) {
-        const element = nativeElements.get(member)!;
-        entry = {
-          before: new Spring(
-            element,
-            '--_squeeze-before',
-            '--_press-stiffness',
-            '--_press-damping',
-          ),
-          after: new Spring(
-            element,
-            '--_squeeze-after',
-            '--_press-stiffness',
-            '--_press-damping',
-          ),
-          isBefore: false,
-          isAfter: false,
-        };
-        squeezes.set(member, entry);
-      }
-
-      return entry;
-    };
-
-    // Moves each member's squeezes to the presses of its neighbours. A
-    // member that left the group comes to rest at once.
-    const settle = (members: readonly ControlledElement[]) => {
-      for (const [member, entry] of squeezes) {
-        if (!members.includes(member)) {
-          entry.before.set(0);
-          entry.after.set(0);
-          squeezes.delete(member);
-        }
-      }
-
-      for (const member of pressed) {
-        if (!members.includes(member)) {
-          pressed.delete(member);
-        }
-      }
-
-      members.forEach((member, index) => {
-        const before = members[index - 1];
-        const after = members[index + 1];
-        const isBefore = before !== undefined && pressed.has(before);
-        const isAfter = after !== undefined && pressed.has(after);
-
-        if (!isBefore && !isAfter && !squeezes.has(member)) {
-          return;
-        }
-
-        const entry = squeeze(member);
-
-        if (entry.isBefore !== isBefore) {
-          entry.isBefore = isBefore;
-          entry.before.to(isBefore ? 1 : 0);
-        }
-
-        if (entry.isAfter !== isAfter) {
-          entry.isAfter = isAfter;
-          entry.after.to(isAfter ? 1 : 0);
-        }
+      current.forEach((member, index) => {
+        members.giveTo(member, {
+          pressedBefore: isPressed(index - 1),
+          pressedAfter: isPressed(index + 1),
+        });
       });
     };
 
-    const getMembers = useButtonGroupMembers(
-      this,
-      root.querySelector('slot')!,
-      (members) => settle(members),
-      undefined,
-      (member, isPressed) => {
-        if (isPressed) {
-          pressed.add(member);
-        } else {
-          pressed.delete(member);
-        }
-
-        settle(getMembers());
-      },
-    );
+    const members = useButtonGroupMembers(this, root.querySelector('slot')!, {
+      update: settle,
+      change: settle,
+    });
   }
 }
 

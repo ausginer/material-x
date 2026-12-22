@@ -17,7 +17,7 @@ import type { EmptyObject, Simplify } from 'type-fest';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import template from './link-tab.tpl.html' with { type: 'html' };
 import { useTabBehavior, useTabCore } from './TabCore.ts';
-import { linkTabParts } from './utils.ts';
+import { linkTabContext } from './utils.ts';
 
 export type LinkTabProperties = Simplify<LinkableProps & SelectableProps>;
 export type LinkTabEvents = EmptyObject;
@@ -71,7 +71,7 @@ export default class LinkTab extends LinkTabConstructor {
       root.querySelector<HTMLElement>('.indicator')!,
       root.querySelector<HTMLElement>('.ripple')!,
       root.querySelectorAll('slot'),
-      linkTabParts,
+      linkTabContext,
       (selected) => {
         setOwnARIA(anchor, 'aria-current', selected ? 'page' : null);
       },

@@ -24,7 +24,6 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -139,8 +138,7 @@ export function useButtonCore(
  *
  * The button's press moves the target's `--_press`, because the host has no
  * box (`repo:RD-156`, `repo:RD-168` property 2). It ends when the button is
- * disabled, and the group that holds the button takes it through the button's
- * membership.
+ * disabled, and the button reports it to the group that holds it.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -159,7 +157,6 @@ export function useButtonBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
-  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 
@@ -173,7 +170,7 @@ export function useButtonBehavior(
     target,
     target,
     () => isDisabled,
-    (pressed) => member.press(pressed),
+    (pressed) => setPressed(pressed),
   );
 
   const updateDisabled = () => {
@@ -193,8 +190,9 @@ export function useButtonBehavior(
     updateDisabled();
   });
 
-  const member = useGroupMember(
+  const setPressed = useGroupMember(
     host,
+    target,
     (disabled) => {
       isGroupDisabled = disabled;
       updateDisabled();

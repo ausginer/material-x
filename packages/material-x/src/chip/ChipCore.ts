@@ -22,8 +22,10 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { Holder } from '../core/utils/Holder.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import {
+  type ChildContext,
+  useChildContext,
+} from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import mainStyles from './styles/main.css.ts' with { type: 'css' };
 
@@ -34,31 +36,27 @@ export class ChipLike extends AnyElement {
 
 export type ChipLikeProps = Props<typeof ChipLike>;
 
-/** What a chip set reaches of its chip. */
-export type ChipActions = Readonly<{
+/** What a chip set gives its chip. */
+export type ChipValues = {
   /**
-   * Takes the chip's actions in or out of the tab order, inside its own
-   * shadow tree, as the set's tab stop or not.
+   * Whether the chip's actions are the set's tab stop, inside its own shadow
+   * tree. Outside a set, they are in the tab order.
    */
-  setTabStop: (isTabStop: boolean) => void;
+  tabStop: boolean;
+};
+
+/** What a chip set asks of its chip. */
+export type ChipActions = Readonly<{
   /** Focuses the chip's last action: an input chip's remove button. */
   focusLast: () => void;
-  /** Puts the chip's actions back in the tab order, when it leaves a set. */
-  leave: () => void;
-  /** The holder of the release of the set that holds the chip. */
-  holder: Holder;
 }>;
 
 /**
- * The receiver of each chip, which a chip set finds its chips by. It maps an
- * element to its own receiver.
+ * The chips, which a chip set finds its chips by.
  *
  * @internal
  */
-export const chipActions: WeakMap<Element, ChipActions> = new WeakMap<
-  Element,
-  ChipActions
->();
+export const chipContext: ChildContext<ChipValues, ChipActions> = new WeakMap();
 
 export type ChipCoreTraits = readonly [
   typeof ChipLike,
@@ -71,18 +69,6 @@ export type ChipCore = InstanceType<
 >;
 
 export type ChipCoreProps = ChipLikeProps & DisableableProps;
-
-/**
- * Registers a chip as a set's possible chip: its receiver in `chipActions`,
- * and the announcement of its connections that the set reads its slot by.
- */
-export function useChipActions(
-  host: ControlledElement,
-  actions: Omit<ChipActions, 'holder'>,
-): void {
-  chipActions.set(host, { ...actions, holder: new Holder() });
-  useConnectionAnnouncement(host);
-}
 
 /**
  * Gives an assist, filter or suggestion chip its shadow root, with the
@@ -109,7 +95,7 @@ export function useChipCore(
  * Attaches an assist, filter or suggestion chip's behavior to its button and
  * its `.ripple` element, which the component finds in its root: the host's
  * ARIA, focus, ripple, `disabled` and `elevated`, the `icon` slot's presence,
- * and the receiver that a chip set gives its tab stop through.
+ * and what the chip takes from the chip set that holds it.
  */
 export function useChipBehavior(
   host: ChipCore,
@@ -133,17 +119,18 @@ export function useChipBehavior(
     }),
   });
 
-  const setTabStop = (isTabStop: boolean) => {
-    setAttribute(target, 'tabindex', isTabStop ? null : '-1');
-  };
-
-  useChipActions(host, {
-    setTabStop,
-    focusLast() {
-      target.focus();
+  useChildContext(
+    host,
+    chipContext,
+    {
+      tabStop(value = true) {
+        setAttribute(target, 'tabindex', value ? null : '-1');
+      },
     },
-    leave() {
-      setTabStop(true);
+    {
+      focusLast() {
+        target.focus();
+      },
     },
-  });
+  );
 }
