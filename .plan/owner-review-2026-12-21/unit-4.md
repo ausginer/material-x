@@ -18,7 +18,7 @@
 ## What a page can see
 
 - An item that leaves a sortable list during a drag has no drag state, and has it again after its return (property 9).
-- **Beyond the plan:** a button that joins a standard group while it is pressed narrows its neighbours. Before, only a press that started in the group did. The group now asks each member whether it is pressed.
+- **Beyond the plan:** a button that joins a standard group while it is pressed narrows its neighbours. Before, only a press that started in the group did. The group now asks each member whether it is pressed. A press ends when its button disconnects, so a button that is moved into a group is never pressed when it joins. Two cases are left: a group that is defined while a button in it is held, which the [feature proof](../reviews/owner-review-2026-12-21/feature-proof-unit-4-claude.md) found, and a held button that a change of its `slot` attribute takes out of the group and back.
 
 ## Size
 
@@ -43,6 +43,13 @@ The buttons now hold the squeeze, which the prototype left in the group: `mx-but
 - The root `just lint`, `just typecheck` and `just fmt-check` exit 0.
 - `parent-child.node.test.ts` leaves out the paths of modules, because `useChildContext.js` in an import is no name that a consumer can import.
 - Not run locally: WebKit, the rest of Firefox, the visual rows and the documentation site, which CI runs. No baseline changes are expected.
+
+## After the feature proof
+
+The [proof](../reviews/owner-review-2026-12-21/feature-proof-unit-4-claude.md) at `b8c4c936d` found two things, both repaired.
+
+- **`reviewer-1`:** a row for each side of the squeeze when the neighbour leaves the group, and a row for a button that joins while it is pressed. Each fails for its own mutation, the last three of the [readings](checks/unit-4-mutations.txt). The button group's file passes in Chromium, 45 rows.
+- **`reviewer-2`:** `button-group/spec-consistency.md` names `groupContext`.
 
 ## A row that fails at times, before this unit too
 

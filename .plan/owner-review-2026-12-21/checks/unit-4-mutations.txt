@@ -124,3 +124,21 @@ m15 the group's value ends when a member leaves
   files: tests/parent-child.browser.test.ts
   Tests  1 failed | 43 passed (44)
   FAIL  |browser (chromium)| tests/parent-child.browser.test.ts:196 > a child that leaves its parent and what only that parent gave > should keep the checked state that a button group's value gave
+
+After the feature proof, on the source of 54203f358 with the rows added, each
+with tests/button-group/button-group.browser.test.ts. Unmutated: 45 passed.
+
+m16 pressedBefore outlives the membership (the proof's x5)
+  source: src/button/useGroupMember.ts
+  Tests  1 failed | 44 passed (45)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:713 > the neighbours of a pressed member of mx-button-group > should be at rest at once when the one after it leaves the group
+
+m17 pressedAfter outlives the membership
+  source: src/button/useGroupMember.ts
+  Tests  1 failed | 44 passed (45)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:713 > the neighbours of a pressed member of mx-button-group > should be at rest at once when the one before it leaves the group
+
+m18 a press from before the join is not told (the proof's x6)
+  source: src/button-group/button-group.ts
+  Tests  1 failed | 44 passed (45)
+  FAIL  |browser (chromium)| tests/button-group/button-group.browser.test.ts:726 > the neighbours of a pressed member of mx-button-group > should be narrowed when it joins the group while it is pressed

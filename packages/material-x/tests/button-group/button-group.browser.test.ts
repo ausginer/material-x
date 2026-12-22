@@ -706,16 +706,45 @@ describe('the neighbours of a pressed member of mx-button-group', () => {
     return [group, members];
   }
 
-  it('should be at rest at once when one leaves the group', async () => {
-    const [, [first]] = await createPressed();
-    const before = squeezesOf(first!);
+  it.each([
+    ['before', 0, ['0', '1']],
+    ['after', 2, ['1', '0']],
+  ] as const)(
+    'should be at rest at once when the one %s it leaves the group',
+    async (_side, index, narrowed) => {
+      const [, members] = await createPressed();
+      const neighbour = members[index]!;
+      const before = squeezesOf(neighbour);
 
-    document.body.append(first!);
+      document.body.append(neighbour);
+      await slotChanged();
+
+      expect([before, squeezesOf(neighbour)]).toEqual([narrowed, ['0', '0']]);
+    },
+  );
+
+  it('should be narrowed when it joins the group while it is pressed', async () => {
+    const [group, [first, middle, last]] = await createPressed();
+
+    // A change of the slot attribute takes it out of the group without a
+    // disconnection, which would end its press.
+    middle!.slot = 'none';
     await slotChanged();
+    await settleAnimations(group);
+    const out = [squeezesOf(first!), squeezesOf(last!)];
+    middle!.removeAttribute('slot');
+    await slotChanged();
+    await settleAnimations(group);
 
-    expect([before, squeezesOf(first!)]).toEqual([
-      ['0', '1'],
-      ['0', '0'],
+    expect([out, [squeezesOf(first!), squeezesOf(last!)]]).toEqual([
+      [
+        ['0', '0'],
+        ['0', '0'],
+      ],
+      [
+        ['0', '1'],
+        ['1', '0'],
+      ],
     ]);
   });
 
