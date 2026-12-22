@@ -1,6 +1,6 @@
 # Unit 4: `ChildContext`, implemented
 
-**By the implementer, 2026-12-22, on `material-x/child-context-1`,** from unit 2's branch at `4ffe214fe` with unit 3's `5747185a7` merged. It implements [`repo:RD-204`](../decisions/RD-204.md) as the [plan](owner-review-plan.md#unit-4-childcontext) gives it. The branch has no pull request yet, so RD-204, RD-126, RD-168 and RD-209 name none.
+**By the implementer, 2026-12-22, on `material-x/child-context-1`,** from unit 2's branch at `4ffe214fe` with unit 3's `5747185a7` merged. It implements [`repo:RD-204`](../decisions/RD-204.md) as the [plan](owner-review-plan.md#unit-4-childcontext) gives it. Its pull request is #961.
 
 ## What changed
 
@@ -50,6 +50,10 @@ The [proof](../reviews/owner-review-2026-12-21/feature-proof-unit-4-claude.md) a
 
 - **`reviewer-1`:** a row for each side of the squeeze when the neighbour leaves the group, and a row for a button that joins while it is pressed. Each fails for its own mutation, the last three of the [readings](checks/unit-4-mutations.txt). The button group's file passes in Chromium, 45 rows.
 - **`reviewer-2`:** `button-group/spec-consistency.md` names `groupContext`.
+
+## After the merge of main
+
+`main` at `6a73c437c` holds units 1 to 3, and the unit's diff against it is the same as against their last heads. The one conflict was the status sentence of [`RD-136`](../decisions/RD-136.md), which names #932 and #933. No code of `main` needed a change. On the merge, material-x's behaviour, spec and node rows pass in Chromium, 10308 passing and 23 skipped, with core's controllers, the lint plugin's rows and the root `just lint`, `just typecheck` and `just fmt-check`. The sizes above are from before the merge.
 
 ## A row that fails at times, before this unit too
 
