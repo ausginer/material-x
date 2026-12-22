@@ -1,0 +1,69 @@
+// The same refused member on Vite's dev server: the place that the served error,
+// which the overlay shows, gives. Run from packages/macros after building core:
+//   node <this file>
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+import { createRequire } from 'node:module';
+
+const at = (path) => import(pathToFileURL(join(process.cwd(), path)).href);
+const { removeTree, writeTree } = await at('tests/fixtures.ts');
+const { macros } = await at('src/vite.ts');
+const { viteTraitsPlugin } = await at('../vite-traits-plugin/src/plugin.ts');
+
+const trait = `import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+
+@trait
+export class Refused extends AnyElement {
+  static {}
+}
+`;
+const consumer = `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Refused } from './refused.ts';
+
+const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [String(new C())];
+`;
+const files = (pad) => ({
+  'base.ts':
+    'export class Base {\n  static observedAttributes: readonly string[] = [];\n}\n',
+  // The padding moves the member past the consumer's end.
+  'refused.ts': '// padding\n'.repeat(pad) + trait,
+  'consumer.ts': consumer,
+});
+
+
+const { createServer } = await import(
+  createRequire(join(process.cwd(), 'package.json')).resolve('vite')
+);
+
+for (const pad of [0, 100]) {
+  const tree = files(pad);
+  const dir = await writeTree(tree);
+  const clean = (text) =>
+    stripVTControlCharacters(String(text)).replaceAll(dir, '<tree>');
+  const server = await createServer({
+    root: dir,
+    configFile: false,
+    logLevel: 'silent',
+    plugins: [macros(), viteTraitsPlugin()],
+    server: { middlewareMode: true },
+  });
+  console.log(
+    `\n## the member is at offset ${tree['refused.ts'].indexOf('static {}')} of refused.ts; consumer.ts has ${consumer.length} characters`,
+  );
+  try {
+    await server.transformRequest('/consumer.ts');
+    console.log('served');
+  } catch (error) {
+    console.log(clean(error.message));
+    console.log('id, pos, loc:', clean(JSON.stringify({ id: error.id, pos: error.pos, loc: error.loc })));
+    console.log(clean(error.frame));
+  } finally {
+    await server.close();
+    await removeTree(dir);
+  }
+}
