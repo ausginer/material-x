@@ -10,7 +10,6 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import {
   AnyElement,
   attribute,
@@ -27,15 +26,16 @@ import type {
 } from '@ydinjs/core/traits/disableable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple, useRipple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { useChipActions } from './ChipCore.ts';
+import { chipContext } from './ChipCore.ts';
 import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
 import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
 
@@ -96,7 +96,6 @@ const InputChipConstructor: Composed<
  * @event remove - Fired when the person asks to remove the chip. It bubbles
  *   and isn't cancelable. The chip doesn't remove itself.
  */
-@withParts($ripple)
 export default class InputChip extends InputChipConstructor {
   constructor() {
     super();
@@ -119,20 +118,19 @@ export default class InputChip extends InputChipConstructor {
     // In a set, the chip is the set's tab stop or not. The tab stop is the
     // button that had focus last, so that Shift+Tab from the remove button
     // leaves the set. Outside a set, each button is a tab stop.
-    let isInSet = false;
-    let isTabStop = true;
+    let tabStop: boolean | undefined;
     let last = primary;
 
     const updateTabStops = () => {
       setAttribute(
         primary,
         'tabindex',
-        isInSet && (!isTabStop || last !== primary) ? '-1' : null,
+        tabStop !== undefined && (!tabStop || last !== primary) ? '-1' : null,
       );
       setAttribute(
         remove,
         'tabindex',
-        isInSet && (!isTabStop || last !== remove) ? '-1' : null,
+        tabStop !== undefined && (!tabStop || last !== remove) ? '-1' : null,
       );
     };
 
@@ -152,20 +150,21 @@ export default class InputChip extends InputChipConstructor {
       }),
     });
 
-    useChipActions(this, {
-      setTabStop(value) {
-        isInSet = true;
-        isTabStop = value;
-        updateTabStops();
+    useChildContext(
+      this,
+      chipContext,
+      {
+        tabStop(value) {
+          tabStop = value;
+          updateTabStops();
+        },
       },
-      focusLast() {
-        remove.focus();
+      {
+        focusLast() {
+          remove.focus();
+        },
       },
-      leave() {
-        isInSet = false;
-        updateTabStops();
-      },
-    });
+    );
 
     const dispatchRemove = () => {
       this.dispatchEvent(new Event('remove', { bubbles: true }));

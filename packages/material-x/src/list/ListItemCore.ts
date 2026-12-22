@@ -8,12 +8,11 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
-import { Holder } from '../core/utils/Holder.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/item/main.css.ts' with { type: 'css' };
 import {
-  listItems,
+  listItemContext,
   type SortableItem,
   type SortableItemWriter,
 } from './utils.ts';
@@ -81,7 +80,7 @@ export function useListItemBehavior(
   // changes no child of it. It writes them after the connection's other
   // controllers, such as the one that forwards the host's `aria-*` to the
   // control.
-  let writer: SortableItemWriter | null = null;
+  let writer: SortableItemWriter | undefined;
   let item: SortableItem | undefined;
 
   const sort = () => {
@@ -89,15 +88,20 @@ export function useListItemBehavior(
     item = writer?.(host, box);
   };
 
-  useConnectionAnnouncement(host);
-  listItems.set(host, {
-    holder: new Holder(),
-    sort(next) {
-      writer = next;
-      sort();
+  useChildContext(
+    host,
+    listItemContext,
+    {
+      writer(value) {
+        writer = value;
+        sort();
+      },
+      dragged(value = false) {
+        toggleState(internals(host), 'drag', value);
+      },
     },
-    handle: () => item?.handle() ?? null,
-  });
+    { handle: () => item?.handle() ?? null },
+  );
 
   use(host, {
     connected() {

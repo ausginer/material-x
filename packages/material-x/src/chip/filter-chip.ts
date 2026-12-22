@@ -7,7 +7,6 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Selectable,
@@ -15,7 +14,6 @@ import type {
 } from '@ydinjs/core/traits/selectable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type ChipCoreProps,
   type ChipCoreTraits,
@@ -71,7 +69,6 @@ const FilterChipConstructor: Composed<
  *   `selected`.
  * @event change - Fired after `input`.
  */
-@withParts($ripple)
 export default class FilterChip extends FilterChipConstructor {
   constructor() {
     super();

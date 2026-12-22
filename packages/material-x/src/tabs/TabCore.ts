@@ -9,15 +9,17 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { Holder } from '../core/utils/Holder.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import {
+  type ChildValueHandlers,
+  useChildContext,
+} from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
-import type { TabPart } from './utils.ts';
+import type { TabContext, TabValues } from './utils.ts';
 
 /** An `mx-tab` or an `mx-link-tab`. */
 export type TabHost = ControlledElement &
@@ -38,12 +40,12 @@ export function useTabCore(
 
 /**
  * What a tab does with the elements of its shadow tree: `target`, its native
- * element, `indicator`, its active indicator, `ripple` and its slots. It
- * registers its part in `parts`, where its container finds it, and returns
- * the part, to which the element adds its own members.
+ * element, `indicator`, its active indicator, `ripple` and its slots. Its
+ * container finds it in `context`.
  *
  * `writeSelected` writes the state of `selected` that the native element
- * reports, as `aria-selected` or `aria-current`.
+ * reports, as `aria-selected` or `aria-current`. `onPanel` takes the panel
+ * that the tab controls, for a tab that has one.
  */
 export function useTabBehavior(
   host: TabHost,
@@ -51,9 +53,10 @@ export function useTabBehavior(
   indicator: HTMLElement,
   ripple: HTMLElement,
   slots: Iterable<HTMLSlotElement>,
-  parts: WeakMap<Element, TabPart>,
+  context: TabContext,
   writeSelected: (selected: boolean) => void,
-): TabPart {
+  onPanel?: ChildValueHandlers<TabValues>['panel'],
+): void {
   const innards = internals(host);
 
   useARIA(host, target, withoutReferences);
@@ -77,42 +80,52 @@ export function useTabBehavior(
   indicator.addEventListener('animationend', endMotion);
   indicator.addEventListener('animationcancel', endMotion);
 
-  const part: TabPart = {
-    holder: new Holder(),
-    setTabStop(isTabStop) {
-      setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+  const notify = useChildContext(
+    host,
+    context,
+    {
+      secondary(value = false) {
+        toggleState(innards, 'tabs-secondary', value);
+      },
+      scrollable(value = false) {
+        toggleState(innards, 'tabs-scrollable', value);
+      },
+      tabStop(value = true) {
+        setAttribute(target, 'tabindex', value ? null : '-1');
+      },
+      panel: onPanel,
     },
-    getBox: () => target.getBoundingClientRect(),
-    getIndicatorBox: () => indicator.getBoundingClientRect(),
-    moveIndicatorFrom(from) {
-      const to = indicator.getBoundingClientRect();
+    {
+      getBox: () => target.getBoundingClientRect(),
+      getIndicatorBox: () => indicator.getBoundingClientRect(),
+      moveIndicatorFrom(from) {
+        const to = indicator.getBoundingClientRect();
 
-      // An indicator that isn't rendered has nowhere to move to.
-      if (to.width === 0) {
-        return;
-      }
+        // An indicator that isn't rendered has nowhere to move to.
+        if (to.width === 0) {
+          return;
+        }
 
-      // The keyframes start at `from`: the shift of the inline start, and the
-      // ratio of the widths, from the inline start, which is the box's left
-      // edge in either direction.
-      indicator.style.setProperty('--_from-x', `${from.left - to.left}px`);
-      indicator.style.setProperty('--_from-scale', `${from.width / to.width}`);
-      toggleState(innards, 'indicator-motion', !motion);
-      toggleState(innards, 'indicator-motion-again', motion);
-      motion = !motion;
+        // The keyframes start at `from`: the shift of the inline start, and the
+        // ratio of the widths, from the inline start, which is the box's left
+        // edge in either direction.
+        indicator.style.setProperty('--_from-x', `${from.left - to.left}px`);
+        indicator.style.setProperty(
+          '--_from-scale',
+          `${from.width / to.width}`,
+        );
+        toggleState(innards, 'indicator-motion', !motion);
+        toggleState(innards, 'indicator-motion-again', motion);
+        motion = !motion;
+      },
     },
-  };
+  );
 
   useAttributes(host, {
     selected: via(Bool, (_, selected) => {
       toggleState(innards, 'selected', selected);
       writeSelected(selected);
-      part.onSelectedChange?.();
+      notify();
     }),
   });
-
-  parts.set(host, part);
-  useConnectionAnnouncement(host);
-
-  return part;
 }

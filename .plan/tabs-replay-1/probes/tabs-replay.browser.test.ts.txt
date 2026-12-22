@@ -1,0 +1,97 @@
+/**
+ * Probe for #745: whether the indicator's motion plays again when a tab
+ * container that was hidden or removed during it is rendered again. Run it from
+ * `packages/material-x/tests/tabs/` as `zz-probe.browser.test.ts`, with
+ * `MX_TEST_ENGINES=<engine> vitest run -c vitest.config.ts --project browser`.
+ * It always fails: the readings are in the failure's message.
+ */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select, type TabsKind } from './tabs.fixtures.ts';
+
+type How = 'panel' | 'display' | 'remove';
+/** When the container leaves: in the selection's task, one frame after it, or once the motion has started. */
+type When = 'same task' | 'next frame' | 'after animationstart';
+type Case = Readonly<{ kind: TabsKind; how: How; when: When; hidden: number; count: number; listener?: false; timer?: true }>;
+
+const MOTIONS = [':state(indicator-motion)', ':state(indicator-motion-again)'];
+
+async function run({ kind, how, when, hidden, listener, timer }: Case) {
+  document.body.replaceChildren();
+  const outer = await createTabs({ labels: ['One', 'Two'], selected: 0 });
+  const inner = await createTabs({ kind, variant: 'secondary', selected: 0, width: 800 });
+  const parent = outer.panels[0]!;
+  parent.replaceChildren(inner.tabs);
+  await nextFrame();
+  const item = inner.items[3]!;
+  const indicator = indicatorOf(item);
+  const rest = indicator.getBoundingClientRect().left;
+  const events: string[] = [];
+  for (const name of ['animationstart', 'animationend', 'animationcancel']) {
+    item.shadowRoot!.addEventListener(name, (event) => {
+      events.push(name);
+      // Stands in for the component without its `animationcancel` listener.
+      if (listener === false && name === 'animationcancel') event.stopImmediatePropagation();
+    }, { capture: true });
+  }
+  const started = new Promise<void>((resolve) => {
+    indicator.addEventListener('animationstart', () => resolve(), { once: true });
+  });
+
+  // Selects from a timer's task, and otherwise from a frame's callback.
+  if (timer) await new Promise((resolve) => { setTimeout(resolve, 4); });
+  select(inner.items, item);
+  if (when === 'next frame') await nextFrame();
+  if (when === 'after animationstart') { await started; await nextFrame(); }
+  const startedBefore = events.includes('animationstart');
+
+  if (how === 'panel') select(outer.items, outer.items[1]!);
+  else if (how === 'display') inner.tabs.style.display = 'none';
+  else inner.tabs.remove();
+  for (let i = 0; i < hidden; i++) await nextFrame();
+  const stateKept = MOTIONS.some((state) => item.matches(state));
+  if (how === 'panel') select(outer.items, outer.items[0]!);
+  else if (how === 'display') inner.tabs.style.display = '';
+  else parent.append(inner.tabs);
+
+  const atReturn = Math.round(indicator.getBoundingClientRect().left - rest);
+  // The indicator's distance from its place on each frame after the return.
+  const lefts: number[] = [];
+  for (let i = 0; i < 6; i++) {
+    await nextFrame();
+    lefts.push(Math.round(indicator.getBoundingClientRect().left - rest));
+  }
+  for (let i = 0; i < 26; i++) await nextFrame();
+  const settled = Math.round(indicator.getBoundingClientRect().left - rest);
+  return { replayed: lefts.some((left) => left !== 0), atReturn, startedBefore, stateKept, lefts, settled };
+}
+
+const CASES: readonly Case[] = [
+  ...(['panel', 'display', 'remove'] as const).flatMap((how) => [
+    { kind: 'tabs', how, when: 'same task', hidden: 10, count: 6 } as const,
+    { kind: 'tabs', how, when: 'after animationstart', hidden: 10, count: 6 } as const,
+  ]),
+  { kind: 'link-tabs', how: 'display', when: 'same task', hidden: 10, count: 6 },
+  { kind: 'tabs', how: 'remove', when: 'after animationstart', hidden: 0, count: 8 },
+  { kind: 'tabs', how: 'panel', when: 'after animationstart', hidden: 10, count: 6, listener: false },
+  { kind: 'tabs', how: 'panel', when: 'next frame', hidden: 1, count: 30 },
+  { kind: 'tabs', how: 'panel', when: 'next frame', hidden: 1, count: 30, timer: true },
+];
+
+it('probe', { timeout: 300_000 }, async () => {
+  const lines: string[] = [];
+  for (const each of CASES) {
+    const runs = [];
+    for (let i = 0; i < each.count; i++) runs.push(await run(each));
+    const replayed = runs.filter((r) => r.replayed);
+    const example = replayed[0] ?? runs[0]!;
+    lines.push([
+      `${each.kind}, ${each.how}, ${each.when}, ${each.hidden} frames away${each.listener === false ? ', no animationcancel listener' : ''}${each.timer ? ', selected from a timer' : ''}:`,
+      `replayed ${replayed.length} of ${runs.length};`,
+      `replayed with the motion started before: ${replayed.filter((r) => r.startedBefore).length} of ${runs.filter((r) => r.startedBefore).length};`,
+      `state kept while away: ${runs.filter((r) => r.stateKept).length};`,
+      `at the return: ${example.atReturn}; frames after it: ${example.lefts.join(' ')}; settled: ${example.settled}`,
+    ].join(' '));
+  }
+  expect.fail('PROBE\n' + lines.join('\n') + '\nEND');
+});

@@ -570,13 +570,13 @@ export interface ModuleLoader {
   resolve(specifier: string, importer: string): Promise<string | null>;
   /**
    * Loads a module's source text for its code, as the analysis reads it: a
-   * trait, a class or composition, a `converters` trait or a part.
+   * trait, a class or composition, or a `converters` trait.
    */
   load(id: string): Promise<string>;
   /**
    * Loads a module's source text as written, for what it declares: its
-   * types, and which of its exports are part descriptors. The host may never
-   * load such a module, as the target of a type-only import.
+   * types. The host may never load such a module, as the target of a type-only
+   * import.
    */
   loadDeclared(id: string): Promise<string>;
 }
