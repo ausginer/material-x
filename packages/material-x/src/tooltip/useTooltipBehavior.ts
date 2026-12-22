@@ -192,9 +192,9 @@ export function useTooltipBehavior(
       update();
     }
   });
-  // The anchor's focus shows the tooltip when it is visible. A host whose
-  // shadow root delegates focus never matches `:focus-visible` and has the
-  // custom state in its place. Focus in the tooltip keeps it open.
+  // The anchor's focus shows the tooltip when it is visible. A component that
+  // takes focus through its shadow tree never matches `:focus-visible` and has
+  // the custom state in its place. Focus in the tooltip keeps it open.
   host.addEventListener('focusin', ({ target }) => {
     if (!isTransient()) {
       return;

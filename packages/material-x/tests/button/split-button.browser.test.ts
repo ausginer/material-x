@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, type Mock } from 'vitest';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
@@ -62,6 +62,22 @@ function getNativeButton(
 
 function getTrailingButton(splitButton: HTMLElement): HTMLButtonElement {
   return getNativeButton(splitButton, 'trailing');
+}
+
+/** A real click at the viewport point. */
+async function clickAt(x: number, y: number): Promise<void> {
+  await commands.pointerPress(x, y);
+  await commands.pointerRelease();
+}
+
+/** A real click at the centre of a part's native button. */
+async function clickPart(splitButton: HTMLElement, part: Part): Promise<void> {
+  const { left, top, width, height } = getNativeButton(
+    splitButton,
+    part,
+  ).getBoundingClientRect();
+
+  await clickAt(left + width / 2, top + height / 2);
 }
 
 describe('mx-split-button events', () => {
@@ -456,16 +472,6 @@ describe('mx-split-button disabled', () => {
     return events;
   }
 
-  async function clickPart(splitButton: HTMLElement, part: Part) {
-    const { left, top, width, height } = getNativeButton(
-      splitButton,
-      part,
-    ).getBoundingClientRect();
-
-    await commands.pointerPress(left + width / 2, top + height / 2);
-    await commands.pointerRelease();
-  }
-
   async function pressKeysOnPart(splitButton: HTMLElement, part: Part) {
     getNativeButton(splitButton, part).focus();
     await userEvent.keyboard('{Enter}');
@@ -835,8 +841,10 @@ describe('mx-split-button focus', () => {
     ]);
   });
 
-  it('should focus nothing on a click between the parts or beside them', async () => {
-    const splitButton = await createBetween();
+  /** A point between the two parts and one beside them. */
+  function emptyPoints(
+    splitButton: HTMLElement,
+  ): ReadonlyArray<readonly [x: number, y: number]> {
     const lead = getNativeButton(
       splitButton,
       'leading',
@@ -846,29 +854,76 @@ describe('mx-split-button focus', () => {
       'trailing',
     ).getBoundingClientRect();
     const y = lead.top + lead.height / 2;
+
+    return [
+      [(lead.right + tail.left) / 2, y],
+      [tail.right + 20, y],
+    ];
+  }
+
+  it('should focus nothing on a click between the parts or beside them', async () => {
+    const splitButton = await createBetween();
     const focusedAfter = [];
 
-    for (const x of [(lead.right + tail.left) / 2, tail.right + 20]) {
+    for (const [x, y] of emptyPoints(splitButton)) {
       document.querySelector<HTMLElement>('#before')!.focus();
-      // oxlint-disable-next-line no-await-in-loop -- one press per place
-      await commands.pointerPress(x, y);
-      // oxlint-disable-next-line no-await-in-loop -- one press per place
-      await commands.pointerRelease();
+      // oxlint-disable-next-line no-await-in-loop -- one click per place
+      await clickAt(x, y);
       focusedAfter.push(document.activeElement!.localName);
     }
 
     expect(focusedAfter).toEqual(['body', 'body']);
   });
 
+  it('should get the click between the parts and the one beside them', async () => {
+    const splitButton = await createBetween();
+    let clicks = 0;
+    splitButton.addEventListener('click', () => {
+      clicks += 1;
+    });
+    const counts: number[] = [];
+
+    for (const [x, y] of emptyPoints(splitButton)) {
+      // oxlint-disable-next-line no-await-in-loop -- one click per place
+      await clickAt(x, y);
+      counts.push(clicks);
+    }
+
+    expect(counts).toEqual([1, 2]);
+  });
+
   it.each(PARTS)('should focus the %s part on a click on it', async (part) => {
     const splitButton = await createBetween();
-    const { left, top, width, height } = getNativeButton(
-      splitButton,
-      part,
-    ).getBoundingClientRect();
-    await commands.pointerPress(left + width / 2, top + height / 2);
-    await commands.pointerRelease();
+    await clickPart(splitButton, part);
 
     expect(focused(splitButton)).toBe(part);
+  });
+
+  describe.each([
+    ['it', (splitButton: HTMLElement) => splitButton],
+    ['an ancestor', () => document.body],
+  ] as const)("with the page's pointer-events: none on %s", (_, target) => {
+    afterEach(() => {
+      document.body.removeAttribute('style');
+    });
+
+    it.each(PARTS)(
+      'should fire nothing and focus nothing on a press on the %s part',
+      async (part) => {
+        const splitButton = await createBetween();
+        target(splitButton).style.pointerEvents = 'none';
+        const events: string[] = [];
+
+        for (const type of ['pointerdown', 'click', 'secondaryaction']) {
+          splitButton.addEventListener(type, () => {
+            events.push(type);
+          });
+        }
+
+        await clickPart(splitButton, part);
+
+        expect([events, document.activeElement]).toEqual([[], document.body]);
+      },
+    );
   });
 });

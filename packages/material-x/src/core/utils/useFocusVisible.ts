@@ -7,9 +7,9 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 
 /**
  * Keeps the host's `focus-visible` custom state equal to whether the focused
- * element of its shadow tree matches `:focus-visible`, which a host whose root
- * delegates focus never matches itself. A focused element that is such a host
- * answers with its own state.
+ * element of its shadow tree matches `:focus-visible`, which the host never
+ * matches itself while the focus is in its shadow tree. A focused element that is
+ * such a host answers with its own state.
  *
  * The listeners are on the root, so that a move of focus inside the shadow
  * tree, whose events don't reach the host, updates the state too, and so that a
