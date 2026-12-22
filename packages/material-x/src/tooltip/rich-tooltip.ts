@@ -79,6 +79,11 @@ const RichTooltipConstructor: Composed<
  * An anchor that has the page's `aria-describedby` or
  * `ariaDescribedByElements` keeps it, and the tooltip adds nothing.
  *
+ * A text field or a select has its own supporting text in its description, and
+ * the tooltip's text comes after it. Its host's `ariaDescribedByElements`
+ * doesn't have the text. In an `mx-split-button`, the text describes the
+ * leading button.
+ *
  * @attr {boolean} persistent - A click on the anchor shows the tooltip, and
  * closes it. It stays open until a press outside it, Escape or `close()`.
  * Hover, focus and a touch don't show it. A change takes effect at the next

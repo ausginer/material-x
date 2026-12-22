@@ -1,0 +1,149 @@
+
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { findRole } from '../search/search.a11y.ts';
+
+const chromium = server.browser === 'chromium';
+afterEach(() => document.body.replaceChildren());
+const S = '<span slot="support" id="sup">Own</span>';
+const tip = (inner: string, id = 't1', text = 'Tip') =>
+  `<mx-tooltip id="${id}">${inner}<span slot="supporting-text" id="${id}x">${text}</span></mx-tooltip>`;
+const comp = (tag: string, attrs = '') => `<${tag} id="host" aria-label="L" ${attrs}>${S}</${tag}>`;
+async function render(html: string) {
+  document.body.innerHTML = `<div id="wrap" role="group" aria-label="W">${html}</div>`;
+  await nextFrame(); await nextFrame();
+  return document.querySelector<HTMLElement>('#host')!;
+}
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const input = (h: HTMLElement) => h.shadowRoot!.querySelector<HTMLElement>('.input')!;
+/** The described-by of the control, by ids; the select only by Chromium's tree. */
+async function read(host: HTMLElement): Promise<string> {
+  await nextFrame(); await nextFrame();
+  if (host.localName === 'mx-select') {
+    if (!chromium) return 'n/a';
+    const tree = await commands.readAccessibilityTree('#wrap');
+    return findRole(tree, 'combobox')!.description;
+  }
+  if (chromium) {
+    const tree = await commands.readAccessibilityTree('#wrap');
+    return findRole(tree, 'textbox')!.description;
+  }
+  const i = input(host);
+  return (i.ariaDescribedByElements ?? []).map((e) => e.id === 'support' ? 'Own' : e.textContent).join(' ');
+}
+const same = (host: HTMLElement, v: string) => (host.localName === 'mx-select' && !chromium ? 'n/a' : v);
+
+describe.each(['mx-text-field', 'mx-multiline-text-field', 'mx-select'])('%s', (tag) => {
+  it('replaces the page list a by b', async () => {
+    const h = await render('<p id="a">A</p><p id="b">B</p>' + tip(comp(tag)));
+    h.ariaDescribedByElements = [$('#a')];
+    const a = await read(h);
+    h.ariaDescribedByElements = [$('#b')];
+    const b = await read(h);
+    h.ariaDescribedByElements = null;
+    expect([a, b, await read(h)]).toEqual([same(h, 'A'), same(h, 'B'), same(h, 'Own Tip')]);
+  });
+  it('page gives the very tooltip text element: it is the page\'s', async () => {
+    const h = await render(tip(comp(tag)));
+    h.ariaDescribedByElements = [$('#t1x')];
+    const a = await read(h);
+    $('#t1').append(document.createElement('i'));
+    const s = document.createElement('span'); s.slot = 'supporting-text'; s.textContent = 'More'; $('#t1').append(s);
+    expect([a, await read(h), h.hasAttribute('aria-describedby')]).toEqual([same(h, 'Tip'), same(h, 'Tip'), true]);
+  });
+  it.each([[1], [2]])('moves between two tooltips, order %i', async (n) => {
+    const one = tip(comp(tag)); const two = tip('', 't2', 'Second');
+    const h = await render(n === 1 ? one + two : two + one);
+    $('#t2').prepend(h);
+    const a = await read(h);
+    $('#t1').prepend(h);
+    const b = await read(h);
+    expect([a, b, h.hasAttribute('aria-describedby')]).toEqual([same(h, 'Own Second'), same(h, 'Own Tip'), false]);
+  });
+  it('changes the page attribute while disconnected', async () => {
+    const h = await render('<p id="a">A</p>' + tip(comp(tag)));
+    const t = $('#t1'); const w = $('#wrap');
+    t.remove(); h.setAttribute('aria-describedby', 'a'); await nextFrame(); w.append(t);
+    const a = await read(h);
+    t.remove(); h.removeAttribute('aria-describedby'); await nextFrame(); w.append(t);
+    const b = await read(h);
+    t.remove(); h.setAttribute('aria-describedby', 'a'); w.append(t);
+    const c = await read(h);
+    h.removeAttribute('aria-describedby'); t.remove(); w.append(t);
+    expect([a, b, c, await read(h)]).toEqual([same(h, 'A'), same(h, 'Own Tip'), same(h, 'A'), same(h, 'Own Tip')]);
+  });
+  it('the tooltip text goes and comes, and the tooltip is unwrapped', async () => {
+    const h = await render(tip(comp(tag)));
+    const x = $('#t1x'); x.remove();
+    const a = await read(h);
+    $('#t1').append(x);
+    const b = await read(h);
+    $('#t1').replaceWith(h);
+    expect([a, b, await read(h)]).toEqual([same(h, 'Own'), same(h, 'Own Tip'), same(h, 'Own')]);
+  });
+  it('component created first, tooltip attached later, and text before anchor', async () => {
+    const h = await render(comp(tag));
+    const t = document.createElement('mx-tooltip');
+    t.innerHTML = '<span slot="supporting-text" id="t1x">Tip</span>';
+    $('#wrap').append(t); await nextFrame();
+    t.append(h);
+    expect([await read(h), h.hasAttribute('aria-describedby')]).toEqual([same(h, 'Own Tip'), false]);
+  });
+  it('a detached tooltip built in one go, then inserted', async () => {
+    await render('');
+    const box = document.createElement('div'); box.innerHTML = tip(comp(tag));
+    await nextFrame();
+    $('#wrap').append(box);
+    const h = $('#host');
+    expect([await read(h), h.hasAttribute('aria-describedby')]).toEqual([same(h, 'Own Tip'), false]);
+  });
+  it('typing/disabled/label changes keep the description', async () => {
+    const h = await render(tip(comp(tag)));
+    h.setAttribute('disabled', ''); h.setAttribute('aria-label', 'Z'); await nextFrame(); h.removeAttribute('disabled');
+    h.setAttribute('aria-invalid', 'true');
+    expect(await read(h)).toBe(same(h, 'Own Tip'));
+  });
+});
+
+describe('split', () => {
+  const lead = () => $('#host').shadowRoot!.querySelector('mx-button')!.shadowRoot!.querySelector('button, .host, [part]')!;
+  const native = () => [...$('#host').shadowRoot!.querySelectorAll('mx-button, mx-icon-button')].map((b) => (b.shadowRoot!.querySelector('button')!.ariaDescribedByElements ?? []).map((e) => e.textContent).join(' '));
+  const sb = '<mx-split-button id="host" secondarylabel="More">Save</mx-split-button>';
+  it('follows the text, moves, page list a to b, rich', async () => {
+    void lead;
+    await render('<p id="a">A</p><p id="b">B</p>' + tip(sb));
+    const out: unknown[] = [native()];
+    $('#t1x').textContent = 'Tip2'; await nextPaint(); out.push(native());
+    const h = $('#host'); $('#wrap').append(h); await nextPaint(); out.push(native());
+    $('#t1').prepend(h); await nextPaint(); out.push(native());
+    h.ariaDescribedByElements = [$('#a')]; await nextPaint(); out.push(native());
+    h.ariaDescribedByElements = [$('#b')]; await nextPaint(); out.push(native());
+    h.ariaDescribedByElements = null; await nextPaint(); out.push(native());
+    await render(`<mx-rich-tooltip>${sb}<b slot="subhead">Sub</b><span slot="supporting-text">Rich</span></mx-rich-tooltip>`);
+    await nextPaint(); out.push(native());
+    expect(out).toEqual([['Tip', ''], ['Tip2', ''], ['', ''], ['Tip2', ''], ['A', ''], ['B', ''], ['', ''], ['Sub Rich', '']]);
+  });
+});
+
+describe.each(['mx-text-field', 'mx-multiline-text-field'])('extra %s', (tag) => {
+  it('reconnect keeps the page description', async () => {
+    const h = await render('<p id="a">A</p>' + comp(tag, 'aria-describedby="a"'));
+    const w = $('#wrap'); h.remove(); w.append(h);
+    expect(await read(h)).toBe('A');
+  });
+  it('sync join has the text before the insertion returns', async () => {
+    await render('<mx-tooltip id="t1"><span slot="supporting-text" id="t1x">Tip</span></mx-tooltip>');
+    const h = document.createElement(tag);
+    $('#t1').prepend(h);
+    expect(input(h).ariaDescribedByElements).toEqual([$('#t1x')]);
+  });
+});
