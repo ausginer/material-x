@@ -63,3 +63,72 @@ Every entry grows by 30 to 140, because useCore imports useFocusVisible, which
 brings in internals, use and toggleState. The entries that drop a listener of
 their own grow less: input-chip +34, text-field +9, icon-button -2.
 complete: 56567 -> 56610 (+43). Each row is within its limit.
+
+== The repair of 2026-12-22, by unit-1-ruling.md, from ece26da81
+
+The split button doesn't delegate focus, calls useFocusVisible itself and has no
+pointer-events in its sheet. This replaces the pointer events of the section on
+the click beside and between the buttons, and their mutation above.
+
+Unmutated, in Chromium: 390 of 390 rows of useFocusVisible, split-button,
+tooltip and rich-tooltip (.browser.test.ts) pass.
+
+Mutations, each written into the source alone and restored after its run, in
+Chromium, on the same four files. The rows that fail:
+
+the split button without its call of useFocusVisible: 8
+  rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-split-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-split-button
+  useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after Tab
+  useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after a key that follows a click
+  useFocusVisible: the focus-visible state should go from mx-split-button when the focus leaves
+  useFocusVisible: the focus-visible state should go from a focused mx-split-button that leaves the document
+  useFocusVisible: the focus-visible state should equal the real :focus-visible of a focused mx-split-button that is disabled
+  useFocusVisible: the focus-visible state should be new in a focusin and a focusout listener on mx-split-button
+
+the split button with delegatesFocus again: 1
+  split-button: mx-split-button focus should focus nothing on a click between the parts or beside them
+
+the pointer rule put back in the split button's sheet: 5
+  split-button: mx-split-button focus should get the click between the parts and the one beside them
+  split-button: mx-split-button focus with the page's pointer-events: none on it should fire nothing and focus nothing on a press on the leading part
+  split-button: mx-split-button focus with the page's pointer-events: none on it should fire nothing and focus nothing on a press on the trailing part
+  split-button: mx-split-button focus with the page's pointer-events: none on an ancestor should fire nothing and focus nothing on a press on the leading part
+  split-button: mx-split-button focus with the page's pointer-events: none on an ancestor should fire nothing and focus nothing on a press on the trailing part
+
+the split button without useFocusForwarding: 1
+  split-button: mx-split-button focus should focus the native button of the leading part on focus()
+
+the tooltip opens on any focus: 29
+  tooltip: mx-tooltip on focus (T9, T20) should not show on a real click that focuses a native <button>
+  tooltip: mx-tooltip on focus (T9, T20) should not show on a real click that focuses an mx-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-checkbox
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-radio
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-select
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-split-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-fab
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-fab
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-navigation-item
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-search-bar
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-button-card
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-card
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-assist-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-filter-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-suggestion-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-input-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-list-button-item
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-list-link-item
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-slider
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-tab
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-tab
+
+just size, in bytes: complete 56608 (56610 before the repair),
+button/split-button 11522. Each of the 58 rows is within its limit.

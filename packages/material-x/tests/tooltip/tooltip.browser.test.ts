@@ -10,6 +10,7 @@ import { nextFrame } from '../browser.ts';
 import {
   clickTargetOf,
   PRESSABLE,
+  SELF_FOCUSED,
   TEXT_FIELDS,
 } from '../focusable.fixtures.ts';
 import {
@@ -550,8 +551,8 @@ describe('mx-tooltip listeners (T18, T21)', () => {
   });
 });
 
-describe('mx-tooltip around each component that delegates focus (T22, #902)', () => {
-  it.each([...PRESSABLE, ...TEXT_FIELDS])(
+describe('mx-tooltip around each focusable element (T22, #902)', () => {
+  it.each([...SELF_FOCUSED, ...PRESSABLE, ...TEXT_FIELDS])(
     'should show on a real Tab onto %s',
     async (_, anchor) => {
       const host = await createTooltip(anchor);
@@ -561,15 +562,21 @@ describe('mx-tooltip around each component that delegates focus (T22, #902)', ()
     },
   );
 
-  it.each(PRESSABLE)(
+  it.each([...SELF_FOCUSED, ...PRESSABLE])(
     'should not show on a real click on %s',
     async (_, anchor) => {
       fakeTimers();
       const host = await createTooltip(anchor);
+      const toggles: string[] = [];
+      popoverOf(host).addEventListener('beforetoggle', ({ newState }) => {
+        toggles.push(newState);
+      });
       await click(clickTargetOf(anchorOf(host)));
       await hoverAway();
 
-      expect(host.open).toBe(false);
+      // The click's own light dismiss closes a tooltip that the press opened,
+      // so the row reads the toggles and not whether the tooltip is open.
+      expect(toggles).toEqual([]);
     },
   );
 });

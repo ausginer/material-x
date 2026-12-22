@@ -1,8 +1,7 @@
 /**
- * The components of the package that take focus through a control of their
- * shadow tree, which delegates focus: the tag and the markup of one of each.
- * `mx-search-view` isn't among them, because it takes focus only while it is
- * open.
+ * The focusable elements that a page can give a tooltip: the tag and the markup
+ * of one of each. `mx-search-view` isn't among them, because it takes focus only
+ * while it is open.
  */
 import '../src/button/button.ts';
 import '../src/button/icon-button.ts';
@@ -13,6 +12,7 @@ import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
 import '../src/card/button-card.ts';
 import '../src/card/link-card.ts';
+import '../src/checkbox/checkbox.ts';
 import '../src/chip/assist-chip.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
@@ -23,8 +23,12 @@ import '../src/icon/icon.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
 import '../src/navigation/navigation-item.ts';
+import '../src/radio/radio.ts';
 import '../src/search/search-bar.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
 import '../src/slider/slider.ts';
+import '../src/switch/switch.ts';
 import '../src/tabs/link-tab.ts';
 import '../src/tabs/tab.ts';
 import '../src/text-field/multiline-text-field.ts';
@@ -32,7 +36,10 @@ import '../src/text-field/text-field.ts';
 
 export type Focusable = readonly [tag: string, markup: string];
 
-/** The text fields, on which a click gives a visible focus in each engine. */
+/**
+ * The text fields, which take focus through a control of their shadow tree, and on
+ * which a click gives a visible focus in each engine.
+ */
 export const TEXT_FIELDS: readonly Focusable[] = [
   ['mx-text-field', '<mx-text-field aria-label="Name"></mx-text-field>'],
   [
@@ -47,10 +54,28 @@ export const TEXT_FIELDS: readonly Focusable[] = [
  * buttons.
  */
 export function clickTargetOf(component: Element): Element {
-  return component.shadowRoot!.querySelector('mx-button') ?? component;
+  return component.shadowRoot?.querySelector('mx-button') ?? component;
 }
 
-/** The other components, on which a click gives no visible focus. */
+/**
+ * The elements that take focus themselves, a native button among them. A click
+ * on one gives no visible focus.
+ */
+export const SELF_FOCUSED: readonly Focusable[] = [
+  ['button', '<button>Label</button>'],
+  ['mx-checkbox', '<mx-checkbox aria-label="Agree"></mx-checkbox>'],
+  ['mx-radio', '<mx-radio aria-label="Agree"></mx-radio>'],
+  ['mx-switch', '<mx-switch aria-label="Wi-Fi"></mx-switch>'],
+  [
+    'mx-select',
+    '<mx-select aria-label="Fruit"><mx-option>Apple</mx-option></mx-select>',
+  ],
+];
+
+/**
+ * The other components that take focus through a control of their shadow tree. A
+ * click on one gives no visible focus.
+ */
 export const PRESSABLE: readonly Focusable[] = [
   ['mx-button', '<mx-button>Label</mx-button>'],
   [

@@ -1,6 +1,6 @@
 /**
- * `repo:RD-203`: the `focus-visible` custom state of every component whose
- * shadow root delegates focus. The rows compare the state with the
+ * `repo:RD-203`: the `focus-visible` custom state of every component that takes
+ * focus through a control of its shadow tree. The rows compare the state with the
  * `:focus-visible` of the element that has focus, and state neither, because
  * the engines differ after a key that follows a click.
  */
