@@ -1,0 +1,69 @@
+Read 2026-12-22 on prototype P2 at 3d7c76132, with Playwright's Firefox 159 in a
+window on Xvfb, drawn by software. The probes read the X server's framebuffer, which
+has only what Firefox presented. A row counts as a frame when two reads agree on it.
+"busy" without BURST waits for the page at each turn of the wheel, so the browser
+hardly scrolls ahead there. BURST doesn't wait. In presented-press.mjs's output, the
+"hovered shadow" is read while the item is pressed, and the probe no longer prints
+it. Hovered and not pressed, a one-off read of the box gave
+"0 0.5px 0.7px, 0 0.75px 0.75px, 0 1.5px 2px".
+
+##### node presented-hover.mjs base,p1,basehide 200
+== firefox 159.0, a window on Xvfb
+framebuffer { headerSize: 160, stride: 3600, ncolors: 256, bpp: 32, size: 2883232 }
+base      changes 200 samples 74509 per second 2095 white samples 0 episodes 0 []
+p1        changes 200 samples 71080 per second 1974 white samples 0 episodes 0 []
+basehide  changes 200 samples 87222 per second 2564 white samples 549 episodes 10 [["01101",22],["01101",21.9],["01101",21.6],["01101",22],["01101",21.8],["01101",22.5],["01101",19.7],["01101",22.5]]
+
+##### node presented-scroll.mjs P1,P2,P1,P2,P1,P2
+== firefox 159.0, a window on Xvfb
+P1, main thread idle: scrolled 900px, 9094 samples, 181 different rows, off by more than 3px in 90, median 0.7, greatest 5.8px; ends that move back 178; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 30180 samples, 181 different rows, off by more than 3px in 89, median 0.7, greatest 5.8px; ends that move back 170; an item or a part missing in 0
+P2, main thread idle: scrolled 900px, 9170 samples, 100 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 30615 samples, 101 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P1, main thread idle: scrolled 900px, 9153 samples, 181 different rows, off by more than 3px in 90, median 0.7, greatest 5.8px; ends that move back 178; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 30781 samples, 180 different rows, off by more than 3px in 90, median 3.6, greatest 5.8px; ends that move back 170; an item or a part missing in 0
+P2, main thread idle: scrolled 900px, 9142 samples, 100 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 30945 samples, 101 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P1, main thread idle: scrolled 900px, 9291 samples, 181 different rows, off by more than 3px in 90, median 0.7, greatest 5.8px; ends that move back 178; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 30765 samples, 183 different rows, off by more than 3px in 90, median 0.7, greatest 5.8px; ends that move back 176; an item or a part missing in 0
+P2, main thread idle: scrolled 900px, 9249 samples, 100 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 30767 samples, 101 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P1: 539 of 1087 off, 1050 ends back, 0 missing
+P2: 0 of 603 off, 0 ends back, 0 missing
+
+##### node presented-scroll.mjs P1,P2,P1,P2 padding
+== firefox 159.0, a window on Xvfb, the pointer over padding
+P1, main thread idle: scrolled 900px, 9191 samples, 181 different rows, off by more than 3px in 90, median 0.7, greatest 5.8px; ends that move back 178; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 30915 samples, 180 different rows, off by more than 3px in 90, median 3.6, greatest 5.8px; ends that move back 176; an item or a part missing in 0
+P2, main thread idle: scrolled 900px, 9331 samples, 91 different rows, off by more than 3px in 0, median 0.6, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 31477 samples, 91 different rows, off by more than 3px in 0, median 0.6, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P1, main thread idle: scrolled 900px, 9257 samples, 181 different rows, off by more than 3px in 90, median 0.7, greatest 5.8px; ends that move back 178; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 30940 samples, 180 different rows, off by more than 3px in 90, median 3.6, greatest 5.8px; ends that move back 176; an item or a part missing in 0
+P2, main thread idle: scrolled 900px, 9291 samples, 91 different rows, off by more than 3px in 0, median 0.6, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 31536 samples, 91 different rows, off by more than 3px in 0, median 0.6, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P1: 360 of 722 off, 708 ends back, 0 missing
+P2: 0 of 364 off, 0 ends back, 0 missing
+
+##### BURST=1 node presented-scroll.mjs P1,P2,P1,P2,P1,P2
+== firefox 159.0, a window on Xvfb
+P1, main thread idle: scrolled 900px, 10279 samples, 90 different rows, off by more than 3px in 87, median 5.1, greatest 10.8px; ends that move back 8; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 10604 samples, 39 different rows, off by more than 3px in 32, median 5.1, greatest 65.0px; ends that move back 16; an item or a part missing in 6
+P2, main thread idle: scrolled 900px, 10393 samples, 88 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 10567 samples, 35 different rows, off by more than 3px in 0, median 0.4, greatest 0.7px; ends that move back 0; an item or a part missing in 0
+P1, main thread idle: scrolled 900px, 9372 samples, 86 different rows, off by more than 3px in 80, median 5.2, greatest 14.9px; ends that move back 14; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 10466 samples, 39 different rows, off by more than 3px in 34, median 4.9, greatest 62.2px; ends that move back 13; an item or a part missing in 5
+P2, main thread idle: scrolled 900px, 10299 samples, 86 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 10447 samples, 35 different rows, off by more than 3px in 0, median 0.3, greatest 0.7px; ends that move back 0; an item or a part missing in 0
+P1, main thread idle: scrolled 900px, 10190 samples, 89 different rows, off by more than 3px in 87, median 5.0, greatest 10.7px; ends that move back 5; an item or a part missing in 0
+P1, main thread busy: scrolled 900px, 10521 samples, 39 different rows, off by more than 3px in 32, median 4.9, greatest 65.0px; ends that move back 16; an item or a part missing in 5
+P2, main thread idle: scrolled 900px, 10316 samples, 88 different rows, off by more than 3px in 0, median 0.4, greatest 1.0px; ends that move back 0; an item or a part missing in 0
+P2, main thread busy: scrolled 900px, 10524 samples, 35 different rows, off by more than 3px in 0, median 0.3, greatest 0.7px; ends that move back 0; an item or a part missing in 0
+P1: 352 of 382 off, 72 ends back, 16 missing
+P2: 0 of 367 off, 0 ends back, 0 missing
+
+##### node presented-press.mjs
+== firefox 159.0, a window on Xvfb
+hovered shadow: color(srgb 0 0 0 / 0) 0px 0px 0px 0px, color(srgb 0 0 0 / 0) 0px 0px 0px 0px, color(srgb 0 0 0 / 0) 0px 0px 0px 0px
+transition on the host: drawn before 16+186 210+122 340+56; held 16+186 210+122 340+56; the box as script reads it 16.0+186.0 210.0+122.0 340.0+56.0
+transition on the box: drawn before 16+186 210+122 340+56; held 16+186 210+122 340+56; the box as script reads it 16.0+186.0 210.0+122.0 340.0+56.0
+script writes the host: drawn before 16+186 210+122 340+56; held 16+182 206+130 344+52; the box as script reads it 16.0+182.0 206.0+130.0 344.0+52.0

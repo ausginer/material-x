@@ -4,7 +4,9 @@
 
 **Revised 2026-12-22 by the architect,** on [P1's report](p1-report.md), read at `04871cee4`. P1 met its stop condition in Firefox, and `RD-222` is amended for it. What changed here is the design's cells and places, reading 11, the readings from 15 on, [prototype P2](#prototype-p2), and rows C7, C8 and C11 to C13.
 
-**What comes next:** the implementer builds [prototype P2](#prototype-p2), and the owner tries it in place of P1. P2 doesn't wait for #900. The production unit does, for its units 1 to 7, and for #682 and #883.
+**Revised again 2026-12-22 by the architect,** on [P2's report](p2-report.md), read at `3d7c76132`. Its blank item in Firefox is in the recordings alone, so P2 didn't meet its stop condition, its drawing stands, and there is no third prototype. What changed here is reading 15, readings 19 to 22, [P2's result](#prototype-p2), and the production unit's notes and row C14.
+
+**What comes next:** the owner tries [prototype P2](#prototype-p2) and answers `RD-222`'s Q1 and Q2. Then the architect completes the production unit's rows. That unit waits for units 1 to 7 of #900, and for #682 and #883.
 
 ## Inputs
 
@@ -31,12 +33,16 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 12. **A resize** from 412 to 600, 1000 and back keeps the first large item, in the three engines ([reading](checks/behaviour.txt)).
 13. **A page's `@container` rule** on slotted text follows the item's width at rest and between stops, in the three engines ([reading](checks/container-query.txt)).
 14. **Reduced motion** needs no script: the places are multiplied by a custom property that the media query sets to 0, and a change of the preference applies at once ([reading](checks/reduced-motion.txt)).
-15. **The shake in Firefox** comes from the box that the scroll moves. [`pinned.js`](probes/pinned.js) draws the box in its cell, as P1 does, and held still against the scroll. In Firefox the first has the shake that P1 has, and the second has none, with the main thread idle and busy ([reading](checks/pinned.txt)).
+15. **The shake in Firefox** comes from the box that the scroll moves. [`pinned.js`](probes/pinned.js) draws the box in its cell, as P1 does, and held still against the scroll. In Firefox the first has the shake that P1 has, and the second has none, with the main thread idle and busy ([reading](checks/pinned.txt)). Reading 20 has the same on the elements.
 16. **An item that is far out of view** has to stand on its cell. In the stand-in's first form, which isn't committed, all of them stood at the carousel's edge, and `focus()` on the seventh item stopped at the second. On its cell, `focus()` alone brings an item at least as near as P1's drawing does.
 17. **Reduced motion shortens the scroll,** because the end space has no width then. A box that is held still has to add the part of that space that has passed, or the last item stops before the end. With it, each box is on its cell over the whole scroll, within 0.02px, in the three engines.
 18. **While the main thread is busy, Chromium's recording sometimes shows an earlier position again,** with either drawing, in about half of the scrolls. Each frame is right in itself. The cause wasn't read, and it may be the recording's.
+19. **A recording of headless Firefox shows frames that Firefox doesn't present.** While the pointer goes from item to item, the content of a scroll container is missing from some frames: one or two items with P2's drawing, all of them with P1's, and all three buttons of a plain page without material-x. Without the hover's shadow, or without its state layer, it is still there. A plain page that doesn't scroll has none, and neither have Chromium and WebKit ([reading](checks/recorded-frames.txt)). With a window on Xvfb, whose framebuffer has only what is presented, neither drawing has one ([reading](checks/presented-frames.txt)). So a headless recording of Firefox is no evidence that something is missing. The torn pieces in P2's report are of the same kind, by their look.
+20. **The shake is real, and P2 hasn't got it.** In that framebuffer, 1251 of P1's 2191 frames of a scroll are more than 3px off, and none of P2's 1334 ([reading](checks/presented-frames.txt)). With the wheel sent without waiting for a busy page, P1 is up to 65px off and parts of items are missing, and P2 is at most 1px off.
+21. **Firefox draws a pressed item's width when script moves the value,** and not when a CSS transition does, whether the transition is on the host or on the box ([reading](checks/presented-frames.txt)). The box's own measures don't change either, so it isn't only the painting.
+22. **The cut takes nothing of a hovered item's shadow.** Its widest layer has a blur of 2px and no offset along the carousel's axis, and the cut leaves 5px.
 
-**Not read:** a real device, real Safari, touch, a frame drawn while the main thread is blocked, a screen reader, and items added or removed while the carousel is scrolled.
+**Not read:** Firefox drawing with a GPU, or any build of it but Playwright's; a real device, real Safari, touch in Firefox or WebKit, a screen reader, and items added or removed while the carousel is scrolled.
 
 ## Design
 
@@ -94,9 +100,11 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 
 **It stops and returns to the architect** on a wrong frame of P2's drawing, or on a reading that P1 passed and P2 doesn't.
 
+**Result:** built at `3d7c76132` ([report](p2-report.md)). It returned for a blank item in Firefox, which Firefox doesn't present (reading 19). It has no wrong frame (reading 20), and passes every reading that P1 passed. **It is ready for the owner as it is.** The pressed variant is judged in Chromium or Safari (reading 21). If he sees an item vanish, flash or shake in his own Firefox, the drawing returns to the architect, with the _Compositing_ line of his `about:support`.
+
 ## Production
 
-Its rows are completed after P2. These follow from `RD-222` whatever P2 changes in the look:
+Its rows are completed after the owner has tried P2. These follow from `RD-222` whatever he changes in the look:
 
 | Row | What it reads | Fails when |
 | --- | --- | --- |
@@ -113,8 +121,9 @@ Its rows are completed after P2. These follow from `RD-222` whatever P2 changes 
 | C11 | In the arranged layouts, an item's box doesn't move when the carousel scrolls and its animation is held | the box is placed inside its cell |
 | C12 | An item that isn't shown comes into view by `scrollIntoView()` and by the browser's own `focus()` | far items stand at the carousel's edge |
 | C13 | `largemaxwidth` as an attribute and as a property, set, changed and removed | the arrangement doesn't run at its change |
+| C14 | `tests/private-properties.browser.test.ts` for the four elements | the carousel reads a private property that its host doesn't declare |
 
-C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. The suites that list every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`. The unit asks for a feature proof.
+C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. `--_carousel-padding` is the one private property that an item inherits (`RD-222` property 14), and P2's entry for it in that suite's list stays. If the answer to Q2 is (a), a row reads a pressed item's width in Firefox, which alone fails with a CSS transition. The suites that list every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`. The unit asks for a feature proof.
 
 **The documentation** shows `aria-label` on the carousel, _Show all_, the buttons of Q1's answer, a label that adapts, `uncontained` with snapping, the block size that the page gives, how a page reads the first large item, and that a page styles an item's content and not its `position` or `transform`.
 

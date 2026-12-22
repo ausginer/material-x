@@ -13,6 +13,8 @@ The stories are under _Carousel (prototype P2)_. **_Two Drawings_ has both drawi
 
 ## The stop condition is met in Firefox
 
+> **Corrected 2026-12-22 by the architect:** it isn't met. The blank item is in the headless recording alone, with P1's drawing too, and Firefox doesn't present it ([plan, readings 19 and 20](carousel-plan.md#readings-of-the-probes)). The table's zero for P1 is the probe's, which passes over a frame without any item.
+
 [`p1-frames.mjs`](probes/p1-frames.mjs) records the frames of a scroll of 900px at 412px, as for P1 ([reading](checks/p2-frames.txt)). The engines are Playwright's headless Chromium 158, Firefox 159 and WebKit 27.2.
 
 | Engine, wheel | Drawing | Runs | Frames with an item off its place by more than 3px | An end moves back | Runs with an item missing |

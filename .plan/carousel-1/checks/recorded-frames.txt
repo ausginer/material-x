@@ -1,0 +1,25 @@
+Read 2026-12-22 on prototype P2 at 3d7c76132, from Playwright's recordings of headless
+browsers. The pointer goes from item to item, and nothing scrolls. After the counts
+come the shares of the first three items that are drawn, for up to three wrong frames.
+
+##### node recorded-hover.mjs firefox base,p1,noshadow,nolayer
+== firefox 159.0, headless
+base          frames 479 changes 100 blank 14 part 0 episodes 13 0.00 0.00 1.00 | 0.00 0.00 1.00 | 1.00 0.00 1.00
+p1            frames 478 changes 100 blank 27 part 1 episodes 27 0.00 0.00 0.00 | 0.00 0.00 0.00 | 0.00 0.00 0.00
+noshadow      frames 489 changes 100 blank 6 part 1 episodes 7 0.00 0.00 1.00 | 1.00 0.86 1.00 | 0.00 0.00 1.00
+nolayer       frames 482 changes 100 blank 10 part 0 episodes 10 1.00 0.00 1.00 | 0.00 0.00 1.00 | 1.00 0.00 1.00
+
+##### node recorded-plain.mjs firefox scroller,noscroller
+== firefox 159.0, headless
+scroller      frames 464 changes 100 blank 15 part 2 episodes 15 0.00 0.00 0.00 | 0.00 0.00 0.00 | 0.00 0.00 0.00
+noscroller    frames 461 changes 100 blank 0 part 0 episodes 0
+
+##### node recorded-hover.mjs chromium base,p1
+== chromium 158.0.8127.18, headless
+base          frames 458 changes 100 blank 0 part 0 episodes 0 
+p1            frames 451 changes 100 blank 0 part 0 episodes 0
+
+##### node recorded-hover.mjs webkit base,p1
+== webkit 27.2, headless
+base          frames 490 changes 100 blank 0 part 0 episodes 0 
+p1            frames 494 changes 100 blank 0 part 0 episodes 0
