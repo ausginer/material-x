@@ -164,7 +164,7 @@ const wait = await $`${c} wait 17`.timeout(5000).nothrow();
 | W-3 | refused: `replace` and `remove` of an unknown id; `add` of a present one; an id that the file has twice; an unknown section; an unknown field; a text that would start an entry or a section | any of them is let through |
 | W-4 | text outside the edited entries, unlabelled items and a fenced block with a `## ` line in it are the same bytes after an edit | the file is printed again from a parsed form |
 | W-5 | `previous` has the text of a replaced entry that was changed by hand | it is null, or the new text |
-| W-6 | the note at the limit: an `add` is refused, with the size and the longest entries; the same `add` with a `remove` that makes room passes; an oversized note can be made smaller | the check runs for each operation, or refuses a batch that shrinks the note |
+| W-6 | the note at the limit: an `add` is refused, with the size and the longest entries; the same `add` with a `remove` that makes room passes. With the note over the limit: a batch that makes it smaller passes; a batch that only adds an `ask` passes and writes it; an `add` of a `task` is refused | the check runs for each operation, refuses a batch that doesn't make the note larger, or lets an oversized note grow |
 | W-7 | 20 calls of `edit` at the same time, each adding its own entry: all 20 are there | the lock covers the write and not the read |
 | W-8 | each event of the interface, from a before and an after answer, with every change of one read in one report | an event is dropped, or the first one ends the report |
 | W-9 | `mergeable` going from `MERGEABLE` to `UNKNOWN` ends nothing; `CONFLICTING`, `UNKNOWN`, `CONFLICTING` is one conflict | `UNKNOWN` is taken as a value |
@@ -176,6 +176,16 @@ const wait = await $`${c} wait 17`.timeout(5000).nothrow();
 | W-15 | a failed read, and an answer with `errors`, change nothing and end nothing; 10 in a row exit 1 with `gh`'s message | a missing pull request is taken as closed, or a failure ends the wait |
 | W-16 | `status` gives `conflict: null` for `UNKNOWN`, `armed: true` for a queued pull request without auto-merge, `verify`'s mode for a reduced run, and a slot's changed and unpushed counts, with one call of `gh` | any of these is read from another field |
 | W-17 | with `CLAUDE_CODE_AGENT` as `implementer`, `edit` and `wait` refuse and write nothing, and `status` runs | the check is missing, or covers `status` |
+
+### After the feature proof
+
+The [feature proof](../reviews/coordinator-tool-1/feature-proof-claude.md) of #923 asked whether `edit` accepts a batch that doesn't make an oversized note larger. It does (`RD-214` property 3, amended 2026-12-22). The implementer owes, in #923:
+
+1. **The size check of `edit`,** with its comment: refused only when the note is over the limit and larger than it was.
+2. **W-6's two new cases,** each over the limit: the `ask` alone, which the check at `a77e71eb3` refuses, and the `add` of a `task`.
+3. **The status sentence** of `RD-214`'s amendment.
+
+The usage text and the coordinator's definition stay as they are, because both are still true.
 
 ## Step 2
 
