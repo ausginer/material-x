@@ -1,0 +1,17 @@
+Read 2026-12-22 by touch-video.mjs: the video under _Touch_ on the carousel page's
+Accessibility tab. Pixels of the video, two to a dp. The middle item is tapped.
+
+1.50s, start and width of each: 294 374 683 245 942 114
+2.03s, start and width of each: 296 370 680 252 946 110
+2.07s, start and width of each: 296 366 676 260 950 106
+2.10s, start and width of each: 296 366 674 262 950 106
+2.13s, start and width of each: 296 364 673 265 952 104
+2.20s, start and width of each: 296 366 674 263 951 105
+2.23s, start and width of each: 296 368 678 256 948 108
+2.27s, start and width of each: 296 369 678 254 946 110
+2.30s, start and width of each: 296 370 680 252 946 110
+2.33s, start and width of each: 295 371 681 249 944 112
+2.37s, start and width of each: 295 373 682 248 944 112
+2.40s, start and width of each: 295 373 682 247 944 112
+2.43s, start and width of each: 295 373 682 246 942 114
+3.00s, start and width of each: 294 374 683 245 942 114

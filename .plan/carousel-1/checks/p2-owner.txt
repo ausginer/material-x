@@ -1,0 +1,81 @@
+Read 2026-12-22 on prototype P2 at 7af7166f8 by p2-owner.mjs, one engine at a time, on
+a machine that other work shared. "Moved by script" isn't P2: the probe moves each item
+from its old place to its new one over 350ms, on P2's keyframes, after three frames that
+draw the new places. "plain" is a scroll container without a component. The wheel's
+events are Playwright's. p2-pressed-strip.png is the first section in Chromium.
+
+== chromium 158.0.8127.18, a window on Xvfb
+strip, as P2 is: item 1 at rest: box 186.0, picture 186.0, bare at the left 0.0 and right 0.0; item 1 pressed: box 194.0, picture 186.0, bare at the left 4.0 and right 4.0; item 2 at rest: box 122.0, picture 186.0, bare at the left 0.0 and right 0.0; item 2 pressed: box 130.0, picture 186.0, bare at the left 0.0 and right 0.0
+strip, the picture at least as wide as the box: item 1 at rest: box 186.0, picture 186.0, bare at the left 0.0 and right 0.0; item 1 pressed: box 194.0, picture 194.0, bare at the left 0.0 and right 0.0; item 2 at rest: box 122.0, picture 186.0, bare at the left 0.0 and right 0.0; item 2 pressed: box 130.0, picture 186.0, bare at the left 0.0 and right 0.0
+busy, multi-browse, idle: scrolled 900px in 1.48s, 88 frames, 59 a second; between two frames, median 17ms, greatest 36ms
+busy, multi-browse, 50 of each 100ms: scrolled 900px in 1.47s, 55 frames, 37 a second; between two frames, median 18ms, greatest 60ms
+busy, multi-browse, 200 of each 250ms: scrolled 900px in 1.46s, 35 frames, 24 a second; between two frames, median 18ms, greatest 207ms
+busy, uncontained, idle: scrolled 900px in 1.45s, 87 frames, 60 a second; between two frames, median 17ms, greatest 37ms
+busy, uncontained, 50 of each 100ms: scrolled 900px in 1.43s, 54 frames, 38 a second; between two frames, median 18ms, greatest 72ms
+busy, uncontained, 200 of each 250ms: scrolled 900px in 1.47s, 34 frames, 23 a second; between two frames, median 17ms, greatest 204ms
+busy, plain, idle: scrolled 900px in 1.45s, 87 frames, 60 a second; between two frames, median 17ms, greatest 39ms
+busy, plain, 50 of each 100ms: scrolled 900px in 1.45s, 67 frames, 46 a second; between two frames, median 17ms, greatest 55ms
+busy, plain, 200 of each 250ms: scrolled 900px in 1.45s, 35 frames, 24 a second; between two frames, median 17ms, greatest 210ms
+rearranged, 412 to 600, at rest, as P2 is: 21 frames, greatest step of an end 330.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, 412 to 600, scrolling, as P2 is: 22 frames, greatest step of an end 316.6px, a gap is off 8 by up to 0.02px; presented: 24 frames, gaps 8 to 8px
+rearranged, 412 to 600, at rest, moved by script: 21 frames, greatest step of an end 17.1px, a gap is off 8 by up to 0.02px; presented: 21 frames, gaps 8 to 9px
+rearranged, 412 to 600, scrolling, moved by script: 22 frames, greatest step of an end 16.3px, a gap is off 8 by up to 17.30px; presented: 25 frames, gaps 8 to 32px
+rearranged, 600 to 412, at rest, as P2 is: 22 frames, greatest step of an end 124.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, 600 to 412, scrolling, as P2 is: 21 frames, greatest step of an end 123.3px, a gap is off 8 by up to 0.02px; presented: 23 frames, gaps 8 to 9px
+rearranged, 600 to 412, at rest, moved by script: 22 frames, greatest step of an end 16.7px, a gap is off 8 by up to 0.02px; presented: 20 frames, gaps 8 to 8px
+rearranged, 600 to 412, scrolling, moved by script: 21 frames, greatest step of an end 16.8px, a gap is off 8 by up to 0.02px; presented: 23 frames, gaps 7 to 8px
+rearranged, an item added first, at rest, as P2 is: 22 frames, greatest step of an end 194.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, an item added first, scrolling, as P2 is: 22 frames, greatest step of an end 190.0px, a gap is off 8 by up to 0.02px; presented: 24 frames, gaps 8 to 9px
+rearranged, an item added first, at rest, moved by script: 22 frames, greatest step of an end 26.5px, a gap is off 8 by up to 6.91px; presented: 22 frames, gaps 1 to 8px
+rearranged, an item added first, scrolling, moved by script: 21 frames, greatest step of an end 25.9px, a gap is off 8 by up to 0.02px; presented: 23 frames, gaps 8 to 9px
+rearranged, the first item removed, at rest, as P2 is: 21 frames, greatest step of an end 518.0px, a gap is off 8 by up to 0.00px; presented: 1 frames, gaps 8 to 8px
+rearranged, the first item removed, scrolling, as P2 is: 21 frames, greatest step of an end 504.0px, a gap is off 8 by up to 0.02px; presented: 23 frames, gaps 8 to 9px
+rearranged, the first item removed, at rest, moved by script: 22 frames, greatest step of an end 27.1px, a gap is off 8 by up to 0.02px; presented: 21 frames, gaps 8 to 9px
+rearranged, the first item removed, scrolling, moved by script: 21 frames, greatest step of an end 27.3px, a gap is off 8 by up to 7.25px; presented: 24 frames, gaps 8 to 19px
+== firefox 159.0, a window on Xvfb
+strip, as P2 is: item 1 at rest: box 186.0, picture 186.0, bare at the left 0.0 and right 0.0; item 1 pressed: box 194.0, picture 186.0, bare at the left 4.0 and right 4.0; item 2 at rest: box 122.0, picture 186.0, bare at the left 0.0 and right 0.0; item 2 pressed: box 130.0, picture 186.0, bare at the left 0.0 and right 0.0
+strip, the picture at least as wide as the box: item 1 at rest: box 186.0, picture 186.0, bare at the left 0.0 and right 0.0; item 1 pressed: box 194.0, picture 194.0, bare at the left 0.0 and right 0.0; item 2 at rest: box 122.0, picture 186.0, bare at the left 0.0 and right 0.0; item 2 pressed: box 130.0, picture 186.0, bare at the left 0.0 and right 0.0
+busy, multi-browse, idle: scrolled 900px in 1.47s, 87 frames, 59 a second; between two frames, median 17ms, greatest 29ms
+busy, multi-browse, 50 of each 100ms: scrolled 900px in 1.48s, 53 frames, 36 a second; between two frames, median 23ms, greatest 54ms
+busy, multi-browse, 200 of each 250ms: scrolled 900px in 1.68s, 36 frames, 21 a second; between two frames, median 17ms, greatest 203ms
+busy, uncontained, idle: scrolled 900px in 1.61s, 86 frames, 53 a second; between two frames, median 17ms, greatest 107ms
+busy, uncontained, 50 of each 100ms: scrolled 900px in 1.65s, 53 frames, 32 a second; between two frames, median 34ms, greatest 106ms
+busy, uncontained, 200 of each 250ms: scrolled 900px in 1.72s, 33 frames, 19 a second; between two frames, median 18ms, greatest 209ms
+busy, plain, idle: scrolled 900px in 1.46s, 86 frames, 59 a second; between two frames, median 17ms, greatest 34ms
+busy, plain, 50 of each 100ms: scrolled 900px in 1.44s, 50 frames, 35 a second; between two frames, median 17ms, greatest 51ms
+busy, plain, 200 of each 250ms: scrolled 900px in 1.44s, 29 frames, 20 a second; between two frames, median 17ms, greatest 203ms
+rearranged, 412 to 600, at rest, as P2 is: 21 frames, greatest step of an end 330.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, 412 to 600, scrolling, as P2 is: 21 frames, greatest step of an end 316.7px, a gap is off 8 by up to 0.00px; presented: 24 frames, gaps 8 to 9px
+rearranged, 412 to 600, at rest, moved by script: 21 frames, greatest step of an end 17.2px, a gap is off 8 by up to 0.02px; presented: 22 frames, gaps 8 to 9px
+rearranged, 412 to 600, scrolling, moved by script: 21 frames, greatest step of an end 17.1px, a gap is off 8 by up to 16.08px; presented: 24 frames, gaps 8 to 31px
+rearranged, 600 to 412, at rest, as P2 is: 21 frames, greatest step of an end 124.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, 600 to 412, scrolling, as P2 is: 21 frames, greatest step of an end 123.3px, a gap is off 8 by up to 0.02px; presented: 23 frames, gaps 8 to 9px
+rearranged, 600 to 412, at rest, moved by script: 21 frames, greatest step of an end 18.2px, a gap is off 8 by up to 0.02px; presented: 21 frames, gaps 8 to 9px
+rearranged, 600 to 412, scrolling, moved by script: 21 frames, greatest step of an end 16.7px, a gap is off 8 by up to 0.02px; presented: 24 frames, gaps 8 to 9px
+rearranged, an item added first, at rest, as P2 is: 21 frames, greatest step of an end 194.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, an item added first, scrolling, as P2 is: 21 frames, greatest step of an end 190.0px, a gap is off 8 by up to 0.02px; presented: 24 frames, gaps 8 to 9px
+rearranged, an item added first, at rest, moved by script: 21 frames, greatest step of an end 25.4px, a gap is off 8 by up to 6.97px; presented: 22 frames, gaps 1 to 9px
+rearranged, an item added first, scrolling, moved by script: 21 frames, greatest step of an end 26.5px, a gap is off 8 by up to 2.00px; presented: 24 frames, gaps 5 to 9px
+rearranged, the first item removed, at rest, as P2 is: 21 frames, greatest step of an end 518.0px, a gap is off 8 by up to 0.00px; presented: 2 frames, gaps 8 to 8px
+rearranged, the first item removed, scrolling, as P2 is: 21 frames, greatest step of an end 504.0px, a gap is off 8 by up to 0.02px; presented: 23 frames, gaps 8 to 9px
+rearranged, the first item removed, at rest, moved by script: 21 frames, greatest step of an end 28.4px, a gap is off 8 by up to 0.02px; presented: 21 frames, gaps 8 to 9px
+rearranged, the first item removed, scrolling, moved by script: 21 frames, greatest step of an end 26.4px, a gap is off 8 by up to 6.48px; presented: 25 frames, gaps 8 to 18px
+== webkit 27.2, headless
+strip, as P2 is: item 1 at rest: box 186.0, picture 186.0, bare at the left 0.0 and right 0.0; item 1 pressed: box 194.0, picture 186.0, bare at the left 4.0 and right 4.0; item 2 at rest: box 122.0, picture 186.0, bare at the left 0.0 and right 0.0; item 2 pressed: box 130.0, picture 186.0, bare at the left 0.0 and right 0.0
+strip, the picture at least as wide as the box: item 1 at rest: box 186.0, picture 186.0, bare at the left 0.0 and right 0.0; item 1 pressed: box 194.0, picture 194.0, bare at the left 0.0 and right 0.0; item 2 at rest: box 122.0, picture 186.0, bare at the left 0.0 and right 0.0; item 2 pressed: box 130.0, picture 186.0, bare at the left 0.0 and right 0.0
+rearranged, 412 to 600, at rest, as P2 is: 22 frames, greatest step of an end 330.0px, a gap is off 8 by up to 0.00px
+rearranged, 412 to 600, scrolling, as P2 is: 22 frames, greatest step of an end 316.6px, a gap is off 8 by up to 0.02px
+rearranged, 412 to 600, at rest, moved by script: 22 frames, greatest step of an end 21.6px, a gap is off 8 by up to 0.02px
+rearranged, 412 to 600, scrolling, moved by script: 22 frames, greatest step of an end 16.1px, a gap is off 8 by up to 13.97px
+rearranged, 600 to 412, at rest, as P2 is: 22 frames, greatest step of an end 124.0px, a gap is off 8 by up to 0.00px
+rearranged, 600 to 412, scrolling, as P2 is: 22 frames, greatest step of an end 123.3px, a gap is off 8 by up to 0.02px
+rearranged, 600 to 412, at rest, moved by script: 22 frames, greatest step of an end 16.3px, a gap is off 8 by up to 0.02px
+rearranged, 600 to 412, scrolling, moved by script: 22 frames, greatest step of an end 15.8px, a gap is off 8 by up to 0.02px
+rearranged, an item added first, at rest, as P2 is: 22 frames, greatest step of an end 194.0px, a gap is off 8 by up to 0.00px
+rearranged, an item added first, scrolling, as P2 is: 22 frames, greatest step of an end 190.0px, a gap is off 8 by up to 0.02px
+rearranged, an item added first, at rest, moved by script: 21 frames, greatest step of an end 44.3px, a gap is off 8 by up to 6.17px
+rearranged, an item added first, scrolling, moved by script: 21 frames, greatest step of an end 25.1px, a gap is off 8 by up to 2.05px
+rearranged, the first item removed, at rest, as P2 is: 22 frames, greatest step of an end 518.0px, a gap is off 8 by up to 0.00px
+rearranged, the first item removed, scrolling, as P2 is: 22 frames, greatest step of an end 504.0px, a gap is off 8 by up to 0.02px
+rearranged, the first item removed, at rest, moved by script: 22 frames, greatest step of an end 25.4px, a gap is off 8 by up to 0.02px
+rearranged, the first item removed, scrolling, moved by script: 22 frames, greatest step of an end 25.4px, a gap is off 8 by up to 9.48px
