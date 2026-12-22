@@ -60,23 +60,37 @@ Expected values come from different authorities depending on the contract.
 
 | Contract | Primary oracle | Notes |
 | --- | --- | --- |
-| Tokenized Material value | tproc with the active tag profile | Do not duplicate the value in a fixture. |
-| Token selection and processing | tproc node tests | Covers tag selection, normalization, grouping, inheritance, and rendering. |
+| Tokenized Material value | tproc in its rendered context | Do not duplicate the value in a fixture. |
+| Token selection and processing | tproc node tests | Covers context selection, normalization, grouping, inheritance, and rendering. |
 | Browser behavior | HTML, DOM, ARIA, and form platform contracts | Prefer native behavior over reimplemented expectations. |
 | Material behavior not encoded as a token | Material documentation or an approved design reference | Record source and review date. |
 | Derived layout | Named formula over token inputs | Record the formula and why it is valid. |
 | Composed appearance | Reviewed screenshot baseline | A regression oracle, not a Material source. |
 | Accessibility support | Platform assertions plus targeted manual/browser-AT evidence | Automated rule engines are supplementary. |
 
-**tproc is the tokenized visual source of truth.** The pipeline reads tproc's token store of Material's tokens, selects contextual values, normalizes them for CSS, groups them into component states, applies component-specific filtering and inheritance, and renders the token packages used by production CSS. The active profile is **Material Expressive + Web** (`store.select()` defaults to the tags `expressive` and `web`). The exported `t` API does not accept a tag profile, so tests cannot claim coverage of alternative profiles until profile selection becomes an explicit, unit-covered tproc API. Tag selection currently uses intersection semantics with first-match-in-source-order fallback; tproc node tests pin this until it changes intentionally.
+**tproc is the tokenized visual source of truth.** The pipeline reads tproc's token store of Material's tokens, selects contextual values, normalizes them for CSS, groups them into component states, applies component-specific filtering and inheritance, and renders the token packages used by production CSS.
 
-**Upstream Material and Figma remain validation sources** — for importing/refreshing tokens, reviewing whether active tags select the intended variant, validating a non-token requirement, establishing a screenshot baseline, or investigating a suspected discrepancy. The token store can be inspected directly with the **use-tokens-db** skill (resolved values, reference trees, deprecation) — for validation and debugging only, never as a contract oracle, since tproc reads the same store. Any non-token literal in a fixture carries provenance, a review date where appropriate, and why it cannot come from tproc. A Material 3 guidance page is read from its copy in `m3-spec/` with the **use-m3-spec** skill. A literal that a page states cites the official page as its provenance, not the copy, and no test reads the copy (`repo:RD-94` property 11).
+**One complete context selects a token's value, and no order of tags or entries does** (`repo:RD-28` property 9). The rendered context, `RENDERED_CONTEXT` in `packages/tproc/src/store/Store.ts`, names one tag for every context tag group: Material Expressive for third-party products on the web, with static fonts, and upstream's default for every other group. `store.select()` takes the entry whose every tag that context has. It has no fallback: a token whose tree has no such entry selects nothing. A token with no tree selects its first value. The converter refuses a store in which a token with a tree has no entry or more than one for the rendered context.
+
+The `t` API takes no context, so a package reads its token sets in the rendered context, and a visual contract covers that context. Two kinds of value come from elsewhere:
+
+- **The system colors** come from tproc's default theme, in its light scheme, and not from the store.
+- **A value of another context** is read by naming the groups that differ, as in `store.select(token, { 'motion.scheme': 'standard' })`. tproc's `default/motion-effects` module reads the springs of both motion schemes so, and a package takes a standard one by its name.
+
+tproc's node tests pin the selection. They also compare the type styles and the system colors that the rendered context selects with the ones that material-web publishes.
+
+**Upstream Material and Figma remain validation sources** — for importing/refreshing tokens, reviewing whether the rendered context selects the intended variant, validating a non-token requirement, establishing a screenshot baseline, or investigating a suspected discrepancy. The token store can be inspected directly with the **use-tokens-db** skill (resolved values, reference trees, deprecation) — for validation and debugging only, never as a contract oracle, since tproc reads the same store. Any non-token literal in a fixture carries provenance, a review date where appropriate, and why it cannot come from tproc. A Material 3 guidance page is read from its copy in `m3-spec/` with the **use-m3-spec** skill. A literal that a page states cites the official page as its provenance, not the copy, and no test reads the copy (`repo:RD-94` property 11).
+
+**axe-core is a supplementary rule engine for the accessibility of material-x's elements** (`repo:RD-57`). `packages/material-x/tests/axe.browser.test.ts` runs it in the `browser` project, in Chromium only. It covers every element that a runtime entry of `files.json` defines, in the states that change the element's role, name or ARIA. It runs axe's default rules on each row's fixture alone, without `color-contrast`, because contrast belongs to the palette and the page's theme.
+
+- **The expected violations of a row are exact.** A known violation is listed in its row, by its rule, its target and the record entry that owns it. A violation that isn't listed fails the row, and so does a listed one that is gone.
+- **A pass doesn't prove that an element is accessible.** axe reports only what it has a rule for. It doesn't see a role that a host has through `ElementInternals`, and it names an `mx-icon` by its text, which the browsers leave out of a control's name. What it can't decide, its `incomplete` results, isn't asserted. So a component's accessibility contract stays in the rows that assert it, and no such row is removed because axe passes.
 
 ## Data flow and verification boundaries
 
 ```text
 tproc token store (packages/tproc/tokens), converted from Material's DSM tables
-  -> tproc store tag selection (expressive + web)
+  -> tproc store selection in the rendered context
   -> processToken / processTokenSet normalization
   -> TokenPackageProcessor grouping, filtering, adjustment, and inheritance
   -> TokenPackage rendering
@@ -110,14 +124,14 @@ A tproc-backed contract proves the component selected the intended production pa
 | Failing layer | Likely fault |
 | --- | --- |
 | Behavior only | Runtime controller, platform semantics, lifecycle, events, forms, or ARIA |
-| tproc node only | Source/tag selection, normalization, grouping, inheritance, adjustment, or rendering |
+| tproc node only | Source/context selection, normalization, grouping, inheritance, adjustment, or rendering |
 | Spec contract only | Package choice, runtime state, selector mapping, CSS consumption, or derived layout |
 | Screenshot only | Composition, clipping, raster detail, font/environment drift, or an uncovered visual property |
 | Spec contract and screenshot | Likely real visual conformance regression |
 | Behavior and screenshot | Interaction/state transition changed visible output |
 | All layers | Broad source, build, theme, or component regression |
 
-Before updating a screenshot, inspect: the active tproc profile; contract ID and effective state path; expected token name and resolved value; actual public inputs and custom states; actual computed property or geometry; environment and font versions.
+Before updating a screenshot, inspect: tproc's rendered context; contract ID and effective state path; expected token name and resolved value; actual public inputs and custom states; actual computed property or geometry; environment and font versions.
 
 ## Run lifecycle
 
@@ -153,7 +167,7 @@ A run whose filter matches nothing does not spend the process's execution: Vites
 
 tproc reads only its committed token store, `packages/tproc/tokens/`, and has no network path, so CI and test runs can't refresh the source of truth. A token-source update is an explicit maintenance operation, run with the `use-tokens-db` skill, that writes the store from one dated site release and arrives as a pull request with a report. Tests use tproc APIs and never read the store's files directly.
 
-When token sources intentionally change: review tag/profile selection and provenance; run all tproc node tests; inspect component spec-contract changes; review visual diffs; update baselines only after the new contract is approved; keep token-source and unrelated component changes separate where practical.
+When token sources intentionally change: review the values selected in the rendered context, and their provenance; run all tproc node tests; inspect component spec-contract changes; review visual diffs; update baselines only after the new contract is approved; keep token-source and unrelated component changes separate where practical.
 
 ## CI policy
 

@@ -40,6 +40,14 @@ Cover, where applicable: attribute/property conversion + sync; native event sequ
 
 Convert `accessibility.md` requirements into browser tests where the browser exposes a stable assertion surface. DOM/ARIA assertions do not prove every browser/AT combination; keep a documented manual matrix for critical ones.
 
+### axe-core checks
+
+`tests/axe.browser.test.ts` runs axe-core over every element that a runtime entry of `files.json` defines, in Chromium only. Its header comment has the rules for a fixture.
+
+- **Add a row to `ROWS`** for a new element, and for each new state that changes an element's role, name or ARIA. An element with no row fails the file. A missing state fails nothing, so check for it.
+- **List a known violation in its row's `violations`,** by `rule`, `target` and `owner`, the address of the record entry that owns it. The list is exact, so a repair removes its line in the same pull request.
+- **Write the behavior rows too.** The checks are supplementary: a pass doesn't prove a name, a role or a state, and doesn't replace or remove a row that asserts one. What axe doesn't see is in [`test-architecture.md`](../../../.agents/docs/test-architecture.md#oracle-hierarchy).
+
 ## Rendering and interaction rules
 
 - **Render the real custom element** (`document.createElement('mx-…')`). Never the Storybook React renderer or a captured iframe. Storybook may reuse data-only fixtures, but it is not the test runtime.
@@ -65,7 +73,7 @@ Every unit has a `describe`. Each `it` covers one logical part and normally incl
 
 A new/migrated component is done when the applicable items hold.
 
-**Behavior** — public attributes/properties; native activation + keyboard; disabled; event identity/order/flags/retargeting where exposed; form participation for form-associated components; accessible name/role/state/focus/description; parent context + reconnect when used; component-specific edge states.
+**Behavior** — public attributes/properties; native activation + keyboard; disabled; event identity/order/flags/retargeting where exposed; form participation for form-associated components; accessible name/role/state/focus/description; a row in `tests/axe.browser.test.ts` for each new element and each new state that changes role, name or ARIA; parent context + reconnect when used; component-specific edge states.
 
 **tproc contract** — _these are gated here but authored per the **test-visual-contract** skill:_ every tokenized value resolved through tproc; `effective(state)` unless testing deduplication; mappings carry token names + observations, not copied values; every variant and boundary selects the expected contract; missing packages/states/tokens fail explicitly; derived adapters named, centralized, tested; non-token literals carry provenance; assertions observe final geometry/computed style, not the private custom property alone.
 
