@@ -1,0 +1,222 @@
+/*
+ * The hour and the minute with the separator between them, and the period
+ * selector. Each layout gives the sizes: the height of the fields and of a row,
+ * and the width, the height and the selected corner of a period.
+ *
+ * The hour stands before the minute, left to right, in every text direction.
+ */
+.fields {
+  display: flex;
+  flex: 1 1 auto;
+  direction: ltr;
+  block-size: var(--_fields-height);
+}
+
+.field {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-inline-size: var(--_scroll-field-container-width);
+  border-radius: var(--_field-shape);
+  background-color: var(--_field-color);
+  color: var(--_value-color);
+  font-family: var(--_value-font);
+  font-size: var(--_value-size);
+  font-weight: var(--_value-weight);
+  letter-spacing: var(--_value-tracking);
+  text-align: center;
+}
+
+.separator {
+  align-self: center;
+  inline-size: var(--_separator-width);
+  color: var(--_separator-color);
+  font-family: var(--_separator-label-text-type-font-name);
+  font-size: var(--_separator-label-text-type-font-size);
+  font-weight: var(--_separator-label-text-type-font-weight);
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+}
+
+/* The rows are a drawing. The range over them has the role, the name, the
+ * focus and the keys, and lets every press through. */
+.scroller {
+  block-size: 100%;
+  overflow: hidden scroll;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: inherit;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  i {
+    display: block;
+    block-size: var(--_row-height);
+    overflow: clip;
+    color: var(--_near-color);
+    font-size: var(--_near-size);
+    font-style: normal;
+    font-weight: var(--_near-weight);
+    line-height: var(--_row-height);
+    letter-spacing: var(--_near-tracking);
+    scroll-snap-align: center;
+  }
+
+  i.chosen {
+    color: var(--_value-color);
+    font-size: var(--_value-size);
+    font-weight: var(--_value-weight);
+    letter-spacing: var(--_value-tracking);
+  }
+}
+
+.range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text {
+  display: none;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+}
+
+.typed {
+  .scroller,
+  .range {
+    display: none;
+  }
+
+  .text {
+    display: block;
+  }
+}
+
+/* The field that is typed, and the unit that the dial sets. */
+.field:has(.text:focus),
+.unit[aria-pressed='true'] {
+  color: var(--_active-color);
+  box-shadow: inset 0 0 0 var(--_active-outline-width) var(--_active-color);
+}
+
+.field:hover {
+  background-image: linear-gradient(
+    color-mix(
+      in srgb,
+      var(--_state-layer-color) calc(var(--_hovered-state-layer-opacity) * 100%),
+      transparent
+    ),
+    color-mix(
+      in srgb,
+      var(--_state-layer-color) calc(var(--_hovered-state-layer-opacity) * 100%),
+      transparent
+    )
+  );
+}
+
+.field:has(:focus-visible),
+.choice:has(:focus-visible) {
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-outline-offset);
+}
+
+.period {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_period-selector-gap);
+}
+
+.period[hidden] {
+  display: none;
+}
+
+/* The press target reaches the 48px that Material asks for. */
+.choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_period-width);
+  block-size: var(--_period-height);
+  border-radius: calc(var(--_period-height) / 2);
+  background-color: var(--_period-selector-unselected-container-color);
+  color: var(--_period-selector-unselected-label-text-color);
+  font-family: var(--_period-selector-unselected-label-text-type-font-name);
+  font-size: var(--_period-selector-unselected-label-text-type-font-size);
+  font-weight: var(--_period-selector-unselected-label-text-type-font-weight);
+  line-height: var(--_period-selector-unselected-label-text-type-line-height);
+  letter-spacing: var(
+    --_period-selector-unselected-label-text-type-font-tracking
+  );
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-radius var(--_spatial-duration) var(--_spatial-easing);
+
+  span::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, (var(--_period-height) - 48px) / 2);
+  }
+
+  span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentcolor;
+    opacity: 0;
+    transition: opacity var(--_effects-duration) var(--_effects-easing);
+  }
+
+  &:hover span::after {
+    opacity: var(--_hovered-state-layer-opacity);
+  }
+
+  &:active span::after {
+    opacity: var(--_pressed-state-layer-opacity);
+  }
+}
+
+.choice:active,
+.choice:has(:checked) {
+  border-radius: var(--_period-shape);
+}
+
+.choice:has(:checked) {
+  background-color: var(--_period-selector-selected-container-color);
+  color: var(--_period-selector-selected-label-text-color);
+  font-weight: var(--_period-selector-selected-label-text-type-font-weight);
+}
+
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}

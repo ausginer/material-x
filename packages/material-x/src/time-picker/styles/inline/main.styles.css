@@ -1,0 +1,74 @@
+/*
+ * The fields share the picker's width evenly. The period selector and the
+ * toggle stand in a column after them, and the support text below. Without the
+ * period selector, the fields have the height of the token and the toggle is at
+ * the end of the column.
+ */
+:host {
+  --_fields-height: var(--_field-height-with-period);
+  --_row-height: var(--_field-row-height-with-period);
+  --_period-width: var(--_inline-period-selector-width);
+  --_period-height: 40px;
+  --_period-shape: var(--_inline-period-selector-selected-shape);
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--_gap-fields-periods);
+}
+
+.fields:has(+ .side > .period[hidden]) {
+  --_fields-height: var(--_scroll-field-container-height);
+  --_row-height: var(--_field-row-height);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_inline-gap-periods-input-toggle);
+}
+
+.side:has(> .period[hidden]) {
+  justify-content: end;
+}
+
+.support {
+  grid-column: 1 / -1;
+  color: var(--_support-color);
+  font-family: var(--_support-font);
+  font-size: var(--_support-size);
+  font-weight: var(--_support-weight);
+  line-height: var(--_support-line-height);
+  letter-spacing: var(--_support-tracking);
+
+  slot::slotted(*) {
+    margin-block: 4px 0;
+  }
+}
+
+:host(:state(error)) {
+  .field {
+    background-color: var(--_error-field-color);
+    color: var(--_error-value-color);
+    box-shadow: inset 0 0 0 var(--_active-outline-width) var(--_error-color);
+  }
+
+  .scroller i {
+    color: var(--_error-value-color);
+  }
+
+  .support {
+    color: var(--_error-color);
+  }
+}
+
+:host(:state(disabled)) {
+  .fields,
+  .period {
+    opacity: var(--_disabled-opacity);
+    pointer-events: none;
+  }
+
+  .scroller {
+    overflow: hidden;
+  }
+}

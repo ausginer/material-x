@@ -1,0 +1,163 @@
+/*
+ * The dialog is the element's box, a column of the fields with the period
+ * selector, the dial and the row of actions. A horizontal dial stands beside
+ * the fields, with the period selector below them.
+ *
+ * The elevation's layers are computed on the host, where the level is set.
+ */
+:host {
+  --_level: var(--_container-elevation);
+
+  display: contents;
+}
+
+.host {
+  --_fields-height: var(--_scroll-field-container-height);
+  --_row-height: var(--_field-row-height);
+  --_period-width: var(--_modal-period-selector-width);
+  --_period-height: 56px;
+  --_period-shape: var(--_modal-period-selector-selected-shape);
+
+  box-sizing: border-box;
+  margin: auto;
+  border: 0;
+  padding: var(--_padding-vertical) var(--_padding-horizontal);
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  overflow: auto;
+  border-radius: var(--_modal-container-shape);
+  background-color: var(--_modal-container-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  opacity: 0;
+  transition:
+    opacity var(--_effects-duration) var(--_effects-easing),
+    display var(--_effects-duration) allow-discrete,
+    overlay var(--_effects-duration) allow-discrete;
+}
+
+.host[open] {
+  display: grid;
+  gap: var(--_period-selector-gap);
+  opacity: 1;
+  transition: opacity var(--_enter-duration) var(--_enter-easing);
+}
+
+.host::backdrop {
+  background-color: color-mix(
+    in srgb,
+    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--_effects-duration) var(--_effects-easing);
+}
+
+.host[open]::backdrop {
+  opacity: 1;
+  transition: opacity var(--_enter-duration) var(--_enter-easing);
+}
+
+@starting-style {
+  .host[open],
+  .host[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.time {
+  display: flex;
+  gap: var(--_gap-fields-periods);
+}
+
+.units {
+  display: none;
+}
+
+.unit {
+  border: 0;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.unit:focus-visible {
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-outline-offset);
+}
+
+.dial {
+  display: none;
+  justify-self: center;
+}
+
+/* The buttons' hosts have no box, so the row places their contents. */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  justify-items: start;
+  gap: var(--_gap-actions);
+  min-block-size: 48px;
+}
+
+/* The dial, vertical */
+
+.host.dial-view {
+  gap: var(--_dial-gap-vertical);
+
+  .dial {
+    display: block;
+  }
+
+  .fields {
+    display: none;
+  }
+
+  .units {
+    display: flex;
+  }
+
+  &.h23 .field {
+    min-inline-size: var(--_dial-vertical-scroll-field-container-width);
+  }
+}
+
+/* The dial, horizontal */
+
+.host.dial-view.horizontal {
+  --_period-width: var(--_dial-horizontal-period-selector-width);
+  --_period-height: 40px;
+  --_period-shape: var(--_dial-horizontal-period-selector-selected-shape);
+
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: var(--_dial-horizontal-gap-vertical)
+    var(--_dial-horizontal-gap-horizontal);
+  padding: var(--_dial-horizontal-padding-vertical)
+    var(--_dial-horizontal-padding-horizontal);
+
+  .time {
+    flex-direction: column;
+    gap: var(--_dial-horizontal-gap-fields-periods);
+  }
+
+  .fields {
+    flex: none;
+  }
+
+  .period {
+    flex-direction: row;
+    gap: var(--_dial-horizontal-period-selector-gap);
+  }
+
+  .field {
+    min-inline-size: var(--_scroll-field-container-width);
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+  }
+}

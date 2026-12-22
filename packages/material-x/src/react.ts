@@ -280,6 +280,16 @@ import type {
   TextFieldEvents,
   TextFieldProperties,
 } from './text-field/TextFieldCore.ts';
+import type {
+  ModalTimePickerEvents,
+  ModalTimePickerProperties,
+} from './time-picker/modal-time-picker.ts';
+import type ModalTimePicker from './time-picker/modal-time-picker.ts';
+import type {
+  TimePickerEvents,
+  TimePickerProperties,
+} from './time-picker/time-picker.ts';
+import type TimePicker from './time-picker/time-picker.ts';
 import type DockedToolbar from './toolbar/docked-toolbar.ts';
 import type {
   DockedToolbarCSSProperties,
@@ -434,6 +444,18 @@ type SelectJSX = JSXWrapper<Select, SelectProperties, SelectEvents>;
 
 type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
 
+type TimePickerJSX = JSXWrapper<
+  TimePicker,
+  TimePickerProperties,
+  TimePickerEvents
+>;
+
+type ModalTimePickerJSX = JSXWrapper<
+  ModalTimePicker,
+  ModalTimePickerProperties,
+  ModalTimePickerEvents
+>;
+
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
 
 type SnackbarJSX = JSXWrapper<Snackbar, SnackbarProperties, SnackbarEvents>;
@@ -563,6 +585,8 @@ declare module 'react' {
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
+      'mx-time-picker': TimePickerJSX;
+      'mx-modal-time-picker': ModalTimePickerJSX;
       'mx-snackbar': SnackbarJSX;
       'mx-switch': SwitchJSX;
       'mx-icon': IconJSX;

@@ -1,0 +1,39 @@
+<dialog class="host" part="impl" closedby="any">
+  <div class="time">
+    <!--#time-fields-->
+    <div class="fields units">
+      <button class="field unit" type="button"></button>
+      <span class="separator" aria-hidden="true">:</span>
+      <button class="field unit" type="button"></button>
+    </div>
+    <!--#period-->
+  </div>
+  <div class="dial">
+    <input class="range" type="range" />
+    <div class="ring" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+      ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+      ><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="hand" aria-hidden="true">
+      <div class="handle">
+        <div class="ring">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <mx-icon-button class="toggle" color="standard"
+      ><mx-icon></mx-icon
+    ></mx-icon-button>
+    <mx-button class="cancel" color="text" type="button"
+      ><slot name="cancel"></slot
+    ></mx-button>
+    <mx-button class="confirm" color="text" type="button"
+      ><slot name="confirm"></slot
+    ></mx-button>
+  </div>
+</dialog>

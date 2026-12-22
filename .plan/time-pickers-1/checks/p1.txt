@@ -1,0 +1,214 @@
+Prototype P1's probe, probes/p1.ts, on 2026-12-22, in Playwright's engines. A field is its value and the row in its middle.
+
+chromium version: 158.0.8127.18
+chromium scroll, first drawing: value 07:30, fields 07/07 30/30, focus none, events [none]
+chromium scroll, a wheel of 100px on the minutes: value 07:32, fields 07/07 32/32, focus none, events [input 07:32, change 07:32]
+chromium scroll, a press on the hour below: value 08:32, fields 08/08 32/32, focus range hour, events [input 08:32, change 08:32]
+chromium scroll, two quick presses on the hour below: value 09:32, fields 09/09 32/32, focus range hour, events [input 09:32, change 09:32]
+chromium scroll, five quick ArrowDown on the hour, past 12: value 02:32, fields 02/02 32/32, focus range hour, events [input 10:32, change 10:32, input 11:32, change 11:32, input 00:32, change 00:32, input 01:32, change 01:32, input 02:32, change 02:32]
+chromium scroll, 70 quick ArrowUp on the minutes (last two events): value 02:22, fields 02/02 22/22, focus range minute, events [input 02:22, change 02:22]
+chromium scroll, Home on the minutes: value 02:00, fields 02/02 00/00, focus range minute, events [input 02:00, change 02:00]
+chromium write, 03:45 while a wheel moves the minutes, at once: value 03:45, fields 03/03 45/45, focus range minute, events [input 02:02, input 02:04, input 02:06, input 02:08, input 02:10]
+chromium write, and when it rests: value 03:45, fields 03/03 45/45, focus range minute, events [none]
+chromium write, its own value during 5 wheels of 120px: value 03:55, fields 03/03 55/55, focus range minute, events [input 03:47, change 03:47, input 03:49, change 03:49, input 03:51, change 03:51, input 03:53, change 03:53, input 03:55, change 03:55]
+chromium write, a key while a wheel of 240px moves: value 03:00, fields 03/03 00/00, focus range minute, events [input 03:59, change 03:59, input 03:00, change 03:00]
+chromium typed, 1 and 9 in the hour of 12: value 13:30, fields 01/typed 1 30/typed 30, focus text hour, events [input 13:30]
+chromium typed, 1 and 1 in the hour: value 23:30, fields 11/typed 11 30/typed 30, focus text minute, events [input 23:30, change 23:30]
+chromium typed, 6 and 0 in the minute: value 23:06, fields 11/typed 11 06/typed 6, focus text minute, events [input 23:06]
+chromium typed, the minute emptied: value 23:06, fields 11/typed 11 06/typed , focus text minute, events [none]
+chromium typed, and left: value 23:06, fields 11/typed 11 06/typed 06, focus radio , events [change 23:06]
+chromium rows, 40 wheels of 120px in 0.7s with 30 around: 42 input, 6 change, value 07:55, fields 07/07 55/55, focus none
+chromium rows, 40 wheels of 120px in 0.7s with 60 around: 41 input, 4 change, value 07:59, fields 07/07 59/59, focus none
+chromium rows, 40 wheels of 120px in 0.7s with 120 around: 40 input, 1 change, value 07:02, fields 07/07 02/02, focus none
+chromium hidden, a closed popover: value 07:30, fields 07/typed 07 30/typed 30, focus none, events [none]
+chromium hidden, the popover opened: value 07:30, fields 07/07 30/30, focus none, events [none]
+chromium hidden, created under hidden and shown, a frame later: value 05:06, fields 05/05 06/06, focus none; changed while hidden: value 21:22, fields 09/09 22/22, focus none, events [none]
+chromium hidden, a closed dialog in scroll, opened: value 07:00, fields 07/07 00/00 scroll, focus range hour, events [none]
+chromium dial, opened: value 07:00, fields 07/typed 07 00/typed 00 vertical dial 07*:00, focus unit hour 07, events [none]
+chromium dial, a press at the centre: value 07:00, fields 07/typed 07 00/typed 00 vertical dial 07*:00, focus unit hour 07, events [none]
+chromium dial, a press on 11: value 07:00, fields 11/typed 11 00/typed 00 vertical dial 11:00*, focus unit minute 00, events [none]
+chromium dial, a drag to 7 minutes, held: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+chromium dial, and released: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+chromium dial, a drag to 30 minutes, held: value 07:00, fields 11/typed 11 30/typed 30 vertical dial 11:30*, focus unit minute 30, events [none]
+chromium dial, Escape during it: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+chromium dial, and the release: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+chromium dial, released outside the window at the top left: value 07:00, fields 11/typed 11 56/typed 56 vertical dial 11:56*, focus unit minute 56, events [none]
+chromium dial, Escape with no drag: value 07:00, fields 11/typed 11 56/typed 56 closed, focus none, events [cancel 07:00, close 07:00]
+chromium close, OK on another time: value 02:00, fields 02/typed 02 00/typed 00 closed, focus none, events [change 02:00, close 02:00], returnValue "confirm"
+chromium close, OK on the same time: value 02:00, fields 02/typed 02 00/typed 00 closed, focus none, events [close 02:00], returnValue "confirm"
+chromium close, Cancel: value 02:00, fields 06/typed 06 00/typed 00 closed, focus none, events [cancel 02:00, close 02:00], returnValue ""
+chromium close, a press on the scrim: value 02:00, fields 02/typed 02 00/typed 00 closed, focus none, events [cancel 02:00, close 02:00], returnValue ""
+chromium keys, Enter on the hour: value 02:00, fields 02/typed 02 00/typed 00 vertical dial 02*:00, focus range hour, events [none]
+chromium keys, Right, Down and Up on the dial: value 02:00, fields 03/typed 03 00/typed 00 vertical dial 03*:00, focus range hour, events [none]
+chromium keys, Enter on the dial: value 02:00, fields 03/typed 03 00/typed 00 vertical dial 03:00*, focus unit minute 00, events [none]
+chromium keys, Enter on the minute and Left: value 02:00, fields 03/typed 03 59/typed 59 vertical dial 03:59*, focus range minute, events [none]
+chromium keys, Enter on the dial of the minute: value 02:00, fields 03/typed 03 59/typed 59 vertical dial 03:59*, focus confirm , events [none]
+chromium keys, Enter on OK: value 03:59, fields 03/typed 03 59/typed 59 closed, focus none, events [change 03:59, close 03:59], returnValue "confirm"
+chromium rings, a drag at 3 o’clock to the inner ring: value 20:00, fields 15/typed 15 00/typed 00 vertical dial 15*:00, focus unit hour 15, events [none]
+chromium rings, and back to the outer: value 20:00, fields 03/typed 03 00/typed 00 vertical dial 03*:00, focus unit hour 03, events [none]
+chromium rings, released: value 20:00, fields 03/typed 03 00/typed 00 vertical dial 03:00*, focus unit minute 00, events [none]
+chromium window, orientation unset: 412×915 vertical dial 304×472; 599×800 vertical dial 304×472; 600×800 horizontal dial 572×376; 1200×800 horizontal dial 572×376; 1200×400 horizontal dial 572×376; 852×340 scroll 304×200; 852×376 horizontal dial 572×376; 412×400 scroll 304×200
+chromium window, orientation vertical: 412×915 vertical dial 304×472; 599×800 vertical dial 304×472; 600×800 vertical dial 304×472; 1200×800 vertical dial 304×472; 1200×400 scroll 304×200; 852×340 scroll 304×200; 852×376 scroll 304×200; 412×400 scroll 304×200
+chromium window, orientation horizontal: 412×915 scroll 304×200; 599×800 horizontal dial 572×376; 600×800 horizontal dial 572×376; 1200×800 horizontal dial 572×376; 1200×400 horizontal dial 572×376; 852×340 scroll 304×200; 852×376 horizontal dial 572×376; 412×400 scroll 304×200
+chromium turn, before, with the dial of the minute in focus: value 07:00, fields 07/typed 07 02/typed 02 vertical dial 07:02*, focus range minute, events [none]
+chromium turn, to 852×340: value 07:00, fields 07/07 02/02 scroll, focus range minute, events [none]
+chromium turn, ArrowDown there: value 07:00, fields 07/07 03/03 scroll, focus range minute, events [none]
+chromium turn, back to 412×915: value 07:00, fields 07/typed 07 03/typed 03 vertical dial 07:03*, focus unit minute 03, events [none]
+chromium turn, a drag before it: value 07:00, fields 07/typed 07 21/typed 21 vertical dial 07:21*, focus unit minute 21, events [none]
+chromium turn, a drag held through it: value 07:00, fields 07/07 21/21 scroll, focus range minute, events [none]
+chromium turn, moved, released and back: value 07:00, fields 07/typed 07 21/typed 21 vertical dial 07:21*, focus unit minute 21, events [none]
+chromium turn, 1 typed in the hour before it: value 07:00, fields 01/typed 1 21/typed 21 typed, focus text hour, events [none]
+chromium turn, and after it: value 07:00, fields 01/typed 1 21/typed 21 typed, focus text hour, events [none]
+chromium turn, a second 1: value 07:00, fields 11/typed 11 21/typed 21 typed, focus text minute, events [none]
+chromium turn, Enter in the typed field: value 11:21, fields 11/typed 11 21/typed 21 closed, focus none, events [change 11:21, close 11:21]
+chromium mode, height before and 50, 150, 250 and 450ms after the toggle, at once: 472, 200, 200, 200, 200
+chromium mode, height before and 50, 150, 250 and 450ms after the toggle, animated by the story: 472, 383, 247, 209, 200
+chromium react, a string | a new time at each render | one time: value 07:30, fields 07/07 30/30 | value 07:30, fields 07/07 30/30 | value 07:30, fields 07/07 30/30
+chromium react, the user chose the next hour in each: value 08:30, fields 08/08 30/30 | value 08:30, fields 08/08 30/30 | value 08:30, fields 08/08 30/30
+chromium react, after another render: value 08:30, fields 08/08 30/30 | value 07:30, fields 07/07 30/30 | value 08:30, fields 08/08 30/30
+chromium names, ru: час, минута, AM/PM; AM/PM; period hidden with auto: true
+chromium names, ar: hour at 568, minute at 684, period at 520, ص/م
+chromium finger, before: value 07:30, page at 0
+chromium finger, a swipe of 300px that starts on the page: value 07:30, page at 419
+chromium finger, a swipe of 90px that starts on the hour: value 09:30, page at 419
+chromium finger, a tap on 2 of the dial: 02:00*
+chromium finger, a drag from 00 to 37 minutes, held: 02:37*
+chromium finger, and lifted: 02:37*
+
+firefox version: 159.0
+firefox scroll, first drawing: value 07:30, fields 07/07 30/30, focus none, events [none]
+firefox scroll, a wheel of 100px on the minutes: value 07:32, fields 07/07 32/32, focus none, events [input 07:32, change 07:32]
+firefox scroll, a press on the hour below: value 08:32, fields 08/08 32/32, focus range hour, events [input 08:32, change 08:32]
+firefox scroll, two quick presses on the hour below: value 09:32, fields 09/09 32/32, focus range hour, events [input 09:32, change 09:32]
+firefox scroll, five quick ArrowDown on the hour, past 12: value 02:32, fields 02/02 32/32, focus range hour, events [input 10:32, change 10:32, input 11:32, change 11:32, input 00:32, change 00:32, input 01:32, change 01:32, input 02:32, change 02:32]
+firefox scroll, 70 quick ArrowUp on the minutes (last two events): value 02:22, fields 02/02 22/22, focus range minute, events [input 02:22, change 02:22]
+firefox scroll, Home on the minutes: value 02:00, fields 02/02 00/00, focus range minute, events [input 02:00, change 02:00]
+firefox write, 03:45 while a wheel moves the minutes, at once: value 03:45, fields 03/03 45/45, focus range minute, events [input 02:02, change 02:02, input 02:04, change 02:04, input 02:06, change 02:06, input 02:08, change 02:08, input 02:10, change 02:10]
+firefox write, and when it rests: value 03:45, fields 03/03 45/45, focus range minute, events [none]
+firefox write, its own value during 5 wheels of 120px: value 03:55, fields 03/03 55/55, focus range minute, events [input 03:47, change 03:47, input 03:49, change 03:49, input 03:51, change 03:51, input 03:53, change 03:53, input 03:55, change 03:55]
+firefox write, a key while a wheel of 240px moves: value 03:00, fields 03/03 00/00, focus range minute, events [input 03:59, change 03:59, input 03:00, change 03:00]
+firefox typed, 1 and 9 in the hour of 12: value 13:30, fields 01/typed 1 30/typed 30, focus text hour, events [input 13:30]
+firefox typed, 1 and 1 in the hour: value 23:30, fields 11/typed 11 30/typed 30, focus text minute, events [input 23:30, change 23:30]
+firefox typed, 6 and 0 in the minute: value 23:06, fields 11/typed 11 06/typed 6, focus text minute, events [input 23:06]
+firefox typed, the minute emptied: value 23:06, fields 11/typed 11 06/typed , focus text minute, events [none]
+firefox typed, and left: value 23:06, fields 11/typed 11 06/typed 06, focus radio , events [change 23:06]
+firefox rows, 40 wheels of 120px in 0.7s with 30 around: 40 input, 40 change, value 07:50, fields 07/07 50/50, focus none
+firefox rows, 40 wheels of 120px in 0.7s with 60 around: 40 input, 40 change, value 07:50, fields 07/07 50/50, focus none
+firefox rows, 40 wheels of 120px in 0.7s with 120 around: 40 input, 40 change, value 07:50, fields 07/07 50/50, focus none
+firefox hidden, a closed popover: value 07:30, fields 07/typed 07 30/typed 30, focus none, events [none]
+firefox hidden, the popover opened: value 07:30, fields 07/07 30/30, focus none, events [none]
+firefox hidden, created under hidden and shown, a frame later: value 05:06, fields 05/05 06/06, focus none; changed while hidden: value 21:22, fields 09/09 22/22, focus none, events [none]
+firefox hidden, a closed dialog in scroll, opened: value 07:00, fields 07/07 00/00 scroll, focus range hour, events [none]
+firefox dial, opened: value 07:00, fields 07/typed 07 00/typed 00 vertical dial 07*:00, focus unit hour 07, events [none]
+firefox dial, a press at the centre: value 07:00, fields 07/typed 07 00/typed 00 vertical dial 07*:00, focus unit hour 07, events [none]
+firefox dial, a press on 11: value 07:00, fields 11/typed 11 00/typed 00 vertical dial 11:00*, focus unit minute 00, events [none]
+firefox dial, a drag to 7 minutes, held: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+firefox dial, and released: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+firefox dial, a drag to 30 minutes, held: value 07:00, fields 11/typed 11 30/typed 30 vertical dial 11:30*, focus unit minute 30, events [none]
+firefox dial, Escape during it: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+firefox dial, and the release: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+firefox dial, released outside the window at the top left: value 07:00, fields 11/typed 11 57/typed 57 vertical dial 11:57*, focus unit minute 57, events [none]
+firefox dial, Escape with no drag: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+firefox close, OK on another time: value 11:10, fields 11/typed 11 10/typed 10 closed, focus none, events [change 11:10, close 11:10], returnValue "confirm"
+firefox close, OK on the same time: value 11:10, fields 11/typed 11 10/typed 10 closed, focus none, events [close 11:10], returnValue "confirm"
+firefox close, Cancel: value 11:10, fields 06/typed 06 10/typed 10 closed, focus none, events [cancel 11:10, close 11:10], returnValue ""
+firefox close, a press on the scrim: value 11:10, fields 11/typed 11 10/typed 10 closed, focus none, events [cancel 11:10, close 11:10], returnValue ""
+firefox keys, Enter on the hour: value 11:10, fields 11/typed 11 10/typed 10 vertical dial 11*:10, focus range hour, events [none]
+firefox keys, Right, Down and Up on the dial: value 11:10, fields 12/typed 12 10/typed 10 vertical dial 12*:10, focus range hour, events [none]
+firefox keys, Enter on the dial: value 11:10, fields 12/typed 12 10/typed 10 vertical dial 12:10*, focus unit minute 10, events [none]
+firefox keys, Enter on the minute and Left: value 11:10, fields 12/typed 12 09/typed 09 vertical dial 12:09*, focus range minute, events [none]
+firefox keys, Enter on the dial of the minute: value 11:10, fields 12/typed 12 09/typed 09 vertical dial 12:09*, focus confirm , events [none]
+firefox keys, Enter on OK: value 00:09, fields 12/typed 12 09/typed 09 closed, focus none, events [change 00:09, close 00:09], returnValue "confirm"
+firefox rings, a drag at 3 o’clock to the inner ring: value 20:00, fields 15/typed 15 00/typed 00 vertical dial 15*:00, focus unit hour 15, events [none]
+firefox rings, and back to the outer: value 20:00, fields 03/typed 03 00/typed 00 vertical dial 03*:00, focus unit hour 03, events [none]
+firefox rings, released: value 20:00, fields 03/typed 03 00/typed 00 vertical dial 03:00*, focus unit minute 00, events [none]
+firefox window, orientation unset: 412×915 vertical dial 304×472; 599×800 vertical dial 304×472; 600×800 horizontal dial 572×376; 1200×800 horizontal dial 572×376; 1200×400 horizontal dial 572×376; 852×340 scroll 304×200; 852×376 horizontal dial 572×376; 412×400 scroll 304×200
+firefox window, orientation vertical: 412×915 vertical dial 304×472; 599×800 vertical dial 304×472; 600×800 vertical dial 304×472; 1200×800 vertical dial 304×472; 1200×400 scroll 304×200; 852×340 scroll 304×200; 852×376 scroll 304×200; 412×400 scroll 304×200
+firefox window, orientation horizontal: 412×915 scroll 304×200; 599×800 horizontal dial 572×376; 600×800 horizontal dial 572×376; 1200×800 horizontal dial 572×376; 1200×400 horizontal dial 572×376; 852×340 scroll 304×200; 852×376 horizontal dial 572×376; 412×400 scroll 304×200
+firefox turn, before, with the dial of the minute in focus: value 07:00, fields 07/typed 07 02/typed 02 vertical dial 07:02*, focus range minute, events [none]
+firefox turn, to 852×340: value 07:00, fields 07/07 02/02 scroll, focus range minute, events [none]
+firefox turn, ArrowDown there: value 07:00, fields 07/07 03/03 scroll, focus range minute, events [none]
+firefox turn, back to 412×915: value 07:00, fields 07/typed 07 03/typed 03 vertical dial 07:03*, focus unit minute 03, events [none]
+firefox turn, a drag before it: value 07:00, fields 07/typed 07 21/typed 21 vertical dial 07:21*, focus unit minute 21, events [none]
+firefox turn, a drag held through it: value 07:00, fields 07/07 21/21 scroll, focus range minute, events [none]
+firefox turn, moved, released and back: value 07:00, fields 07/typed 07 21/typed 21 vertical dial 07:21*, focus unit minute 21, events [none]
+firefox turn, 1 typed in the hour before it: value 07:00, fields 01/typed 1 21/typed 21 typed, focus text hour, events [none]
+firefox turn, and after it: value 07:00, fields 01/typed 1 21/typed 21 typed, focus text hour, events [none]
+firefox turn, a second 1: value 07:00, fields 11/typed 11 21/typed 21 typed, focus text minute, events [none]
+firefox turn, Enter in the typed field: value 11:21, fields 11/typed 11 21/typed 21 closed, focus none, events [change 11:21, close 11:21]
+firefox mode, height before and 50, 150, 250 and 450ms after the toggle, at once: 472, 200, 200, 200, 200
+firefox mode, height before and 50, 150, 250 and 450ms after the toggle, animated by the story: 472, 386, 247, 209, 200
+firefox react, a string | a new time at each render | one time: value 07:30, fields 07/07 30/30 | value 07:30, fields 07/07 30/30 | value 07:30, fields 07/07 30/30
+firefox react, the user chose the next hour in each: value 08:30, fields 08/08 30/30 | value 08:30, fields 08/08 30/30 | value 08:30, fields 08/08 30/30
+firefox react, after another render: value 08:30, fields 08/08 30/30 | value 07:30, fields 07/07 30/30 | value 08:30, fields 08/08 30/30
+firefox names, ru: час, минута, AM/PM; AM/PM; period hidden with auto: true
+firefox names, ar: hour at 568, minute at 684, period at 520, ص/م
+
+webkit version: 27.2
+webkit scroll, first drawing: value 07:30, fields 07/07 30/30, focus none, events [none]
+webkit scroll, a wheel of 100px on the minutes: value 07:31, fields 07/07 31/31, focus none, events [input 07:31, change 07:31]
+webkit scroll, a press on the hour below: value 08:31, fields 08/08 31/31, focus range hour, events [input 08:31, change 08:31]
+webkit scroll, two quick presses on the hour below: value 10:31, fields 10/10 31/31, focus range hour, events [input 09:31, change 09:31, input 10:31, change 10:31]
+webkit scroll, five quick ArrowDown on the hour, past 12: value 03:31, fields 03/03 31/31, focus range hour, events [input 11:31, change 11:31, input 00:31, change 00:31, input 01:31, change 01:31, input 02:31, change 02:31, input 03:31, change 03:31]
+webkit scroll, 70 quick ArrowUp on the minutes (last two events): value 03:21, fields 03/03 21/21, focus range minute, events [input 03:21, change 03:21]
+webkit scroll, Home on the minutes: value 03:00, fields 03/03 00/00, focus range minute, events [input 03:00, change 03:00]
+webkit write, 03:45 while a wheel moves the minutes, at once: value 03:45, fields 03/03 45/45, focus range minute, events [input 03:01, input 03:02, input 03:03, input 03:04, input 03:05]
+webkit write, and when it rests: value 03:45, fields 03/03 45/45, focus range minute, events [none]
+webkit write, its own value during 5 wheels of 120px: value 03:55, fields 03/03 55/55, focus range minute, events [input 03:46, input 03:47, input 03:48, input 03:49, input 03:50, input 03:51, input 03:52, input 03:53, input 03:54, input 03:55, change 03:55]
+webkit write, a key while a wheel of 240px moves: value 03:57, fields 03/03 57/57, focus range minute, events [input 03:56, input 03:57, change 03:57]
+webkit typed, 1 and 9 in the hour of 12: value 13:30, fields 01/typed 1 30/typed 30, focus text hour, events [input 13:30]
+webkit typed, 1 and 1 in the hour: value 23:30, fields 11/typed 11 30/typed 30, focus text minute, events [input 23:30, change 23:30]
+webkit typed, 6 and 0 in the minute: value 23:06, fields 11/typed 11 06/typed 6, focus text minute, events [input 23:06]
+webkit typed, the minute emptied: value 23:06, fields 11/typed 11 06/typed , focus text minute, events [none]
+webkit typed, and left: value 23:06, fields 11/typed 11 06/typed 06, focus radio , events [change 23:06]
+webkit rows, 40 wheels of 120px in 0.7s with 30 around: 58 input, 4 change, value 07:30, fields 07/07 30/30, focus none
+webkit rows, 40 wheels of 120px in 0.7s with 60 around: 60 input, 3 change, value 07:35, fields 07/07 35/35, focus none
+webkit rows, 40 wheels of 120px in 0.7s with 120 around: 78 input, 2 change, value 07:54, fields 07/07 54/54, focus none
+webkit hidden, a closed popover: value 07:30, fields 07/typed 07 30/typed 30, focus none, events [none]
+webkit hidden, the popover opened: value 07:30, fields 07/07 30/30, focus none, events [none]
+webkit hidden, created under hidden and shown, a frame later: value 05:06, fields 05/05 06/06, focus none; changed while hidden: value 21:22, fields 09/09 22/22, focus none, events [none]
+webkit hidden, a closed dialog in scroll, opened: value 07:00, fields 07/07 00/00 scroll, focus range hour, events [none]
+webkit dial, opened: value 07:00, fields 07/typed 07 00/typed 00 vertical dial 07*:00, focus unit hour 07, events [none]
+webkit dial, a press at the centre: value 07:00, fields 07/typed 07 00/typed 00 vertical dial 07*:00, focus unit hour 07, events [none]
+webkit dial, a press on 11: value 07:00, fields 11/typed 11 00/typed 00 vertical dial 11:00*, focus unit minute 00, events [none]
+webkit dial, a drag to 7 minutes, held: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+webkit dial, and released: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+webkit dial, a drag to 30 minutes, held: value 07:00, fields 11/typed 11 30/typed 30 vertical dial 11:30*, focus unit minute 30, events [none]
+webkit dial, Escape during it: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+webkit dial, and the release: value 07:00, fields 11/typed 11 07/typed 07 vertical dial 11:07*, focus unit minute 07, events [none]
+webkit dial, released outside the window at the top left: value 07:00, fields 11/typed 11 56/typed 56 vertical dial 11:56*, focus unit minute 56, events [none]
+webkit dial, Escape with no drag: value 07:00, fields 11/typed 11 56/typed 56 closed, focus none, events [cancel 07:00, close 07:00]
+webkit close, OK on another time: value 02:00, fields 02/typed 02 00/typed 00 closed, focus none, events [change 02:00, close 02:00], returnValue "confirm"
+webkit close, OK on the same time: value 02:00, fields 02/typed 02 00/typed 00 closed, focus none, events [close 02:00], returnValue "confirm"
+webkit close, Cancel: value 02:00, fields 06/typed 06 00/typed 00 closed, focus none, events [cancel 02:00, close 02:00], returnValue ""
+webkit close, a press on the scrim: value 02:00, fields 02/typed 02 00/typed 00 closed, focus none, events [cancel 02:00, close 02:00], returnValue ""
+webkit keys, Enter on the hour: value 02:00, fields 02/typed 02 00/typed 00 vertical dial 02*:00, focus range hour, events [none]
+webkit keys, Right, Down and Up on the dial: value 02:00, fields 03/typed 03 00/typed 00 vertical dial 03*:00, focus range hour, events [none]
+webkit keys, Enter on the dial: value 02:00, fields 03/typed 03 00/typed 00 vertical dial 03:00*, focus unit minute 00, events [none]
+webkit keys, Enter on the minute and Left: value 02:00, fields 03/typed 03 59/typed 59 vertical dial 03:59*, focus range minute, events [none]
+webkit keys, Enter on the dial of the minute: value 02:00, fields 03/typed 03 59/typed 59 vertical dial 03:59*, focus confirm , events [none]
+webkit keys, Enter on OK: value 03:59, fields 03/typed 03 59/typed 59 closed, focus none, events [change 03:59, close 03:59], returnValue "confirm"
+webkit rings, a drag at 3 o’clock to the inner ring: value 20:00, fields 15/typed 15 00/typed 00 vertical dial 15*:00, focus unit hour 15, events [none]
+webkit rings, and back to the outer: value 20:00, fields 03/typed 03 00/typed 00 vertical dial 03*:00, focus unit hour 03, events [none]
+webkit rings, released: value 20:00, fields 03/typed 03 00/typed 00 vertical dial 03:00*, focus unit minute 00, events [none]
+webkit window, orientation unset: 412×915 vertical dial 304×472; 599×800 vertical dial 304×472; 600×800 horizontal dial 572×376; 1200×800 horizontal dial 572×376; 1200×400 horizontal dial 572×376; 852×340 scroll 304×200; 852×376 horizontal dial 572×376; 412×400 scroll 304×200
+webkit window, orientation vertical: 412×915 vertical dial 304×472; 599×800 vertical dial 304×472; 600×800 vertical dial 304×472; 1200×800 vertical dial 304×472; 1200×400 scroll 304×200; 852×340 scroll 304×200; 852×376 scroll 304×200; 412×400 scroll 304×200
+webkit window, orientation horizontal: 412×915 scroll 304×200; 599×800 horizontal dial 572×376; 600×800 horizontal dial 572×376; 1200×800 horizontal dial 572×376; 1200×400 horizontal dial 572×376; 852×340 scroll 304×200; 852×376 horizontal dial 572×376; 412×400 scroll 304×200
+webkit turn, before, with the dial of the minute in focus: value 07:00, fields 07/typed 07 02/typed 02 vertical dial 07:02*, focus range minute, events [none]
+webkit turn, to 852×340: value 07:00, fields 07/07 02/02 scroll, focus range minute, events [none]
+webkit turn, ArrowDown there: value 07:00, fields 07/07 03/03 scroll, focus range minute, events [none]
+webkit turn, back to 412×915: value 07:00, fields 07/typed 07 03/typed 03 vertical dial 07:03*, focus unit minute 03, events [none]
+webkit turn, a drag before it: value 07:00, fields 07/typed 07 21/typed 21 vertical dial 07:21*, focus unit minute 21, events [none]
+webkit turn, a drag held through it: value 07:00, fields 07/07 21/21 scroll, focus range minute, events [none]
+webkit turn, moved, released and back: value 07:00, fields 07/typed 07 21/typed 21 vertical dial 07:21*, focus unit minute 21, events [none]
+webkit turn, 1 typed in the hour before it: value 07:00, fields 01/typed 1 21/typed 21 typed, focus text hour, events [none]
+webkit turn, and after it: value 07:00, fields 01/typed 1 21/typed 21 typed, focus text hour, events [none]
+webkit turn, a second 1: value 07:00, fields 11/typed 11 21/typed 21 typed, focus text minute, events [none]
+webkit turn, Enter in the typed field: value 11:21, fields 11/typed 11 21/typed 21 closed, focus none, events [change 11:21, close 11:21]
+webkit mode, height before and 50, 150, 250 and 450ms after the toggle, at once: 472, 200, 200, 200, 200
+webkit mode, height before and 50, 150, 250 and 450ms after the toggle, animated by the story: 472, 467, 260, 217, 200
+webkit react, a string | a new time at each render | one time: value 07:30, fields 07/07 30/30 | value 07:30, fields 07/07 30/30 | value 07:30, fields 07/07 30/30
+webkit react, the user chose the next hour in each: value 08:30, fields 08/08 30/30 | value 08:30, fields 08/08 30/30 | value 08:30, fields 08/08 30/30
+webkit react, after another render: value 08:30, fields 08/08 30/30 | value 07:30, fields 07/07 30/30 | value 08:30, fields 08/08 30/30
+webkit names, ru: час, минута, AM/PM; AM/PM; period hidden with auto: true
+webkit names, ar: hour at 568, minute at 684, period at 520, ص/م

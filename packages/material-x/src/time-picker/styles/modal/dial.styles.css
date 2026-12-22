@@ -1,0 +1,134 @@
+/*
+ * The face, the ring of numbers and the hand. The hand turns by `--_angle` and
+ * its handle stands at the radius of the ring. The handle holds a second copy
+ * of the ring, which it moves and turns back by the same amounts with the same
+ * timing. So the copy stays over the first ring, and the handle clips it: a
+ * number is in the selected colour exactly where the handle covers it.
+ */
+.dial {
+  --_radius: var(--_outer-ring-radius);
+
+  position: relative;
+  flex: none;
+  inline-size: var(--_dial-face-container-size);
+  block-size: var(--_dial-face-container-size);
+  border-radius: 50%;
+  background-color: var(--_dial-face-container-color);
+  color: var(--_dial-hour-unselected-label-text-color);
+  direction: ltr;
+  font-family: var(--_dial-hour-label-text-type-font-name);
+  font-size: var(--_dial-hour-label-text-type-font-size);
+  font-weight: var(--_dial-hour-label-text-type-font-weight);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dial.inner {
+  --_radius: var(--_inner-ring-radius);
+}
+
+.dial:has(:focus-visible) {
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-outline-offset);
+}
+
+.ring {
+  position: absolute;
+  inline-size: var(--_dial-face-container-size);
+  block-size: var(--_dial-face-container-size);
+
+  i {
+    --_place: calc(var(--_index) * 30deg);
+    --_distance: var(--_outer-ring-radius);
+
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: 2em;
+    block-size: 1lh;
+    font-style: normal;
+    line-height: var(--_dial-hour-label-text-type-line-height);
+    text-align: center;
+    translate: calc(sin(var(--_place)) * var(--_distance))
+      calc(cos(var(--_place)) * -1 * var(--_distance));
+  }
+
+  i:nth-child(n + 13) {
+    --_distance: var(--_inner-ring-radius);
+  }
+}
+
+.dial:not(.rings) .ring i:nth-child(n + 13) {
+  display: none;
+}
+
+.hand {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  rotate: var(--_angle);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background-color: var(--_dial-selector-track-color);
+  }
+
+  &::before {
+    inset-block-end: 0;
+    inset-inline-start: calc(var(--_dial-selector-track-width) / -2);
+    inline-size: var(--_dial-selector-track-width);
+    block-size: var(--_radius);
+  }
+
+  &::after {
+    inset: calc(var(--_dial-selector-center-container-size) / -2);
+    inline-size: var(--_dial-selector-center-container-size);
+    block-size: var(--_dial-selector-center-container-size);
+    border-radius: 50%;
+    background-color: var(--_dial-selector-center-container-color);
+  }
+}
+
+.handle {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--_dial-selector-handle-container-size) / -2);
+  inline-size: var(--_dial-selector-handle-container-size);
+  block-size: var(--_dial-selector-handle-container-size);
+  overflow: clip;
+  border-radius: 50%;
+  background-color: var(--_dial-selector-handle-container-color);
+  color: var(--_dial-hour-selected-label-text-color);
+  translate: 0 calc(-1 * var(--_radius));
+
+  .ring {
+    inset: calc(
+      (
+          var(--_dial-selector-handle-container-size) -
+            var(--_dial-face-container-size)
+        ) /
+        2
+    );
+    translate: 0 var(--_radius);
+    rotate: calc(-1 * var(--_angle));
+  }
+}
+
+.hand,
+.hand::before,
+.handle,
+.handle .ring {
+  transition-duration: var(--_spatial-duration);
+  transition-property: rotate, translate, block-size;
+  transition-timing-function: var(--_spatial-easing);
+}
+
+/* The hand is under the pointer. */
+.dragged :is(.hand, .hand::before, .handle, .ring) {
+  transition-duration: 0s;
+}

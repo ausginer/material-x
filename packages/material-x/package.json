@@ -40,6 +40,7 @@
     "switch",
     "tabs",
     "text-field",
+    "time-picker",
     "toolbar",
     "tooltip",
     "top-app-bar"
@@ -253,6 +254,14 @@
     "./text-field/text-field.js": {
       "types": "./text-field/text-field.d.ts",
       "default": "./text-field/text-field.js"
+    },
+    "./time-picker/modal-time-picker.js": {
+      "types": "./time-picker/modal-time-picker.d.ts",
+      "default": "./time-picker/modal-time-picker.js"
+    },
+    "./time-picker/time-picker.js": {
+      "types": "./time-picker/time-picker.d.ts",
+      "default": "./time-picker/time-picker.js"
     },
     "./toolbar/docked-toolbar.js": {
       "types": "./toolbar/docked-toolbar.d.ts",
