@@ -6,6 +6,8 @@ Written by the reviewer on 2026-12-22, on the coordinator's task.
 
 **Governing records:** [`repo:RD-214`](../../decisions/RD-214.md) property 7, [`repo:RD-96`](../../decisions/RD-96.md) properties 2 and 3 and [`repo:RD-215`](../../decisions/RD-215.md), as they are on this branch, and the [plan](../../coordinator-tool-1/coordinator-tool-plan.md)'s §The interface, §Step 2 and witnesses A-1 to A-11.
 
+**Rechecked on 2026-12-22: #943 is accepted at `d8db28202`, on the condition that `verify` passes on it,** as the [recheck](#recheck-at-d8db28202) says. The run that the verdict below waits for failed, so #943 wasn't accepted at `51ff37ae2`. The rest of this report is as it was written there.
+
 **Verdict: no blocking finding. #943 is accepted at `51ff37ae2`, on the condition that `verify` run [51016432211](https://github.com/ausginer/material-x/actions/runs/51016432211) passes on it.** The run was still in progress when this was written. `arm` holds property 7, the four readings agree with the records, and the documents say what the command does. One finding, reviewer-1, is about rows that are missing, and it doesn't block.
 
 ## Scope
@@ -73,3 +75,39 @@ Two more mutations pass every row and aren't findings. **`octopus-unchecked`** i
 - **A merge of `origin`'s copy of the same branch after _A_ is refused.** `RD-96` property 10 asks a role for such a merge when the remote branch has commits that it doesn't. By property 2.2 it isn't a merge of `main`, so the pull request needs a recheck or the owner's word. The coordinator avoids it by not pushing to a branch while a review is committing there.
 - **An arming that `gh` doesn't answer within 60 s is reported as `armed: false`,** though GitHub may have accepted it. Read in the source and not tried. A second call then says "it is already armed", and `status` shows it. The audit comment is then the coordinator's to write.
 - **The plan's sentence on owner-reserved paths is out of date.** It says that step 2 changes `coordinator.md` and no other owner-reserved path. The unit also changes `.claude/agents/coordinator.md`, which the coordinator asked for after the plan, and `.scripts/coordinator*`, which `RD-96` property 3.2 now reserves. Its conclusion, that the owner merges it, stands.
+
+## Recheck at d8db28202
+
+**No blocking finding. #943 is accepted at `d8db28202`** (`d8db282022694ac1c586adc04f81f1cf4b12f7f2`), **on the condition that `verify` run [51024817648](https://github.com/ausginer/material-x/actions/runs/51024817648) passes on it.** The row that failed in CI is repaired, and reviewer-1 is resolved. One new finding, reviewer-2, doesn't block. Written by the reviewer on 2026-12-22, on the coordinator's task.
+
+- **Read:** `0dccac80e..d8db28202`, one commit, which changes only `coordinator.node.test.ts`. The command, the documents and the records are as they were at `51ff37ae2`, and that part of the proof stands.
+- **From CI:** run 51016432211 failed on `51ff37ae2` in `chromium`, on one row of this unit's file, "should refuse a merge of main whose conflict was resolved". One test file of 399 failed. Run 51024817648 on this head was in progress when this was written: `static`, `docs` and `measurements` had passed. **Pending:** `chromium`, `firefox`, `webkit` and the verdict.
+- **Ran locally:** the file with no git configuration, 116 of 116 rows, in slot h and in a scratch copy; the runs below, in scratch copies; `oxfmt --check`, `oxlint`, `eslint` and the root's type check, all clean.
+
+**The proof at `51ff37ae2` missed this failure,** because every local run had the devcontainer's git identity. The verdict waited for CI, which has none.
+
+| Subject | Reading |
+| --- | --- |
+| The cause | **Confirmed.** With an empty git configuration, the file of `51ff37ae2` fails that row alone, as in CI. CI's message is `changes src/a.ts`: the commit had one parent, so `arm` was right and the row was wrong |
+| The repair | **Holds.** The row's merge has the fixture's identity, and the row now checks that the merge stops at its conflict. All 116 rows pass with an empty configuration, and with `user.useConfigOnly` too, which forbids git to make up an identity |
+| reviewer-1, the merge base | **Resolved.** `two-dot-diff` and `manifest-two-dot` each fail the row on what `main` changed after the branch started |
+| reviewer-1, the fetch | **Resolved.** `no-fetch-main` and `no-fetch-branch` each fail the row whose commits come from another clone |
+| reviewer-1, `verify` on the head | **Resolved.** `stale-head-verify` fails the row whose checks are on the commit before the head |
+
+Each of the five mutations is the one of [checks/mutations.md](checks/mutations.md), and fails its new row and no other.
+
+### The rows read the machine's git settings (reviewer-2)
+
+- **Tier C**, not blocking. **Route:** the implementer, on this branch or after it.
+- **Current:** no row needs a git setting, but `tryGit` and the scripts under test read the machine's. Eight configurations were tried beside the empty one. Three change nothing: `user.useConfigOnly`; `merge.ff = false`; and a set of settings for diffs, renames, colour and quoting. Five break rows:
+
+| Setting | Rows that fail, of 116 |
+| --- | --- |
+| `core.autocrlf = true` | 116: the copied `coordinator.sh` doesn't start |
+| `core.hooksPath` with a `pre-commit` that fails | 116: the fixture's commit fails |
+| `core.excludesFile` that ignores `.plan/` | 9 |
+| `merge.ff = only` | 5 |
+| `clone.defaultRemoteName`, in a set with others | 1, the new row with a clone |
+
+- **Why it matters:** the devcontainer mounts the developer's `~/.gitconfig`, so such a setting reaches the rows there. CI and this devcontainer have none of them. Each failure is loud, and none lets a wrong `arm` pass. The first two come from step 1's fixture and aren't new.
+- **Required:** a row's result depends on the scripts and its fixture, and not on the machine's git settings.
