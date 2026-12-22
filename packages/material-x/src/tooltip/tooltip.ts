@@ -49,6 +49,11 @@ export type TooltipCSSProperties = EmptyObject;
  * anchor that has the page's `aria-describedby` or `ariaDescribedByElements`
  * keeps it, and the tooltip adds nothing.
  *
+ * A text field or a select has its own supporting text in its description, and
+ * the tooltip's text comes after it. Its host's `ariaDescribedByElements`
+ * doesn't have the text. In an `mx-split-button`, the text describes the
+ * leading button.
+ *
  * @slot - The anchor: one element, such as an `mx-icon-button`.
  * @slot supporting-text - The text.
  *
