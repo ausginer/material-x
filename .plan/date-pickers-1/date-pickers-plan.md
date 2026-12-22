@@ -81,14 +81,14 @@ The production code starts after #900's units 1 to 7, so it is written to `RD-20
 
 ### Shared with the time pickers (#939)
 
-The time pickers' architect sent his draft choices on 2026-12-22. They are information and not decided. Where the two families differ, the owner should decide once:
+**Updated 2026-12-22,** after the time pickers' plan followed this one. Read at `086df7ec3` on `material-x/time-pickers-1`, with its decision `repo:RD-219`. This section held the first draft of that plan, which differed in the language, the texts of the actions, the dialog's answer and `mode`.
 
-| Subject | Date pickers | Time pickers' draft |
+**The two families agree** on the nearest `lang` (Q2), the slots `confirm` and `cancel`, the value that OK changes with `change` (Q4), a `mode` that the user's switch doesn't write, and the name `mx-modal-…-picker`. An answer of the owner's to Q2 or Q4 is for both, and changes both decisions. **Three things differ:**
+
+| Subject | Date pickers | Time pickers |
 | --- | --- | --- |
-| Language | the nearest `lang` (Q2) | the element's own `lang` |
-| Text of the actions | slots `confirm` and `cancel`, as the package's visible texts are | attributes `oklabel` and `cancellabel` |
-| The dialog's answer | `value` changes at OK (Q4) | `returnValue`, and `value` is the page's |
-| First view | `mode`, not written by the user's switch | `mode`, written by it |
+| The value's type | `Temporal.PlainDate` | a string, which that plan asks the owner |
+| `returnValue` of the dialog | none | the time at OK, so that a page tells an OK on an unchanged time from a dismissal. In the date dialogs, the host's `cancel` event tells the two apart |
 | Name of the icon that returns from typing | `calendarlabel` | `pickerlabel` |
 
 What both could share in code is the dialog with its header, its switch and its actions. The family that is implemented second extracts it, when it has two users.
@@ -190,7 +190,7 @@ This plan ends with the owner's answers and P1's task. No production unit starts
 ### Q2 — Which language does a picker use?
 
 - **(a) The nearest `lang`: its own, else its closest ancestor's, else the browser's. Recommended.** The months are in the page's language with nothing to write. It is an exception to your rule that a component reads nothing outside itself (`RD-125`), for that one attribute.
-- **(b) Its own `lang`, else the browser's.** It keeps the rule. A page that forgets the attribute shows English months in a German page to a user with an English browser, and its developer doesn't see it. The time pickers' draft has this one, and both families should have the same.
+- **(b) Its own `lang`, else the browser's.** It keeps the rule. A page that forgets the attribute shows English months in a German page to a user with an English browser, and its developer doesn't see it. The answer is for the time pickers too.
 
 ### Q3 — May the docked picker draw its own lists of months and years?
 
@@ -200,7 +200,7 @@ This plan ends with the owner's answers and P1's task. No production unit starts
 ### Q4 — Who changes the date when the user presses OK?
 
 - **(a) The picker does, and `value` is the new date when `change` fires. Recommended.** A date is typed as a text is, so all three pickers work as the text field and the slider do.
-- **(b) In the dialogs, the page does.** `change` carries the chosen `Temporal.PlainDate`, and the page sets `value`, as with `mx-select`. It keeps the rule of controlled components for the dialogs, and the docked field and the dialogs then differ.
+- **(b) In the dialogs, the page does.** `change` carries the chosen `Temporal.PlainDate`, and the page sets `value`, as with `mx-select`. It keeps the rule of controlled components for the dialogs, and the docked field and the dialogs then differ. The answer is for the time pickers' dialog too.
 
 ## Not read
 
