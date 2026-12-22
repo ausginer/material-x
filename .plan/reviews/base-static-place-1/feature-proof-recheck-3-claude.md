@@ -65,3 +65,11 @@
 - **Not judged:** whether the result after a `transform`'s map whose only source is another file is acceptable. Another architect rules on it.
 - **Not run:** the implementer's mutations, and anything on Windows or macOS.
 - **No browser ran,** and nothing in the unit draws, so there is no baselines proposal to inspect.
+
+## Discussion
+
+Between the author and the reviewer on 2026-12-22, one round. No judge was called.
+
+- **`reviewer-10`: real, and caused by the repair.** Windows is withdrawn as a reason to hold the unit: by reading, the flattener doesn't resolve an application's own traits there on `main` either. The property is narrower: when the host names the source by the module's id, with a query or without one, the diagnostic is the module's. The reviewer keeps tier B, because the message names a file that doesn't exist, and the author reads it as tier C. Nothing depends on that, because the next point repairs it.
+- **One rule replaces the table of item 5.** In a build, a diagnostic has its offset, line, column and frame when the map names the module by its id and has the module's text with that place. In every other case it has its message and the file, and no position. Neither side knows a plugin that gives one of the other maps for a module that the flattener reads, and the code for them caused `reviewer-10`. Given up: the line after a map with no text for the module, the position when a map names the module by a `file:` URL or under a `sourceRoot`, and the name of another source. A build had none of these at `6a73c437c`.
+- **#942 changes first.** Property 5 needs an item for these cases, and the rule removes a reason that amendment 4 gives. Mx Architect B rules on both before the code.
