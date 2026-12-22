@@ -1,0 +1,85 @@
+# Probe: ../probes/card-focus.browser.test.ts.txt, the feature proof of #972, 2026-12-22, at ff4c2a881. Playwright's engines, one at a time.
+# The runs passed, which says only that the probe ran.
+# trait: focus() on the native element, which is what FocusForwarding did. host: the card's focus() at the head. SAME: both read the same.
+# "a -> b": what had the focus before the call and after it. native: the card's <button> or <a>. in: the slotted element.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+SAME mx-button-card, focused, then scrolled away, null: native -> native, visible true, scrollY 2000
+SAME mx-button-card, focused by a click, null: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"preventScroll":true}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"preventScroll":true}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"focusVisible":true}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"focusVisible":true}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"focusVisible":false}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"focusVisible":false}: native -> native, visible false, scrollY 0
+DIFF mx-button-card, focus on a slotted tabindex=-1 heading, null: trait in -> native, visible false, scrollY 0 | host in -> in, visible false, scrollY 0
+DIFF mx-button-card, Tab twice, with a slotted scroll container, null: trait in -> native, visible true, scrollY 0 | host in -> in, visible false, scrollY 0
+SAME mx-button-card, page display: contents, null: before -> native, visible true, scrollY 0
+READ mx-button-card, page display: contents: Tab -> native, a press -> native
+SAME mx-link-card, focused, then scrolled away, null: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, null: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"preventScroll":true}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"preventScroll":true}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"focusVisible":true}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"focusVisible":true}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"focusVisible":false}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"focusVisible":false}: native -> native, visible false, scrollY 0
+DIFF mx-link-card, focus on a slotted tabindex=-1 heading, null: trait in -> native, visible false, scrollY 0 | host in -> in, visible false, scrollY 0
+DIFF mx-link-card, Tab twice, with a slotted scroll container, null: trait in -> native, visible true, scrollY 0 | host in -> in, visible false, scrollY 0
+SAME mx-link-card, page display: contents, null: before -> native, visible true, scrollY 0
+READ mx-link-card, page display: contents: Tab -> native, a press -> native
+      Tests  2 passed (2)
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+SAME mx-button-card, focused, then scrolled away, null: native -> native, visible true, scrollY 2000
+SAME mx-button-card, focused by a click, null: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"preventScroll":true}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"preventScroll":true}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"focusVisible":true}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"focusVisible":true}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"focusVisible":false}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"focusVisible":false}: native -> native, visible false, scrollY 0
+DIFF mx-button-card, focus on a slotted tabindex=-1 heading, null: trait in -> native, visible false, scrollY 0 | host in -> in, visible false, scrollY 0
+DIFF mx-button-card, Tab twice, with a slotted scroll container, null: trait in -> native, visible true, scrollY 0 | host in -> in, visible false, scrollY 0
+DIFF mx-button-card, page display: contents, null: trait before -> native, visible true, scrollY 0 | host before -> before, visible false, scrollY 0
+READ mx-button-card, page display: contents: Tab -> native, a press -> native
+SAME mx-link-card, focused, then scrolled away, null: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, null: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"preventScroll":true}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"preventScroll":true}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"focusVisible":true}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"focusVisible":true}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"focusVisible":false}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"focusVisible":false}: native -> native, visible false, scrollY 0
+DIFF mx-link-card, focus on a slotted tabindex=-1 heading, null: trait in -> native, visible false, scrollY 0 | host in -> in, visible false, scrollY 0
+DIFF mx-link-card, Tab twice, with a slotted scroll container, null: trait in -> native, visible true, scrollY 0 | host in -> in, visible false, scrollY 0
+DIFF mx-link-card, page display: contents, null: trait before -> native, visible true, scrollY 0 | host before -> before, visible false, scrollY 0
+READ mx-link-card, page display: contents: Tab -> native, a press -> native
+      Tests  2 passed (2)
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+SAME mx-button-card, focused, then scrolled away, null: native -> native, visible true, scrollY 2000
+SAME mx-button-card, focused by a click, null: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"preventScroll":true}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"preventScroll":true}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"focusVisible":true}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"focusVisible":true}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focused, then scrolled away, {"focusVisible":false}: native -> native, visible false, scrollY 2000
+SAME mx-button-card, focused by a click, {"focusVisible":false}: native -> native, visible false, scrollY 0
+SAME mx-button-card, focus on a slotted tabindex=-1 heading, null: in -> native, visible false, scrollY 0
+SAME mx-button-card, Tab twice, with a slotted scroll container, null: body -> native, visible true, scrollY 0
+SAME mx-button-card, page display: contents, null: before -> native, visible true, scrollY 0
+READ mx-button-card, page display: contents: Tab -> native, a press -> native
+SAME mx-link-card, focused, then scrolled away, null: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, null: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"preventScroll":true}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"preventScroll":true}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"focusVisible":true}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"focusVisible":true}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focused, then scrolled away, {"focusVisible":false}: native -> native, visible false, scrollY 2000
+SAME mx-link-card, focused by a click, {"focusVisible":false}: native -> native, visible false, scrollY 0
+SAME mx-link-card, focus on a slotted tabindex=-1 heading, null: in -> native, visible false, scrollY 0
+SAME mx-link-card, Tab twice, with a slotted scroll container, null: body -> native, visible true, scrollY 0
+SAME mx-link-card, page display: contents, null: before -> native, visible true, scrollY 0
+READ mx-link-card, page display: contents: Tab -> native, a press -> native
+      Tests  2 passed (2)
