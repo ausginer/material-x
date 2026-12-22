@@ -26,9 +26,22 @@ P3: no content in the FAB's sheet
   tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
   tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
   tests/core/elevation.spec.browser.test.ts:118 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
-  tests/toolbar/floating-toolbar.spec.browser.test.ts:402 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's medium container elevation for a medium FAB
-  tests/toolbar/floating-toolbar.spec.browser.test.ts:418 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with color=primary in its own colors, at the FAB set's elevation
-  tests/toolbar/floating-toolbar.spec.browser.test.ts:443 > mx-floating-toolbar FAB's colors and elevation > should leave a FAB outside a toolbar its own colors and elevation
+  tests/fab/fab.spec.browser.test.ts:150 > mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:150 > mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:150 > mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:183 > mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:183 > mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:183 > mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+  tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:382 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's container elevation, at rest and hovered
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:404 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's medium container elevation for a medium FAB
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:420 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with color=primary in its own colors, at the FAB set's elevation
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:445 > mx-floating-toolbar FAB's colors and elevation > should leave a FAB outside a toolbar its own colors and elevation
 
 P3: no content in the elevated button's sheet
   tests/core/elevation.spec.browser.test.ts:38 > mx-button elevation layers > should draw the three elevation layers of its resting level
