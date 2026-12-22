@@ -14,7 +14,7 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 
 type Result = Readonly<{ code: number; out: string; err: string }>;
@@ -126,8 +126,8 @@ async function execute(
   });
 }
 
-async function git(cwd: string, ...args: readonly string[]): Promise<void> {
-  const { code, err } = await execute(
+async function git(cwd: string, ...args: readonly string[]): Promise<string> {
+  const { code, out, err } = await execute(
     'git',
     ['-c', 'commit.gpgsign=false', ...args],
     cwd,
@@ -142,6 +142,8 @@ async function git(cwd: string, ...args: readonly string[]): Promise<void> {
   if (code !== 0) {
     throw new Error(`git ${args.join(' ')}: ${err}`);
   }
+
+  return out.trim();
 }
 
 /** A repository with its scripts committed, a worktree, and the two files. */
@@ -240,6 +242,9 @@ type Removal = Readonly<{
 type Node = Readonly<{
   number: number;
   head?: string;
+  branch?: string;
+  base?: string;
+  fork?: boolean;
   mergeable?: string;
   queue?: Readonly<{ position: number; state: string }>;
   autoMerge?: boolean;
@@ -298,6 +303,9 @@ function toCommit(oid: string, checks: readonly Check[] = []): unknown {
 function toNode({
   number,
   head = 'a1',
+  branch = `branch-${number}`,
+  base = 'main',
+  fork = false,
   mergeable = 'MERGEABLE',
   queue,
   autoMerge,
@@ -313,8 +321,8 @@ function toNode({
     number,
     title: `Title ${number}`,
     headRefOid: head,
-    headRefName: `branch-${number}`,
-    baseRefName: 'main',
+    headRefName: branch,
+    baseRefName: base,
     updatedAt: closedAt ?? updatedAt,
     timelineItems: {
       nodes: removals.map(
@@ -333,6 +341,7 @@ function toNode({
           mergeCommit: merged ? { oid: merged } : null,
         }
       : {
+          isCrossRepository: fork,
           isDraft: draft,
           mergeable,
           autoMergeRequest: autoMerge ? { enabledAt: updatedAt } : null,
@@ -1414,6 +1423,862 @@ describe('coordinator.sh status', () => {
   });
 });
 
+type ArmEntry =
+  | Readonly<{ pr: number; accepted: string; review: string }>
+  | Readonly<{ pr: number; records: true }>;
+
+type Recording = Readonly<{ branch: string; status: string }>;
+
+const REVIEW = 'The feature proof is `.plan/reviews/x/proof.md`.';
+const COMMENT = 'https://github.com/ausginer/material-x/pull/1#issuecomment-1';
+
+/** A fixture whose `origin` has `main`, with two source files. */
+async function createOrigin(): Promise<Fixture> {
+  const fixture = await createFixture();
+  const { main } = fixture;
+  const origin = join(main, '../origin.git');
+  await git(main, 'init', '-q', '--bare', origin);
+  await git(main, 'remote', 'add', 'origin', origin);
+  await commit(fixture, {
+    'src/a.ts': 'a\n',
+    'src/b.ts': 'b\n',
+    '.agents/docs/x.md': 'x\n',
+    'packages/x/package.json': '{\n  "name": "x",\n  "version": "1.0.0"\n}\n',
+  });
+  await git(main, 'push', '-q', 'origin', 'main');
+
+  return fixture;
+}
+
+/** Commits the files on the current branch. `null` removes one. */
+async function commit(
+  { main }: Fixture,
+  files: Readonly<Record<string, string | null>>,
+): Promise<string> {
+  for (const [path, text] of Object.entries(files)) {
+    const target = join(main, path);
+
+    if (text === null) {
+      // oxlint-disable-next-line no-await-in-loop
+      await rm(target);
+    } else {
+      // oxlint-disable-next-line no-await-in-loop
+      await mkdir(dirname(target), { recursive: true });
+      // oxlint-disable-next-line no-await-in-loop
+      await writeFile(target, text);
+    }
+  }
+
+  await git(main, 'add', '-A');
+  await git(main, 'commit', '-q', '-m', 'change');
+
+  return await git(main, 'rev-parse', 'HEAD');
+}
+
+/** Starts the branch `branch-<number>` from `origin`'s `main`. */
+async function start({ main }: Fixture, number: number): Promise<void> {
+  await git(main, 'checkout', '-q', '-b', `branch-${number}`, 'origin/main');
+}
+
+/** Pushes the current branch, and resolves with its open pull request. */
+async function push(
+  { main }: Fixture,
+  number: number,
+  fields: Partial<Node> = {},
+): Promise<Node> {
+  await git(main, 'push', '-q', 'origin', `HEAD:refs/heads/branch-${number}`);
+
+  return {
+    number,
+    head: await git(main, 'rev-parse', 'HEAD'),
+    checks: PASSED,
+    ...fields,
+  };
+}
+
+/** A pull request whose one commit has the files. */
+async function propose(
+  fixture: Fixture,
+  number: number,
+  files: Readonly<Record<string, string | null>>,
+  fields?: Partial<Node>,
+): Promise<Node> {
+  await start(fixture, number);
+  await commit(fixture, files);
+
+  return await push(fixture, number, fields);
+}
+
+function accept({ number, head }: Node, accepted: string = head!): ArmEntry {
+  return { pr: number, accepted, review: REVIEW };
+}
+
+function records({ number }: Node): ArmEntry {
+  return { pr: number, records: true };
+}
+
+type ArmResult = Readonly<{
+  code: number;
+  err: string;
+  pullRequests: ReadonlyArray<Readonly<Record<string, unknown>>>;
+  /** The arguments of each call that writes to GitHub. */
+  writes: ReadonlyArray<readonly string[]>;
+}>;
+
+/** Arms against the open pull requests. The write `failing` gets no answer. */
+async function arm(
+  fixture: Fixture,
+  open: readonly Node[],
+  arms: readonly ArmEntry[],
+  recordings: readonly Recording[] = [],
+  failing?: number,
+): Promise<ArmResult> {
+  const { gh } = fixture;
+  await save(fixture, [
+    {
+      workflow_runs: recordings.map(({ branch, status }) => ({
+        // eslint-disable-next-line camelcase -- GitHub's own name for the field
+        head_branch: branch,
+        status,
+        html_url: `${URL}9`,
+      })),
+    },
+    repository({ open: page(open) }),
+  ]);
+  await Promise.all(
+    Array.from({ length: arms.length * 2 }, async (_, index) => {
+      if (index !== failing) {
+        await writeFile(join(gh, `answers/${index + 3}.json`), `${COMMENT}\n`);
+      }
+    }),
+  );
+
+  const { code, out, err } = await run(fixture, ['arm', JSON.stringify(arms)]);
+  const calls = await countCalls(fixture);
+  const writes = await Promise.all(
+    Array.from({ length: Math.max(0, calls - 2) }, async (_, index) =>
+      (await readFile(join(gh, `answers/call-${index + 3}/arguments`), 'utf8'))
+        .trimEnd()
+        .split('\n'),
+    ),
+  );
+
+  expect(out.split('\n')).toHaveLength(2);
+
+  return {
+    code,
+    err,
+    writes,
+    ...(JSON.parse(out) as Pick<ArmResult, 'pullRequests'>),
+  };
+}
+
+/** The reasons for which the only pull request of a call is refused. */
+async function refusalOf(
+  fixture: Fixture,
+  node: Node,
+  entry: ArmEntry = accept(node),
+  others: readonly Node[] = [],
+  recordings: readonly Recording[] = [],
+): Promise<readonly string[]> {
+  const { code, err, pullRequests, writes } = await arm(
+    fixture,
+    [node, ...others],
+    [entry],
+    recordings,
+  );
+
+  expect({ code, err, writes }).toEqual({ code: 1, err: '', writes: [] });
+  expect(pullRequests).toEqual([
+    {
+      pr: node.number,
+      armed: false,
+      refused: expect.any(Array) as unknown,
+    },
+  ]);
+
+  return pullRequests[0]!['refused'] as readonly string[];
+}
+
+function mergeCall({ number, head }: Node): readonly string[] {
+  return [
+    'pr',
+    'merge',
+    String(number),
+    '--repo',
+    'ausginer/material-x',
+    '--auto',
+    '--match-head-commit',
+    head!,
+  ];
+}
+
+describe('coordinator.sh arm', () => {
+  it('should arm the head that it checked, and comment with the accepted head, the review and the run', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+
+    const { code, err, pullRequests, writes } = await arm(
+      fixture,
+      // An ordinary pull request stacked on the branch doesn't hold it.
+      [node, { number: 2, base: 'branch-1' }],
+      [accept(node)],
+      [
+        { branch: 'branch-1', status: 'completed' },
+        { branch: 'branch-2', status: 'in_progress' },
+      ],
+    );
+
+    expect({ code, err }).toEqual({ code: 0, err: '' });
+    expect(pullRequests).toEqual([
+      {
+        pr: 1,
+        armed: true,
+        head: node.head,
+        verify: `${URL}1`,
+        comment: COMMENT,
+      },
+    ]);
+    expect(writes).toEqual([
+      mergeCall(node),
+      [
+        'pr',
+        'comment',
+        '1',
+        '--repo',
+        'ausginer/material-x',
+        '--body',
+        `Armed at head ${node.head!}. Accepted at ${node.head!}. ${REVIEW} \`verify\` passed on the head: ${URL}1`,
+        '',
+        '— COORDINATOR',
+      ],
+    ]);
+  });
+
+  const states: ReadonlyArray<
+    readonly [what: string, fields: Partial<Node>, reason: string]
+  > = [
+    ['a draft', { draft: true }, 'it is a draft'],
+    [
+      'one whose verify failed',
+      { checks: failed() },
+      'verify on its head: failed, webkit',
+    ],
+    [
+      'one whose verify still runs',
+      { checks: PASSED.slice(0, 3) },
+      'verify on its head: pending',
+    ],
+    ['one without verify', { checks: [] }, 'verify on its head: none'],
+    [
+      'one with the label hold',
+      { labels: ['hold'] },
+      'owner-reserved: it has the label hold',
+    ],
+    ['one that is armed', { autoMerge: true }, 'it is already armed'],
+    [
+      'one that the queue holds',
+      { queue: { position: 1, state: 'QUEUED' } },
+      'the merge queue already holds it',
+    ],
+    [
+      'one into another branch',
+      { base: 'branch-9' },
+      'its base is branch-9, and not main',
+    ],
+    ['one from a fork', { fork: true }, 'its branch is in a fork'],
+  ];
+
+  for (const [what, fields, reason] of states) {
+    it(`should refuse ${what}`, async () => {
+      const fixture = await createOrigin();
+      const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' }, fields);
+
+      expect(await refusalOf(fixture, node)).toEqual([reason]);
+    });
+  }
+
+  it('should refuse one that is not open', async () => {
+    const fixture = await createOrigin();
+
+    const { code, pullRequests, writes } = await arm(
+      fixture,
+      [],
+      [{ pr: 1, records: true }],
+    );
+
+    expect({ code, writes }).toEqual({ code: 1, writes: [] });
+    expect(pullRequests).toEqual([
+      { pr: 1, armed: false, refused: ['it is not an open pull request'] },
+    ]);
+  });
+
+  it('should refuse a baselines proposal', async () => {
+    const fixture = await createOrigin();
+    await start(fixture, 1);
+    await commit(fixture, { 'src/a.ts': 'new\n' });
+    await git(fixture.main, 'push', '-q', 'origin', 'HEAD:baselines/x');
+    const node = await push(fixture, 1, { branch: 'baselines/x' });
+
+    expect(await refusalOf(fixture, node)).toEqual([
+      'owner-reserved: it is a baselines proposal',
+    ]);
+  });
+
+  it('should refuse one with an open baselines proposal into its branch', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+
+    expect(
+      await refusalOf(fixture, node, accept(node), [
+        { number: 7, branch: 'baselines/branch-1', base: 'branch-1' },
+      ]),
+    ).toEqual(['a baselines proposal into its branch is open: #7']);
+  });
+
+  for (const status of ['queued', 'in_progress']) {
+    it(`should refuse one whose baselines run is ${status}`, async () => {
+      const fixture = await createOrigin();
+      const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+
+      expect(
+        await refusalOf(
+          fixture,
+          node,
+          accept(node),
+          [],
+          [{ branch: 'branch-1', status }],
+        ),
+      ).toEqual([`baselines.yml runs on its branch: ${URL}9`]);
+    });
+  }
+
+  it('should name every condition that is not met', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(
+      fixture,
+      1,
+      { 'AGENTS.md': 'new\n' },
+      { draft: true, labels: ['hold'] },
+    );
+
+    expect(await refusalOf(fixture, node, records(node))).toEqual([
+      'it is a draft',
+      'owner-reserved: it has the label hold',
+      'owner-reserved: it changes AGENTS.md',
+      'it changes more than records: AGENTS.md',
+    ]);
+  });
+
+  it('should accept a clean merge of main and a commit of records after the accepted head', async () => {
+    const fixture = await createOrigin();
+    const { main } = fixture;
+    await start(fixture, 1);
+    const accepted = await commit(fixture, { 'src/a.ts': 'new\n' });
+    await commit(fixture, {
+      '.plan/reviews/x.md': 'x\n',
+      'packages/x/.plan/y.md': 'y\n',
+    });
+    await git(main, 'checkout', '-q', 'main');
+    await commit(fixture, { 'src/b.ts': 'main\n' });
+    await git(main, 'push', '-q', 'origin', 'main');
+    await git(main, 'checkout', '-q', 'branch-1');
+    await git(main, 'merge', '-q', '--no-edit', 'main');
+    const node = await push(fixture, 1);
+
+    const { code, writes } = await arm(
+      fixture,
+      [node],
+      [accept(node, accepted)],
+    );
+
+    expect(code).toBe(0);
+    expect(writes[0]).toEqual(mergeCall(node));
+    expect(writes[1]!.join('\n')).toContain(`Accepted at ${accepted}. `);
+  });
+
+  it('should refuse a merge of main whose conflict was resolved', async () => {
+    const fixture = await createOrigin();
+    const { main } = fixture;
+    await start(fixture, 1);
+    const accepted = await commit(fixture, { 'src/a.ts': 'new\n' });
+    await git(main, 'checkout', '-q', 'main');
+    await commit(fixture, { 'src/a.ts': 'main\n' });
+    await git(main, 'push', '-q', 'origin', 'main');
+    await git(main, 'checkout', '-q', 'branch-1');
+    // It stops at the conflict, with its state for the commit that resolves it.
+    await execute('git', ['merge', '-q', 'main'], main);
+    const merge = await commit(fixture, { 'src/a.ts': 'resolved\n' });
+    const node = await push(fixture, 1);
+
+    expect(await refusalOf(fixture, node, accept(node, accepted))).toEqual([
+      `not accepted after ${accepted}: ${merge} is not a clean merge of main`,
+    ]);
+  });
+
+  it('should refuse a merge of main without a conflict that has a change of its own', async () => {
+    const fixture = await createOrigin();
+    const { main } = fixture;
+    await start(fixture, 1);
+    const accepted = await commit(fixture, { 'src/a.ts': 'new\n' });
+    await git(main, 'checkout', '-q', 'main');
+    await commit(fixture, { 'src/b.ts': 'main\n' });
+    await git(main, 'push', '-q', 'origin', 'main');
+    await git(main, 'checkout', '-q', 'branch-1');
+    await git(main, 'merge', '-q', '--no-commit', '--no-ff', 'main');
+    const merge = await commit(fixture, { 'src/c.ts': 'its own\n' });
+    const node = await push(fixture, 1);
+
+    expect(await refusalOf(fixture, node, accept(node, accepted))).toEqual([
+      `not accepted after ${accepted}: ${merge} is not a clean merge of main`,
+    ]);
+  });
+
+  it('should refuse a merge of another branch', async () => {
+    const fixture = await createOrigin();
+    const { main } = fixture;
+    await start(fixture, 2);
+    await commit(fixture, { 'src/b.ts': 'other\n' });
+    await start(fixture, 1);
+    const accepted = await commit(fixture, { 'src/a.ts': 'new\n' });
+    await git(main, 'merge', '-q', '--no-edit', 'branch-2');
+    const node = await push(fixture, 1);
+
+    expect(await refusalOf(fixture, node, accept(node, accepted))).toEqual([
+      `not accepted after ${accepted}: ${node.head!} merges something other than main`,
+    ]);
+  });
+
+  const later: ReadonlyArray<
+    readonly [
+      what: string,
+      files: Readonly<Record<string, string | null>>,
+      paths: string,
+    ]
+  > = [
+    ['changes a source file', { 'src/b.ts': 'later\n' }, 'src/b.ts'],
+    [
+      'moves a source file into .plan/',
+      { 'src/b.ts': null, '.plan/b.ts': 'b\n' },
+      'src/b.ts',
+    ],
+    [
+      'changes a file in a .plan/ elsewhere',
+      { 'packages/x/src/.plan/y.md': 'y\n' },
+      'packages/x/src/.plan/y.md',
+    ],
+  ];
+
+  for (const [what, files, paths] of later) {
+    it(`should refuse a commit after the accepted head that ${what}`, async () => {
+      const fixture = await createOrigin();
+      await start(fixture, 1);
+      const accepted = await commit(fixture, { 'src/a.ts': 'new\n' });
+      const last = await commit(fixture, files);
+      const node = await push(fixture, 1);
+
+      expect(await refusalOf(fixture, node, accept(node, accepted))).toEqual([
+        `not accepted after ${accepted}: ${last} changes ${paths}`,
+      ]);
+    });
+  }
+
+  it("should refuse an accepted head that the branch's own history doesn't have", async () => {
+    const fixture = await createOrigin();
+    const { main } = fixture;
+    // The accepted commit is in the head's history, but as a merged one.
+    await start(fixture, 2);
+    const accepted = await commit(fixture, { '.plan/x.md': 'x\n' });
+    await start(fixture, 1);
+    await commit(fixture, { 'src/a.ts': 'new\n' });
+    await git(main, 'merge', '-q', '--no-edit', 'branch-2');
+    const node = await push(fixture, 1);
+
+    expect(await refusalOf(fixture, node, accept(node, accepted))).toEqual([
+      `the accepted head ${accepted} isn't in the branch's own history`,
+    ]);
+  });
+
+  it('should refuse each owner-reserved path, a moved one and one that is not ASCII included', async () => {
+    const fixture = await createOrigin();
+    const reserved = [
+      'AGENTS.md',
+      'CLAUDE.md',
+      'CONTRIBUTING.md',
+      '.npmrc',
+      '.scripts/cl.sh',
+      '.scripts/clear-session.sh',
+      '.scripts/coordinator.ts',
+      '.scripts/coordinator-new.ts',
+      '.agents/docs/y.md',
+      '.agents/docs/é.md',
+      '.claude/agents/y.md',
+      '.codex/y',
+      '.devcontainer/y',
+      '.github/workflows/y.yml',
+      'packages/x/CHANGELOG.md',
+    ];
+    const nodes: Node[] = [];
+
+    for (const [index, path] of reserved.entries()) {
+      // oxlint-disable-next-line no-await-in-loop
+      nodes.push(await propose(fixture, index + 1, { [path]: 'new\n' }));
+    }
+
+    nodes.push(
+      await propose(fixture, reserved.length + 1, {
+        '.agents/docs/x.md': null,
+        'src/x.md': 'x\n',
+      }),
+    );
+
+    const { code, pullRequests, writes } = await arm(
+      fixture,
+      nodes,
+      nodes.map((node) => accept(node)),
+    );
+
+    expect({ code, writes }).toEqual({ code: 1, writes: [] });
+    expect(pullRequests.map(({ refused }) => refused)).toEqual(
+      [...reserved, '.agents/docs/x.md'].map((path) => [
+        `owner-reserved: it changes ${path}`,
+      ]),
+    );
+  });
+
+  it("should refuse a change of a package's version", async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, {
+      'packages/x/package.json': '{\n  "name": "x",\n  "version": "1.0.1"\n}\n',
+    });
+
+    expect(await refusalOf(fixture, node)).toEqual([
+      "owner-reserved: it changes a package's version",
+    ]);
+  });
+
+  it('should arm one that changes another script, a manifest without its version, and a manifest in a .plan/', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, {
+      '.scripts/finding.ts': 'new\n',
+      'packages/x/package.json': '{\n  "name": "y",\n  "version": "1.0.0"\n}\n',
+      'packages/x/.plan/evidence/package.json': '{\n  "version": "2.0.0"\n}\n',
+    });
+
+    const { code, writes } = await arm(fixture, [node], [accept(node)]);
+
+    expect(code).toBe(0);
+    expect(writes).toHaveLength(2);
+  });
+
+  it('should refuse when the fetch fails', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+    await rm(join(fixture.main, '../origin.git'), { recursive: true });
+
+    expect(await refusalOf(fixture, node)).toEqual([
+      expect.stringMatching(/^a condition couldn't be read: git fetch /u),
+    ]);
+  });
+
+  it('should refuse when the changed paths cannot be read', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(
+      fixture,
+      1,
+      { 'src/a.ts': 'new\n' },
+      { head: 'b'.repeat(40) },
+    );
+
+    const refused = await refusalOf(fixture, node, records(node));
+
+    expect(refused).toHaveLength(2);
+    expect(refused[0]).toMatch(
+      /^a condition couldn't be read: git diff-tree /u,
+    );
+    expect(refused[1]).toBe(refused[0]);
+  });
+
+  const unreadable: ReadonlyArray<
+    readonly [what: string, answers: readonly unknown[]]
+  > = [
+    ['the baselines runs', [undefined, repository({ open: page([]) })]],
+    ['the pull requests', [{ workflow_runs: [] }]],
+    [
+      'an answer with errors',
+      [{ workflow_runs: [] }, { errors: [{ message: 'no answer' }] }],
+    ],
+    ['an answer of another form', [{}, repository({ open: page([]) })]],
+  ];
+
+  for (const [what, answers] of unreadable) {
+    it(`should refuse every pull request when it cannot read ${what}`, async () => {
+      const fixture = await createFixture();
+      await save(fixture, answers);
+
+      const { code, out, err } = await run(fixture, [
+        'arm',
+        '[{"pr":1,"records":true},{"pr":2,"records":true}]',
+      ]);
+
+      const refused = [
+        expect.stringMatching(/^GitHub couldn't be read: /u) as string,
+      ];
+      expect({ code, err }).toEqual({ code: 1, err: '' });
+      expect(JSON.parse(out)).toEqual({
+        pullRequests: [
+          { pr: 1, armed: false, refused },
+          { pr: 2, armed: false, refused },
+        ],
+      });
+      expect(await countCalls(fixture)).toBeLessThanOrEqual(2);
+    });
+  }
+
+  it('should arm the second pull request when the first is refused', async () => {
+    const fixture = await createOrigin();
+    const first = await propose(
+      fixture,
+      1,
+      { 'src/a.ts': 'new\n' },
+      { draft: true },
+    );
+    const second = await propose(fixture, 2, { 'src/a.ts': 'new\n' });
+
+    const { code, err, pullRequests, writes } = await arm(
+      fixture,
+      [first, second],
+      [accept(first), accept(second)],
+    );
+
+    expect({ code, err }).toEqual({ code: 1, err: '' });
+    expect(pullRequests).toEqual([
+      { pr: 1, armed: false, refused: ['it is a draft'] },
+      expect.objectContaining({ pr: 2, armed: true, head: second.head }),
+    ]);
+    expect(writes).toHaveLength(2);
+    expect(writes[0]).toEqual(mergeCall(second));
+  });
+
+  it('should refuse one that gh fails to arm, and write no comment', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+
+    const { code, err, pullRequests, writes } = await arm(
+      fixture,
+      [node],
+      [accept(node)],
+      [],
+      0,
+    );
+
+    expect({ code, err }).toEqual({ code: 1, err: '' });
+    expect(pullRequests).toEqual([
+      {
+        pr: 1,
+        armed: false,
+        refused: ['the arming failed: gh failed: gh: no saved answer'],
+      },
+    ]);
+    expect(writes).toEqual([mergeCall(node)]);
+  });
+
+  it('should say that one is armed when its comment fails', async () => {
+    const fixture = await createOrigin();
+    const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+
+    const { code, err, pullRequests } = await arm(
+      fixture,
+      [node],
+      [accept(node)],
+      [],
+      1,
+    );
+
+    expect({ code, err }).toEqual({ code: 1, err: '' });
+    expect(pullRequests).toEqual([
+      {
+        pr: 1,
+        armed: true,
+        head: node.head,
+        verify: `${URL}1`,
+        comment: null,
+      },
+    ]);
+  });
+
+  it('should arm one that changes only records beside an accepted one', async () => {
+    const fixture = await createOrigin();
+    const accepted = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+    const recorded = await propose(fixture, 2, {
+      '.plan/x.md': 'x\n',
+      'packages/x/.plan/y.md': 'y\n',
+    });
+
+    const { code, err, pullRequests, writes } = await arm(
+      fixture,
+      [accepted, recorded],
+      [records(recorded), accept(accepted)],
+    );
+
+    expect({ code, err }).toEqual({ code: 0, err: '' });
+    expect(pullRequests.map(({ pr }) => pr)).toEqual([2, 1]);
+    expect(writes).toHaveLength(4);
+    expect(writes[0]).toEqual(mergeCall(recorded));
+    expect(writes[1]!.slice(-3)).toEqual([
+      `Armed at head ${recorded.head!}. It changes only records, so it needs no review. \`verify\` passed on the head: ${URL}1`,
+      '',
+      '— COORDINATOR',
+    ]);
+  });
+
+  const claims: ReadonlyArray<
+    readonly [
+      what: string,
+      files: Readonly<Record<string, string | null>>,
+      fields: Partial<Node>,
+      reason: string,
+    ]
+  > = [
+    [
+      'with a source file beside the records',
+      { '.plan/x.md': 'x\n', 'src/a.ts': 'new\n' },
+      {},
+      'it changes more than records: src/a.ts',
+    ],
+    [
+      'with a source file moved into .plan/',
+      { 'src/a.ts': null, '.plan/a.ts': 'a\n' },
+      {},
+      'it changes more than records: src/a.ts',
+    ],
+    [
+      'with a .plan/ elsewhere',
+      { 'packages/x/src/.plan/y.md': 'y\n' },
+      {},
+      'it changes more than records: packages/x/src/.plan/y.md',
+    ],
+    [
+      'that is a draft',
+      { '.plan/x.md': 'x\n' },
+      { draft: true },
+      'it is a draft',
+    ],
+    [
+      'with the label hold',
+      { '.plan/x.md': 'x\n' },
+      { labels: ['hold'] },
+      'owner-reserved: it has the label hold',
+    ],
+    [
+      'whose verify failed',
+      { '.plan/x.md': 'x\n' },
+      { checks: failed() },
+      'verify on its head: failed, webkit',
+    ],
+  ];
+
+  for (const [what, files, fields, reason] of claims) {
+    it(`should refuse one given as records only ${what}`, async () => {
+      const fixture = await createOrigin();
+      const node = await propose(fixture, 1, files, fields);
+
+      expect(await refusalOf(fixture, node, records(node))).toEqual([reason]);
+    });
+  }
+
+  it('should refuse one given as records only that changes no file', async () => {
+    const fixture = await createOrigin();
+    await start(fixture, 1);
+    await git(fixture.main, 'commit', '-q', '--allow-empty', '-m', 'empty');
+    const node = await push(fixture, 1);
+
+    expect(await refusalOf(fixture, node, records(node))).toEqual([
+      'it changes no file, so it has no records',
+    ]);
+  });
+
+  it('should hold one that changes only records to the accepted head that it is given with', async () => {
+    const fixture = await createOrigin();
+    await start(fixture, 1);
+    const accepted = await commit(fixture, { '.plan/x.md': 'x\n' });
+    const added = await commit(fixture, { 'src/c.ts': 'c\n' });
+    const removed = await commit(fixture, { 'src/c.ts': null });
+    const node = await push(fixture, 1);
+
+    expect(await refusalOf(fixture, node, accept(node, accepted))).toEqual([
+      `not accepted after ${accepted}: ${removed} changes src/c.ts; ${added} changes src/c.ts`,
+    ]);
+  });
+
+  const accepted = 'a'.repeat(40);
+  const forms: ReadonlyArray<
+    readonly [what: string, entry: unknown, cause: string]
+  > = [
+    ['neither kind of field', { pr: 2 }, 'beside "pr"'],
+    [
+      'the fields of both kinds',
+      { pr: 2, accepted, review: REVIEW, records: true },
+      'beside "pr"',
+    ],
+    ['no review', { pr: 2, accepted }, 'beside "pr"'],
+    ['an empty review', { pr: 2, accepted, review: ' ' }, '"review" is not'],
+    [
+      'an abbreviated SHA',
+      { pr: 2, accepted: 'a1b2c3d4e', review: REVIEW },
+      '"accepted" is not a full SHA',
+    ],
+    ['records: false', { pr: 2, records: false }, '"records" is not true'],
+    ['an unknown field', { pr: 2, records: true, force: true }, 'beside "pr"'],
+    ['no number', { records: true }, '"pr" is not a number'],
+    ['a number as text', { pr: '2', records: true }, '"pr" is not a number'],
+    ['no object', 2, "it isn't an object"],
+  ];
+
+  for (const [what, entry, cause] of forms) {
+    it(`should refuse the whole call for an entry with ${what}`, async () => {
+      const fixture = await createFixture();
+
+      const { code, out, err } = await run(fixture, [
+        'arm',
+        JSON.stringify([{ pr: 1, records: true }, entry]),
+      ]);
+
+      expect({ code, out }).toEqual({ code: 64, out: '' });
+      expect(err).toContain('entry 2: ');
+      expect(err).toContain(cause);
+      expect(await countCalls(fixture)).toBe(0);
+    });
+  }
+
+  const calls: ReadonlyArray<
+    readonly [what: string, argument: string, cause: string]
+  > = [
+    [
+      'a number given twice',
+      JSON.stringify([
+        { pr: 1, records: true },
+        { pr: 1, accepted, review: REVIEW },
+      ]),
+      '#1 is given twice',
+    ],
+    ['no JSON', '1,2', "aren't JSON"],
+    ['no array', '{"pr":1,"records":true}', "aren't a JSON array"],
+  ];
+
+  for (const [what, argument, cause] of calls) {
+    it(`should refuse a call with ${what}`, async () => {
+      const fixture = await createFixture();
+
+      const { code, out, err } = await run(fixture, ['arm', argument]);
+
+      expect({ code, out }).toEqual({ code: 64, out: '' });
+      expect(err).toContain(cause);
+      expect(await countCalls(fixture)).toBe(0);
+    });
+  }
+});
+
 describe('coordinator.sh', () => {
   it('should let another role run status alone', async () => {
     const fixture = await createFixture();
@@ -1423,10 +2288,11 @@ describe('coordinator.sh', () => {
     const results = [
       await edit(fixture, [{ op: 'remove', ask: 'gecko' }], env),
       await run(fixture, ['wait'], env),
+      await run(fixture, ['arm', '[]'], env),
       await run(fixture, ['status'], env),
     ];
 
-    expect(results.map(({ code }) => code)).toEqual([64, 64, 0]);
+    expect(results.map(({ code }) => code)).toEqual([64, 64, 64, 0]);
     expect(results[0]!.err).toContain('this session is implementer');
     expect(await readFiles(fixture)).toEqual(UNCHANGED);
     expect(await readdir(join(fixture.main, '.coordinator'))).toEqual([
