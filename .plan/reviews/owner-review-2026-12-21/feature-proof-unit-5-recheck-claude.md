@@ -24,7 +24,7 @@
 ### Other packages destructure a parameter in a statement: `recheck-1`, tier C
 
 - **Current text.** Each name in a statement that destructures a parameter is an alias, for every package and every kind of parameter. Only the variables that `@ydinjs/drag` has already are said to stay.
-- **Current behavior.** Five other packages have 15 such `const` statements on `main`: `vite-traits-plugin` 6, `macros` 4, `mutator` 2, `vite-custom-element-assets` 2 and `tproc` 1. Examples are `const { expression } = decorator` in `macros/src/expand.ts:301` and `const { ctx, cls, name } = ref` in `vite-traits-plugin/src/composition/trait-class.ts:595`. No unit covers them: units 6 and 7 change `core` and `material-x`.
+- **Current behavior.** Five other packages have 16 such `const` statements on `main`: `vite-traits-plugin` 7, `macros` 4, `mutator` 2, `vite-custom-element-assets` 2 and `tproc` 1. Examples are `const { expression } = decorator` in `macros/src/expand.ts:301` and `const { ctx, cls, name } = ref` in `vite-traits-plugin/src/composition/trait-class.ts:595`. No unit covers them: units 6 and 7 change `core` and `material-x`.
 - **Evidence.** The repository's own `ydin/no-alias`, run over a copy of the source of nine packages. I read each reported place in these five.
 - **Whose.** I missed them in the review, where `reviewer-4` named drag alone. The text at `711bbc7b8` covered them too.
 - **Required property.** The text is true of every package that it covers: it says what happens to the older statements outside drag, or which packages the rule is for.
