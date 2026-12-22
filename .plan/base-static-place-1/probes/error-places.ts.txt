@@ -1,0 +1,80 @@
+// The architect's probe for #942. Run from packages/vite-traits-plugin, in that
+// directory: node <this file>
+// It prints the error that each case's build and dev server give.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { createServer } from 'vite';
+import { macros } from '../macros/src/vite.ts';
+import { viteTraitsPlugin } from './src/plugin.ts';
+
+const LAYER_A = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\n";
+const LAYER_B = "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\n";
+const NAMED = LAYER_A.replace('compose, ', '').replace(', type Composed', '') + LAYER_B.replace(', attribute', '').split('\n')[0] + "\n@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\n";
+const component = (base: string, before = '') => LAYER_A + before + "import type { Named } from './named.ts';\n" + base + "\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n" + '// A comment.\n'.repeat(30);
+const TYPE = "static readonly names: readonly ['a'] = ['a'];";
+const VALUE = 'static readonly names = new Map();';
+const OPEN = '@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n}\n';
+const LONG = {
+  'long.ts': "export function long(): number {\n  throw new Error('unexpanded');\n}\n",
+  'long.macro.ts': "export const long = {\n  call(context) {\n    context.replace('[\\n1,\\n2,\\n].length');\n  },\n};\n",
+};
+const PLAIN_BASE = "import { Base } from './base.ts';\n";
+const A = LAYER_A.replace('compose, ', '').replace(', type Composed', '');
+const cases: Record<string, Record<string, string>> = {
+  'type, component\'s module': { 'consumer.ts': component(`class Base {\n  ${TYPE}\n}`) },
+  'value, component\'s module': { 'consumer.ts': component(`class Base {\n  ${VALUE}\n}`) },
+  'type, component\'s module, after an accessor and a macro': { ...LONG, 'consumer.ts': component(`${OPEN}class Base {\n  size(): number { return long(); }\n  ${TYPE}\n}`, LAYER_B + "import { long } from './long.ts';\n") },
+  'control: trait\'s member, component\'s module, after an accessor and a macro': { ...LONG, 'consumer.ts': component(`${OPEN}@trait\nclass Bad extends AnyElement {\n  size(): number { return long(); }\n  static {}\n}\nclass Base {}`, LAYER_B + "import { long } from './long.ts';\n").replace('[typeof Named]', '[typeof Bad]') },
+  'type, other module': { 'base.ts': `export class Base {\n  ${TYPE}\n}\n`, 'consumer.ts': component(PLAIN_BASE) },
+  'value, other module': { 'base.ts': `export class Base {\n  ${VALUE}\n}\n`, 'consumer.ts': component(PLAIN_BASE) },
+  'type, other module, after an accessor and a macro': { ...LONG, 'base.ts': `${A}${LAYER_B}import { long } from './long.ts';\n${OPEN}export class Base {\n  size(): number { return long(); }\n  ${TYPE}\n}\n`, 'consumer.ts': component(PLAIN_BASE) },
+  'type, Root': { 'root.ts': `export class Root {\n  ${TYPE}\n}\n`, 'base.ts': "import { Root } from './root.ts';\nexport class Base extends Root {}\n", 'consumer.ts': component(PLAIN_BASE) },
+  'type, the base is imported under another name': { 'base.ts': `export class Widget {\n  ${TYPE}\n}\n`, 'consumer.ts': component("import { Widget as Base } from './base.ts';\n") },
+  'type, built base with its field': { 'base.js': "export class Base {\n  run() {}\n  static names = ['a'];\n}\n", 'base.d.ts': "export declare class Base {\n  run(): void;\n  // a line of the declarations\n  static readonly names: readonly ['a'];\n}\n", 'consumer.ts': component("import { Base } from './base.js';\n") },
+  'type, built base whose field is an assignment': { 'base.js': "export class Base {}\nBase.names = ['a'];\n", 'base.d.ts': "export declare class Base {\n  static readonly names: readonly ['a'];\n}\n", 'consumer.ts': component("import { Base } from './base.js';\n") },
+  'value, built base with no declarations': { 'base.js': "export class Base {\n  static names = new Map();\n}\n", 'consumer.ts': component("import { Base } from './base.js';\n") },
+  'type, an alias of a third module': { 'types.ts': "export type Names = readonly ['a'];\n", 'base.ts': "import type { Names } from './types.ts';\nexport class Base {\n  static readonly names: Names = ['a'];\n}\n", 'consumer.ts': component(PLAIN_BASE) },
+  'control: unreadable chain': { 'consumer.ts': component('const Base = (globalThis as any).X;') },
+  'control: mismatch': { 'base.ts': "export class Base {\n  static readonly names: string = 'a';\n}\n", 'consumer.ts': component(PLAIN_BASE) },
+};
+
+const only = process.argv[2];
+const root = await mkdtemp(join(import.meta.dirname, 'gen-'));
+try {
+  for (const [name, files] of Object.entries(cases)) {
+    if (only && !name.includes(only)) continue;
+    const dir = await mkdtemp(join(root, 'case-'));
+    for (const [file, text] of Object.entries({ 'named.ts': NAMED, ...files })) {
+      await mkdir(dirname(join(dir, file)), { recursive: true });
+      await writeFile(join(dir, file), text);
+    }
+    const clean = (value: unknown): string =>
+      stripVTControlCharacters(String(value)).replaceAll(dir, '<dir>').replaceAll(process.cwd(), '<package>');
+    const show = (host: string, error: any): void => {
+      console.log(`${host}: ${clean(error.message)}\n  id ${clean(error.id)}, pos ${error.pos}, loc ${clean(JSON.stringify(error.loc))}${error.frame ? '\n' + clean(error.frame) : ''}`);
+    };
+    console.log(`\n## ${name}`);
+    const plugins = () => [macros(), viteTraitsPlugin()];
+    try {
+      const bundle = await rolldown({ input: join(dir, 'consumer.ts'), plugins: plugins() as any, external: [/^@ydinjs\//u], logLevel: 'silent' });
+      await bundle.generate({});
+      console.log('build: succeeded');
+    } catch (error: any) {
+      show('build', error.errors?.[0] ?? error);
+      if (process.argv.includes('--printed')) console.log(clean(error.message));
+    }
+    const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: plugins() as any, server: { middlewareMode: true } });
+    try {
+      await server.environments.client.transformRequest('/consumer.ts');
+      console.log('dev: succeeded');
+    } catch (error) {
+      show('dev', error);
+    }
+    await server.close();
+  }
+} finally {
+  await rm(root, { recursive: true, force: true });
+}
+process.exit(0);
