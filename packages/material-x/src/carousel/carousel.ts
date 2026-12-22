@@ -25,12 +25,7 @@ import {
 
 export type { CarouselLayout } from './carousel-like.ts';
 
-export type CarouselProperties = Readonly<
-  CarouselLikeProps & {
-    /** An attribute alone in the prototype, with no property. */
-    'large-max-width'?: number | null;
-  }
->;
+export type CarouselProperties = Readonly<CarouselLikeProps>;
 export type CarouselEvents = EmptyObject;
 export type CarouselCSSProperties = EmptyObject;
 
@@ -66,7 +61,7 @@ const CarouselConstructor: Composed<
  * small ones. `uncontained` shows items of the widths that the page sets, and
  * `full-screen` one item at a time, along the block axis. Without the
  * attribute, `multi-browse`.
- * @attr {number} large-max-width - The greatest width of a large item, in CSS
+ * @attr {number} largemaxwidth - The greatest width of a large item, in CSS
  * pixels, in `multi-browse`, `hero` and `center-aligned-hero`. Without the
  * attribute, 200 in `multi-browse` and 560 in the other two.
  *
@@ -106,9 +101,9 @@ export default class Carousel extends CarouselConstructor {
     };
 
     // The items' own attributes that change which of them are shown or take
-    // focus, and the host's attribute, which has no property to observe.
+    // focus.
     useMutationObserver(this, update, {
-      attributeFilter: ['hidden', 'disabled', 'large-max-width'],
+      attributeFilter: ['hidden', 'disabled'],
       subtree: true,
     });
 
@@ -122,6 +117,7 @@ export default class Carousel extends CarouselConstructor {
 
         update();
       },
+      largemaxwidth: update,
     });
 
     usePressedWidth(this, getItems);

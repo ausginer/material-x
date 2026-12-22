@@ -1,11 +1,12 @@
-import type { ControlledElement } from '@ydinjs/core/element.js';
+import { type ControlledElement, internals } from '@ydinjs/core/element.js';
+import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
 import { Holder } from '../core/utils/Holder.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
-import { carouselItems, type CarouselItemPart } from './utils.ts';
+import { carouselItems, type CarouselItemPart, PINNED_STATE } from './utils.ts';
 
 /**
  * Gives a carousel item its shadow root, with `template`, the `listitem` role
@@ -29,7 +30,7 @@ export function useCarouselItemCore(
 
 /**
  * Registers the item's part, by which its carousel places `box`, the
- * template's `.host`, inside the host.
+ * template's `.host`.
  *
  * @returns The part, to which an interactive item adds its own members.
  */
@@ -44,6 +45,7 @@ export function useCarouselItemBehavior(
     place(placement) {
       animation?.cancel();
       animation = undefined;
+      toggleState(internals(host), PINNED_STATE, !!placement?.pinned);
 
       for (const [name, width] of [
         ['--_content-width', placement?.largeWidth],

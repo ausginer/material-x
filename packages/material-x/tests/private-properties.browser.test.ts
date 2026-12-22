@@ -93,6 +93,21 @@ const INHERITED: Readonly<
     ]),
   ),
   ...Object.fromEntries(
+    [
+      'mx-carousel-item',
+      'mx-carousel-button-item',
+      'mx-carousel-link-item',
+    ].map((name) => [
+      name,
+      [
+        [
+          exactly('--_carousel-padding'),
+          'an item holds its box at the inline padding of the carousel around it',
+        ],
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
     ['mx-list-item', 'mx-list-button-item', 'mx-list-link-item'].map((name) => [
       name,
       [

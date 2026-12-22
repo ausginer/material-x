@@ -17,7 +17,7 @@ import type { CarouselLayout } from './carousel.ts';
 import './carousel.ts';
 
 const meta: Meta = {
-  title: 'Carousel (prototype P1)',
+  title: 'Carousel (prototype P2)',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div
@@ -162,7 +162,7 @@ type PlaygroundArgs = Readonly<{
   count: number;
   largeMaxWidth: number;
   dir: 'ltr' | 'rtl';
-  drawing: 'width' | 'mask';
+  drawing: 'P2' | 'P1';
   pressWidens: boolean;
 }>;
 
@@ -172,7 +172,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     count: 10,
     largeMaxWidth: 0,
     dir: 'ltr',
-    drawing: 'width',
+    drawing: 'P2',
     pressWidens: false,
   },
   argTypes: {
@@ -180,13 +180,14 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     count: { control: { type: 'range', min: 1, max: 100 } },
     largeMaxWidth: {
       control: { type: 'range', min: 0, max: 800, step: 10 },
-      description: '`large-max-width`. 0 leaves the attribute out.',
+      description: '`largemaxwidth`. 0 leaves the attribute out.',
     },
     dir: { control: 'inline-radio', options: ['ltr', 'rtl'] },
     drawing: {
       control: 'inline-radio',
-      options: ['width', 'mask'],
-      description: 'The real width, or a mask, which only the prototype has.',
+      options: ['P2', 'P1'],
+      description:
+        'P2 holds the boxes still against the scroll. P1 scrolls them.',
     },
     pressWidens: {
       control: 'boolean',
@@ -201,9 +202,9 @@ export const Playground: StoryObj<PlaygroundArgs> = {
           key={`${drawing} ${dir}`}
           aria-label="Places"
           layout={layout}
-          large-max-width={largeMaxWidth || null}
-          data-p1-mask={drawing === 'mask' ? '' : undefined}
-          data-p1-press={pressWidens ? '' : undefined}
+          largemaxwidth={largeMaxWidth || null}
+          data-p2-cell={drawing === 'P1' ? '' : undefined}
+          data-p2-press={pressWidens ? '' : undefined}
           style={sizeOf(layout)}
         >
           <Items count={count} />
@@ -461,20 +462,44 @@ export const PreviousAndNextButtons = (): JSX.Element => {
   );
 };
 
-/** Scroll both. The mask also cuts the focus indicator and the shadow. */
-export const WidthOrMask = (): JSX.Element => (
+const TwoCarousels = ({
+  drawing,
+}: Readonly<{ drawing: 'P1' | 'P2' }>): JSX.Element => (
+  <>
+    {(['multi-browse', 'hero'] as const).map((layout) => (
+      <Frame key={layout} title={layout}>
+        <mx-carousel
+          aria-label={`${drawing}, ${layout}`}
+          layout={layout}
+          data-p2-cell={drawing === 'P1' ? '' : undefined}
+          style={HEIGHT_STYLES}
+        >
+          <Items count={10} />
+        </mx-carousel>
+      </Frame>
+    ))}
+  </>
+);
+
+/**
+ * The two drawings, with the same items. Scroll each: P1's items shake in
+ * Firefox, and P2's don't.
+ */
+export const TwoDrawings = (): JSX.Element => (
   <>
     <BusySwitch />
-    <Frame title="The real width">
-      <mx-carousel aria-label="Real width" style={HEIGHT_STYLES}>
-        <Items count={10} />
-      </mx-carousel>
-    </Frame>
-    <Frame title="A mask">
-      <mx-carousel aria-label="Mask" data-p1-mask="" style={HEIGHT_STYLES}>
-        <Items count={10} />
-      </mx-carousel>
-    </Frame>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px' }}>
+      {(['P2', 'P1'] as const).map((drawing) => (
+        <section key={drawing}>
+          <h2 style={{ font: '500 18px/24px Roboto, sans-serif' }}>
+            {drawing === 'P2'
+              ? 'P2: held still against the scroll'
+              : 'P1: moved by the scroll'}
+          </h2>
+          <TwoCarousels drawing={drawing} />
+        </section>
+      ))}
+    </div>
   </>
 );
 
@@ -487,7 +512,7 @@ export const PressedItem = (): JSX.Element => (
       </mx-carousel>
     </Frame>
     <Frame title="The variant: a pressed item gets 8px wider">
-      <mx-carousel aria-label="Wider" data-p1-press="" style={HEIGHT_STYLES}>
+      <mx-carousel aria-label="Wider" data-p2-press="" style={HEIGHT_STYLES}>
         <Items count={10} />
       </mx-carousel>
     </Frame>

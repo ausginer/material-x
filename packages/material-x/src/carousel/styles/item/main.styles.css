@@ -1,8 +1,8 @@
 /*
  * The host is a cell of the carousel's scroll, and `.host` the item's visible
- * box, which the carousel places by an animation and which otherwise fills the
- * cell. The box can be out of its own cell and over another item's, so the cell
- * takes no pointer.
+ * box, which fills the cell unless the carousel places it by an animation. The
+ * box can be out of its own cell and over another item's, so the cell takes no
+ * pointer.
  */
 :host {
   --_level: var(--_container-elevation);
@@ -10,6 +10,35 @@
   position: relative;
   min-inline-size: 0;
   pointer-events: none;
+}
+
+.track,
+.pin {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * The box is held still against the scroll. Without a position on the host, the
+ * track spans the carousel's whole slot, less the block padding, and the pin
+ * stays at the carousel's inline padding over the whole scroll. The animation
+ * alone then moves the box, so a browser that scrolls ahead of the main thread
+ * never paints it at a new place with an old width.
+ */
+:host(:state(carousel-pinned)) {
+  position: static;
+
+  .track {
+    inset-block: 8px;
+  }
+
+  .pin {
+    position: sticky;
+    inset-block: auto;
+    inset-inline: var(--_carousel-padding) auto;
+    inline-size: 0;
+    block-size: 100%;
+  }
 }
 
 /*
@@ -82,7 +111,7 @@
   border-radius: 0;
 }
 
-/* Prototype P1 only: a pressed item gets wider, and its neighbours give way. */
+/* Prototype only: a pressed item gets wider, and its neighbours give way. */
 :host {
   --_grow-start: 0px;
   --_grow-end: 0px;

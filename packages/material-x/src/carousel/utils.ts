@@ -12,6 +12,12 @@ export type CarouselPlacement = Readonly<{
   /** One keyframe for each stop, over the carousel's whole scroll. */
   keyframes: Keyframe[];
   timeline: AnimationTimeline;
+  /**
+   * Whether the item holds its box still against the scroll, so that the places
+   * are from the carousel's inline padding. Otherwise they are from the cell,
+   * as prototype P1 has them.
+   */
+  pinned: boolean;
   /** The width at which the item's content is laid out. */
   largeWidth: number;
   /** The width at which the label has faded out. */
@@ -47,6 +53,9 @@ export const carouselItems: WeakMap<Element, CarouselItemPart> = new WeakMap<
   Element,
   CarouselItemPart
 >();
+
+/** The custom state of an item whose box is held still against the scroll. */
+export const PINNED_STATE = 'carousel-pinned';
 
 /** The custom state of an item whose carousel's `layout` is `full-screen`. */
 export const FULL_SCREEN_STATE = 'carousel-full-screen';

@@ -20,9 +20,11 @@ const CarouselItemConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * The element is a cell of the carousel's scroll, and the item's visible box
- * moves inside it. A page's `inline-size` or `aspect-ratio` on it applies in
- * an `uncontained` carousel.
+ * The element is a cell of the carousel's scroll, and the item's visible box is
+ * drawn where the scroll position places it. A page styles the slotted content:
+ * a `position`, a `transform` or another containing block on the element
+ * moves the box. A page's `inline-size` or `aspect-ratio` on it applies in an
+ * `uncontained` carousel.
  *
  * @tag mx-carousel-item
  *

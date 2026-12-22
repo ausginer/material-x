@@ -1,4 +1,4 @@
-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { Num, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   AnyElement,
   attribute,
@@ -19,6 +19,7 @@ export class CarouselLike extends AnyElement {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   @attribute(Str as ConverterOf<CarouselLayout>)
   accessor layout!: CarouselLayout | null;
+  @attribute(Num) accessor largemaxwidth!: number | null;
 }
 
 export type CarouselLikeProps = Props<typeof CarouselLike>;

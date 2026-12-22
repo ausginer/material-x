@@ -1,11 +1,11 @@
-// The readings of prototype P1, on the elements themselves, in the stories of a
-// running Storybook: node p1.mjs <engine> [origin]. One engine at a time.
+// The readings of prototype P1, on the elements themselves, repeated on prototype
+// P2's drawing, in the stories of a running Storybook: node p1.mjs <engine> [origin]. One engine at a time.
 import { createRequire } from 'node:module';
 
 const playwright = createRequire(
   new URL('../../../package.json', import.meta.url),
 )('playwright');
-const [engine = 'chromium', origin = 'http://127.0.0.1:6007'] =
+const [engine = 'chromium', origin = 'http://127.0.0.1:6010'] =
   process.argv.slice(2);
 const browser = await playwright[engine].launch();
 console.log('== ' + engine + ' ' + browser.version());
@@ -18,7 +18,7 @@ async function open(story, options = {}, args = '') {
   const page = await context.newPage();
   page.on('pageerror', (error) => console.log('PAGE ERROR', error.message));
   await page.goto(
-    `${origin}/iframe.html?id=carousel-prototype-p1--${story}&viewMode=story&args=${args}`,
+    `${origin}/iframe.html?id=carousel-prototype-p2--${story}&viewMode=story&args=${args}`,
   );
   await page.waitForSelector('mx-carousel');
   await page.evaluate(() => {

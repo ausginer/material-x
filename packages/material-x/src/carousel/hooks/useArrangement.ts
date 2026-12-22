@@ -1,4 +1,3 @@
-import { Num } from '@ydinjs/core/attribute.js';
 import { useResizeObserver } from '@ydinjs/core/controllers/useResizeObserver.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import {
@@ -51,31 +50,21 @@ export function useArrangement(
   let hostWidth = 0;
   let arrangement: Arrangement | null = null;
 
+  // `home` is the cell's place and `start` the box's, from where the item's
+  // element stands. With the multiplier at 0, the box is on its cell. Both are
+  // layout properties: a transform beside the width can run on another thread
+  // than it, and the gaps would open.
   const createKeyframe = (
-    { start, width }: Place,
-    cellStart: number,
     offset: number,
+    home: number,
+    { start, width }: Place,
     largeWidth: number,
-    masked: boolean,
   ): Keyframe => {
     const motion = `var(${MOTION}, 1)`;
 
-    // Prototype P1 only: the item keeps the large width, and a mask cuts it.
-    if (masked) {
-      const inset = (largeWidth - width) / 2;
-      const sign = getComputedStyle(host).direction === 'rtl' ? -1 : 1;
-      return {
-        offset,
-        translate: `calc(${sign * (start - inset - cellStart)}px * ${motion})`,
-        clipPath: `inset(0 calc(${inset}px * ${motion}) round 28px)`,
-      };
-    }
-
-    // Both are layout properties: a transform beside the width can run on
-    // another thread than it, and the gaps would open.
     return {
       offset,
-      insetInlineStart: `calc(${start - cellStart}px * ${motion} - var(--_grow-start, 0px))`,
+      insetInlineStart: `calc(${home}px + ${start - home}px * ${motion} - var(--_grow-start, 0px))`,
       inlineSize: `calc(${largeWidth}px + ${width - largeWidth}px * ${motion} + var(--_grow-start, 0px) + var(--_grow-end, 0px))`,
     };
   };
@@ -103,20 +92,17 @@ export function useArrangement(
     arrangement = arrange(
       layout,
       room,
-      Num.from(host.getAttribute('large-max-width')) ??
-        LARGE_MAX_WIDTHS[layout],
+      host.largemaxwidth ?? LARGE_MAX_WIDTHS[layout],
       count,
     );
 
     const { largeCount, largeWidth, restWidths } = arrangement;
     const pitch = largeWidth + GAP;
     const lastStop = count - largeCount;
-    slot.style.setProperty('--_cell-width', `${largeWidth}px`);
     // With it, the last stop is the end of the scroll.
-    slot.style.setProperty(
-      '--_end-space',
-      `${room - (largeCount * pitch - GAP)}px`,
-    );
+    const endSpace = room - (largeCount * pitch - GAP);
+    slot.style.setProperty('--_cell-width', `${largeWidth}px`);
+    slot.style.setProperty('--_end-space', `${endSpace}px`);
 
     if (lastStop === 0) {
       for (const item of shown) {
@@ -136,38 +122,73 @@ export function useArrangement(
       restWidths[0]! > smallWidth
         ? restWidths[0]!
         : (largeWidth + smallWidth) / 2;
-    const masked = 'p1Mask' in host.dataset;
+    // Prototype only: P1's drawing, whose boxes the scroll moves with their cells.
+    const pinned = !('p2Cell' in host.dataset);
 
     shown.forEach((item, index) => {
-      // Further away, the item is out of view, and its place in its cell
-      // doesn't matter.
       const from = Math.max(0, index - reach);
       const to = Math.min(lastStop, index + reach);
       const keyframes: Keyframe[] = [];
 
-      for (let stop = from; stop <= to; stop++) {
-        keyframes.push(
-          createKeyframe(
-            stops[stop]![index]!,
-            (index - stop) * pitch,
-            stop / lastStop,
-            largeWidth,
-            masked,
-          ),
-        );
+      const add = (stop: number, place?: Place) => {
+        const offset = stop / lastStop;
+        const cellStart = (index - stop) * pitch;
+
+        if (pinned) {
+          // Without motion the end space has no width, so the scroll is
+          // shorter, and the box adds the part of that space that has passed.
+          keyframes.push(
+            createKeyframe(
+              offset,
+              cellStart + offset * endSpace,
+              place ?? { start: cellStart, width: largeWidth },
+              largeWidth,
+            ),
+          );
+        } else if (place) {
+          keyframes.push(
+            createKeyframe(
+              offset,
+              0,
+              { start: place.start - cellStart, width: place.width },
+              largeWidth,
+            ),
+          );
+        }
+      };
+
+      // Further away than these stops, the item is out of view and stands on
+      // its cell, so that a browser that brings it into view scrolls the right
+      // way.
+      if (from > 1) {
+        add(0);
       }
 
       if (from > 0) {
-        keyframes.unshift({ ...keyframes[0]!, offset: 0 });
+        add(from - 1);
+      }
+
+      for (let stop = from; stop <= to; stop++) {
+        add(stop, stops[stop]![index]);
       }
 
       if (to < lastStop) {
+        add(to + 1);
+      }
+
+      if (to + 1 < lastStop) {
+        add(lastStop);
+      }
+
+      if (!pinned) {
+        keyframes.unshift({ ...keyframes[0]!, offset: 0 });
         keyframes.push({ ...keyframes.at(-1)!, offset: 1 });
       }
 
       carouselItems.get(item)!.place({
         keyframes,
         timeline,
+        pinned,
         largeWidth,
         smallWidth,
         mediumWidth,

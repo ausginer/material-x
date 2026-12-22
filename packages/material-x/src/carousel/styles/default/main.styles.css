@@ -1,8 +1,9 @@
 /*
  * The host is the scroll container. In the three arranged layouts, its slot is
  * a grid of cells of the large width, one for each item, which never move
- * within the content. They are what snaps, and each item draws its box in
- * its cell from the scroll position.
+ * within the content. They are what snaps, and each item draws its box from the
+ * scroll position, held still against the scroll. The items read
+ * `--_carousel-padding`, where the room starts in the scrollport.
  *
  * An item that enters or leaves is cut at the inline padding, less the room of
  * the focus indicator. A scroll container clips at its padding box, so the rest
@@ -17,14 +18,14 @@
       ) *
       var(--_motion, 1)
   );
-  --_padding: calc(16px - var(--_cut));
+  --_carousel-padding: calc(16px - var(--_cut));
   display: block;
   box-sizing: border-box;
   border: 0 solid transparent;
   border-inline-width: var(--_cut);
   overflow: auto hidden;
   overscroll-behavior-inline: contain;
-  scroll-padding-inline: var(--_padding);
+  scroll-padding-inline: var(--_carousel-padding);
   scroll-snap-type: inline mandatory;
   scrollbar-width: none;
 }
@@ -37,8 +38,11 @@
 /*
  * The cells and the padding have a size before the first arrangement. Without
  * one, Firefox snaps to a later item and keeps it.
+ *
+ * The slot is the containing block of the items' tracks.
  */
 slot {
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: var(--_cell-width, 100%);
@@ -47,8 +51,8 @@ slot {
   inline-size: max-content;
   block-size: 100%;
   padding-block: 8px;
-  padding-inline: var(--_padding)
-    calc(var(--_padding) + var(--_end-space, 0px) * var(--_motion, 1));
+  padding-inline: var(--_carousel-padding)
+    calc(var(--_carousel-padding) + var(--_end-space, 0px) * var(--_motion, 1));
 }
 
 ::slotted(*) {
@@ -79,7 +83,7 @@ slot {
 
   slot {
     display: flex;
-    padding-inline-end: var(--_padding);
+    padding-inline-end: var(--_carousel-padding);
   }
 }
 

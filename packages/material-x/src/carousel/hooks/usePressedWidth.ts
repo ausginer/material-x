@@ -4,7 +4,7 @@ import '../press.runtime.ts';
 import type { CarouselItemHost } from '../utils.ts';
 
 /**
- * Prototype P1 only, with `data-p1-press` on the carousel: a pressed item gets
+ * Prototype only, with `data-p2-press` on the carousel: a pressed item gets
  * wider, and its neighbours give way.
  */
 export function usePressedWidth(
@@ -25,7 +25,7 @@ export function usePressedWidth(
       (item) => target instanceof Node && item.contains(target),
     );
 
-    if (!('p1Press' in host.dataset) || index < 0) {
+    if (!('p2Press' in host.dataset) || index < 0) {
       return;
     }
 

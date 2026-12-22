@@ -1,5 +1,5 @@
 /*
- * Prototype P1 only: how far a pressed item reaches over its neighbours, and
+ * Prototype only: how far a pressed item reaches over its neighbours, and
  * how far they give way. The names are whole string literals, which the
  * production build renames with the sheets.
  */
