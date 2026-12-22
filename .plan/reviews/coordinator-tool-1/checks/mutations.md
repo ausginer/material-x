@@ -524,3 +524,86 @@ Caught, exit 1, by:
 Caught, exit 1, by:
 
 - should change nothing after a failed reading and an answer with errors
+
+## Recheck at 2f0eccdc7
+
+The same method, on 2026-12-22. Unmutated: 2 files, 77 rows passed. M12, M13, M38 and M39 are the mutations above, on the changed code. M41 to M43 are new.
+
+### M12 size refuses shrink, at 2f0eccdc7 (coordinator-edit.ts)
+
+```diff
+- if (bytes > LIMIT && bytes > old) {
++ if (bytes > LIMIT) {
+```
+
+Caught, exit 1, by:
+
+- should let a batch make an oversized note smaller
+- should let a batch that only adds an ask through while the note is oversized
+
+### M13 no size check, at 2f0eccdc7 (coordinator-edit.ts)
+
+```diff
+- if (bytes > LIMIT && bytes > old) {
++ if (false && bytes > LIMIT && bytes > old) {
+```
+
+Caught, exit 1, by:
+
+- should refuse an addition to a full note, with the size and the longest entries
+- should refuse an addition to an oversized note
+
+### M41 the check at a77e71eb3, at 2f0eccdc7 (coordinator-edit.ts)
+
+```diff
+- if (bytes > LIMIT && bytes > old) {
++ if (bytes > LIMIT && bytes >= old) {
+```
+
+Caught, exit 1, by:
+
+- should let a batch that only adds an ask through while the note is oversized
+
+### M42 an oversized note may grow, at 2f0eccdc7 (coordinator-edit.ts)
+
+```diff
+- if (bytes > LIMIT && bytes > old) {
++ if (bytes > LIMIT && old <= LIMIT) {
+```
+
+Caught, exit 1, by:
+
+- should refuse an addition to an oversized note
+
+### M38 edit file-level open fence, at 2f0eccdc7 (coordinator-edit.ts)
+
+```diff
+- if (outline(files[target]).open) {
++ if (false && outline(files[target]).open) {
+```
+
+Caught, exit 1, by:
+
+- should refuse to edit a file whose code block isn't closed
+
+### M39 new PR old removals reported, at 2f0eccdc7 (coordinator-wait.ts)
+
+```diff
+- .filter(({ at }) => !state || Date.parse(at) < from)
++ .filter(() => !state)
+```
+
+Caught, exit 1, by:
+
+- should report only the later removal of a new pull request
+
+### M43 new PR every removal known, at 2f0eccdc7 (coordinator-wait.ts)
+
+```diff
+- .filter(({ at }) => !state || Date.parse(at) < from)
++ .filter(() => true)
+```
+
+Caught, exit 1, by:
+
+- should report only the later removal of a new pull request

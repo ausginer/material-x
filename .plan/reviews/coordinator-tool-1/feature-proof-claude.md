@@ -6,6 +6,8 @@ Written by the reviewer on 2026-12-21, on the coordinator's task.
 
 **Governing records:** [`repo:RD-214`](../../decisions/RD-214.md) properties 1 to 6, [`repo:RD-177`](../../decisions/RD-177.md) property 10 as amended, and the [plan](../../coordinator-tool-1/coordinator-tool-plan.md)'s §The interface, §Step 1 and witnesses W-1 to W-17. Step 2 (`arm`, property 7) isn't this unit's.
 
+**Rechecked on 2026-12-22: #923 is accepted at `2f0eccdc7`,** as the [recheck](#recheck-at-2f0eccdc7) says. The rest of this report is as it was written at `a77e71eb3`.
+
 **Verdict: #923 isn't accepted at `a77e71eb3`, for one finding in a document (reviewer-1).** The command holds properties 1 to 6 and the owner's batching requirement, every witness row fails without its mechanism, and the command worked against GitHub and against copies of the live files. `verify` passed on this head. A repair of reviewer-1 asks for a recheck of that line and `verify` on the new head, nothing else.
 
 ## Scope
@@ -67,3 +69,23 @@ Written by the reviewer on 2026-12-21, on the coordinator's task.
 
 - **Removing a task leaves its blank lines.** A probe that moved a task out of a section and added another left two blank lines before the next heading. Property 4 keeps the writer's text, and Markdown renders the same.
 - **Writing both files isn't atomic across them.** Each is renamed into place, so a call that dies between the two renames leaves one changed. Property 2 asks for each file whole, and property 3's all or nothing is about which operations apply.
+
+## Recheck at 2f0eccdc7
+
+**#923 is accepted at `2f0eccdc7`, with no finding open.** reviewer-1 and reviewer-2 are resolved, and the size check holds `RD-214` property 3 as amended on 2026-12-22. Written by the reviewer on 2026-12-22, on the coordinator's task.
+
+- **Read:** `315f5cdf2..2f0eccdc7` in slot h, against the amended property 3 and the plan's [After the feature proof](../../coordinator-tool-1/coordinator-tool-plan.md#after-the-feature-proof). The change is the size check, four rows, one line of `coordinator.md` and a status sentence. The rest of the proof stands and wasn't read again.
+- **From CI:** `verify` run [50992172414](https://github.com/ausginer/material-x/actions/runs/50992172414), a full run on this head, passed. `records` and `deploy` were skipped.
+- **Ran locally:** `coordinator.node.test.ts` and `next-id.node.test.ts` unmutated, 77 of 77 rows; the seven mutations below; `oxfmt --check` on the changed files, and `oxlint` and `eslint` on the two TypeScript files, all clean. As before, the unit has no browser row, so the mutations ran once each, in Node.js.
+
+| Subject | Reading |
+| --- | --- |
+| reviewer-1 | **Resolved.** `head` and `verify` are two items, and the list has the decision's seven events |
+| reviewer-2, M38 | **Resolved.** Without the refusal of a file whose code block isn't closed, its new row fails |
+| reviewer-2, M39 | **Resolved.** Without the filter, the new pull request's old removal is reported and the new row fails. It also fails when every removal counts as known (M43), so the row holds both sides |
+| Property 3, the limit | **Holds.** The batch is refused only when the note is over the limit and larger than it was, and the comment says the same |
+| W-6, the `ask` alone | **Holds.** The row reads both files: the `ask` is written and the note is unchanged. It fails with the check of `a77e71eb3` (M41) |
+| W-6, the `add` of a `task` to an oversized note | **Holds.** The row reads the refusal and that neither file changed. It is the only row that fails when an oversized note may grow (M42) |
+| The status sentence of the amendment | **Present:** `RD-214` says "Implemented by #923" after it |
+
+The mutations are in [checks/mutations.md](checks/mutations.md#recheck-at-2f0eccdc7).
