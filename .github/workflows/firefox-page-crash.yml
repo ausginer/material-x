@@ -52,6 +52,10 @@ jobs:
       - name: Kill a page on purpose
         env:
           EXPECT_CORE: 1
+          # `sortable` hangs after another page has crashed: its input doesn't
+          # reach the page.
+          PROBE_CONSUMER: classes
+        timeout-minutes: 3
         run: |
           $PROBES/kill-page.sh "$RUNNER_TEMP/out"
           $PROBES/backtrace.sh > "$RUNNER_TEMP/out/killed-backtrace.txt"
@@ -64,16 +68,16 @@ jobs:
           sudo bpftrace "$PROBES/signals.bt" > "$RUNNER_TEMP/out/signals.txt" 2>&1 &
           sleep 5
           head -2 "$RUNNER_TEMP/out/signals.txt"
-          # Run 1 loaded another first file, had no history and had no crash in
-          # 5373 changes. Two lanes load the suite's first file, and one also
-          # runs the suite's history first.
-          PROBE_HISTORY=1 $PROBES/loop.sh history 180 150 3 "$RUNNER_TEMP/out" &
+          # The crash comes while a page opens, before a test file loads. Two
+          # lanes open pages and run no test. The third runs the suite's history
+          # and then opens pages in the same Firefox.
+          $PROBES/open-loop.sh open-1 170 1000 3 "$RUNNER_TEMP/out" &
           lanes+=($!)
           sleep 20
-          $PROBES/loop.sh plain-1 180 100 3 "$RUNNER_TEMP/out" &
+          $PROBES/open-loop.sh open-2 170 1000 3 "$RUNNER_TEMP/out" &
           lanes+=($!)
           sleep 20
-          $PROBES/loop.sh plain-2 180 100 3 "$RUNNER_TEMP/out" &
+          PROBE_HISTORY=1 $PROBES/loop.sh history 170 150 3 "$RUNNER_TEMP/out" &
           lanes+=($!)
           wait "${lanes[@]}"
       - name: Read the crashes

@@ -2,7 +2,7 @@
 # Shows that the reading can see a crash: runs one pair of projects and ends the
 # page's process with SIGABRT while the first test file runs. Firefox's own handler
 # takes a SIGSEGV that another process sends, and the page goes on.
-#   kill-page.sh <output directory>
+#   PROBE_CONSUMER=classes kill-page.sh <output directory>
 # Passes when the run fails with Vitest's message and, with `EXPECT_CORE=1`, the
 # core handler saved the core.
 set -uo pipefail
