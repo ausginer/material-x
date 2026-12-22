@@ -29,7 +29,7 @@
 
 A form that meets this is at the end of the [readings](checks/ruling.txt), read in the three engines. It isn't a required text. Two points of it matter:
 
-- **The ripple ends its own press.** With a `pressArea`, a release outside it ends the wave in `useRipple`, and doesn't wait for a `click` that may not come. The list items are the only callers that pass a `pressArea`. This also ends the wave that stays in WebKit at `a016182f9` after a press that goes from a link item's label to an action.
+- **The ripple ends its own press.** With a `pressArea`, a release outside it ends the wave in `useRipple`, and doesn't wait for a `click` that may not come. Three elements pass one: the two list items and `mx-input-chip`, whose area is its primary button. So the change reaches the chip too: a press from its primary button to its remove button ends its wave at the release, and no longer at the `click` after it. The [recheck](../reviews/list-item-press-1/feature-proof-recheck-claude.md) read the chip in the three engines, where no wave stays, and in Chromium its events are those of the base. _(Corrected 2026-12-22: the text said that the list items were the only callers.)_ The change also ends the wave that stays in WebKit at `a016182f9` after a press that goes from a link item's label to an action.
 - **A press is known by the click's `detail`,** and the test for a script's click, `isTrusted`, stays beside it: a script can dispatch a click with any `detail`.
 
 **The JSDoc** of `useInteractiveListItemBehavior` says which clicks the item gives away, that an access key's isn't one, and the limit of `feature-4`. The one of `useRipple` says that a release outside `pressArea` ends the wave.
@@ -38,8 +38,8 @@ A form that meets this is at the end of the [readings](checks/ruling.txt), read 
 
 ## Other branches
 
-- **#925** adds a JSDoc line to the two items and calls its focus hook in `useCore`. This unit touches neither file. A press on the space moves no focus, so it changes nothing of that state.
-- **#933** changes the two items' modules and templates, and not the two files here.
+- **#925** adds a JSDoc line to the two items and calls its focus hook in `useCore`. This unit changes other lines of the two items' modules, which pass their `actions` slot to the behavior, and the branches merge without a conflict. A press on the space moves no focus, so it changes nothing of that state.
+- **#933** changes the two items' modules and templates, on other lines than this unit, and merges without a conflict. It changes neither the sheet nor the behavior's file. _(Both corrected 2026-12-22: the text said that this unit doesn't touch the items' modules.)_
 
 So the unit waits for none of them, and none for it.
 
