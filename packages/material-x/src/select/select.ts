@@ -36,7 +36,11 @@ import type { SelectLike, SelectLikeProps } from './select-like.ts';
 import selectTemplate from './select.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
-import { optionReceivers, type OptionReceiver } from './utils.ts';
+import {
+  type OptionActions,
+  optionContext,
+  type OptionValues,
+} from './utils.ts';
 
 export type {
   OptionCSSProperties,
@@ -86,9 +90,6 @@ const SelectConstructor: Composed<
 const OBSERVED: MutationObserverInit = {
   attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
 };
-
-/** The option's label, which the field shows and typeahead matches. */
-const label = (option: Option): string => optionReceivers.get(option)!.label();
 
 /** The options that a page key moves by. */
 const PAGE = 10;
@@ -237,54 +238,43 @@ export default class Select extends SelectConstructor {
       slot,
       (previous, next) => {
         if (previous) {
-          toggleState(internals(previous), 'active', false);
+          options.giveTo(previous, { active: false });
         }
 
         if (next) {
-          toggleState(internals(next), 'active', true);
+          options.giveTo(next, { active: true });
         }
       },
     );
+    // The option's label, which the field shows and typeahead matches.
+    const label = (option: Option) => options.actionsOf(option).label();
     const typeahead = new Typeahead<Option>(label);
-    let options: readonly Option[] = [];
     let selected: Option | undefined;
     // Whether the menu was open when the current press began. Light dismiss
     // closes it before the press's `click`, which then doesn't open it again.
     let wasOpen = false;
 
     const isOpen = () => menu.matches(':popover-open');
-    const getEnabled = () => options.filter(isEnabled);
+    const getEnabled = () => options.get().filter(isEnabled);
 
     // Reads the options and the value, and shows the selected option: its
     // label in the field, its states, and the form value.
     const update = () => {
-      const assigned = getOptions();
+      const assigned = options.get();
       const value = this.getAttribute('value');
       const next =
         value == null
           ? undefined
           : assigned.find((option) => option.value === value);
 
-      for (const option of options) {
-        if (!assigned.includes(option)) {
-          toggleState(internals(option), 'selected', false);
-          internals(option).ariaSelected = 'false';
-        }
-      }
-
       if (active.active && !assigned.includes(active.active)) {
         active.set(null);
       }
 
       for (const option of assigned) {
-        const optionInnards = internals(option);
-        const isSelected = option === next;
-
-        toggleState(optionInnards, 'selected', isSelected);
-        optionInnards.ariaSelected = String(isSelected);
+        options.giveTo(option, { selected: option === next });
       }
 
-      options = assigned;
       selected = next;
       field.textContent = next ? label(next) : '';
 
@@ -293,15 +283,11 @@ export default class Select extends SelectConstructor {
     };
 
     // An option calls `update` when its label, `value` or `disabled` changes.
-    const getOptions = useChildren<OptionReceiver, Option>(
+    const options = useChildren<OptionValues, OptionActions, Option>(
       this,
       slot,
-      optionReceivers,
-      {
-        join: (_, option) => option.watch(update),
-        leave: (_, option) => option.watch(null),
-        update,
-      },
+      optionContext,
+      { update, change: update },
     );
 
     // Opens the menu with `option` active, or the selected or first enabled.
@@ -472,7 +458,7 @@ export default class Select extends SelectConstructor {
       const path = event.composedPath();
       const option = path.find(
         (node): node is Option =>
-          node instanceof Option && options.includes(node),
+          node instanceof Option && options.get().includes(node),
       );
       const pressedOpen = wasOpen;
 

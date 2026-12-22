@@ -60,6 +60,26 @@ describe('bind-overload', () => {
   });
 });
 
+describe('host-first', () => {
+  const OTHER = `internals(option).states.add('active');
+`;
+
+  it.each(['packages/core', 'packages/material-x'])(
+    "should be on in %s's source, and off in its stories and tests",
+    async (directory) => {
+      const configuration = configurationOf(directory);
+
+      await expect(
+        Promise.all([
+          lint(configuration, OTHER, 'src/button/fixture.ts'),
+          lint(configuration, OTHER, 'src/button/button.stories.tsx'),
+          lint(configuration, OTHER, 'tests/button/button.browser.test.ts'),
+        ]),
+      ).resolves.toEqual([['host-first@1'], [], []]);
+    },
+  );
+});
+
 describe('no-added-nodes', () => {
   it("should be on in material-x's source", async () => {
     await expect(

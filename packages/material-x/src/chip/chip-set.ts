@@ -8,7 +8,7 @@ import type { EmptyObject } from 'type-fest';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import chipSetTemplate from './chip-set.tpl.html' with { type: 'html' };
-import { chipActions } from './ChipCore.ts';
+import { chipContext } from './ChipCore.ts';
 import setStyles from './styles/set/main.css.ts' with { type: 'css' };
 
 export type ChipSetProperties = EmptyObject;
@@ -16,7 +16,7 @@ export type ChipSetEvents = EmptyObject;
 export type ChipSetCSSProperties = EmptyObject;
 
 function isChip(element: Element): element is ControlledElement {
-  return chipActions.has(element);
+  return chipContext.has(element);
 }
 
 const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
@@ -51,8 +51,6 @@ export default class ChipSet extends ChipSetConstructor {
       setStyles,
     ]);
 
-    let chips: readonly ControlledElement[] = [];
-
     // Whether the key that moves focus goes backward, read before the roving
     // controller moves it: moving backward into an input chip lands on its
     // remove button.
@@ -70,15 +68,14 @@ export default class ChipSet extends ChipSetConstructor {
       getAxis: () => 'horizontal',
       onKeyFocus(chip) {
         if (isBackward) {
-          chipActions.get(chip)!.focusLast();
+          chips.actionsOf(chip).focusLast();
         }
       },
       // The controller reads the slot apart from the set, so an item may not
-      // be a chip of this set yet, or be held by another set since.
-      applyTabStop(chip, isTabStop) {
-        if (chips.includes(chip)) {
-          chipActions.get(chip)!.setTabStop(isTabStop);
-        }
+      // be a chip of this set yet, or be held by another set since. `giveTo`
+      // then gives nothing.
+      applyTabStop(chip, tabStop) {
+        chips.giveTo(chip, { tabStop });
       },
     });
 
@@ -96,9 +93,10 @@ export default class ChipSet extends ChipSetConstructor {
       'remove',
       (event) => {
         const chip = event.target as ControlledElement;
+        const index = chips.get().indexOf(chip);
 
-        if (chips.includes(chip) && chip.matches(':focus-within')) {
-          removed = { chip, index: chips.indexOf(chip) };
+        if (index >= 0 && chip.matches(':focus-within')) {
+          removed = { chip, index };
         }
       },
       { capture: true },
@@ -122,12 +120,8 @@ export default class ChipSet extends ChipSetConstructor {
       }
     });
 
-    useChildren(this, root.querySelector('slot')!, chipActions, {
-      leave: (_, actions) => {
-        actions.leave();
-      },
+    const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
       update(current) {
-        chips = current;
         // The tab stop follows the chips at once: a chip that joins after the
         // controller's read of the same change gets its own.
         updateTabStop();

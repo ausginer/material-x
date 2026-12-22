@@ -12,8 +12,17 @@ import type {
   ButtonLikeTraits,
   ButtonCoreProps,
 } from '../button/ButtonCore.ts';
-import { GROUP_ATTRIBUTES, groupMembers } from '../button/useGroupMember.ts';
-import { useChildren } from '../core/utils/useChildren.ts';
+import {
+  GROUP_ATTRIBUTES,
+  groupContext,
+  type GroupMemberActions,
+  type GroupMemberValues,
+} from '../button/useGroupMember.ts';
+import {
+  type Children,
+  type ChildrenCallbacks,
+  useChildren,
+} from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 
 @trait
@@ -68,33 +77,20 @@ export function useButtonGroupCore(
 /**
  * Finds the group's members among the elements assigned to `slot`, and gives
  * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
- * joins and on each change. A member that leaves drops them. `update` runs
- * after each read of the members, and `append` after a member that announced
- * its connection joins after the last one, as `useChildren` says. `press`
- * takes each member's press while the member is in the group.
- *
- * @returns The members, in their slot's order.
+ * joins and on each change. `callbacks` are those of `useChildren`: a member
+ * reports the changes of its press.
  */
 export function useButtonGroupMembers(
   host: ButtonGroupCore,
   slot: HTMLSlotElement,
-  update?: (members: readonly ControlledElement[]) => void,
-  append?: (member: ControlledElement) => void,
-  press?: (member: ControlledElement, pressed: boolean) => void,
-): () => readonly ControlledElement[] {
-  const getMembers = useChildren(host, slot, groupMembers, {
-    join(child, member) {
-      member.join(
-        (attr) => host.getAttribute(attr),
-        press && ((pressed) => press(child, pressed)),
-      );
-    },
-    leave(_, member) {
-      member.leave();
-    },
-    update,
-    append,
-  });
+  callbacks: ChildrenCallbacks,
+): Children<GroupMemberValues, GroupMemberActions> {
+  const members = useChildren(host, slot, groupContext, callbacks);
+
+  // A member takes the look first, then `disabled`, then `value`.
+  for (const attr of GROUP_ATTRIBUTES) {
+    members.give({ [attr]: null });
+  }
 
   useAttributes(
     host,
@@ -102,13 +98,11 @@ export function useButtonGroupMembers(
       GROUP_ATTRIBUTES.map((attr) => [
         attr,
         (_: string | null, value: string | null) => {
-          for (const member of getMembers()) {
-            groupMembers.get(member)!.receive(attr, value);
-          }
+          members.give({ [attr]: value });
         },
       ]),
     ),
   );
 
-  return getMembers;
+  return members;
 }

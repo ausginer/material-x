@@ -39,15 +39,20 @@ describe('no context links a parent and its children', () => {
 });
 
 /**
- * The package-internal accessors of `repo:RD-126` property 5, and the menu's
- * accessor to its items' labels (#573).
+ * The tokens of the links and the functions of their protocol (`repo:RD-204`),
+ * and the menu's accessor to its items' labels (#573).
  */
 const ACCESSORS = [
-  'groupMembers',
+  'chipContext',
+  'groupContext',
+  'linkTabContext',
+  'listItemContext',
   'menuItemLabels',
-  'optionReceivers',
-  'listItems',
-  'navigationItems',
+  'navigationContext',
+  'optionContext',
+  'panelContext',
+  'tabContext',
+  'useChildContext',
   'useChildren',
 ];
 
@@ -64,9 +69,11 @@ describe('the published declarations', () => {
     for (const file of declarations) {
       // oxlint-disable-next-line no-await-in-loop -- one file at a time
       const text = await readFile(resolve(ROOT, file), 'utf8');
+      // A module's path isn't a name that a consumer can import.
+      const names = text.replaceAll(/"[^"]*"/gu, '');
 
       for (const accessor of ACCESSORS) {
-        if (new RegExp(`\\b${accessor}\\b`, 'u').test(text)) {
+        if (new RegExp(`\\b${accessor}\\b`, 'u').test(names)) {
           named.push(`${file}: ${accessor}`);
         }
       }
