@@ -1,6 +1,6 @@
-# `mx-time-picker` and `mx-time-picker-dialog` — plan
+# `mx-time-picker` and `mx-modal-time-picker` — plan
 
-**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with four questions open to the owner and a prototype checkpoint before the production design.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-219`](../decisions/RD-219.md), with five questions open to the owner and a prototype checkpoint before the production design.** Written by the architect on 2026-12-22, on the coordinator's task for #939, a member of epic #420, on `material-x/time-pickers-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
 **What comes next:** the owner confirms the component in the web spec, as epic #420 says, and answers [the questions](#the-owners-questions). An implementer then builds [prototype P1](#prototype-p1) on this branch and stops, and the owner evaluates it. The architect amends `RD-219` and this plan, and the implementer builds the production elements. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). P1 needs none of them, except as [its task](#prototype-p1) says.
 
@@ -27,17 +27,17 @@
 
 ## The elements
 
-|  | `mx-time-picker` | `mx-time-picker-dialog` |
+|  | `mx-time-picker` | `mx-modal-time-picker` |
 | --- | --- | --- |
-| Entry | `time-picker/time-picker` | `time-picker/time-picker-dialog` |
+| Entry | `time-picker/time-picker` | `time-picker/modal-time-picker` |
 | Category | Native control, with two inputs | Native container, a `<dialog>` |
-| Attributes | `value`, `mode="scroll\|input"`, `hourcycle="auto\|h12\|h23"`, `inputlabel`, `pickerlabel`, `name`, `disabled`, `error` | `value`, `mode="dial\|scroll\|input"`, `hourcycle`, `orientation="auto\|vertical\|horizontal"`, `inputlabel`, `pickerlabel`, `oklabel`, `cancellabel` |
-| Read from the host too | `lang`, `aria-label`, `aria-labelledby` | `lang`, `aria-label` |
+| Attributes | `value`, `mode="scroll\|input"`, `hourcycle="auto\|h12\|h23"`, `inputlabel`, `pickerlabel`, `name`, `disabled`, `error` | `value`, `mode="dial\|scroll\|input"`, `hourcycle`, `orientation="auto\|vertical\|horizontal"`, `inputlabel`, `pickerlabel` |
+| Read too | The nearest `lang`, and the host's `aria-label` and `aria-labelledby` | The nearest `lang`, and the host's `aria-label` |
 | Properties | Each attribute's, and `Validatable`'s | Each attribute's, `open` (read-only) and `returnValue` |
 | Methods | `Validatable`'s | `showModal()`, `close(returnValue?)`, `requestClose(returnValue?)` |
-| Events | `input`, `change`, `invalid` | `cancel`, `close` |
+| Events | `input`, `change`, `invalid` | `change`, `cancel`, `close` |
 | Custom states | `focus-visible` (`repo:RD-203`), `error` | — |
-| Slots | `support` | — |
+| Slots | `support` | `confirm`, `cancel` |
 | Parts | `impl`, the hour's input | `impl`, the dialog |
 
 A page writes, for example:
@@ -51,21 +51,23 @@ A page writes, for example:
   pickerlabel="Scroll the time"
 ></mx-time-picker>
 
-<mx-time-picker-dialog
+<mx-modal-time-picker
   id="start"
   value="07:30"
   aria-label="Start time"
   inputlabel="Type the time"
   pickerlabel="Use the dial"
-  oklabel="OK"
-  cancellabel="Cancel"
-></mx-time-picker-dialog>
+>
+  <span slot="confirm">OK</span>
+  <span slot="cancel">Cancel</span>
+</mx-modal-time-picker>
 ```
 
 ```js
+// `change` is enough where an OK on an unchanged time means nothing new.
 start.addEventListener('close', () => {
   if (start.returnValue) {
-    start.value = start.returnValue;
+    addAlarm(start.value);
   }
 });
 ```
@@ -132,18 +134,18 @@ start.addEventListener('close', () => {
 | T3 | **The field is right when it is drawn** (7). Created in a closed dialog, in a closed popover and under `hidden`, and changed there, the field draws its value in the middle once it is shown | A browser row per case, which reads the row at the field's middle. It fails without the placing at the first box |
 | T4 | **The values repeat** (7). From 59, the next is 00, and the hour stays. From 11 in the morning, the next is 12, and the period stays. In 24 hours, 23 is followed by 00 | A browser row with real keys and a real wheel |
 | T5 | **Typing** (8). `1`, `9` in 12 hours leaves 1. `6`, `0` in the minutes leaves 6. An emptied field keeps the value and shows it after the focus leaves. Two digits in the hour focus the minute | Browser rows with real keys |
-| T6 | **The mode** (5). The toggle changes it and keeps the time, returns to the mode before `input`, and has `inputlabel` or `pickerlabel` as its name. A write of the attribute changes it again | A browser row per element |
-| T7 | **The clock and the names** (6). With `lang` of a 12-hour and of a 24-hour language, with `hourcycle` against each, and after `lang` changes: the period selector, its two texts, and the names of the fields equal `Intl`'s | A browser row. It fails if the browser's language is used in place of `lang` |
+| T6 | **The mode** (5). The toggle switches it and keeps the time and the attribute, returns to the mode before `input`, and has `inputlabel` or `pickerlabel` as its name. A write of `mode`, and the next opening of the modal picker, start again from `mode` | A browser row per element |
+| T7 | **The clock and the names** (6). With `lang` of a 12-hour and of a 24-hour language on the picker, on an ancestor and on the host of a shadow root around it, with `hourcycle` against each, and after the picker's own `lang` changes: the period selector, its two texts, and the names of the fields equal `Intl`'s | A browser row. It fails if the browser's language is used in place of `lang` |
 | T8 | **Keyboard and roles** (13). Tab goes through the hour, the minute, the period and the toggle. The arrows act as property 13 says, also in right-to-left text | Browser rows with real keys, and Chromium's tree for the roles and names |
 | T9 | **The dial** (9). A real press at each number chooses it, in both rings, and goes to the minutes. A real drag chooses 07 minutes. A press at the centre chooses nothing. Escape during a drag returns to the time before it, and the dialog stays open. The hand crosses from 11 to 1 by the shorter arc | Browser rows with real input |
-| T10 | **OK, _Cancel_ and dismissal** (10, 11). OK closes with `returnValue` as the time, also when it didn't change. _Cancel_, Escape and the scrim fire `cancel` and close with `""`, and a prevented `cancel` keeps the dialog and its time. `value` doesn't change by itself. The next opening starts from `value` | Browser rows with real input |
+| T10 | **OK, _Cancel_ and dismissal** (10, 11). OK sets `value`, fires `change` and then `close`, and `returnValue` is the time. An OK on an unchanged time fires `close` alone, with the same `returnValue`. _Cancel_, Escape and the scrim fire `cancel` and close with `""`, and `value` stays. A prevented `cancel` keeps the dialog and its time. The next opening starts from `value` | Browser rows with real input |
 | T11 | **The first focus** (10) is the hour, in each mode | A browser row |
 | T12 | **The orientation** (12). In windows of 412×915, 915×412 and 1200×800, `auto` is vertical, horizontal and vertical, and nothing of the dialog is outside the window. The other keywords hold in each | A spec row per window |
 | T13 | **Sizes and colours.** Each token of the set, the names and the literals above, in both clocks and orientations. The fields share a wider container evenly. AM, PM and the toggle take presses in 48px (`repo:RD-95`) | Spec rows |
 | T14 | **`error`, `support` and `disabled`** (15). The fields draw the error colours, are announced as invalid and are described by the slot's text. Disabled, no input changes the value | A spec row and a browser row |
 | T15 | **Reduced motion and forced colors.** The hand, the periods' corners and the field's own scrolling take no time. The fields, the dial and the dialog have an edge, and the hand and the chosen period are in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
 
-**Mutations for the implementer's report:** the placing at the first box removed (T3), `change` fired from each `scrollend` (T2), `lang` ignored (T7), the drag treated as a release on Escape (T9), `value` written by OK (T10), and the hand turned by the plain difference of the angles (T9).
+**Mutations for the implementer's report:** the placing at the first box removed (T3), `change` fired from each `scrollend` (T2), `lang` ignored (T7), the drag treated as a release on Escape (T9), `value` written before OK (T10), and the hand turned by the plain difference of the angles (T9).
 
 **Visual rows,** drafted: the scroll and the input picker in 12 and 24 hours; the dialog with a vertical and a horizontal dial in 12 and 24 hours, and in `input`; an error; keyboard focus on the hour and on the dial; and forced colors. The pull request opens with `record-baselines`.
 
@@ -154,7 +156,7 @@ After P1's checkpoint and the amendments, the branch merges `main` with the unit
 1. `src/time-picker/`: the two elements, their templates and styles, the hooks in `hooks/`, and one included template for the fields and one for the period selector. The hook that opens and closes a dialog is `core/utils/`'s when `mx-dialog` uses it too.
 2. `files.json`, `react.ts` and the exports through the usual build.
 3. The rows, the visual rows, and the suites that list elements. A prerendered picker keeps what the user entered before its script ran, as `repo:RD-189` says of the slider, and has a row there.
-4. **`time-picker.mdx` and `time-picker-dialog.mdx`:** which picker to choose, and that a page prefers the one in the page; `lang` and `hourcycle`; `returnValue` at `close`; the scroll picker in a popover; a date and a time together with `toPlainDateTime()`; a page's own rule with `error` and `support`; a menu or a button group where only some times are allowed; and the known limits.
+4. **`time-picker.mdx` and `modal-time-picker.mdx`:** which picker to choose, and that a page prefers the one in the page; `lang` and `hourcycle`; `returnValue` at `close`; the scroll picker in a popover; a date and a time together with `toPlainDateTime()`; a page's own rule with `error` and `support`; a menu or a button group where only some times are allowed; and the known limits.
 5. A report here, and `RD-219`'s status sentence once the pull request has its number.
 
 **The implementer stops and returns to the architect if** a row needs an engine condition other than the tree's and the forced-colors rows, the dial needs something that `draggable`'s public API doesn't offer, a fling can end on a row that isn't a value, or the dialog can't share `mx-dialog`'s hook without changing `mx-dialog`.
@@ -163,14 +165,20 @@ After P1's checkpoint and the amendments, the branch merges `main` with the unit
 
 ## With the date pickers (#936)
 
-Mx Architect B plans them at the same time, on `material-x/date-pickers-1`. Both plans need one answer to each of these, and a page meets both elements in one form:
+Mx Architect B plans them on `material-x/date-pickers-1`. A page meets both families in one form, so this plan follows `repo:RD-217` and `repo:RD-218`, read at `38ca5791d`:
 
-- the language of a picker: the host's `lang`, else the browser's;
-- the names of the attributes that give the page's texts;
-- the modal as an element of its own, and how its OK reports;
-- the type of `value` (Q2).
+| Subject | Both families | Where they still differ |
+| --- | --- | --- |
+| The modal picker | An element of its own, `mx-modal-…`, with `showModal()` | — |
+| Whose value | The user's. OK makes it the value | The time picker also sets `returnValue`, because a time is never empty |
+| Language | The nearest `lang`, else the browser's | — |
+| The page's texts | Slots for the buttons `confirm` and `cancel`, attributes for a button that shows only an icon | — |
+| `mode` | What an opening starts with. The user's switch doesn't write it | The keywords |
+| Type of `value` | — | `Temporal.PlainDate` there, and a string here (Q2). `RD-217` property 1 leaves the time to this plan |
+| Digits | — | The locale's there, and 0 to 9 here |
+| Layout | — | The page chooses the range picker's there, and `auto` chooses the dial's here (Q4) |
 
-The architect told him these choices on 2026-12-22. His plan wasn't written when this one was, so whoever reads both before production compares them.
+**The table of the date pickers' plan holds this plan's first draft.** Mx Architect B sent it before these changes, so its column on the time pickers is out of date. An answer of the owner's to Q3 or Q5 here, or to Q4 or Q2 there, is for both families, and each decision is amended with it.
 
 ## The owner's questions
 
@@ -178,7 +186,7 @@ The architect told him these choices on 2026-12-22. His plan wasn't written when
 
 ### Q1 — Is the modal time picker an element of its own?
 
-- **(a) Recommended: yes, `mx-time-picker-dialog`,** with its own native dialog. Material gives it its own container, and one row with the toggle, _Cancel_ and _OK_. A page writes one element and reads one result. It is an exception to your rule that a component is built from the listed component's element (`RD-90` property 3), because Material lists dialogs.
+- **(a) Recommended: yes, `mx-modal-time-picker`,** with its own native dialog. Material gives it its own container, and one row with the toggle, _Cancel_ and _OK_. A page writes one element and reads one result. It is an exception to your rule that a component is built from the listed component's element (`RD-90` property 3), because Material lists dialogs.
 - **(b) One element, `mx-time-picker`,** that a page either shows or opens with `showModal()`. One name to learn. Half of its attributes and events have no meaning in each use, and each page loads the dial.
 - **(c) The page puts `mx-time-picker` in its own `mx-dialog`,** which keeps the rule. The page writes the buttons and holds the time until OK. The result has `mx-dialog`'s look and not Material's time picker, and the dial would be available outside a modal.
 
@@ -189,14 +197,12 @@ You asked for `Temporal` in the date picker. You said nothing about the time.
 - **(a) Recommended: a string, `07:30`.** It is what a form and an attribute hold. `date.toPlainDateTime(picker.value)` takes it as it is, and `String(plainTime)` sets it. The picker works before Safari 27.3.
 - **(b) `Temporal.PlainTime`,** with the string only in the attribute and the form. The date and the time pickers then have the same kind of value. The picker needs Safari 27.3, and the scheduled Safari run can't test it until GitHub's image has that version.
 
-### Q3 — In the page, does the picker keep the time that the user chose?
+### Q3 — Does the picker keep the time that the user chose?
 
-A component's state is the page's, and the text fields and the slider are the exceptions.
+A component's state is the page's, and the text fields and the slider are the exceptions. The date pickers' Q4 asks the same.
 
-- **(a) Recommended: yes, as the slider.** The browser itself scrolls the field and types the digits. A page reads `value` and may set it.
-- **(b) No, the page sets `value` after each event.** It follows the principle. Until the page answers, the field would have to scroll back after each gesture.
-
-In the dialog the time is the page's in both options.
+- **(a) Recommended: yes, as the slider,** in the page and after OK in the modal picker. The browser itself scrolls the field and types the digits. A page reads `value` and may set it.
+- **(b) In the modal picker, no:** the page sets `value` from what OK reports. It keeps the principle there. The two pickers then differ, and a page that forgets the step opens the old time again.
 
 ### Q4 — Who chooses the dial's orientation?
 
@@ -204,3 +210,10 @@ A vertical dial is 472px tall, and a phone in landscape is about 400px. Until no
 
 - **(a) Recommended: `orientation="auto"` by default.** The dialog is horizontal where the vertical dial doesn't fit, and the page can still choose. A page that forgets the case doesn't cut the dial off, which Material forbids.
 - **(b) The page always chooses,** and vertical is the default, as for the other layouts. Each page needs its own media query.
+
+### Q5 — Which language does a picker use?
+
+It is the date pickers' Q2, and one answer is for both.
+
+- **(a) Recommended: the nearest `lang`,** its own, else its closest ancestor's, else the browser's. A German page shows a 24-hour clock with nothing to write. It is an exception to your rule that a component reads nothing outside itself (`RD-125`), for that one attribute.
+- **(b) Its own `lang`, else the browser's.** It keeps the rule. A page that forgets the attribute shows AM and PM in a German page to a user with an American browser, and its developer doesn't see it.
