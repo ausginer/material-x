@@ -59,19 +59,34 @@ export function useInteractiveListItemCore(
 
 /**
  * Attaches an interactive list item's behavior to its target, the native
- * element of its shadow tree, and to its `.ripple` element, both of which the
- * component finds and passes. `useListItemBehavior` comes first, with the
- * target as the item's box.
+ * element of its shadow tree, to its `.ripple` element and to its `actions`
+ * slot, all of which the component finds and passes. `useListItemBehavior`
+ * comes first, with the target as the item's box.
  *
  * The item's press, from its native element, moves the host's `--_press`,
  * which mixes the container's corners at rest and pressed (`repo:RD-164`). A
  * press on an element in `actions` isn't the item's. The press ends when the
  * item is disabled.
+ *
+ * In an item with an element in `actions`, the item gives away the `click` of a
+ * press on the space around those elements, and of a press that starts in one
+ * part of the item and ends in another (`repo:RD-220`). The parts are the native
+ * element, each element in `actions` and the space. The browser's `click` is
+ * stopped and cancelled, and the item's parent gets one `click` with the same
+ * values. A press on the space moves no focus.
+ *
+ * A listener on the item hears a `click` that the item gives away only when the
+ * page added it in the capture phase before the item's constructor ran, as it
+ * can on an element that isn't upgraded yet.
+ *
+ * A `click` that no press made stays the item's: a script's, and the one that
+ * the browser fires for the item's access key.
  */
 export function useInteractiveListItemBehavior(
   host: ListInteractiveItemCore,
   target: HTMLButtonElement | HTMLAnchorElement,
   ripple: HTMLElement,
+  actions: HTMLSlotElement,
   current: 'page' | 'true',
 ): void {
   useDisableable(host, target);
@@ -79,6 +94,42 @@ export function useInteractiveListItemBehavior(
   useARIAReferences(host, [target], [target]);
   useRipple(host, ripple, target, target);
   const press = usePress(host, host, target, () => host.disabled);
+
+  // An event on the space, which is the host's own box and the `actions` slot's,
+  // has the host as its target, as one on the label's text has, and hasn't
+  // passed through the native element. Without `actions` there is no space, also
+  // where the page makes the host's box larger than the native element.
+  const isOnSpace = (event: Event) =>
+    event.target === host &&
+    !event.composedPath().includes(target) &&
+    actions.assignedNodes().length > 0;
+
+  // The host delegates focus, so a press on its own box would focus the native
+  // element.
+  host.addEventListener('mousedown', (event) => {
+    if (isOnSpace(event)) {
+      event.preventDefault();
+    }
+  });
+
+  // In the capture phase, so that it also runs before the page's capture
+  // listeners on the host. A press's click has the number of presses as its
+  // `detail`, and an access key's, which also has the host as its target, has 0.
+  host.addEventListener(
+    'click',
+    (event) => {
+      if (event.isTrusted && event.detail > 0 && isOnSpace(event)) {
+        event.stopImmediatePropagation();
+        // An ancestor's own action, such as a `<summary>`'s, runs for a stopped
+        // click too, and would run again for the parent's.
+        event.preventDefault();
+        // A capture listener above the host may have removed it.
+        host.parentNode?.dispatchEvent(new PointerEvent('click', event));
+      }
+    },
+    { capture: true },
+  );
+
   useAttributes(host, {
     selected: via(Bool, (_, newValue) => {
       toggleState(internals(host), 'selected', newValue);

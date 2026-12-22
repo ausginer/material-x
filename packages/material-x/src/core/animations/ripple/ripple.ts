@@ -187,7 +187,8 @@ function shouldReactToEvent(
  * Draws the press ripple on `rippleElement`, the component's own `.ripple`
  * element, for the presses on `rippleHost`, which sizes the wave and places
  * its origin. With `pressArea`, a press or a `click` outside its composed path
- * starts no wave, as on a control beside the component's own (`repo:RD-146`).
+ * starts no wave, as on a control beside the component's own (`repo:RD-146`),
+ * and the release outside it of a press that started in it ends the wave.
  * The component's sheet then draws the hover from `pressArea` too.
  */
 export function useRipple(
@@ -431,6 +432,13 @@ export function useRipple(
     }
   });
   host.addEventListener('pointerup', (event: PointerEvent) => {
+    // The browser gives the `click` of such a press to an ancestor of
+    // `pressArea`, or fires none, so the wave doesn't wait for it.
+    if (startEvent?.pointerId === event.pointerId && isOutside(event)) {
+      void endAnimation();
+      return;
+    }
+
     if (
       shouldIgnoreForForcedColors() ||
       !shouldReactToEvent(event, host, startEvent)

@@ -1,0 +1,366 @@
+Presses on an interactive list item with actions. Run by the architect on
+2026-12-22, in slot q at a016182f9, from packages/material-x/tests/, one engine
+at a time. Part 1 is probes/space-press.browser.test.ts.txt, and part 2 is
+probes/press-across.browser.test.ts.txt.
+
+The places. label and lead are in the native element. action is a native button
+in actions, with an mx-icon-button after it. The space around the actions: end is
+the item's trailing space, above the item's space over the actions, before the
+space between the native element and the slot, slot the slot's own box above the
+lower action, and between the gap between the two actions.
+
+Part 1. An S row is a real press at a place, with a text field focused before it.
+"down" is a pointerdown on the item. item:, list: and doc: are the clicks that a
+listener on the item, on its list and on the document hears, with the target, and
+for the item the first element of the composed path. "untrusted" is a click that
+a script dispatched. A C row is click() on the item. A D row is a mouse drag in
+mx-sortable-list.
+
+Part 2. An S row is a press that starts at one place and ends at another. A C row
+is the item under a resting pointer: its corner, and its state layer's opacity.
+
+The forms:
+base     a016182f9.
+decided  RD-220: no pointer-events in the item's sheet, and for the space a cancelled
+         mousedown and a click that goes to the item's parent. Its text is at the
+         end.
+stop     no pointer-events in the item's sheet, and the space's click is stopped.
+         Nothing cancels the mousedown or dispatches a click.
+
+#### Part 1, base, the same in chromium, firefox and webkit
+S mx-list-button-item, no rule, label: [down item:item/slot.label list:item doc:item] active=item>button.host
+S mx-list-button-item, no rule, lead: [down item:lead/slot list:lead doc:lead] active=item>button.host
+S mx-list-button-item, no rule, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-button-item, no rule, end: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, no rule, above: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, no rule, before: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, no rule, slot: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, no rule, between: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, label: [down item:item/slot.label list:item doc:item] active=item>button.host
+S mx-list-button-item, none on the item, lead: [down item:lead/slot list:lead doc:lead] active=item>button.host
+S mx-list-button-item, none on the item, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-button-item, none on the item, end: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, above: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, before: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, slot: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, between: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, label: [down item:item/slot.label list:item doc:item] active=item>button.host
+S mx-list-button-item, none on an ancestor, lead: [down item:lead/slot list:lead doc:lead] active=item>button.host
+S mx-list-button-item, none on an ancestor, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-button-item, none on an ancestor, end: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, above: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, before: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, slot: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, between: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, auto on the item, label: [down item:item/slot.label list:item doc:item] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, lead: [down item:lead/slot list:lead doc:lead] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-button-item, none on an ancestor, auto on the item, end: [down item:item/item list:item doc:item] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, above: [down item:item/item list:item doc:item] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, before: [down item:item/item list:item doc:item] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, slot: [down item:item/slot.actions list:item doc:item] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, between: [down item:item/slot.actions list:item doc:item] active=item>button.host
+S mx-list-button-item, disabled, label: [down] active=body.mx-test-body
+S mx-list-button-item, disabled, lead: [down] active=body.mx-test-body
+S mx-list-button-item, disabled, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-button-item, disabled, end: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, disabled, above: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, disabled, before: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, disabled, slot: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, disabled, between: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, no rule, label: [down item:item/slot.label list:item doc:item] active=item>a.host navigated
+S mx-list-link-item, no rule, lead: [down item:lead/slot list:lead doc:lead] active=item>a.host navigated
+S mx-list-link-item, no rule, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-link-item, no rule, end: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, no rule, above: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, no rule, before: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, no rule, slot: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, no rule, between: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, label: [down item:item/slot.label list:item doc:item] active=item>a.host navigated
+S mx-list-link-item, none on the item, lead: [down item:lead/slot list:lead doc:lead] active=item>a.host navigated
+S mx-list-link-item, none on the item, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-link-item, none on the item, end: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, above: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, before: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, slot: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, between: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, label: [down item:item/slot.label list:item doc:item] active=item>a.host navigated
+S mx-list-link-item, none on an ancestor, lead: [down item:lead/slot list:lead doc:lead] active=item>a.host navigated
+S mx-list-link-item, none on an ancestor, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-link-item, none on an ancestor, end: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, above: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, before: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, slot: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, between: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, auto on the item, label: [down item:item/slot.label list:item doc:item] active=item>a.host navigated
+S mx-list-link-item, none on an ancestor, auto on the item, lead: [down item:lead/slot list:lead doc:lead] active=item>a.host navigated
+S mx-list-link-item, none on an ancestor, auto on the item, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-link-item, none on an ancestor, auto on the item, end: [down item:item/item list:item doc:item] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, above: [down item:item/item list:item doc:item] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, before: [down item:item/item list:item doc:item] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, slot: [down item:item/slot.actions list:item doc:item] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, between: [down item:item/slot.actions list:item doc:item] active=item>a.host
+S mx-list-link-item, disabled, label: [down] active=body.mx-test-body
+S mx-list-link-item, disabled, lead: [down] active=body.mx-test-body
+S mx-list-link-item, disabled, action: [down item:a1/a1 list:a1 doc:a1] active=a1
+S mx-list-link-item, disabled, end: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, disabled, above: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, disabled, before: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, disabled, slot: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, disabled, between: [list:list doc:list] active=body.mx-test-body
+C mx-list-button-item, click() on the item: [item untrusted]
+C mx-list-link-item, click() on the item: [item untrusted]
+D sortable, no handle, from label: [lifted=true reorder]
+D sortable, no handle, from action: [lifted=true reorder]
+D sortable, no handle, from end: [lifted=false list:list]
+D sortable, no handle, from between: [lifted=false list:list]
+D sortable, a handle, from label: [lifted=false list:list]
+D sortable, a handle, from action: [lifted=false list:list]
+D sortable, a handle, from end: [lifted=false list:list]
+D sortable, a handle, from between: [lifted=false list:list]
+
+#### Part 1, decided, the rows that differ from base, the same in the three
+S mx-list-button-item, no rule, end: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, no rule, above: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, no rule, before: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, no rule, slot: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, no rule, between: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, none on the item, label: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, lead: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on the item, action: [list:list doc:list] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, label: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, lead: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, action: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-button-item, none on an ancestor, auto on the item, end: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, none on an ancestor, auto on the item, above: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, none on an ancestor, auto on the item, before: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, none on an ancestor, auto on the item, slot: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, none on an ancestor, auto on the item, between: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, disabled, end: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, disabled, above: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, disabled, before: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, disabled, slot: [down list:list doc:list untrusted] active=before
+S mx-list-button-item, disabled, between: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, no rule, end: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, no rule, above: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, no rule, before: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, no rule, slot: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, no rule, between: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, none on the item, label: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, lead: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on the item, action: [list:list doc:list] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, label: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, lead: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, action: [doc:body.mx-test-body] active=body.mx-test-body
+S mx-list-link-item, none on an ancestor, auto on the item, end: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, none on an ancestor, auto on the item, above: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, none on an ancestor, auto on the item, before: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, none on an ancestor, auto on the item, slot: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, none on an ancestor, auto on the item, between: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, disabled, end: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, disabled, above: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, disabled, before: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, disabled, slot: [down list:list doc:list untrusted] active=before
+S mx-list-link-item, disabled, between: [down list:list doc:list untrusted] active=before
+D sortable, no handle, from end: [lifted=true reorder]
+D sortable, no handle, from between: [lifted=true reorder]
+
+#### Part 1, stop, the rows that differ from decided, the same in the three
+S mx-list-button-item, no rule, end: [down] active=item>button.host
+S mx-list-button-item, no rule, above: [down] active=item>button.host
+S mx-list-button-item, no rule, before: [down] active=item>button.host
+S mx-list-button-item, no rule, slot: [down] active=item>button.host
+S mx-list-button-item, no rule, between: [down] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, end: [down] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, above: [down] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, before: [down] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, slot: [down] active=item>button.host
+S mx-list-button-item, none on an ancestor, auto on the item, between: [down] active=item>button.host
+S mx-list-button-item, disabled, end: [down] active=body.mx-test-body
+S mx-list-button-item, disabled, above: [down] active=body.mx-test-body
+S mx-list-button-item, disabled, before: [down] active=body.mx-test-body
+S mx-list-button-item, disabled, slot: [down] active=body.mx-test-body
+S mx-list-button-item, disabled, between: [down] active=body.mx-test-body
+S mx-list-link-item, no rule, end: [down] active=item>a.host
+S mx-list-link-item, no rule, above: [down] active=item>a.host
+S mx-list-link-item, no rule, before: [down] active=item>a.host
+S mx-list-link-item, no rule, slot: [down] active=item>a.host
+S mx-list-link-item, no rule, between: [down] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, end: [down] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, above: [down] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, before: [down] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, slot: [down] active=item>a.host
+S mx-list-link-item, none on an ancestor, auto on the item, between: [down] active=item>a.host
+S mx-list-link-item, disabled, end: [down] active=body.mx-test-body
+S mx-list-link-item, disabled, above: [down] active=body.mx-test-body
+S mx-list-link-item, disabled, before: [down] active=body.mx-test-body
+S mx-list-link-item, disabled, slot: [down] active=body.mx-test-body
+S mx-list-link-item, disabled, between: [down] active=body.mx-test-body
+
+#### Part 2, chromium, base
+S mx-list-button-item, pressed on label, released on action: [item:item/item list:item]
+S mx-list-button-item, pressed on action, released on label: [item:item/item list:item]
+S mx-list-button-item, pressed on label, released on end: [list:list]
+S mx-list-button-item, pressed on end, released on label: [list:list]
+S mx-list-button-item, pressed on end, released on action: [list:list]
+S mx-list-button-item, pressed on between, released on label: [list:list]
+S mx-list-button-item, pressed on label, released on between: [list:list]
+C mx-list-button-item, hover label: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0.08
+C mx-list-button-item, hover action: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover end: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover between: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+S mx-list-link-item, pressed on label, released on action: [item:item/item list:item]
+S mx-list-link-item, pressed on action, released on label: [item:item/item list:item]
+S mx-list-link-item, pressed on label, released on end: [list:list]
+S mx-list-link-item, pressed on end, released on label: [list:list]
+S mx-list-link-item, pressed on end, released on action: [list:list]
+S mx-list-link-item, pressed on between, released on label: [list:list]
+S mx-list-link-item, pressed on label, released on between: [list:list]
+C mx-list-link-item, hover label: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0.08
+C mx-list-link-item, hover action: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover end: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover between: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+-- decided, the rows that differ
+S mx-list-button-item, pressed on label, released on action: [list:list]
+S mx-list-button-item, pressed on action, released on label: [list:list]
+C mx-list-button-item, hover end: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover between: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+S mx-list-link-item, pressed on label, released on action: [list:list]
+S mx-list-link-item, pressed on action, released on label: [list:list]
+C mx-list-link-item, hover end: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover between: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+
+#### Part 2, firefox, base
+S mx-list-button-item, pressed on label, released on action: [item:item/item list:item]
+S mx-list-button-item, pressed on action, released on label: [item:item/item list:item]
+S mx-list-button-item, pressed on label, released on end: [list:list]
+S mx-list-button-item, pressed on end, released on label: [list:list]
+S mx-list-button-item, pressed on end, released on action: [list:list]
+S mx-list-button-item, pressed on between, released on label: [list:list]
+S mx-list-button-item, pressed on label, released on between: [list:list]
+C mx-list-button-item, hover label: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0.08
+C mx-list-button-item, hover action: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover end: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover between: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+S mx-list-link-item, pressed on label, released on action: []
+S mx-list-link-item, pressed on action, released on label: [item:item/item list:item]
+S mx-list-link-item, pressed on label, released on end: []
+S mx-list-link-item, pressed on end, released on label: [list:list]
+S mx-list-link-item, pressed on end, released on action: [list:list]
+S mx-list-link-item, pressed on between, released on label: [list:list]
+S mx-list-link-item, pressed on label, released on between: []
+C mx-list-link-item, hover label: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0.08
+C mx-list-link-item, hover action: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover end: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover between: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+-- decided, the rows that differ
+S mx-list-button-item, pressed on label, released on action: [list:list]
+S mx-list-button-item, pressed on action, released on label: [list:list]
+C mx-list-button-item, hover end: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover between: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+S mx-list-link-item, pressed on action, released on label: [list:list]
+C mx-list-link-item, hover end: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover between: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+
+#### Part 2, webkit, base
+S mx-list-button-item, pressed on label, released on action: [item:item/item list:item]
+S mx-list-button-item, pressed on action, released on label: [item:item/item list:item]
+S mx-list-button-item, pressed on label, released on end: [list:list]
+S mx-list-button-item, pressed on end, released on label: [list:list]
+S mx-list-button-item, pressed on end, released on action: [list:list]
+S mx-list-button-item, pressed on between, released on label: [list:list]
+S mx-list-button-item, pressed on label, released on between: [list:list]
+C mx-list-button-item, hover label: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0.08
+C mx-list-button-item, hover action: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover end: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover between: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+S mx-list-link-item, pressed on label, released on action: []
+S mx-list-link-item, pressed on action, released on label: [item:item/item list:item]
+S mx-list-link-item, pressed on label, released on end: []
+S mx-list-link-item, pressed on end, released on label: [list:list]
+S mx-list-link-item, pressed on end, released on action: [list:list]
+S mx-list-link-item, pressed on between, released on label: [list:list]
+S mx-list-link-item, pressed on label, released on between: []
+C mx-list-link-item, hover label: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0.08
+C mx-list-link-item, hover action: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover end: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover between: host:hover=false corner=4px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+-- decided, the rows that differ
+S mx-list-button-item, pressed on label, released on action: [list:list]
+S mx-list-button-item, pressed on action, released on label: [list:list]
+C mx-list-button-item, hover end: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-button-item, hover between: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+S mx-list-link-item, pressed on action, released on label: [list:list]
+C mx-list-link-item, hover end: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+C mx-list-link-item, hover between: host:hover=true corner=12px background=color(srgb 0.976471 0.980392 0.937255) shadow=115 layer=0
+
+#### The present rows with the decided form
+
+tests/list, 14 files, unedited. chromium: 1126 passed. firefox: 1108 passed, 18
+skipped. webkit: the same. just typecheck passes, and so does the lint of
+ListInteractiveItemCore.ts.
+
+#### just size, in bytes, base and decided
+
+list/list-button-item   7406   7483
+list/list-link-item     7674   7704
+complete                56632  56659
+No other entry changes.
+
+#### The decided form, as read
+
+diff --git a/packages/material-x/src/list/ListInteractiveItemCore.ts b/packages/material-x/src/list/ListInteractiveItemCore.ts
+index 5dc97adbf..2c84b790d 100644
+--- a/packages/material-x/src/list/ListInteractiveItemCore.ts
++++ b/packages/material-x/src/list/ListInteractiveItemCore.ts
+@@ -79,6 +79,27 @@ export function useInteractiveListItemBehavior(
+   useARIAReferences(host, [target], [target]);
+   useRipple(host, ripple, target, target);
+   const press = usePress(host, host, target, () => host.disabled);
++
++  // A press on the space around `actions`, which is the host's own box or the
++  // slot's, has the host as its target and isn't in the native element.
++  const isSpace = (event: Event) =>
++    event.target === host && !event.composedPath().includes(target);
++  host.addEventListener('mousedown', (event) => {
++    if (isSpace(event)) {
++      event.preventDefault();
++    }
++  });
++  host.addEventListener(
++    'click',
++    (event) => {
++      if (event.isTrusted && isSpace(event)) {
++        event.stopImmediatePropagation();
++        host.parentNode!.dispatchEvent(new PointerEvent('click', event));
++      }
++    },
++    { capture: true },
++  );
++
+   useAttributes(host, {
+     selected: via(Bool, (_, newValue) => {
+       toggleState(internals(host), 'selected', newValue);
+diff --git a/packages/material-x/src/list/styles/item/interactive-box.styles.css b/packages/material-x/src/list/styles/item/interactive-box.styles.css
+index 13a23ce05..8b659cba7 100644
+--- a/packages/material-x/src/list/styles/item/interactive-box.styles.css
++++ b/packages/material-x/src/list/styles/item/interactive-box.styles.css
+@@ -114,18 +114,8 @@
+     --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),
+     --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
+     --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
+-  /*
+-   * A multi-action item isn't one target, so a press in its spaces around
+-   * `actions`' elements reaches the element under the item, and not the host.
+-   */
+-  pointer-events: none;
+-
+-  .actions::slotted(*) {
+-    pointer-events: auto;
+-  }
+ 
+   .host {
+-    pointer-events: auto;
+     flex: 1 1 auto;
+     min-inline-size: 0;
+     align-self: stretch;

@@ -38,6 +38,8 @@ export type PullRequest = Readonly<{
 
 export type OpenPullRequest = PullRequest &
   Readonly<{
+    /** Whether its branch is in another repository. */
+    fork: boolean;
     draft: boolean;
     labels: readonly string[];
     verify: VerifyReading;
@@ -107,6 +109,7 @@ type PullRequestNode = Readonly<{
 
 type OpenNode = PullRequestNode &
   Readonly<{
+    isCrossRepository: boolean;
     isDraft: boolean;
     mergeable: 'MERGEABLE' | 'CONFLICTING' | 'UNKNOWN';
     autoMergeRequest: Readonly<{ enabledAt: string }> | null;
@@ -124,6 +127,10 @@ type ClosedNode = PullRequestNode &
 
 type OpenPage = Page & Nodes<OpenNode>;
 type ClosedPage = Page & Nodes<ClosedNode>;
+
+const OWNER = 'ausginer';
+const NAME = 'material-x';
+const REPOSITORY = `${OWNER}/${NAME}`;
 
 const WORKFLOW = 'verify';
 /** The check that the branch rule requires, which reads the other jobs' results. */
@@ -175,7 +182,7 @@ const OPEN = `open: pullRequests(states: OPEN, first: ${PULL_REQUESTS_LIMIT}) {
   pageInfo { hasNextPage endCursor }
   nodes {
     ${PULL_REQUEST}
-    isDraft mergeable
+    isCrossRepository isDraft mergeable
     autoMergeRequest { enabledAt }
     mergeQueueEntry { position state }
     labels(first: 100) { nodes { name } }
@@ -193,33 +200,18 @@ const CLOSED = `closed: pullRequests(
 
 function queryOf(fields: string, parameters = ''): string {
   return `query${parameters} {
-  repository(owner: "ausginer", name: "material-x") {
+  repository(owner: "${OWNER}", name: "${NAME}") {
     ${fields}
   }
 }`;
 }
 
-/**
- * The answer's repository. Rejects with `gh`'s message when `gh` fails, and
- * for an answer that has errors, because it lacks what they name.
- */
-async function ask<T>(
-  query: string,
-  variables: Readonly<Record<string, string>> = {},
-): Promise<T> {
-  const stdout = await new Promise<string>((done, reject) => {
+/** What `gh` prints. Rejects with its message when it fails. */
+async function gh(args: readonly string[]): Promise<string> {
+  return await new Promise((done, reject) => {
     execFile(
       'gh',
-      [
-        'api',
-        'graphql',
-        '-f',
-        `query=${query}`,
-        ...Object.entries(variables).flatMap(([name, value]) => [
-          '-f',
-          `${name}=${value}`,
-        ]),
-      ],
+      [...args],
       { maxBuffer: 64 * 1024 * 1024, timeout: TIMEOUT },
       (error, out, stderr) => {
         if (error) {
@@ -230,6 +222,26 @@ async function ask<T>(
       },
     );
   });
+}
+
+/**
+ * The answer's repository. Rejects with `gh`'s message when `gh` fails, and
+ * for an answer that has errors, because it lacks what they name.
+ */
+async function ask<T>(
+  query: string,
+  variables: Readonly<Record<string, string>> = {},
+): Promise<T> {
+  const stdout = await gh([
+    'api',
+    'graphql',
+    '-f',
+    `query=${query}`,
+    ...Object.entries(variables).flatMap(([name, value]) => [
+      '-f',
+      `${name}=${value}`,
+    ]),
+  ]);
   const { data, errors } = JSON.parse(stdout) as Readonly<{
     data?: Readonly<{ repository: T }>;
     errors?: ReadonlyArray<Readonly<{ message: string }>>;
@@ -345,6 +357,7 @@ function toOpen(node: OpenNode): OpenPullRequest {
 
   return {
     ...toPullRequest(node),
+    fork: node.isCrossRepository,
     draft: node.isDraft,
     labels: node.labels.nodes.map(({ name }) => name),
     // Right after a push, the last commit can be the one before the head.
@@ -451,4 +464,59 @@ export async function readCommits(
       .filter((commit) => commit !== null)
       .map((commit) => [commit.oid, readVerify(commit).verify]),
   );
+}
+
+type RecordingRun = Readonly<{
+  head_branch: string | null;
+  status: string;
+  html_url: string;
+}>;
+
+/** The runs that record visual baselines and haven't ended: each one's branch and URL. */
+export async function readRecordings(): Promise<
+  ReadonlyArray<Readonly<{ branch: string | null; url: string }>>
+> {
+  // The newest ones. A run ends long before a hundred others have started.
+  const { workflow_runs: runs } = JSON.parse(
+    await gh([
+      'api',
+      `repos/${REPOSITORY}/actions/workflows/baselines.yml/runs?per_page=100`,
+    ]),
+  ) as Readonly<{ workflow_runs: readonly RecordingRun[] }>;
+
+  return runs
+    .filter(({ status }) => status !== 'completed')
+    .map((run) => ({ branch: run.head_branch, url: run.html_url }));
+}
+
+/** Arms the pull request, only while `head` is its head. */
+export async function armPullRequest(
+  number: number,
+  head: string,
+): Promise<void> {
+  await gh([
+    'pr',
+    'merge',
+    String(number),
+    '--repo',
+    REPOSITORY,
+    '--auto',
+    '--match-head-commit',
+    head,
+  ]);
+}
+
+/** Comments on the pull request, and resolves with the comment's URL. */
+export async function comment(number: number, body: string): Promise<string> {
+  const url = await gh([
+    'pr',
+    'comment',
+    String(number),
+    '--repo',
+    REPOSITORY,
+    '--body',
+    body,
+  ]);
+
+  return url.trim();
 }

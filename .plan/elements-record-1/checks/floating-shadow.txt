@@ -1,0 +1,40 @@
+# Probe: ../probes/floating-shadow.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22, at main's a6a375170, in a copy of its files.
+# The runs passed, which says only that the probe ran. Vitest's own lines are left out.
+# P: the computed box-shadow of the element with the class host, and of its two pseudo-elements with their content. A pseudo-element whose content is
+# none doesn't exist and paints nothing, whatever its box-shadow computes to. mx-fab, mx-button and mx-assist-chip are the controls.
+# Q: a screenshot of a horizontal toolbar on white. The red channel under the middle of the container, 1, 3, 5, 7, 9, 12, 15, 18 and 21px below its
+# edge: 255 is no shadow. "generated" gives the two pseudo-elements content: "" from the page, so all three layers are painted. "the documented rule"
+# is the page's mx-floating-toolbar::part(container) { box-shadow: none; }, as floating-toolbar.mdx gives it.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+P mx-floating-toolbar: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content=none box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content=none box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-floating-toolbar vertical: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content=none box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content=none box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-fab: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-button elevated: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 0.75px 0.75px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 0.5px 0.7px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 1.5px 2px 0px
+P mx-assist-chip elevated: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 0.75px 0.75px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 0.5px 0.7px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 1.5px 2px 0px
+Q as it is: 223 231 243 252 255 255 255 255 255
+Q the two boxes generated: 168 191 216 234 241 247 252 254 255
+Q the documented rule: 255 255 255 255 255 255 255 255 255
+Q the two boxes generated, and the documented rule: 193 211 227 237 241 247 252 254 255
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+P mx-floating-toolbar: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content=none box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content=none box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-floating-toolbar vertical: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content=none box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content=none box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-fab: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-button elevated: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 0.75px 0.75px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 0.5px 0.7px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 1.5px 2px 0px
+P mx-assist-chip elevated: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 0.75px 0.75px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 0.5px 0.7px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 1.5px 2px 0px
+Q as it is: 220 228 240 250 254 255 255 255 255
+Q the two boxes generated: 164 187 212 230 239 246 251 253 254
+Q the documented rule: 255 255 255 255 255 255 255 255 255
+Q the two boxes generated, and the documented rule: 191 210 225 235 240 246 251 253 254
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+P mx-floating-toolbar: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content=none box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content=none box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-floating-toolbar vertical: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content=none box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content=none box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-fab: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 4.5px 4.5px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 3px 4.2px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 9px 12px 0px
+P mx-button elevated: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 0.75px 0.75px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 0.5px 0.7px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 1.5px 2px 0px
+P mx-assist-chip elevated: own box-shadow=color(srgb 0 0 0 / 0.14) 0px 0.75px 0.75px 0px | ::before content="" box-shadow=color(srgb 0 0 0 / 0.2) 0px 0.5px 0.7px 0px | ::after content="" box-shadow=color(srgb 0 0 0 / 0.12) 0px 1.5px 2px 0px
+Q as it is: 222 231 243 252 255 255 255 255 255
+Q the two boxes generated: 168 190 216 232 241 247 251 254 255
+Q the documented rule: 255 255 255 255 255 255 255 255 255
+Q the two boxes generated, and the documented rule: 193 210 227 235 241 247 251 254 255

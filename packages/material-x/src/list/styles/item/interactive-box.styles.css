@@ -114,18 +114,8 @@
     --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),
     --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
     --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
-  /*
-   * A multi-action item isn't one target, so a press in its spaces around
-   * `actions`' elements reaches the element under the item, and not the host.
-   */
-  pointer-events: none;
-
-  .actions::slotted(*) {
-    pointer-events: auto;
-  }
 
   .host {
-    pointer-events: auto;
     flex: 1 1 auto;
     min-inline-size: 0;
     align-self: stretch;

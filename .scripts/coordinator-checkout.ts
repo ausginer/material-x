@@ -38,7 +38,10 @@ export type Slot = Readonly<{
  * optional lock, such as the index's for `git status`, because a role may be
  * working in the worktree.
  */
-async function git(cwd: string, args: readonly string[]): Promise<string> {
+export async function git(
+  cwd: string,
+  args: readonly string[],
+): Promise<string> {
   return await new Promise((done, reject) => {
     execFile(
       'git',
@@ -49,6 +52,7 @@ async function git(cwd: string, args: readonly string[]): Promise<string> {
           reject(
             new Error(
               `git ${args.join(' ')} failed in ${cwd}: ${stderr.trim() || error.message}`,
+              { cause: error },
             ),
           );
         } else {
