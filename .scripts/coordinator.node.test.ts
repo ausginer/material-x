@@ -635,6 +635,20 @@ describe('coordinator.sh edit', () => {
     expect((await readFiles(fixture)).note).toBe(note);
   });
 
+  it("should refuse to edit a file whose code block isn't closed", async () => {
+    const fixture = await createFixture();
+    const ownerStack = `${OWNER_STACK}\n\`\`\`\nruns on\n`;
+    await writeFile(join(fixture.main, 'owner-stack.md'), ownerStack);
+
+    const { code, err } = await edit(fixture, [
+      { op: 'add', ask: 'new', title: 'New', text: 'x' },
+    ]);
+
+    expect(code).toBe(64);
+    expect(err).toContain("the file has a code block that isn't closed");
+    expect((await readFiles(fixture)).ownerStack).toBe(ownerStack);
+  });
+
   it('should refuse operations that are not a JSON array', async () => {
     const fixture = await createFixture();
 
@@ -742,6 +756,34 @@ describe('coordinator.sh edit', () => {
       expect(JSON.parse(out)).toMatchObject({
         note: { bytes: LIMIT + 500 - Buffer.byteLength('- **short:** é\n') },
       });
+    });
+
+    it('should let a batch that only adds an ask through while the note is oversized', async () => {
+      const fixture = await createFixture();
+      await fill(fixture, LIMIT + 500);
+      const before = await readFiles(fixture);
+
+      const { code } = await edit(fixture, [
+        { op: 'add', ask: 'new', title: 'New', text: 'x' },
+      ]);
+
+      expect(code).toBe(0);
+      expect(await readFiles(fixture)).toEqual({
+        ownerStack: `${before.ownerStack}\n## new — New\n\nx\n`,
+        note: before.note,
+      });
+    });
+
+    it('should refuse an addition to an oversized note', async () => {
+      const fixture = await createFixture();
+      await fill(fixture, LIMIT + 500);
+      const before = await readFiles(fixture);
+
+      const { code, err } = await edit(fixture, [add]);
+
+      expect(code).toBe(64);
+      expect(err).toContain(`it has ${LIMIT + 500} now`);
+      expect(await readFiles(fixture)).toEqual(before);
     });
   });
 
@@ -857,6 +899,30 @@ describe('coordinator.sh wait', () => {
       'opened',
       'verify',
       'conflict',
+    ]);
+  });
+
+  it('should report only the later removal of a new pull request', async () => {
+    const report = await change(
+      answer([{ number: 2 }]),
+      answer([
+        {
+          number: 1,
+          updatedAt: at('12:30:00'),
+          removals: [
+            { id: 'r0', reason: 'manual', at: at('09:00:00') },
+            { id: 'r1', reason: 'merge_conflict', at: at('12:30:00') },
+          ],
+        },
+        { number: 2 },
+      ]),
+    );
+
+    expect(
+      report.events.map((found) => [found['event'], found['reason']]),
+    ).toEqual([
+      ['opened', undefined],
+      ['dequeued', 'merge_conflict'],
     ]);
   });
 

@@ -487,12 +487,12 @@ function parseBatch(json: string): readonly unknown[] {
   return batch;
 }
 
-/** Refuses a note over the limit, unless the batch made it smaller. */
+/** Refuses a note that is over the limit and larger than before the batch. */
 function checkSize(before: string, after: string): number {
   const bytes = Buffer.byteLength(after);
   const old = Buffer.byteLength(before);
 
-  if (bytes > LIMIT && bytes >= old) {
+  if (bytes > LIMIT && bytes > old) {
     const file = outline(after);
     const longest = tasks(file)
       .map((entry) => ({
