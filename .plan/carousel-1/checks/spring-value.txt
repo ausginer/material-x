@@ -1,0 +1,26 @@
+Read 2026-12-22 on prototype P2 at 05db7cd9a by spring-value.mjs, one engine at a time.
+A Web Animation moves a registered number from 0 to 1 over 600ms, as `Spring` does, and
+the second item gets 4px wider at each side by it. Firefox and Chromium have a window on
+Xvfb. WebKit is headless.
+
+== firefox 159.0
+the value is read in the keyframes and moves on the host: 1 different widths, 122.0 at the end (130 is right); on the screen 122 at rest, then 122; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 7.8px
+the value is read in the keyframes and moves on the box: 1 different widths, 122.0 at the end (130 is right); on the screen 122 at rest, then 122; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 7.8px
+the value is read in the sheet and moves on the host: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 123 124 125 126 127 128 129; halfway to the next stop 130.0 (162 is right); moving and scrolling, off by up to 31.3px
+the value is read in the sheet and moves on the box: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 123 124 125 126 127 128 129; halfway to the next stop 130.0 (162 is right); moving and scrolling, off by up to 31.3px
+the value is read by a box inside the placed one and moves on the host: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 123 124 125 126 127 128 129; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read by a box inside the placed one and moves on the box: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 123 124 125 126 127 128 129; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+== chromium 158.0.8127.18
+the value is read in the keyframes and moves on the host: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 124 126 128 130; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read in the keyframes and moves on the box: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 124 126 128 130; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read in the sheet and moves on the host: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 124 126 128 130; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read in the sheet and moves on the box: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 124 126 128 130; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read by a box inside the placed one and moves on the host: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 124 126 128 130; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read by a box inside the placed one and moves on the box: 37 different widths, 130.0 at the end (130 is right); on the screen 122 at rest, then 122 124 126 128 130; halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+== webkit 27.2
+the value is read in the keyframes and moves on the host: 38 different widths, 130.0 at the end (130 is right); halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read in the keyframes and moves on the box: 1 different widths, 122.0 at the end (130 is right); halfway to the next stop 0.0 (162 is right); moving and scrolling, off by up to 191.0px
+the value is read in the sheet and moves on the host: 37 different widths, 130.0 at the end (130 is right); halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read in the sheet and moves on the box: 38 different widths, 130.0 at the end (130 is right); halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read by a box inside the placed one and moves on the host: 37 different widths, 130.0 at the end (130 is right); halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
+the value is read by a box inside the placed one and moves on the box: 38 different widths, 130.0 at the end (130 is right); halfway to the next stop 162.0 (162 is right); moving and scrolling, off by up to 0.0px
