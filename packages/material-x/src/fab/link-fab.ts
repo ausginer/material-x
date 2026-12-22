@@ -45,7 +45,8 @@ const LinkFABConstructor: Composed<
  * link and isn't a tab stop.
  * @attr {string} target - Navigation target (for example `_blank`).
  *
- * @slot - Label content for extended FAB.
+ * @slot - The label. It is visible only while `extended` is `open`, and it
+ * names the FAB in each form when the page gives no other name.
  * @slot icon - Leading icon content.
  *
  * @csspart impl - Internal native anchor element.

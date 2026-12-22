@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Mutations of the label's rule, each run in the engines given. Run from packages/material-x.
+set -u
+cd /workspaces/worktrees/e/packages/material-x
+OUT=/tmp/claude-1000/s/817648285718/scratchpad/out; mkdir -p "$OUT"
+SHEET=src/fab/styles/default/main.styles.css
+cp "$SHEET" /tmp/claude-1000/s/817648285718/scratchpad/sheet.orig
+run() { # engine name files...
+  local e=$1 n=$2; shift 2
+  MX_TEST_ENGINES=$e NO_COLOR=1 aube exec just test "$@" --reporter=json --outputFile="$OUT/$e-$n.json" > "$OUT/$e-$n.log" 2>&1
+  echo "$e $n exit $?"
+}
+mutate() { node /tmp/claude-1000/s/817648285718/scratchpad/mutate.mjs "$1" /tmp/claude-1000/s/817648285718/scratchpad/sheet.orig "$SHEET"; }
+restore() { cp /tmp/claude-1000/s/817648285718/scratchpad/sheet.orig "$SHEET"; }
+trap restore EXIT
+for e in "$@"; do
+  run $e base tests/fab/
+  run $e probe tests/fab/zz-probe.browser.test.ts
+  for m in M1 M2 M3 M5 M6; do mutate $m; run $e $m tests/fab/fab tests/fab/link-fab; restore; done
+done
