@@ -20,7 +20,7 @@
 
 #952's two properties name them, and no new row is needed.
 
-- **Property 1:** `tests/traits-baseline.browser.test.ts` fails on the change until its snapshot is updated. The snapshot's difference is `FocusForwarding` in `instanceOf` and the trait's own prototype level, for `mx-button-card` and `mx-link-card` alone.
+- **Property 1:** `tests/traits-baseline.browser.test.ts` fails on the change until its snapshot is updated. The snapshot's difference is, for `mx-button-card` and `mx-link-card` alone, `FocusForwarding` in `instanceOf`, which becomes `false`, and two keys that leave the card's own prototype: `focus` and the trait's brand symbol. _(Corrected 2026-12-22: this said that the trait's own prototype level goes. The build flattens a trait into the class that has it, so the trait has no level of its own.)_
 - **Property 2:** _should focus the button on focus()_ and _should focus the a on focus()_, in `tests/card/interactive-card.behavior.ts`, unedited. Until this unit the trait hid a loss of `delegatesFocus` from them. After it, each must fail when the core's root doesn't delegate focus. That mutation is run once and recorded.
 
 ## Work list
