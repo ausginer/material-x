@@ -64,3 +64,41 @@ Error: The snapshot failed:
 spec/components/all-buttons/index.html: mx-docked-toolbar.spec-toolbar is still undefined
 spec/components/app-bars/index.html: mx-docked-toolbar.spec-toolbar is still undefined
 spec/components/badges/index.html: mx-docked-toolbar.spec-toolbar is still undefined
+
+The witnesses of TB2's added readings, in Chromium, 2026-12-22, on e561fc5f5 with the change of spec-page.node.test.ts: just test spec-page snapshot.node -t TB. Each mutation removes one declaration of .spec-toolbar in src/styles/spec.styles.css.
+
+== none ==
+      Tests  23 passed | 150 skipped (173)
+exit 0
+
+== radius: border-radius: 32px removed ==
+     × should round each corner of the toolbar by 32px at 1280px
+      Tests  1 failed | 22 passed | 150 skipped (173)
+expected (-) and received (+):
+-   "32px",
+-   "32px",
+-   "32px",
+-   "32px",
++   "0px",
++   "0px",
++   "0px",
++   "0px",
+exit 1
+
+== justify: justify-content: start removed ==
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole
+      Tests  3 failed | 20 passed | 150 skipped (173)
+expected (-) and received (+), at 360, 600 and 840px in turn:
+-       4,
++       51,
+-       4,
+-       4,
++       43,
++       43,
+-       4,
+-       4,
++       27,
++       27,
+exit 1

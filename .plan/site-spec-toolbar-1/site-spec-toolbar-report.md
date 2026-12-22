@@ -22,7 +22,7 @@ TB1 to TB3 and TB5 are in `tests/rows/spec-page.node.test.ts`, and TB4 in `tests
 
 ## Witnesses
 
-Each mutation was built and read by the TB rows in Chromium ([`witnesses.txt`](checks/witnesses.txt)), then reverted.
+Each mutation was built and read by the TB rows in Chromium ([`witnesses.txt`](checks/witnesses.txt)), then reverted. The last two were read on 2026-12-22, with [TB2's added readings](#tb2s-added-readings-2026-12-22).
 
 | Mutation | Rows that fail |
 | --- | --- |
@@ -33,11 +33,22 @@ Each mutation was built and read by the TB rows in Chromium ([`witnesses.txt`](c
 | The serializer's rule removed | TB4, all five rows, alone |
 | Another padding on the undefined toolbar | TB5, its four rows on the page of the copy, alone |
 | The toolbar's import removed | No row runs: the build fails |
+| The page's `border-radius` removed | TB2's row on the corners, at 1280px, alone |
+| The page's `justify-content` removed | TB2 at 360, 600 and 840px, alone |
 
 **Two results differ from the plan:**
 
 - **The `<div>` and the wrapped actions don't fail their row alone.** Each takes away the element, or the toolbar's hold on its buttons, that the other rows also read. So no witness fails TB1 or TB3 alone.
 - **The import isn't TB1's witness.** The snapshot refuses the build before any row, with _"mx-docked-toolbar.spec-toolbar is still undefined"_ for the pages of the copy.
+
+## TB2's added readings, 2026-12-22
+
+The [ruling on the feature proof](site-spec-toolbar-plan.md#ruling-on-the-feature-proof-2026-12-22) asked for both, on `e561fc5f5`, which has `main` at `a016182f9`. The change is in `tests/rows/spec-page.node.test.ts` alone, and no file under `src/` changes. Both readings hold on the unit's code.
+
+- **The corners,** in a row of their own at 1280px: the computed radius of each of the toolbar's four corners is 32px.
+- **The later rows,** in the rows at 360, 600 and 840px: in each row after the first, the space between one control's target and the next one's is 4px. Without the page's `justify-content` it is 51px at 360px, 43px at 600px and 27px at 840px.
+
+Unmutated, the TB rows of `spec-page` and `snapshot` pass in Chromium, 23 rows, and so does the whole of `spec-page`, 73 rows.
 
 ## Measurement
 
@@ -51,6 +62,7 @@ The HTML of `components/navigation-rail`'s page, from builds of `e238b7f2b` and 
 
 ## Open
 
-- **#884** changes what the section bar's links show. Whichever of the two merges second runs TB4 on the component pages again.
+- **#884** merged first, so TB4 is owed again on the component pages. `verify` on the head that has `main` and the added readings reads it.
+- **A recheck** of the added readings, with their two mutations in the three engines, as the ruling says.
 - **Not read:** Firefox and WebKit, which CI runs, and what the plan lists under _Not read_.
 - **Found by the architect, not repaired here:** the example of `docked-toolbar.mdx` that does nothing, under _Found on the way_ in the plan.

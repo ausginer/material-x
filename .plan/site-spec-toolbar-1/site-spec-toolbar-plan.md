@@ -1,6 +1,6 @@
 # `/spec/`'s toolbar is a material-x toolbar
 
-**Status: decided as [`repo:RD-212`](../decisions/RD-212.md) and [`repo:RD-213`](../decisions/RD-213.md). Implemented by #915. The owner answered [Q1](../decisions/RD-212.md#q1-answered), the buttons' colours, with (b), and no question is open. TB2 owes [two more readings](#ruling-on-the-feature-proof-2026-12-22) before #915 merges.** Written by the architect on 2026-12-21, on the coordinator's task for #891, on `repo/site-spec-toolbar-1` from `main` at `7183c64d7`. Where the decisions and this plan differ, the decisions govern. Size: medium.
+**Status: decided as [`repo:RD-212`](../decisions/RD-212.md) and [`repo:RD-213`](../decisions/RD-213.md). Implemented by #915. The owner answered [Q1](../decisions/RD-212.md#q1-answered), the buttons' colours, with (b), and no question is open.** Written by the architect on 2026-12-21, on the coordinator's task for #891, on `repo/site-spec-toolbar-1` from `main` at `7183c64d7`. Where the decisions and this plan differ, the decisions govern. Size: medium.
 
 ## What a visitor sees change
 

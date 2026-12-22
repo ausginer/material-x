@@ -485,6 +485,10 @@ describe('TB2: the toolbar’s layout', () => {
     );
   const ALL_INSIDE = [true, true, true, true];
 
+  /** The space between the targets of two controls in one row. */
+  const spaceBetween = (before: Control, after: Control) =>
+    after.left - after.target - (before.right + before.target);
+
   it('should be one row at 1280px, with the choice at its start and the actions together at its end', async () => {
     const page = await openSpec(RAIL);
 
@@ -496,8 +500,8 @@ describe('TB2: the toolbar’s layout', () => {
         start: choice!.left - toolbar.left,
         end: toolbar.right - original!.right,
         downloadTarget: download!.right - download!.left + 2 * download!.target,
-        beforeDownload: download!.left - download!.target - copy!.right,
-        afterDownload: original!.left - download!.right - download!.target,
+        beforeDownload: spaceBetween(copy!, download!),
+        afterDownload: spaceBetween(download!, original!),
       };
 
       expect(
@@ -515,6 +519,27 @@ describe('TB2: the toolbar’s layout', () => {
         beforeDownload: 4,
         afterDownload: 4,
       });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should round each corner of the toolbar by 32px at 1280px', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await expect(
+        page.locator('.spec-toolbar').evaluate((toolbar) => {
+          const style = getComputedStyle(toolbar);
+
+          return [
+            style.borderStartStartRadius,
+            style.borderStartEndRadius,
+            style.borderEndEndRadius,
+            style.borderEndStartRadius,
+          ];
+        }),
+      ).resolves.toEqual(['32px', '32px', '32px', '32px']);
     } finally {
       await page.context().close();
     }
@@ -540,6 +565,17 @@ describe('TB2: the toolbar’s layout', () => {
             .map(([first], index) =>
               Math.round(first!.top - rows[index]![0]!.bottom),
             ),
+          // The first row's free space is between its controls when it holds
+          // more than the choice.
+          laterGaps: rows
+            .slice(1)
+            .map((row) =>
+              row
+                .slice(1)
+                .map((control, index) =>
+                  Math.round(spaceBetween(row[index]!, control)),
+                ),
+            ),
           edges: [
             Math.round(rows[0]![0]!.top - toolbar.top),
             Math.round(toolbar.bottom - rows.at(-1)![0]!.bottom),
@@ -549,6 +585,7 @@ describe('TB2: the toolbar’s layout', () => {
           inside: ALL_INSIDE,
           starts: rows.map(() => 16),
           spaces: rows.slice(1).map(() => 8),
+          laterGaps: rows.slice(1).map((row) => row.slice(1).map(() => 4)),
           edges: [12, 12],
           overflow: 0,
         });
