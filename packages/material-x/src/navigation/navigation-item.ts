@@ -6,7 +6,6 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -19,7 +18,7 @@ import type {
 } from '@ydinjs/core/traits/selectable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type FocusForwarding,
   useFocusForwarding,
@@ -82,7 +81,6 @@ const NavigationItemConstructor: Composed<
  * `font-variation-settings`, `'FILL' 1` by default. Set it for an icon font
  * that has no fill axis.
  */
-@withParts($ripple)
 export default class NavigationItem extends NavigationItemConstructor {
   constructor() {
     super();

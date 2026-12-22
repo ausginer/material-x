@@ -15,9 +15,7 @@ import {
   use,
   type ControlledElement,
 } from '@ydinjs/core/element.js';
-import { definePart, type Part } from '@ydinjs/core/parts.js';
 import { identity } from '../../utils/fns.ts';
-import rippleTemplate from './ripple.tpl.html' with { type: 'html' };
 import css from './styles/main.css.ts' with { type: 'css' };
 
 type Point = Readonly<{
@@ -186,17 +184,12 @@ function shouldReactToEvent(
 }
 
 /**
- * The ripple's element, `<div class="ripple">`, which a template places with
- * `<!--#ripple-->` and the class lists with `@withParts($ripple)`.
- */
-export const $ripple: Part<'ripple'> = definePart('ripple', rippleTemplate);
-
-/**
  * Draws the press ripple on `rippleElement`, the component's own `.ripple`
- * element, for the presses on `rippleHost`, which sizes the wave and places
- * its origin. With `pressArea`, a press or a `click` outside its composed path
- * starts no wave, as on a control beside the component's own (`repo:RD-146`).
- * The component's sheet then draws the hover from `pressArea` too.
+ * element, which its template includes from `ripple.tpl.html`, for the presses
+ * on `rippleHost`, which sizes the wave and places its origin. With
+ * `pressArea`, a press or a `click` outside its composed path starts no wave,
+ * as on a control beside the component's own (`repo:RD-146`). The component's
+ * sheet then draws the hover from `pressArea` too.
  */
 export function useRipple(
   host: ControlledElement,

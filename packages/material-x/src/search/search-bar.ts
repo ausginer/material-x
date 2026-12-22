@@ -3,10 +3,9 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import {
   type FocusForwarding,
@@ -56,7 +55,6 @@ const SearchBarConstructor: Composed<
  *
  * @event click - Fired when the bar is activated.
  */
-@withParts($ripple)
 export default class SearchBar extends SearchBarConstructor {
   constructor() {
     super();

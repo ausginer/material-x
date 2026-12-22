@@ -2,7 +2,6 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -10,7 +9,6 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
 import { useFABBehavior, useFABCore } from './FABCore.ts';
@@ -66,7 +64,6 @@ const LinkFABConstructor: Composed<
  *
  * @event click - Fired when the link is activated.
  */
-@withParts($ripple)
 export default class LinkFAB extends LinkFABConstructor {
   constructor() {
     super();

@@ -768,13 +768,6 @@ export type Shape = Readonly<{ value: string }>;
 export type Greeters = [typeof Greeter];
 export const value: number = helper();
 `,
-  // Its transform checks whether it reads a part, which reads the module of
-  // each relative import.
-  'shape-reader.ts': `import type { Shape } from './declared.ts';
-
-const shape: Shape = { value: 'shape' };
-export const result: readonly string[] = [shape.value];
-`,
   'alias-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { Base } from './base.ts';
 import type { Greeters } from './declared.ts';
@@ -812,83 +805,117 @@ describe.each(Object.entries(BUNDLERS))(
   'the flattener reads a module that it reads only for what it declares as written, with %s',
   (_, bundle) => {
     describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
-      it.each([
-        ['a part check reads for its types', 'shape-reader.ts', ['shape']],
-        ['a tuple alias names', 'alias-consumer.ts', ['hello alias']],
-      ])(
-        'should ask the host to resolve nothing for a module that %s',
-        async (___, entry, result) => {
-          const dir = await tree({ ...TRAITS, ...DECLARED });
-          const spy = resolutionSpy('only-declared');
+      it('should ask the host to resolve nothing for a module that a tuple alias names', async () => {
+        const dir = await tree({ ...TRAITS, ...DECLARED });
+        const spy = resolutionSpy('only-declared');
 
-          await expect(
-            bundle(dir, entry, [spy.plugin, ...plugins()]).then(
-              (values) => [values, spy.importers] as const,
-            ),
-          ).resolves.toEqual([result, []]);
-        },
-      );
+        await expect(
+          bundle(dir, 'alias-consumer.ts', [spy.plugin, ...plugins()]).then(
+            (values) => [values, spy.importers] as const,
+          ),
+        ).resolves.toEqual([['hello alias'], []]);
+      });
     });
   },
 );
 
 describe("the flattener on Vite's dev server, for a module that it reads only for what it declares", () => {
-  it.each(['shape-reader.ts', 'alias-consumer.ts'])(
-    'should leave the optimizer no new dependency after %s is served',
-    async (entry) => {
-      const dir = await tree({ ...TRAITS, ...DECLARED });
-      const server = await createServer({
-        root: dir,
-        configFile: false,
-        logLevel: 'silent',
-        plugins: [macros(), viteTraitsPlugin()],
-        server: { middlewareMode: true },
-      });
+  it('should leave the optimizer no new dependency after alias-consumer.ts is served', async () => {
+    const dir = await tree({ ...TRAITS, ...DECLARED });
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [macros(), viteTraitsPlugin()],
+      server: { middlewareMode: true },
+    });
 
-      try {
-        await server.transformRequest(`/${entry}`);
-        const optimizer = server.environments.client.depsOptimizer!;
+    try {
+      await server.transformRequest('/alias-consumer.ts');
+      const optimizer = server.environments.client.depsOptimizer!;
 
-        expect(Object.keys(optimizer.metadata.discovered)).toEqual([]);
-      } finally {
-        await server.close();
-      }
-    },
-  );
-});
-
-describe("the flattener's diagnostic in a module whose macros it expanded", () => {
-  it('should be at the place in the file as written', async () => {
-    const files: Tree = {
-      ...nameOfMacro(),
-      'ripple.tpl.html': '<div></div>\n',
-      'ripple.ts': `import { definePart } from '@ydinjs/core/parts.js';
-import { nameOf } from './name-of.ts';
-import template from './ripple.tpl.html';
-
-export const label: string = nameOf(template);
-export const $ripple = definePart('Not A Name', template);
-`,
-      'host.tpl.html': '<button><!--#ripple--></button>\n',
-      'host.ts': `import { withParts } from '@ydinjs/core/parts.js';
-import { $ripple } from './ripple.ts';
-import template from './host.tpl.html';
-
-@withParts($ripple)
-export default class Host extends HTMLElement {
-  static template = template;
-}
-`,
-    };
-    const dir = await tree(files);
-
-    await expect(
-      failure(buildWithVite(dir, 'host.ts', [macros(), viteTraitsPlugin()])),
-    ).resolves.toContain(
-      `, at ${placeIn(dir, files, 'ripple.ts', "'Not A Name'")}`,
-    );
+      expect(Object.keys(optimizer.metadata.discovered)).toEqual([]);
+    } finally {
+      await server.close();
+    }
   });
 });
+
+/** A trait whose refused members come after macros' expansions and accessors. */
+const REFUSED: Tree = {
+  ...nameOfMacro(),
+  // Its expansion has more lines than its call.
+  'long.ts':
+    "export function long(): number {\n  throw new Error('long runs only through @ydinjs/macros');\n}\n",
+  'long.macro.ts': `export const long = {
+  call(context) {
+    context.replace('[\\n1,\\n2,\\n].length');
+  },
+};
+`,
+  // Its expansion has code that a trait can't hold.
+  'inherited.ts':
+    "export function inherited(): string {\n  throw new Error('inherited runs only through @ydinjs/macros');\n}\n",
+  'inherited.macro.ts': `export const inherited = {
+  call(context) {
+    context.replace('[\\n1,\\nsuper.toString(),\\n].join()');
+  },
+};
+`,
+  'base.ts': TRAITS['base.ts']!,
+};
+
+/** The trait's module, with `members` after the lines that expand. */
+const refusedTrait = (
+  members: string,
+): string => `import { Str } from '@ydinjs/core/attribute.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+import { inherited } from './inherited.ts';
+import { long } from './long.ts';
+import { nameOf } from './name-of.ts';
+
+@trait
+export class Refused extends AnyElement {
+  @attribute(Str) accessor first!: string | null;
+  size(): number { return long(); }
+  ${members}
+}
+`;
+
+describe.each(Object.entries(BUNDLERS))(
+  "the flattener's diagnostic in a module whose macros it expanded, with %s",
+  (_, bundle) => {
+    describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
+      it.each([
+        ['on a line of its own', 'static {}'],
+        [
+          'on the line of an accessor and of two macro calls',
+          '@attribute(Str) accessor second!: string | null; name(): string { return nameOf(long); } count(): number { return long(); } static {}',
+        ],
+        [
+          "in a macro's expansion, at the call",
+          'name(): string { return nameOf(long); } text(): string { return inherited(); }',
+          'inherited();',
+        ],
+      ])(
+        'should be at the place in the file as written, %s',
+        async (___, members, at = 'static {}') => {
+          const files: Tree = {
+            ...REFUSED,
+            'refused.ts': refusedTrait(members),
+            'refused-consumer.ts': CALLING_TRAITS['refused-consumer.ts']!,
+          };
+          const dir = await tree(files);
+
+          await expect(
+            failure(bundle(dir, 'refused-consumer.ts', plugins())),
+          ).resolves.toContain(`, at ${placeIn(dir, files, 'refused.ts', at)}`);
+        },
+      );
+    });
+  },
+);
 
 describe("the flattener on Vite's dev server", () => {
   it("should serve the component a new expansion of a trait's call after the call macro's module changes", async () => {

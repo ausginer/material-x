@@ -1,5 +1,3 @@
-import { withParts } from '@ydinjs/core/parts.js';
-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import multilineTextFieldTemplate from './multiline-text-field.tpl.html' with { type: 'html' };
 import multilineStyles from './styles/multiline/main.css.ts' with { type: 'css' };
 import { TextFieldCore } from './TextFieldCore.ts';
@@ -89,7 +87,6 @@ export type {
  * @event input - Fired when the textarea value changes.
  * @event change - Fired when value is committed.
  */
-@withParts($notchedOutline)
 export default class MultilineTextField extends TextFieldCore {
   static override formAssociated = true;
 

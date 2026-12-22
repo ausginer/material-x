@@ -4,8 +4,6 @@ import {
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import '../icon/icon.ts';
-import { withParts } from '@ydinjs/core/parts.js';
-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import textFieldTemplate from './text-field.tpl.html' with { type: 'html' };
 import { input, TextFieldCore } from './TextFieldCore.ts';
 
@@ -94,7 +92,6 @@ export type {
  * @event input - Fired when the input value changes.
  * @event change - Fired when value is committed.
  */
-@withParts($notchedOutline)
 export default class TextField extends TextFieldCore {
   static override formAssociated = true;
 

@@ -10,7 +10,6 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import {
   AnyElement,
   attribute,
@@ -27,7 +26,7 @@ import type {
 } from '@ydinjs/core/traits/disableable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple, useRipple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import {
@@ -96,7 +95,6 @@ const InputChipConstructor: Composed<
  * @event remove - Fired when the person asks to remove the chip. It bubbles
  *   and isn't cancelable. The chip doesn't remove itself.
  */
-@withParts($ripple)
 export default class InputChip extends InputChipConstructor {
   constructor() {
     super();

@@ -1,5 +1,4 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parsePartsParameter } from '@ydinjs/vite-traits-plugin/parts.js';
 import {
   RolldownMagicString,
   VERSION,
@@ -13,7 +12,7 @@ import {
   evaluate,
   releaseGeneration,
 } from './css/generation.ts';
-import { compileHTML, composeParts } from './html.ts';
+import { compileHTML, includeHTML } from './html.ts';
 import { loadPropList } from './utils.ts';
 
 export type ConstructCSSTokensOptions = Readonly<{
@@ -87,9 +86,9 @@ export function constructCSSStyles(
 
 /**
  * Compiles each `.tpl.html` import to a module whose default export is an
- * `HTMLTemplateElement`. An import whose specifier has a `parts` parameter,
- * which `@ydinjs/vite-traits-plugin` writes, gets the template composed with
- * the parts that the parameter states, and the host watches every file read.
+ * `HTMLTemplateElement`. A comment `<!--#include "path"-->` in a template is
+ * replaced by the markup of the file at `path`, relative to the template, and
+ * the host watches every file read.
  */
 export function constructHTMLTemplate(): Plugin & RolldownPlugin {
   return {
@@ -107,23 +106,9 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
           return source;
         }
 
-        const query = source.indexOf('?');
-        const resolved = await this.resolve(
-          `${query < 0 ? source : source.slice(0, query)}?raw`,
-          importer,
-          {
-            skipSelf: true,
-          },
-        );
-
-        // A variant's query goes before `raw`: an id that ends in `.html`,
-        // as a part's path does, is an HTML entry to Vite's build.
-        return query < 0 || !resolved
-          ? resolved
-          : {
-              ...resolved,
-              id: `${resolved.id.split('?', 1)[0]!}?${source.slice(query + 1)}&raw`,
-            };
+        return await this.resolve(`${source}?raw`, importer, {
+          skipSelf: true,
+        });
       },
     },
     load: {
@@ -140,9 +125,8 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
           return await this.fs.readFile(file, { encoding: 'utf8' });
         };
         const source = await read(cleanId);
-        const parts = parsePartsParameter(id);
         const { code, map } = await compileHTML(
-          parts ? await composeParts(source, cleanId, parts, read) : source,
+          await includeHTML(source, cleanId, read),
           cleanId,
         );
 
