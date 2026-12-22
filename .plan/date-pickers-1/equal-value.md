@@ -1,6 +1,6 @@
 # A value that equals the one before — readings and what follows
 
-**Written 2026-12-22 by the architect, on `proto/date-pickers-1`,** for #936 and #939, on the coordinator's question what a picker does when a page sets a new `Temporal` value that equals the one it set before. The answer is [`repo:RD-217`](../decisions/RD-217.md) property 9. Property 10 waits for the owner.
+**Written 2026-12-22 by the architect, on `proto/date-pickers-1`,** for #936 and #939, on the coordinator's question what a picker does when a page sets a new `Temporal` value that equals the one it set before. The answer is [`repo:RD-217`](../decisions/RD-217.md) property 9. Property 10 is the owner's answer to [the question](#the-owners-question) below.
 
 ## Readings
 
@@ -58,7 +58,7 @@ const [initial] = useState(() => Temporal.PlainDate.from(user.birthday));
 - **A render and an intended write look the same** to the picker, so the first case of the table can only be documented.
 - **In React, setting the same object again undoes nothing,** because React doesn't write it. An equal copy does, or a `ref`.
 - **`value = null` doesn't clear an unreadable text,** because the value is already `null`. A form reset and the user's own _clear_ action empty the field.
-- **A page rendered on the server shows an empty picker** until an effect sets the value, unless the owner takes property 10.
+- **A page rendered on the server shows an empty picker** when the page writes a `Temporal` value, until an effect sets it. A page that writes the text has no such gap.
 
 ## The owner's question
 
@@ -71,11 +71,13 @@ You said that the pickers work only with `Temporal`. The question is about what 
 
 Property 9 holds with either answer, and the prototypes don't wait for it. Production does, because the answer changes the properties' types.
 
+**Answer, 2026-12-22: (a),** relayed by the coordinator. `RD-217` property 10 has it, and no question is open.
+
 ## To take over
 
 After the owner's evaluation of the prototypes:
 
 - **`repo:RD-218`:** property 2 or 4 refers to `RD-217` property 9. The docked picker's setter leaves the field's text alone when the date is equal, which the prototype doesn't do. Property 4 names what clears an unreadable text. Recommended: `text` stays read-only, and the documentation names the form reset and the `clear` slot.
-- **`repo:RD-219`:** property 3's _Left open_ sentence goes, and refers to property 9. A `null` counts as 00:00 there, so an equal write is one that gives the same minute. That a text written by JSX works is an accident of the prototype until property 10 is answered.
-- **Both plans:** a row for each element that an equal write leaves a half-typed text, a selection in progress and a movement alone, whose witness is the setter without the comparison. A row that a different write replaces the user's value also when the page wrote it before, whose witness is a comparison with the last write. The components' pages get the two React forms and the note on server rendering. If the owner answers (a), a row for the written text and one for the declarations, and `min` and `max` take it too.
+- **`repo:RD-219`:** property 3's _Left open_ sentence goes, and refers to property 9. A `null` counts as 00:00 there, so an equal write is one that gives the same minute. That a text written by JSX works is `RD-217` property 10's rule now, and the prototype's declared type doesn't say it yet.
+- **Both plans:** a row for each element that an equal write leaves a half-typed text, a selection in progress and a movement alone, whose witness is the setter without the comparison. A row that a different write replaces the user's value also when the page wrote it before, whose witness is a comparison with the last write. The components' pages get the two React forms and the note on server rendering. By property 10, a row for the written text, an unreadable one and `min` and `max` too, and one for the declarations.
 - **The scroll field (`repo:RD-225`, #956):** a number has no defect in a render that repeats it. A page that keeps the number from `input` writes the current number back, so the same rule should hold there. Its hook already ignores that write during a movement. During typing its setter drops the typed text's state, and what the user then sees isn't read. The time pickers write through this element, so they need it.
