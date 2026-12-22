@@ -126,18 +126,21 @@ async function execute(
   });
 }
 
+/** Runs `git` with an identity of its own, because a machine may have none. */
+async function tryGit(
+  cwd: string,
+  ...args: readonly string[]
+): Promise<Result> {
+  return await execute('git', ['-c', 'commit.gpgsign=false', ...args], cwd, {
+    GIT_AUTHOR_NAME: 'Fixture',
+    GIT_AUTHOR_EMAIL: 'fixture@example.invalid',
+    GIT_COMMITTER_NAME: 'Fixture',
+    GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
+  });
+}
+
 async function git(cwd: string, ...args: readonly string[]): Promise<string> {
-  const { code, out, err } = await execute(
-    'git',
-    ['-c', 'commit.gpgsign=false', ...args],
-    cwd,
-    {
-      GIT_AUTHOR_NAME: 'Fixture',
-      GIT_AUTHOR_EMAIL: 'fixture@example.invalid',
-      GIT_COMMITTER_NAME: 'Fixture',
-      GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
-    },
-  );
+  const { code, out, err } = await tryGit(cwd, ...args);
 
   if (code !== 0) {
     throw new Error(`git ${args.join(' ')}: ${err}`);
@@ -251,6 +254,8 @@ type Node = Readonly<{
   draft?: boolean;
   labels?: readonly string[];
   checks?: readonly Check[];
+  /** The commit that has the checks, when GitHub doesn't list the head yet. */
+  listed?: string;
   removals?: readonly Removal[];
   updatedAt?: string;
   closedAt?: string;
@@ -312,6 +317,7 @@ function toNode({
   draft = false,
   labels = [],
   checks,
+  listed = head,
   removals = [],
   updatedAt = at('12:00:00'),
   closedAt,
@@ -347,7 +353,7 @@ function toNode({
           autoMergeRequest: autoMerge ? { enabledAt: updatedAt } : null,
           mergeQueueEntry: queue ?? null,
           labels: { nodes: labels.map((name) => ({ name })) },
-          commits: { nodes: [{ commit: toCommit(head, checks) }] },
+          commits: { nodes: [{ commit: toCommit(listed, checks) }] },
         }),
   };
 }
@@ -1671,6 +1677,11 @@ describe('coordinator.sh arm', () => {
     ],
     ['one without verify', { checks: [] }, 'verify on its head: none'],
     [
+      'one whose verify passed on the commit before its head',
+      { listed: 'a1' },
+      'verify on its head: none',
+    ],
+    [
       'one with the label hold',
       { labels: ['hold'] },
       'owner-reserved: it has the label hold',
@@ -1807,7 +1818,7 @@ describe('coordinator.sh arm', () => {
     await git(main, 'push', '-q', 'origin', 'main');
     await git(main, 'checkout', '-q', 'branch-1');
     // It stops at the conflict, with its state for the commit that resolves it.
-    await execute('git', ['merge', '-q', 'main'], main);
+    expect((await tryGit(main, 'merge', '-q', 'main')).code).toBe(1);
     const merge = await commit(fixture, { 'src/a.ts': 'resolved\n' });
     const node = await push(fixture, 1);
 
@@ -1969,6 +1980,57 @@ describe('coordinator.sh arm', () => {
 
     expect(code).toBe(0);
     expect(writes).toHaveLength(2);
+  });
+
+  it("should not count what main changed after the branch started as the pull request's", async () => {
+    const fixture = await createOrigin();
+    const { main } = fixture;
+    const node = await propose(fixture, 1, { 'src/a.ts': 'new\n' });
+    await git(main, 'checkout', '-q', 'main');
+    await commit(fixture, {
+      'AGENTS.md': 'new\n',
+      'packages/x/package.json': '{\n  "name": "x",\n  "version": "1.0.1"\n}\n',
+    });
+    await git(main, 'push', '-q', 'origin', 'main');
+
+    const { pullRequests } = await arm(fixture, [node], [accept(node)]);
+
+    expect(pullRequests).toEqual([
+      expect.objectContaining({ pr: 1, armed: true }),
+    ]);
+  });
+
+  it('should fetch the commits of main and of the branch that its repository does not have', async () => {
+    const fixture = await createOrigin();
+    const clone = join(fixture.main, '../clone');
+    const other: Fixture = { ...fixture, main: clone };
+    await git(
+      fixture.main,
+      'clone',
+      '-q',
+      '-b',
+      'main',
+      join(fixture.main, '../origin.git'),
+      clone,
+    );
+    await start(other, 1);
+    const accepted = await commit(other, { 'src/a.ts': 'new\n' });
+    await git(clone, 'checkout', '-q', 'main');
+    await commit(other, { 'src/b.ts': 'main\n' });
+    await git(clone, 'push', '-q', 'origin', 'main');
+    await git(clone, 'checkout', '-q', 'branch-1');
+    await git(clone, 'merge', '-q', '--no-edit', 'main');
+    const node = await push(other, 1);
+
+    const { pullRequests } = await arm(
+      fixture,
+      [node],
+      [accept(node, accepted)],
+    );
+
+    expect(pullRequests).toEqual([
+      expect.objectContaining({ pr: 1, armed: true }),
+    ]);
   });
 
   it('should refuse when the fetch fails', async () => {
