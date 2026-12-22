@@ -1,0 +1,61 @@
+# Read 2026-12-22 in Playwright's Chromium, by the architect, each mutation in a clean tree. In packages/material-x:
+# MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'spec*' tests/toolbar/floating-toolbar.spec.browser.test.ts tests/core/elevation.spec.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/card/interactive-card.spec.browser.test.ts tests/chip/chip.spec.browser.test.ts
+# At ca1315a19, and P4 at 8a578424d with tests/toolbar/floating-toolbar.spec.browser.test.ts alone. Unmutated: every row passes, 515 at ca1315a19.
+# Each line under a mutation is a row that fails.
+
+P1: src/toolbar of 55f1570bb
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (horizontal)
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (vertical)
+
+P2: src/toolbar of 55f1570bb, with content: '' on the container's two pseudo-elements
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:205 > mx-floating-toolbar container > should draw no layer of its elevation with the documentation's rule for a toolbar without a shadow
+
+P1: no box-shadow on the container
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (horizontal)
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (vertical)
+
+P1: the ambient layer left out of the list
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (horizontal)
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (vertical)
+
+P1: no --_level on the host
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (horizontal)
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (vertical)
+
+P3: no content in the FAB's sheet
+  tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+  tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+  tests/core/elevation.spec.browser.test.ts:118 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:402 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's medium container elevation for a medium FAB
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:418 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with color=primary in its own colors, at the FAB set's elevation
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:443 > mx-floating-toolbar FAB's colors and elevation > should leave a FAB outside a toolbar its own colors and elevation
+
+P3: no content in the elevated button's sheet
+  tests/core/elevation.spec.browser.test.ts:38 > mx-button elevation layers > should draw the three elevation layers of its resting level
+  tests/core/elevation.spec.browser.test.ts:59 > mx-button elevation layers > should draw its layers in its own shadow colour, after the elevation stylesheet
+
+P3: no content in the elevated chip's sheet
+  tests/chip/chip.spec.browser.test.ts:435 > mx-assist-chip elevated container (C1) > should draw the container elevation's shadow
+  tests/chip/chip.spec.browser.test.ts:435 > mx-suggestion-chip elevated container (C1) > should draw the container elevation's shadow
+  tests/chip/chip.spec.browser.test.ts:435 > mx-filter-chip elevated container (C1) > should draw the container elevation's shadow
+
+P3: no content in the interactive card's sheet
+  tests/card/interactive-card.spec.browser.test.ts:252 > mx-link-card filled box (IC-2) > should draw mx-card's shadow
+  tests/card/interactive-card.spec.browser.test.ts:252 > mx-link-card outlined box (IC-2) > should draw mx-card's shadow
+  tests/card/interactive-card.spec.browser.test.ts:252 > mx-button-card filled box (IC-2) > should draw mx-card's shadow
+  tests/card/interactive-card.spec.browser.test.ts:252 > mx-button-card outlined box (IC-2) > should draw mx-card's shadow
+  tests/card/interactive-card.spec.browser.test.ts:252 > mx-link-card elevated box (IC-2) > should draw mx-card's shadow
+  tests/card/interactive-card.spec.browser.test.ts:252 > mx-button-card elevated box (IC-2) > should draw mx-card's shadow
+
+P3: no content in the interactive list items' sheet
+  tests/core/elevation.spec.browser.test.ts:245 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-button-item)
+  tests/core/elevation.spec.browser.test.ts:245 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-link-item)
+
+P4: no position: relative, at ca1315a19, whose row had the toolbar in a block container
+  no row fails: the plan's amendment 1
+
+P4: no position: relative, at 8a578424d
+  tests/toolbar/floating-toolbar.spec.browser.test.ts:220 > mx-floating-toolbar container > should be over the item that follows the toolbar in a page's flex container
+
+P4: src/toolbar of 55f1570bb, at 8a578424d
+  only the two rows of P1: the row of P4 holds
