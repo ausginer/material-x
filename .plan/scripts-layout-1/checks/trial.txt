@@ -1,0 +1,53 @@
+Trial of the move, 2026-12-22, by the architect, in a scratch clone with its own
+install (aube ci). Node.js 26.13.1, Chromium of the container.
+
+Base: main at df7bcc081 with #943 (0162342ed) and #932 (54712421f) merged in.
+probes/move.mjs.txt moved the files. After it, by hand: the roots written as '..',
+the two texts that aren't paths, finding.sh and its callers, the fixtures of three
+tests, unused imports, oxfmt, and eslint --fix (import order in next-id.ts and
+vitest-config.ts).
+
+RESULTS AFTER THE MOVE
+just typecheck                               exit 0; the root program again at the end, exit 0
+oxfmt --check, all packages and the root     exit 0
+oxlint and eslint on the root                no error, after the import order fix
+packages' lint through nx                    passed
+vitest run --project repo                    14 files, 517 tests, all pass
+vitest list --filesOnly, four engines and    1249 pairs of project and file before and after;
+visual                                       the same but for the nine moved tests of repo
+entry.sh repo:RD-1, --duplicates, --frozen   the entry; exit 0; exit 0
+finding.sh 955                               refuses #955, which has no tier label
+coordinator.sh, without an argument          its usage
+just build in material-x                     exit 0
+just docs-build and docs-smoke               297 of 297 pages pass
+just size-reading                            exit 0
+just release-check box-quad                  exit 0
+just m3-spec-check                           "The copy matches the store."
+just oxlint-migrate                          .oxlintrc.migrated.json unchanged
+just debug src/button/.../disabled.css.ts    exit 0
+zed-test.sh                                  starts Vitest in the file's package
+dura-prune.sh --dry-run, link-tsserver.ts    exit 0
+
+NOT RUN: the browser, spec and visual projects; just docs-dev; Storybook's dev
+server; next-id.sh by hand, because it reserves a number (its rows ran);
+size-report; coordinator.sh status and wait.
+
+ENTRY.TS WITH THE WRONG ROOT (resolve(import.meta.dirname, '..') in records/)
+entry.sh --duplicates    "no duplicated address in drag, repo", exit 0
+entry.sh --frozen        "no finding above the frozen numbers in drag, repo", exit 0
+entry.sh repo:RD-1       "unknown local id in repo: RD-1"
+entry.node.test.ts       25 failed, 8 passed
+
+THE MOVE FIRST, THEN THE OPEN BRANCHES (the move alone on df7bcc081)
+merge of #943    no conflict; .scripts/coordinator-arm.ts is in the root, and running it
+                 gives ERR_MODULE_NOT_FOUND for .scripts/coordinator-checkout.ts
+merge of #932    CONFLICT in Justfile; packages/oxlint-plugin/vitest.config.ts gives
+                 ERR_MODULE_NOT_FOUND for .scripts/vitest-config.ts
+
+THE HOT REPLACEMENT OF CUSTOM ELEMENTS (Vite's createServer with
+packages/material-x/vite.config.ts, middleware mode), before and after the move alike
+@ydinjs/core/element.js resolves to   <checkout>/packages/core/element.js
+plugin in the configuration           vite-construct-custom-elements-hmr
+its import in the served module       absent, asked by the resolved path, by the path in
+                                      node_modules and by /@fs/
+the plugin's filter                   /@ydinjs\/core\/(?:src\/element\.ts|element\.js)/u
