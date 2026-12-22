@@ -195,10 +195,12 @@ In this order:
 
 1. **Unit 1:** a tooltip opens by keyboard around the cards, the chips, the interactive list items, the slider, the tabs, the text fields and the split button. A page can style `:state(focus-visible)` on every component whose root delegates focus. `focus()` on a split button focuses its leading button.
 2. **Unit 2:** `@ydinjs/core/parts.js` goes. Core is unreleased.
-3. **Unit 4:** an item that leaves a sortable list during a drag no longer looks dragged outside it.
+3. **Unit 4:** an item that leaves a sortable list during a drag no longer looks dragged outside it. A button that is already pressed when it joins a standard button group narrows its neighbours until its release. Two cases are known: the group is defined while a button in it is held, and a change of a held button's `slot` attribute takes it out of the group and back.
 4. **Unit 6:** `@ydinjs/core` has `useFormStateRestore`. The name and the description of a select and a dialog are also right while it is out of the document.
 
 The rest has no effect on a page.
+
+**What unit 4 changed in this text.** The architect added the pressed button that joins on 2026-12-22, after the [recheck](../reviews/owner-review-2026-12-21/feature-proof-unit-4-recheck-claude.md#the-second-case-of-a-pressed-button-that-joins) of the unit at `b34a2d2de`. The behaviour stands. [`repo:RD-204`](../decisions/RD-204.md) property 8 has the group tell each member whether its neighbours _are_ pressed, and not whether a press started in the group. A pressed button in a standard group widens on each side that has a neighbour, however it joined. While its neighbours stayed at rest, the whole group grew by that width, as the stylesheets say; it wasn't measured. Now they give up the space, as in any other press. To keep the old result, the group would have to ignore a press that it can read, for no gain to a page.
 
 ## Open work that this touches
 
