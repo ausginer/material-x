@@ -1,0 +1,109 @@
+# The witnesses of #952's two properties, the architect, 2026-12-22, in Playwright's Chromium 158, on the unit's change to 55f1570bb. Vitest's token warnings are left out.
+# In packages/material-x: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' <files>
+
+## Property 1. tests/traits-baseline.browser.test.ts with the change and the snapshot of 55f1570bb: it fails, on the two cards alone.
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+
+- Expected
++ Received
+
+@@ -516,11 +516,11 @@
+        "RichTooltipLike": false,
+        "ChipLike": false,
+        "InputChipLike": false,
+        "SnackbarLike": false,
+        "TabsLike": false,
+-       "FocusForwarding": true
++       "FocusForwarding": false
+      },
+      "statics": [
+        {
+          "key": "length",
+          "value": 0
+@@ -540,25 +540,15 @@
+        {
+          "constructor": "ButtonCard",
+          "keys": [
+            {
+              "key": "constructor",
+-             "kind": "function",
+-             "enumerable": false
+-           },
+-           {
+-             "key": "focus",
+              "kind": "function",
+              "enumerable": false
+            },
+            {
+              "key": "symbol:CardLike",
+-             "kind": "value",
+-             "enumerable": false
+-           },
+-           {
+-             "key": "symbol:FocusForwarding",
+              "kind": "value",
+              "enumerable": false
+            },
+            {
+              "key": "variant",
+@@ -3383,11 +3373,11 @@
+        "RichTooltipLike": false,
+        "ChipLike": false,
+        "InputChipLike": false,
+        "SnackbarLike": false,
+        "TabsLike": false,
+-       "FocusForwarding": true
++       "FocusForwarding": false
+      },
+      "statics": [
+        {
+          "key": "length",
+          "value": 0
+@@ -3411,26 +3401,16 @@
+              "key": "constructor",
+              "kind": "function",
+              "enumerable": false
+            },
+            {
+-             "key": "focus",
+-             "kind": "function",
+-             "enumerable": false
+-           },
+-           {
+              "key": "href",
+              "kind": "get+set",
+              "enumerable": false
+            },
+            {
+              "key": "symbol:CardLike",
+-             "kind": "value",
+-             "enumerable": false
+-           },
+-           {
+-             "key": "symbol:FocusForwarding",
+              "kind": "value",
+              "enumerable": false
+            },
+            {
+              "key": "symbol:Linkable",
+
+## Property 2, a mutation: the change, with delegatesFocus: false in InteractiveCardCore.ts. tests/card. Both rows for focus() fail, and three rows that call focus() before a key.
+       × should focus the button on focus() 240ms
+     × should fire one click that reaches the host for {Enter} 75ms
+     × should fire one click that reaches the host for   76ms
+       × should focus the a on focus() 266ms
+       × should navigate on Enter 111ms
+AssertionError: expected null to be <button class="host" …(2)>…(3)</button> // Object.is equality
+AssertionError: expected +0 to be 1 // Object.is equality
+AssertionError: expected null to be <a class="host" part="impl" …(1)>…(3)</a> // Object.is equality
+AssertionError: expected '' to be '#link-card-target' // Object.is equality
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 47 passed (52)
+
+## The change with its snapshot
+The browser project, all files:
+ Test Files  115 passed (115)
+      Tests  5513 passed | 22 skipped (5535)
+The spec project, tests/card:
+ Test Files  2 passed (2)
+      Tests  165 passed (165)
