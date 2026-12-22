@@ -43,7 +43,7 @@ Convert `accessibility.md` requirements into browser tests where the browser exp
 `tests/axe.browser.test.ts` runs axe-core over every element that a runtime entry of `files.json` defines, in Chromium only. Its header comment has the rules for a fixture.
 
 - **Add a row to `ROWS`** for a new element, and for each new state that changes an element's role, name or ARIA. An element with no row fails the file. A missing state fails nothing, so check for it.
-- **List a known violation in its row's `violations`,** by `rule`, `target` and `owner`, the address of the record entry that owns it. The list is exact, so a repair removes its line in the same pull request.
+- **List a known violation in its row's `violations`,** by `rule`, `target` and `owner`, the address of the finding or decision that owns it: `#N` for a finding on GitHub, or a record entry's address, such as `repo:RD-58`. The list is exact, so a repair removes its line in the same pull request.
 - **Write the behavior rows too.** The checks are supplementary: a pass doesn't prove a name, a role or a state, and doesn't replace or remove a row that asserts one. What axe doesn't see is in [`test-architecture.md`](../../../.agents/docs/test-architecture.md#oracle-hierarchy).
 
 ## Rendering and interaction rules

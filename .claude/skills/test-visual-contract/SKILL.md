@@ -33,7 +33,7 @@ Prefer, in order: `DOMRect` geometry → computed CSS properties on the rendered
 
 ## The bridge: getting tproc values into the browser
 
-tproc is Node-only (its token store loads in a top-level `await`). Browser tests reach it through a Vitest Browser command, **not** by importing the store.
+tproc's token store is Node-only, because it reads its files from disk, and so is every tproc module that imports the store. Browser tests get such a module's values through a Vitest Browser command, **not** by importing it. The motion table, `@ydinjs/tproc/default/motion-effects.js`, needs no command: its build writes the values as literals, so it reads no store, and a browser test imports it directly.
 
 - Node side: `packages/material-x/tests/support/visual-contracts.node.ts` — defines `resolveTokenContract` and the contract registry (`BUTTON_SIZE_CONTRACTS`, …). This is the live source of truth for **which contract IDs exist** — read it; do not maintain a list of IDs anywhere else.
 - Browser side: `commands.resolveTokenContract({ contract, state, tokens })` and `commands.resolveMaterialTokens({ tokens })` from `vitest/browser`, typed in `tests/support/browser-commands.ts`. The first reads a registered package; the second resolves Material tokens by name, for the rows in [Where a row's expectation comes from](#where-a-rows-expectation-comes-from).

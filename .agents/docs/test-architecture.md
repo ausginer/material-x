@@ -83,7 +83,7 @@ tproc's node tests pin the selection. They also compare the type styles and the 
 
 **axe-core is a supplementary rule engine for the accessibility of material-x's elements** (`repo:RD-57`). `packages/material-x/tests/axe.browser.test.ts` runs it in the `browser` project, in Chromium only. It covers every element that a runtime entry of `files.json` defines, in the states that change the element's role, name or ARIA. It runs axe's default rules on each row's fixture alone, without `color-contrast`, because contrast belongs to the palette and the page's theme.
 
-- **The expected violations of a row are exact.** A known violation is listed in its row, by its rule, its target and the record entry that owns it. A violation that isn't listed fails the row, and so does a listed one that is gone.
+- **The expected violations of a row are exact.** A known violation is listed in its row, by its rule, its target and the finding or decision that owns it. A violation that isn't listed fails the row, and so does a listed one that is gone.
 - **A pass doesn't prove that an element is accessible.** axe reports only what it has a rule for. It doesn't see a role that a host has through `ElementInternals`, and it names an `mx-icon` by its text, which the browsers leave out of a control's name. What it can't decide, its `incomplete` results, isn't asserted. So a component's accessibility contract stays in the rows that assert it, and no such row is removed because axe passes.
 
 ## Data flow and verification boundaries
@@ -213,7 +213,5 @@ To run one file in another engine: `MX_TEST_ENGINES=firefox aube exec just test 
 The architecture is being adopted incrementally. Status is tracked in the tests themselves and the Vitest config (`.scripts/vitest-config.ts`), not duplicated here. Remaining sequence:
 
 1. Grow the Node-side visual-contract registry and normalization adapters as components adopt the spec layer.
-2. Pilot findings from `button/spec-consistency.md` into executable tproc-backed assertions.
-3. Extend the curated visual matrix. The pull-request gate and its pinned environment are in place (`repo:RD-2`).
-4. Apply the shared convention to checkbox and radio, then migrate other components by family.
-5. Retire exploratory consistency documents once their evidence is captured by executable tests or retained as historical design context.
+2. Extend the curated visual matrix. The pull-request gate and its pinned environment are in place (`repo:RD-2`).
+3. Retire exploratory consistency documents once their evidence is captured by executable tests or retained as historical design context.
