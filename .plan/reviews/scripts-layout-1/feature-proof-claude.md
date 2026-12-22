@@ -85,3 +85,43 @@ None.
 
 - **The comment of `just debug` in the root `Justfile` is wrong, and was before this unit.** It says that the path is relative to `packages/material-x/src`. `debug.ts` reads a path from there only when it starts with `src/`, and any other path from the repository's root, so `button/styles/size/main.css.ts` isn't found. Tier C, for the architect, if it is worth an issue.
 - **`architecture.md` says that the root holds only commands, and `call-graph.ts` is still there.** `RD-224`'s table keeps it until step 2 deletes it, so the sentence is ahead of the tree by one step.
+
+## Recheck of the merge with #969, at `202d146a9`
+
+**Files read at `202d146a9`** (`202d146a979267888ffe95c1fd8d6a7cbb2ee270`), in slot d, on 2026-12-22, on the coordinator's task. It merges `origin/repo/firefox-page-crash-1` at `2f22b59b6` into `5d87888b8`, and it wasn't pushed when I read it. The recheck covers the merge alone.
+
+**Verdict: no finding. The merge is accepted at `202d146a9`, on the condition that the full `verify` run that starts at its push passes.** `reviewer-1` of [#969's proof](../firefox-page-crash-1/feature-proof-claude.md) is closed.
+
+**The merge brings what #969 has, and nothing else.** Both sides have `main` at `4cae95967` as their base. Against `5d87888b8` the merge changes the 20 files of #969. No file is at `.scripts/vitest-config.ts`. Git's own merge of the two sides differs from the commit in three places, which are the hand edits:
+
+| Hand edit | Reading |
+| --- | --- |
+| The comment at the setting in `.scripts/vitest/vitest-config.ts` | **Right.** It closes `reviewer-1`, below |
+| The same sentence in the table of the [reading](../../firefox-page-crash-1/firefox-page-crash-reading.md) | **Right** |
+| The import in `probes/project-change.config.ts` | **Right.** It names `.scripts/vitest/vitest-config.ts`. The probe loads, and without the edit it couldn't. `RD-224` property 9 keeps old paths in records, and this path is code that runs |
+
+- **The reading and `checks/repair.txt` still name `.scripts/vitest-config.ts`.** That is property 9, and `RD-224`'s table translates the path.
+- **The setting is the same as #969's** in the file at its new path. The two files differ otherwise only in their imports and in that comment.
+
+### The setting works at its new path
+
+- **Every Firefox project has it.** I loaded the root configuration: the seven Firefox projects of `material-x`, `core`, `box-quad` and `drag` have the preference off, and no Chromium or WebKit project has it. The site's Firefox rows start Firefox without Vitest's provider, as #969's proof says.
+- **The forced order,** with `PROBE_HOLD=300` and `open-pages.ts 20` in Firefox:
+
+| Tree                | Result                                             |
+| ------------------- | -------------------------------------------------- |
+| The merge           | `OPENED 20 no crash, 40 files held 300 ms`, exit 0 |
+| The setting removed | `OPENED 1`, a crash, exit 3                        |
+
+### `reviewer-1` of #969 is closed
+
+The comment and the reading now say that Vitest mocks a module through Playwright's request interception. `createMocker` in `@vitest/browser-playwright` registers a route for each mock and fulfills it. In Firefox's protocol log of `disposable-drag-stack`, `Browser.setRequestInterception` and `Network.fulfillInterceptedRequest` are there, and the file passes, 10 rows and 1 skipped. No other file of `.scripts/`, `.agents/` or the unit's record has the wrong sentence. Only the description of #969 on GitHub still has it.
+
+### What ran, and what is left
+
+- **The `repo` project** passes 517 of 517 rows. `oxfmt --check` and `oxlint` pass on the changed files, and `git diff --check` is clean. The root's lint and typecheck are read from the implementer's report, and `static` reads them after the push.
+- **Mutations repeated in the three engines:** none. The one mutation is of a setting that only Firefox has. **Read from the implementer's record:** none.
+- **Other sessions ran browser tests on this machine at the same time.** The two results of the forced order don't depend on time.
+- **The conditions of the two earlier verdicts are met:** run 51071711045 passed on `bc28dd05e`, and run 51083721989 passed on `a21657c48`, their `firefox` jobs included.
+- **Left:** `verify` on the pushed head, with its `chromium`, `firefox` and `webkit` jobs, and none of them has read the merge.
+- **Left, if #963 merges with #969's commits in it:** #963's description says `Refs #955` and nothing of #941, which #969's description closes.
