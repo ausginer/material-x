@@ -1,6 +1,6 @@
 # The date pickers — plan
 
-**Planned 2026-12-22 by the architect, on `material-x/date-pickers-1`,** for #936, a member of epic #420, on the coordinator's task. Read at `main` `a016182f9`. The decisions are [`repo:RD-217`](../decisions/RD-217.md), a date is a `Temporal` value, and [`repo:RD-218`](../decisions/RD-218.md), the elements. This plan restates none of their properties. The labels `DP-…` are local to this plan. **The owner has four questions to answer,** and a prototype comes before production.
+**Planned 2026-12-22 by the architect, on `material-x/date-pickers-1`,** for #936, a member of epic #420, on the coordinator's task. Read at `main` `a016182f9`. The decisions are [`repo:RD-217`](../decisions/RD-217.md), a date is a `Temporal` value, and [`repo:RD-218`](../decisions/RD-218.md), the elements. This plan restates none of their properties. The labels `DP-…` are local to this plan. **The owner answered the four questions on 2026-12-22** ([_The owner's answers_](#the-owners-answers)), and a prototype comes before production.
 
 ## What a page and its users see
 
@@ -15,7 +15,7 @@
 <mx-docked-date-picker
   name="departure"
   min="2026-01-01"
-  calendarlabel="Choose a date"
+  pickerlabel="Choose a date"
 >
   <span slot="label">Departure</span>
   <span slot="cancel">Cancel</span>
@@ -83,13 +83,7 @@ The production code starts after #900's units 1 to 7, so it is written to `RD-20
 
 **Updated 2026-12-22,** after the time pickers' plan followed this one. Read at `086df7ec3` on `material-x/time-pickers-1`, with its decision `repo:RD-219`. This section held the first draft of that plan, which differed in the language, the texts of the actions, the dialog's answer and `mode`.
 
-**The two families agree** on the nearest `lang` (Q2), the slots `confirm` and `cancel`, the value that OK changes with `change` (Q4), a `mode` that the user's switch doesn't write, and the name `mx-modal-…-picker`. An answer of the owner's to Q2 or Q4 is for both, and changes both decisions. **Three things differ:**
-
-| Subject | Date pickers | Time pickers |
-| --- | --- | --- |
-| The value's type | `Temporal.PlainDate` | a string, which that plan asks the owner |
-| `returnValue` of the dialog | none | the time at OK, so that a page tells an OK on an unchanged time from a dismissal. In the date dialogs, the host's `cancel` event tells the two apart |
-| Name of the icon that returns from typing | `calendarlabel` | `pickerlabel` |
+**The two families agree** on `Temporal` values (`RD-217`), the nearest `lang` and the changes of it that they follow, the slots `confirm` and `cancel`, the attributes `inputlabel` and `pickerlabel`, the value that OK changes with `change`, a `mode` that the user's switch doesn't write, a `<dialog>` of their own, and the name `mx-modal-…-picker`. **One thing differs:** the time dialog sets `returnValue` to `confirm` at OK, so that a page tells an OK on an unchanged time from a dismissal. In the date dialogs, the host's `cancel` event tells the two apart.
 
 What both could share in code is the dialog with its header, its switch and its actions. The family that is implemented second extracts it, when it has two users.
 
@@ -114,7 +108,7 @@ The launch command is the package's Storybook recipe. The code may leave out the
 - **A4, the field and the calendar:** the presses, keys and closes of `RD-218` property 9, and where focus is after each.
 - **A5, touch,** on an emulated phone at least: a press on the docked field raises the on-screen keyboard. Report whether the calendar stays in view above it. If it doesn't, the owner chooses whether a touch on the field opens the calendar.
 - **A6, size and time:** the Brotli size of each entry and of `complete`, and the time to open each picker the first time.
-- **A7, a form in React:** `value` as a `Temporal.PlainDate` property in React 19, and what a server render writes.
+- **A7, a form in React:** `value` as a `Temporal.PlainDate` property in React 19, and what a server render writes. Two cases to read: JSX with `value="2025-08-17"`, which may set the property to a string, and a component that makes a new and equal `PlainDate` at each render, which may write over the date that the user chose.
 
 **The owner looks at,** besides the whole: whether a press on a day in the docked calendar should choose it at once without _OK_, the names of the previous and next buttons, the range dialog without the figure's second pair of actions, and the disabled _OK_.
 
@@ -134,7 +128,7 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-6 | `RD-218` 2, 4 | The form submits the ISO date. A reset returns to the attribute. A restored form has the user's date | Submit the field's text |
 | DP-7 | `RD-218` 3 | A disabled day takes focus, is announced as disabled, and neither a press nor Enter selects it. A range may contain it | Skip the day in the keys, or select it |
 | DP-8 | `RD-218` 4 | Typed _30 February_ gives `null` with `text` as typed, and `change` once. A typed date after `max` gives that date. No `error` and no invalid state is set by the element | Give `null` for a date outside the bounds, or set the state |
-| DP-9 | `RD-218` 5 | The month's name follows an ancestor's `lang` across a shadow root, and the element's own `lang` before it | Read the element's own alone |
+| DP-9 | `RD-218` 5 | The month's name follows an ancestor's `lang` across a shadow root, and the element's own `lang` before it. A change of its own `lang` shows at once in the docked field and in an open calendar, and an ancestor's at the next opening | Read the element's own alone, or only at an opening |
 | DP-10 | `RD-218` 5 | `fa` draws the Persian month, `fa-u-ca-gregory` the Gregorian one, and the Hebrew calendar's year of 13 months lists 13 | Draw 12 months, or the ISO calendar |
 | DP-11 | `RD-218` 5 | The week starts on Sunday in `en-US`, on Monday in `de` and on Saturday in `fa` | Fix the first day |
 | DP-12 | `RD-218` 6 | Each form of its list gives the same date, in `en-US`, `en-GB` and `fa` | Read one order, one separator, or ASCII digits alone |
@@ -165,7 +159,7 @@ After #900's units 1 to 7, #682 and #883, as the coordinator ordered, and after 
 2. **The one-date dialog,** with the scroll container of months, the grid of years and the input view.
 3. **The range dialog,** with the vertical months and the two fields.
 
-Each unit adds its MDX page, which states the floor and the `tsconfig` library, shows the conversion from a `Date` with its time zone, and lists the texts that the page gives. Each updates `architecture.md`'s list of categories. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5, if the owner chooses Q2 (a).
+Each unit adds its MDX page, which states the floor and the `tsconfig` library, shows the conversion from a `Date` with its time zone, and lists the texts that the page gives. The docked picker's page also says that a change of the picker's own `lang` shows at once, and that after a change of an ancestor's the field keeps the old format until its calendar opens. Each updates `architecture.md`'s list of categories. The first also adds the date's exception to the paragraph on controlled components, and `RD-125`'s list of exceptions gets `RD-218` property 5.
 
 **Size:** the unit reports each entry's Brotli size. The architect sets the ceilings from P1's reading. No estimate is given, because nothing comparable is in the package.
 
@@ -201,6 +195,18 @@ This plan ends with the owner's answers and P1's task. No production unit starts
 
 - **(a) The picker does, and `value` is the new date when `change` fires. Recommended.** A date is typed as a text is, so all three pickers work as the text field and the slider do.
 - **(b) In the dialogs, the page does.** `change` carries the chosen `Temporal.PlainDate`, and the page sets `value`, as with `mx-select`. It keeps the rule of controlled components for the dialogs, and the docked field and the dialogs then differ. The answer is for the time pickers' dialog too.
+
+## The owner's answers
+
+On 2026-12-22, given with Mx Architect Explainer and relayed by the coordinator. Each is the recommended option:
+
+- **Q1 (a):** three elements.
+- **Q2 (a):** the nearest `lang`, for the date and the time pickers.
+- **Q3 (a):** the docked picker draws its own lists.
+- **Q4 (a):** the picker makes the chosen date its value, for the date and the time pickers.
+- **Beside the questions:** the two date dialogs have the same exception to `RD-90` property 3 as the time dialog, so each has its own `<dialog>`. The time pickers' value is a `Temporal.PlainTime`, and `RD-217` now covers it.
+
+No question is open. P1's own points are the owner's to judge when he tries it.
 
 ## Not read
 
