@@ -135,9 +135,14 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * shared fixture's `animation: none` rule cannot reach these, because
  * `.mx-test-fixture *` does not match through a shadow boundary; and
  * `Document.getAnimations()` does not report them, so each shadow root has to
- * be asked directly. Infinite animations are skipped — `finish()` throws on
- * them, and they have no end state to settle to — and so are finished ones
- * that a `forwards` fill keeps in the list.
+ * be asked directly. Infinite animations are skipped: `finish()` throws on
+ * them, and they have no end state to settle to.
+ *
+ * In WebKit, an animation that ends by itself between two frames is
+ * `finished` at once, while a computed style keeps the last frame's value
+ * until the next frame. `finish()` on such an animation gives the style its
+ * end value, so the helper calls it on a finished animation too, once: a
+ * `forwards` fill keeps a finished animation in the list.
  *
  * It first lets the task that built the fixture end. A component that reads
  * its slot in a microtask, as the connected button group gives its end
@@ -149,17 +154,19 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * reaches the transitions of its host and of its light subtree, such as the
  * `--_level` transition that a list item's `:host` rule declares.
  *
- * It reads again until a read finds nothing. No material-x element starts an
- * animation when another finishes. The re-read keeps the result settled when
- * one does, and for that reason no row shows it.
+ * It reads again until a read finds nothing left to finish. No material-x
+ * element starts an animation when another finishes. The re-read keeps the
+ * result settled when one does, and for that reason no row shows it.
  */
 export async function settleAnimations(element: HTMLElement): Promise<void> {
   await new Promise<void>((resolve) => {
     setTimeout(resolve);
   });
 
+  const settled = new Set<Animation>();
+
   for (;;) {
-    const running = [element, ...shadowRootsUnder(element)]
+    const unsettled = [element, ...shadowRootsUnder(element)]
       .flatMap((target) =>
         target instanceof ShadowRoot
           ? target.getAnimations()
@@ -167,21 +174,22 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
       )
       .filter(
         (animation) =>
-          animation.playState !== 'finished' &&
+          (animation.playState !== 'finished' || !settled.has(animation)) &&
           animation.effect?.getComputedTiming().iterations !== Infinity,
       );
 
-    if (running.length === 0) {
+    if (unsettled.length === 0) {
       return;
     }
 
-    for (const animation of running) {
+    for (const animation of unsettled) {
       animation.finish();
+      settled.add(animation);
     }
 
     // oxlint-disable-next-line no-await-in-loop -- each read follows the last
     await Promise.all(
-      running.map(async (animation) => await animation.finished),
+      unsettled.map(async (animation) => await animation.finished),
     );
   }
 }

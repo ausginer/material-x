@@ -1,0 +1,88 @@
+The rows of packages/material-x/tests/fab/fab-label.browser.test.ts, in Chromium,
+2026-12-21, on material-x/fab-label-1 from 8d5851b49. Each line is a row title and
+the form of the FAB, with the count over the elements (and sizes and label kinds).
+
+=== With the rule ===
+should have the container that it has with an empty slot / with extended="none": 12 passed, 0 failed
+should have its icon where it is with an empty slot / with extended="none": 12 passed, 0 failed
+should paint nothing of the label / with extended="none": 12 passed, 0 failed
+should have the container that it has with an empty slot / without extended: 12 passed, 0 failed
+should have its icon where it is with an empty slot / without extended: 12 passed, 0 failed
+should paint nothing of the label / without extended: 12 passed, 0 failed
+should have the container that it has with an empty slot / after a change from open to none: 12 passed, 0 failed
+should have its icon where it is with an empty slot / after a change from open to none: 12 passed, 0 failed
+should paint nothing of the label / after a change from open to none: 12 passed, 0 failed
+should be its label, text, / with extended="none": 2 passed, 0 failed
+should be its label, text, / without extended: 2 passed, 0 failed
+should be its label, text, / after a change from open to none: 2 passed, 0 failed
+should be its label, an element, / with extended="none": 2 passed, 0 failed
+should be its label, an element, / without extended: 2 passed, 0 failed
+should be its label, an element, / after a change from open to none: 2 passed, 0 failed
+
+=== M1: without the rule (main.styles.css as at 8d5851b49) ===
+should have the container that it has with an empty slot / with extended="none": 0 passed, 12 failed
+should have its icon where it is with an empty slot / with extended="none": 12 passed, 0 failed
+should paint nothing of the label / with extended="none": 0 passed, 12 failed
+should have the container that it has with an empty slot / without extended: 0 passed, 12 failed
+should have its icon where it is with an empty slot / without extended: 12 passed, 0 failed
+should paint nothing of the label / without extended: 0 passed, 12 failed
+should have the container that it has with an empty slot / after a change from open to none: 0 passed, 12 failed
+should have its icon where it is with an empty slot / after a change from open to none: 12 passed, 0 failed
+should paint nothing of the label / after a change from open to none: 0 passed, 12 failed
+should be its label, text, / with extended="none": 2 passed, 0 failed
+should be its label, text, / without extended: 2 passed, 0 failed
+should be its label, text, / after a change from open to none: 2 passed, 0 failed
+should be its label, an element, / with extended="none": 2 passed, 0 failed
+should be its label, an element, / without extended: 2 passed, 0 failed
+should be its label, an element, / after a change from open to none: 2 passed, 0 failed
+
+=== M2: the rule's declarations replaced by `display: none` ===
+should have the container that it has with an empty slot / with extended="none": 12 passed, 0 failed
+should have its icon where it is with an empty slot / with extended="none": 12 passed, 0 failed
+should paint nothing of the label / with extended="none": 12 passed, 0 failed
+should have the container that it has with an empty slot / without extended: 12 passed, 0 failed
+should have its icon where it is with an empty slot / without extended: 12 passed, 0 failed
+should paint nothing of the label / without extended: 12 passed, 0 failed
+should have the container that it has with an empty slot / after a change from open to none: 12 passed, 0 failed
+should have its icon where it is with an empty slot / after a change from open to none: 12 passed, 0 failed
+should paint nothing of the label / after a change from open to none: 12 passed, 0 failed
+should be its label, text, / with extended="none": 2 passed, 0 failed
+should be its label, text, / without extended: 2 passed, 0 failed
+should be its label, text, / after a change from open to none: 2 passed, 0 failed
+should be its label, an element, / with extended="none": 0 passed, 2 failed
+should be its label, an element, / without extended: 0 passed, 2 failed
+should be its label, an element, / after a change from open to none: 0 passed, 2 failed
+
+=== M3: the rule without `overflow: hidden` ===
+should have the container that it has with an empty slot / with extended="none": 12 passed, 0 failed
+should have its icon where it is with an empty slot / with extended="none": 12 passed, 0 failed
+should paint nothing of the label / with extended="none": 0 passed, 12 failed
+should have the container that it has with an empty slot / without extended: 12 passed, 0 failed
+should have its icon where it is with an empty slot / without extended: 12 passed, 0 failed
+should paint nothing of the label / without extended: 0 passed, 12 failed
+should have the container that it has with an empty slot / after a change from open to none: 12 passed, 0 failed
+should have its icon where it is with an empty slot / after a change from open to none: 12 passed, 0 failed
+should paint nothing of the label / after a change from open to none: 0 passed, 12 failed
+should be its label, text, / with extended="none": 2 passed, 0 failed
+should be its label, text, / without extended: 2 passed, 0 failed
+should be its label, text, / after a change from open to none: 2 passed, 0 failed
+should be its label, an element, / with extended="none": 2 passed, 0 failed
+should be its label, an element, / without extended: 2 passed, 0 failed
+should be its label, an element, / after a change from open to none: 2 passed, 0 failed
+
+=== M4: the rule's declarations replaced by `display: block; order: -1`, so the label stands before the icon ===
+should have the container that it has with an empty slot / with extended="none": 0 passed, 12 failed
+should have its icon where it is with an empty slot / with extended="none": 0 passed, 12 failed
+should paint nothing of the label / with extended="none": 0 passed, 12 failed
+should have the container that it has with an empty slot / without extended: 0 passed, 12 failed
+should have its icon where it is with an empty slot / without extended: 0 passed, 12 failed
+should paint nothing of the label / without extended: 0 passed, 12 failed
+should have the container that it has with an empty slot / after a change from open to none: 0 passed, 12 failed
+should have its icon where it is with an empty slot / after a change from open to none: 0 passed, 12 failed
+should paint nothing of the label / after a change from open to none: 0 passed, 12 failed
+should be its label, text, / with extended="none": 2 passed, 0 failed
+should be its label, text, / without extended: 2 passed, 0 failed
+should be its label, text, / after a change from open to none: 2 passed, 0 failed
+should be its label, an element, / with extended="none": 2 passed, 0 failed
+should be its label, an element, / without extended: 2 passed, 0 failed
+should be its label, an element, / after a change from open to none: 2 passed, 0 failed

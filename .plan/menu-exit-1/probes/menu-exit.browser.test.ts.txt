@@ -1,0 +1,94 @@
+// Probe for #916: which frames of mx-menu's exit each engine draws, for each way of closing it, and of the menu of mx-select and of a menu that
+// the documented listeners open from mx-split-button. Its last entries are controls without the package. Readings: ../checks/menu-exit.txt.
+// Run: copy to packages/material-x/tests/menu/menu-exit.browser.test.ts, then, in packages/material-x:
+// MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --silent=false tests/menu/menu-exit.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import '../../src/button/split-button.ts';
+import { nextFrame } from '../browser.ts';
+import { addMenuListeners, press } from './menu-opener.ts';
+
+const out: string[] = [];
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function record(el: HTMLElement, isOpen: () => boolean, act: () => unknown, from: boolean, ms = 700) {
+  const rows: Array<{ t: number; open: boolean; line: string; drawn: boolean; op: number }> = [];
+  const props = new Set<string>();
+  let run = true;
+  const start = performance.now();
+  const loop = (async () => {
+    while (run) {
+      await nextFrame();
+      const s = getComputedStyle(el);
+      const open = isOpen();
+      if (open !== from) for (const a of el.getAnimations()) props.add((a as any).transitionProperty ?? (a as any).animationName);
+      const r = el.getBoundingClientRect();
+      rows.push({ t: performance.now() - start, open, drawn: s.display !== 'none' && r.width > 0, op: Number(s.opacity),
+        line: s.display + ' op=' + Number(s.opacity).toFixed(2) + ' scale=' + s.scale + ' vis=' + el.checkVisibility() + ' h=' + r.height.toFixed(0) });
+    }
+  })();
+  await act();
+  await wait(ms);
+  run = false; await loop;
+  const i = rows.findIndex((r) => r.open !== from);
+  const t0 = rows[i]?.t ?? NaN;
+  const after = rows.slice(i);
+  const drawnAfter = after.filter((r) => r.drawn);
+  const partial = after.filter((r) => r.drawn && r.op > 0.01 && r.op < 0.99).length;
+  return { summary: 'framesAfter=' + after.length + ' drawn=' + drawnAfter.length + ' lastDrawn=' + (drawnAfter.length ? Math.round(drawnAfter.at(-1)!.t - t0) + 'ms' : '-') + ' partlyFaded=' + partial + ' animations=[' + [...props].join(',') + ']',
+    first: after.slice(0, 3).map((r) => Math.round(r.t - t0) + 'ms ' + r.line) };
+}
+const log = (name: string, r: Awaited<ReturnType<typeof record>>) => out.push('## ' + name + ': ' + r.summary, ...r.first.map((x) => '    ' + x));
+
+it('reads', async () => {
+  const pop = (el: HTMLElement) => () => el.matches(':popover-open');
+  const ways: Array<[string, (m: HTMLElement) => unknown]> = [
+    ['Escape', () => userEvent.keyboard('{Escape}')],
+    ['item press', (m) => press(m.querySelector('mx-menu-item')!)],
+    ['press outside', () => press(document.querySelector('#out')!)],
+    ['Tab', () => userEvent.keyboard('{Tab}')],
+    ['hidePopover()', (m) => m.hidePopover()],
+  ];
+  for (const [name, close] of ways) {
+    document.body.innerHTML = '<button id="b" popovertarget="menu" style="position:absolute;top:100px;left:200px">Open</button><button id="out" style="position:absolute;top:500px;left:900px">Out</button><mx-menu id="menu" aria-label="M"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>';
+    const m = document.querySelector<HTMLElement>('#menu')!;
+    await nextFrame(); await nextFrame();
+    const opening = await record(m, pop(m), () => press(document.querySelector('#b')!), false);
+    if (name === 'Escape') log('mx-menu OPENING', opening);
+    log('mx-menu ' + name, await record(m, pop(m), () => close(m), true));
+  }
+  // select
+  for (const way of ['Escape', 'option press']) {
+    document.body.innerHTML = '<mx-select style="position:absolute;top:100px;left:200px"><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>';
+    const s = document.querySelector<HTMLElement>('mx-select')!;
+    const m = s.shadowRoot!.querySelector<HTMLElement>('[part=menu]')!;
+    await nextFrame(); s.focus();
+    await userEvent.keyboard('{ArrowDown}'); await wait(700);
+    log('mx-select ' + way, await record(m, pop(m), () => way === 'Escape' ? userEvent.keyboard('{Escape}') : press(s.querySelector('mx-option')!), true));
+  }
+  // split button, as documented
+  document.body.innerHTML = '<style>#opener::part(impl){anchor-name:--o}#menu{position-anchor:--o}</style><div style="position:absolute;top:100px;left:200px"><mx-split-button id="opener">Save</mx-split-button></div><mx-menu id="menu" aria-label="M"><mx-menu-item>One</mx-menu-item></mx-menu>';
+  {
+    const o = document.querySelector<HTMLElement>('#opener')!, m = document.querySelector<HTMLElement>('#menu')!;
+    addMenuListeners(o, m, 'secondaryaction');
+    await nextFrame();
+    o.dispatchEvent(new Event('secondaryaction')); await wait(700);
+    out.push('split open=' + m.matches(':popover-open'));
+    log('split button + mx-menu Escape', await record(m, pop(m), () => userEvent.keyboard('{Escape}'), true));
+  }
+  // plain controls
+  document.body.innerHTML = '<style>.p{transition:opacity 300ms linear,display 300ms allow-discrete,overlay 300ms allow-discrete}#pp:not(:popover-open){opacity:0}#d.off{opacity:0;display:none}#d2{transition:opacity 300ms linear}#d2.off{opacity:0}</style><div id="pp" class="p" popover>x</div><div id="d" class="p">x</div><div id="d2">x</div>';
+  const pp = document.querySelector<HTMLElement>('#pp')!;
+  pp.showPopover(); await wait(400);
+  log('plain popover', await record(pp, pop(pp), () => pp.hidePopover(), true));
+  for (const id of ['d', 'd2']) {
+    const d = document.querySelector<HTMLElement>('#' + id)!;
+    log('plain div ' + (id === 'd' ? 'display+opacity' : 'opacity only (control)'), await record(d, () => !d.classList.contains('off'), () => d.classList.add('off'), true));
+  }
+  out.push('supports: transition-behavior=' + CSS.supports('transition-behavior', 'allow-discrete') + ' overlay=' + CSS.supports('overlay', 'auto'));
+  console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n'));
+  expect(1).toBe(1);
+}, 120000);

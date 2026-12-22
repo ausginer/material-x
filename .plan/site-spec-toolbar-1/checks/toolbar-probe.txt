@@ -1,0 +1,67 @@
+The toolbar of /spec/components/navigation-rail/, read 2026-12-21 by the architect
+from the site's build at 7183c64d7. Chromium unless a line names another engine.
+Boxes are x y width height, in px. "over" is the document's width past the window.
+
+== 1. Widths, as built at 7183c64d7 (probes/widths.mjs.txt) ==
+360 {"toolbar":"div 24 192 312 152","items":["connected-button-group 32 200 251.6 40","button 32 248 180.6 40","link-icon-button 220.6 248 40 40","link-button 32 296 111.8 40"],"members":["switch-button 32 200 122.8 40","switch-button 156.8 200 126.8 40"],"article":"div 24 492 312 34358.2","over":0}
+412 {"toolbar":"div 24 192 364 152","items":["connected-button-group 32 200 251.6 40","button 32 248 180.6 40","link-icon-button 220.6 248 40 40","link-button 32 296 111.8 40"],"members":["switch-button 32 200 122.8 40","switch-button 156.8 200 126.8 40"],"article":"div 24 492 364 34491.1","over":0}
+599 {"toolbar":"div 24 192 551 104","items":["connected-button-group 32 200 251.6 40","button 291.6 200 180.6 40","link-icon-button 480.2 200 40 40","link-button 32 248 111.8 40"],"members":["switch-button 32 200 122.8 40","switch-button 156.8 200 126.8 40"],"article":"div 24 410 551 36778","over":0}
+600 {"toolbar":"div 120 192 456 104","items":["connected-button-group 128 200 251.6 40","button 128 248 180.6 40","link-icon-button 316.6 248 40 40","link-button 364.6 248 111.8 40"],"members":["switch-button 128 200 122.8 40","switch-button 252.8 200 126.8 40"],"article":"div 120 456 456 35306.5","over":0}
+840 {"toolbar":"div 392 128 424 104","items":["connected-button-group 400 136 251.6 40","button 400 184 180.6 40","link-icon-button 588.6 184 40 40","link-button 636.6 184 111.8 40"],"members":["switch-button 400 136 122.8 40","switch-button 524.8 136 126.8 40"],"article":"div 392 392 424 34816.1","over":0}
+1000 {"toolbar":"div 392 128 584 104","items":["connected-button-group 400 136 251.6 40","button 659.6 136 180.6 40","link-icon-button 848.2 136 40 40","link-button 400 184 111.8 40"],"members":["switch-button 400 136 122.8 40","switch-button 524.8 136 126.8 40"],"article":"div 392 358 584 37700.6","over":0}
+1280 {"toolbar":"div 392 128 864 56","items":["connected-button-group 400 136 251.6 40","button 659.6 136 180.6 40","link-icon-button 848.2 136 40 40","link-button 896.2 136 111.8 40"],"members":["switch-button 400 136 122.8 40","switch-button 524.8 136 126.8 40"],"article":"div 392 322 864 41557.3","over":0}
+1600 {"toolbar":"div 392 128 832 56","items":["connected-button-group 400 136 251.6 40","button 659.6 136 180.6 40","link-icon-button 848.2 136 40 40","link-button 896.2 136 111.8 40"],"members":["switch-button 400 136 122.8 40","switch-button 524.8 136 126.8 40"],"article":"div 392 322 832 41267.1","over":0}
+
+== 2. Widths, with probes/prototype.diff.txt ==
+320 {"toolbar":"docked-toolbar 24 216 272 160","items":["connected-button-group 40 228 251.6 40","button 40 276 180.6 40","link-icon-button 228.6 276 40 40","link-button 40 324 111.8 40"],"members":["switch-button 40 228 122.8 40","switch-button 164.8 228 126.8 40"],"article":"div 24 558 272 34925.9","over":0}
+360 {"toolbar":"docked-toolbar 24 192 312 160","items":["connected-button-group 40 204 251.6 40","button 40 252 180.6 40","link-icon-button 228.6 252 40 40","link-button 40 300 111.8 40"],"members":["switch-button 40 204 122.8 40","switch-button 164.8 204 126.8 40"],"article":"div 24 500 312 34358.2","over":0}
+412 {"toolbar":"docked-toolbar 24 192 364 160","items":["connected-button-group 40 204 251.6 40","button 40 252 180.6 40","link-icon-button 228.6 252 40 40","link-button 40 300 111.8 40"],"members":["switch-button 40 204 122.8 40","switch-button 164.8 204 126.8 40"],"article":"div 24 500 364 34491.1","over":0}
+599 {"toolbar":"docked-toolbar 24 192 551 112","items":["connected-button-group 40 204 251.6 40","button 326.4 204 180.6 40","link-icon-button 515 204 40 40","link-button 40 252 111.8 40"],"members":["switch-button 40 204 122.8 40","switch-button 164.8 204 126.8 40"],"article":"div 24 418 551 36778","over":0}
+600 {"toolbar":"docked-toolbar 120 192 456 112","items":["connected-button-group 136 204 251.6 40","button 136 252 180.6 40","link-icon-button 324.6 252 40 40","link-button 372.6 252 111.8 40"],"members":["switch-button 136 204 122.8 40","switch-button 260.8 204 126.8 40"],"article":"div 120 464 456 35306.5","over":0}
+840 {"toolbar":"docked-toolbar 392 128 424 112","items":["connected-button-group 408 140 251.6 40","button 408 188 180.6 40","link-icon-button 596.6 188 40 40","link-button 644.6 188 111.8 40"],"members":["switch-button 408 140 122.8 40","switch-button 532.8 140 126.8 40"],"article":"div 392 400 424 34816.1","over":0}
+1000 {"toolbar":"docked-toolbar 392 128 584 112","items":["connected-button-group 408 140 251.6 40","button 727.4 140 180.6 40","link-icon-button 916 140 40 40","link-button 408 188 111.8 40"],"members":["switch-button 408 140 122.8 40","switch-button 532.8 140 126.8 40"],"article":"div 392 366 584 37700.6","over":0}
+1280 {"toolbar":"docked-toolbar 392 128 864 64","items":["connected-button-group 408 140 251.6 40","button 891.6 140 180.6 40","link-icon-button 1080.2 140 40 40","link-button 1128.2 140 111.8 40"],"members":["switch-button 408 140 122.8 40","switch-button 532.8 140 126.8 40"],"article":"div 392 330 864 41557.3","over":0}
+1600 {"toolbar":"docked-toolbar 392 128 832 64","items":["connected-button-group 408 140 251.6 40","button 859.6 140 180.6 40","link-icon-button 1048.2 140 40 40","link-button 1096.2 140 111.8 40"],"members":["switch-button 408 140 122.8 40","switch-button 532.8 140 126.8 40"],"article":"div 392 330 832 41267.1","over":0}
+
+== 3. Tab from the last breadcrumb, with the prototype's toolbar and without its
+   change of the serializer (probes/tab-order.mjs.txt). "js false" is scripts off ==
+chromium js false download <a class="host" part="impl" href="/material-x/spec/components/navigation-rail.md" download="navigation-rail.md" aria-label="Download navigation-rail.md" tabindex="-1">
+chromium js false original <a class="host" part="impl" href="https://m3.material.io/components/navigation-rail/overview" tabindex="-1">
+chromium js false TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","a:navigation-rail/overview","a:ts/navigation-rail/specs","a:vigation-rail/guidelines","a:ation-rail/accessibility"]
+chromium js true  TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","a:navigation-rail/overview","a:ts/navigation-rail/specs","a:vigation-rail/guidelines","a:ation-rail/accessibility"]
+firefox  js false TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","a:navigation-rail/overview","a:ts/navigation-rail/specs","a:vigation-rail/guidelines","a:ation-rail/accessibility"]
+firefox  js true  TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","a:navigation-rail/overview","a:ts/navigation-rail/specs","a:vigation-rail/guidelines","a:ation-rail/accessibility"]
+
+== 4. The same with the whole prototype. In order: chromium js false, chromium js true,
+   firefox js false, firefox js true. ARROWS starts from Copy as Markdown ==
+TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","download:download","mx-link-button:open_in_new Original","a:navigation-rail/overview","a:ts/navigation-rail/specs"]
+TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","a:navigation-rail/overview","a:ts/navigation-rail/specs","a:vigation-rail/guidelines","a:ation-rail/accessibility"]
+ARROWS ArrowRight>download ArrowRight>mx-link-button ArrowRight>copy-markdown End>mx-link-button Home>copy-markdown
+TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","download:download","mx-link-button:open_in_new Original","a:navigation-rail/overview","a:ts/navigation-rail/specs"]
+TAB ["mx-switch-button:article Rendered","copy-markdown:y check Copy as Markdown","a:navigation-rail/overview","a:ts/navigation-rail/specs","a:vigation-rail/guidelines","a:ation-rail/accessibility"]
+ARROWS ArrowRight>download ArrowRight>mx-link-button ArrowRight>copy-markdown End>mx-link-button Home>copy-markdown
+
+== 5. The page's scripts held, Tab four times from the last breadcrumb, the download
+   focused, then the scripts released (probes/focus-through-upgrade.mjs.txt, webkit run
+   with the same script). After: the focused element, its focused inner element, and
+   the tabindex of Copy as Markdown, the download and Original ==
+webkit held tabs mx-switch-button copy-markdown download mx-link-button defined-before false after download|a|-1||-1
+chromium held tabs mx-switch-button copy-markdown download mx-link-button defined-before false after download|a|-1||-1
+firefox held tabs mx-switch-button copy-markdown download mx-link-button defined-before false after download|a|-1||-1
+
+== 6. Links of the section bar with tabindex="-1", of its links, on the component pages
+   of the build at 7183c64d7. A page's own examples add links to two of the lines ==
+3 of 10: 1 pages
+2 of 3: 14 pages
+3 of 4: 12 pages
+2 of 5: 1 pages
+     28 components/
+
+== 7. The site's rows with the whole prototype: just test spec-page snapshot components.node ==
+ Test Files  6 passed (6)
+      Tests  366 passed (366)
+
+== 8. docked-toolbar.mdx's key action (probes/key-action.mjs.txt): the x of four
+   mx-link-icon-buttons in an mx-docked-toolbar, the second with class="key", with
+   "mx-docked-toolbar > .key { margin-inline: auto }" and without it ==
+{"display":"contents","withKey":[20,420,820,1220],"without":[20,420,820,1220]}
