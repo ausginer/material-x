@@ -23,7 +23,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 | Unit | Branch | What it does | After |
 | --- | --- | --- | --- |
 | 1 | `material-x/owner-review-1` | RD-203, except the button group's use of the registry. It repairs #902 | #884, #896, #897 |
-| 2 | `repo/template-include-1` | RD-208 | 1 |
+| 2 | `repo/template-include-1` | RD-208. It repairs #931 | 1 |
 | 3 | `repo/oxlint-plugin-1` | RD-209 properties 1, 3, 4 and 6, with every rule of property 2 written, tested and off | 1 |
 | 4 | `material-x/child-context-1` | RD-204. Turns on the rule on the first argument | 1, 2, 3 |
 | 5 | `contributing/owner-review-rules-1` | [`contributing-text.md`](contributing-text.md), a documentation unit that the owner merges | 2, 4 |
@@ -57,9 +57,29 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 **What changes.** The three parts are the ripple, the notched outline and the live region, in 26 templates and 27 classes. The Explainer's prototype is [`prototypes/html-include/`](prototypes/html-include/html.ts.txt). It has every property of RD-208 except property 4's last error, a comment that isn't a well-formed include, and it doesn't touch the tests.
 
-**Rows owed:** in `vite-custom-element-assets`, an include, a nested one, a file that two templates include, each error of property 4 with the names that it gives, and a rebuild after an included file changes, on the dev server and in watch mode. The tests of the parts go. `macros/tests/builds.node.test.ts` uses a part in its fixture and takes an include or another decorator.
+**Rows owed:** in `vite-custom-element-assets`, an include, a nested one, a file that two templates include, each error of property 4 with the names that it gives, and a rebuild after an included file changes, on the dev server and in watch mode. The tests of the parts go. The rows of `macros/tests/builds.node.test.ts` change as [the next section](#unit-2-an-error-about-a-trait-in-another-module) says.
 
-**Measurement:** the built entries compared byte for byte with the parent commit's (property 6).
+**Documentation:** `.agents/docs/trait-flattener-plugin.md` describes the parts under _What the plugin does_, and loses them, with a row in its change record.
+
+**Measurement:** the built package compared with the parent commit's (property 6). The implementer's trial meets it, as the architect read on 2026-12-22 ([reading](checks/unit-2-built-package.txt), [probe](probes/compare-builds.mjs.txt)). Of 660 built files, no entry's `.js` or `.d.ts` differs. 26 templates differ in the first line's comment alone, and 29 source maps in `sourcesContent` and `mappings` alone. The unit repeats the comparison on its final commit.
+
+### Unit 2: an error about a trait in another module
+
+**Ruled 2026-12-22 by the architect.** This plan said that the fixture of a row in `builds.node.test.ts` "takes an include or another decorator". That was wrong: the row reads the place of a flattener error in another module than the one that is built, which neither gives. The implementer found that only a part's error has such a place, and asked whether the mapping goes with the parts or trait errors start to use it.
+
+**The mapping stays, and an error about a trait of another module uses it.** This repairs a defect, #931, and adds no behaviour that isn't already required: `RD-157` property 9 puts every flattener diagnostic at its place in the file as written. An error about a trait isn't without a place today. It has the trait's offset with the component's id, so Vite's dev server shows `consumer.ts:5:25` for a member at `refused.ts:6:3`.
+
+- **The readings** are in [`checks/trait-place.txt`](checks/trait-place.txt), with the probes for [the builds](probes/trait-place.mjs.txt) and [the dev server](probes/trait-place-dev.mjs.txt). Their third part has a trial edit that gives the error the trait's module. Every message then names the member's place as written, through a macro's expansion and the lowering of `@attribute`, and the plugin's 314 rows pass.
+- **#931 is repaired in this unit,** in the same pull request, so the mapping is never in the source without a user or a witness.
+- **What stays:** `FlattenerError.id`, `place()`, `originalPlace()` and the stored expansions. Which function gives the error its module is the implementer's choice. The trial's edit isn't the required form.
+- **What goes:** every error of the parts, `mayReadDescriptors`, the descriptors' index, and the comments that name a part as the example.
+
+**Rows owed:**
+
+- **The place in the file as written.** The row _"should be at the place in the file as written"_ keeps its title and takes a trait in place of the part, as #931's witness says, with Vite and with tsdown.
+- **The dev server,** #931's property 1.
+- **The lowering alone,** in `packages/vite-traits-plugin/tests/`. #592's three rows go with `parts.node.test.ts`, and a trait takes their place: a refused member after a line with `@attribute` accessors, and one on the same line as an accessor. The mutations m1 and m2 of [#592's report](../part-error-place-1/part-error-place-report.md) each fail a row, and so does leaving out the expansion's mapping.
+- **A module that is read only for what it declares.** The rows of `shape-reader.ts` go, in the builds and on the dev server, because only the parts' check read that module. The rows of `alias-consumer.ts` stay as they are, and are the witness of `RD-157` property 9's first item.
 
 ## Unit 3: the lint plugin
 
