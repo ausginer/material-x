@@ -1,5 +1,5 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   addMapping,
@@ -110,17 +110,26 @@ async function build(dir: string, before: Plugin[] = []): Promise<Failure> {
 }
 
 /** The error that a rolldown build of `consumer.ts` fails with. */
-async function failure(dir: string): Promise<Record<string, unknown>> {
-  return (await build(dir)).errors[0]!;
+async function failure(
+  dir: string,
+  before: Plugin[] = [],
+): Promise<Record<string, unknown>> {
+  return (await build(dir, before)).errors[0]!;
 }
 
 /** The error that Vite's dev server fails to serve `consumer.ts` with. */
-async function served(dir: string): Promise<Record<string, unknown>> {
+async function served(
+  dir: string,
+  before: Plugin[] = [],
+): Promise<Record<string, unknown>> {
   const server = await createServer({
     root: dir,
     configFile: false,
     logLevel: 'silent',
-    plugins: [viteTraitsPlugin()],
+    plugins: [
+      before.map((plugin) => ({ ...plugin, enforce: 'pre' as const })),
+      viteTraitsPlugin(),
+    ],
     server: { middlewareMode: true },
   });
 
@@ -399,6 +408,14 @@ function hostPlaceOf(
   };
 }
 
+/** The code from the mark of a host's code `frame` to the end of its line. */
+function marked(frame: unknown): string {
+  const rows = (frame as string).split('\n');
+  const mark = rows.findIndex((row) => /^ *\|\s*\^$/u.test(row));
+
+  return rows[mark - 1]!.slice(rows[mark]!.indexOf('^'));
+}
+
 /** The component's module with its base in it, `member` being the base's. */
 const OWN_MODULES: ReadonlyArray<
   readonly [string, (member: string) => string]
@@ -452,14 +469,15 @@ describe.each([
       async (___, member, detail) => {
         const text = own(member);
         const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
-        const { line, column, frame } = hostPlaceOf(text, member);
+        const { line, column } = hostPlaceOf(text, member);
+        const error = await fails(dir);
 
-        expect(await fails(dir)).toMatchObject({
+        expect(error).toMatchObject({
           message: `trait-flattener (static-kind): Base.names ${detail}`,
           id: join(dir, 'consumer.ts'),
           loc: { file: join(dir, 'consumer.ts'), line, column },
-          frame: expect.stringContaining(frame) as string,
         });
+        expect(marked(error['frame']).startsWith(member)).toBe(true);
       },
     );
   });
@@ -693,46 +711,6 @@ export class C extends B {}
     ]);
   });
 
-  it('should show the line of the source that the static is in, after a plugin whose map has another source first', async () => {
-    const [[, member]] = REFUSED_STATICS;
-    const text = over(`class Base {\n  ${member}\n}`);
-    const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
-    const banner = '// A banner.\n';
-    const { errors } = await build(dir, [
-      {
-        name: 'banner',
-        transform(code, id) {
-          const map = new GenMapping();
-          setSourceContent(map, 'banner.ts', banner);
-          setSourceContent(map, id, code);
-          addMapping(map, {
-            generated: { line: 1, column: 0 },
-            source: 'banner.ts',
-            original: { line: 1, column: 0 },
-          });
-          for (const [index, { length }] of code.split('\n').entries()) {
-            for (let column = 0; column <= length; column += 1) {
-              addMapping(map, {
-                generated: { line: index + 2, column },
-                source: id,
-                original: { line: index + 1, column },
-              });
-            }
-          }
-
-          return { code: `${banner}${code}`, map: toEncodedMap(map) as never };
-        },
-      },
-    ]);
-    const { pos, line, column, frame } = hostPlaceOf(text, member);
-
-    expect(errors[0]).toMatchObject({
-      pos,
-      loc: { line, column },
-      frame: expect.stringContaining(frame) as string,
-    });
-  });
-
   it('should have the file and no position after a plugin that gives no map of its change', async () => {
     const [[, member]] = REFUSED_STATICS;
     const dir = await directory({
@@ -750,4 +728,180 @@ export class C extends B {}
       errors[0]!['frame'],
     ]).toEqual([join(dir, 'consumer.ts'), undefined, undefined, undefined]);
   });
+});
+
+/** Maps each character of `code`, from line `to` on, to `source` from `from` on. */
+function mapLines(
+  map: GenMapping,
+  code: string,
+  to: number,
+  source: string,
+  from: number,
+): void {
+  for (const [index, { length }] of code.split('\n').entries()) {
+    for (let column = 0; column <= length; column += 1) {
+      addMapping(map, {
+        generated: { line: to + index, column },
+        source,
+        original: { line: from + index, column },
+      });
+    }
+  }
+}
+
+const BANNER = '// A banner.\n';
+
+/** The map as a plugin gives it, with its texts or without them. */
+function given(map: GenMapping, texts: boolean): never {
+  const { sourcesContent, ...rest } = toEncodedMap(map);
+
+  return (texts ? { ...rest, sourcesContent } : rest) as never;
+}
+
+/** Adds a line before the component, and gives the `map` of the change. */
+const adding = (
+  map: (code: string, id: string) => Readonly<{ map?: null }>,
+): Plugin => ({
+  name: 'adding',
+  transform: (code, id) =>
+    id.endsWith('/consumer.ts')
+      ? { code: `${BANNER}${code}`, ...map(code, id) }
+      : null,
+});
+
+const WITHOUT_TEXT = adding((code, id) => {
+  const map = new GenMapping();
+  mapLines(map, code, 2, id, 1);
+
+  return { map: given(map, false) };
+});
+
+/** The lines of `partial.ts` before the component's text in it. */
+const PARTIAL = '// Partial.\n'.repeat(100);
+
+/**
+ * Adds a line from `partial.ts` before the component, with a map that names
+ * `partial.ts` first. The component's text is from `source`: its own module, by
+ * a name that the map gives, or `partial.ts`, 100 lines down.
+ */
+const twoSources = (source: string, texts = true): Plugin => ({
+  name: 'two-sources',
+  transform(code, id) {
+    if (!id.endsWith('/consumer.ts')) {
+      return null;
+    }
+    const partial = join(dirname(id), 'partial.ts');
+    const other = source === 'partial.ts';
+    const own = source === 'id' ? id : 'consumer.ts';
+    const map = new GenMapping();
+    setSourceContent(map, partial, `${PARTIAL}${code}`);
+    setSourceContent(map, own, code);
+    mapLines(map, '', 1, partial, 1);
+    mapLines(map, code, 2, other ? partial : own, other ? 101 : 1);
+
+    return { code: `${BANNER}${code}`, map: given(map, texts) };
+  },
+});
+
+describe("the place in the component's module after a plugin whose map has another form (#942)", () => {
+  const [[, MEMBER, DETAIL]] = REFUSED_STATICS;
+  const MESSAGE = `trait-flattener (static-kind): Base.names ${DETAIL}`;
+
+  describe.each(OWN_MODULES)('on the dev server, for %s', (_, own) => {
+    it.each([
+      ['a map with no text', [WITHOUT_TEXT]],
+      ['two maps with no text', [WITHOUT_TEXT, WITHOUT_TEXT]],
+    ])(
+      "should have the static's place as written and mark the static, after %s",
+      async (__, before) => {
+        const text = own(MEMBER);
+        const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+        const { line, column } = hostPlaceOf(text, MEMBER);
+        const { loc, frame } = await served(dir, before);
+
+        expect(loc).toEqual({ file: join(dir, 'consumer.ts'), line, column });
+        expect(marked(frame).startsWith(MEMBER)).toBe(true);
+      },
+    );
+
+    it.each([
+      ['no map', adding(() => ({}))],
+      ['map: null', adding(() => ({ map: null }))],
+    ])('should mark the static, after a plugin with %s', async (__, plugin) => {
+      const dir = await directory({
+        'named.ts': NAMED,
+        'consumer.ts': own(MEMBER),
+      });
+      const { frame } = await served(dir, [plugin]);
+
+      expect(marked(frame).startsWith(MEMBER)).toBe(true);
+    });
+  });
+
+  it.each([
+    ['a build', 'its id', failure, 'id'],
+    ['a build', 'its name', failure, 'consumer.ts'],
+    ['the dev server', 'its id', served, 'id'],
+  ] as const)(
+    'should be at the static in its own source in %s, when the map names another source first and the module by %s',
+    async (_, __, fails, source) => {
+      const text = over(`class Base {\n  ${MEMBER}\n}`);
+      const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+      const { line, column } = hostPlaceOf(text, MEMBER);
+      const error = await fails(dir, [twoSources(source)]);
+
+      expect(error).toMatchObject({
+        message: MESSAGE,
+        loc: { file: join(dir, 'consumer.ts'), line, column },
+      });
+      expect(marked(error['frame']).startsWith(MEMBER)).toBe(true);
+    },
+  );
+
+  it('should be at the static in a build with no frame, when the map names another source first and has no text', async () => {
+    const text = over(`class Base {\n  ${MEMBER}\n}`);
+    const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+    const { line, column } = hostPlaceOf(text, MEMBER);
+    const error = await failure(dir, [twoSources('id', false)]);
+
+    expect([error['message'], error['loc'], error['frame']]).toEqual([
+      MESSAGE,
+      { file: join(dir, 'consumer.ts'), line, column },
+      undefined,
+    ]);
+  });
+
+  it.each([
+    ['its text', true],
+    ['no text', false],
+  ])(
+    'should name the other source that the static is in, when the map has %s',
+    async (_, texts) => {
+      const text = over(`class Base {\n  ${MEMBER}\n}`);
+      const partial = `${PARTIAL}${text}`;
+      const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+      const { line, column } = hostPlaceOf(partial, MEMBER);
+      const before = [twoSources('partial.ts', texts)];
+      const built = await failure(dir, before);
+      const error = await served(dir, before);
+
+      expect([
+        built['message'],
+        built['pos'],
+        built['loc'],
+        built['frame'],
+      ]).toEqual([
+        `${MESSAGE}, at ${placeOf(dir, partial, MEMBER, 'partial.ts')}`,
+        undefined,
+        undefined,
+        undefined,
+      ]);
+      expect(error['loc']).toEqual({
+        file: join(dir, 'partial.ts'),
+        line,
+        column,
+      });
+      expect(marked(error['frame']).startsWith(MEMBER)).toBe(true);
+    },
+  );
 });

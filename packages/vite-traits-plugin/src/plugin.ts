@@ -4,6 +4,7 @@ import {
   type SourceMapPayload,
   type SourceMapping,
 } from 'node:module';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   RolldownMagicString,
@@ -234,25 +235,25 @@ function offsetOf(text: string, line: number, column: number): number {
 
 /** The lines of `text` around a place from 0, with a mark under the place. */
 function codeFrame(text: string, line: number, column: number): string {
+  const all = text.split(/\r?\n/u);
   const first = Math.max(0, line - 2);
-  const lines = text.split(/\r?\n/u).slice(first, line + 3);
+  const lines = all.slice(first, line + 3);
   const width = String(first + lines.length).length;
   const rows = lines.map(
     (source, index) =>
       `${String(first + index + 1).padStart(width)} | ${source}`,
   );
   // The spaces keep each tab, so the mark is under the place at any tab width.
-  const indent = text
-    .split('\n')
-    [line]!.slice(0, column)
-    .replaceAll(/\S/gu, ' ');
+  const indent = all[line]!.slice(0, column).replaceAll(/\S/gu, ' ');
   rows.splice(line - first + 1, 0, `${' '.repeat(width)} | ${indent}^`);
 
   return rows.join('\n');
 }
 
-/** What a host reads a diagnostic's place from, in the module it transforms. */
-type HostPlace = Readonly<{
+/** What a host is given of a diagnostic in the module that it transforms. */
+type HostDiagnostic = Readonly<{
+  message: string;
+  id: string;
   pos?: number;
   /** The line from 1 and the column from 0, as Rollup counts them. */
   loc?: { file: string; line: number; column: number };
@@ -260,50 +261,61 @@ type HostPlace = Readonly<{
 }>;
 
 /**
- * The place, in module `id` as written, of offset `pos` of `code`, the text
- * that `context`'s transform got. The host's source map covers every plugin
- * that changed the text before. It has nothing for the place after a plugin
- * that gave no map, and then the diagnostic has no position.
+ * The diagnostic at offset `pos` of `code`, the text of module `id` that
+ * `context`'s transform got, with its place as written.
  *
- * Vite's dev server maps a `loc` back itself, and reads a `pos` as an offset
- * of `code`. So it gets the `loc` in `code`, and no `pos`.
+ * Vite's dev server maps the place of an offset back itself, and makes the
+ * frame from `code`. In a build, the host's source map gives the place. It
+ * covers every plugin that changed the text before, and has nothing for the
+ * place after a plugin that gave no map. The diagnostic then has no position.
  */
-function hostPlace(
+function hostDiagnostic(
   context: TransformPluginContext,
   kind: BuildKind,
   id: string,
   code: string,
-  pos: number,
-): HostPlace {
+  { code: name, message, pos }: FlattenerError | FlattenerWarning,
+): HostDiagnostic {
+  const diagnostic = { message: diagnosticText(name, message), id };
+  if (pos === undefined || kind === 'serve') {
+    return { ...diagnostic, pos };
+  }
   const map = context.getCombinedSourcemap();
-  const [line, column] = placeIn(code, pos);
   const { originalSource, originalLine, originalColumn } = new SourceMap(
     map as unknown as SourceMapPayload,
-  ).findEntry(line, column) as Partial<SourceMapping>;
+  ).findEntry(...placeIn(code, pos)) as Partial<SourceMapping>;
   if (
     originalSource === undefined ||
     originalLine === undefined ||
     originalColumn === undefined
   ) {
-    return {};
+    return diagnostic;
   }
-  // A plugin may give a map without the text.
-  const { sourcesContent } = map as {
-    sourcesContent?: ReadonlyArray<string | null>;
-  };
-  const text = sourcesContent?.[map.sources.indexOf(originalSource)];
-  const frame =
-    text == null ? undefined : codeFrame(text, originalLine, originalColumn);
+  // A map with several sources can put the place in another one. Rolldown
+  // prints a `loc` after the module's own file, so the message names the place.
+  if (originalSource !== id) {
+    const file = resolve(dirname(id), originalSource);
+    if (file !== id) {
+      return {
+        message: diagnosticText(
+          name,
+          `${message}, at ${file}:${originalLine + 1}:${originalColumn + 1}`,
+        ),
+        id,
+      };
+    }
+  }
+  const loc = { file: id, line: originalLine + 1, column: originalColumn };
+  const text = map.sourcesContent[map.sources.indexOf(originalSource)];
 
-  return kind === 'serve'
-    ? { loc: { file: id, line: line + 1, column }, frame }
+  // A map with several sources may come without the module's text.
+  return text === undefined
+    ? { ...diagnostic, loc }
     : {
-        pos:
-          text == null
-            ? undefined
-            : offsetOf(text, originalLine, originalColumn),
-        loc: { file: id, line: originalLine + 1, column: originalColumn },
-        frame,
+        ...diagnostic,
+        pos: offsetOf(text, originalLine, originalColumn),
+        loc,
+        frame: codeFrame(text, originalLine, originalColumn),
       };
 }
 
@@ -577,18 +589,6 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   // The expansion of `@ydinjs/macros`, when the build has it.
   let macros: MacrosApi | undefined;
 
-  /** What the host is given of a diagnostic, with its place as written. */
-  const diagnostic = (
-    context: TransformPluginContext,
-    id: string,
-    code: string,
-    { code: name, message, pos }: FlattenerError | FlattenerWarning,
-  ): HostPlace & Readonly<{ message: string; id: string }> => ({
-    message: diagnosticText(name, message),
-    id,
-    ...(pos === undefined ? {} : hostPlace(context, kind, id, code, pos)),
-  });
-
   const report = (
     context: TransformPluginContext,
     id: string,
@@ -596,7 +596,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     error: unknown,
   ): never => {
     if (error instanceof FlattenerError) {
-      return context.error(diagnostic(context, id, code, error));
+      return context.error(hostDiagnostic(context, kind, id, code, error));
     }
     throw error;
   };
@@ -704,7 +704,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           this.addWatchFile(dependency);
         }
         for (const warning of result.warnings) {
-          this.warn(diagnostic(this, cleanId, code, warning));
+          this.warn(hostDiagnostic(this, kind, cleanId, code, warning));
         }
 
         return result.magic
