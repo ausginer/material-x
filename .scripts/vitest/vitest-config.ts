@@ -290,6 +290,22 @@ function createEngineProvider(
     return webdriverio();
   }
 
+  if (engine === 'firefox') {
+    return playwright({
+      contextOptions: { deviceScaleFactor: 1 },
+      launchOptions: {
+        // Vitest turns this preference on, and its page adds an import map each
+        // time it opens. Firefox before 162 then resets its preloaded modules,
+        // and an assertion crashes the page when one of them is already linked,
+        // which depends on the order in which the modules arrive. With the
+        // preference off, Vitest mocks modules through Playwright's request
+        // interception. Remove the setting when Playwright's Firefox is 162 or
+        // later.
+        firefoxUserPrefs: { 'dom.multiple_import_maps.enabled': false },
+      },
+    });
+  }
+
   return playwright({ contextOptions: { deviceScaleFactor: 1 } });
 }
 

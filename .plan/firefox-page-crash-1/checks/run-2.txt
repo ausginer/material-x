@@ -1,0 +1,73 @@
+Run 2 of 3: https://github.com/ausginer/material-x/actions/runs/51059177493, job 157650717189, 2026-12-22, on 1179c24e4.
+Three lanes at the same time: open-1 and open-2 run open-loop.sh, rounds of 1000 openings of Vitest's page with no test (open-pages.ts); history runs loop.sh with PROBE_HISTORY=1, the suite's Firefox projects and then 100 pairs of shipped/firefox and consumer/firefox.
+The lines of the log's Loop step.
+
+12:38:04 image=ubuntu24 20261129.29.1
+12:38:04 processor=INTEL(R) XEON(R) PLATINUM 8573C, 4 processors
+12:47:52 12:47:52 open-1 round 1: exit 0, OPENED 1000 no crash; in all 1000 openings, 0 crashes; 12274 MB available
+12:48:26 12:48:26 open-2 round 1: exit 0, OPENED 1000 no crash; in all 1000 openings, 0 crashes; 12087 MB available
+12:57:50 12:57:50 open-1 round 2: exit 0, OPENED 1000 no crash; in all 2000 openings, 0 crashes; 12172 MB available
+12:58:22 12:58:22 open-2 round 2: exit 0, OPENED 1000 no crash; in all 2000 openings, 0 crashes; 12195 MB available
+13:04:29 crash, url http://127.0.0.1:23317/__vitest_test__/?sessionId=c1c6b267-75db-4c53-a346-ce06706ae165, crash at 481 ms; in all 2603 openings, 1 crashes; 12320 MB available
+13:07:33 13:07:33 open-1 round 3: exit 0, OPENED 1000 no crash; in all 3000 openings, 0 crashes; 12282 MB available
+13:14:29 13:14:29 open-2 round 4: exit 0, OPENED 1000 no crash; in all 3603 openings, 1 crashes; 10800 MB available
+13:18:16 13:18:16 open-1 round 4: exit 0, OPENED 1000 no crash; in all 4000 openings, 0 crashes; 9293 MB available
+13:25:19 13:25:19 history round 1: exit 0, 304 changes, 0 crashes; in all 304 changes, 0 crashes; 13138 MB available
+13:25:37 13:25:37 open-2 round 5: exit 0, OPENED 1000 no crash; in all 4603 openings, 1 crashes; 13094 MB available
+13:28:50 13:28:50 open-1 round 5: exit 0, OPENED 1000 no crash; in all 5000 openings, 0 crashes; 12630 MB available
+13:35:25 13:35:25 open-2 round 6: exit 0, OPENED 1000 no crash; in all 5603 openings, 1 crashes; 12234 MB available
+13:38:50 13:38:50 open-1 round 6: exit 0, OPENED 1000 no crash; in all 6000 openings, 0 crashes; 11898 MB available
+13:45:26 13:45:26 open-2 round 7: exit 0, OPENED 1000 no crash; in all 6603 openings, 1 crashes; 12368 MB available
+13:48:46 13:48:46 open-1 round 7: exit 0, OPENED 1000 no crash; in all 7000 openings, 0 crashes; 12504 MB available
+13:55:10 13:55:10 open-2 round 8: exit 0, OPENED 1000 no crash; in all 7603 openings, 1 crashes; 12431 MB available
+13:56:28 crash, url http://127.0.0.1:23318/__vitest_test__/?sessionId=d9f9cdc6-6776-4735-97d8-69ae54495023, crash at 492 ms; in all 7719 openings, 2 crashes; 11739 MB available
+13:58:48 13:58:48 open-1 round 8: exit 0, OPENED 1000 no crash; in all 8000 openings, 0 crashes; 11778 MB available
+14:05:06 crash, url http://127.0.0.1:23318/__vitest_test__/?sessionId=26ee8c78-56a1-4c6d-be56-2eea31ba38f9, crash at 595 ms; in all 8517 openings, 3 crashes; 10761 MB available
+14:05:08 RESULT lane=open-2 rounds=10 openings=8517 crashes=3 failed=0
+14:08:16 14:08:16 open-1 round 9: exit 0, OPENED 1000 no crash; in all 9000 openings, 0 crashes; 11532 MB available
+14:08:16 RESULT lane=open-1 rounds=9 openings=9000 crashes=0 failed=0
+14:09:38 14:09:38 history round 2: exit 0, 304 changes, 0 crashes; in all 608 changes, 0 crashes; 14680 MB available
+14:09:38 RESULT lane=history rounds=2 changes=608 crashes=0 failed=0
+
+The kernel's lines about a fault:
+
+[ 1667.236845] Web Content[138274]: segfault at 0 ip 00007f70d2ea0be4 sp 00007fff62ef4b40 error 6 in libxul.so[869fbe4,7f70cdbfc000+79ca000] likely on CPU 1 (core 0, socket 0)
+[ 4786.411218] Web Content[404918]: segfault at 0 ip 00007fd5b52a0be4 sp 00007ffcf42a6d30 error 6 in libxul.so[869fbe4,7fd5afffc000+79ca000] likely on CPU 0 (core 0, socket 0)
+[ 5304.427926] Web Content[449036]: segfault at 0 ip 00007fc3710a0be4 sp 00007ffdef8ddfe0 error 6 in libxul.so[869fbe4,7fc36bdfc000+79ca000] likely on CPU 2 (core 1, socket 0)
+
+Its lines about memory that ran out: 0
+
+Firefox's own reason, gMozCrashReason, in the three cores:
+
+reason: MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))
+reason: MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))
+reason: MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))
+
+The register that has the source line, rcx: 0x1e3, which is 483.
+
+The first frames of the first core, as offsets in libxul.so. Playwright's build has no symbols. The first 23 frames are the same in the three cores.
+
+#0 libxul.so+0x869fbe4
+#1 libxul.so+0x3f2cc04
+#2 libxul.so+0x3f33942
+#3 libxul.so+0x3f33adf
+#4 libxul.so+0x6f2c376
+#5 libxul.so+0x6f237e7
+#6 libxul.so+0x6f235d4
+#7 libxul.so+0x6f23198
+#8 libxul.so+0x5e2fa01
+#9 libxul.so+0x4d83c82
+#10 libxul.so+0x4d86b18
+#11 libxul.so+0x4d84e75
+#12 libxul.so+0x5716075
+#13 libxul.so+0x57decb1
+#14 libxul.so+0x84f3cd7
+#15 libxul.so+0x84fda96
+#16 libxul.so+0x84f3a4f
+#17 libxul.so+0x84f3f39
+#18 libxul.so+0x84f444b
+#19 libxul.so+0x7e220fb
+#20 libxul.so+0x7e224fd
+#21 libxul.so+0x3d7c492
+#22 libxul.so+0x3d7aaf6
+#23 libxul.so+0x5ca3ed7
