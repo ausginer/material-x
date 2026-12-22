@@ -1,0 +1,70 @@
+probes/no-source-map.ts.txt, rolldown 1.3.2, Vite 8.4.0-beta.1, Node 26.13.1, 2026-12-22
+A loc's column counts from 0.
+
+### The plugin of 475123482 (#962)
+
+# the flattener's error, written at 7:3
+## no plugin before
+  rolldown: 7:2, frame: 7 |   static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: 7:2, frame: 7 |   static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 7:2, frame: 7 |   static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map omitted, the text unchanged
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 7:2, frame: 7 |   static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map omitted
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 10:2, frame: 10 | export class C extends B {} — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map: null
+  rolldown: 10:2, frame: 10 |   static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: 10:2, frame: 10 |   static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 10:2, frame: 10 | export class C extends B {} — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map: { mappings: '' }
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 10:2, frame: 10 | export class C extends B {} — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+# the host's own parse error, written at 7:18
+## no plugin before
+  rolldown: 7:17, frame: 7:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:7:18 ]
+  vite build: 7:17, frame: 7:   static names = ; — [builtin:vite-transform] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:7:18 ]
+  dev: 7:17, frame: 7:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:7:18 ]
+## map omitted, the text unchanged
+  rolldown: 7:17, frame: 7:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:7:18 ]
+  vite build: 7:17, frame: 7:   static names = ; — [builtin:vite-transform] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:7:18 ]
+  dev: 7:17, frame: 7:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:7:18 ]
+## map omitted
+  rolldown: 10:17, frame: 10:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+  vite build: 10:17, frame: 10:   static names = ; — [builtin:vite-transform] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+  dev: 10:17, frame: 10:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+## map: null
+  rolldown: 10:17, frame: 10:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+  vite build: 10:17, frame: 10:   static names = ; — [builtin:vite-transform] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+  dev: 10:17, frame: 10:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+## map: { mappings: '' }
+  rolldown: 10:17, frame: 10:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+  vite build: 10:17, frame: 10:   static names = ; — [builtin:vite-transform] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+  dev: 10:17, frame: 10:   static names = ; — [PARSE_ERROR] Unexpected token ╭─[ gen-3GyWEI/consumer.ts:10:18 ]
+### The plugin of 4e7c1928b (#962 before its repair), the flattener's error
+
+# the flattener's error, written at 7:3
+## no plugin before
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 7:2, frame: 7  |    static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map omitted, the text unchanged
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 7:2, frame: 7  |    static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map omitted
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 10:2, frame: 10 |    static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map: null
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 10:2, frame: 10 |    static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## map: { mappings: '' }
+  rolldown: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  vite build: no position — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev: 10:2, frame: 10 |    static readonly names: readonly ['a'] = ['a']; — trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
