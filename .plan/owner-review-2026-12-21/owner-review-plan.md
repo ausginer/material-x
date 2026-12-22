@@ -130,7 +130,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 ## Unit 5: the rules
 
-It applies [`contributing-text.md`](contributing-text.md) to `CONTRIBUTING.md` as `main` has it, with its Change record rows.
+It applies [`contributing-text.md`](contributing-text.md) to `CONTRIBUTING.md` as `main` has it, with its Change record rows. It also changes the one sentence of `.agents/docs/attribute-vs-state-styling.md` that let a parent write a child's states.
 
 ## Unit 6: the select, the dialog and the shared hooks
 
@@ -156,6 +156,8 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 **The manifest.** The analyzer reads a class's own `observedAttributes`. A plugin beside `TYPE_ONLY_EXPORTS` in `cem.config.ts` removes the `aria-*` names in the `moduleLinkPhase`. The Explainer's trial of it kept the `@attr` names. Unit 8 adds `hidden`.
 
 **Rows owed:** `aria-label`, `aria-labelledby` and `aria-describedby` set and then removed on a rendered select, each read on the element that takes the name; the same change while the select is disconnected, read before it connects again; no `aria-*` attribute in `custom-elements.json`; core's browser test of `useFormStateRestore`. The `traits-baseline` snapshot changes by the added names alone.
+
+**A test title** (added 2026-12-22): in `packages/material-x/tests/parent-child.node.test.ts`, `describe('no context links a parent and its children')` becomes `describe('no child looks its parent up through a context')`. Every link is a `ChildContext` now, and the row excludes only core's former `useContext` and its emitter. The row itself doesn't change.
 
 ## Unit 7: the other components
 

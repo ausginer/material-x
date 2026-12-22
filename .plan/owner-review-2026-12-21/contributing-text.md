@@ -14,7 +14,7 @@ The text of unit 5, a documentation unit with its own branch and pull request, w
 
 - **A custom element's constructor finds its elements and connects hooks.** A behavior that has state of its own, or several listeners, is a hook. The hook takes the behavior whole, with its state in its local variables and its handlers as closures over them. It takes the host and the elements, and returns only what its caller uses. A value that several hooks share stays in the constructor. Record: `repo:RD-205`.
 - **A constructor doesn't call `use`.** Each lifecycle callback is in a named hook. When the callback is all there is, a hook of `@ydinjs/core` such as `useConnected` or `useFormReset` takes it. An exception states its reason where it is.
-- **Each hook is a file of its own** in the `hooks/` folder beside its component, such as `select/hooks/useListbox.ts`. A hook that a second component uses is in `core/utils/`. Such a hook is a semantic boundary, so §2.1 doesn't inline it, though it has one call site.
+- **Each hook is a file of its own** in the `hooks/` folder beside its component, such as `select/hooks/useListbox.ts`. A hook that components of one folder share stays in that folder's `hooks/`, such as `tooltip/hooks/useTooltipBehavior.ts`, and one that components of different folders use is in `core/utils/`. Each hook is a semantic boundary, so §2.1 doesn't inline it, even when it has one call site.
 - **A `#private` field, method or accessor exists only for a member outside the constructor that reads it:** a public getter, setter or method, such as `TextFieldCore`'s `value`, or a package-internal accessor in a static block, such as `TextFieldCore`'s `input`. Record: `repo:RD-128`.
 
 ## _Component encapsulation_: added at the end of the list
@@ -23,7 +23,11 @@ The text of unit 5, a documentation unit with its own branch and pull request, w
 - **A `MutationObserver` observes a shadow tree only.** A component doesn't observe another component of the package, which reports its own changes to its parent. Another observer is an exception that states its reason where it is, and is allowed only where nothing on the other side can report: the text of the component's own slot, an open set of the host's attributes, or an element of the page that isn't a component's child. Record: `repo:RD-207`.
 - **A component calls `internals` only on its own host,** and a hook only on the host that it was given, which it names `host`. A page and another component see a component's states through `:state()`. Record: `repo:RD-204`.
 
-## _Parent and child components_: replaces the second bullet, the fifth and the sixth
+## _Parent and child components_: replaces the second bullet, the fifth and the sixth, and sentences of the first paragraph, the third bullet, the fourth and the last paragraph
+
+The first paragraph, up to its last sentence, which stays:
+
+A parent component finds its own children among the elements assigned to its slots and gives them values through their link, a `ChildContext`. A child names no parent, looks up none and asks none for anything, so a `ChildContext` isn't a context in which a child finds its parent. No module maps a child to its parent or a parent to its children.
 
 The second bullet, on the way into a child:
 
@@ -37,7 +41,11 @@ The sixth, on what a child tells:
 
 - A child tells its parent something by an event on its own host, or by the link's one callback for a change.
 
-In the third bullet, _"A parent joins a child through the child's accessor and registers its release there, and the accessor first runs the release"_ becomes _"A parent joins a child through their link and registers its release there, and the link first runs the release"_. In the fourth, _"loses the parent's states, values and registrations"_ becomes _"loses every value that the parent gave and the parent's registrations"_.
+In the third bullet, _"A parent joins a child through the child's accessor and registers its release there, and the accessor first runs the release"_ becomes _"A parent joins a child through their link and registers its release there, and the link first runs the release"_, and _"only that parent writes to the child"_ becomes _"only that parent gives it values"_. In the fourth, _"loses the parent's states, values and registrations"_ becomes _"loses every value that the parent gave and the parent's registrations"_.
+
+The last paragraph, which gains its last two sentences and the record:
+
+The rule covers only that link. A map from an element to its own parts, such as an item's inner control, isn't a parent–child link. Neither is `menuItemLabels`, through which `mx-menu` reads its items' labels: the menu holds no item and gives it no value. It is the only such accessor, and any other question to a child about what it doesn't show a page is a method of the child's `ChildContext`. Record: `repo:RD-204`.
 
 ## _Shadow tree structure_: added after the bullet _A component's template holds every element_
 
@@ -52,8 +60,18 @@ The date is the day of the unit's commit.
 | Part I, Shape | **Changed:** at the owner's direction in his review of 2026-12-21, a new local variable holds a call's or a getter's result or the state of something that is written later, a kept one of the last two has a comment, a found element is assigned straight to its private field, and a parameter is destructured in the parameter. The section let a variable stay also when it narrows a type, and asked for no comment. Record: `repo:RD-206` |
 | Part I, Class encapsulation | **Changed:** at the owner's direction, a constructor finds its elements and connects hooks, calls no `use`, and each hook is a file of its own. The section kept the element's state in the constructor's local variables, with its handlers as closures over them. Record: `repo:RD-205` |
 | Part I, Component encapsulation | **Added:** at the owner's direction, a component follows its own known attributes through `observedAttributes`, a `MutationObserver` observes a shadow tree only, with exceptions that state their reasons, and a component calls `internals` only on its own host. No document stated them before. Record: `repo:RD-207`, `repo:RD-204` |
-| Part I, Parent and child components | **Changed:** at the owner's direction, a parent gives its children values through one protocol, `ChildContext`, and the child alone writes its states. The section let a parent write a custom state on the child's internals, under a name that the child never writes, through an accessor of its own for each link, and let it observe a child's attributes. Record: `repo:RD-204`, `repo:RD-207` |
+| Part I, Parent and child components | **Changed:** at the owner's direction, a parent gives its children values through one protocol, `ChildContext`, and the child alone writes its states. The section let a parent write a custom state on the child's internals, under a name that the child never writes, through an accessor of its own for each link, and let it observe a child's attributes. It also said that no context links the two, which meant a context in which the child looks its parent up. Record: `repo:RD-204`, `repo:RD-207` |
 | Part I, Shadow tree structure | **Added:** a template includes a shared part with an include comment. No document stated how a template takes a part. Record: `repo:RD-208` |
+
+## What changed on 2026-12-22
+
+**By the architect,** on the three places that the implementer returned after he applied this text at `3a706691f`. The parts above are the text as it is now.
+
+- **The first paragraph and the third bullet** weren't in this text, and `main`'s words stayed: _"updates them itself"_, _"No context links them"_ and _"only that parent writes to the child"_. The first two are the owner's rule of 2026-12-05 against a context in which the child looks its parent up ([`repo:RD-125`](../decisions/RD-125.md) property 5). It stands, and the paragraph now says it of `ChildContext` ([`repo:RD-204`](../decisions/RD-204.md) property 5).
+- **`menuItemLabels`** wasn't named. `RD-204` property 10 already keeps it, and the last paragraph now says so. At `55f1570bb` it is the only accessor to a child outside a `ChildContext`.
+- **The place of a shared hook.** The text said _"A hook that a second component uses is in `core/utils/`. Such a hook is a semantic boundary, so §2.1 doesn't inline it, though it has one call site."_ [`repo:RD-205`](../decisions/RD-205.md) property 4 is amended with it.
+
+Two other places repeated a replaced rule. `.agents/docs/attribute-vs-state-styling.md` changes in this unit. The `describe` title in `parent-child.node.test.ts` changes in [unit 6](owner-review-plan.md#unit-6-the-select-the-dialog-and-the-shared-hooks), because this unit changes documentation alone.
 
 ## Not in `CONTRIBUTING.md`
 
