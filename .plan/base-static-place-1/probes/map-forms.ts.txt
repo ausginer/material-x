@@ -51,6 +51,7 @@ const FORMS: Record<string, (code: string) => any> = {
   'V  two sources, no texts': (c) => two(c, { sourcesContent: undefined }),
   'V  two sources, both texts null': (c) => two(c, { sourcesContent: [null, null] }),
   'V  two sources, the name of the module null': (c) => two(c, { sources: [other, null] }),
+  'V  two sources, the module by its name in its directory': (c) => two(c, { sources: ['other.tpl', 'consumer.ts'] }),
   'V  two sources, the module as a file: URL': (c) => two(c, { sources: [other, pathToFileURL(file).href] }),
   'V  two sources, the names under a sourceRoot': (c) => two(c, { sourceRoot: root, sources: ['other.tpl', 'consumer.ts'] }),
   'V  two sources, the names under a sourceRoot of another directory': (c) => two(c, { sourceRoot: '..', sources: [root.split('/').at(-1) + '/other.tpl', root.split('/').at(-1) + '/consumer.ts'] }),

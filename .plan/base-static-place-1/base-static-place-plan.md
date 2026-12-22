@@ -166,7 +166,7 @@ The second and the third follow from #942 property 5, whose first sentence says 
 
 **Why one rule, and not one more form.** The code for a `file:` URL, a `sourceRoot` and a relative name served maps that no known plugin gives for a module that the flattener reads, and it broke a module that needs no map of a plugin at all. Each repair so far added forms, and each brought the next finding. The rule asks one question, whether the host's map has this module's text with this place, and needs no other name.
 
-**What it gives up,** in a build: the line after a map with no text for the module, the position after a `transform`'s map of several sources that names the module by a relative path, a `file:` URL or a name under a `sourceRoot`, and the name of another source. The discussion and #942's amendment 5 don't name the relative path, which the code's rows showed ([the reading](checks/map-forms.txt) has the names, and [the repair's](checks/recheck-3-repair.txt) has the result). #942 property 5's _"In every other case"_ covers it. A build had none of these at `6a73c437c`. A report with no position is incomplete, and doesn't mislead.
+**What it gives up,** in a build: the line after a map with no text for the module, the position after a `transform`'s map of several sources that names the module by a relative path, a `file:` URL or a name under a `sourceRoot`, and the name of another source. The discussion and #942's amendment 5 don't name the relative path, which the code's rows showed ([reading](checks/recheck-3-repair.txt)). #942 property 5's _"In every other case"_ covers it. A build had none of these at `6a73c437c`. A report with no position is incomplete, and doesn't mislead.
 
 **What the plan said before:**
 
