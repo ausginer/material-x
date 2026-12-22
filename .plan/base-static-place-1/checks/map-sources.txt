@@ -29,3 +29,20 @@ two sources, no text, the other first | rolldown | ["<r>/src/partial.js","<r>/sr
 two sources, no text, the other first | dev | ["<r>/src/partial.js","<r>/src/m.js"]  | content absent | entry "<r>/src/partial.js" 11 0
 file url | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 file url | dev | ["file://<r>/src/m.js"]  | content absent | entry "file://<r>/src/m.js" 1 13
+
+# probes/map-texts.ts.txt. Two sources in a build, by whether the map has their texts, whether another
+# plugin with a map follows, and the order: i is the module, p is partial.js.
+# The combined map's sources, and their texts.
+
+ip texts true twice false ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n","PARTIAL"]
+ip texts true twice true ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n","PARTIAL"]
+ip texts false twice false ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+ip texts false twice true ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+ip texts null twice false ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+ip texts null twice true ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts true twice false ["<r>/partial.js","<r>/m.js"] ["PARTIAL","export const a = 1;\nexport const MARK = 2;\n"]
+pi texts true twice true ["<r>/partial.js","<r>/m.js"] ["PARTIAL","export const a = 1;\nexport const MARK = 2;\n"]
+pi texts false twice false ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts false twice true ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts null twice false ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts null twice true ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
