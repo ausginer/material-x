@@ -1,7 +1,13 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rolldown } from 'rolldown';
+import {
+  addMapping,
+  GenMapping,
+  setSourceContent,
+  toEncodedMap,
+} from '@jridgewell/gen-mapping';
+import { rolldown, type Plugin, type RolldownLog } from 'rolldown';
 import { createServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { viteTraitsPlugin } from '../src/plugin.ts';
@@ -80,21 +86,32 @@ function placeOf(
   return `${join(dir, file)}:${lines.length}:${lines.at(-1)!.length + 1}`;
 }
 
-/** The error that a rolldown build of `consumer.ts` fails with. */
-async function failure(dir: string): Promise<Record<string, unknown>> {
+/** What a rolldown build of `consumer.ts` prints, with its errors. */
+type Failure = Readonly<{
+  message: string;
+  errors: ReadonlyArray<Record<string, unknown>>;
+}>;
+
+/** What a rolldown build of `consumer.ts` fails with, `before` coming first. */
+async function build(dir: string, before: Plugin[] = []): Promise<Failure> {
   try {
     const bundle = await rolldown({
       input: join(dir, 'consumer.ts'),
-      plugins: viteTraitsPlugin(),
+      plugins: [before, viteTraitsPlugin()],
       external: [/^@ydinjs\//u],
       logLevel: 'silent',
     });
     await bundle.generate({});
   } catch (error) {
-    return (error as { errors: Array<Record<string, unknown>> }).errors[0]!;
+    return error as Failure;
   }
 
   throw new Error('the build succeeded');
+}
+
+/** The error that a rolldown build of `consumer.ts` fails with. */
+async function failure(dir: string): Promise<Record<string, unknown>> {
+  return (await build(dir)).errors[0]!;
 }
 
 /** The error that Vite's dev server fails to serve `consumer.ts` with. */
@@ -361,6 +378,51 @@ ${'// A comment.\n'.repeat(40)}`;
 
 const IMPORTED = over("import { Base } from './base.ts';");
 
+/** The place in `text` of the first `at`, as a host states it. */
+function hostPlaceOf(
+  text: string,
+  at: string,
+): Readonly<{ pos: number; line: number; column: number; frame: string }> {
+  const pos = text.indexOf(at);
+  const lines = text.split('\n');
+  const before = text.slice(0, pos).split('\n');
+  const line = before.length;
+  const column = before.at(-1)!.length;
+  // The frame ends two lines after the place.
+  const width = String(Math.min(line + 2, lines.length)).length;
+
+  return {
+    pos,
+    line,
+    column,
+    frame: `${String(line).padStart(width)} | ${lines[line - 1]}\n${' '.repeat(width)} | ${' '.repeat(column)}^`,
+  };
+}
+
+/** The component's module with its base in it, `member` being the base's. */
+const OWN_MODULES: ReadonlyArray<
+  readonly [string, (member: string) => string]
+> = [
+  [
+    'a module that nothing changed',
+    (member) => over(`class Base {\n  ${member}\n}`),
+  ],
+  [
+    'a module after its @attribute accessors, on their line',
+    (member) =>
+      over(
+        `${IMPORTS}\n@trait\nexport class Open extends AnyElement { ${ACCESSORS} } class Base { ${member} }`,
+      ),
+  ],
+  [
+    "a module after a documented trait's decorator, on the line of its export",
+    (member) =>
+      over(
+        `${IMPORTS}\n/** Doc. */\n@trait\nexport class Open extends AnyElement { run(): void {} } class Base { ${member} }`,
+      ),
+  ],
+];
+
 describe.each([
   ['a build', failure],
   ['the dev server', served],
@@ -384,19 +446,23 @@ describe.each([
     ]);
   };
 
-  it.each(REFUSED_STATICS)(
-    "should be at the static in the component's module, for a refused %s",
-    async (__, member, detail) => {
-      const text = over(`class Base {\n  ${member}\n}`);
-      const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+  describe.each(OWN_MODULES)("in the component's module, %s", (__, own) => {
+    it.each(REFUSED_STATICS)(
+      'should be at the static in the file as written, for a refused %s',
+      async (___, member, detail) => {
+        const text = own(member);
+        const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+        const { line, column, frame } = hostPlaceOf(text, member);
 
-      expect(await fails(dir)).toMatchObject({
-        message: `trait-flattener (static-kind): Base.names ${detail}`,
-        id: join(dir, 'consumer.ts'),
-        pos: text.indexOf(member),
-      });
-    },
-  );
+        expect(await fails(dir)).toMatchObject({
+          message: `trait-flattener (static-kind): Base.names ${detail}`,
+          id: join(dir, 'consumer.ts'),
+          loc: { file: join(dir, 'consumer.ts'), line, column },
+          frame: expect.stringContaining(frame) as string,
+        });
+      },
+    );
+  });
 
   it.each(REFUSED_STATICS)(
     'should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused %s',
@@ -499,10 +565,31 @@ export class Open extends AnyElement { ${ACCESSORS} } export class Base { ${memb
     );
   });
 
+  it('should name the place in the .js of a refused value that the .d.ts declares with no type', async () => {
+    const text = 'export class Base {\n  static names = new Map();\n}\n';
+    const dir = await directory({
+      'named.ts': NAMED,
+      'base.js': text,
+      'base.d.ts': 'export declare class Base {\n\n\n  static names;\n}\n',
+      'consumer.ts': over("import { Base } from './base.js';"),
+    });
+
+    expectPlace(
+      await fails(dir),
+      "Base.names has a value whose kind can't be read",
+      placeOf(dir, text, 'static names', 'base.js'),
+    );
+  });
+
   it.each([
     [
       "a class chain that can't be read",
       'export const Base = Object(HTMLElement);\n',
+      "static-kind): Base.names: the base's class chain can't be read to find its kind",
+    ],
+    [
+      "a class chain whose superclass can't be read",
+      "import { Root } from './root.ts';\n\nexport class Base extends Root {}\n",
       "static-kind): Base.names: the base's class chain can't be read to find its kind",
     ],
     [
@@ -515,33 +602,152 @@ export class Open extends AnyElement { ${ACCESSORS} } export class Base { ${memb
     async (__, text, message) => {
       const dir = await directory({
         'named.ts': NAMED,
+        'root.ts': 'export const Root = Object(HTMLElement);\n',
         'base.ts': text,
         'consumer.ts': IMPORTED,
       });
+      const { line, column } = hostPlaceOf(IMPORTED, 'B: Composed');
 
       expect(await fails(dir)).toMatchObject({
         message: `trait-flattener (${message}`,
         id: join(dir, 'consumer.ts'),
-        pos: IMPORTED.indexOf('B: Composed'),
+        loc: { line, column },
       });
     },
   );
 });
 
-describe("the dev server's error about the kind of a base's static in the component's module (#942)", () => {
-  it.each(REFUSED_STATICS)(
-    'should show the line of the static, for a refused %s',
-    async (_, member) => {
-      const text = over(`class Base {\n  ${member}\n}`);
+describe("a build's diagnostic in the component's own module (#942)", () => {
+  it.each(OWN_MODULES)(
+    "should have the offset and print the line of a base's static, for %s",
+    async (_, own) => {
+      const [[, member]] = REFUSED_STATICS;
+      const text = own(member);
       const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
-      const error = await served(dir);
+      const { message, errors } = await build(dir);
+      const { pos, line, column, frame } = hostPlaceOf(text, member);
 
-      expect(error['loc']).toEqual({
-        file: join(dir, 'consumer.ts'),
-        line: text.slice(0, text.indexOf(member)).split('\n').length,
-        column: 2,
-      });
-      expect(error['frame']).toContain(`${member}\n   |    ^`);
+      expect(errors[0]!['pos']).toBe(pos);
+      expect(message).toContain(
+        `${join(dir, 'consumer.ts')}:${line}:${column}\n`,
+      );
+      expect(message).toContain(frame);
     },
   );
+
+  it.each([
+    ["a trait's member", 'static {}', 'static {}'] as const,
+    ...REFUSED_ATTRIBUTES,
+  ])(
+    'should be at the place in the file as written of %s, after accessors',
+    async (_, members, at) => {
+      const text = `${IMPORTS}import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+
+/** Doc. */
+@trait
+export class Open extends AnyElement { ${ACCESSORS} } @trait export class Refused extends AnyElement { ${members} }
+class Base {}
+const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+export class C extends B {}
+`;
+      const dir = await directory({ 'consumer.ts': text });
+      const { pos, line, column, frame } = hostPlaceOf(text, at);
+
+      expect(await failure(dir)).toMatchObject({
+        pos,
+        loc: { line, column },
+        frame: expect.stringContaining(frame) as string,
+      });
+    },
+  );
+
+  it('should be at the composition in the file as written, for a static that two traits supply', async () => {
+    const text = `${IMPORTS}import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+
+@trait
+export class First extends AnyElement { ${ACCESSORS} static readonly variant: 'a' | 'b' = 'a'; } @trait export class Second extends AnyElement { static readonly variant: 'a' | 'b' = 'b'; }
+class Base {}
+const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);
+export class C extends B {}
+`;
+    const dir = await directory({ 'consumer.ts': text });
+    const logs: RolldownLog[] = [];
+    const bundle = await rolldown({
+      input: join(dir, 'consumer.ts'),
+      plugins: viteTraitsPlugin(),
+      external: [/^@ydinjs\//u],
+      onLog: (_, log) => {
+        logs.push(log);
+      },
+    });
+    await bundle.generate({});
+    const { pos, line, column, frame } = hostPlaceOf(text, 'B: Composed');
+
+    expect(logs).toMatchObject([
+      {
+        message: expect.stringContaining('both supply variant') as string,
+        pos,
+        loc: { line, column },
+        frame: expect.stringContaining(frame) as string,
+      },
+    ]);
+  });
+
+  it('should show the line of the source that the static is in, after a plugin whose map has another source first', async () => {
+    const [[, member]] = REFUSED_STATICS;
+    const text = over(`class Base {\n  ${member}\n}`);
+    const dir = await directory({ 'named.ts': NAMED, 'consumer.ts': text });
+    const banner = '// A banner.\n';
+    const { errors } = await build(dir, [
+      {
+        name: 'banner',
+        transform(code, id) {
+          const map = new GenMapping();
+          setSourceContent(map, 'banner.ts', banner);
+          setSourceContent(map, id, code);
+          addMapping(map, {
+            generated: { line: 1, column: 0 },
+            source: 'banner.ts',
+            original: { line: 1, column: 0 },
+          });
+          for (const [index, { length }] of code.split('\n').entries()) {
+            for (let column = 0; column <= length; column += 1) {
+              addMapping(map, {
+                generated: { line: index + 2, column },
+                source: id,
+                original: { line: index + 1, column },
+              });
+            }
+          }
+
+          return { code: `${banner}${code}`, map: toEncodedMap(map) as never };
+        },
+      },
+    ]);
+    const { pos, line, column, frame } = hostPlaceOf(text, member);
+
+    expect(errors[0]).toMatchObject({
+      pos,
+      loc: { line, column },
+      frame: expect.stringContaining(frame) as string,
+    });
+  });
+
+  it('should have the file and no position after a plugin that gives no map of its change', async () => {
+    const [[, member]] = REFUSED_STATICS;
+    const dir = await directory({
+      'named.ts': NAMED,
+      'consumer.ts': over(`class Base {\n  ${member}\n}`),
+    });
+    const { errors } = await build(dir, [
+      { name: 'no-map', transform: (code) => ({ code: `\n\n${code}` }) },
+    ]);
+
+    expect([
+      errors[0]!['id'],
+      errors[0]!['pos'],
+      errors[0]!['loc'],
+      errors[0]!['frame'],
+    ]).toEqual([join(dir, 'consumer.ts'), undefined, undefined, undefined]);
+  });
 });

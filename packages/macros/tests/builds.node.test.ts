@@ -1017,6 +1017,92 @@ describe.each(Object.entries(BUNDLERS))(
   },
 );
 
+/** A component with its base in its module, after accessors and macro calls. */
+const ownBaseTree = (member: string): Tree => {
+  const files = baseTree(member);
+
+  return {
+    ...files,
+    'own-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import type { Named } from './named.ts';
+${(files['base.ts'] as string).replace('export class Base', 'class Base')}
+const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [String(new C())];
+`,
+  };
+};
+
+/** The place of `text` in the component's module, as a host states it. */
+function ownPlace(
+  tree: Tree,
+  text: string,
+): Readonly<{ line: number; column: number; frame: string }> {
+  const code = tree['own-consumer.ts'] as string;
+  const before = code.slice(0, code.indexOf(text)).split('\n');
+  const line = before.length;
+  const column = before.at(-1)!.length;
+
+  return {
+    line,
+    column,
+    frame: `${line} | ${code.split('\n')[line - 1]}\n${' '.repeat(String(line).length)} | ${' '.repeat(column)}^`,
+  };
+}
+
+describe.each(Object.entries(ORDERS))(
+  "the flattener's error about the kind of a base's static in the component's module, after macros, %s (#942)",
+  (_, plugins) => {
+    describe.each(Object.entries(BUNDLERS))('with %s', (__, bundle) => {
+      it.each(REFUSED_STATICS)(
+        'should print the line in the file as written, for a refused %s',
+        async (___, member, detail) => {
+          const files = ownBaseTree(member);
+          const dir = await tree(files);
+          const { line, column, frame } = ownPlace(files, member);
+          const message = await failure(
+            bundle(dir, 'own-consumer.ts', plugins()),
+          );
+
+          expect(message).toContain(
+            `${join(dir, 'own-consumer.ts')}:${line}:${column}\n`,
+          );
+          expect(message).toContain(`Base.names ${detail}\n`);
+          expect(message).toContain(frame);
+        },
+      );
+    });
+
+    it.each(REFUSED_STATICS)(
+      "should have the line in the file as written on Vite's dev server, for a refused %s",
+      async (__, member, detail) => {
+        const files = ownBaseTree(member);
+        const dir = await tree(files);
+        const { line, column, frame } = ownPlace(files, member);
+        const server = await createServer({
+          root: dir,
+          configFile: false,
+          logLevel: 'silent',
+          plugins: plugins(),
+          server: { middlewareMode: true },
+        });
+
+        try {
+          await expect(
+            server.transformRequest('/own-consumer.ts'),
+          ).rejects.toMatchObject({
+            message: `trait-flattener (static-kind): Base.names ${detail}`,
+            loc: { file: join(dir, 'own-consumer.ts'), line, column },
+            frame: expect.stringContaining(frame) as string,
+          });
+        } finally {
+          await server.close();
+        }
+      },
+    );
+  },
+);
+
 describe("the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942)", () => {
   it.each(REFUSED_STATICS)(
     "should name the place in the file as written, with no position in the component's module, for a refused %s",

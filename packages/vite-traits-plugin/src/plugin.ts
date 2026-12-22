@@ -1,10 +1,16 @@
 import { readFile } from 'node:fs/promises';
+import {
+  SourceMap,
+  type SourceMapPayload,
+  type SourceMapping,
+} from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   RolldownMagicString,
   VERSION,
   type Plugin as RolldownPlugin,
   type PluginContext,
+  type TransformPluginContext,
 } from 'rolldown';
 import type { Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
@@ -38,10 +44,7 @@ import {
   type Resolver,
 } from './composition/trait-class.ts';
 import { transformTraitModule } from './composition/trait-module.ts';
-import {
-  moveExportBeforeDecorators,
-  positionWithoutStage,
-} from './declaration-doc.ts';
+import { moveExportBeforeDecorators } from './declaration-doc.ts';
 import {
   CODE,
   diagnosticText,
@@ -219,6 +222,89 @@ function placeIn(text: string, pos: number): [number, number] {
   const lines = text.slice(0, pos).split('\n');
 
   return [lines.length - 1, lines.at(-1)!.length];
+}
+
+/** The offset in `text` of a place from 0. */
+function offsetOf(text: string, line: number, column: number): number {
+  return text
+    .split('\n')
+    .slice(0, line)
+    .reduce((offset, { length }) => offset + length + 1, column);
+}
+
+/** The lines of `text` around a place from 0, with a mark under the place. */
+function codeFrame(text: string, line: number, column: number): string {
+  const first = Math.max(0, line - 2);
+  const lines = text.split(/\r?\n/u).slice(first, line + 3);
+  const width = String(first + lines.length).length;
+  const rows = lines.map(
+    (source, index) =>
+      `${String(first + index + 1).padStart(width)} | ${source}`,
+  );
+  // The spaces keep each tab, so the mark is under the place at any tab width.
+  const indent = text
+    .split('\n')
+    [line]!.slice(0, column)
+    .replaceAll(/\S/gu, ' ');
+  rows.splice(line - first + 1, 0, `${' '.repeat(width)} | ${indent}^`);
+
+  return rows.join('\n');
+}
+
+/** What a host reads a diagnostic's place from, in the module it transforms. */
+type HostPlace = Readonly<{
+  pos?: number;
+  /** The line from 1 and the column from 0, as Rollup counts them. */
+  loc?: { file: string; line: number; column: number };
+  frame?: string;
+}>;
+
+/**
+ * The place, in module `id` as written, of offset `pos` of `code`, the text
+ * that `context`'s transform got. The host's source map covers every plugin
+ * that changed the text before. It has nothing for the place after a plugin
+ * that gave no map, and then the diagnostic has no position.
+ *
+ * Vite's dev server maps a `loc` back itself, and reads a `pos` as an offset
+ * of `code`. So it gets the `loc` in `code`, and no `pos`.
+ */
+function hostPlace(
+  context: TransformPluginContext,
+  kind: BuildKind,
+  id: string,
+  code: string,
+  pos: number,
+): HostPlace {
+  const map = context.getCombinedSourcemap();
+  const [line, column] = placeIn(code, pos);
+  const { originalSource, originalLine, originalColumn } = new SourceMap(
+    map as unknown as SourceMapPayload,
+  ).findEntry(line, column) as Partial<SourceMapping>;
+  if (
+    originalSource === undefined ||
+    originalLine === undefined ||
+    originalColumn === undefined
+  ) {
+    return {};
+  }
+  // A plugin may give a map without the text.
+  const { sourcesContent } = map as {
+    sourcesContent?: ReadonlyArray<string | null>;
+  };
+  const text = sourcesContent?.[map.sources.indexOf(originalSource)];
+  const frame =
+    text == null ? undefined : codeFrame(text, originalLine, originalColumn);
+
+  return kind === 'serve'
+    ? { loc: { file: id, line: line + 1, column }, frame }
+    : {
+        pos:
+          text == null
+            ? undefined
+            : offsetOf(text, originalLine, originalColumn),
+        loc: { file: id, line: originalLine + 1, column: originalColumn },
+        frame,
+      };
 }
 
 /**
@@ -491,35 +577,26 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   // The expansion of `@ydinjs/macros`, when the build has it.
   let macros: MacrosApi | undefined;
 
-  // Per module id, the names that the classes whose `export` the `load` stage
-  // moved are exported as.
-  const moved = new Map<string, ReadonlySet<string>>();
-
-  /** A diagnostic's position in `code`, as it would be without the stage. */
-  const position = (
+  /** What the host is given of a diagnostic, with its place as written. */
+  const diagnostic = (
+    context: TransformPluginContext,
     id: string,
     code: string,
-    pos: number | undefined,
-  ): number | undefined => {
-    const exports = moved.get(id);
-
-    return exports && pos !== undefined
-      ? positionWithoutStage(parseModule(id, code), code, exports, pos)
-      : pos;
-  };
+    { code: name, message, pos }: FlattenerError | FlattenerWarning,
+  ): HostPlace & Readonly<{ message: string; id: string }> => ({
+    message: diagnosticText(name, message),
+    id,
+    ...(pos === undefined ? {} : hostPlace(context, kind, id, code, pos)),
+  });
 
   const report = (
-    context: PluginContext,
+    context: TransformPluginContext,
     id: string,
     code: string,
     error: unknown,
   ): never => {
     if (error instanceof FlattenerError) {
-      return context.error({
-        message: diagnosticText(error.code, error.message),
-        id,
-        pos: position(id, code, error.pos),
-      });
+      return context.error(diagnostic(context, id, code, error));
     }
     throw error;
   };
@@ -546,17 +623,15 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       }
       const stage = moveExportBeforeDecorators(id, code);
       if (!stage) {
-        moved.delete(id);
         return null;
       }
-      moved.set(id, stage.exports);
       // A module that a plugin loads isn't watched unless the plugin says so,
       // and a rebuild must load the changed file again.
       this.addWatchFile(id);
 
       return {
-        code: stage.magic.toString(),
-        map: stage.magic
+        code: stage.toString(),
+        map: stage
           .generateMap({ source: id, includeContent: true, hires: true })
           .toString(),
       };
@@ -602,7 +677,6 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     name: 'trait-flattener',
     watchChange(id) {
       invalidateModule(id);
-      moved.delete(id);
     },
     async transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
@@ -630,11 +704,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           this.addWatchFile(dependency);
         }
         for (const warning of result.warnings) {
-          this.warn({
-            message: diagnosticText(warning.code, warning.message),
-            id: cleanId,
-            pos: position(cleanId, code, warning.pos),
-          });
+          this.warn(diagnostic(this, cleanId, code, warning));
         }
 
         return result.magic
