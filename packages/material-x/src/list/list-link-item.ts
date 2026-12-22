@@ -77,18 +77,20 @@ export default class ListLinkItem extends ListLinkItemConstructor {
     super();
     const root = useInteractiveListItemCore(this, template);
     const target = root.querySelector<HTMLAnchorElement>('.host')!;
+    const actions = root.querySelector<HTMLSlotElement>('.actions')!;
     useListItemBehavior(
       this,
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
       root.querySelector<HTMLSlotElement>('.trail')!,
-      root.querySelector<HTMLSlotElement>('.actions')!,
+      actions,
       root.querySelectorAll('slot'),
     );
     useInteractiveListItemBehavior(
       this,
       target,
       root.querySelector<HTMLElement>('.ripple')!,
+      actions,
       'page',
     );
     useLinkable(this, target);
