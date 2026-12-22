@@ -1,10 +1,10 @@
 # Plan: an error about a base's static names its place (#942)
 
-**Decided 2026-12-22 by the architect,** on the coordinator's task for #942, from `origin/main` at `6a73c437c`. The contract is #942 with [`RD-157`](../decisions/RD-157.md) property 9, whose last item puts a diagnostic at the place in the file as written. This plan states the design, the readings and the work. It mints no decision: property 9 already requires the place, and #942 states what no decision states.
+**Decided 2026-12-22 by the architect,** on the coordinator's task for #942, from `origin/main` at `6a73c437c`. The contract is #942, at revision 3, with [`RD-157`](../decisions/RD-157.md) property 9, whose last item puts a diagnostic at the place in the file as written. This plan states the design, the readings and the work. It mints no decision: property 9 already requires the place, and #942 states what no decision states.
 
 **Amended 2026-12-22 by the architect,** on the [feature proof](../reviews/base-static-place-1/feature-proof-claude.md) at `4e7c1928b`, which didn't accept the unit. It found that design item 3 gives an error in the component's own module the offset in another text, and that a build prints no line for it. #942 owes both in every module, so the design changes and no property is narrowed. [The amendment](#the-amendment-after-the-feature-proof) has the reasons and what the plan said. Design items 3 and 5, rows 1, 4, 5 and 7, their mutations and work items 1 and 3 are changed or new.
 
-**Amended again 2026-12-22 by the architect,** on the [recheck](../reviews/base-static-place-1/feature-proof-recheck-claude.md) at `475123482`. Item 5 assumed that a host's map always has the text, and that a place is always in the module's own source. Neither holds. Item 5, rows 1 and 7 and the mutations are changed, and row 8 is new. [The second amendment](#the-amendment-after-the-recheck) has the reasons.
+**Amended again 2026-12-22 by the architect,** on the [recheck](../reviews/base-static-place-1/feature-proof-recheck-claude.md) at `475123482`. Item 5 assumed that a host's map always has the text, and that a place is always in the module's own source. Neither holds. #942 r3 also rules on a plugin that gives no map. Item 5, rows 1, 7 and 8, the mutations and work item 3 are changed or new. [The second amendment](#the-amendment-after-the-recheck) has the reasons.
 
 **One session does the whole unit,** a trial that the owner confirmed to this session on 2026-12-22. For this unit only, the architect also writes the code and the tests.
 
@@ -22,12 +22,12 @@
 2. **The message names the class by its name in the module that declares it,** not by `compose`'s argument: `Root.names` when `Root` declares the static, and `Widget.names` when the component imports `Widget as Base`.
 3. **The error takes the path that an error about a trait's member already takes.** It carries the offset and the file. In the component's own module the error has the place in the file as written (item 5). In any other file the message ends with `, at <file>:<line>:<column>` as written, mapped back through the lowering and the expansion, and the error has no position.
 4. **The two errors that are about the composition don't change:** `static-kind` for a class chain that can't be read, and `static-kind-mismatch`. Both stay at the composition and name the base.
-5. **In the component's own module, the place comes from the host's source map of the module up to the flattener,** `getCombinedSourcemap()`, which covers every plugin that changed the text before: the lowering, the macros in either order, the `load` stage and a plugin that the flattener doesn't know. The map's own copy of the source gives the offset and the code frame.
-   - **In a build,** the error has the offset, the line and column, and the frame, all of the file as written. Rolldown prints the file with the line and column, and the frame. It prints none of them from an offset alone.
-   - **On Vite's dev server,** the error has the line and column in the text that the flattener got, which Vite maps back itself, and the frame. It has no offset, because Vite reads one as an offset in the flattener's text.
-   - **When the map has no copy of the source,** the frame has one line: the line of the place in the flattener's text, under its number in the source, with the mark under the place. It always has the code that the diagnostic is about. The lines around it are left out, because the map doesn't say what they are in the source.
-   - **When the map puts the place in another source than the module,** the file, the line and the frame are that source's. Vite's dev server names the source from the line and column. A build's error takes the path of item 3 for another file: the message ends with `, at <file>:<line>:<column>` and the error has no position, because rolldown prints any line and column after the module's own file. It has the source's frame.
-   - **When the map has nothing for the place,** because a plugin changed the text and gave no map, a build's error has the file and no position.
+5. **In the component's own module, the host's source map of the module up to the flattener gives the place.** It covers every plugin that changed the text before: the lowering, the macros in either order, the `load` stage and a plugin that the flattener doesn't know.
+   - **On Vite's dev server,** the error has only its offset in the text that the flattener got. Vite makes the line and column from it, maps them back, and makes the frame from that same text. So the frame marks the code that the error is about, whatever map a plugin gave. Its line numbers are those of the changed text.
+   - **In a build,** the plugin reads the map itself, with `getCombinedSourcemap()`. The error has the offset, the line and column, and the frame, all of the source as written. Rolldown prints the file with the line and column, and the frame. It prints none of them from an offset alone.
+   - **When a build's map puts the place in another source than the module,** the error takes the path of item 3 for another file: the message ends with `, at <file>:<line>:<column>` and the error has no position, because rolldown prints any line and column after the module's own file. The frame is that source's.
+   - **When a build's map has no text for the source,** the error has the line and column, and no offset and no frame.
+   - **When a build's map has nothing for the place,** because a plugin gave no map, the error has the file and no position (#942 property 5).
    - **Every diagnostic of the module takes this path,** the warning included, because they share the code that reports them. It replaces the code that moved a position back through the `load` stage alone.
 
 **Why the `.d.ts` for a refused type.** The message says _"is declared as a tuple"_, and only the declaration file has that declaration. The `.js` can lack the field altogether, so a rule that uses it leaves an error with no place.
@@ -40,8 +40,7 @@
 - **The loader's own map for the component's module,** which reads the file, expands it and lowers it again. It gives the text that the flattener got only for one order of the plugins, and never after a plugin that it doesn't know.
 - **Decoding the map by hand or with a package.** Node's `SourceMap`, from `node:module`, reads it, and the plugin runs only in Node.
 - **Only this error through the map,** and the others as before. Two rules for one module's positions need more code than one, and the second gives the wrong place.
-- **The source read from the disk when the map has no copy of it.** The place is in the text that the host loaded, and a plugin can load another text than the disk has. The frame would then show unrelated code, which is the fault itself.
-- **No frame when the map has no copy of the source.** Vite then makes one itself, from the file at the line and column of the flattener's text, before it maps them back.
+- **On the dev server, a frame of the source as written.** It has the file's line numbers. But the map must have the text and be right, and nothing in the text says reliably that a plugin gave no map. The frame then marks unrelated code, which #942 property 4 forbids.
 - **The base's name in the message beside the declaring class's.** The place already leads to the class, and the component's file, which the host prints, has the composition.
 
 **Not changed: where a trait's refused static is in built JavaScript.** It is at the field in the `.js`, which a trait always has, because the flattener links the field's value from there.
@@ -52,14 +51,14 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 
 | Row | Property | Witness |
 | --- | --- | --- |
-| 1 | `RD-157` property 9, the component's module | The base is in the component's module, with a refused type and with a refused value, in both hosts. The static is in a module that nothing changed, after an `@attribute` accessor alone, after a call macro alone, and after both. A build's error has the static's offset, line and column in the file as written, and its printed text has the file with the line and column, and the static's line. The dev server's has the line and column, and its code frame shows the line under its number in the file. The message has no `, at …`. The plugin's own suite has the accessor and the `load` stage, and `@ydinjs/macros`'s has the macro alone and with an accessor, in both orders of the plugins |
+| 1 | `RD-157` property 9, the component's module | The base is in the component's module, with a refused type and with a refused value, in both hosts. The static is in a module that nothing changed, after an `@attribute` accessor alone, after a call macro alone, and after both. A build's error has the static's offset, line and column in the file as written, and its printed text has the file with the line and column, and the static's line. The dev server's has the line and column, and its code frame marks the static. The message has no `, at …`. The plugin's own suite has the accessor and the `load` stage, and `@ydinjs/macros`'s has the macro alone and with an accessor, in both orders of the plugins |
 | 2 | `RD-157` property 9, another module | The base is in another module, after a call macro whose expansion adds lines, and after an `@attribute` accessor on the static's line. With a refused type and with a refused value, in both hosts, the message ends with the static's file, line and column as written. The error has no position. In the plugin's own suite the row has the accessor alone, because the package doesn't depend on `@ydinjs/macros`; `@ydinjs/macros`'s suite has both |
 | 3 | #942 property 1 | `Base extends Root`, each in a module of its own, and `Root` declares the static. With a refused type and with a refused value, in both hosts, the message says `Root.names` and names the place in `Root`'s file. A base that the component imports under another name is named as its module names it |
 | 4 | #942 property 3 | The base is in built JavaScript. A refused type is at the static in the `.d.ts`, when the class has the field and when it doesn't. A refused value is at the field in the `.js`, when the class has no `.d.ts` and when its `.d.ts` declares the static with no type |
 | 5 | The two errors at the composition | A chain that can't be read, and a kind that differs from the trait's, each have the composition's offset, and no `, at …` when the base is in another module. Each names the base, also when the class that can't be read is a superclass of it, in a third module |
 | 6 | #942 property 2 | `trait-flattener-plugin.md` says it, by reading |
-| 7 | Design item 5, for the other diagnostics of the component's module | After an accessor in that module, a refused member of a trait, a refused `@attribute` and the conflict warning are each at their place in the file as written, in a build. After a plugin that changes the text and gives no map, the error has the file and no position |
-| 8 | Design item 5, after a plugin whose map has another form | On the dev server, after one and after two plugins whose maps have no text, and with an accessor on the static's line: the line and column are the static's as written, and the frame marks the static under that line's number. In both hosts, after a map with two sources: a static in the module's own source is at its place there, and a static in the other source has that source's file, line and frame, in a build with no position in the module |
+| 7 | Design item 5, for the other diagnostics of the component's module | After an accessor in that module, a refused member of a trait, a refused `@attribute` and the conflict warning are each at their place in the file as written, in a build. After a plugin that adds lines and gives no map, the error has the file and no position (#942 property 5) |
+| 8 | #942 property 4, and design item 5 on another source | On the dev server, after a plugin that adds lines before the static, once with a map that has no text, once with no map and once with `map: null`, and after two plugins whose maps have no text: the frame marks the static. With a map, the line and column are the static's as written. After a map with two sources: a static in the module's own source is at its place there, in both hosts, and a static in the other source has that source's file and line, in a build with no position in the module, and with that source's frame. When that map has no text, a build's error has no frame |
 
 **Mutations,** each of which fails a row:
 
@@ -68,16 +67,16 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 - the message with `compose`'s argument (row 3);
 - a refused type at the `.js` field (row 4);
 - the place without the map through the lowering, and without the map through the expansion (row 2);
-- in the component's module, the place without the host's map, and a build's error without the line and column (rows 1 and 7), and the dev server's error without the frame (row 1);
+- in the component's module, the place without the host's map, and a build's error without the line and column (rows 1 and 7), and the dev server's error with a line and column and a frame of its own in place of the offset (row 8);
 - the file of a refused value as the `.d.ts` when there is one (row 4);
 - the message of an unreadable chain with the class where the reading stops (row 5);
-- no frame from the plugin when the map has no text, that frame under the line's number in the flattener's text, and a build's position in the module for a place in another source (row 8).
+- a build's position in the module for a place in another source, and a frame from the only text of a map with two sources (row 8).
 
 ## The work
 
 1. `packages/vite-traits-plugin`: the design's items 1 to 3 and 5, the removal of the code that moved a position back through the `load` stage, and the internal comments that say that only an error about a trait names another module.
 2. The rows, in that package's node suite and in `packages/macros`'s. No production code of `@ydinjs/macros` changes.
-3. [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md): _The doc in the declarations_, _Diagnostics_, _Plugin architecture_, _Verification_ and the change record. **The text goes in this unit's pull request.** [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) gives a change to project documentation a pull request of its own, and keeps with a feature the documentation that its implementation owes. #942 property 2 makes this text part of the repair, and the pull request closes #942. #933 changed the same section in the same way. The owner merges the pull request, because it changes a file under `.agents/docs/`.
+3. [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md): _The doc in the declarations_, _Diagnostics_, _Plugin architecture_, _Verification_ and the change record. _Diagnostics_ also says what #942 property 5 lists. **The text goes in this unit's pull request.** [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) gives a change to project documentation a pull request of its own, and keeps with a feature the documentation that its implementation owes. #942 property 2 makes this text part of the repair, and the pull request closes #942. #933 changed the same section in the same way. The owner merges the pull request, because it changes a file under `.agents/docs/`.
 4. A check that the change is only of errors: the built `@ydinjs/core` and `@ydinjs/material-x` are byte-identical to those of `6a73c437c`.
 
 **Not in this unit:** a base whose module a plugin loads and the disk doesn't have, which #942 lists as not read.
@@ -107,17 +106,19 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 
 **The findings,** of the [recheck](../reviews/base-static-place-1/feature-proof-recheck-claude.md) at `475123482`:
 
-- **`reviewer-4`:** on the dev server, after a plugin whose map has no copy of the text, the frame showed unrelated code or nothing. The plugin gave no frame, and Vite made a wrong one. The first amendment caused it: before, the error had an offset in the flattener's text, and Vite's frame marked the static under another line number.
+- **`reviewer-4`:** on the dev server, after a plugin whose map has no copy of the text, the frame showed unrelated code or nothing. The first amendment caused it: it gave Vite a line and column with a frame of the source as written, and no frame without the text. Before, the error had an offset in the flattener's text, and Vite's frame marked the static.
 - **`reviewer-5`:** when a map puts the static in another source, a build printed the module's file with that source's line. Item 5 said nothing of another source.
 - **`reviewer-6`:** row 1 named a macro alone, and its rows had a macro only together with an accessor.
 
-**What the hosts give,** by [the probe](probes/map-sources.ts.txt) and [its reading](checks/map-sources.txt): rolldown gives a map of one source the module's id and its text, whatever the map says. So in a build only a map of several sources can put a place in another one. Vite's dev server keeps the names of the map and the lack of a text.
+**What the hosts give,** by [the probe](probes/map-sources.ts.txt) and [its reading](checks/map-sources.txt): rolldown gives a map of one source the module's id and its text, whatever the map says. So in a build only a map of several sources can put a place in another one. When such a map has no text, rolldown puts the module's text under the first source, whichever that is. So the plugin reads the texts only when the map has one for each source. Vite's dev server keeps the names of the map and the lack of a text.
 
-**No property is narrowed, and #942 stays at revision 2.** Its first witness says that the dev server shows the static's line, and that now holds for a map without text too.
+**#942 is at revision 3,** by another architect's ruling. Its property 4 requires that the dev server's frame marks the code with any map, and lets the frame have the line numbers of the changed text. Its property 5 accepts the wrong or missing line after a plugin that gives no map, and lists what the document says of it. This plan follows both and narrows nothing.
+
+**What the dev server's frame loses:** the line numbers of the file as written, which it had at `475123482`. The line and column beside it are still as written.
 
 **What the plan said before:**
 
-- item 5, on the dev server: _"the frame of the file as written"_, with nothing on a map without the text or on another source;
-- row 1: _"after an `@attribute` accessor, a call macro and both"_, and of `@ydinjs/macros`'s suite _"has the macro, in both orders of the plugins"_.
+- item 5, on the dev server: _"the error has the line and column in the text that the flattener got, which Vite maps back itself, and the frame of the file as written. It has no offset, because Vite reads one as an offset in the flattener's text"_, with nothing on a map without the text or on another source;
+- row 1: _"its code frame shows the line under its number in the file"_, _"after an `@attribute` accessor, a call macro and both"_, and of `@ydinjs/macros`'s suite _"has the macro, in both orders of the plugins"_.
 
-**Not decided here:** what a diagnostic has after a plugin that gives no map. Another architect session rules on it, so item 5's sentence and row 7's case on it stay as they were.
+**Between the two:** `abb9adbed` had the dev server's frame as one line of the flattener's text under its written number. #942 r3 came before any code of it was committed, and the offset alone needs less.

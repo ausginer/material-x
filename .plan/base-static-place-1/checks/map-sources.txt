@@ -2,6 +2,7 @@
 # map that a plugin before gives, the host, the combined map's sources, their
 # text, and the entry of the place, from 0. The place is 1 13 as written.
 
+
 none | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 none | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 null source | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
@@ -9,7 +10,7 @@ null source | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1
 empty source | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 empty source | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 id | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
-id | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+id | dev | ["<r>/src/m.js"]  | content absent | entry "<r>/src/m.js" 1 13
 basename | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 basename | dev | ["m.js"]  | content written | entry "m.js" 1 13
 root-relative | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
@@ -21,6 +22,10 @@ other absolute | dev | ["<r>/src/partial.js"]  | content written | entry "<r>/sr
 other relative | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
 other relative | dev | ["../lib/partial.js"]  | content written | entry "../lib/partial.js" 1 13
 other, no text | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
-other, no text | dev | ["<r>/src/partial.js"]  | content written | entry "<r>/src/partial.js" 1 13
+other, no text | dev | ["<r>/src/partial.js"]  | content absent | entry "<r>/src/partial.js" 1 13
+two sources, no text, the module first | rolldown | ["<r>/src/m.js","<r>/src/partial.js"]  | content written | entry "<r>/src/partial.js" 11 0
+two sources, no text, the module first | dev | ["<r>/src/m.js","<r>/src/partial.js"]  | content absent | entry "<r>/src/partial.js" 11 0
+two sources, no text, the other first | rolldown | ["<r>/src/partial.js","<r>/src/m.js"]  | content written | entry "<r>/src/partial.js" 11 0
+two sources, no text, the other first | dev | ["<r>/src/partial.js","<r>/src/m.js"]  | content absent | entry "<r>/src/partial.js" 11 0
 file url | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
-file url | dev | ["file://<r>/src/m.js"]  | content written | entry "file://<r>/src/m.js" 1 13
+file url | dev | ["file://<r>/src/m.js"]  | content absent | entry "file://<r>/src/m.js" 1 13
