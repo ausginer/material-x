@@ -14,7 +14,7 @@ A record under `packages/*/.plan/` states each decision, invariant, measurement,
 .scripts/entry.sh drag:DRD-13
 ```
 
-**The address is qualified** — `<scope>:<local-id>` — and a bare identifier is refused rather than resolved. A convenience form is what every caller ends up written against, and it cannot answer once a second scope exists, so it would break exactly when it was most used. The scope map in `.scripts/entry.ts` lists the scopes this build resolves; a new scope such as `box-quad:BQ-9` is a row there and not a change to the syntax. A retired scope resolves at the commit that its scope row names. Unknown scope, unknown local identifier and a local identifier the record defines twice are three **distinct** failures, because the repairs differ: an address for a package this build cannot see, a citation of something the record never states, and a defect in the record.
+**The address is qualified** — `<scope>:<local-id>` — and a bare identifier is refused rather than resolved. A convenience form is what every caller ends up written against, and it cannot answer once a second scope exists, so it would break exactly when it was most used. The scope map in `.scripts/records/entry.ts` lists the scopes this build resolves; a new scope such as `box-quad:BQ-9` is a row there and not a change to the syntax. A retired scope resolves at the commit that its scope row names. Unknown scope, unknown local identifier and a local identifier the record defines twice are three **distinct** failures, because the repairs differ: an address for a package this build cannot see, a citation of something the record never states, and a defect in the record.
 
 **A decision is a file of its own,** `<root>/.plan/decisions/<id>.md`, such as `packages/drag/.plan/decisions/DRD-13.md` for `drag:DRD-13`. The file holds that one entry, so `cat` reads it. To list a scope's decisions by title:
 
@@ -22,7 +22,7 @@ A record under `packages/*/.plan/` states each decision, invariant, measurement,
 grep -h '^#### ' packages/drag/.plan/decisions/*.md | sort -V
 ```
 
-**A finding is an issue,** addressed as `#N` and read with `node .scripts/finding.ts <number>`, as [`findings.md`](.agents/docs/findings.md) says. The registers' `RF-`, `DRF-` and `RQ-` entries are frozen, and `entry.sh` prints one with its register's frozen paragraph after it.
+**A finding is an issue,** addressed as `#N` and read with `.scripts/finding.sh <number>`, as [`findings.md`](.agents/docs/findings.md) says. The registers' `RF-`, `DRF-` and `RQ-` entries are frozen, and `entry.sh` prints one with its register's frozen paragraph after it.
 
 The headings themselves stay local, so with no toolchain to hand one entry of an index, such as a frozen finding, extracts standalone:
 
@@ -46,7 +46,7 @@ Both guards carry weight. `( —|$)` stops `DRF-1` answering for `DRF-13`, and t
 .scripts/next-id.sh repo:RD
 ```
 
-It prints one address, such as `repo:RD-78`, and reserves it. The number is one more than the highest in use on any branch, in any worktree on this machine and in the numbers the script has handed out, so two slots never take one number. It writes no file. It hands out the families that a scope row in `.scripts/entry.ts` names as `minted`, and refuses a frozen one, such as `repo:RF`, because a new finding is an issue.
+It prints one address, such as `repo:RD-78`, and reserves it. The number is one more than the highest in use on any branch, in any worktree on this machine and in the numbers the script has handed out, so two slots never take one number. It writes no file. It hands out the families that a scope row in `.scripts/records/entry.ts` names as `minted`, and refuses a frozen one, such as `repo:RF`, because a new finding is an issue.
 
 **An entry's stable anchor is its qualified address, never a heading fragment.** A GitHub anchor is the slug of the whole rendered heading, so `00-index.md#f-2` addresses nothing on `#### F-2 — Part factories must be…` and breaks again on the next retitling. Link the document, or a section heading carrying no identifier; write `drag2:F-2` for the entry.
 
@@ -246,7 +246,7 @@ The workspace keeps its dependencies at exact versions, so a version changes onl
 - **The `dependencies`, `devDependencies` and `optionalDependencies` of every workspace manifest, the root's included, are exact versions,** and so are the root's `aube.catalog` entries and `overrides` values. A specifier is written as a version, such as `1.4.5` or `8.4.0-beta.1`, as a `catalog:` reference to an exact catalog entry, or as an `npm:` alias at a version, such as `npm:typescript@7.0.2`.
 - **`peerDependencies` and `engines` are ranges,** as the peer rules above set.
 - **`aube add` writes an exact version,** because `.npmrc` sets `savePrefix=` (empty). A hand edit of a manifest writes one too.
-- **The root `lint` recipe checks it,** with `.scripts/exact-versions.ts`, and names the manifest, the field, the package and the specifier of each one that isn't exact.
+- **The root `lint` recipe checks it,** with `.scripts/checks/exact-versions.ts`, and names the manifest, the field, the package and the specifier of each one that isn't exact.
 
 # Part II — Code of Size
 
@@ -556,3 +556,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-12-15 | Part I, Component listeners | **Added:** a component adds its listeners on its own host and shadow tree once, when it is constructed. The section also states their order against the page's listeners, where work in place of a native activation behavior runs, what a listener does while the host is out of the document, and how a `click` aimed at the host is replaced. No document stated it before. Record: `repo:RD-176` |
 | 2026-12-20 | Part I, Enumerated attributes | **Added:** each state that an enumerated attribute of a material-x component selects has a keyword, the default included, and with no other source of the value that keyword selects the same state as the attribute's absence. The attribute's type, its `@attr` lines and its stories name every keyword. A value that isn't a keyword is outside the contract, and no component checks it. The rule names no custom state, and an attribute that a component passes to a native element takes the native keywords. No document stated it before. Record: `repo:RD-194` |
 | 2026-12-21 | Part I, Pointer gestures | **Added:** at the owner's direction, a pointer gesture in the monorepo is a behavior on `@ydinjs/drag`'s `draggable`, and one that `draggable` can't express is a decision in drag's record first. The section says what counts as a pointer gesture and what is out of scope. No document stated it before. Record: `repo:RD-210` |
+| 2026-12-22 | Reading one entry of a record | **Changed:** a finding is read with `.scripts/finding.sh`, which starts the same code. The section named `node .scripts/finding.ts`, and that file moved to `.scripts/records/`. Record: `repo:RD-224` |
