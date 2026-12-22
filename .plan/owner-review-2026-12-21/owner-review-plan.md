@@ -172,6 +172,8 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 | the constructors of the slider, the search view, the input chip, the menu and the connected button group | each behaviour that RD-205 property 1 names |
 | `button/useGroupMember.ts`, `list/useSortable.ts`, `tooltip/useTooltipBehavior.ts` | moved to `hooks/` |
 
+**What stays where it is** (RD-205 property 4, amended 2026-12-22): the two functions of each shared core, such as `ButtonCore.ts`'s, each trait's hook in the trait's module, and the hooks in the folders of `src/core/`, such as the ripple's.
+
 **The names** (RD-206), in every file of `core` and `material-x`. The [readings](checks/lint.txt) list the shapes that the rule reports: `dialog.ts`, `search-view.ts`, `slider.ts`, `TextFieldCore.ts` and `snackbar.ts`, whose change the owner made himself in the main checkout ([patch](prototypes/snackbar/snackbar.patch.txt)). It isn't there any more, and the unit makes it again, with `close()`'s `popover` and the `from` of the `focusin` listener. `returnTo` in `snackbar.ts`, `held` in `Holder.ts` and `previous` in `ActiveDescendant.ts` stay, each with its reason, because the field is written after the read. The event fields:
 
 - in the parameter: `chip/chip-set.ts:62`, `core/animations/ripple/ripple.ts:105`;
@@ -212,6 +214,7 @@ The rest has no effect on a page.
 - **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan says it in [FM-D4](https://github.com/ausginer/material-x/blob/170ecc058/.plan/fab-menu-1/fab-menu-plan.md#fm-d4--what-the-owners-review-changes-in-the-prototypes-code). The FAB menu has one form, and its item is always a button ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/170ecc058/.plan/decisions/RD-196.md) properties 1 and 9). The FAB menu gives its items no value, so the two need no `ChildContext`.
 - **#418, the select on a native input:** takes the select after unit 6.
 - **Issues whose text changes:** #257, the slider's press, is done by unit 7. #581, the documentation of the parts, has no subject after unit 2, and core's release then waits for nothing of #584. #567 lists `@withParts` in the macros' iteration 4, and it goes from there.
+- **`@ydinjs/drag`:** the variables that it has from before the rule stay ([`repo:RD-206`](../decisions/RD-206.md) property 6). That decision's Q1, whether a read taken out of a loop is a third case, is the owner's, and no unit here waits on it.
 
 ## The owner's question
 
