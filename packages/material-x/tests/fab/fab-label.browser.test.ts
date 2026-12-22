@@ -161,9 +161,13 @@ async function readAccessibility(
   tag: (typeof TAGS)[number],
   role: string,
 ): Promise<readonly Accessibility[]> {
-  return server.browser === 'webkit'
-    ? [await commands.readWebKitAccessibility(tag, '.host')]
-    : collectByRole(await commands.readAccessibilityTree('#frame'), role);
+  if (server.browser === 'webkit') {
+    const exposed = await commands.readWebKitAccessibility(tag, '.host');
+
+    return exposed ? [exposed] : [];
+  }
+
+  return collectByRole(await commands.readAccessibilityTree('#frame'), role);
 }
 
 // Firefox exposes no accessibility name to the test.

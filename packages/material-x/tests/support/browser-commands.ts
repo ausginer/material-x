@@ -73,11 +73,12 @@ declare module 'vitest/browser' {
     /**
      * What WebKit exposes for the first element that matches `selector` in the
      * shadow tree of the first element of the test's document that matches
-     * `host`.
+     * `host`, or `null` when WebKit hides that element from an assistive
+     * technology.
      */
     readWebKitAccessibility(
       host: string,
       selector: string,
-    ): Promise<WebKitAccessibility>;
+    ): Promise<WebKitAccessibility | null>;
   }
 }

@@ -200,10 +200,11 @@ export const accessibilityBrowserCommands: Readonly<
   /**
    * What WebKit exposes for the first element that matches `selector` in the
    * shadow tree of the first element of the test's document that matches
-   * `host`.
+   * `host`, or `null` when WebKit hides that element from an assistive
+   * technology.
    */
   readWebKitAccessibility: defineBrowserCommand<[string, string]>(
-    async (context, host, selector): Promise<WebKitAccessibility> => {
+    async (context, host, selector): Promise<WebKitAccessibility | null> => {
       const { provider, page, frame } = context as unknown as Context;
 
       if (provider.name !== 'playwright') {
@@ -229,12 +230,21 @@ export const accessibilityBrowserCommands: Readonly<
         objectId,
       })) as { nodeId: number };
       const {
-        properties: { role, label },
+        properties: { exists, ignored, role, label },
       } = (await session.send('DOM.getAccessibilityPropertiesForNode', {
         nodeId,
-      })) as { properties: Readonly<{ role: string; label: string }> };
+      })) as {
+        properties: Readonly<{
+          exists: boolean;
+          ignored?: boolean;
+          role: string;
+          label: string;
+        }>;
+      };
 
-      return { role, name: label };
+      // The inspector gives an ignored element's role and label too. An element
+      // that isn't rendered has no accessibility object.
+      return exists && !ignored ? { role, name: label } : null;
     },
   ),
 };

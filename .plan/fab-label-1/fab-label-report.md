@@ -2,7 +2,9 @@
 
 **Implemented 2026-12-21 by the implementer, on `material-x/fab-label-1`,** on the coordinator's task for #914 r0, from `8d5851b49`. [`repo:RD-191`](../decisions/RD-191.md), amended at that commit, no longer rejects the rule. No property of it changes, so its status sentences stay as they are.
 
-**Repaired 2026-12-22 by the implementer,** from `11905f7ae`, for `reviewer-1` and `reviewer-2` of the [feature proof](../reviews/fab-label-1/feature-proof-claude.md), under #914 r1 and the [ruling](review-ruling.md). _The repair after the feature proof_ has the changes and their readings. The other sections describe the unit as the proof read it, except where they name the repair.
+**Repaired 2026-12-22 by the implementer,** from `11905f7ae`, for `reviewer-1` and `reviewer-2` of the [feature proof](../reviews/fab-label-1/feature-proof-claude.md), under #914 r1 and the [ruling](review-ruling.md). _The repair after the feature proof_ has the changes and their readings.
+
+**Repaired again 2026-12-22 by the implementer,** from `2cc852237`, for `reviewer-3` of the [recheck](../reviews/fab-label-1/recheck-claude.md), in the tests alone. _The repair after the recheck_ has it. The other sections describe the unit as the proof read it, except where they name a repair.
 
 ## What changed
 
@@ -66,7 +68,17 @@ The four places of #914 r1 property 4 that the unit hadn't changed:
 - The typechecks of material-x and the site pass, and format and lint pass on the changed files. The `.mdx` files have no formatter.
 - **Size,** in Brotli bytes, built without the declaration and with it: `fab/fab` 5190 to 5178, `fab/link-fab` 5226 to 5233, `complete` 56593 to 56617. The other 55 rows don't move.
 
+## The repair after the recheck
+
+### `reviewer-3`: a FAB that WebKit hides
+
+- **The cause:** WebKit's inspector gives a role and a label for an element that WebKit ignores, with `ignored: true` beside them, and `readWebKitAccessibility` dropped `ignored`.
+- **The repair:** the command returns `null` for an element that WebKit ignores, and for one that isn't rendered, for which the inspector answers `exists: false`. The name rows then read no button or link, as they do in Chromium, and fail. No product file changes.
+- **The witness, K2:** with `aria-hidden="true"` on the frame that the rows mount, all 32 name rows fail in WebKit and in Chromium. Without it, all 140 rows of the file pass in each ([`checks/hidden.txt`](checks/hidden.txt)).
+- **What else hides a FAB:** a [probe](probes/hidden.browser.test.ts.txt) reads `null` for both elements in a frame with `aria-hidden="true"`, `inert`, `visibility: hidden` or `display: none`, and the role and the name in a plain frame before and after them.
+- **Checks:** material-x's typecheck passes, and format and lint pass on the three changed files. `fab-label.browser.test.ts` is the only file that uses the command, so no other file ran.
+
 ## Limits
 
-- Firefox wasn't run locally, and WebKit only for `fab-label.browser.test.ts` and the repair's probe. CI's `verify` runs them.
+- Firefox wasn't run locally, and WebKit only for `fab-label.browser.test.ts` and the repairs' probes. CI's `verify` runs them.
 - Safari, and a FAB with a label in a floating toolbar's `fab` slot, weren't read, as in #914.
