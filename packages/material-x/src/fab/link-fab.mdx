@@ -70,13 +70,13 @@ It draws the states of `mx-fab`: hover, keyboard focus and press. It has no disa
 ## Accessibility
 
 - **Semantics:** a native anchor. With `href`, it is a link and a tab stop. Without `href`, it is neither.
-- **Name:** An open extended link FAB is named by its label. Otherwise set `aria-label`, and name the destination, such as "Get started". The icon's content isn't part of the name.
+- **Name:** The label in the default slot names the link FAB in each form when the page gives no other name. A link FAB with nothing in its default slot needs `aria-label`, which names the destination, such as "Get started". The icon's content isn't part of the name.
 - **Keyboard:** `Enter` follows the link and `Space` doesn't, as on every link. A middle click, the context menu and dragging the address work as on any link.
 
 ## Anatomy
 
 - `icon` slot: the leading icon.
-- `default` slot: the extended label.
+- `default` slot: the label. It is visible only while `extended` is `open`, and it names the link FAB in each form when the page gives no other name.
 - `impl` CSS part: the internal anchor.
 
 ## Theming

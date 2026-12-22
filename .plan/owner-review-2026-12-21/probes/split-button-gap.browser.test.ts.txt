@@ -1,0 +1,36 @@
+/**
+ * What a click beside and between the two buttons of `mx-split-button`
+ * focuses, with its shadow root delegating focus and without, at unit 1's
+ * source before the split button's sheet took pointer events off its group.
+ */
+import { it } from 'vitest';
+import { server, commands } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import { nextFrame } from './browser.ts';
+
+const native = Element.prototype.attachShadow;
+
+it('p', async () => {
+  const rows: string[] = [];
+  for (const d of [true, false]) {
+    Element.prototype.attachShadow = function (i) {
+      return native.call(this, this.localName === 'mx-split-button' ? { ...i, delegatesFocus: d } : i);
+    };
+    document.body.innerHTML = '<button id=x>b</button><mx-split-button secondarylabel="More">Send</mx-split-button>';
+    const h = document.querySelector('mx-split-button')!;
+    await nextFrame();
+    const g = h.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+    const [l, t] = ['.lead', '.tail'].map((s) => h.shadowRoot!.querySelector(s)!.shadowRoot!.querySelector('.host')!.getBoundingClientRect());
+    rows.push(`d=${d} group ${g.left}-${g.right} lead ${l!.left}-${l!.right} tail ${t!.left}-${t!.right}`);
+    for (const x of [(l!.right + t!.left) / 2, (g.left + g.right) / 2, g.right - 2]) {
+      document.querySelector<HTMLElement>('#x')!.focus();
+      const y = g.top + g.height / 2;
+      await commands.pointerPress(x, y);
+      await commands.pointerRelease();
+      await nextFrame();
+      rows.push(` click ${x}: ${document.activeElement?.localName} ${h.shadowRoot!.activeElement?.className} hit=${h.shadowRoot!.elementFromPoint(x, y)?.className}`);
+    }
+  }
+  Element.prototype.attachShadow = native;
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

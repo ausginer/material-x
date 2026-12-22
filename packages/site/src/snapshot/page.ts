@@ -283,8 +283,10 @@ export function findChanges(html: string): Change[] {
  * as a declarative root for its host's start tag, each nested one inside it.
  * Each root's sheets are `<style>`s before its own nodes, in adoption order,
  * with `:state(x)` read as `[marker~="x"]`, and each element's states are its
- * marker. The document's adopted sheets are given texts too, for its head
- * (`repo:RD-185`). It changes the running page, which the snapshot then closes.
+ * marker. A link that a container took out of the tab order is a tab stop
+ * (`repo:RD-213`). The document's adopted sheets are given texts too, for its
+ * head (`repo:RD-185`). It changes the running page, which the snapshot then
+ * closes.
  */
 export function serialize([name, marker]: readonly [
   name: string,
@@ -366,6 +368,12 @@ export function serialize([name, marker]: readonly [
       style.textContent = readMarker(given);
       return style;
     });
+
+    // The container's arrow keys reach its other links, and they need its
+    // script. Once upgraded, the container sets its one tab stop again.
+    for (const link of root.querySelectorAll('a[href][tabindex="-1"]')) {
+      link.removeAttribute('tabindex');
+    }
 
     // First, so that the parser puts each node of the root after every style
     // of the root, and no frame draws a node without them.

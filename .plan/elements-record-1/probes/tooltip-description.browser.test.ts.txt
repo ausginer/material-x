@@ -1,0 +1,118 @@
+// Probe: which focusable elements of the package a tooltip's text describes, on the node that takes focus, and what a tooltip or the page's own
+// aria-describedby does to the description that a component's own slots give. Readings: ../checks/tooltip-description.txt.
+// Run: copy to packages/material-x/tests/tooltip-description.browser.test.ts, build the workspace's packages that material-x needs, then, in
+// packages/material-x: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/tooltip-description.browser.test.ts
+// It reads Chromium's own accessibility tree, the only one that a row can read, and writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/radio/radio.ts';
+import '../src/search/search-bar.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/switch/switch.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/tab.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const FORMS: Record<string, string> = {
+  'button (native)': '<button id="host">Label</button>',
+  'mx-button': '<mx-button id="host">Label</mx-button>',
+  'mx-icon-button': '<mx-icon-button id="host" aria-label="Label"></mx-icon-button>',
+  'mx-link-button': '<mx-link-button id="host" href="#">Label</mx-link-button>',
+  'mx-link-icon-button': '<mx-link-icon-button id="host" href="#" aria-label="Label"></mx-link-icon-button>',
+  'mx-switch-button': '<mx-switch-button id="host">Label</mx-switch-button>',
+  'mx-switch-icon-button': '<mx-switch-icon-button id="host" aria-label="Label"></mx-switch-icon-button>',
+  'mx-split-button': '<mx-split-button id="host" secondarylabel="More">Label</mx-split-button>',
+  'mx-fab': '<mx-fab id="host" aria-label="Label"></mx-fab>',
+  'mx-link-fab': '<mx-link-fab id="host" href="#" aria-label="Label"></mx-link-fab>',
+  'mx-navigation-item': '<mx-navigation-item id="host" href="#">Label</mx-navigation-item>',
+  'mx-search-bar': '<mx-search-bar id="host">Label</mx-search-bar>',
+  'mx-button-card': '<mx-button-card id="host">Label</mx-button-card>',
+  'mx-link-card': '<mx-link-card id="host" href="#">Label</mx-link-card>',
+  'mx-assist-chip': '<mx-assist-chip id="host">Label</mx-assist-chip>',
+  'mx-filter-chip': '<mx-filter-chip id="host">Label</mx-filter-chip>',
+  'mx-suggestion-chip': '<mx-suggestion-chip id="host">Label</mx-suggestion-chip>',
+  'mx-input-chip': '<mx-input-chip id="host" removelabel="Remove">Label</mx-input-chip>',
+  'mx-list-button-item': '<mx-list-button-item id="host">Label</mx-list-button-item>',
+  'mx-list-link-item': '<mx-list-link-item id="host" href="#">Label</mx-list-link-item>',
+  'mx-tab': '<mx-tab id="host">Label</mx-tab>',
+  'mx-link-tab': '<mx-link-tab id="host" href="#">Label</mx-link-tab>',
+  'mx-checkbox': '<mx-checkbox id="host" aria-label="Label"></mx-checkbox>',
+  'mx-radio': '<mx-radio id="host" aria-label="Label"></mx-radio>',
+  'mx-switch': '<mx-switch id="host" aria-label="Label"></mx-switch>',
+  'mx-slider': '<mx-slider id="host" aria-label="Label"></mx-slider>',
+  'mx-select': '<mx-select id="host" aria-label="Label"><mx-option>Apple</mx-option></mx-select>',
+  'mx-text-field': '<mx-text-field id="host" aria-label="Label"></mx-text-field>',
+  'mx-multiline-text-field': '<mx-multiline-text-field id="host" aria-label="Label"></mx-multiline-text-field>',
+};
+const SUPPORT = '<span slot="support">Own support</span>';
+const OWN: Record<string, (attributes: string) => string> = {
+  'mx-text-field': (a) => '<mx-text-field id="host" aria-label="Label" ' + a + '>' + SUPPORT + '</mx-text-field>',
+  'mx-multiline-text-field': (a) => '<mx-multiline-text-field id="host" aria-label="Label" ' + a + '>' + SUPPORT + '</mx-multiline-text-field>',
+  'mx-select': (a) => '<mx-select id="host" aria-label="Label" ' + a + '>' + SUPPORT + '<mx-option>Apple</mx-option></mx-select>',
+};
+const settle = async () => { await nextFrame(); await nextFrame(); await nextFrame(); };
+
+/** Each focusable node of Chromium's tree around the anchor, as role, name and description. */
+async function readFocusable(): Promise<string> {
+  const found: string[] = [];
+  const visit = (node: any) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (['button', 'link', 'textbox', 'combobox', 'checkbox', 'radio', 'switch', 'slider', 'tab'].includes(node.role)) found.push(node.role + ' ' + JSON.stringify(node.name) + ' described ' + JSON.stringify(node.description ?? ''));
+    visit(node.children);
+  };
+  visit(await commands.readAccessibilityTree('#wrap'));
+  return found.join('; ');
+}
+const wrap = (html: string) => { document.body.innerHTML = '<p id="page">Page text</p><div id="wrap" role="group" aria-label="Wrap">' + html + '</div>'; };
+const tip = (html: string, tag = 'mx-tooltip') => '<' + tag + '>' + html + '<span slot="supporting-text">Tip text</span></' + tag + '>';
+
+it('reads the package', async () => {
+  for (const [label, html] of Object.entries(FORMS)) {
+    wrap(tip(html));
+    await settle();
+    rows.push('D ' + label + ': ' + (await readFocusable()));
+  }
+});
+it("reads a component's own description", async () => {
+  for (const [label, html] of Object.entries(OWN)) {
+    wrap(html(''));
+    await settle();
+    rows.push('O ' + label + ' alone: ' + (await readFocusable()));
+    for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+      wrap(tip(html(''), tag));
+      await settle();
+      rows.push('O ' + label + ' in ' + tag + ': ' + (await readFocusable()));
+    }
+    wrap(html('aria-describedby="page"'));
+    await settle();
+    rows.push("O " + label + " with the page's aria-describedby: " + (await readFocusable()));
+  }
+});
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });

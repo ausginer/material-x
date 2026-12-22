@@ -1,0 +1,15 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [m, from, to] = process.argv.slice(2);
+const css = readFileSync(from, 'utf8');
+const rule = /:host\(:not\(:state\(extended\)\)\) \.label \{[^}]*\}/u;
+const S = ':host(:not(:state(extended))) .label';
+const old = css.match(rule)[0];
+const next = {
+  M1: '',
+  M2: S + ' { display: none; }',
+  M3: old.replace(/\s*overflow: hidden;/u, ''),
+  M5: S + ' { display: block; position: absolute; visibility: hidden; }',
+  M6: old.replace(S, ':host .label'),
+}[m];
+if (next === undefined || next === old) throw new Error('no mutation ' + m);
+writeFileSync(to, css.replace(rule, () => next));

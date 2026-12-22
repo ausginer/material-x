@@ -1,0 +1,75 @@
+Runs of the second recheck of #918 at 703982f36, 2026-12-22, in slot e, one engine at a time:
+packages/material-x/tests/fab/fab-label.browser.test.ts, 140 rows, 32 of them name rows.
+
+  K1  `toImpl`, the private member of Playwright's connection, renamed in the command
+  K2  `aria-hidden="true"` on the frame that `mount` makes
+  K3  K2, with `!ignored` taken out of the command's condition
+  N1  the label's rule without `white-space: nowrap`
+  M2  the label's rule with `display: none` in place of its declarations
+
+Each line under a run counts the rows that didn't pass, by title.
+
+=== webkit base: 140 passed, 0 failed, 0 skipped
+
+=== webkit K2: 108 passed, 32 failed, 0 skipped
+  should be its label, text: 8
+  should be its label, an element: 8
+  should be its label, text and an element: 8
+  should be its label, two elements: 8
+
+=== webkit K3: 140 passed, 0 failed, 0 skipped
+
+=== webkit K1: 108 passed, 32 failed, 0 skipped
+  should be its label, text: 8
+  should be its label, an element: 8
+  should be its label, text and an element: 8
+  should be its label, two elements: 8
+
+=== webkit N1: 128 passed, 12 failed, 0 skipped
+  should be its label, text and an element: 6
+  should be its label, two elements: 6
+
+=== webkit M2: 116 passed, 24 failed, 0 skipped
+  should be its label, text: 6
+  should be its label, an element: 6
+  should be its label, text and an element: 6
+  should be its label, two elements: 6
+
+=== chromium base: 140 passed, 0 failed, 0 skipped
+
+=== chromium K2: 108 passed, 32 failed, 0 skipped
+  should be its label, text: 8
+  should be its label, an element: 8
+  should be its label, text and an element: 8
+  should be its label, two elements: 8
+
+=== probes/recheck.browser.test.ts.txt, webkit, reading `null` as no name
+The names: closed, none, absent, open.
+same  mx-fab, text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an element that wraps, with text and an element: ["Createfile","Createfile","Createfile","Create file"]
+same  mx-fab, elements that each wrap: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-fab, an element with pre-line: ["Createnewfile","Createnewfile","Createnewfile","Create new file"]
+same  mx-fab, blocks: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an inline flex box: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an inline block with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, a wbr: ["Createfile","Createfile","Createfile","Createfile"]
+same  mx-fab, a visually hidden element: ["Create a new file","Create a new file","Create a new file","Create a new file"]
+same  mx-link-fab, text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an element that wraps, with text and an element: ["Createfile","Createfile","Createfile","Create file"]
+same  mx-link-fab, elements that each wrap: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-link-fab, an element with pre-line: ["Createnewfile","Createnewfile","Createnewfile","Create new file"]
+same  mx-link-fab, blocks: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an inline flex box: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an inline block with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, a wbr: ["Createfile","Createfile","Createfile","Createfile"]
+same  mx-link-fab, a visually hidden element: ["Create a new file","Create a new file","Create a new file","Create a new file"]
+control, aria-label on the host: {"role":"button","name":"Add"}
+control, no label: {"role":"button","name":""}
+control, the frame is aria-hidden: null
+control, the frame is inert: null
+control, the frame has visibility: hidden: null
+control, the frame has display: none: null
+control, no such host: "THROWS Error: Protocol error (DOM.requestNode): Missing node for given objectId"
+control, no such element in the shadow tree: "THROWS Error: Protocol error (DOM.requestNode): Some arguments of method 'DOM.requestNode' can't be processed"
+control, after both errors: {"role":"button","name":"Create"}
+control, clicks through the provider around two readings: 2

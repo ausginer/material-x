@@ -66,10 +66,9 @@ const RichTooltipConstructor: Composed<
  * `popover="hint"`, such as Safari before 27.3, leaves the others open and
  * doesn't close one on Escape or a press outside.
  *
- * An anchor shows the tooltip on focus when it takes focus itself, as a
- * `<button>` does, or is one of this package's buttons, FABs, navigation items
- * or search bars. Another anchor, such as `mx-split-button` or an element of
- * `display: contents`, shows it on hover and a long press only.
+ * Every focusable element of this package, and every other anchor that takes
+ * focus itself, as a `<button>` does, shows the tooltip on focus. A page's own
+ * element of `display: contents` shows it on hover and a long press only.
  *
  * The actions take focus after the anchor, and focus in them keeps the tooltip
  * open. When Escape or `close()` closes the tooltip with focus in it, the

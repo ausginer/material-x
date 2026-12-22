@@ -2,10 +2,8 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import chipTemplate from './chip.tpl.html' with { type: 'html' };
 import {
   type ChipCoreProps,
@@ -38,9 +36,11 @@ const SuggestionChipConstructor: Composed<
  *
  * @csspart impl - The native button: the chip's box and its focus target.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the chip is activated.
  */
-@withParts($ripple)
 export default class SuggestionChip extends SuggestionChipConstructor {
   constructor() {
     super();

@@ -1635,7 +1635,7 @@ describe('mx-select color', () => {
 });
 
 describe('mx-select notched outline part', () => {
-  it("should hold the notched outline's three sections where the template's marker stands", () => {
+  it("should hold the notched outline's three sections where the template includes them", () => {
     const select = createSelect();
     const outline = select.shadowRoot!.firstElementChild!;
 

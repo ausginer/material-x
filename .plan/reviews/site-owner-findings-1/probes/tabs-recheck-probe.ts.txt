@@ -1,0 +1,293 @@
+// #884's recheck: node <this file> chromium|firefox|webkit writes|history|parts|bare|inside|flip
+// (N, PAR, INSIDE and ONLY_PRESS in the environment, as the readings say). After it, stale1.ts, the reading without
+// any script of the probe's: node <stale1> chromium A|B|C <png>. And MG, the reviewer's mutation, for the runner of
+// ../../../site-owner-findings-1/probes/tabs-rd200-mutations.js.txt:
+// ["MG the marker keeps selected on a tab that is no longer current","SB",".filter((state) => state !== 'selected');",".filter(() => true);"]
+
+// ---- probe.ts
+// Recheck probe for #884 (#852 r2): node probe.ts <engine> <mode>
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import { serveSite } from '<repo>/packages/site/tests/support/serve.ts';
+const require = createRequire('<repo>/packages/site/package.json');
+const pw = require('playwright');
+const DIST = '<repo>/packages/site/dist';
+const [engine, mode] = process.argv.slice(2);
+const browser = await pw[engine].launch();
+const out = [];
+const log = (...a) => { const s = a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); out.push(s); console.log(s); };
+
+const recorder = () => {
+  const frames = [];
+  const writes = [];
+  const record = () => {
+    const shown = [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map(({ id }) => id);
+    const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+    const href = (t) => t.getAttribute('href');
+    frames.push({
+      loading: document.readyState === 'loading', shown,
+      current: tabs.filter((t) => t.hasAttribute('aria-current')).map(href),
+      drawn: tabs.filter((t) => t.shadowRoot?.querySelector('.indicator')?.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map(href),
+    });
+    requestAnimationFrame(record);
+  };
+  const name = (n) => n.nodeType === 1 ? n.localName + (n.id ? '#' + n.id : '') + (n.getAttribute('href') ? '[' + n.getAttribute('href') + ']' : '') + (typeof n.className === 'string' && n.className ? '.' + n.className.split(' ')[0] : '') : n.nodeName;
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === 'attributes') writes.push(['attr', name(r.target), r.attributeName, r.oldValue, r.target.getAttribute(r.attributeName), customElements.get(r.target.localName) ? 'defined' : 'undefined']);
+      else if (r.type === 'characterData') writes.push(['text', name(r.target.parentNode)]);
+      else if (r.type === 'childList' && r.target.nodeType === 1 && r.target.localName === 'style' && r.target.parentNode?.classList?.contains('component-body') && r.target.firstChild?.nodeValue !== undefined && r.removedNodes.length) writes.push(['rule', r.target.textContent.slice(0, 120)]);
+    }
+  }).observe(document, { subtree: true, attributes: true, attributeOldValue: true, characterData: true, childList: true });
+  Object.defineProperty(window, '__frames', { value: frames });
+  Object.defineProperty(window, '__writes', { value: writes });
+  requestAnimationFrame(record);
+};
+
+async function open(server, script, path) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  await context.route(({ origin }) => origin !== new URL(server.url).origin, (r) => r.abort());
+  if (script !== 'served') await context.route(/\/_astro\/.*\.js$/u, async (r) => { if (script === 'refused') await r.abort(); });
+  await context.addInitScript(recorder);
+  const page = await context.newPage();
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  await page.waitForSelector('#accessibility', { state: 'attached' });
+  if (script === 'served') await page.waitForFunction(() => customElements.get('mx-link-tabs'));
+  return page;
+}
+const wrong = (frames, hash) => frames.filter(({ shown, current, drawn }) => shown.length === 0 ? drawn.length > 0 && drawn.join() !== hash : shown.length !== 1 || drawn.join() !== '#' + shown[0] || current.join() !== drawn.join());
+const runs = (frames) => { const r = []; for (const f of frames) { const k = [f.shown.join(), f.current.join(), f.drawn.join(), f.loading ? 'loading' : 'parsed'].join('|'); if (r.length && r.at(-1)[0] === k) r.at(-1)[1]++; else r.push([k, 1]); } return r.map(([k, n]) => k + ' x' + n).join(' ; '); };
+const summarize = (writes) => { const m = new Map(); for (const w of writes) { const k = w.slice(0, 3).join(' ') + (w[0] === 'attr' ? ' (' + w[5] + ')' : ''); m.set(k, (m.get(k) ?? 0) + 1); } return [...m].map(([k, n]) => k + ' x' + n); };
+const tab = (page, id) => page.locator('.section-bar mx-link-tab[href="#' + id + '"] a');
+
+const server = await serveSite(DIST);
+
+if (mode === 'writes') {
+  // Every write in the document with the entry held: only the inline scripts run.
+  for (const hash of process.env.ONLY_PRESS ? [] : ['', '#tokens', '#accessibility-title', '#no-such-id', '#picker']) {
+    const page = await open(server, 'held', 'components/buttons/' + hash);
+    await page.waitForTimeout(800);
+    const writes = await page.evaluate(() => window.__writes);
+    log('writes load', JSON.stringify(hash), summarize(writes));
+    log('  marker changes', writes.filter((w) => w[0] === 'attr' && w[2].startsWith('data-')).map((w) => w[1] + ': ' + JSON.stringify(w[3]) + ' -> ' + JSON.stringify(w[4])));
+    await page.context().close();
+  }
+  for (const script of ['held', 'served']) {
+    const page = await open(server, script, 'components/buttons/');
+    await page.waitForTimeout(800);
+    await page.evaluate(() => { window.__writes.length = 0; });
+    await tab(page, 'tokens').click({ force: true });
+    await page.waitForTimeout(300);
+    await page.goBack({ waitUntil: 'commit' });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => { location.hash = '#accessibility-title'; });
+    await page.waitForTimeout(300);
+    const writes = await page.evaluate(() => window.__writes);
+    log('writes press, Back, address change', script, summarize(writes));
+    await page.context().close();
+  }
+}
+
+if (mode === 'history') {
+  // RD-200 property 1 after Back, Forward and an address change, with the entry held, refused and served.
+  for (const script of ['held', 'refused', 'served']) {
+    const page = await open(server, script, 'components/buttons/');
+    await page.waitForTimeout(600);
+    const steps = [];
+    const at = async (label, expect) => { await page.waitForTimeout(400); const f = await page.evaluate(() => window.__frames.splice(0)); const w = wrong(f, '#' + expect); steps.push(label + ' ' + (w.length ? 'WRONG ' + w.length + '/' + f.length + ' ' + runs(w) : 'ok ' + f.length) + ' end ' + runs(f.slice(-1))); };
+    await page.evaluate(() => window.__frames.splice(0));
+    await tab(page, 'tokens').click({ force: true }); await at('press tokens', 'tokens');
+    await tab(page, 'accessibility').click({ force: true }); await at('press accessibility', 'accessibility');
+    await page.goBack({ waitUntil: 'commit' }); await at('back', 'tokens');
+    await page.goBack({ waitUntil: 'commit' }); await at('back', 'playground');
+    await page.goForward({ waitUntil: 'commit' }); await at('forward', 'tokens');
+    await page.evaluate(() => { location.hash = '#variants'; }); await at('address #variants', 'variants');
+    await page.evaluate(() => { location.hash = '#accessibility-title'; }); await at('address #accessibility-title', 'accessibility');
+    await page.evaluate(() => { location.hash = '#no-such-id'; }); await at('address #no-such-id', 'playground');
+    log('history', script, steps);
+    await page.context().close();
+  }
+}
+
+if (mode === 'parts') {
+  // Loads in parts with a pause after a given element, for ids outside the pages' sections and in the first section.
+  for (const [hash, after, expect] of [['#picker', 'id="picker"', 'playground'], ['#playground-title', 'id="playground-title"', 'playground'], ['#tokens', '<section id="tokens"', 'tokens']]) {
+    const parts = await serveSite(DIST, undefined, { splitPage: (html) => { const t = html.indexOf('</mx-link-tabs>') + 15; const n = html.indexOf(after); return [t, html.indexOf('>', n) + 1]; }, pause: 250 });
+    for (const script of ['held', 'served']) {
+      const page = await open(parts, script, 'components/buttons/' + hash);
+      await page.waitForTimeout(900);
+      const f = await page.evaluate(() => window.__frames);
+      const w = wrong(f, '#' + expect);
+      log('parts', hash, script, w.length ? 'WRONG ' + w.length : 'ok', runs(f));
+      await page.context().close();
+    }
+    await parts.close();
+  }
+}
+
+if (mode === 'bare') {
+  // Repeated loads at the bare address and at #tokens with the entry held: frames that show a section and draw no tab.
+  const n = Number(process.env.N ?? 30);
+  for (const hash of ['', '#tokens']) {
+    let bad = 0; const samples = [];
+    const one = async () => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+      await context.route(({ origin }) => origin !== new URL(server.url).origin, (r) => r.abort());
+      await context.route(/\/_astro\/.*\.js$/u, async () => {});
+      await context.addInitScript(() => {
+        const frames = [];
+        const record = () => {
+          const bar = document.querySelector('.section-bar');
+          const script = bar?.nextElementSibling?.nextElementSibling;
+          const shown = [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map(({ id }) => id);
+          const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+          const ind = (t) => t.shadowRoot?.querySelector('.indicator');
+          frames.push({
+            loading: document.readyState === 'loading', shown,
+            drawn: tabs.filter((t) => ind(t)?.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((t) => t.getAttribute('href')),
+            vis: tabs.filter((t) => ind(t) && getComputedStyle(ind(t)).visibility === 'visible').map((t) => t.getAttribute('href')),
+            opacity: bar ? getComputedStyle(bar).opacity : null,
+            matches: bar ? bar.matches(':has(+ style + script + *)') : null,
+            afterScript: script?.localName === 'script' ? (script.nextElementSibling?.localName ?? null) : 'no script',
+            tabs: tabs.length, roots: tabs.filter((t) => t.shadowRoot).length,
+          });
+          requestAnimationFrame(record);
+        };
+        Object.defineProperty(window, '__frames', { value: frames });
+        requestAnimationFrame(record);
+      });
+      const page = await context.newPage();
+      await page.goto(server.url + 'components/buttons/' + hash, { waitUntil: 'commit' });
+      await page.waitForSelector('#accessibility', { state: 'attached' });
+      await page.waitForTimeout(500);
+      const f = await page.evaluate(() => window.__frames);
+      const w = f.filter((x) => x.shown.length === 1 && x.drawn.join() !== '#' + x.shown[0]);
+      if (w.length) { bad++; samples.push(w); }
+      await context.close();
+    };
+    const par = Number(process.env.PAR ?? 1);
+    for (let i = 0; i < n; i += par) await Promise.all(Array.from({ length: par }, one));
+    log('bare', JSON.stringify(hash), 'loads with a frame that shows a section and draws another tab or none:', bad + '/' + n);
+    for (const s of samples.slice(0, 5)) log('  ', s);
+  }
+}
+
+if (mode === 'flip') {
+  // Two pauses at the bare address: after the Playground heading, and after the Playground section's end tag.
+  const parts = await serveSite(DIST, undefined, { splitPage: (html) => { const a = html.indexOf('<section id="playground"'); const b = html.indexOf('<section', a + 10); const n = html.indexOf('id="playground-title"'); return [html.indexOf('>', html.indexOf('</', n)) + 1, b]; }, pause: 400 });
+  for (const script of ['held', 'served']) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    await context.route(({ origin }) => origin !== new URL(parts.url).origin, (r) => r.abort());
+    if (script === 'held') await context.route(/\/_astro\/.*\.js$/u, async () => {});
+    await context.addInitScript(() => {
+      const frames = [];
+      const record = () => {
+        const bar = document.querySelector('.section-bar');
+        const pg = document.getElementById('playground');
+        frames.push([document.readyState === 'loading' ? 'loading' : 'parsed', 'opacity ' + (bar ? getComputedStyle(bar).opacity : '-'), 'variants ' + !!document.getElementById('variants'), 'playground children ' + (pg ? pg.children.length : '-')].join('|'));
+        requestAnimationFrame(record);
+      };
+      Object.defineProperty(window, '__frames', { value: frames });
+      requestAnimationFrame(record);
+    });
+    const page = await context.newPage();
+    await page.goto(parts.url + 'components/buttons/', { waitUntil: 'commit' });
+    await page.waitForTimeout(1500);
+    const f = await page.evaluate(() => window.__frames);
+    const r = []; for (const k of f) { if (r.length && r.at(-1)[0] === k) r.at(-1)[1]++; else r.push([k, 1]); }
+    log('flip', script, r.map(([k, n]) => k + ' x' + n).join(' ; '));
+    await context.close();
+  }
+  await parts.close();
+}
+
+if (mode === 'inside') {
+  // A pause inside the shown section, after its heading: the bar's opacity and the tab drawn in each frame.
+  for (const [hash, after] of (process.env.INSIDE ? JSON.parse(process.env.INSIDE) : null) ?? [['', 'id="playground-title"'], ['#tokens', 'id="tokens-title"'], ['#accessibility-title', 'id="accessibility-title"']]) {
+    const parts = await serveSite(DIST, undefined, { splitPage: (html) => { const n = html.indexOf(after); return [html.indexOf('>', html.indexOf('</', n)) + 1]; }, pause: 400 });
+    for (const script of ['held', 'served']) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+      await context.route(({ origin }) => origin !== new URL(parts.url).origin, (r) => r.abort());
+      if (script === 'held') await context.route(/\/_astro\/.*\.js$/u, async () => {});
+      await context.addInitScript(() => {
+        const frames = [];
+        const record = () => {
+          const bar = document.querySelector('.section-bar');
+          const shown = [...document.querySelectorAll('.component-section')].filter((s) => getComputedStyle(s).display !== 'none').map(({ id }) => id);
+          const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+          const ind = (t) => t.shadowRoot?.querySelector('.indicator');
+          frames.push([document.readyState === 'loading' ? 'loading' : 'parsed', shown.join(), tabs.filter((t) => ind(t)?.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((t) => t.getAttribute('href')).join(), 'opacity ' + (bar ? getComputedStyle(bar).opacity : '-'), 'matches ' + (bar ? bar.matches(':has(+ style + script + *)') : '-')].join('|'));
+          requestAnimationFrame(record);
+        };
+        Object.defineProperty(window, '__frames', { value: frames });
+        requestAnimationFrame(record);
+      });
+      const page = await context.newPage();
+      await page.goto(parts.url + 'components/buttons/' + hash, { waitUntil: 'commit' });
+      await page.waitForTimeout(1200);
+      const f = await page.evaluate(() => window.__frames);
+      const r = []; for (const k of f) { if (r.length && r.at(-1)[0] === k) r.at(-1)[1]++; else r.push([k, 1]); }
+      log('inside', JSON.stringify(hash), script, r.map(([k, n]) => k + ' x' + n).join(' ; '));
+      await context.close();
+    }
+    await parts.close();
+  }
+}
+
+await server.close();
+await browser.close();
+writeFileSync('<scratch>/probe-' + engine + '-' + mode + '.txt', out.join('\n') + '\n');
+
+
+// ---- stale1.ts
+import { createRequire } from 'node:module';
+import { serveSite } from '<repo>/packages/site/tests/support/serve.ts';
+const require = createRequire('<repo>/packages/site/package.json');
+const pw = require('playwright');
+const DIST = '<repo>/packages/site/dist';
+const [engine, variant, outPath] = process.argv.slice(2);
+const browser = await pw[engine].launch();
+const parts = await serveSite(DIST, undefined, { splitPage: (html) => { const n = html.indexOf('id="playground-title"'); return [html.indexOf('>', html.indexOf('</', n)) + 1]; }, pause: 3000 });
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+await context.route(({ origin }) => origin !== new URL(parts.url).origin, (r) => r.abort());
+if (variant !== 'A') await context.addInitScript((v) => {
+  const read = () => { const bar = document.querySelector('.section-bar'); if (bar) { if (v === 'B') getComputedStyle(bar).opacity; else { document.querySelectorAll('.component-section').forEach((s) => getComputedStyle(s).display); bar.querySelectorAll('mx-link-tab').forEach((t) => t.shadowRoot?.querySelector('.indicator')?.checkVisibility({ opacityProperty: true })); } } requestAnimationFrame(read); };
+  requestAnimationFrame(read);
+}, variant);
+const page = await context.newPage();
+await page.goto(parts.url + 'components/buttons/', { waitUntil: 'commit' });
+await page.waitForTimeout(1200);
+const read = () => page.evaluate(() => { const bar = document.querySelector('.section-bar'); return { readyState: document.readyState, heading: !!document.getElementById('playground-title'), opacity: getComputedStyle(bar).opacity, matches: bar.matches(':has(+ style + script + *)') }; });
+const before = await read();
+let shotErr = null;
+if (outPath) { await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 150)); try { await page.screenshot({ path: outPath, timeout: 1500 }); } catch (e) { shotErr = String(e).slice(0, 80); } }
+const afterShot = await read();
+console.log(variant, JSON.stringify({ before, afterShot, shotErr }));
+await context.close(); await parts.close(); await browser.close();
+
+
+// ---- stale.ts: stale1.ts with a second pause after the tabs
+import { createRequire } from 'node:module';
+import { serveSite } from '<repo>/packages/site/tests/support/serve.ts';
+const require = createRequire('<repo>/packages/site/package.json');
+const pw = require('playwright');
+const DIST = '<repo>/packages/site/dist';
+const [engine, variant, outPath] = process.argv.slice(2);
+const browser = await pw[engine].launch();
+const parts = await serveSite(DIST, undefined, { splitPage: (html) => { const t = html.indexOf('</mx-link-tabs>') + 15; const n = html.indexOf('id="playground-title"'); return [t, html.indexOf('>', html.indexOf('</', n)) + 1]; }, pause: 2500 });
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+await context.route(({ origin }) => origin !== new URL(parts.url).origin, (r) => r.abort());
+if (variant !== 'A') await context.addInitScript((v) => {
+  const read = () => { const bar = document.querySelector('.section-bar'); if (bar) { if (v === 'B') getComputedStyle(bar).opacity; else { document.querySelectorAll('.component-section').forEach((s) => getComputedStyle(s).display); bar.querySelectorAll('mx-link-tab').forEach((t) => t.shadowRoot?.querySelector('.indicator')?.checkVisibility({ opacityProperty: true })); } } requestAnimationFrame(read); };
+  requestAnimationFrame(read);
+}, variant);
+const page = await context.newPage();
+await page.goto(parts.url + 'components/buttons/', { waitUntil: 'commit' });
+await page.waitForTimeout(3500);
+const read = () => page.evaluate(() => { const bar = document.querySelector('.section-bar'); return { readyState: document.readyState, heading: !!document.getElementById('playground-title'), opacity: getComputedStyle(bar).opacity, matches: bar.matches(':has(+ style + script + *)') }; });
+const before = await read();
+let shotErr = null;
+if (outPath) { await page.evaluate(() => scrollBy(0, document.querySelector('.section-bar').getBoundingClientRect().top - 150)); try { await page.screenshot({ path: outPath, timeout: 1500 }); } catch (e) { shotErr = String(e).slice(0, 80); } }
+const afterShot = await read();
+console.log(variant, JSON.stringify({ before, afterShot, shotErr }));
+await context.close(); await parts.close(); await browser.close();

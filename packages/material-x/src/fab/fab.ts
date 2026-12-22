@@ -3,14 +3,12 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Disableable,
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
 import template from './fab.tpl.html' with { type: 'html' };
@@ -43,10 +41,14 @@ const FABConstructor: Composed<
  * @attr {boolean} tonal - Enables tonal style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  *
- * @slot - Label content for extended FAB.
+ * @slot - The label. It is visible only while `extended` is `open`, and it
+ * names the FAB in each form when the page gives no other name.
  * @slot icon - Leading icon content.
  *
  * @csspart impl - Internal native button element.
+ *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @cssprop --md-fab-container-height - Overrides container height.
  * @cssprop --md-fab-container-width - Overrides container width.
@@ -61,7 +63,6 @@ const FABConstructor: Composed<
  *
  * @event click - Fired when the FAB is activated.
  */
-@withParts($ripple)
 export default class FAB extends FABConstructor {
   static override formAssociated = true;
 

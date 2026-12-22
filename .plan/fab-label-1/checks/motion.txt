@@ -1,0 +1,44 @@
+Each change of `extended` on a large FAB with the label Create, in Chromium,
+2026-12-21: the container's width at the start and the end of the change, the
+label's computed opacity at the end, and the transitions that the change starts.
+The probe is probes/motion.browser.test.ts.txt.
+
+=== Without the rule (main.styles.css as at 8d5851b49) ===
+mx-fab | null->none | start 142.6 | end 142.6 | label opacity 1 | no transition
+mx-fab | null->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-fab | null->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-fab | none->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-fab | none->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-fab | open->none | start 142.6 | end 142.6 | label opacity 1 | no transition
+mx-fab | open->closed | start 177.9 | end 96.0 | label opacity 0 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+mx-fab | closed->none | start 142.6 | end 142.6 | label opacity 1 | no transition
+mx-fab | closed->open | start 96.0 | end 177.9 | label opacity 1 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+mx-link-fab | null->none | start 142.6 | end 142.6 | label opacity 1 | no transition
+mx-link-fab | null->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-link-fab | null->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-link-fab | none->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-link-fab | none->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-link-fab | open->none | start 142.6 | end 142.6 | label opacity 1 | no transition
+mx-link-fab | open->closed | start 177.9 | end 96.0 | label opacity 0 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+mx-link-fab | closed->none | start 142.6 | end 142.6 | label opacity 1 | no transition
+mx-link-fab | closed->open | start 96.0 | end 177.9 | label opacity 1 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+
+=== With the rule ===
+mx-fab | null->none | start 96.0 | end 96.0 | label opacity 1 | no transition
+mx-fab | null->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-fab | null->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-fab | none->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-fab | none->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-fab | open->none | start 96.0 | end 96.0 | label opacity 1 | no transition
+mx-fab | open->closed | start 177.9 | end 96.0 | label opacity 0 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+mx-fab | closed->none | start 96.0 | end 96.0 | label opacity 1 | no transition
+mx-fab | closed->open | start 96.0 | end 177.9 | label opacity 1 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+mx-link-fab | null->none | start 96.0 | end 96.0 | label opacity 1 | no transition
+mx-link-fab | null->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-link-fab | null->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-link-fab | none->open | start 181.9 | end 177.9 | label opacity 1 | host:padding-left host:padding-right
+mx-link-fab | none->closed | start 96.0 | end 96.0 | label opacity 0 | label:opacity
+mx-link-fab | open->none | start 96.0 | end 96.0 | label opacity 1 | no transition
+mx-link-fab | open->closed | start 177.9 | end 96.0 | label opacity 0 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity
+mx-link-fab | closed->none | start 96.0 | end 96.0 | label opacity 1 | no transition
+mx-link-fab | closed->open | start 96.0 | end 177.9 | label opacity 1 | host:column-gap host:grid-template-columns host:padding-left host:padding-right host:row-gap label:opacity

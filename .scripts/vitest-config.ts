@@ -195,6 +195,7 @@ type WorkspaceTestConfigOptions = Readonly<{
   viteTraitsPluginRoot: URL;
   viteCustomElementAssetsRoot: URL;
   mutatorRoot: URL;
+  oxlintPluginRoot: URL;
   macrosRoot: URL;
   siteRoot: URL;
 }>;
@@ -810,6 +811,19 @@ function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   ];
 }
 
+function createOxlintPluginTestProjects(
+  root: URL,
+  scope?: string,
+): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
 function createMacrosTestProjects(root: URL, scope?: string): [UserConfig] {
   return [
     createNodeTestProject({
@@ -878,6 +892,14 @@ export function createMutatorTestConfig(root: URL): UserConfig {
   return {
     test: {
       projects: assignGroupOrder(createMutatorTestProjects(root)),
+    },
+  };
+}
+
+export function createOxlintPluginTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(createOxlintPluginTestProjects(root)),
     },
   };
 }
@@ -1041,6 +1063,10 @@ export function createWorkspaceTestConfig(
           'vite-custom-element-assets',
         ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
+        ...createOxlintPluginTestProjects(
+          options.oxlintPluginRoot,
+          'oxlint-plugin',
+        ),
         ...createMacrosTestProjects(options.macrosRoot, 'macros'),
         ...createSiteTestProjects(options.siteRoot, 'site'),
         repoNode,

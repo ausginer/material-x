@@ -1,0 +1,178 @@
+code blocks with .key: 1
+rendered rule: "mx-docked-toolbar > .key::part(impl) {\n  margin-inline: auto;\n}"
+rendered sentence: A key action in the middle, with the others at the edges, is the page's CSS. The host of a button or an icon button has no box, so the page gives the margin to the impl part of the one with the class key:
+page errors: []
+== chromium 158.0.8127.18
+mx-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-icon-button | omitted | 1280 | old: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-icon-button | omitted | 1280 | none: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-button | omitted | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 607.03-672.98 1168-1208 1220-1260
+mx-button | omitted | 1280 | old: centres 40 335.52 640.01 944.48 1240 ; edges 20-60 315.52-355.52 607.03-672.98 924.48-964.48 1220-1260
+mx-button | omitted | 1280 | none: centres 40 335.52 640.01 944.48 1240 ; edges 20-60 315.52-355.52 607.03-672.98 924.48-964.48 1220-1260
+mx-icon-button filled large | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 592-688 1168-1208 1220-1260
+mx-button long | omitted | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 556.08-723.94 1168-1208 1220-1260
+mx-link-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-link-button | omitted | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 607.03-672.98 1168-1208 1220-1260
+mx-switch-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-switch-button | omitted | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 607.03-672.98 1168-1208 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | old: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | none: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-button | arrangement="spaced" | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 607.03-672.98 1168-1208 1220-1260
+mx-button | arrangement="spaced" | 1280 | old: centres 40 335.52 640.01 944.48 1240 ; edges 20-60 315.52-355.52 607.03-672.98 924.48-964.48 1220-1260
+mx-button | arrangement="spaced" | 1280 | none: centres 40 335.52 640.01 944.48 1240 ; edges 20-60 315.52-355.52 607.03-672.98 924.48-964.48 1220-1260
+mx-icon-button filled large | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 592-688 1168-1208 1220-1260
+mx-button long | arrangement="spaced" | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 556.08-723.94 1168-1208 1220-1260
+mx-link-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-link-button | arrangement="spaced" | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 607.03-672.98 1168-1208 1220-1260
+mx-switch-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-switch-button | arrangement="spaced" | 1280 | shown: centres 40 92 640.01 1188 1240 ; edges 20-60 72-112 607.03-672.98 1168-1208 1220-1260
+mx-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-icon-button | arrangement="centered" | 1280 | old: centres 480 560 640 720 800 ; edges 460-500 540-580 620-660 700-740 780-820
+mx-icon-button | arrangement="centered" | 1280 | none: centres 480 560 640 720 800 ; edges 460-500 540-580 620-660 700-740 780-820
+mx-button | arrangement="centered" | 1280 | shown: centres 40 120 640.01 1160 1240 ; edges 20-60 100-140 607.03-672.98 1140-1180 1220-1260
+mx-button | arrangement="centered" | 1280 | old: centres 471.02 551.02 640 728.97 808.97 ; edges 451.02-491.02 531.02-571.02 607.02-672.97 708.97-748.97 788.97-828.97
+mx-button | arrangement="centered" | 1280 | none: centres 471.02 551.02 640 728.97 808.97 ; edges 451.02-491.02 531.02-571.02 607.02-672.97 708.97-748.97 788.97-828.97
+mx-icon-button filled large | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 592-688 1140-1180 1220-1260
+mx-button long | arrangement="centered" | 1280 | shown: centres 40 120 640.01 1160 1240 ; edges 20-60 100-140 556.08-723.94 1140-1180 1220-1260
+mx-link-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-link-button | arrangement="centered" | 1280 | shown: centres 40 120 640.01 1160 1240 ; edges 20-60 100-140 607.03-672.98 1140-1180 1220-1260
+mx-switch-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-switch-button | arrangement="centered" | 1280 | shown: centres 40 120 640.01 1160 1240 ; edges 20-60 100-140 607.03-672.98 1140-1180 1220-1260
+mx-icon-button | omitted | 600 | none: centres 40 170 300 430 560 ; edges 20-60 150-190 280-320 410-450 540-580
+mx-icon-button | omitted | 600 | shown: centres 40 92 300 508 560 ; edges 20-60 72-112 280-320 488-528 540-580
+mx-icon-button | omitted | 412 | none: centres 40 123 206 289 372 ; edges 20-60 103-143 186-226 269-309 352-392
+mx-icon-button | omitted | 412 | shown: centres 40 92 206 320 372 ; edges 20-60 72-112 186-226 300-340 352-392
+mx-icon-button | omitted | 360 | none: centres 40 110 180 250 320 ; edges 20-60 90-130 160-200 230-270 300-340
+mx-icon-button | omitted | 360 | shown: centres 40 92 180 268 320 ; edges 20-60 72-112 160-200 248-288 300-340
+mx-icon-button | omitted | 320 | none: centres 40 100 160 220 280 ; edges 20-60 80-120 140-180 200-240 260-300
+mx-icon-button | omitted | 320 | shown: centres 40 92 160 228 280 ; edges 20-60 72-112 140-180 208-248 260-300
+mx-icon-button | omitted | 280 | none: centres 40 92 144 196 248 ; edges 20-60 72-112 124-164 176-216 228-268
+mx-icon-button | omitted | 280 | shown: centres 40 92 140 188 240 ; edges 20-60 72-112 120-160 168-208 220-260
+mx-icon-button | arrangement="centered" | 600 | none: centres 140 220 300 380 460 ; edges 120-160 200-240 280-320 360-400 440-480
+mx-icon-button | arrangement="centered" | 600 | shown: centres 40 120 300 480 560 ; edges 20-60 100-140 280-320 460-500 540-580
+mx-icon-button | arrangement="centered" | 412 | none: centres 46 126 206 286 366 ; edges 26-66 106-146 186-226 266-306 346-386
+mx-icon-button | arrangement="centered" | 412 | shown: centres 40 120 206 292 372 ; edges 20-60 100-140 186-226 272-312 352-392
+mx-icon-button | arrangement="centered" | 360 | none: centres 20 100 180 260 340 ; edges 0-40 80-120 160-200 240-280 320-360 ; overflow 4
+mx-icon-button | arrangement="centered" | 360 | shown: centres 24 104 180 256 336 ; edges 4-44 84-124 160-200 236-276 316-356
+mx-icon-button | arrangement="centered" | 320 | none: centres 0 80 160 240 320 ; edges -20-20 60-100 140-180 220-260 300-340 ; overflow 24
+mx-icon-button | arrangement="centered" | 320 | shown: centres 4 84 160 236 316 ; edges -16-24 64-104 140-180 216-256 296-336 ; overflow 20
+mx-icon-button | arrangement="centered" | 280 | none: centres -20 60 140 220 300 ; edges -40-0 40-80 120-160 200-240 280-320 ; overflow 44
+mx-icon-button | arrangement="centered" | 280 | shown: centres -16 64 140 216 296 ; edges -36-4 44-84 120-160 196-236 276-316 ; overflow 40
+3 before, 1 after | omitted | 1280 | shown: centres 40 92 144 692 1240 ; edges 20-60 72-112 124-164 672-712 1220-1260
+== firefox 159.0
+mx-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-icon-button | omitted | 1280 | old: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-icon-button | omitted | 1280 | none: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-button | omitted | 1280 | old: centres 40 335.62 639.98 944.37 1240 ; edges 20-60 315.62-355.62 607.23-672.73 924.37-964.37 1220-1260
+mx-button | omitted | 1280 | none: centres 40 335.62 639.98 944.37 1240 ; edges 20-60 315.62-355.62 607.23-672.73 924.37-964.37 1220-1260
+mx-icon-button filled large | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 592-688 1168-1208 1220-1260
+mx-button long | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 553.17-726.82 1168-1208 1220-1260
+mx-link-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-link-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-switch-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-switch-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | old: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | none: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-button | arrangement="spaced" | 1280 | old: centres 40 335.62 639.98 944.37 1240 ; edges 20-60 315.62-355.62 607.23-672.73 924.37-964.37 1220-1260
+mx-button | arrangement="spaced" | 1280 | none: centres 40 335.62 639.98 944.37 1240 ; edges 20-60 315.62-355.62 607.23-672.73 924.37-964.37 1220-1260
+mx-icon-button filled large | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 592-688 1168-1208 1220-1260
+mx-button long | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 553.17-726.82 1168-1208 1220-1260
+mx-link-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-link-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-switch-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-switch-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-icon-button | arrangement="centered" | 1280 | old: centres 480 560 640 720 800 ; edges 460-500 540-580 620-660 700-740 780-820
+mx-icon-button | arrangement="centered" | 1280 | none: centres 480 560 640 720 800 ; edges 460-500 540-580 620-660 700-740 780-820
+mx-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 607.25-672.75 1140-1180 1220-1260
+mx-button | arrangement="centered" | 1280 | old: centres 471.25 551.25 640 728.75 808.75 ; edges 451.25-491.25 531.25-571.25 607.25-672.75 708.75-748.75 788.75-828.75
+mx-button | arrangement="centered" | 1280 | none: centres 471.25 551.25 640 728.75 808.75 ; edges 451.25-491.25 531.25-571.25 607.25-672.75 708.75-748.75 788.75-828.75
+mx-icon-button filled large | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 592-688 1140-1180 1220-1260
+mx-button long | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 553.17-726.82 1140-1180 1220-1260
+mx-link-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-link-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 607.25-672.75 1140-1180 1220-1260
+mx-switch-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-switch-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 607.25-672.75 1140-1180 1220-1260
+mx-icon-button | omitted | 600 | none: centres 40 170 300 430 560 ; edges 20-60 150-190 280-320 410-450 540-580
+mx-icon-button | omitted | 600 | shown: centres 40 92 300 508 560 ; edges 20-60 72-112 280-320 488-528 540-580
+mx-icon-button | omitted | 412 | none: centres 40 123 206 289 372 ; edges 20-60 103-143 186-226 269-309 352-392
+mx-icon-button | omitted | 412 | shown: centres 40 92 206 320 372 ; edges 20-60 72-112 186-226 300-340 352-392
+mx-icon-button | omitted | 360 | none: centres 40 110 180 250 320 ; edges 20-60 90-130 160-200 230-270 300-340
+mx-icon-button | omitted | 360 | shown: centres 40 92 180 268 320 ; edges 20-60 72-112 160-200 248-288 300-340
+mx-icon-button | omitted | 320 | none: centres 40 100 160 220 280 ; edges 20-60 80-120 140-180 200-240 260-300
+mx-icon-button | omitted | 320 | shown: centres 40 92 160 228 280 ; edges 20-60 72-112 140-180 208-248 260-300
+mx-icon-button | omitted | 280 | none: centres 40 92 144 196 248 ; edges 20-60 72-112 124-164 176-216 228-268 ; overflow 8
+mx-icon-button | omitted | 280 | shown: centres 40 92 140 188 240 ; edges 20-60 72-112 120-160 168-208 220-260
+mx-icon-button | arrangement="centered" | 600 | none: centres 140 220 300 380 460 ; edges 120-160 200-240 280-320 360-400 440-480
+mx-icon-button | arrangement="centered" | 600 | shown: centres 40 120 300 480 560 ; edges 20-60 100-140 280-320 460-500 540-580
+mx-icon-button | arrangement="centered" | 412 | none: centres 46 126 206 286 366 ; edges 26-66 106-146 186-226 266-306 346-386
+mx-icon-button | arrangement="centered" | 412 | shown: centres 40 120 206 292 372 ; edges 20-60 100-140 186-226 272-312 352-392
+mx-icon-button | arrangement="centered" | 360 | none: centres 20 100 180 260 340 ; edges 0-40 80-120 160-200 240-280 320-360 ; overflow 20
+mx-icon-button | arrangement="centered" | 360 | shown: centres 24 104 180 256 336 ; edges 4-44 84-124 160-200 236-276 316-356 ; overflow 16
+mx-icon-button | arrangement="centered" | 320 | none: centres 0 80 160 240 320 ; edges -20-20 60-100 140-180 220-260 300-340 ; overflow 40
+mx-icon-button | arrangement="centered" | 320 | shown: centres 4 84 160 236 316 ; edges -16-24 64-104 140-180 216-256 296-336 ; overflow 36
+mx-icon-button | arrangement="centered" | 280 | none: centres -20 60 140 220 300 ; edges -40-0 40-80 120-160 200-240 280-320 ; overflow 60
+mx-icon-button | arrangement="centered" | 280 | shown: centres -16 64 140 216 296 ; edges -36-4 44-84 120-160 196-236 276-316 ; overflow 56
+3 before, 1 after | omitted | 1280 | shown: centres 40 92 144 692 1240 ; edges 20-60 72-112 124-164 672-712 1220-1260
+== webkit 27.2
+mx-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-icon-button | omitted | 1280 | old: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-icon-button | omitted | 1280 | none: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-button | omitted | 1280 | old: centres 40 335.63 640 944.38 1240 ; edges 20-60 315.63-355.63 607.25-672.75 924.38-964.38 1220-1260
+mx-button | omitted | 1280 | none: centres 40 335.63 640 944.38 1240 ; edges 20-60 315.63-355.63 607.25-672.75 924.38-964.38 1220-1260
+mx-icon-button filled large | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 592-688 1168-1208 1220-1260
+mx-button long | omitted | 1280 | shown: centres 40 92 639.99 1188 1240 ; edges 20-60 72-112 553.2-726.78 1168-1208 1220-1260
+mx-link-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-link-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-switch-icon-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-switch-button | omitted | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | old: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-icon-button | arrangement="spaced" | 1280 | none: centres 40 340 640 940 1240 ; edges 20-60 320-360 620-660 920-960 1220-1260
+mx-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-button | arrangement="spaced" | 1280 | old: centres 40 335.63 640 944.38 1240 ; edges 20-60 315.63-355.63 607.25-672.75 924.38-964.38 1220-1260
+mx-button | arrangement="spaced" | 1280 | none: centres 40 335.63 640 944.38 1240 ; edges 20-60 315.63-355.63 607.25-672.75 924.38-964.38 1220-1260
+mx-icon-button filled large | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 592-688 1168-1208 1220-1260
+mx-button long | arrangement="spaced" | 1280 | shown: centres 40 92 639.99 1188 1240 ; edges 20-60 72-112 553.2-726.78 1168-1208 1220-1260
+mx-link-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-link-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-switch-icon-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 620-660 1168-1208 1220-1260
+mx-switch-button | arrangement="spaced" | 1280 | shown: centres 40 92 640 1188 1240 ; edges 20-60 72-112 607.25-672.75 1168-1208 1220-1260
+mx-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-icon-button | arrangement="centered" | 1280 | old: centres 480 560 640 720 800 ; edges 460-500 540-580 620-660 700-740 780-820
+mx-icon-button | arrangement="centered" | 1280 | none: centres 480 560 640 720 800 ; edges 460-500 540-580 620-660 700-740 780-820
+mx-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 607.25-672.75 1140-1180 1220-1260
+mx-button | arrangement="centered" | 1280 | old: centres 471.25 551.25 640 728.75 808.75 ; edges 451.25-491.25 531.25-571.25 607.25-672.75 708.75-748.75 788.75-828.75
+mx-button | arrangement="centered" | 1280 | none: centres 471.25 551.25 640 728.75 808.75 ; edges 451.25-491.25 531.25-571.25 607.25-672.75 708.75-748.75 788.75-828.75
+mx-icon-button filled large | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 592-688 1140-1180 1220-1260
+mx-button long | arrangement="centered" | 1280 | shown: centres 40 120 639.99 1160 1240 ; edges 20-60 100-140 553.2-726.78 1140-1180 1220-1260
+mx-link-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-link-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 607.25-672.75 1140-1180 1220-1260
+mx-switch-icon-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 620-660 1140-1180 1220-1260
+mx-switch-button | arrangement="centered" | 1280 | shown: centres 40 120 640 1160 1240 ; edges 20-60 100-140 607.25-672.75 1140-1180 1220-1260
+mx-icon-button | omitted | 600 | none: centres 40 170 300 430 560 ; edges 20-60 150-190 280-320 410-450 540-580
+mx-icon-button | omitted | 600 | shown: centres 40 92 300 508 560 ; edges 20-60 72-112 280-320 488-528 540-580
+mx-icon-button | omitted | 412 | none: centres 40 123 206 289 372 ; edges 20-60 103-143 186-226 269-309 352-392
+mx-icon-button | omitted | 412 | shown: centres 40 92 206 320 372 ; edges 20-60 72-112 186-226 300-340 352-392
+mx-icon-button | omitted | 360 | none: centres 40 110 180 250 320 ; edges 20-60 90-130 160-200 230-270 300-340
+mx-icon-button | omitted | 360 | shown: centres 40 92 180 268 320 ; edges 20-60 72-112 160-200 248-288 300-340
+mx-icon-button | omitted | 320 | none: centres 40 100 160 220 280 ; edges 20-60 80-120 140-180 200-240 260-300
+mx-icon-button | omitted | 320 | shown: centres 40 92 160 228 280 ; edges 20-60 72-112 140-180 208-248 260-300
+mx-icon-button | omitted | 280 | none: centres 40 92 144 196 248 ; edges 20-60 72-112 124-164 176-216 228-268
+mx-icon-button | omitted | 280 | shown: centres 40 92 140 188 240 ; edges 20-60 72-112 120-160 168-208 220-260
+mx-icon-button | arrangement="centered" | 600 | none: centres 140 220 300 380 460 ; edges 120-160 200-240 280-320 360-400 440-480
+mx-icon-button | arrangement="centered" | 600 | shown: centres 40 120 300 480 560 ; edges 20-60 100-140 280-320 460-500 540-580
+mx-icon-button | arrangement="centered" | 412 | none: centres 46 126 206 286 366 ; edges 26-66 106-146 186-226 266-306 346-386
+mx-icon-button | arrangement="centered" | 412 | shown: centres 40 120 206 292 372 ; edges 20-60 100-140 186-226 272-312 352-392
+mx-icon-button | arrangement="centered" | 360 | none: centres 20 100 180 260 340 ; edges 0-40 80-120 160-200 240-280 320-360 ; overflow 4
+mx-icon-button | arrangement="centered" | 360 | shown: centres 24 104 180 256 336 ; edges 4-44 84-124 160-200 236-276 316-356
+mx-icon-button | arrangement="centered" | 320 | none: centres 0 80 160 240 320 ; edges -20-20 60-100 140-180 220-260 300-340 ; overflow 24
+mx-icon-button | arrangement="centered" | 320 | shown: centres 4 84 160 236 316 ; edges -16-24 64-104 140-180 216-256 296-336 ; overflow 20
+mx-icon-button | arrangement="centered" | 280 | none: centres -20 60 140 220 300 ; edges -40-0 40-80 120-160 200-240 280-320 ; overflow 44
+mx-icon-button | arrangement="centered" | 280 | shown: centres -16 64 140 216 296 ; edges -36-4 44-84 120-160 196-236 276-316 ; overflow 40
+3 before, 1 after | omitted | 1280 | shown: centres 40 92 144 692 1240 ; edges 20-60 72-112 124-164 672-712 1220-1260

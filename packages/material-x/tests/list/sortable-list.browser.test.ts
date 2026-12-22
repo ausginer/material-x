@@ -1501,6 +1501,31 @@ describe('mx-sortable-list handle slot (#279)', () => {
     expect(isDragged(a!)).toBe(false);
   });
 
+  it.each([
+    ['should lift', 'without a handle', false],
+    ['should not lift', 'with a handle in actions', true],
+  ] as const)(
+    '%s an mx-list-button-item %s on a mouse drag from its trailing space',
+    async (_, __, hasHandle) => {
+      const [, [a]] = await createList(['A', 'B'], {
+        item: 'mx-list-button-item',
+        handles: hasHandle,
+      });
+      const action = document.createElement('button');
+      action.slot = 'actions';
+      action.textContent = 'Action';
+      a!.append(action);
+      await nextFrame();
+      const { right } = a!.getBoundingClientRect();
+      const [, y] = centerOf(a!);
+
+      await commands.pointerPress(right - 4, y);
+      await commands.pointerMove(right - 4, y + 12, 3);
+
+      expect(isDragged(a!)).toBe(!hasHandle);
+    },
+  );
+
   it('should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child', async () => {
     const [list, [a], handle] = await createWithHandle(
       'mx-list-button-item',
@@ -3583,7 +3608,7 @@ describe.runIf(server.browser === 'chromium')('mx-sortable-list touch', () => {
 });
 
 describe('mx-sortable-list live region part', () => {
-  it("should hold the polite live region where the template's marker stands", async () => {
+  it('should hold the polite live region where the template includes it', async () => {
     const [list] = await createList(['A', 'B']);
     const region = list.shadowRoot!.querySelector('slot')!.nextElementSibling!;
 

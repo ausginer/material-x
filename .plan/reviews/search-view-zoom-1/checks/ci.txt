@@ -1,0 +1,91 @@
+# Read from the jobs' logs on 2026-12-21.
+== verify, run 50858030195 at 612e9e6e6: the files of tests/search and the totals
+-- chromium, job 156972414356
+ ✓  browser/material-x (chromium)  tests/search/search-view-window.browser.test.ts (59 tests) 10348ms
+ ✓  browser/material-x (chromium)  tests/search/search-view.browser.test.ts (66 tests) 8691ms
+ ✓  browser/material-x (chromium)  tests/search/search-bar.browser.test.ts (16 tests) 1504ms
+ ✓  spec/material-x (chromium)  tests/search/search-view.spec.browser.test.ts (118 tests) 10014ms
+ ✓  spec/material-x (chromium)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3231ms
+ ✓  visual/material-x (chromium)  tests/search/search.visual.browser.test.ts (6 tests) 1449ms
+ Test Files  393 passed (393)
+      Tests  14251 passed | 36 skipped (14287)
+-- firefox, job 156972414232
+ ✓  browser/material-x/firefox (firefox)  tests/search/search-view-window.browser.test.ts (59 tests) 9525ms
+ ✓  browser/material-x/firefox (firefox)  tests/search/search-view.browser.test.ts (66 tests | 3 skipped) 6544ms
+ ✓  browser/material-x/firefox (firefox)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1169ms
+ ✓  spec/material-x/firefox (firefox)  tests/search/search-view.spec.browser.test.ts (118 tests) 11336ms
+ ✓  spec/material-x/firefox (firefox)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3033ms
+ Test Files  280 passed | 3 skipped (283)
+      Tests  11381 passed | 12 expected fail | 472 skipped (11865)
+-- webkit, job 156972414227
+ ✓  browser/material-x/webkit (webkit)  tests/search/search-view-window.browser.test.ts (59 tests) 10716ms
+ ✓  browser/material-x/webkit (webkit)  tests/search/search-view.browser.test.ts (66 tests | 3 skipped) 6462ms
+ ✓  browser/material-x/webkit (webkit)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1318ms
+ ✓  spec/material-x/webkit (webkit)  tests/search/search-view.spec.browser.test.ts (118 tests | 1 skipped) 10182ms
+ ✓  spec/material-x/webkit (webkit)  tests/search/search-bar.spec.browser.test.ts (39 tests) 2953ms
+ Test Files  279 passed | 4 skipped (283)
+      Tests  11140 passed | 725 skipped (11865)
+== safari, run 50871695897 at 612e9e6e6, job 157019980853
+Safari: 27.2
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+ Test Files  1 passed (1)
+      Tests  7 passed | 2 skipped (9)
+shipped/drag/safari (safari) exited with 0
+ Test Files  28 passed (28)
+      Tests  508 passed (508)
+browser/core/safari (safari) exited with 0
+ Test Files  7 passed (7)
+      Tests  242 passed (242)
+browser/box-quad/safari (safari) exited with 0
+ Test Files  34 passed (34)
+      Tests  637 passed | 1 expected fail | 20 skipped (658)
+browser/drag/safari (safari) exited with 0
+ Test Files  31 passed (31)
+      Tests  613 passed | 19 skipped (632)
+consumer/drag/safari (safari) exited with 0
+ ✓  browser/material-x/safari (safari)  tests/search/search-view-window.browser.test.ts (59 tests) 15948ms
+     ✓ should be two thirds of the window tall with 30 results 337ms
+ ❯  browser/material-x/safari (safari)  tests/search/search-view.browser.test.ts (66 tests | 3 failed | 3 skipped) 12436ms
+ ✓  browser/material-x/safari (safari)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 2455ms
+ Test Files  8 failed | 96 passed | 8 skipped (112)
+      Tests  28 failed | 4335 passed | 664 skipped (5027)
+browser/material-x/safari (safari) exited with 1
+ ✓  spec/material-x/safari (safari)  tests/search/search-view.spec.browser.test.ts (118 tests | 1 skipped) 23273ms
+ ✓  spec/material-x/safari (safari)  tests/search/search-bar.spec.browser.test.ts (39 tests) 6037ms
+ Test Files  50 passed | 1 skipped (51)
+      Tests  3844 passed | 250 skipped (4094)
+spec/material-x/safari (safari) exited with 0
+== its failed rows against run 50800932436 at 2174350cd, job 156774597676, by name and by the first line of the error
+28 rows fail, and 29 in the earlier run. New: none. Another error: none. No longer failing:
+browser/material-x/safari (safari)  tests/search/search-view-window.browser.test.ts > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+  AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+The 28 rows:
+tests/entered-value.browser.test.ts > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event
+tests/entered-value.browser.test.ts > a value entered in a prerendered mx-text-field value="Ada" (#778) > should be its value in the task that defines it
+tests/entered-value.browser.test.ts > a value entered in a prerendered mx-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute
+tests/entered-value.browser.test.ts > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value, its form value and what it draws after the upgrade, with no event
+tests/entered-value.browser.test.ts > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should be its value in the task that defines it
+tests/entered-value.browser.test.ts > a value entered in a prerendered mx-multiline-text-field value="Ada" (#778) > should stay its value through a later change of the value attribute
+tests/form-state-restore.browser.test.ts > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-text-field with a value attribute before its upgrade as its state to restore
+tests/form-state-restore.browser.test.ts > a restore of a prerendered element (#778) > should give the browser the value entered in a prerendered mx-multiline-text-field with a value attribute before its upgrade as its state to restore
+tests/dialog/dialog.browser.test.ts > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+tests/menu/menu.browser.test.ts > mx-menu and focus that leaves an item > should stay open when the page cancels Tab and moves focus out of it
+tests/menu/menu.browser.test.ts > mx-menu and focus that leaves an item > should close on Meta+Tab from an item when focus leaves it, and stay open when focus stays (#871)
+tests/menu/menu.browser.test.ts > mx-menu and focus that leaves an item > should open on a press on its button after a listener moved focus out at Tab, and close on the next
+tests/menu/menu.browser.test.ts > mx-menu and focus that leaves an item > should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+tests/menu/menu.browser.test.ts > mx-menu and focus that leaves an item > should stay open when the page moves focus out of it and then cancels Tab
+tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should close the view
+tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+tests/select/select.browser.test.ts > mx-select keyboard while open > should close only the menu on the first Escape in a modal dialog
+tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+tests/tooltip/tooltip.browser.test.ts > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on Escape with focus on a page element
+tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on a press outside

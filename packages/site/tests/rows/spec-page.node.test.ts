@@ -1,6 +1,7 @@
 /**
  * A spec page's layout, tree, toolbar and search (`repo:RD-162` properties 3
  * to 8): rows SP7 to SP13, SP16 and SP17 of `.plan/site-spec-1/site-spec-plan.md`,
+ * and TB1 to TB3 and TB5 of `.plan/site-spec-toolbar-1/site-spec-toolbar-plan.md`,
  * read from the built pages and in the engine of the project.
  */
 import { readFile } from 'node:fs/promises';
@@ -365,6 +366,293 @@ describe('SP9: download and Original', () => {
   });
 });
 
+describe('TB1: the toolbar is an mx-docked-toolbar', () => {
+  it('should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar', () => {
+    expect(
+      PAGES.map(({ address }) =>
+        findAll(
+          documents.get(address)!,
+          ({ tagName }) => tagName === 'mx-docked-toolbar',
+        ).map((toolbar) =>
+          toolbar.childNodes
+            .filter((node) => 'tagName' in node)
+            // The toolbar's serialized root.
+            .filter(({ tagName }) => tagName !== 'template')
+            .map((control) => [control.tagName, attribute(control, 'class')]),
+        ),
+      ),
+    ).toEqual(
+      PAGES.map(() => [
+        [
+          ['mx-connected-button-group', 'spec-view'],
+          ['mx-button', 'copy-markdown'],
+          ['mx-link-icon-button', 'download'],
+          ['mx-link-button', undefined],
+        ],
+      ]),
+    );
+  });
+
+  // The roles are the elements' internals', which only Chromium's own
+  // accessibility tree gives a row.
+  it.runIf(ENGINE === 'chromium')(
+    'should be a toolbar named Page tools, with a group named View in it',
+    async () => {
+      const page = await openSpec(RAIL);
+
+      try {
+        const session = await page.context().newCDPSession(page);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
+        const byId = new Map(nodes.map((node) => [node.nodeId, node]));
+        const describeNode = ({ role, name }: (typeof nodes)[number]) =>
+          `${role?.value} ${name?.value}`;
+        const toolbarsAbove = (id: string | undefined): string[] => {
+          const node = id === undefined ? undefined : byId.get(id);
+
+          return node
+            ? [
+                ...(node.role?.value === 'toolbar' ? [describeNode(node)] : []),
+                ...toolbarsAbove(node.parentId),
+              ]
+            : [];
+        };
+
+        expect(
+          nodes
+            .filter((node) => describeNode(node) === 'group View')
+            .map(({ parentId }) => toolbarsAbove(parentId)),
+        ).toEqual([['toolbar Page tools']]);
+      } finally {
+        await page.context().close();
+      }
+    },
+  );
+});
+
+describe('TB2: the toolbar’s layout', () => {
+  type Control = Readonly<{
+    top: number;
+    bottom: number;
+    left: number;
+    right: number;
+    /** The space that the control's target takes at each side of its box. */
+    target: number;
+  }>;
+
+  /** The toolbar's box, its controls' and the document's width past the window. */
+  function readToolbar(page: Page) {
+    return page.evaluate(() => {
+      const toolbar = document.querySelector('.spec-toolbar')!;
+      const { top, bottom, left, right, height } =
+        toolbar.getBoundingClientRect();
+
+      return {
+        toolbar: { top, bottom, left, right, height },
+        controls: Array.from(toolbar.children, (control): Control => {
+          // A button's host is `display: contents`, and its box is its inner
+          // element's.
+          const drawn =
+            getComputedStyle(control).display === 'contents'
+              ? control.shadowRoot!.querySelector('.host')!
+              : control;
+          const box = drawn.getBoundingClientRect();
+
+          return {
+            top: box.top,
+            bottom: box.bottom,
+            left: box.left,
+            right: box.right,
+            target: Number.parseFloat(getComputedStyle(drawn).marginInlineEnd),
+          };
+        }),
+        overflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      };
+    });
+  }
+
+  type Toolbar = Awaited<ReturnType<typeof readToolbar>>;
+
+  /** Whether each control is whole in the toolbar, `space` from its sides. */
+  const isInside = ({ toolbar, controls }: Toolbar, space: number) =>
+    controls.map(
+      ({ top, bottom, left, right }) =>
+        top >= toolbar.top &&
+        bottom <= toolbar.bottom &&
+        left >= toolbar.left + space - 0.1 &&
+        right <= toolbar.right - space + 0.1,
+    );
+  const ALL_INSIDE = [true, true, true, true];
+
+  /** The space between the targets of two controls in one row. */
+  const spaceBetween = (before: Control, after: Control) =>
+    after.left - after.target - (before.right + before.target);
+
+  it('should be one row at 1280px, with the choice at its start and the actions together at its end', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      const { toolbar, controls } = await readToolbar(page);
+      const [choice, copy, download, original] = controls;
+      const reading = {
+        height: toolbar.height,
+        start: choice!.left - toolbar.left,
+        end: toolbar.right - original!.right,
+        downloadTarget: download!.right - download!.left + 2 * download!.target,
+        beforeDownload: spaceBetween(copy!, download!),
+        afterDownload: spaceBetween(download!, original!),
+      };
+
+      expect(
+        Object.fromEntries(
+          Object.entries(reading).map(([name, value]) => [
+            name,
+            Math.round(value * 10) / 10,
+          ]),
+        ),
+      ).toEqual({
+        height: 64,
+        start: 16,
+        end: 16,
+        downloadTarget: 48,
+        beforeDownload: 4,
+        afterDownload: 4,
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should round each corner of the toolbar by 32px at 1280px', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await expect(
+        page.locator('.spec-toolbar').evaluate((toolbar) => {
+          const style = getComputedStyle(toolbar);
+
+          return [
+            style.borderStartStartRadius,
+            style.borderStartEndRadius,
+            style.borderEndEndRadius,
+            style.borderEndStartRadius,
+          ];
+        }),
+      ).resolves.toEqual(['32px', '32px', '32px', '32px']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const width of [360, 600, 840]) {
+    it(`should wrap onto rows 8px apart at ${width}px, each from the toolbar's start, with every control whole`, async () => {
+      const page = await openSpec(RAIL, width);
+
+      try {
+        const reading = await readToolbar(page);
+        const { toolbar, controls, overflow } = reading;
+        const rows = [
+          ...Map.groupBy(controls, ({ top }) => Math.round(top)).values(),
+        ];
+
+        expect(rows.length).toBeGreaterThan(1);
+        expect({
+          inside: isInside(reading, 16),
+          starts: rows.map(([first]) => Math.round(first!.left - toolbar.left)),
+          spaces: rows
+            .slice(1)
+            .map(([first], index) =>
+              Math.round(first!.top - rows[index]![0]!.bottom),
+            ),
+          // The first row's free space is between its controls when it holds
+          // more than the choice.
+          laterGaps: rows
+            .slice(1)
+            .map((row) =>
+              row
+                .slice(1)
+                .map((control, index) =>
+                  Math.round(spaceBetween(row[index]!, control)),
+                ),
+            ),
+          edges: [
+            Math.round(rows[0]![0]!.top - toolbar.top),
+            Math.round(toolbar.bottom - rows.at(-1)![0]!.bottom),
+          ],
+          overflow,
+        }).toEqual({
+          inside: ALL_INSIDE,
+          starts: rows.map(() => 16),
+          spaces: rows.slice(1).map(() => 8),
+          laterGaps: rows.slice(1).map((row) => row.slice(1).map(() => 4)),
+          edges: [12, 12],
+          overflow: 0,
+        });
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should keep every control whole in the toolbar at 320px', async () => {
+    const page = await openSpec(RAIL, 320);
+
+    try {
+      expect(isInside(await readToolbar(page), 0)).toEqual(ALL_INSIDE);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('TB3: the toolbar’s keys', () => {
+  /** Presses `key`, and names the control or the part of the page in focus. */
+  async function pressAndRead(page: Page, key: string): Promise<string> {
+    await page.keyboard.press(key);
+
+    return await page.evaluate(() => {
+      const active = document.activeElement!;
+
+      return active.closest('.spec-article')
+        ? 'the article'
+        : active.textContent.trim().split(/\s+/u).slice(1).join(' ') ||
+            active.className;
+    });
+  }
+
+  it('should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator('.breadcrumbs a').last().focus();
+
+      expect([
+        await pressAndRead(page, 'Tab'),
+        await pressAndRead(page, 'Tab'),
+        await pressAndRead(page, 'Tab'),
+      ]).toEqual(['Rendered', 'check Copy as Markdown', 'the article']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should move from Copy as Markdown to the download and to Original with ArrowRight', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator('.copy-markdown button').focus();
+
+      expect([
+        await pressAndRead(page, 'ArrowRight'),
+        await pressAndRead(page, 'ArrowRight'),
+      ]).toEqual(['download', 'Original']);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
 const GROUPS = ['components', 'foundations', 'styles'];
 
 describe('SP10: the tree', () => {
@@ -726,14 +1014,14 @@ describe('SP13: search', () => {
   });
 });
 
-describe('SP16: no jump, no flash, no runtime', () => {
+describe('SP16 and TB5: no jump, no flash, no runtime', () => {
   /**
    * Whether a difference's key is an element of the section's own: the
    * toolbar's, the filter field or the card. The chrome is G5's and PL-3's,
    * and the top app bar has 3 link buttons before the toolbar's Original.
    */
   const isSection = (key: string) =>
-    /^mx-(?:connected-button-group|switch-button|button|link-icon-button|text-field|card) /u.test(
+    /^mx-(?:docked-toolbar|connected-button-group|switch-button|button|link-icon-button|text-field|card) /u.test(
       key,
     ) || /^mx-link-button #(?:[3-9]|\d{2,}) /u.test(key);
 
@@ -1055,7 +1343,8 @@ describe('#850: the message of a copy is in the window', () => {
     const outcome = refused ? 'refused' : 'allowed';
 
     it(`should show the message of the last token of Buttons in the window, with the clipboard ${outcome}`, async () => {
-      const page = await open('components/buttons/', refused);
+      // The address shows the token tables (`repo:RD-190`).
+      const page = await open('components/buttons/#tokens', refused);
 
       try {
         const last = await page

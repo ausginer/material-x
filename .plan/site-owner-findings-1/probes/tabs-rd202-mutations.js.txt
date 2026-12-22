@@ -1,0 +1,202 @@
+// The runner of ../checks/tabs-rd202.txt, adapted from ./tabs-rd200-mutations.js.txt: node mutate.mjs
+// <mutations.json> <out.txt> [label prefixes], ENGINES=chromium,firefox,webkit. A mutation is [label, edits, options]:
+// each edit is [file, text, replacement], and the file DIST is the built page of Buttons, edited after an unmutated
+// build. buildOnly reports the build alone.
+
+// ---- mutate.mjs
+// node mutate.mjs <mutations.json> <out.txt> [label prefixes]; ENGINES=chromium,firefox,webkit
+import { readFileSync, writeFileSync, appendFileSync, existsSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+const SITE = "<repo>/packages/site";
+const FILES = { SB: SITE + '/src/components/section-bar.ts', CSS: SITE + '/src/styles/components.styles.css', ASTRO: SITE + '/src/pages/components/[name].astro', DIST: SITE + '/dist/components/buttons/index.html' };
+const CONFIG = "<scratch>/vitest.fast.config.ts";
+const [list, out, ...only] = process.argv.slice(2);
+const muts = JSON.parse(readFileSync(list, 'utf8'));
+const say = (s) => { appendFileSync(out, s + '\n'); console.log(s); };
+const engines = (process.env.ENGINES ?? 'chromium,firefox,webkit').split(',');
+const build = () => spawnSync('aube', ['exec', '--', 'astro', 'build'], { cwd: SITE, encoding: 'utf8', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' }, maxBuffer: 1e8 });
+let built = false; // dist matches the unmutated source
+for (const [label, edits, opts = {}] of muts) {
+  if (only.length && !only.some((o) => label.startsWith(o + ' '))) continue;
+  const originals = new Map();
+  try {
+    for (const [key, from, to] of edits) {
+      const path = FILES[key];
+      if (!originals.has(path)) originals.set(path, readFileSync(path, 'utf8'));
+      const text = readFileSync(path, 'utf8');
+      const count = text.split(from).length - 1;
+      if (count !== 1) throw new Error(label + ': ' + key + ' text occurs ' + count + ' times');
+      writeFileSync(path, text.replace(from, () => to));
+    }
+    const sourceEdited = edits.some(([key]) => key !== 'DIST');
+    if (sourceEdited || (!built && !edits.length)) {
+      const b = build();
+      built = !sourceEdited;
+      if (b.status !== 0) { say(label + ' BUILD FAILED\n' + (b.stdout + b.stderr).split('\n').filter((l) => /snapshot|fail|Error/i.test(l)).slice(-8).join('\n')); continue; }
+    }
+    if (opts.buildOnly) { say(label + ' built'); continue; }
+    for (const engine of engines) {
+      const json = "<scratch>" + '/run-' + engine + '.json';
+      if (existsSync(json)) rmSync(json);
+      const r = spawnSync('aube', ['exec', '--', 'vitest', 'run', '-c', CONFIG, 'tests/rows/components.node.test.ts', '-t', process.env.ROWS ?? 'CC4', '--reporter=json', '--outputFile=' + json], { cwd: SITE, encoding: 'utf8', env: { ...process.env, MX_TEST_ENGINES: engine }, maxBuffer: 1e8 });
+      if (!existsSync(json)) { say(label + ' [' + engine + '] NO REPORT exit=' + r.status + '\n' + (r.stdout + r.stderr).slice(-3000)); continue; }
+      const rep = JSON.parse(readFileSync(json, 'utf8'));
+      const failedR = rep.testResults.flatMap((f) => f.assertionResults.filter((a) => a.status === 'failed'));
+      say(label + ' [' + engine + '] passed ' + rep.numPassedTests + ', failed ' + rep.numFailedTests + (failedR.length ? '\n  ' + failedR.map((a) => a.title).join('\n  ') : ''));
+      if (label.startsWith('B0') && failedR.length) say(failedR.map((a) => a.title + ': ' + (a.failureMessages[0] ?? '').slice(0, 1500)).join('\n'));
+    }
+  } finally {
+    for (const [path, text] of originals) writeFileSync(path, text);
+  }
+}
+if (!built) { const b = build(); say('rebuilt unmutated: exit ' + b.status); }
+say('end');
+
+
+// ---- vitest.fast.config.ts
+import { createSiteTestConfig } from '<repo>/.scripts/vitest-config.ts';
+const config = createSiteTestConfig(new URL('file://<repo>/packages/site/'));
+for (const project of config.test.projects) {
+  project.test.globalSetup = [];
+  project.test.provide = {
+    siteBuildFailure: null, fixtureFailOutput: null, roadmapFailOutput: null,
+    contentFailOutput: null, releaseFailOutput: null, excerptFailOutput: null, tilesFailOutput: null,
+  };
+}
+export default config;
+
+// ---- mutations.json
+[
+ [
+  "B0 unmutated",
+  []
+ ],
+ [
+  "M3 the hold ended by rewriting the text that the build wrote, in the built page",
+  [
+   [
+    "DIST",
+    "rule.previousElementSibling.previousElementSibling.sheet.disabled = true;",
+    "rule.previousElementSibling.previousElementSibling.textContent = \"\";"
+   ]
+  ]
+ ],
+ [
+  "M3s the hold ended by rewriting the text that the build wrote, in the source",
+  [
+   [
+    "SB",
+    ").sheet!.disabled = true;",
+    ").textContent = '';"
+   ]
+  ],
+  {
+   "buildOnly": true
+  }
+ ],
+ [
+  "M1 the tabs drawn once the parser has added the section bar's script (cf0c8e0a3's rule alone)",
+  [
+   [
+    "ASTRO",
+    "    <style\n      is:inline\n      set:html=\"@media screen and (scripting:enabled){.section-bar{opacity:0}}\"\n    />\n",
+    ""
+   ],
+   [
+    "SB",
+    "  (\n    rule.previousElementSibling!.previousElementSibling as HTMLStyleElement\n  ).sheet!.disabled = true;\n",
+    ""
+   ],
+   [
+    "CSS",
+    "    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);\n  }\n}",
+    "    min-block-size: calc(100vh - var(--site-top-bar-height) - 64px);\n  }\n\n  .section-bar:not(:has(+ style + script)) {\n    opacity: 0;\n  }\n}"
+   ]
+  ]
+ ],
+ [
+  "M2 the hold also without scripts and in print",
+  [
+   [
+    "ASTRO",
+    "set:html=\"@media screen and (scripting:enabled){.section-bar{opacity:0}}\"",
+    "set:html=\".section-bar{opacity:0}\""
+   ]
+  ]
+ ],
+ [
+  "MD no hold",
+  [
+   [
+    "ASTRO",
+    "    <style\n      is:inline\n      set:html=\"@media screen and (scripting:enabled){.section-bar{opacity:0}}\"\n    />\n",
+    ""
+   ],
+   [
+    "SB",
+    "  (\n    rule.previousElementSibling!.previousElementSibling as HTMLStyleElement\n  ).sheet!.disabled = true;\n",
+    ""
+   ]
+  ]
+ ],
+ [
+  "MA no marker write",
+  [
+   [
+    "SB",
+    "          tab.setAttribute(marker, next);\n",
+    ""
+   ]
+  ]
+ ],
+ [
+  "MB every tab unselected at an id in no section once parsed",
+  [
+   [
+    "SB",
+    "      const isCurrent = hrefs[index] === current;",
+    "      const isCurrent = hrefs[index] === current && (!name || section != null || hrefs.includes(location.hash));"
+   ]
+  ]
+ ],
+ [
+  "MC the tabs as built while the element isn't parsed",
+  [
+   [
+    "SB",
+    "    tabs.forEach((tab, index) => {\n      const isCurrent",
+    "    (isPending ? [] : tabs).forEach((tab, index) => {\n      const isCurrent"
+   ]
+  ]
+ ],
+ [
+  "ME the section shown before its tab while the element arrives",
+  [
+   [
+    "SB",
+    "      rule.textContent = '';",
+    "      rule.textContent = `.component-section:is(#${id},:has(#${id})){display:block}`;"
+   ]
+  ]
+ ],
+ [
+  "MF no observer",
+  [
+   [
+    "SB",
+    "    if (isPending && document.getElementById(location.hash.slice(1))) {\n      show();\n    }",
+    ""
+   ]
+  ]
+ ],
+ [
+  "M8 the first section as the fallback while the page parses",
+  [
+   [
+    "SB",
+    "    const otherwiseFirst = isLoading\n      ? ''",
+    "    const otherwiseFirst = false\n      ? ''"
+   ]
+  ]
+ ]
+]

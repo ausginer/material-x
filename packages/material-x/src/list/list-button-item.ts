@@ -2,10 +2,8 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './list-button-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
@@ -55,29 +53,33 @@ const ListButtonItemConstructor: Composed<
  *
  * @csspart impl - Internal native button element.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the item is activated, with the item as its
  *   target, or the element of `lead`, `trail` or the label that the user
  *   pressed. A `click` on an element of `actions` bubbles through the item too,
  *   with that element as its target: tell them apart by the target.
  */
-@withParts($ripple)
 export default class ListButtonItem extends ListButtonItemConstructor {
   constructor() {
     super();
     const root = useInteractiveListItemCore(this, template);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
+    const actions = root.querySelector<HTMLSlotElement>('.actions')!;
     useListItemBehavior(
       this,
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
       root.querySelector<HTMLSlotElement>('.trail')!,
-      root.querySelector<HTMLSlotElement>('.actions')!,
+      actions,
       root.querySelectorAll('slot'),
     );
     useInteractiveListItemBehavior(
       this,
       target,
       root.querySelector<HTMLElement>('.ripple')!,
+      actions,
       'true',
     );
   }

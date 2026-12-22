@@ -3,7 +3,6 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -15,7 +14,6 @@ import type {
   SelectableProps,
 } from '@ydinjs/core/traits/selectable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import template from './link-tab.tpl.html' with { type: 'html' };
 import { useTabBehavior, useTabCore } from './TabCore.ts';
@@ -55,8 +53,10 @@ const LinkTabConstructor: Composed<
  * the label.
  *
  * @csspart impl - The native anchor.
+ *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
  */
-@withParts($ripple)
 export default class LinkTab extends LinkTabConstructor {
   constructor() {
     super();
