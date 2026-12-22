@@ -16,6 +16,7 @@ import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
 import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
 import '../icon/icon.ts';
 import './button.ts';
 import {
@@ -93,10 +94,11 @@ export default class SplitButton extends SplitButtonConstructor {
 
   constructor() {
     super();
-    const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles], {
-      delegatesFocus: true,
-    });
+    // The root doesn't delegate focus. If it did, a click beside the two buttons
+    // or between them would focus the leading one in Chromium and WebKit.
+    const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
 
+    useFocusVisible(this, root);
     useFocusForwarding(this, root.querySelector('mx-button')!);
 
     const trailing = root.querySelector('mx-icon-button')!;

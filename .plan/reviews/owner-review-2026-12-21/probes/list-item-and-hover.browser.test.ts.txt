@@ -1,0 +1,38 @@
+/**
+ * `mx-list-button-item` under a page's `pointer-events: none`, and the hover of a
+ * tooltip around a split button. Run from packages/material-x/tests/.
+ */
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import { nextFrame } from './browser.ts';
+import { createTooltip, hoverAway } from './tooltip/tooltip.fixtures.ts';
+const rows: string[] = [];
+it('probe2', { timeout: 60000 }, async () => {
+  for (const [n, m] of [['without actions', '<mx-list-button-item>Item</mx-list-button-item>'], ['with actions', '<mx-list-button-item>Item<button slot="actions" id="act">Act</button></mx-list-button-item>']] as const) {
+    document.body.innerHTML = '<div style="pointer-events:none"><mx-list>' + m + '</mx-list></div>';
+    await nextFrame();
+    const item = document.querySelector('mx-list-button-item')!;
+    const ev: string[] = [];
+    item.addEventListener('click', (e) => ev.push((e.target as Element).localName));
+    const b = item.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+    await commands.pointerPress(b.x + 20, b.y + b.height / 2); await commands.pointerRelease(); await nextFrame();
+    const a = document.querySelector('#act')?.getBoundingClientRect();
+    if (a) { await commands.pointerPress(a.x + a.width / 2, a.y + a.height / 2); await commands.pointerRelease(); await nextFrame(); }
+    rows.push('B2 none on an ancestor, list item ' + n + ': clicks=[' + ev + ']');
+  }
+  for (const where of ['leading button', 'gap', 'beside']) {
+    document.body.replaceChildren(); await hoverAway();
+    const h = await createTooltip('<mx-split-button secondarylabel="More">Send</mx-split-button>');
+    const s = h.querySelector('mx-split-button')!.shadowRoot!;
+    const [l, t] = ['.lead', '.tail'].map((c) => s.querySelector(c)!.shadowRoot!.querySelector('.host')!.getBoundingClientRect());
+    const g = s.querySelector('.host')!.getBoundingClientRect();
+    const x = where === 'gap' ? (l!.right + t!.left) / 2 : where === 'beside' ? t!.right + 20 : l!.x + l!.width / 2;
+    await commands.pointerMove(x, l!.y + l!.height / 2, 1);
+    await new Promise((r) => setTimeout(r, 450));
+    rows.push('F hover ' + where + ' (group ends ' + Math.round(g.right - t!.right) + 'px after the trailing button): open=' + h.open);
+  }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});
