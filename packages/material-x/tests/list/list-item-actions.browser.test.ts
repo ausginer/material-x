@@ -263,6 +263,209 @@ describe.each(INTERACTIVE)('%s with an action', (tag) => {
   });
 });
 
+/** Two native buttons for `actions`, with a gap between them. */
+function buttonsWithGap(): readonly [HTMLElement, HTMLElement] {
+  const create = (text: string): HTMLElement => {
+    const button = document.createElement('button');
+    button.slot = 'actions';
+    button.textContent = text;
+
+    return button;
+  };
+  const first = create('One');
+  first.style.marginInlineEnd = '20px';
+
+  return [first, create('Two')];
+}
+
+/**
+ * Records the events of `types` that a listener on the item hears, in the
+ * capture phase too.
+ */
+function recordEvents(
+  item: HTMLElement,
+  types: readonly string[],
+): ReadonlySet<string> {
+  const heard = new Set<string>();
+
+  for (const type of types) {
+    for (const capture of [true, false]) {
+      item.addEventListener(
+        type,
+        (event) => {
+          event.preventDefault();
+          heard.add(type);
+        },
+        { capture },
+      );
+    }
+  }
+
+  return heard;
+}
+
+describe.each(INTERACTIVE)('%s with actions and the pointer', (tag) => {
+  /** The places of the space around the actions, one in each of its boxes. */
+  const SPACES = ['trailing space', 'gap between the actions'] as const;
+
+  const pointIn = (
+    space: (typeof SPACES)[number],
+    item: HTMLElement,
+    [first, second]: readonly [HTMLElement, HTMLElement],
+  ): readonly [number, number] => {
+    const [, y] = centerOf(first);
+
+    return space === 'trailing space'
+      ? [item.getBoundingClientRect().right - 4, y]
+      : [
+          (first.getBoundingClientRect().right +
+            second.getBoundingClientRect().left) /
+            2,
+          y,
+        ];
+  };
+
+  /** A text field with focus, outside the list. */
+  const focusField = (): HTMLElement => {
+    const field = document.createElement('input');
+    document.body.append(field);
+    field.focus();
+
+    return field;
+  };
+
+  it.each(['the item', 'an ancestor'])(
+    'should take no press with pointer-events: none on %s',
+    async (place) => {
+      const [action] = buttonsWithGap();
+      const item = await createItem(tag, [action]);
+      const styled = place === 'the item' ? item : item.parentElement!;
+      styled.style.pointerEvents = 'none';
+      const heard = recordEvents(item, ['pointerdown', 'click']);
+      const focused: Array<Element | null> = [];
+
+      await pressAt(...centerOf(controlOf(item)));
+      focused.push(document.activeElement);
+      await pressAt(...centerOf(action));
+      focused.push(document.activeElement);
+
+      expect({ heard: [...heard], focused }).toEqual({
+        heard: [],
+        focused: [document.body, document.body],
+      });
+    },
+  );
+
+  it.each(SPACES)(
+    'should give the click of a press in its %s to the list',
+    async (space) => {
+      const actions = buttonsWithGap();
+      const item = await createItem(tag, actions);
+      const list = item.parentElement!;
+      const heard = recordEvents(item, ['click']);
+      const targets = recordClicks(list);
+
+      await pressAt(...pointIn(space, item, actions));
+
+      expect({ heard: [...heard], targets }).toEqual({
+        heard: [],
+        targets: [list],
+      });
+    },
+  );
+
+  it.each(SPACES)(
+    'should move no focus on a press in its %s',
+    async (space) => {
+      const actions = buttonsWithGap();
+      const item = await createItem(tag, actions);
+      const field = focusField();
+
+      await pressAt(...pointIn(space, item, actions));
+
+      expect(document.activeElement).toBe(field);
+    },
+  );
+
+  it('should give the list a click with the values of the press', async () => {
+    const actions = buttonsWithGap();
+    const item = await createItem(tag, actions);
+    const list = item.parentElement!;
+    const read = ({
+      bubbles,
+      button,
+      cancelable,
+      clientX,
+      clientY,
+      composed,
+      detail,
+      pointerType,
+    }: PointerEvent) => ({
+      bubbles,
+      button,
+      cancelable,
+      clientX,
+      clientY,
+      composed,
+      detail,
+      pointerType,
+    });
+    // The list's capture listener hears the browser's click and then the other.
+    const clicks: Array<ReturnType<typeof read>> = [];
+    list.addEventListener(
+      'click',
+      (event) => {
+        clicks.push(read(event));
+      },
+      { capture: true },
+    );
+
+    await pressAt(...pointIn('trailing space', item, actions));
+
+    expect(clicks).toHaveLength(2);
+    expect(clicks[1]).toEqual(clicks[0]);
+  });
+
+  it('should fire its click on click()', async () => {
+    const item = await createItem(tag, buttonsWithGap());
+    const targets = recordClicks(item);
+
+    item.click();
+
+    expect(targets).toEqual([item]);
+  });
+});
+
+describe('a press that moves between an interactive item and its action', () => {
+  // A link's own drag takes a press that starts on a link in Firefox and
+  // WebKit, so only the button item has a press from its label.
+  it.each([
+    ['mx-list-button-item', 'label'],
+    ['mx-list-button-item', 'action'],
+    ['mx-list-link-item', 'action'],
+  ] as const)(
+    'should fire no click on an %s on a press that starts on its %s and ends on the other one',
+    async (tag, from) => {
+      const [action] = buttonsWithGap();
+      const item = await createItem(tag, [action]);
+      const heard = recordEvents(item, ['click']);
+      const { left } = controlOf(item).getBoundingClientRect();
+      const [, y] = centerOf(controlOf(item));
+      const label = [left + 30, y] as const;
+      const [start, end] =
+        from === 'label'
+          ? [label, centerOf(action)]
+          : [centerOf(action), label];
+
+      await commands.pointerPress(...start);
+      await commands.pointerMove(...end, 4);
+      await commands.pointerRelease();
+
+      expect([...heard]).toEqual([]);
+    },
+  );
+});
+
 describe.each(ITEMS)('%s actions layout', (tag) => {
   /** The primary area: the native element, or the static item's wrapper. */
   const primaryOf = (item: HTMLElement): HTMLElement =>
