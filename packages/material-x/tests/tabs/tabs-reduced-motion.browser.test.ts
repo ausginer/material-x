@@ -22,6 +22,8 @@ import {
   indicatorOf,
   readFocusedIndicator,
   select,
+  type TabsFixture,
+  type TabsKind,
   type TabsOptions,
 } from './tabs.fixtures.ts';
 
@@ -34,6 +36,32 @@ function animationsOf(item: HTMLElement): Animation[] {
     .filter(
       ({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item),
     );
+}
+
+/** Resolves when the indicator's next motion starts. */
+async function motionStarted(item: HTMLElement): Promise<void> {
+  await new Promise<void>((resolve) => {
+    indicatorOf(item).addEventListener('transitionstart', () => resolve(), {
+      once: true,
+    });
+  });
+}
+
+/** A secondary container, `inner`, in the shown panel of a primary one. */
+type NestedTabs = Readonly<{ outer: TabsFixture; inner: TabsFixture }>;
+
+async function createNestedTabs(kind: TabsKind = 'tabs'): Promise<NestedTabs> {
+  const outer = await createTabs({ labels: ['One', 'Two'], selected: 0 });
+  const inner = await createTabs({
+    kind,
+    variant: 'secondary',
+    selected: 0,
+    width: 800,
+  });
+  outer.panels[0]!.replaceChildren(inner.tabs);
+  await nextFrame();
+
+  return { outer, inner };
 }
 
 describe('mx-tabs indicator motion', () => {
@@ -87,13 +115,29 @@ describe('mx-tabs indicator motion', () => {
     expect(animationsOf(items[1]!).length).toBe(1);
   });
 
+  it('should move it from the former tab when the page selects a tab again during its own motion', async () => {
+    const { items } = await createTabs({ selected: 0, width: 800 });
+    const started = motionStarted(items[3]!);
+    select(items, items[3]!);
+    await started;
+    await nextFrame();
+    await nextFrame();
+
+    select(items, items[1]!);
+    const from = indicatorOf(items[1]!).getBoundingClientRect().left;
+    select(items, items[3]!);
+
+    expect(indicatorOf(items[3]!).getBoundingClientRect().left).toBeCloseTo(
+      from,
+      0,
+    );
+  });
+
   it('should draw the indicator in place when its container is shown again after the motion', async () => {
     const { tabs, items } = await createTabs({ selected: 0, width: 800 });
     select(items, items[2]!);
     await nextFrame();
     await settleAnimations(items[2]!);
-    // The motion's `animationend` arrives in the next frame.
-    await nextFrame();
     const rest = indicatorOf(items[2]!).getBoundingClientRect().left;
 
     tabs.style.display = 'none';
@@ -111,21 +155,14 @@ describe('mx-tabs indicator motion', () => {
     'secondary tabs in a primary tab’s panel, %s the motion',
     (moment) => {
       it('should draw the indicator in place when the primary tab is selected again', async () => {
-        const outer = await createTabs({ labels: ['One', 'Two'], selected: 0 });
-        const inner = await createTabs({
-          variant: 'secondary',
-          selected: 0,
-          width: 800,
-        });
-        outer.panels[0]!.replaceChildren(inner.tabs);
-        await nextFrame();
+        const { outer, inner } = await createNestedTabs();
         const rest = indicatorOf(inner.items[3]!).getBoundingClientRect().left;
+        const started = motionStarted(inner.items[3]!);
         select(inner.items, inner.items[3]!);
-        await nextFrame();
+        await started;
 
         if (moment === 'after') {
           await settleAnimations(inner.items[3]!);
-          await nextFrame();
         }
 
         select(outer.items, outer.items[1]!);
@@ -138,6 +175,87 @@ describe('mx-tabs indicator motion', () => {
           indicatorOf(inner.items[3]!).getBoundingClientRect().left,
         ]).toEqual([[], rest]);
       });
+    },
+  );
+
+  type Step = (fixture: NestedTabs) => void;
+
+  // How the indicator's box is lost, and how it returns.
+  const LOSSES = {
+    'its panel is hidden': [
+      ({ outer }) => {
+        select(outer.items, outer.items[1]!);
+      },
+      ({ outer }) => {
+        select(outer.items, outer.items[0]!);
+      },
+    ],
+    'its container has no display': [
+      ({ inner }) => {
+        inner.tabs.style.display = 'none';
+      },
+      ({ inner }) => {
+        inner.tabs.style.display = '';
+      },
+    ],
+    'its container is removed': [
+      ({ inner }) => {
+        inner.tabs.remove();
+      },
+      ({ outer, inner }) => {
+        outer.panels[0]!.append(inner.tabs);
+      },
+    ],
+  } satisfies Record<string, readonly [lose: Step, restore: Step]>;
+
+  it.each([
+    ['tabs', 'its panel is hidden', 'in the selection’s task', 3],
+    ['tabs', 'its container has no display', 'in the selection’s task', 3],
+    ['tabs', 'its container is removed', 'in the selection’s task', 3],
+    ['tabs', 'its container is removed', 'in the selection’s task', 0],
+    ['link-tabs', 'its container has no display', 'in the selection’s task', 3],
+    ['tabs', 'its panel is hidden', 'once the motion has started', 3],
+    ['tabs', 'its container is removed', 'once the motion has started', 0],
+  ] as const)(
+    'should draw the indicator of mx-%s in place when %s %s, and it returns %i frames later',
+    async (kind, loss, moment, frames) => {
+      const fixture = await createNestedTabs(kind);
+      const [lose, restore] = LOSSES[loss];
+      const item = fixture.inner.items[3]!;
+      const rest = indicatorOf(item).getBoundingClientRect().left;
+      const started = motionStarted(item);
+      select(fixture.inner.items, item);
+
+      if (moment === 'once the motion has started') {
+        await started;
+      }
+
+      lose(fixture);
+
+      for (let frame = 0; frame < frames; frame++) {
+        // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+        await nextFrame();
+      }
+
+      restore(fixture);
+      const end =
+        performance.now() +
+        Number.parseFloat(motionEffects[`${MOTION}.duration`]);
+      const outOfPlace: unknown[] = [];
+
+      do {
+        const { left } = indicatorOf(item).getBoundingClientRect();
+        const animations = animationsOf(item).length;
+
+        if (left !== rest || animations > 0) {
+          outOfPlace.push({ shift: left - rest, animations });
+        }
+
+        // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+        await nextFrame();
+      } while (performance.now() < end);
+
+      expect(outOfPlace).toEqual([]);
     },
   );
 
