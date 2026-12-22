@@ -58,3 +58,23 @@
 **Covered.** Each changed line and the rest of its paragraph, against the source, the tests and the records above. The other agents' documents, only for what is left of the old selection rule and the old names.
 
 **Not covered.** The unchanged paragraphs of the three files. The behavior of axe-core and of the browsers was read from the test file's header and the plan, and not run. `verify`'s result is pending.
+
+## Recheck of the remediation
+
+**Files were read at:** `30194d9af` (slot `i`, clean). **Diff read:** `f1ac9cc13..30194d9af`, in full. It changes the same three Markdown files and nothing else. **Verdict: the three findings are resolved, with no new finding.** The change is accepted as text. `verify` on the head is pending, as below.
+
+- **`reviewer-1`: resolved.** The two finished items are gone, and each of the three that are left is work that remains.
+  - The registry and the adapters: `icon` and `shape` have no spec file.
+  - The visual matrix: `fab`, `list` and `text-field` have no visual test file.
+  - The consistency documents: four are still in `packages/material-x/src`, for `button`, `button-group`, `checkbox` and `radio`.
+- **`reviewer-2`: resolved.** The paragraph limits _Node-only_ to the store and the modules that import it, and names the motion table as the exception. Each statement is true:
+  - `Store.ts` reads the token files with `readFile` of `node:fs/promises`, and `store/index.ts` loads them. `processToken`, `processTokenSet` and `resolve` import the store, and `index` reaches it through `TokenPackageProcessor`.
+  - `motionEffectsPlugin` in `tsdown.config.ts` writes the table's values as literals, and the built `default/motion-effects.js` has no import.
+  - The 15 browser test files of material-x that import from tproc import only that module. Every other import from tproc in material-x's tests is in a Node file.
+- **`reviewer-3`: resolved.** Both documents say _the finding or decision that owns it_, and the skill gives both forms of the address. `#N` is the form that `findings.md` gives a finding, and `repo:RD-58` is an owner in today's list. The form _a record entry's address_ also covers `repo:RF-94`, a frozen finding. `owner` is a plain string in `axe.browser.test.ts`, and no check reads its form, so `#N` works there.
+
+**Format.** `oxfmt --check` passes on the three files, and `git diff --check` is clean. The remediation adds no link.
+
+**Scope.** The three findings and the text that replaces them. The rest of the review stands and wasn't read again. The stale places outside the change that the implementer reported weren't assessed. No browser suite was run, because the change is Markdown only.
+
+**`verify`.** Run [50995846444](https://github.com/ausginer/material-x/actions/runs/50995846444) on `30194d9af` had passed `static` and `docs`, and its three engine jobs were still running at the last reading. The push of this recheck starts a run on the new head, which cancels that one if it is still running.
