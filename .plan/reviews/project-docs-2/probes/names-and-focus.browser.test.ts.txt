@@ -1,0 +1,78 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/split-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/fab/fab.ts';
+import '../src/icon/icon.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/menu/menu.ts';
+import '../src/slider/slider.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/badge/badge.ts';
+import { nextFrame } from './browser.ts';
+
+const isChromium = server.browser === 'chromium';
+const flat = (n: any, d = 0): string => `${' '.repeat(d)}${n.role} "${n.name}" desc="${n.description ?? ''}" ${JSON.stringify(n.properties ?? {})}\n` + n.children.map((c: any) => flat(c, d + 1)).join('');
+async function read(html: string, act?: (w: HTMLElement) => void) {
+  const w = document.createElement('div');
+  w.id = 'wrap'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Wrap');
+  w.innerHTML = html; document.body.append(w);
+  act?.(w);
+  await nextFrame(); await nextFrame();
+  const t = await commands.readAccessibilityTree('#wrap');
+  w.remove();
+  return flat(t);
+}
+const TIP = '<span slot="supporting-text">TIPTEXT</span>';
+const cases: Record<string, [string, ((w: HTMLElement) => void)?]> = {
+  'tooltip button': [`<mx-tooltip><mx-button>A</mx-button>${TIP}</mx-tooltip>`],
+  'tooltip assist chip': [`<mx-tooltip><mx-assist-chip>A</mx-assist-chip>${TIP}</mx-tooltip>`],
+  'tooltip input chip': [`<mx-tooltip><mx-input-chip removelabel="R">A</mx-input-chip>${TIP}</mx-tooltip>`],
+  'tooltip text field': [`<mx-tooltip><mx-text-field><span slot="label">L</span><span slot="support">SUP</span></mx-text-field>${TIP}</mx-tooltip>`],
+  'tooltip split': [`<mx-tooltip><mx-split-button secondarylabel="More">A</mx-split-button>${TIP}</mx-tooltip>`],
+  'tooltip slider': [`<mx-tooltip><mx-slider><span slot="label">L</span></mx-slider>${TIP}</mx-tooltip>`],
+  'tooltip checkbox': [`<mx-tooltip><mx-checkbox aria-label="C"></mx-checkbox>${TIP}</mx-tooltip>`],
+  'menu item parts': ['<mx-menu aria-label="M"><mx-menu-item><mx-icon slot="lead">check</mx-icon>Cut<span slot="support">Supporting</span><span slot="trail">Ctrl+X</span></mx-menu-item></mx-menu>', (w) => (w.querySelector('mx-menu') as any).showPopover()],
+  'chip refs': ['<span id="n">Ref name</span><span id="d">Ref desc</span><mx-assist-chip aria-labelledby="n" aria-describedby="d">A</mx-assist-chip><mx-input-chip removelabel="R" aria-labelledby="n">B</mx-input-chip><mx-assist-chip aria-label="X">C</mx-assist-chip>'],
+  'text field refs': ['<label for="tf">Page label</label><mx-text-field id="tf"></mx-text-field>'],
+  'text field labelledby': ['<span id="n">Ref name</span><mx-text-field aria-labelledby="n" aria-describedby="n"><span slot="label">L</span><span slot="support">SUP</span></mx-text-field>'],
+  'fab icon only': ['<mx-fab><mx-icon slot="icon">add</mx-icon></mx-fab><mx-fab><mx-icon slot="icon" role="img" aria-label="Compose">add</mx-icon></mx-fab><mx-fab><img slot="icon" alt="Pic" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></mx-fab>'],
+  'group label': ['<mx-button-group aria-label="View"><mx-button>A</mx-button></mx-button-group>'],
+  'tabs': ['<mx-tabs aria-label="S"><mx-tab selected>A<mx-badge slot="badge">3</mx-badge></mx-tab><mx-tab aria-label="LBL"><mx-icon slot="icon">add</mx-icon></mx-tab><mx-tab-panel slot="panel">p1</mx-tab-panel><mx-tab-panel slot="panel">p2</mx-tab-panel></mx-tabs>'],
+  'tabs2': ['<mx-tabs aria-label="S"><mx-tab>A</mx-tab><mx-tab selected aria-label="LBL"><mx-icon slot="icon">add</mx-icon></mx-tab><mx-tab-panel slot="panel">p1</mx-tab-panel><mx-tab-panel slot="panel">p2</mx-tab-panel></mx-tabs>'],
+  'list item desc': [`<mx-list><mx-list-button-item aria-describedby="q">A</mx-list-button-item></mx-list><span id="q">QQ</span>`],
+};
+it.runIf(isChromium)('trees', async () => {
+  let out = '';
+  for (const [k, [h, a]] of Object.entries(cases)) out += '### ' + k + '\n' + await read(h, a);
+  await commands.writeFile('./zz-947-tree.txt', out);
+});
+it('native focus() of box hosts', async () => {
+  const proto = HTMLElement.prototype.focus;
+  const res: string[] = [];
+  for (const h of ['<mx-button>A</mx-button>','<mx-assist-chip>A</mx-assist-chip>','<mx-button-card>A</mx-button-card>','<mx-link-card href="#x">A</mx-link-card>','<mx-input-chip removelabel="R">A</mx-input-chip>','<mx-input-chip removeonly removelabel="R">A</mx-input-chip>','<mx-list-button-item>A</mx-list-button-item>','<mx-split-button secondarylabel="M">A</mx-split-button>']) {
+    const w = document.createElement('div'); w.innerHTML = h; document.body.append(w);
+    const e = w.firstElementChild as HTMLElement;
+    proto.call(e);
+    const inner = e.shadowRoot!.activeElement;
+    const native = document.activeElement === e ? inner?.className || inner?.localName : 'NOT FOCUSED';
+    (document.activeElement as HTMLElement)?.blur();
+    e.focus();
+    const own = document.activeElement === e ? e.shadowRoot!.activeElement?.className : 'NOT FOCUSED';
+    res.push(h.slice(1, 34) + ' display=' + getComputedStyle(e).display + ' delegates=' + e.shadowRoot!.delegatesFocus + ' ownFocus=' + (e.focus !== proto) + ' native->' + native + ' own->' + own);
+    w.remove();
+  }
+  await commands.writeFile('./zz-947-focus-' + server.browser + '.txt', res.join('\n'));
+  expect(res.length).toBe(8);
+});
