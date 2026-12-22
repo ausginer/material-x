@@ -1,8 +1,8 @@
 # `mx-side-sheet`, the standard and the modal side sheet — plan
 
-**Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with the owner's answers to Q1, Q2 and Q3, and one question open to him, [Q4](#q4--may-the-sheets-have-an-element-of-their-own-around-the-dialog).** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-221`](../decisions/RD-221.md), with [the owner's answers](#the-owners-answers-2026-12-22) to its four questions.** Written by the architect on 2026-12-22, on the coordinator's task for #937, a member of epic #420, on `material-x/side-sheets-1` from `main` at `a016182f9`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** the owner answers Q4, and the architect records the answer. Production then starts on this branch, after units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). No prototype comes first ([why](#no-prototype)).
+**What comes next:** production starts on this branch, after units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883). No prototype comes first ([why](#no-prototype)).
 
 ## What a page and its users see
 
@@ -38,7 +38,7 @@
 |  |  |
 | --- | --- |
 | Tag, entry | `mx-side-sheet`, `side-sheet/side-sheet` in `files.json`, typed in `react.ts` |
-| Category | Native container: `<dialog class="host" part="impl">`, in a `<div popover="manual">` of the shadow tree, the layer, which is the root element (Q4). The host is `display: contents` |
+| Category | Native container: `<dialog class="host" part="impl">`, in a `<div popover="manual">` of the shadow tree, the layer, which is the root element (Q4, `repo:RD-159` property 6). The host is `display: contents` |
 | Attributes | `detached`, boolean: 16px from each edge, with rounded corners. `divider`, boolean: the line above the actions, and at a docked standard sheet's start edge |
 | Properties | `open`, read-only. `returnValue`, read and set |
 | Methods | `show(options?)`, with `initial` (Q3). `showModal()`. `close(returnValue?)`, `requestClose(returnValue?)` |
@@ -112,7 +112,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | S3 | **The dividers** (10). With `divider`: above the actions in both variants, only when there are actions; at the start edge of the docked standard sheet only. Colour and thickness by the tokens. | A spec row per case. |
 | S4 | **The page makes room** (4). In a flex row, in a grid with an `auto` column, and in a sticky column of a scrolled document: closed, the body has the whole layout, also with a `gap`; open, the body ends where the sheet starts, and the sheet is as tall as its layout. In RTL, the sheet is on the left. | A spec row per layout. It fails with a dialog that is positioned over the page. |
 | S5 | **The standard sheet** (4). A page button takes a real click, no scrim is drawn and `:modal` doesn't match. Escape inside it and on the page, and a real click outside it, leave it open and fire nothing. | Browser rows with real input. |
-| S6 | **The modal sheet** (5). `:modal` matches, the page can't take focus, and the scrim is `md.sys.color.scrim` at 0.32. Escape and a real click on the scrim fire `cancel`, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A click on the sheet's own box doesn't close it. | A spec row on the scrim, and browser rows with real input. |
+| S6 | **The modal sheet** (5). `:modal` matches, the page can't take focus, and the scrim is `md.sys.color.scrim` at 0.32, or the page's `--md-sys-color-scrim` at 0.32 when the page sets it on the sheet. Escape and a real click on the scrim fire `cancel`, then close it, with `returnValue` `""` and focus back on the opener. With `cancel` prevented, the click leaves it open. A click on the sheet's own box doesn't close it. | A spec row on the scrim, and browser rows with real input. |
 | S7 | **Close reasons** (3). `close('ok')` and `requestClose('x')` as `mx-dialog`'s rows have them, per variant. The host fires `close` once per closing. A standard sheet that closes while focus is on the page leaves it there. | Browser rows. |
 | S8 | **The change of variant** (7), in both directions. A field of a slotted form with focus and its caret at 2, in view, in content scrolled by 120px: after the other method, the sheet is open in the other variant, focus, caret and scroll position are the same, the host has fired nothing, `returnValue` has its value, and no animation runs. With focus on the page, `showModal()` moves it into the sheet. A later close returns focus as property 7 says, and fires one `close`. | A browser row per direction and per place of focus. |
 | S9 | **Focus** (8). The initial focus per case of `RD-151` property 5, per variant. Tab reaches back, close, the content and the actions in that order. | Browser rows with real keys. |
@@ -130,6 +130,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 **Witnesses for the implementer's report:**
 
 - the closing left to transitions of `display` and `overlay`: S13 fails in Firefox and WebKit, which run that file only;
+- the scrim's colour written as a literal: S6's row with `--md-sys-color-scrim` fails;
 - the layer hidden at the close and not at the end of the closing: S13's covering row fails;
 - the dialog shown as a popover at the close, in place of the layer: S18 fails;
 - the sheet's content sized by the dialog's current width: S12's content row fails;
@@ -177,6 +178,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - the actions in the order in which the page wants the focus. Material's figure focuses _Cancel_ before _Save_, which it draws first;
 - Safari before 27.3: a click on the scrim does nothing (`RD-151` property 13);
 - `showModal()` throws while another popover, such as a menu, is opening or closing: the page calls it from that popover's `toggle` listener, as `mx-snackbar`'s page says of `show()`;
+- **the scrim's colour:** `--md-sys-color-scrim` on the sheet changes its own scrim, and on the page every scrim. `::part(impl)::backdrop` doesn't reach the scrim. This stands beside the bullet above, as the element's two limits (`repo:RD-159` property 6);
 - what isn't built: predictive back, resizing by a drag, and a sheet at the start edge.
 
 `mx-bottom-sheet`'s page links to it where it says that a side sheet can replace it.
@@ -189,7 +191,7 @@ First, the branch merges `main` with #900's units 1 to 7, #682 and #883. Then, i
 2. `files.json`, `package.json`'s exports through the usual build, and `react.ts`.
 3. The rows, the visual rows and the documentation page.
 4. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
-5. `RD-221`'s status sentence once the pull request has its number.
+5. `RD-221`'s status sentence, and that of `RD-159`'s amendment of 2026-12-22 for this element, once the pull request has its number.
 
 **What the owner's review asks of the code** (`repo:RD-203` to `repo:RD-209`, read at `ece26da81`):
 
@@ -216,7 +218,7 @@ The implementer stops and returns to the architect if any of these happen:
 
 ## The owner's questions
 
-`RD-221` writes the recommended option of each. The owner chose it for Q1, Q2 and Q3 on 2026-12-22 ([his answers](#the-owners-answers-2026-12-22)). Q4 is open.
+`RD-221` writes the recommended option of each. The owner chose it for each on 2026-12-22 ([his answers](#the-owners-answers-2026-12-22)), and for Q4 with a wider scope.
 
 ### Q1 — Are the standard and the modal side sheet one element?
 
@@ -252,9 +254,12 @@ It is for `mx-side-sheet` and `mx-bottom-sheet`. The owner's rule for these comp
 He gave them with Mx Architect Explainer, and the coordinator relayed them, on this plan at `21e81bdc4`:
 
 - **Q1 (a), Q2 (a) and Q3 (a),** each the recommended option, which `RD-221` already wrote. Q2 is for both sheets, and so is Q3's option: `mx-bottom-sheet`'s standard sheet gets `initial` with the meaning of `RD-221` property 6. `repo:RD-197` is amended for both on `material-x/bottom-sheets-1`;
-- **a requirement:** anything in the top layer that was opened above a sheet stays above it while the sheet closes, and a sheet that can't keep that leaves at once in that case. The [probe](checks/closing-order.txt) shows that the layer keeps it in every case that it reads, so no case is left in which the sheet leaves at once. The layer needs Q4.
+- **a requirement:** anything in the top layer that was opened above a sheet stays above it while the sheet closes, and a sheet that can't keep that leaves at once in that case. The [probe](checks/closing-order.txt) shows that the layer keeps it in every case that it reads, so no case is left in which the sheet leaves at once. The layer needs Q4;
+- **Q4 (a), with a wider scope,** in a second answer of the same day, on this plan at `bb4c1d925`. The layer is allowed for each modal dialog of the package that draws its own closing. [`repo:RD-159` property 6](https://github.com/ausginer/material-x/blob/d934c9cbb/.plan/decisions/RD-159.md) records it once, with its condition, its components and the two limits, which he accepts. He asks that a page can still change the scrim's colour with `--md-sys-color-scrim`, and that the documentation says so next to the limit. The layer's backdrop follows it in the three engines ([probe](https://github.com/ausginer/material-x/blob/d934c9cbb/.plan/bottom-sheets-1/checks/layer-costs.txt)).
 
 **What the plan said before the answers.** The status said _"designed as `repo:RD-221`, with three questions open to the owner"_, and _What comes next_ began _"the owner answers his questions, and the architect records the answers."_ The category row said _"`<dialog class="host" part="impl">`, the shadow root's only root element"_. S18, S19 and their witness didn't exist, and the witness on the covering row was _"the popover left out of the modal sheet's closing"_. The questions' lead said _"None is answered yet."_ The code's second rule said _"The held closing is written so that `mx-bottom-sheet` can use it (Q2)"_. The stopping boundary's second bullet ended _"or the modal sheet can't stay above the page while it closes"_.
+
+**What the plan said between the two answers.** The status ended _"with the owner's answers to Q1, Q2 and Q3, and one question open to him, Q4."_, _What comes next_ began _"the owner answers Q4, and the architect records the answer."_, and the questions' lead ended _"Q4 is open."_ S6 didn't name the page's colour, and its witness and the documentation's bullet on the scrim's colour didn't exist.
 
 ## Not read
 
