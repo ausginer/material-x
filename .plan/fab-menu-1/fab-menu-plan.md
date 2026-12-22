@@ -247,7 +247,31 @@ The owner's reading has the desktop form _"the menu simply unfolded by default, 
 For the coordinator, in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form:
 
 1. **#883 is blocked by #872.** Resolved: #872 merged as `a6e4a4d18`. It is blocked by unit 7 of #900 now.
-2. **After the merge, a documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-fab-menu` and `mx-fab-menu-item`. When done, each lists them. Size: small._
+2. **After the merge, a documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-fab-menu` and `mx-fab-menu-item`. When done, each lists them, and the item *Host box* of `architecture.md` says that the parts of `mx-fab-menu` take its focus and its host doesn't. Size: small._
+3. **Now, a documentation item that doesn't wait for #883:** _The third question of `architecture.md`'s kinds counts a native element that a component needs only in some of its states. When done, `architecture.md` and `RD-226` have [the text below](#the-third-question-of-the-kinds). Size: small._
+
+## The third question of the kinds
+
+**For `recheck-1` of #960's [recheck](../reviews/component-kinds-1/recheck-claude.md).** `RD-196`'s _Why_ has the reason. The texts are on `main`, and a change to project documentation is a unit with its own pull request ([rule](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit)), so this branch doesn't change them. The unit starts from `main`, is the architect's, and changes only Markdown:
+
+- **`architecture.md`, question 3,** and the same question in `RD-226` property 5, in place of _"Do its semantics need a native element's behavior? If not, it is a host box."_:
+
+  > Do its semantics need the behavior of a native element of its own shadow tree whenever it draws anything? If not, it is a host box, also when it needs one in some of its states, such as a popover for a part that opens.
+
+- **`architecture.md`, the item _Host box_,** in place of its first sentence, _"The component needs no native element's behavior."_:
+
+  > The component's semantics need no native element of its shadow tree, or need one only in some of the states in which it draws something.
+
+- **`RD-226`** gets a dated correction that keeps what the question said, and its line on `mx-fab-menu` names question 3. The order of the questions, which the owner approved, stays, and no component changes its kind, so the correction mints no decision.
+
+**The check.** The new question only adds conditions to the old one, so a component that the old one made a host box stays one. That covers the 28 host boxes of `RD-226`'s table, `mx-checkbox`, `mx-radio` and `mx-switch` included, whose native `<button>` gives them no semantics. It covers `mx-carousel` and `mx-carousel-item` too. The components that the old question let pass are these, read in their templates on `main` at `4cae95967`, or in their decisions and prototypes:
+
+| Element | The native element that it needs, and when | Kind |
+| --- | --- | --- |
+| `mx-snackbar` | A popover, whenever it draws anything | Native container, by question 5 |
+| `mx-tooltip`, `mx-rich-tooltip` | A popover, whenever they draw anything. The element that they wrap is the page's | Wrapper, by question 4 |
+| `mx-scroll-field` | The range or the text field, one of which is always drawn | Native control, by question 5 |
+| `mx-fab-menu` | A popover and a close button, only while it is open or closing | Host box, by question 3 |
 
 ## Revisions
 
@@ -255,3 +279,4 @@ For the coordinator, in [`work-queue.md`](../../.agents/docs/work-queue.md)'s fo
 - **2026-12-20** — revised on the owner's answers to Q1, (c) with the form chosen by an attribute, and Q2, (a), with `RD-196`: _The answer in short_, _The owner's answers_, readings 7 and 11 to 14, FM-D1 to FM-D3, the prototype checkpoint and P1's build and readings A7 to A9, the stages, FM-T4, FM-T8, FM-T9 and the accessibility, spec and visual rows, _Out of scope_, _Dependencies_, the answers under Q1 and Q2, and Q3.
 - **2026-12-20** — on the owner's answer to Q3, (a), and his acceptance of `floating` as the default and of an extended FAB in both layouts: the header, _The answer in short_, _The owner's answers_, reading 11, P1's starting point, _Dependencies_, the proposed queue items and the answer under Q3. `RD-196` gained a paragraph, and none of its properties changed.
 - **2026-12-21** — amended on the owner's evaluation of P1, with `RD-196`: the header, _The answer in short_, _The owner's answers_, _Inputs_, the _Readings of the prototype_, FM-D1 to FM-D5, a note on the prototype checkpoint, the stages, all of _Tests by layer_, _Size_, _Out of scope_, _Dependencies_, the notes under Q1 and Q3, and the first queue item. **What went:** the `layout` trait and `FABLike` as the FAB menu's trait; the FAB's `label` slot; the menu layout's part, drawing and listeners; the writing of each item's role and drawing by the FAB menu, which FM-D3 had; `extended` and `label` in FM-T4; FM-T8, the menu layout, and FM-T9, the change of layout; the menu layout in the accessibility, spec and visual rows; and from _Out of scope_ a selected item in the menu layout and a layout chosen from the window's size. The text before it is this file at `6cce59887`.
+- **2026-12-22** — for `recheck-1` of #960, with a paragraph and a reason in `RD-196`: the second and third queue items, and _The third question of the kinds_. No property, row or stage changed.
