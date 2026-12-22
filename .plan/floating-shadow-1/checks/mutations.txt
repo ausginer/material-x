@@ -1,6 +1,6 @@
 # Read 2026-12-22 in Playwright's Chromium, by the architect, each mutation in a clean tree. In packages/material-x:
 # MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'spec*' tests/toolbar/floating-toolbar.spec.browser.test.ts tests/core/elevation.spec.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/card/interactive-card.spec.browser.test.ts tests/chip/chip.spec.browser.test.ts
-# At ca1315a19, and P4 at 8a578424d with tests/toolbar/floating-toolbar.spec.browser.test.ts alone. Unmutated: every row passes, 515 at ca1315a19.
+# At ca1315a19, except the FAB's mutation, at d346803f8, and P4 at 8a578424d with tests/toolbar/floating-toolbar.spec.browser.test.ts alone. Unmutated: every row passes, 515 at ca1315a19.
 # Each line under a mutation is a row that fails.
 
 P1: src/toolbar of 55f1570bb
