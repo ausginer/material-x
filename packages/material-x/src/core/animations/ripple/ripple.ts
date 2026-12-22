@@ -185,11 +185,10 @@ function shouldReactToEvent(
 
 /**
  * Draws the press ripple on `rippleElement`, the component's own `.ripple`
- * element, which its template includes from `ripple.tpl.html`, for the presses
- * on `rippleHost`, which sizes the wave and places its origin. With
- * `pressArea`, a press or a `click` outside its composed path starts no wave,
- * as on a control beside the component's own (`repo:RD-146`). The component's
- * sheet then draws the hover from `pressArea` too.
+ * element, for the presses on `rippleHost`, which sizes the wave and places
+ * its origin. With `pressArea`, a press or a `click` outside its composed path
+ * starts no wave, as on a control beside the component's own (`repo:RD-146`).
+ * The component's sheet then draws the hover from `pressArea` too.
  */
 export function useRipple(
   host: ControlledElement,
