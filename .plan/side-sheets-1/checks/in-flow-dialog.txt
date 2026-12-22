@@ -1,0 +1,70 @@
+$ node .plan/side-sheets-1/probes/in-flow-dialog.ts
+chromium 158.0.8127.18
+  layout flex: closed body 0..1000 x 0..600, sheet no box; open body 0..744 x 0..600, sheet 744..1000 x 0..600
+  motion flex show: sizes 0 11 38 72 107 140 169 193 213 228 239 247 253 256 259 259 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion flex close: sizes 256 245 218 184 149 116 87 63 43 28 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at 432ms
+  layout grid: closed body 0..1000 x 0..600, sheet no box; open body 0..744 x 0..600, sheet 744..1000 x 0..600
+  motion grid show: sizes 0 11 38 72 107 140 169 193 213 228 239 247 253 256 259 259 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion grid close: sizes 256 245 218 184 149 116 87 63 43 28 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at 432ms
+  layout doc: closed body 0..1000 x 0..3000, sheet no box; open body 0..744 x -700..2300, sheet 744..1000 x 0..600
+  motion doc show: sizes 0 11 38 72 107 140 169 193 213 228 239 247 253 256 259 259 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion doc close: sizes 256 245 218 184 149 116 87 63 43 28 17 9 3 0 0 0 0 0 0 0 0 0 0 0 0; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at 432ms
+  rtl: body 256..1000 x 0..600, sheet 0..256 x 0..600
+  focus after close(): from the field opener, from #page page
+  change plain modal to standard: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change plain standard to modal: open true, :modal true, events [close], focus field, caret 2, scroll 120 -> 120, animations [overlay,translate], box 744+256
+  change plain back: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change plain, then close(): focus opener
+  change kept modal to standard: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change kept standard to modal: open true, :modal true, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change kept back: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change kept, then close(): focus opener
+  load: focus close, :focus-visible true
+  cost: inline size 1.455 ms, translate 0.010 ms
+  part: sizes 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+firefox 159.0
+  layout flex: closed body 0..1000 x 0..600, sheet no box; open body 0..744 x 0..600, sheet 744..1000 x 0..600
+  motion flex show: sizes 0 0 11 38 71 106 138 168 193 212 228 239 247 253 256 258 259 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion flex close: sizes ; body to sheet 0.00, sheet to window 0.00, content start Infinity..-Infinity, sideways false, no box at 14ms
+  layout grid: closed body 0..1000 x 0..600, sheet no box; open body 0..744 x 0..600, sheet 744..1000 x 0..600
+  motion grid show: sizes 0 0 11 38 71 107 139 169 192 213 228 239 247 253 256 258 259 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion grid close: sizes ; body to sheet 0.00, sheet to window 0.00, content start Infinity..-Infinity, sideways false, no box at 16ms
+  layout doc: closed body 0..1000 x 0..3000, sheet no box; open body 0..744 x -700..2300, sheet 744..1000 x 0..600
+  motion doc show: sizes 0 0 11 38 71 107 138 168 194 212 228 239 247 253 256 259 259 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion doc close: sizes ; body to sheet 0.00, sheet to window 0.00, content start Infinity..-Infinity, sideways false, no box at 15ms
+  rtl: body 256..1000 x 0..600, sheet 0..256 x 0..600
+  focus after close(): from the field opener, from #page page
+  change plain modal to standard: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [width], box 1000+0
+  change plain standard to modal: open true, :modal true, events [close], focus field, caret 2, scroll 120 -> 120, animations [translate], box 1000+256
+  change plain back: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [width], box 1000+0
+  change plain, then close(): focus opener
+  change kept modal to standard: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change kept standard to modal: open true, :modal true, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change kept back: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 120, animations [], box 744+256
+  change kept, then close(): focus opener
+  load: focus s, :focus-visible false
+  cost: inline size 1.100 ms, translate 0.050 ms
+  part: sizes 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+webkit 27.2
+  layout flex: closed body 0..1000 x 0..600, sheet no box; open body 0..744 x 0..600, sheet 744..1000 x 0..600
+  motion flex show: sizes 11 36 68 101 133 162 187 207 223 236 245 251 255 258 259 260 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion flex close: sizes ; body to sheet 0.00, sheet to window 0.00, content start Infinity..-Infinity, sideways false, no box at 11ms
+  layout grid: closed body 0..1000 x 0..600, sheet no box; open body 0..744 x 0..600, sheet 744..1000 x 0..600
+  motion grid show: sizes 11 36 68 103 135 164 188 208 224 236 245 251 255 258 259 260 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion grid close: sizes ; body to sheet 0.00, sheet to window 0.00, content start Infinity..-Infinity, sideways false, no box at 15ms
+  layout doc: closed body 0..1000 x 0..3000, sheet no box; open body 0..744 x -700..2300, sheet 744..1000 x 0..600
+  motion doc show: sizes 11 36 68 101 133 162 188 208 224 236 245 251 255 258 259 260 260 260 259 259 258 258 257 257 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256 256; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
+  motion doc close: sizes ; body to sheet 0.00, sheet to window 0.00, content start Infinity..-Infinity, sideways false, no box at 12ms
+  rtl: body 256..1000 x 0..600, sheet 0..256 x 0..600
+  focus after close(): from the field opener, from #page page
+  change plain modal to standard: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 0, animations [width], box 1000+0
+  change plain standard to modal: open true, :modal true, events [close], focus field, caret 2, scroll 0 -> 0, animations [translate], box 1000+256
+  change plain back: open true, :modal false, events [close], focus field, caret 2, scroll 0 -> 0, animations [width], box 1000+0
+  change plain, then close(): focus opener
+  change kept modal to standard: open true, :modal false, events [close], focus field, caret 2, scroll 120 -> 0, animations [], box 744+256
+  change kept standard to modal: open true, :modal true, events [close], focus field, caret 2, scroll 0 -> 0, animations [], box 744+256
+  change kept back: open true, :modal false, events [close], focus field, caret 2, scroll 0 -> 0, animations [], box 744+256
+  change kept, then close(): focus opener
+  load: focus s, :focus-visible false
+  cost: inline size 2.250 ms, translate 0.050 ms
+  part: sizes 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320; body to sheet 0.00, sheet to window 0.00, content start 0.00..0.00, sideways false, no box at -1ms
