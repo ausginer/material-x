@@ -1,0 +1,87 @@
+/**
+ * Presses on an interactive list item with actions: on its label, on its
+ * action, and on the space around the actions. Run from
+ * packages/material-x/tests/.
+ */
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/icon/icon.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/sortable-list.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const press = async (x: number, y: number) => {
+  await commands.pointerPress(x, y);
+  await commands.pointerRelease();
+  await nextFrame();
+};
+const name = (n: EventTarget | null): string =>
+  n === document ? 'document' : n instanceof Element ? n.id || n.localName + (n.classList.length > 0 ? '.' + n.classList[0] : '') : String(n && (n as Node).nodeName);
+const active = () => {
+  let a = document.activeElement!;
+  const names = [name(a)];
+  while (a.shadowRoot?.activeElement) {
+    a = a.shadowRoot.activeElement;
+    names.push(name(a));
+  }
+  return names.join('>');
+};
+const boxOf = (e: Element) => (e.shadowRoot?.querySelector('.host') ?? e).getBoundingClientRect();
+const ACTIONS = '<button slot="actions" id="a1" style="margin-inline-end:20px">One</button><mx-icon-button slot="actions" id="a2" aria-label="B"><mx-icon>add</mx-icon></mx-icon-button>';
+
+async function make(tag: string, attrs = '', outer = '', actions = ACTIONS, list = 'mx-list') {
+  location.hash = '';
+  document.body.innerHTML = '<input id="before"><div id="wrap" style="' + outer + '"><' + list + ' id="list" style="inline-size:360px"><' + tag + ' id="item" ' + (tag === 'mx-list-link-item' ? 'href="#went" ' : '') + attrs + '>Label text<mx-icon slot="lead" id="lead">add</mx-icon>' + actions + '</' + tag + '></' + list + '></div>';
+  await nextFrame();
+  await nextFrame();
+  const item = document.querySelector<HTMLElement>('#item')!;
+  const native = item.shadowRoot!.querySelector<HTMLElement>('.host')!.getBoundingClientRect();
+  const r = item.getBoundingClientRect();
+  const a1 = document.querySelector('#a1');
+  const a2 = document.querySelector('#a2');
+  const y = r.top + r.height / 2;
+  const places: Record<string, readonly [number, number]> = { label: [native.left + 60, y], lead: [native.left + 24, y] };
+  if (a1 && a2) {
+    const b1 = a1.getBoundingClientRect();
+    const b2 = boxOf(a2);
+    Object.assign(places, {
+      action: [b1.left + b1.width / 2, b1.top + b1.height / 2],
+      end: [r.right - 4, y],
+      above: [b1.left + b1.width / 2, r.top + 2],
+      before: [native.right + 3, y],
+      // The slot's own box, above the lower of the two actions.
+      slot: [b1.left + b1.width / 2, (item.shadowRoot!.querySelector('.actions')!.getBoundingClientRect().top + b1.top) / 2],
+    });
+    if (b2.left - b1.right > 1) Object.assign(places, { between: [(b1.right + b2.left) / 2, y] });
+  }
+  return { item, places };
+}
+
+it('probe', { timeout: 240000 }, async () => {
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+    for (const [from, to] of [['label', 'action'], ['action', 'label'], ['label', 'end'], ['end', 'label'], ['end', 'action'], ['between', 'label'], ['label', 'between']]) {
+      const { item, places } = await make(tag);
+      const ev: string[] = [];
+      item.addEventListener('click', (e) => ev.push('item:' + name(e.target) + '/' + name(e.composedPath()[0]!)));
+      document.querySelector('#list')!.addEventListener('click', (e) => ev.push('list:' + name(e.target)));
+      await commands.pointerPress(...places[from!]!);
+      await commands.pointerMove(places[to!]![0], places[to!]![1], 4);
+      await commands.pointerRelease();
+      await nextFrame();
+      rows.push('S ' + tag + ', pressed on ' + from + ', released on ' + to + ': [' + ev.join(' ') + ']' + (location.hash === '#went' ? ' navigated' : ''));
+    }
+    for (const place of ['label', 'action', 'end', 'between']) {
+      const { item, places } = await make(tag);
+      await commands.pointerMove(5, 500, 1);
+      await commands.pointerMove(places[place]![0], places[place]![1], 2);
+      await new Promise((r) => setTimeout(r, 600));
+      const cs = getComputedStyle(item);
+      rows.push('C ' + tag + ', hover ' + place + ': host:hover=' + item.matches(':hover') + ' corner=' + cs.borderTopLeftRadius + ' background=' + cs.backgroundColor + ' shadow=' + cs.boxShadow.length + ' layer=' + getComputedStyle(item.shadowRoot!.querySelector('.ripple')!, '::before').opacity);
+    }
+  }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});
