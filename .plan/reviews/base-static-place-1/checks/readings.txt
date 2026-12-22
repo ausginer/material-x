@@ -1,0 +1,279 @@
+# The feature proof's readings for #942 at 4e7c1928b, slot n, 2026-12-22.
+
+### probes/places.ts.txt, the unit's plugin
+
+## own module, plain
+  expected consumer.ts:4:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 140 = 4:3 as written, loc undefined
+  vite build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 140 = 4:3 as written, loc undefined
+    printed: Build failed with 1 error: /  / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge frame undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 140 = 4:3 as written, loc 4:3
+## own module, after an accessor only
+  expected consumer.ts:10:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 634 = 23:5 as written, loc undefined
+  vite build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 634 = 23:5 as written, loc undefined
+    printed: Build failed with 1 error: /  / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge frame undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 634 = 23:5 as written, loc 10:3
+## own module, after a macro only
+  expected consumer.ts:6:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos 188 = 5:17 as written, loc undefined
+  vite build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos 188 = 5:17 as written, loc undefined
+    printed: Build failed with 1 error: /  / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names has a value whose kind can't be read frame undefined
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos 188 = 5:17 as written, loc 6:3
+## cycle: Root in the component module
+  expected consumer.ts:5:3
+  build: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge | pos 181 = 5:3 as written, loc undefined
+  dev: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge | pos 181 = 5:3 as written, loc 5:3
+## package by name, exports with types
+  expected node_modules/pkg/types/index.d.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/types/index.d.ts:2:3 | pos undefined, loc undefined
+  dev: ENOENT: no such file or directory, open '/workspaces/worktrees/n/packages/vite-traits-plugin/node_modules/.vite/deps/pkg.js' | pos undefined, loc undefined
+## package by name, refused value, no d.ts
+  expected node_modules/pkg/index.js:2:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/index.js:2:3 | pos undefined, loc undefined
+  dev: ENOENT: no such file or directory, open '/workspaces/worktrees/n/packages/vite-traits-plugin/node_modules/.vite/deps/pkg.js' | pos undefined, loc undefined
+## bundled class expression
+  expected base.d.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:2:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:2:3 | pos undefined, loc undefined
+## renamed export, value
+  expected base.js:2:3
+  build: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | pos 166 = 5:7 as written, loc undefined
+  dev: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | pos 166 = 5:7 as written, loc 5:7
+## built Root in its own module
+  expected root.d.ts:2:3
+  build: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge, at <dir>/root.d.ts:2:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge, at <dir>/root.d.ts:2:3 | pos undefined, loc undefined
+## mjs and d.mts
+  expected base.d.mts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.mts:2:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.mts:2:3 | pos undefined, loc undefined
+## d.ts without a type, refused value in js
+  expected base.js:3:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.js:3:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.js:3:3 | pos undefined, loc undefined
+## d.ts without the static, refused value in js
+  expected base.js:2:3
+  build: succeeded
+  dev: succeeded
+## js with no d.ts, assignment after the class
+  expected base.js:2:1
+  build: succeeded
+  dev: succeeded
+## d.ts that imports attribute
+  expected base.d.ts:4:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:4:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:4:3 | pos undefined, loc undefined
+## export default class
+  expected base.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:3 | pos undefined, loc undefined
+## CRLF
+  expected base.ts:3:11
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:3:11 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:3:11 | pos undefined, loc undefined
+## BOM
+  expected base.ts:1:22
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:1:22 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:1:22 | pos undefined, loc undefined
+## non-ASCII before the static
+  expected base.ts:2:31
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:31 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:31 | pos undefined, loc undefined
+## doc comment and declare
+  expected base.ts:3:3
+  build: trait-flattener (static-kind): Base.names is declared as Map, a class instance or an alias that can't be read, which doesn't merge, at <dir>/base.ts:3:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as Map, a class instance or an alias that can't be read, which doesn't merge, at <dir>/base.ts:3:3 | pos undefined, loc undefined
+## mixed union
+  expected base.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a mixed union, which doesn't merge, at <dir>/base.ts:2:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a mixed union, which doesn't merge, at <dir>/base.ts:2:3 | pos undefined, loc undefined
+## as const
+  expected base.ts:2:3
+  build: trait-flattener (static-kind): Base.names is an `as const` array, which is a tuple, at <dir>/base.ts:2:3 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is an `as const` array, which is a tuple, at <dir>/base.ts:2:3 | pos undefined, loc undefined
+## macro in the value
+  expected base.ts:2:33
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.ts:2:33 | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.ts:2:33 | pos undefined, loc undefined
+## getter
+  expected base.ts:2:3
+  build: succeeded
+  dev: succeeded
+## quoted key
+  expected base.ts:2:3
+  build: succeeded
+  dev: succeeded
+## control: readable base
+  expected base.ts:2:3
+  build: succeeded
+  dev: succeeded
+
+### probes/places.ts.txt, the plugin of 6a73c437c
+
+## own module, plain
+  expected consumer.ts:4:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  vite build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+    printed: Build failed with 1 error: /  / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge frame undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## own module, after an accessor only
+  expected consumer.ts:10:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  vite build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+    printed: Build failed with 1 error: /  / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge frame undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## own module, after a macro only
+  expected consumer.ts:6:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+  vite build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+    printed: Build failed with 1 error: /  / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names has a value whose kind can't be read frame undefined
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+## cycle: Root in the component module
+  expected consumer.ts:5:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## package by name, exports with types
+  expected node_modules/pkg/types/index.d.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: ENOENT: no such file or directory, open '/workspaces/worktrees/n/packages/vite-traits-plugin/node_modules/.vite/deps/pkg.js' | pos undefined, loc undefined
+## package by name, refused value, no d.ts
+  expected node_modules/pkg/index.js:2:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+  dev: ENOENT: no such file or directory, open '/workspaces/worktrees/n/packages/vite-traits-plugin/node_modules/.vite/deps/pkg.js' | pos undefined, loc undefined
+## bundled class expression
+  expected base.d.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## renamed export, value
+  expected base.js:2:3
+  build: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | pos 166 = 5:7 as written, loc undefined
+  dev: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | pos 166 = 5:7 as written, loc 5:7
+## built Root in its own module
+  expected root.d.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## mjs and d.mts
+  expected base.d.mts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## d.ts without a type, refused value in js
+  expected base.js:3:3
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+## d.ts without the static, refused value in js
+  expected base.js:2:3
+  build: succeeded
+  dev: succeeded
+## js with no d.ts, assignment after the class
+  expected base.js:2:1
+  build: succeeded
+  dev: succeeded
+## d.ts that imports attribute
+  expected base.d.ts:4:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## export default class
+  expected base.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## CRLF
+  expected base.ts:3:11
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## BOM
+  expected base.ts:1:22
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## non-ASCII before the static
+  expected base.ts:2:31
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined
+## doc comment and declare
+  expected base.ts:3:3
+  build: trait-flattener (static-kind): Base.names is declared as Map, a class instance or an alias that can't be read, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as Map, a class instance or an alias that can't be read, which doesn't merge | pos undefined, loc undefined
+## mixed union
+  expected base.ts:2:3
+  build: trait-flattener (static-kind): Base.names is declared as a mixed union, which doesn't merge | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is declared as a mixed union, which doesn't merge | pos undefined, loc undefined
+## as const
+  expected base.ts:2:3
+  build: trait-flattener (static-kind): Base.names is an `as const` array, which is a tuple | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names is an `as const` array, which is a tuple | pos undefined, loc undefined
+## macro in the value
+  expected base.ts:2:33
+  build: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+  dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read | pos undefined, loc undefined
+## getter
+  expected base.ts:2:3
+  build: succeeded
+  dev: succeeded
+## quoted key
+  expected base.ts:2:3
+  build: succeeded
+  dev: succeeded
+## control: readable base
+  expected base.ts:2:3
+  build: succeeded
+  dev: succeeded
+
+### An unreadable chain past the base (Base extends Root, Root = Object(HTMLElement)), the unit's plugin
+
+## unreadable chain past the base
+  expected consumer.ts:5:7
+  build: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | pos 166 = 5:7 as written, loc undefined
+  dev: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind | pos 166 = 5:7 as written, loc 5:7
+
+### probes/command-lines.ts.txt, the unit's plugin
+
+## vite build, own module
+vite v8.4.0-beta.1 building client environment for production...
+transforming...
+✓ 1 modules transformed.
+✗ Build failed in 14ms
+error during build:
+Build failed with 1 error:
+[plugin trait-flattener] <dir>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  errors: [Getter/Setter]
+}
+## tsdown, own module
+ℹ tsdown v0.23.7 powered by rolldown v1.3.2
+ℹ config file: <dir>/tsdown.config.ts 
+ℹ entry: consumer.ts
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ ERROR  Error: Build failed with 1 error:
+[plugin trait-flattener] <dir>/consumer.ts
+RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## dev, pre-bundled package, refused type in the .d.ts: succeeded
+## dev, pre-bundled package, refused value: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:3:2
+
+### probes/command-lines.ts.txt, the plugin of 6a73c437c, the dev server's part
+
+## dev, pre-bundled package, refused type in the .d.ts: succeeded
+## dev, pre-bundled package, refused value: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+
+### Mutations, vite-traits-plugin's whole suite, 324 rows pass unmutated
+
+a_valueFileScope: refuseAt(found.ctx.id, field)  ->  refuseAt(scope?.file ?? found.ctx.id, field)
+  Test Files  13 passed (13)|      Tests  324 passed (324)
+b_mismatchPos: { name: baseSource, kinds: baseKinds }, pos)  ->  { name: baseSource, kinds: baseKinds }, undefined as never)
+  Test Files  1 failed | 12 passed (13)|      Tests  2 failed | 322 passed (324)
+c_heritageName: `${found.name}.${key} ${detail}`  ->  `${(heritage as {name:string}).name}.${key} ${detail}`
+  Test Files  1 failed | 12 passed (13)|      Tests  2 failed | 322 passed (324)
+d_keyStart: (file: string, { start }: PropertyDefinition)  ->  (file: string, { key: { start } }: PropertyDefinition)
+  Test Files  1 failed | 12 passed (13)|      Tests  22 failed | 302 passed (324)
+e_offsetOnly: ${detail}`, start, file)  ->  ${detail}`, start)
+  Test Files  1 failed | 12 passed (13)|      Tests  16 failed | 308 passed (324)
+f_fileOnly: ${detail}`, start, file)  ->  ${detail}`, undefined, file)
+  Test Files  1 failed | 12 passed (13)|      Tests  22 failed | 302 passed (324)
+g_undeclaredValue: field?.value && (!scope || declared)  ->  field?.value
+  Test Files  13 passed (13)|      Tests  324 passed (324)
+h_chainName: ${ctx.code.slice(base.start, base.end)}.${key}: the base's  ->  ${(heritage as {name?:string}).name}.${key}: the base's
+  Test Files  13 passed (13)|      Tests  324 passed (324)
+
+### Built files of core and material-x, by sha256sum, both plugins
+
+core 93 files, material-x 655 files, differences: 0
