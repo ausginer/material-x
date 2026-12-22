@@ -94,6 +94,8 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 **Witness of the move:** each of the two rules reports the same places before and after, on a scratch file with every method of RD-136 property 11 and with RD-150's cases.
 
+**Ruling on the [feature proof](../reviews/owner-review-2026-12-21/feature-proof-unit-3-claude.md), 2026-12-22.** The repository doesn't refuse `for…in` ([`repo:RD-216`](../decisions/RD-216.md)), so the unit adds no rule and no row for it. `reviewer-1`'s comment in `eslint.config.ts` says that `for…in` is allowed, naming `repo:RD-216`, and that oxlint's `no-labels` and `no-with` refuse labels and `with`.
+
 ## Unit 4: `ChildContext`
 
 **The input.** The Explainer's prototype, [`prototypes/child-context/`](prototypes/child-context/child-context.patch.txt), moves every link of `main` at `86a197412`: `useChildContext.ts`, `useChildren.ts` and a patch of the components. It is provisional, isn't linted, and holds a first version of the select's hooks, which are unit 6's. The implementer takes the two central files as the starting design and writes the rest against `main`.

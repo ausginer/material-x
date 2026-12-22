@@ -1,0 +1,95 @@
+import { bind } from '@ydinjs/macros/bind.js';
+declare const node: Element & { [k: string]: any };
+declare const once: any;
+declare const mod: any;
+node!.append('a');
+(node as Element).append('a');
+(node.append)('a');
+node.append!('a');
+node?.append?.('a');
+(node?.append)('a');
+new (node as any).append('a');
+node.append`a`;
+node.append.call(node, 'a');
+document.createElementNS('x', 'a');
+node.append<string>('a');
+node['append']('a');
+node[`append`]('a');
+[1].concat(2);
+new Set().add(1);
+(node as any).innerHTML = 'a';
+node!.innerHTML = 'a';
+node.innerHTML ??= 'a';
+node.innerHTML ||= 'a';
+({ a: node.innerHTML } = { a: 'x' });
+[node.outerHTML] = ['x'];
+node.innerHTML = node.outerHTML = 'x';
+for (node.innerHTML of ['a']) {}
+delete node.innerHTML;
+const { append } = node; append('b');
+queueMicrotask(() => node.before(node.cloneNode(true)));
+class P { #append() {} #innerHTML = ''; go() { this.#append(); this.#innerHTML = 'a'; super.toString(); } }
+class Q extends HTMLElement { append(): void { super.append('a'); } set x(v: string) { super.innerHTML = v; } }
+import.meta.hot?.after('a');
+import('x').then((m) => m.prepend());
+class A {
+  static a(this: void): number;
+  static a(): number { return 0; }
+  static b(this: void): number;
+  @bind static b(): number { return 0; }
+  private c(this: void): number;
+  private c(): number { return 0; }
+  'd'(this: void): number;
+  'd'(): number { return 0; }
+  ['e'](this: void): number;
+  ['e'](): number { return 0; }
+  async f(this: void): Promise<number>;
+  async f(): Promise<number> { return 0; }
+  g(this: void): number;
+  @once @bind g(): number { return 0; }
+  h(this: void): number;
+  @bind() h(): number { return 0; }
+  i(this: void, x: number): number;
+  i(x: string): number;
+  i(this: void, x: any): number;
+  @bind i(x: any): number { return 0; }
+  j(this: undefined): number;
+  j(): number { return 0; }
+  k(this: void | A): number;
+  k(): number { return 0; }
+  l(this: void): number;
+  // a comment between
+
+  @mod.bind l(): number { return 0; }
+
+
+
+
+
+
+
+
+
+
+}
+abstract class B {
+  abstract r(this: void): number;
+  s(this: void): number;
+  s(): number { return 0; }
+  abstract t(this: void): number;
+  t(): number { return 0; }
+}
+const C = class { u(this: void): number; u(): number { return 0; } };
+declare class D { v(this: void): number; w(this: void): number; x(): number; }
+export default class { y(this: void): number; @((bind)) y(): number { return 0; } }
+class E { z?(this: void): number; z(): number { return 1; } }
+interface F { a(this: void): number; b(): number; }
+class Outer { m(this: void): number; @bind m(): any { return class { n(this: void): number; n(): number { return 0; } }; } }
+// eslint-disable-next-line
+node.append('suppressed');
+node.append('line'); // eslint-disable-line
+/* eslint-disable */
+node.append('block');
+/* eslint-enable */
+node.append('after');
+export {};
