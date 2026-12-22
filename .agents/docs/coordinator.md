@@ -59,7 +59,8 @@ Keep durable results in their owning repository records, using qualified address
 **`.scripts/coordinator.sh wait` is how you follow every pull request** (`repo:RD-214`). It covers all of the repository's pull requests, so it takes no list of them, and it ends with a report of what changed. `.scripts/coordinator.sh status` reads the present state. Each event asks for this:
 
 - **`opened`:** nothing by itself, except for a baselines proposal, which owes an [inspection](#route-one-bounded-task).
-- **`head`:** nothing by itself.- **`verify`:** passed, continue with the unit's next step or arm it. Failed, route it to the implementer.
+- **`head`:** nothing by itself.
+- **`verify`:** passed, continue with the unit's next step or arm it. Failed, route it to the implementer.
 - **`conflict`:** merge `main` into the branch, or route the resolution, as [Around an armed pull request](#arm-a-pull-request) says.
 - **`dequeued`:** the pull request is open and unarmed, unless `queued` says that it is in the queue again. Read the reason and the failed jobs, and arm it again or route the failure.
 - **`merged`:** it goes in the merge digest, and what waited for it can go on.
