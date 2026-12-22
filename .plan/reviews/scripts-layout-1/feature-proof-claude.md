@@ -1,0 +1,87 @@
+# #963 (Refs #955, step 1): feature proof
+
+**Files read at `bc28dd05e`** (`bc28dd05eac1d27454921a60359503f748e111ab`), the head of `repo/scripts-layout-1` and of #963, in slot d. It holds `main` at `4cae95967`, which is also its merge base, so the diff against `main` is the whole unit.
+
+Written by the reviewer on 2026-12-22, on the coordinator's task.
+
+**Governing records:** [`repo:RD-224`](../../decisions/RD-224.md), [`repo:RD-96`](../../decisions/RD-96.md) property 3.2 as this branch amends it, and step 1 of the [plan](../../scripts-layout-1/scripts-layout-plan.md#step-1-the-move). Steps 2 and 3 aren't in the unit.
+
+**Verdict: no finding. #963 is accepted at `bc28dd05e`, on the condition that `verify` run [51071711045](https://github.com/ausginer/material-x/actions/runs/51071711045) passes on it.** The run was in progress when this was written. The files are where `RD-224` puts them, no path that names one was left behind, the commands that ran here answer as they did except for what the plan changes, and `.scripts/shared/` is owner-reserved in the code and in the document.
+
+## Scope
+
+- **Read:** the whole diff against `main` outside `.plan/`, the plan, `RD-224` and the amendment of `RD-96`. The unit's `checks/trial.txt` and `probes/move.mjs.txt` weren't read: they are evidence of the plan, and nothing runs them.
+- **From CI:** run 51071711045, a full run on this head. `static`, `docs` and `measurements` had passed, and `records` and `deploy` were skipped. **Pending:** `chromium`, `firefox`, `webkit` and the verdict.
+- **Engines:** this review started no browser test, as the coordinator asked. The unit's tests are in the `repo` and mutator projects, which run in Node.js, so each mutation ran once. What the move could change for the browsers is the test configuration that they load, and the three pending jobs read it.
+- **Mutations read from the implementer's record:** none.
+- **Read from the implementer's record and not repeated:** `just docs-dev`. CI's `docs` job passed with `docs-build` and `docs-smoke`, which run the same `storybook.ts`, `storybook-theme.ts` and `docs-api.ts`.
+- **Not run:** the debug mode of `zed-test.sh`, whose file didn't change; `release.yml`, which runs only at a release; Safari; `coordinator.sh` `edit`, `wait` and `arm` on the real files and pull requests; and `next-id.sh` with a family that it hands out, because it would reserve a number.
+- **No baselines proposal is owed:** the unit draws nothing.
+
+## The contract
+
+| Requirement | Reading |
+| --- | --- |
+| `RD-224`'s table, and property 3, a file keeps its name | **Holds.** Every file in the table is at its new path, and `call-graph.ts` is in the root, as the table says for step 1 |
+| Property 4: tests and fixtures with what they test, and `scratch-git.ts` in `vitest/` | **Holds.** Only tests import `scratch-git.ts`, from the root, three folders and the mutator |
+| Properties 5 and 7: the imports | **Hold.** `coordinator/` imports itself, `shared/lock.ts` and Node.js's modules. The modules of `records/` and `shared/`, `ci-scope.ts` and `release-check.ts` import only Node.js's modules and each other, except for a type in `release-check.ts`, which was there before and is erased. `shared/` imports from no other folder |
+| Property 6: a wrapper only starts its code | **Holds.** `finding.sh` is executable and has the form of `entry.sh`. Its tests run through it |
+| Property 9: records keep the old paths | **Holds.** Under any `.plan/`, only `RD-224`, `RD-96` and the unit's folder change |
+| Every path that names a moved file | **Holds.** Of the 48 distinct `.scripts/` paths in tracked files outside the records and `m3-spec/`, those that don't exist are patterns, the made-up `coordinator-new.ts`, `finding.ts` in two rows of `CONTRIBUTING.md`'s change record, and `.scripts/flattener` in `trait-flattener-plugin.md`, which `main` doesn't have either |
+| The roots that are computed from a file's own place | **Hold.** Each one in a moved file is one level deeper. The page links in `docs-api.ts` didn't change, and are right as they are |
+| `.scripts/shared/` is reserved in the code | **Holds.** `RESERVED` has it, and the prefix `coordinator` covers the folder of that name |
+| `.scripts/shared/` is reserved in the document | **Holds.** `coordinator.md`'s item 2 lists the same paths as `RD-96` property 3.2 |
+| The documents and the status sentences | **Hold.** The plan's documents name the new paths, `architecture.md` has each folder and the rule for the root, and the three records name #963 |
+| The lint exception in `mutator.node.test.ts` | **Holds,** and resolves reviewer-1 of [#959's proof](../tests-git-settings-1/feature-proof-claude.md). Without the line, ESLint reports the import. It proposes a name in `@ydinjs/material-x-workspace`, the root's own package, which isn't in `node_modules` |
+
+## Behavior, against `main`
+
+`main` was checked out at `4cae95967` in a scratch worktree, and each command ran in both trees.
+
+| Command | Result |
+| --- | --- |
+| `entry.sh` with `repo:RD-1`, `repo:RF-1`, `drag2:D-210`, a bare address, no argument, `--duplicates` and `--frozen` | the same output and exit status |
+| `next-id.sh` with a frozen family, an unknown scope and no argument | the same |
+| `coordinator.sh` with no argument, an unknown command and `status` | the same |
+| `finding.sh 958` and `958 r99`, against `node .scripts/finding.ts` | the same |
+| `finding.sh` with a wrong form | the same exit status, and the usage line names `finding.sh`, as the plan says |
+| `dura-prune.sh --dry-run` | the same last two lines |
+| `css/debug.ts` on `src/button/styles/size/main.css.ts` | the same output |
+| `vitest list`, four engines and the visual rows | 1239 pairs of project and file in each, and only the nine moved tests differ |
+
+On the head alone:
+
+- **`release-check box-quad`, `exact-versions.ts`, `docs-api.ts` and `zed-test.sh` with one test** exit 0.
+- **`oxlint-migrate`** leaves `.oxlintrc.migrated.json` as it is.
+- **`link-tsserver.ts`** replaces the file by a new one and doesn't write into the old one.
+- **`size-reading` and `size-report`** ran in CI's `measurements` job. In its comment, no size differs from the base.
+
+## Tests and mutations
+
+The `repo` project passes 517 of 517 rows, and the mutator's tests 37 of 37. `oxfmt --check` passes on the changed files that it formats, and `git diff --check` is clean. A scratch script found the file of each of the 102 relative links in the changed Markdown files, and didn't check their anchors. Lint and the type checks are read from `static`.
+
+| Mutation | Failed rows |
+| --- | --- |
+| `coordinator-arm.ts`: `shared\/` removed from `RESERVED` | the row "should refuse each owner-reserved path, a moved one and one that is not ASCII included" |
+| `coordinator-arm.ts`: `coordinator\.` in place of the prefix `coordinator` | the same row |
+| `entry.ts`: the root as `'..'` | 25 of `entry.node.test.ts` |
+| `next-id.ts`: the root as `'..'` | 4 of `next-id.node.test.ts` |
+| `finding.sh`: only the first argument passed on | 7 of `finding.node.test.ts` |
+
+The two mutations of `RESERVED` ran with that row alone selected.
+
+**#958's witness, run again after the move.** The seven files that make git repositories ran with hostile git settings: signed commits with a program that fails, a hook that fails, `autocrlf`, and an ignore file and an attributes file that match everything. The first run has all of them, and the second only the two files.
+
+| Tree                           | First run       | Second run      |
+| ------------------------------ | --------------- | --------------- |
+| The head                       | 306 of 306 pass | 306 of 306 pass |
+| With `SCRATCH_GIT_ENV` emptied | 226 fail        | 207 fail        |
+
+## Findings
+
+None.
+
+## Not findings
+
+- **The comment of `just debug` in the root `Justfile` is wrong, and was before this unit.** It says that the path is relative to `packages/material-x/src`. `debug.ts` reads a path from there only when it starts with `src/`, and any other path from the repository's root, so `button/styles/size/main.css.ts` isn't found. Tier C, for the architect, if it is worth an issue.
+- **`architecture.md` says that the root holds only commands, and `call-graph.ts` is still there.** `RD-224`'s table keeps it until step 2 deletes it, so the sentence is ahead of the tree by one step.
