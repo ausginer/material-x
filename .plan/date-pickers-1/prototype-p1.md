@@ -67,7 +67,7 @@ No engine failed a property of `RD-218`, no part needed a node added from script
 
 ## For the architect
 
-- **React (A7):** whether the setter takes ISO text, whether an equal date leaves the user's alone, and how a hydrated page gets its date.
+- **React (A7):** whether the setter takes ISO text, whether an equal date leaves the user's alone, and how a hydrated page gets its date. **Answered 2026-12-22** by `repo:RD-217` property 9, with [the readings](equal-value.md): an equal write leaves a text in progress alone, and a write that differs from the user's date replaces it. Whether the setter takes ISO text waits for the owner.
 - **The one-date dialog's text field has no label of its own** in property 8. P1 shows the text of the `label` slot there too.
 - **The docked picker shares the text field's sheets and its outline's part, and not the class `TextFieldCore`,** whose `value` and form value are the field's text. The outlined sheet opens the notch by the attribute `[outlined]`, so P1 repeats that rule.
 - **The range's months have one height, of six weeks,** so a month of five has a gap under it. Months of their own heights need the sum of all the heights before them.

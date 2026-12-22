@@ -1,0 +1,59 @@
+# React 19.3.1, webkit 27.2
+built        | a new equal date at each render, after the user chose: 2025-08-20 "08/20/2025" -> 2025-08-17 "08/17/2025"
+built        | the button Today a second time (08-19): 2025-08-20 "08/20/2025" -> 2025-08-19 "08/19/2025"
+built        | the page undoes the choice with the same object (08-17): 2025-08-17 "08/17/2025"
+built        | null after a text that is no date: null "abc" -> null ""
+built        | the page keeps the date from change, and the user typed 13/45/2025: null ""
+built        | the page keeps the text of the date from change and renders at each input: typed 08/20/2025, then Enter: 2025-08-17 "08/17/2025" -> 2025-08-17 "08/17/2025"
+built        | one date for all renders; a render; the page sets an equal copy to undo: 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025" -> 2025-08-17 "08/17/2025"
+built        | mx-modal-date-picker: a render while open; OK; a render: 2025-08-17 -> 2025-08-18 -> 2025-08-17
+built        | mx-modal-date-range-picker: a render while open; OK; a render: 2025-08-17/2025-08-19 -> 2025-08-18/2025-08-19 -> 2025-08-17/2025-08-19
+last         | a new equal date at each render, after the user chose: 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025"
+last         | the button Today a second time (08-19): 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025"
+last         | the page undoes the choice with the same object (08-17): 2025-08-20 "08/20/2025"
+last         | null after a text that is no date: null "abc" -> null ""
+last         | the page keeps the date from change, and the user typed 13/45/2025: null ""
+last         | the page keeps the text of the date from change and renders at each input: typed 08/20/2025, then Enter: 2025-08-17 "08/20/2025" -> 2025-08-20 "08/20/2025"
+last         | one date for all renders; a render; the page sets an equal copy to undo: 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025"
+last         | mx-modal-date-picker: a render while open; OK; a render: 2025-08-17 -> 2025-08-18 -> 2025-08-18
+last         | mx-modal-date-range-picker: a render while open; OK; a render: 2025-08-17/2025-08-19 -> 2025-08-18/2025-08-19 -> 2025-08-18/2025-08-19
+current-null | a new equal date at each render, after the user chose: 2025-08-20 "08/20/2025" -> 2025-08-17 "08/17/2025"
+current-null | the button Today a second time (08-19): 2025-08-20 "08/20/2025" -> 2025-08-19 "08/19/2025"
+current-null | the page undoes the choice with the same object (08-17): 2025-08-17 "08/17/2025"
+current-null | null after a text that is no date: null "abc" -> null ""
+current-null | the page keeps the date from change, and the user typed 13/45/2025: null ""
+current-null | the page keeps the text of the date from change and renders at each input: typed 08/20/2025, then Enter: 2025-08-17 "08/20/2025" -> 2025-08-20 "08/20/2025"
+current-null | one date for all renders; a render; the page sets an equal copy to undo: 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025" -> 2025-08-17 "08/17/2025"
+current-null | mx-modal-date-picker: a render while open; OK; a render: 2025-08-17 -> 2025-08-18 -> 2025-08-17
+current-null | mx-modal-date-range-picker: a render while open; OK; a render: 2025-08-17/2025-08-19 -> 2025-08-18/2025-08-19 -> 2025-08-17/2025-08-19
+current      | a new equal date at each render, after the user chose: 2025-08-20 "08/20/2025" -> 2025-08-17 "08/17/2025"
+current      | the button Today a second time (08-19): 2025-08-20 "08/20/2025" -> 2025-08-19 "08/19/2025"
+current      | the page undoes the choice with the same object (08-17): 2025-08-17 "08/17/2025"
+current      | null after a text that is no date: null "abc" -> null "abc"
+current      | the page keeps the date from change, and the user typed 13/45/2025: null "13/45/2025"
+current      | the page keeps the text of the date from change and renders at each input: typed 08/20/2025, then Enter: 2025-08-17 "08/20/2025" -> 2025-08-20 "08/20/2025"
+current      | one date for all renders; a render; the page sets an equal copy to undo: 2025-08-20 "08/20/2025" -> 2025-08-20 "08/20/2025" -> 2025-08-17 "08/17/2025"
+current      | mx-modal-date-picker: a render while open; OK; a render: 2025-08-17 -> 2025-08-18 -> 2025-08-17
+current      | mx-modal-date-range-picker: a render while open; OK; a render: 2025-08-17/2025-08-19 -> 2025-08-18/2025-08-19 -> 2025-08-17/2025-08-19
+built        | hydration, date: <mx-docked-date-picker id="p"></mx-docked-date-picker>; the user chose, and a render: null "" -> 2025-08-20 "08/20/2025"
+built        | hydration: min and isDateDisabled of the same element: null, () => false
+built        | hydration, effect: <mx-docked-date-picker id="p"></mx-docked-date-picker>; the user chose, and a render: 2025-08-17 "08/17/2025" -> 2025-08-20 "08/20/2025"
+current+text | hydration, date: <mx-docked-date-picker id="p"></mx-docked-date-picker>; the user chose, and a render: null "" -> 2025-08-20 "08/20/2025"
+current+text | hydration: min and isDateDisabled of the same element: null, () => false
+current+text | hydration, text: <mx-docked-date-picker id="p" value="2025-08-17"></mx-docked-date-picker>; the user chose, and a render: 2025-08-17 "08/17/2025" -> 2025-08-20 "08/20/2025"
+current+text | hydration, effect: <mx-docked-date-picker id="p"></mx-docked-date-picker>; the user chose, and a render: 2025-08-17 "08/17/2025" -> 2025-08-20 "08/20/2025"
+  page error: date.withCalendar is not a function. (In 'date.withCalendar("iso8601")', 'date.withCalendar' is undefined)
+built        | value="2025-08-17" in JSX: React removed the tree
+current+text | value="2025-08-17" in JSX; the user chose, and a render: 2025-08-17 "08/17/2025" -> 2025-08-20 "08/20/2025"
+built        | time: a new equal time at each render, after the user chose: 08:30:00 -> 07:30:00
+built        | time: the button Now a second time (09:00): 10:00:00 -> 09:00:00
+built        | time: the page keeps the text of the time from input: five keys; a wheel of 150px: 00:30:00 -> 01:30:00 -> 1 change
+built        | time: an emptied hour, and a render with the equal time: "" -> "07"
+last         | time: a new equal time at each render, after the user chose: 08:30:00 -> 08:30:00
+last         | time: the button Now a second time (09:00): 10:00:00 -> 10:00:00
+last         | time: the page keeps the text of the time from input: five keys; a wheel of 150px: 00:30:00 -> 01:30:00 -> 1 change
+last         | time: an emptied hour, and a render with the equal time: "" -> ""
+current      | time: a new equal time at each render, after the user chose: 08:30:00 -> 07:30:00
+current      | time: the button Now a second time (09:00): 10:00:00 -> 09:00:00
+current      | time: the page keeps the text of the time from input: five keys; a wheel of 150px: 00:30:00 -> 01:30:00 -> 1 change
+current      | time: an emptied hour, and a render with the equal time: "" -> ""
