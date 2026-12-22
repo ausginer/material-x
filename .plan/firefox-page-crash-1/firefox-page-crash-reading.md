@@ -45,6 +45,8 @@ Two of the owner's three runs were used. [Run 51055411513](https://github.com/au
 
 The setting is for Firefox before 162. It leaves when Playwright's Firefox is 162 or later, so its comment says that.
 
+**The setting is in `createEngineProvider`, and [its witnesses](checks/repair.txt) pass.** Before it, the forced order crashed Vitest's page at the first opening. With it, 20 openings didn't crash, and a page killed during a test file still failed the run with Vitest's message. The `firefox` job of the pull request reads the rows of the packages other than `drag`.
+
 ## Probes
 
 - [`force-crash.ts`](probes/force-crash.ts) forces the crash in a page without Vitest.
