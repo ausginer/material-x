@@ -1,0 +1,19 @@
+/* Each fatal signal, with its sender: 4 ILL, 5 TRAP, 6 ABRT, 7 BUS, 8 FPE,
+   9 KILL, 11 SEGV, 31 SYS. A kernel fault has the faulting task as its sender,
+   and so has a kill by the kernel's out-of-memory killer. */
+tracepoint:signal:signal_generate
+/args.sig == 4 || args.sig == 5 || args.sig == 6 || args.sig == 7 ||
+ args.sig == 8 || args.sig == 9 || args.sig == 11 || args.sig == 31/
+{
+  printf("%s signal %d code %d from %s %d to %s %d\n",
+    strftime("%H:%M:%S.%L", nsecs), args.sig, args.code, comm, pid,
+    args.comm, args.pid);
+}
+
+/* A Firefox process that ends without a signal, but not with 0. */
+tracepoint:syscalls:sys_enter_exit_group
+/args.error_code != 0/
+{
+  printf("%s exit_group %d by %s %d\n",
+    strftime("%H:%M:%S.%L", nsecs), args.error_code, comm, pid);
+}
