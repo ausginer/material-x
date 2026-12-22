@@ -1,6 +1,6 @@
 # The layout of `.scripts/`
 
-**Status: decided 2026-12-22 as [`repo:RD-224`](../decisions/RD-224.md). No step is implemented.** `RD-224` has the rule, the folders, the table from old to new and the reasons. This plan has the steps, what each must watch, its checks, and the two questions with the owner's answers of 2026-12-22. For #955.
+**Status: decided 2026-12-22 as [`repo:RD-224`](../decisions/RD-224.md). Step 1 is implemented by #963, and steps 2 and 3 are not.** `RD-224` has the rule, the folders, the table from old to new and the reasons. This plan has the steps, what each must watch, its checks, and the two questions with the owner's answers of 2026-12-22. For #955.
 
 **Three steps, each with its own pull request.** Step 1 moves the files. Step 2 removes what is unused and what is written more than once. Step 3 splits `vitest-config.ts`, and is a work item of its own. The owner merges steps 1 and 2, because step 1 changes `.github/`, `.claude/`, `.agents/docs/` and `CONTRIBUTING.md`, and step 2 changes files under `.scripts/coordinator`.
 
