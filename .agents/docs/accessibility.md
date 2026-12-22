@@ -18,14 +18,26 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - In an engine without style queries for custom properties, the loading and progress indicators keep their full animations under the preference. The multiplier still applies (`repo:RD-153` property 8). `[Docs]`
 - A page's element that sets `--_motion` changes the motion of the elements below it. The name is private to the package, which doesn't guard it (`repo:RD-153` property 7).
 
+## Badge
+
+### Fulfilled requirements
+
+- `mx-badge` has no role and no tab stop. Its text is read where it stands in its container's name, after the destination, as in "Inbox 3" (`src/badge/badge.ts`, `src/badge/badge.tpl.html`, [`repo:RD-98`](../../.plan/decisions/RD-98.md); `tests/badge/badge.browser.test.ts`).
+- `label` replaces the badge's text for assistive technology, as in "3 unread", and the text isn't read then.
+- In forced colors, the badge keeps an edge, because its fill is removed (`src/badge/styles/main.styles.css`).
+
+### Missing requirements
+
+- **A small badge without `label` announces nothing.** The page gives the text in its own language. `[Docs]`
+
 ## Button
 
 ### Fulfilled requirements
 
-- `mx-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button` render a native `<button>` as `.host`, so keyboard activation, `disabled` and removal from the tab order are built in (`src/button/button.tpl.html`, `src/button/icon-button.tpl.html`, `src/button/switch-button.tpl.html`, `src/button/switch-icon-button.tpl.html`).
+- `mx-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button` render a native `<button>` as `.host`, so keyboard activation, `disabled` and removal from the tab order are built in (`src/button/button.tpl.html`, `src/button/icon-button.tpl.html`, `src/button/switch-button.tpl.html`, `src/button/switch-icon-button.tpl.html`). `mx-link-button` and `mx-link-icon-button` render a native `<a>` as `.host`, which is a link and a tab stop only with `href` (`src/button/link-button.tpl.html`, `src/button/link-icon-button.tpl.html`).
 - A button is disabled when its own `disabled`, its group's or a `<fieldset>`'s is set. One function in `useButtonBehavior` reads them all and sets the internal button's native `disabled`, so native `disabled` behavior is preserved on the button-based variants (`src/button/ButtonCore.ts`).
-- The host's `aria-*` attributes, `aria-label` among them, are copied to the internal `<button>` or `<a>` by `useARIA`, except `aria-labelledby` and `aria-describedby`, whose ids don't resolve in a shadow tree. For those, `useARIAReferences` gives the internal control the host's `ariaLabelledByElements` and `ariaDescribedByElements` on each connect and each change, whether the page sets them by the attribute's ids or by the property. A name or a description by reference then reaches the node that takes focus (`packages/core/src/controllers/useARIA.ts` with `withoutReferences`, and `src/core/utils/useARIAReferences.ts`, both called from `src/button/ButtonCore.ts`; `tests/core/utils/useARIAReferences.browser.test.ts`; #693's [report](../../.plan/aria-relations-1/aria-relations-report.md)). Every native container of the package does the same.
-- While `mx-link-button` is disabled, by its own `disabled` or its group's, its anchor has no `href` and no `tabindex`, so it can't take focus, and a click on it does nothing. It keeps the `link` role, and has its own `aria-disabled="true"`. A host's `aria-disabled` comes first, through `useARIA` (`useDisableableLinkable` in `packages/core/src/traits/linkable.ts`, passed to `useButtonBehavior` from `src/button/link-button.ts`).
+- The host's `aria-*` attributes, `aria-label` among them, are copied to the internal `<button>` or `<a>` by `useARIA`, except `aria-labelledby` and `aria-describedby`, whose ids don't resolve in a shadow tree. For those, `useARIAReferences` gives the internal control the host's `ariaLabelledByElements` and `ariaDescribedByElements` on each connect and each change, whether the page sets them by the attribute's ids or by the property. A name or a description by reference then reaches the node that takes focus (`packages/core/src/controllers/useARIA.ts` with `withoutReferences`, and `src/core/utils/useARIAReferences.ts`, both called from `src/button/ButtonCore.ts`; `tests/core/utils/useARIAReferences.browser.test.ts`; #693's [report](../../.plan/aria-relations-1/aria-relations-report.md)). Every native container of the package that is a `<button>` or an `<a>` does the same, except the chips, as their section says.
+- While `mx-link-button` or `mx-link-icon-button` is disabled, by its own `disabled` or its group's, its anchor has no `href` and no `tabindex`, so it can't take focus, and a click on it does nothing. It keeps the `link` role, and has its own `aria-disabled="true"`. A host's `aria-disabled` comes first, through `useARIA` (`useDisableableLinkable` in `packages/core/src/traits/linkable.ts`, passed to `useButtonBehavior` from `src/button/link-button.ts` and `src/button/link-icon-button.ts`).
 - A visible focus indicator is drawn on `.host:focus-visible` with the focus-indicator tokens (`src/core/styles/focus/focus.styles.css`, `src/button/styles/default/main.styles.css`).
 - The switch variants' `.host` is a `<button type="button" role="switch">`. Its accessible name comes from its content, so `<mx-switch-button>Enabled</mx-switch-button>` is named _"Enabled"_. `aria-checked` is `"false"` from the first render and follows the host's `checked`, unless the host has an `aria-checked`, which comes first (`src/button/SwitchCore.ts`, `packages/core/src/controllers/useARIA.ts`).
 - The switch variants are controlled, as `mx-checkbox` and `mx-radio` are. `Space`, `Enter`, a pointer click and a `<label>` that names the host fire `click`, then `input`, then `change`, and change no state. The `checked` custom state and the button's own `aria-checked` follow the host's `checked`, so assistive technology announces the state that the switch draws, unless the consumer gives the host an `aria-checked`. The form value follows `checked` and the switch's own `value`. The consumer sets `checked`, or sets the `value` of the button group that holds the switch, and the group sets `checked` from it (`src/button/SwitchCore.ts`). An application that wants the switch to toggle sets `checked` in a `change` handler, or the group's `value` when the group has one.
@@ -33,7 +45,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Missing requirements
 
-None known.
+- **An `aria-label` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). It is so for every component of the package that copies the attribute to an element of its shadow tree, `mx-tabs` included. `[Docs]`
 
 ## Button Group
 
@@ -45,7 +57,7 @@ None known.
 
 ### Missing requirements
 
-- There is no labeling mechanism on the host (`aria-label` or `aria-labelledby`) or in templates, so groups can be exposed without an accessible name unless the consumer provides one (`src/button-group/button-group.ts`, `src/button-group/button-group.tpl.html`). [Docs]
+- **The page names the group,** with `aria-label` or `aria-labelledby` on the host. Without either, the group has no name. `[Docs]`
 
 ## Card
 
@@ -65,20 +77,94 @@ None known.
 - A link card without `href` has no link role and is no tab stop, as an `<a>` without `href`. `[Docs]`
 - Whether an `mx-card` that scrolls its content is a tab stop is the browser's choice: it is in Firefox, in Chromium only when Tab reaches nothing inside it, and not in WebKit. With `tabindex="0"`, a role and a name, it is a named tab stop in each. `[Docs]`
 
+## Checkbox
+
+### Fulfilled requirements
+
+- The element is the checkbox: its internals carry the `checkbox` role, the checked state, the disabled state, `error` as invalid and `required`, so a `<label for>`, a wrapping `<label>`, `aria-label` and `aria-labelledby` on the element name one node (`src/checkbox/checkbox.ts`, `src/core/elements/CheckableCore.ts`; `tests/core/elements/CheckableCore-a11y.browser.test.ts`, [`repo:RD-133`](../../.plan/decisions/RD-133.md)).
+- `indeterminate` is announced as mixed, whatever `checked` is.
+- The element takes focus itself, by `tabindex="0"` unless the page sets one, and draws its focus indicator on `:host(:focus-visible)`. `Space` activates it, and no other key does. It takes presses in a target of 48 px.
+- It is controlled: activation fires `click`, then `input`, then `change`, and changes no state, so assistive technology announces the state that the page sets.
+- It is form-associated and submits `value` under `name` when checked. `indeterminate` doesn't change what it submits.
+
+### Missing requirements
+
+- `required` announces the checkbox as required and doesn't block submission, because validation is the page's, through `setCustomValidity`. `[Docs]`
+
+## Chips
+
+### Fulfilled requirements
+
+- `mx-assist-chip`, `mx-suggestion-chip` and `mx-filter-chip` render a native `<button>` as `.host`, named by the label in the default slot (`src/chip/ChipCore.ts`, `src/chip/chip.tpl.html`, `src/chip/filter-chip.tpl.html`, [`repo:RD-154`](../../.plan/decisions/RD-154.md); `tests/chip/chip.browser.test.ts`).
+- `mx-filter-chip` is a toggle button: `aria-pressed` follows `selected`. It is controlled: activation fires `click`, then `input`, then `change`, and changes no state. Its checkmark isn't exposed (`src/chip/filter-chip.ts`).
+- `mx-input-chip` has two native `<button>`s: the primary button, named by the label, and the remove button, named by `removelabel`. Each draws its own focus indicator. A press on the remove button, or `Backspace` or `Delete` on either button, fires `remove`. With `removeonly`, the remove button is the only one that is exposed and takes focus (`src/chip/input-chip.ts`, `src/chip/input-chip.tpl.html`).
+- `mx-chip-set` has the `toolbar` role through its internals and is one tab stop. `ArrowLeft` and `ArrowRight` move through its chips' buttons, mirrored in right-to-left text, and wrap, and `Home` and `End` reach the first and the last chip. A disabled or hidden chip is skipped. Moving focus selects nothing (`src/chip/chip-set.ts`; `tests/chip/chip-set.browser.test.ts`).
+- When the page answers `remove` by removing the chip that has focus, the set focuses the next chip, or the previous one after the last.
+- `disabled` sets the native `disabled` of the chip's buttons.
+
+### Missing requirements
+
+- **The page names the set,** with `aria-label` or `aria-labelledby`. `[Docs]`
+- **An input chip needs `removelabel`.** Without it, the remove button has no name. `[Docs]`
+- **The page removes a chip and announces the removal.** The chip only fires `remove`. `[Docs]`
+- **`aria-labelledby` and `aria-describedby` on a chip don't reach its button** ([#950](https://github.com/ausginer/material-x/issues/950)). The chips copy their ids into the shadow tree, where they don't resolve, so the button keeps the label's name. The text of a tooltip around a chip doesn't describe the button either. An `aria-label` does reach it, the primary button in an input chip (`src/chip/ChipCore.ts`, `src/chip/input-chip.ts`).
+- A leading icon other than an `mx-icon` and an avatar are part of the chip's name, unless the page gives them `aria-hidden="true"` or `alt=""`. `[Docs]`
+
+## Dialog
+
+### Fulfilled requirements
+
+- `mx-dialog` renders a native modal `<dialog>`, so the page outside it is inert, and Tab never reaches the page's elements. With `alert`, its role is `alertdialog`, and its content describes it (`src/dialog/dialog.ts`, `src/dialog/dialog.tpl.html`, [`repo:RD-151`](../../.plan/decisions/RD-151.md); `tests/dialog/dialog.browser.test.ts`).
+- The slotted headline names the dialog and keeps its heading role. An `aria-label` on the host names it instead.
+- Opening focuses a slotted element with `autofocus`, else the first slotted element that takes focus, else the dialog. Closing returns focus to the element that had it.
+- Escape requests the close. The host fires `cancel`, which the page can prevent, then `close`.
+
+### Missing requirements
+
+- **A dialog without a headline needs an `aria-label`** on the host. `[Docs]`
+- **`aria-labelledby` and `aria-describedby` on the host don't reach the dialog** (`repo:RD-151` property 12). `[Docs]`
+- **The initial focus doesn't look inside a slotted element,** not for `autofocus` either. The page focuses a field of a slotted form itself, after `showModal()`. `[Docs]`
+- **The browser can close the dialog on an Escape whose `cancel` the page can't prevent.** `[Docs]`
+- Before Safari 27.3, Escape in an open menu or select closes the dialog around it too, and a click on the scrim doesn't close a dialog with `closedby="any"` ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+- axe reports an alert dialog as unnamed, because it doesn't read the headline through the slot. Chromium's own tree has the name (`tests/axe.browser.test.ts`).
+
+## Divider
+
+### Fulfilled requirements
+
+- `mx-divider` is decorative: its internals carry the role `none`, so it has no node in the accessibility tree and no tab stop, also between the items of an `mx-list` (`src/divider/divider.ts`; `tests/divider/divider.browser.test.ts`).
+- A `role="separator"` that the page sets stands, and the separator's orientation follows `orientation`. An `aria-orientation` that the page sets comes first.
+- In forced colors, the line is drawn in `CanvasText`.
+
+### Missing requirements
+
+- **The page sets `role="separator"`** on a divider that should be announced. An `aria-label` on a decorative divider makes it a node. `[Docs]`
+
 ## FAB
 
 ### Fulfilled requirements
 
-- The component renders a native `<button>` inside the shadow DOM, so Enter/Space activation and button semantics are handled by the browser (`src/fab/fab.tpl.html`).
-- Slotted label text is rendered inside the internal button, so extended FABs with visible text expose a native button name (`src/fab/fab.tpl.html`).
-- `disabled` is forwarded to the internal `<button>`, so disabled FABs are unfocus-host and non-interactive (`src/fab/fab.ts`, `src/fab/fab.tpl.html`).
-- The host's `aria-label` is copied to the internal `<button>` or `<a>`, so an icon-only FAB is named by `aria-label` on the host. The host's `aria-labelledby` and `aria-describedby` reach it as the elements of `ariaLabelledByElements` and `ariaDescribedByElements`, as in the Button section (`src/fab/FABCore.ts`, `packages/core/src/controllers/useARIA.ts`, `src/core/utils/useARIAReferences.ts`).
+- `mx-fab` renders a native `<button>` as `.host`, so Enter/Space activation and button semantics are handled by the browser (`src/fab/fab.tpl.html`). `mx-link-fab` renders a native `<a>` as `.host`, which is a link and a tab stop only with `href` (`src/fab/link-fab.tpl.html`).
+- The label in the default slot names the FAB in each form, also while `extended` hides it, when the page gives no other name (`src/fab/FABCore.ts`; `tests/fab/fab-label.browser.test.ts`).
+- `disabled`, `mx-fab`'s own or a `<fieldset>`'s, sets the internal `<button>`'s native `disabled`, so a disabled FAB takes no focus and no activation (`src/fab/fab.ts`). `mx-link-fab` has no `disabled`.
+- The host's `aria-label` is copied to the internal `<button>` or `<a>`, so a FAB with nothing in its default slot is named by `aria-label` on the host. The host's `aria-labelledby` and `aria-describedby` reach it as the elements of `ariaLabelledByElements` and `ariaDescribedByElements`, as in the Button section (`src/fab/FABCore.ts`, `packages/core/src/controllers/useARIA.ts`, `src/core/utils/useARIAReferences.ts`).
 - Focus indicator styles are provided via the shared focus tokens and `:focus-visible` rules applied to `.host` (`src/core/styles/focus/focus.styles.css`, `src/fab/fab.ts`).
 - The internal button explicitly sets `type="button"`, preventing accidental form submission (`src/fab/fab.tpl.html`).
 
 ### Missing requirements
 
-- None noted.
+- **A FAB with nothing in its default slot needs an `aria-label`.** Without it, only an `aria-labelledby` on the host, or an icon that has a name, such as an `mx-icon` with `role="img"` and `aria-label`, names the FAB. `[Docs]`
+
+## Icon
+
+### Fulfilled requirements
+
+- `mx-icon`'s slot is `aria-hidden`, so a glyph's name, a text or an SVG in it is part of no accessible name (`src/icon/icon.ts`, [`repo:RD-59`](../../.plan/decisions/RD-59.md); `tests/icon/icon.browser.test.ts`).
+- An icon with a meaning takes `role="img"` and `aria-label` from the page, and its label is then part of the name of the control that holds it.
+
+### Missing requirements
+
+- **A control that shows only an icon needs a name from the page:** an `aria-label` on the control, or an icon with a meaning. `[Docs]`
 
 ## List
 
@@ -146,6 +232,34 @@ None known.
 - **No automated check reports an unnamed indicator.** axe's `aria-progressbar-name` doesn't see a role set through `ElementInternals`, so the component page's instruction is the consumer's only guard.
 - The trees were read in Playwright's builds of Chromium, Firefox and WebKit, not in Safari or with a screen reader.
 
+## Menu
+
+### Fulfilled requirements
+
+- `mx-menu` has the `menu` role and each `mx-menu-item` the `menuitem` role, through their internals, and a `role` that the page sets on the menu stands. An item is named by all its text: its label, then its supporting text and its `trail` text, such as a shortcut. A disabled item is `aria-disabled` and still takes focus, so that a screen reader finds it (`src/menu/menu.ts`, `src/menu/menu-item.ts`, [`repo:RD-91`](../../.plan/decisions/RD-91.md); `tests/menu/menu-a11y.browser.test.ts`).
+- Opening focuses the first item. `ArrowDown` and `ArrowUp` move through the items and wrap, `Home` and `End` reach the first and the last, and a typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item (`tests/menu/menu.browser.test.ts`).
+- The menu closes on an activation, unless the page prevents it, and on `Escape`, and focus returns to the element that had it. `Tab` moves focus on and closes the menu once focus leaves it ([`repo:RD-188`](../../.plan/decisions/RD-188.md)).
+- In forced colors, the menu's surface has an edge, and a disabled item is drawn in `GrayText`.
+
+### Missing requirements
+
+- **The page names the menu,** with `aria-label` or `aria-labelledby`. `[Docs]`
+- Before Safari 27.3, Escape in a menu inside an open dialog closes the dialog too ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+
+## Navigation
+
+### Fulfilled requirements
+
+- `mx-navigation-bar` and `mx-navigation-rail` have the `navigation` role through their internals, so each is a landmark (`src/navigation/navigation-bar.ts`, `src/navigation/navigation-rail.ts`, [`repo:RD-99`](../../.plan/decisions/RD-99.md), [`repo:RD-105`](../../.plan/decisions/RD-105.md); `tests/navigation/navigation-bar.browser.test.ts`, `tests/navigation/navigation-rail.browser.test.ts`).
+- `mx-navigation-item` renders a native `<a>` as `.host`, named by its label, then its badge. A selected item's link has `aria-current="page"`, unless the host has an `aria-current`, which comes first (`src/navigation/navigation-item.ts`; `tests/navigation/navigation-item.browser.test.ts`).
+- Each item is a tab stop. Enter follows its link, and Space doesn't, as on every link. In the rail, Tab goes through the menu button, the FAB, then the items.
+- In forced colors, the selected item's indicator is drawn in `Highlight`.
+
+### Missing requirements
+
+- **The page names the landmark,** with `aria-label` or `aria-labelledby`. `[Docs]`
+- **The page keeps the menu button's `aria-expanded` and name in step with the rail's `expanded`.** The rail writes nothing on its slotted elements. `[Docs]`
+
 ## Drag (`@ydinjs/drag` sortable)
 
 Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/focus.browser.test.ts`, `order.browser.test.ts`, `input.browser.test.ts`, `sortable.browser.test.ts` and `landing.browser.test.ts`, run in Chromium, Firefox and WebKit. Updated 2026-11-07 for `drag:DRD-15` and `drag:DRD-17`, 2026-11-10 for `drag:DRD-33`, and 2026-11-15 for `drag:DRD-64`, which carried the handle and multi-press conclusions into this section.
@@ -189,6 +303,37 @@ Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/fo
 
 These three gaps share one root cause and one intended fix: a grouping component (`mx-radio-group`) owning the wrapper role, accessible name, roving tabindex, and single-selection logic. `src/radio/spec-consistency.md` records this as a deliberate deferral, not a defect in `mx-radio` itself. Until it exists, the obligation sits with the host application and is documented in `src/radio/radio.mdx`.
 
+## Search
+
+### Fulfilled requirements
+
+- `mx-search-bar` renders a native `<button aria-haspopup="dialog">` as `.host`, named by its hinted text and the text in `trail`, such as a shortcut's hint, unless the page gives that `aria-hidden`. The host's `aria-*` attributes reach it, as in the Button section (`src/search/search-bar.ts`, `src/search/search-bar.tpl.html`, [`repo:RD-113`](../../.plan/decisions/RD-113.md); `tests/search/search-bar.browser.test.ts`).
+- `mx-search-view` renders a native modal `<dialog>` that holds a native `<input>` with the `searchbox` role. `placeholder` names the field and the dialog, and the host's `aria-label` or `aria-labelledby` names both instead. The host's `aria-describedby` describes the field (`src/search/search-view.ts`; `tests/search/search-view.browser.test.ts`).
+- Opening focuses the field, and closing returns focus to the element that had it. Escape closes the view, with or without text in the field.
+- The interactive items of the results' lists are one tab stop. `ArrowDown` in the field focuses the first, `ArrowDown` and `ArrowUp` move between them across the lists, and `ArrowUp` on the first returns to the field.
+
+### Missing requirements
+
+- **The page announces a change of the results,** through a `role="status"` element. `[Docs]`
+- **An `aria-labelledby` on the view has to reference an element in the view.** The open view makes the page outside it inert, and Chromium names neither the field nor the dialog by an element there. `[Docs]`
+- Before Safari 27.3, a click outside doesn't close a docked view ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+
+## Select
+
+### Fulfilled requirements
+
+- `mx-select` itself is the `combobox`, through its internals, with a `listbox` popup and its expanded state. Each `mx-option` is an `option` with its selected and disabled states, named by its label and its `trail` text. Focus stays on the select, and the active option is its active descendant (`src/select/select.ts`, `src/select/option.ts`, [`repo:RD-72`](../../.plan/decisions/RD-72.md); `tests/select/select-a11y.browser.test.ts`).
+- The name comes from the first of these that is present: the host's `aria-labelledby`, its `aria-label`, the `label` slot, a `<label>`. The `support` slot describes the select, unless the host has `aria-describedby`. The value is the selected option's label.
+- The select is one tab stop, by `tabindex="0"` unless the page sets one. The arrows, `Enter`, `Space`, `Home`, `End` and a typed character open the menu. While it is open, the arrows, `Home`, `End`, `PageUp`, `PageDown` and typed characters move the active option, past a disabled one. `Enter`, `Space` and `Tab` choose it, and `Escape` chooses nothing (`tests/select/select.browser.test.ts`).
+- `error` is announced as invalid and `required` as required, unless the host has an `aria-invalid` or an `aria-required`. A disabled select, its own or a `<fieldset>`'s, takes no focus and no press.
+- In forced colors, the menu has an edge, the selected option is filled with `Highlight` and the active one has an outline.
+
+### Missing requirements
+
+- **The listbox has no name,** because Chromium reads a listbox's name as part of the combobox's value while the menu is open (`repo:RD-72` property 6). `[Docs]`
+- `required` doesn't block submission, because validation is the page's, through `setCustomValidity`. `[Docs]`
+- Before Safari 27.3, Escape in an open select inside an open dialog closes the dialog too ([#787](https://github.com/ausginer/material-x/issues/787)). `[Docs]`
+
 ## Slider
 
 ### Fulfilled requirements
@@ -210,15 +355,74 @@ These three gaps share one root cause and one intended fix: a grouping component
 - `error` draws nothing. The page shows the error itself. `[Docs]`
 - The slider's accessibility tree wasn't read in Safari, and the slider wasn't read with a screen reader.
 
+## Snackbar
+
+### Fulfilled requirements
+
+- `mx-snackbar` is a polite `status` region through its internals, and stays in the accessibility tree while it is closed, so a screen reader announces the message when the snackbar opens and when the page changes it (`src/snackbar/snackbar.ts`, [`repo:RD-152`](../../.plan/decisions/RD-152.md); `tests/snackbar/snackbar.browser.test.ts`).
+- Opening doesn't move focus, and the page stays operable. The action and the close button take focus in the page's order.
+- Escape on an element in the snackbar closes it. When the snackbar closes with focus in it, focus returns to the element that had it before.
+
+### Missing requirements
+
+- **The page decides how long the snackbar shows,** by `timeout`. Without it, the snackbar stays open until something closes it. `[Docs]`
+- **The page gives the shortcut that moves focus to the action,** which Material asks for, and documents it for its users. `[Docs]`
+- **While a modal dialog is open, a snackbar outside it is inert.** The page puts the snackbar in the dialog. `[Docs]`
+
+## Split Button
+
+### Fulfilled requirements
+
+- `mx-split-button` holds an `mx-button` and an `mx-icon-button` in a `group`, so what the Button section says of them applies. Each is a tab stop (`src/button/split-button.ts`, `src/button/split-button.tpl.html`; `tests/button/split-button.browser.test.ts`).
+- The leading button is named by the default slot, and the trailing one by `secondarylabel` ([`repo:RD-58`](../../.plan/decisions/RD-58.md)). The trailing button's `aria-expanded` follows `open`.
+- `focus()` on the host focuses the leading button. A click beside the two buttons or between them focuses neither (`repo:RD-203` property 3).
+- `disabled`, the host's own or a `<fieldset>`'s, disables both buttons.
+
+### Missing requirements
+
+- **`secondarylabel` is required.** Without it, the trailing button has no name. `[Docs]`
+- **An `aria-label` on the host names neither button.** `[Docs]`
+- **`autofocus` on a split button in a native dialog does nothing,** and in Firefox and WebKit the dialog's own initial focus skips it (`repo:RD-203`).
+
+## Switch
+
+### Fulfilled requirements
+
+- `mx-switch` itself is the switch: its internals carry the `switch` role, the checked state, the disabled state, `error` as invalid and `required`, so a `<label for>`, a wrapping `<label>`, `aria-label` and `aria-labelledby` on it name one node. Its icons aren't exposed (`src/switch/switch.ts`, `src/core/elements/CheckableCore.ts`, [`repo:RD-93`](../../.plan/decisions/RD-93.md); `tests/switch/switch-a11y.browser.test.ts`).
+- It takes focus itself, by `tabindex="0"` unless the page sets one. `Space` and `Enter` activate it. It takes presses in a target of 48 px.
+- It is controlled, as `mx-checkbox` is.
+- In forced colors, the track, the handle and the icons take system colors.
+
+### Missing requirements
+
+- **The switch has no label of its own.** The page names it. `[Docs]`
+- `required` doesn't block submission, as in `mx-checkbox`. `[Docs]`
+- `error` draws nothing. The page shows the error itself. `[Docs]`
+
+## Tabs
+
+### Fulfilled requirements
+
+- `mx-tabs` has a `tablist` in its shadow tree, named by the host's `aria-label` or `aria-labelledby`. Each `mx-tab` renders a native `<button role="tab">` as `.host`, with `aria-selected`, named by its label and its badge, or by the host's `aria-label` (`src/tabs/tabs.ts`, `src/tabs/tab.ts`, [`repo:RD-160`](../../.plan/decisions/RD-160.md); `tests/tabs/tabs.browser.test.ts`).
+- Each `mx-tab-panel` is a `tabpanel` named by the tab of its position, which controls it. Only the selected tab's panel is rendered (`src/tabs/tab-panel.ts`).
+- `mx-link-tabs` is a `navigation` landmark, and each `mx-link-tab` renders a native `<a>` as `.host`. The selected one has `aria-current="page"`, unless its host has an `aria-current`, which comes first (`src/tabs/link-tabs.ts`, `src/tabs/link-tab.ts`; `tests/tabs/link-tabs.browser.test.ts`).
+- Both sets are one tab stop, the selected tab. `ArrowLeft` and `ArrowRight` move focus, mirrored in right-to-left text, and wrap, and `Home` and `End` reach the first and the last tab. A hidden tab is skipped. Moving focus selects nothing: `Enter` or `Space` activates an `mx-tab`, and `Enter` follows an `mx-link-tab`.
+
+### Missing requirements
+
+- **The page names the set,** and gives a tab that shows only an icon an `aria-label`. `[Docs]`
+- **A panel without a focusable element is no tab stop** unless the page gives it `tabindex="0"`. `[Docs]`
+- An `aria-label` on `mx-tabs` or on a tab also names the host's own node. A tab's is between the tab list and the tab, which axe reports ([#148](https://github.com/ausginer/material-x/issues/148); `tests/axe.browser.test.ts`).
+
 ## Text Field
 
 ### Fulfilled requirements
 
-- Native `<input>` and `<textarea>` are used for single- and multi-line entry, so core text input semantics and IME behavior are provided by the browser (`src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
+- `mx-text-field` renders a native `<input>` and `mx-multiline-text-field` a native `<textarea>`, so core text input semantics and IME behavior are provided by the browser (`src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
 - Focus delegation is enabled at shadow root creation, so pointer/focus interaction targets the internal editable field (`src/text-field/TextFieldCore.ts`).
 - `disabled`, `inputmode`, `readonly` and `type` are forwarded to the internal field, preserving core native field behavior for those attributes (`src/text-field/TextFieldCore.ts`, `src/text-field/text-field.ts`).
 - `error` gives the internal field `aria-invalid="true"` and `required` gives it `aria-required="true"`, set as the field's own values by `useValidatable`. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`. Chromium's accessibility tree reports the field as invalid and required (`packages/core/src/traits/validatable.ts`, called from `src/text-field/TextFieldCore.ts`; `tests/validatable.browser.test.ts`).
-- Host `aria-*` attributes are mirrored to the internal field via `useARIA`, allowing consumer-provided ARIA naming/description/state (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
+- Host `aria-*` attributes are mirrored to the internal field via `useARIA`, so an `aria-label` on the host names a field that has nothing in its `label` slot. The label in the slot comes first (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
 - Slot observers conditionally add/remove `label`, `support`, and `counter` IDs in `aria-labelledby` / `aria-describedby` only when slot content is present and when the corresponding host ARIA attribute is not explicitly set; fallback IDs are also restored immediately when host `aria-labelledby` / `aria-describedby` is removed at runtime (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
 - The visible shadow-DOM label is now natively associated with the internal control via `for="field"` and matching internal `id="field"`, so label activation behavior such as clicking the label to focus the field is preserved for both single-line and multiline variants (`src/text-field/text-field-core.tpl.html`, `src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
 - Focus indicator is shown via underline/outline changes on `:focus-within`, which matches expected text-field focus behavior (`src/core/styles/field/field.styles.css`, `src/core/styles/field/outlined.styles.css`, `src/core/styles/field/utils.ts`).
@@ -226,6 +430,36 @@ These three gaps share one root cause and one intended fix: a grouping component
 ### Missing requirements
 
 - `autocomplete` and the native constraint attributes `minlength`, `maxlength`, `pattern`, `min`, `max` and `step` are not forwarded to the internal `<input>`/`<textarea>`. The constraint attributes are left out by design: validation is the consumer's, through `setCustomValidity`, and the field has no native validators. `required` announces the field as required and doesn't block submission (`src/text-field/TextFieldCore.ts`). [Docs]
+- **`aria-labelledby` and `aria-describedby` on the host don't reach the internal field.** Their ids are copied into the shadow tree, where they don't resolve, and the `support` and `counter` slots then don't describe the field either. A `<label>` of the page doesn't name the field ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and an `aria-label` do.
+
+## Toolbars
+
+### Fulfilled requirements
+
+- `mx-docked-toolbar` and `mx-floating-toolbar` have the `toolbar` role through their internals. The floating toolbar's orientation follows its `layout` (`src/toolbar/ToolbarCore.ts`, `src/toolbar/floating-toolbar.ts`, [`repo:RD-198`](../../.plan/decisions/RD-198.md); `tests/toolbar/toolbar.browser.test.ts`).
+- The buttons that are the toolbar's own children are one tab stop. The arrows of the toolbar's axis move between them and wrap, `ArrowLeft` and `ArrowRight` mirrored in right-to-left text, and `Home` and `End` reach the first and the last. A disabled or hidden button is skipped.
+- Any other control in the toolbar, the FAB included, keeps its own tab stop and its own keys.
+- In forced colors, a toolbar has an edge (`tests/forced-colors/forced-colors.spec.browser.test.ts`).
+
+### Missing requirements
+
+- **The page names the toolbar,** with `aria-label` or `aria-labelledby`, and each icon button in it. `[Docs]`
+
+## Tooltips
+
+### Fulfilled requirements
+
+- `mx-tooltip` and `mx-rich-tooltip` show a popover with the `tooltip` role, and their hosts have no role. The tooltip describes its anchor by its slotted text, through the anchor's `ariaDescribedByElements`, also while it is closed. A description that the page gives the anchor stands (`src/tooltip/tooltip.ts`, `src/tooltip/rich-tooltip.ts`, `src/tooltip/useTooltipBehavior.ts`, [`repo:RD-155`](../../.plan/decisions/RD-155.md); `tests/tooltip/tooltip.browser.test.ts`, `tests/tooltip/rich-tooltip.browser.test.ts`).
+- A tooltip shows on hover, on a long press, and at once on a visible focus, around every focusable element of the package (`repo:RD-203` property 5). It stays while the pointer is on it, and Escape closes it.
+- Opening doesn't move focus. A rich tooltip's actions take focus after the anchor, and focus in them keeps it open. Closing with focus on an action returns focus to the anchor.
+- A rich tooltip with `persistent` shows on a click on its anchor, and not on hover or focus.
+
+### Missing requirements
+
+- **The description doesn't reach the control of a chip ([#950](https://github.com/ausginer/material-x/issues/950)), a text field or a split button ([#951](https://github.com/ausginer/material-x/issues/951)).** In a tooltip, a text field and a select also lose the description that their own `support` slot gives (#951).
+- **A page's own anchor of `display: contents` doesn't show the tooltip on focus,** only on hover and a long press (`repo:RD-155` property 12). `[Docs]`
+- **A rich tooltip's actions aren't part of the description.** They are reached by Tab. `[Docs]`
+- In an engine without `popover="hint"`, such as Safari before 27.3, Escape and a press outside don't close a transient tooltip, and two can be open together (`repo:RD-155` property 12). `[Docs]`
 
 ## Top App Bar
 
