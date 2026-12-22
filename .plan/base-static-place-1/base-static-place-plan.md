@@ -6,6 +6,8 @@
 
 **Amended again 2026-12-22 by the architect,** on the [recheck](../reviews/base-static-place-1/feature-proof-recheck-claude.md) at `475123482`. Item 5 assumed that a host's map always has the text, and that a place is always in the module's own source. Neither holds. #942 r3 also rules on a plugin that gives no map. Item 5, rows 1, 7 and 8, the mutations and work item 3 are changed or new. [The second amendment](#the-amendment-after-the-recheck) has the reasons.
 
+**Amended a third time 2026-12-22 by the architect,** on the [second recheck](../reviews/base-static-place-1/feature-proof-recheck-2-claude.md) at `859666eed`. Item 5 assumed what a host's map has, form by form, and each assumption that failed ended the report with an error of the plugin's own. Item 5 now starts from what the report owes and lists what the host was read to give. Item 5, row 9, the mutations and work item 3 are changed or new. [The third amendment](#the-amendment-after-the-second-recheck) has the reasons.
+
 **One session does the whole unit,** a trial that the owner confirmed to this session on 2026-12-22. For this unit only, the architect also writes the code and the tests.
 
 ## What the error does now
@@ -26,8 +28,19 @@
    - **On Vite's dev server,** the error has only its offset in the text that the flattener got. Vite makes the line and column from it, maps them back, and makes the frame from that same text. So the frame marks the code that the error is about, whatever map a plugin gave. Its line numbers are those of the changed text.
    - **In a build,** the plugin reads the map itself, with `getCombinedSourcemap()`. The error has the offset, the line and column, and the frame, all of the source as written. Rolldown prints the file with the line and column, and the frame. It prints none of them from an offset alone.
    - **When a build's map puts the place in another source than the module,** the error takes the path of item 3 for another file: the message ends with `, at <file>:<line>:<column>` and the error has no position, because rolldown prints any line and column after the module's own file. It has no frame either, as for any other file.
-   - **When a build's map has no text for the module's own source,** the error has the line and column, and no offset and no frame.
-   - **When a build's map has nothing for the place,** because a plugin gave no map, the error has the file and no position (#942 property 5).
+   - **In a build, the map only adds a position to the report.** Whatever map an earlier plugin gave, the user gets the message with the module's file, and a warning doesn't fail the build. The plugin relies on nothing in the map that it doesn't check:
+
+     | What the host's map has for the place | What the diagnostic has |
+     | --- | --- |
+     | The module's own source, with a text that has the place | The offset, the line and column, and the frame |
+     | The module's own source, with no text: `null`, a list of texts that is too short, or no list | The line and column, and no offset and no frame |
+     | The module's own source, with a text that doesn't have that line, or has it shorter than the column | The file and no position, because the text and the place contradict each other and nothing says which is wrong |
+     | Another source | The message with that source's place, and no position, as above |
+     | A source with no name | The file and no position |
+     | Nothing, because a plugin gave no map | The file and no position (#942 property 5) |
+
+   - **A source is the module's own when its name stands for the module's file.** The name may be a path, absolute or relative to the module's directory or to the map's `sourceRoot`, or a `file:` URL, each with a query or without one. Another source is named by its path with no query, or by its URL when the map gives one.
+   - **When the only source of a `transform`'s map is another file,** rolldown gives that source the module's id, and the module's text when the map has none. The plugin can't see this. So a build prints that file's line and column after the module's file, with that file's line when the map has its text. With no text in the map, the place is checked against the module's text: a line that the module doesn't have gives no position, and one that it has gives a frame of that line of the module. For a map from a `load`, rolldown keeps the source's name, and the message names that file.
    - **Every diagnostic of the module takes this path,** the warning included, because they share the code that reports them. It replaces the code that moved a position back through the `load` stage alone.
 
 **Why the `.d.ts` for a refused type.** The message says _"is declared as a tuple"_, and only the declaration file has that declaration. The `.js` can lack the field altogether, so a rule that uses it leaves an error with no place.
@@ -40,6 +53,7 @@
 - **The loader's own map for the component's module,** which reads the file, expands it and lowers it again. It gives the text that the flattener got only for one order of the plugins, and never after a plugin that it doesn't know.
 - **Decoding the map by hand or with a package.** Node's `SourceMap`, from `node:module`, reads it, and the plugin runs only in Node.
 - **Only this error through the map,** and the others as before. Two rules for one module's positions need more code than one, and the second gives the wrong place.
+- **A `catch` around the reading of the map.** It would hide a defect of the plugin's own as a missing position, and no row could read it: rolldown refuses a map with malformed mappings itself, before the flattener runs, and each form that it lets through has its answer in item 5's table.
 - **On the dev server, a frame of the source as written.** It has the file's line numbers. But the map must have the text and be right, and nothing in the text says reliably that a plugin gave no map. The frame then marks unrelated code, which #942 property 4 forbids.
 - **The base's name in the message beside the declaring class's.** The place already leads to the class, and the component's file, which the host prints, has the composition.
 
@@ -59,6 +73,7 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 | 6 | #942 property 2 | `trait-flattener-plugin.md` says it, by reading |
 | 7 | Design item 5, for the other diagnostics of the component's module | After an accessor in that module, a refused member of a trait, a refused `@attribute` and the conflict warning are each at their place in the file as written, in a build. After a plugin that adds lines and gives no map, the error has the file and no position (#942 property 5) |
 | 8 | #942 property 4, and design item 5 on another source | On the dev server, after a plugin that adds lines before the static, once with a map that has no text, once with no map and once with `map: null`, and after two plugins whose maps have no text: the frame marks the static. With a map, the line and column are the static's as written. After a map with two sources: a static in the module's own source is at its place there, in both hosts, also when the map has no text, and a static in the other source has that source's file and line, in a build with no position in the module and no frame, with that source's text in the map and without it |
+| 9 | Design item 5, on what a map can lack | In a build, the error and the conflict warning, each after a map whose text for the module is `null`, after a `load`'s map with no texts, after a map whose text is too short, after one whose only source is another file with no text, with the place on a line that the module doesn't have, after one whose column is past the line's end, and after a `load`'s map whose source has no name: each has its message and what item 5's table says, and the build with the warning succeeds. A module imported with a query has its line and frame in Vite's build. A module that the map names with a query, by a `file:` URL or under a `sourceRoot` is the module's own, and another source named by a URL or under a `sourceRoot` is named by it. A map whose only source is another file: from a `load`, the message names that file, and from a `transform`, the position has that file's line after the module's file |
 
 **Mutations,** each of which fails a row:
 
@@ -70,13 +85,15 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 - in the component's module, the place without the host's map, and a build's error without the line and column (rows 1 and 7), and the dev server's error with a line and column and a frame of its own in place of the offset (row 8);
 - the file of a refused value as the `.d.ts` when there is one (row 4);
 - the message of an unreadable chain with the class where the reading stops (row 5);
-- a build's position in the module for a place in another source, and a frame from the map's text for one (row 8).
+- a build's position in the module for a place in another source, and a frame from the map's text for one (row 8);
+- `null` taken as a text, a map's list of texts taken as always there, a line and a column taken as always in the text, and a source with no name taken for a file (row 9);
+- a source's name with its query, a `file:` URL taken as a path, and a name without the map's `sourceRoot` (row 9).
 
 ## The work
 
 1. `packages/vite-traits-plugin`: the design's items 1 to 3 and 5, the removal of the code that moved a position back through the `load` stage, and the internal comments that say that only an error about a trait names another module.
 2. The rows, in that package's node suite and in `packages/macros`'s. No production code of `@ydinjs/macros` changes.
-3. [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md): _The doc in the declarations_, _Diagnostics_, _Plugin architecture_, _Verification_ and the change record. _Diagnostics_ also says what #942 property 5 lists. **The text goes in this unit's pull request.** [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) gives a change to project documentation a pull request of its own, and keeps with a feature the documentation that its implementation owes. #942 property 2 makes this text part of the repair, and the pull request closes #942. #933 changed the same section in the same way. The owner merges the pull request, because it changes a file under `.agents/docs/`.
+3. [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md): _The doc in the declarations_, _Diagnostics_, _Plugin architecture_, _Verification_ and the change record. _Diagnostics_ also says what #942 property 5 lists, and what a build has when the map lacks something or names another file (item 5). **The text goes in this unit's pull request.** [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) gives a change to project documentation a pull request of its own, and keeps with a feature the documentation that its implementation owes. #942 property 2 makes this text part of the repair, and the pull request closes #942. #933 changed the same section in the same way. The owner merges the pull request, because it changes a file under `.agents/docs/`.
 4. A check that the change is only of errors: the built `@ydinjs/core` and `@ydinjs/material-x` are byte-identical to those of `6a73c437c`.
 
 **Not in this unit:** a base whose module a plugin loads and the disk doesn't have, which #942 lists as not read.
@@ -110,7 +127,7 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 - **`reviewer-5`:** when a map puts the static in another source, a build printed the module's file with that source's line. Item 5 said nothing of another source.
 - **`reviewer-6`:** row 1 named a macro alone, and its rows had a macro only together with an accessor.
 
-**What the hosts give,** by [the probe](probes/map-sources.ts.txt) and [its reading](checks/map-sources.txt): rolldown gives a map of one source the module's id and its text, whatever the map says. So in a build only a map of several sources can put a place in another one. When such a map has no text, rolldown puts the module's text under the first source that it uses, whichever that is. So the text of another source can't be trusted, and an error there has no frame. Vite's dev server keeps the names of the map and the lack of a text.
+**What the hosts give,** by [the probe](probes/map-sources.ts.txt) and [its reading](checks/map-sources.txt): rolldown gives the map of a `transform` with one source the module's id, and the module's text when the map has none. For a `load` it keeps the source's name. When a map of several sources has no text, rolldown puts the module's text under the first source that it uses, whichever that is. So the text of another source can't be trusted, and an error there has no frame. Vite's dev server keeps the names of the map and the lack of a text.
 
 **#942 is at revision 3,** by another architect's ruling. Its property 4 requires that the dev server's frame marks the code with any map, and lets the frame have the line numbers of the changed text. Its property 5 accepts the wrong or missing line after a plugin that gives no map, and lists what the document says of it. This plan follows both and narrows nothing.
 
@@ -122,3 +139,31 @@ The contract is #942's body. Each row reads the code `static-kind`, the message 
 - row 1: _"its code frame shows the line under its number in the file"_, _"after an `@attribute` accessor, a call macro and both"_, and of `@ydinjs/macros`'s suite _"has the macro, in both orders of the plugins"_.
 
 **Between the two:** `abb9adbed` had the dev server's frame as one line of the flattener's text under its written number. #942 r3 came before any code of it was committed, and the offset alone needs less. `6e61a7bfa` gave a build's error in another source that source's frame when the map had a text for each source. A row failed on it: rolldown drops a source that the map doesn't use, and keeps the module's text under the other one.
+
+## The amendment after the second recheck
+
+**The findings,** of the [second recheck](../reviews/base-static-place-1/feature-proof-recheck-2-claude.md) at `859666eed`:
+
+- **`reviewer-7`:** after two forms of a valid map, a build ended with a `TypeError` of the plugin in place of its report, and a build with only the conflict warning failed.
+- **`reviewer-8`:** Vite's build took a module imported with a query for another source, so it printed no line and no frame.
+- **`reviewer-9`:** this plan said that rolldown gives every map of one source the module's id, which is false for a `load`, and had no case for a map whose only source is another file.
+
+**The cause they share,** also with `reviewer-4` and `reviewer-5`: item 5 listed the forms of a map that someone had met, and the code took every other form as regular. Rolldown's types say the same, a `string` for each source, and they are wrong. So this amendment read the forms first: [the probe](probes/map-forms.ts.txt) gives 27 valid and 11 wrong maps, from a `transform` and from a `load`, to an error and to the warning, in a build and on the dev server. [Its reading](checks/map-forms.txt) at `859666eed` has these results:
+
+- **More forms end the report than the two of `reviewer-7`.** After a `load`, a map with no texts keeps none, so the host's map has no list of texts at all. This is an ordinary map of one source. A text that is too short does the same, which the report named as a limit.
+- **More names are taken for another file than a query.** A `file:` URL gives a path that doesn't exist, a `sourceRoot` is ignored, and a source with no name gives the module's directory as the file.
+- **Rolldown refuses malformed mappings itself:** no VLQ, a source that isn't in the list, a negative line or column. The build fails with that plugin's name, before the flattener reads anything. So the texts, the names and whether the text has the place are all that a report depends on, and item 5's table covers each.
+- **The dev server reports in every valid form that Vite accepts,** because the flattener reads no map there. A map with `sections` fails in Vite itself, also at `6a73c437c`.
+
+**What stays as the host gives it,** and no reading of the map can change:
+
+- After a `transform` whose map has another file as its only source, a build prints a place of that file under the module's name (item 5).
+- A line with no mapping takes the nearest mapping before it. An expansion that writes several lines has one at its start, so its later lines need this. After a map that has only the first line, a build prints line 1.
+- After a `load`, rolldown makes a path of a source's `file:` URL before the flattener reads it, and the message names that path.
+
+The second and the third follow from #942 property 5, whose first sentence says that the line and column are as written only as far as the maps give them. The first is another case, because there the plugin's map is right and rolldown renames its source. `reviewer-9` asks that this plan says what a build prints then, which item 5 does. Whether that result is accepted is another architect's ruling, and this plan doesn't give it.
+
+**What the plan said before:**
+
+- item 5: _"When a build's map has no text for the module's own source, the error has the line and column, and no offset and no frame"_ and _"When a build's map has nothing for the place, because a plugin gave no map, the error has the file and no position"_, with nothing on a text that lacks the place, on a source's name or on a `transform`'s only source;
+- the second amendment: _"rolldown gives a map of one source the module's id and its text, whatever the map says. So in a build only a map of several sources can put a place in another one."_
