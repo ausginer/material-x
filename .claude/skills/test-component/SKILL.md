@@ -17,7 +17,7 @@ All `@ydinjs/material-x` tests live under `packages/material-x/tests`, mirroring
 - `src/core/elements` → `tests/core/elements`
 - shared test-only infrastructure → `tests/support`
 
-The directory is singular `test`. Do **not** create `tests`, `__tests__`, or source-colocated test roots in Material X. The separate `@ydinjs/core` and `@ydinjs/tproc` packages own their own test layouts; do not reconcile them with Material X. Tests still `import` production modules from `src`; separation is organizational, not black-box. Test files MUST NOT become runtime entrypoints or be added to `files.json`, and production code MUST NOT import from `test`.
+The directory is `tests`. Do **not** create `test`, `__tests__`, or source-colocated test roots in Material X. The separate `@ydinjs/core` and `@ydinjs/tproc` packages own their own test layouts; do not reconcile them with Material X. Tests still `import` production modules from `src`; separation is organizational, not black-box. Test files MUST NOT become runtime entrypoints or be added to `files.json`, and production code MUST NOT import from `tests`.
 
 Migration is in progress: some tests are still colocated under `src` and the Vitest browser project still includes `src/**/*.browser.test.ts`. When moving a test, preserve its behavior and update imports/includes; remove the old include rather than running both trees.
 
