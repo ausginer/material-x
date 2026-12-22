@@ -55,6 +55,9 @@ const LinkTabConstructor: Composed<
  * the label.
  *
  * @csspart impl - The native anchor.
+ *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
  */
 @withParts($ripple)
 export default class LinkTab extends LinkTabConstructor {

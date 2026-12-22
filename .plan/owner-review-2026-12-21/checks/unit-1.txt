@@ -1,0 +1,134 @@
+Unit 1's readings, on material-x/owner-review-1 on 2026-12-21, run from
+packages/material-x/tests/ with Vitest 5.1.0.
+
+== The focus that leaves, by probes/focus-leaves.browser.test.ts.txt
+
+s is the state focus-visible, r the real :focus-visible of the focused element
+in the component. The four cells are before the change, at once, after a
+frame and after three frames. The brackets hold the events that the
+component's root got. The probe ran before useFocusVisible had its
+disconnected callback. A component without a disabled attribute keeps its
+focus, as its row shows.
+
+-- chromium: s equals r in every cell. Each row ends [focusout], except
+   the rows of the components without a disabled attribute.
+
+-- firefox and webkit, the same in both engines:
+disabled, every component that has the attribute: s=1 r=1 | s=1 r=1 | s=1 r=1 | s=0 r=0 [focusout]
+remove   mx-button, mx-split-button, mx-link-card, mx-input-chip, mx-slider, mx-text-field:
+         s=1 r=1 | s=1 r=0 | s=1 r=0 | s=1 r=0 []
+reinsert the same six: s=1 r=1 | s=1 r=0 | s=1 r=0 | s=1 r=0 []
+inert, hidden, display: none, the same six: s=1 r=1 | s=1 r=1 | s=1 r=1 | s=0 r=0 [focusout]
+
+So Firefox and WebKit fire no focusout when the focused element leaves the
+document, and the state stayed on. useFocusVisible reads the state again in
+the host's disconnected callback.
+
+== A click beside and between the split button's buttons, by
+   probes/split-button-gap.browser.test.ts.txt
+
+In a block container the group, the split button's .host, is as wide as the
+container: 24 to 1256 px, with the leading button at 24 to 84 and the
+trailing one at 86 to 134. A click at 85 (the gap), 640 and 1254:
+
+delegatesFocus  chromium      firefox  webkit
+true            leading       nothing  leading
+false           nothing       nothing  nothing
+
+The owner chose on 2026-12-21 that the click focuses nothing. The split
+button's sheet takes pointer events off the group and gives them to the two
+buttons. Then, in Chromium and WebKit, each of the three clicks hits the
+element behind the split button and focuses nothing. The row "should focus
+nothing on a click between the parts or beside them" of
+button/split-button.browser.test.ts holds it.
+
+== Mutations, each run alone against the unit's head, in Chromium unless named
+
+useFocusVisible tests :focus-visible alone:
+  7 rows of mx-split-button fail in useFocusVisible.browser.test.ts, and the
+  tooltip's Tab row onto it.
+no keydown listener: 22 rows "after a key that follows a click" fail.
+no disconnected callback, in WebKit: the 24 rows "that leaves the document" fail.
+listeners on the host in place of the root: the input chip's row of a click
+  from one button to the other fails.
+the tooltip tests :focus-visible alone: 25 Tab rows of the tooltip fail, and
+  the icon button's row of T9.
+no useFocusForwarding on the split button, in Firefox: its focus() row fails.
+no pointer-events on the split button's group: its click row fails.
+
+== just size, size-limit's figures in bytes, the merged base without the unit
+   and the unit
+
+Every entry grows by 30 to 140, because useCore imports useFocusVisible, which
+brings in internals, use and toggleState. The entries that drop a listener of
+their own grow less: input-chip +34, text-field +9, icon-button -2.
+complete: 56567 -> 56610 (+43). Each row is within its limit.
+
+== The repair of 2026-12-22, by unit-1-ruling.md, from ece26da81
+
+The split button doesn't delegate focus, calls useFocusVisible itself and has no
+pointer-events in its sheet. This replaces the pointer events of the section on
+the click beside and between the buttons, and their mutation above.
+
+Unmutated, in Chromium: 390 of 390 rows of useFocusVisible, split-button,
+tooltip and rich-tooltip (.browser.test.ts) pass.
+
+Mutations, each written into the source alone and restored after its run, in
+Chromium, on the same four files. The rows that fail:
+
+the split button without its call of useFocusVisible: 8
+  rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-split-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-split-button
+  useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after Tab
+  useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after a key that follows a click
+  useFocusVisible: the focus-visible state should go from mx-split-button when the focus leaves
+  useFocusVisible: the focus-visible state should go from a focused mx-split-button that leaves the document
+  useFocusVisible: the focus-visible state should equal the real :focus-visible of a focused mx-split-button that is disabled
+  useFocusVisible: the focus-visible state should be new in a focusin and a focusout listener on mx-split-button
+
+the split button with delegatesFocus again: 1
+  split-button: mx-split-button focus should focus nothing on a click between the parts or beside them
+
+the pointer rule put back in the split button's sheet: 5
+  split-button: mx-split-button focus should get the click between the parts and the one beside them
+  split-button: mx-split-button focus with the page's pointer-events: none on it should fire nothing and focus nothing on a press on the leading part
+  split-button: mx-split-button focus with the page's pointer-events: none on it should fire nothing and focus nothing on a press on the trailing part
+  split-button: mx-split-button focus with the page's pointer-events: none on an ancestor should fire nothing and focus nothing on a press on the leading part
+  split-button: mx-split-button focus with the page's pointer-events: none on an ancestor should fire nothing and focus nothing on a press on the trailing part
+
+the split button without useFocusForwarding: 1
+  split-button: mx-split-button focus should focus the native button of the leading part on focus()
+
+the tooltip opens on any focus: 29
+  tooltip: mx-tooltip on focus (T9, T20) should not show on a real click that focuses a native <button>
+  tooltip: mx-tooltip on focus (T9, T20) should not show on a real click that focuses an mx-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-checkbox
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-radio
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-select
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch-icon-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-split-button
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-fab
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-fab
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-navigation-item
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-search-bar
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-button-card
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-card
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-assist-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-filter-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-suggestion-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-input-chip
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-list-button-item
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-list-link-item
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-slider
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-tab
+  tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-tab
+
+just size, in bytes: complete 56608 (56610 before the repair),
+button/split-button 11522. Each of the 58 rows is within its limit.

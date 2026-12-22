@@ -87,6 +87,9 @@ const InputChipConstructor: Composed<
  * @csspart impl - The primary button.
  * @csspart remove - The remove button.
  *
+ * @cssstate focus-visible - One of the two buttons matches `:focus-visible`, which
+ *   the element itself never does.
+ *
  * @event click - Fired when the primary button is activated, and in its
  *   place for a `click` aimed at the host, such as `click()`. The remove
  *   button fires no `click` at the host, and a remove-only chip fires none.
@@ -213,13 +216,6 @@ export default class InputChip extends InputChipConstructor {
       }
     };
 
-    // The `focus-visible` state follows the remove button's
-    // `:focus-visible`, which draws a remove-only chip's focus indicator
-    // along the chip's shape.
-    const updateFocusVisible = () => {
-      toggleState(innards, 'focus-visible', remove.matches(':focus-visible'));
-    };
-
     // A `click` aimed at the host, such as the page's `click()` or a press
     // outside both buttons, is the primary button's activation. With
     // `removeonly`, it is also a press on the inert primary button, which
@@ -239,12 +235,7 @@ export default class InputChip extends InputChipConstructor {
       },
       { capture: true },
     );
-    this.addEventListener('keydown', (event) => {
-      onKeyDown(event);
-      updateFocusVisible();
-    });
-    this.addEventListener('focusin', updateFocusVisible);
-    this.addEventListener('focusout', updateFocusVisible);
+    this.addEventListener('keydown', onKeyDown);
 
     // Focus that moves between the two buttons fires no `focusin` at the
     // host, so each button reports its own focus.
@@ -252,7 +243,6 @@ export default class InputChip extends InputChipConstructor {
       button.addEventListener('focus', () => {
         last = button;
         updateTabStops();
-        updateFocusVisible();
       });
     };
 

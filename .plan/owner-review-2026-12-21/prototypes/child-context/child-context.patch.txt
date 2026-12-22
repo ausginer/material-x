@@ -1,0 +1,2915 @@
+diff -ruN a/button/ButtonCore.ts b/button/ButtonCore.ts
+--- a/button/ButtonCore.ts	2026-12-21 15:22:19.752418686 +0000
++++ b/button/ButtonCore.ts	2026-12-21 15:22:19.762742038 +0000
+@@ -132,7 +132,7 @@
+  * `disabled` attribute, which disables a `<button>`. `onGroupValue` takes the
+  * group's `value`.
+  *
+- * `setTabStop` takes the button in or out of the tab order as its group's tab
++ * `takeTabStop` takes the button in or out of the tab order as its group's tab
+  * stop. A button that gives it is one that a connected group's keys move
+  * between, and it is in the tab order again when it leaves the group.
+  *
+@@ -151,7 +151,7 @@
+   setDisabled: (disabled: boolean) => void = (disabled) =>
+     target.toggleAttribute('disabled', disabled),
+   onGroupValue?: GroupValueCallback,
+-  setTabStop?: (isTabStop: boolean) => void,
++  takeTabStop?: (isTabStop: boolean | undefined) => void,
+ ): void {
+   useARIA(host, target, withoutReferences);
+   useARIAReferences(host, [target], [target]);
+@@ -165,13 +165,17 @@
+   let isGroupDisabled = false;
+   let isFormDisabled = false;
+   let isDisabled = false;
++  let isPressed = false;
+ 
+   const press = usePress(
+     host,
+     target,
+     target,
+     () => isDisabled,
+-    (pressed) => member.press(pressed),
++    (value) => {
++      isPressed = value;
++      reportPress();
++    },
+   );
+ 
+   const updateDisabled = () => {
+@@ -191,14 +195,15 @@
+     updateDisabled();
+   });
+ 
+-  const member = useGroupMember(
++  const reportPress = useGroupMember(
+     host,
++    () => isPressed,
+     (disabled) => {
+       isGroupDisabled = disabled;
+       updateDisabled();
+     },
+     onGroupValue,
+-    setTabStop,
++    takeTabStop,
+   );
+ 
+   // After a pointer press, a key can make the focused control match
+diff -ruN a/button/SwitchCore.ts b/button/SwitchCore.ts
+--- a/button/SwitchCore.ts	2026-12-21 15:22:19.737344664 +0000
++++ b/button/SwitchCore.ts	2026-12-21 15:22:19.762742038 +0000
+@@ -72,7 +72,7 @@
+         host.checked = false;
+       }
+     },
+-    (isTabStop) => {
++    (isTabStop = true) => {
+       setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+     },
+   );
+diff -ruN a/button/useGroupMember.ts b/button/useGroupMember.ts
+--- a/button/useGroupMember.ts	2026-12-21 15:22:19.737755644 +0000
++++ b/button/useGroupMember.ts	2026-12-21 15:22:19.762742038 +0000
+@@ -1,8 +1,10 @@
+ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+ import { internals } from '@ydinjs/core/element.js';
+-import { switchState } from '@ydinjs/core/utils/DOM.js';
+-import { Holder } from '../core/utils/Holder.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
++import {
++  type ChildContext,
++  useChildContext,
++} from '../core/utils/useChildContext.ts';
+ import type { ButtonCore } from './ButtonCore.ts';
+ 
+ /** The attributes whose values draw a button. */
+@@ -36,173 +38,96 @@
+ ) => void;
+ 
+ /**
+- * A button's membership of a button group: what the group that holds the
+- * button gives it, and what the button gives that group.
+- *
+- * Each of `color`, `size` and `shape` has one custom state, the button's own
+- * value when its attribute is set, else the group's, and none when neither is
+- * set. The membership writes that state after each change of either source,
+- * and only when the value that applies changes.
++ * What a button group gives its member: its own attributes, each `null` when
++ * the group doesn't have it, and what only a connected group gives.
+  */
+-export class GroupMember {
+-  /** The holder of the release of the group that holds the member. */
+-  readonly holder: Holder = new Holder();
++export type GroupMemberValues = Record<GroupAttribute, string | null> & {
+   /**
+-   * Takes the member in or out of the tab order, inside its own shadow tree,
+-   * as the group's tab stop or not. Only a member that a connected group can
+-   * give its tab stop has it.
++   * Whether the member is the group's tab stop, inside its own shadow tree.
++   * Only a member that a connected group can make its tab stop takes it.
+    */
+-  readonly setTabStop?: ((isTabStop: boolean) => void) | undefined;
+-
+-  readonly #host: ButtonCore;
+-  readonly #innards: ElementInternals;
+-  readonly #onGroupDisabled: (disabled: boolean) => void;
+-  readonly #onGroupValue: GroupValueCallback | undefined;
+-  // The group's current value of each attribute, `null` when no group gives
+-  // one.
+-  readonly #groupValues: Record<LookAttribute | 'value', string | null> = {
+-    color: null,
+-    size: null,
+-    shape: null,
+-    value: null,
+-  };
+-  // The state of each look attribute that the member wrote last.
+-  readonly #states: Record<LookAttribute, string | null> = {
+-    color: null,
+-    size: null,
+-    shape: null,
+-  };
+-  #press: ((pressed: boolean) => void) | undefined;
+-
+-  constructor(
+-    host: ButtonCore,
+-    onGroupDisabled: (disabled: boolean) => void,
+-    onGroupValue?: GroupValueCallback,
+-    setTabStop?: (isTabStop: boolean) => void,
+-  ) {
+-    this.#host = host;
+-    this.#innards = internals(host);
+-    this.#onGroupDisabled = onGroupDisabled;
+-    this.#onGroupValue = onGroupValue;
+-    this.setTabStop = setTabStop;
+-  }
+-
+-  /**
+-   * Takes the values of the group that joins the member, each read by `read`,
+-   * and the group's `press` callback, if it gives one.
+-   */
+-  join(
+-    read: (attr: GroupAttribute) => string | null,
+-    press?: (pressed: boolean) => void,
+-  ): void {
+-    this.#press = press;
+-
+-    for (const attr of GROUP_ATTRIBUTES) {
+-      this.receive(attr, read(attr));
+-    }
+-  }
+-
+-  /** Takes the group's new value of `attr`, `null` when it has none. */
+-  receive(attr: GroupAttribute, value: string | null): void {
+-    if (attr === 'disabled') {
+-      this.#onGroupDisabled(value !== null);
+-    } else if (attr === 'value') {
+-      const oldValue = this.#groupValues.value;
+-      this.#groupValues.value = value;
+-      this.#onGroupValue?.(oldValue, value);
+-    } else {
+-      this.#groupValues[attr] = value;
+-      this.update(attr);
+-    }
+-  }
+-
+-  /**
+-   * Writes the state of `attr` from the button's own value and the group's,
+-   * after a change of either.
+-   */
+-  update(attr: LookAttribute): void {
+-    const value = this.#host[attr] ?? this.#groupValues[attr];
+-    const state = this.#states[attr];
+-
+-    if (value !== state) {
+-      switchState(this.#innards, state, value);
+-      this.#states[attr] = value;
+-    }
+-  }
+-
+-  /**
+-   * Drops the values, the `press` callback and the tab stop of the group that
+-   * the member left. The group's `value` becomes `null` without a call of the
+-   * member's callback.
+-   */
+-  leave(): void {
+-    this.#press = undefined;
+-
+-    for (const attr of LOOK_ATTRIBUTES) {
+-      this.#groupValues[attr] = null;
+-      this.update(attr);
+-    }
+-
+-    this.#onGroupDisabled(false);
+-    this.#groupValues.value = null;
+-    // A button outside a group is in the tab order, as a tab stop is.
+-    this.setTabStop?.(true);
+-  }
+-
+-  /**
+-   * Gives the member's press, `true` when it starts and `false` when it ends,
+-   * to the group that holds the member, if that group takes it.
+-   */
+-  press(pressed: boolean): void {
+-    this.#press?.(pressed);
+-  }
+-}
+-
+-/**
+- * The membership of each member of the button family, which a button group
+- * finds its members by. It maps an element to its own membership.
+- *
+- * @internal
+- */
+-export const groupMembers: WeakMap<Element, GroupMember> = new WeakMap<
+-  Element,
+-  GroupMember
+->();
++  tabStop: boolean;
++  /** Whether the member is the group's first one. */
++  first: boolean;
++  /** Whether the member is the group's last one. */
++  last: boolean;
++};
++
++/** What a button group asks of its member. */
++export type GroupMemberActions = Readonly<{ isPressed: () => boolean }>;
++
++/** @internal */
++export const groupContext: ChildContext<GroupMemberValues, GroupMemberActions> =
++  new WeakMap();
+ 
+ /**
+  * Makes `host` a possible member of a button group: everything that a group
+- * does to its member. It registers the button's membership in
+- * `groupMembers`, gives the membership each change of the button's own
+- * `color`, `size` and `shape`, and announces the button's connections, which
+- * a group reads its slot by.
++ * does to its member.
++ *
++ * Each of `color`, `size` and `shape` has one custom state, the button's own
++ * value when its attribute is set, else the group's, and none when neither is
++ * set.
+  *
+  * `onGroupDisabled` takes whether the group's `disabled` is set, and
+- * `onGroupValue` the group's `value`. `setTabStop` takes the button in or out
+- * of the tab order as a connected group's tab stop.
++ * `onGroupValue` the group's `value`, but not its end when the member leaves.
++ * `takeTabStop` takes the button in or out of the tab order as a connected
++ * group's tab stop.
+  *
+- * @returns The button's membership, whose `press` takes the button's press.
++ * @returns The function that reports the button's press to its group.
+  */
+ export function useGroupMember(
+   host: ButtonCore,
++  isPressed: () => boolean,
+   onGroupDisabled: (disabled: boolean) => void,
+   onGroupValue?: GroupValueCallback,
+-  setTabStop?: (isTabStop: boolean) => void,
+-): GroupMember {
+-  const member = new GroupMember(
++  takeTabStop?: (isTabStop: boolean | undefined) => void,
++): () => void {
++  const innards = internals(host);
++
++  const useLook = (attr: LookAttribute) => {
++    let given: string | null | undefined;
++    let state: string | null = null;
++
++    const update = () => {
++      const value = host[attr] ?? given ?? null;
++
++      if (value !== state) {
++        switchState(innards, state, value);
++        state = value;
++      }
++    };
++
++    useAttributes(host, { [attr]: update });
++
++    return (value: string | null | undefined) => {
++      given = value;
++      update();
++    };
++  };
++
++  return useChildContext(
+     host,
+-    onGroupDisabled,
+-    onGroupValue,
+-    setTabStop,
++    groupContext,
++    {
++      color: useLook('color'),
++      size: useLook('size'),
++      shape: useLook('shape'),
++      disabled(value) {
++        onGroupDisabled(value != null);
++      },
++      value(value, old) {
++        if (value !== undefined) {
++          onGroupValue?.(old ?? null, value);
++        }
++      },
++      first(value = false) {
++        toggleState(innards, 'group-first', value);
++      },
++      last(value = false) {
++        toggleState(innards, 'group-last', value);
++      },
++      ...(takeTabStop && { tabStop: takeTabStop }),
++    },
++    { isPressed },
+   );
+-  groupMembers.set(host, member);
+-
+-  useAttributes(host, {
+-    color: () => member.update('color'),
+-    size: () => member.update('size'),
+-    shape: () => member.update('shape'),
+-  });
+-
+-  useConnectionAnnouncement(host);
+-
+-  return member;
+ }
+diff -ruN a/button-group/ButtonGroupCore.ts b/button-group/ButtonGroupCore.ts
+--- a/button-group/ButtonGroupCore.ts	2026-12-21 15:22:19.735924391 +0000
++++ b/button-group/ButtonGroupCore.ts	2026-12-21 15:22:19.759517567 +0000
+@@ -12,8 +12,17 @@
+   ButtonLikeTraits,
+   ButtonCoreProps,
+ } from '../button/ButtonCore.ts';
+-import { GROUP_ATTRIBUTES, groupMembers } from '../button/useGroupMember.ts';
+-import { useChildren } from '../core/utils/useChildren.ts';
++import {
++  GROUP_ATTRIBUTES,
++  groupContext,
++  type GroupMemberActions,
++  type GroupMemberValues,
++} from '../button/useGroupMember.ts';
++import {
++  type Children,
++  type ChildrenCallbacks,
++  useChildren,
++} from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ 
+ @trait
+@@ -68,33 +77,20 @@
+ /**
+  * Finds the group's members among the elements assigned to `slot`, and gives
+  * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
+- * joins and on each change. A member that leaves drops them. `update` runs
+- * after each read of the members, and `append` after a member that announced
+- * its connection joins after the last one, as `useChildren` says. `press`
+- * takes each member's press while the member is in the group.
+- *
+- * @returns The members, in their slot's order.
++ * joins and on each change. `callbacks` are those of `useChildren`: a member
++ * reports the changes of its press.
+  */
+ export function useButtonGroupMembers(
+   host: ButtonGroupCore,
+   slot: HTMLSlotElement,
+-  update?: (members: readonly ControlledElement[]) => void,
+-  append?: (member: ControlledElement) => void,
+-  press?: (member: ControlledElement, pressed: boolean) => void,
+-): () => readonly ControlledElement[] {
+-  const getMembers = useChildren(host, slot, groupMembers, {
+-    join(child, member) {
+-      member.join(
+-        (attr) => host.getAttribute(attr),
+-        press && ((pressed) => press(child, pressed)),
+-      );
+-    },
+-    leave(_, member) {
+-      member.leave();
+-    },
+-    update,
+-    append,
+-  });
++  callbacks: ChildrenCallbacks,
++): Children<GroupMemberValues, GroupMemberActions> {
++  const members = useChildren(host, slot, groupContext, callbacks);
++
++  // A member takes the look first, then `disabled`, then `value`.
++  for (const attr of GROUP_ATTRIBUTES) {
++    members.give({ [attr]: null });
++  }
+ 
+   useAttributes(
+     host,
+@@ -102,13 +98,11 @@
+       GROUP_ATTRIBUTES.map((attr) => [
+         attr,
+         (_: string | null, value: string | null) => {
+-          for (const member of getMembers()) {
+-            groupMembers.get(member)!.receive(attr, value);
+-          }
++          members.give({ [attr]: value });
+         },
+       ]),
+     ),
+   );
+ 
+-  return getMembers;
++  return members;
+ }
+diff -ruN a/button-group/button-group.ts b/button-group/button-group.ts
+--- a/button-group/button-group.ts	2026-12-21 15:22:19.735987468 +0000
++++ b/button-group/button-group.ts	2026-12-21 15:22:19.759517567 +0000
+@@ -140,21 +140,18 @@
+       });
+     };
+ 
+-    const getMembers = useButtonGroupMembers(
+-      this,
+-      root.querySelector('slot')!,
+-      (members) => settle(members),
+-      undefined,
+-      (member, isPressed) => {
+-        if (isPressed) {
++    const members = useButtonGroupMembers(this, root.querySelector('slot')!, {
++      update: settle,
++      change(member) {
++        if (members.of(member).isPressed()) {
+           pressed.add(member);
+         } else {
+           pressed.delete(member);
+         }
+ 
+-        settle(getMembers());
++        settle(members.get());
+       },
+-    );
++    });
+   }
+ }
+ 
+diff -ruN a/button-group/connected-button-group.ts b/button-group/connected-button-group.ts
+--- a/button-group/connected-button-group.ts	2026-12-21 15:22:19.736091627 +0000
++++ b/button-group/connected-button-group.ts	2026-12-21 15:22:19.759517567 +0000
+@@ -10,7 +10,7 @@
+ import type { Disableable } from '@ydinjs/core/traits/disableable.js';
+ import type { Valuable } from '@ydinjs/core/traits/valuable.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+-import { groupMembers } from '../button/useGroupMember.ts';
++import { groupContext } from '../button/useGroupMember.ts';
+ import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
+ import {
+   type ButtonGroupCoreTraits,
+@@ -33,7 +33,7 @@
+  * Only the switch buttons, which are checkable, give one.
+  */
+ function canTakeTabStop(element: Element): element is Member {
+-  return !!groupMembers.get(element)?.setTabStop;
++  return !!groupContext.get(element)?.takes('tabStop');
+ }
+ 
+ const ConnectedButtonGroupConstructor: Composed<
+@@ -79,8 +79,6 @@
+       [connectedStyles],
+     );
+ 
+-    let members: readonly ControlledElement[] = [];
+-
+     const updateTabStop = useRovingTabindex(this, {
+       isItem: canTakeTabStop,
+       getCurrent: (members) =>
+@@ -95,21 +93,14 @@
+           member.dispatchEvent(new Event('change', { bubbles: true }));
+         }
+       },
+-      // The controller reads the slot apart from the group, so an item may not
+-      // be a member yet, or be held by another group since. The group gives
+-      // the tab stop only to a member that it holds.
+-      applyTabStop(member, isTabStop) {
+-        if (members.includes(member)) {
+-          groupMembers.get(member)!.setTabStop!(isTabStop);
+-        }
++      applyTabStop(member, tabStop) {
++        members.giveTo(member, { tabStop });
+       },
+     });
+ 
+     useAttributes(this, { value: updateTabStop });
+ 
+     const innards = internals(this);
+-    let first: ControlledElement | undefined;
+-    let last: ControlledElement | undefined;
+ 
+     // A member has the `focus-visible` state of its own control, which the
+     // group's host never matches.
+@@ -117,7 +108,7 @@
+       toggleState(
+         innards,
+         'focus-visible',
+-        members.some((member) => member.matches(':state(focus-visible)')),
++        members.get().some((member) => member.matches(':state(focus-visible)')),
+       );
+     };
+ 
+@@ -126,47 +117,32 @@
+     // `:focus-visible` without a `focusin`.
+     this.addEventListener('keydown', updateFocusVisible);
+ 
+-    // Moves an end's state from the member that had it to `next`, and
+-    // returns `next`.
+-    const moveEnd = (
+-      end: ControlledElement | undefined,
+-      next: ControlledElement | undefined,
+-      state: string,
+-    ) => {
+-      if (end !== next) {
+-        if (end) {
+-          toggleState(internals(end), state, false);
+-        }
+-
+-        if (next) {
+-          toggleState(internals(next), state, true);
+-        }
+-      }
+-
+-      return next;
+-    };
+-
+     // The ends are the first and the last member without `hidden`. They read
+     // no style, so a member that a page's style alone hides or shows doesn't
+-    // move them. A member that leaves the group loses its end's state.
++    // move them.
++    let last: ControlledElement | undefined;
++
+     const markEnds = () => {
+-      const shown = members.filter((member) => !member.hidden);
+-      first = moveEnd(first, shown[0], 'group-first');
+-      last = moveEnd(last, shown.at(-1), 'group-last');
++      const shown = members.get().filter((member) => !member.hidden);
++      last = shown.at(-1);
++
++      for (const member of members.get()) {
++        members.giveTo(member, {
++          first: member === shown[0],
++          last: member === last,
++        });
++      }
+     };
+ 
+     // It observes the members alone, for the group's whole life, so a
+     // member's `hidden` that changes while the group is out is heard.
+     const observer = new MutationObserver(markEnds);
+ 
+-    useButtonGroupMembers(
+-      this,
+-      root.querySelector('slot')!,
+-      (current) => {
+-        members = current;
++    const members = useButtonGroupMembers(this, root.querySelector('slot')!, {
++      update(current) {
+         observer.disconnect();
+ 
+-        for (const member of members) {
++        for (const member of current) {
+           observer.observe(member, { attributeFilter: ['hidden'] });
+         }
+ 
+@@ -178,14 +154,17 @@
+       // A member that joins after the last one gets its end in the task that
+       // inserts it, so its first frame has its final corners. The read that
+       // the join queues observes it and moves the tab stop.
+-      (member) => {
++      append(member) {
+         if (!member.hidden) {
+-          last = moveEnd(last, member, 'group-last');
+-          // The first end, when the group has no other shown member.
+-          first ??= moveEnd(first, member, 'group-first');
++          if (last) {
++            members.giveTo(last, { last: false });
++          }
++
++          members.giveTo(member, { first: !last, last: true });
++          last = member;
+         }
+       },
+-    );
++    });
+   }
+ }
+ 
+diff -ruN a/chip/ChipCore.ts b/chip/ChipCore.ts
+--- a/chip/ChipCore.ts	2026-12-21 15:22:19.748314053 +0000
++++ b/chip/ChipCore.ts	2026-12-21 15:22:19.766827843 +0000
+@@ -22,8 +22,10 @@
+   useFocusForwarding,
+   type FocusForwarding,
+ } from '../core/traits/focus-forwarding.ts';
+-import { Holder } from '../core/utils/Holder.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import {
++  type ChildContext,
++  useChildContext,
++} from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import mainStyles from './styles/main.css.ts' with { type: 'css' };
+ 
+@@ -34,31 +36,23 @@
+ 
+ export type ChipLikeProps = Props<typeof ChipLike>;
+ 
+-/** What a chip set reaches of its chip. */
+-export type ChipActions = Readonly<{
++/** What a chip set gives its chip. */
++export type ChipValues = {
+   /**
+-   * Takes the chip's actions in or out of the tab order, inside its own
+-   * shadow tree, as the set's tab stop or not.
++   * Whether the chip's actions are the set's tab stop, inside its own shadow
++   * tree. Outside a set, they are in the tab order.
+    */
+-  setTabStop: (isTabStop: boolean) => void;
++  tabStop: boolean;
++};
++
++/** What a chip set asks of its chip. */
++export type ChipActions = Readonly<{
+   /** Focuses the chip's last action: an input chip's remove button. */
+   focusLast: () => void;
+-  /** Puts the chip's actions back in the tab order, when it leaves a set. */
+-  leave: () => void;
+-  /** The holder of the release of the set that holds the chip. */
+-  holder: Holder;
+ }>;
+ 
+-/**
+- * The receiver of each chip, which a chip set finds its chips by. It maps an
+- * element to its own receiver.
+- *
+- * @internal
+- */
+-export const chipActions: WeakMap<Element, ChipActions> = new WeakMap<
+-  Element,
+-  ChipActions
+->();
++/** @internal */
++export const chipContext: ChildContext<ChipValues, ChipActions> = new WeakMap();
+ 
+ export type ChipCoreTraits = readonly [
+   typeof ChipLike,
+@@ -73,18 +67,6 @@
+ export type ChipCoreProps = ChipLikeProps & DisableableProps;
+ 
+ /**
+- * Registers a chip as a set's possible chip: its receiver in `chipActions`,
+- * and the announcement of its connections that the set reads its slot by.
+- */
+-export function useChipActions(
+-  host: ControlledElement,
+-  actions: Omit<ChipActions, 'holder'>,
+-): void {
+-  chipActions.set(host, { ...actions, holder: new Holder() });
+-  useConnectionAnnouncement(host);
+-}
+-
+-/**
+  * Gives an assist, filter or suggestion chip its shadow root, with the
+  * template, the chips' shared sheets around the chip's own and a root that
+  * delegates focus.
+@@ -133,17 +115,18 @@
+     }),
+   });
+ 
+-  const setTabStop = (isTabStop: boolean) => {
+-    setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+-  };
+-
+-  useChipActions(host, {
+-    setTabStop,
+-    focusLast() {
+-      target.focus();
++  useChildContext(
++    host,
++    chipContext,
++    {
++      tabStop(value = true) {
++        setAttribute(target, 'tabindex', value ? null : '-1');
++      },
+     },
+-    leave() {
+-      setTabStop(true);
++    {
++      focusLast() {
++        target.focus();
++      },
+     },
+-  });
++  );
+ }
+diff -ruN a/chip/chip-set.ts b/chip/chip-set.ts
+--- a/chip/chip-set.ts	2026-12-21 15:22:19.748198412 +0000
++++ b/chip/chip-set.ts	2026-12-21 15:22:19.766827843 +0000
+@@ -8,7 +8,7 @@
+ import { useChildren } from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import chipSetTemplate from './chip-set.tpl.html' with { type: 'html' };
+-import { chipActions } from './ChipCore.ts';
++import { chipContext } from './ChipCore.ts';
+ import setStyles from './styles/set/main.css.ts' with { type: 'css' };
+ 
+ export type ChipSetProperties = EmptyObject;
+@@ -16,7 +16,7 @@
+ export type ChipSetCSSProperties = EmptyObject;
+ 
+ function isChip(element: Element): element is ControlledElement {
+-  return chipActions.has(element);
++  return chipContext.has(element);
+ }
+ 
+ const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
+@@ -51,8 +51,6 @@
+       setStyles,
+     ]);
+ 
+-    let chips: readonly ControlledElement[] = [];
+-
+     // Whether the key that moves focus goes backward, read before the roving
+     // controller moves it: moving backward into an input chip lands on its
+     // remove button.
+@@ -70,15 +68,11 @@
+       getAxis: () => 'horizontal',
+       onKeyFocus(chip) {
+         if (isBackward) {
+-          chipActions.get(chip)!.focusLast();
++          chips.of(chip).focusLast();
+         }
+       },
+-      // The controller reads the slot apart from the set, so an item may not
+-      // be a chip of this set yet, or be held by another set since.
+-      applyTabStop(chip, isTabStop) {
+-        if (chips.includes(chip)) {
+-          chipActions.get(chip)!.setTabStop(isTabStop);
+-        }
++      applyTabStop(chip, tabStop) {
++        chips.giveTo(chip, { tabStop });
+       },
+     });
+ 
+@@ -97,8 +91,10 @@
+       (event) => {
+         const chip = event.target as ControlledElement;
+ 
+-        if (chips.includes(chip) && chip.matches(':focus-within')) {
+-          removed = { chip, index: chips.indexOf(chip) };
++        const index = chips.get().indexOf(chip);
++
++        if (index >= 0 && chip.matches(':focus-within')) {
++          removed = { chip, index };
+         }
+       },
+       { capture: true },
+@@ -122,12 +118,8 @@
+       }
+     });
+ 
+-    useChildren(this, root.querySelector('slot')!, chipActions, {
+-      leave: (_, actions) => {
+-        actions.leave();
+-      },
++    const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
+       update(current) {
+-        chips = current;
+         // The tab stop follows the chips at once: a chip that joins after the
+         // controller's read of the same change gets its own.
+         updateTabStop();
+diff -ruN a/chip/input-chip.ts b/chip/input-chip.ts
+--- a/chip/input-chip.ts	2026-12-21 15:22:19.748243740 +0000
++++ b/chip/input-chip.ts	2026-12-21 15:22:19.766827843 +0000
+@@ -34,8 +34,9 @@
+   type FocusForwarding,
+   useFocusForwarding,
+ } from '../core/traits/focus-forwarding.ts';
++import { useChildContext } from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+-import { useChipActions } from './ChipCore.ts';
++import { chipContext } from './ChipCore.ts';
+ import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
+ import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
+ 
+@@ -116,20 +117,19 @@
+     // In a set, the chip is the set's tab stop or not. The tab stop is the
+     // button that had focus last, so that Shift+Tab from the remove button
+     // leaves the set. Outside a set, each button is a tab stop.
+-    let isInSet = false;
+-    let isTabStop = true;
++    let tabStop: boolean | undefined;
+     let last = primary;
+ 
+     const updateTabStops = () => {
+       setAttribute(
+         primary,
+         'tabindex',
+-        isInSet && (!isTabStop || last !== primary) ? '-1' : null,
++        tabStop !== undefined && (!tabStop || last !== primary) ? '-1' : null,
+       );
+       setAttribute(
+         remove,
+         'tabindex',
+-        isInSet && (!isTabStop || last !== remove) ? '-1' : null,
++        tabStop !== undefined && (!tabStop || last !== remove) ? '-1' : null,
+       );
+     };
+ 
+@@ -149,20 +149,21 @@
+       }),
+     });
+ 
+-    useChipActions(this, {
+-      setTabStop(value) {
+-        isInSet = true;
+-        isTabStop = value;
+-        updateTabStops();
+-      },
+-      focusLast() {
+-        remove.focus();
++    useChildContext(
++      this,
++      chipContext,
++      {
++        tabStop(value) {
++          tabStop = value;
++          updateTabStops();
++        },
+       },
+-      leave() {
+-        isInSet = false;
+-        updateTabStops();
++      {
++        focusLast() {
++          remove.focus();
++        },
+       },
+-    });
++    );
+ 
+     const dispatchRemove = () => {
+       this.dispatchEvent(new Event('remove', { bubbles: true }));
+diff -ruN a/core/utils/useChildContext.ts b/core/utils/useChildContext.ts
+--- a/core/utils/useChildContext.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/core/utils/useChildContext.ts	2026-12-21 15:22:19.770031551 +0000
+@@ -0,0 +1,94 @@
++import type { ControlledElement } from '@ydinjs/core/element.js';
++import type { EmptyObject } from 'type-fest';
++import { Holder } from './Holder.ts';
++import { useConnectionAnnouncement } from './useConnectionAnnouncement.ts';
++
++/**
++ * What a child does with each value that its parent gives. A value is
++ * `undefined` while no parent gives it, so a parameter's default is what the
++ * child has outside a parent.
++ */
++export type ChildTakers<V extends object> = Readonly<{
++  [K in keyof V]?: (value: V[K] | undefined, old: V[K] | undefined) => void;
++}>;
++
++/** The link of one child to the parent that holds it. */
++export type ChildLink<V extends object, A extends object = EmptyObject> = {
++  /** Keeps the release of the parent that holds the child. */
++  readonly holder: Holder;
++  /** The questions and the commands that the child answers. */
++  readonly actions: A;
++  /** The parent's callback for a change that the child reports. */
++  onChange?: (() => void) | undefined;
++  /** Whether the child does something with the value. */
++  takes(name: keyof V): boolean;
++  /** Gives the child the values that differ from those it has. */
++  give(values: Partial<V>): void;
++  /** Takes back everything that the parent gave. */
++  withdraw(): void;
++};
++
++/**
++ * One kind of link between a parent and its children: the values `V` that the
++ * parent gives, and the actions `A` of the child. It maps each child to its
++ * own link, so it also says which elements are the children.
++ *
++ * @internal
++ */
++export type ChildContext<
++  V extends object,
++  A extends object = EmptyObject,
++> = WeakMap<Element, ChildLink<V, A>>;
++
++/**
++ * Makes `host` a possible child in `context`. The child names no parent and
++ * asks for nothing: a parent finds it with `useChildren` and gives it values,
++ * and each goes to its function in `takers`. When the parent releases the
++ * child, each value that it gave becomes `undefined`.
++ *
++ * @internal
++ * @returns The function that reports a change to the parent, if any.
++ */
++export function useChildContext<
++  V extends object,
++  A extends object = EmptyObject,
++>(
++  host: ControlledElement,
++  context: ChildContext<V, A>,
++  takers: ChildTakers<V>,
++  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
++  actions: A = {} as A,
++): () => void {
++  let given: Partial<V> = {};
++
++  const link: ChildLink<V, A> = {
++    holder: new Holder(),
++    actions,
++    takes: (name) => name in takers,
++    give(values) {
++      for (const name in values) {
++        const old = given[name];
++        const value = values[name];
++
++        if (value !== old) {
++          given[name] = value;
++          takers[name]?.(value, old);
++        }
++      }
++    },
++    withdraw() {
++      const values = given;
++      link.onChange = undefined;
++      given = {};
++
++      for (const name in values) {
++        takers[name]?.(undefined, values[name]);
++      }
++    },
++  };
++
++  context.set(host, link);
++  useConnectionAnnouncement(host);
++
++  return () => link.onChange?.();
++}
+diff -ruN a/core/utils/useChildren.ts b/core/utils/useChildren.ts
+--- a/core/utils/useChildren.ts	2026-12-21 15:22:19.739488005 +0000
++++ b/core/utils/useChildren.ts	2026-12-21 15:22:19.770031551 +0000
+@@ -1,42 +1,47 @@
+ import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+ import type { ControlledElement } from '@ydinjs/core/element.js';
+-import type { Holder } from './Holder.ts';
++import type { ChildContext, ChildLink } from './useChildContext.ts';
+ import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
+ 
+-/** What a parent does with its children, each with its receiver. */
+-export type ChildrenCallbacks<
+-  T,
++/** What a parent does when its children change. */
++export type ChildrenCallbacks<C extends ControlledElement = ControlledElement> =
++  Readonly<{
++    /**
++     * Runs after each read, with the children in their slot's order. The array
++     * is the parent's own: until the next read or release replaces it, each
++     * join by announcement appends the joined child to it. A holder that
++     * compares it with a later array, or gives it to code that needs it
++     * unchanged, copies it.
++     */
++    update?: (children: readonly C[]) => void;
++    /**
++     * Runs after a child that announced its connection joins after the last
++     * child, with that child. `update` runs at the read that the join queues.
++     */
++    append?: (child: C) => void;
++    /** Runs when a child reports a change. */
++    change?: (child: C) => void;
++  }>;
++
++/** A parent's children, and what it gives them. */
++export type Children<
++  V extends object,
++  A extends object,
+   C extends ControlledElement = ControlledElement,
+ > = Readonly<{
+-  /** Gives the parent's values to an element that became a child. */
+-  join?: (child: C, receiver: T) => void;
+-  /** Takes back the parent's values from an element that stopped being one. */
+-  leave?: (child: C, receiver: T) => void;
+-  /**
+-   * Runs after each read, with the children in their slot's order. The array
+-   * is the parent's own: until the next read or release replaces it, each join
+-   * by announcement appends the joined child to it. A holder that compares it
+-   * with a later array, or gives it to code that needs it unchanged, copies it.
+-   */
+-  update?: (children: readonly C[]) => void;
+-  /**
+-   * Runs after a child that announced its connection joins after the last
+-   * child, with that child. `update` runs at the read that the join queues.
+-   */
+-  append?: (child: C) => void;
++  /** The children, in their slot's order. The array is the parent's own. */
++  get: () => readonly C[];
++  /** Gives values to every child, and to each child that joins later. */
++  give: (values: Partial<V>) => void;
++  /** Gives values to one child, if it is still the parent's. */
++  giveTo: (child: C, values: Partial<V>) => void;
++  /** The actions of one child. */
++  of: (child: C) => A;
+ }>;
+ 
+ /**
+- * The part of a child's accessor that keeps the release of the parent that
+- * holds the child.
+- *
+- * @internal
+- */
+-export type Held = Readonly<{ holder: Holder }>;
+-
+-/**
+  * Finds a parent's children among the elements assigned to `slot`: those that
+- * have a receiver in `receivers`, which a child of the same copy of the package
++ * have a link in `context`, which a child of the same copy of the package
+  * registers at construction. Every other assigned element is slotted content,
+  * and the parent gives it nothing.
+  *
+@@ -62,18 +67,19 @@
+  * elements it holds.
+  *
+  * @internal
+- * @returns The children, in their slot's order. The array is the parent's
+- * own, as `update` receives it.
+  */
+ export function useChildren<
+-  T extends Held,
++  V extends object,
++  A extends object,
+   C extends ControlledElement = ControlledElement,
+ >(
+   host: ControlledElement,
+   slot: HTMLSlotElement,
+-  receivers: WeakMap<Element, T>,
+-  { join, leave, update, append }: ChildrenCallbacks<T, C>,
+-): () => readonly C[] {
++  context: ChildContext<V, A>,
++  { update, append, change }: ChildrenCallbacks<C> = {},
++): Children<V, A, C> {
++  // The values that every child has.
++  const shared: Partial<V> = {};
+   let children: C[] = [];
+   // The children as a set, so a join and a read find a child in constant time.
+   let held = new Set<C>();
+@@ -82,40 +88,40 @@
+ 
+   // The release that another parent's join runs.
+   const release = (child: C): void => {
+-    const part = receivers.get(child)!;
+     held.delete(child);
+     children = children.filter((element) => element !== child);
+-    leave?.(child, part);
++    context.get(child)!.withdraw();
+     update?.(children);
+   };
+ 
+-  const hold = (child: C, part: T): void => {
+-    part.holder.hold(() => {
++  const hold = (child: C, link: ChildLink<V, A>): void => {
++    link.holder.hold(() => {
+       release(child);
+     });
+-    join?.(child, part);
++    link.give(shared);
++    link.onChange = () => change?.(child);
+   };
+ 
+   const read = (): void => {
+     queued = false;
+ 
+-    // Only an element of class `C` registers in `receivers`.
++    // Only an element of class `C` registers in `context`.
+     const next = slot
+       .assignedElements()
+-      .filter((element): element is C => receivers.has(element));
++      .filter((element): element is C => context.has(element));
+     const kept = new Set(next);
+ 
+     for (const child of children) {
+       if (!kept.has(child)) {
+-        const part = receivers.get(child)!;
+-        part.holder.free();
+-        leave?.(child, part);
++        const link = context.get(child)!;
++        link.holder.free();
++        link.withdraw();
+       }
+     }
+ 
+     for (const child of next) {
+       if (!held.has(child)) {
+-        hold(child, receivers.get(child)!);
++        hold(child, context.get(child)!);
+       }
+     }
+ 
+@@ -131,9 +137,9 @@
+     CHILD_CONNECTED,
+     (event) => {
+       const child = event.target as C;
+-      const part = receivers.get(child);
++      const link = context.get(child);
+ 
+-      if (!part || held.has(child) || child.assignedSlot !== slot) {
++      if (!link || held.has(child) || child.assignedSlot !== slot) {
+         return;
+       }
+ 
+@@ -149,7 +155,7 @@
+         return;
+       }
+ 
+-      hold(child, part);
++      hold(child, link);
+       children.push(child);
+       held.add(child);
+       append?.(child);
+@@ -169,5 +175,22 @@
+   slot.addEventListener('slotchange', read);
+   useConnected(host, read);
+ 
+-  return () => children;
++  const giveTo = (child: C, values: Partial<V>): void => {
++    if (held.has(child)) {
++      context.get(child)!.give(values);
++    }
++  };
++
++  return {
++    get: () => children,
++    give(values) {
++      Object.assign(shared, values);
++
++      for (const child of children) {
++        giveTo(child, values);
++      }
++    },
++    giveTo,
++    of: (child) => context.get(child)!.actions,
++  };
+ }
+diff -ruN a/list/ListItemCore.ts b/list/ListItemCore.ts
+--- a/list/ListItemCore.ts	2026-12-21 15:22:19.741447824 +0000
++++ b/list/ListItemCore.ts	2026-12-21 15:22:19.774814967 +0000
+@@ -8,12 +8,11 @@
+ import '../core/styles/elevation/elevation.runtime.ts';
+ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+ import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+-import { Holder } from '../core/utils/Holder.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import { useChildContext } from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import defaultStyles from './styles/item/main.css.ts' with { type: 'css' };
+ import {
+-  listItems,
++  listItemContext,
+   type SortableItem,
+   type SortableItemWriter,
+ } from './utils.ts';
+@@ -81,7 +80,7 @@
+   // changes no child of it. It writes them after the connection's other
+   // controllers, such as the one that forwards the host's `aria-*` to the
+   // control.
+-  let writer: SortableItemWriter | null = null;
++  let writer: SortableItemWriter | undefined;
+   let item: SortableItem | undefined;
+ 
+   const sort = () => {
+@@ -89,15 +88,20 @@
+     item = writer?.(host, box);
+   };
+ 
+-  useConnectionAnnouncement(host);
+-  listItems.set(host, {
+-    holder: new Holder(),
+-    sort(next) {
+-      writer = next;
+-      sort();
++  useChildContext(
++    host,
++    listItemContext,
++    {
++      writer(value) {
++        writer = value;
++        sort();
++      },
++      dragged(value = false) {
++        toggleState(internals(host), 'drag', value);
++      },
+     },
+-    handle: () => item?.handle() ?? null,
+-  });
++    { handle: () => item?.handle() ?? null },
++  );
+ 
+   use(host, {
+     connected() {
+diff -ruN a/list/useSortable.ts b/list/useSortable.ts
+--- a/list/useSortable.ts	2026-12-21 15:22:19.741339693 +0000
++++ b/list/useSortable.ts	2026-12-21 15:22:19.774814967 +0000
+@@ -24,7 +24,7 @@
+ import { identity } from '../core/utils/fns.ts';
+ import { useChildren } from '../core/utils/useChildren.ts';
+ import { ReorderEvent } from './ReorderEvent.ts';
+-import { listItems, type SortableItem } from './utils.ts';
++import { listItemContext, type SortableItem } from './utils.ts';
+ 
+ const DESCRIPTION = 'Use the arrow keys to move';
+ 
+@@ -170,7 +170,6 @@
+  */
+ const COMMIT_TIMEOUT = 500;
+ 
+-const DRAG_STATE = 'drag';
+ 
+ /**
+  * The list's state from a command's start until the next operation's. Nothing
+@@ -284,7 +283,7 @@
+     slot
+       .assignedElements()
+       .filter((element): element is ControlledElement =>
+-        listItems.has(element),
++        listItemContext.has(element),
+       );
+ 
+   let items: readonly ControlledElement[] = [];
+@@ -297,7 +296,7 @@
+     axis: y(),
+     // The item finds its own handle: the list reads no element inside it.
+     handle: (item) =>
+-      isDisabled(item) ? null : (listItems.get(item)?.handle() ?? item),
++      isDisabled(item) ? null : (listItemContext.get(item)?.actions.handle() ?? item),
+     displacement: layoutAnimation({
+       timing: useCSSProps(host, LAYOUT_CSS_PROPS),
+     }),
+@@ -312,12 +311,12 @@
+       // state change share one style update, so the item's style is computed
+       // once in the top layer before the state raises it.
+       getComputedStyle(dragged).getPropertyValue('--_level');
+-      toggleState(internals(dragged), DRAG_STATE, true);
++      children.giveTo(dragged, { dragged: true });
+     },
+     onEnd: (result) => {
+       const item = dragged!;
+       const ended = proposal;
+-      toggleState(internals(item), DRAG_STATE, false);
++      children.giveTo(item, { dragged: false });
+       dragged = null;
+       proposal = null;
+ 
+@@ -351,10 +350,7 @@
+     },
+   };
+ 
+-  useChildren(host, slot, listItems, {
+-    // Each item applies the semantics to its own elements, with `sortItem`.
+-    join: (_, item) => item.sort(sortItem),
+-    leave: (_, item) => item.sort(null),
++  const children = useChildren(host, slot, listItemContext, {
+     update(current) {
+       if (
+         current.length !== items.length ||
+@@ -366,10 +362,18 @@
+         controller?.invalidate();
+       }
+ 
++      // The dragged item can leave the list and return while the drag waits.
++      if (dragged) {
++        children.giveTo(dragged, { dragged: true });
++      }
++
+       proposal?.commit();
+     },
+   });
+ 
++  // Each item applies the semantics to its own elements, with `sortItem`.
++  children.give({ writer: sortItem });
++
+   // A controller per connection. Destroying it ends a drag without a
+   // landing, which a cancel would attempt on a placeholder that left the
+   // document with the list. Destruction calls no `onEnd`, so the proposal is
+@@ -384,7 +388,7 @@
+       proposal = null;
+ 
+       if (dragged) {
+-        toggleState(internals(dragged), DRAG_STATE, false);
++        children.giveTo(dragged, { dragged: false });
+         dragged = null;
+       }
+     },
+diff -ruN a/list/utils.ts b/list/utils.ts
+--- a/list/utils.ts	2026-12-21 15:22:19.741241714 +0000
++++ b/list/utils.ts	2026-12-21 15:22:19.774814967 +0000
+@@ -1,4 +1,4 @@
+-import type { Held } from '../core/utils/useChildren.ts';
++import type { ChildContext } from '../core/utils/useChildContext.ts';
+ /** What a sortable list runs for one of its items. */
+ export type SortableItem = Readonly<{
+   /** Writes the item's sortable semantics again, after a slot change. */
+@@ -18,28 +18,23 @@
+   control: HTMLElement,
+ ) => SortableItem;
+ 
+-/** What a list reaches of its item. */
+-export type ListItemReceiver = Held &
+-  Readonly<{
+-    /**
+-     * Has the item apply a sortable list's semantics with `writer`, or remove
+-     * them, with `null`.
+-     */
+-    sort: (writer: SortableItemWriter | null) => void;
+-    /**
+-     * The handle that the item found among its slots'
+-     * elements, or `null` when it has none or applies no sortable semantics.
+-     */
+-    handle: () => HTMLElement | null;
+-  }>;
++/** What a sortable list gives its item. */
++export type ListItemValues = {
++  /** The writer with which the item applies the sortable semantics. */
++  writer: SortableItemWriter;
++  /** Whether the item is dragged. */
++  dragged: boolean;
++};
+ 
+-/**
+- * The receiver of each list item, which a list finds its items by. It maps an
+- * element to its own receiver.
+- *
+- * @internal
+- */
+-export const listItems: WeakMap<Element, ListItemReceiver> = new WeakMap<
+-  Element,
+-  ListItemReceiver
+->();
++/** What a sortable list asks of its item. */
++export type ListItemActions = Readonly<{
++  /**
++   * The handle that the item found among its slots' elements, or `null` when
++   * it has none or applies no sortable semantics.
++   */
++  handle: () => HTMLElement | null;
++}>;
++
++/** @internal */
++export const listItemContext: ChildContext<ListItemValues, ListItemActions> =
++  new WeakMap();
+diff -ruN a/navigation/NavigationCore.ts b/navigation/NavigationCore.ts
+--- a/navigation/NavigationCore.ts	2026-12-21 15:22:19.746511585 +0000
++++ b/navigation/NavigationCore.ts	2026-12-21 15:22:19.776374432 +0000
+@@ -1,10 +1,9 @@
+ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+-import { ControlledElement, internals } from '@ydinjs/core/element.js';
+-import { toggleState } from '@ydinjs/core/utils/DOM.js';
++import { ControlledElement } from '@ydinjs/core/element.js';
+ import { useChildren } from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import navigationCoreTemplate from './navigation-core.tpl.html' with { type: 'html' };
+-import { HORIZONTAL_STATE, navigationItems } from './utils.ts';
++import { navigationContext } from './utils.ts';
+ 
+ /**
+  * How a container computes its items' layout: the name of the attribute it
+@@ -38,31 +37,15 @@
+       styles,
+     );
+ 
+-    // An attribute present at upgrade reaches `attrChanged` before the
+-    // container reads its items.
+-    let horizontal = false;
+-
+-    const getItems = useChildren(
++    const items = useChildren(
+       this,
+       root.querySelector('slot:not([name])')!,
+-      navigationItems,
+-      {
+-        join(item) {
+-          toggleState(internals(item), HORIZONTAL_STATE, horizontal);
+-        },
+-        leave(item) {
+-          toggleState(internals(item), HORIZONTAL_STATE, false);
+-        },
+-      },
++      navigationContext,
+     );
+ 
+     useAttributes(this, {
+       [attribute]: (_, value) => {
+-        horizontal = isHorizontal(value);
+-
+-        for (const item of getItems()) {
+-          toggleState(internals(item), HORIZONTAL_STATE, horizontal);
+-        }
++        items.give({ horizontal: isHorizontal(value) });
+       },
+     });
+   }
+diff -ruN a/navigation/navigation-item.ts b/navigation/navigation-item.ts
+--- a/navigation/navigation-item.ts	2026-12-21 15:22:19.746654112 +0000
++++ b/navigation/navigation-item.ts	2026-12-21 15:22:19.776374432 +0000
+@@ -24,17 +24,16 @@
+   type FocusForwarding,
+   useFocusForwarding,
+ } from '../core/traits/focus-forwarding.ts';
+-import { Holder } from '../core/utils/Holder.ts';
+ import { nativeElements } from '../core/utils/nativeElements.ts';
+ import {
+   useARIAReferences,
+   withoutReferences,
+ } from '../core/utils/useARIAReferences.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import { useChildContext } from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import template from './navigation-item.tpl.html' with { type: 'html' };
+ import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
+-import { navigationItems } from './utils.ts';
++import { navigationContext } from './utils.ts';
+ 
+ export type NavigationItemProperties = Simplify<
+   LinkableProps & SelectableProps
+@@ -107,8 +106,11 @@
+     });
+ 
+     // A container finds the item by it, and lays it out.
+-    navigationItems.set(this, { holder: new Holder() });
+-    useConnectionAnnouncement(this);
++    useChildContext(this, navigationContext, {
++      horizontal(value = false) {
++        toggleState(innards, 'layout-horizontal', value);
++      },
++    });
+   }
+ }
+ 
+diff -ruN a/navigation/utils.ts b/navigation/utils.ts
+--- a/navigation/utils.ts	2026-12-21 15:22:19.746680246 +0000
++++ b/navigation/utils.ts	2026-12-21 15:22:19.776374432 +0000
+@@ -1,15 +1,11 @@
+-import type { Held } from '../core/utils/useChildren.ts';
+-/**
+- * The navigation items, which a navigation container finds its items by. An
+- * item's part has only the holder of the container's release: the container
+- * gives it its layout as a custom state.
+- *
+- * @internal
+- */
+-export const navigationItems: WeakMap<Element, Held> = new WeakMap<
+-  Element,
+-  Held
+->();
++import type { ChildContext } from '../core/utils/useChildContext.ts';
+ 
+-/** The custom state of an item that a container lays out horizontally. */
+-export const HORIZONTAL_STATE = 'layout-horizontal';
++/** What a navigation container gives its items. */
++export type NavigationItemValues = {
++  /** Whether the container lays the item out horizontally. */
++  horizontal: boolean;
++};
++
++/** @internal */
++export const navigationContext: ChildContext<NavigationItemValues> =
++  new WeakMap();
+diff -ruN a/select/hooks/useListbox.ts b/select/hooks/useListbox.ts
+--- a/select/hooks/useListbox.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/select/hooks/useListbox.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -0,0 +1,102 @@
++import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
++import { internals, type ControlledElement } from '@ydinjs/core/element.js';
++import { toggleState } from '@ydinjs/core/utils/DOM.js';
++import Option from '../option.ts';
++import { isEnabled, type Selection } from './useSelection.ts';
++
++export type Listbox = Readonly<{
++  isOpen: () => boolean;
++  open: (option?: Option) => void;
++  choose: (option: Option | null) => void;
++}>;
++
++/** Opens and closes the select's menu, and chooses an option in it. */
++export function useListbox(
++  host: ControlledElement,
++  menu: HTMLElement,
++  { active, getOptions, getEnabled, getSelected }: Selection,
++): Listbox {
++  const innards = internals(host);
++  // Whether the menu was open when the current press began. Light dismiss
++  // closes it before the press's `click`, which then doesn't open it again.
++  let wasOpen = false;
++
++  const isOpen = () => menu.matches(':popover-open');
++
++  // Opens the menu with `option` active, or the selected or first enabled.
++  const open = (option?: Option) => {
++    const selected = getSelected();
++    menu.showPopover();
++    active.set(
++      option ??
++        (selected && isEnabled(selected) ? selected : getEnabled()[0]) ??
++        null,
++    );
++  };
++
++  // Closes the menu, and fires `input` and `change` at `option` unless it is
++  // the selected one.
++  const choose = (option: Option | null) => {
++    menu.hidePopover();
++
++    if (option && isEnabled(option) && option !== getSelected()) {
++      option.dispatchEvent(
++        new Event('input', { bubbles: true, composed: true }),
++      );
++      option.dispatchEvent(new Event('change', { bubbles: true }));
++    }
++  };
++
++  useFormDisabled(host, (disabled) => {
++    if (disabled) {
++      menu.hidePopover();
++    }
++  });
++
++  menu.addEventListener('beforetoggle', ({ newState }) => {
++    const willOpen = newState === 'open';
++    toggleState(innards, 'open', willOpen);
++    innards.ariaExpanded = String(willOpen);
++
++    if (!willOpen) {
++      active.set(null);
++    }
++  });
++  host.addEventListener('pointerdown', () => {
++    wasOpen = isOpen();
++  });
++  host.addEventListener('click', (event) => {
++    const path = event.composedPath();
++    const option = path.find(
++      (node): node is Option =>
++        node instanceof Option && getOptions().includes(node),
++    );
++    const pressedOpen = wasOpen;
++
++    wasOpen = false;
++
++    if (option) {
++      if (isEnabled(option)) {
++        choose(option);
++      }
++    } else if (
++      // A label's activation has the host as its target, and a press on the
++      // menu's own box isn't a press on the field. A menu that is out of the
++      // document can't be shown.
++      host.isConnected &&
++      path[0] !== host &&
++      !path.includes(menu) &&
++      !pressedOpen
++    ) {
++      open();
++    }
++  });
++  host.addEventListener('focusout', ({ relatedTarget }) => {
++    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
++    if (isOpen() && !host.contains(relatedTarget as Node | null)) {
++      menu.hidePopover();
++    }
++  });
++
++  return { isOpen, open, choose };
++}
+diff -ruN a/select/hooks/useSelectKeyboard.ts b/select/hooks/useSelectKeyboard.ts
+--- a/select/hooks/useSelectKeyboard.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/select/hooks/useSelectKeyboard.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -0,0 +1,100 @@
++import type { ControlledElement } from '@ydinjs/core/element.js';
++import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
++import type Option from '../option.ts';
++import type { Listbox } from './useListbox.ts';
++import type { Selection } from './useSelection.ts';
++
++/** The options that a page key moves by. */
++const PAGE = 10;
++
++/** The offset of each key that moves the active option while open. */
++const MOVES: Readonly<Record<string, number>> = {
++  ArrowDown: 1,
++  ArrowUp: -1,
++  PageDown: PAGE,
++  PageUp: -PAGE,
++  Home: -Infinity,
++  End: Infinity,
++};
++
++/**
++ * A key that types a character: one code point, with no `Alt`. The caller
++ * leaves out `Ctrl` and `Meta`.
++ */
++function isCharacter(key: string, altKey: boolean): boolean {
++  return (
++    !altKey && key.length === String.fromCodePoint(key.codePointAt(0)!).length
++  );
++}
++
++/** The keys of the select, as the ARIA Authoring Practices' select-only combobox. */
++export function useSelectKeyboard(
++  host: ControlledElement,
++  { active, getEnabled, getSelected, getLabel }: Selection,
++  { isOpen, open, choose }: Listbox,
++): void {
++  const typeahead = new Typeahead<Option>(getLabel);
++
++  // Each returns whether it handled the key.
++  const pressClosed = ({ key, altKey, timeStamp }: KeyboardEvent): boolean => {
++    if (
++      altKey
++        ? key === 'ArrowDown'
++        : ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)
++    ) {
++      open();
++    } else if (!altKey && (key === 'Home' || key === 'End')) {
++      open(getEnabled().at(key === 'Home' ? 0 : -1));
++    } else if (isCharacter(key, altKey)) {
++      open(typeahead.find(key, timeStamp, getEnabled(), getSelected()));
++    } else {
++      return false;
++    }
++
++    return true;
++  };
++
++  const pressOpen = ({ key, altKey, timeStamp }: KeyboardEvent): boolean => {
++    if (key === 'Tab') {
++      // Focus moves on, as the default action of the key.
++      choose(active.active);
++      return false;
++    }
++
++    if (
++      altKey
++        ? key === 'ArrowUp'
++        : key === 'Enter' || (key === ' ' && !typeahead.isTyping(timeStamp))
++    ) {
++      choose(active.active);
++    } else if (!altKey && Object.hasOwn(MOVES, key)) {
++      active.move(getEnabled(), MOVES[key]!);
++    } else if (isCharacter(key, altKey)) {
++      const match = typeahead.find(
++        key,
++        timeStamp,
++        getEnabled(),
++        active.active ?? undefined,
++      );
++
++      if (match) {
++        active.set(match);
++      }
++    } else {
++      // `Escape` is the popover's close request.
++      return false;
++    }
++
++    return true;
++  };
++
++  host.addEventListener('keydown', (event) => {
++    if (
++      !event.ctrlKey &&
++      !event.metaKey &&
++      (isOpen() ? pressOpen(event) : pressClosed(event))
++    ) {
++      event.preventDefault();
++    }
++  });
++}
+diff -ruN a/select/hooks/useSelection.ts b/select/hooks/useSelection.ts
+--- a/select/hooks/useSelection.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/select/hooks/useSelection.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -0,0 +1,100 @@
++import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
++import { internals, use, type ControlledElement } from '@ydinjs/core/element.js';
++import { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
++import { toggleState } from '@ydinjs/core/utils/DOM.js';
++import { useChildren } from '../../core/utils/useChildren.ts';
++import type Option from '../option.ts';
++import {
++  type OptionActions,
++  optionContext,
++  type OptionValues,
++} from '../utils.ts';
++
++export function isEnabled(option: Option): boolean {
++  return !option.disabled;
++}
++
++export type Selection = Readonly<{
++  /** The active option of the open menu. */
++  active: ActiveDescendant<Option>;
++  getOptions: () => readonly Option[];
++  getEnabled: () => readonly Option[];
++  getSelected: () => Option | undefined;
++  /** The option's label, which the field shows and typeahead matches. */
++  getLabel: (option: Option) => string;
++}>;
++
++/**
++ * Keeps the select's options, the one that its `value` selects, with its label
++ * in `field` and the form value, and the active one.
++ */
++export function useSelection(
++  host: ControlledElement,
++  slot: HTMLSlotElement,
++  field: HTMLElement,
++): Selection {
++  const innards = internals(host);
++  let selected: Option | undefined;
++
++  const active = new ActiveDescendant<Option>(
++    innards,
++    slot,
++    (previous, next) => {
++      if (previous) {
++        options.giveTo(previous, { active: false });
++      }
++
++      if (next) {
++        options.giveTo(next, { active: true });
++      }
++    },
++  );
++
++  const getLabel = (option: Option) => options.of(option).label();
++
++  const writeFormValue = () => {
++    innards.setFormValue(selected ? selected.value : null);
++  };
++
++  const update = () => {
++    const value = host.getAttribute('value');
++    selected =
++      value == null
++        ? undefined
++        : options.get().find((option) => option.value === value);
++
++    if (active.active && !options.get().includes(active.active)) {
++      active.set(null);
++    }
++
++    for (const option of options.get()) {
++      options.giveTo(option, { selected: option === selected });
++    }
++
++    field.textContent = selected ? getLabel(selected) : '';
++    toggleState(innards, 'populated', !!selected);
++    writeFormValue();
++  };
++
++  // An option reports a change of its label, `value` or `disabled`.
++  const options = useChildren<OptionValues, OptionActions, Option>(
++    host,
++    slot,
++    optionContext,
++    { update, change: update },
++  );
++
++  useAttributes(host, { value: update });
++
++  // A restore after a navigation may write another element's state into the
++  // form value (#214).
++  use(host, { formStateRestore: writeFormValue });
++
++  return {
++    active,
++    getOptions: options.get,
++    getEnabled: () => options.get().filter(isEnabled),
++    getSelected: () => selected,
++    getLabel,
++  };
++}
+diff -ruN a/select/hooks/useSlottedReferences.ts b/select/hooks/useSlottedReferences.ts
+--- a/select/hooks/useSlottedReferences.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/select/hooks/useSlottedReferences.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -0,0 +1,40 @@
++import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
++import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
++import { internals, type ControlledElement } from '@ydinjs/core/element.js';
++
++/**
++ * Names and describes the host by the elements of two slots, only while the
++ * host has no name or description of its own: the internals' references are
++ * the default for `aria-labelledby`, which the name computation takes before a
++ * host `aria-label`.
++ */
++export function useSlottedReferences(
++  host: ControlledElement,
++  labelSlot: HTMLSlotElement,
++  supportSlot: HTMLSlotElement,
++): void {
++  const innards = internals(host);
++
++  const sync = () => {
++    const labels = labelSlot.assignedElements();
++    innards.ariaLabelledByElements =
++      labels.length > 0 &&
++      !host.hasAttribute('aria-labelledby') &&
++      !host.hasAttribute('aria-label')
++        ? labels
++        : null;
++
++    const descriptions = supportSlot.assignedElements();
++    innards.ariaDescribedByElements =
++      descriptions.length > 0 && !host.hasAttribute('aria-describedby')
++        ? descriptions
++        : null;
++  };
++
++  useConnected(host, sync);
++  useMutationObserver(host, sync, {
++    attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
++  });
++  labelSlot.addEventListener('slotchange', sync);
++  supportSlot.addEventListener('slotchange', sync);
++}
+diff -ruN a/select/option.ts b/select/option.ts
+--- a/select/option.ts	2026-12-21 15:22:19.744313212 +0000
++++ b/select/option.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -11,15 +11,15 @@
+   DisableableProps,
+ } from '@ydinjs/core/traits/disableable.js';
+ import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
++import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+-import { Holder } from '../core/utils/Holder.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import { useChildContext } from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
+ import { readLabel } from '../menu/utils.ts';
+ import optionTemplate from './option.tpl.html' with { type: 'html' };
+ import defaultStyles from './styles/option/main.css.ts' with { type: 'css' };
+-import { optionReceivers } from './utils.ts';
++import { optionContext } from './utils.ts';
+ 
+ export type OptionProperties = DisableableProps & ValuableProps;
+ export type OptionEvents = Readonly<{
+@@ -68,24 +68,38 @@
+     ]);
+ 
+     this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
+-    let notify: (() => void) | null = null;
+ 
+     const innards = internals(this);
+     innards.ariaSelected = 'false';
+ 
++    const notify = useChildContext(
++      this,
++      optionContext,
++      {
++        selected(value = false) {
++          toggleState(innards, 'selected', value);
++          innards.ariaSelected = String(value);
++        },
++        active(value = false) {
++          toggleState(innards, 'active', value);
++        },
++      },
++      { label: () => readLabel(this.#slot) },
++    );
++
+     useAttributes(this, {
+       disabled: via(Bool, (_, value) => {
+         innards.ariaDisabled = value ? 'true' : null;
+-        notify?.();
++        notify();
+       }),
+-      value: () => notify?.(),
++      value: notify,
+     });
+ 
+     // The label is the text of everything in the slot, as a native
+     // `<option>`'s is, so the option observes each assigned text node, and the
+     // text and children of each assigned element at any depth (`repo:RD-126`
+     // property 9, an exception to `repo:RD-125` property 2).
+-    const text = new MutationObserver(() => notify?.());
++    const text = new MutationObserver(notify);
+ 
+     this.#slot.addEventListener('slotchange', () => {
+       text.disconnect();
+@@ -98,16 +112,7 @@
+         });
+       }
+ 
+-      notify?.();
+-    });
+-
+-    useConnectionAnnouncement(this);
+-    optionReceivers.set(this, {
+-      holder: new Holder(),
+-      label: () => readLabel(this.#slot),
+-      watch(callback) {
+-        notify = callback;
+-      },
++      notify();
+     });
+ 
+     // TODO: Remove when :has-slotted is baseline.
+diff -ruN a/select/select.ts b/select/select.ts
+--- a/select/select.ts	2026-12-21 15:22:19.744337356 +0000
++++ b/select/select.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -1,12 +1,9 @@
+ import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
+ import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
+ import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+-import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
+-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
+ import {
+   ControlledElement,
+   internals,
+-  use,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+ import { withParts } from '@ydinjs/core/parts.js';
+@@ -22,23 +19,23 @@
+   type ValidatableProps,
+ } from '@ydinjs/core/traits/validatable.js';
+ import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
+-import { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
+ import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+-import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
+ import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
+ import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+-import { useChildren } from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import '../menu/menu.ts';
+ import type { MenuLike, MenuLikeProps } from '../menu/menu-like.ts';
+-import Option from './option.ts';
++import './option.ts';
+ import type { SelectLike, SelectLikeProps } from './select-like.ts';
+ import selectTemplate from './select.tpl.html' with { type: 'html' };
+ import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
+ import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
+-import { optionReceivers, type OptionReceiver } from './utils.ts';
++import { useListbox } from './hooks/useListbox.ts';
++import { useSelection } from './hooks/useSelection.ts';
++import { useSelectKeyboard } from './hooks/useSelectKeyboard.ts';
++import { useSlottedReferences } from './hooks/useSlottedReferences.ts';
+ 
+ export type {
+   OptionCSSProperties,
+@@ -84,41 +81,6 @@
+   ]
+ > = compose(ControlledElement);
+ 
+-/** The host's attributes that its name and description read. */
+-const OBSERVED: MutationObserverInit = {
+-  attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
+-};
+-
+-/** The option's label, which the field shows and typeahead matches. */
+-const label = (option: Option): string => optionReceivers.get(option)!.label();
+-
+-/** The options that a page key moves by. */
+-const PAGE = 10;
+-
+-/** The offset of each key that moves the active option while open. */
+-const MOVES: Readonly<Record<string, number>> = {
+-  ArrowDown: 1,
+-  ArrowUp: -1,
+-  PageDown: PAGE,
+-  PageUp: -PAGE,
+-  Home: -Infinity,
+-  End: Infinity,
+-};
+-
+-function isEnabled(option: Option): boolean {
+-  return !option.disabled;
+-}
+-
+-/**
+- * A key that types a character: one code point, with no `Alt`. The caller
+- * leaves out `Ctrl` and `Meta`.
+- */
+-function isCharacter({ key, altKey }: KeyboardEvent): boolean {
+-  return (
+-    !altKey && key.length === String.fromCodePoint(key.codePointAt(0)!).length
+-  );
+-}
+-
+ /**
+  * **The value is the consumer's.** Choosing an option changes nothing: it
+  * fires `input` and then `change` at the chosen `mx-option`. Read
+@@ -229,149 +191,14 @@
+ 
+     const innards = internals(this);
+     const menu = root.querySelector<HTMLElement>('.menu')!;
+-    const field = root.querySelector<HTMLElement>('.input')!;
+-    const slot = menu.querySelector('slot')!;
+-    const labelSlot = root.querySelector<HTMLSlotElement>('slot[name=label]')!;
+-    const supportSlot =
+-      root.querySelector<HTMLSlotElement>('slot[name=support]')!;
+-
+-    const active = new ActiveDescendant<Option>(
+-      innards,
+-      slot,
+-      (previous, next) => {
+-        if (previous) {
+-          toggleState(internals(previous), 'active', false);
+-        }
+-
+-        if (next) {
+-          toggleState(internals(next), 'active', true);
+-        }
+-      },
+-    );
+-    const typeahead = new Typeahead<Option>(label);
+-    let options: readonly Option[] = [];
+-    let selected: Option | undefined;
+-    // Whether the menu was open when the current press began. Light dismiss
+-    // closes it before the press's `click`, which then doesn't open it again.
+-    let wasOpen = false;
+-
+-    const isOpen = () => menu.matches(':popover-open');
+-    const getEnabled = () => options.filter(isEnabled);
+-
+-    // Reads the options and the value, and shows the selected option: its
+-    // label in the field, its states, and the form value.
+-    const update = () => {
+-      const assigned = getOptions();
+-      const value = this.getAttribute('value');
+-      const next =
+-        value == null
+-          ? undefined
+-          : assigned.find((option) => option.value === value);
+-
+-      for (const option of options) {
+-        if (!assigned.includes(option)) {
+-          toggleState(internals(option), 'selected', false);
+-          internals(option).ariaSelected = 'false';
+-        }
+-      }
+-
+-      if (active.active && !assigned.includes(active.active)) {
+-        active.set(null);
+-      }
+-
+-      for (const option of assigned) {
+-        const optionInnards = internals(option);
+-        const isSelected = option === next;
+-
+-        toggleState(optionInnards, 'selected', isSelected);
+-        optionInnards.ariaSelected = String(isSelected);
+-      }
+-
+-      options = assigned;
+-      selected = next;
+-      field.textContent = next ? label(next) : '';
+-
+-      toggleState(innards, 'populated', !!next);
+-      innards.setFormValue(next ? next.value : null);
+-    };
+-
+-    // An option calls `update` when its label, `value` or `disabled` changes.
+-    const getOptions = useChildren<OptionReceiver, Option>(
+-      this,
+-      slot,
+-      optionReceivers,
+-      {
+-        join: (_, option) => option.watch(update),
+-        leave: (_, option) => option.watch(null),
+-        update,
+-      },
+-    );
+-
+-    // Opens the menu with `option` active, or the selected or first enabled.
+-    const open = (option?: Option) => {
+-      menu.showPopover();
+-      active.set(
+-        option ??
+-          (selected && isEnabled(selected) ? selected : getEnabled()[0]) ??
+-          null,
+-      );
+-    };
+-
+-    // Closes the menu, and fires `input` and `change` at `option` unless it is
+-    // the selected one.
+-    const choose = (option: Option | null) => {
+-      menu.hidePopover();
+-
+-      if (option && isEnabled(option) && option !== selected) {
+-        option.dispatchEvent(
+-          new Event('input', { bubbles: true, composed: true }),
+-        );
+-        option.dispatchEvent(new Event('change', { bubbles: true }));
+-      }
+-    };
+-
+-    // The field's container, which the reported message points at.
+-    useValidatable(
+-      this,
+-      innards,
+-      root.querySelector<HTMLElement>('.notched-outline')!,
+-    );
+-
+-    // The label slot names the combobox only while the host has no name of
+-    // its own: the internals' references are the default for
+-    // `aria-labelledby`, which the name computation takes before a host
+-    // `aria-label`.
+-    const sync = () => {
+-      update();
+-
+-      const labels = labelSlot.assignedElements();
+-      innards.ariaLabelledByElements =
+-        labels.length > 0 &&
+-        !this.hasAttribute('aria-labelledby') &&
+-        !this.hasAttribute('aria-label')
+-          ? labels
+-          : null;
+-
+-      const descriptions = supportSlot.assignedElements();
+-      innards.ariaDescribedByElements =
+-        descriptions.length > 0 && !this.hasAttribute('aria-describedby')
+-          ? descriptions
+-          : null;
+-    };
+ 
+     // The consumer's `tabindex` stands.
+     const claims = new AttributeClaimer(this);
+-
+     useConnected(this, () => {
+       claims.set({ tabindex: '0' });
+-      sync();
+     });
+-    useMutationObserver(this, sync, OBSERVED);
+-    labelSlot.addEventListener('slotchange', sync);
+-    supportSlot.addEventListener('slotchange', sync);
+ 
+     useAttributes(this, {
+-      value: update,
+       outlined: via(Bool, (_, value) => {
+         toggleState(innards, 'outlined', value);
+       }),
+@@ -383,129 +210,25 @@
+       },
+     });
+ 
+-    // A restore after a navigation may write another element's state into the
+-    // form value, so the form value is written again from the selected option,
+-    // which only the consumer changes (#214).
+-    use(this, {
+-      formStateRestore: () => {
+-        innards.setFormValue(selected ? selected.value : null);
+-      },
+-    });
+-
+-    useFormDisabled(this, (disabled) => {
+-      if (disabled) {
+-        menu.hidePopover();
+-      }
+-    });
+-
+-    menu.addEventListener('beforetoggle', (event) => {
+-      const willOpen = event.newState === 'open';
+-
+-      toggleState(innards, 'open', willOpen);
+-      innards.ariaExpanded = String(willOpen);
+-
+-      if (!willOpen) {
+-        active.set(null);
+-      }
+-    });
+-
+-    this.addEventListener('keydown', (event) => {
+-      if (event.ctrlKey || event.metaKey) {
+-        return;
+-      }
+-
+-      const { key, altKey } = event;
+-      const enabled = getEnabled();
+-
+-      if (!isOpen()) {
+-        if (
+-          altKey
+-            ? key === 'ArrowDown'
+-            : ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)
+-        ) {
+-          open();
+-        } else if (!altKey && (key === 'Home' || key === 'End')) {
+-          open(enabled.at(key === 'Home' ? 0 : -1));
+-        } else if (isCharacter(event)) {
+-          open(typeahead.find(key, event.timeStamp, enabled, selected));
+-        } else {
+-          return;
+-        }
+-
+-        event.preventDefault();
+-        return;
+-      }
+-
+-      if (key === 'Tab') {
+-        // Focus moves on, as the default action of the key.
+-        choose(active.active);
+-        return;
+-      }
+-
+-      if (altKey ? key === 'ArrowUp' : key === 'Enter') {
+-        choose(active.active);
+-      } else if (key === ' ' && !typeahead.isTyping(event.timeStamp)) {
+-        choose(active.active);
+-      } else if (altKey) {
+-        return;
+-      } else if (Object.hasOwn(MOVES, key)) {
+-        active.move(enabled, MOVES[key]!);
+-      } else if (isCharacter(event)) {
+-        const match = typeahead.find(
+-          key,
+-          event.timeStamp,
+-          enabled,
+-          active.active ?? undefined,
+-        );
+-
+-        if (match) {
+-          active.set(match);
+-        }
+-      } else {
+-        // `Escape` is the popover's close request.
+-        return;
+-      }
++    // The field's container, which the reported message points at.
++    useValidatable(
++      this,
++      innards,
++      root.querySelector<HTMLElement>('.notched-outline')!,
++    );
++    useSlottedReferences(
++      this,
++      root.querySelector<HTMLSlotElement>('slot[name=label]')!,
++      root.querySelector<HTMLSlotElement>('slot[name=support]')!,
++    );
+ 
+-      event.preventDefault();
+-    });
+-    this.addEventListener('pointerdown', () => {
+-      wasOpen = isOpen();
+-    });
+-    this.addEventListener('click', (event) => {
+-      const path = event.composedPath();
+-      const option = path.find(
+-        (node): node is Option =>
+-          node instanceof Option && options.includes(node),
+-      );
+-      const pressedOpen = wasOpen;
+-
+-      wasOpen = false;
+-
+-      if (option) {
+-        if (isEnabled(option)) {
+-          choose(option);
+-        }
+-      } else if (
+-        // A label's activation has the host as its target, and a press on
+-        // the menu's own box isn't a press on the field. A menu that is out
+-        // of the document can't be shown.
+-        this.isConnected &&
+-        path[0] !== this &&
+-        !path.includes(menu) &&
+-        !pressedOpen
+-      ) {
+-        open();
+-      }
+-    });
+-    this.addEventListener('focusout', (event) => {
+-      if (
+-        isOpen() &&
+-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+-        !this.contains(event.relatedTarget as Node | null)
+-      ) {
+-        menu.hidePopover();
+-      }
+-    });
++    const selection = useSelection(
++      this,
++      menu.querySelector('slot')!,
++      root.querySelector<HTMLElement>('.input')!,
++    );
++    const listbox = useListbox(this, menu, selection);
++    useSelectKeyboard(this, selection, listbox);
+ 
+     // TODO: Remove when :has-slotted and :host:has() are baseline.
+     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+diff -ruN a/select/utils.ts b/select/utils.ts
+--- a/select/utils.ts	2026-12-21 15:22:19.744248264 +0000
++++ b/select/utils.ts	2026-12-21 15:22:19.778249277 +0000
+@@ -1,23 +1,19 @@
+-import type { Held } from '../core/utils/useChildren.ts';
+-/** What a select reaches of its option. */
+-export type OptionReceiver = Held &
+-  Readonly<{
+-    /** The option's label: the text of its default slot, as a native option's. */
+-    label: () => string;
+-    /**
+-     * Has the option call `callback` when its label, its `value` or its
+-     * `disabled` changes, or stop calling it, with `null`.
+-     */
+-    watch: (callback: (() => void) | null) => void;
+-  }>;
++import type { ChildContext } from '../core/utils/useChildContext.ts';
+ 
+-/**
+- * The receiver of each option, which a select finds its options by. It maps an
+- * element to its own receiver.
+- *
+- * @internal
+- */
+-export const optionReceivers: WeakMap<Element, OptionReceiver> = new WeakMap<
+-  Element,
+-  OptionReceiver
+->();
++/** What a select gives its option. */
++export type OptionValues = {
++  /** Whether the select's `value` selects the option. */
++  selected: boolean;
++  /** Whether the option is the active one of the open menu. */
++  active: boolean;
++};
++
++/** What a select asks of its option. */
++export type OptionActions = Readonly<{
++  /** The option's label: the text of its default slot, as a native option's. */
++  label: () => string;
++}>;
++
++/** @internal */
++export const optionContext: ChildContext<OptionValues, OptionActions> =
++  new WeakMap();
+diff -ruN a/tabs/TabCore.ts b/tabs/TabCore.ts
+--- a/tabs/TabCore.ts	2026-12-21 15:22:19.749866273 +0000
++++ b/tabs/TabCore.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -9,15 +9,17 @@
+   type FocusForwarding,
+   useFocusForwarding,
+ } from '../core/traits/focus-forwarding.ts';
+-import { Holder } from '../core/utils/Holder.ts';
+ import {
+   useARIAReferences,
+   withoutReferences,
+ } from '../core/utils/useARIAReferences.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import {
++  type ChildTakers,
++  useChildContext,
++} from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
+-import type { TabPart } from './utils.ts';
++import type { TabContext, TabValues } from './utils.ts';
+ 
+ /** An `mx-tab` or an `mx-link-tab`. */
+ export type TabHost = ControlledElement &
+@@ -51,9 +53,10 @@
+   indicator: HTMLElement,
+   ripple: HTMLElement,
+   slots: Iterable<HTMLSlotElement>,
+-  parts: WeakMap<Element, TabPart>,
++  context: TabContext,
+   writeSelected: (selected: boolean) => void,
+-): TabPart {
++  takePanel?: ChildTakers<TabValues>['panel'],
++): void {
+   const innards = internals(host);
+ 
+   useARIA(host, target, withoutReferences);
+@@ -77,11 +80,22 @@
+   indicator.addEventListener('animationend', endMotion);
+   indicator.addEventListener('animationcancel', endMotion);
+ 
+-  const part: TabPart = {
+-    holder: new Holder(),
+-    setTabStop(isTabStop) {
+-      setAttribute(target, 'tabindex', isTabStop ? null : '-1');
++  const notify = useChildContext(
++    host,
++    context,
++    {
++      secondary(value = false) {
++        toggleState(innards, 'tabs-secondary', value);
++      },
++      scrollable(value = false) {
++        toggleState(innards, 'tabs-scrollable', value);
++      },
++      tabStop(value = true) {
++        setAttribute(target, 'tabindex', value ? null : '-1');
++      },
++      panel: takePanel,
+     },
++    {
+     getBox: () => target.getBoundingClientRect(),
+     getIndicatorBox: () => indicator.getBoundingClientRect(),
+     moveIndicatorFrom(from) {
+@@ -101,18 +115,15 @@
+       toggleState(innards, 'indicator-motion-again', motion);
+       motion = !motion;
+     },
+-  };
++    },
++  );
+ 
+   useAttributes(host, {
+     selected: via(Bool, (_, selected) => {
+       toggleState(innards, 'selected', selected);
+       writeSelected(selected);
+-      part.onSelectedChange?.();
++      notify();
+     }),
+   });
+ 
+-  parts.set(host, part);
+-  useConnectionAnnouncement(host);
+-
+-  return part;
+ }
+diff -ruN a/tabs/TabsCore.ts b/tabs/TabsCore.ts
+--- a/tabs/TabsCore.ts	2026-12-21 15:22:19.749338556 +0000
++++ b/tabs/TabsCore.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -3,12 +3,11 @@
+   type RovingTabStopUpdate,
+   useRovingTabindex,
+ } from '@ydinjs/core/controllers/useRovingTabindex.js';
+-import { internals, type ControlledElement } from '@ydinjs/core/element.js';
+-import { toggleState } from '@ydinjs/core/utils/DOM.js';
+-import { useChildren } from '../core/utils/useChildren.ts';
++import type { ControlledElement } from '@ydinjs/core/element.js';
++import { type Children, useChildren } from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import barStyles from './styles/bar/main.css.ts' with { type: 'css' };
+-import { SCROLLABLE_STATE, SECONDARY_STATE, type TabPart } from './utils.ts';
++import type { TabActions, TabContext, TabValues } from './utils.ts';
+ 
+ /** An item of a tabs container: an `mx-tab` or an `mx-link-tab`. */
+ export type TabItem = ControlledElement & Readonly<{ selected: boolean }>;
+@@ -33,23 +32,21 @@
+ 
+ /**
+  * What a tabs container does with `bar` and `slot`, the default slot that the
+- * bar holds: it joins its items, the elements assigned to `slot` that `parts`
++ * bar holds: it joins its items, the elements assigned to `slot` that `context`
+  * holds, gives each its variant and layout as custom states, and makes them
+  * one tab stop, the selected item while focus is outside them. When the page
+  * selects an item, the item's indicator moves from the place of the item that
+  * was selected before it, and a scrollable bar brings the item into view.
+  *
+- * @returns The container's items, in the slot's order.
++ * @returns The container's items.
+  */
+ export function useTabsBehavior(
+   host: ControlledElement,
+   bar: HTMLElement,
+   slot: HTMLSlotElement,
+-  parts: WeakMap<Element, TabPart>,
++  context: TabContext,
+   { update }: TabsCallbacks = {},
+-): () => readonly TabItem[] {
+-  let items: readonly TabItem[] = [];
+-  let secondary = false;
++): Children<TabValues, TabActions, TabItem> {
+   let scrollable = false;
+   // The item whose indicator was drawn last, while it is an item: the place
+   // that the next selected item's indicator moves from.
+@@ -57,15 +54,11 @@
+ 
+   const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(host, {
+     slot: '.bar > slot',
+-    isItem: (element): element is TabItem => parts.has(element),
++    isItem: (element): element is TabItem => context.has(element),
+     getCurrent: (current) => current.find((item) => item.selected),
+     getAxis: () => 'horizontal',
+-    // The controller reads the slot apart from the container, so an item may
+-    // not be joined yet, or be held by another container since.
+-    applyTabStop(item, isTabStop) {
+-      if (items.includes(item)) {
+-        parts.get(item)!.setTabStop(isTabStop);
+-      }
++    applyTabStop(item, tabStop) {
++      items.giveTo(item, { tabStop });
+     },
+   });
+ 
+@@ -79,7 +72,7 @@
+     }
+ 
+     const view = bar.getBoundingClientRect();
+-    const { left, right } = parts.get(item)!.getBox();
++    const { left, right } = items.of(item).getBox();
+ 
+     if (left < view.left) {
+       bar.scrollLeft += Math.floor(left - view.left);
+@@ -90,10 +83,10 @@
+     }
+   };
+ 
+-  const onSelectedChange = (item: TabItem) => {
++  const change = (item: TabItem) => {
+     if (item.selected) {
+       if (shown && shown !== item) {
+-        parts.get(item)!.moveIndicatorFrom(parts.get(shown)!.getIndicatorBox());
++        items.of(item).moveIndicatorFrom(items.of(shown).getIndicatorBox());
+       }
+ 
+       shown = item;
+@@ -101,55 +94,35 @@
+     }
+ 
+     updateTabStop();
+-    update?.(items);
++    update?.(items.get());
+   };
+ 
+-  const getItems = useChildren<TabPart, TabItem>(host, slot, parts, {
+-    join(item, part) {
+-      const innards = internals(item);
+-      toggleState(innards, SECONDARY_STATE, secondary);
+-      toggleState(innards, SCROLLABLE_STATE, scrollable);
+-      part.onSelectedChange = () => {
+-        onSelectedChange(item);
+-      };
+-    },
+-    leave(item, part) {
+-      const innards = internals(item);
+-      toggleState(innards, SECONDARY_STATE, false);
+-      toggleState(innards, SCROLLABLE_STATE, false);
+-      part.onSelectedChange = undefined;
+-      part.setPanel?.(null);
+-      // A tab outside a container is in the tab order.
+-      part.setTabStop(true);
+-    },
+-    update(current) {
+-      items = current;
+-
+-      if (!shown || !items.includes(shown)) {
+-        shown = items.find((item) => item.selected);
+-      }
+-
+-      updateTabStop();
+-      update?.(items);
++  const items = useChildren<TabValues, TabActions, TabItem>(
++    host,
++    slot,
++    context,
++    {
++      change,
++      update(current) {
++        if (!shown || !current.includes(shown)) {
++          shown = current.find((item) => item.selected);
++        }
++
++        updateTabStop();
++        update?.(current);
++      },
+     },
+-  });
+-
+-  const setState = (state: string, value: boolean) => {
+-    for (const item of getItems()) {
+-      toggleState(internals(item), state, value);
+-    }
+-  };
++  );
+ 
+   useAttributes(host, {
+     variant(_, value) {
+-      secondary = value === 'secondary';
+-      setState(SECONDARY_STATE, secondary);
++      items.give({ secondary: value === 'secondary' });
+     },
+     layout(_, value) {
+       scrollable = value === 'scrollable';
+-      setState(SCROLLABLE_STATE, scrollable);
++      items.give({ scrollable });
+     },
+   });
+ 
+-  return getItems;
++  return items;
+ }
+diff -ruN a/tabs/link-tab.ts b/tabs/link-tab.ts
+--- a/tabs/link-tab.ts	2026-12-21 15:22:19.749404600 +0000
++++ b/tabs/link-tab.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -19,7 +19,7 @@
+ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import template from './link-tab.tpl.html' with { type: 'html' };
+ import { useTabBehavior, useTabCore } from './TabCore.ts';
+-import { linkTabParts } from './utils.ts';
++import { linkTabContext } from './utils.ts';
+ 
+ export type LinkTabProperties = Simplify<LinkableProps & SelectableProps>;
+ export type LinkTabEvents = EmptyObject;
+@@ -71,7 +71,7 @@
+       root.querySelector<HTMLElement>('.indicator')!,
+       root.querySelector<HTMLElement>('.ripple')!,
+       root.querySelectorAll('slot'),
+-      linkTabParts,
++      linkTabContext,
+       (selected) => {
+         setOwnARIA(anchor, 'aria-current', selected ? 'page' : null);
+       },
+diff -ruN a/tabs/link-tabs.ts b/tabs/link-tabs.ts
+--- a/tabs/link-tabs.ts	2026-12-21 15:22:19.749922951 +0000
++++ b/tabs/link-tabs.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -7,7 +7,7 @@
+ import template from './link-tabs.tpl.html' with { type: 'html' };
+ import type { TabsLike } from './tabs-like.ts';
+ import { useTabsBehavior, useTabsCore } from './TabsCore.ts';
+-import { linkTabParts } from './utils.ts';
++import { linkTabContext } from './utils.ts';
+ 
+ export type { TabsLayout, TabsVariant } from './tabs-like.ts';
+ export type { TabsLikeProps as LinkTabsProperties } from './tabs-like.ts';
+@@ -56,7 +56,7 @@
+       this,
+       root.querySelector<HTMLElement>('.bar')!,
+       root.querySelector('.bar > slot')!,
+-      linkTabParts,
++      linkTabContext,
+     );
+   }
+ }
+diff -ruN a/tabs/tab-panel.ts b/tabs/tab-panel.ts
+--- a/tabs/tab-panel.ts	2026-12-21 15:22:19.749896107 +0000
++++ b/tabs/tab-panel.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -1,11 +1,11 @@
+ import { ControlledElement, internals } from '@ydinjs/core/element.js';
++import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject } from 'type-fest';
+-import { Holder } from '../core/utils/Holder.ts';
+-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
++import { useChildContext } from '../core/utils/useChildContext.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import panelStyles from './styles/panel/main.css.ts' with { type: 'css' };
+ import template from './tab-panel.tpl.html' with { type: 'html' };
+-import { panelParts } from './utils.ts';
++import { panelContext } from './utils.ts';
+ 
+ export type TabPanelProperties = EmptyObject;
+ export type TabPanelEvents = EmptyObject;
+@@ -31,13 +31,14 @@
+     useCore(this, [template], { role: 'tabpanel' }, [panelStyles]);
+     const innards = internals(this);
+ 
+-    panelParts.set(this, {
+-      holder: new Holder(),
+-      setTab(tab) {
+-        innards.ariaLabelledByElements = tab ? [tab] : null;
++    useChildContext(this, panelContext, {
++      tab(value) {
++        innards.ariaLabelledByElements = value ? [value] : null;
++      },
++      shown(value = false) {
++        toggleState(innards, 'tab-selected', value);
+       },
+     });
+-    useConnectionAnnouncement(this);
+   }
+ }
+ 
+diff -ruN a/tabs/tab.ts b/tabs/tab.ts
+--- a/tabs/tab.ts	2026-12-21 15:22:19.749768296 +0000
++++ b/tabs/tab.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -14,7 +14,7 @@
+ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import template from './tab.tpl.html' with { type: 'html' };
+ import { useTabBehavior, useTabCore } from './TabCore.ts';
+-import { tabParts } from './utils.ts';
++import { tabContext } from './utils.ts';
+ 
+ export type TabProperties = SelectableProps;
+ export type TabEvents = EmptyObject;
+@@ -56,21 +56,20 @@
+     const root = useTabCore(this, template);
+     const button = root.querySelector<HTMLButtonElement>('.host')!;
+ 
+-    const part = useTabBehavior(
++    useTabBehavior(
+       this,
+       button,
+       root.querySelector<HTMLElement>('.indicator')!,
+       root.querySelector<HTMLElement>('.ripple')!,
+       root.querySelectorAll('slot'),
+-      tabParts,
++      tabContext,
+       (selected) => {
+         setOwnARIA(button, 'aria-selected', String(selected));
+       },
++      (panel) => {
++        button.ariaControlsElements = panel ? [panel] : null;
++      },
+     );
+-
+-    part.setPanel = (panel) => {
+-      button.ariaControlsElements = panel ? [panel] : null;
+-    };
+   }
+ }
+ 
+diff -ruN a/tabs/tabs.ts b/tabs/tabs.ts
+--- a/tabs/tabs.ts	2026-12-21 15:22:19.749991234 +0000
++++ b/tabs/tabs.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -1,11 +1,9 @@
+ import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
+ import {
+   ControlledElement,
+-  internals,
+   type ControlledElementConstructor,
+ } from '@ydinjs/core/element.js';
+ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+-import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import type { EmptyObject } from 'type-fest';
+ import {
+   useARIAReferences,
+@@ -14,8 +12,8 @@
+ import { useChildren } from '../core/utils/useChildren.ts';
+ import type { TabsLike } from './tabs-like.ts';
+ import template from './tabs.tpl.html' with { type: 'html' };
+-import { type TabItem, useTabsBehavior, useTabsCore } from './TabsCore.ts';
+-import { type PanelPart, panelParts, SHOWN_STATE, tabParts } from './utils.ts';
++import { useTabsBehavior, useTabsCore } from './TabsCore.ts';
++import { panelContext, tabContext } from './utils.ts';
+ 
+ export type { TabsLayout, TabsVariant } from './tabs-like.ts';
+ export type { TabsLikeProps as TabsProperties } from './tabs-like.ts';
+@@ -65,44 +63,32 @@
+     useARIA(this, bar, withoutReferences);
+     useARIAReferences(this, [bar], [bar]);
+ 
+-    let tabs: readonly TabItem[] = [];
+-    let panels: readonly ControlledElement[] = [];
+-
+     // Pairs the tabs and the panels by their order, and shows the panel of
+     // each selected tab.
+     const pair = () => {
+-      tabs.forEach((tab, index) => {
+-        tabParts.get(tab)!.setPanel!(panels[index] ?? null);
++      tabs.get().forEach((tab, index) => {
++        tabs.giveTo(tab, { panel: panels.get()[index] });
+       });
+ 
+-      panels.forEach((panel, index) => {
+-        const tab = tabs[index];
+-        panelParts.get(panel)!.setTab(tab ?? null);
+-        toggleState(internals(panel), SHOWN_STATE, !!tab?.selected);
++      panels.get().forEach((panel, index) => {
++        const tab = tabs.get()[index];
++        panels.giveTo(panel, { tab, shown: tab?.selected });
+       });
+     };
+ 
+-    useTabsBehavior(this, bar, root.querySelector('.bar > slot')!, tabParts, {
+-      update(current) {
+-        tabs = current;
+-        pair();
+-      },
+-    });
++    const tabs = useTabsBehavior(
++      this,
++      bar,
++      root.querySelector('.bar > slot')!,
++      tabContext,
++      { update: pair },
++    );
+ 
+-    useChildren<PanelPart>(
++    const panels = useChildren(
+       this,
+       root.querySelector('slot[name="panel"]')!,
+-      panelParts,
+-      {
+-        leave(panel, part) {
+-          part.setTab(null);
+-          toggleState(internals(panel), SHOWN_STATE, false);
+-        },
+-        update(current) {
+-          panels = current;
+-          pair();
+-        },
+-      },
++      panelContext,
++      { update: pair },
+     );
+   }
+ }
+diff -ruN a/tabs/utils.ts b/tabs/utils.ts
+--- a/tabs/utils.ts	2026-12-21 15:22:19.749841248 +0000
++++ b/tabs/utils.ts	2026-12-21 15:22:19.779671428 +0000
+@@ -1,24 +1,22 @@
+-import type { Held } from '../core/utils/useChildren.ts';
++import type { ChildContext } from '../core/utils/useChildContext.ts';
+ 
+-/**
+- * What a tabs container reaches of its tab. The container joins the tab
+- * through it, as `useChildren` does, and the tab alone writes what it holds.
+- *
+- * @internal
+- */
+-export type TabPart = Held & {
++/** What a tabs container gives its tab. */
++export type TabValues = {
++  /** Whether the container's `variant` is secondary. */
++  secondary: boolean;
++  /** Whether the container's `layout` is scrollable. */
++  scrollable: boolean;
+   /**
+-   * Takes the tab's native element in or out of the tab order, as its
+-   * container's tab stop or not. A tab outside a container is in it.
++   * Whether the tab is its container's tab stop. A tab outside a container is
++   * in the tab order.
+    */
+-  setTabStop: (isTabStop: boolean) => void;
+-  /**
+-   * Gives the tab's button the panel that it controls, or none. Only an
+-   * `mx-tab` has it.
+-   */
+-  setPanel?: (panel: HTMLElement | null) => void;
+-  /** The container's callback for each change of the tab's `selected`. */
+-  onSelectedChange?: (() => void) | undefined;
++  tabStop: boolean;
++  /** The panel that the tab controls. Only an `mx-tab` takes it. */
++  panel: HTMLElement;
++};
++
++/** What a tabs container asks of its tab. */
++export type TabActions = Readonly<{
+   /** The box of the tab's native element, in the viewport. */
+   getBox: () => DOMRect;
+   /** The box of the tab's active indicator, in the viewport. */
+@@ -28,53 +26,35 @@
+    * indicator of the item that was selected before it.
+    */
+   moveIndicatorFrom: (from: DOMRect) => void;
+-};
++}>;
+ 
+-/**
+- * What an `mx-tabs` reaches of its panel.
+- *
+- * @internal
+- */
+-export type PanelPart = Held & {
+-  /** Gives the panel the tab that labels it, or none. */
+-  setTab: (tab: HTMLElement | null) => void;
++/** What an `mx-tabs` gives its panel. */
++export type PanelValues = {
++  /** The tab that labels the panel. */
++  tab: HTMLElement;
++  /** Whether that tab is selected. */
++  shown: boolean;
+ };
+ 
++export type TabContext = ChildContext<TabValues, TabActions>;
++
+ /**
+  * The `mx-tab` elements, which an `mx-tabs` finds its tabs by.
+  *
+  * @internal
+  */
+-export const tabParts: WeakMap<Element, TabPart> = new WeakMap<
+-  Element,
+-  TabPart
+->();
++export const tabContext: TabContext = new WeakMap();
+ 
+ /**
+  * The `mx-link-tab` elements, which an `mx-link-tabs` finds its tabs by.
+  *
+  * @internal
+  */
+-export const linkTabParts: WeakMap<Element, TabPart> = new WeakMap<
+-  Element,
+-  TabPart
+->();
++export const linkTabContext: TabContext = new WeakMap();
+ 
+ /**
+  * The `mx-tab-panel` elements, which an `mx-tabs` finds its panels by.
+  *
+  * @internal
+  */
+-export const panelParts: WeakMap<Element, PanelPart> = new WeakMap<
+-  Element,
+-  PanelPart
+->();
+-
+-/** The custom state of a tab in a container whose `variant` is secondary. */
+-export const SECONDARY_STATE = 'tabs-secondary';
+-
+-/** The custom state of a tab in a container whose `layout` is scrollable. */
+-export const SCROLLABLE_STATE = 'tabs-scrollable';
+-
+-/** The custom state of a panel whose tab is selected. */
+-export const SHOWN_STATE = 'tab-selected';
++export const panelContext: ChildContext<PanelValues> = new WeakMap();

@@ -4,17 +4,15 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
-import '../../src/button/link-button.ts';
-import '../../src/button/link-icon-button.ts';
-import '../../src/button/switch-button.ts';
-import '../../src/button/switch-icon-button.ts';
-import '../../src/fab/fab.ts';
-import '../../src/fab/link-fab.ts';
 import '../../src/menu/menu.ts';
 import '../../src/menu/menu-item.ts';
-import '../../src/navigation/navigation-item.ts';
-import '../../src/search/search-bar.ts';
 import { nextFrame } from '../browser.ts';
+import {
+  clickTargetOf,
+  PRESSABLE,
+  SELF_FOCUSED,
+  TEXT_FIELDS,
+} from '../focusable.fixtures.ts';
 import {
   anchorOf,
   boxOf,
@@ -553,48 +551,32 @@ describe('mx-tooltip listeners (T18, T21)', () => {
   });
 });
 
-describe('mx-tooltip around each native container (T22)', () => {
-  const ANCHORS = [
-    ['mx-button', '<mx-button>Label</mx-button>'],
-    ['mx-icon-button', ICON_BUTTON],
-    ['mx-link-button', '<mx-link-button href="#">Label</mx-link-button>'],
-    [
-      'mx-link-icon-button',
-      '<mx-link-icon-button href="#" aria-label="Open"><mx-icon>open_in_new</mx-icon></mx-link-icon-button>',
-    ],
-    ['mx-switch-button', '<mx-switch-button>Label</mx-switch-button>'],
-    [
-      'mx-switch-icon-button',
-      '<mx-switch-icon-button aria-label="Star"><mx-icon>star</mx-icon></mx-switch-icon-button>',
-    ],
-    ['mx-fab', '<mx-fab aria-label="Add"><mx-icon>add</mx-icon></mx-fab>'],
-    [
-      'mx-link-fab',
-      '<mx-link-fab href="#" aria-label="Add"><mx-icon>add</mx-icon></mx-link-fab>',
-    ],
-    [
-      'mx-navigation-item',
-      '<mx-navigation-item href="#"><mx-icon slot="icon">home</mx-icon>Home</mx-navigation-item>',
-    ],
-    ['mx-search-bar', '<mx-search-bar>Search</mx-search-bar>'],
-  ] as const;
+describe('mx-tooltip around each focusable element (T22, #902)', () => {
+  it.each([...SELF_FOCUSED, ...PRESSABLE, ...TEXT_FIELDS])(
+    'should show on a real Tab onto %s',
+    async (_, anchor) => {
+      const host = await createTooltip(anchor);
+      await tabOnto(host);
 
-  it.each(ANCHORS)('should show on a real Tab onto %s', async (_, anchor) => {
-    const host = await createTooltip(anchor);
-    await tabOnto(host);
+      expect(host.open).toBe(true);
+    },
+  );
 
-    expect(host.open).toBe(true);
-  });
-
-  it.each(ANCHORS)(
+  it.each([...SELF_FOCUSED, ...PRESSABLE])(
     'should not show on a real click on %s',
     async (_, anchor) => {
       fakeTimers();
       const host = await createTooltip(anchor);
-      await click(anchorOf(host));
+      const toggles: string[] = [];
+      popoverOf(host).addEventListener('beforetoggle', ({ newState }) => {
+        toggles.push(newState);
+      });
+      await click(clickTargetOf(anchorOf(host)));
       await hoverAway();
 
-      expect(host.open).toBe(false);
+      // The click's own light dismiss closes a tooltip that the press opened,
+      // so the row reads the toggles and not whether the tooltip is open.
+      expect(toggles).toEqual([]);
     },
   );
 });

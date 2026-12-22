@@ -25,7 +25,6 @@ import {
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import { Holder } from '../core/utils/Holder.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -76,6 +75,9 @@ const NavigationItemConstructor: Composed<
  *
  * @csspart impl - The native anchor.
  *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-navigation-item-selected-icon-variation - The selected icon's
  * `font-variation-settings`, `'FILL' 1` by default. Set it for an icon font
  * that has no fill axis.
@@ -96,7 +98,6 @@ export default class NavigationItem extends NavigationItemConstructor {
     useARIAReferences(this, [anchor], [anchor]);
     useLinkable(this, anchor);
     useFocusForwarding(this, anchor);
-    nativeElements.set(this, anchor);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);
 
     useAttributes(this, {

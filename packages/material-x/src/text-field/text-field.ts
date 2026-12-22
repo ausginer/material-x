@@ -68,6 +68,9 @@ export type {
  * @csspart support - Supporting text presenter container.
  * @csspart counter - Counter presenter container.
  *
+ * @cssstate focus-visible - The native input matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-text-field-container-height - Overrides field height.
  * @cssprop --md-text-field-input-line-height - Overrides input line height.
  * @cssprop --md-text-field-container-padding-inline - Overrides horizontal

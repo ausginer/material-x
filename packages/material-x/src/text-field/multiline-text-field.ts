@@ -60,6 +60,9 @@ export type {
  * @csspart support - Supporting text presenter container.
  * @csspart counter - Counter presenter container.
  *
+ * @cssstate focus-visible - The native textarea matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-text-field-container-height - Overrides field height. Above
  * the container height token, 56px, the label, the first line and the icons
  * stay where they are at that height, and the rest of the height is below

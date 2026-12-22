@@ -49,6 +49,9 @@ const FABConstructor: Composed<
  *
  * @csspart impl - Internal native button element.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-fab-container-height - Overrides container height.
  * @cssprop --md-fab-container-width - Overrides container width.
  * @cssprop --md-fab-icon-size - Overrides icon size.

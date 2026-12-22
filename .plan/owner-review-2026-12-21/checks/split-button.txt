@@ -1,0 +1,45 @@
+The split button probe, probes/split-button.browser.test.ts.txt, at 2174350cd, run
+from packages/material-x/tests/ in each engine on 2026-12-21, as shipped and with
+delegatesFocus set on its shadow root. "lead" and "tail" are its two buttons.
+
+== chromium
+root.delegatesFocus=false
+    focus()=mx-test-body
+    Tab=lead>tail>after
+    Shift+Tab=tail>lead>before
+    click lead=lead host:focus=true host:focus-visible=false
+    click tail=tail host:focus=true host:focus-visible=false
+root.delegatesFocus=true
+    focus()=lead
+    Tab=lead>tail>after
+    Shift+Tab=tail>lead>before
+    click lead=lead host:focus=true host:focus-visible=false
+    click tail=tail host:focus=true host:focus-visible=false
+
+== firefox
+root.delegatesFocus=false
+    focus()=mx-test-body
+    Tab=lead>tail>after
+    Shift+Tab=tail>lead>before
+    click lead=lead host:focus=true host:focus-visible=false
+    click tail=tail host:focus=true host:focus-visible=false
+root.delegatesFocus=true
+    focus()=mx-test-body
+    Tab=lead>tail>after
+    Shift+Tab=tail>lead>before
+    click lead=lead host:focus=true host:focus-visible=false
+    click tail=tail host:focus=true host:focus-visible=false
+
+== webkit
+root.delegatesFocus=false
+    focus()=mx-test-body
+    Tab=lead>tail>after
+    Shift+Tab=tail>lead>before
+    click lead=lead host:focus=true host:focus-visible=false
+    click tail=tail host:focus=true host:focus-visible=false
+root.delegatesFocus=true
+    focus()=lead
+    Tab=lead>tail>after
+    Shift+Tab=tail>lead>before
+    click lead=lead host:focus=true host:focus-visible=false
+    click tail=tail host:focus=true host:focus-visible=false

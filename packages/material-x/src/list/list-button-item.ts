@@ -55,6 +55,9 @@ const ListButtonItemConstructor: Composed<
  *
  * @csspart impl - Internal native button element.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the item is activated, with the item as its
  *   target, or the element of `lead`, `trail` or the label that the user
  *   pressed. A `click` on an element of `actions` bubbles through the item too,

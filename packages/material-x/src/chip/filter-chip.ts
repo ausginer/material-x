@@ -59,6 +59,9 @@ const FilterChipConstructor: Composed<
  * @csspart impl - The native toggle button: the chip's box and its focus
  * target.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the chip is activated. A disabled chip fires none.
  *   A `click` aimed at the element itself, such as the page's `click()`, is
  *   replaced unless a listener has cancelled it, so a capture listener above

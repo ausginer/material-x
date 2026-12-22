@@ -12,7 +12,6 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -52,6 +51,9 @@ const SearchBarConstructor: Composed<
  *
  * @csspart impl - The native button element.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the bar is activated.
  */
 @withParts($ripple)
@@ -68,7 +70,6 @@ export default class SearchBar extends SearchBarConstructor {
     const resolveReferences = useARIAReferences(this, [target], [target]);
     target.addEventListener('focus', resolveReferences);
     useFocusForwarding(this, target);
-    nativeElements.set(this, target);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }

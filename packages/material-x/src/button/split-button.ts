@@ -14,13 +14,15 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
+import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
 import '../icon/icon.ts';
 import './button.ts';
 import {
   ButtonLike,
-  type ButtonLikeTraits,
   type ButtonCoreProps,
+  type ButtonCoreTraits,
   type ButtonSharedCSSProperties,
 } from './ButtonCore.ts';
 import './icon-button.ts';
@@ -42,7 +44,7 @@ export type SplitButtonCSSProperties = ButtonSharedCSSProperties;
 
 const SplitButtonConstructor: Composed<
   ControlledElementConstructor,
-  [...ButtonLikeTraits, typeof SplitButtonLike]
+  [...ButtonCoreTraits, typeof SplitButtonLike]
 > = compose(ControlledElement);
 
 /**
@@ -74,6 +76,9 @@ const SplitButtonConstructor: Composed<
  * @csspart leading-impl - Re-exported leading internal control part.
  * @csspart trailing-impl - Re-exported trailing internal control part.
  *
+ * @cssstate focus-visible - One of the two buttons has a visible focus. The
+ * element itself never matches `:focus-visible`.
+ *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
  * @cssprop --md-button-trailing-space - Overrides end padding.
@@ -89,7 +94,12 @@ export default class SplitButton extends SplitButtonConstructor {
 
   constructor() {
     super();
+    // The root doesn't delegate focus. If it did, a click beside the two buttons
+    // or between them would focus the leading one in Chromium and WebKit.
     const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
+
+    useFocusVisible(this, root);
+    useFocusForwarding(this, root.querySelector('mx-button')!);
 
     const trailing = root.querySelector('mx-icon-button')!;
 

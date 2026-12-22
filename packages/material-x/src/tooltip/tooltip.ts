@@ -40,10 +40,9 @@ export type TooltipCSSProperties = EmptyObject;
  * other. An engine without `popover="hint"`, such as Safari before 27.3,
  * leaves the others open and doesn't close one on Escape or a press outside.
  *
- * An anchor shows the tooltip on focus when it takes focus itself, as a
- * `<button>` does, or is one of this package's buttons, FABs, navigation items
- * or search bars. Another anchor, such as `mx-split-button` or an element of
- * `display: contents`, shows it on hover and a long press only.
+ * Every focusable element of this package, and every other anchor that takes
+ * focus itself, as a `<button>` does, shows the tooltip on focus. A page's own
+ * element of `display: contents` shows it on hover and a long press only.
  *
  * The anchor's `ariaDescribedByElements` is the slotted text, so a screen
  * reader reads the text with the anchor, while the tooltip is closed too. An

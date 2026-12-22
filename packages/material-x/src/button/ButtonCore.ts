@@ -137,9 +137,6 @@ export function useButtonCore(
  * target's `tabindex`. The button is in the tab order again when it leaves
  * that parent.
  *
- * The `focus-visible` custom state follows the target's `:focus-visible`,
- * which the host never matches, so that a group's styles can read it.
- *
  * The button's press moves the target's `--_press`, because the host has no
  * box (`repo:RD-156`, `repo:RD-168` property 2). It ends when the button is
  * disabled, and the group that holds the button takes it through the button's
@@ -205,16 +202,4 @@ export function useButtonBehavior(
     setTabStop,
     onGroupValue,
   );
-
-  // After a pointer press, a key can make the focused control match
-  // `:focus-visible` without a `focusin`. In a `keydown`, the control already
-  // matches as the key makes it, and a listener of the host's ancestors runs
-  // after this one.
-  const updateFocusVisible = () => {
-    toggleState(innards, 'focus-visible', target.matches(':focus-visible'));
-  };
-
-  host.addEventListener('focusin', updateFocusVisible);
-  host.addEventListener('focusout', updateFocusVisible);
-  host.addEventListener('keydown', updateFocusVisible);
 }

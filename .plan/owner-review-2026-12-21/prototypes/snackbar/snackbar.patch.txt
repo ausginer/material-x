@@ -1,0 +1,30 @@
+diff --git a/packages/material-x/src/snackbar/snackbar.ts b/packages/material-x/src/snackbar/snackbar.ts
+index f888097bf..f9d111550 100644
+--- a/packages/material-x/src/snackbar/snackbar.ts
++++ b/packages/material-x/src/snackbar/snackbar.ts
+@@ -96,14 +96,13 @@ export default class Snackbar extends SnackbarConstructor {
+     super();
+     const root = useCore(this, [template], { role: 'status' }, [styles]);
+ 
+-    const popover = root.querySelector<HTMLElement>('.host')!;
+-    this.#popover = popover;
++    this.#popover = root.querySelector<HTMLElement>('.host')!;
+ 
+     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+ 
+     // Focus that moves inside the snackbar keeps the element that it
+     // came from (`repo:RD-152` property 14).
+-    popover.addEventListener('focusin', (event) => {
++    this.#popover.addEventListener('focusin', (event) => {
+       const from = event.relatedTarget;
+ 
+       if (!(from instanceof Node && this.contains(from))) {
+@@ -112,7 +111,7 @@ export default class Snackbar extends SnackbarConstructor {
+       }
+     });
+     // A modal dialog that holds the snackbar stays open.
+-    popover.addEventListener('keydown', (event) => {
++    this.#popover.addEventListener('keydown', (event) => {
+       if (event.key === 'Escape') {
+         event.preventDefault();
+         this.close();
