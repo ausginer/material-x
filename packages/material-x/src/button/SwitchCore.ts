@@ -43,9 +43,10 @@ export type SwitchCore = InstanceType<
  * Attaches a switch button's behavior to its target, a `<button role="switch">`,
  * and to its `.ripple` element, both of which the component finds in the root
  * that `useButtonCore` gives it. The switch is controlled: activation dispatches `input` and `change` and changes no state.
- * The `checked` custom state, the form value and the button's own
- * `aria-checked` follow the host's `checked` only. A host's `aria-checked`
- * comes before the own one.
+ * The `checked` custom state and the button's own `aria-checked` follow the
+ * host's `checked` only. A host's `aria-checked` comes before the own one. The
+ * form value follows the host's `checked` and `value`: it is `value`, or `on`
+ * without one, while the switch is checked, and there is none while it isn't.
  */
 export function useSwitchBehavior(
   host: SwitchCore,

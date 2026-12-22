@@ -69,18 +69,20 @@ export default class ListButtonItem extends ListButtonItemConstructor {
     super();
     const root = useInteractiveListItemCore(this, template);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
+    const actions = root.querySelector<HTMLSlotElement>('.actions')!;
     useListItemBehavior(
       this,
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
       root.querySelector<HTMLSlotElement>('.trail')!,
-      root.querySelector<HTMLSlotElement>('.actions')!,
+      actions,
       root.querySelectorAll('slot'),
     );
     useInteractiveListItemBehavior(
       this,
       target,
       root.querySelector<HTMLElement>('.ripple')!,
+      actions,
       'true',
     );
   }
