@@ -1,0 +1,27 @@
+chromium focus by script: open=false focus=field text=
+chromium press on the field: open=true focus=field text=
+chromium typing: open=true focus=field text=08
+chromium second press on the field: open=true focus=field text=08
+chromium Escape in the field: open=false focus=field text=08
+chromium press on the button: open=true focus=day text=08
+chromium press on a day: open=false focus=day text=08
+chromium second press on the button: open=false focus=open text=08
+chromium press outside: open=false focus=out text=08
+firefox focus by script: open=false focus=field text=
+firefox press on the field: open=true focus=field text=
+firefox typing: open=true focus=field text=08
+firefox second press on the field: open=true focus=field text=08
+firefox Escape in the field: open=false focus=field text=08
+firefox press on the button: open=true focus=day text=08
+firefox press on a day: open=false focus=open text=08
+firefox second press on the button: open=false focus=open text=08
+firefox press outside: open=false focus=out text=08
+webkit focus by script: open=false focus=field text=
+webkit press on the field: open=true focus=field text=
+webkit typing: open=true focus=field text=08
+webkit second press on the field: open=true focus=field text=08
+webkit Escape in the field: open=false focus=field text=08
+webkit press on the button: open=true focus=day text=08
+webkit press on a day: open=false focus=open text=08
+webkit second press on the button: open=false focus=open text=08
+webkit press outside: open=false focus=out text=08

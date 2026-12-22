@@ -1,0 +1,108 @@
+== chromium 158.0.8127.18
+temporal: object
+now: 2026-12-22
+dayOfWeek: 7
+overflow: 2025-02-28
+invalid: throws RangeError: Temporal error: Parsed day value not in a valid range.
+rejectParts: throws RangeError: Temporal error: day value is not in a valid range.
+dateTimeString: 2025-08-17
+compare: -1
+localeString: Sun, Aug 17
+numeric en-US: month:08|literal:/|day:17|literal:/|year:2025
+numeric en-GB: day:17|literal:/|month:08|literal:/|year:2025
+numeric de: day:17|literal:.|month:08|literal:.|year:2025
+numeric ja: year:2025|literal:/|month:08|literal:/|day:17
+numeric fr-CA: year:2025|literal:-|month:08|literal:-|day:17
+numeric fa-IR: year:۱۴۰۴|literal:/|month:۰۵|literal:/|day:۲۶
+numeric ar-SA: day:١٧|literal:‏/|month:٠٨|literal:‏/|year:٢٠٢٥
+numeric th-TH: day:17|literal:/|month:08|literal:/|year:2568
+numeric he: day:17|literal:.|month:08|literal:.|year:2025
+defaultCalendars: persian,gregory,buddhist
+formatRange: Aug 17 – 23
+monthYear: August 2025
+monthNamesUk: серпень / серпень 2025 р.
+narrowWeekday: S,Sun,Sunday
+calendar persian: 1404-5-26 months:12 days:31 2025-08-17[u-ca=persian]
+calendar islamic-umalqura: 1447-2-23 months:12 days:29 2025-08-17[u-ca=islamic-umalqura]
+calendar buddhist: 2568-8-17 months:12 days:31 2025-08-17[u-ca=buddhist]
+calendar hebrew: 5785-11-23 months:12 days:30 2025-08-17[u-ca=hebrew]
+persianParts: day:۲۶
+weekInfo en-US: {"firstDay":7,"weekend":[6,7]}
+weekInfo en-GB: {"firstDay":1,"weekend":[6,7]}
+weekInfo de: {"firstDay":1,"weekend":[6,7]}
+weekInfo ar-EG: {"firstDay":6,"weekend":[5,6]}
+weekInfo fa-IR: {"firstDay":6,"weekend":[5]}
+dir: {"direction":"rtl"}
+monthMs: 0.456
+== firefox 159.0
+temporal: object
+now: 2026-12-22
+dayOfWeek: 7
+overflow: 2025-02-28
+invalid: throws RangeError: date value "day" not in 1..28: 30
+rejectParts: throws RangeError: date value "day" not in 1..28: 30
+dateTimeString: 2025-08-17
+compare: -1
+localeString: Sun, Aug 17
+numeric en-US: month:08|literal:/|day:17|literal:/|year:2025
+numeric en-GB: day:17|literal:/|month:08|literal:/|year:2025
+numeric de: day:17|literal:.|month:08|literal:.|year:2025
+numeric ja: year:2025|literal:/|month:08|literal:/|day:17
+numeric fr-CA: year:2025|literal:-|month:08|literal:-|day:17
+numeric fa-IR: year:۱۴۰۴|literal:/|month:۰۵|literal:/|day:۲۶
+numeric ar-SA: day:١٧|literal:‏/|month:٠٨|literal:‏/|year:٢٠٢٥
+numeric th-TH: day:17|literal:/|month:08|literal:/|year:2568
+numeric he: day:17|literal:.|month:08|literal:.|year:2025
+defaultCalendars: persian,gregory,buddhist
+formatRange: Aug 17 – 23
+monthYear: August 2025
+monthNamesUk: серпень / серпень 2025 р.
+narrowWeekday: S,Sun,Sunday
+calendar persian: 1404-5-26 months:12 days:31 2025-08-17[u-ca=persian]
+calendar islamic-umalqura: 1447-2-23 months:12 days:29 2025-08-17[u-ca=islamic-umalqura]
+calendar buddhist: 2568-8-17 months:12 days:31 2025-08-17[u-ca=buddhist]
+calendar hebrew: 5785-11-23 months:12 days:30 2025-08-17[u-ca=hebrew]
+persianParts: day:۲۶
+weekInfo en-US: {"firstDay":7,"weekend":[6,7]}
+weekInfo en-GB: {"firstDay":1,"weekend":[6,7]}
+weekInfo de: {"firstDay":1,"weekend":[6,7]}
+weekInfo ar-EG: {"firstDay":6,"weekend":[5,6]}
+weekInfo fa-IR: {"firstDay":6,"weekend":[5]}
+dir: {"direction":"rtl"}
+monthMs: 0.110
+== webkit 27.2
+temporal: object
+now: 2026-12-22
+dayOfWeek: 7
+overflow: 2025-02-28
+invalid: throws RangeError: invalid date string
+rejectParts: throws RangeError: date time is out of range of ECMAScript representation
+dateTimeString: 2025-08-17
+compare: -1
+localeString: Sun, Aug 17
+numeric en-US: month:08|literal:/|day:17|literal:/|year:2025
+numeric en-GB: day:17|literal:/|month:08|literal:/|year:2025
+numeric de: day:17|literal:.|month:08|literal:.|year:2025
+numeric ja: year:2025|literal:/|month:08|literal:/|day:17
+numeric fr-CA: year:2025|literal:-|month:08|literal:-|day:17
+numeric fa-IR: year:۱۴۰۴|literal:/|month:۰۵|literal:/|day:۲۶
+numeric ar-SA: day:١٧|literal:‏/|month:٠٨|literal:‏/|year:٢٠٢٥
+numeric th-TH: day:17|literal:/|month:08|literal:/|year:2568
+numeric he: day:17|literal:.|month:08|literal:.|year:2025
+defaultCalendars: persian,gregory,buddhist
+formatRange: Aug 17 – 23
+monthYear: August 2025
+monthNamesUk: серпень / серпень 2025 р.
+narrowWeekday: S,Sun,Sunday
+calendar persian: 1404-5-26 months:12 days:31 2025-08-17[u-ca=persian]
+calendar islamic-umalqura: 1447-2-23 months:12 days:29 2025-08-17[u-ca=islamic-umalqura]
+calendar buddhist: 2568-8-17 months:12 days:31 2025-08-17[u-ca=buddhist]
+calendar hebrew: 5785-11-23 months:12 days:30 2025-08-17[u-ca=hebrew]
+persianParts: day:۲۶
+weekInfo en-US: {"firstDay":7,"weekend":[6,7]}
+weekInfo en-GB: {"firstDay":1,"weekend":[6,7]}
+weekInfo de: {"firstDay":1,"weekend":[6,7]}
+weekInfo ar-EG: {"firstDay":6,"weekend":[5,6]}
+weekInfo fa-IR: {"firstDay":6,"weekend":[5]}
+dir: {"direction":"rtl"}
+monthMs: 0.060

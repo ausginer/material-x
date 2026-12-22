@@ -1,0 +1,45 @@
+chromium x ltr first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+chromium x ltr smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":30}
+chromium x ltr jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+chromium x ltr wheel: {"pos":801,"shown":"801","blank":0,"frames":23}
+chromium x ltr 5 quick steps from 900: {"pos":902,"shown":"902","blank":0,"frames":25}
+chromium x rtl first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+chromium x rtl smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":31}
+chromium x rtl jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+chromium x rtl wheel: {"pos":801,"shown":"801","blank":0,"frames":23}
+chromium x rtl 5 quick steps from 900: {"pos":902,"shown":"902","blank":0,"frames":25}
+chromium y ltr first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+chromium y ltr smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":31}
+chromium y ltr jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+chromium y ltr wheel: {"pos":802.57,"shown":"803","blank":0,"frames":13}
+chromium y ltr 5 quick steps from 900: {"pos":905,"shown":"905","blank":0,"frames":51}
+firefox x ltr first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+firefox x ltr smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":43}
+firefox x ltr jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+firefox x ltr wheel: {"pos":801,"shown":"801","blank":0,"frames":13}
+firefox x ltr 5 quick steps from 900: {"pos":902,"shown":"902","blank":0,"frames":36}
+firefox x rtl first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+firefox x rtl smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":43}
+firefox x rtl jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+firefox x rtl wheel: {"pos":801,"shown":"801","blank":0,"frames":13}
+firefox x rtl 5 quick steps from 900: {"pos":902,"shown":"902","blank":0,"frames":35}
+firefox y ltr first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+firefox y ltr smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":43}
+firefox y ltr jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+firefox y ltr wheel: {"pos":802.57,"shown":"803","blank":0,"frames":14}
+firefox y ltr 5 quick steps from 900: {"pos":905,"shown":"905","blank":0,"frames":42}
+webkit x ltr first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+webkit x ltr smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":24}
+webkit x ltr jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+webkit x ltr wheel: {"pos":801,"shown":"801","blank":0,"frames":24}
+webkit x ltr 5 quick steps from 900: {"pos":902,"shown":"902","blank":0,"frames":19}
+webkit x rtl first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+webkit x rtl smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":24}
+webkit x rtl jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+webkit x rtl wheel: {"pos":801,"shown":"801","blank":0,"frames":24}
+webkit x rtl 5 quick steps from 900: {"pos":903,"shown":"903","blank":0,"frames":21}
+webkit y ltr first: {"pos":1500,"shown":"1500","blank":0,"frames":13}
+webkit y ltr smooth +1: {"pos":1501,"shown":"1501","blank":0,"frames":24}
+webkit y ltr jump 800: {"pos":800,"shown":"800","blank":0,"frames":13}
+webkit y ltr wheel: {"pos":802.57,"shown":"803","blank":0,"frames":24}
+webkit y ltr 5 quick steps from 900: {"pos":905,"shown":"905","blank":0,"frames":21}

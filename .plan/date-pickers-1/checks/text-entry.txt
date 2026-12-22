@@ -1,0 +1,31 @@
+en-US "08/17/2025" -> 2025-08-17
+en-US "8-17-2025" -> 2025-08-17
+en-US "8 17 2025" -> 2025-08-17
+en-US "8.17.2025" -> 2025-08-17
+en-US "08172323" -> 2323-08-17
+en-US "2025-08-17" -> 2025-08-17
+en-US "17/08/2025" -> null
+en-US "02/30/2025" -> null
+en-US "8/17/25" -> null
+en-US "tomorrow" -> null
+en-GB "17/08/2025" -> 2025-08-17
+de "17082025" -> 2025-08-17
+ja "2025/8/17" -> 2025-08-17
+fa-IR "۱۴۰۴/۰۵/۲۶" -> 2025-08-17
+fa-IR "1404/5/26" -> 2025-08-17
+ar-EG "١٧/٠٨/٢٠٢٥" -> 2025-08-17
+th-TH "17/08/2568" -> 2025-08-17
+he-u-ca-hebrew hebrew numeric=false day:23|literal: ב|month:אב|literal: |year:5785
+ja-u-ca-japanese japanese numeric=false era:R|year:7|literal:/|month:08|literal:/|day:17
+zh-u-ca-chinese chinese numeric=false month:闰六月|day:24|literal:日
+ar-SA-u-ca-islamic-umalqura islamic-umalqura numeric=false day:٢٣|literal:‏/|month:٠٢|literal:‏/|year:١٤٤٧|literal: |era:هـ
+am-u-ca-ethiopic ethiopic numeric=true day:11|literal:/|month:12|literal:/|year:2017
+fa persian numeric=true year:۱۴۰۴|literal:/|month:۰۵|literal:/|day:۲۶
+th buddhist numeric=true day:17|literal:/|month:08|literal:/|year:2568
+gregory: rows<=6 monthsInYear=12 daysInMonth=28,29,30,31
+persian: rows<=6 monthsInYear=12 daysInMonth=29,30,31
+hebrew: rows<=6 monthsInYear=12,13 daysInMonth=29,30
+islamic-umalqura: rows<=6 monthsInYear=12 daysInMonth=29,30
+ethiopic: rows<=6 monthsInYear=13 daysInMonth=5,6,30
+chinese: rows<=6 monthsInYear=12,13 daysInMonth=29,30
+japanese: rows<=6 monthsInYear=12 daysInMonth=28,29,30,31
