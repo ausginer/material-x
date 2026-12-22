@@ -1,0 +1,12 @@
+
+import {createRequire} from 'node:module';
+import http from 'node:http'; import {readFile,stat} from 'node:fs/promises'; import path from 'node:path';
+const require=createRequire('/workspaces/worktrees/k/packages/site/package.json');
+const {chromium}=require('playwright');
+const DIST='/workspaces/worktrees/k/packages/site/dist';
+const [,, name, widths='360,412,599,600,840,1000,1280,1600', scheme='light']=process.argv;
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.md':'text/markdown'};
+const srv=http.createServer(async(q,r)=>{let p=path.join(DIST,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/^\/material-x/,''));try{if((await stat(p)).isDirectory())p+='/index.html';const b=await readFile(p);r.writeHead(200,{'content-type':types[path.extname(p)]??'text/plain'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(0);
+
+const port=srv.address().port;const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});await p.goto('http://localhost:'+port+'/material-x/spec/components/navigation-rail/');await p.waitForTimeout(700);
+console.log(JSON.stringify(await p.evaluate(async()=>{const s=document.createElement('style');s.textContent='mx-docked-toolbar > .key{margin-inline:auto}';document.head.append(s);const d=document.createElement('div');d.style.cssText='position:fixed;inset:0 0 auto;z-index:99';d.innerHTML='<mx-docked-toolbar>'+[1,2,3,4].map(i=>'<mx-link-icon-button href="#" '+(i===2?'class="key"':'')+' aria-label="'+i+'"><mx-icon>x</mx-icon></mx-link-icon-button>').join('')+'</mx-docked-toolbar>';document.body.append(d);await new Promise(r=>setTimeout(r,300));const read=()=>[...d.querySelectorAll('mx-link-icon-button')].map(e=>Math.round(e.shadowRoot.querySelector('.host').getBoundingClientRect().x));const withKey=read();s.remove();return{display:getComputedStyle(d.querySelector('.key')).display,withKey,without:read()}})));await b.close();srv.close();

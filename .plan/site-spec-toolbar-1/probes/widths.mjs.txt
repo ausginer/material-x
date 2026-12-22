@@ -1,0 +1,18 @@
+
+import {createRequire} from 'node:module';
+import http from 'node:http'; import {readFile,stat} from 'node:fs/promises'; import path from 'node:path';
+const require=createRequire('/workspaces/worktrees/k/packages/site/package.json');
+const {chromium}=require('playwright');
+const DIST='/workspaces/worktrees/k/packages/site/dist';
+const [,, name, widths='360,412,599,600,840,1000,1280,1600', scheme='light']=process.argv;
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.md':'text/markdown'};
+const srv=http.createServer(async(q,r)=>{let p=path.join(DIST,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/^\/material-x/,''));try{if((await stat(p)).isDirectory())p+='/index.html';const b=await readFile(p);r.writeHead(200,{'content-type':types[path.extname(p)]??'text/plain'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(0);
+const port=srv.address().port;const b=await chromium.launch();
+for(const w of widths.split(',').map(Number)){
+ const c=await b.newContext({viewport:{width:w,height:900},colorScheme:scheme});await c.route('**/*',x=>new URL(x.request().url()).port==port?x.continue():x.abort());
+ const p=await c.newPage();await p.goto('http://localhost:'+port+'/material-x/spec/components/navigation-rail/');await p.waitForTimeout(700);
+ const r=await p.evaluate(()=>{const box=e=>{let t=e;while(getComputedStyle(t).display==='contents'&&t.shadowRoot)t=t.shadowRoot.querySelector('.host');const q=t.getBoundingClientRect();return e.localName.replace('mx-','')+' '+[q.x,q.y,q.width,q.height].map(v=>Math.round(v*10)/10).join(' ')};const t=document.querySelector('.spec-toolbar');return{toolbar:box(t),items:[...t.children].map(box),members:[...t.querySelectorAll('mx-switch-button')].map(box),article:box(document.querySelector('.spec-body')),over:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+ console.log(w,JSON.stringify(r));
+ await p.screenshot({path:'/tmp/claude-1000/s/300978601309/scratchpad/'+name+'-'+w+'.png',clip:{x:0,y:0,width:w,height:Math.min(900,560)}});
+ await c.close()}
+await b.close();srv.close();

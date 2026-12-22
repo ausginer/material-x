@@ -178,17 +178,14 @@
     min-block-size: var(--_docked-container-min-height);
     /*
      * Two thirds of the window, or the room below the view's top where that is
-     * less. The division is outside `min()`, because two thirds of the window
-     * can be rounded down inside it. The percentage is of the window, and a CSS
-     * `zoom` doesn't multiply it, as it does `dvh`.
+     * less. The percentage is of the window, and a CSS `zoom` doesn't multiply
+     * it, as it does `dvh`. The division is of the percentage alone, because
+     * Safari 27.2 multiplies a number that is left in a calculation by the
+     * zoom.
      */
-    max-block-size: calc(
-      min(
-          200%,
-          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
-            3
-        ) /
-        3
+    max-block-size: min(
+      200% / 3,
+      100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))
     );
   }
 

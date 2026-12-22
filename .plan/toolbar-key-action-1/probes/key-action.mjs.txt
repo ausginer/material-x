@@ -1,0 +1,81 @@
+// Reads the boxes of five items of an mx-docked-toolbar in a 1280px window,
+// with the key-action example of docked-toolbar.mdx, for #912. Run it as a
+// module at the repository's root, after a build of core and material-x:
+//   cp <this file> key-action.probe.mjs && node key-action.probe.mjs
+import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { chromium, firefox, webkit } from 'playwright';
+import { rolldown } from 'rolldown';
+
+const MDX = 'packages/material-x/src/toolbar/docked-toolbar.mdx';
+const snippetOf = (text) =>
+  /export const keyActionSnippet = `([^`]*)`/.exec(text)[1];
+const RULES = {
+  none: '',
+  before: snippetOf(
+    execFileSync('git', ['show', `7183c64d7:${MDX}`], { encoding: 'utf8' }),
+  ),
+  after: snippetOf(await readFile(MDX, 'utf8')),
+};
+
+const ENTRY = '\0entry';
+const bundle = await rolldown({
+  input: ENTRY,
+  plugins: [
+    {
+      name: 'entry',
+      resolveId: (id) => (id === ENTRY ? id : null),
+      load: (id) =>
+        id === ENTRY
+          ? ['toolbar/docked-toolbar', 'button/button', 'button/icon-button', 'icon/icon']
+              .map((m) => `import '${process.cwd()}/packages/material-x/${m}.js';`)
+              .join('\n')
+          : null,
+    },
+  ],
+});
+const { output } = await bundle.generate({ format: 'esm' });
+
+const item = (i, key) =>
+  key === 'mx-button' && i === 3
+    ? '<mx-button class="key">Reply</mx-button>'
+    : `<mx-icon-button ${i === 3 ? 'class="key"' : ''} aria-label="${i}"><mx-icon>x</mx-icon></mx-icon-button>`;
+
+for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await engine.launch();
+  console.log(`== ${name} ${browser.version()}`);
+  for (const key of ['mx-icon-button', 'mx-button']) {
+    for (const arrangement of ['spaced', 'centered']) {
+      for (const [rule, css] of Object.entries(RULES)) {
+        for (const dir of rule === 'after' ? ['ltr', 'rtl'] : ['ltr']) {
+          const page = await browser.newPage({
+            viewport: { width: 1280, height: 720 },
+          });
+          await page.setContent(
+            `<!doctype html><html dir="${dir}"><style>body{margin:0}${css}</style><mx-docked-toolbar aria-label="Actions" arrangement="${arrangement}">${[1, 2, 3, 4, 5].map((i) => item(i, key)).join('')}</mx-docked-toolbar>`,
+          );
+          await page.addScriptTag({ type: 'module', content: output[0].code });
+          await page.waitForFunction(() =>
+            document.querySelector('mx-docked-toolbar').matches(':defined'),
+          );
+          await page.waitForTimeout(300);
+          const boxes = await page.evaluate(() =>
+            [...document.querySelector('mx-docked-toolbar').children].map((e) => {
+              const r = e.shadowRoot
+                .querySelector('[part=impl]')
+                .getBoundingClientRect();
+              return [r.x + r.width / 2, r.width].map(
+                (n) => Math.round(n * 100) / 100,
+              );
+            }),
+          );
+          console.log(
+            `key ${key}, ${arrangement}, ${rule}, ${dir}: centres ${boxes.map((b) => b[0]).join(' ')} | widths ${boxes.map((b) => b[1]).join(' ')}`,
+          );
+          await page.close();
+        }
+      }
+    }
+  }
+  await browser.close();
+}

@@ -1,0 +1,443 @@
+node .plan/reviews/fab-label-1/probes/names.ts packages chromium, run from packages/material-x at a66b797a4, 2026-12-21.
+
+# chromium 158.0.8127.18
+
+## built, 86 FABs
+  mx-fab, text, none                             {"role":"button","name":"Create"}
+  mx-fab, text, absent                           {"role":"button","name":"Create"}
+  mx-fab, text, closed                           {"role":"button","name":"Create"}
+  mx-fab, text, open                             {"role":"button","name":"Create"}
+  mx-fab, text, open, then none                  {"role":"button","name":"Create"}
+  mx-fab, text, closed, then absent              {"role":"button","name":"Create"}
+  mx-fab, element, none                          {"role":"button","name":"Create"}
+  mx-fab, element, absent                        {"role":"button","name":"Create"}
+  mx-fab, element, closed                        {"role":"button","name":"Create"}
+  mx-fab, element, open                          {"role":"button","name":"Create"}
+  mx-fab, element, open, then none               {"role":"button","name":"Create"}
+  mx-fab, element, closed, then absent           {"role":"button","name":"Create"}
+  mx-fab, two elements, none                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, absent                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, closed                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, open                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, open, then none          {"role":"button","name":"Create file"}
+  mx-fab, two elements, closed, then absent      {"role":"button","name":"Create file"}
+  mx-fab, two words, none                        {"role":"button","name":"Get started"}
+  mx-fab, two words, absent                      {"role":"button","name":"Get started"}
+  mx-fab, two words, closed                      {"role":"button","name":"Get started"}
+  mx-fab, two words, open                        {"role":"button","name":"Get started"}
+  mx-fab, two words, open, then none             {"role":"button","name":"Get started"}
+  mx-fab, two words, closed, then absent         {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, none          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, absent        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, closed        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open, then none {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, closed, then absent {"role":"button","name":"Get started"}
+  mx-fab, text and an element, none              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, absent            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, closed            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open, then none   {"role":"button","name":"Create file"}
+  mx-fab, text and an element, closed, then absent {"role":"button","name":"Create file"}
+  mx-fab, two lines of markup, none              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, absent            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open, then none   {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed, then absent {"role":"button","name":"Start a new message"}
+  mx-link-fab, text, none                        {"role":"link","name":"Create"}
+  mx-link-fab, text, absent                      {"role":"link","name":"Create"}
+  mx-link-fab, text, closed                      {"role":"link","name":"Create"}
+  mx-link-fab, text, open                        {"role":"link","name":"Create"}
+  mx-link-fab, text, open, then none             {"role":"link","name":"Create"}
+  mx-link-fab, text, closed, then absent         {"role":"link","name":"Create"}
+  mx-link-fab, element, none                     {"role":"link","name":"Create"}
+  mx-link-fab, element, absent                   {"role":"link","name":"Create"}
+  mx-link-fab, element, closed                   {"role":"link","name":"Create"}
+  mx-link-fab, element, open                     {"role":"link","name":"Create"}
+  mx-link-fab, element, open, then none          {"role":"link","name":"Create"}
+  mx-link-fab, element, closed, then absent      {"role":"link","name":"Create"}
+  mx-link-fab, two elements, none                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, absent              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, closed              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open, then none     {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, closed, then absent {"role":"link","name":"Create file"}
+  mx-link-fab, two words, none                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, absent                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open, then none        {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed, then absent    {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, none     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, absent   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, closed   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open, then none {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, closed, then absent {"role":"link","name":"Get started"}
+  mx-link-fab, text and an element, none         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, absent       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, closed       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open, then none {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, closed, then absent {"role":"link","name":"Create file"}
+  mx-link-fab, two lines of markup, none         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, absent       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open, then none {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed, then absent {"role":"link","name":"Start a new message"}
+  mx-fab, aria-label and text, none              {"role":"button","name":"Add"}
+  mx-fab, no label (control)                     {"role":"button","name":""}
+
+## display, 86 FABs
+  mx-fab, text, none                             {"role":"button","name":"Create"}
+  mx-fab, text, absent                           {"role":"button","name":"Create"}
+  mx-fab, text, closed                           {"role":"button","name":"Create"}
+  mx-fab, text, open                             {"role":"button","name":"Create"}
+  mx-fab, text, open, then none                  {"role":"button","name":"Create"}
+  mx-fab, text, closed, then absent              {"role":"button","name":"Create"}
+  mx-fab, element, none                          {"role":"button","name":""}
+  mx-fab, element, absent                        {"role":"button","name":""}
+  mx-fab, element, closed                        {"role":"button","name":"Create"}
+  mx-fab, element, open                          {"role":"button","name":"Create"}
+  mx-fab, element, open, then none               {"role":"button","name":""}
+  mx-fab, element, closed, then absent           {"role":"button","name":""}
+  mx-fab, two elements, none                     {"role":"button","name":""}
+  mx-fab, two elements, absent                   {"role":"button","name":""}
+  mx-fab, two elements, closed                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, open                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, open, then none          {"role":"button","name":""}
+  mx-fab, two elements, closed, then absent      {"role":"button","name":""}
+  mx-fab, two words, none                        {"role":"button","name":"Get started"}
+  mx-fab, two words, absent                      {"role":"button","name":"Get started"}
+  mx-fab, two words, closed                      {"role":"button","name":"Get started"}
+  mx-fab, two words, open                        {"role":"button","name":"Get started"}
+  mx-fab, two words, open, then none             {"role":"button","name":"Get started"}
+  mx-fab, two words, closed, then absent         {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, none          {"role":"button","name":""}
+  mx-fab, an element of two words, absent        {"role":"button","name":""}
+  mx-fab, an element of two words, closed        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open, then none {"role":"button","name":""}
+  mx-fab, an element of two words, closed, then absent {"role":"button","name":""}
+  mx-fab, text and an element, none              {"role":"button","name":"Create "}
+  mx-fab, text and an element, absent            {"role":"button","name":"Create "}
+  mx-fab, text and an element, closed            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open, then none   {"role":"button","name":"Create "}
+  mx-fab, text and an element, closed, then absent {"role":"button","name":"Create "}
+  mx-fab, two lines of markup, none              {"role":"button","name":" Start a new message "}
+  mx-fab, two lines of markup, absent            {"role":"button","name":" Start a new message "}
+  mx-fab, two lines of markup, closed            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open, then none   {"role":"button","name":" Start a new message "}
+  mx-fab, two lines of markup, closed, then absent {"role":"button","name":" Start a new message "}
+  mx-link-fab, text, none                        {"role":"link","name":"Create"}
+  mx-link-fab, text, absent                      {"role":"link","name":"Create"}
+  mx-link-fab, text, closed                      {"role":"link","name":"Create"}
+  mx-link-fab, text, open                        {"role":"link","name":"Create"}
+  mx-link-fab, text, open, then none             {"role":"link","name":"Create"}
+  mx-link-fab, text, closed, then absent         {"role":"link","name":"Create"}
+  mx-link-fab, element, none                     {"role":"link","name":""}
+  mx-link-fab, element, absent                   {"role":"link","name":""}
+  mx-link-fab, element, closed                   {"role":"link","name":"Create"}
+  mx-link-fab, element, open                     {"role":"link","name":"Create"}
+  mx-link-fab, element, open, then none          {"role":"link","name":""}
+  mx-link-fab, element, closed, then absent      {"role":"link","name":""}
+  mx-link-fab, two elements, none                {"role":"link","name":""}
+  mx-link-fab, two elements, absent              {"role":"link","name":""}
+  mx-link-fab, two elements, closed              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open, then none     {"role":"link","name":""}
+  mx-link-fab, two elements, closed, then absent {"role":"link","name":""}
+  mx-link-fab, two words, none                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, absent                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open, then none        {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed, then absent    {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, none     {"role":"link","name":""}
+  mx-link-fab, an element of two words, absent   {"role":"link","name":""}
+  mx-link-fab, an element of two words, closed   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open, then none {"role":"link","name":""}
+  mx-link-fab, an element of two words, closed, then absent {"role":"link","name":""}
+  mx-link-fab, text and an element, none         {"role":"link","name":"Create "}
+  mx-link-fab, text and an element, absent       {"role":"link","name":"Create "}
+  mx-link-fab, text and an element, closed       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open, then none {"role":"link","name":"Create "}
+  mx-link-fab, text and an element, closed, then absent {"role":"link","name":"Create "}
+  mx-link-fab, two lines of markup, none         {"role":"link","name":" Start a new message "}
+  mx-link-fab, two lines of markup, absent       {"role":"link","name":" Start a new message "}
+  mx-link-fab, two lines of markup, closed       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open, then none {"role":"link","name":" Start a new message "}
+  mx-link-fab, two lines of markup, closed, then absent {"role":"link","name":" Start a new message "}
+  mx-fab, aria-label and text, none              {"role":"button","name":"Add"}
+  mx-fab, no label (control)                     {"role":"button","name":""}
+
+## visibility, 86 FABs
+  mx-fab, text, none                             {"role":"button","name":"Create"}
+  mx-fab, text, absent                           {"role":"button","name":"Create"}
+  mx-fab, text, closed                           {"role":"button","name":"Create"}
+  mx-fab, text, open                             {"role":"button","name":"Create"}
+  mx-fab, text, open, then none                  {"role":"button","name":"Create"}
+  mx-fab, text, closed, then absent              {"role":"button","name":"Create"}
+  mx-fab, element, none                          {"role":"button","name":""}
+  mx-fab, element, absent                        {"role":"button","name":""}
+  mx-fab, element, closed                        {"role":"button","name":"Create"}
+  mx-fab, element, open                          {"role":"button","name":"Create"}
+  mx-fab, element, open, then none               {"role":"button","name":""}
+  mx-fab, element, closed, then absent           {"role":"button","name":""}
+  mx-fab, two elements, none                     {"role":"button","name":"  "}
+  mx-fab, two elements, absent                   {"role":"button","name":"  "}
+  mx-fab, two elements, closed                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, open                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, open, then none          {"role":"button","name":"  "}
+  mx-fab, two elements, closed, then absent      {"role":"button","name":"  "}
+  mx-fab, two words, none                        {"role":"button","name":"Get started"}
+  mx-fab, two words, absent                      {"role":"button","name":"Get started"}
+  mx-fab, two words, closed                      {"role":"button","name":"Get started"}
+  mx-fab, two words, open                        {"role":"button","name":"Get started"}
+  mx-fab, two words, open, then none             {"role":"button","name":"Get started"}
+  mx-fab, two words, closed, then absent         {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, none          {"role":"button","name":""}
+  mx-fab, an element of two words, absent        {"role":"button","name":""}
+  mx-fab, an element of two words, closed        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open, then none {"role":"button","name":""}
+  mx-fab, an element of two words, closed, then absent {"role":"button","name":""}
+  mx-fab, text and an element, none              {"role":"button","name":"Create "}
+  mx-fab, text and an element, absent            {"role":"button","name":"Create "}
+  mx-fab, text and an element, closed            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open, then none   {"role":"button","name":"Create "}
+  mx-fab, text and an element, closed, then absent {"role":"button","name":"Create "}
+  mx-fab, two lines of markup, none              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, absent            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open, then none   {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed, then absent {"role":"button","name":"Start a new message"}
+  mx-link-fab, text, none                        {"role":"link","name":"Create"}
+  mx-link-fab, text, absent                      {"role":"link","name":"Create"}
+  mx-link-fab, text, closed                      {"role":"link","name":"Create"}
+  mx-link-fab, text, open                        {"role":"link","name":"Create"}
+  mx-link-fab, text, open, then none             {"role":"link","name":"Create"}
+  mx-link-fab, text, closed, then absent         {"role":"link","name":"Create"}
+  mx-link-fab, element, none                     {"role":"link","name":""}
+  mx-link-fab, element, absent                   {"role":"link","name":""}
+  mx-link-fab, element, closed                   {"role":"link","name":"Create"}
+  mx-link-fab, element, open                     {"role":"link","name":"Create"}
+  mx-link-fab, element, open, then none          {"role":"link","name":""}
+  mx-link-fab, element, closed, then absent      {"role":"link","name":""}
+  mx-link-fab, two elements, none                {"role":"link","name":"  "}
+  mx-link-fab, two elements, absent              {"role":"link","name":"  "}
+  mx-link-fab, two elements, closed              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open, then none     {"role":"link","name":"  "}
+  mx-link-fab, two elements, closed, then absent {"role":"link","name":"  "}
+  mx-link-fab, two words, none                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, absent                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open, then none        {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed, then absent    {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, none     {"role":"link","name":""}
+  mx-link-fab, an element of two words, absent   {"role":"link","name":""}
+  mx-link-fab, an element of two words, closed   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open, then none {"role":"link","name":""}
+  mx-link-fab, an element of two words, closed, then absent {"role":"link","name":""}
+  mx-link-fab, text and an element, none         {"role":"link","name":"Create "}
+  mx-link-fab, text and an element, absent       {"role":"link","name":"Create "}
+  mx-link-fab, text and an element, closed       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open, then none {"role":"link","name":"Create "}
+  mx-link-fab, text and an element, closed, then absent {"role":"link","name":"Create "}
+  mx-link-fab, two lines of markup, none         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, absent       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open, then none {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed, then absent {"role":"link","name":"Start a new message"}
+  mx-fab, aria-label and text, none              {"role":"button","name":"Add"}
+  mx-fab, no label (control)                     {"role":"button","name":""}
+
+## none, 86 FABs
+  mx-fab, text, none                             {"role":"button","name":"Create"}
+  mx-fab, text, absent                           {"role":"button","name":"Create"}
+  mx-fab, text, closed                           {"role":"button","name":"Create"}
+  mx-fab, text, open                             {"role":"button","name":"Create"}
+  mx-fab, text, open, then none                  {"role":"button","name":"Create"}
+  mx-fab, text, closed, then absent              {"role":"button","name":"Create"}
+  mx-fab, element, none                          {"role":"button","name":"Create"}
+  mx-fab, element, absent                        {"role":"button","name":"Create"}
+  mx-fab, element, closed                        {"role":"button","name":"Create"}
+  mx-fab, element, open                          {"role":"button","name":"Create"}
+  mx-fab, element, open, then none               {"role":"button","name":"Create"}
+  mx-fab, element, closed, then absent           {"role":"button","name":"Create"}
+  mx-fab, two elements, none                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, absent                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, closed                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, open                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, open, then none          {"role":"button","name":"Create file"}
+  mx-fab, two elements, closed, then absent      {"role":"button","name":"Create file"}
+  mx-fab, two words, none                        {"role":"button","name":"Get started"}
+  mx-fab, two words, absent                      {"role":"button","name":"Get started"}
+  mx-fab, two words, closed                      {"role":"button","name":"Get started"}
+  mx-fab, two words, open                        {"role":"button","name":"Get started"}
+  mx-fab, two words, open, then none             {"role":"button","name":"Get started"}
+  mx-fab, two words, closed, then absent         {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, none          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, absent        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, closed        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open, then none {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, closed, then absent {"role":"button","name":"Get started"}
+  mx-fab, text and an element, none              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, absent            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, closed            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open, then none   {"role":"button","name":"Create file"}
+  mx-fab, text and an element, closed, then absent {"role":"button","name":"Create file"}
+  mx-fab, two lines of markup, none              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, absent            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open, then none   {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed, then absent {"role":"button","name":"Start a new message"}
+  mx-link-fab, text, none                        {"role":"link","name":"Create"}
+  mx-link-fab, text, absent                      {"role":"link","name":"Create"}
+  mx-link-fab, text, closed                      {"role":"link","name":"Create"}
+  mx-link-fab, text, open                        {"role":"link","name":"Create"}
+  mx-link-fab, text, open, then none             {"role":"link","name":"Create"}
+  mx-link-fab, text, closed, then absent         {"role":"link","name":"Create"}
+  mx-link-fab, element, none                     {"role":"link","name":"Create"}
+  mx-link-fab, element, absent                   {"role":"link","name":"Create"}
+  mx-link-fab, element, closed                   {"role":"link","name":"Create"}
+  mx-link-fab, element, open                     {"role":"link","name":"Create"}
+  mx-link-fab, element, open, then none          {"role":"link","name":"Create"}
+  mx-link-fab, element, closed, then absent      {"role":"link","name":"Create"}
+  mx-link-fab, two elements, none                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, absent              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, closed              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open, then none     {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, closed, then absent {"role":"link","name":"Create file"}
+  mx-link-fab, two words, none                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, absent                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open, then none        {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed, then absent    {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, none     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, absent   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, closed   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open, then none {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, closed, then absent {"role":"link","name":"Get started"}
+  mx-link-fab, text and an element, none         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, absent       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, closed       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open, then none {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, closed, then absent {"role":"link","name":"Create file"}
+  mx-link-fab, two lines of markup, none         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, absent       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open, then none {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed, then absent {"role":"link","name":"Start a new message"}
+  mx-fab, aria-label and text, none              {"role":"button","name":"Add"}
+  mx-fab, no label (control)                     {"role":"button","name":""}
+
+## nowrap, 86 FABs
+  mx-fab, text, none                             {"role":"button","name":"Create"}
+  mx-fab, text, absent                           {"role":"button","name":"Create"}
+  mx-fab, text, closed                           {"role":"button","name":"Create"}
+  mx-fab, text, open                             {"role":"button","name":"Create"}
+  mx-fab, text, open, then none                  {"role":"button","name":"Create"}
+  mx-fab, text, closed, then absent              {"role":"button","name":"Create"}
+  mx-fab, element, none                          {"role":"button","name":"Create"}
+  mx-fab, element, absent                        {"role":"button","name":"Create"}
+  mx-fab, element, closed                        {"role":"button","name":"Create"}
+  mx-fab, element, open                          {"role":"button","name":"Create"}
+  mx-fab, element, open, then none               {"role":"button","name":"Create"}
+  mx-fab, element, closed, then absent           {"role":"button","name":"Create"}
+  mx-fab, two elements, none                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, absent                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, closed                   {"role":"button","name":"Create file"}
+  mx-fab, two elements, open                     {"role":"button","name":"Create file"}
+  mx-fab, two elements, open, then none          {"role":"button","name":"Create file"}
+  mx-fab, two elements, closed, then absent      {"role":"button","name":"Create file"}
+  mx-fab, two words, none                        {"role":"button","name":"Get started"}
+  mx-fab, two words, absent                      {"role":"button","name":"Get started"}
+  mx-fab, two words, closed                      {"role":"button","name":"Get started"}
+  mx-fab, two words, open                        {"role":"button","name":"Get started"}
+  mx-fab, two words, open, then none             {"role":"button","name":"Get started"}
+  mx-fab, two words, closed, then absent         {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, none          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, absent        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, closed        {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open          {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, open, then none {"role":"button","name":"Get started"}
+  mx-fab, an element of two words, closed, then absent {"role":"button","name":"Get started"}
+  mx-fab, text and an element, none              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, absent            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, closed            {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open              {"role":"button","name":"Create file"}
+  mx-fab, text and an element, open, then none   {"role":"button","name":"Create file"}
+  mx-fab, text and an element, closed, then absent {"role":"button","name":"Create file"}
+  mx-fab, two lines of markup, none              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, absent            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed            {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open              {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, open, then none   {"role":"button","name":"Start a new message"}
+  mx-fab, two lines of markup, closed, then absent {"role":"button","name":"Start a new message"}
+  mx-link-fab, text, none                        {"role":"link","name":"Create"}
+  mx-link-fab, text, absent                      {"role":"link","name":"Create"}
+  mx-link-fab, text, closed                      {"role":"link","name":"Create"}
+  mx-link-fab, text, open                        {"role":"link","name":"Create"}
+  mx-link-fab, text, open, then none             {"role":"link","name":"Create"}
+  mx-link-fab, text, closed, then absent         {"role":"link","name":"Create"}
+  mx-link-fab, element, none                     {"role":"link","name":"Create"}
+  mx-link-fab, element, absent                   {"role":"link","name":"Create"}
+  mx-link-fab, element, closed                   {"role":"link","name":"Create"}
+  mx-link-fab, element, open                     {"role":"link","name":"Create"}
+  mx-link-fab, element, open, then none          {"role":"link","name":"Create"}
+  mx-link-fab, element, closed, then absent      {"role":"link","name":"Create"}
+  mx-link-fab, two elements, none                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, absent              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, closed              {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open                {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, open, then none     {"role":"link","name":"Create file"}
+  mx-link-fab, two elements, closed, then absent {"role":"link","name":"Create file"}
+  mx-link-fab, two words, none                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, absent                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed                 {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open                   {"role":"link","name":"Get started"}
+  mx-link-fab, two words, open, then none        {"role":"link","name":"Get started"}
+  mx-link-fab, two words, closed, then absent    {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, none     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, absent   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, closed   {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open     {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, open, then none {"role":"link","name":"Get started"}
+  mx-link-fab, an element of two words, closed, then absent {"role":"link","name":"Get started"}
+  mx-link-fab, text and an element, none         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, absent       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, closed       {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open         {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, open, then none {"role":"link","name":"Create file"}
+  mx-link-fab, text and an element, closed, then absent {"role":"link","name":"Create file"}
+  mx-link-fab, two lines of markup, none         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, absent       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed       {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open         {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, open, then none {"role":"link","name":"Start a new message"}
+  mx-link-fab, two lines of markup, closed, then absent {"role":"link","name":"Start a new message"}
+  mx-fab, aria-label and text, none              {"role":"button","name":"Add"}
+  mx-fab, no label (control)                     {"role":"button","name":""}

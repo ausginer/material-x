@@ -1,0 +1,51 @@
+// Probe for the feature proof of #903: the docked view's height and place at several zooms, against two thirds of the window and the room below its top.
+import { afterEach, expect, it } from 'vitest';
+import { page } from 'vitest/browser';
+import { nextPaint } from '../browser.ts';
+import { createView } from './search.fixtures.ts';
+
+const lines: string[] = [];
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+afterEach(() => {
+  document.documentElement.style.removeProperty('zoom');
+  document.body.replaceChildren();
+});
+it('reads', async () => {
+  for (const height of [720, 901]) {
+    await page.viewport(1280, height);
+    for (const target of ['root', 'view'] as const) {
+      for (const zoom of ['0.5', '0.8', '1', '1.1', '1.5', '2']) {
+        for (const top of [8, 0.25, 0.5]) {
+          document.documentElement.style.removeProperty('zoom');
+          document.body.replaceChildren();
+          const v = await createView({ layout: 'docked', results: 60, anchorWidth: 400 });
+          const z = Number(zoom);
+          // The anchor's top in window px, whichever element is zoomed.
+          const windowTop = top === 8 ? 8 : Math.round(innerHeight * top);
+          const own = target === 'root' ? windowTop / z : windowTop;
+          v.opener.style.cssText = `margin: 0; position: absolute; top: ${own}px; left: 20px;`;
+          (target === 'root' ? document.documentElement : v.view).style.setProperty('zoom', zoom);
+          await nextPaint();
+          v.view.showModal();
+          await nextPaint();
+          const box = v.dialog.getBoundingClientRect();
+          // A zoomed element's own box can be in its own px or in the window's.
+          const least = 240 * z;
+          const expected = Math.max(least, Math.min((innerHeight * 2) / 3, innerHeight - box.top));
+          const off = box.height - expected;
+          const past = box.bottom - innerHeight;
+          v.results.scrollTop = 1e6;
+          await nextPaint();
+          const last = v.list!.lastElementChild!.getBoundingClientRect().bottom;
+          lines.push([height, target, zoom, windowTop, box.top.toFixed(3), box.height.toFixed(4), off.toFixed(4), past.toFixed(3), (last - innerHeight).toFixed(2), Math.abs(off) < 0.05 && past < 0.05 && last <= innerHeight + 0.05 ? 'ok' : 'OFF'].join(' | '));
+          v.view.close();
+        }
+      }
+    }
+  }
+  await page.viewport(1280, 720);
+}, 120000);
+it('prints', () => {
+  console.log('@@# ' + engine + '\nwindow | zoomed | zoom | anchor top | top | height | height - expected | bottom past the window | last result past the window | verdict\n' + lines.join('\n') + '@@');
+  expect(true).toBe(true);
+});

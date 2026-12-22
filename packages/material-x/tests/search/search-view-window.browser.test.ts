@@ -720,4 +720,16 @@ describe('mx-search-view docked under a CSS zoom', () => {
       1,
     );
   });
+
+  // The anchor's top is 300px from the window's. The room below it is less than
+  // two thirds of the window and more than the view's least height, so the room
+  // alone sets the view's height.
+  it('should end at the window’s bottom with 30 results and an anchor low in the window', async () => {
+    const { dialog } = await openZoomed('root', '1.5', {
+      anchor: 'top: 200px; left: 200px',
+      results: 30,
+    });
+
+    expect(boxOf(dialog)['bottom']).toBeCloseTo(innerHeight, 1);
+  });
 });

@@ -23,13 +23,13 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 ### Fulfilled requirements
 
 - `mx-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button` render a native `<button>` as `.host`, so keyboard activation, `disabled` and removal from the tab order are built in (`src/button/button.tpl.html`, `src/button/icon-button.tpl.html`, `src/button/switch-button.tpl.html`, `src/button/switch-icon-button.tpl.html`).
-- A button is disabled when its own `disabled` or its group's is set. One function in `useButtonCore` reads both and sets the internal button's native `disabled`, so native `disabled` behavior is preserved on the button-based variants (`src/button/ButtonCore.ts`).
+- A button is disabled when its own `disabled`, its group's or a `<fieldset>`'s is set. One function in `useButtonBehavior` reads them all and sets the internal button's native `disabled`, so native `disabled` behavior is preserved on the button-based variants (`src/button/ButtonCore.ts`).
 - The host's `aria-*` attributes, `aria-label` among them, are copied to the internal `<button>` or `<a>` by `useARIA`, except `aria-labelledby` and `aria-describedby`, whose ids don't resolve in a shadow tree. For those, `useARIAReferences` gives the internal control the host's `ariaLabelledByElements` and `ariaDescribedByElements` on each connect and each change, whether the page sets them by the attribute's ids or by the property. A name or a description by reference then reaches the node that takes focus (`packages/core/src/controllers/useARIA.ts` with `withoutReferences`, and `src/core/utils/useARIAReferences.ts`, both called from `src/button/ButtonCore.ts`; `tests/core/utils/useARIAReferences.browser.test.ts`; #693's [report](../../.plan/aria-relations-1/aria-relations-report.md)). Every native container of the package does the same.
-- `mx-link-button` removes `href`, applies `aria-disabled` and sets `tabindex="-1"` when disabled, by its own `disabled` or its group's, which prevents focus and activation (`useDisableableLinkable` in `packages/core/src/traits/linkable.ts`, passed to `useButtonCore` from `src/button/link-button.ts`).
+- While `mx-link-button` is disabled, by its own `disabled` or its group's, its anchor has no `href` and no `tabindex`, so it can't take focus, and a click on it does nothing. It keeps the `link` role, and has its own `aria-disabled="true"`. A host's `aria-disabled` comes first, through `useARIA` (`useDisableableLinkable` in `packages/core/src/traits/linkable.ts`, passed to `useButtonBehavior` from `src/button/link-button.ts`).
 - A visible focus indicator is drawn on `.host:focus-visible` with the focus-indicator tokens (`src/core/styles/focus/focus.styles.css`, `src/button/styles/default/main.styles.css`).
-- The switch variants' `.host` is a `<button type="button" role="switch">`. Its accessible name comes from its content, so `<mx-switch-button>Enabled</mx-switch-button>` is named _"Enabled"_. `aria-checked` is `"false"` from the first render and follows the host's `checked` (`src/button/switch-button.tpl.html`, `src/button/switch-icon-button.tpl.html`, `src/button/SwitchCore.ts`).
-- The switch variants are controlled, as `mx-checkbox` and `mx-radio` are. `Space`, `Enter`, a pointer click and a `<label>` that names the host fire `click`, then `input`, then `change`, and change no state. `aria-checked`, the `checked` custom state and the form value change only when the consumer sets `checked`, so assistive technology never announces a state that the switch doesn't draw (`src/button/SwitchCore.ts`). An application that wants the switch to toggle sets `checked` in a `change` handler.
-- The switch variants' `error` gives `.host` `aria-invalid="true"` and `required` gives it `aria-required="true"`. `useValidatable` writes them to the button directly, so neither state reaches a second node. Chromium's accessibility tree reports the button as invalid (`packages/core/src/traits/validatable.ts`, called from `src/button/SwitchCore.ts`; `tests/validatable.browser.test.ts`).
+- The switch variants' `.host` is a `<button type="button" role="switch">`. Its accessible name comes from its content, so `<mx-switch-button>Enabled</mx-switch-button>` is named _"Enabled"_. `aria-checked` is `"false"` from the first render and follows the host's `checked`, unless the host has an `aria-checked`, which comes first (`src/button/SwitchCore.ts`, `packages/core/src/controllers/useARIA.ts`).
+- The switch variants are controlled, as `mx-checkbox` and `mx-radio` are. `Space`, `Enter`, a pointer click and a `<label>` that names the host fire `click`, then `input`, then `change`, and change no state. The `checked` custom state and the button's own `aria-checked` follow the host's `checked`, so assistive technology announces the state that the switch draws, unless the consumer gives the host an `aria-checked`. The form value follows `checked` and the switch's own `value`. The consumer sets `checked`, or sets the `value` of the button group that holds the switch, and the group sets `checked` from it (`src/button/SwitchCore.ts`). An application that wants the switch to toggle sets `checked` in a `change` handler, or the group's `value` when the group has one.
+- The switch variants' `error` gives `.host` `aria-invalid="true"` and `required` gives it `aria-required="true"`. `useValidatable` sets them as the button's own values, so neither state reaches a second node. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`. Chromium's accessibility tree reports the button as invalid (`packages/core/src/traits/validatable.ts`, called from `src/button/SwitchCore.ts`; `tests/validatable.browser.test.ts`).
 
 ### Missing requirements
 
@@ -40,12 +40,30 @@ None known.
 ### Fulfilled requirements
 
 - `mx-button-group` and `mx-connected-button-group` set `role="group"` on the host, providing an accessible grouping for contained controls (`src/button-group/button-group.ts`, `src/button-group/connected-button-group.ts`).
-- Button group properties (`color`, `size`, `shape`, `disabled`) are shared to child buttons via context, so group styling stays consistent with the host (`src/button-group/useButtonGroupCore.ts`, `src/button/useButtonCore.ts`).
+- The group finds its buttons among the elements assigned to its slot, and gives each its `color`, `size`, `shape`, `disabled` and `value`. A button's own `color`, `size` and `shape` come first. A button in a disabled group is disabled, so it takes no focus and no activation (`src/button-group/ButtonGroupCore.ts`, `src/button/useGroupMember.ts`).
 - `mx-connected-button-group` implements roving tabindex with Arrow/Home/End navigation across enabled buttons to support segmented control keyboard interaction (`src/button-group/connected-button-group.ts`).
 
 ### Missing requirements
 
 - There is no labeling mechanism on the host (`aria-label` or `aria-labelledby`) or in templates, so groups can be exposed without an accessible name unless the consumer provides one (`src/button-group/button-group.ts`, `src/button-group/button-group.tpl.html`). [Docs]
+
+## Card
+
+### Fulfilled requirements
+
+- `mx-card` is a static container. It has no role, adds no tab stop and handles no activation. A `role`, an `aria-*` attribute or a `tabindex` that the page sets on it stands, so a card with `role="article"` and an `aria-label` is a named article (`src/card/card.ts`; `tests/card/card.browser.test.ts`).
+- A heading, a link or a button in `mx-card` keeps its own role, name and place in the tab order.
+- `mx-link-card` renders a native `<a>` and `mx-button-card` a native `<button type="button">` as `.host`. The whole card is one target and one tab stop. Enter follows the link card, and Enter or Space activates the button card (`src/card/link-card.tpl.html`, `src/card/button-card.tpl.html`; `tests/card/link-card.browser.test.ts`, `tests/card/button-card.browser.test.ts`).
+- An interactive card's name is its content's text. The host's `aria-*` attributes reach the `<a>` or the `<button>`, as in the Button section, so an `aria-label` on the host replaces the name (`src/card/InteractiveCardCore.ts`; `tests/card/interactive-card.behavior.ts`).
+- Content with `inert` in an interactive card is no tab stop and no part of the card's name, and a click on it activates the card.
+- The interactive cards' focus indicator is drawn outside the container on `.host:focus-visible` (`src/card/styles/interactive/main.styles.css`).
+- In forced colors, the filled and the elevated `mx-card` draw an outline, because their fill and elevation are replaced (`src/card/styles/default/main.styles.css`; `tests/forced-colors/forced-colors.spec.browser.test.ts`).
+
+### Missing requirements
+
+- An interactive card doesn't check its content. A button, a link or another control in it needs `inert`, which the page sets. `aria-hidden` doesn't replace it: the control stays a tab stop. `[Docs]`
+- A link card without `href` has no link role and is no tab stop, as an `<a>` without `href`. `[Docs]`
+- Whether an `mx-card` that scrolls its content is a tab stop is the browser's choice: it is in Firefox, in Chromium only when Tab reaches nothing inside it, and not in WebKit. With `tabindex="0"`, a role and a name, it is a named tab stop in each. `[Docs]`
 
 ## FAB
 
@@ -74,7 +92,7 @@ None known.
 - In `mx-sortable-list`, a handle-less `mx-list-item` takes focus on its host, which is its `listitem`: the item writes `tabindex="0"` and the arrow-key description there where the consumer hasn't set them, and when it gains a handle or leaves the list it removes only the values that are still its own: a value anyone else writes or removes, at any time, is the consumer's (`src/list/useSortable.ts`). Its focus indicator draws on `:host(:focus-visible)`. The focused item is announced with its role and has no node of its own around it. `.plan/list-sortable-1/checks/list-a11y-roles.txt` reads Chromium's tree with the focused item.
 - A drag lifts the item's host into the top layer, so the list keeps no gap for it.
 - `tests/list/list-roles.browser.test.ts` checks the structure in every engine of the gate, and Chromium's own accessibility tree through CDP: one `listitem` per item, below the list, with each button and link inside its item and keeping its role and name. Firefox's and WebKit's trees were read with the probe in `.plan/list-roles-1/probes/list-roles.ts`.
-- Interactive items keep their native control semantics: `mx-list-button-item` is operable and exposed as a button, and `mx-list-link-item` is exposed as a link, and is removed from the tab order when disabled (`src/list/list-button-item.ts`, `src/list/list-link-item.ts`).
+- Interactive items keep their native control semantics: `mx-list-button-item` is operable and exposed as a button, and `mx-list-link-item` is exposed as a link, and is removed from the tab order when disabled (`src/list/list-button-item.ts`, `src/list/list-link-item.ts`). A selected item's control has the own `aria-current`, `"true"` on a button and `"page"` on a link, unless the host has an `aria-current`, which comes first (`src/list/ListInteractiveItemCore.ts`; `tests/list/list-item-selected.browser.test.ts`).
 
 ### Missing requirements
 
@@ -167,9 +185,30 @@ Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/fo
 
 - **No `role="radiogroup"` and no accessible group name.** Nothing in the repo exposes radiogroup semantics, so a set of `mx-radio` elements is announced as unrelated radios rather than "N of M" within a named group (verified 2026-07-15 in Chromium: no `[role="radiogroup"]` is produced for same-named radios). [Docs]
 - **No arrow-key roving.** Each `mx-radio` is its own tab stop; `ArrowDown`/`ArrowUp`/`ArrowLeft`/`ArrowRight` do not move or change selection within a group (verified 2026-07-15 in Chromium). This departs from the expected radio-group keyboard pattern, where the group is one tab stop and arrows select. [Docs]
-- **Single selection is not enforced.** Each radio is its own control, so native radio grouping does not apply and same-named radios can all be checked simultaneously; the host application must enforce mutual exclusion. Pinned by `test/radio/radio.browser.test.ts`. [Docs]
+- **Single selection is not enforced.** Each radio is its own control, so native radio grouping does not apply and same-named radios can all be checked simultaneously; the host application must enforce mutual exclusion. Pinned by `tests/radio/radio.browser.test.ts`. [Docs]
 
 These three gaps share one root cause and one intended fix: a grouping component (`mx-radio-group`) owning the wrapper role, accessible name, roving tabindex, and single-selection logic. `src/radio/spec-consistency.md` records this as a deliberate deferral, not a defect in `mx-radio` itself. Until it exists, the obligation sits with the host application and is documented in `src/radio/radio.mdx`.
+
+## Slider
+
+### Fulfilled requirements
+
+- `mx-slider` renders a native `<input type="range">`, which is the focus target, the pointer target and the accessible node, so the slider role, the value, the bounds and the keyboard are the browser's (`src/slider/slider.tpl.html`, `src/slider/slider.ts`, [`repo:RD-55`](../../.plan/decisions/RD-55.md)). The slider is one tab stop.
+- The name comes from the first of these that is present: the host's `aria-labelledby`, the `label` slot, the host's `aria-label`, a `<label>`. An empty `aria-label` isn't a source. The host's `aria-describedby` describes the input (`src/slider/slider.ts`, `src/core/utils/useARIAReferences.ts`).
+- The host's other `aria-*` attributes are mirrored to the input by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`: the native range reports its own value and bounds.
+- `valuetext` is the input's `aria-valuetext`, so a value with a unit is announced as the page writes it. A host's `aria-valuetext` comes first. The value indicator shows the same text and is `aria-hidden`, so the value isn't announced twice.
+- `error` gives the input its own `aria-invalid="true"`, and a host's `aria-invalid` comes first (`packages/core/src/traits/validatable.ts`).
+- `disabled`, the host's own or a `<fieldset>`'s, sets the input's native `disabled`.
+- The focus indicator is drawn on the handle while the input matches `:focus-visible`. In forced colors, the tracks, the handle, the stop indicator and the value indicator take system colors, because the native range is transparent (`src/slider/styles/default/main.styles.css`).
+- `tests/slider/slider.browser.test.ts` reads the name's sources, the keys, the tab stop and the attributes on the input, and Chromium's own tree through CDP: one `slider` node, its name from each source, its description, value and bounds.
+
+### Missing requirements
+
+- **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** so some assistive technology may meet the name twice ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and a `<label>` don't. `[Docs]`
+- **In WebKit, the horizontal arrow keys don't mirror from right to left:** `ArrowRight` increases the value there. It is the native range's behavior. `[Docs]`
+- A `<label>` or a referenced element that the page adds after the slider names it once the slider takes focus. `[Docs]`
+- `error` draws nothing. The page shows the error itself. `[Docs]`
+- The slider's accessibility tree wasn't read in Safari, and the slider wasn't read with a screen reader.
 
 ## Text Field
 
@@ -178,12 +217,26 @@ These three gaps share one root cause and one intended fix: a grouping component
 - Native `<input>` and `<textarea>` are used for single- and multi-line entry, so core text input semantics and IME behavior are provided by the browser (`src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
 - Focus delegation is enabled at shadow root creation, so pointer/focus interaction targets the internal editable field (`src/text-field/TextFieldCore.ts`).
 - `disabled`, `inputmode`, `readonly` and `type` are forwarded to the internal field, preserving core native field behavior for those attributes (`src/text-field/TextFieldCore.ts`, `src/text-field/text-field.ts`).
-- `error` gives the internal field `aria-invalid="true"` and `required` gives it `aria-required="true"`, written to the field directly by `useValidatable`. Chromium's accessibility tree reports the field as invalid and required (`packages/core/src/traits/validatable.ts`, called from `src/text-field/TextFieldCore.ts`; `tests/validatable.browser.test.ts`).
+- `error` gives the internal field `aria-invalid="true"` and `required` gives it `aria-required="true"`, set as the field's own values by `useValidatable`. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`. Chromium's accessibility tree reports the field as invalid and required (`packages/core/src/traits/validatable.ts`, called from `src/text-field/TextFieldCore.ts`; `tests/validatable.browser.test.ts`).
 - Host `aria-*` attributes are mirrored to the internal field via `useARIA`, allowing consumer-provided ARIA naming/description/state (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
 - Slot observers conditionally add/remove `label`, `support`, and `counter` IDs in `aria-labelledby` / `aria-describedby` only when slot content is present and when the corresponding host ARIA attribute is not explicitly set; fallback IDs are also restored immediately when host `aria-labelledby` / `aria-describedby` is removed at runtime (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
 - The visible shadow-DOM label is now natively associated with the internal control via `for="field"` and matching internal `id="field"`, so label activation behavior such as clicking the label to focus the field is preserved for both single-line and multiline variants (`src/text-field/text-field-core.tpl.html`, `src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
-- Focus indicator is shown via underline/outline changes on `:focus-within`, which matches expected text-field focus behavior (`src/text-field/styles/default/main.styles.css`, `src/text-field/styles/outlined/main.styles.css`).
+- Focus indicator is shown via underline/outline changes on `:focus-within`, which matches expected text-field focus behavior (`src/core/styles/field/field.styles.css`, `src/core/styles/field/outlined.styles.css`, `src/core/styles/field/utils.ts`).
 
 ### Missing requirements
 
 - `autocomplete` and the native constraint attributes `minlength`, `maxlength`, `pattern`, `min`, `max` and `step` are not forwarded to the internal `<input>`/`<textarea>`. The constraint attributes are left out by design: validation is the consumer's, through `setCustomValidity`, and the field has no native validators. `required` announces the field as required and doesn't block submission (`src/text-field/TextFieldCore.ts`). [Docs]
+
+## Top App Bar
+
+### Fulfilled requirements
+
+- `mx-top-app-bar` has no role and no tab stop of its own, and exposes no landmark. A `role` that the page sets on it stands, so the page's own bar takes `role="banner"` (`src/top-app-bar/top-app-bar.ts`, [`repo:RD-54`](../../.plan/decisions/RD-54.md) property 6; `tests/top-app-bar/top-app-bar.browser.test.ts`).
+- The headline is the page's own element in the default slot, such as a heading of the level that the page needs, and keeps its role.
+- Tab goes through `lead`, the headline and `trail` when the page writes them in that order.
+- The element that the bar keeps in the top layer to follow the scroll position holds nothing, draws nothing and takes no hit (`src/top-app-bar/top-app-bar.tpl.html`).
+
+### Missing requirements
+
+- **The page sets the landmark.** Without `role="banner"`, the bar isn't one. `[Docs]`
+- **The pinned bar covers focused and targeted content** unless the page's scroller has `scroll-padding-block-start`, which the component can't set for the page. `[Docs]`

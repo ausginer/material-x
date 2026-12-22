@@ -6,7 +6,7 @@
 
 | Finding | Decision | What it decides |
 | --- | --- | --- |
-| 1 | [`repo:RD-203`](../decisions/RD-203.md) | The state `focus-visible` on every component whose root delegates focus, set by `useCore`. The registry of native elements goes |
+| 1 | [`repo:RD-203`](../decisions/RD-203.md) | The state `focus-visible` on every component that takes focus through a control of its shadow tree, set by one hook. The registry of native elements goes |
 | 5, and 1's squeeze | [`repo:RD-204`](../decisions/RD-204.md) | `ChildContext` links every parent and child. A component calls `internals` only on its own host |
 | 2 and 4 | [`repo:RD-205`](../decisions/RD-205.md) | A constructor finds elements and connects hooks |
 | 3 | [`repo:RD-206`](../decisions/RD-206.md) | When a new local variable is allowed, and its comment |
@@ -39,7 +39,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 ## Unit 1: the visible focus
 
-**What changes.** `useFocusVisible` and its call in `useCore`. `ButtonCore` and `mx-input-chip` lose their listeners. `mx-split-button` delegates focus, and takes `FocusForwarding` for Firefox. The tooltip reads the selector of RD-203 property 5. The FAB, the navigation item and the search bar stop registering. The button family's registration stays for the button group until unit 4. Each component with the state gets its `@cssstate` line.
+**What changes.** `useFocusVisible` and its call in `useCore`. `ButtonCore` and `mx-input-chip` lose their listeners. `mx-split-button` takes `FocusForwarding`, doesn't delegate focus, and calls the hook itself. The tooltip reads the selector of RD-203 property 5. The FAB, the navigation item and the search bar stop registering. The button family's registration stays for the button group until unit 4. Each component with the state gets its `@cssstate` line.
 
 **The tooltips' documentation** names the limit that goes, in four places: `tooltip.ts:43`, `rich-tooltip.ts:69`, `tooltip.mdx:109` and `rich-tooltip.mdx:110`. Each then says that every focusable element of the package shows the tooltip on focus, and keeps the limit for a page's own element of `display: contents`.
 
@@ -47,8 +47,10 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 **Rows owed besides it:**
 
-- The state equals the deepest focused element's real `:focus-visible` after Tab, after a click, after a key that follows the click, after the focus leaves, and after `disabled` is set on the focused component. The components are every one whose root delegates focus, `mx-search-view` included, which the probe left out. The row compares with the real value and states none itself, because the engines differ after the key, and a click on a text field gives a visible focus in each.
+- The state equals the deepest focused element's real `:focus-visible` after Tab, after a click, after a key that follows the click, after the focus leaves, and after `disabled` is set on the focused component. The components are every one that takes focus through a control of its shadow tree, `mx-search-view` included, which the probe left out. The row compares with the real value and states none itself, because the engines differ after the key, and a click on a text field gives a visible focus in each.
 - `mx-split-button`: `focus()` focuses the leading button, and Tab, Shift+Tab and a click act as in the [readings](checks/split-button.txt).
+- `mx-split-button`, a click beside its two buttons and one in the gap between them: nothing has focus after it, and a `click` listener on the split button hears each of the two. The existing row _"should focus nothing on a click between the parts or beside them"_ reads the first half.
+- `mx-split-button` with `pointer-events: none` on it, and with `pointer-events: none` on an ancestor: a real press on each of its two buttons fires no `pointerdown`, no `click` and no `secondaryaction` on it, and focuses nothing. At `2e1ad1c53` the row fails in each engine.
 - `mx-input-chip` under `removeonly`, and the connected group's member that has focus: the existing rows pass.
 
 **To read in the unit:** `card/styles/outlined/main.styles.css` draws the outline under `:not(:focus-visible)`, and its comment says that a focused card declares no outline. An interactive card's host never matches `:focus-visible`, so the condition is always true there. The implementer reads how a focused outlined card draws, and proposes a finding if the outline covers the focus indicator.
@@ -193,7 +195,7 @@ If the diff is too large for one review, the unit splits in two: the hooks, and 
 
 In this order:
 
-1. **Unit 1:** a tooltip opens by keyboard around the cards, the chips, the interactive list items, the slider, the tabs, the text fields and the split button. A page can style `:state(focus-visible)` on every component whose root delegates focus. `focus()` on a split button focuses its leading button.
+1. **Unit 1:** a tooltip opens by keyboard around the cards, the chips, the interactive list items, the slider, the tabs, the text fields and the split button. A page can style `:state(focus-visible)` on every component that takes focus through a control of its shadow tree. `focus()` on a split button focuses its leading button.
 2. **Unit 2:** `@ydinjs/core/parts.js` goes. Core is unreleased.
 3. **Unit 4:** an item that leaves a sortable list during a drag no longer looks dragged outside it. A button that is already pressed when it joins a standard button group narrows its neighbours until its release. Two cases are known: the group is defined while a button in it is held, and a change of a held button's `slot` attribute takes it out of the group and back.
 4. **Unit 6:** `@ydinjs/core` has `useFormStateRestore`. The name and the description of a select and a dialog are also right while it is out of the document.
@@ -226,5 +228,6 @@ The rest has no effect on a page.
 
 - [`checks/focus.txt`](checks/focus.txt), by [the focus probe](probes/focus.browser.test.ts.txt): 29 anchors in three engines.
 - [`checks/split-button.txt`](checks/split-button.txt), by [its probe](probes/split-button.browser.test.ts.txt).
+- [`checks/split-button-press.txt`](checks/split-button-press.txt), by [its probe](probes/split-button-press.browser.test.ts.txt): the split button's presses in four forms, for the [ruling](unit-1-ruling.md) on unit 1's feature proof.
 - [`checks/lint.txt`](checks/lint.txt), by [the trial plugin](probes/lint-plugin.ts.txt) and [its configuration](probes/lint-oxlintrc.json.txt).
 - [`prototypes/`](prototypes/): the Explainer's three prototypes and the owner's edit of the snackbar, against `86a197412`. They are evidence and a starting point, not code to merge. The architect read them and didn't run them again, so their sizes and test results are the Explainer's.

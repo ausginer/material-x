@@ -56,7 +56,7 @@ const entry: ContentEntry = {
     {
       icon: 'label',
       title: 'Name',
-      text: 'The label names the extended FAB. A closed one shows only its icon, so give it an aria-label.',
+      text: 'The label names the extended FAB, open and closed.',
     },
     {
       icon: 'keyboard',

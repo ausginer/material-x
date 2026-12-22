@@ -21,7 +21,8 @@ document.adoptedStyleSheets.push(documentStyles as unknown as CSSStyleSheet);
 /**
  * Gives the host its default ARIA and its shadow root, with the templates and
  * the sheets. A host whose root delegates focus gets the `focus-visible` custom
- * state (`repo:RD-203`).
+ * state. A component that takes focus through its shadow tree and doesn't
+ * delegate it calls {@link useFocusVisible} itself (`repo:RD-203`).
  *
  * @returns The host's shadow root.
  */
