@@ -8,6 +8,7 @@ import type {
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   useARIAReferences,
@@ -39,16 +40,18 @@ export function useCarouselInteractiveItemCore(
 }
 
 /**
- * Attaches an interactive carousel item's behavior to `target`, its native
- * element and its box, and to its `.ripple` element, both of which the
- * component finds and passes. The component disables `target` itself.
+ * Attaches an interactive carousel item's behavior to `box`, which the
+ * carousel places, to `target`, the native element in it, and to the `.ripple`
+ * element, all of which the component finds and passes. A press widens the item
+ * in a carousel that arranges its items. The component disables `target` itself.
  */
 export function useCarouselInteractiveItemBehavior(
   host: CarouselInteractiveItemCore,
+  box: HTMLElement,
   target: HTMLAnchorElement | HTMLButtonElement,
   ripple: HTMLElement,
 ): void {
-  const part = useCarouselItemBehavior(host, target);
+  const part = useCarouselItemBehavior(host, box);
 
   part.setTabStop = (isTabStop) => {
     // A disabled link has no `tabindex`, or it could take focus. The next
@@ -62,9 +65,20 @@ export function useCarouselInteractiveItemBehavior(
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
   useRipple(host, ripple, target);
+  const press = usePress(
+    host,
+    host,
+    target,
+    () => host.disabled,
+    (isPressed) => part.onPress?.(isPressed),
+  );
   useAttributes(host, {
     disabled: via(Bool, (_, value) => {
       toggleState(internals(host), 'disabled', value);
+
+      if (value) {
+        press.end();
+      }
     }),
   });
 }

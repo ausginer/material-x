@@ -55,6 +55,7 @@ export default class CarouselButtonItem extends CarouselButtonItemConstructor {
     const button = root.querySelector<HTMLButtonElement>('.host')!;
     useCarouselInteractiveItemBehavior(
       this,
+      root.querySelector<HTMLElement>('.place')!,
       button,
       root.querySelector<HTMLElement>('.ripple')!,
     );

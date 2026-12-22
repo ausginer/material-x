@@ -14,7 +14,7 @@ import type { CarouselLike, CarouselLikeProps } from './carousel-like.ts';
 import template from './carousel.tpl.html' with { type: 'html' };
 import { useArrangement } from './hooks/useArrangement.ts';
 import { useItemFocus } from './hooks/useItemFocus.ts';
-import { usePressedWidth } from './hooks/usePressedWidth.ts';
+import { usePressedNeighbours } from './hooks/usePressedNeighbours.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import {
   carouselItems,
@@ -48,7 +48,11 @@ const CarouselConstructor: Composed<
  * Every layout but `uncontained` snaps to its items. A page's
  * `scroll-snap-type` on the carousel replaces that.
  *
- * Under `prefers-reduced-motion: reduce`, every item keeps the large width.
+ * When an item is added, removed, hidden or shown, and when another number of
+ * large and smaller items fits, the items move to their new places.
+ *
+ * Under `prefers-reduced-motion: reduce`, every item keeps the large width, and
+ * a change moves nothing.
  *
  * @tag mx-carousel
  *
@@ -82,22 +86,30 @@ export default class Carousel extends CarouselConstructor {
       toggleState(internals(item), FULL_SCREEN_STATE, value);
     };
 
+    const neighbours = usePressedNeighbours(() => getItems());
+
     const getItems = useChildren<CarouselItemPart>(this, slot, carouselItems, {
-      join: (item) => writeFullScreen(item, this.layout === 'full-screen'),
+      join: (item, part) => {
+        writeFullScreen(item, this.layout === 'full-screen');
+        neighbours.join(item, part);
+      },
       leave(item, part) {
         writeFullScreen(item, false);
+        neighbours.leave(item, part);
         part.place(null);
         part.setTabStop?.(true);
       },
       update(items) {
         arrangement.update(items);
         updateFocus(items);
+        neighbours.update();
       },
     });
 
     const update = () => {
       arrangement.update(getItems());
       updateFocus(getItems());
+      neighbours.update();
     };
 
     // The items' own attributes that change which of them are shown or take
@@ -119,8 +131,6 @@ export default class Carousel extends CarouselConstructor {
       },
       largemaxwidth: update,
     });
-
-    usePressedWidth(this, getItems);
   }
 }
 

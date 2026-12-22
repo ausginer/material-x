@@ -104,6 +104,10 @@ const INHERITED: Readonly<
           exactly('--_carousel-padding'),
           'an item holds its box at the inline padding of the carousel around it',
         ],
+        [
+          exactly('--_rearrange', '--_rearrange-speed'),
+          'the carousel moves all its items to their new places by one spring',
+        ],
       ],
     ]),
   ),

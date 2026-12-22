@@ -64,6 +64,7 @@ export default class CarouselLinkItem extends CarouselLinkItemConstructor {
     const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
     useCarouselInteractiveItemBehavior(
       this,
+      root.querySelector<HTMLElement>('.place')!,
       anchor,
       root.querySelector<HTMLElement>('.ripple')!,
     );

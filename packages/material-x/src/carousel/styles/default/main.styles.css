@@ -39,9 +39,12 @@
  * The cells and the padding have a size before the first arrangement. Without
  * one, Firefox snaps to a later item and keeps it.
  *
- * The slot is the containing block of the items' tracks.
+ * The slot is the containing block of the items' tracks. The items read the two
+ * springs that it holds, which move them to their new places.
  */
 slot {
+  --_rearrange: 0;
+  --_rearrange-speed: 0;
   position: relative;
   display: grid;
   grid-auto-flow: column;

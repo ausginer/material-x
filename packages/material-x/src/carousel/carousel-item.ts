@@ -42,7 +42,7 @@ export default class CarouselItem extends CarouselItemConstructor {
   constructor() {
     super();
     const root = useCarouselItemCore(this, template);
-    useCarouselItemBehavior(this, root.querySelector<HTMLElement>('.host')!);
+    useCarouselItemBehavior(this, root.querySelector<HTMLElement>('.place')!);
   }
 }
 

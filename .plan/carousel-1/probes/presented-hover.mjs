@@ -1,8 +1,9 @@
 // Is an item blank in what Firefox presents, with a window? It reads five points of
 // Xvfb's framebuffer about 2600 times a second while the pointer goes from item to
-// item: node presented-hover.mjs <base|p1|basehide,...> [changes]. `basehide` is the
+// item: node presented-hover.mjs <base|p2|basehide,...> [changes]. `basehide` is the
 // positive control, whose page hides the first item for one frame at every tenth
-// hover. It needs Xvfb, and prototype P2's Storybook on port 6010.
+// hover. It needs Xvfb, and P3's Storybook on port 6012, with P2's
+// stories in it as for p2.mjs.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, openSync, readSync, rmSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -83,8 +84,9 @@ if (!isMainThread) {
       await browser.newContext({ viewport: { width: 600, height: 400 } })
     ).newPage();
     await page.goto(
-      'http://127.0.0.1:6010/iframe.html?id=carousel-prototype-p2--playground&viewMode=story&args=drawing:' +
-        (variant.startsWith('p1') ? 'P1' : 'P2'),
+      'http://127.0.0.1:6012/iframe.html?id=carousel-prototype-' +
+        (variant.startsWith('p2') ? 'p2' : 'p3') +
+        '--playground&viewMode=story',
     );
     await page.waitForSelector('mx-carousel');
     await page.waitForTimeout(1200);

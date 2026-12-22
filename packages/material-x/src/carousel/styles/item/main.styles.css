@@ -1,11 +1,20 @@
 /*
  * The host is a cell of the carousel's scroll, and `.host` the item's visible
- * box, which fills the cell unless the carousel places it by an animation. The
- * box can be out of its own cell and over another item's, so the cell takes no
- * pointer.
+ * box in `.place`, which fills the cell unless the carousel places it by an
+ * animation. The box can be out of its own cell and over another item's, so the
+ * cell takes no pointer.
  */
 :host {
   --_level: var(--_container-elevation);
+  --_press: 0;
+  --_yield-before: 0;
+  --_yield-after: 0;
+  --_grow-start: calc((var(--_press) - var(--_yield-before)) * 4px);
+  --_grow-end: calc((var(--_press) - var(--_yield-after)) * 4px);
+  --_shift-start: 0px;
+  --_shift-width: 0px;
+  --_shift-start-speed: 0px;
+  --_shift-width-speed: 0px;
   display: block;
   position: relative;
   min-inline-size: 0;
@@ -39,6 +48,32 @@
     inline-size: 0;
     block-size: 100%;
   }
+
+  /*
+   * What moves the visible box beside the scroll: a press, which widens the
+   * item by 4px at each side while its neighbours give way, and a motion to a
+   * new place. `.place` reads neither, because Firefox doesn't redraw a box
+   * whose keyframes read a value that another animation moves.
+   */
+  .host {
+    inset-inline-start: calc(
+      var(--_shift-start) * var(--_rearrange) + var(--_shift-start-speed) *
+        var(--_rearrange-speed) - var(--_grow-start)
+    );
+    inline-size: calc(
+      100% + var(--_shift-width) * var(--_rearrange) +
+        var(--_shift-width-speed) * var(--_rearrange-speed) +
+        var(--_grow-start) + var(--_grow-end)
+    );
+  }
+}
+
+/* The animation of a new item takes effect at the next frame. */
+.place {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
 }
 
 /*
@@ -70,13 +105,16 @@
   }
 }
 
-/* The visual keeps the large width, centred, so the box crops both sides. */
+/*
+ * The visual keeps the large width, or the box's where that is greater, and is
+ * centred, so the box crops both sides.
+ */
 .content {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 50%;
-  inline-size: var(--_content-width, 100%);
-  margin-inline-start: calc(var(--_content-width, 100%) / -2);
+  inline-size: max(var(--_content-width, 100%), 100%);
+  margin-inline-start: calc(max(var(--_content-width, 100%), 100%) / -2);
 
   ::slotted(:is(img, picture, video)) {
     inline-size: 100%;
@@ -109,28 +147,6 @@
 
 :host(:state(carousel-full-screen)) .host {
   border-radius: 0;
-}
-
-/* Prototype only: a pressed item gets wider, and its neighbours give way. */
-:host {
-  --_grow-start: 0px;
-  --_grow-end: 0px;
-  transition:
-    --_grow-start 200ms ease-out,
-    --_grow-end 200ms ease-out;
-}
-
-:host(:state(carousel-pressed)) {
-  --_grow-start: 4px;
-  --_grow-end: 4px;
-}
-
-:host(:state(carousel-before-pressed)) {
-  --_grow-end: -4px;
-}
-
-:host(:state(carousel-after-pressed)) {
-  --_grow-start: -4px;
 }
 
 /* Forced colors replace the fill and the elevation, so the item keeps an edge. */

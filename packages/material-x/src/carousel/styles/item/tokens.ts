@@ -32,6 +32,10 @@ const SPECIAL_TOKENS = {
   'state-layer.opacity': `${SET_NAME}.pressed.state-layer.opacity`,
   'ripple.color': CSSVariable.ref('state-layer.color'),
   'ripple.opacity': CSSVariable.ref('state-layer.opacity'),
+  // `md.comp.carousel-item` names no spring, so the press takes the system's
+  // fast spatial one, as a list item's does.
+  'press.stiffness': 'md.sys.motion.spring.fast.spatial.stiffness',
+  'press.damping': 'md.sys.motion.spring.fast.spatial.damping',
   'focus-layer.color': `${SET_NAME}.focus.state-layer.color`,
   'focus-layer.opacity': `${SET_NAME}.focus.state-layer.opacity`,
 };

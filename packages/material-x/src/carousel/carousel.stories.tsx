@@ -17,7 +17,7 @@ import type { CarouselLayout } from './carousel.ts';
 import './carousel.ts';
 
 const meta: Meta = {
-  title: 'Carousel (prototype P2)',
+  title: 'Carousel (prototype P3)',
   decorators: [
     (Component: () => JSX.Element): JSX.Element => (
       <div
@@ -162,8 +162,6 @@ type PlaygroundArgs = Readonly<{
   count: number;
   largeMaxWidth: number;
   dir: 'ltr' | 'rtl';
-  drawing: 'P2' | 'P1';
-  pressWidens: boolean;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
@@ -172,8 +170,6 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     count: 10,
     largeMaxWidth: 0,
     dir: 'ltr',
-    drawing: 'P2',
-    pressWidens: false,
   },
   argTypes: {
     layout: { control: 'select', options: LAYOUTS },
@@ -183,28 +179,16 @@ export const Playground: StoryObj<PlaygroundArgs> = {
       description: '`largemaxwidth`. 0 leaves the attribute out.',
     },
     dir: { control: 'inline-radio', options: ['ltr', 'rtl'] },
-    drawing: {
-      control: 'inline-radio',
-      options: ['P2', 'P1'],
-      description:
-        'P2 holds the boxes still against the scroll. P1 scrolls them.',
-    },
-    pressWidens: {
-      control: 'boolean',
-      description: 'A pressed item gets wider. Only the prototype has it.',
-    },
   },
-  render: ({ layout, count, largeMaxWidth, dir, drawing, pressWidens }) => (
+  render: ({ layout, count, largeMaxWidth, dir }) => (
     <>
       <BusySwitch />
       <Frame dir={dir}>
         <mx-carousel
-          key={`${drawing} ${dir}`}
+          key={dir}
           aria-label="Places"
           layout={layout}
           largemaxwidth={largeMaxWidth || null}
-          data-p2-cell={drawing === 'P1' ? '' : undefined}
-          data-p2-press={pressWidens ? '' : undefined}
           style={sizeOf(layout)}
         >
           <Items count={count} />
@@ -462,97 +446,189 @@ export const PreviousAndNextButtons = (): JSX.Element => {
   );
 };
 
-const TwoCarousels = ({
-  drawing,
-}: Readonly<{ drawing: 'P1' | 'P2' }>): JSX.Element => (
+/** Press and hold an item: it gets 8px wider, and its neighbours give way. */
+export const PressedItem = (): JSX.Element => (
   <>
-    {(['multi-browse', 'hero'] as const).map((layout) => (
-      <Frame key={layout} title={layout}>
-        <mx-carousel
-          aria-label={`${drawing}, ${layout}`}
-          layout={layout}
-          data-p2-cell={drawing === 'P1' ? '' : undefined}
-          style={HEIGHT_STYLES}
-        >
-          <Items count={10} />
+    {[10, 3, 2].map((count) => (
+      <Frame key={count} title={`${count} items`}>
+        <mx-carousel aria-label={`${count} places`} style={HEIGHT_STYLES}>
+          <Items count={count} />
         </mx-carousel>
       </Frame>
     ))}
   </>
 );
 
+type ActionsProps = Readonly<{
+  actions: Readonly<Record<string, () => void>>;
+}>;
+
+const Actions = ({ actions }: ActionsProps): JSX.Element => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+    {Object.entries(actions).map(([name, run]) => (
+      <mx-button key={name} onClick={run}>
+        {name}
+      </mx-button>
+    ))}
+  </div>
+);
+
 /**
- * The two drawings, with the same items. Scroll each: P1's items shake in
- * Firefox, and P2's don't.
+ * Items added, removed and hidden before, in and after the shown ones. An item
+ * added before the first shown one is out of view: the browser keeps the
+ * position of the item that it snapped to.
  */
-export const TwoDrawings = (): JSX.Element => (
-  <>
-    <BusySwitch />
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px' }}>
-      {(['P2', 'P1'] as const).map((drawing) => (
-        <section key={drawing}>
-          <h2 style={{ font: '500 18px/24px Roboto, sans-serif' }}>
-            {drawing === 'P2'
-              ? 'P2: held still against the scroll'
-              : 'P1: moved by the scroll'}
-          </h2>
-          <TwoCarousels drawing={drawing} />
-        </section>
-      ))}
-    </div>
-  </>
-);
-
-/** Press and hold an item in each. */
-export const PressedItem = (): JSX.Element => (
-  <>
-    <Frame title="As RD-222 has it: the ripple alone">
-      <mx-carousel aria-label="Ripple alone" style={HEIGHT_STYLES}>
-        <Items count={10} />
-      </mx-carousel>
-    </Frame>
-    <Frame title="The variant: a pressed item gets 8px wider">
-      <mx-carousel aria-label="Wider" data-p2-press="" style={HEIGHT_STYLES}>
-        <Items count={10} />
-      </mx-carousel>
-    </Frame>
-  </>
-);
-
-/** Items added and removed on either side of the first large one. */
 export const ChangingItems = (): JSX.Element => {
   const [items, setItems] = useState(() =>
     Array.from({ length: 10 }, (_, index) => index),
   );
   const [next, setNext] = useState(10);
+  const [isHidden, setHidden] = useState(false);
+  const id = useId();
 
-  const add = (place: 'start' | 'end') => {
-    setItems(place === 'start' ? [next, ...items] : [...items, next]);
+  // The first large item's place in the list, from the scroll position.
+  const getFirst = (): number => {
+    const carousel = document.getElementById(id)!;
+    const shown = [...carousel.children].filter(
+      (item) => !(item as HTMLElement).hidden,
+    ) as HTMLElement[];
+    const start = carousel.getBoundingClientRect().left + 16;
+    const first = shown.find(
+      (item) => item.getBoundingClientRect().left > start - 2,
+    );
+
+    return first ? [...carousel.children].indexOf(first) : 0;
+  };
+
+  const add = (index: number) => {
+    setItems(items.toSpliced(index, 0, next));
     setNext(next + 1);
+  };
+
+  const remove = (index: number) => {
+    setItems(items.toSpliced(index, 1));
   };
 
   return (
     <>
+      <BusySwitch />
       <Frame>
-        <mx-carousel aria-label="Places" style={HEIGHT_STYLES}>
+        <mx-carousel id={id} aria-label="Places" style={HEIGHT_STYLES}>
           {items.map((index) => (
-            <mx-carousel-button-item key={index}>
+            <mx-carousel-button-item
+              key={index}
+              hidden={index === 1 && isHidden}
+            >
               <Picture index={index} />
               <Label index={index} />
             </mx-carousel-button-item>
           ))}
         </mx-carousel>
       </Frame>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-        <mx-button onClick={() => add('start')}>Add at the start</mx-button>
-        <mx-button onClick={() => add('end')}>Add at the end</mx-button>
-        <mx-button onClick={() => setItems(items.slice(1))}>
-          Remove the first
-        </mx-button>
-        <mx-button onClick={() => setItems(items.slice(0, -1))}>
-          Remove the last
-        </mx-button>
-      </div>
+      <Actions
+        actions={{
+          'Add after the first shown': () => add(getFirst() + 1),
+          'Remove the first shown': () => remove(getFirst()),
+          'Remove the second shown': () => remove(getFirst() + 1),
+          [isHidden ? 'Show Place 2' : 'Hide Place 2']: () =>
+            setHidden(!isHidden),
+          'Add at the start': () => add(0),
+          'Add at the end': () => add(items.length),
+          'Remove the first': () => remove(0),
+          'Remove the last': () => remove(items.length - 1),
+        }}
+      />
+    </>
+  );
+};
+
+/** From two items, the carousel starts to scroll, and stops again. */
+export const FewChangingItems = (): JSX.Element => {
+  const [count, setCount] = useState(2);
+
+  return (
+    <>
+      <Frame title={`${count} items`}>
+        <mx-carousel aria-label="Places" style={HEIGHT_STYLES}>
+          <Items count={count} />
+        </mx-carousel>
+      </Frame>
+      <Actions
+        actions={{
+          'Add one': () => setCount(count + 1),
+          'Remove one': () => setCount(Math.max(1, count - 1)),
+        }}
+      />
+    </>
+  );
+};
+
+/**
+ * Drag the frame's corner, or change the width at once. The items move when
+ * another number of them fits, and otherwise follow the edge.
+ */
+export const ChangingWidth = (): JSX.Element => {
+  const [width, setWidth] = useState(412);
+
+  return (
+    <>
+      <BusySwitch />
+      {(['multi-browse', 'hero', 'center-aligned-hero'] as const).map(
+        (layout) => (
+          <Frame key={layout} title={layout} width={width}>
+            <mx-carousel
+              aria-label={layout}
+              layout={layout}
+              largemaxwidth={layout === 'multi-browse' ? null : 320}
+              style={HEIGHT_STYLES}
+            >
+              <Items count={10} />
+            </mx-carousel>
+          </Frame>
+        ),
+      )}
+      <Actions
+        actions={{
+          [width === 412 ? 'Make them 600px wide' : 'Make them 412px wide']:
+            () => setWidth(width === 412 ? 600 : 412),
+        }}
+      />
+    </>
+  );
+};
+
+/** The items move when `layout` or `largemaxwidth` changes their numbers. */
+export const ChangingLayout = (): JSX.Element => {
+  const [layout, setLayout] = useState<CarouselLayout>('multi-browse');
+  const [largeMaxWidth, setLargeMaxWidth] = useState<number | null>(null);
+
+  return (
+    <>
+      <Frame
+        width={600}
+        title={`${layout}, largemaxwidth ${largeMaxWidth ?? 'not set'}`}
+      >
+        <mx-carousel
+          aria-label="Places"
+          layout={layout}
+          largemaxwidth={largeMaxWidth}
+          style={HEIGHT_STYLES}
+        >
+          <Items count={10} />
+        </mx-carousel>
+      </Frame>
+      <Actions
+        actions={Object.fromEntries([
+          ...LAYOUTS.map((value) => [value, () => setLayout(value)] as const),
+          ...[null, 120, 300].map(
+            (value) =>
+              [
+                `largemaxwidth ${value ?? 'not set'}`,
+                () => setLargeMaxWidth(value),
+              ] as const,
+          ),
+        ])}
+      />
     </>
   );
 };

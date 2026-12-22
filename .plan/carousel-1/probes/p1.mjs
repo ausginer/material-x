@@ -1,11 +1,11 @@
 // The readings of prototype P1, on the elements themselves, repeated on prototype
-// P2's drawing, in the stories of a running Storybook: node p1.mjs <engine> [origin]. One engine at a time.
+// P3, in the stories of a running Storybook: node p1.mjs <engine> [origin]. One engine at a time.
 import { createRequire } from 'node:module';
 
 const playwright = createRequire(
   new URL('../../../package.json', import.meta.url),
 )('playwright');
-const [engine = 'chromium', origin = 'http://127.0.0.1:6010'] =
+const [engine = 'chromium', origin = 'http://127.0.0.1:6012'] =
   process.argv.slice(2);
 const browser = await playwright[engine].launch();
 console.log('== ' + engine + ' ' + browser.version());
@@ -18,7 +18,7 @@ async function open(story, options = {}, args = '') {
   const page = await context.newPage();
   page.on('pageerror', (error) => console.log('PAGE ERROR', error.message));
   await page.goto(
-    `${origin}/iframe.html?id=carousel-prototype-p2--${story}&viewMode=story&args=${args}`,
+    `${origin}/iframe.html?id=carousel-prototype-p3--${story}&viewMode=story&args=${args}`,
   );
   await page.waitForSelector('mx-carousel');
   await page.evaluate(() => {
@@ -72,6 +72,13 @@ async function open(story, options = {}, args = '') {
         same = c.scrollLeft === last ? same + 1 : 0;
         last = c.scrollLeft;
       }
+      // The items may still move to new places.
+      const slots = [...c.shadowRoot.querySelectorAll('slot')];
+      await Promise.all(
+        slots
+          .flatMap((slot) => slot.getAnimations())
+          .map((animation) => animation.finished.catch(() => {})),
+      );
     };
   });
   await page.waitForTimeout(500);
@@ -330,9 +337,9 @@ for (const layout of ['multi-browse', 'hero', 'center-aligned-hero']) {
   await page.context().close();
 }
 
-// 7. A resize, and the pressed variant.
+// 7. A resize, and a press.
 {
-  const page = await open('playground', {}, 'pressWidens:!true');
+  const page = await open('playground');
   console.log(
     'resize from the fourth item:',
     await page.evaluate(async () => {
@@ -362,7 +369,7 @@ for (const layout of ['multi-browse', 'hero', 'center-aligned-hero']) {
   await page.mouse.down();
   await page.waitForTimeout(400);
   console.log(
-    'pressed variant, held:',
+    'pressed, held:',
     await page.evaluate(() => text(document.querySelector('mx-carousel'))),
   );
   await page.mouse.up();

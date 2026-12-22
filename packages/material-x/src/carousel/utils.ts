@@ -9,15 +9,16 @@ export type CarouselItemHost = ControlledElement;
  * content and its label need.
  */
 export type CarouselPlacement = Readonly<{
-  /** One keyframe for each stop, over the carousel's whole scroll. */
-  keyframes: Keyframe[];
-  timeline: AnimationTimeline;
   /**
-   * Whether the item holds its box still against the scroll, so that the places
-   * are from the carousel's inline padding. Otherwise they are from the cell,
-   * as prototype P1 has them.
+   * The places and widths of the box around the visible one, from the
+   * carousel's inline padding, over the carousel's whole scroll, and in a
+   * motion how far the visible box is from there.
    */
-  pinned: boolean;
+  keyframes: Keyframe[];
+  /** The same at the present scroll position, by the CSS names. */
+  style: Readonly<Record<string, string>>;
+  /** The carousel's scroll, or the document's timeline without a scroll. */
+  timeline: AnimationTimeline;
   /** The width at which the item's content is laid out. */
   largeWidth: number;
   /** The width at which the label has faded out. */
@@ -35,6 +36,13 @@ export type CarouselPlacement = Readonly<{
 export type CarouselItemPart = Held & {
   /** Places the item's box by the scroll position, or fills its cell. */
   place: (placement: CarouselPlacement | null) => void;
+  /** Narrows the item's side that faces a pressed neighbour. */
+  yieldTo: (isBeforePressed: boolean, isAfterPressed: boolean) => void;
+  /**
+   * Takes `true` when the item's press starts and `false` when it ends. The
+   * carousel that holds the item sets it.
+   */
+  onPress?: ((isPressed: boolean) => void) | undefined;
   /**
    * Takes the item's native element in or out of the tab order. Only an
    * interactive item has it. An item outside a carousel is in the tab order.

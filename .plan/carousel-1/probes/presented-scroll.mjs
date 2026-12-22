@@ -1,9 +1,9 @@
 // The frames of a scroll that Firefox presents, with a window, read from Xvfb's
-// framebuffer: node presented-scroll.mjs <P1|P2,...> [padding]. The judgement is
+// framebuffer: node presented-scroll.mjs <P2|P3,...> [padding]. The judgement is
 // p1-frames.mjs's, and a frame that misses an item or a part of one counts too. With
 // `padding` the pointer is over no item. BURST=1 sends the wheel without waiting for
 // the page, so that the browser can scroll ahead of a busy main thread. It needs
-// Xvfb, and prototype P2's Storybook on port 6010.
+// Xvfb, and P3's Storybook on port 6012, with P2's stories in it as for p2.mjs.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, openSync, readSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -70,8 +70,9 @@ if (!isMainThread) {
       });
       const page = await context.newPage();
       await page.goto(
-        'http://127.0.0.1:6010/iframe.html?id=carousel-prototype-p2--playground&viewMode=story&args=drawing:' +
-          drawing,
+        'http://127.0.0.1:6012/iframe.html?id=carousel-prototype-' +
+          drawing.toLowerCase() +
+          '--playground&viewMode=story',
       );
       await page.waitForSelector('mx-carousel');
       await page.waitForTimeout(1000);

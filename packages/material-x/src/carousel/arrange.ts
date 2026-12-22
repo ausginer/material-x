@@ -122,3 +122,25 @@ export function placeItems(
     return place;
   });
 }
+
+/** An item's place at a stop or between two, from its places at each stop. */
+export function placeBetween(
+  stops: ReadonlyArray<readonly Place[]>,
+  index: number,
+  stop: number,
+): Place {
+  const before = Math.floor(stop);
+  const share = stop - before;
+  const from = stops[before]![index]!;
+
+  if (share === 0) {
+    return from;
+  }
+
+  const to = stops[before + 1]![index]!;
+
+  return {
+    start: from.start + (to.start - from.start) * share,
+    width: from.width + (to.width - from.width) * share,
+  };
+}

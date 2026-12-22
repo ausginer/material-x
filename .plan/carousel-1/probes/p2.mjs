@@ -1,12 +1,14 @@
-// The readings that prototype P2 adds to p1.mjs, on both drawings, in the stories
-// of a running Storybook: node p2.mjs <engine> [origin] [directory for images].
+// The readings that prototype P2 adds to p1.mjs, on prototypes P3 and P2, in the
+// stories of a running Storybook: node p2.mjs <engine> [origin] [directory for
+// images]. P2's stories come from its source at 4f1648ee6, copied beside P3's to
+// packages/material-x/src/carousel-p2 while this runs.
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const playwright = createRequire(
   new URL('../../../package.json', import.meta.url),
 )('playwright');
-const [engine = 'chromium', origin = 'http://127.0.0.1:6010', images] =
+const [engine = 'chromium', origin = 'http://127.0.0.1:6012', images] =
   process.argv.slice(2);
 const browser = await playwright[engine].launch();
 console.log('== ' + engine + ' ' + browser.version());
@@ -19,7 +21,7 @@ async function open(drawing, args = '', options = {}) {
   const page = await context.newPage();
   page.on('pageerror', (error) => console.log('PAGE ERROR', error.message));
   await page.goto(
-    `${origin}/iframe.html?id=carousel-prototype-p2--playground&viewMode=story&args=drawing:${drawing}${args}`,
+    `${origin}/iframe.html?id=carousel-prototype-${drawing.toLowerCase()}--playground&viewMode=story&args=${args}`,
   );
   await page.waitForSelector('mx-carousel');
   await page.evaluate(() => {
@@ -35,6 +37,13 @@ async function open(drawing, args = '', options = {}) {
         same = c.scrollLeft === last ? same + 1 : 0;
         last = c.scrollLeft;
       }
+      // The items may still move to new places.
+      const slots = [...c.shadowRoot.querySelectorAll('slot')];
+      await Promise.all(
+        slots
+          .flatMap((slot) => slot.getAnimations())
+          .map((animation) => animation.finished.catch(() => {})),
+      );
     };
     globalThis.pitch = () =>
       c.children[1].offsetLeft - c.children[0].offsetLeft;
@@ -64,7 +73,7 @@ async function open(drawing, args = '', options = {}) {
   return page;
 }
 
-for (const drawing of ['P2', 'P1']) {
+for (const drawing of ['P3', 'P2']) {
   const page = await open(drawing);
 
   // 1. An item that isn't shown, by the browser's focus() alone, by focus() with
@@ -113,7 +122,10 @@ for (const drawing of ['P2', 'P1']) {
     await page.evaluate(async () => {
       c.style.scrollSnapType = 'none';
       const boxes = [...c.children].map(boxOf);
-      const held = boxes.flatMap((box) => box.getAnimations());
+      const held = boxes.flatMap((box) => [
+        ...box.getAnimations(),
+        ...box.parentElement.getAnimations(),
+      ]);
       for (const animation of held) animation.pause();
       await Promise.all(held.map((animation) => animation.ready));
       const before = boxes.map((box) => box.getBoundingClientRect().left);
@@ -156,7 +168,7 @@ for (const drawing of ['P2', 'P1']) {
 
 // 4. Reduced motion: each box on its cell, over the whole scroll.
 for (const layout of ['multi-browse', 'hero', 'center-aligned-hero']) {
-  const page = await open('P2', ';layout:' + layout, {
+  const page = await open('P3', 'layout:' + layout, {
     reducedMotion: 'reduce',
   });
   console.log(
@@ -187,7 +199,7 @@ for (const layout of ['multi-browse', 'hero', 'center-aligned-hero']) {
   await page.context().close();
 }
 
-// 5. The focus indicator and the shadow at each edge. The two drawings are
+// 5. The focus indicator and the shadow at each edge. P3 and P2 are
 // compared pixel by pixel, and the indicator's columns are looked for.
 const reader = await (await browser.newContext()).newPage();
 for (const [name, dir, index] of [
@@ -198,8 +210,8 @@ for (const [name, dir, index] of [
   ['hover, last', 'ltr', 9],
 ]) {
   const shots = [];
-  for (const drawing of ['P2', 'P1']) {
-    const page = await open(drawing, ';dir:' + dir);
+  for (const drawing of ['P3', 'P2']) {
+    const page = await open(drawing, 'dir:' + dir);
     const clip = await page.evaluate(
       async ([i, focus]) => {
         // A key first, so that the focus is visible.
@@ -260,7 +272,7 @@ for (const [name, dir, index] of [
     await page.context().close();
   }
   console.log(
-    name + ': pixels that differ between the drawings',
+    name + ': pixels that differ between P3 and P2',
     await reader.evaluate(async (sources) => {
       const [a, b] = await Promise.all(
         sources.map(async (source) => {
