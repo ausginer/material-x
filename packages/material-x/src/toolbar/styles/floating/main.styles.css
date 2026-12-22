@@ -31,8 +31,8 @@
  * The container is the toolbar's surface, as large as its content, raised to
  * the set's elevation (`repo:RD-198` property 6). It draws the three layers
  * itself, so a page's `box-shadow` on the part replaces them all. It is
- * positioned, so that the content after a toolbar in the page's flow doesn't
- * cover its shadow.
+ * positioned, so that the item after the toolbar in a page's flex or grid
+ * container doesn't cover its shadow.
  */
 .container {
   position: relative;

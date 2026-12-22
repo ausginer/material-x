@@ -217,15 +217,17 @@ describe('mx-floating-toolbar container', () => {
     });
   });
 
-  it('should be over the content in the flow that follows the toolbar', async () => {
+  it("should be over the item that follows the toolbar in a page's flex container", async () => {
     const toolbar = await renderToolbar('mx-floating-toolbar', THREE);
-    const { left, bottom, width, height } =
-      container(toolbar).getBoundingClientRect();
-    const content = document.createElement('div');
-    content.style.cssText = `block-size: ${height}px; margin-block-start: ${-height / 2}px; background: white;`;
-    toolbar.parentElement!.after(content);
+    const { height } = container(toolbar).getBoundingClientRect();
+    const next = document.createElement('div');
+    next.style.cssText = `block-size: ${height}px; margin-block-start: ${-height / 2}px; background: white;`;
+    toolbar.parentElement!.style.cssText =
+      'display: flex; flex-direction: column;';
+    toolbar.after(next);
+    const { left, bottom, width } = container(toolbar).getBoundingClientRect();
 
-    // A point of the container under its buttons, which the content overlaps.
+    // A point of the container under its buttons, which the item overlaps.
     expect(document.elementFromPoint(left + width / 2, bottom - 1)).toBe(
       toolbar,
     );
