@@ -37,4 +37,4 @@
 
 - _"The shared styles and helpers keyed on `.host` serve native containers only"_ is `main`'s sentence again. The floating toolbar still takes the shared elevation sheet, which is #949's defect, named in the sentence before it.
 - `oxfmt --check` and `git diff --check` pass, and #949 to #952 are open and say what the lines cite them for.
-- **Seen outside the unit:** the JSDoc of `mx-fab` in `src/fab/fab.ts` still says what `reviewer-4` corrected in the document: _"The icon's content isn't part of the name, so without `aria-label` that FAB has no name"_. A named icon gives it one.
+- **Seen outside the unit:** `src/fab/fab.mdx` still says what `reviewer-4` corrected in the document: _"The icon's content isn't part of the name, so without `aria-label` that FAB has no name"_. A named icon gives it one. `src/fab/link-fab.mdx`, `src/button/icon-button.mdx`, `src/button/link-icon-button.mdx` and `src/button/switch-icon-button.mdx` have the same sentence on the icon's content, and those four weren't measured.
