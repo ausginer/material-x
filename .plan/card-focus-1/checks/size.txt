@@ -1,0 +1,6 @@
+# aube exec just size --json in packages/material-x, Brotli bytes, at 55f1570bb and with the change, the architect, 2026-12-22.
+# The rows of the cards and of the whole. No other row of the 58 moved.
+card/card: 1673 -> 1673 (0)
+card/link-card: 4197 -> 4149 (-48)
+card/button-card: 4103 -> 4061 (-42)
+complete: 56550 -> 56445 (-105)

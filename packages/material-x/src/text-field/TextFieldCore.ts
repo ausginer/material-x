@@ -11,8 +11,10 @@ import {
   useAttributes,
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
+import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -43,7 +45,9 @@ import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { descriptionContext } from '../core/utils/descriptionContext.ts';
 import { readEdit } from '../core/utils/readEdit.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
@@ -120,57 +124,78 @@ const TextFieldCoreConstructor: Composed<
   TextFieldCoreTraits
 > = compose(ControlledElement);
 
-const ARIA_PARAMS = {
-  'aria-labelledby': ['label'],
-  'aria-describedby': ['support', 'counter'],
-} as const;
-
-/** The id of a slot's container, which names or describes the input. */
-type TextFieldARIASlot = (typeof ARIA_PARAMS)[keyof typeof ARIA_PARAMS][number];
-
-function getFallback(
-  slots: ReadonlyArray<Readonly<{ id: string; slot: HTMLSlotElement }>>,
-): string | null {
-  const ids = slots.flatMap(({ id, slot }) =>
-    slot.assignedElements().length > 0 ? [id] : [],
-  );
-
-  return ids.length > 0 ? ids.join(' ') : null;
-}
-
 /**
- * Names and describes `input` by the elements of the `label`, `support` and
- * `counter` slots, by the ids of the slots' containers, while the host has no
- * `aria-labelledby` or `aria-describedby` of its own.
+ * Names `input` by the container of `labelSlot` while the host has no
+ * `aria-labelledby`.
+ *
+ * Describes it by the host's `ariaDescribedByElements` while the host has an
+ * `aria-describedby`, which the page alone sets. Without one, it is described
+ * by the containers of `supportingSlots` that have an element, in order, and
+ * then by the text of the tooltip that the host is the anchor of.
  */
 function useTextFieldARIA(
   host: ControlledElement,
   input: InputElement,
-  slots: Readonly<Record<TextFieldARIASlot, HTMLSlotElement>>,
+  labelSlot: HTMLSlotElement,
+  supportingSlots: readonly HTMLSlotElement[],
 ): void {
-  const ariaParams = Object.fromEntries(
-    Object.entries(ARIA_PARAMS).map(([attr, ids]) => [
-      attr,
-      ids.map((id) => ({ id, slot: slots[id] })),
-    ]),
-  );
+  let tooltipText: readonly Element[] = [];
 
-  useARIA(host, input, (name, value) =>
-    name in ariaParams && value == null
-      ? // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        getFallback(ariaParams[name as keyof typeof ARIA_PARAMS])
-      : value,
-  );
+  const getLabel = () =>
+    labelSlot.assignedElements().length > 0 ? 'label' : null;
 
-  for (const [attr, slots] of Object.entries(ariaParams)) {
-    for (const { slot } of slots) {
-      slot.addEventListener('slotchange', () => {
-        if (host.getAttribute(attr) == null) {
-          setAttribute(input, attr, getFallback(slots));
-        }
-      });
+  const describe = () => {
+    const own = supportingSlots
+      .filter((slot) => slot.assignedElements().length > 0)
+      .map((slot) => slot.parentElement!);
+
+    if (host.hasAttribute('aria-describedby')) {
+      input.ariaDescribedByElements = host.ariaDescribedByElements;
+    } else if (tooltipText.length > 0) {
+      input.ariaDescribedByElements = [...own, ...tooltipText];
+    } else {
+      // The ids stay in a serialized shadow root, and a list of elements
+      // doesn't.
+      setAttribute(
+        input,
+        'aria-describedby',
+        own.map(({ id }) => id).join(' ') || null,
+      );
     }
+  };
+
+  // An id of the page's doesn't resolve in the shadow tree, so `describe`
+  // writes the description.
+  useARIA(host, input, (name, value) => {
+    if (name === 'aria-describedby') {
+      return null;
+    }
+
+    return name === 'aria-labelledby' ? (value ?? getLabel()) : value;
+  });
+
+  labelSlot.addEventListener('slotchange', () => {
+    if (!host.hasAttribute('aria-labelledby')) {
+      setAttribute(input, 'aria-labelledby', getLabel());
+    }
+  });
+
+  for (const slot of supportingSlots) {
+    slot.addEventListener('slotchange', describe);
   }
+
+  // Both run after `useARIA`'s, which clear the description.
+  useConnected(host, describe);
+  useMutationObserver(host, describe, {
+    attributeFilter: ['aria-describedby'],
+  });
+
+  useChildContext(host, descriptionContext, {
+    description(value = []) {
+      tooltipText = value;
+      describe();
+    },
+  });
 }
 
 export let input: (element: TextFieldCore) => InputElement;
@@ -282,11 +307,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       this.#sync();
     });
 
-    useTextFieldARIA(this, field, {
-      label: label.querySelector('slot')!,
-      support: root.querySelector<HTMLSlotElement>('#support slot')!,
-      counter: root.querySelector<HTMLSlotElement>('#counter slot')!,
-    });
+    useTextFieldARIA(this, field, label.querySelector('slot')!, [
+      root.querySelector<HTMLSlotElement>('#support slot')!,
+      root.querySelector<HTMLSlotElement>('#counter slot')!,
+    ]);
 
     field.addEventListener('input', () => {
       this.#isDirty = true;

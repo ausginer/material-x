@@ -1,0 +1,10 @@
+# Brotli bytes of each material-x size row that the repair of #951 changes, by `aube exec just size --json`, the implementer, 2026-12-22.
+# Before: the branch after its merge of main at 55f1570bb, 20e19bf77. After: that commit with the repair. Every other row is the same.
+
+button/split-button 11587 -> 11625 (38)
+select/select 9813 -> 9856 (43)
+text-field/multiline-text-field 5565 -> 5787 (222)
+text-field/text-field 12104 -> 12078 (-26)
+tooltip/rich-tooltip 3271 -> 3733 (462)
+tooltip/tooltip 2562 -> 3021 (459)
+complete 56550 -> 56613 (63)

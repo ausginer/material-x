@@ -1,4 +1,6 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { descriptionContext } from '../core/utils/descriptionContext.ts';
+import { useChildren } from '../core/utils/useChildren.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -43,7 +45,9 @@ const HIDE_DELAY = 1500;
  * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
  * the anchor has a description of the page's: an `aria-describedby` attribute,
  * which setting `ariaDescribedByElements` also writes, with a list other than
- * the one that the tooltip gave it.
+ * the one that the tooltip gave it. An anchor with a description of its own,
+ * which `descriptionContext` holds, takes the elements as a value instead, and
+ * the tooltip writes nothing on it.
  *
  * The listeners are on the host, which the anchor's and the popover's events
  * reach, and on the popover.
@@ -57,8 +61,10 @@ export function useTooltipBehavior(
   isPersistent: () => boolean = () => false,
 ): TooltipControl {
   let anchor: HTMLElement | undefined;
-  // The list that the tooltip gave its anchor.
-  let description: readonly Element[] = [];
+  // The elements of the text slots, in order.
+  let text: readonly Element[] = [];
+  // The list that the tooltip wrote on an anchor's host.
+  let written: readonly Element[] = [];
   let showTimer: ReturnType<typeof setTimeout> | undefined;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
   // The input that keeps an open transient tooltip open.
@@ -120,33 +126,45 @@ export function useTooltipBehavior(
     }
   };
 
-  const isGiven = (element: Element) => {
+  const isWritten = (element: Element) => {
     const list = element.ariaDescribedByElements;
 
     return (
-      description.length > 0 &&
-      list?.length === description.length &&
-      list.every((item, index) => item === description[index])
+      written.length > 0 &&
+      list?.length === written.length &&
+      list.every((item, index) => item === written[index])
     );
   };
 
-  // The anchor is the default slot's first element. The text that describes
-  // it is read again at each change of a slot.
+  // The anchor is the default slot's first element. One that takes the text as
+  // a value can be defined after the tooltip wrote the list on its host, and
+  // the list is then removed.
   const describe = () => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
 
-    if (anchor && anchor !== next && isGiven(anchor)) {
+    if (anchor && anchor !== next && isWritten(anchor)) {
       anchor.ariaDescribedByElements = null;
     }
 
-    if (next && (!next.hasAttribute('aria-describedby') || isGiven(next))) {
-      description = textSlots.flatMap((slot) => slot.assignedElements());
-      next.ariaDescribedByElements = description.length ? description : null;
+    if (next && (!next.hasAttribute('aria-describedby') || isWritten(next))) {
+      written = descriptionContext.has(next) ? [] : text;
+      next.ariaDescribedByElements = written.length ? written : null;
+    }
+
+    for (const child of children.get()) {
+      children.giveTo(child, { description: child === next ? text : [] });
     }
 
     anchor = next;
   };
+
+  // The read of the default slot runs `describe` at each change of the slot
+  // and at each connection of the tooltip.
+  const children = useChildren(host, anchorSlot, descriptionContext, {
+    update: describe,
+    append: describe,
+  });
 
   const endTouch = ({ pointerType }: PointerEvent) => {
     if (pointerType === 'touch' && touching) {
@@ -156,8 +174,13 @@ export function useTooltipBehavior(
     }
   };
 
-  for (const slot of [anchorSlot, ...textSlots]) {
-    slot.addEventListener('slotchange', describe);
+  const readText = () => {
+    text = textSlots.flatMap((slot) => slot.assignedElements());
+    describe();
+  };
+
+  for (const slot of textSlots) {
+    slot.addEventListener('slotchange', readText);
   }
 
   use(host, {

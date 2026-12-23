@@ -323,7 +323,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 ### Fulfilled requirements
 
 - `mx-select` itself is the `combobox`, through its internals, with a `listbox` popup and its expanded state. Each `mx-option` is an `option` with its selected and disabled states, named by its label and its `trail` text. Focus stays on the select, and the active option is its active descendant (`src/select/select.ts`, `src/select/option.ts`, [`repo:RD-72`](../../.plan/decisions/RD-72.md); `tests/select/select-a11y.browser.test.ts`).
-- The name comes from the first of these that is present: the host's `aria-labelledby`, its `aria-label`, the `label` slot, a `<label>`. The `support` slot describes the select, unless the host has `aria-describedby`. The value is the selected option's label.
+- The name comes from the first of these that is present: the host's `aria-labelledby`, its `aria-label`, the `label` slot, a `<label>`. The `support` slot describes the select, and then the text of a tooltip around it, unless the host has `aria-describedby`, which replaces both ([`repo:RD-223`](../../.plan/decisions/RD-223.md); `tests/tooltip/tooltip-description.browser.test.ts`). The value is the selected option's label.
 - The select is one tab stop, by `tabindex="0"` unless the page sets one. The arrows, `Enter`, `Space`, `Home`, `End` and a typed character open the menu. While it is open, the arrows, `Home`, `End`, `PageUp`, `PageDown` and typed characters move the active option, past a disabled one. `Enter`, `Space` and `Tab` choose it, and `Escape` chooses nothing (`tests/select/select.browser.test.ts`).
 - `error` is announced as invalid and `required` as required, unless the host has an `aria-invalid` or an `aria-required`. A disabled select, its own or a `<fieldset>`'s, takes no focus and no press.
 - In forced colors, the menu has an edge, the selected option is filled with `Highlight` and the active one has an outline.
@@ -375,6 +375,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 - `mx-split-button` holds an `mx-button` and an `mx-icon-button` in a `group`, so what the Button section says of them applies. Each is a tab stop (`src/button/split-button.ts`, `src/button/split-button.tpl.html`; `tests/button/split-button.browser.test.ts`).
 - The leading button is named by the default slot, and the trailing one by `secondarylabel` ([`repo:RD-58`](../../.plan/decisions/RD-58.md)). The trailing button's `aria-expanded` follows `open`.
+- A description on the host, the page's or a tooltip's, reaches the leading button through `useARIAReferences`. The trailing button has none ([`repo:RD-223`](../../.plan/decisions/RD-223.md) property 5).
 - `focus()` on the host focuses the leading button. A click beside the two buttons or between them focuses neither (`repo:RD-203` property 3).
 - `disabled`, the host's own or a `<fieldset>`'s, disables both buttons.
 
@@ -423,14 +424,15 @@ These three gaps share one root cause and one intended fix: a grouping component
 - `disabled`, `inputmode`, `readonly` and `type` are forwarded to the internal field, preserving core native field behavior for those attributes (`src/text-field/TextFieldCore.ts`, `src/text-field/text-field.ts`).
 - `error` gives the internal field `aria-invalid="true"` and `required` gives it `aria-required="true"`, set as the field's own values by `useValidatable`. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`. Chromium's accessibility tree reports the field as invalid and required (`packages/core/src/traits/validatable.ts`, called from `src/text-field/TextFieldCore.ts`; `tests/validatable.browser.test.ts`).
 - Host `aria-*` attributes are mirrored to the internal field via `useARIA`, so an `aria-label` on the host names a field that has nothing in its `label` slot. The label in the slot comes first (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
-- Slot observers conditionally add/remove `label`, `support`, and `counter` IDs in `aria-labelledby` / `aria-describedby` only when slot content is present and when the corresponding host ARIA attribute is not explicitly set; fallback IDs are also restored immediately when host `aria-labelledby` / `aria-describedby` is removed at runtime (`src/text-field/TextFieldCore.ts`, `packages/core/src/controllers/useARIA.ts`).
+- The `label` slot names the internal field while the host has no `aria-labelledby`, and names it again once the host loses that attribute (`src/text-field/TextFieldCore.ts`).
+- The `support` slot, then the `counter` slot, then the text of a tooltip around the field describe the internal field. The host's `aria-describedby` or `ariaDescribedByElements` replaces them all, and reaches the field as elements (`src/text-field/TextFieldCore.ts`, [`repo:RD-223`](../../.plan/decisions/RD-223.md); `tests/tooltip/tooltip-description.browser.test.ts`).
 - The visible shadow-DOM label is now natively associated with the internal control via `for="field"` and matching internal `id="field"`, so label activation behavior such as clicking the label to focus the field is preserved for both single-line and multiline variants (`src/text-field/text-field-core.tpl.html`, `src/text-field/text-field.tpl.html`, `src/text-field/multiline-text-field.tpl.html`).
 - Focus indicator is shown via underline/outline changes on `:focus-within`, which matches expected text-field focus behavior (`src/core/styles/field/field.styles.css`, `src/core/styles/field/outlined.styles.css`, `src/core/styles/field/utils.ts`).
 
 ### Missing requirements
 
 - `autocomplete` and the native constraint attributes `minlength`, `maxlength`, `pattern`, `min`, `max` and `step` are not forwarded to the internal `<input>`/`<textarea>`. The constraint attributes are left out by design: validation is the consumer's, through `setCustomValidity`, and the field has no native validators. `required` announces the field as required and doesn't block submission (`src/text-field/TextFieldCore.ts`). [Docs]
-- **`aria-labelledby` and `aria-describedby` on the host don't reach the internal field.** Their ids are copied into the shadow tree, where they don't resolve, and the `support` and `counter` slots then don't describe the field either. A `<label>` of the page doesn't name the field ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and an `aria-label` do.
+- **`aria-labelledby` on the host doesn't reach the internal field.** Its ids are copied into the shadow tree, where they don't resolve. A `<label>` of the page doesn't name the field ([#148](https://github.com/ausginer/material-x/issues/148)). The `label` slot and an `aria-label` do.
 
 ## Toolbars
 
@@ -449,14 +451,15 @@ These three gaps share one root cause and one intended fix: a grouping component
 
 ### Fulfilled requirements
 
-- `mx-tooltip` and `mx-rich-tooltip` show a popover with the `tooltip` role, and their hosts have no role. The tooltip describes its anchor by its slotted text, through the anchor's `ariaDescribedByElements`, also while it is closed. A description that the page gives the anchor stands (`src/tooltip/tooltip.ts`, `src/tooltip/rich-tooltip.ts`, `src/tooltip/useTooltipBehavior.ts`, [`repo:RD-155`](../../.plan/decisions/RD-155.md); `tests/tooltip/tooltip.browser.test.ts`, `tests/tooltip/rich-tooltip.browser.test.ts`).
+- `mx-tooltip` and `mx-rich-tooltip` show a popover with the `tooltip` role, and their hosts have no role. The tooltip describes its anchor by its slotted text, through the anchor's `ariaDescribedByElements`, also while it is closed. The text reaches the node that takes focus of every focusable element of the package except the chips, and in a split button the leading button's. A text field and a select take the text as a value, and read it after their own supporting text (`src/core/utils/descriptionContext.ts`, [`repo:RD-223`](../../.plan/decisions/RD-223.md); `tests/tooltip/tooltip-description.browser.test.ts`). A description that the page gives the anchor stands (`src/tooltip/tooltip.ts`, `src/tooltip/rich-tooltip.ts`, `src/tooltip/useTooltipBehavior.ts`, [`repo:RD-155`](../../.plan/decisions/RD-155.md); `tests/tooltip/tooltip.browser.test.ts`, `tests/tooltip/rich-tooltip.browser.test.ts`).
 - A tooltip shows on hover, on a long press, and at once on a visible focus, around every focusable element of the package (`repo:RD-203` property 5). It stays while the pointer is on it, and Escape closes it.
 - Opening doesn't move focus. A rich tooltip's actions take focus after the anchor, and focus in them keeps it open. Closing with focus on an action returns focus to the anchor.
 - A rich tooltip with `persistent` shows on a click on its anchor, and not on hover or focus.
 
 ### Missing requirements
 
-- **The description doesn't reach the control of a chip ([#950](https://github.com/ausginer/material-x/issues/950)), a text field or a split button ([#951](https://github.com/ausginer/material-x/issues/951)).** In a tooltip, a text field and a select also lose the description that their own `support` slot gives (#951).
+- **The description doesn't reach the control of a chip** ([#950](https://github.com/ausginer/material-x/issues/950)).
+- **A tooltip around a split button also shows on focus of the trailing button,** where its text isn't read (`repo:RD-223`). `[Docs]`
 - **A page's own anchor of `display: contents` doesn't show the tooltip on focus,** only on hover and a long press (`repo:RD-155` property 12). `[Docs]`
 - **A rich tooltip's actions aren't part of the description.** They are reached by Tab. `[Docs]`
 - In an engine without `popover="hint"`, such as Safari before 27.3, Escape and a press outside don't close a transient tooltip, and two can be open together (`repo:RD-155` property 12). `[Docs]`

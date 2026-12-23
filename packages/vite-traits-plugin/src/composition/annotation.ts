@@ -10,6 +10,7 @@ import type {
   CallExpression,
   Class,
   Expression,
+  PropertyDefinition,
   Statement,
   TSType,
   TSTypeReference,
@@ -25,8 +26,9 @@ import {
 } from '../syntax.ts';
 import {
   declarationsOf,
+  declaredClass,
   resolveAlias,
-  staticTypes,
+  staticField,
   type DeclarationScope,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
@@ -381,7 +383,10 @@ async function heritageClass(
  * `static key` declaration in its class chain, from `compose`'s argument
  * through each `extends`. A chain that ends at a global, or at a class with no
  * superclass, declares nothing, and `null` is returned: an absent value is
- * empty. A heritage the walk can't read is a `static-kind` error.
+ * empty. A heritage the walk can't read is a `static-kind` error at the
+ * composition. A kind that doesn't merge is one at the static whose type or
+ * value is refused, in the file that has it: for a class in built JavaScript,
+ * its `.d.ts` has the type.
  */
 export async function baseStaticKind(
   r: Resolver,
@@ -390,15 +395,12 @@ export async function baseStaticKind(
   key: string,
 ): Promise<StaticKind | null> {
   const base = site.call.arguments[0]!;
-  const where = `${ctx.code.slice(base.start, base.end)}.${key}`;
   const refuse = (): never =>
     fail(
       CODE.STATIC_KIND,
-      `${where}: the base's class chain can't be read to find its kind`,
+      `${ctx.code.slice(base.start, base.end)}.${key}: the base's class chain can't be read to find its kind`,
       site.declarator.start,
     );
-  const refuseKind = (detail: string): never =>
-    fail(CODE.STATIC_KIND, `${where} ${detail}`);
   let module = ctx;
   let heritage = unwrapTS(base as Expression);
   for (;;) {
@@ -415,28 +417,28 @@ export async function baseStaticKind(
     }
     // oxlint-disable-next-line no-await-in-loop
     const scope = await declarationsOf(r.loader, found.ctx.id, found.ctx.code);
-    const types = scope ? staticTypes(scope, found.name) : null;
-    const runtime = found.cls.node.body.body.find(
-      (element) =>
-        element.type === 'PropertyDefinition' &&
-        element.static &&
-        !element.computed &&
-        element.key.type === 'Identifier' &&
-        element.key.name === key,
-    );
-    const type = types?.get(key);
-    if (scope && type) {
+    const declared = scope
+      ? staticField(declaredClass(scope, found.name), key)
+      : undefined;
+    const field = staticField(found.cls.node, key);
+    const refuseAt =
+      (file: string, { start }: PropertyDefinition) =>
+      (detail: string): never =>
+        fail(CODE.STATIC_KIND, `${found.name}.${key} ${detail}`, start, file);
+    const type = declared?.typeAnnotation?.typeAnnotation;
+    if (scope && declared && type) {
       // oxlint-disable-next-line no-await-in-loop
-      return (await kindOfType(r.loader, scope, type, refuseKind)) ?? null;
+      return await kindOfType(
+        r.loader,
+        scope,
+        type,
+        refuseAt(scope.file, declared),
+      );
     }
-    if (
-      runtime?.type === 'PropertyDefinition' &&
-      runtime.value &&
-      (types === null || types.has(key))
-    ) {
-      return kindOfValue(runtime.value, refuseKind);
+    if (field?.value && (!scope || declared)) {
+      return kindOfValue(field.value, refuseAt(found.ctx.id, field));
     }
-    if (types?.has(key)) {
+    if (declared) {
       return null;
     }
     if (!found.cls.node.superClass) {
