@@ -1,0 +1,89 @@
+// Probe for the decision on #945: what a mouse press fires that starts in one part of a component and ends in another, before the repair and in
+// the form that the readings end with. Readings: ../checks/ruling.txt.
+// The chip has a border of 14px, so that its own box has a place that neither button takes.
+// Run: copy to packages/material-x/tests/press-parts.browser.test.ts, build core, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/press-parts.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/chip/input-chip.ts';
+import '../src/button/split-button.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+type P = readonly [number, number];
+type Parts = Record<string, () => P>;
+const boxOf = (e: Element): DOMRect => (e.shadowRoot?.querySelector('.host') ?? e).getBoundingClientRect();
+const mid = (e: Element, dx = 0.5): P => { const b = boxOf(e); return [b.left + b.width * dx, b.top + b.height / 2]; };
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const inner = (s: string) => $('#host').shadowRoot!.querySelector(s)!;
+const ICON = '<span slot="icon" id="icon" style="display:inline-block;width:18px;height:18px;background:red"></span>';
+const LABEL = 'Some long label <b id="bold">bold</b>';
+const chip = (attrs: string) => '<mx-input-chip ' + attrs + ' id="host" removelabel="Remove">' + ICON + LABEL + '</mx-input-chip>';
+const split = (attrs: string) => '<mx-split-button ' + attrs + ' id="host" secondarylabel="More">' + ICON + LABEL + '</mx-split-button>';
+const CHIP: Parts = { first: () => mid(inner('.label'), 0.4), second: () => mid(inner('.remove')), own: () => { const b = $('#host').getBoundingClientRect(); return [b.left + 5, b.top + b.height / 2]; }, icon: () => mid($('#icon')), bold: () => mid($('#bold')) };
+const SPLIT: Parts = { first: () => { const b = $('#bold').getBoundingClientRect(); return [b.left - 30, b.top + b.height / 2]; }, second: () => mid(inner('.tail')), own: () => { const a = boxOf(inner('.lead')), b = boxOf(inner('.tail')); return [(a.right + b.left) / 2, a.top + a.height / 2]; }, icon: () => mid($('#icon')), bold: () => mid($('#bold')) };
+const FORMS: Record<string, readonly [string, Parts]> = {
+  'chip': [chip('style="border-width:14px;block-size:80px"'), CHIP],
+  'chip removeonly': [chip('removeonly style="border-width:14px;block-size:80px"'), CHIP],
+  'chip disabled': [chip('disabled style="border-width:14px;block-size:80px"'), CHIP],
+  'split': [split(''), SPLIT],
+  'split disabled': [split('disabled'), SPLIT],
+};
+const say = (e: Event) => e.type + (e.isTrusted ? '' : ' untrusted') + (e.type === 'click' ? ' detail=' + (e as MouseEvent).detail : '') + ' target=' + ((e.target as Element).id || (e.target as Element).localName || 'document');
+const hit = (p: P) => { const h = $('#host').shadowRoot!.elementFromPoint(...p); return h ? h.className || h.localName : 'none'; };
+const act = () => { const a = document.activeElement!; return (a.id || a.localName) + (a.shadowRoot?.activeElement ? '>' + (a.shadowRoot.activeElement.className || a.shadowRoot.activeElement.localName) : ''); };
+async function make(html: string) {
+  await commands.pointerMove(5, 700, 1);
+  document.body.innerHTML = '<input id="before"><div id="page" style="padding:40px"><div id="parent">' + html + '</div></div>';
+  await nextFrame(); await nextFrame();
+  const ev: string[] = [];
+  document.querySelector('#page')!.addEventListener('click', (e) => ev.push('capture:' + say(e)), true);
+  for (const t of ['click', 'remove', 'secondaryaction']) { $('#host').addEventListener(t, (e) => ev.push('host:' + say(e))); $('#page').addEventListener(t, (e) => ev.push('above:' + say(e))); }
+  $('#before').focus();
+  return ev;
+}
+const press = async (from: P, to: P) => { await commands.pointerPress(...from); await commands.pointerMove(...to, 5); await commands.pointerRelease(); await nextFrame(); await nextFrame(); };
+const waves = (r: ShadowRoot | null): number => !r ? 0 : r.getAnimations().filter((a) => (a.effect as KeyframeEffect).pseudoElement === '::after').length + [...r.querySelectorAll('*')].reduce((n, e) => n + waves(e.shadowRoot), 0);
+
+it('probe', { timeout: 400000 }, async () => {
+  for (const [name, [html, parts]] of Object.entries(FORMS)) {
+    await make(html);
+    rows.push('P ' + name + ', the element of its shadow tree at each place: ' + Object.entries(parts).map(([k, at]) => k + '=' + hit(at())).join(' '));
+    for (const [from, to] of [['first', 'first'], ['second', 'second'], ['own', 'own'], ['first', 'second'], ['second', 'first'], ['first', 'own'], ['second', 'own'], ['own', 'first'], ['own', 'second'], ['icon', 'bold'], ['bold', 'icon'], ['icon', 'first']] as const) {
+      const ev = await make(html);
+      await press(parts[from]!(), parts[to]!());
+      const active = act();
+      const n = ev.length;
+      await new Promise((r) => { setTimeout(r, 600); });
+      rows.push('S ' + name + ', ' + from + ' to ' + to + ': [' + ev.slice(0, n).join(', ') + '] active=' + active + ' waves left=' + waves($('#host').shadowRoot));
+    }
+    let ev = await make(html);
+    $('#host').click();
+    $('#host').dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, detail: 1 }));
+    rows.push('C ' + name + ', click(), then a dispatched click with detail 1: [' + ev.join(', ') + ']');
+    ev = await make(html);
+    await press(parts.first!(), parts.second!());
+    ev.length = 0;
+    $('#host').click();
+    await press(parts.first!(), parts.first!());
+    await press(parts.second!(), parts.second!());
+    rows.push('C ' + name + ', after a press across: click(), a press on each button: [' + ev.join(', ') + ']');
+    for (const [from, to] of [['first', 'second'], ['first', 'first'], ['own', 'own']] as const) {
+      await make('<details id="d"><summary style="display:block;padding:20px">' + html + '</summary>text</details>');
+      let toggles = 0; $('#d').addEventListener('toggle', () => { toggles += 1; });
+      await press(parts[from]!(), parts[to]!());
+      await nextFrame();
+      rows.push('L ' + name + ' in a summary, ' + from + ' to ' + to + ': open=' + ($('#d') as HTMLDetailsElement).open + ' toggles=' + toggles);
+    }
+  }
+  // A list item with an action: a press inside its native element, between two of the page's elements.
+  for (const [from, to] of [['icon', 'bold'], ['bold', 'icon'], ['icon', 'icon']] as const) {
+    const ev = await make('<mx-list><mx-list-button-item id="host">' + ICON.replace('slot="icon"', 'slot="lead"') + LABEL + '<button slot="actions">x</button></mx-list-button-item></mx-list>');
+    await press(mid($('#' + from)), mid($('#' + to)));
+    rows.push('I list item with an action, ' + from + ' to ' + to + ': [' + ev.join(', ') + ']');
+  }
+  console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n') + '\nEND');
+});

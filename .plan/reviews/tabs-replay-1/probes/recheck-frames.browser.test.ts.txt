@@ -1,0 +1,32 @@
+
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('probe', { timeout: 380_000 }, async () => {
+  const out: string[] = [];
+  for (const box of ['details', 'until-found', 'hidden', 'auto']) {
+    const stale: string[] = [];
+    for (let n = 0; n < 16; n++) {
+      document.body.replaceChildren(); window.scrollTo(0, 0);
+      const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+      const d = document.createElement(box === 'details' ? 'details' : 'div');
+      document.body.append(d); d.append(tabs);
+      if (box === 'auto') { d.style.contentVisibility = 'auto'; const s = document.createElement('div'); s.style.blockSize = '20000px'; document.body.append(s); }
+      const set = (open: boolean) => {
+        if (box === 'details') (d as HTMLDetailsElement).open = open;
+        else if (box === 'until-found') { if (open) d.removeAttribute('hidden'); else d.setAttribute('hidden', 'until-found'); }
+        else if (box === 'auto') window.scrollTo(0, open ? 0 : 15000);
+        else d.style.contentVisibility = open ? '' : 'hidden';
+      };
+      set(true); await wait(80); await nextFrame();
+      const i = indicatorOf(items[3]!), rest = i.getBoundingClientRect().left;
+      select(items, items[3]!); if (n % 2) { await nextFrame(); await nextFrame(); } set(false); await wait(700); set(true);
+      let last = 0;
+      for (let f = 1; f <= 8; f++) { await nextFrame(); if (i.getBoundingClientRect().left !== rest || i.getAnimations().length) last = f; }
+      stale.push(String(last));
+    }
+    out.push(box + ', closed during the motion, open after 700ms: last frame out of place, 16 runs: ' + stale.join(' '));
+  }
+  expect.fail('PROBE\n' + out.join('\n') + '\nEND');
+});

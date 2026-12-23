@@ -6,6 +6,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cdp, commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/input-chip.ts';
 // An undefined mx-icon shows its name as text, which takes `actions` to its
 // cap and leaves `trail`'s width to the flex row rather than to its own rule.
 import '../../src/icon/icon.ts';
@@ -15,6 +17,12 @@ import '../../src/list/list-button-item.ts';
 import '../../src/list/list-link-item.ts';
 import { nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import {
+  pressAcross,
+  putInSummary,
+  recordPresses,
+  type Point,
+} from '../support/press-across.ts';
 
 const INTERACTIVE = ['mx-list-button-item', 'mx-list-link-item'] as const;
 const ITEMS = ['mx-list-item', ...INTERACTIVE] as const;
@@ -591,6 +599,138 @@ describe('a press that moves between an interactive item and its action', () => 
     },
   );
 });
+
+/** The components whose shadow tree has two buttons, in reading order. */
+const TWO_BUTTONS = {
+  'mx-split-button': {
+    label: 'secondarylabel',
+    first: 'mx-button',
+    second: 'mx-icon-button',
+  },
+  'mx-input-chip': {
+    label: 'removelabel',
+    first: '.primary',
+    second: '.remove',
+  },
+} as const;
+
+type TwoButtonTag = keyof typeof TWO_BUTTONS;
+
+describe.each(INTERACTIVE)(
+  '%s with a press across the two buttons of a component in actions',
+  (tag) => {
+    const ACROSS = [
+      ['mx-split-button', 'first', 'second'],
+      ['mx-split-button', 'second', 'first'],
+      ['mx-input-chip', 'first', 'second'],
+      ['mx-input-chip', 'second', 'first'],
+    ] as const;
+
+    async function createWith(
+      component: TwoButtonTag,
+      attributes: Readonly<Record<string, string>> = {},
+    ): Promise<HTMLElement> {
+      const action = document.createElement(component);
+      action.slot = 'actions';
+      action.textContent = 'Go';
+      action.setAttribute(TWO_BUTTONS[component].label, 'More');
+
+      return await createItem(tag, [action], { width: '600px', attributes });
+    }
+
+    function pointOn(
+      item: HTMLElement,
+      component: TwoButtonTag,
+      button: 'first' | 'second',
+    ): Point {
+      const selector = TWO_BUTTONS[component][button];
+      const root = item.querySelector(component)!.shadowRoot!;
+
+      return centerOf(boxOf(root.querySelector<HTMLElement>(selector)!));
+    }
+
+    /** Presses one button of the item's component and releases on the other. */
+    async function slide(
+      item: HTMLElement,
+      component: TwoButtonTag,
+      from: 'first' | 'second',
+    ): Promise<void> {
+      await pressAcross(
+        pointOn(item, component, from),
+        pointOn(item, component, from === 'first' ? 'second' : 'first'),
+      );
+    }
+
+    it.each(ACROSS)(
+      'should give the list the click of a press on an %s from its %s button to its %s one',
+      async (component, from) => {
+        const item = await createWith(component);
+        const log = recordPresses(item, ['click', 'secondaryaction', 'remove']);
+
+        await slide(item, component, from);
+
+        expect(log).toEqual({ host: [], above: [item.parentElement] });
+      },
+    );
+
+    it('should give the list the click of such a press while it is disabled', async () => {
+      const item = await createWith('mx-split-button', { disabled: '' });
+      const log = recordPresses(item, ['click']);
+
+      await slide(item, 'mx-split-button', 'second');
+
+      expect(log).toEqual({ host: [], above: [item.parentElement] });
+    });
+
+    it.each([
+      ['open', 'the page lets the click be', false],
+      ['keep closed', 'a capture listener above cancels the clicks', true],
+    ] as const)(
+      'should %s the details whose summary holds the list on such a press when %s',
+      async (_, __, isCancelled) => {
+        const item = await createWith('mx-split-button');
+        const details = await putInSummary(item.parentElement!, isCancelled);
+
+        await slide(item, 'mx-split-button', 'second');
+
+        expect(details.open).toBe(!isCancelled);
+      },
+    );
+
+    it.each([
+      [
+        'click()',
+        (item: HTMLElement) => {
+          item.click();
+        },
+      ],
+      [
+        'a dispatched click with the detail of a press',
+        (item: HTMLElement) => {
+          item.dispatchEvent(
+            new PointerEvent('click', {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+              detail: 1,
+            }),
+          );
+        },
+      ],
+    ] as const)(
+      'should fire its click on %s after such a press',
+      async (_, activate) => {
+        const item = await createWith('mx-split-button');
+        await slide(item, 'mx-split-button', 'second');
+        const targets = recordClicks(item);
+
+        activate(item);
+
+        expect(targets).toEqual([item]);
+      },
+    );
+  },
+);
 
 describe.each(ITEMS)('%s actions layout', (tag) => {
   /** The primary area: the native element, or the static item's wrapper. */

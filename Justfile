@@ -25,7 +25,7 @@ clean-build:
 # the target: a package's section joins the site with its release.
 docs-dev:
     nx run-many -t docs:api:prepare --projects=core,box-quad --skipNxCache --tui=false
-    node .scripts/docs-api.ts --out node_modules/.cache/docs/api
+    node .scripts/docs/docs-api.ts --out node_modules/.cache/docs/api
     MATERIAL_X_API_STATIC_DIR=$PWD/node_modules/.cache/docs/api nx run @ydinjs/material-x:docs:dev --skipNxCache --tui=false
 
 # Build the full docs site (Storybook + API). Storybook collects every package's
@@ -34,13 +34,13 @@ docs-dev:
 docs-build: _package-builds
     nx run @ydinjs/material-x:docs:build --skipNxCache --tui=false
     nx run-many -t docs:api:build --projects=core,box-quad --skipNxCache --tui=false
-    node .scripts/docs-api.ts --out .docs/api
+    node .scripts/docs/docs-api.ts --out .docs/api
 
 # Load the built docs site in Chromium: every Storybook entry, the manager, the
 # API index and every section it links. Fails on any page error (`repo:RD-14`).
 # Reads `.docs` and builds nothing: run `docs-build` first.
 docs-smoke:
-    node .scripts/docs-smoke.ts
+    node .scripts/docs/docs-smoke.ts
 
 # Debug a material-x .css.ts file — path is relative to packages/material-x/src
 debug FILE:
@@ -125,12 +125,12 @@ size:
 
 # Write the rows that `size` measures, as JSON, to FILE (builds first)
 size-reading FILE:
-    node .scripts/size-reading.ts {{ FILE }}
+    node .scripts/checks/size-reading.ts {{ FILE }}
 
 # Write the size report's Markdown from a head reading, and optionally a base
 # reading and Vitest's JSON report of the measurement rows
 size-report *ARGS:
-    node .scripts/size-report.ts {{ ARGS }}
+    node .scripts/checks/size-report.ts {{ ARGS }}
 
 # ---------------------------------------------------------------------------
 # Release
@@ -140,7 +140,7 @@ size-report *ARGS:
 # without the checks of the tag, the commit and the registry's versions: build,
 # size, pack, and the pack's and a consumer's checks (`repo:RD-27`)
 release-check NAME:
-    node .scripts/release-check.ts local {{ NAME }}
+    node .scripts/checks/release-check.ts local {{ NAME }}
 
 # ---------------------------------------------------------------------------
 # Type checking
@@ -197,7 +197,7 @@ fmt-check:
 # owns. Each package's lint builds what its imports resolve to first, and the
 # Storybook sources read material-x's custom elements manifest.
 lint:
-    node .scripts/exact-versions.ts
+    node .scripts/checks/exact-versions.ts
     nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,oxlint-plugin,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     oxlint --ignore-pattern 'packages/**' .
@@ -217,7 +217,7 @@ lint-fix:
 # Regenerate `.oxlintrc.migrated.json` from `eslint.base.config.ts`.
 # `.oxlintrc.json` is written by hand and extends it.
 oxlint-migrate:
-    node .scripts/oxlint-migrate.ts
+    node .scripts/dev/oxlint-migrate.ts
     oxfmt .oxlintrc.migrated.json
 
 # Walk a cants call graph from a root callable — `just calls --help` for options
