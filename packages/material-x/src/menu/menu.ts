@@ -1,23 +1,22 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import {
   ControlledElement,
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { revealItem } from '../core/utils/revealItem.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
 import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
 import menuTemplate from './menu.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
-import { menuItemLabels } from './utils.ts';
+import { isCharacter, menuItemLabels } from './utils.ts';
 
 export type { MenuColor } from './menu-like.ts';
 export type {
@@ -40,14 +39,6 @@ const MenuConstructor: Composed<
   ControlledElementConstructor,
   [typeof MenuLike]
 > = compose(ControlledElement);
-
-/**
- * A key that types a character: one code point. The caller leaves out `Alt`,
- * `Ctrl` and `Meta`.
- */
-function isCharacter(key: string): boolean {
-  return key.length === String.fromCodePoint(key.codePointAt(0)!).length;
-}
 
 /**
  * **Opening.** The menu is a popover: it writes `popover="auto"` when it
@@ -195,12 +186,7 @@ export default class Menu extends MenuConstructor {
       });
     };
 
-    // The consumer's `popover` stands.
-    const claims = new AttributeClaimer(this);
-
-    useConnected(this, () => {
-      claims.set({ popover: 'auto' });
-    });
+    useDefaultAttributes(this, { popover: 'auto' });
 
     useAttributes(this, {
       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),

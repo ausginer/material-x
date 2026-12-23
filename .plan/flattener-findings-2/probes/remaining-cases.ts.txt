@@ -1,0 +1,75 @@
+// Type-only members over two traits (#992), a static field, setter and accessor over Nameable (#993), a package that is not installed (#995), and an application that composes a built trait (#994).
+// Run from packages/vite-traits-plugin at the commit to read: copy this file there as a .ts file, and run it with node.
+// `main` is the source of a worktree at c0c661a77, and `branch` the source beside the copy. The readings have f90bc34fb (#987) there.
+import { mkdtemp, readdir, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { viteTraitsPlugin as branch } from './src/plugin.ts';
+import { viteTraitsPlugin as main } from '/workspaces/material-x/packages/vite-traits-plugin/src/plugin.ts';
+const PLUGINS: any = { main, branch };
+const HEAD = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nclass Base {}\nconst Bound = bound<Base>();\n";
+const comp = (traits: string[], own = '', pre = '', abs = '') => HEAD + pre + traits.map((b, i) => '@trait\nclass T' + i + ' extends Bound {' + b + '}\n').join('') +
+  'const FooBase: Composed<typeof Base, [' + traits.map((_, i) => 'typeof T' + i).join(', ') + ']> = compose(Base);\nexport ' + abs + 'class Foo extends FooBase {' + own + '}\n';
+const m = (t: string) => "describe(): string { return '" + t + "'; }";
+const pair = (t: string) => "get label(): string { return '" + t + "'; } set label(_v: string) {}";
+const sm = (t: string) => "static make(): string { return '" + t + "'; }";
+const ss = (t: string) => "static make: string = '" + t + "';";
+const CASES={};
+const EXT = [/^@ydinjs\//u];
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+let warns: string[] = [];
+const collector = () => ({ name: 'c', onLog(_l: any, log: any) { const t = /\((trait-member-conflict)\): (.*)/u.exec(log.message); if (t) warns.push(t[2]!); return false; } });
+const BUILDS: any = {
+  rolldown: async (input: string, out: string, plugins: any, extra: any) => { const b = await rolldown({ input, external: EXT, plugins, ...(extra ? { tsconfig: extra } : {}) }); await b.write({ dir: out, format: 'es' }); await b.close(); },
+  tsdown: async (input: string, out: string, plugins: any, extra: any) => tsdown({ config: false, entry: input, outDir: out, format: 'esm', platform: 'neutral', tsconfig: extra ?? join(import.meta.dirname, 'tsconfig.json'), dts: false, deps: { neverBundle: EXT }, plugins, failOnWarn: false, logLevel: 'warn' } as any),
+  vite: async (input: string, out: string, plugins: any) => vite({ configFile: false, root: dir, logLevel: 'silent', plugins, build: { outDir: out, minify: false, lib: { entry: input, formats: ['es'], fileName: 'foo' }, rolldownOptions: { external: EXT } } }),
+};
+let n = 0;
+async function one(plug: string, host: string, source: string, ext: string, extra?: string) {
+  const work = join(dir, 'w' + ++n); await mkdir(work); warns = [];
+  if (extra) { await writeFile(join(work, 'tsconfig.json'), extra); }
+  await writeFile(join(work, 'foo.' + ext), source);
+  try {
+    await BUILDS[host](join(work, 'foo.' + ext), join(work, 'out'), [PLUGINS[plug](), collector()], extra ? join(work, 'tsconfig.json') : undefined);
+    const [f] = (await readdir(join(work, 'out'))).filter((x) => /\.m?js$/u.test(x));
+    const mod: any = await import(pathToFileURL(join(work, 'out', f!)).href);
+    const C = mod.Sub ?? mod.Foo; const i = new C();
+    const call = (v: any) => typeof v === 'function' ? 'fn:' + v() : JSON.stringify(v);
+    let r: any = {}; for (const k of ['describe', 'label']) { if (k in i) { try { r[k] = typeof i[k] === 'function' ? 'fn:' + i[k]() : JSON.stringify(i[k]) ?? 'undefined'; } catch (e: any) { r[k] = 'throws'; } } }
+    if ('make' in C) r.make = call(C.make) ?? 'undefined';
+    return JSON.stringify(r) + (warns.length ? ' W:' + warns.join('|') : '');
+  } catch (e) { return 'FAIL ' + stripVTControlCharacters(String((e as any).message)).replace(/\/\S*\/(gen-)/gu,'$1').replace(/\s+/gu,' ').replace(/^Build failed with (\d) errors?: /u,'').slice(0,170); }
+}
+
+(globalThis as any).HTMLElement = class {};
+const E = "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { Nameable } from '@ydinjs/core/traits/nameable.js';\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);\nexport class Foo extends FooBase { OWN }\nexport const make = 1;\n";
+const el: Record<string,string> = { field: "static observedAttributes: readonly string[] = ['label'];", setter: 'static set observedAttributes(_v: readonly string[]) {}', accessor: "static accessor observedAttributes: readonly string[] = ['label'];" };
+const pairT = pair('a'), own: Record<string,string> = {
+  'declare over the pair of a trait that lost a key': comp([m('a') + ' ' + pairT, m('b')], 'declare label: string;'),
+  'two traits, optional method with no body': comp([m('a').replace('()', '?()'), m('b').replace('()', '?()')], 'describe?(): string;'),
+  'two traits, abstract field': comp([m('a'), m('b')], 'abstract describe: () => string;', '', 'abstract ') + "export class Sub extends Foo { describe = (): string => 'sub'; }\n",
+};
+const msg = (x: any) => 'FAIL ' + stripVTControlCharacters(String(x.message)).replace(/╭[\s\S]*/u,'').replace(/\/\S*\/(gen-)/gu,'$1').replace(/\s+/gu,' ').slice(0,230);
+const load = async (o: string) => import(pathToFileURL(join(o, (await readdir(o)).find((x) => /js$/u.test(x))!)).href) as any;
+try {
+  await writeFile(join(dir, 'package.json'), '{"name":"app","type":"module"}');
+  for (const [k, s] of Object.entries(own)) for (const h of Object.keys(BUILDS)) for (const p of ['main','branch']) console.log(k, '|', h, '|', p, '|', (await one(p, h, s, 'ts')).replace(/╭.*/u,''));
+  for (const [k, o] of Object.entries(el)) for (const h of Object.keys(BUILDS)) { const w = join(dir, 'e' + ++n); await mkdir(w); await writeFile(join(w,'foo.ts'), E.replace('OWN', o));
+    try { await BUILDS[h](join(w,'foo.ts'), join(w,'out'), [main(), collector()]); console.log('Nameable, own static ' + k, '|', h, '|', JSON.stringify((await load(join(w,'out'))).Foo.observedAttributes)); } catch (x) { console.log('Nameable, own static ' + k, '|', h, '|', msg(x)); } }
+  { const w = join(dir, 'u'); await mkdir(w); await writeFile(join(w,'foo.ts'), "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { X } from 'nope/x.js';\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof X]> = compose(Base);\nexport class Foo extends FooBase {}\n");
+    try { await BUILDS.rolldown(join(w,'foo.ts'), join(w,'out'), [main()]); console.log('not installed | builds'); } catch (x) { console.log('not installed |', msg(x)); } }
+  for (const [kind, type, text] of [['number','number','5'],['negative','number','-1'],['boolean','boolean','true'],['null','string | null','null'],['template','string','`pa`']] as const) for (const b of ['rolldown','tsdown','vite']) {
+    const id = 'pkg' + ++n, pkg = join(dir, 'node_modules', id); await mkdir(pkg, { recursive: true });
+    await writeFile(join(pkg,'package.json'), JSON.stringify({ name: id, version: '1.0.0', type: 'module', exports: { './traits.js': { types: './traits.d.ts', default: './traits.js' } } }));
+    await writeFile(join(dir, id + '.ts'), "import { bound, trait } from '@ydinjs/core/traits/composition.js';\nconst Bound = bound<object>();\n@trait\nexport class PA extends Bound { static make: " + type + ' = ' + text + "; }\n");
+    await writeFile(join(pkg,'traits.d.ts'), "import { type Bound as B } from '@ydinjs/core/traits/composition.js';\ndeclare const Bound: B<object>;\nexport declare class PA extends Bound { static make: " + type + "; }\n");
+    await BUILDS[b](join(dir, id + '.ts'), join(dir,'o' + id), [main()]); const o = join(dir,'o' + id); await writeFile(join(pkg,'traits.js'), await readFile(join(o, (await readdir(o)).find((x) => /js$/u.test(x))!), 'utf8'));
+    const w = join(dir,'a' + ++n); await mkdir(w); await writeFile(join(w,'foo.ts'), "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { PA } from '" + id + "/traits.js';\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof PA]> = compose(Base);\nexport class Foo extends FooBase {}\n"); await writeFile(join(w,'main.ts'), "import { Foo } from './foo.ts'; console.log(Foo.make);");
+    try { await vite({ configFile: false, root: w, logLevel: 'silent', plugins: [main()] as any, build: { outDir: join(w,'out'), rolldownOptions: { input: join(w,'main.ts') } } }); console.log('application |', kind, 'built by', b, '| builds'); } catch (x) { console.log('application |', kind, 'built by', b, '|', msg(x)); }
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

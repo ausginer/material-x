@@ -1,0 +1,13 @@
+// Before an HTTP server binds a port by its number, another server takes that port, as another
+// process can. A server that binds port 0 isn't touched.
+// Usage: save as take-port.mjs, and in packages/vite-traits-plugin run
+// NODE_OPTIONS=--import=<path>/take-port.mjs aube exec vitest run -c vitest.config.ts tests/optimizer.node.test.ts
+import http from 'node:http';
+import net from 'node:net';
+const { listen } = net.Server.prototype;
+http.Server.prototype.listen = function (port, host, ...rest) {
+  if (typeof port !== 'number' || port === 0) return listen.call(this, port, host, ...rest);
+  const taker = net.createServer();
+  listen.call(taker, port, host, () => { taker.unref(); listen.call(this, port, host, ...rest); });
+  return this;
+};

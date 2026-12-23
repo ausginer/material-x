@@ -1,0 +1,23 @@
+// #984. The same steps with a .ts module and no plugin. Copy to a .ts file in
+// packages/vite-custom-element-assets/tests and run `node <file>.ts <times>`.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createServer } from 'vite';
+const n = Number(process.argv[2]);
+const root = await mkdtemp(join(import.meta.dirname, 'gen-plain-'));
+let lost = 0, again = 0;
+for (let i = 0; i < n; i++) {
+  const dir = join(root, 'c' + i);
+  await mkdir(join(dir, 'lib'), { recursive: true });
+  await writeFile(join(dir, 'host.ts'), "import { a } from './lib/a.ts';\nexport { a };\n");
+  await writeFile(join(dir, 'lib/a.ts'), "export const a = 'old';\n");
+  const server = await createServer({ configFile: false, root: dir, logLevel: 'silent', server: { hmr: false } });
+  const served = async () => { await server.environments.client.transformRequest('/host.ts'); return (await server.environments.client.transformRequest('/lib/a.ts'))!.code; };
+  const see = async () => { const end = performance.now() + 2000; for (;;) { if ((await served()).includes('new')) return true; if (performance.now() > end) return false; await new Promise((r) => setTimeout(r, 50)); } };
+  await served(); await served();
+  await writeFile(join(dir, 'lib/a.ts'), "export const a = 'new';\n");
+  if (!(await see())) { lost++; await writeFile(join(dir, 'lib/a.ts'), "export const a = 'new';\n"); if (await see()) again++; }
+  await server.close();
+}
+await rm(root, { recursive: true, force: true });
+console.log(JSON.stringify({ plain: true, n, lost, again }));

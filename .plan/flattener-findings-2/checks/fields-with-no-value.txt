@@ -1,0 +1,33 @@
+probes/fields-with-no-value.ts.txt: main at c0c661a77, branch at f90bc34fb (#987). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, Node 26.13.1, 2026-12-23.
+The frame of each parse error is cut. A line "same" has one reading for both.
+
+field with no value over simple static | useDefine true | rolldown | same {"make":"undefined"}
+field with no value over simple static | useDefine true | tsdown | same {"make":"undefined"}
+field with no value over simple static | useDefine true | vite | same {"make":"undefined"}
+field with no value over simple static | useDefine false | rolldown | same {}
+field with no value over simple static | useDefine false | tsdown | same {}
+field with no value over simple static | useDefine false | vite | same {}
+field with no value over array static | useDefine true | rolldown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over array static | useDefine true | tsdown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over array static | useDefine true | vite | same {"make":"undefined"}
+field with no value over array static | useDefine false | rolldown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over array static | useDefine false | tsdown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over array static | useDefine false | vite | same {"make":"[\"a\"]"}
+field with no value over object static | useDefine true | rolldown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over object static | useDefine true | tsdown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over object static | useDefine true | vite | same {"make":"undefined"}
+field with no value over object static | useDefine false | rolldown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over object static | useDefine false | tsdown | same FAIL [PARSE_ERROR] Identifier `make` has already been declared
+field with no value over object static | useDefine false | vite | same {"make":"{\"a\":\"a\"}"}
+field with no value over optional field over method | useDefine true | rolldown | same FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+field with no value over optional field over method | useDefine true | tsdown | same FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+field with no value over optional field over method | useDefine true | vite | same {"describe":"undefined"}
+field with no value over optional field over method | useDefine false | rolldown | same FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+field with no value over optional field over method | useDefine false | tsdown | same FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+field with no value over optional field over method | useDefine false | vite | same {"describe":"fn:a"}
+field with no value over pair of a trait that lost a key | useDefine true | rolldown | main FAIL [PARSE_ERROR] Identifier `describe` has already been declared | branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+field with no value over pair of a trait that lost a key | useDefine true | tsdown | main FAIL [PARSE_ERROR] Identifier `describe` has already been declared | branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+field with no value over pair of a trait that lost a key | useDefine true | vite | same {"describe":"fn:b","label":"undefined"} W:traits T0 and T1 both supply describe; T1's wins
+field with no value over pair of a trait that lost a key | useDefine false | rolldown | main FAIL [PARSE_ERROR] Identifier `describe` has already been declared | branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+field with no value over pair of a trait that lost a key | useDefine false | tsdown | main FAIL [PARSE_ERROR] Identifier `describe` has already been declared | branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+field with no value over pair of a trait that lost a key | useDefine false | vite | same {"describe":"fn:b","label":"\"a\""} W:traits T0 and T1 both supply describe; T1's wins
