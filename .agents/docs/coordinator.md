@@ -56,7 +56,7 @@ Keep durable results in their owning repository records, using qualified address
 
 ## Call the command from the session
 
-**`.scripts/coordinator.sh` does the mechanical work, and only the call of a Claude Code tool stays in a Claude coordinator's session** (`repo:RD-229`). Without an argument it prints its interface. Define these three functions at the start of a session and after each compaction, by sending them as the code of one REPL call:
+**`.scripts/coordinator.sh` does the mechanical work, and only the call of a Claude Code tool stays in a Claude coordinator's session** (`repo:RD-229`). Without an argument it prints its interface. Define these four functions at the start of a session and after each compaction, by sending them as the code of one REPL call:
 
 ```js
 globalThis.coordinator = '/workspaces/material-x/.scripts/coordinator.sh';
@@ -71,18 +71,9 @@ globalThis.run = async (...args) => {
   }
 };
 
-// Sends only to a session that `prepare` calls ready. The `[ref]` is needed,
-// because offline Remote Control sessions can have the same name.
-globalThis.send = async (session, clear, summary, message) => {
-  const { sessions } = await run(
-    'prepare',
-    JSON.stringify([{ session, clear }]),
-  );
-
-  if (!sessions[0].ready) {
-    return sessions[0];
-  }
-
+// Sends without any check of the session. The `[ref]` is needed, because
+// offline Remote Control sessions can have the same name.
+globalThis.sendUnchecked = async (session, summary, message) => {
   const listing = await tools.ListAgents({});
   const { ref } = listing.sections
     .flatMap(({ rows }) => rows)
@@ -96,6 +87,18 @@ globalThis.send = async (session, clear, summary, message) => {
   });
 };
 
+// Sends only to a session that `prepare` calls ready.
+globalThis.send = async (session, clear, summary, message) => {
+  const { sessions } = await run(
+    'prepare',
+    JSON.stringify([{ session, clear }]),
+  );
+
+  return sessions[0].ready
+    ? await sendUnchecked(session, summary, message)
+    : sessions[0];
+};
+
 // Runs `wait` or `push` beside the next scripts, and logs its end.
 globalThis.background = (...args) => {
   $`${coordinator} ${args}`
@@ -107,6 +110,7 @@ globalThis.background = (...args) => {
 
 - **They make no decision.** A new helper that decides or checks something is a command of `coordinator.sh` with a test, and not a function in the session.
 - **`send` resolves with the refusal** when the session isn't ready, and has sent nothing then. The [role definition](../../.claude/agents/coordinator.md#sessions) says when to clear and what follows each refusal.
+- **`sendUnchecked` is for the three cases that the [role definition](../../.claude/agents/coordinator.md#sending) names,** in which `send` always refuses. Every other message goes through `send`.
 - **After two hours,** a `wait` or a `push` that hasn't ended moves to the background, and the log has its task and its file.
 
 ## Follow the pull requests

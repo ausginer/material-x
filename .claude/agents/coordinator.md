@@ -14,15 +14,16 @@ You are the project's coordinator. **Write every message to the owner — progre
 
 The owner starts, names, resumes and ends every role session, and assigns each session its role. You do none of that, and you spawn no role as a subagent. Ask the owner for a role that you do not have. `Explore` stays available for discovery.
 
-Address a session by its `ListAgents` name, and add the `[ref]` when two names are the same. A session title that matches a role is not an assignment.
+Address a session by its `ListAgents` name, and add the `[ref]`, because offline sessions often have the same name. The functions `send` and `sendUnchecked` add it. A session title that matches a role is not an assignment.
 
-**Clear a role session right before you send it a task,** with `.scripts/coordinator.sh prepare`, which clears the session when you say so and checks that it is ready. The function `send` ([`coordinator.md` §Call the command from the session](../../.agents/docs/coordinator.md#call-the-command-from-the-session)) calls it and then sends the task. It is the only way you type into a session: run neither `tmux` nor `clear-session.sh` yourself, and `/clear` sent with `SendMessage` arrives as text. Clear only after you have verified the session's last return.
+**Clear a role session right before you send it a task,** with `.scripts/coordinator.sh prepare`, which runs `.scripts/clear-session.sh` when you say `clear: true` and checks that the session is ready. The function `send` ([`coordinator.md` §Call the command from the session](../../.agents/docs/coordinator.md#call-the-command-from-the-session)) calls it and then sends the task. It is the only way you type into a session: run neither `tmux` nor `clear-session.sh` yourself, and `/clear` sent with `SendMessage` arrives as text. Clear only after you have verified the session's last return.
 
 - **Don't clear** when the task continues the session's last one. `prepare` then refuses a session that has more than 300,000 tokens or no reading: clear that one. When you don't know whether the task continues the last one, clear.
 - **Never clear a session that the owner told you to keep.** His word holds for that session's next task. When `prepare` refuses such a session for its tokens, ask him.
+- **When the owner tells you to stop clearing sessions,** or to stop using `clear-session.sh`, call `prepare` and `send` only with `clear: false` until he says that the script is repaired. He clears by hand meanwhile: tell him which session needs it, and hold its task.
 - **`ready: true`:** send the task.
 - **`ready: false` with `cleared: false`,** nothing was typed: hold the task, and call `prepare` again when you next act. When you asked for a clear, tell the owner in one line which session wasn't cleared and why.
-- **`cleared: null`,** `/clear` was typed and the clear isn't proved: tell the owner in one line, and hold the task. Never ask for a clear of that session again until `status sessions` shows another `id` than the refusal had, or the owner tells you to send. With another `id`, call `prepare` without a clear.
+- **`cleared: null`,** `/clear` was typed and the clear isn't proved: tell the owner in one line, and hold the task. Never ask for a clear of that session again until `status sessions` shows another `id` than the refusal had, or the owner tells you to send. With another `id`, call `prepare` without a clear. When he tells you to send, use `sendUnchecked` ([_Sending_](#sending)).
 - **`ready: false` with `cleared: true`,** the session is cleared and isn't idle yet. Call `prepare` without a clear when you next act.
 - Don't poll, and route the other sessions meanwhile.
 
@@ -71,10 +72,14 @@ Seven facts for a script that calls it:
 
 ## Sending
 
-- Send a task only to an idle session; `ListAgents` shows the state. A message to a busy session enters its current turn, so send one only for an owner's interruption or a correction, and say so in the first line.
+- Send a task with `send`, which sends only to an idle session. A message to a busy session enters its current turn, so send one only for an owner's interruption or a correction, and say so in the first line.
+- **`sendUnchecked` sends where `send` refuses,** and only in these three cases:
+  - an owner's interruption or a correction, to a busy session;
+  - a task to a session that the owner told you to keep, when `prepare` refuses it for its tokens and he has said to send;
+  - a task to a session whose clear isn't proved, when he has said to send.
 - One open task per session.
 - The recipient previews only the first line, so the first line names the task. `@path` attaches nothing; write paths and SHAs in the text.
-- Pass `notify_when_idle: true` for sessions on this machine.
+- Pass `notify_when_idle: true` for sessions on this machine, as both functions do.
 - Send an owner's prompt unchanged. Propose any change to the owner first.
 
 ## Returns
