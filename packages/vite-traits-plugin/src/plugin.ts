@@ -4,7 +4,7 @@ import {
   type SourceMapPayload,
   type SourceMapping,
 } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { dirname, isAbsolute, resolve, sep } from 'node:path';
 import {
   RolldownMagicString,
   VERSION,
@@ -12,6 +12,7 @@ import {
   type PluginContext,
   type TransformPluginContext,
 } from 'rolldown';
+import { ResolverFactory } from 'rolldown/experimental';
 import type { createIdResolver, Environment, Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
 import {
@@ -145,6 +146,13 @@ function emit(
  */
 function optimizerOf({ environment }: Readonly<{ environment?: Environment }>) {
   return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+}
+
+/** Whether the host is Vite. A context of another host has no environment. */
+function isVite({
+  environment,
+}: Readonly<{ environment?: Environment }>): boolean {
+  return environment !== undefined;
 }
 
 /**
@@ -370,13 +378,14 @@ function loweredForReader(
 }
 
 /**
- * A loader through the host's resolver, and Node's for `@ydinjs/*` packages. On
- * Vite's dev server, an import that resolves to the dependency optimizer's copy
- * of a package gives the package's own file, as in a build. An import in such a
- * file gives the file that the optimizer bundles for it, through
- * `resolveBundled`: the host would answer it from the project's entries, whose
- * package can be of another version, and would register what it doesn't have,
- * which reloads the page.
+ * A loader through the host's resolver, and Node's resolution for a package that
+ * the build leaves external. Each path that it gives has the separators of the
+ * host's own ids, so one file has one id. On Vite's dev server, an import that
+ * resolves to the dependency optimizer's copy of a package gives the package's
+ * own file, as in a build. An import in such a file gives the file that the
+ * optimizer bundles for it, through `resolveBundled`: the host would answer it
+ * from the project's entries, whose package can be of another version, and would
+ * register what it doesn't have, which reloads the page.
  *
  * It reads a module for its code with the build's macros expanded, when the
  * build has `@ydinjs/macros`'s expansion, in `context`, so the component that
@@ -397,6 +406,12 @@ function hostLoader(
   const optimizer = optimizerOf(context);
   // The package files that the dev server serves from the optimizer's copies.
   const bundled = new Set<string>();
+  let resolver: ResolverFactory | undefined;
+
+  // Vite writes its ids with `/` on Windows too, and rolldown writes the
+  // system's separator, as Node does.
+  const asHost = (path: string): string =>
+    isVite(context) ? path.replaceAll(sep, '/') : path;
 
   return {
     resolve: async (specifier, importer) => {
@@ -410,7 +425,7 @@ function hostLoader(
         const source = (
           await resolveBundled!(context.environment, specifier, importer)
         )?.split('?', 1)[0];
-        if (!source?.startsWith('/')) {
+        if (!source || !isAbsolute(source)) {
           return null;
         }
         bundled.add(source);
@@ -435,20 +450,22 @@ function hostLoader(
 
           return source;
         }
-        if (onDisk.startsWith('/')) {
+        if (isAbsolute(onDisk)) {
           return onDisk;
         }
       }
-      // A workspace package is external to a consumer's build, so the bundler
-      // gives no file to read. Its built modules are on disk, and Node finds
-      // them.
-      if (specifier.startsWith('@ydinjs/')) {
-        try {
-          return fileURLToPath(import.meta.resolve(specifier));
-        } catch {
-          return null;
-        }
+      // The bundler gives no file to read for a package that it leaves external.
+      // The package's built modules are on disk, and Node's resolution of an
+      // import in the importer finds them.
+      if (resolved?.external && !specifier.startsWith('.')) {
+        resolver ??= new ResolverFactory({
+          conditionNames: ['node', 'import'],
+        });
+        const { path } = resolver.sync(resolve(dirname(importer)), specifier);
+
+        return path ? asHost(path) : null;
       }
+
       return null;
     },
     load: async (id) => {
@@ -504,7 +521,7 @@ function hostLoader(
           )
         : placeIn(code, pos);
 
-      return writtenPlace(file, place, expansion);
+      return writtenPlace(asHost(file), place, expansion);
     },
   };
 }
@@ -685,7 +702,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       if (
         kind === 'serve' ||
         id.includes('?') ||
-        !id.startsWith('/') ||
+        !isAbsolute(id) ||
         !CANDIDATE.test(id)
       ) {
         return null;

@@ -196,8 +196,10 @@ async function rebase(
       name = undefined;
     }
     if (name) {
-      // A consumer in the same package reaches the module by its path.
-      if (r.consumerId.startsWith(`${dir}/`)) {
+      // A consumer in the same package reaches the module by its path. Both ids
+      // have the host's separators, so both start with the directory and the
+      // separator after it.
+      if (r.consumerId.startsWith(id.slice(0, dir.length + 1))) {
         const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
         return path.startsWith('.') ? path : `./${path}`;
       }
