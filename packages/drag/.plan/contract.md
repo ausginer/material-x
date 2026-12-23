@@ -319,7 +319,7 @@ Every coordinate conversion in this package and its examples uses `@ydinjs/box-q
 
 #### DRI-17 — Hot path
 
-The kernel allocates nothing per pointer sample. The lift's `translate` allocates only the CSS string it writes. A sample reads no layout. The spatial search is coalesced to a frame. No consumer callback runs per sample unless a behavior makes one. `sortable` measures a landing target only when a landing is composed. It measures rows for a command's drop and for a return only when a displacement is composed: before and after the placeholder's write, the rows that the write crosses with `y()`, and every row with `xy()`. A composition without one reads, copies and measures nothing for it. **A capability** called on a sample reads no layout and allocates nothing, and coalesces any spatial search to a frame.
+The kernel allocates nothing per pointer sample. **An allocation here is an object, an array, a function or a string that the code creates.** The numbers that the kernel reads from the sample's event, its coordinates and its `timeStamp`, aren't counted, whatever memory an engine takes for them, and the kernel keeps no event. The lift's `translate` allocates only the CSS string it writes. A sample reads no layout. The spatial search is coalesced to a frame. No consumer callback runs per sample unless a behavior makes one. `sortable` measures a landing target only when a landing is composed. It measures rows for a command's drop and for a return only when a displacement is composed: before and after the placeholder's write, the rows that the write crosses with `y()`, and every row with `xy()`. A composition without one reads, copies and measures nothing for it. **A capability** called on a sample reads no layout and allocates nothing, and coalesces any spatial search to a frame.
 
 #### DRI-18 — Custom behaviors get the same guarantees
 
@@ -368,6 +368,7 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
+| 2026-12-23 | `DRI-17` | **Added:** what an allocation is, that the numbers read from a sample's event aren't counted, and that the kernel keeps no event. It said only that the kernel allocates nothing per pointer sample, which was already false for a coordinate with a fraction. `DRD-83`, amended the same day |
 | 2026-12-23 | Public surface | **Added:** `Drag.timeStamp`, the `timeStamp` of the event that last wrote `x` and `y`, and which hook a pointer sample reaches. A `Drag` carried no time, and the contract said nothing of the hook. `DRD-83` |
 | 2026-12-09 | Public surface, `DRI-9`, `DRI-10` | **Changed:** a `Drag` disposer takes no argument. **Added:** `drag.outcome`, written at release before `drag.signal` aborts: the outcome, or `null` if destruction released the operation. A disposer used to receive that value as its argument. `DRD-79`, `DRO-23` |
 | 2026-12-09 | Public surface | **Changed:** the step and the disposer that `requestStep` and `use` take, on the controller and on a `Drag`, declare `this: void`, so a function that declares another `this` fails typecheck. They declared no `this` parameter after the row of 2026-12-08, and `this: undefined` before it. `DRD-77` property 1 |
