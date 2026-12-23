@@ -42,7 +42,7 @@ Don't propose a proposal for the owner's merge without an inspection of its reco
 
 For an authorized prototype in an isolated worktree, require committed runnable source there, as [Architecture prototypes](agent-workflow.md#architecture-prototypes) specifies. Keep the main checkout and adopted decisions unchanged; do not require the prototype branch's source to stay unchanged, which would leave the owner with only patches or scratch copies to inspect.
 
-Several units may be open at once, one per session slot, as [Parallel units](agent-workflow.md#parallel-units) describes. Each session holds one open task. For each slot, its unit is the queue's _In progress_ item, and a comment on its issue names the slot, branch and base. Keep the pull request, state and next dependency in view from the queue and git.
+Several units may be open at once, one per session slot, as [Parallel units](agent-workflow.md#parallel-units) describes. Each session holds one open task. For each slot, its unit is the queue's _In progress_ item, and a comment on its issue names the slot, branch and base. At a unit's start, [`.scripts/coordinator.sh start`](#call-the-command-from-the-session) creates the branch in the slot, writes that comment and sets the status. It can't see that a session still works in a slot whose tree is clean and pushed, so check that yourself. Keep the pull request, state and next dependency in view from the queue and git.
 
 Use a separate architecture challenge sparingly, for a concrete architectural risk or material contract change. Give a fresh architect session an explicitly read-only challenge task and route its report to the authoring architect for disposition. A challenge is not phase acceptance.
 
@@ -54,13 +54,68 @@ Keep durable results in their owning repository records, using qualified address
 
 **`owner-stack.md`, in the main checkout's root, lists what waits for the owner's answer or act.** It is in the owner's language, and git ignores it there. Each question is a section `## <id> — <title>` that he can answer without reading anything else first. The owner edits the file by hand. The coordinator adds a question before asking it or waiting for the answer, and removes it once it is answered. A Claude coordinator changes the file only with `.scripts/coordinator.sh edit` (`repo:RD-214`).
 
+## Call the command from the session
+
+**`.scripts/coordinator.sh` does the mechanical work, and only the call of a Claude Code tool stays in a Claude coordinator's session** (`repo:RD-229`). Without an argument it prints its interface. Define these three functions at the start of a session and after each compaction, by sending them as the code of one REPL call:
+
+```js
+globalThis.coordinator = '/workspaces/material-x/.scripts/coordinator.sh';
+
+// The command's JSON, also for a refusal. Throws the text of an error.
+globalThis.run = async (...args) => {
+  const { stdout, output } = await $`${coordinator} ${args}`.nothrow();
+  try {
+    return JSON.parse(stdout);
+  } catch {
+    throw new Error(output);
+  }
+};
+
+// Sends only to a session that `prepare` calls ready. The `[ref]` is needed,
+// because offline Remote Control sessions can have the same name.
+globalThis.send = async (session, clear, summary, message) => {
+  const { sessions } = await run(
+    'prepare',
+    JSON.stringify([{ session, clear }]),
+  );
+
+  if (!sessions[0].ready) {
+    return sessions[0];
+  }
+
+  const listing = await tools.ListAgents({});
+  const { ref } = listing.sections
+    .flatMap(({ rows }) => rows)
+    .find(({ name, type }) => name === session && type === 'interactive');
+
+  return await tools.SendMessage({
+    to: `${session} [${ref}]`,
+    summary,
+    message,
+    notify_when_idle: true,
+  });
+};
+
+// Runs `wait` or `push` beside the next scripts, and logs its end.
+globalThis.background = (...args) => {
+  $`${coordinator} ${args}`
+    .timeout(7_200_000)
+    .nothrow()
+    .then((result) => log(args[0], result.running ?? result.output));
+};
+```
+
+- **They make no decision.** A new helper that decides or checks something is a command of `coordinator.sh` with a test, and not a function in the session.
+- **`send` resolves with the refusal** when the session isn't ready, and has sent nothing then. The [role definition](../../.claude/agents/coordinator.md#sessions) says when to clear and what follows each refusal.
+- **After two hours,** a `wait` or a `push` that hasn't ended moves to the background, and the log has its task and its file.
+
 ## Follow the pull requests
 
-**`.scripts/coordinator.sh wait` is how you follow every pull request** (`repo:RD-214`). It covers all of the repository's pull requests, so it takes no list of them, and it ends with a report of what changed. `.scripts/coordinator.sh status` reads the present state. Each event asks for this:
+**`.scripts/coordinator.sh wait` is how you follow every pull request** (`repo:RD-214`). It covers all of the repository's pull requests, so it takes no list of them, and it ends with a report of what changed. `.scripts/coordinator.sh status` reads the present state. **`opened` and `head` end `wait` only for a baselines proposal or a pull request from a fork** (`repo:RD-229`). For every other pull request, they are in the report of the next event. Each event asks for this:
 
 - **`opened`:** nothing by itself, except for a baselines proposal, which owes an [inspection](#route-one-bounded-task).
-- **`head`:** nothing by itself.
-- **`verify`:** passed, continue with the unit's next step or arm it. Failed, route it to the implementer.
+- **`head`:** nothing by itself, except for a baselines proposal, which owes the inspection of its changed images.
+- **`verify`:** passed, continue with the unit's next step or arm it. Failed, read why with `.scripts/coordinator.sh failures <run>`, which takes the run's URL from the report, and route it to the implementer.
 - **`conflict`:** merge `main` into the branch, or route the resolution, as [Around an armed pull request](#arm-a-pull-request) says.
 - **`dequeued`:** the pull request is open and unarmed, unless `queued` says that it is in the queue again. Read the reason and the failed jobs, and arm it again or route the failure.
 - **`merged`:** it goes in the merge digest, and what waited for it can go on.
@@ -109,21 +164,19 @@ The command decides 2 to 4 from what is pushed, as `repo:RD-77` property 5 decid
 **`.scripts/coordinator.sh arm` checks conditions 1, 2, 3, 5 and 6, arms the head that it checked, and writes the audit comment** (`repo:RD-214`). It takes many pull requests in one call, and arms them in the order given:
 
 ```js
-const c = '/workspaces/material-x/.scripts/coordinator.sh';
-const armed = JSON.parse(
-  (
-    await $`${c} arm ${JSON.stringify([
-      { pr: 919, records: true },
-      { pr: 908, accepted, review },
-    ])}`.nothrow()
-  ).stdout,
+const armed = await run(
+  'arm',
+  JSON.stringify([
+    { pr: 919, records: true },
+    { pr: 908, accepted, review },
+  ]),
 );
 ```
 
 - **`accepted`** is the head _A_ as a full SHA, and **`review`** is the sentence of the audit comment that names the review, by path or link.
 - **`records: true`** is for a pull request that changes [only records](#a-pull-request-that-changes-only-records).
 - **These stay yours, before the call:** that the review accepted _A_ with no blocking finding, and conditions 4 and 7.
-- **A refusal exits 1 with the same JSON,** so call it with `.nothrow()`. `refused` names every condition that isn't met, and what the command can't read is one of them. A pull request that is refused doesn't hold the others. Exit 64 means that the form of the call is wrong: nothing was armed, and there is no JSON.
+- **A refusal exits 1 with the same JSON,** which [`run`](#call-the-command-from-the-session) gives you. `refused` names every condition that isn't met, and what the command can't read is one of them. A pull request that is refused doesn't hold the others. Exit 64 means that the form of the call is wrong: nothing was armed, and there is no JSON.
 - **`comment: null`** means that the pull request is armed without its audit comment: write the comment yourself.
 
 **Two cases stay by hand,** with `gh pr merge --auto <number>` and an audit comment that you write: a revert of your own squash commit, as [above](#arm-a-pull-request), and a pull request that the owner tells you to arm without a review.

@@ -22,7 +22,7 @@ A Claude `coordinator` session sends prompts to live role sessions with `SendMes
    The paragraph names a session name, not one session. Started in the main slot, as step 1 says, `cl coordinator` gives every coordinator session that name, after `--init` as after a resume, and a cross-session message carries its sender's name. So a restarted coordinator changes nothing for the role sessions.
 
 4. Tell the coordinator which session holds which role.
-5. The coordinator clears a session right before it sends the session a task, with [`.scripts/clear-session.sh`](../../.scripts/clear-session.sh). The script types `/clear` and Enter into an idle session with an empty input, and nothing else. A task that continues the session's last one, in a session of at most 300,000 tokens, is sent without a clear. Tell the coordinator to keep a session when you want its context: your word holds for that session's next task. When a session can't be cleared, such as one with your unsent text or an open prompt, or one outside tmux, the coordinator tells you which and why, and holds the task until you clear the session or tell it to send. You can clear a session yourself at any time. The script never clears `Mx Coordinator` or `Mx Architect Explainer`. The coordinator's own session is compacted and never cleared, and its definition says how it resumes. A cleared session keeps its role definition, which says whose prompts it takes and how it returns a closing message.
+5. The coordinator clears a session right before it sends the session a task, with `.scripts/coordinator.sh prepare` (`repo:RD-229`), which runs [`.scripts/clear-session.sh`](../../.scripts/clear-session.sh) and waits until the session is idle. The script types `/clear` and Enter into an idle session with an empty input, and nothing else. A task that continues the session's last one, in a session of at most 300,000 tokens, is sent without a clear. Tell the coordinator to keep a session when you want its context: your word holds for that session's next task. When a session can't be cleared, such as one with your unsent text or an open prompt, or one outside tmux, the coordinator tells you which and why, and holds the task until you clear the session or tell it to send. You can clear a session yourself at any time. The script never clears `Mx Coordinator` or `Mx Architect Explainer`. The coordinator's own session is compacted and never cleared, and its definition says how it resumes. A cleared session keeps its role definition, which says whose prompts it takes and how it returns a closing message.
 
 ## Context readings
 
@@ -47,14 +47,8 @@ The coordinator reads a role session's context size from a file that the owner's
 
   They are in his script, and not in this repository's `.claude/settings.json`, because a project's `statusLine` replaces the user's in every session of the project, and every clone of this library would write into its user's Claude directory. When he changes the lines, he changes this section.
 
-- **The coordinator reads a file with one command:**
-
-  ```sh
-  jq -r '"\(.session_name): \(.context_window.total_input_tokens) tokens, session \(.session_id[0:8]), written \(now - .written_at | floor) s ago"' \
-    "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/ctx/Mx Implementer B.json"
-  ```
-
-- **A reading is valid when it was written after the coordinator sent the task.** It may be one reply behind the closing message. An older file, or none, is no reading: the session has no name, hasn't run its status line since the lines were added, or runs on another machine.
+- **The coordinator reads the files with `.scripts/coordinator.sh status sessions`** (`repo:RD-229`). It lists each session that runs in the tmux server `mx`, except the coordinator's own, with its state, its session id and its tokens. The tokens are `null` unless the file has the session's present id.
+- **A reading may be one reply behind the closing message.** Without a file of its present id, a session has no reading: it has no name, hasn't run its status line since the lines were added, or runs on another machine.
 - **A clear of a session that had a conversation shows at once.** The status line runs when `/clear` is done, and the file then has a new `session_id` and a `total_input_tokens` of 0. After a clear of a session without a conversation, the file can keep the old `session_id`, so `clear-session.sh` takes its proof from Claude Code's own session file. `/clear` keeps the session's name, so the file keeps its name.
 - **Limits.** A Claude Code upgrade that renames a payload field writes `null`, and nothing checks the format. A cancelled run can leave a `.tmp.*` file in `ctx/`, which nothing reads. **The file is keyed by the session's name alone,** across every project that the owner's Claude Code runs: any named session writes one, and a session of another project with the same name replaces an `Mx …` file. Its `cwd` and `session_id` show the replacement.
 
