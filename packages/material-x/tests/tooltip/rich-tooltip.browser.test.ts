@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
 import '../../src/menu/menu.ts';
 import '../../src/menu/menu-item.ts';
 import { nextFrame, pressFocuses, slotChanged } from '../browser.ts';
@@ -599,6 +600,94 @@ describe('mx-tooltip describes its anchor (T19)', () => {
     expect(anchor.ariaDescribedByElements).toEqual([
       host.querySelector('[slot="supporting-text"]'),
     ]);
+  });
+
+  it('should set the list again when the page removes its own aria-describedby', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    anchor.setAttribute('aria-describedby', 'own');
+    await slotChanged();
+    anchor.removeAttribute('aria-describedby');
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([
+      host.querySelector('[slot="supporting-text"]'),
+    ]);
+  });
+
+  it('should set the list again when the page sets its own ariaDescribedByElements to null', async () => {
+    const own = document.createElement('span');
+    document.body.append(own);
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    anchor.ariaDescribedByElements = [own];
+    await slotChanged();
+    anchor.ariaDescribedByElements = null;
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([
+      host.querySelector('[slot="supporting-text"]'),
+    ]);
+  });
+
+  it("should set the list again when the page removes the attribute of the tooltip's own list", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    anchor.removeAttribute('aria-describedby');
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([
+      host.querySelector('[slot="supporting-text"]'),
+    ]);
+  });
+
+  it("should describe an mx-split-button's leading native button again when the page sets the host's list to null", async () => {
+    const own = document.createElement('span');
+    document.body.append(own);
+    const host = await createTooltip(
+      '<mx-split-button secondarylabel="More">Save</mx-split-button>',
+    );
+    const anchor = anchorOf(host);
+    anchor.ariaDescribedByElements = [own];
+    await nextFrame();
+    anchor.ariaDescribedByElements = null;
+    await nextFrame();
+
+    expect(
+      anchor
+        .shadowRoot!.querySelector('mx-button')!
+        .shadowRoot!.querySelector('.host')!.ariaDescribedByElements,
+    ).toEqual([host.querySelector('[slot="supporting-text"]')]);
+  });
+
+  it('should add nothing to an anchor with an empty aria-describedby in its markup', async () => {
+    const host = await createTooltip(
+      '<button aria-describedby="">Save</button>',
+    );
+
+    expect(anchorOf(host).ariaDescribedByElements).toEqual([]);
+  });
+
+  it("should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    anchor.ariaDescribedByElements = [];
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([]);
+  });
+
+  it("should add nothing to a button moved out of the tooltip when it loses the page's description", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    document.body.append(anchor);
+    await slotChanged();
+    anchor.setAttribute('aria-describedby', 'own');
+    await slotChanged();
+    anchor.removeAttribute('aria-describedby');
+    await slotChanged();
+
+    expect(anchor.hasAttribute('aria-describedby')).toBe(false);
   });
 
   // The tree is read through CDP, which Playwright opens only in Chromium.

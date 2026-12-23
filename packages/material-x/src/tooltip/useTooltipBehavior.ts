@@ -45,9 +45,10 @@ const HIDE_DELAY = 1500;
  * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
  * the anchor has a description of the page's: an `aria-describedby` attribute,
  * which setting `ariaDescribedByElements` also writes, with a list other than
- * the one that the tooltip gave it. An anchor with a description of its own,
- * which `descriptionContext` holds, takes the elements as a value instead, and
- * the tooltip writes nothing on it.
+ * the one that the tooltip gave it. An anchor that loses the attribute, by
+ * whoever's list it was, has the elements again in a microtask. An anchor with
+ * a description of its own, which `descriptionContext` holds, takes the
+ * elements as a value instead, and the tooltip writes nothing on it.
  *
  * The listeners are on the host, which the anchor's and the popover's events
  * reach, and on the popover.
@@ -143,8 +144,16 @@ export function useTooltipBehavior(
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
 
-    if (anchor && anchor !== next && isWritten(anchor)) {
-      anchor.ariaDescribedByElements = null;
+    if (anchor !== next) {
+      anchorObserver.disconnect();
+
+      if (anchor && isWritten(anchor)) {
+        anchor.ariaDescribedByElements = null;
+      }
+
+      if (next) {
+        anchorObserver.observe(next, { attributeFilter: ['aria-describedby'] });
+      }
     }
 
     if (next && (!next.hasAttribute('aria-describedby') || isWritten(next))) {
@@ -159,11 +168,18 @@ export function useTooltipBehavior(
     anchor = next;
   };
 
+  // The tooltip's own list leaves the attribute on the anchor, so writing the
+  // list doesn't run `describe` again.
+  const anchorObserver = new MutationObserver(() => {
+    if (!anchor?.hasAttribute('aria-describedby')) {
+      describe();
+    }
+  });
+
   // The read of the default slot runs `describe` at each change of the slot
   // and at each connection of the tooltip.
   const children = useChildren(host, anchorSlot, descriptionContext, {
     update: describe,
-    append: describe,
   });
 
   const endTouch = ({ pointerType }: PointerEvent) => {
