@@ -1,0 +1,43 @@
+The owner's Brave, his trace of 2026-12-23, the story Changing Layout of P3 at a419ce23f with 10 items, in
+Storybook with React's development mode. The tasks with a click and the first frames after the first one:
+start and length in ms, the events, the style updates and the layouts with their time in ms.
+
+task 783.55 27.94 events pointerup,mouseup,click,DOMActivate,command styles 6 6.86 layouts 2 1.11
+task 838.30 12.14 events  styles 2 8.35 layouts 2 0.90
+task 871.64 10.61 events  styles 2 7.85 layouts 2 0.73
+task 888.28 8.82 events  styles 2 6.34 layouts 2 0.73
+task 938.43 8.03 events  styles 2 5.79 layouts 2 0.52
+task 988.41 10.85 events  styles 2 7.71 layouts 2 0.66
+task 1719.50 24.47 events pointerup,mouseup,click,DOMActivate,command styles 2 4.14 layouts 1 1.88
+task 3359.34 16.05 events pointerup,mouseup,click,DOMActivate,command styles 2 3.48 layouts 1 1.49
+task 3943.47 18.72 events pointerup,mouseup,click,DOMActivate,command styles 2 3.54 layouts 1 1.54
+task 4871.49 29.73 events pointerup,mouseup,click,DOMActivate,command styles 6 11.66 layouts 2 1.29
+task 5719.64 9.96 events pointerup,mouseup,click,DOMActivate styles 4 4.19 layouts 3 0.82
+task 6407.98 13.14 events pointerup,mouseup,click,DOMActivate styles 4 5.42 layouts 3 1.23
+task 6791.83 8.96 events pointermove,mousemove,pointerup,mouseup,click,DOMActivate styles 4 3.63 layouts 3 0.64
+task 7175.81 9.49 events pointerup,mouseup,click,DOMActivate styles 3 4.38 layouts 2 0.54
+task 7831.66 39.90 events pointerup,mouseup,click,DOMActivate,command styles 6 12.64 layouts 2 1.88
+Playwright's browsers, headless, on a machine with a load of 25 to 30, read by Mx Architect Explainer.
+sync: the time of carousel.layout = ... alone, in ms. base: P3 as it is. focus: the tab stop isn't chosen
+again. all: also the springs without a read between them, in the Explainer's own form. nocq: without the
+items' container queries.
+
+
+ 13:20:36 up 14 days, 19:10,  0 users,  load average: 29.66, 26.08, 22.71
+chromium base   sync median 13.8 min 5.4 max 35.2 | frame median 16.7 p90 17.7 max 24.5 n 544 over 20ms 1% | springs 2 | styles,layouts per change 
+chromium focus  sync median 10.1 min 6.5 max 22.3 | frame median 16.7 p90 18.9 max 43.4 n 533 over 20ms 6% | springs 2 | styles,layouts per change 
+chromium all    sync median 7.5 min 2.6 max 15.2 | frame median 16.7 p90 17.8 max 29.1 n 540 over 20ms 2% | springs 2 | styles,layouts per change 
+chromium nocq   sync median 13.6 min 5.2 max 21.3 | frame median 16.7 p90 17.4 max 33.1 n 544 over 20ms 3% | springs 2 | styles,layouts per change 
+base per change incl. a frame 12/2 13/2 11/2 13/2 12/2 14/2 12/2 14/2
+focus per change incl. a frame 11/2 13/2 11/2 13/2 11/2 13/2 11/2 13/2
+all per change incl. a frame 8/2 10/2 8/2 10/2 8/2 10/2 8/2 10/2
+nocq per change incl. a frame 7/2 7/2 6/2 7/2 7/2 7/2 6/2 7/2
+base frames 16 styles 64 3.94ms/frame layouts 16 0.34
+focus frames 16 styles 68 4.70ms/frame layouts 17 0.45
+all frames 16 styles 68 4.36ms/frame layouts 17 0.40
+nocq frames 16 styles 17 4.08ms/frame layouts 17 0.33
+firefox  base   sync median 21.1 min 11.6 max 38.4 | frame median 16.8 p90 17.8 max 33.7 n 555 over 20ms 4% | springs 2 | styles,layouts per change 
+firefox  focus  sync median 13.2 min 6.5 max 18.3 | frame median 16.9 p90 17.3 max 25.5 n 542 over 20ms 0% | springs 2 | styles,layouts per change 
+firefox  all    sync median 10.1 min 5.3 max 23.8 | frame median 16.9 p90 17.3 max 27.1 n 538 over 20ms 1% | springs 2 | styles,layouts per change 
+firefox  nocq   sync median 18.6 min 9.0 max 37.1 | frame median 16.8 p90 17.6 max 23.8 n 550 over 20ms 1% | springs 2 | styles,layouts per change 
+ 13:24:13 up 14 days, 19:14,  0 users,  load average: 24.62, 26.04, 23.47
