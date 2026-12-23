@@ -1,3 +1,4 @@
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/button-group/button-group.ts';
@@ -5,6 +6,9 @@ import '../src/button-group/connected-button-group.ts';
 import '../src/button/button.ts';
 import '../src/button/icon-button.ts';
 import '../src/button/switch-button.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
 import '../src/list/list-item.ts';
 import '../src/list/list.ts';
 import '../src/list/sortable-list.ts';
@@ -13,6 +17,8 @@ import '../src/navigation/navigation-item.ts';
 import '../src/navigation/navigation-rail.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/link-tabs.ts';
 import '../src/tabs/tab-panel.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
@@ -22,7 +28,8 @@ import { nextFrame, slotChanged } from './browser.ts';
 import { TAB } from './focus-indicator.ts';
 
 // A parent finds its children among its slot's elements and gives them its
-// values, and an element that stops being a child loses them (`repo:RD-126`).
+// values, and an element that stops being a child loses them (`repo:RD-126`,
+// `repo:RD-204`).
 
 const DESCRIPTION = 'Use the arrow keys to move';
 
@@ -35,6 +42,13 @@ function render<T extends Element>(html: string, selector: string): T[] {
   host.innerHTML = html;
   document.body.append(host);
   return [...host.querySelectorAll<T>(selector)];
+}
+
+/** The `tabindex` of each button of a component's shadow tree. */
+function tabIndexesOf(element: Element): ReadonlyArray<string | null> {
+  return [...element.shadowRoot!.querySelectorAll('button, a')].map((control) =>
+    control.getAttribute('tabindex'),
+  );
 }
 
 /** Whether a button has the values of a group with `size="large" disabled`. */
@@ -178,6 +192,109 @@ describe('a child that leaves its parent', () => {
   });
 });
 
+describe('a child that leaves its parent and what only that parent gave', () => {
+  it("should keep the checked state that a button group's value gave", async () => {
+    const [, b] = render<HTMLElement>(
+      '<mx-connected-button-group value="b"><mx-switch-button value="a">A</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>',
+      'mx-switch-button',
+    );
+    await nextFrame();
+    const before = b!.matches(':state(checked)');
+
+    b!.slot = 'none';
+    await slotChanged();
+
+    expect([before, b!.matches(':state(checked)')]).toEqual([true, true]);
+  });
+
+  it('should lose the active and the selected state of an open select', async () => {
+    const [select] = render<HTMLElement>(
+      '<mx-select value="a"><mx-option value="a">Apple</mx-option><mx-option value="b">Pear</mx-option></mx-select>',
+      'mx-select',
+    );
+    await nextFrame();
+    const option = select!.querySelector<ControlledElement>('mx-option')!;
+    select!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const observe = () => [
+      option.matches(':state(active)'),
+      internals(option).ariaSelected,
+    ];
+    const before = observe();
+
+    option.slot = 'none';
+    await slotChanged();
+
+    expect([before, observe()]).toEqual([
+      [true, 'true'],
+      [false, 'false'],
+    ]);
+  });
+
+  it("should lose the tabs' tab when a panel's slot attribute unassigns it", async () => {
+    const [panel] = render<ControlledElement>(
+      '<mx-tabs><mx-tab selected>A</mx-tab><mx-tab-panel slot="panel">1</mx-tab-panel></mx-tabs>',
+      'mx-tab-panel',
+    );
+    await nextFrame();
+    const observe = () => [
+      panel!.matches(':state(tab-selected)'),
+      internals(panel!).ariaLabelledByElements?.length ?? 0,
+    ];
+    const before = observe();
+
+    panel!.slot = 'none';
+    await slotChanged();
+
+    expect([before, observe()]).toEqual([
+      [true, 1],
+      [false, 0],
+    ]);
+  });
+
+  it("should lose the link tabs' variant, layout and tab stop", async () => {
+    const [tab] = render<HTMLElement>(
+      '<mx-link-tabs variant="secondary" layout="scrollable"><mx-link-tab href="#a">A</mx-link-tab><mx-link-tab href="#b" selected>B</mx-link-tab></mx-link-tabs>',
+      'mx-link-tab',
+    );
+    await nextFrame();
+    const observe = () => [
+      tab!.matches(':state(tabs-secondary)'),
+      tab!.matches(':state(tabs-scrollable)'),
+      ...tabIndexesOf(tab!),
+    ];
+    const before = observe();
+
+    tab!.slot = 'none';
+    await slotChanged();
+
+    expect([before, observe()]).toEqual([
+      [true, true, '-1'],
+      [false, false, null],
+    ]);
+  });
+
+  it.each([
+    ['mx-filter-chip', ['-1'], [null]],
+    ['mx-input-chip', ['-1', '-1'], [null, null]],
+  ] as const)(
+    "should have the tab stops of %s's own buttons back",
+    async (tag, held, own) => {
+      const [chip] = render<HTMLElement>(
+        `<mx-chip-set><mx-filter-chip>A</mx-filter-chip><${tag} class="last">B</${tag}></mx-chip-set>`,
+        '.last',
+      );
+      await nextFrame();
+      const before = tabIndexesOf(chip!);
+
+      chip!.slot = 'none';
+      await slotChanged();
+
+      expect([before, tabIndexesOf(chip!)]).toEqual([held, own]);
+    },
+  );
+});
+
 describe.each(['mx-docked-toolbar', 'mx-floating-toolbar'])(
   'a button that leaves %s',
   (tag) => {
@@ -318,6 +435,68 @@ describe('a child moved into a parent that connects in the same task', () => {
 
     expect([before, field.textContent]).toEqual(['Apple', 'Apricot']);
   });
+});
+
+describe('a child moved to a parent of another kind in the same task', () => {
+  const STATES = [
+    'large',
+    'xsmall',
+    'disabled',
+    'group-first',
+    'group-last',
+    'layout-horizontal',
+  ];
+  const statesOf = (child: Element) =>
+    STATES.filter((state) => child.matches(`:state(${state})`));
+
+  it.each([
+    [
+      'a connected group',
+      'a toolbar',
+      '<mx-connected-button-group size="large" disabled><mx-switch-button value="a">A</mx-switch-button></mx-connected-button-group>',
+      '<mx-docked-toolbar><mx-icon-button aria-label="B"></mx-icon-button></mx-docked-toolbar>',
+      'mx-switch-button',
+      [],
+      ['-1'],
+    ],
+    [
+      'a toolbar',
+      'a standard group',
+      '<mx-docked-toolbar><mx-icon-button aria-label="B"></mx-icon-button><mx-switch-button>A</mx-switch-button></mx-docked-toolbar>',
+      '<mx-button-group size="xsmall"></mx-button-group>',
+      'mx-switch-button',
+      ['xsmall'],
+      [null],
+    ],
+    [
+      'a connected group',
+      'a standard group',
+      '<mx-connected-button-group size="large"><mx-switch-button value="b">B</mx-switch-button><mx-switch-button class="moved" value="a">A</mx-switch-button></mx-connected-button-group>',
+      '<mx-button-group size="xsmall" disabled></mx-button-group>',
+      '.moved',
+      ['xsmall', 'disabled'],
+      [null],
+    ],
+    [
+      'a navigation bar',
+      'a navigation rail',
+      '<mx-navigation-bar layout="horizontal"><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-bar>',
+      '<mx-navigation-rail></mx-navigation-rail>',
+      'mx-navigation-item',
+      [],
+      [null],
+    ],
+  ] as const)(
+    'should go from %s to %s with the values of the second alone',
+    async (_from, _to, first, second, selector, states, tabIndexes) => {
+      const [, child] = await moveIntoConnecting(first, second, selector);
+
+      expect([statesOf(child), tabIndexesOf(child)]).toEqual([
+        states,
+        tabIndexes,
+      ]);
+    },
+  );
 });
 
 describe('slotted content that is no child', () => {

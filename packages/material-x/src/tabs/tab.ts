@@ -12,7 +12,7 @@ import type { EmptyObject } from 'type-fest';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import template from './tab.tpl.html' with { type: 'html' };
 import { useTabBehavior, useTabCore } from './TabCore.ts';
-import { tabParts } from './utils.ts';
+import { tabContext } from './utils.ts';
 
 export type TabProperties = SelectableProps;
 export type TabEvents = EmptyObject;
@@ -56,21 +56,20 @@ export default class Tab extends TabConstructor {
     const root = useTabCore(this, template);
     const button = root.querySelector<HTMLButtonElement>('.host')!;
 
-    const part = useTabBehavior(
+    useTabBehavior(
       this,
       button,
       root.querySelector<HTMLElement>('.indicator')!,
       root.querySelector<HTMLElement>('.ripple')!,
       root.querySelectorAll('slot'),
-      tabParts,
+      tabContext,
       (selected) => {
         setOwnARIA(button, 'aria-selected', String(selected));
       },
+      (panel) => {
+        button.ariaControlsElements = panel ? [panel] : null;
+      },
     );
-
-    part.setPanel = (panel) => {
-      button.ariaControlsElements = panel ? [panel] : null;
-    };
   }
 }
 

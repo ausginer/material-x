@@ -1,10 +1,16 @@
 import { readFile } from 'node:fs/promises';
+import {
+  SourceMap,
+  type SourceMapPayload,
+  type SourceMapping,
+} from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   RolldownMagicString,
   VERSION,
   type Plugin as RolldownPlugin,
   type PluginContext,
+  type TransformPluginContext,
 } from 'rolldown';
 import type { Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
@@ -38,10 +44,7 @@ import {
   type Resolver,
 } from './composition/trait-class.ts';
 import { transformTraitModule } from './composition/trait-module.ts';
-import {
-  moveExportBeforeDecorators,
-  positionWithoutStage,
-} from './declaration-doc.ts';
+import { moveExportBeforeDecorators } from './declaration-doc.ts';
 import {
   CODE,
   diagnosticText,
@@ -221,6 +224,89 @@ function placeIn(text: string, pos: number): [number, number] {
   return [lines.length - 1, lines.at(-1)!.length];
 }
 
+/** The offset in `text` of a place from 0. */
+function offsetOf(text: string, line: number, column: number): number {
+  return text
+    .split('\n')
+    .slice(0, line)
+    .reduce((offset, { length }) => offset + length + 1, column);
+}
+
+/** The lines of `text` around a place from 0, with a mark under the place. */
+function codeFrame(text: string, line: number, column: number): string {
+  const all = text.split(/\r?\n/u);
+  const first = Math.max(0, line - 2);
+  const lines = all.slice(first, line + 3);
+  const width = String(first + lines.length).length;
+  const rows = lines.map(
+    (source, index) =>
+      `${String(first + index + 1).padStart(width)} | ${source}`,
+  );
+  // The spaces keep each tab, so the mark is under the place at any tab width.
+  const indent = all[line]!.slice(0, column).replaceAll(/\S/gu, ' ');
+  rows.splice(line - first + 1, 0, `${' '.repeat(width)} | ${indent}^`);
+
+  return rows.join('\n');
+}
+
+/** What a host is given of a diagnostic in the module that it transforms. */
+type HostDiagnostic = Readonly<{
+  message: string;
+  id: string;
+  pos?: number;
+  /** The line from 1 and the column from 0, as Rollup counts them. */
+  loc?: { file: string; line: number; column: number };
+  frame?: string;
+}>;
+
+/**
+ * The diagnostic at offset `pos` of `code`, the text of module `id` that
+ * `context`'s transform got, with its place as written.
+ *
+ * Vite's dev server maps the place of an offset back itself, and makes the
+ * frame from `code`. In a build, the host's source map gives the place. It
+ * covers every plugin that changed the text before. The diagnostic has a
+ * position only when that map has the module's own text with the place, and
+ * always has its message.
+ */
+function hostDiagnostic(
+  context: TransformPluginContext,
+  kind: BuildKind,
+  id: string,
+  code: string,
+  { code: name, message, pos }: FlattenerError | FlattenerWarning,
+): HostDiagnostic {
+  const diagnostic = { message: diagnosticText(name, message), id };
+  if (pos === undefined || kind === 'serve') {
+    return { ...diagnostic, pos };
+  }
+  const map = context.getCombinedSourcemap();
+  const {
+    originalSource = '',
+    originalLine = 0,
+    originalColumn = 0,
+  } = new SourceMap(map as unknown as SourceMapPayload).findEntry(
+    ...placeIn(code, pos),
+  ) as Partial<SourceMapping>;
+  // Rolldown declares a text for each source, but a map from another plugin can
+  // lack one or all.
+  const texts = map.sourcesContent as ReadonlyArray<string | null> | undefined;
+  const text =
+    originalSource.split('?', 1)[0] === id
+      ? texts?.[map.sources.indexOf(originalSource)]
+      : null;
+  const line = text?.split(/\r?\n/u)[originalLine];
+
+  return text == null || line === undefined || originalColumn > line.length
+    ? diagnostic
+    : {
+        ...diagnostic,
+        pos: offsetOf(text, originalLine, originalColumn),
+        loc: { file: id, line: originalLine + 1, column: originalColumn },
+        frame: codeFrame(text, originalLine, originalColumn),
+      };
+}
+
 /**
  * A place, `[line, column]` from 0, of module `file` with its macros expanded
  * by `expansion`, or as written without one, as `file:line:column` of the file
@@ -321,7 +407,8 @@ function hostLoader(
      * `file:line:column` of the file as written, each from 1, as an editor
      * opens it. The place is mapped back through the lowering of layer (b),
      * and then through the macros' expansion when the loader read the module
-     * for its code. An error with an offset is reported only from such a read.
+     * for its code. An error with an offset is reported from such a read, or
+     * from the `.d.ts` of a module in built JavaScript, read as written.
      */
     place: async (file, pos) => {
       const expansion = expansions.get(file);
@@ -490,35 +577,14 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   // The expansion of `@ydinjs/macros`, when the build has it.
   let macros: MacrosApi | undefined;
 
-  // Per module id, the names that the classes whose `export` the `load` stage
-  // moved are exported as.
-  const moved = new Map<string, ReadonlySet<string>>();
-
-  /** A diagnostic's position in `code`, as it would be without the stage. */
-  const position = (
-    id: string,
-    code: string,
-    pos: number | undefined,
-  ): number | undefined => {
-    const exports = moved.get(id);
-
-    return exports && pos !== undefined
-      ? positionWithoutStage(parseModule(id, code), code, exports, pos)
-      : pos;
-  };
-
   const report = (
-    context: PluginContext,
+    context: TransformPluginContext,
     id: string,
     code: string,
     error: unknown,
   ): never => {
     if (error instanceof FlattenerError) {
-      return context.error({
-        message: diagnosticText(error.code, error.message),
-        id,
-        pos: position(id, code, error.pos),
-      });
+      return context.error(hostDiagnostic(context, kind, id, code, error));
     }
     throw error;
   };
@@ -545,17 +611,15 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       }
       const stage = moveExportBeforeDecorators(id, code);
       if (!stage) {
-        moved.delete(id);
         return null;
       }
-      moved.set(id, stage.exports);
       // A module that a plugin loads isn't watched unless the plugin says so,
       // and a rebuild must load the changed file again.
       this.addWatchFile(id);
 
       return {
-        code: stage.magic.toString(),
-        map: stage.magic
+        code: stage.toString(),
+        map: stage
           .generateMap({ source: id, includeContent: true, hires: true })
           .toString(),
       };
@@ -601,7 +665,6 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     name: 'trait-flattener',
     watchChange(id) {
       invalidateModule(id);
-      moved.delete(id);
     },
     async transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
@@ -629,20 +692,16 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           this.addWatchFile(dependency);
         }
         for (const warning of result.warnings) {
-          this.warn({
-            message: diagnosticText(warning.code, warning.message),
-            id: cleanId,
-            pos: position(cleanId, code, warning.pos),
-          });
+          this.warn(hostDiagnostic(this, kind, cleanId, code, warning));
         }
 
         return result.magic
           ? emit(result.magic, cleanId, meta, kind, this.meta.rolldownVersion)
           : null;
       } catch (error) {
-        // An error about a trait of another module is at an offset of that
-        // module's text. Rolldown gives a transform's error the id of the
-        // module being transformed, and prints a `loc` as a line of that
+        // An error about a trait or a base's static in another file is at an
+        // offset of that file's text. Rolldown gives a transform's error the id
+        // of the module being transformed, and prints a `loc` as a line of that
         // module, so the message names the place, and the error has no
         // position.
         if (

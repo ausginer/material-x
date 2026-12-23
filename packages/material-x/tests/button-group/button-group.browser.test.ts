@@ -646,6 +646,26 @@ describe('mx-connected-button-group with members that cannot take focus', () => 
   });
 });
 
+// `repo:RD-204` property 6.
+describe('mx-connected-button-group with a button that takes no value', () => {
+  it('should leave that button out of its keys and its tab stop', async () => {
+    const group = createConnected(['one', 'two']);
+    const plain = document.createElement('mx-button');
+    plain.textContent = 'Plain';
+    group.prepend(plain);
+    await nextFrame();
+    const [, first, second] = [...group.children] as HTMLElement[];
+
+    second!.focus();
+    await userEvent.keyboard('{Home}');
+
+    expect([
+      document.activeElement,
+      plain.shadowRoot!.querySelector('.host')!.getAttribute('tabindex'),
+    ]).toEqual([first, null]);
+  });
+});
+
 describe('mx-connected-button-group selection', () => {
   it('should check the child whose value matches the group value', async () => {
     const group = createConnected(['one', 'two', 'three']);
@@ -654,6 +674,92 @@ describe('mx-connected-button-group selection', () => {
     group.setAttribute('value', 'two');
 
     expect(group.children[1]!.matches(':state(checked)')).toBe(true);
+  });
+});
+
+// `repo:RD-204` property 8.
+describe('the neighbours of a pressed member of mx-button-group', () => {
+  const boxOf = (member: Element) =>
+    member.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  const squeezesOf = (member: Element) =>
+    ['--_squeeze-before', '--_squeeze-after'].map((name) =>
+      getComputedStyle(boxOf(member)).getPropertyValue(name),
+    );
+
+  /** A group whose middle member is held pressed, with its springs settled. */
+  async function createPressed(): Promise<
+    readonly [group: HTMLElement, members: readonly Element[]]
+  > {
+    const group = createStandard();
+    await nextFrame();
+    const members = [...group.children];
+    const rect = boxOf(members[1]!).getBoundingClientRect();
+    await commands.pointerPress(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    );
+    onTestFinished(async () => {
+      await commands.pointerRelease();
+    });
+    await settleAnimations(group);
+
+    return [group, members];
+  }
+
+  it.each([
+    ['before', 0, ['0', '1']],
+    ['after', 2, ['1', '0']],
+  ] as const)(
+    'should be at rest at once when the one %s it leaves the group',
+    async (_side, index, narrowed) => {
+      const [, members] = await createPressed();
+      const neighbour = members[index]!;
+      const before = squeezesOf(neighbour);
+
+      document.body.append(neighbour);
+      await slotChanged();
+
+      expect([before, squeezesOf(neighbour)]).toEqual([narrowed, ['0', '0']]);
+    },
+  );
+
+  it('should be narrowed when it joins the group while it is pressed', async () => {
+    const [group, [first, middle, last]] = await createPressed();
+
+    // A change of the slot attribute takes it out of the group without a
+    // disconnection, which would end its press.
+    middle!.slot = 'none';
+    await slotChanged();
+    await settleAnimations(group);
+    const out = [squeezesOf(first!), squeezesOf(last!)];
+    middle!.removeAttribute('slot');
+    await slotChanged();
+    await settleAnimations(group);
+
+    expect([out, [squeezesOf(first!), squeezesOf(last!)]]).toEqual([
+      [
+        ['0', '0'],
+        ['0', '0'],
+      ],
+      [
+        ['0', '1'],
+        ['1', '0'],
+      ],
+    ]);
+  });
+
+  it('should narrow a member that joins beside it, and release the one that it separates', async () => {
+    const [group, [first, middle]] = await createPressed();
+    const joined = document.createElement('mx-button');
+
+    group.insertBefore(joined, middle!);
+    await slotChanged();
+    await settleAnimations(group);
+
+    expect([squeezesOf(first!), squeezesOf(joined)]).toEqual([
+      ['0', '0'],
+      ['0', '1'],
+    ]);
   });
 });
 

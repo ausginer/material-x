@@ -266,13 +266,15 @@ describe.each(FIELD_TAGS)('%s', (tag) => {
     addSlottedContent(field, 'support', 'Supporting text');
     addSlottedContent(field, 'counter', '1/10');
     field.setAttribute('aria-describedby', 'external-description');
-    document.body.append(field);
+    const external = document.createElement('p');
+    external.id = 'external-description';
+    document.body.append(external, field);
 
     await nextFrame();
 
     const input = getInput(field);
 
-    expect(input.getAttribute('aria-describedby')).toBe('external-description');
+    expect(input.ariaDescribedByElements).toEqual([external]);
 
     field.removeAttribute('aria-describedby');
 
@@ -312,13 +314,15 @@ describe.each(FIELD_TAGS)('%s', (tag) => {
     addSlottedContent(field, 'support', 'Supporting text');
     addSlottedContent(field, 'counter', '1/10');
     field.setAttribute('aria-describedby', 'external-description');
-    document.body.append(field);
+    const external = document.createElement('p');
+    external.id = 'external-description';
+    document.body.append(external, field);
 
     await nextFrame();
 
     const input = getInput(field);
 
-    expect(input.getAttribute('aria-describedby')).toBe('external-description');
+    expect(input.ariaDescribedByElements).toEqual([external]);
 
     field.remove();
     field.removeAttribute('aria-describedby');
