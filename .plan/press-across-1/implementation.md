@@ -6,7 +6,7 @@
 
 - **A new module,** `src/core/utils/usePressParts.ts`: `usePressParts` remembers in which part a press started and ended, and `giveClickToParent` stops and cancels a click and gives the parent its copy.
 - **The two elements** call `usePressParts` in their constructors. The chip names its remove button, and the split button both of its buttons.
-- **The list items** use `giveClickToParent`. Which clicks they give away doesn't change, and the rows of `tests/list` pass unedited.
+- **The list items** use `giveClickToParent`. Which clicks they give away doesn't change here, and the rows of `tests/list` pass unedited. The [repair after the feature proof](#the-repair-after-the-feature-proof) adds one.
 - **The documentation:** the JSDoc of the two elements, `input-chip.mdx` in its item on semantics, and a new item _Pointer_ in `split-button.mdx`'s section on accessibility.
 - **The rows** of #945, with `tests/support/press-across.ts` for what both files need.
 - **A comment, separate from #945,** in `src/button-group/styles/standard/main.styles.css`: since #961 the member moves the values that its neighbours' presses change, and the comment said that the group does (`reviewer-3` of the [merge's review](../reviews/owner-review-2026-12-21/feature-proof-unit-4-merge-claude.md)).
@@ -38,3 +38,17 @@ In Chromium, unless it says otherwise.
 ## Not read
 
 Touch and pen input, and Safari itself. The new rows ran in Chromium alone, and CI runs them in Firefox and WebKit.
+
+## The repair after the feature proof
+
+**By the implementer, 2026-12-23,** for #945 r4 and RD-227 property 7, from the plan's [section on it](press-across-plan.md#the-repair-after-the-feature-proof) at `40d3453bc`, after a merge of `main` at `c0c661a77`. The readings are at the end of [checks/implementation.txt](checks/implementation.txt).
+
+- **The merge.** #971 (`repo:RD-223`) and this unit both added lines to the split button's JSDoc and constructor, and to its test's imports. Every line of both stays. The split button gives its description to the leading button before it calls `usePressParts`, and neither reads what the other sets.
+- **The code** is the plan's form. `giveClickToParent` records each click that it dispatches, `isGivenClick` reads the record, and the list item's listener gives such a click away through the same function. The modules of the two components don't change.
+- **The rows** of property 7 are in `tests/list/list-item-actions.browser.test.ts`, 18 in all. Two more than #945 asks for read a `disabled` item, which property 7 names and no witness has.
+- **Without the repair,** 10 of them fail: the eight across the two buttons and the two of the `disabled` item. The other eight hold there, as #945 says.
+- **Mutations:** the plan's three each fail a row, and so do five others. Each of the rows that hold without the repair fails under one of them.
+- **The neighbours,** in Chromium: the browser rows of `tests/list`, `tests/chip`, `tests/button`, `tests/button-group`, `tests/tooltip` and axe, 1814 passed and 2 skipped. The Node rows of the parent–child protocol and the manifest's exports pass.
+- **Format, lint and typecheck** pass on the changed files.
+- **Size:** 55 bytes more in `mx-list-button-item`, 36 in `mx-list-link-item`, 6 in `mx-input-chip`, 12 in `mx-split-button` and 45 in the whole. RD-227's costs have the same for the first three, but 3 for the split button and 20 fewer for the whole. Those were read against `ad9e21f96`, before the merge.
+- **Not read:** Firefox and WebKit, which CI runs, touch and pen input, and Safari itself.

@@ -86,3 +86,28 @@ chip/input-chip: 5605 -> 5763 (+158)
 list/list-button-item: 7712 -> 7703 (-9)
 list/list-link-item: 7927 -> 7936 (+9)
 complete: 56550 -> 56585 (+35)
+
+#### The repair after the feature proof (RD-227 property 7), 2026-12-23, in chromium, on the merge of main at c0c661a77
+# tests/list/list-item-actions.browser.test.ts, 75 rows, 18 of them new. With the repair, all pass.
+# "across" is the four rows across the two buttons, for each of the two items. "disabled" is the row of the disabled item.
+without the repair, which is also the mutation "the item keeps the click": 10 failed | 65 passed (75): across, disabled
+
+# Mutations, each alone.
+the item takes every script's click with a press's values: 4 failed | 71 passed (75): a dispatched click, with and without such a press before it
+the item takes every script's click: 8 failed | 67 passed (75): click() and a dispatched click, with and without such a press before them
+the item gives its parent no click: 12 failed | 63 passed (75): across, disabled, the details that opens
+the item doesn't stop the given click: 10 failed | 65 passed (75): across, disabled
+the item doesn't cancel the given click: 2 failed | 73 passed (75): the details that opens
+no listener can cancel a click that giveClickToParent dispatches: 6 failed | 69 passed (75): the details that opens, and two older rows of each item
+no listener can cancel the click that the item gives the list for a given one: 2 failed | 73 passed (75): the details that stays closed
+
+#### The neighbours with the repair, in chromium
+# --project 'browser*' tests/list tests/chip tests/button tests/button-group tests/tooltip tests/axe
+Tests  1814 passed | 2 skipped (1816)
+
+#### Sizes, `just size` in packages/material-x, Brotli bytes: main, the merge without the repair, and with it. The other 53 rows have the same size.
+button/split-button: 11625 -> 11766 -> 11778
+chip/input-chip: 5605 -> 5763 -> 5769
+list/list-button-item: 7712 -> 7703 -> 7758
+list/list-link-item: 7927 -> 7936 -> 7972
+complete: 56559 -> 56626 -> 56671
