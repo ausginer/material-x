@@ -818,6 +818,17 @@ describe("a component's field initializers", () => {
     ]);
   });
 
+  it('should place the error of a field with no value at the field', async () => {
+    const source = `${traitClass('Told', "  describe(): string { return 'told'; }")}${component('typeof Told', '  readonly own = 1;\n  describe!: () => string;')}`;
+
+    await expect(run(source)).rejects.toMatchObject({
+      code: CODE.COMPONENT_FIELD,
+      message:
+        "the component's field describe has no value, and trait Told supplies the key; write declare to change only its type, or give the field a value",
+      pos: `${HEADER}${source}`.indexOf('describe!'),
+    });
+  });
+
   it('should accept an initializer without this or super, and a static field that reads this', async () => {
     await expect(
       run(
@@ -891,9 +902,16 @@ describe('the conflict warning', () => {
     expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
   });
 
+  it('should end a field with no semicolon before a removed declare field', async () => {
+    const { code } = await run(
+      `${conflict}${component('typeof First, typeof Second', "  one = 1\n  declare describe: () => string\n  ['two'] = 2")}`,
+    );
+
+    expect(code).toMatch(/one = 1\s+;\s+\['two'\] = 2/u);
+  });
+
   it.each([
     ['a method with no body', '  describe?(): string;'],
-    ['a field with no value', '  describe!: () => string;'],
     ['a declare field with a value', '  declare readonly describe = 1;'],
   ])(
     "should keep the trait's method under %s of the component",

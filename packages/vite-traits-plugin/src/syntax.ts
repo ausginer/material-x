@@ -579,4 +579,9 @@ export interface ModuleLoader {
    * import.
    */
   loadDeclared(id: string): Promise<string>;
+  /**
+   * The file that TypeScript reads the types of `specifier` from, imported in
+   * the file `importer`. `null` when it finds JavaScript alone, or nothing.
+   */
+  resolveTypes(specifier: string, importer: string): Promise<string | null>;
 }

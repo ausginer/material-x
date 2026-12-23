@@ -630,6 +630,7 @@ export function transformTraitModule(
 
   const magic = createMagic();
   const exported = collectExportedNames(program);
+  const exportedAs = new Set([...exported.values()].flat());
   const bindings = collectTopBindings(program);
   const topLevel = collectTopLevelNames(program);
   const exports = new Set<string>();
@@ -688,6 +689,11 @@ export function transformTraitModule(
         }
         const name = staticValueName(className, key);
         const value = unwrapTS(element.value);
+        // In a built module, the bundler can write a short literal in place of
+        // the constant's name, so the export says that the value is hoisted.
+        if (exportedAs.has(name)) {
+          continue;
+        }
         if (value.type === 'Identifier' && value.name === name) {
           exportBinding(name, name);
           continue;

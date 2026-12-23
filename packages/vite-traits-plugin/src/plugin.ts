@@ -32,6 +32,7 @@ import {
   checkLanguages,
   checkLayers,
   checkMemberScope,
+  checkMergedStatics,
   checkPrivateNames,
   constructorSite,
   copiesInstanceState,
@@ -60,6 +61,7 @@ import {
   type ImportRemovals,
   type ModuleLoader,
 } from './syntax.ts';
+import { typesResolver } from './types-resolver.ts';
 
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
@@ -402,6 +404,7 @@ function hostLoader(
     },
     loadDeclared: async (id) =>
       loweredForReader(id, await readFile(id, 'utf8')),
+    resolveTypes: typesResolver(),
     /**
      * Offset `pos` of the text that the loader read from module `file`, as
      * `file:line:column` of the file as written, each from 1, as an editor
@@ -464,6 +467,7 @@ async function analyzeSite(
   checkMemberScope(ctx, site.consumer, traits, pos);
   checkPrivateNames(site.consumer, traits, pos);
   checkComponentFields(site.consumer, traits);
+  checkMergedStatics(site.consumer, traits, pos);
   const base = site.call.arguments[0]!;
   const superClass = site.consumer.superClass!;
   const baseKinds = new Map<string, StaticKind | null>();
@@ -482,6 +486,7 @@ async function analyzeSite(
     baseSource,
     declarationSpan: [site.statement.start, site.statement.end],
     superClassSpan: [superClass.start, superClass.end],
+    typesOnly: layers.typesOnly,
     consumer: site.consumer,
   };
 }

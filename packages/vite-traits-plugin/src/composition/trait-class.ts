@@ -52,6 +52,7 @@ import {
   declaredClass,
   staticField,
   type DeclarationScope,
+  type ImportOrigin,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -304,6 +305,8 @@ export type TraitRef = Readonly<{
   ctx: ModuleCtx;
   /** Specifier the consumer imports the module through; empty for itself. */
   specifier: string;
+  /** The import that reaches the module, when another module imports it. */
+  origin: ImportOrigin | undefined;
   install: TraitInstall;
   cls: TopClass;
 }>;
@@ -676,7 +679,7 @@ export async function normalizeTraitClass(
           );
         }
         // oxlint-disable-next-line no-await-in-loop
-        scope ??= await declarationsOf(r.loader, ctx.id, ctx.code);
+        scope ??= await declarationsOf(r.loader, ctx.id, ctx.code, ref.origin);
         const type = scope
           ? staticField(declaredClass(scope, cls.node.id?.name ?? name), key)
               ?.typeAnnotation?.typeAnnotation
