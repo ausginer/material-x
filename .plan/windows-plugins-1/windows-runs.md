@@ -4,4 +4,6 @@ The runs of `.github/workflows/windows-dev.yml` while the unit is developed, as 
 
 | Run | Commit | What it asks | Address | What it read | Counts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The commit that adds this row | With no repair: do the installation and the recipe work, which paths do the hosts give, and do the rows of #976, #978 and #979 fail? |  |  |  |
+| 1 | `eb0d69695` | With no repair: do the installation and the recipe work, which paths do the hosts give, and do the rows of #976, #978 and #979 fail? | [51337087705](https://github.com/ausginer/material-x/actions/runs/51337087705) | The installation and the recipe work, and the job takes 2 minutes. Vite gives every path with `/`; rolldown, tsdown, Node and a stylesheet's worker give `\`. The rows of each finding fail for its reason: 130 failed and 23 skipped of 453 in `vite-traits-plugin`, 31 failed of 69 in `vite-custom-element-assets`, 108 failed of 304 in `macros`. [Readings](checks/windows-run-1.txt) | Yes |
+| 2 | None | Not needed: run 1 reached the rows of every package |  |  |  |
+| 3 | The commit that adds this row | With every repair of #976, #977, #978, #979 and #995: which rows still fail? |  |  |  |
