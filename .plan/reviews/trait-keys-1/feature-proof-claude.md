@@ -4,7 +4,7 @@
 
 **Governing records:** #992 r3, #993 r2, #994 r2 and #1002 r1, read with `.scripts/finding.ts`; `repo:RD-26` at `47f1fb883`; the implementer's [report](../../trait-keys-1/trait-keys-report.md).
 
-**Rechecked at `15eb3eb57`:** accepted, with `verify` pending. See the [recheck](feature-proof-recheck-claude.md).
+**Rechecked at `15eb3eb57`:** accepted, and `verify` passes. See the [recheck](feature-proof-recheck-claude.md).
 
 **Verdict: not accepted at `3157b554c`.** `fp-1` and `fp-2` block. Every built witness that the four contracts name holds, and I have no finding against #992's code. The document's text for #992 and #993 is written in the record and lands in a pull request of documents. `verify` was in progress on this head when this was written.
 

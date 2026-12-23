@@ -4,7 +4,7 @@
 
 **Governing records:** #992 r3, #993 r3, #994 r2 and #1002 r2; `repo:RD-26` as `19a7b81ad` leaves it; the implementer's [report](../../trait-keys-1/trait-keys-report.md).
 
-**Verdict: accepted at `15eb3eb57`, with `verify` pending.** `fp-1`, `fp-2` and `fp-3` are repaired, and every witness that the four contracts name holds. Two smaller findings are new. Neither blocks the code, but `fp-4` needs the architect's ruling before the merge, because the merge closes #1002.
+**Verdict: accepted at `15eb3eb57`.** `verify` passes there. `fp-1`, `fp-2` and `fp-3` are repaired, and every witness that the four contracts name holds. Two smaller findings are new. Neither blocks the code, but `fp-4` needs the architect's ruling before the merge, because the merge closes #1002.
 
 | Finding | Tier | On `main` | Claim |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Sections 5, 10 and 16, which the ruling changed, are right. Each old text occurs
   - **Not caught:** every condition counts (`fp-5`).
 - **Read from the implementer's record:** `3157b554c`'s source with the new rows, where 76 rows fail.
 - **Engines:** the rows run in Node, so no mutation has an engine. The page was read in Chromium alone.
-- **CI:** `verify` run 51339916469 on `15eb3eb57` was in progress. `static`, `docs` and `measurements` had passed, and `chromium`, `firefox` and `webkit` were running. Its result is owed before the merge.
+- **CI:** `verify` run 51339916469 passed on `15eb3eb57`, with `chromium`, `firefox` and `webkit`.
 - **Baselines:** the unit draws nothing, so no proposal is due.
 
 ## Scope
