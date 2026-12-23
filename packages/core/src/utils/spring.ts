@@ -235,9 +235,11 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  *
  * The value has one `Animation` at most, which holds it at rest. Its
  * `currentTime` is the state: pausing or seeking it moves where the next spring
- * starts. Each call replaces the `Animation`, so read it from `getAnimations()`
- * after the call to pause or seek it. A later call cancels it, and its
- * `finished` then rejects. The class writes no attribute and no inline style.
+ * starts. Below 0, as a browser can give it in the first frame, the value is the
+ * one that the call started from. Each call replaces the `Animation`, so read it
+ * from `getAnimations()` after the call to pause or seek it. A later call
+ * cancels it, and its `finished` then rejects. The class writes no attribute
+ * and no inline style.
  *
  * A call to `to` or `set` puts the value's animation above every animation of
  * the property made before the call, so the latest call wins. An animation of
@@ -300,7 +302,7 @@ export class Spring {
     this.#stiffness = stiffness;
     this.#damping = damping;
 
-    this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
+    this.#effect = new KeyframeEffect(element, null, { fill: 'both' });
   }
 
   /**
@@ -324,7 +326,10 @@ export class Spring {
     if (!this.#animation) {
       position = parseFloat(style.getPropertyValue(this.#property));
     } else if (this.#motion && time < this.#motion.duration) {
-      const [displacement, speed] = this.#motion.at(time / 1000);
+      const [displacement, speed] = this.#motion.at(
+        // Before the animation's start, the value is where the spring starts.
+        Math.max(time, 0) / 1000,
+      );
 
       position += displacement;
       current = speed;
@@ -353,7 +358,11 @@ export class Spring {
 
   #play(target: number, motion: SpringMotion | undefined): void {
     const duration = motion?.duration ?? 0;
-    let keyframes: Keyframe[] = [{ [this.#keyframeProperty]: target }];
+    // The held value is both ends: a lone keyframe is the end, and the element's
+    // own value is then the start, which shows before the animation starts.
+    let keyframes: Keyframe[] | PropertyIndexedKeyframes = {
+      [this.#keyframeProperty]: [target, target],
+    };
 
     if (motion && duration) {
       const seconds = duration / 1000;
