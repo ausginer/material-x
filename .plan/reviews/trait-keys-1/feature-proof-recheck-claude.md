@@ -35,7 +35,7 @@ Of the 108 builds, 12 failed at `3157b554c` and succeed now, and none went the o
 - **`fp-4`'s two forms.**
 - **A `.ts` file beside the `.js`,** for a relative import with `types` after `default`. TypeScript reads the `.ts`, and the plugin reads `types`, as on `main`.
 - **A `null` before the `types`.** TypeScript stops there and finds no declarations, so a strict project refuses the import. The plugin goes on. `null` targets are #966's.
-- **A `.d.ts` that re-exports the class from another file.** The plugin finds the right file and doesn't follow the re-export, with `types` first too, as on `main` ([readings](checks/manifest-forms.txt)).
+- **A `.d.ts` that re-exports the class from another file.** The plugin finds the right file and doesn't follow the re-export. A component with an array static builds, and a tuple passes with no message. It is the same with `types` first and on `main`, so it isn't this repair's ([probe](probes/recheck-re-exported-types.ts.txt), [readings](checks/recheck-re-exported-types.txt)).
 
 **The `imports` field of a manifest is right, although its reading changed.** With `types` after `import` in `imports`, `3157b554c` read the types and `15eb3eb57` doesn't. TypeScript doesn't either: it goes on past JavaScript in `exports` and not in `imports`.
 
