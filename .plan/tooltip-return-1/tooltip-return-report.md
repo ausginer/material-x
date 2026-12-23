@@ -36,3 +36,17 @@ Each mutation ran `rich-tooltip`, `tooltip-description` and `text-field.browser.
 | `tooltip/tooltip`      | 3021   | 3064 (+43)  |
 | `tooltip/rich-tooltip` | 3733   | 3764 (+31)  |
 | `complete`             | 56559  | 56542 (−17) |
+
+## The repair of feature-1
+
+The [feature proof](../reviews/tooltip-return-1/feature-proof-claude.md) read `902b4f708`. Its feature-1 is repaired after a merge of `origin/main` at `be900149d`. The row _"should add nothing to an anchor with an empty aria-describedby in its markup"_ now takes null and an empty list as the same answer, because Firefox gives null for an empty attribute. No source file changed.
+
+`rich-tooltip.browser.test.ts` ran in each engine, one at a time. The mutation is the feature proof's third, that an empty description counts as none:
+
+| Engine   | Unmutated            | With the mutation            |
+| -------- | -------------------- | ---------------------------- |
+| Chromium | 75 passed            | 3 failed, the row among them |
+| Firefox  | 67 passed, 8 skipped | 3 failed, the row among them |
+| WebKit   | 67 passed, 8 skipped | 3 failed, the row among them |
+
+With the mutation, the row fails in each engine because the anchor's list has the tooltip's text element. The 8 skipped rows run only in Chromium.

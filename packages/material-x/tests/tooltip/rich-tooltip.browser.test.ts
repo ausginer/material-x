@@ -665,7 +665,8 @@ describe('mx-tooltip describes its anchor (T19)', () => {
       '<button aria-describedby="">Save</button>',
     );
 
-    expect(anchorOf(host).ariaDescribedByElements).toEqual([]);
+    // For an empty attribute, Firefox gives null and the others an empty list.
+    expect(anchorOf(host).ariaDescribedByElements ?? []).toEqual([]);
   });
 
   it("should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list", async () => {
