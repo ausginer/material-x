@@ -13,6 +13,8 @@
 
 61 rows are new, in `tests/core/utils/useARIAReferences.browser.test.ts` and `tests/chip/chip.browser.test.ts`. 42 fail at `46a493889` ([readings](checks/rows-before-repair.txt)), and all pass with the repair in Chromium. So do the other browser rows of `tests/chip`, `tests/core` and `tests/tooltip`, the axe rows and the traits baseline, 1481 in all. CI runs Firefox and WebKit. The rows of property 3 read Chromium's tree, the only one that a row can read.
 
+**After the merge of `main` at `461620058`,** which has #974, the rows of `tests/chip`, `tests/core/utils` and `tests/tooltip`, the axe rows and the traits baseline pass in Chromium. The axe file needed a longer hook timeout there: its setup imports every element, and took more than its 30 s under the load of other sessions. The conflicts were between this unit's own lines and #974's squashed copy.
+
 ## Mutations
 
 [Each](checks/mutations.txt) ran alone in Chromium.
