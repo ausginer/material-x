@@ -189,6 +189,8 @@ If the diff is too large for one review, the unit splits in two: the hooks, and 
 
 **What moves** (RD-207 property 4): `connected-button-group.ts:160` (`hidden`), `useSortable.ts:133` (`disabled`), and `useRovingTabindex.ts:347` for the tabs, the chip set, the connected group and the toolbars. The item of a sortable list already follows its own `disabled`, and a plain list's items carry no sortable code (RD-126 property 8), so the item reports the change and the list acts on it.
 
+**The design is [`repo:RD-230`](../decisions/RD-230.md), and the unit's [plan](unit-8-plan.md) governs it** (added 2026-12-23). They replace what this section says otherwise.
+
 **What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, and `useMutationObserver.ts:21`, which is the hook itself.
 
 ## What a user of the package sees
