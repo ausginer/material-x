@@ -1,31 +1,31 @@
 # The keys that a component shares with a trait, and the packages that a trait or a base comes from: the report
 
-**By the implementer, 2026-12-23, on `repo/trait-keys-1`,** from #987's `08b89c9c9`. The contracts are #992 r2, #993 r1, #994 r1 and #1002 r0, with `repo:RD-26`.
+**By the implementer, 2026-12-23, on `repo/trait-keys-1`,** from #987's `08b89c9c9`. The contracts are #992 r3, #993 r3, #994 r2 and #1002 r2, with `repo:RD-26`. The [feature proof](../reviews/trait-keys-1/feature-proof-claude.md) read `3157b554c`, and what it changed is in [its section](#the-repair-of-the-feature-proof).
 
 ## The design
 
 - **#992.** The component's own elements are of three sorts: those that define their key, those that exist only in the types, and fields with no value. Only the first win over a trait and silence `trait-member-conflict`. An element of the second sort leaves the class when a trait supplies its key, because `rolldown` refuses a `.ts` class that has one key twice. One of the third is `component-field` over any trait's key.
-- **#993.** `checkMergedStatics` compares the keys of the traits' array and object statics with every other trait's static members and with the component's. The base isn't compared.
-- **#994.** A static whose value's constant the module already exports is left alone, whatever the static holds.
-- **#1002.** `rolldown/experimental`'s `ResolverFactory` has TypeScript's `bundler` resolution, `resolveDtsAsync`. `@ydinjs/macros` uses the same class, and rolldown 1.1.4, the lowest that the package's peer range takes, has the method. The plugin asks it first for the import that reaches the module, from the declarations of the module that imports it. A relative import that finds nothing goes through `exports` backwards, to the subpath that gives the module, and that subpath is resolved in the same way.
+- **#993.** `checkMergedStatics` compares the keys of the traits' array and object statics with every other trait's static members and with the component's. The base isn't compared. It runs before the check of `super`, so a getter that reads `super.observedAttributes` gets its error.
+- **#994.** A static whose value's constant the module already declares or exports is left alone, whatever the static holds. A constant that a shared chunk exports only under a short name is exported under its own name too.
+- **#1002.** `rolldown/experimental`'s `ResolverFactory` has TypeScript's `bundler` resolution, `resolveDtsAsync`. `@ydinjs/macros` uses the same class, and rolldown 1.1.4, the lowest that the package's peer range takes, has the method. The plugin asks it first for the import that reaches the module, from the declarations of the module that imports it. A relative import that finds nothing, and an import whose `types` comes after a condition that gives JavaScript, go through `exports` backwards, to the entry that gives the module. The declarations are the first that exist of the paths that this entry gives, in TypeScript's order. The entry that the import names comes first when several give the module.
 
 ## What an author of a component sees
 
 - `declare` over a trait's member changes only its type, in every build. It lost a trait's static string, number or boolean, and failed a library build for most other members.
 - A field with no value over a trait's key fails every build, and the error says to write `declare` or a value. In Vite's build it worked with `useDefineForClassFields` off.
-- A static getter, setter, method or `accessor` over a trait's array or object static fails every build. The error says to write a static field. Vite's build ignored it.
+- A static getter, setter, method or `accessor` over a trait's array or object static fails every build. The error says to write a static field with only the component's own value. Vite's build ignored it.
 - Two traits that share a key which the component has only in the types now warn.
-- A trait with a static string, number, boolean or `null` can be published and composed from its package.
-- A base, a trait or a tuple alias can come from a package whose types are in another directory, in the usual forms of its manifest. A tuple in such declarations is now refused where it passed.
+- A trait with a static string, number, boolean or `null` can be published and composed from its package, and a package whose entries share the trait's chunk can be bundled.
+- A base, a trait or a tuple alias can come from a package whose types are in another directory, in every form of its manifest that TypeScript reads but a versioned condition. A tuple in such declarations is now refused where it passed.
 
 No component of this repository changes: the built files of `@ydinjs/core` and `@ydinjs/material-x`, 757 of them, are byte-identical with #987's plugin and with this one, and neither build warns.
 
 ## Verification
 
-- **Rows:** 647 in `vite-traits-plugin` and 280 in `macros`, all passing. Of the 270 in the three files of witnesses, 198 fail with #987's source.
+- **Rows:** 727 in `vite-traits-plugin`, all passing, and 280 in `macros`, read at `3157b554c`. At `3157b554c`, 198 of the 270 in the three files of witnesses fail with #987's source.
 - **Changed expectations:** #987's three rows of a field with no value in Vite's build with the option off, and one row of the emitted text for such a field. They expect `component-field`.
-- **Mutations:** ten, each caught ([readings](checks/mutations.txt)).
-- **TypeScript's resolution against the plugin's:** 21 of 23 forms agree ([probe](probes/types-resolution.ts.txt), [readings](checks/types-resolution.txt)).
+- **Mutations:** ten at `3157b554c` and eight after the repair, each caught ([readings](checks/mutations.txt)).
+- **TypeScript's resolution against the plugin's:** 21 of 23 forms agree at `3157b554c`, by the resolver alone ([probe](probes/types-resolution.ts.txt), [readings](checks/types-resolution.txt)). After the repair, the architect's [probe](probes/types-after-default.ts.txt) agrees with TypeScript in every form but the versioned ones ([readings](checks/types-after-default-repaired.txt)).
 - Format, lint and typecheck of `vite-traits-plugin`.
 
 ## A departure from #1002, for the architect
@@ -34,10 +34,17 @@ _(Accepted by the architect on 2026-12-23: #1002 r1 states the limit, and `repo:
 
 _(Changed by the architect on 2026-12-23, on `fp-2` of the [feature proof](../reviews/trait-keys-1/feature-proof-claude.md): only the versioned condition is accepted. With `types` after `default`, a component builds on `main` and a tuple is refused, so "as before" below isn't true of it. #1002 r2 requires the form, and `repo:RD-26` property 5 says so.)_
 
-Property 1 says _every form that TypeScript's `bundler` resolution reads_. Two aren't read, and a component over such a package fails with `static-kind` as before, unless the `.d.ts` is beside the `.js`:
+**A versioned condition,** such as `types@>=5`, isn't read. It depends on the author's TypeScript version, which the build doesn't know. A component over such a package is as it was: `static-kind` when the kind can't be read from the value, unless a plain `types` or a `.d.ts` beside the `.js` gives it. `types` after `default` was a second such form until the repair below.
 
-- **`types` after `default`.** TypeScript goes on when `default` gives JavaScript with no declarations. The resolver stops there. `types` after `import` is read.
-- **A versioned condition,** such as `types@>=5`. It depends on the author's TypeScript version, which the build doesn't know.
+## The repair of the feature proof
+
+| Finding | Repair | Rows |
+| --- | --- | --- |
+| `fp-1` | The transform also looks for the constant's declaration, and exports it under its own name when only a short one is exported | A package of three entries that share the trait's chunk, for each value and each builder, bundled by `rolldown` and in an application |
+| `fp-2` | The declarations are read from the entry of `exports`, in TypeScript's order. It takes the place of the second resolution, which found `types` after `import` | `types` after `default` in one entry, in `import`, with no subpath, in a pattern, in an array, for the second of two subpaths, for a relative import, with a tuple, and with a `.d.ts` beside the `.js` |
+| `fp-3` | `checkMergedStatics` runs before `checkLayers`, and its message says _with only the component's own value_ | The getter that returns `[...super.observedAttributes, 'label']`, and a static field that reads `super`, which stays `class-super-trait-member` |
+
+**A consumer can't compose a trait through an entry that takes it from a shared chunk.** Such an entry is a re-export, which the flattener doesn't follow (`repo:RF-66`, #77), whatever the static is. The rows for `fp-1` import a finished component and a function that reads the trait.
 
 ## Limits
 

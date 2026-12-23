@@ -18,3 +18,19 @@ exports isn't read for a relative import: Tests  6 failed | 45 passed (51)
 tests/shared-key.node.test.ts: 120 failed | 57 passed (177)
 tests/built-static.node.test.ts: 36 failed | 6 passed (42)
 tests/package-types.node.test.ts: 42 failed | 9 passed (51)
+
+After the repair of fp-1 to fp-3 (23df14ebb), each with the files that it names. "No second resolution" above has no counterpart: that code is gone.
+checkMergedStatics runs after checkLayers: Tests  3 failed | 180 passed (183)
+the import's own subpath doesn't come first: Tests  3 failed | 75 passed (78)
+exports isn't read: Tests  33 failed | 45 passed (78)
+the import isn't resolved: Tests  6 failed | 72 passed (78)
+the constant isn't exported under its own name: Tests  1 failed | 111 passed (112)
+the constant's declaration isn't read: Tests  43 failed | 69 passed (112)
+the constant's export name isn't read: Tests  1 failed | 111 passed (112)
+the declarations beside a path of exports aren't tried, with a row added for it: Tests  3 failed | 78 passed (81)
+
+3157b554c's source with the rows of the repair:
+tests/shared-key.node.test.ts: Tests  15 failed | 168 passed (183)
+tests/built-static.node.test.ts: Tests  36 failed | 48 passed (84)
+tests/trait-module.node.test.ts: Tests  1 failed | 27 passed (28)
+tests/package-types.node.test.ts:  24 failed | 57 passed (81)

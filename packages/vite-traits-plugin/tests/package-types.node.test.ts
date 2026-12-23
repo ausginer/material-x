@@ -120,6 +120,24 @@ const FORMS: ReadonlyArray<
     },
   ],
   [
+    'types after default and other declarations beside the JavaScript, for a superclass that a relative import reaches',
+    {
+      exports: {
+        '.': { types: './types/child.d.ts', import: './dist/child.js' },
+        './root': {
+          default: './dist/root.js',
+          types: './types/deep/root.d.ts',
+        },
+      },
+    },
+    {
+      ...CHILD,
+      'dist/root.js': BASE_CODE,
+      'dist/root.d.ts': base('readonly string[]'),
+      'types/deep/root.d.ts': base('readonly [string]'),
+    },
+  ],
+  [
     'types after default and other declarations beside the JavaScript, which decide',
     { exports: { '.': { default: CODE, types: TYPES } } },
     {
