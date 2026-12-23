@@ -47,6 +47,12 @@ export type ListInteractiveItemCore = InstanceType<
   Composed<typeof ControlledElement, ListInteractiveItemCoreTraits>
 >;
 
+// The elements that take the focus of a press unless they are disabled. An
+// element whose shadow root delegates focus is another, which no selector finds.
+// `:read-write` finds an editable element.
+const FOCUSABLE =
+  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
+
 /**
  * Gives an interactive list item its shadow root, which delegates focus.
  *
@@ -81,15 +87,31 @@ export function useInteractiveListItemCore(
  *
  * A press on an element in `actions` never gives the focus to the native
  * element, also when a listener on that element stops the press's events
- * (`repo:RD-234`). What takes the focus at the point of the press gets it. A
- * press on a disabled control moves no focus, and its `pointerdown` is
- * cancelled. A press on any other place that takes no focus, such as a text or
- * the gap of an `mx-split-button`, takes the focus from what had it, as it does
- * outside an item.
+ * (`repo:RD-234`). What takes the focus at the point of the press gets it, also
+ * inside something disabled, such as a button in `trail` of a disabled
+ * `mx-text-field`, and around it, such as a `<span tabindex="0">` around a
+ * disabled button. A press on something disabled without such an element moves
+ * no focus, and its `pointerdown` is cancelled. A press on any other place that
+ * takes no focus, such as a text or the gap of an `mx-split-button`, takes the
+ * focus from what had it, as it does outside an item.
  *
- * One press still gives the focus to the native element: one on a disabled
- * control inside a closed shadow root of a page's own element in `actions`. The
- * item can't see that control, and hears no `mousedown` for the press.
+ * Three presses in `actions` don't follow this:
+ *
+ * - One on a disabled control inside a closed shadow root of a page's own
+ *   element gives the focus to the native element. The item can't see that
+ *   control, and hears no `mousedown` for the press.
+ * - One inside a disabled element, on something that takes focus and that the
+ *   item can't recognize, such as a control in a closed shadow root there, moves
+ *   no focus.
+ * - A touch on something disabled gives the focus to the native element when the
+ *   item finds an element there that looks focusable and takes no focus, such as
+ *   a `<span>` whose `tabindex` is empty. With a mouse it doesn't.
+ *
+ * The native element is `inert` for a moment in a press on an element in
+ * `actions`. So `focus()` on the item does nothing in a `mousedown` listener on
+ * that element, nor in a `pointerdown` listener when the press is on something
+ * disabled and the item finds an element there that takes focus. In a `click`
+ * listener it works.
  *
  * An element in `actions` can give the item the `click` of a press across its
  * own two buttons, as `mx-split-button` and `mx-input-chip` do. The item gives
@@ -124,6 +146,15 @@ export function useInteractiveListItemBehavior(
     !event.composedPath().includes(target) &&
     actions.assignedNodes().length > 0;
 
+  // The browser moves the focus after the event, in the same task, and passes
+  // over an inert element.
+  const passOverTarget = () => {
+    target.inert = true;
+    setTimeout(() => {
+      target.inert = false;
+    });
+  };
+
   // The host delegates focus, so a press on anything around the native element
   // that takes no focus would focus the native element. This listener and the
   // next one are in the capture phase, so that a listener on an element in
@@ -134,34 +165,40 @@ export function useInteractiveListItemBehavior(
       if (isOnSpace(event)) {
         event.preventDefault();
       } else if (event.composedPath().includes(actions)) {
-        // The browser moves the focus after this event, in the same task, and
-        // passes over an inert element.
-        target.inert = true;
-        setTimeout(() => {
-          target.inert = false;
-        });
+        passOverTarget();
       }
     },
     { capture: true },
   );
 
-  // A press on a disabled control fires no `mousedown`, and moves no focus when
-  // its `pointerdown` is cancelled. A disabled `<fieldset>` isn't such a
-  // control: a link in it takes focus.
+  // The item can hear no `mousedown` for a press on something disabled, and such
+  // a press moves no focus when its `pointerdown` is cancelled. That would take the focus from an element in
+  // it or around it too, so the item looks for one first. A disabled
+  // `<fieldset>` isn't something disabled here: a press on a text in it takes
+  // the focus from what had it.
   host.addEventListener(
     'pointerdown',
     (event) => {
       const path = event.composedPath();
+      const elements = path
+        .slice(0, Math.max(0, path.indexOf(actions)))
+        .filter((node) => node instanceof Element);
+
+      if (!elements.some((node) => node.matches(':disabled:not(fieldset)'))) {
+        return;
+      }
 
       if (
-        path
-          .slice(0, Math.max(0, path.indexOf(actions)))
-          .some(
-            (node) =>
-              node instanceof Element &&
-              node.matches(':disabled:not(fieldset)'),
-          )
+        elements.some(
+          (node) =>
+            // An `mx-input-chip` isn't form-associated, so only its attribute
+            // says that it is disabled.
+            !node.matches(':disabled,[disabled]') &&
+            (node.matches(FOCUSABLE) || node.shadowRoot?.delegatesFocus),
+        )
       ) {
+        passOverTarget();
+      } else {
         event.preventDefault();
       }
     },

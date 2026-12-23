@@ -24,3 +24,47 @@ list/list-button-item: 7758 -> 7820 (+62)
 list/list-link-item: 7972 -> 8034 (+62)
 complete: 56671 -> 56766 (+95)
 The other 55 rows are the same, list/list, list/list-item and list/sortable-list among them.
+
+
+# The repair after the feature proof: the implementer's readings, 2026-12-23, in slot n, in Playwright's Chromium, on c84f51b38 with the repair in the working tree.
+
+#### tests/list/list-item-actions.browser.test.ts, --project 'browser*'
+Tests  108 passed (108): the 92 rows before the repair and 16 new ones
+
+#### tests/list tests/chip tests/button tests/tooltip tests/text-field, --project 'browser*' --project 'spec*'
+Test Files  53 passed (53)
+Tests  4096 passed | 4 skipped (4100)
+
+#### list-item-actions.browser.test.ts, all rows, with ListInteractiveItemCore.ts changed: the number of failed rows, and each different row name once
+# Each change was made alone, on the repaired source, and taken back.
+the source of 46a493889: 11 failed | should not have the focus after a press in the gap of a split button; should move no focus on a press on a disabled native button; should move no focus on a press on a disabled mx-icon-button; should not have the focus after a press on a disabled button in a span whose tabindex is empty; and others
+the source of 83cd254fd: 10 failed | should leave the focus to a button in trail of a disabled mx-text-field; should leave the focus to a link in a disabled form-associated element; should leave the focus to a checkbox in a disabled form-associated element; should leave the focus to a read-only textarea in a disabled form-associated element; and others
+cancelled whatever takes focus there: 10 failed | should leave the focus to a button in trail of a disabled mx-text-field; should leave the focus to a link in a disabled form-associated element; should leave the focus to a checkbox in a disabled form-associated element; should leave the focus to a read-only textarea in a disabled form-associated element; and others
+list without a[href]: 1 failed | should leave the focus to a link in a disabled form-associated element
+list without button: 1 failed | should leave the focus to a button in trail of a disabled mx-text-field
+list without input: 1 failed | should leave the focus to a checkbox in a disabled form-associated element
+list without select: 1 failed | should leave the focus to a select drawn as a list, on its disabled option
+list without textarea: 1 failed | should leave the focus to a read-only textarea in a disabled form-associated element
+list without summary: 1 failed | should leave the focus to a summary in a disabled form-associated element
+list without [tabindex]: 2 failed | should leave the focus to an element with tabindex="-1" in a disabled form-associated element; should leave the focus to a focusable span around a disabled button
+list without :read-write: 1 failed | should leave the focus to an editable element in a disabled form-associated element
+list without a root that delegates focus: 1 failed | should leave the focus to an mx-text-field with a disabled button in trail
+disabled attribute not read: 1 failed | should move no focus on a press on a disabled mx-input-chip
+native element not inert in the pointerdown branch: 1 failed | should not have the focus after a press on a disabled button in a span whose tabindex is empty
+native element inert for every press: 2 failed | should have the focus after a press on its label
+something disabled looked for in the whole path: 6 failed | should move no focus on a press on a disabled native button; should move no focus on a press on a disabled mx-icon-button; should move no focus on a press on a disabled mx-input-chip; should leave the focus to nothing on a press on its label while it is disabled
+Math.max left out: 1 failed | should leave the focus to nothing on a press on its label while it is disabled
+fieldset not left out: 1 failed | should leave the focus to nothing on a press on a text in a disabled fieldset
+disabled control not cancelled: 6 failed | should move no focus on a press on a disabled native button; should move no focus on a press on a disabled mx-icon-button; should move no focus on a press on a disabled mx-input-chip; should not have the focus after a press on a disabled button in an element that stops the events of the press
+every pointerdown in actions cancelled: 28 failed | should give the list the click of a press on an mx-split-button from its first button to its second one; should give the list the click of a press on an mx-split-button from its second button to its first one; should give the list the click of a press on an mx-input-chip from its first button to its second one; should give the list the click of a press on an mx-input-chip from its second button to its first one; and others
+native element never inert: 5 failed | should not have the focus after a press in the gap of a split button; should not have the focus after a press on a disabled button in a span whose tabindex is empty; should leave the focus to nothing on a press on a text in a disabled fieldset; should not have the focus after a press on a text in an element that stops the events of the press
+native element left inert: 4 failed | should start no ripple on a press and on Enter on the action; should take the focus from focus() after a press in the gap of a split button
+mousedown not in capture: 1 failed | should not have the focus after a press on a text in an element that stops the events of the press
+pointerdown not in capture: 1 failed | should not have the focus after a press on a disabled button in an element that stops the events of the press
+a given click taken whatever its target: 2 failed | should leave the click of such a press to the element in actions around the component
+
+#### sizes, bytes of Brotli, "just size", at 83cd254fd and with the repair
+list/list-button-item: 7820 -> 7891 (+71)
+list/list-link-item: 8034 -> 8133 (+99)
+complete: 56766 -> 56815 (+49)
+The other 55 rows are the same.
