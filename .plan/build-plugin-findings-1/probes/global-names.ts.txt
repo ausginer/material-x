@@ -1,0 +1,95 @@
+// #977. Copy to a .ts file and run `node <file>.ts <checkout> [--repaired]`; the
+// checkout has its dependencies installed and @ydinjs/core built. Builds each
+// component by rolldown, by Vite and on Vite's dev server. `--repaired` changes
+// collectTopLevelNames in memory, so that only a bound name counts as declared.
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+
+const root = resolve(process.argv[2]!);
+if (process.argv.includes('--repaired')) {
+  registerHooks({
+    load(url, context, next) {
+      const result = next(url, context);
+      if (!url.endsWith('/vite-traits-plugin/src/syntax.ts')) return result;
+      const source = String(result.source);
+      const changed = source.replace(
+        /const addPattern = \(pattern: Node\): void => \{[\s\S]*?\n {2}\};/u,
+        () => `const addPattern = (p: any): void => {
+    if (p?.type === 'Identifier') names.add(p.name);
+    else if (p?.type === 'ObjectPattern') for (const x of p.properties) addPattern(x.type === 'RestElement' ? x.argument : x.value);
+    else if (p?.type === 'ArrayPattern') p.elements.forEach(addPattern);
+    else if (p?.type === 'AssignmentPattern') addPattern(p.left);
+    else if (p?.type === 'RestElement') addPattern(p.argument);
+  };`,
+      );
+      if (changed === source) throw new Error('collectTopLevelNames has another text');
+      return { ...result, source: changed };
+    },
+  });
+}
+const { viteTraitsPlugin } = await import(`${root}/packages/vite-traits-plugin/src/plugin.ts`);
+const { rolldown } = await import(`${root}/node_modules/rolldown/dist/index.mjs`);
+const { build, createServer } = await import(`${root}/node_modules/vite/dist/node/index.js`);
+
+const COMPOSE = "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\n";
+const NAMEABLE = "import { Nameable } from '@ydinjs/core/traits/nameable.js';\n";
+const TRAIT = `import { bound, trait, type Bound } from '@ydinjs/core/traits/composition.js';
+const TBase: Bound<HTMLElement> = bound();
+`;
+const trait = (body: string, before = ''): string => `${TRAIT}${before}@trait\nexport class T extends TBase { ${body} }\n`;
+const READS_MAP = 'make(): unknown { return new Map(); }';
+const on = (base: string, name = 'T'): string =>
+  `const XBase: Composed<typeof ${base}, [typeof ${name}]> = compose(${base});\nexport class X extends XBase {}\n`;
+const withT = (before: string, base = 'B'): string =>
+  `${COMPOSE}import type { T } from './t.ts';\n${before}${base === 'B' ? 'class B extends HTMLElement {}\n' : ''}${on(base)}`;
+
+/** Per case: the component's module and, when the trait is its own, the trait's. */
+const CASES: Record<string, [component: string, trait?: string]> = {
+  'Nameable on HTMLElement': [COMPOSE + NAMEABLE + on('HTMLElement', 'Nameable')],
+  'control: Nameable on a class that extends HTMLElement': [`${COMPOSE}${NAMEABLE}class B extends HTMLElement {}\n${on('B', 'Nameable')}`],
+  'the same, and another variable annotated with HTMLElement': [`${COMPOSE}${NAMEABLE}export const C: typeof HTMLElement | null = null;\nclass B extends HTMLElement {}\n${on('B', 'Nameable')}`],
+  'a trait with a private field and no static, on HTMLElement': [withT('', 'HTMLElement'), trait('#n = 1; get n(): number { return this.#n; }')],
+  'control: a trait with neither, on HTMLElement': [withT('', 'HTMLElement'), trait('get n(): number { return 1; }')],
+  "a trait reads Map, which its module's annotation names": [withT(''), trait('make(): unknown { return [cache, new Map()]; }', 'const cache: Map<string, number> = new Map();\n')],
+  'control: the same with no annotation': [withT(''), trait('make(): unknown { return [cache, new Map()]; }', 'const cache = new Map<string, number>();\n')],
+  "a trait reads HTMLElement, which its bound's annotation names": [withT(''), trait('is(x: unknown): boolean { return x instanceof HTMLElement; }')],
+  "a trait reads Map, which the component's module has in an annotation": [withT('export const cache: Map<string, number> | null = null;\n'), trait(READS_MAP)],
+  '... as a key of a destructuring': [withT('export const { Map: other } = { Map: 1 };\n'), trait(READS_MAP)],
+  '... as a default value of a destructuring': [withT('export const { other = Map } = {} as { other?: unknown };\n'), trait(READS_MAP)],
+  'must fail: ... as a variable': [withT('export const Map = 1;\n'), trait(READS_MAP)],
+  'must fail: ... as a variable of a destructuring': [withT('export const { m: Map } = { m: 1 };\n'), trait(READS_MAP)],
+  "must fail: Nameable on a variable with a call's result": [`${COMPOSE}${NAMEABLE}const make = (Base: typeof HTMLElement) => class extends Base {};\nconst M = make(HTMLElement);\n${on('M', 'Nameable')}`],
+};
+const EXTERNAL = /^@ydinjs/u;
+
+async function report(host: string, run: () => Promise<unknown>): Promise<void> {
+  try {
+    await run();
+    console.log(`  ${host.padEnd(9)} builds`);
+  } catch (error) {
+    const text = stripVTControlCharacters((error as Error).message);
+    console.log(`  ${host.padEnd(9)} FAILS: ${(/trait-flattener (\(.*)/u.exec(text)?.[1] ?? text.slice(0, 200)).replace(/, at .*\/(?=t\.ts)/u, ', at ')}`);
+  }
+}
+for (const [name, [component, traitModule]] of Object.entries(CASES)) {
+  console.log(`## ${name}`);
+  const dir = await mkdtemp(join(tmpdir(), 'global-names-'));
+  const input = join(dir, 'c.ts');
+  await writeFile(input, component);
+  if (traitModule) await writeFile(join(dir, 't.ts'), traitModule);
+  await mkdir(join(dir, 'node_modules/@ydinjs'), { recursive: true });
+  await symlink(`${root}/packages/core`, join(dir, 'node_modules/@ydinjs/core'));
+  await report('rolldown', async () => {
+    const bundle = await rolldown({ input, external: EXTERNAL, logLevel: 'silent', plugins: [viteTraitsPlugin()] });
+    await bundle.generate({ format: 'es' });
+  });
+  await report('vite', () => build({ root: dir, configFile: false, logLevel: 'silent', plugins: [viteTraitsPlugin()], build: { write: false, lib: { entry: input, formats: ['es'] }, rolldownOptions: { external: EXTERNAL } } }));
+  const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: [viteTraitsPlugin()], optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, ws: false, watch: null } });
+  await report('dev', () => server.transformRequest('/c.ts'));
+  await server.close();
+  await rm(dir, { recursive: true, force: true });
+}
+process.exit(0);

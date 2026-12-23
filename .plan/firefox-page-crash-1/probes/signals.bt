@@ -1,0 +1,12 @@
+/* Each fatal signal, with its sender: 4 ILL, 5 TRAP, 6 ABRT, 7 BUS, 8 FPE,
+   9 KILL, 11 SEGV. A kernel fault has the faulting task as its sender, and so
+   has a kill by the kernel's out-of-memory killer. 31 SYS isn't here, because
+   Firefox's sandbox handles hundreds of them in each page. */
+tracepoint:signal:signal_generate
+/args.sig == 4 || args.sig == 5 || args.sig == 6 || args.sig == 7 ||
+ args.sig == 8 || args.sig == 9 || args.sig == 11/
+{
+  printf("%s signal %d code %d from %s %d to %s %d\n",
+    strftime("%H:%M:%S", nsecs), args.sig, args.code, comm, pid,
+    args.comm, args.pid);
+}

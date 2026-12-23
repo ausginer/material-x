@@ -640,6 +640,11 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-tooltip><mx-icon-button aria-label="Settings">${ICON}</mx-icon-button><span slot="supporting-text">Settings</span></mx-tooltip>`,
       change: showTooltip,
     },
+    {
+      state: 'open, around a text field with a supporting text',
+      html: `<mx-tooltip><mx-text-field>${LABEL_SLOT}<span slot="support">Required</span></mx-text-field><span slot="supporting-text">As on your card</span></mx-tooltip>`,
+      change: showTooltip,
+    },
   ],
   'mx-rich-tooltip': [
     {

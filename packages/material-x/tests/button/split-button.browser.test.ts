@@ -5,7 +5,14 @@ import '../../src/button/icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
-import { nextFrame, pressFocuses, settleAnimations, srgb } from '../browser.ts';
+import '../../src/tooltip/tooltip.ts';
+import {
+  nextFrame,
+  nextPaint,
+  pressFocuses,
+  settleAnimations,
+  srgb,
+} from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   addMenuListeners,
@@ -312,17 +319,18 @@ describe('mx-split-button settled sizes fixture', () => {
   );
 });
 
+/** The `button` nodes of `node`'s subtree, itself included. */
+function collectButtons(node: AccessibilityNode): AccessibilityNode[] {
+  return [
+    ...(node.role === 'button' ? [node] : []),
+    ...node.children.flatMap(collectButtons),
+  ];
+}
+
 // Only Chromium exposes its accessibility tree to the test.
 describe.runIf(server.browser === 'chromium')(
   'mx-split-button accessibility tree',
   () => {
-    function collectButtons(node: AccessibilityNode): AccessibilityNode[] {
-      return [
-        ...(node.role === 'button' ? [node] : []),
-        ...node.children.flatMap(collectButtons),
-      ];
-    }
-
     async function readButtons(
       attributes: Readonly<Record<string, string>>,
     ): Promise<ReadonlyArray<Readonly<{ name: string; expanded: unknown }>>> {
@@ -367,6 +375,66 @@ describe.runIf(server.browser === 'chromium')(
     });
   },
 );
+
+describe('mx-split-button description', () => {
+  /** A description of the page's, or a tooltip's around the split button. */
+  const SOURCES = [
+    [
+      "a page's aria-describedby",
+      '<p id="text">Text</p><mx-split-button id="split" aria-describedby="text" secondarylabel="More">Save</mx-split-button>',
+    ],
+    [
+      'an mx-tooltip',
+      '<mx-tooltip><mx-split-button id="split" secondarylabel="More">Save</mx-split-button><span slot="supporting-text" id="text">Text</span></mx-tooltip>',
+    ],
+  ] as const;
+
+  async function render(html: string): Promise<HTMLElement> {
+    document.body.innerHTML = html;
+    await nextPaint();
+
+    return document.querySelector<HTMLElement>('#split')!;
+  }
+
+  it.each(SOURCES)(
+    "should give the text of %s to the leading native button's ariaDescribedByElements alone",
+    async (_, html) => {
+      const splitButton = await render(html);
+
+      expect([
+        getNativeButton(splitButton, 'leading').ariaDescribedByElements,
+        getNativeButton(splitButton, 'trailing').ariaDescribedByElements,
+      ]).toEqual([[document.querySelector('#text')], null]);
+    },
+  );
+
+  it('should take the description from the leading button when the host loses it', async () => {
+    const splitButton = await render(SOURCES[0][1]);
+    splitButton.removeAttribute('aria-describedby');
+    await nextPaint();
+
+    expect(
+      getNativeButton(splitButton, 'leading').hasAttribute('aria-describedby'),
+    ).toBe(false);
+  });
+
+  // The tree is read through CDP, which Playwright opens only in Chromium.
+  it.runIf(server.browser === 'chromium').each(SOURCES)(
+    "should describe the leading button alone by the text of %s in Chromium's tree",
+    async (_, html) => {
+      await render(html);
+
+      expect(
+        collectButtons(
+          await commands.readAccessibilityTree('#split', true),
+        ).map(({ name, description }) => [name, description]),
+      ).toEqual([
+        ['Save', 'Text'],
+        ['More', ''],
+      ]);
+    },
+  );
+});
 
 describe("mx-split-button group's attributes", () => {
   async function lookOf(member: HTMLElement) {

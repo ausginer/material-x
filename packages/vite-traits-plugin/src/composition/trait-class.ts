@@ -49,7 +49,8 @@ import {
 } from '../syntax.ts';
 import {
   declarationsOf,
-  staticTypes,
+  declaredClass,
+  staticField,
   type DeclarationScope,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
@@ -677,7 +678,8 @@ export async function normalizeTraitClass(
         // oxlint-disable-next-line no-await-in-loop
         scope ??= await declarationsOf(r.loader, ctx.id, ctx.code);
         const type = scope
-          ? staticTypes(scope, cls.node.id?.name ?? name).get(key)
+          ? staticField(declaredClass(scope, cls.node.id?.name ?? name), key)
+              ?.typeAnnotation?.typeAnnotation
           : undefined;
         const refuse = (detail: string): never =>
           fail(

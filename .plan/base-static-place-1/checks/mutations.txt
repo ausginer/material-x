@@ -1,0 +1,228 @@
+# The mutations of the plan, each alone, slot n, 2026-12-22, Node v26.13.1.
+# m0 is the source of 6a73c437c under the unit's rows. The plugin was built
+# before each run of macros' suite, which imports the built plugin. Unmutated:
+# vite-traits-plugin 324 rows pass, macros 256.
+
+m0 the source of 6a73c437c
+  vite-traits-plugin: 22 rows fail
+    a build's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused type
+    a build's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused value
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    a build's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    a build's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    the dev server's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused type
+    the dev server's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    the dev server's error about the kind of a base's static in the component's module (#942) should show the line of the static, for a refused type
+    the dev server's error about the kind of a base's static in the component's module (#942) should show the line of the static, for a refused value
+  macros: 10 rows fail
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused type
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused value
+
+m1 the refusal without the offset and the file
+  vite-traits-plugin: 22 rows fail
+    a build's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused type
+    a build's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused value
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    a build's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    a build's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    the dev server's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused type
+    the dev server's error about the kind of a base's static (#942) should be at the static in the component's module, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    the dev server's error about the kind of a base's static in the component's module (#942) should show the line of the static, for a refused type
+    the dev server's error about the kind of a base's static in the component's module (#942) should show the line of the static, for a refused value
+  macros: 10 rows fail
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused type
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused value
+
+m2 the refusal without the file
+  vite-traits-plugin: 16 rows fail
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    a build's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    a build's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+  macros: 10 rows fail
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused type
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused value
+
+m3 the refusal with the component's module
+  vite-traits-plugin: 16 rows fail
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    a build's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    a build's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .js of a refused value in built JavaScript with no .d.ts
+  macros: 10 rows fail
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused type
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused value
+
+m4 the message with compose's argument
+  vite-traits-plugin: 6 rows fail
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    a build's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    a build's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the superclass that declares the static, and its place, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name a base that the component imports under another name as its module does
+  macros: 0 rows fail
+
+m5 a refused type at the .js field
+  vite-traits-plugin: 4 rows fail
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+  macros: 0 rows fail
+
+m6 a refused type in the .js file, at the offset in the .d.ts
+  vite-traits-plugin: 4 rows fail
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    a build's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    the dev server's error about the kind of a base's static (#942) should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+  macros: 0 rows fail
+
+m7 no map through the lowering
+  vite-traits-plugin: 8 rows fail
+    a build's error about a trait of another module should name the place in the file as written of a member after a line with @attribute accessors
+    a build's error about a trait of another module should name the place in the file as written of a member on the line of @attribute accessors
+    a build's error about a trait of another module should name the place in the file as written of a member on the line of the import that loses attribute
+    a build's error about a trait of another module should name the place of a converter that the component can't import, at its accessor
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    a build's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    the dev server's error about the kind of a base's static (#942) should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+  macros: 22 rows fail
+    the flattener's diagnostic in a module whose macros it expanded, with vite the macros first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with vite the macros first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with vite the macros first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's diagnostic in a module whose macros it expanded, with vite the flattener first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with vite the flattener first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with vite the flattener first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the macros first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the macros first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the macros first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the flattener first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the flattener first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the flattener first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused type
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused value
+
+m8 no map through the expansion
+  vite-traits-plugin: 0 rows fail
+  macros: 22 rows fail
+    the flattener's diagnostic in a module whose macros it expanded, with vite the macros first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with vite the macros first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with vite the macros first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's diagnostic in a module whose macros it expanded, with vite the flattener first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with vite the flattener first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with vite the flattener first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the macros first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the macros first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the macros first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the flattener first should be at the place in the file as written, on a line of its own
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the flattener first should be at the place in the file as written, on the line of an accessor and of two macro calls
+    the flattener's diagnostic in a module whose macros it expanded, with tsdown the flattener first should be at the place in the file as written, in a macro's expansion, at the call
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the macros first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused type
+    the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) the flattener first should name the place in the file as written, for a refused value
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused type
+    the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) should name the place in the file as written, with no position in the component's module, for a refused value
+
+m9 the error about an unreadable chain, without the composition's offset
+  vite-traits-plugin: 2 rows fail
+    a build's error about the kind of a base's static (#942) should stay at the composition, and name the base, for a class chain that can't be read
+    the dev server's error about the kind of a base's static (#942) should stay at the composition, and name the base, for a class chain that can't be read
+  macros: not run

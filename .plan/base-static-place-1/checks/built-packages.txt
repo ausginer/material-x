@@ -1,0 +1,7 @@
+# The built files of @ydinjs/core and @ydinjs/material-x (.js, .d.ts, .map, .css
+# and .json that git ignores), built with the plugin of 6a73c437c and with the
+# unit's, compared by sha256sum. Slot n, 2026-12-22.
+
+core: 93 files
+material-x: 655 files
+differences: none

@@ -518,7 +518,7 @@
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
-      "FocusForwarding": true
+      "FocusForwarding": false
     },
     "statics": [
       {
@@ -546,17 +546,7 @@
             "enumerable": false
           },
           {
-            "key": "focus",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
             "key": "symbol:CardLike",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           },
@@ -3385,7 +3375,7 @@
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
-      "FocusForwarding": true
+      "FocusForwarding": false
     },
     "statics": [
       {
@@ -3413,22 +3403,12 @@
             "enumerable": false
           },
           {
-            "key": "focus",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
             "key": "href",
             "kind": "get+set",
             "enumerable": false
           },
           {
             "key": "symbol:CardLike",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           },

@@ -28,7 +28,7 @@ oxc's declaration emitter, which tsdown runs, drops a JSDoc in front of a class'
 - **What counts as documented:** a JSDoc block comment after the previous statement's end, or the program's start, and before the first decorator. Other comments may stand between the JSDoc and the decorator. A JSDoc after the first decorator, as in `@trait /** doc */ export class X`, doesn't count, and the stage leaves the class as written, whose doc the emitter keeps.
 - **What it reads:** a candidate module with an absolute file id and no query, in a build. It doesn't run on the dev server, which emits no declarations. It parses only a file with a line that starts with `@`, and returns `null` when it moves nothing or the file doesn't parse, so the host reads the file as before and reports its own errors. The stage reads every decorated class, a consumer's own included, and never fails the build itself. It returns the code with a hires map that includes the file's content.
 - **Watch.** It asks the host to watch each file it loads, because a module that a plugin loads isn't watched otherwise.
-- **Positions.** It records, per module, the names that the classes it moved are exported as, `default` for an `export default` class, named or not. A diagnostic's position inside a moved class's keywords or decorators is moved back, so every diagnostic carries the position it has without the stage.
+- **Positions.** Its map is part of the host's combined source map, from which every diagnostic takes its place ([Diagnostics](#diagnostics)), so a diagnostic about a class that the stage moved is at its place in the file as written.
 - **What retires it:** oxc's emitter keeping a JSDoc in front of decorators. The declarations test then passes without the stage, and the stage is deleted.
 
 The flattener reads every other module through a loader that applies step 1, so a trait from the same package is read already lowered.
@@ -146,7 +146,29 @@ Normalization reads a trait class into the Trait IR (`src/ir.ts`, `TRAIT_IR_VERS
 
 ## Diagnostics
 
-Every error fails the build, through the host's `error`, with the module and position. An error about code in another module, a trait's member or an `@attribute` that layer (b)'s lowering refuses, names that module's file, line and column at the end of its message, `…, at <file>:<line>:<column>`, and has no position: the host gives an error the id of the module being transformed, and would show a line of the component. The warning goes through `warn`.
+Every error fails the build, through the host's `error`, and the warning goes through `warn`.
+
+**A diagnostic about code in the module that the host transforms is at its line and column in the file as written,** also after a macro's expansion, the lowering of layer (b) and any other plugin that gave a map of its change. The host's combined source map gives the place.
+
+- **In a build,** the plugin reads the map. **The diagnostic has its offset, line, column and a code frame of the file as written when the host's map names the module by its id, with a query or without one, and has a text for it with that place. In every other case it has its message and the module's file, and no position.** A build prints the file with the line and column, and the frame. The host counts that column from 0, and a place in a message counts it from 1. The other cases include:
+  - a map with no text for the module, or whose text doesn't have the place. When a `transform`'s map has no text for the first source that it uses, rolldown puts the module's text there, so the diagnostic has its position when that source is the module;
+  - a `transform`'s map of several sources that names the module by a relative path, by a `file:` URL or under a `sourceRoot`, and a `load`'s map that names it by a `file:` URL. Rolldown gives the only source of a `transform`'s map the module's id, and makes an absolute path of a relative name in a `load`'s map;
+  - a place in another source. The build names only the module's file, and the message doesn't name the other source.
+- **On Vite's dev server,** the plugin gives the offset in the text that it read. Vite maps the line and column back, and makes the code frame from that text. So the frame marks the code that the diagnostic is about, whatever map a plugin gave, and its line numbers are those of the changed text.
+
+**The line and column are right only as far as the maps of the plugins before the flattener give them:**
+
+- In a build, after a plugin that returns text with no map or with an empty one, the diagnostic has the file and no position, also when the plugin left the text unchanged.
+- In a build, after a plugin that changes the text and returns `map: null`, which tells the host that no place moved, the line is off by what the plugin changed.
+- On Vite's dev server, after a plugin that changes the text and returns no map, an empty one or `map: null`, the line is off by what the plugin changed, because Vite takes each of them as unchanged text.
+- In a build, a line that the map doesn't have takes the nearest place before it that the map has.
+- In a build, when the only source of the map that a plugin's `transform` gives is another file, the map is wrong, because a `transform` gets the module's text, and rolldown gives that source the module's id. The diagnostic then has that file's line and column after the module's file. The frame is of that file when the map has its text. When the map has no text, the frame is of the module's line of that number, or the diagnostic has the file and no position when the module has no such place.
+
+**No source map that the host accepts takes the message from a diagnostic, or fails a build that has only a warning.** The map adds the position, and nothing else depends on it.
+
+An error about code in another module names that module's file, line and column at the end of its message, `…, at <file>:<line>:<column>`, and has no position: the host gives an error the id of the module being transformed, and would show a line of the component. Such code is a trait's member, an `@attribute` that layer (b)'s lowering refuses, or a static of the component's base whose kind doesn't merge.
+
+**An error about the kind of a base's static** names the class in the base's chain that declares the static, and is at the static whose type or value is refused. When that class is in built JavaScript, a refused type is at the static in the class's `.d.ts`, and a refused value at the static in the `.js`.
 
 | Code | Severity | When |
 | --- | --- | --- |
@@ -159,7 +181,7 @@ Every error fails the build, through the host's `error`, with the module and pos
 | `trait-binding-shadowed` | error | The component's module or class binds a name that copied source reads, its constructor binds a name a constructor body reads, a renamed private name equals another in the class body, or the class isn't module-scoped. |
 | `trait-source-language` | error | The copy rule refuses a member. The message names the member and the two languages. |
 | `trait-accessor-half` | error | A later trait's lone getter or setter over an earlier trait's pair. |
-| `static-kind` | error | A static's declared kind is one that doesn't merge, a trait's or the base's, or the base's class chain can't be read to find the key. |
+| `static-kind` | error | A static's declared kind is one that doesn't merge, a trait's or the base's, or the base's class chain can't be read to find the key. Reported at the static, or, for the class chain, at the composition. |
 | `static-kind-mismatch` | error | Two contributors give one static key different kinds. The base's declaration, the nearest `static key` in its class chain, is the first contributor, and the message names the base. |
 | `class-accessor-half` | error | The component declares one half of a trait's accessor pair. |
 | `class-super-trait-member` | error | `super.k` in the component, for a key that a trait supplies. |
@@ -178,7 +200,7 @@ Every error fails the build, through the host's `error`, with the module and pos
 | File | Responsibility |
 | --- | --- |
 | `plugin.ts` | The adapter: the build kind, the loader through the host's resolver and Node's for `@ydinjs/*`, watch files, diagnostics, and sourcemapped edits |
-| `declaration-doc.ts` | The `load` stage that keeps a decorated class's doc in the declarations, and the positions it moves |
+| `declaration-doc.ts` | The `load` stage that keeps a decorated class's doc in the declarations |
 | `syntax.ts` | Parsing with a cache, imports, top-level bindings and classes, member keys, build-only export names |
 | `diagnostics.ts`, `ir.ts`, `free-references.ts` | The codes, the IR and the walker |
 | `attributes/lower.ts` | Layer (b) |
@@ -209,6 +231,8 @@ The plugin's node tests cover:
 - the brand install in bundles, with rolldown and esbuild: an unused trait class drops, a used one keeps a correct `instanceof`, the deletion leaves it without members, and a library build keeps the brand install;
 - the `load` stage: a tsdown build with declarations keeps the doc in front of a trait with `@attribute` accessors, and in front of `@attribute` on the accessor's line and on its own line, a doc that a line or a block comment follows, and the doc of `@trait export default class X` and of `@trait export abstract class X`; the stage asks the host to watch the file, returns nothing on the dev server, and reads a file again at each load; and a rolldown build reports `trait-decorator`, `attribute-decorator` and `attribute-accessor` at the position it has without the stage, `trait-decorator` above `export default class` included;
 - the place that an error about a trait of another module names (`tests/trait-place.node.test.ts`): after `@attribute` accessors, on their line and in the text that their lowering writes, with no position in the component's module, in a rolldown build and on the dev server; and the place of an `@attribute` that the lowering refuses, for a component that composes the trait, a `converters` call, a base class and a tuple alias in the module. `@ydinjs/macros`'s tests cover the place in a module whose macros the loader expanded;
+- the place of an error about the kind of a base's static, for a refused type and a refused value, in a rolldown build and on the dev server (`tests/trait-place.node.test.ts`): in the component's module, the static's line and column in the file as written and a frame that marks it, also after `@attribute` accessors and the `load` stage, and the text that a build prints; the file, line and column in another module, after `@attribute` accessors, of a superclass that declares the static, and in a `.d.ts` or a `.js`; the error and the conflict warning in a build, with no position after an earlier plugin's map that lacks the module's text or the place in it, or that puts the place in another source; the error's line and frame in a module whose id isn't a path on the disk, and in one imported with a query; and the two errors that stay at the composition. `@ydinjs/macros`'s tests cover a base in a module whose macros the loader expanded, and one in the component's module after macros;
+- the place in the component's module as written of a refused trait member, a refused `@attribute` and the conflict warning, in a build, and no position after a plugin that gives no map; the dev server's frame after a map with no text, no map and `map: null`; and after a map with two sources, a static in the module's own source, in a build and on the dev server, and in the other one, on the dev server (`tests/trait-place.node.test.ts`);
 - the import boundary between `composition/` and `attributes/`.
 
 A change to the plugin is also checked by building `@ydinjs/core` and `@ydinjs/material-x` with it: the build prints no `trait-member-conflict`, and, for a change no trait adopts, the output is byte-identical to `main`'s.
@@ -234,3 +258,6 @@ A change to the plugin is also checked by building `@ydinjs/core` and `@ydinjs/m
 | 2026-12-11 | What the plugin does | **Narrowed for `repo:RD-157`'s amendment of 2026-12-11.** The loader expands a module that the flattener reads for its code, and reads one that it reads only for what it declares as written: its types, its part descriptors, and a tuple alias's module unless it declares the trait. Before, the loader read every module expanded, and on Vite's dev server a type-only import's module resolved its macro lookups through the host, which re-optimized the dependencies and reloaded the page (B6) |
 | 2026-12-22 | Plugin architecture | **Corrected.** The package is private, by the owner's answer to #505, and has two entries. The section called it a public package with one export |
 | 2026-12-22 | What the plugin does, Diagnostics, Plugin architecture, Verification | **Narrowed for `repo:RD-208`.** The parts go: the flattener composes none, so it expands no module for a part and reads none for its descriptors. Before, it composed the parts that a class listed with `@withParts`, and read a module's exports to find descriptors. The package's `parts.js` entry goes with them, so it has one entry. **Added for #931:** an error about a member of a trait in another module, or about its `@attribute`, names the trait's file, line and column. Before, it had the trait's offset with the component's module, so a host showed a line of the component |
+| 2026-12-22 | Diagnostics, Verification | **Added for #942:** an error about the kind of a base's static is at the static, names the class that declares it, and names the file, line and column when that is in another file than the component's. Before, it had the component's module and no position, and named the base that `compose` takes |
+| 2026-12-22 | The doc in the declarations, Diagnostics, Plugin architecture, Verification | **Changed for #942,** on its feature proof: every diagnostic in the module that the host transforms is at its line and column in the file as written, which a build prints with a frame. Before, a build's had only the offset in the text that the plugin got, corrected for the `load` stage alone, and printed no line. The section says what a diagnostic has after a plugin that gives no map |
+| 2026-12-22 | Diagnostics, Verification | **Changed for #942,** on its rechecks: a build's diagnostic has a position when the host's map names the module by its id and has a text for it with the place, and otherwise the message and the module's file. The section also says what a build prints after a `transform`'s map whose only source is another file, and that no map takes the message or fails a build with only a warning. Before, it said nothing of an earlier plugin's map |

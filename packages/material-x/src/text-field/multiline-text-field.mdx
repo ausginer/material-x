@@ -23,6 +23,11 @@ export const importSnippet =
 export const usageSnippet = `<mx-multiline-text-field>
   <div slot="label">Message</div>
 </mx-multiline-text-field>`;
+export const describedSnippet = `<mx-multiline-text-field aria-describedby="note-limit note-reader">
+  <span slot="label">Delivery note</span>
+  <span slot="support" id="note-limit">At most 200 characters</span>
+</mx-multiline-text-field>
+<p id="note-reader">The driver sees this note.</p>`;
 
 <Meta of={Stories} />
 
@@ -111,6 +116,10 @@ field.addEventListener('input', () => {
 
 - **Labeling:** Provide a visible label slot to ensure accessible naming.
 - **Supporting text:** Use support/counter slots for helper and validation guidance.
+- **Description:** the `support` slot, then the `counter` slot, and then the text of a tooltip around the field. An `aria-describedby` or `ariaDescribedByElements` on the host replaces all of them. To keep the supporting text with it, name the element in the `support` slot too:
+
+<Source code={describedSnippet} language="html" />
+
 - **Keyboard:** Multiline input remains focusable and editable with native textarea behavior.
 - **Disabled:** `disabled` prevents editing and interaction.
 

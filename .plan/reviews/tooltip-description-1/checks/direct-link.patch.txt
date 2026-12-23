@@ -1,0 +1,56 @@
+diff --git a/packages/material-x/src/tooltip/useTooltipBehavior.ts b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+index 54e747f96..f9515670b 100644
+--- a/packages/material-x/src/tooltip/useTooltipBehavior.ts
++++ b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+@@ -1,6 +1,8 @@
++import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+ import { use, type ControlledElement } from '@ydinjs/core/element.js';
+-import { descriptionContext } from '../core/utils/descriptionContext.ts';
+-import { useChildren } from '../core/utils/useChildren.ts';
++import { descriptionContext, type DescriptionValues } from '../core/utils/descriptionContext.ts';
++import type { ChildLink } from '../core/utils/useChildContext.ts';
++import { CHILD_CONNECTED } from '../core/utils/useConnectionAnnouncement.ts';
+ 
+ /** What a tooltip element's public members call. */
+ export type TooltipControl = Readonly<{
+@@ -139,6 +141,7 @@ export function useTooltipBehavior(
+   // The anchor is the default slot's first element. One that takes the text as
+   // a value can be defined after the tooltip wrote the list on its host, and
+   // the list is then removed.
++  let linked: ChildLink<DescriptionValues> | undefined;
+   const describe = () => {
+     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+     const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+@@ -152,19 +155,24 @@ export function useTooltipBehavior(
+       next.ariaDescribedByElements = written.length ? written : null;
+     }
+ 
+-    for (const child of children.get()) {
+-      children.giveTo(child, { description: child === next ? text : [] });
++    const link = next && descriptionContext.get(next);
++    if (link !== linked) {
++      linked?.holder.free();
++      linked?.withdraw();
++      linked = link;
++      link?.holder.hold(() => {
++        linked = undefined;
++        link.withdraw();
++      });
+     }
++    link?.give({ description: text });
+ 
+     anchor = next;
+   };
+ 
+-  // The read of the default slot runs `describe` at each change of the slot
+-  // and at each connection of the tooltip.
+-  const children = useChildren(host, anchorSlot, descriptionContext, {
+-    update: describe,
+-    append: describe,
+-  });
++  anchorSlot.addEventListener('slotchange', describe);
++  anchorSlot.addEventListener(CHILD_CONNECTED, describe, { capture: true });
++  useConnected(host, describe);
+ 
+   const endTouch = ({ pointerType }: PointerEvent) => {
+     if (pointerType === 'touch' && touching) {

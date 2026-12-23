@@ -346,6 +346,7 @@ describe('build errors', () => {
         error: (error: Readonly<{ message: string }>): never => {
           throw new Error(error.message);
         },
+        getCombinedSourcemap: () => ({ version: 3, sources: [], mappings: '' }),
       };
 
       expect(() =>

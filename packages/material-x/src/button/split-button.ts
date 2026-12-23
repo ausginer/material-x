@@ -15,6 +15,7 @@ import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
 import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
+import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
 import '../icon/icon.ts';
@@ -52,6 +53,11 @@ const SplitButtonConstructor: Composed<
  *
  * @summary Split buttons combine a primary action with a secondary toggle
  * action.
+ *
+ * @description
+ * An `aria-describedby` or `ariaDescribedByElements` on the element, or the
+ * text of a tooltip around it, describes the leading button. The trailing
+ * button has no description.
  *
  * @attr {"filled"|"outlined"|"elevated"|"text"|"tonal"} color - Visual style
  * variant. Without the attribute, `filled`. In a toolbar, without the
@@ -99,7 +105,11 @@ export default class SplitButton extends SplitButtonConstructor {
     const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
 
     useFocusVisible(this, root);
-    useFocusForwarding(this, root.querySelector('mx-button')!);
+    const leading = root.querySelector('mx-button')!;
+
+    useFocusForwarding(this, leading);
+    // A description on the host is the leading button's.
+    useARIAReferences(this, [], [leading]);
 
     const trailing = root.querySelector('mx-icon-button')!;
 

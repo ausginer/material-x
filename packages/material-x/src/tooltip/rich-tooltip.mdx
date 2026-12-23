@@ -124,6 +124,8 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 
 - **Role:** the tooltip's popover has the role `tooltip`, and its actions keep their own roles.
 - **Description:** the tooltip sets its anchor's `ariaDescribedByElements` to the slotted subhead, then the text, so a screen reader reads them with the anchor, while the tooltip is closed too. The actions aren't in it: they are reached by Tab. An anchor with a description of the page's, an `aria-describedby` attribute or `ariaDescribedByElements`, keeps it, and the tooltip adds nothing.
+- **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
+- **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows a transient tooltip, Tab reaches its actions, and Escape closes it.
 
 ## Anatomy

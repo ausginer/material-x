@@ -1,0 +1,103 @@
+# The repair of the recheck's findings, slot n, 2026-12-22, Node v26.13.1.
+
+# 1. Mutations of the repaired source, each alone: the rows that fail, of 360 in
+# vite-traits-plugin and 280 in macros. They replace those of repair.txt, whose
+# m10 to m19 are of code that this repair changed.
+m1 the refusal without the offset and the file | vite-traits-plugin 51 | macros 34
+m2 the refusal without the file | vite-traits-plugin 18 | macros 10
+m3 the refusal with the component's module | vite-traits-plugin 18 | macros 10
+m4 the message with compose's argument | vite-traits-plugin 6 | macros 0
+m5 a refused type at the .js field | vite-traits-plugin 4 | macros 0
+m6 a refused type in the .js file, at the offset in the .d.ts | vite-traits-plugin 4 | macros 0
+m7 no map through the lowering | vite-traits-plugin 8 | macros 22
+m8 no map through the expansion | vite-traits-plugin 0 | macros 22
+m9 the unreadable chain at the base's own module | vite-traits-plugin 2 | macros 0
+m10 a build's place without the host's map | vite-traits-plugin 22 | macros 16
+m11 a build's diagnostic without the line and column | vite-traits-plugin 18 | macros 16
+m12 a build's diagnostic without the frame | vite-traits-plugin 15 | macros 16
+m13 a build's offset in the flattener's text | vite-traits-plugin 7 | macros 0
+m14 the text's own place when a build's map has nothing | vite-traits-plugin 1 | macros 0
+m15 the dev server given the place as in a build | vite-traits-plugin 15 | macros 4
+m16 the dev server given a line and column and no offset | vite-traits-plugin 17 | macros 8
+m17 a build's place in another source at the module (reviewer-5) | vite-traits-plugin 2 | macros 0
+m18 a source by its name taken for another one | vite-traits-plugin 1 | macros 0
+m19 the first source's text for the module | vite-traits-plugin 3 | macros 0
+m20 a refused value in the .d.ts when there is one (reviewer-3) | vite-traits-plugin 2 | macros 0
+m21 an unreadable chain named after the class where the reading stops (reviewer-3) | vite-traits-plugin 2 | macros 0
+
+# 2. The recheck's probe
+# (.plan/reviews/base-static-place-1/probes/recheck-maps.ts.txt). On the dev
+# server, `pos` is the offset in the flattener's text, which is what Vite reads,
+# so the probe's WRONG there compares it with another text.
+want consumer.ts:4:17
+## no other plugin
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, no source and no content
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, id as source, no content
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, id as source, content
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, basename as source, content
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, sourceRoot
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc /elsewhere/consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, null content
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## hires, wrong shorter content
+  build: Cannot read properties of undefined (reading 'slice') | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:4:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## not hires
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 131 WRONG, loc <dir>/consumer.ts:4:0, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:4:0, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## two plugins with maps
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 180 WRONG, loc <dir>/consumer.ts:4:17, frame "8  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## the static is in another source
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at  | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/partial.ts:104:17, frame "4  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## no map
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:6:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## map: null
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:6:17, frame "6 |   run(): void {} static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:6:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## mappings: ''
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:6:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## a string
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 164 WRONG, loc <dir>/consumer.ts:6:17, frame "6  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## no map, text unchanged
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 148 right, loc <dir>/consumer.ts:4:17, frame "4  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## a map, then no map
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 180 WRONG, loc <dir>/consumer.ts:6:17, frame "8  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## no map, then a map
+  build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge | pos 180 WRONG, loc <dir>/consumer.ts:6:17, frame "8  |    run(): void {} static readonly names: readonly ['a'] = ['a'];"
+## the conflict warning, want consumer.ts:9:6
+  build: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins loc 9:6 pos true
+ 7 | export class Second extends AnyElement { static readonly variant: 'a' | 'b' = 'b'; }
+ 8 | class Base extends HTMLElement {}
+ 9 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);
+   |       ^
+10 | export class C extends B {}
+11 |
+  dev printed: warning: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+  Plugin: trait-flattener
+  File: <dir>/consumer.ts:9:6
+  11 |  export class Second extends AnyElement { static readonly variant: 'a' | 'b' = 'b'; }
+  12 |  class Base extends HTMLElement {}
+  13 |  const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);
+     |        ^
+  14 |  export class C extends B {}
+  15 |
