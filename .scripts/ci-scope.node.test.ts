@@ -9,7 +9,14 @@ import { SCRATCH_GIT_ENV } from './scratch-git.ts';
 Object.assign(process.env, SCRATCH_GIT_ENV);
 
 const REPOSITORY = 'owner/repo';
-const FULL_JOBS = ['static', 'chromium', 'firefox', 'webkit', 'docs'];
+const FULL_JOBS = [
+  'static',
+  'windows',
+  'chromium',
+  'firefox',
+  'webkit',
+  'docs',
+];
 
 let root: string;
 
@@ -234,6 +241,25 @@ describe('decide', () => {
     expect(decision.mode).toBe('full');
     expect(decision.base).toBeNull();
   });
+
+  it.each(FULL_JOBS)(
+    'should not count a successful run from before the job %s existed',
+    async (missing) => {
+      const base = await commit('src', { 'src/a.ts': '1' });
+      const head = await commit('[noci] plan', { '.plan/a.md': 'x' });
+      const jobs = Object.fromEntries(
+        FULL_JOBS.filter((name) => name !== missing).map((name) => [
+          name,
+          'success',
+        ]),
+      );
+
+      const decision = await run(head, api([{ sha: base, jobs }]));
+
+      expect(decision.mode).toBe('full');
+      expect(decision.base).toBeNull();
+    },
+  );
 
   it('should keep a run full when the API fails', async () => {
     await commit('src', { 'src/a.ts': '1' });
