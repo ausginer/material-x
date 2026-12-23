@@ -1,0 +1,60 @@
+
+import { mkdir, mkdtemp, rm, writeFile, symlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build, createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+const COMPOSITION='@ydinjs/core/traits/composition.js';
+const NAMED="import { bound, trait } from '"+COMPOSITION+"';\n@trait\nexport class Named extends bound<object>() {\n  static readonly names: readonly string[] = ['trait'];\n hi(){return 1}\n}\n";
+const comp=(imports:string,list='typeof Named')=>"import { compose, type Composed } from '"+COMPOSITION+"';\n"+imports+"\nconst B: Composed<typeof Base, ["+list+"]> = compose(Base);\nexport class C extends B {}\n";
+const LOCAL="import { Named } from './named.ts';\n";
+const js=(v:string)=>"export class Base {\n  static names = "+v+";\n}\n";
+const dts=(t:string)=>"export declare class Base {\n  static readonly names: "+t+";\n}\n";
+const one={'.':{types:'./index.d.ts',default:'./index.js'}};
+const NT="export declare class Named {\n  static readonly names: readonly string[];\n hi(): number;\n}\n";
+const dir=await mkdtemp(join(import.meta.dirname,'gen-'));
+const put=async(p:string,t:string)=>{await mkdir(dirname(join(dir,p)),{recursive:true});await writeFile(join(dir,p),t)};
+await put('package.json','{"name":"x","version":"1.0.0","type":"module"}');
+await put('named.ts',NAMED);await put('built.ts',NAMED);
+const b=await rolldown({input:join(dir,'built.ts'),external:[/^@ydinjs/u],plugins:viteTraitsPlugin()});
+const built=(await b.generate({format:'es'})).output[0].code;
+const pkg=(exports:object,name='pkg')=>JSON.stringify({name,version:'1.0.0',type:'module',exports});
+const CASES:Record<string,any>={
+ control:{f:{'index.js':js("['a']"),'index.d.ts':dts('readonly string[]')},c:comp(LOCAL+"import { Base } from 'pkg';")},
+ tuple:{f:{'index.js':js("['a']"),'index.d.ts':dts("readonly ['a']")},c:comp(LOCAL+"import { Base } from 'pkg';")},
+ refused:{f:{'index.js':js('new Map()')},e:{'.':'./index.js'},c:comp(LOCAL+"import { Base } from 'pkg';")},
+ call:{f:{'index.js':"const list = () => ['a'];\n"+js('list()'),'index.d.ts':dts('readonly string[]')},c:comp(LOCAL+"import { Base } from 'pkg';")},
+ trait:{f:{'index.js':built,'index.d.ts':NT},c:comp("import { Named } from 'pkg';\nclass Base {}")},
+ 'alias, same module':{f:{'index.js':built,'index.d.ts':NT+'export type List = readonly [typeof Named];\n'},c:comp("import { Named, type List } from 'pkg';\nconsole.log(Named);\nclass Base {}",'...List')},
+ 'alias, other entry':{f:{'named.js':built,'named.d.ts':NT,'index.js':'export {};\n','index.d.ts':"import type { Named } from './named.js';\nexport type List = readonly [typeof Named];\n"},e:{...one,'./named':{types:'./named.d.ts',default:'./named.js'}},c:comp("import type { List } from 'pkg';\nclass Base {}",'...List')},
+ 'alias, not exported':{f:{'named.js':built,'named.d.ts':NT,'index.js':"export * from './named.js';\n",'index.d.ts':"import type { Named } from './named.js';\nexport type List = readonly [typeof Named];\n"},c:comp("import type { List } from 'pkg';\nclass Base {}",'...List')},
+ 'base from a dep of pkg':{f:{'index.js':"import { Dep } from 'dep';\nexport class Base extends Dep {}\n",'index.d.ts':"import { Dep } from 'dep';\nexport declare class Base extends Dep {}\n"},c:comp(LOCAL+"import { Base } from 'pkg';"),dep:true},
+ 'linked+include, dep':{f:{'index.js':"import { Dep } from 'dep';\nexport class Base extends Dep {}\n",'index.d.ts':"import { Dep } from 'dep';\nexport declare class Base extends Dep {}\n"},c:comp(LOCAL+"import { Base } from 'pkg';"),dep:true,linked:true},
+};
+const only=process.argv[2];
+const show=(c:string)=>(c.match(/^import .*$|static names = .*$|static names;$|impl\(.*$/gmu)??[]).filter(l=>!/composition/.test(l)||/impl/.test(l)).join(' | ').replaceAll(dir,'<dir>');
+try{ for(const [name,k] of Object.entries(CASES)){ if(only&&!name.includes(only))continue;
+ console.log('## '+name);
+ for(const cacheDir of [undefined,'.cache/vite']){
+ await rm(join(dir,'node_modules'),{recursive:true,force:true});await rm(join(dir,'.cache'),{recursive:true,force:true});await rm(join(dir,'linked'),{recursive:true,force:true});
+ const at=k.linked?'linked/':'node_modules/pkg/';
+ await put(at+'package.json',pkg(k.e??one)); for(const[f,t]of Object.entries<string>(k.f))await put(at+f,t);
+ if(k.linked){await mkdir(join(dir,'node_modules'),{recursive:true});await symlink('../linked',join(dir,'node_modules/pkg'))}
+ if(k.dep){await put('node_modules/dep/package.json',pkg(one,'dep'));await put('node_modules/dep/index.js',"export class Dep {\n  static names = ['d'];\n}\n");await put('node_modules/dep/index.d.ts',"export declare class Dep {\n  static readonly names: readonly string[];\n}\n")}
+ await put('index.html','<!doctype html><script type="module" src="/main.ts"></script>');await put('main.ts',"import './consumer.ts';\n");await put('consumer.ts',k.c);
+ if(!cacheDir){ try{const o=[await build({root:dir,configFile:false,logLevel:'silent',plugins:viteTraitsPlugin(),build:{write:false,minify:false,lib:{entry:'consumer.ts',formats:['es']},rolldownOptions:{external:[/^@ydinjs/u]}}}) as any].flat()[0].output[0].code;console.log('  build   ok',show(o))}catch(e){console.log('  build   FAIL',stripVTControlCharacters((e as Error).message).replaceAll(dir,'<dir>').split('\n').find(l=>/trait-flattener|Error/.test(l)))} }
+ for(const start of ['first','next']){
+  const logs:string[]=[]; const log=(m:string)=>{logs.push(stripVTControlCharacters(m).replaceAll(dir,'<dir>').split('\n')[0]!)};
+  const customLogger:any={info:log,warn:log,warnOnce:log,clearScreen(){},hasErrorLogged:()=>false,hasWarned:false,error:log};
+  const s=await createServer({root:dir,configFile:false,customLogger,plugins:viteTraitsPlugin(),...(cacheDir?{cacheDir:join(dir,cacheDir)}:{}),...(k.linked?{optimizeDeps:{include:['pkg']}}:{}),server:{host:'127.0.0.1',port:0}});
+  await s.listen();const u=s.resolvedUrls!.local[0]!;const st:any[]=[];let body='';
+  for(const p of ['','main.ts','consumer.ts']){const r=await fetch(new URL(p,u),{headers:{accept:p?'*/*':'text/html'}});st.push(r.status);body=await r.text()}
+  for(const m of body.matchAll(/from "([^"]+)"/gu)){const r=await fetch(new URL(m[1]!,u));if(r.status!==200)st.push(m[1]+' '+r.status)}
+  await new Promise(r=>setTimeout(r,1500));
+  console.log('  '+(cacheDir??'default')+' '+start,st.join(','),st.includes(500)?'':show(body.replace(/\/\/# source.*/su,'')),'| deps',s.environments.client.depsOptimizer!.metadata.depInfoList.map(d=>d.id).filter(d=>!d.startsWith('@ydin')).join(' '));
+  for(const l of new Set(logs))if(!/hmr|page reload \(x\d/.test(l))console.log('     log:',l);
+  await s.close();
+ }}}
+}finally{await rm(dir,{recursive:true,force:true})}
+process.exit(0);
