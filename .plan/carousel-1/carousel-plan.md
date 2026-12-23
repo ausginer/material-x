@@ -10,7 +10,9 @@
 
 **Revised a fourth time 2026-12-22 by the architect,** on the owner's answer (c) to `RD-222`'s Q3. [Prototype P3](#prototype-p3) is no longer conditional, and it builds `RD-222` property 16. Reading 27 is new, and it corrects reading 21's conclusion: a spring alone doesn't make Firefox draw the press, so the design has two boxes now.
 
-**What comes next:** an implementer builds [prototype P3](#prototype-p3), and the owner tries it. Then the architect completes the [production unit](#production) with the row of property 16. P3 waits for nothing. The production unit waits for units 1 to 7 of #900, and for #682 and #883.
+**Revised a fifth time 2026-12-23 by the architect,** on [P3's report](p3-report.md), read at `98550de0a`. Two of P3's bounds aren't kept during a scroll. Both are the browsers' doing, `RD-222` accepts them, and P3 stands. What changed here is readings 28 to 31, the design's last item, [P3's result](#prototype-p3), and the production unit's row C14, sizes, dependencies and documentation.
+
+**What comes next:** the owner tries [prototype P3](#prototype-p3), in his own time. Then the architect completes the [production unit](#production) with the row of property 16. The production unit waits for units 1 to 7 of #900, and for #682, #883 and #1008.
 
 ## Inputs
 
@@ -50,8 +52,12 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 25. **A busy page:** the frames that an arranged carousel, an uncontained one and a plain scroll container draw during a scroll are about the same in number, in Chromium and in Firefox ([reading](checks/p2-owner.txt)). `RD-222`'s first cost has the numbers.
 26. **A rearrangement that script moves** from the old places to the new ones works on P2's keyframes at rest, in the three engines. During a scroll a gap opens by up to 17px, because the probe takes the difference of the two places once, and it isn't the same at another scroll position ([reading](checks/p2-owner.txt)). A place read from the element straight after the arrangement is wrong, because the new animation has no effect before its first frame. Both places can be computed from the two arrangements and the scroll position.
 27. **Keyframes that read a custom property don't follow it in Firefox** while a CSS transition or a Web Animation moves it, whichever element it moves on. WebKit has the same when it moves on the box that the keyframes place. Script that writes the value in each frame is followed, which is why reading 21 looked settled. A box inside the placed one, whose sheet reads the value, is right in the three engines, at rest and during a scroll ([reading](checks/spring-value.txt)).
+28. **The late jump is the browser's.** After a change of the items during a scroll, the browser scrolls a second time, at once, to the item that it kept. A plain scroll container has the same jump ([reading](checks/p3-late-snap.txt)), and P3's report has its sizes. The scroll ends at the right item.
+29. **WebKit's gap of 8px comes with a change of the hovered item.** In the wrong frame the scroll has ended. The two items whose hover changes have a new opacity transition and stand at the scroll's last position, and the others stand at the one before, though each animation already gives the last position's progress. The next frame is right. With the pointer over the carousel, 3 of 24 runs have it, and with the pointer outside it none of 24 ([reading](checks/p3-webkit-gap.txt), [probe](probes/webkit-gap.mjs)). That WebKit restyles the other items a frame late is inferred from this.
+30. **`Spring` shows its end for a frame in Chromium** when its animation starts later than the frame that is drawn. In P3 without its fill, 4 of 30 rearrangements during a scroll have it, and none with the fill or at rest ([reading](checks/p3-spring-fill.txt), [probe](probes/spring-fill.mjs)). `Spring` alone has it too, when something scrolls and an opacity transition starts with it, as a press does (#1008).
+31. **A rearrangement needs no script in a frame.** A damped spring is linear, so two registered numbers, moved by two springs, give every item's way from its old place and its old speed. P3's report has the design.
 
-**Not read:** Firefox drawing with a GPU, or any build of it but Playwright's; a real device, real Safari, touch in Firefox or WebKit, a screen reader, and items added or removed while the carousel is scrolled.
+**Not read:** Firefox drawing with a GPU, or any build of it but Playwright's; a real device, real Safari, touch in Firefox or WebKit, a screen reader, whether Safari presents reading 29's frame, and a rearrangement or a press while the main thread is busy.
 
 ## Design
 
@@ -64,6 +70,7 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 - **`useRovingTabindex`** serves property 9. If unit 8 of #900 has merged, it takes its items from the carousel.
 - **The content's width** is the greater of the large width and the box's (reading 23), in the sheet alone.
 - **The press** adds to the place and the width that the keyframes give, as P2's variant does, through a value that the item's own `Spring` moves. The keyframes don't read it: they place a box around the visible one, and the sheet insets the visible box in it (reading 27). When all items are equally wide, P2 gives them no keyframes, so its variant does nothing there, and production has to widen them too.
+- **The rearrangement** is P3's: two `Spring`s on the slot of the carousel, which has a box, move two registered numbers that the items inherit. Each item's keyframes hold its distance from the new place, and its speed, at each stop, and the sheet insets the visible box by them. A `scroll` listener keeps the position that was drawn last. Equally wide items are placed by an animation of the document's timeline, so that the press and the motion work without a scroll.
 
 ## Prototype P1
 
@@ -140,9 +147,16 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 
 **It stops and returns to the architect** on a gap or a jump that it can't keep within those bounds, or on a reading that P2 passed and P3 doesn't.
 
+**Result:** built at `98550de0a` ([report](p3-report.md)). It returned for two bounds during a scroll:
+
+- **The jump** (reading 28). The bound _no end jumps_ holds for the component's own motion, at rest and during a scroll. A second scroll of the browser is outside it, by `RD-222` property 16.
+- **WebKit's gap** (reading 29). It is accepted, by `RD-222`'s costs.
+
+**It is ready for the owner as it is,** and there is no P4. To his list above, P3's report adds one thing to judge: the picture and the label take their new size at once while the box still moves, which shows most between `multi-browse` and `hero`. If it disturbs him, the content's width takes the motion too, for more layout in each frame.
+
 ## Production
 
-**Name: _Carousel_. Recipient: an implementer.** It implements `RD-222` properties 1 to 16, from P3's source, without the parts that only the prototype has. One more row reads property 16, and the architect adds it after the owner has tried P3.
+**Name: _Carousel_. Recipient: an implementer.** It implements `RD-222` properties 1 to 16, from P3's source, without the parts that only the prototype has. It starts after #1008 has merged, and sets no fill on a `Spring`'s animation. One more row reads property 16, and the architect adds it after the owner has tried P3.
 
 | Row | What it reads | Fails when |
 | --- | --- | --- |
@@ -164,9 +178,9 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 | C16 | A pressed large item's content is at least as wide as its box, and as wide as the large width at rest | the content keeps the large width |
 | C17 | Under reduced motion, a press changes the width at once | the press value ignores the preference |
 
-C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. `--_carousel-padding` is the one private property that an item inherits (`RD-222` property 14), and P2's entry for it in that suite's list stays. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P2's without the prototype's parts: 4440, 1934, 4327 and 4575 bytes. The suites that list every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`. The unit asks for a feature proof.
+C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The suites that list every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`. The unit asks for a feature proof.
 
-**The documentation** shows `aria-label` on the carousel, _Show all_, the buttons of Q1's answer, a label that adapts, `uncontained` with snapping, the block size that the page gives, how a page reads the first large item, that a page styles an item's content and not its `position` or `transform`, and that the items stand still while the page blocks its main thread.
+**The documentation** shows `aria-label` on the carousel, _Show all_, the buttons of Q1's answer, a label that adapts, `uncontained` with snapping, the block size that the page gives, how a page reads the first large item, that a page styles an item's content and not its `position` or `transform`, that the items stand still while the page blocks its main thread, that a page changes the items after `scrollend` when it can, because the browser can jump by an item otherwise, and that it moves the focus before it removes the focused item.
 
 ## Not built
 
