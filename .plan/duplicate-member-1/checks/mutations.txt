@@ -1,0 +1,7 @@
+Mutations of packages/vite-traits-plugin/src, each with `vitest run` of the package's suite
+
+the component's own key no longer wins: Tests  7 failed | 393 passed (400)
+a trait's member is kept whoever supplied its key last: Tests  15 failed | 385 passed (400)
+a declare field counts as a definition: Tests  1 failed | 399 passed (400)
+a simple static doesn't take part: Tests  11 failed | 389 passed (400)
+a simple static that lost is emitted: Tests  3 failed | 397 passed (400)
