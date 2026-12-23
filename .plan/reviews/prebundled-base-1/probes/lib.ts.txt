@@ -28,7 +28,7 @@ export async function run(name:string,k:Case,browser:any){
   for(const[f,t]of Object.entries(k.links??{})){await mkdir(dirname(join(dir,f)),{recursive:true});await symlink(t,join(dir,f))}
   const {cp}=await import('node:fs/promises');
   for(const[f,t]of Object.entries(k.copy??{}))await cp(t,join(dir,f),{recursive:true,filter:s=>!/\/(node_modules|src|tests|\.plan|docs)(\/|$)/.test(s.slice(t.length))});
-  if(!k.noBuild){try{await build({root:dir,configFile:false,logLevel:'silent',plugins:[...viteTraitsPlugin(),...(k.plugins??[])],build:{outDir:join(dir,'dist'),minify:false}});
+  if(!k.noBuild){try{await build({...((k as any).buildConfig?k.config:{}),root:dir,configFile:false,logLevel:'silent',plugins:[...viteTraitsPlugin(),...(k.plugins??[])],build:{outDir:join(dir,'dist'),minify:false}});
    const {readdir}=await import('node:fs/promises');
    const {preview}=await import('vite');const p=await preview({root:dir,configFile:false,logLevel:'silent',build:{outDir:join(dir,'dist')},preview:{host:'127.0.0.1',port:0}});
    const page=await browser.newPage();const errs:string[]=[];page.on('pageerror',(e:any)=>errs.push(e.message));await page.goto(p.resolvedUrls!.local[0]!);if(k.lazy){await page.waitForTimeout(500);await page.evaluate('globalThis.go()')}await page.waitForTimeout(700);

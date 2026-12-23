@@ -1,6 +1,66 @@
 # Feature proof of #988: a pre-bundled package's base and traits on the dev server (#966)
 
-**Verdict: not accepted.** The witnesses of #966 r1 hold, and `@ydinjs/core` installed under `node_modules` works. Three findings of tier A stand against the unit: one is a reload that `main` doesn't have, and two are components that the build accepts and the dev server refuses. The second of those, `reviewer-3`, needs the architect's decision.
+**Verdict at `e6123f3cc`: the repair is accepted, and one new finding of tier B stands against a test of the unit.** The repair holds for `reviewer-1` to `reviewer-4`, on the first start and on the next. `reviewer-6` is a row that can fail with no fault in the plugin, so `verify` can fail for it. The first reading, at `dafb56ebb`, is [below](#the-first-reading-at-dafb56ebb).
+
+## Recheck at `e6123f3cc`
+
+**Read at** `e6123f3cc`, against `be900149d`, with Vite 8.4.0-beta.1. **Contract:** #966 r2.
+
+**Scope.** The repair (`14afd32d3`), its evidence, and the text for the flattener's document. The probes that found the findings, the architect's and the implementer's were run again as a build and as a dev server with a page in Chromium, on the first and the next start. [`recheck.ts`](probes/recheck.ts.txt) adds 11 cases that none of them has. The [readings](checks/recheck.txt) have every case.
+
+**Not read:** Vitest's browser mode, a server environment with its optimizer enabled, Windows, and `experimental.bundledDev`.
+
+### The first reading's findings
+
+| Finding | Tier | At `e6123f3cc` |
+| --- | --- | --- |
+| `reviewer-1`, the reload for a linked package's base | A | **Repaired.** B1 and B2 load once in 4 of 4 rounds, with `pkg` alone registered, and the click keeps the page's state. |
+| `reviewer-2`, the forms of `exports` | A | **Repaired.** E2, E3 and E4 give the build's result on both starts. |
+| `reviewer-3`, no specifier reaches the trait's module | A | **Repaired,** as #966 r2 rules. A1, A2, A3 and D2 give the build's result on both starts, and `instanceof` holds in A1 and A2. The first start can reload once, which r2 allows. No next start reloads. |
+| `reviewer-4`, a `null` target in `exports` | A | **Repaired.** E1 and E7 build and are served. At `be900149d` both fail the build. |
+| `reviewer-5`, a first-start row can pass without the mechanism | C | **Stands.** With the copy itself read, the base's row passes with one of the two `cacheDir`s in 3 of 7 runs. At least 24 of the 30 rows fail in every run, so the mechanism stays covered. |
+
+r2's property 5 holds too: with two versions of a package, the component gets the version that the package gets (X7, Q5).
+
+### New findings
+
+#### reviewer-6 (B): the row on a refused value's place can fail when it removes its project
+
+- **Current behavior.** _"should place an error about a refused value in the package's own file"_ sometimes fails with _"ENOTEMPTY: directory not empty, rmdir"_ from the file's `afterEach`. Its assertions pass.
+- **Why it is a problem.** `verify` runs this row for every pull request, so it can fail one that has no fault. The first reading missed it: the row and the `afterEach` are the same at `dafb56ebb`.
+- **Evidence.** With the unmutated source, 4 of 120 runs of the file fail when six run at once, each time in this row. None of 38 runs fails when one runs alone. One of the mutation runs failed the same way.
+- **Cause.** Vite's optimizer can still write its temporary directory in `cacheDir` after `server.close()` has resolved: in 17 of 240 rounds under load ([`after-close.ts`](probes/after-close.ts.txt)). The removal then meets a new file. That the row fails for this reason is inferred from the two readings.
+- **Required property.** A row's result doesn't depend on what the optimizer writes after the server closes.
+
+#### reviewer-7 (C): no row reads a subpath of a package that `exclude` names
+
+The check of `optimizeDeps.exclude` takes the package's name and its subpaths, as Vite's optimizer does. With only the whole name taken, all 30 rows pass, and `instanceof` is false in the page when the package imports a subpath of the excluded one (Q10). The unit's code gives the build's result there.
+
+### The two departures
+
+1. **An import of a package that `exclude` names goes through the host: right.** Without the check, `instanceof` is false in R1 and Q7, against r2's property 4. The rule is the optimizer's own: it leaves such an import in the copy, and the host resolves it from the package's file. The strict layout (Q3) and two versions (Q4) give the build's result too.
+2. **An entry is named by the file's absolute path: right, but not necessary.** The name by the path from the root also passes all 30 rows and gives the same results in the page, also for a package outside the root (R3). The absolute name is simpler, and no cost was found:
+   - **In the cache:** Vite's key already has the project's absolute root, so a project that moves gets a new cache under either name. M1 moves a project with its cache: it is served, and the start after it doesn't reload.
+   - **In the file's name:** Vite limits it to 170 characters with a hash, and a longer path is served (Q8).
+   - **In what a developer sees:** the log line _"dependency optimized"_ and the copy's URL have the full path, in development only. Vite's tip to add names to `optimizeDeps.include` doesn't list these entries, because it takes only what is registered during the scan.
+
+An entry for a file that the page later imports by its exported subpath doesn't give a second instance (Q1).
+
+### The built packages, and #987
+
+- **The built packages don't change.** core and material-x were built with the plugin of `e6123f3cc` and with that of `be900149d`: 716 files, all byte-identical.
+- **#987 isn't on `main` yet.** `e6123f3cc` merges with its head, `08b89c9c9`, without a conflict, and the merged tree passes the plugin's 442 tests.
+
+### Tests, mutations and engines
+
+- **Locally:** the plugin's 400 tests pass at `e6123f3cc`, unmutated.
+- **Repeated,** in Node, because the rows run no browser: the implementer's eight mutations, each with the result that he records, except that the one that reads the copy fails 24 or 25 rows. This review adds three: `reviewer-7`'s, the name by the path from the root, which fails none, and a bundled file's import that isn't tracked, which fails 7. No mutation was run in the three engines.
+- **The text for `trait-flattener-plugin.md`** agrees with the code and the readings. #988 doesn't change the document, so the document lacks this behavior until its own pull request merges.
+- **CI:** `verify` run 51315510926 on `e6123f3cc` is in progress. Its `static` and `docs` jobs pass, and `chromium`, `firefox`, `webkit` and `measurements` are pending. The unit has no baselines proposal and changes no visual row.
+
+## The first reading, at `dafb56ebb`
+
+**Verdict at `dafb56ebb`: not accepted.** The witnesses of #966 r1 hold, and `@ydinjs/core` installed under `node_modules` works. Three findings of tier A stand against the unit: one is a reload that `main` doesn't have, and two are components that the build accepts and the dev server refuses. The second of those, `reviewer-3`, needs the architect's decision.
 
 **Read at** `dafb56ebb`, against `origin/main` at `c0c661a77`, with Vite 8.4.0-beta.1. **Contract:** #966 r1 and `repo:RD-26` property 5.
 
@@ -8,9 +68,9 @@
 
 **Not read:** Vitest's browser mode, a server environment with its optimizer enabled, Windows, and `experimental.bundledDev`.
 
-## Findings
+### Findings
 
-### reviewer-1 (A): the page reloads on the first start when a linked package that `optimizeDeps.include` names has a base from another package
+#### reviewer-1 (A): the page reloads on the first start when a linked package that `optimizeDeps.include` names has a base from another package
 
 - **Current behavior.** `pkg` is linked from outside `node_modules`, `include` names it, and its `Base` extends a class of the installed package `dep`. On the first start, the flattener reads `pkg`'s own file and resolves its import of `dep`. Vite registers `dep` as a new dependency, bundles again, logs _"optimized dependencies changed. reloading"_, and reloads the page.
   - With the component in the page from the start (B1), the page loads twice.
@@ -21,7 +81,7 @@
 - **Not affected:** a package installed under `node_modules` (B4, D1), and a linked package that `include` doesn't name (B3).
 - **Required property.** Reading a base or a trait for the flattener registers no dependency that the served modules don't import.
 
-### reviewer-2 (A): a trait module that the package exports is refused when `exports` names it in another form than a string or a flat `default`
+#### reviewer-2 (A): a trait module that the package exports is refused when `exports` names it in another form than a string or a flat `default`
 
 - **Current behavior.** The package's tuple alias lists a trait of another module of the package, and `exports` has that module. The build succeeds. The dev server answers 500 on every start for three common forms:
 
@@ -36,7 +96,7 @@
 - **Evidence.** E2, E3 and E4. In all three, the same trait imported by the component from `pkg/named` is served, so a specifier exists. `main` refuses these components too, with `trait-list`.
 - **Required property.** A trait module that the package's `exports` reaches is served, in every form of `exports` that Vite resolves.
 
-### reviewer-3 (A, for the architect): a component is refused when no specifier reaches the trait's module, and the report's reason for it isn't true
+#### reviewer-3 (A, for the architect): a component is refused when no specifier reaches the trait's module, and the report's reason for it isn't true
 
 - **Current behavior.** Two components build, run, and are refused by the dev server on every start:
   - the package's alias lists a trait module that the package doesn't export (A1, A2, A3);
@@ -49,17 +109,17 @@
 - **Why it is a problem.** The dev server and the build disagree about a valid component.
 - **Required property.** The architect decides whether property 1 covers these components or the contract states them as a limit. If it is a limit, the document names D2's case too.
 
-### reviewer-4 (A, on `main`, outside the unit): a `null` target in a package's `exports` fails the build
+#### reviewer-4 (A, on `main`, outside the unit): a `null` target in a package's `exports` fails the build
 
 - **Current behavior.** With `"./internal/*": null` before the module's own subpath, a component over the package's base fails with _"Cannot read properties of null (reading 'default')"_ (E1, E7). With the `null` after it, the component is served (N1). Node documents `null` as the way to close a subpath.
 - **Evidence.** The build fails the same way at `c0c661a77`, so the unit doesn't cause it. The unit brings it to the dev server, where `main` serves the component from the second start on. The unit's new lookup of `exports` reads a target the same way.
 - **Required property.** A `null` target doesn't stop a component from being built or served. It is proposed as an issue.
 
-### reviewer-5 (C): the first-start row for a base can pass without the mechanism
+#### reviewer-5 (C): the first-start row for a base can pass without the mechanism
 
 With the loader keeping the copy's path, _"should serve a component over the package's base on the first start"_ passes in 3 of 7 runs with the default `cacheDir`, because the copy is sometimes written in time. The rows on the `.d.ts` and on the error's place failed in the run that was read in full, so the mechanism stays covered. The report counts 16 failures for it, and one run here had 15.
 
-## The coordinator's four points
+### The coordinator's four points
 
 1. **The unexported trait module:** `reviewer-3`. `main` refuses it too, and a form that meets both exists.
 2. **The linked package that `include` names:** `reviewer-1`. The page does see it.
@@ -71,14 +131,14 @@ With the loader keeping the copy's path, _"should serve a component over the pac
    - **`@ydinjs/material-x` with it** (C4): a component over `Button` with `Checkable` gives the build's result.
    - On the first start the page can reload once, in C1 and C4. Vite finds a module late there that the served component does import. C1 logs the same reload at `c0c661a77`. This isn't a finding.
 
-## What holds
+### What holds
 
 - **The witnesses of #966 and of `repo:RD-26`,** in the rows and in the pages: the first start for a base and for a trait, the refused tuple, the merged call's result, the error's place, a moved `cacheDir`, and one instance.
 - **A copied member that uses another module of its package** gives the build's result: served when the package exports that module (G2), and refused by both when it doesn't (G1).
 - **A linked package that `include` names in part** runs two instances of the trait's module, and `instanceof` is false (L1). An ordinary import does the same at `c0c661a77` (L4), so this is Vite's reading of that configuration and not a finding.
 - **#987 merges with this head without a conflict,** by `git merge-tree`. The merged tree wasn't tested.
 
-## Tests, mutations and engines
+### Tests, mutations and engines
 
 - **Locally:** the plugin's 388 tests pass, unmutated.
 - **Repeated,** in Node, because the rows run no browser: the implementer's four mutations, each with the result that he records except as `reviewer-5` says, and two more. A file that a bundled file imports and that isn't recorded fails 2 rows. An entry with no `src` that throws in place of giving `null` fails none, and `repo:RD-163`'s C3 found no such entry.
