@@ -111,3 +111,24 @@ I found no open issue about it, by the titles that name a tooltip, a description
 ## Observation
 
 The JSDoc of `useTooltipBehavior` says _"An anchor that loses the attribute, by whoever's list it was"_, which isn't correct English. The meaning is right.
+
+## Recheck at `f27bbafbc`
+
+**Files were read at:** `f27bbafbc`, the head of PR #991, in slot h. It repairs feature-1 after a merge of `origin/main` at `be900149d`.
+
+**Verdict: feature-1 is repaired, and nothing in this review blocks #991 at `f27bbafbc`.** Its acceptance waits for `verify` run `51312028583` on that commit, which hadn't finished when this was written.
+
+- **The row:** it reads `ariaDescribedByElements ?? []`, with a comment that gives the reason. That is what #981 r1 asks, no element in the list, and the tooltip isn't changed for it.
+- **Run again by me,** `rich-tooltip.browser.test.ts`, one engine at a time. The mutation is the one in which an empty description counts as none. The implementer's numbers are the same.
+
+  | Engine   | Unmutated            | With the mutation |
+  | -------- | -------------------- | ----------------- |
+  | Chromium | 75 passed            | 3 failed          |
+  | Firefox  | 67 passed, 8 skipped | 3 failed          |
+  | WebKit   | 67 passed, 8 skipped | 3 failed          |
+
+  The row is one of the three in each engine, and it fails because the list has one element.
+
+- **The merge changes nothing of the unit.** The branch's diff against `main` is the one that I reviewed, plus this review's files, the row and the implementer's section. `main` brought `CONTRIBUTING.md`, `attribute-vs-state-styling.md` and records, and no source, test or configuration. So the other readings of this review stand, and I didn't repeat them.
+- **Not decided here:** `main`'s new rule that a `MutationObserver` outside a shadow tree states its reason where it is ([`repo:RD-207`](../../decisions/RD-207.md) property 5). The comment at the anchor's observer says why the tooltip's own write doesn't run it again, and not why it observes the anchor. The coordinator has put the question to an architect.
+- **Still open, and not blocking:** feature-2 and feature-3, for the architect.
