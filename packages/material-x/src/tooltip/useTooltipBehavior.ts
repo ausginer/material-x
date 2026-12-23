@@ -44,10 +44,11 @@ const HIDE_DELAY = 1500;
  *
  * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
  * the anchor has a description of the page's: an `aria-describedby` attribute,
- * which setting `ariaDescribedByElements` also writes, with a list other than
- * the one that the tooltip gave it. An anchor that loses the attribute, whether
- * the list was the page's or the tooltip's, has the elements again in a
- * microtask. An anchor with a description of its own, which
+ * which setting `ariaDescribedByElements` also writes, that the tooltip didn't
+ * write last. The list itself doesn't tell whose it is, because the browser
+ * leaves out each element that isn't in the anchor's tree. An anchor that loses
+ * the attribute, whether the list was the page's or the tooltip's, has the
+ * elements again in a microtask. An anchor with a description of its own, which
  * `descriptionContext` holds, takes the elements as a value instead, and the
  * tooltip writes nothing on it.
  *
@@ -65,8 +66,11 @@ export function useTooltipBehavior(
   let anchor: HTMLElement | undefined;
   // The elements of the text slots, in order.
   let text: readonly Element[] = [];
-  // The list that the tooltip wrote on an anchor's host.
-  let written: readonly Element[] = [];
+  // The anchor, unless it takes the text as a value: the element on which the
+  // tooltip writes its list.
+  let described: HTMLElement | undefined;
+  // Whether the list of `described` is the tooltip's.
+  let owned = false;
   let showTimer: ReturnType<typeof setTimeout> | undefined;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
   // The input that keeps an open transient tooltip open.
@@ -128,57 +132,54 @@ export function useTooltipBehavior(
     }
   };
 
-  const isWritten = (element: Element) => {
-    const list = element.ariaDescribedByElements;
-
-    return (
-      written.length > 0 &&
-      list?.length === written.length &&
-      list.every((item, index) => item === written[index])
-    );
-  };
-
   // The anchor is the default slot's first element. One that takes the text as
   // a value can be defined after the tooltip wrote the list on its host, and
   // the list is then removed.
   const describe = () => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const next = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+    anchor = anchorSlot.assignedElements()[0] as HTMLElement | undefined;
+    const next = anchor && descriptionContext.has(anchor) ? undefined : anchor;
 
-    if (anchor !== next) {
+    // A write since the tooltip's own is the page's.
+    if (anchorObserver.takeRecords().length) {
+      owned = false;
+    }
+
+    if (described !== next) {
       anchorObserver.disconnect();
 
-      if (anchor && isWritten(anchor)) {
-        anchor.ariaDescribedByElements = null;
+      if (described && owned) {
+        described.ariaDescribedByElements = null;
       }
 
-      if (next) {
-        anchorObserver.observe(next, { attributeFilter: ['aria-describedby'] });
+      owned = false;
+      described = next;
+
+      if (described) {
+        anchorObserver.observe(described, {
+          attributeFilter: ['aria-describedby'],
+        });
       }
     }
 
-    if (next && (!next.hasAttribute('aria-describedby') || isWritten(next))) {
-      written = descriptionContext.has(next) ? [] : text;
-      next.ariaDescribedByElements = written.length ? written : null;
+    if (described && (owned || !described.hasAttribute('aria-describedby'))) {
+      owned = text.length > 0;
+      described.ariaDescribedByElements = owned ? text : null;
+      anchorObserver.takeRecords();
     }
 
     for (const child of children.get()) {
-      children.giveTo(child, { description: child === next ? text : [] });
+      children.giveTo(child, { description: child === anchor ? text : [] });
     }
-
-    anchor = next;
   };
 
   // The tooltip observes its anchor because nothing else reports that the page
-  // has removed the anchor's description (`repo:RD-207` property 5,
-  // `repo:RD-155` property 14).
-  //
-  // The tooltip's own list leaves the attribute on the anchor, so writing the
-  // list doesn't run `describe` again.
+  // has written or removed the anchor's description (`repo:RD-207` property 5,
+  // `repo:RD-155` property 14). `describe` takes the records of the tooltip's
+  // own writes, so each record that arrives here is of a write of the page's.
   const anchorObserver = new MutationObserver(() => {
-    if (!anchor?.hasAttribute('aria-describedby')) {
-      describe();
-    }
+    owned = false;
+    describe();
   });
 
   // The read of the default slot runs `describe` at each change of the slot
