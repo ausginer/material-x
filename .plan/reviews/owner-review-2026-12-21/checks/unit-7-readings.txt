@@ -118,3 +118,49 @@ column adds up to 869 and not to 302.
 
 With useRemovedFocus's find and indexOf as one indexOf, complete is 2 bytes
 smaller minified and 7 in Brotli.
+
+== 5. The recheck at b7b5e810b
+
+Unmutated, in Chromium: 111 files of the behaviour and spec projects, 6524 rows
+passed, 0 failed, 15 skipped. They are tests/{button,button-group,list,switch,fab,
+card,chip,dialog,search,select,tabs,toolbar,core} and the files at the top of
+tests/ for the press target, the form restore, parents and children, the disabled
+fieldset and axe.
+
+Mutations, one engine at a time. A run has several mutations, each aimed at a test
+file of its own. The counts are of the rows that failed, the same rows in Chromium,
+Firefox and WebKit. No row failed that isn't counted here.
+
+run 1, the nine changed test files
+  x1      chip-set.ts: useBackwardKey after useRovingTabindex             2, both new
+  m11     useLinkTreatment.ts: a disabled anchor gets the tabindex        2, both new
+  m12     useConnectedMembers.ts: no onUpdate() after a read              1, new
+  tabs    TabsCore.ts: no updateTabStop() after a read                    2, both new
+  m17     useResultsKeyboard.ts: defaultPrevented isn't read              1, new
+  press   press.ts: the comparison of the two pointer ids removed         1, new
+  cancel  useDialogEvents.ts: no cancel listener                          8
+  s1      useSelectKeyboard.ts: Alt+Space doesn't choose                  1, new
+run 2, the same nine files
+  m6      useRemovedFocus.ts: remove is heard in the bubble phase         1, new
+  close   useDialogEvents.ts: no close listener                           6
+  s9      useSlottedReferences.ts: no slotchange listener on the label    1, new
+run 3, chip-set, select and select-a11y
+  m8      useTabStops.ts: removeonly doesn't move the tab stop            1, new
+  s2      useSelection.ts: no useFormStateRestore                         1, new
+runs 4 to 6, select and select-a11y
+  s13     useSelectKeyboard.ts: metaKey isn't read                        2, both new
+  s16     closed: Alt with Home, End or a character opens                 3, all new
+  s17     open: Alt with a move key or a character moves                  6, all new
+
+The restore, by probes/unit-7-restore.browser.test.ts.txt. A page has the select in
+a form and defines it in a classic script. The page sets value to b, goes to another
+page and comes back, and the markup has no value. So the form must submit nothing.
+Each cell: the form value when the browser calls formStateRestoreCallback, then the
+one at the end without the select's hook. With the hook, the end is always nothing.
+
+                                        Chromium       Firefox        WebKit
+script before the form, two options     b, b           b, nothing     nothing, nothing
+script before the form, no option       b, b           b, b           nothing, nothing
+script after the form, either           nothing twice  nothing twice  nothing twice
+
+A script between the select and the end of the form changes nothing.
