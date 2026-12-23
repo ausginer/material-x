@@ -225,3 +225,27 @@ const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Ba
 class T0 extends Bound {static make(): string { return 'a'; }}
 const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
 export class Foo extends FooBase {declare static make: () => string;}
+// === t28.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {describe!: () => string;}
+// === t29.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {static make(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {static make: () => string;}
+// === t30.ts
+import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base {}
+const Bound: import("@ydinjs/core/traits/composition.js").Bound<Base> = bound<Base>();
+@trait
+class T0 extends Bound {describe(): string { return 'a'; }}
+const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+export class Foo extends FooBase {declare describe: () => string;}
