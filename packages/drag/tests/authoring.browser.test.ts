@@ -8,6 +8,7 @@ import {
   centerOf,
   commands,
   faultMessages,
+  focusableList,
   frames,
   grab,
   log,
@@ -17,6 +18,7 @@ import {
   onCleanup,
   press,
   release,
+  row,
   targetOf,
   wait,
 } from './support/harness.ts';
@@ -248,6 +250,7 @@ describe('drag:DRD-27 the lift in the operation', () => {
       'requestCancel',
       'requestStep',
       'signal',
+      'timeStamp',
       'use',
       'x',
       'y',
@@ -266,5 +269,93 @@ describe('drag:DRD-27 the lift in the operation', () => {
       'visual',
       'visualSpace',
     ]);
+  });
+});
+
+describe('drag:DRD-83 the time of a sample', () => {
+  type Reading = readonly [hook: string, timeStamp: number];
+
+  /**
+   * A behavior whose hooks each record `drag.timeStamp`, and beside it the
+   * `timeStamp` of the last event of `types` that the window saw. The window's
+   * listener runs before the kernel's and holds the task for a few
+   * milliseconds, so a time read in a hook differs from the event's.
+   */
+  function mountTimed(
+    types: ReadonlyArray<'keydown' | 'pointermove' | 'pointerup'>,
+  ): Readonly<{ read: Reading[]; expected: Reading[] }> {
+    const list = focusableList(2);
+    const listening = new AbortController();
+    const read: Reading[] = [];
+    const expected: Reading[] = [];
+    let last = 0;
+
+    const hold = ({ timeStamp }: Event): void => {
+      last = timeStamp;
+
+      const start = performance.now();
+
+      while (performance.now() - start < 5) {
+        // Holds the task.
+      }
+    };
+
+    for (const type of types) {
+      window.addEventListener(type, hold, {
+        capture: true,
+        signal: listening.signal,
+      });
+    }
+
+    onCleanup(() => {
+      listening.abort();
+    });
+    managed(list, {
+      admit: (event) => ({ item: targetOf(event) }),
+      command: (event) => ({ item: targetOf(event) }),
+      activate(drag) {
+        const note = (hook: string): void => {
+          read.push([hook, drag.timeStamp]);
+          expected.push([hook, last]);
+        };
+
+        return {
+          start() {
+            note('start');
+          },
+          move() {
+            note('move');
+          },
+          drop() {
+            note('drop');
+            return null;
+          },
+        };
+      },
+    });
+
+    return { read, expected };
+  }
+
+  const hooksOf = (readings: readonly Reading[]): string[] => [
+    ...new Set(readings.map(([hook]) => hook)),
+  ];
+
+  it('should give each hook of a pointer drag the time of the event the kernel read', async () => {
+    const { read, expected } = mountTimed(['pointermove', 'pointerup']);
+
+    await grab('#r0');
+    await release();
+    expect(hooksOf(read)).toEqual(['start', 'move', 'drop']);
+    expect(read).toEqual(expected);
+  });
+
+  it("should give a command's hooks the time of its key", async () => {
+    const { read, expected } = mountTimed(['keydown']);
+
+    row('r0').focus();
+    await commands.keyPress('ArrowDown');
+    expect(hooksOf(read)).toEqual(['start', 'drop']);
+    expect(read).toEqual(expected);
   });
 });
