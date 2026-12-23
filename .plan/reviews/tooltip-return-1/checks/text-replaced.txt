@@ -1,0 +1,82 @@
+# Probe: ../probes/text-replaced.browser.test.ts.txt. Playwright's Chromium, Firefox and WebKit, one at a time, the reviewer, 2026-12-23, in slot h.
+# "head" is 902b4f708. "main" is the same tree with useTooltipBehavior.ts as at c0c661a77.
+# [Tip] is the text of the elements in ariaDescribedByElements while the element has an aria-describedby, [] a list without an element, and none an
+# element without the attribute. The first is the anchor, control is its native button or field, and tree is the description in Chromium's tree.
+
+#### head: chromium
+mx-tooltip / native, replaced in one task: [Tip] tree "Tip" -> [] tree ""
+mx-tooltip / native, removed, then a new one: [Tip] tree "Tip" -> [] tree "" -> [] tree ""
+mx-tooltip / native, removed, then the same: [Tip] tree "Tip" -> [] tree "" -> [Tip] tree "Tip"
+mx-tooltip / native, a second, the first removed, a third: [Tip] tree "Tip" -> [Tip + Second] tree "Tip Second" -> [Second] tree "Second" -> [Second] tree "Second"
+mx-tooltip / native, its text changed: [Tip] tree "Tip" -> [Changed] tree "Changed"
+mx-tooltip / native, replaced, then connected again, then the page's given and removed: [Tip] tree "Tip" -> [] tree "" -> [Page] tree "Page" -> [New] tree "New"
+mx-tooltip / native, the text removed and the anchor moved out in one task: [Tip] tree "Tip" -> []
+mx-tooltip / mx-button, replaced in one task: [Tip] control [Tip] tree "Tip" -> [] control [] tree ""
+mx-tooltip / mx-button, removed, then a new one: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [] control [] tree ""
+mx-tooltip / mx-button, removed, then the same: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [Tip] control [Tip] tree "Tip"
+mx-tooltip / mx-button, a second, the first removed, a third: [Tip] control [Tip] tree "Tip" -> [Tip + Second] control [Tip + Second] tree "Tip Second" -> [Second] control [Second] tree "Second" -> [Second] control [Second] tree "Second"
+mx-tooltip / mx-button, its text changed: [Tip] control [Tip] tree "Tip" -> [Changed] control [Changed] tree "Changed"
+mx-tooltip / mx-button, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> [New] control [New] tree "New"
+mx-tooltip / mx-button, the text removed and the anchor moved out in one task: [Tip] control [Tip] tree "Tip" -> []
+mx-tooltip / split, replaced in one task: [Tip] control [Tip] tree "Tip" -> [] control [] tree ""
+mx-tooltip / split, removed, then a new one: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [] control [] tree ""
+mx-tooltip / split, removed, then the same: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [Tip] control [Tip] tree "Tip"
+mx-tooltip / split, a second, the first removed, a third: [Tip] control [Tip] tree "Tip" -> [Tip + Second] control [Tip + Second] tree "Tip Second" -> [Second] control [Second] tree "Second" -> [Second] control [Second] tree "Second"
+mx-tooltip / split, its text changed: [Tip] control [Tip] tree "Tip" -> [Changed] control [Changed] tree "Changed"
+mx-tooltip / split, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> [New] control [New] tree "New"
+mx-tooltip / split, the text removed and the anchor moved out in one task: [Tip] control [Tip] tree "Tip" -> []
+mx-tooltip / field, replaced in one task: none control [Tip] tree "Tip" -> none control [New] tree "New"
+mx-tooltip / field, removed, then a new one: none control [Tip] tree "Tip" -> none control none tree "" -> none control [New] tree "New"
+mx-tooltip / field, removed, then the same: none control [Tip] tree "Tip" -> none control none tree "" -> none control [Tip] tree "Tip"
+mx-tooltip / field, a second, the first removed, a third: none control [Tip] tree "Tip" -> none control [Tip + Second] tree "Tip Second" -> none control [Second] tree "Second" -> none control [Second + Third] tree "Second Third"
+mx-tooltip / field, its text changed: none control [Tip] tree "Tip" -> none control [Changed] tree "Changed"
+mx-tooltip / field, replaced, then connected again, then the page's given and removed: none control [Tip] tree "Tip" -> none control [New] tree "New" -> [Page] control [Page] tree "Page" -> none control [New] tree "New"
+mx-tooltip / field, the text removed and the anchor moved out in one task: none control [Tip] tree "Tip" -> none
+mx-rich-tooltip / native, replaced in one task: [Tip] tree "Tip" -> [] tree ""
+mx-rich-tooltip / native, removed, then a new one: [Tip] tree "Tip" -> [] tree "" -> [] tree ""
+mx-rich-tooltip / native, removed, then the same: [Tip] tree "Tip" -> [] tree "" -> [Tip] tree "Tip"
+mx-rich-tooltip / native, a second, the first removed, a third: [Tip] tree "Tip" -> [Tip + Second] tree "Tip Second" -> [Second] tree "Second" -> [Second] tree "Second"
+mx-rich-tooltip / native, its text changed: [Tip] tree "Tip" -> [Changed] tree "Changed"
+mx-rich-tooltip / native, replaced, then connected again, then the page's given and removed: [Tip] tree "Tip" -> [] tree "" -> [Page] tree "Page" -> [New] tree "New"
+mx-rich-tooltip / native, the text removed and the anchor moved out in one task: [Tip] tree "Tip" -> []
+mx-rich-tooltip / native, the subhead removed, then a new one: [Head + Tip] tree "Head Tip" -> [Tip] tree "Tip" -> [Tip] tree "Tip"
+mx-rich-tooltip / mx-button, replaced in one task: [Tip] control [Tip] tree "Tip" -> [] control [] tree ""
+mx-rich-tooltip / mx-button, removed, then a new one: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [] control [] tree ""
+mx-rich-tooltip / mx-button, removed, then the same: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [Tip] control [Tip] tree "Tip"
+mx-rich-tooltip / mx-button, a second, the first removed, a third: [Tip] control [Tip] tree "Tip" -> [Tip + Second] control [Tip + Second] tree "Tip Second" -> [Second] control [Second] tree "Second" -> [Second] control [Second] tree "Second"
+mx-rich-tooltip / mx-button, its text changed: [Tip] control [Tip] tree "Tip" -> [Changed] control [Changed] tree "Changed"
+mx-rich-tooltip / mx-button, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> [New] control [New] tree "New"
+mx-rich-tooltip / mx-button, the text removed and the anchor moved out in one task: [Tip] control [Tip] tree "Tip" -> []
+mx-rich-tooltip / mx-button, the subhead removed, then a new one: [Head + Tip] control [Head + Tip] tree "Head Tip" -> [Tip] control [Tip] tree "Tip" -> [Tip] control [Tip] tree "Tip"
+mx-rich-tooltip / split, replaced in one task: [Tip] control [Tip] tree "Tip" -> [] control [] tree ""
+mx-rich-tooltip / split, removed, then a new one: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [] control [] tree ""
+mx-rich-tooltip / split, removed, then the same: [Tip] control [Tip] tree "Tip" -> [] control [] tree "" -> [Tip] control [Tip] tree "Tip"
+mx-rich-tooltip / split, a second, the first removed, a third: [Tip] control [Tip] tree "Tip" -> [Tip + Second] control [Tip + Second] tree "Tip Second" -> [Second] control [Second] tree "Second" -> [Second] control [Second] tree "Second"
+mx-rich-tooltip / split, its text changed: [Tip] control [Tip] tree "Tip" -> [Changed] control [Changed] tree "Changed"
+mx-rich-tooltip / split, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> [New] control [New] tree "New"
+mx-rich-tooltip / split, the text removed and the anchor moved out in one task: [Tip] control [Tip] tree "Tip" -> []
+mx-rich-tooltip / split, the subhead removed, then a new one: [Head + Tip] control [Head + Tip] tree "Head Tip" -> [Tip] control [Tip] tree "Tip" -> [Tip] control [Tip] tree "Tip"
+mx-rich-tooltip / field, replaced in one task: none control [Tip] tree "Tip" -> none control [New] tree "New"
+mx-rich-tooltip / field, removed, then a new one: none control [Tip] tree "Tip" -> none control none tree "" -> none control [New] tree "New"
+mx-rich-tooltip / field, removed, then the same: none control [Tip] tree "Tip" -> none control none tree "" -> none control [Tip] tree "Tip"
+mx-rich-tooltip / field, a second, the first removed, a third: none control [Tip] tree "Tip" -> none control [Tip + Second] tree "Tip Second" -> none control [Second] tree "Second" -> none control [Second + Third] tree "Second Third"
+mx-rich-tooltip / field, its text changed: none control [Tip] tree "Tip" -> none control [Changed] tree "Changed"
+mx-rich-tooltip / field, replaced, then connected again, then the page's given and removed: none control [Tip] tree "Tip" -> none control [New] tree "New" -> [Page] control [Page] tree "Page" -> none control [New] tree "New"
+mx-rich-tooltip / field, the text removed and the anchor moved out in one task: none control [Tip] tree "Tip" -> none
+mx-rich-tooltip / field, the subhead removed, then a new one: none control [Head + Tip] tree "Head Tip" -> none control [Tip] tree "Tip" -> none control [Head 2 + Tip] tree "Head 2 Tip"
+
+#### head: firefox and webkit, the lines that differ from chromium's, without the tree
+firefox: none
+webkit: none
+
+#### main: chromium, the lines that differ from the head's
+mx-tooltip / native, replaced, then connected again, then the page's given and removed: [Tip] tree "Tip" -> [] tree "" -> [Page] tree "Page" -> none tree ""
+mx-tooltip / mx-button, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> none control none tree ""
+mx-tooltip / split, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> none control none tree ""
+mx-rich-tooltip / native, replaced, then connected again, then the page's given and removed: [Tip] tree "Tip" -> [] tree "" -> [Page] tree "Page" -> none tree ""
+mx-rich-tooltip / mx-button, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> none control none tree ""
+mx-rich-tooltip / split, replaced, then connected again, then the page's given and removed: [Tip] control [Tip] tree "Tip" -> [] control none tree "" -> [Page] control [Page] tree "Page" -> none control none tree ""
+
+#### main: firefox and webkit, the lines that differ from main's chromium, without the tree
+firefox: none
+webkit: none
