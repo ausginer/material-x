@@ -25,11 +25,14 @@ Written on 2026-12-23, on `repo/site-publish-1` from `c45856ba2`, for #54, [`rep
 
 - **The roadmap's step** runs the recipe in `packages/site` for at most 60 s. When the recipe fails, the step ends with 0 and a warning, which has the exit status, the date of the reading that the site then shows, and the recipe's output.
 - **The star count's step** reads it with the job's token, and leaves `MX_STAR_COUNT` empty when it can't.
-- **The job's first run on GitHub's runners,** 51388493962 at `fa5991f4c`, passed in 3 min 52 s:
-  - the recipe read 26 issues in 11 s, with no credential and no warning, and the star count was 8;
-  - `docs-build` took 103 s;
-  - `docs-smoke` took 81 s, and 410 of 410 pages passed.
-- **The job's limit** is 8 minutes, twice that run rounded up to a whole minute. The later runs' times are in #1054's description.
+- **The job's first two runs on GitHub's runners** passed. In both, the recipe read 26 issues with no credential and no warning, the star count was 8, and 410 of 410 pages passed.
+
+  | Run | Head | The job | The recipe | `docs-build` | `docs-smoke` |
+  | --- | --- | --- | --- | --- | --- |
+  | 51388493962 | `fa5991f4c` | 3 min 52 s | 11 s | 103 s | 81 s |
+  | 51391185410 | `2ed1dc669` | 4 min 37 s | 12 s | 119 s | 98 s |
+
+- **The job's limit** is 10 minutes, twice the longer run rounded up to a whole minute.
 
 ## Rows
 
