@@ -71,3 +71,16 @@ The [readings](checks/mutations.txt) list the failed rows of each.
 - The sizes in the record, apart from `static` and `measurements` passing in CI.
 - The carousel's prototype with the class.
 - #1016's own change, which has its own proof, and the commits of `main` that the merge of `repo/springs-together-1` brought.
+
+## Recheck at `2ceb32232`
+
+- **Reviewed:** `2ceb3223259050746e7dc74c93a87da7a381df28`, from `2da11a52b`. It changes the JSDoc of `Spring` and of `startTogether`, one row and the implementer's mutation record. No code of the class changes.
+- **Verdict: accepted at `2ceb32232`, subject to `verify`.** Both findings are repaired, and there is no new one. `verify` on this head was pending at the time of this recheck.
+
+| Finding | Reading |
+| --- | --- |
+| `reviewer-1` | Repaired. Both comments say that the spring is above an animation that `callback` makes, also when `callback` makes it after the call. That is what the three engines do: after `set`, after `to` and after a nested `startTogether`. The sentence for a call outside `startTogether` still holds, and so does an animation made after `startTogether` has returned, which covers the spring ([probe](probes/order.browser.test.ts.txt)). |
+| `reviewer-2` | Repaired. The new row, _should make one animation for all the calls of a spring_, passes in the three engines. R1, which survived before, now fails that row alone in each, with 3 constructions of `Animation` in place of 1. |
+
+- **Run locally in the three engines:** `spring.browser.test.ts` unmutated, 69 of 69 in Chromium, and 68 with the count's row skipped in Firefox and WebKit; R1; and the probe, 8 of 8 in each ([readings](checks/recheck.txt)).
+- **Not repeated:** the other mutations and material-x's files, because no code that they read has changed.

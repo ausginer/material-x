@@ -1,0 +1,12 @@
+// Copy to packages/core/tests/utils/ without .txt.
+// @ts-nocheck
+import { expect, it } from 'vitest';
+import { Spring, startTogether } from '../../src/utils/spring.ts';
+const P = '--zz-order';
+CSS.registerProperty({ name: P, syntax: '<number>', inherits: false, initialValue: '0' });
+const other = (e) => e.animate({ [P]: [0.5, 0.5] }, { duration: 1000, fill: 'both' }).pause();
+const read = (run, move) => { const e = document.createElement('div'); e.style.cssText = '--k: 800; --z: 0.6'; document.body.append(e); const s = new Spring(e, P, '--k', '--z'); run(() => move(s, e)); s.animation.finish(); return +getComputedStyle(e).getPropertyValue(P); };
+const cases = { 'before set': (s, e) => { other(e); s.set(0.9); }, 'after set': (s, e) => { s.set(0.9); other(e); }, 'after to': (s, e) => { s.to(0.9); other(e); }, 'in an inner startTogether': (s, e) => { startTogether(() => s.to(0.9)); other(e); } };
+it.each(Object.keys(cases))('together, the spring is above: %s', (k) => { expect(read(startTogether, cases[k])).toBe(0.9); });
+it.each([['before set', 0.9], ['after set', 0.5], ['after to', 0.5]])('one after another: %s', (k, v) => { expect(read((f) => f(), cases[k])).toBe(v); });
+it('after startTogether, a later animation covers it', () => { expect(read((f) => f(), (s, e) => { startTogether(() => s.set(0.9)); other(e); })).toBe(0.5); });
