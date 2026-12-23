@@ -1,0 +1,285 @@
+Read 2026-12-22 at a920c7061 with probes/readings.browser.test.ts.txt, copied to packages/material-x/tests/tabs/ as zz-review.browser.test.ts, by
+`MX_TEST_ENGINES=<engine> just test tests/tabs/zz-review.browser.test.ts`. main: packages/material-x/src/tabs of 55f1570bb.
+Each shift is in px from the indicator's place; the first is in the task of the return.
+
+SOURCE branch, ENGINE chromium
+curve tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+curve link-tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve link-tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve link-tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve link-tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve link-tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve link-tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve link-tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve link-tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+interrupt: 0->3, 4 frames, ->1 starts from the moving line: 340.7/200.0 -> 340.7/200.0
+reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3: former 213.3/200.0 own hidden 565.0/200.0 running 1 -> 213.3/200.0
+reduced: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+select a tab that was just added: MOVES -640 -582 -452 -302 -168 -63 7 45 60 | animations 111111111
+select in the task of the return: MOVES -600 -545 -423 -284 -158 -60 6 42 56 | animations 111111111
+select while hidden: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 3: MOVES -600 -545 -423 -283 -157 -59 6 43 56 | animations 111111111
+lost by details in the selection task, away 10: MOVES -600 -545 -423 -283 -157 -60 6 42 56 | animations 111111111
+lost by details in the selection task, away 40: MOVES -600 -545 -423 -284 -157 -59 6 42 56 | animations 111111111
+lost by details in the selection task, away 120: MOVES -600 -545 -423 -284 -157 -60 6 42 56 | animations 111111111
+lost by details after the start, away 3: MOVES -545 -59 6 42 56 54 44 31 19 | animations 111111111
+lost by details after the start, away 10: MOVES -545 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+lost by details after the start, away 40: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 120: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 3: MOVES -600 -158 -59 6 42 56 54 44 31 | animations 111111111
+lost by details before the selection, away 10: MOVES -600 31 19 8 1 -3 -5 -5 -4 | animations 111111111
+lost by details before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden in the selection task, away 40: MOVES -600 -546 -423 -284 -157 -59 6 42 56 | animations 111111111
+lost by content-visibility hidden after the start, away 40: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found in the selection task, away 40: MOVES -600 -545 -423 -283 -158 -59 6 43 56 | animations 111111111
+lost by until-found after the start, away 40: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by popover in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+selected off-screen under content-visibility auto, scrolled in 10 frames later, first read in the next frame: MOVES 31 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+selected off-screen under content-visibility auto, scrolled in 60 frames later, first read in the next frame: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+
+SOURCE main, ENGINE chromium
+curve tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+curve link-tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve link-tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve link-tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve link-tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve link-tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve link-tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve link-tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve link-tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+interrupt: 0->3, 4 frames, ->1 starts from the moving line: 467.0/200.0 -> 467.0/200.0
+reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3: former 212.8/200.0 own hidden 565.0/200.0 running 1 -> 271.9/200.0
+reduced: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+select a tab that was just added: MOVES -640 -582 -451 -303 -168 -63 6 45 60 | animations 111111111
+select in the task of the return: MOVES -600 -545 -423 -284 -157 -59 6 42 56 | animations 111111111
+select while hidden: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 3: MOVES -600 -156 -59 6 42 56 54 44 31 | animations 111111111
+lost by details in the selection task, away 10: MOVES -600 31 19 8 1 -3 -5 -5 -4 | animations 111111111
+lost by details in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details in the selection task, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 3: MOVES -545 -59 6 42 56 54 44 31 19 | animations 111111111
+lost by details after the start, away 10: MOVES -545 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+lost by details after the start, away 40: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 120: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 3: MOVES -600 -157 -59 6 42 56 54 44 31 | animations 111111111
+lost by details before the selection, away 10: MOVES -600 31 19 8 1 -3 -5 -5 -4 | animations 111111111
+lost by details before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden after the start, away 40: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found after the start, away 40: MOVES -545 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by popover in the selection task, away 40: MOVES -600 -545 -423 -284 -157 -59 6 42 56 | animations 111111111
+lost by popover after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+selected off-screen under content-visibility auto, scrolled in 10 frames later, first read in the next frame: MOVES 31 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+selected off-screen under content-visibility auto, scrolled in 60 frames later, first read in the next frame: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+
+SOURCE branch, ENGINE firefox
+curve tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.3 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.3 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.3 114.2/29.0 109.9/28.9 to 109.6/28.9 348 1
+curve tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 573.0/29.6 545.0/28.3 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.3 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 555.0/65.6 527.0/64.3 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+curve link-tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.3 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve link-tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.3 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve link-tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.3 114.2/29.0 109.9/28.9 to 109.6/28.9 348 1
+curve link-tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 573.0/29.6 545.0/28.3 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve link-tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve link-tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.3 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve link-tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve link-tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 555.0/65.6 527.0/64.3 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+interrupt: 0->3, 4 frames, ->1 starts from the moving line: 465.0/200.0 -> 465.0/200.0
+reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3: former 216.3/200.0 own hidden 566.2/200.0 running 1 -> 216.3/200.0
+reduced: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+select a tab that was just added: MOVES -640 -579 -453 -300 -163 -62 9 45 60 | animations 111111111
+select in the task of the return: MOVES -600 -543 -425 -281 -159 -59 5 42 56 | animations 111111111
+select while hidden: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 3: MOVES -600 -159 -57 6 43 56 54 44 31 | animations 111111111
+lost by details in the selection task, away 10: MOVES -600 31 19 8 1 -3 -5 -5 -4 | animations 111111111
+lost by details in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details in the selection task, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 3: MOVES -543 -59 8 42 56 54 44 31 19 | animations 111111111
+lost by details after the start, away 10: MOVES -542 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+lost by details after the start, away 40: MOVES -543 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 120: MOVES -543 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 3: MOVES -600 -156 -61 7 42 56 54 44 32 | animations 111111111
+lost by details before the selection, away 10: MOVES -600 31 19 9 1 -3 -5 -5 -4 | animations 111111111
+lost by details before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden after the start, away 40: MOVES -543 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found after the start, away 40: MOVES -549 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by popover in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+selected off-screen under content-visibility auto, scrolled in 10 frames later, first read in the next frame: MOVES -600 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+selected off-screen under content-visibility auto, scrolled in 60 frames later, first read in the next frame: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+
+SOURCE main, ENGINE firefox
+curve tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.3 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.3 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.3 114.2/29.0 109.9/28.9 to 109.6/28.9 348 1
+curve tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 573.0/29.6 545.0/28.3 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.3 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 555.0/65.6 527.0/64.3 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+curve link-tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.3 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve link-tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.3 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve link-tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.3 114.2/29.0 109.9/28.9 to 109.6/28.9 348 1
+curve link-tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 573.0/29.6 545.0/28.3 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve link-tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve link-tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.3 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve link-tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve link-tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 555.0/65.6 527.0/64.3 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+interrupt: 0->3, 4 frames, ->1 starts from the moving line: 466.0/200.0 -> 466.0/200.0
+reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3: former 212.9/200.0 own hidden 567.8/200.0 running 1 -> 269.1/200.0
+reduced: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+select a tab that was just added: MOVES -640 -579 -444 -300 -163 -63 9 45 60 | animations 111111111
+select in the task of the return: MOVES -600 -549 -424 -289 -159 -59 5 43 56 | animations 111111111
+select while hidden: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 3: MOVES -600 -159 -58 5 43 56 54 44 31 | animations 111111111
+lost by details in the selection task, away 10: MOVES -600 32 19 9 1 -3 -5 -5 -4 | animations 111111111
+lost by details in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details in the selection task, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 3: MOVES -543 -59 8 42 56 54 44 31 18 | animations 111111111
+lost by details after the start, away 10: MOVES -543 19 8 1 -3 -5 -5 -4 -3 | animations 111111111
+lost by details after the start, away 40: MOVES -549 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details after the start, away 120: MOVES -542 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 3: MOVES -600 -159 -59 5 42 56 54 45 32 | animations 111111111
+lost by details before the selection, away 10: MOVES -600 32 19 8 1 -3 -5 -5 -5 | animations 111111111
+lost by details before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by details before the selection, away 120: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden after the start, away 40: MOVES -548 0 0 0 0 0 0 0 0 | animations 100000000
+lost by content-visibility hidden before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found in the selection task, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found after the start, away 40: MOVES -548 0 0 0 0 0 0 0 0 | animations 100000000
+lost by until-found before the selection, away 40: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+lost by popover in the selection task, away 40: MOVES -600 -548 -424 -288 -158 -63 5 41 56 | animations 111111111
+lost by popover after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+selected off-screen under content-visibility auto, scrolled in 10 frames later, first read in the next frame: MOVES -600 19 9 1 -3 -5 -5 -4 -3 | animations 111111111
+selected off-screen under content-visibility auto, scrolled in 60 frames later, first read in the next frame: MOVES -600 0 0 0 0 0 0 0 0 | animations 100000000
+
+SOURCE branch, ENGINE webkit
+curve tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+curve link-tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve link-tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve link-tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve link-tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve link-tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve link-tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve link-tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve link-tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+interrupt: 0->3, 4 frames, ->1 starts from the moving line: 455.4/200.0 -> 462.3/200.0
+reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3: former 194.9/200.0 own hidden 531.4/200.0 running 1 -> 196.5/200.0
+reduced: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+select a tab that was just added: MOVES -640 -579 -463 -311 -180 -76 -3 39 58 | animations 111111111
+select in the task of the return: MOVES -600 -524 -418 -292 -169 -61 3 40 55 | animations 111111111
+select while hidden: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 3: MOVES -300 -169 -71 -3 37 54 56 48 36 | animations 111111111
+lost by details in the selection task, away 10: MOVES 48 36 24 13 4 -1 -4 -5 -5 | animations 111111111
+lost by details in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 120: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details after the start, away 3: MOVES -135 -71 -3 37 54 56 48 36 24 | animations 111111111
+lost by details after the start, away 10: MOVES 32 17 13 4 -1 -4 -5 -5 -4 | animations 111111111
+lost by details after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details after the start, away 120: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details before the selection, away 3: MOVES -300 -169 -71 -7 35 54 56 48 36 | animations 111111111
+lost by details before the selection, away 10: MOVES 49 36 24 13 4 -1 -4 -5 -5 | animations 111111111
+lost by details before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details before the selection, away 120: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by content-visibility hidden in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by content-visibility hidden after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by content-visibility hidden before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by until-found in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by until-found after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by until-found before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+selected off-screen under content-visibility auto, scrolled in 10 frames later, first read in the next frame: MOVES 37 24 13 4 -1 -4 -5 -5 -4 | animations 111111111
+selected off-screen under content-visibility auto, scrolled in 60 frames later, first read in the next frame: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+
+SOURCE main, ENGINE webkit
+curve tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+curve link-tabs primary ltr fixed: from 104.4/39.1 first 104.4/39.1 at 104.4/39.1 295.1/35.9 667.5/29.6 748.6/28.2 704.8/29.0 709.2/28.9 to 709.5/28.9 348 1
+curve link-tabs primary ltr scrollable: from 42.0/39.1 first 42.0/39.1 at 42.0/39.1 110.9/35.9 245.4/29.6 274.7/28.2 258.9/29.0 260.5/28.9 to 260.6/28.9 348 1
+curve link-tabs primary rtl fixed: from 704.4/39.1 first 704.4/39.1 at 704.4/39.1 517.0/35.9 150.9/29.6 71.2/28.2 114.2/29.0 109.9/28.9 to 109.5/28.9 348 1
+curve link-tabs primary rtl scrollable: from 766.9/39.1 first 766.9/39.1 at 766.9/39.1 701.2/35.9 572.9/29.6 545.0/28.2 560.1/29.0 558.6/28.9 to 558.5/28.9 348 1
+curve link-tabs secondary ltr fixed: from 24.0/200.0 first 24.0/200.0 at 24.0/200.0 213.1/200.0 582.3/200.0 662.7/200.0 619.3/200.0 623.7/200.0 to 624.0/200.0 348 1
+curve link-tabs secondary ltr scrollable: from 24.0/75.1 first 24.0/75.1 at 24.0/75.1 92.9/71.9 227.4/65.6 256.7/64.2 240.9/65.0 242.5/64.9 to 242.6/64.9 348 1
+curve link-tabs secondary rtl fixed: from 624.0/200.0 first 624.0/200.0 at 624.0/200.0 434.9/200.0 65.7/200.0 -14.7/200.0 28.7/200.0 24.3/200.0 to 24.0/200.0 348 1
+curve link-tabs secondary rtl scrollable: from 748.9/75.1 first 748.9/75.1 at 748.9/75.1 683.2/71.9 554.9/65.6 527.0/64.2 542.1/65.0 540.6/64.9 to 540.5/64.9 348 1
+interrupt: 0->3, 4 frames, ->1 starts from the moving line: 448.2/200.0 -> 455.4/200.0
+reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3: former 189.1/200.0 own hidden 507.7/200.0 running 1 -> 289.9/200.0
+reduced: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+select a tab that was just added: MOVES -640 -579 -454 -311 -180 -76 -3 39 58 | animations 111111111
+select in the task of the return: MOVES -600 -549 -434 -300 -176 -76 -7 35 54 | animations 111111111
+select while hidden: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 3: MOVES -300 -42 51 56 55 46 34 22 11 | animations 111111111
+lost by details in the selection task, away 10: MOVES 48 36 24 13 4 -1 -4 -5 -5 | animations 111111111
+lost by details in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details in the selection task, away 120: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details after the start, away 3: MOVES -162 -71 -3 37 54 55 48 36 23 | animations 111111111
+lost by details after the start, away 10: MOVES 36 24 13 4 -1 -4 -5 -5 -4 | animations 111111111
+lost by details after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details after the start, away 120: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details before the selection, away 3: MOVES -292 -169 -71 -3 37 55 56 48 36 | animations 111111111
+lost by details before the selection, away 10: MOVES 48 36 24 13 4 -1 -4 -5 -5 | animations 111111111
+lost by details before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by details before the selection, away 120: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by content-visibility hidden in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by content-visibility hidden after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by content-visibility hidden before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by until-found in the selection task, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by until-found after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by until-found before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover in the selection task, away 40: MOVES -600 -543 -434 -300 -169 -71 -3 39 55 | animations 111111111
+lost by popover after the start, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+lost by popover before the selection, away 40: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000
+selected off-screen under content-visibility auto, scrolled in 10 frames later, first read in the next frame: MOVES 36 23 13 4 -1 -4 -5 -5 -4 | animations 111111111
+selected off-screen under content-visibility auto, scrolled in 60 frames later, first read in the next frame: IN PLACE 0 0 0 0 0 0 0 0 0 | animations 000000000

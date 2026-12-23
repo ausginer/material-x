@@ -49,6 +49,24 @@ const TYPE_ONLY_EXPORTS: Plugin = {
   },
 };
 
+/**
+ * Removes the `aria-*` attributes that the analyzer lists for a class whose own
+ * `observedAttributes` names them. Every element has them, so they aren't the
+ * component's own. An undocumented attribute of any other name stays.
+ */
+const NO_ARIA_ATTRIBUTES: Plugin = {
+  name: 'material-x: no aria-* attributes',
+  moduleLinkPhase({ moduleDoc }) {
+    for (const declaration of moduleDoc.declarations ?? []) {
+      if ('attributes' in declaration && declaration.attributes) {
+        declaration.attributes = declaration.attributes.filter(
+          ({ name }) => !name.startsWith('aria-'),
+        );
+      }
+    }
+  },
+};
+
 export function createMaterialXCEMConfig(
   packageRoot: string = 'packages/material-x',
 ): CEMConfig {
@@ -59,7 +77,7 @@ export function createMaterialXCEMConfig(
         : `${packageRoot}/src/${entry}.ts`,
     ),
     outdir: packageRoot,
-    plugins: [TYPE_ONLY_EXPORTS],
+    plugins: [TYPE_ONLY_EXPORTS, NO_ARIA_ATTRIBUTES],
   } as const;
 }
 

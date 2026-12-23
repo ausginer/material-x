@@ -65,21 +65,6 @@ export function useTabBehavior(
   useRipple(host, ripple, target);
   useHasSlottedPolyfill(host, slots);
 
-  // The indicator's motion alternates between two animations of the same
-  // keyframes, so that a motion that starts while another runs starts over.
-  let motion = false;
-
-  // A motion's state leaves when its animation ends or is cancelled. An
-  // element whose box returns after `display: none` starts its CSS animations
-  // again, so a state that stayed would replay the last motion, from where the
-  // former tab was then, each time the container is rendered again. Each
-  // state is named after its keyframes.
-  const endMotion = ({ animationName }: AnimationEvent) => {
-    toggleState(innards, animationName, false);
-  };
-  indicator.addEventListener('animationend', endMotion);
-  indicator.addEventListener('animationcancel', endMotion);
-
   const notify = useChildContext(
     host,
     context,
@@ -99,24 +84,28 @@ export function useTabBehavior(
       getBox: () => target.getBoundingClientRect(),
       getIndicatorBox: () => indicator.getBoundingClientRect(),
       moveIndicatorFrom(from) {
+        // Ends a motion that still runs, so that `to` is the indicator's own
+        // place and not one on its way there.
+        indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
-        // An indicator that isn't rendered has nowhere to move to.
-        if (to.width === 0) {
-          return;
+        // An indicator that isn't rendered, or is in a box that skips its
+        // content, such as a closed `<details>`, is drawn in its place next.
+        if (indicator.checkVisibility({ contentVisibilityAuto: true })) {
+          // The shift of the inline start, and the ratio of the widths, from
+          // the inline start, which is the box's left edge in either direction.
+          indicator.style.transform = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
+          // Computes the style at `from`, which the sheet's transition starts
+          // from. Nothing else keeps the motion, so an indicator that loses its
+          // box loses the motion too, and none starts when the box returns.
+          indicator.getBoundingClientRect();
+          indicator.style.transform = '';
         }
 
-        // The keyframes start at `from`: the shift of the inline start, and the
-        // ratio of the widths, from the inline start, which is the box's left
-        // edge in either direction.
-        indicator.style.setProperty('--_from-x', `${from.left - to.left}px`);
-        indicator.style.setProperty(
-          '--_from-scale',
-          `${from.width / to.width}`,
-        );
-        toggleState(innards, 'indicator-motion', !motion);
-        toggleState(innards, 'indicator-motion-again', motion);
-        motion = !motion;
+        indicator.style.transition = '';
+        // Starts the transition now. In a box that skips its content before the
+        // next frame, it would otherwise start only when the box opens again.
+        indicator.getBoundingClientRect();
       },
     },
   );

@@ -1,0 +1,23 @@
+# The removal of a row's project, under load. Slot n, 2026-12-23, Vite 8.4.0-beta.1, 12 threads.
+# tests/optimizer.node.test.ts in its own vitest run each time, 240 runs, six at once.
+
+## before, the file of e6123f3cc
+runs: 240, failed: 13
+  7 "should place an error about a refused value in the package's own file", node_modules/.vite: ENOTEMPTY
+  1 the same row, .cache/vite: ENOTEMPTY
+  5 "should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts", .cache/vite: ENOTEMPTY
+  1 "should link a trait that the module of the package's tuple alias declares to the copy": Port 37839 is already in use
+  (14 rows in 13 runs)
+projects left in tests/fixtures: 20, each with nothing but
+  <cacheDir>/deps_temp_<hash>/pkg.js
+  <cacheDir>/deps_temp_<hash>/pkg.js.map
+
+## after, serve() waits for the optimizer before it closes the server
+runs: 240, failed: 0
+projects left in tests/fixtures: 0
+
+## reviewer-7's mutation: only the whole name of an excluded package is taken
+1 of 31 rows fails: "... of a package that the optimizer excludes, imported by a subpath"
+
+## the 31 rows with the source of be900149d, nine runs
+28 fail in 4 runs and 27 in 5. The row that differs is "should serve a component over the package's base on the first start", with the default cacheDir (reviewer-5).

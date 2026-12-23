@@ -108,6 +108,18 @@ describe('custom-elements.json', () => {
     ).toEqual([]);
   });
 
+  it('should list no aria-* attribute, which every element has (repo:RD-207)', () => {
+    expect(
+      manifest.modules
+        .flatMap(({ declarations = [] }) => declarations)
+        .flatMap(({ name: declaration, attributes = [] }) =>
+          attributes
+            .filter(({ name }) => name?.startsWith('aria-'))
+            .map(({ name }) => ({ declaration, name })),
+        ),
+    ).toEqual([]);
+  });
+
   it.each(files.runtime)(
     'should list as JavaScript exports of %s only the names its built module exports (#379)',
     async (entry) => {
