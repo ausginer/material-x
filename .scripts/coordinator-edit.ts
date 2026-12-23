@@ -332,11 +332,9 @@ function amend(
   { lines }: Outline,
   entry: Entry,
   text: number,
-  operation: Amend,
+  { old, new: replacement }: Amend,
   readEntries: (file: Outline) => readonly Entry[],
 ): string {
-  const { old, new: replacement } = operation;
-
   if (old === '') {
     throw new Refusal('"old" is empty');
   }

@@ -388,18 +388,16 @@ describe('coordinator.sh start', () => {
 
   /** Moves `origin`'s main on, unseen by the repository of the fixture. */
   async function moveMain(fixture: Fixture): Promise<string> {
-    const { main } = fixture;
-    const before = await git(main, 'rev-parse', 'HEAD');
+    const before = await git(fixture.main, 'rev-parse', 'HEAD');
     const head = await commit(fixture, { 'src/new.ts': 'new\n' });
-    await git(main, 'push', '-q', 'origin', 'main');
-    await git(main, 'update-ref', 'refs/remotes/origin/main', before);
+    await git(fixture.main, 'push', '-q', 'origin', 'main');
+    await git(fixture.main, 'update-ref', 'refs/remotes/origin/main', before);
 
     return head;
   }
 
   it("should start the branch at origin's present main, comment on each issue and set it in progress", async () => {
     const fixture = await createSlot();
-    const { slot } = fixture;
     const head = await moveMain(fixture);
 
     const { code, err, json } = await startUnits(fixture, {
@@ -423,11 +421,11 @@ describe('coordinator.sh start', () => {
         },
       ],
     });
-    expect(await git(slot, 'branch', '--show-current')).toBe(NEW);
-    expect(await git(slot, 'rev-parse', 'HEAD')).toBe(head);
+    expect(await git(fixture.slot, 'branch', '--show-current')).toBe(NEW);
+    expect(await git(fixture.slot, 'rev-parse', 'HEAD')).toBe(head);
     expect(
       await git(
-        slot,
+        fixture.slot,
         'for-each-ref',
         '--format=%(upstream)',
         `refs/heads/${NEW}`,
@@ -620,14 +618,13 @@ Slot \`x\`, branch \`${NEW}\`, base \`main\`.
 
   it('should start the second unit when the first is refused', async () => {
     const fixture = await createSlot();
-    const { main } = fixture;
     await git(
-      main,
+      fixture.main,
       'worktree',
       'add',
       '-q',
       '--detach',
-      join(main, '../worktrees/y'),
+      join(fixture.main, '../worktrees/y'),
     );
 
     const { code, json } = await startUnits(
@@ -978,7 +975,6 @@ describe('coordinator.sh push', () => {
 
   it('should wait for the run of a head that moves while it waits', async () => {
     const { fixture, node, next } = await createBranch();
-    const { main } = fixture;
     const last = await commit(fixture, { 'src/a.ts': 'newest\n' });
     await save(fixture, [
       list({ ...node, checks: PASSED.slice(0, 3) }),
@@ -994,7 +990,13 @@ describe('coordinator.sh push', () => {
     const release = await hold(fixture, 1);
     const result = pushTo(fixture, last);
     await called(fixture, 1);
-    await git(main, 'push', '-q', 'origin', `${next}:refs/heads/branch-1`);
+    await git(
+      fixture.main,
+      'push',
+      '-q',
+      'origin',
+      `${next}:refs/heads/branch-1`,
+    );
     await release();
 
     const { code, json } = await result;

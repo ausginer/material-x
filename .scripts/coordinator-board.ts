@@ -189,12 +189,13 @@ export async function board(json: string): Promise<OnBoard> {
   const items: Array<OnBoard['items'][number]> = [];
 
   for (const entry of entries) {
-    const { item } = entry;
     // GitHub asks for its writes one after another.
     // oxlint-disable-next-line no-await-in-loop
     const refused = await setOne(project, entry);
     items.push(
-      refused === null ? { item, set: true } : { item, set: false, refused },
+      refused === null
+        ? { item: entry.item, set: true }
+        : { item: entry.item, set: false, refused },
     );
   }
 

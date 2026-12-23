@@ -95,9 +95,8 @@ async function readOnce(branch: string, commit: string): Promise<Reading> {
     };
   }
 
-  const { result, run, failedJobs } = pullRequest.verify.verify;
   // GitHub's list can be behind the branch, and its result is then an old head's.
-  const known = pullRequest.head === head;
+  const verdict = pullRequest.head === head ? pullRequest.verify.verify : null;
   const refused = [
     ...((await isAncestor(head, commit))
       ? []
@@ -108,16 +107,18 @@ async function readOnce(branch: string, commit: string): Promise<Reading> {
     ...(open.some(({ queue }) => queue !== null)
       ? ['the merge queue holds its pull request']
       : []),
-    ...(known && (result === 'failed' || result === 'cancelled')
-      ? [`verify on the pushed head: ${[result, ...failedJobs].join(', ')}`]
+    ...(verdict?.result === 'failed' || verdict?.result === 'cancelled'
+      ? [
+          `verify on the pushed head: ${[verdict.result, ...verdict.failedJobs].join(', ')}`,
+        ]
       : []),
   ];
 
   return refused.length > 0
     ? { state: 'refused', refused }
-    : known && result === 'passed'
-      ? { state: 'passed', run: run! }
-      : { state: known && result === 'pending' ? 'pending' : 'none' };
+    : verdict?.result === 'passed'
+      ? { state: 'passed', run: verdict.run! }
+      : { state: verdict?.result === 'pending' ? 'pending' : 'none' };
 }
 
 /** Reads until the state is neither `pending` nor, for a short time, `none`. */

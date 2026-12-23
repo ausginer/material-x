@@ -494,17 +494,16 @@ export function failure(runId = 1): Readonly<Record<string, unknown>> {
 /** A fixture whose `origin` has `main`, with two source files. */
 export async function createOrigin(): Promise<Fixture> {
   const fixture = await createFixture();
-  const { main } = fixture;
-  const origin = join(main, '../origin.git');
-  await git(main, 'init', '-q', '--bare', origin);
-  await git(main, 'remote', 'add', 'origin', origin);
+  const origin = join(fixture.main, '../origin.git');
+  await git(fixture.main, 'init', '-q', '--bare', origin);
+  await git(fixture.main, 'remote', 'add', 'origin', origin);
   await commit(fixture, {
     'src/a.ts': 'a\n',
     'src/b.ts': 'b\n',
     '.agents/docs/x.md': 'x\n',
     'packages/x/package.json': '{\n  "name": "x",\n  "version": "1.0.0"\n}\n',
   });
-  await git(main, 'push', '-q', 'origin', 'main');
+  await git(fixture.main, 'push', '-q', 'origin', 'main');
 
   return fixture;
 }
@@ -643,18 +642,17 @@ export async function saveSession(
   pid: number,
   session: SessionFile,
 ): Promise<void> {
-  const { name, id, tokens, read = id } = session;
   const claude = join(main, '../claude');
   await writeFile(join(claude, `sessions/${pid}.json`), toSessionFile(session));
 
-  if (tokens !== undefined) {
+  if (session.tokens !== undefined) {
     await writeFile(
-      join(claude, `ctx/${name.replaceAll('/', '_')}.json`),
+      join(claude, `ctx/${session.name.replaceAll('/', '_')}.json`),
       JSON.stringify({
         // eslint-disable-next-line camelcase -- the owner's status line writes it
-        session_id: read,
+        session_id: session.read ?? session.id,
         // eslint-disable-next-line camelcase -- the owner's status line writes it
-        context_window: { total_input_tokens: tokens },
+        context_window: { total_input_tokens: session.tokens },
       }),
     );
   }

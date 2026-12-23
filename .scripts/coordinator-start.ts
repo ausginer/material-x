@@ -128,12 +128,11 @@ async function checkIssue(
   items: Map<number, Item>,
 ): Promise<readonly string[]> {
   const item = await readItem(issue);
-  const { __typename: type, state } = item;
   items.set(issue, item);
 
-  return type !== 'Issue'
+  return item.__typename !== 'Issue'
     ? [`#${issue} is a pull request, and not an issue`]
-    : state !== 'OPEN'
+    : item.state !== 'OPEN'
       ? [`#${issue} is closed`]
       : [];
 }
@@ -235,13 +234,12 @@ function readFault(value: unknown): string | null {
       field in fields &&
       (typeof fields[field] !== 'string' || fields[field] === ''),
   );
-  const { issues } = fields;
 
   return name !== undefined
     ? `"${name}" is not a name`
-    : !Array.isArray(issues) ||
-        !issues.every(isNumber) ||
-        new Set(issues).size !== issues.length
+    : !Array.isArray(fields['issues']) ||
+        !fields['issues'].every(isNumber) ||
+        new Set(fields['issues']).size !== fields['issues'].length
       ? '"issues" is not a list of different numbers'
       : null;
 }
