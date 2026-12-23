@@ -93,8 +93,9 @@ export function useListbox(
         choose(option);
       }
     } else if (
-      // A label's activation has the host as its target, and a press on the
-      // menu's own box isn't a press on the field. A menu that is out of the
+      // A label's activation has the host as its innermost target, where a press
+      // on the field has an element of the shadow tree or of a slot. A press on
+      // the menu's own box isn't a press on the field. A menu that is out of the
       // document can't be shown.
       host.isConnected &&
       path[0] !== host &&

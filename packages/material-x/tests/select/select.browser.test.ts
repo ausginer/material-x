@@ -184,6 +184,20 @@ async function press(element: Element): Promise<void> {
   await commands.pointerRelease();
 }
 
+/** Presses the point of the field at `x` and `y` from its top-left corner. */
+async function pressFieldAt(
+  select: Select,
+  x: number,
+  y: number,
+): Promise<void> {
+  await settleAnimations(select);
+
+  const { left, top } = containerOf(select).getBoundingClientRect();
+
+  await commands.pointerPress(left + x, top + y);
+  await commands.pointerRelease();
+}
+
 /**
  * Resolves after `ms`. Only for a row whose property is a duration, such as a
  * position that holds for a time.
@@ -925,6 +939,202 @@ describe('mx-select pointer', () => {
     await userEvent.hover(optionNamed(select, 'Cherry'));
 
     expect(activeOf(select)).toBe(optionNamed(select, 'Apple'));
+  });
+});
+
+describe('mx-select press on the whole field (#1020)', () => {
+  const WIDTH = 240;
+  const HEIGHT = 56;
+  /** The middle of the arrow, from the field's inline-end edge. */
+  const ARROW = 24;
+
+  type FieldInit = SelectInit &
+    Readonly<{ isOutlined?: boolean; hasIcon?: boolean }>;
+
+  function createField({
+    isOutlined = false,
+    hasIcon = false,
+    ...init
+  }: FieldInit = {}): Select {
+    const select = createSelect({ value: 'Apple', ...init });
+    select.style.inlineSize = `${WIDTH}px`;
+    select.toggleAttribute('outlined', isOutlined);
+
+    if (hasIcon) {
+      const icon = document.createElement('span');
+      icon.slot = 'lead';
+      icon.style.cssText =
+        'display: inline-block; inline-size: 24px; block-size: 24px;';
+      select.append(icon);
+    }
+
+    return select;
+  }
+
+  const POINTS = [
+    ['the arrow', WIDTH - ARROW, HEIGHT / 2],
+    ['the inline-start edge', 4, HEIGHT / 2],
+    ['the inline-end edge', WIDTH - 4, HEIGHT / 2],
+    ['the top edge', WIDTH / 2, 4],
+    ['the bottom edge', WIDTH / 2, HEIGHT - 4],
+  ] as const;
+
+  const CASES = [
+    ...[false, true].flatMap((isOutlined) =>
+      POINTS.map(
+        ([place, x, y]) =>
+          [
+            place,
+            isOutlined ? 'an outlined select' : 'a filled select',
+            { isOutlined },
+            x,
+            y,
+          ] as const,
+      ),
+    ),
+    // The icon ends 36px from the edge, and the value starts at 52px.
+    ...[false, true].map(
+      (isOutlined) =>
+        [
+          'the gap after the leading icon',
+          isOutlined ? 'an outlined select' : 'a filled select',
+          { isOutlined, hasIcon: true },
+          44,
+          HEIGHT / 2,
+        ] as const,
+    ),
+  ];
+
+  it.each(CASES)(
+    'should open on a press at %s of %s',
+    async (_, __, init, x, y) => {
+      const select = createField(init);
+
+      await pressFieldAt(select, x, y);
+
+      expect(isOpen(select)).toBe(true);
+    },
+  );
+
+  it.each(CASES)(
+    'should close on a second press at %s of %s and stay closed',
+    async (_, __, init, x, y) => {
+      const select = createField(init);
+
+      await pressFieldAt(select, x, y);
+      const wasOpen = isOpen(select);
+      await pressFieldAt(select, x, y);
+      await nextFrame();
+
+      expect([wasOpen, isOpen(select)]).toEqual([true, false]);
+    },
+  );
+
+  it.each([
+    ['a filled', false],
+    ['an outlined', true],
+  ])(
+    'should open on a press on the arrow of %s select in right-to-left text',
+    async (_, isOutlined) => {
+      setPageDirection('rtl');
+      const select = createField({ isOutlined });
+
+      await pressFieldAt(select, ARROW, HEIGHT / 2);
+
+      expect(isOpen(select)).toBe(true);
+    },
+  );
+
+  it.runIf(server.browser === 'chromium')(
+    'should open on a touch on the arrow and close on a second one',
+    async () => {
+      const select = createField();
+      const { left, top } = containerOf(select).getBoundingClientRect();
+      const tap = async () => {
+        await settleAnimations(select);
+        await commands.touch('touchStart', [
+          left + WIDTH - ARROW,
+          top + HEIGHT / 2,
+        ]);
+        await commands.touch('touchEnd');
+      };
+
+      await tap();
+      await expect.poll(() => isOpen(select)).toBe(true);
+      const clicked = new Promise((resolve) => {
+        select.addEventListener('click', resolve, { once: true });
+      });
+      await tap();
+      await clicked;
+      await nextFrame();
+
+      expect(isOpen(select)).toBe(false);
+    },
+  );
+
+  it('should leave a press on a button in the lead slot to the button', async () => {
+    const select = createField();
+    const button = document.createElement('button');
+    button.slot = 'lead';
+    button.textContent = 'x';
+    select.append(button);
+    let clicks = 0;
+    button.addEventListener('click', () => {
+      clicks += 1;
+    });
+
+    await press(button);
+
+    expect(clicks).toBe(1);
+  });
+
+  it('should not open on a press on the arrow while disabled', async () => {
+    const select = createField();
+    select.disabled = true;
+
+    await pressFieldAt(select, WIDTH - ARROW, HEIGHT / 2);
+
+    expect(isOpen(select)).toBe(false);
+  });
+
+  it('should not open on a press on the arrow in a disabled fieldset', async () => {
+    const fieldset = document.createElement('fieldset');
+    fieldset.disabled = true;
+    document.body.append(fieldset);
+    const select = createField({ parent: fieldset });
+
+    await pressFieldAt(select, WIDTH - ARROW, HEIGHT / 2);
+
+    expect(isOpen(select)).toBe(false);
+  });
+
+  describe('inside a label', () => {
+    function createLabelled(): readonly [Select, HTMLElement] {
+      const label = document.createElement('label');
+      const text = document.createElement('span');
+      text.textContent = 'Fruit';
+      label.append(text);
+      document.body.append(label);
+
+      return [createField({ label: '', parent: label }), text];
+    }
+
+    it('should focus the select and leave it closed on a press on the label’s text', async () => {
+      const [select, text] = createLabelled();
+
+      await press(text);
+
+      expect([document.activeElement, isOpen(select)]).toEqual([select, false]);
+    });
+
+    it('should open and stay open on a press on the arrow', async () => {
+      const [select] = createLabelled();
+
+      await pressFieldAt(select, WIDTH - ARROW, HEIGHT / 2);
+      await nextFrame();
+
+      expect(isOpen(select)).toBe(true);
+    });
   });
 });
 
