@@ -1,0 +1,79 @@
+Readings behind the repair of P1, 2026-12-23, Playwright's Chromium 158. The scripts were scratch probes and aren't kept.
+
+1. A dispatched fling of 220px at 2100px/s, on the story Weight at 5dcd1e317 and on a plain list of 400 rows.
+   samp: px after the release at 0, 50, 100, 200, 300, 500, 700 and 1000ms. A jump to about -248 is P1 writing its rows
+   again at the rest, so the way of P1's fling is the last value before it.
+   "no transition": the numbers grow without a transition. "no font change": they don't grow at all.
+   "no scroll handler": P1's own scroll listener doesn't run, and the element's rest timer still does.
+
+as is                              v2100 row52 {"values":"72 -> 74.5","finger":240,"after":-240,"ms":428,"samp":[0,9,14,20,20,-240,-240,-240],"se":[210,427]}
+as is                              v2100 row52 {"values":"72 -> 74.5","finger":244,"after":-244,"ms":420,"samp":[0,5,10,16,16,-244,-244,-244],"se":[205,420]}
+as is                              v2100 row52 {"values":"72 -> 75","finger":248,"after":-248,"ms":588,"samp":[0,22,34,51,61,64,-248,-248],"se":[371,588]}
+as is                              v2100 row52 {"values":"72 -> 75","finger":248,"after":-248,"ms":591,"samp":[0,22,34,51,61,64,-248,-248],"se":[374,591]}
+as is                              v2100 row52 {"values":"72 -> 75","finger":248,"after":-248,"ms":591,"samp":[0,22,34,51,61,64,-248,-248],"se":[375,592]}
+no font change                     v2100 row52 {"values":"72 -> 75.5","finger":240,"after":-240,"ms":712,"samp":[0,39,61,91,109,124,-240,-240],"se":[495,712]}
+no font change                     v2100 row52 {"values":"72 -> 75.5","finger":248,"after":-248,"ms":630,"samp":[0,69,83,101,111,116,-248,-248],"se":[413,630]}
+no font change                     v2100 row52 {"values":"72 -> 75.5","finger":248,"after":-248,"ms":700,"samp":[0,37,58,86,103,116,-248,-248],"se":[479,701]}
+no font change                     v2100 row52 {"values":"72 -> 76","finger":248,"after":168,"ms":532,"samp":[0,52,81,121,145,167,168,-248],"se":[550,764]}
+no font change                     v2100 row52 {"values":"72 -> 77","finger":248,"after":272,"ms":615,"samp":[0,82,128,191,228,264,272,-248],"se":[650,867]}
+no scroll handler                  v2100 row52 {"values":"72 -> 82","finger":248,"after":-248,"ms":713,"samp":[0,37,58,-244,103,116,-248,-248],"se":[212,431,496,713]}
+no scroll handler                  v2100 row52 {"values":"72 -> 83.5","finger":248,"after":159,"ms":412,"samp":[0,52,81,-243,145,167,168,-248],"se":[220,429,544,765]}
+no scroll handler                  v2100 row52 {"values":"72 -> 94.5","finger":248,"after":250,"ms":199,"samp":[0,113,175,-237,312,358,376,-248],"se":[215,433,650,715,932]}
+no scroll handler                  v2100 row52 {"values":"72 -> 96","finger":248,"after":284,"ms":199,"samp":[0,128,199,-235,355,409,428,-248],"se":[216,432,636,732,949]}
+no scroll handler                  v2100 row52 {"values":"72 -> 98","finger":248,"after":317,"ms":200,"samp":[0,143,223,-234,396,457,479,-248],"se":[216,433,650,766,983]}
+no snap                            v2100 row52 {"values":"72 -> 82","finger":213,"after":846,"ms":892,"samp":[0,117,207,365,496,704,812,846],"se":[906,1122]}
+no snap                            v2100 row52 {"values":"72 -> 82","finger":213,"after":846,"ms":915,"samp":[0,150,237,390,517,705,812,846],"se":[931,1186]}
+no snap                            v2100 row52 {"values":"72 -> 82","finger":248,"after":811,"ms":875,"samp":[0,85,146,355,482,670,778,811],"se":[907,1123]}
+no snap                            v2100 row52 {"values":"72 -> 82","finger":248,"after":811,"ms":891,"samp":[0,84,174,331,463,670,778,811],"se":[908,1125]}
+no snap                            v2100 row52 {"values":"72 -> 82","finger":261,"after":798,"ms":903,"samp":[0,65,155,313,445,642,757,798],"se":[918,1135]}
+no transition                      v2100 row52 {"values":"72 -> 75.5","finger":248,"after":-248,"ms":696,"samp":[0,37,58,86,103,116,-248,-248],"se":[480,696]}
+no transition                      v2100 row52 {"values":"72 -> 76","finger":248,"after":168,"ms":532,"samp":[0,52,73,121,145,167,168,-248],"se":[553,765]}
+no transition                      v2100 row52 {"values":"72 -> 77","finger":248,"after":272,"ms":619,"samp":[0,82,128,191,228,264,272,-248],"se":[654,869]}
+no transition                      v2100 row52 {"values":"72 -> 77.5","finger":248,"after":324,"ms":649,"samp":[0,98,152,216,270,312,324,-248],"se":[683,900]}
+no transition                      v2100 row52 {"values":"72 -> 78","finger":248,"after":376,"ms":682,"samp":[0,113,156,250,312,360,376,-248],"se":[716,932]}
+plain mandatory                    v2100 row52 {"values":"undefined -> undefined","finger":248,"after":290,"ms":631,"samp":[0,68,136,203,243,280,290,290],"se":[665]}
+plain mandatory                    v2100 row52 {"values":"undefined -> undefined","finger":248,"after":30,"ms":238,"samp":[0,12,19,28,30,30,30,30],"se":[271]}
+plain mandatory                    v2100 row52 {"values":"undefined -> undefined","finger":248,"after":342,"ms":666,"samp":[0,103,160,238,279,329,342,342],"se":[699]}
+plain mandatory                    v2100 row52 {"values":"undefined -> undefined","finger":248,"after":394,"ms":682,"samp":[0,118,164,262,327,378,394,394],"se":[716]}
+plain mandatory                    v2100 row52 {"values":"undefined -> undefined","finger":248,"after":446,"ms":716,"samp":[0,133,207,309,369,426,446,446],"se":[749]}
+plain none                         v2100 row52 {"values":"undefined -> undefined","finger":248,"after":811,"ms":882,"samp":[0,126,184,363,489,674,780,811],"se":[916]}
+plain none                         v2100 row52 {"values":"undefined -> undefined","finger":248,"after":811,"ms":882,"samp":[0,92,182,338,468,661,779,811],"se":[915]}
+plain none                         v2100 row52 {"values":"undefined -> undefined","finger":248,"after":811,"ms":883,"samp":[0,126,213,363,470,674,780,811],"se":[916]}
+plain none                         v2100 row52 {"values":"undefined -> undefined","finger":248,"after":811,"ms":883,"samp":[0,127,213,364,489,674,780,811],"se":[917]}
+plain none                         v2100 row52 {"values":"undefined -> undefined","finger":248,"after":811,"ms":883,"samp":[0,96,185,364,489,674,780,811],"se":[916]}
+
+2. The repaired scrolling in a page of its own. A field that goes to the nearest number at each scrollend is mode=end, 60ms
+   after each scrollend is mode=end&delay=60, 200ms after the last scroll event is mode=wait, and never is mode=none.
+
+chromium mode=none         40x120/16ms asked 92.3 went 92.31 changes 1 page 0
+chromium mode=none         40x120/65ms asked 92.3 went 92.31 changes 1 page 0
+chromium mode=none         20x120/165ms asked 46.2 went 46.15 changes 2 page 0
+chromium mode=none         12x120/315ms asked 27.7 went 27.69 changes 12 page 0
+chromium mode=none         70x3/16ms asked 4.0 went 4.15 changes 1 page 0
+chromium mode=none         104x2/60ms asked 4.0 went 4.00 changes 1 page 0
+chromium mode=none         26x8/120ms asked 4.0 went 4.12 changes 1 page 0
+chromium mode=none         12x20/250ms asked 4.6 went 4.90 changes 5 page 0
+chromium mode=wait         40x120/16ms asked 92.3 went 92.00 changes 1 page 0
+chromium mode=wait         40x120/65ms asked 92.3 went 92.00 changes 1 page 0
+chromium mode=wait         20x120/165ms asked 46.2 went 44.00 changes 1 page 0
+chromium mode=wait         12x120/315ms asked 27.7 went 18.00 changes 4 page 0
+chromium mode=wait         70x3/16ms asked 4.0 went 4.00 changes 1 page 0
+chromium mode=wait         104x2/60ms asked 4.0 went 4.00 changes 1 page 0
+chromium mode=wait         26x8/120ms asked 4.0 went 4.00 changes 1 page 0
+chromium mode=wait         12x20/250ms asked 4.6 went 0.00 changes 0 page 0
+chromium mode=end          40x120/16ms asked 92.3 went 28.00 changes 1 page 0
+chromium mode=end          40x120/65ms asked 92.3 went 40.00 changes 1 page 0
+chromium mode=end          20x120/165ms asked 46.2 went 40.00 changes 1 page 0
+chromium mode=end          12x120/315ms asked 27.7 went 24.00 changes 12 page 0
+chromium mode=end          70x3/16ms asked 4.0 went 0.00 changes 0 page 0
+chromium mode=end          104x2/60ms asked 4.0 went 0.00 changes 0 page 0
+chromium mode=end          26x8/120ms asked 4.0 went 0.00 changes 0 page 0
+chromium mode=end          12x20/250ms asked 4.6 went 0.00 changes 0 page 0
+chromium mode=end&delay=60 40x120/16ms asked 92.3 went 88.00 changes 1 page 0
+chromium mode=end&delay=60 40x120/65ms asked 92.3 went 36.00 changes 1 page 0
+chromium mode=end&delay=60 20x120/165ms asked 46.2 went 36.00 changes 3 page 0
+chromium mode=end&delay=60 12x120/315ms asked 27.7 went 24.00 changes 10 page 0
+chromium mode=end&delay=60 70x3/16ms asked 4.0 went 5.00 changes 1 page 0
+chromium mode=end&delay=60 104x2/60ms asked 4.0 went 0.00 changes 0 page 0
+chromium mode=end&delay=60 26x8/120ms asked 4.0 went 0.00 changes 0 page 0
+chromium mode=end&delay=60 12x20/250ms asked 4.6 went 0.00 changes 0 page 0

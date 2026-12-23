@@ -1,0 +1,67 @@
+chromium version: 158.0.8127.18
+chromium repaired, the number after a wheel: 0ms 72 57px, 29ms 73 45px, 62ms 73 46px, 79ms 73 47px, 95ms 73 48px, 112ms 73 50px, 129ms 73 51px, 146ms 73 52px, 162ms 73 53px, 179ms 73 54px, 212ms 73 55px, 245ms 73 56px, 299ms 73 57px
+chromium   events: {"row":86,"after":4472,"inputs":1,"changes":1,"page":0}
+chromium repaired, the number after ArrowDown: 0ms 72 57px, 41ms 72.5 45px, 75ms 72.5 46px, 92ms 72.5 47px, 109ms 72.5 48px, 127ms 72.5 50px, 142ms 72.5 51px, 159ms 72.5 52px, 176ms 72.5 53px, 194ms 72.5 54px, 228ms 72.5 55px, 263ms 72.5 56px, 310ms 72.5 57px
+chromium   events: {"row":85,"after":4420,"inputs":1,"changes":1,"page":0}
+chromium repaired, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92, change 1 (never settled: 92.3, change 1)
+chromium repaired, 40 notches of 120px, 65ms apart: 92.3 rows asked, 92, change 1 (never settled: 92.3, change 1)
+chromium repaired, 20 notches of 120px, 165ms apart: 46.2 rows asked, 46, change 1 (never settled: 46.2, change 5)
+chromium repaired, 12 notches of 120px, 315ms apart: 27.7 rows asked, 16, change 5 (never settled: 27.7, change 12)
+chromium repaired, 12 notches of 120px, 500ms apart: 27.7 rows asked, 24, change 12 (never settled: 27.7, change 12)
+chromium repaired, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4, change 1 (never settled: 4.2, change 1)
+chromium repaired, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4, change 1 (never settled: 4, change 1)
+chromium repaired, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4, change 1 (never settled: 4.1, change 1)
+chromium repaired, 12 notches of 20px, 250ms apart: 4.6 rows asked, 8, change 1 (never settled: 4.9, change 5)
+chromium repaired, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6, change 4 (never settled: 2.6, change 3)
+chromium repaired, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6, change 5 (never settled: 4.6, change 5)
+chromium repaired, past the last row, which is 87: {"row":87,"after":4524,"inputs":2,"changes":1,"page":0}
+chromium a plain list, scroll-snap-type none, px after the release at 2100px/s: [821,821,821,821,821,821]
+chromium a plain list, scroll-snap-type y mandatory, px after the release at 2100px/s: [343,499,447,447,291,499]
+chromium repaired, a fling at 1000px/s, never settled: {"row":10006.057692307691,"after":196,"inputs":6,"changes":1,"page":0}
+chromium repaired, a fling at 1000px/s: {"row":10006,"after":193,"inputs":6,"changes":1,"page":0}
+chromium repaired, a fling at 2100px/s, never settled: {"row":10018.884615384615,"after":834,"inputs":19,"changes":1,"page":0}
+chromium repaired, a fling at 2100px/s: {"row":10019,"after":840,"inputs":19,"changes":1,"page":0}
+chromium repaired, a fling at 3000px/s, never settled: {"row":10038.5,"after":1854,"inputs":39,"changes":1,"page":0}
+chromium repaired, a fling at 3000px/s: {"row":10039,"after":1879,"inputs":39,"changes":1,"page":0}
+chromium repaired, a fling at 5000px/s, never settled: {"row":10048.384615384615,"after":2363,"inputs":45,"changes":1,"page":0}
+chromium repaired, a fling at 5000px/s: {"row":10048,"after":2343,"inputs":45,"changes":1,"page":0}
+chromium repaired, a fling at 8000px/s, never settled: {"row":10048.442307692309,"after":2359,"inputs":42,"changes":1,"page":0}
+chromium repaired, a fling at 8000px/s: {"row":10048,"after":2336,"inputs":42,"changes":1,"page":0}
+chromium repaired, a finger that rests 700ms: {"held":10001.307692307691,"row":10001,"after":-16,"inputs":1,"changes":1,"page":0}
+chromium repaired, a fling caught after 250ms: {"caught":10018.48076923077,"row":10018,"after":-25,"inputs":18,"changes":2,"page":0}
+chromium repaired, a fling at 8000px/s with the processor 1 times slower: 128 frames, 0 without a digit
+chromium repaired, a fling at 8000px/s with the processor 6 times slower: 130 frames, 0 without a digit
+firefox version: 159.0
+firefox repaired, the number after a wheel: 0ms 72 57px, 55ms 73 45px, 86ms 73 46px, 103ms 73 47px, 119ms 73 48px, 137ms 73 50px, 153ms 73 51px, 169ms 73 52px, 187ms 73 53px, 204ms 73 54px, 236ms 73 55px, 269ms 73 56px, 320ms 73 57px
+firefox   events: {"row":86,"after":4472,"inputs":1,"changes":1,"page":0}
+firefox repaired, the number after ArrowDown: 0ms 72 57px, 134ms 72.5 45px, 166ms 72.5 46px, 183ms 72.5 47px, 200ms 72.5 48px, 216ms 72.5 50px, 234ms 72.5 51px, 251ms 72.5 52px, 266ms 72.5 53px, 283ms 72.5 54px, 317ms 72.5 55px, 350ms 72.5 56px, 400ms 72.5 57px
+firefox   events: {"row":85,"after":4420,"inputs":1,"changes":1,"page":0}
+firefox repaired, 40 notches of 120px, 16ms apart: 92.3 rows asked, 92, change 1 (never settled: 92.3, change 1)
+firefox repaired, 40 notches of 120px, 65ms apart: 92.3 rows asked, 92, change 1 (never settled: 92.3, change 1)
+firefox repaired, 20 notches of 120px, 165ms apart: 46.2 rows asked, 46, change 1 (never settled: 46.2, change 1)
+firefox repaired, 12 notches of 120px, 315ms apart: 27.7 rows asked, 29, change 1 (never settled: 27.7, change 12)
+firefox repaired, 12 notches of 120px, 500ms apart: 27.7 rows asked, 27, change 1 (never settled: 27.7, change 12)
+firefox repaired, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4, change 1 (never settled: 4.2, change 1)
+firefox repaired, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4, change 1 (never settled: 4, change 1)
+firefox repaired, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4, change 1 (never settled: 4.1, change 1)
+firefox repaired, 12 notches of 20px, 250ms apart: 4.6 rows asked, 5, change 1 (never settled: 4.7, change 5)
+firefox repaired, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6, change 1 (never settled: 2.4, change 2)
+firefox repaired, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6, change 1 (never settled: 4.8, change 5)
+firefox repaired, past the last row, which is 87: {"row":87,"after":4524,"inputs":2,"changes":1,"page":0}
+webkit version: 27.2
+webkit repaired, the number after a wheel: 0ms 72 57px, 45ms 72.5 45px, 78ms 73 45px, 110ms 73 46px, 126ms 73 47px, 142ms 73 48px, 158ms 73 49px, 174ms 73 51px, 190ms 73 52px, 206ms 73 53px, 238ms 73 54px, 254ms 73 55px, 286ms 73 56px, 351ms 73 57px
+webkit   events: {"row":86,"after":4472,"inputs":2,"changes":1,"page":0}
+webkit repaired, the number after ArrowDown: 0ms 72 57px, 28ms 72.5 45px, 60ms 72.5 46px, 76ms 72.5 47px, 93ms 72.5 48px, 109ms 72.5 49px, 125ms 72.5 51px, 141ms 72.5 52px, 157ms 72.5 53px, 189ms 72.5 54px, 205ms 72.5 55px, 238ms 72.5 56px, 302ms 72.5 57px
+webkit   events: {"row":85,"after":4420,"inputs":1,"changes":1,"page":0}
+webkit repaired, 40 notches of 120px, 16ms apart: 92.3 rows asked, 27, change 1 (never settled: 27, change 1)
+webkit repaired, 40 notches of 120px, 65ms apart: 92.3 rows asked, 46, change 1 (never settled: 50, change 1)
+webkit repaired, 20 notches of 120px, 165ms apart: 46.2 rows asked, 38, change 1 (never settled: 27.2, change 1)
+webkit repaired, 12 notches of 120px, 315ms apart: 27.7 rows asked, 22, change 3 (never settled: 22.9, change 11)
+webkit repaired, 12 notches of 120px, 500ms apart: 27.7 rows asked, 23, change 9 (never settled: 23.9, change 12)
+webkit repaired, 70 notches of 3px, 16ms apart: 4.0 rows asked, 4, change 1 (never settled: 4.2, change 1)
+webkit repaired, 104 notches of 2px, 60ms apart: 4.0 rows asked, 4, change 1 (never settled: 4, change 1)
+webkit repaired, 26 notches of 8px, 120ms apart: 4.0 rows asked, 4, change 1 (never settled: 4.2, change 1)
+webkit repaired, 12 notches of 20px, 250ms apart: 4.6 rows asked, 7, change 1 (never settled: 4.8, change 4)
+webkit repaired, 6 notches of 20px, 700ms apart: 2.3 rows asked, 6, change 3 (never settled: 2.4, change 2)
+webkit repaired, 6 notches of 40px, 700ms apart: 4.6 rows asked, 6, change 6 (never settled: 4.8, change 5)
+webkit repaired, past the last row, which is 87: {"row":87,"after":4524,"inputs":3,"changes":1,"page":0}

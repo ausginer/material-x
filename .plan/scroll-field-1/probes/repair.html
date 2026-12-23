@@ -1,0 +1,211 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width" />
+<!-- The structure that RD-225's amendment of 2026-12-23 decides, reduced to the
+     scrolling. A probe and not the element's code. ?loop&count=60 repeats a
+     list, and ?free leaves out the settling. -->
+<style>
+  body {
+    margin: 0;
+    height: 3000px;
+  }
+  #scroller {
+    position: relative;
+    margin: 60px 20px;
+    width: 200px;
+    height: 120px;
+    overflow: hidden scroll;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    font-size: 16px;
+    background: #eee;
+  }
+  #list {
+    position: relative;
+  }
+  i {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 52px;
+    line-height: 52px;
+    contain: strict;
+    font-style: normal;
+    text-align: center;
+    font-size: 45px;
+    transition: font-size 350ms;
+  }
+  i.chosen {
+    font-size: 57px;
+  }
+</style>
+<div id="scroller" tabindex="-1"><div id="list"></div></div>
+<script>
+  const query = new URLSearchParams(location.search);
+  const HEIGHT = 52;
+  const CELLS = 61;
+  const REST_MS = 200;
+  const count = Number(query.get('count') ?? 341);
+  const isLooping = query.has('loop');
+  const isFree = query.has('free');
+  // Every row of the list has its own place, and a list that loops has many.
+  const rows = isLooping ? 20000 : count;
+  const scroller = document.querySelector('#scroller');
+  const list = document.querySelector('#list');
+  const padding = (120 - HEIGHT) / 2;
+  list.style.height = `${rows * HEIGHT + 2 * padding}px`;
+  const cells = Array.from({ length: CELLS }, () =>
+    list.appendChild(document.createElement('i')),
+  );
+  const drawn = new Map();
+  const mod = (a, b) => ((a % b) + b) % b;
+  const clamp = (row) => Math.min(rows - 1, Math.max(0, row));
+  const text = (row) => (isLooping ? row % count : 30 + row / 2);
+  const nearest = () => clamp(Math.round(scroller.scrollTop / HEIGHT));
+  const events = [];
+  let index = 0,
+    chosen,
+    destination = null,
+    isTouched = false,
+    isWheel = false,
+    isSettling = false,
+    isMoved = false,
+    // The row where the last movement ended. A wheel's event can come after its
+    // scroll has begun, so the row at the event is too late.
+    rested = 0,
+    direction = 0,
+    timer;
+
+  const write = () => {
+    const middle = nearest();
+    for (
+      let row = middle - (CELLS >> 1);
+      row <= middle + (CELLS >> 1);
+      row += 1
+    ) {
+      const cell = cells[mod(row, CELLS)];
+      if (drawn.get(cell) !== row) {
+        drawn.set(cell, row);
+        cell.hidden = row < 0 || row >= rows;
+        cell.textContent = cell.hidden ? '' : text(row);
+        cell.style.transform = `translateY(${padding + row * HEIGHT}px)`;
+      }
+    }
+    const cell = cells[mod(middle, CELLS)];
+    if (cell !== chosen) {
+      chosen?.classList.remove('chosen');
+      chosen = cell;
+      chosen.classList.add('chosen');
+    }
+    return middle;
+  };
+  const isBetween = () =>
+    Math.abs(scroller.scrollTop - nearest() * HEIGHT) >= 1;
+  const settle = () => {
+    if (isTouched || isFree || !isBetween()) return;
+    destination = nearest();
+    if (isWheel && destination === rested)
+      destination = clamp(destination + direction);
+    isSettling = true;
+    scroller.scrollTo({ top: destination * HEIGHT, behavior: 'smooth' });
+  };
+  const wait = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (isTouched) return;
+      if (!isFree && isBetween()) {
+        settle();
+        wait();
+        return;
+      }
+      if (isMoved) {
+        isMoved = false;
+        events.push('change');
+      }
+      destination = null;
+      isSettling = false;
+      rested = nearest();
+    }, REST_MS);
+  };
+  scroller.addEventListener('scroll', () => {
+    const middle = write();
+    if (middle !== index) {
+      index = middle;
+      isMoved = true;
+      events.push('input');
+    }
+    wait();
+  });
+  scroller.addEventListener('scrollend', () => {
+    if (!isWheel) settle();
+  });
+  scroller.addEventListener(
+    'wheel',
+    ({ deltaY }) => {
+      if (isSettling) {
+        // The next notch counts from the number that the field was going to.
+        rested = destination;
+        scroller.scrollTo({ top: scroller.scrollTop, behavior: 'instant' });
+      }
+      destination = null;
+      isSettling = false;
+      isWheel = true;
+      direction = Math.sign(deltaY);
+    },
+    { passive: true },
+  );
+  scroller.addEventListener(
+    'touchstart',
+    () => {
+      isTouched = true;
+      isWheel = isSettling = false;
+      destination = null;
+      clearTimeout(timer);
+    },
+    { passive: true },
+  );
+  for (const type of ['touchend', 'touchcancel'])
+    scroller.addEventListener(type, () => {
+      isTouched = false;
+      released = scroller.scrollTop;
+      wait();
+    });
+  document.addEventListener('keydown', (event) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    isWheel = false;
+    destination = clamp((destination ?? nearest()) + step);
+    scroller.scrollTo({ top: destination * HEIGHT, behavior: 'smooth' });
+    wait();
+  });
+  let released = 0;
+  let frames = [];
+  let isRecording = false;
+  /** Records the number in the middle and its size on each frame. */
+  const record = () => {
+    frames = [];
+    events.length = 0;
+    isRecording = true;
+    const start = performance.now();
+    const tick = () => {
+      if (!isRecording) return;
+      frames.push([
+        Math.round(performance.now() - start),
+        chosen.textContent,
+        Math.round(parseFloat(getComputedStyle(chosen).fontSize)),
+      ]);
+      requestAnimationFrame(tick);
+    };
+    tick();
+  };
+  const read = () => ({
+    row: scroller.scrollTop / HEIGHT,
+    after: Math.round(scroller.scrollTop - released),
+    inputs: events.filter((e) => e === 'input').length,
+    changes: events.filter((e) => e === 'change').length,
+    page: Math.round(scrollY),
+  });
+  const start = isLooping ? rows / 2 : 84;
+  index = rested = start;
+  scroller.scrollTo({ top: start * HEIGHT, behavior: 'instant' });
+  write();
+</script>

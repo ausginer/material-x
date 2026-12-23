@@ -2,7 +2,7 @@
 
 **Status: decided as [`repo:RD-225`](../decisions/RD-225.md), with a prototype checkpoint before the production design. The owner answered [Q1](#the-owners-questions) on 2026-12-22, and Q2 to Q6 wait for him.** Written by the architect on 2026-12-22, on the coordinator's task for #956, a member of epic #420, on `material-x/scroll-field-1` from `main` at `e7c875747`. Where the decision and this plan differ, the decision governs. Size: large.
 
-**What comes next:** an implementer builds [P1](#prototype-p1) with the recommended answers to Q2 to Q5, and stops, and the owner evaluates it. The architect amends `RD-225` and this plan, and the implementer builds the production element. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it.
+**What comes next, since 2026-12-23:** P1 is built ([report](prototype-p1.md)), and the owner saw two faults in it. An implementer makes [the repair](#the-repair-of-p1) in the prototype and stops, and the owner goes on with his evaluation. The architect amends `RD-225` and this plan, and the implementer builds the production element. **Production starts after** units 1 to 7 of the owner's review (#900), the bottom sheets (#682) and the FAB menu (#883), and before the time pickers (#939), which are built on it.
 
 ## Readings
 
@@ -107,6 +107,68 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 
 **What the owner evaluates:** on a phone, a fling and the end of a list; 120px against 200px; ArrowUp as _previous_ for a weight; Enter as the way to type, and Escape as the way back; a page whose field takes the wheel; and the attributes. The implementer stops at P1.
 
+## The repair of P1
+
+**Written by the architect on 2026-12-23,** on the coordinator's task, after the owner tried P1 at `5dcd1e317` in Brave on Android and on his desktop. Mx Architect Explainer found the causes' first readings. `RD-225` properties 6 and 11 say what is required.
+
+### What was read
+
+[`probes/repair.ts`](probes/repair.ts), in Playwright's Chromium 158, Firefox 159 and WebKit 27.2: P1 in [`checks/repair-today.txt`](checks/repair-today.txt), and the repaired scrolling in [`checks/repair.txt`](checks/repair.txt). The second is [`probes/repair.html`](probes/repair.html), a page with the scrolling alone, and not the element. The touch is dispatched, and only Chromium can be given one.
+
+- **The pulse:** in the three engines, the number falls from 57px to 45px and grows again, about 250 to 770ms after the input. In the repaired page it grows once.
+- **A fling at 2100px/s:** 821px in a plain list without snapping, in 6 of 6. With `y mandatory` it is 291 to 499px. P1 goes 16 to 64px, and 116 to 376px when its numbers grow without a transition, so the growth is a second cause and not the only one ([`checks/repair-cause.txt`](checks/repair-cause.txt), where the plain list is read a second time).
+- **The repaired page** goes 840px at 2100px/s and 2336px at 8000px/s. Without going to a number it is 834px and 2359px. It rests on a number each time, with one `change`.
+- **No empty place:** at 8000px/s with the processor six times slower, none of 130 drawn frames had an empty middle, with 30 rows drawn on each side.
+- **Wheels and trackpads,** in numbers gone:
+
+| Notches | Asked | P1: Chromium, Firefox, WebKit | Repaired: the same |
+| --- | --- | --- | --- |
+| 40 of 120px, 65ms apart | 92.3 | 88, 80, 53 | 92, 92, 46 |
+| 20 of 120px, 165ms apart | 46.2 | 38, 40, 40 | 46, 46, 38 |
+| 12 of 120px, 315ms apart | 27.7 | 24, 24, 24 | 16, 29, 22 |
+| 70 of 3px, 16ms apart | 4 | 4, 70, 36 | 4, 4, 4 |
+| 104 of 2px, 60ms apart | 4 | 0, 104, 104 | 4, 4, 4 |
+| 26 of 8px, 120ms apart | 4 | 0, 26, 26 | 4, 4, 4 |
+| 6 of 20px, 700ms apart | 2.3 | 0, 6, 6 | 6, 6, 6 |
+
+WebKit loses way with fast notches also without any of this, as P1's report says.
+
+- **Going to the nearest number at every `scrollend` fails.** It is right after a finger. After a wheel it took back each small step: the rows of 3, 2 and 8px above went none in Chromium, and 40 notches of 120px at 16ms apart went 28 (the same file).
+- **Not read:** a phone, an iPhone, a real Safari, a real trackpad, and reduced motion.
+
+### The task
+
+**For an implementer, on `proto/scroll-field-1`.** It is a prototype still, and what P1 didn't owe isn't owed here.
+
+1. **The scrolling hook does what `RD-225` properties 6 and 11 say.** It still knows rows and no numbers (property 16), and its interface to the element stays unless a property needs more.
+2. **The recommended structure** is that of `probes/repair.html`: the scroll container is as long as the list, each row has its own place in it, and the elements are given to the rows around the middle as it scrolls. A row keeps its element while it can be seen. **Two things that the page leaves out are needed:**
+   - A list can be longer than an engine lets a container be, and one with `loop` has a middle to return to. The field may move its position when it rests, and then each number that can be seen keeps its element.
+   - A key or a page's write that goes farther than the drawn rows still shows only the last part of the way, as in P1. The number in the middle doesn't shrink at the start of it.
+
+   Another structure is fine if it gives the same properties.
+
+3. **The stories:** **How Far A Fling Goes** no longer compares numbers of rows. It has one field with a long list and one with `loop`, and prints how many numbers each movement went. What sets a number of rows from outside is removed.
+4. **The witnesses,** as probes with their output in `checks/`:
+
+| # | Witness | On `5dcd1e317` |
+| --- | --- | --- |
+| R1 | On each frame from the input until a second after the rest, the size of the number in the middle, after a wheel, ArrowDown, a press and a fling, and at a wheel past the 30th row. The number grows once and never shrinks while it is chosen | Fails after a wheel and a key |
+| R2 | Flings at 1000, 2100, 3000 and 8000px/s, several of each, in **Weight** and in a loop. The way after the release is within one row of the same field's without the last step to a number. The field rests with a number in its middle | Fails |
+| R3 | Drawn frames of a fling at 8000px/s with a slow processor. None has an empty middle | Not known |
+| R4 | The wheels of the table above. The three slow ones of 3, 2 and 8px go 4 numbers, and each single notch goes one at least | Fails |
+| R5 | A finger that rests 700ms between two numbers, and one that stops a fling. The field doesn't move until it leaves | The first holds by P1's report. The second isn't known |
+| R6 | One `change` for each movement above, after the number is in the middle, and no `input` without another number. With reduced motion the field is on its number at once | Not known |
+
+And **all of `probes/p1.ts` again** in the three engines, because the scrolling is new: the ends, the long list, the exact numbers, the 40 notches, the hidden and the moved field, and the stand-in for the time picker.
+
+5. **The report:** its status, the readings that changed, the size, _On a phone_ with the way that the owner used, and _What to try_ without the number of rows.
+
+**The implementer stops and returns to the architect if** a drawn frame has an empty middle, a fling can't go its way with a number that grows, the hook has to know a number, or a reading of `p1.ts` that held no longer does. The 12 notches at 315ms are no reason to stop: report them.
+
+**What the owner then tries,** on his phone first: a soft and a hard fling, the short last step to the number, a finger that stops a fling, and slow notches of his mouse. After that he goes on with the other stories. He has no number of rows to choose.
+
+**The time pickers' prototype (#939) has the same snapping.** It gets this with the element when it is built on it, and isn't repaired by itself.
+
 ## Required properties and their witnesses
 
 **A draft,** which the amendment after P1 fixes. Rows name no engine.
@@ -126,6 +188,8 @@ A timer's minutes are `min="0" max="59" loop`, and with `mindigits="2"` they are
 | S11 | **The size** (12). The three widths, a longer number, and the same width at each value of a list. A height and a width of the page's. The values above and below take a press in 48px | Spec rows and a browser row |
 | S12 | **The looks.** Each token in the eight states of the page, and the error | Spec rows |
 | S13 | **Reduced motion and forced colors.** The field's own scrolling and the growth of the value take no time. The field has an edge, and the typed one in `Highlight` (`repo:RD-123`, `repo:RD-148`) | Browser and spec rows, and the suites that list elements |
+| S14 | **A number is drawn by one element** (6). The size and the place of the number in the middle on each frame, from the input until a second after the rest, by a wheel, a key and a press, and after a page's write | Browser rows with real input. It fails if the rows are written again around the value |
+| S15 | **The way of a movement** (6, 11). A fling goes within one row of a scroll container without snapping, past the rows that are drawn at its start. Small steps of a wheel add up, a single small one goes one number, and each movement ends with a number in the middle and one `change` | Browser rows with real input, the fling with dispatched touches. It fails with `scroll-snap-type`, and if the field goes to its number at each `scrollend` |
 
 **Mutations for the implementer's report:** the placing at the first box removed (S3), `change` fired from each `scrollend` (S9), the value calculated by adding steps (S1), `overscroll-behavior` removed (S2), the prevented default of Escape removed (S7), and the refusal by the range of numbers alone (S6).
 

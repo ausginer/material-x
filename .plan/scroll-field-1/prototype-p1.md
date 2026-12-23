@@ -1,6 +1,6 @@
 # Prototype P1 of the scroll field — report
 
-**Status: built, and waits for the owner's evaluation.** It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1` from `77f3c8ca9`. The code is commit `3a63e5668`. It builds (a) of Q1 to Q5, which are the owner's answers.
+**Status: built, and it needs a repair before the owner goes on.** On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) says what replaces the snapping and the rows that are written again. So the readings of the scrolling below, and point 1 of the next list, hold for `3a63e5668` alone. It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1` from `77f3c8ca9`. The code is commit `3a63e5668`. It builds (a) of Q1 to Q5, which are the owner's answers.
 
 **No reading contradicts `RD-225`,** and none of the plan's stopping conditions was met.
 
@@ -15,7 +15,7 @@ aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6010 --ci
 
 The stories are under **Scroll field (prototype P1)**. When another Storybook has port 6010, this one takes the next free port and prints it. On 2026-12-22 a Storybook of the worktree `f` had 6010 for a time.
 
-**On a phone,** the two ways of the [time pickers' report](https://github.com/ausginer/material-x/blob/a8af367c1/.plan/time-pickers-1/prototype-p1.md#try-it) apply, with this port. **Neither was tried.**
+**On a phone,** the two ways of the [time pickers' report](https://github.com/ausginer/material-x/blob/a8af367c1/.plan/time-pickers-1/prototype-p1.md#try-it) apply, with this port. The implementer tried neither. On 2026-12-23 the owner reached the Storybook on his Android phone at `localhost:6006`.
 
 ## What to try and decide
 
