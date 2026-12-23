@@ -80,6 +80,26 @@ const CASES: ReadonlyArray<
     [],
   ],
   [
+    "the trait's method under the component's method with no body",
+    component(
+      "describe?(): string { return 'first'; }",
+      '',
+      'describe?(): string;',
+    ),
+    { describe: 'first' },
+    [],
+  ],
+  [
+    "the trait's static method under the component's with no body",
+    component(
+      "static make?(): string { return 'first'; }",
+      '',
+      'static make?(): string;',
+    ),
+    { make: 'first' },
+    [],
+  ],
+  [
     "the later trait's method",
     component(method('first'), method('second'), ''),
     { describe: 'second' },
@@ -130,6 +150,34 @@ const CASES: ReadonlyArray<
     ),
     { make: 'second' },
     [CONFLICT('make')],
+  ],
+];
+
+/**
+ * The component's field with no value over a trait's member. With
+ * `useDefineForClassFields` off, the field defines nothing.
+ */
+const NO_VALUE: ReadonlyArray<
+  readonly [name: string, source: string, answers: Answers]
+> = [
+  [
+    'method',
+    component(method('first'), '', 'describe!: () => string;'),
+    { describe: 'first' },
+  ],
+  [
+    'accessor pair',
+    component(pair('first'), '', 'label!: string;'),
+    { label: 'first' },
+  ],
+  [
+    'static method',
+    component(
+      "static make(): string { return 'first'; }",
+      '',
+      'static make: () => string;',
+    ),
+    { make: 'first' },
   ],
 ];
 
@@ -211,34 +259,72 @@ afterAll(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
+/** Builds `source` in the new directory `name`, and reads the built class. */
+async function buildAndRead(
+  build: Build,
+  name: string,
+  source: string,
+  compilerOptions?: Readonly<Record<string, unknown>>,
+): Promise<Readonly<{ answers: Answers; warnings: readonly string[] }>> {
+  const work = join(dir, name.replaceAll(/\W+/gu, '-'));
+  const warnings: string[] = [];
+  await mkdir(work);
+  await writeFile(join(work, 'foo.ts'), source);
+  if (compilerOptions) {
+    // Vite reads the nearest configuration to the module.
+    await writeFile(
+      join(work, 'tsconfig.json'),
+      JSON.stringify({ compilerOptions }),
+    );
+  }
+  await build(join(work, 'foo.ts'), join(work, 'out'), [
+    viteTraitsPlugin(),
+    collector(warnings),
+  ] as Plugin[]);
+  const [file] = await readdir(join(work, 'out'));
+  const { Foo } = (await import(
+    pathToFileURL(join(work, 'out', file!)).href
+  )) as { Foo: FooClass };
+  const foo = new Foo();
+  const { make } = Foo;
+
+  return {
+    answers: {
+      describe: foo.describe?.(),
+      label: foo.label,
+      make: typeof make === 'function' ? make() : make,
+    },
+    warnings,
+  };
+}
+
 describe.each(Object.entries(BUILDS))(
   'a shared key through %s',
   (host, build) => {
     it.each(CASES)(
       'should give %s',
       async (name, source, answers, expected) => {
-        const work = join(dir, `${host}-${name.replaceAll(/\W+/gu, '-')}`);
-        const warnings: string[] = [];
-        await mkdir(work);
-        await writeFile(join(work, 'foo.ts'), source);
-        await build(join(work, 'foo.ts'), join(work, 'out'), [
-          viteTraitsPlugin(),
-          collector(warnings),
-        ] as Plugin[]);
-        const [file] = await readdir(join(work, 'out'));
-        const { Foo } = (await import(
-          pathToFileURL(join(work, 'out', file!)).href
-        )) as { Foo: FooClass };
-        const foo = new Foo();
-        const { make } = Foo;
+        const built = await buildAndRead(build, `${host}-${name}`, source);
 
-        expect({
-          describe: foo.describe?.(),
-          label: foo.label,
-          make: typeof make === 'function' ? make() : make,
-        }).toEqual(answers);
-        expect(warnings).toEqual(expected);
+        expect(built.answers).toEqual(answers);
+        expect(built.warnings).toEqual(expected);
       },
     );
   },
 );
+
+describe("a component's field with no value through vite", () => {
+  it.each(NO_VALUE)(
+    "should give the trait's %s with useDefineForClassFields off",
+    async (name, source, answers) => {
+      const built = await buildAndRead(
+        BUILDS['vite']!,
+        `no-value-${name}`,
+        source,
+        { target: 'esnext', useDefineForClassFields: false },
+      );
+
+      expect(built).toEqual({ answers, warnings: [] });
+    },
+  );
+});

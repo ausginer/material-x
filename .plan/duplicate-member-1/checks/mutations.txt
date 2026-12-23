@@ -5,3 +5,13 @@ a trait's member is kept whoever supplied its key last: Tests  15 failed | 385 p
 a declare field counts as a definition: Tests  1 failed | 399 passed (400)
 a simple static doesn't take part: Tests  11 failed | 389 passed (400)
 a simple static that lost is emitted: Tests  3 failed | 397 passed (400)
+
+After the repair of fp-1, 412 rows:
+
+unmutated: 412 passed
+a method with no body counts as a definition: Tests 7 failed | 405 passed (412)
+a field with no value counts as a definition: Tests 4 failed | 408 passed (412)
+a declare field counts as a definition: Tests 1 failed | 411 passed (412)
+the component's own key no longer wins: Tests 7 failed | 405 passed (412)
+5d3a4c389's rules.ts: Tests 11 failed | 401 passed (412)
+main's rules.ts, lower.ts and plugin.ts, tests/shared-key.node.test.ts alone: Tests 17 failed | 19 passed (36)

@@ -891,6 +891,22 @@ describe('the conflict warning', () => {
     expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
   });
 
+  it.each([
+    ['a method with no body', '  describe?(): string;'],
+    ['a field with no value', '  describe!: () => string;'],
+    ['a declare field with a value', '  declare readonly describe = 1;'],
+  ])(
+    "should keep the trait's method under %s of the component",
+    async (_name, own) => {
+      const { code } = await run(
+        `${conflict}${component('typeof First, typeof Second', own)}`,
+      );
+      const body = code.slice(code.indexOf('export class Foo'));
+
+      expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
+    },
+  );
+
   it('should not import what only a left out method reads', async () => {
     const { code } = await run(
       `import { First } from './first.ts';\nimport { Second } from './second.ts';\n${component('typeof First, typeof Second')}`,

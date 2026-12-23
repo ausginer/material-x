@@ -72,7 +72,12 @@ export function componentLayer(consumer: Class): Readonly<{
   members: ReadonlyArray<Pick<MemberIR, 'key' | 'kind' | 'static'>>;
   /** Slot keys of every member and field. */
   declared: ReadonlySet<string>;
-  /** Those that exist at runtime: all but the `declare` fields. */
+  /**
+   * Those that the component defines at runtime whatever the host's settings:
+   * all but a method with no body, a `declare` field and a field with no value.
+   * `useDefineForClassFields` decides whether a field with no value defines its
+   * key, and only the host applies it.
+   */
   defined: ReadonlySet<string>;
 }> {
   const members: Array<Pick<MemberIR, 'key' | 'kind' | 'static'>> = [];
@@ -95,7 +100,11 @@ export function componentLayer(consumer: Class): Readonly<{
     }
     const slot = slotKey({ key, static: element.static });
     declared.add(slot);
-    if (element.type !== 'PropertyDefinition' || !element.declare) {
+    const mayBeTypesOnly =
+      (element.type === 'MethodDefinition' && !element.value.body) ||
+      (element.type === 'PropertyDefinition' &&
+        (element.value === null || element.declare));
+    if (!mayBeTypesOnly) {
       defined.add(slot);
     }
     if (element.type === 'MethodDefinition' && element.kind !== 'constructor') {
