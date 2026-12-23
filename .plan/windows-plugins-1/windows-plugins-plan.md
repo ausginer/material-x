@@ -98,6 +98,35 @@ In this order, each its own commit, each with its rows. All are pushed together 
 - **`RD-231`'s status** names the pull request, in a commit after it opens.
 - **The cost table of `RD-231`** gets the job's real duration, from its runs in `verify`.
 
+## Step 4 — the finding of the feature proof
+
+**Decided 2026-12-23 by the architect: this unit repairs `reviewer-1` of the [feature proof](../reviews/windows-plugins-1/feature-proof-claude.md), and #1003 doesn't.** #995's properties 2 and 4 state what has to hold, from its revision 3.
+
+**Why here.**
+
+- **The unit makes the fault reachable.** On `main` a list of an external package is an error, except for an `@ydinjs/` package. With this unit it is a silent second copy of the trait for every package. A unit doesn't merge with a silent fault that it adds, and the macros' release follows this one.
+- **#995 isn't met without it.** Its property 1 asks for the list, and its property 2 forbids the copy.
+- **It is small, and separate from #1003.** A [provisional change](probes/external-reach.diff.txt) of `hostLoader` alone repairs it in `tsdown`, `rolldown` and Vite's build ([probe](probes/external-reach.ts.txt), [readings](checks/external-reach.txt)). #1003 changes the links of every import that a copied member reads, on the dev server too, and is a medium unit.
+
+**What stays in #1003:** a trait that a package's list takes from a second package, and the imports that a copied member reads. Its text doesn't change. Its property 6 asks of those what #995's property 4 asks of the trait's own module.
+
+**Not adopted:**
+
+- **An error for every list of an external package,** as on `main`. #995's property 1 would lose its second witness, and the repair is small.
+- **To merge first and repair with #1003.** The silent copy would be on `main`, and could be in a release, for as long as that takes.
+
+**What the implementer does:**
+
+1. The repair and the rows of #995's properties 2 and 4, each red before it. The provisional change shows one way, and isn't the code to write.
+2. The built files of `material-x`, `core`, `drag` and `tproc` stay as they are, byte for byte.
+3. §2 of the [text for `trait-flattener-plugin.md`](trait-flattener-plugin-text.md) says also what property 4 gives, and its §5 names the new rows.
+
+**No Windows run is started for it.** The new rows run in `verify`'s `windows` job once the pull request opens. A failure there that needs a repair counts as the fourth of the 10 runs. The repair compares a path that Node gives with one that the host gives, so both need the host's form.
+
+**#1024 isn't waited for.** The two branches already conflict in `declarations.ts`, `plugin.ts`, `syntax.ts` and `tests/helpers.ts`, with or without this repair. The one that merges second merges `main`.
+
+**Then the reviewer rechecks this finding alone:** #995's properties 2 and 4, and the built files.
+
 ## Not in this unit
 
 - **Sources with CRLF line ends.** An author on Windows can have them, and the three plugins read them correctly, so this unit gets no work from them. That was read on Linux at `be900149d`, and #1012 has the report, `.plan/crlf-sources-1/crlf-sources-report.md`. The same reading found that the repository itself doesn't work in a clone in which git converts line ends. That is #1011, which #1012 repairs.
