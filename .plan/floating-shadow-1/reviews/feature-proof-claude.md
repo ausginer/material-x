@@ -76,3 +76,54 @@ The `baselines` pass read #985 at `d82f949db`, recorded from `d346803f8`. The tw
 | `floating-toolbar-rtl` | The mirrored toolbar, with the FAB at the left | Approved |
 
 In all four, the size is the same and every changed pixel is darker. The pass read them against `m3-spec/pages/components/toolbars.md` and its figures `specs-5`, `specs-6`, `specs-10`, `guidelines-4`, `guidelines-23` and `guidelines-39`. It only searched the pages of the icon buttons and the FAB, which are unchanged in the images.
+
+## Recheck at `54c4e3fe7`
+
+**Files were read at:** `54c4e3fe7` (`material-x/floating-shadow-1`, in slot m, clean), by a second reviewer session. **Diff reviewed:** `499ae1655..54c4e3fe7`, which is the architect's one commit and the merge of `main` at `be900149d`. **Contract:** #949 r2 and the plan with its amendment 2.
+
+**Verdict: both findings are answered, and the reasons hold. I found no defect in the component or in the tests.** One new finding of tier C is on a sentence of the plan. It doesn't hold the unit up.
+
+**Acceptance still waits for `verify`.** Its run on this head, [51310130625](https://github.com/ausginer/material-x/actions/runs/51310130625), was queued when I read it, and the four images fail until the owner merges #985.
+
+### The answers
+
+| Answer | Reading |
+| --- | --- |
+| `reviewer-1`: property 3 is for the rows that expect a visible layer | **Holds.** The plan and #949 r2 now ask for the same thing. I searched the tests for every reading of a `box-shadow`: each row that expects a visible layer from a pseudo-element uses the function. _Rejected_ is right about `mx-card`, `mx-menu` and `mx-list-item`. The new finding is on the list of the other rows. |
+| `reviewer-2`: a corrected comment and no larger frame | **Holds.** See below. |
+| The first proof was wrong that reading through the new function in `default-keywords.browser.test.ts` _"has no effect on what a row catches"_ | **He is right.** With the interactive card's boxes generated only under `:host([variant])`, the rows of `mx-button-card` and `mx-link-card` fail in the three engines. With that file of `55f1570bb`, they pass in the three. This corrects the last item of _The plan's scope_ above. |
+
+### The frame
+
+- **The fact is true.** The comparator counts a grey of 252 against white and doesn't count 253. In the standard, vibrant and right-to-left toolbars, the darkest channel outside the 16px frame is 253, and in the vertical one it is 255. With that part of the shadow removed, the comparator counts no pixel in any of the four.
+- **The reason holds.** I changed the shadow in 12 ways: a layer left out, the ambient layer moved, blurred, or made fainter, every layer 10% larger, and a fourth layer lower down. In each of the four toolbars, the comparator counts every change inside the 16px frame. The smallest changes give the same count in a frame of 40px. So a larger frame would catch none of these changes that the 16px frame misses, and it would change five images.
+- **The new comment is true** in each part: 5px, under the container, and less than the comparator counts.
+
+### The merge of `main`
+
+The merge commit's tree is the one that Git makes without a conflict. The merge changes no file of the toolbar, the FAB, the shared elevation sheet or their tests. It does change the interactive cards' core and their spec file, and those rows pass. After the merge, the only file outside `.plan/` that changes is `toolbar.visual.browser.test.ts`, by its comment.
+
+### The runs
+
+- **Local, Chromium, unmutated:** 1137 rows in 12 files pass, the affected files among them.
+- **CI, Firefox and WebKit:** pending on this head. Run [51300406388](https://github.com/ausginer/material-x/actions/runs/51300406388), on `499ae1655` merged into `main` at `c0c661a77`, passes in both, the affected files included. Its `chromium` job fails on the four images only. Between that tree and this head, only records, documentation and that comment change.
+- **Mutation repeated in the three engines:** the interactive card's boxes only under `:host([variant])`, with the new and the old test file. The remediation changes no other mechanism, so the first proof's mutations stand.
+- **Not run:** the visual rows locally, which are CI's.
+
+The readings are in [`checks/feature-proof-recheck.txt`](checks/feature-proof-recheck.txt), and the probe in [`probes/frame-cut.browser.test.ts.txt`](probes/frame-cut.browser.test.ts.txt) and [`probes/frame-cut-compare.ts.txt`](probes/frame-cut-compare.ts.txt).
+
+### Baselines
+
+#985 is still at `d82f949db`, the commit whose four images the first proof approved, and it merges into this head without a conflict. The remediation changes no image, so I launched no new pass.
+
+### Finding
+
+#### The plan's list of the rows that pass without the boxes isn't exact (C), `reviewer-3`, for the architect
+
+- **Current contract:** property 3 says _"A row that expects no visible layer passes without the boxes"_, and then _"These are the rows"_, with a list.
+- **What the tree has:**
+  - Four rows that expect no visible layer fail without the boxes: _"should draw mx-card's shadow"_ for the filled and the outlined `mx-button-card` and `mx-link-card`. They expect three transparent layers, and a box that isn't generated reads as `none`.
+  - The list leaves out the row of property 2, _"should draw no layer of its elevation with the documentation's rule for a toolbar without a shadow"_. It expects no layer, reads through the function, and passes with no boxes.
+- **Why it is a problem:** the list reads as complete, and the general sentence is too strong. Nothing is hidden by it: the four rows are stricter than the plan says, and property 2 has its own witness. #949 r2 says that such a row _"may pass"_, which is true.
+- **Evidence:** the run `P3-nocontent` in [`checks/feature-proof.txt`](checks/feature-proof.txt), and the rows, read.
+- **Required property:** the plan's sentence and list match the rows.
