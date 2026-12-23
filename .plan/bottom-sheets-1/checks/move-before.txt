@@ -1,0 +1,34 @@
+$ node .plan/bottom-sheets-1/probes/move-before.ts
+chromium 158.0.8127.18
+  page, modal: before: open, modal, 0 running, at 0.00; after: open, modal, 0 running, at 0.00; later: open, modal, 0 running, at 0.00
+  page, standard: before: open, 0 running, at 0.00; after: open, 0 running, at 0.00; later: open, 0 running, at 0.00
+  shadow, modal: before: open, modal, 0 running, at 0.00; after: open, modal, 0 running, at 0.00; later: open, modal, 0 running, at 0.00
+  shadow, standard: before: open, 0 running, at 0.00; after: open, 0 running, at 0.00; later: open, 0 running, at 0.00
+  layer, modal: before: open, modal, layer shown, 0 running, at 0.00; after: open, modal, layer shown, 0 running, at 0.00; later: open, modal, layer shown, 0 running, at 0.00
+  layer, standard: before: open, layer shown, 0 running, at 0.00; after: open, layer shown, 0 running, at 0.00; later: open, layer shown, 0 running, at 0.00
+  new, modal: before: open, modal, layer shown, 0 running, at 0.00; after: open, modal, layer shown, 1 running, at 1.00; later: open, modal, layer shown, 0 running, at 0.00
+  new, standard: before: open, layer shown, 0 running, at 0.00; after: open, layer shown, 1 running, at 1.00; later: open, layer shown, 0 running, at 0.00
+  closing, modal: before: closed, layer shown, 1 running, at 0.25; after: closed, layer shown, 1 running, at 0.25; later: closed, layer shown, 0 running, at 1.00
+  closing, standard: before: closed, layer shown, 1 running, at 0.25; after: closed, layer shown, 1 running, at 0.25; later: closed, layer shown, 0 running, at 1.00
+firefox 159.0
+  page, modal: before: open, modal, 0 running, at 0.00; after: open, modal, 0 running, at 0.00; later: open, modal, 0 running, at 0.00
+  page, standard: before: open, 0 running, at 0.00; after: open, 0 running, at 0.00; later: open, 0 running, at 0.00
+  shadow, modal: before: open, modal, 0 running, at 0.00; after: open, 1 running, at 0.00; later: open, 0 running, at 0.00
+  shadow, standard: before: open, 0 running, at 0.00; after: open, 1 running, at 0.00; later: open, 0 running, at 0.00
+  layer, modal: before: open, modal, layer shown, 0 running, at 0.00; after: open, layer hidden, 0 running, at -2.60; later: open, layer hidden, 0 running, at -2.60
+  layer, standard: before: open, layer shown, 0 running, at 0.00; after: open, layer hidden, 0 running, at -2.60; later: open, layer hidden, 0 running, at -2.60
+  new, modal: before: open, modal, layer shown, 0 running, at 0.00; after: open, layer hidden, 0 running, at -2.60; later: open, layer hidden, 0 running, at -2.60
+  new, standard: before: open, layer shown, 0 running, at 0.00; after: open, layer hidden, 0 running, at -2.60; later: open, layer hidden, 0 running, at -2.60
+  closing, modal: before: closed, layer shown, 1 running, at 0.21; after: closed, layer hidden, 0 running, at -2.60; later: closed, layer hidden, 0 running, at -2.60
+  closing, standard: before: closed, layer shown, 1 running, at 0.24; after: closed, layer hidden, 0 running, at -2.60; later: closed, layer hidden, 0 running, at -2.60
+webkit 27.2
+  page, modal: no moveBefore()
+  page, standard: no moveBefore()
+  shadow, modal: no moveBefore()
+  shadow, standard: no moveBefore()
+  layer, modal: no moveBefore()
+  layer, standard: no moveBefore()
+  new, modal: no moveBefore()
+  new, standard: no moveBefore()
+  closing, modal: no moveBefore()
+  closing, standard: no moveBefore()
