@@ -1,15 +1,30 @@
+const givenClicks = new WeakSet<Event>();
+
+/**
+ * Whether `giveClickToParent` dispatched the `click`. Such a `click` is a
+ * press's, although a script dispatched it, and nothing in the event says so.
+ */
+export function isGivenClick(event: Event): boolean {
+  return givenClicks.has(event);
+}
+
 /**
  * Gives the host's parent the `click` of a press that isn't the host's. The
- * browser's `click` is stopped and cancelled, and the parent gets one with the
- * same values. The host's capture listener for `click` calls it.
+ * `click` that the host got is stopped and cancelled, and the parent gets one
+ * with the same values. The host's capture listener for `click` calls it.
+ *
+ * A parent that reports its own activation as a `click` on itself asks
+ * `isGivenClick`, and gives such a `click` to its own parent in the same way.
  */
 export function giveClickToParent(host: HTMLElement, event: MouseEvent): void {
   event.stopImmediatePropagation();
   // An ancestor's own action, such as a `<summary>`'s, runs for a stopped
   // click too, and would run again for the parent's.
   event.preventDefault();
+  const click = new PointerEvent('click', event);
+  givenClicks.add(click);
   // A capture listener above the host may have removed it.
-  host.parentNode?.dispatchEvent(new PointerEvent('click', event));
+  host.parentNode?.dispatchEvent(click);
 }
 
 /**

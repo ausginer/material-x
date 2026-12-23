@@ -19,7 +19,10 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { giveClickToParent } from '../core/utils/usePressParts.ts';
+import {
+  giveClickToParent,
+  isGivenClick,
+} from '../core/utils/usePressParts.ts';
 import {
   type ListItemCoreTraits,
   useListItemCore,
@@ -76,12 +79,16 @@ export function useInteractiveListItemCore(
  * stopped and cancelled, and the item's parent gets one `click` with the same
  * values. A press on the space moves no focus.
  *
+ * An element in `actions` can give the item the `click` of a press across its
+ * own two buttons, as `mx-split-button` and `mx-input-chip` do. The item gives
+ * that `click` away in the same way (`repo:RD-227`).
+ *
  * A listener on the item hears a `click` that the item gives away only when the
  * page added it in the capture phase before the item's constructor ran, as it
  * can on an element that isn't upgraded yet.
  *
- * A `click` that no press made stays the item's: a script's, and the one that
- * the browser fires for the item's access key.
+ * A `click` that no press made stays the item's: a page's script's, and the one
+ * that the browser fires for the item's access key.
  */
 export function useInteractiveListItemBehavior(
   host: ListInteractiveItemCore,
@@ -119,7 +126,10 @@ export function useInteractiveListItemBehavior(
   host.addEventListener(
     'click',
     (event) => {
-      if (event.isTrusted && event.detail > 0 && isOnSpace(event)) {
+      if (
+        ((event.isTrusted && event.detail > 0) || isGivenClick(event)) &&
+        isOnSpace(event)
+      ) {
         giveClickToParent(host, event);
       }
     },
