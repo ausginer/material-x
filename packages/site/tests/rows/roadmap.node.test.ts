@@ -7,7 +7,8 @@
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import type { Browser, Page } from 'playwright';
+import type { Browser, BrowserContextOptions, Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import {
   COMPONENT_ELEMENTS,
@@ -16,6 +17,7 @@ import {
 import {
   readDeclaredElements,
   readStatuses,
+  STATUS_LABELS,
 } from '../../src/components/status.ts';
 import {
   joinRoadmap,
@@ -27,7 +29,7 @@ import {
 import { readComponents } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, launchBrowser, openPage } from '../support/site.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
 import {
   COMPARISON_TIMEOUT,
   compareWithUpgraded,
@@ -388,11 +390,12 @@ describe('RM6: every element is classified', () => {
 /** `/roadmap/` at `width`. */
 async function openRoadmap(
   width: number,
-  { javaScriptEnabled = true } = {},
+  { javaScriptEnabled = true, ...context }: BrowserContextOptions = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport: { width, height: 900 },
     javaScriptEnabled,
+    ...context,
   });
   await page.goto(`${server.url}roadmap/`);
 
@@ -441,6 +444,116 @@ describe('RM7: the map without colour', () => {
     }
   });
 });
+
+/** The count of pixels that differ in two drawings of one size. */
+function countDifferences(first: PNG, second: PNG): number {
+  let count = 0;
+
+  for (let at = 0; at < first.data.length; at += 4) {
+    if (
+      [at, at + 1, at + 2].some(
+        (channel) =>
+          Math.abs(first.data[channel]! - second.data[channel]!) > 32,
+      )
+    ) {
+      count += 1;
+    }
+  }
+
+  return count;
+}
+
+// Playwright emulates forced colours in Chromium and Firefox, not WebKit.
+describe.skipIf(ENGINE === 'webkit')(
+  '#1042: the glyphs in forced colours',
+  () => {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      const context = { colorScheme, forcedColors: 'active' } as const;
+
+      // One glyph in one place, because glyphs in different places are at
+      // different fractions of a pixel, so two equal ones differ too.
+      it(`should draw one glyph differently in each status in the ${colorScheme} scheme`, async () => {
+        const page = await openRoadmap(1280, context);
+
+        try {
+          const glyph = page.locator('.coverage-legend .glyph').first();
+          const drawings: Array<readonly [status: string, image: PNG]> = [];
+
+          await glyph.scrollIntoViewIfNeeded();
+
+          for (const status of Object.keys(STATUS_LABELS)) {
+            // oxlint-disable-next-line no-await-in-loop -- one status at a time
+            await glyph.evaluate((element, name) => {
+              (element as HTMLElement).dataset['status'] = name;
+            }, status);
+            // oxlint-disable-next-line no-await-in-loop -- one status at a time
+            drawings.push([status, PNG.sync.read(await glyph.screenshot())]);
+          }
+
+          // A screenshot can turn the emulation off.
+          await expect(
+            page.evaluate(() => matchMedia('(forced-colors: active)').matches),
+          ).resolves.toBe(true);
+          expect(drawings).toHaveLength(4);
+          expect(
+            drawings.flatMap(([status, image], index) =>
+              drawings
+                .slice(index + 1)
+                .filter(
+                  ([, other]) =>
+                    countDifferences(image, other) < image.data.length / 4 / 10,
+                )
+                .map(([other]) => `${status} as ${other}`),
+            ),
+          ).toEqual([]);
+        } finally {
+          await page.context().close();
+        }
+      });
+
+      it(`should keep the half fill of in progress and the dot of planned in the ${colorScheme} scheme`, async () => {
+        const page = await openRoadmap(1280, context);
+
+        try {
+          await expect(
+            page
+              .locator('.coverage-legend .glyph')
+              .evaluateAll((glyphs) =>
+                glyphs.map(
+                  (glyph) =>
+                    getComputedStyle(glyph).backgroundImage.split('(')[0],
+                ),
+              ),
+          ).resolves.toEqual([
+            'none',
+            'linear-gradient',
+            'radial-gradient',
+            'none',
+          ]);
+        } finally {
+          await page.context().close();
+        }
+      });
+
+      it(`should draw each glyph in the page's text colour in the ${colorScheme} scheme`, async () => {
+        const page = await openRoadmap(1280, context);
+
+        try {
+          const [text, ...glyphs] = await page.evaluate(() => [
+            getComputedStyle(document.body).color,
+            ...[...document.querySelectorAll('.coverage-legend .glyph')].map(
+              (glyph) => getComputedStyle(glyph).borderTopColor,
+            ),
+          ]);
+
+          expect(glyphs).toEqual([text, text, text, text]);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  },
+);
 
 describe('RM8: links before the script', () => {
   it('should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled', async () => {
