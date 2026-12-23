@@ -45,10 +45,11 @@ const HIDE_DELAY = 1500;
  * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
  * the anchor has a description of the page's: an `aria-describedby` attribute,
  * which setting `ariaDescribedByElements` also writes, with a list other than
- * the one that the tooltip gave it. An anchor that loses the attribute, by
- * whoever's list it was, has the elements again in a microtask. An anchor with
- * a description of its own, which `descriptionContext` holds, takes the
- * elements as a value instead, and the tooltip writes nothing on it.
+ * the one that the tooltip gave it. An anchor that loses the attribute, whether
+ * the list was the page's or the tooltip's, has the elements again in a
+ * microtask. An anchor with a description of its own, which
+ * `descriptionContext` holds, takes the elements as a value instead, and the
+ * tooltip writes nothing on it.
  *
  * The listeners are on the host, which the anchor's and the popover's events
  * reach, and on the popover.
@@ -168,6 +169,10 @@ export function useTooltipBehavior(
     anchor = next;
   };
 
+  // The tooltip observes its anchor because nothing else reports that the page
+  // has removed the anchor's description (`repo:RD-207` property 5,
+  // `repo:RD-155` property 14).
+  //
   // The tooltip's own list leaves the attribute on the anchor, so writing the
   // list doesn't run `describe` again.
   const anchorObserver = new MutationObserver(() => {
