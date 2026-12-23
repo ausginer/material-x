@@ -1,0 +1,270 @@
+# The links of a trait's names, for #1003. 2026-12-23, Vite 8.4.0-beta.1, rolldown 1.3.2, Playwright's Chromium.
+# [now] is the plugin's source at b12929e29. [var] is the same with trait-links.diff.txt.
+# Y1 to Y9 are trait-links.ts: a build of an application, then the dev server's first and next start, each in a page.
+# "dep" is version 1 in the project and version 2 in pkg. "strict" is a layout where the project can't reach dep.
+# "hi" is what the trait's method gives, "names" is its static, and "inst" is instanceof against the class that the page imports from pkg.
+# The lines that start with "lib" are a rolldown build of the same page, with the packages that the line names left external, run in Node.
+# The errors with "DepList" or "List isn't a tuple alias" and "trait Named can't be resolved" are #995's.
+
+## Y1 two versions, alias of dep, whose trait calls a relative helper [now]
+  build ok {"hi":"v1","names":["v2"],"inst":true} 
+  dev first: {"hi":"v1","names":["v2"],"inst":true} loads 1 errors [] | deps dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-DnxCPa2H
+     log: dependencies optimized: dep/helper.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v1","names":["v2"],"inst":true} loads 1 errors [] | deps dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-DnxCPa2H
+## Y2 as Y1, the helper is not exported [now]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 2 errors ["500 /component.ts"] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-tLka6lIH
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/dep (see exports field in <dir>/node_modules/dep/package.json)
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/named.js pkg named-tLka6lIH
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/dep (see exports field in <dir>/node_modules/dep/package.json)
+## Y3 two versions, listed by specifier [now]
+  build ok {"hi":"v1","names":["v1"],"inst":false} 
+  dev first: {"hi":"v1","names":["v1"],"inst":false} loads 2 errors [] | deps dep/helper.js dep/named.js pkg composition-B3rq3mUU
+     log: dependencies optimized: dep/helper.js, dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v1","names":["v1"],"inst":false} loads 1 errors [] | deps dep/helper.js dep/named.js pkg composition-B3rq3mUU
+## Y4 two versions, pkg own trait calls dep [now]
+  build ok {"hi":"v1","names":["Named"],"inst":true} 
+  dev first: {"hi":"v1","names":["Named"],"inst":true} loads 1 errors [] | deps dep pkg composition-B3rq3mUU
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v1","names":["Named"],"inst":true} loads 1 errors [] | deps dep pkg composition-B3rq3mUU
+## Y5 strict, listed by specifier [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "component.ts". Does the file exist?
+## Y6 strict, spread, helper not exported [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/helper.js" from "<dir>/component.ts".
+  dev first: undefined loads 2 errors ["500 /component.ts"] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js pkg named-BcyqbJxn
+     log: Internal server error: Failed to resolve import "dep/helper.js" from "component.ts". Does the file exist?
+     log: dependency optimized: mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js pkg named-BcyqbJxn
+     log: Internal server error: Failed to resolve import "dep/helper.js" from "component.ts". Does the file exist?
+## Y7 strict, pkg own trait calls dep [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "component.ts". Does the file exist?
+## Y8 one version, listed by specifier [now]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps dep/helper.js dep/named.js pkg named-D20efKeD
+     log: dependencies optimized: dep/helper.js, dep/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps dep/helper.js dep/named.js pkg named-D20efKeD
+## Y9 one version, own trait [now]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 2 errors [] | deps dep pkg dep-CZBY615M
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps dep pkg dep-CZBY615M
+lib Y1 both bundled [now] {"hi":"v1","names":["v2"],"inst":true}
+lib Y1 dep external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+lib Y1 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y1 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y2 both bundled [now] BUILD FAIL Build failed with 1 error: / [RESOLVE_ERROR] Could not resolve 'dep/helper.js' in component.ts /    ╭─[ component.ts:4:47 ]
+lib Y2 dep external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+lib Y2 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y2 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y3 both bundled [now] {"hi":"v1","names":["v1"],"inst":false}
+lib Y3 dep external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y3 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y3 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y4 both bundled [now] {"hi":"v1","names":["Named"],"inst":true}
+lib Y4 dep external [now] {"hi":"v1","names":["Named"],"inst":true}
+lib Y4 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y4 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y5 both bundled [now] RUN FAIL Cannot find package 'dep' imported from <dir>/out/main.js
+lib Y5 dep external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y5 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y5 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y6 both bundled [now] RUN FAIL Cannot find package 'dep' imported from <dir>/out/main.js
+lib Y6 dep external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+lib Y6 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y6 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y7 both bundled [now] RUN FAIL Cannot find package 'dep' imported from <dir>/out/main.js
+lib Y7 dep external [now] RUN FAIL Cannot find package 'dep' imported from <dir>/out/main.js
+lib Y7 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y7 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y8 both bundled [now] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 dep external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y8 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y8 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-list): List isn't a tuple alias that can be read
+lib Y9 both bundled [now] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 dep external [now] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 both external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+lib Y9 pkg external [now] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+
+## Y1 two versions, alias of dep, whose trait calls a relative helper [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## Y2 as Y1, the helper is not exported [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 2 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## Y3 two versions, listed by specifier [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/helper.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## Y4 two versions, pkg own trait calls dep [var]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg dep-DWOSPVPO
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/index.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg dep-DWOSPVPO
+## Y5 strict, listed by specifier [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 2 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js, mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## Y6 strict, spread, helper not exported [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js, mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/helper.js mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## Y7 strict, pkg own trait calls dep [var]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg dep-Kr_dozcq
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg dep-Kr_dozcq
+## Y8 one version, listed by specifier [var]
+  build ok {"hi":"v2","names":["v2"],"inst":true} 
+  dev first: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/helper.js, mxflat<dir>/node_modules/dep/named.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["v2"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/helper.js mxflat<dir>/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## Y9 one version, own trait [var]
+  build ok {"hi":"v2","names":["Named"],"inst":true} 
+  dev first: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg dep-huoM95RD
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/index.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":"v2","names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<dir>/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg dep-huoM95RD
+lib Y1 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y1 dep external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y1 both external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y1 pkg external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y2 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y2 dep external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y2 both external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y2 pkg external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y3 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y3 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): Named is imported from dep/named.js by <dir>/node_modules/pkg/index.js, which the component can't reach
+lib Y3 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): Named is imported from dep/named.js by <dir>/node_modules/pkg/index.js, which the component can't reach
+lib Y3 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): Named is imported from dep/named.js by <dir>/node_modules/pkg/index.js, which the component can't reach
+lib Y4 both bundled [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y4 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:12:10
+lib Y4 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:12:10
+lib Y4 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, which no package specifier reaches, at <dir>/node_modules/pkg/index.js:12:10
+lib Y5 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y5 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): Named is imported from dep/named.js by <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js, which the component can't reach
+lib Y5 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): Named is imported from dep/named.js by <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js, which the component can't reach
+lib Y5 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts:4:6 / RolldownError: trait-flattener (trait-unresolved): Named is imported from dep/named.js by <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js, which the component can't reach
+lib Y6 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y6 dep external [var] RUN FAIL Cannot find package 'dep' imported from <dir>/out/main.js
+lib Y6 both external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y6 pkg external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y7 both bundled [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y7 dep external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, which no package specifier reaches, at <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js:12:10
+lib Y7 both external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, which no package specifier reaches, at <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js:12:10
+lib Y7 pkg external [var] BUILD FAIL Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts / RolldownError: trait-flattener (trait-unresolved): Named reads help, imported from dep, which no package specifier reaches, at <dir>/node_modules/.store/pkg@1/node_modules/pkg/index.js:12:10
+lib Y8 both bundled [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 dep external [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 both external [var] {"hi":"v2","names":["v2"],"inst":true}
+lib Y8 pkg external [var] {"hi":"v2","names":["v2"],"inst":false}
+lib Y9 both bundled [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 dep external [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 both external [var] {"hi":"v2","names":["Named"],"inst":true}
+lib Y9 pkg external [var] {"hi":"v2","names":["Named"],"inst":true}
+
+### [var] with the cases of the other probes: X7 to X12 of trait-modules.ts, D1 to D4 of linked.ts, Q3 to Q10 of recheck.ts, R1 and R2 of repair.ts
+## X8 as X7, the alias lists the trait by its specifier [var]
+  build ok {"nested":2,"names":["v2"]} 
+  dev first: {"nested":2,"names":["v2"]} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, mxflat<core>/traits/composition.js, pkg
+  dev next: {"nested":2,"names":["v2"]} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## X11 a trait of the package calls a function of its dependency, two versions [var]
+  build ok {"copied":"v2"} 
+  dev first: {"copied":"v2","own":"v2"} loads 2 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/node_modules/dep/index.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"copied":"v2","own":"v2"} loads 1 errors [] | deps mxflat<dir>/node_modules/pkg/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg
+## X12 as X11, strict layout, one version [var]
+  build ok {"copied":"v2"} 
+  dev first: {"copied":"v2","own":"v2"} loads 2 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js, mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"copied":"v2","own":"v2"} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@2/node_modules/dep/index.js mxflat<core>/traits/composition.js pkg
+## X7 two versions of the package that holds the trait [var]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} 
+  dev first: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<dir>/node_modules/dep/named.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: dep, mxflat<dir>/node_modules/dep/named.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, mxflat<core>/traits/composition.js, pkg
+  dev next: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<dir>/node_modules/dep/named.js mxflat<dir>/node_modules/pkg/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## D1 strict layout, base over a dep of the package [var]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [var]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js, mxflat<core>/traits/composition.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [var]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js, mxflat<core>/traits/composition.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js mxflat<core>/traits/composition.js pkg
+## D4 the alias of an exported trait, component imported on a click [var]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js mxflat<core>/traits/composition.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js, mxflat<core>/traits/composition.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js mxflat<core>/traits/composition.js pkg
+## Q3 exclude names a dependency that the project cannot resolve, strict layout [var]
+  build ok {"hi":1,"names":["v1"]} 
+  dev first: {"hi":1,"names":["v1"]} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["v1"]} loads 1 errors [] | deps pkg
+## Q4 exclude names a dependency of which the package has its own version [var]
+  build ok {"hi":2,"names":["v2"],"inst":false} 
+  dev first: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":2,"names":["v2"],"inst":false} loads 1 errors [] | deps pkg
+## Q7 exclude names the dependency, whose index the page imports [var]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+## Q10 as Q7, the package imports a subpath of the excluded dependency [var]
+  build ok {"hi":1,"names":["v1"],"inst":true} 
+  dev first: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["v1"],"inst":true} loads 1 errors [] | deps pkg
+## R1 a package that exclude names, under a pre-bundled one [var]
+  build ok {"hi":1,"names":["d","Named"],"inst":true} 
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+## R2 as R1, with nothing excluded [var]
+  build ok {"hi":1,"names":["d","Named"],"inst":true} 
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 2 errors [] | deps dep/named.js mxflat<core>/traits/composition.js pkg
+     log: dependency optimized: mxflat<core>/traits/composition.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js mxflat<core>/traits/composition.js pkg
+
+### the plugin's tests with the source of [var]
+ Test Files  14 passed (14)
+      Tests  401 passed (401)
