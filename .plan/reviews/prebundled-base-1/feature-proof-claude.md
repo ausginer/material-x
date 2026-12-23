@@ -1,6 +1,50 @@
 # Feature proof of #988: a pre-bundled package's base and traits on the dev server (#966)
 
-**Verdict at `e6123f3cc`: the repair is accepted, and one new finding of tier B stands against a test of the unit.** The repair holds for `reviewer-1` to `reviewer-4`, on the first start and on the next. `reviewer-6` is a row that can fail with no fault in the plugin, so `verify` can fail for it. The first reading, at `dafb56ebb`, is [below](#the-first-reading-at-dafb56ebb).
+**Verdict at `b12929e29`: the last commit is accepted.** It repairs `reviewer-6` and `reviewer-7`. Two findings of tier B stand against rows of the unit's test file, `reviewer-8` and `reviewer-9`. Neither comes from this commit, and neither is a fault in the plugin. The unit's acceptance also waits for `verify` on this head.
+
+**Verdict at `e6123f3cc`:** the plugin's repair is accepted, for `reviewer-1` to `reviewer-4`, on the first start and on the next. The first reading, at `dafb56ebb`, is [below](#the-first-reading-at-dafb56ebb).
+
+## Recheck at `b12929e29`
+
+**Read at** `b12929e29`, against `e6123f3cc`, with Vite 8.4.0-beta.1. **Contract:** `reviewer-6` and `reviewer-7` below.
+
+**Scope.** The commit changes `tests/optimizer.node.test.ts` and the unit's record, and no source. This recheck read the wait against Vite's optimizer, ran the file under load before and after the change, and repeated the mutations ([readings](checks/recheck-b12929e29.txt)). The pages in Chromium weren't repeated, because the plugin is the one read at `e6123f3cc`.
+
+### The two findings that the commit answers
+
+| Finding | Tier | At `b12929e29` |
+| --- | --- | --- |
+| `reviewer-6`, a row can fail when it removes its project | B | **Repaired.** With six runs at once, `ENOTEMPTY` fails 8 of 240 runs of the old file and 0 of 240 of the new one. The old file leaves 20 projects behind and the new one leaves none. |
+| `reviewer-7`, no row reads a subpath of an excluded package | C | **Repaired.** With only the whole name taken, the new row alone fails. |
+
+**The cause that the report gives is right.** In Vite's source, closing the server cancels the optimizer's run and removes its temporary directory without awaiting the bundle. The 20 projects left behind hold only that directory, with `pkg.js` and its map. With the wait, no file appears in the 250 ms after a close, in 60 runs under load.
+
+**The wait can't hang a run.** It ends when Vite settles the entries that it is processing. Vite never settles them when the first bundle fails, as for a package with a syntax error. The row then ends at Vitest's timeout, and Vitest prints the optimizer's error. No row has such a package.
+
+**The wait hides no fault that was looked for.** The row's errors are read after the wait, so it can only add to them. Each mutation still fails its rows, and the source of `be900149d` fails 28 of the 31.
+
+### New findings
+
+#### reviewer-8 (B): the row on one instance can fail when the optimizer's copies are right
+
+- **Current behavior.** _"should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has"_, with `cacheDir` outside `node_modules`, sometimes fails with _"expected [Function Named] to be [Function Named]"_.
+- **Why it is a problem.** `verify` runs this row, so it can fail a pull request that has no fault. The message reads as a violation of #966's property 4, which the plugin doesn't violate here.
+- **Evidence.** It failed 1 of 240 runs of the old file under load. The row alone, repeated, fails 6 of 1,920 rounds with six runs at once and 3 of 1,920 with one run at a time. The file of `e6123f3cc` fails 10 of 1,920, so the commit doesn't cause it. Earlier readings missed it.
+- **Cause.** The row imports the two copies at the same time. In 16 of 16 projects saved from failures, plain Node gives one class for the same files. Importing one after the other fails 0 of 1,920 rounds, and so does the default `cacheDir`. That Vitest's module runner evaluates the shared file twice is inferred from these readings and from its source.
+- **Required property.** The row fails only when the optimizer's copies give two instances.
+
+#### reviewer-9 (B): a row can fail when its server starts
+
+- **Current behavior.** Any row that starts a dev server can fail with _"Port … is already in use"_. The unit's report states this as a limit.
+- **Why it is a problem.** The consequence is `reviewer-6`'s: `verify` can fail with no fault in the plugin.
+- **Evidence.** 5 of 540 runs of the file under load, 3 of them with the old file. The unit's record has 1 of 480. None of 25 runs of the whole suite, one at a time, failed so. Vite's source confirms the report's cause: for `port: 0` it finds a free port, releases it and then binds it.
+- **Required property.** A row's result doesn't depend on which ports other processes take.
+
+### Tests, mutations and engines
+
+- **Locally:** the plugin's 401 tests pass at `b12929e29`, unmutated, and the changed test file passes the format, lint and type checks.
+- **Repeated,** in Node, because the rows run no browser: `reviewer-7`'s mutation, seven of the implementer's eight, and a bundled file's import that isn't tracked. **Read from the implementer's record:** the eighth, in which the host resolves an import in a bundled file and still tracks it. No mutation was run in the three engines.
+- **CI:** `verify` run 51324466856 on `b12929e29` is in progress. Its `static`, `docs` and `measurements` jobs pass, and `chromium`, `firefox` and `webkit` are pending. The unit has no baselines proposal and changes no visual row.
 
 ## Recheck at `e6123f3cc`
 
