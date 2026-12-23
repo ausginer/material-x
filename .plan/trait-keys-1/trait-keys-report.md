@@ -32,6 +32,8 @@ No component of this repository changes: the built files of `@ydinjs/core` and `
 
 _(Accepted by the architect on 2026-12-23: #1002 r1 states the limit, and `repo:RD-26` property 5 with it. The build doesn't always fail over such a package: a static that its declarations give as a tuple passes ([readings](checks/unread-forms.txt)).)_
 
+_(Changed by the architect on 2026-12-23, on `fp-2` of the [feature proof](../reviews/trait-keys-1/feature-proof-claude.md): only the versioned condition is accepted. With `types` after `default`, a component builds on `main` and a tuple is refused, so "as before" below isn't true of it. #1002 r2 requires the form, and `repo:RD-26` property 5 says so.)_
+
 Property 1 says _every form that TypeScript's `bundler` resolution reads_. Two aren't read, and a component over such a package fails with `static-kind` as before, unless the `.d.ts` is beside the `.js`:
 
 - **`types` after `default`.** TypeScript goes on when `default` gives JavaScript with no declarations. The resolver stops there. `types` after `import` is read.

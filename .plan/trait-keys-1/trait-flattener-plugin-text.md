@@ -1,6 +1,6 @@
 # The text of `trait-flattener-plugin.md` for #1024 and #987
 
-**What this is.** The change of [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md) that this unit needs, for #992 r3, #993 r2, #994 r2 and #1002 r1, by the architect, 2026-12-23. It takes the place of the sentences in the [report](trait-keys-report.md#the-sentences-for-agentsdocstrait-flattener-pluginmd). It also has the sentences of this document that [#987's report](../duplicate-member-1/duplicate-member-report.md#sentences-that-no-longer-hold) lists, because they are in the same paragraphs.
+**What this is.** The change of [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md) that this unit needs, for #992 r3, #993 r3, #994 r2 and #1002 r2, by the architect, 2026-12-23. It takes the place of the sentences in the [report](trait-keys-report.md#the-sentences-for-agentsdocstrait-flattener-pluginmd). It also has the sentences of this document that [#987's report](../duplicate-member-1/duplicate-member-report.md#sentences-that-no-longer-hold) lists, because they are in the same paragraphs.
 
 It is for a pull request of project documents, after [#966's text](https://github.com/ausginer/material-x/blob/repo/prebundled-base-1/.plan/prebundled-base-1/trait-flattener-plugin-text.md), which changes other places. It is true once #1024 is on `main`. Written against `ed73d0c24`, where each old text below occurs once.
 
@@ -47,7 +47,7 @@ New:
 ```md
 the trait's TypeScript source, or, for a `.js`, its declarations. A field with no declared type, such as layer (b)'s generated `observedAttributes`, takes the kind of its literal value.
 
-**The declarations of a `.js` module** are the file that TypeScript's `bundler` resolution finds for the import that reaches the module, through rolldown's resolver. When it finds none, as for a relative import of a built module whose declarations are elsewhere, they are the file that it finds for a subpath that the package's `exports` maps to the module, and else the `.d.ts` beside it. Two forms of a manifest that TypeScript reads aren't read: a `types` condition after `default`, and a versioned one, such as `types@>=5`. A plain `types` beside a versioned one is read. When a package has no declarations that are read, the kind comes from the value in the `.js`, so a value whose kind can't be read is `static-kind`, and a static that the package declares as a tuple isn't refused when its value is an array.
+**The declarations of a `.js` module** are the file that TypeScript's `bundler` resolution finds for the import that reaches the module, as rolldown's resolver finds it. When it finds none, as for a relative import of a built module whose declarations are elsewhere, they are the file that it finds for a subpath that the package's `exports` maps to the module, and else the `.d.ts` beside it. A `types` condition is read also after `default`, when the file that `default` gives has no declarations. One form of a manifest that TypeScript reads isn't read: a versioned condition, such as `types@>=5`. A plain `types` beside it is read. When a package has no declarations that are read, the kind comes from the value in the `.js`, so a value whose kind can't be read is `static-kind`, and a static that the package declares as a tuple isn't refused when its value is an array.
 ```
 
 ## 4. The same section, the row of the simple kind
@@ -77,7 +77,7 @@ New:
 ```md
 The component's own array or object field is folded in last, and its declaration removed.
 
-**A static method, getter, setter or `accessor` field has no kind that merges.** When a trait supplies a key as an array or object static, and another trait, in either order, or the component has the key in one of these forms, the build fails with `static-kind-mismatch`. So a component of a trait with attributes writes its own `observedAttributes` as a static field, `static observedAttributes: readonly string[] = ['label']`, whose value merges with the trait's, and not as a static getter. A base's static getter isn't refused: its value is read and merged. A trait's static getter over an array of the base alone replaces it.
+**A static method, getter, setter or `accessor` field has no kind that merges.** When a trait supplies a key as an array or object static, and another trait, in either order, or the component has the key in one of these forms, the build fails with `static-kind-mismatch`. So a component of a trait with attributes writes its own `observedAttributes` as a static field, `static observedAttributes: readonly string[] = ['label']`, whose value merges with the trait's, and not as a static getter. The field holds only the component's own names: a getter that adds to `super.observedAttributes` is `static-kind-mismatch` too, and a field that reads it is `class-super-trait-member`. A base's static getter isn't refused: its value is read and merged. A trait's static getter over an array of the base alone replaces it.
 ```
 
 ## 6. _Layers keep their meaning_, the start of the first paragraph
@@ -152,7 +152,7 @@ is the first contributor, and the message names the base. |
 New:
 
 ```md
-is the first contributor, and the message names the base. Or a trait supplies the key as an array or object static, and another trait or the component has it as a static method, getter, setter or `accessor` field. The message names both sources and what each has. It is reported at the component's member when the component is one of them, and otherwise at the composition. |
+is the first contributor, and the message names the base. Or a trait supplies the key as an array or object static, and another trait or the component has it as a static method, getter, setter or `accessor` field. The message names both sources and what each has, and it is given whatever the component's member reads, `super` too. It is reported at the component's member when the component is one of them, and otherwise at the composition. |
 ```
 
 ## 11. The row of `component-field`, a new end
@@ -225,7 +225,7 @@ New:
 ## 16. The change record, a new last row, with the date on which it lands
 
 ```md
-| 2026-12-23 | Composition, The copy, Statics, Layers keep their meaning, Emitted component, Diagnostics, Plugin architecture, Verification | **Changed for `repo:RD-26`'s two amendments of 2026-12-23** (#967, #992, #993, #994, #1002). Each public key has one source in the flattened class, and a member that loses its key isn't copied; before, every trait's members were. A component's element that exists only in the types leaves the trait's member, a field with no value over a trait's key is `component-field`, and a static method or accessor beside a merged static is `static-kind-mismatch`. Before, the first two could remove the trait's value or fail a library build with a parse error, and the last lost a value with no message. A package's declarations are the file that TypeScript finds. Before, the plugin read one form of `exports` |
+| 2026-12-23 | Composition, The copy, Statics, Layers keep their meaning, Emitted component, Diagnostics, Plugin architecture, Verification | **Changed for `repo:RD-26`'s two amendments of 2026-12-23** (#967, #992, #993, #994, #1002). Each public key has one source in the flattened class, and a member that loses its key isn't copied; before, every trait's members were. A component's element that exists only in the types leaves the trait's member, a field with no value over a trait's key is `component-field`, and a static method or accessor beside a merged static is `static-kind-mismatch`. Before, the first two could remove the trait's value or fail a library build with a parse error, and the last lost a value with no message. A package's declarations are the file that TypeScript finds. Before, the plugin read `types` only beside `default` in one entry of `exports` |
 ```
 
 ## 17. Two other documents, for #987
