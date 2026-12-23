@@ -45,6 +45,8 @@ const cases: Record<string, any> = {
   'Y7 strict, pkg own trait calls dep': strict(pkgOwn, undefined, C.own),
   'Y8 one version, listed by specifier': same((d: string) => pkg(d, 'spec')),
   'Y9 one version, own trait': same(pkgOwn, C.own),
+  'Z1 one version, alias of dep, whose trait calls a relative helper': same((d: string) => pkg(d, 'spread')),
+  'Z2 as Z1, the helper is not exported': { files: { ...same((d: string) => pkg(d, 'spread')).files, 'node_modules/dep/package.json': pj('dep', NX, { version: '2.0.0' }) } },
 };
 const browser = await chromium.launch();
 for (const [n, k] of Object.entries(cases)) if (only.test(n)) await run(n, k, browser);
