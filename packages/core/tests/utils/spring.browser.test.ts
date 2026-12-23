@@ -1,8 +1,10 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { cdp, server } from 'vitest/browser';
 import {
   Spring,
   type SpringParameters,
   springTransition,
+  startTogether,
 } from '../../src/utils/spring.ts';
 
 /*
@@ -652,6 +654,227 @@ function stopsOf(easing: string): ReadonlyArray<readonly [number, number]> {
     ] as const;
   });
 }
+
+describe('#1030: Spring.animation', () => {
+  it('should be undefined before the first call', () => {
+    expect(createSpring(createElement(FAST_SPATIAL)).animation).toBeUndefined();
+  });
+
+  it.each([
+    ['to', (spring: Spring) => spring.to(1)],
+    ['set', (spring: Spring) => spring.set(0.5)],
+  ] as const)('should be the animation that %s made', (_, call) => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(0.2);
+    call(spring);
+
+    expect(spring.animation).toBe(animationOf(element));
+  });
+});
+
+describe('#1030: startTogether', () => {
+  type Run = (callback: () => void) => void;
+
+  const oneAfterAnother: Run = (callback) => {
+    callback();
+  };
+
+  // Each case prepares a spring and then moves it in the callback.
+  it.each<
+    readonly [
+      string,
+      prepare: (spring: Spring, element: Element) => void,
+      move: (spring: Spring) => void,
+    ]
+  >([
+    ['from rest', () => {}, (spring) => spring.to(1)],
+    [
+      'from a spring interrupted at 60 ms',
+      (spring, element) => {
+        spring.to(1);
+        valueAt(element, 60);
+      },
+      (spring) => spring.to(0),
+    ],
+    [
+      'for set and then to',
+      () => {},
+      (spring) => {
+        spring.set(1);
+        spring.to(0);
+      },
+    ],
+    [
+      'for two calls of to, the first with a velocity',
+      () => {},
+      (spring) => {
+        spring.to(0.5, 10);
+        spring.to(1);
+      },
+    ],
+    [
+      'for two calls of to on a spring interrupted at 60 ms',
+      (spring, element) => {
+        spring.to(1);
+        valueAt(element, 60);
+      },
+      (spring) => {
+        spring.to(0);
+        spring.to(1);
+      },
+    ],
+  ])(
+    'should give the values of calls one after another %s',
+    (_, prepare, move) => {
+      const valuesOf = (run: Run) => {
+        const element = createElement(FAST_SPATIAL);
+        const spring = createSpring(element);
+
+        prepare(spring, element);
+        run(() => {
+          move(spring);
+        });
+
+        return [0, 20, 60].map((ms) => valueAt(element, ms));
+      };
+
+      expect(valuesOf(startTogether)).toEqual(valuesOf(oneAfterAnother));
+    },
+  );
+
+  it('should start a spring that is set and then moved at the set value', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    startTogether(() => {
+      spring.set(1);
+      spring.to(0);
+    });
+
+    expect(valueAt(element, 0)).toBe(1);
+  });
+
+  it('should show the spring of one property that was called last', () => {
+    const element = createElement(FAST_SPATIAL);
+    const first = createSpring(element);
+    const second = createSpring(element);
+
+    startTogether(() => {
+      first.set(0.2);
+      second.set(0.4);
+      first.set(0.6);
+    });
+
+    expect(computedValue(element)).toBe(0.6);
+  });
+
+  it('should keep the value and the animation of a spring until the callback returns', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.set(0.3);
+    const replaced = spring.animation;
+    let inside: readonly unknown[] = [];
+
+    startTogether(() => {
+      spring.set(0.7);
+      inside = [computedValue(element), spring.animation === replaced];
+    });
+
+    expect(inside).toEqual([0.3, true]);
+    expect([computedValue(element), spring.animation === replaced]).toEqual([
+      0.7,
+      false,
+    ]);
+  });
+
+  it('should start the springs of an inner startTogether with the outer one', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    let inside: Animation | undefined;
+
+    startTogether(() => {
+      startTogether(() => {
+        spring.set(0.7);
+      });
+      inside = spring.animation;
+    });
+
+    expect(inside).toBeUndefined();
+    expect(computedValue(element)).toBe(0.7);
+  });
+
+  it('should start the springs that moved before the callback throws, and throw its error', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    const error = new Error('from the callback');
+    let thrown: unknown;
+
+    try {
+      startTogether(() => {
+        spring.set(0.7);
+        throw error;
+      });
+    } catch (e: unknown) {
+      thrown = e;
+    }
+
+    expect(thrown).toBe(error);
+    expect(computedValue(element)).toBe(0.7);
+  });
+
+  it('should leave a call after it to start at once', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    startTogether(() => {
+      spring.set(0.7);
+    });
+    spring.set(0.4);
+
+    expect(computedValue(element)).toBe(0.4);
+  });
+
+  // Only Chromium gives a count of the style updates. One after another, the
+  // 40 springs update the style 40 times. The first call can find the style up
+  // to date, and a frame between the two reads updates it too.
+  it.runIf(server.browser === 'chromium')(
+    'should update the style at most 5 times for 40 springs on 40 elements',
+    async () => {
+      const session = cdp();
+      const countUpdates = async () => {
+        const { metrics } = await session.send('Performance.getMetrics');
+
+        return metrics.find(({ name }) => name === 'RecalcStyleCount')!.value;
+      };
+      const elements = Array.from({ length: 40 }, () =>
+        createElement(FAST_SPATIAL),
+      );
+      const springs = elements.map(createSpring);
+
+      await session.send('Performance.enable');
+      await frame();
+      await frame();
+      const before = await countUpdates();
+
+      startTogether(() => {
+        for (const spring of springs) {
+          spring.to(1);
+        }
+      });
+
+      // The animations' frames update the style too, so none runs until the
+      // second read.
+      for (const element of elements) {
+        element.style.display = 'none';
+      }
+
+      expect((await countUpdates()) - before).toBeLessThanOrEqual(5);
+    },
+  );
+});
 
 describe('springTransition', () => {
   it.each([...EXPRESSIVE, ...STANDARD])(

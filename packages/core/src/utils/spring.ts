@@ -227,6 +227,12 @@ export function springTransition(
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 /**
+ * The springs that the running {@link startTogether} starts at its end, and how
+ * each starts, in the order of their latest calls. It is absent outside one.
+ */
+let waiting: Map<Spring, () => void> | undefined;
+
+/**
  * Moves a numeric CSS property of an element as a spring, with Web
  * Animations. A new target starts a spring from the value's current position
  * and velocity, so a gesture that changes its target mid-flight, such as a
@@ -237,9 +243,9 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * `currentTime` is the state: pausing or seeking it moves where the next spring
  * starts. Below 0, as a browser can give it in the first frame, the value is the
  * one that `to` started from, or the one that `set` was given. Each call
- * replaces the `Animation`, so read it from `getAnimations()` after the call to
- * pause or seek it. A later call cancels it, and its `finished` then rejects.
- * The class writes no attribute and no inline style.
+ * replaces the `Animation`, so read it from {@link Spring.animation} after the
+ * call to pause or seek it. A later call cancels it, and its `finished` then
+ * rejects. The class writes no attribute and no inline style.
  *
  * A call to `to` or `set` puts the value's animation above every animation of
  * the property made before the call, so the latest call wins. An animation of
@@ -254,6 +260,10 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * The spring's stiffness and damping are read from two custom properties of the
  * element, at each {@link Spring.to}, so the element is connected then. Under
  * `prefers-reduced-motion: reduce` the value moves to its target at once.
+ *
+ * That read makes the browser compute the style again when something changed it,
+ * as the start of another spring does. {@link startTogether} starts several
+ * springs with one such computation.
  *
  * Firefox doesn't update, at each frame, an animation whose element has no
  * box, such as a `display: contents` element: its descendants see the value
@@ -306,6 +316,18 @@ export class Spring {
   }
 
   /**
+   * The `Animation` that the latest call of {@link Spring.to} or
+   * {@link Spring.set} made, or `undefined` before the first call. Unlike
+   * `getAnimations()`, it doesn't make the browser compute the style.
+   *
+   * Await, pause or seek it, and change nothing else of it. The next call
+   * replaces it.
+   */
+  get animation(): Animation | undefined {
+    return this.#animation;
+  }
+
+  /**
    * Starts a spring towards `target` from the value's current position.
    *
    * @param target - The value to settle at.
@@ -319,11 +341,15 @@ export class Spring {
     }
 
     const style = getComputedStyle(this.#element);
-    const time = this.#animation?.currentTime as number;
+    // A spring that waits for the end of `startTogether` is at its own start,
+    // and its animation is still the replaced one.
+    const time = waiting?.has(this)
+      ? 0
+      : (this.#animation?.currentTime as number | undefined);
     let position = this.#target;
     let current = 0;
 
-    if (!this.#animation) {
+    if (time === undefined) {
       position = parseFloat(style.getPropertyValue(this.#property));
     } else if (this.#motion && time < this.#motion.duration) {
       const [displacement, speed] = this.#motion.at(
@@ -357,6 +383,25 @@ export class Spring {
   }
 
   #play(target: number, motion: SpringMotion | undefined): void {
+    this.#target = target;
+    this.#motion = motion;
+
+    if (waiting) {
+      // A spring that waits already moves to the end, because the latest call
+      // of a property is on top.
+      waiting.delete(this);
+      waiting.set(this, () => {
+        this.#start();
+      });
+    } else {
+      this.#start();
+    }
+  }
+
+  /** Replaces the animation with one of the latest call's target and motion. */
+  #start(): void {
+    const target = this.#target;
+    const motion = this.#motion;
     const duration = motion?.duration ?? 0;
     // The held value is both ends: a lone keyframe is the end, and the element's
     // own value is then the start, which shows before the animation starts.
@@ -391,8 +436,49 @@ export class Spring {
       this.#element.ownerDocument.timeline,
     );
     this.#animation.play();
+  }
+}
 
-    this.#target = target;
-    this.#motion = motion;
+/**
+ * Starts the springs that move in `callback` together, so the browser computes
+ * the style at most once for all of them. One after another, each
+ * {@link Spring.to} reads the style that the start of the spring before it has
+ * changed, and the browser computes it again.
+ *
+ * It calls `callback` once, at once, and covers every `to` and `set` of every
+ * {@link Spring} until `callback` returns, also in the functions that
+ * `callback` calls. The springs start before `startTogether` returns, with the
+ * values, the velocities and the order that the calls have one after another.
+ * Until then each property keeps the value that it had before, and
+ * {@link Spring.animation} is still the replaced one. So the first call of a
+ * `Spring` doesn't see a value that another `Spring` gets in the same
+ * `callback`.
+ *
+ * A `callback` that changes the style between two calls of `to` makes the
+ * browser compute it again.
+ *
+ * A `startTogether` in `callback` joins this one, which starts all the springs.
+ * When `callback` throws, the springs that it moved still start, and
+ * `startTogether` throws the error.
+ *
+ * @param callback - Moves the springs.
+ */
+export function startTogether(callback: () => void): void {
+  if (waiting) {
+    callback();
+    return;
+  }
+
+  const springs = new Map<Spring, () => void>();
+  waiting = springs;
+
+  try {
+    callback();
+  } finally {
+    waiting = undefined;
+
+    for (const start of springs.values()) {
+      start();
+    }
   }
 }
