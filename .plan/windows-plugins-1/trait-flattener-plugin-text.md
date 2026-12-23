@@ -14,7 +14,7 @@ Add:
 
 > **The loader takes each path from the host's resolver, and in the host's form.** Vite writes its ids with `/` on Windows too, and rolldown and tsdown write `\` there. The loader writes a path that Node gives it in the same form, so one file has one id: a trait that is reached in two ways is one trait, and a message names a file as the host does.
 >
-> **A package that the build leaves external is read from its installed files,** whatever its name is. The host gives no file for it, so the loader resolves the import as Node resolves an `import` in the module that has it. A trait, a trait list's alias and a base then come from the package's built JavaScript and its declarations, and the built component still imports the package by its name. A package that isn't installed is `trait-unresolved`.
+> **A package that the build leaves external is read from its installed files,** whatever its name is. The host gives no file for it, so the loader resolves the import as Node resolves an `import` in the module that has it. A trait, a trait list's alias and a base then come from the package's built JavaScript and its declarations, and the built component still imports the package by its name. That holds too for a trait that comes through one of the package's list aliases: the component imports the trait's module by the specifier that it uses itself, by the module's path in the package, or by a subpath that `exports` names in full, whichever gives that file from the component and is external in the build. When none does, the error is `trait-unresolved`, and it names the trait and its module. The trait's module is never copied into the component's build. A package that isn't installed is `trait-unresolved` too.
 
 ## 3. §The copy, after the paragraph that starts with _"The component must resolve those names the same way"_
 
@@ -34,7 +34,7 @@ Add:
 
 > - a component whose trait, base and trait list's alias are each in another file, and one with core's `Nameable`, in rolldown, tsdown, Vite's build and on its dev server; a trait that reads another module of the component's own package, linked by a relative path; and a trait's doc in a tsdown build's declarations (`tests/hosts.node.test.ts`);
 > - a global that a module names in a type annotation, as a key of a destructuring or in a default value, as a base and in a trait's member, and one that the component's module binds, refused, in rolldown and on the dev server (`tests/global-names.node.test.ts`);
-> - the traits, a trait list's alias and a base of an installed package that tsdown, rolldown and Vite's build leave external, run from the built file (`tests/external.node.test.ts`);
+> - the traits, a trait list's alias and a base of an installed package that tsdown, rolldown and Vite's build leave external, run from the built file, and a trait that comes through a list alias: in its trait's module, in another module, and where `exports` gives the trait's module another subpath, a pattern or no subpath, which is an error (`tests/external.node.test.ts`);
 
 After the list add:
 

@@ -582,4 +582,12 @@ export interface ModuleLoader {
    * module that the host serves from its own file.
    */
   bundledSpecifier(id: string): string | null;
+  /** Whether module `id` is of a package that the build leaves external. */
+  isExternal(id: string): boolean;
+  /**
+   * The specifier by which module `importer` imports module `id` of an external
+   * package from the package, so the build keeps the import. `null` when no
+   * specifier of the package does.
+   */
+  externalSpecifier(id: string, importer: string): Promise<string | null>;
 }

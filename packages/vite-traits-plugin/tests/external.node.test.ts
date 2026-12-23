@@ -47,13 +47,42 @@ export type Again = readonly [typeof Described];
 
 /** What a row reads of the class that the built library exports. */
 type Built = Readonly<{
+  dir: string;
   text: string;
   Component: (abstract new () => object) & { names?: readonly string[] };
   instance: { describe?(): string; listed?(): string };
 }>;
 
+/** What `exports` gives for the package's subpaths. */
+type Exports = Readonly<
+  Record<string, Readonly<{ types: string; import: string }>>
+>;
+
+const TRAITS = { types: './traits.d.ts', import: './traits.js' };
+const LISTED = { types: './lists.d.ts', import: './lists.js' };
+
+/** The package's modules, each exported by its path. */
+const BY_PATH: Exports = { './traits.js': TRAITS, './lists.js': LISTED };
+
+/** Builds the library with rolldown, which leaves `external` out. */
+async function rolldownBuild(
+  dir: string,
+  external: Array<RegExp | string>,
+): Promise<void> {
+  const bundle = await rolldown({
+    input: join(dir, 'component.ts'),
+    external,
+    plugins: viteTraitsPlugin(),
+    logLevel: 'silent',
+  });
+  await bundle.write({ dir: join(dir, 'out'), format: 'es' });
+  await bundle.close();
+}
+
 /** Builds `component.ts` of a library into its `out` directory. */
-const HOSTS: Readonly<Record<string, (dir: string) => Promise<unknown>>> = {
+type LibraryHost = (dir: string) => Promise<unknown>;
+
+const HOSTS: Readonly<Record<string, LibraryHost>> = {
   // Its default leaves a package of `dependencies` external.
   tsdown: async (dir) =>
     await tsdown({
@@ -68,15 +97,8 @@ const HOSTS: Readonly<Record<string, (dir: string) => Promise<unknown>>> = {
       plugins: viteTraitsPlugin(),
       logLevel: 'silent',
     }),
-  async rolldown(dir) {
-    const bundle = await rolldown({
-      input: join(dir, 'component.ts'),
-      external: LEFT_OUT,
-      plugins: viteTraitsPlugin(),
-      logLevel: 'silent',
-    });
-    await bundle.write({ dir: join(dir, 'out'), format: 'es' });
-    await bundle.close();
+  rolldown: async (dir) => {
+    await rolldownBuild(dir, LEFT_OUT);
   },
   Vite: async (dir) =>
     await vite({
@@ -107,8 +129,12 @@ afterAll(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-/** A library with the package installed. */
-async function library(component: string): Promise<string> {
+/** A library with the package installed. `files` are more files of it. */
+async function library(
+  component: string,
+  exports: Exports = BY_PATH,
+  files: Readonly<Record<string, string>> = {},
+): Promise<string> {
   const dir = await project(root, {
     'package.json': JSON.stringify({
       name: 'library',
@@ -123,11 +149,10 @@ async function library(component: string): Promise<string> {
       name: PACKAGE,
       version: '1.0.0',
       type: 'module',
-      exports: {
-        './traits.js': { types: './traits.d.ts', import: './traits.js' },
-        './lists.js': { types: './lists.d.ts', import: './lists.js' },
-      },
+      exports,
+      imports: { '#described': './traits.js' },
     }),
+    ...files,
   });
   await tsdown({
     config: false,
@@ -147,23 +172,52 @@ async function library(component: string): Promise<string> {
   return dir;
 }
 
+/** Builds the component of a library, and reads the class that it exports. */
+async function builtBy(host: LibraryHost, dir: string): Promise<Built> {
+  await host(dir);
+  const file = join(dir, 'out/component.js');
+  const { Component } = (await import(pathToFileURL(file).href)) as {
+    Component: new () => Built['instance'];
+  };
+
+  return {
+    dir,
+    text: await readFile(file, 'utf8'),
+    Component,
+    instance: new Component(),
+  };
+}
+
+/** A component that composes list `name` of the package's `module`. */
+function overList(name: string, module: string): string {
+  return `import type { ${name} } from '${PACKAGE}/${module}';
+class Base {}
+const B: Composed<typeof Base, ${name}> = compose(Base);
+export class Component extends B {}
+`;
+}
+
+/** Expects the class to have the package's own trait, and no copy of it. */
+async function expectNoCopy({ dir, text, instance }: Built): Promise<void> {
+  const { Described } = (await import(
+    pathToFileURL(join(dir, 'node_modules', PACKAGE, 'traits.js')).href
+  )) as { Described: abstract new () => object };
+
+  expect(text).not.toContain('Symbol("Described")');
+  expect(instance).toBeInstanceOf(Described);
+}
+
+/** Expects the package's own trait, imported from its `subpath`. */
+async function expectImported(built: Built, subpath: string): Promise<void> {
+  expect(built.text).toContain(`from "${PACKAGE}/${subpath}"`);
+  await expectNoCopy(built);
+}
+
 describe.each(Object.entries(HOSTS))(
   'an installed package that a build with %s leaves external (#995)',
   (_, host) => {
-    const build = async (component: string): Promise<Built> => {
-      const dir = await library(component);
-      await host(dir);
-      const file = join(dir, 'out/component.js');
-      const { Component } = (await import(pathToFileURL(file).href)) as {
-        Component: new () => Built['instance'];
-      };
-
-      return {
-        text: await readFile(file, 'utf8'),
-        Component,
-        instance: new Component(),
-      };
-    };
+    const build = async (...args: Parameters<typeof library>): Promise<Built> =>
+      await builtBy(host, await library(...args));
 
     it('should give a component the method and the static of its trait', async () => {
       const { Component, instance } =
@@ -240,5 +294,93 @@ export class Component extends B {}
 
       await expect(built).rejects.toThrow('trait-unresolved');
     });
+
+    it("should be imported by its name for a trait of a list in the trait's module", async () => {
+      const built = await build(overList('List', 'traits.js'));
+
+      await expectImported(built, 'traits.js');
+    });
+
+    it('should be imported by its name for a trait of a list in another module', async () => {
+      const built = await build(overList('Again', 'lists.js'));
+
+      await expectImported(built, 'traits.js');
+    });
+
+    it("should be imported by the subpath that exports gives a listed trait's module", async () => {
+      const built = await build(overList('Again', 'lists.js'), {
+        './lists.js': LISTED,
+        './described': TRAITS,
+      });
+
+      await expectImported(built, 'described');
+    });
+
+    it("should be imported by the path of a listed trait's module that a pattern of exports has", async () => {
+      const built = await build(overList('Again', 'lists.js'), {
+        './*.js': { types: './*.d.ts', import: './*.js' },
+      });
+
+      await expectImported(built, 'traits.js');
+    });
+
+    it("should be imported by the component's own specifier for a list in its trait's module", async () => {
+      const built = await build(overList('List', 'by/traits.js'), {
+        './by/*.js': { types: './*.d.ts', import: './*.js' },
+      });
+
+      await expectImported(built, 'by/traits.js');
+    });
+
+    it('should be imported by its name for a listed trait that its own import map names', async () => {
+      const built = await build(
+        overList('Mapped', 'mapped.js'),
+        {
+          ...BY_PATH,
+          './mapped.js': { types: './mapped.d.ts', import: './mapped.js' },
+        },
+        {
+          [`node_modules/${PACKAGE}/mapped.js`]: 'export {};\n',
+          [`node_modules/${PACKAGE}/mapped.d.ts`]: `import type { Described } from '#described';
+export type Mapped = readonly [typeof Described];
+`,
+        },
+      );
+
+      await expectImported(built, 'traits.js');
+    });
+
+    it("should fail with trait-unresolved for a listed trait whose module exports doesn't name", async () => {
+      const built = build(overList('Again', 'lists.js'), {
+        './lists.js': LISTED,
+      });
+
+      await expect(built).rejects.toThrow(
+        /trait-unresolved\).*Described.*published[\\/]traits\.js/u,
+      );
+    });
   },
 );
+
+describe('a package that a build leaves external in part (#995)', () => {
+  it("should fail with trait-unresolved for a listed trait whose module the build doesn't leave out", async () => {
+    const dir = await library(overList('Again', 'lists.js'));
+    const built = rolldownBuild(dir, [...EXTERNAL, `${PACKAGE}/lists.js`]);
+
+    await expect(built).rejects.toThrow(
+      /trait-unresolved\).*Described.*published[\\/]traits\.js/u,
+    );
+  });
+
+  // Rolldown writes such a file's own path for every import of it.
+  it("should hold no copy of a listed trait's module when the build leaves out the files of packages", async () => {
+    const built = await builtBy(
+      async (dir) => {
+        await rolldownBuild(dir, [...EXTERNAL, /[\\/]node_modules[\\/]/u]);
+      },
+      await library(overList('Again', 'lists.js')),
+    );
+
+    await expectNoCopy(built);
+  });
+});
