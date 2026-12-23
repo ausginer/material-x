@@ -6,7 +6,7 @@
 
 **Lens:** feature proof.
 
-**#1007 r1 was rechecked at `0b1c5412e`,** and [its section](#recheck-at-0b1c5412e) has the present verdict. The sections before it describe `87e4dad69`.
+**#1007 r2 was rechecked at `4fc86674f`,** and [its section](#recheck-at-4fc86674f) has the present verdict. [The section on r1](#recheck-at-0b1c5412e) describes `0b1c5412e`, and the sections before it `87e4dad69`.
 
 **Verdict: not accepted at `87e4dad69` until the architect decides feature-1.** The six witnesses and the three properties of #1007 hold in Chromium, Firefox and WebKit, and no order of writes that I tried makes the tooltip's memory wrong about who wrote last. But in WebKit, a button that the page takes out of a tooltip can now keep its text, which it doesn't at `9f932ee32`. The memory follows #1007's property 1 there, and the result is against `RD-155` property 7.
 
@@ -216,3 +216,69 @@ Apart from recheck-1 and property 12's limit, no such write is missed or counts 
 - **An empty list,** in one task with a removal or a move into the second tooltip: it stays empty.
 - **Null,** in one task with a new text or a move out: the button has the new text, or none.
 - **A new text that the page also names itself,** in one task: the list is the page's, because its elements changed.
+
+## Recheck at `4fc86674f`
+
+**Files were read at:** `4fc86674f`, the head of PR #1013, in slot h. **Change reviewed:** `69d4c7803` and `4fc86674f`, against `32b80cae3`, for the repair of recheck-1 and recheck-2 alone.
+
+**Governing records:** #1007 r2, and [`repo:RD-155`](../../decisions/RD-155.md) properties 7 and 12 with the fifteenth amendment, at `32b80cae3`. The implementer's [report](../../tooltip-own-list-1/tooltip-own-list-report.md#the-repair-of-r2).
+
+**Verdict: accepted at `4fc86674f`, with no finding.** Recheck-1 and recheck-2 are repaired, and the thirteen witnesses hold in Chromium, Firefox and WebKit. `verify` run `51344893307` passed on this head, and `rich-tooltip` and `tooltip-description` pass in its `chromium`, `firefox` and `webkit` jobs.
+
+### What was run
+
+One engine at a time, while other sessions used the container:
+
+- **Unmutated in Chromium:** `tests/tooltip` with its spec rows, `split-button.browser.test.ts` and `axe.browser.test.ts`: 558 pass and 2 are skipped.
+- **`rich-tooltip` and `tooltip-description`:** 140 pass in Chromium, and 104 pass and 36 are skipped in each of the other two.
+- **Eleven mutations in the three engines** ([readings](checks/named-ids-mutations.txt)).
+- **The architect's two probes and my probe of 42 sequences,** in the three engines. Each line is the one that the architect recorded for his form. In mine, nine sequences changed from `0b1c5412e`, and all nine write a value.
+- **A new probe of 13 sequences that write a value,** in one task with a move, a new text or another write. It reads a native button and an `mx-button`, in both tooltips. The three engines read the same ([probe](probes/value-writes.browser.test.ts.txt), [readings](checks/value-writes.txt)).
+
+**Not covered:** Safari itself, a screen reader, and the sizes, which are the implementer's. The text field's and the select's rows are read from the implementer's record and CI. No baselines proposal is recorded, and the unit changes no visual row.
+
+### The contract
+
+| Part of #1007 r2 | Reading |
+| --- | --- |
+| Witnesses 1 to 10, and the fifth row of r1 | Hold in the three engines |
+| Witnesses 11 and 12, a value in the attribute | Hold, and fail without the check of the value in the three engines |
+| Witness 13, the order | Holds, and fails when the elements are compared without their order, in the three engines |
+| Property 1, by `RD-155` property 7 | Holds |
+| Property 4, the text of `tooltip.mdx` | Holds. It is in the list on accessibility, after the example that names both descriptions |
+
+The fifteenth amendment has its status sentence.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| No check of the value, as at `0b1c5412e` | 2 | 2 | 2 |
+| The elements compared without their order | 1 | 1 | 1 |
+| The check of the value without the comparison | 4 | 4 | 4 |
+| The attribute's presence in place of its value | 3 | 3 | 4 |
+| A record that `describe` takes always ends the ownership | 1 | 1 | 1 |
+| A record that the callback gets always ends it | 2 | 2 | 3 |
+| The callback doesn't check the write | 7 | 7 | 7 |
+| The comparison without the lengths | 2 | 2 | 2 |
+| The comparison without the elements | 2 | 2 | 2 |
+| `describe` takes no records before it writes | 1 | 1 | 1 |
+| The observer stays on a former anchor | 1 | 1 | 1 |
+
+The numbers are failed rows, and all eleven were repeated in the three engines. The first two are also the implementer's, with his numbers in Chromium. The row that differs in WebKit is witness 9's. The comparison without the lengths failed four rows at `0b1c5412e`. Two of them write a value, which the new check now holds. The four mutations that r1's section reads from the implementer's record weren't repeated, because the new condition isn't in their code.
+
+**The new condition breaks none of witnesses 1 to 10.** The tooltip's own write leaves the attribute empty, so the condition is true only after a write of the page's. The rows for the same elements and for WebKit's empty attribute fail when the condition reads the attribute's presence, and pass as it is.
+
+### The attribute that stays on a button that leaves
+
+**It is what the contract asks for.** Witness 12 requires `help` on the button outside. Property 7 makes an `aria-describedby` with a value the page's, also when it finds the tooltip's text alone, and says that the tooltip doesn't set or clear a description of the page's. The decision's reasons say it in words: the page's ids _"stay on an anchor that leaves"_.
+
+What follows from it, in the three engines:
+
+- **Outside the tooltip,** the button still has the tooltip's text as its description, while an element with that id is in the document.
+- **In a second tooltip,** it keeps the first one's text, and the second adds nothing. When the page removes the attribute there, the button has the second tooltip's text, and has no description after it leaves.
+- **A button on which the page wrote nothing** loses the list when it leaves, as before.
+
+The first paragraph of #1007 r2 says that a button has the text of the tooltip that it is in, _"and none outside a tooltip"_. That doesn't hold for such a button. The paragraph is the issue's description and not a required property, so this is for the architect who closes #1007, and not a finding.
+
+### The sentences in `tooltip.mdx`
+
+**They say what the code does in the three engines.** An element that is named by its id describes the anchor once it is there. A list with the tooltip's text that is set earlier leaves the later element out, also after the element comes. A list that is set once each element is in the document has both. `rich-tooltip.mdx` doesn't have the sentences, and the contract doesn't ask for them there.
