@@ -4,7 +4,7 @@ By the implementer, on the coordinator's task for #682, by the steps of the [pla
 
 ## Step 1: `Drag.timeStamp`
 
-**Status: implemented, and not finished. One row of drag fails, and it contradicts [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) property 2.** An architect decides between the options [below](#the-contradiction).
+**Status: implemented.** The implementation contradicted [`drag:DRD-83`](../../packages/drag/.plan/decisions/DRD-83.md) property 2, and `DRD-83` was amended twice on 2026-12-23 ([below](#the-contradiction)).
 
 **What there is.** The session writes `timeStamp` beside `x` and `y`: at the press or the key, at each move and at the release. `draggable`'s documentation, the package's `README.md` and the [contract](../../packages/drag/.plan/contract.md) state the field and which hook a sample reaches. The two injections of `bench/compare.ts` that find the session's writes by their text have the new line.
 
@@ -33,11 +33,20 @@ By the implementer, on the coordinator's task for #682, by the steps of the [pla
 | sortable + xy               |   6707 |  6732 |
 | complete                    |   7644 |  7649 |
 
-**Checks,** in Chromium: drag's whole suite has 1380 rows passing, 1 skipped and 1 failing, the one below. `tests/list/sortable-list.browser.test.ts` and `sortable-list-item-order.browser.test.ts` of material-x pass on the rebuilt drag, 242 rows. Format, lint and typecheck pass on drag's changed files, and material-x typechecks. No other engine ran.
+**Checks,** in Chromium, before the amendments: drag's whole suite had 1380 rows passing, 1 skipped and 1 failing, the one below, which passes since. After the amendments only `tests/hot-path.browser.test.ts` changed and ran: its 9 rows pass. `tests/list/sortable-list.browser.test.ts` and `sortable-list-item-order.browser.test.ts` of material-x pass on the rebuilt drag, 242 rows. Format, lint and typecheck pass on drag's changed files, and material-x typechecks. No other engine ran.
 
 ### The contradiction
 
-`DRD-83` property 2 says of the field: _"It is a number, so a sample allocates nothing more."_ `DRI-17` says that the kernel allocates nothing per pointer sample. The row _should allocate per sample only the CSS string a lifted write needs_, in `tests/hot-path.browser.test.ts`, fails with the field. It reads the bytes that the kernel allocates per move, and its limit is 16.
+**Resolved.** The architect amended `DRI-17`, which now doesn't count the numbers that the kernel reads from an event. The owner kept the row's limit of 16, with a whole-number time in the row. The row rounds `Event.prototype`'s `timeStamp` until the test ends, and its comment says why the time and the moves are whole. My readings of the row, in the whole file, in Chromium:
+
+| `#move` | Bytes per move, one figure per run | Row |
+| --- | --- | --- |
+| as it is | 6.8, 3.3, 4.5 | passes |
+| also stores `{ x: this.#phase }` on the `Drag` | 35.5, 32.6, 35.6 | fails, 3 of 3 |
+
+The three passing figures were read with the limit set to 0 for the run. The rest of this section is what the report said before the amendments.
+
+`DRD-83` property 2 said of the field: _"It is a number, so a sample allocates nothing more."_ `DRI-17` says that the kernel allocates nothing per pointer sample. The row _should allocate per sample only the CSS string a lifted write needs_, in `tests/hot-path.browser.test.ts`, fails with the field. It reads the bytes that the kernel allocates per move, and its limit is 16.
 
 | Kernel | Bytes per move, one figure per run | Row |
 | --- | --- | --- |
@@ -111,5 +120,4 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 ## What is left
 
-- **Step 1** waits for the decision on [the contradiction](#the-contradiction).
 - **Step 3** rebuilds the prototype's element on the layer. The element still has P1's code.
