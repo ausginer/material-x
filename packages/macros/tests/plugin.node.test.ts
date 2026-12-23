@@ -1,5 +1,5 @@
 import { readFile, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { decodedMappings, TraceMap } from '@jridgewell/trace-mapping';
 import { parseSync } from 'oxc-parser';
@@ -692,7 +692,9 @@ export class A {
         await server.transformRequest('/main.ts');
         const { file } =
           server.environments.client.depsOptimizer!.metadata.optimized['lib']!;
-        const code = (await server.transformRequest(`/@fs${file}`))?.code ?? '';
+        // Vite's address of a file starts with `/@fs/` before a drive too.
+        const url = posix.join('/@fs/', file);
+        const code = (await server.transformRequest(url))?.code ?? '';
 
         // The copy on disk imports `dec` from the shared chunk.
         const copy = await readFile(file, 'utf8');

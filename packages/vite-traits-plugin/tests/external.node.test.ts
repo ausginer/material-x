@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rolldown } from 'rolldown';
 import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { viteTraitsPlugin } from '../src/plugin.ts';
 import { FIXTURES } from './helpers.ts';
@@ -13,6 +14,8 @@ import { COMPOSITION, EXTERNAL, project } from './hosts.ts';
  * which its build leaves external (#995).
  */
 const PACKAGE = 'published';
+/** What the builds with no `dependencies` of their own to read leave out. */
+const LEFT_OUT = [...EXTERNAL, new RegExp(`^${PACKAGE}/`, 'u')];
 const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
 
 /** The package's source, which is built as its author builds it. */
@@ -35,6 +38,11 @@ export type List = readonly [typeof Described, typeof Listed];
 export class Base {
   static readonly names: readonly string[] = ['base'];
 }
+`;
+
+/** A module of the package that reaches one of the traits by a relative path. */
+const LISTS = `import type { Described } from './traits.ts';
+export type Again = readonly [typeof Described];
 `;
 
 /** What a row reads of the class that the built library exports. */
@@ -63,13 +71,30 @@ const HOSTS: Readonly<Record<string, (dir: string) => Promise<unknown>>> = {
   async rolldown(dir) {
     const bundle = await rolldown({
       input: join(dir, 'component.ts'),
-      external: [...EXTERNAL, new RegExp(`^${PACKAGE}`, 'u')],
+      external: LEFT_OUT,
       plugins: viteTraitsPlugin(),
       logLevel: 'silent',
     });
     await bundle.write({ dir: join(dir, 'out'), format: 'es' });
     await bundle.close();
   },
+  Vite: async (dir) =>
+    await vite({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: viteTraitsPlugin(),
+      build: {
+        outDir: join(dir, 'out'),
+        minify: false,
+        lib: {
+          entry: join(dir, 'component.ts'),
+          formats: ['es'],
+          fileName: 'component',
+        },
+        rolldownOptions: { external: LEFT_OUT },
+      },
+    }),
 };
 
 let root: string;
@@ -92,20 +117,22 @@ async function library(component: string): Promise<string> {
       dependencies: { [PACKAGE]: '1.0.0', '@ydinjs/core': '1.0.0' },
     }),
     'component.ts': `import { bound, compose, trait, type Bound, type Composed } from '${COMPOSITION}';\n${component}`,
-    'published.ts': PUBLISHED,
+    'traits.ts': PUBLISHED,
+    'lists.ts': LISTS,
     [`node_modules/${PACKAGE}/package.json`]: JSON.stringify({
       name: PACKAGE,
       version: '1.0.0',
       type: 'module',
       exports: {
         './traits.js': { types: './traits.d.ts', import: './traits.js' },
+        './lists.js': { types: './lists.d.ts', import: './lists.js' },
       },
     }),
   });
   await tsdown({
     config: false,
     cwd: dir,
-    entry: { traits: join(dir, 'published.ts') },
+    entry: [join(dir, 'traits.ts'), join(dir, 'lists.ts')],
     outDir: join(dir, 'node_modules', PACKAGE),
     clean: false,
     format: 'esm',
@@ -189,6 +216,18 @@ export class Component extends B {}
 `);
 
       expect(Component.names).toEqual(['base', 'own']);
+    });
+
+    it('should give a component once a trait that another module of the package lists too', async () => {
+      const { Component } =
+        await build(`import type { Described } from '${PACKAGE}/traits.js';
+import type { Again } from '${PACKAGE}/lists.js';
+class Base {}
+const B: Composed<typeof Base, [typeof Described, ...Again]> = compose(Base);
+export class Component extends B {}
+`);
+
+      expect(Component.names).toEqual(['described']);
     });
 
     it("should fail with trait-unresolved when it isn't installed", async () => {
