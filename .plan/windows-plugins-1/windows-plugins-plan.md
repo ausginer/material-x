@@ -100,7 +100,7 @@ In this order, each its own commit, each with its rows. All are pushed together 
 
 ## Not in this unit
 
-- **Sources with CRLF line ends.** An author on Windows can have them, and whether the plugins read them correctly isn't known. It needs no Windows: a probe on Linux can answer it. It is proposed as a reading of its own.
+- **Sources with CRLF line ends.** An author on Windows can have them, and the three plugins read them correctly, so this unit gets no work from them. That was read on Linux at `be900149d`, and #1012 has the report, `.plan/crlf-sources-1/crlf-sources-report.md`. The same reading found that the repository itself doesn't work in a clone in which git converts line ends. That is #1011, which #1012 repairs.
 - **#1002 and #1003,** which a build has on every system.
 
 ## Questions
