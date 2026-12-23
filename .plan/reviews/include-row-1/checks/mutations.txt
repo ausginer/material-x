@@ -1,0 +1,69 @@
+The mutations and probes of the feature proof of #990, as differences from the files at 846d5d2c1. Each was an untracked copy beside its original.
+
+--- src/index.ts
++++ src/zz-both.ts
+@@ -122,3 +122,3 @@
+         const read = async (file: string): Promise<string> => {
+-          this.addWatchFile(file);
++          if (file === cleanId) this.addWatchFile(file);
+--- src/index.ts
++++ src/zz-a.ts
+@@ -122,3 +122,3 @@
+         const read = async (file: string): Promise<string> => {
+-          this.addWatchFile(file);
++          if (!file.endsWith('/a.tpl.html')) this.addWatchFile(file);
+--- src/index.ts
++++ src/zz-b.ts
+@@ -122,3 +122,3 @@
+         const read = async (file: string): Promise<string> => {
+-          this.addWatchFile(file);
++          if (!file.endsWith('/b.tpl.html')) this.addWatchFile(file);
+--- tests/reduced-motion-document.browser.test.ts
++++ tests/zz-forced.browser.test.ts
+@@ -37,2 +37,5 @@
+   listenerRuns += 1;
++  const root = document.documentElement;
++  root.style.setProperty('--_motion', query.matches ? '1' : '0');
++  requestAnimationFrame(() => { root.style.removeProperty('--_motion'); });
+   onChange?.();
+--- tests/reduced-motion-document.browser.test.ts
++++ tests/zz-nolistener.browser.test.ts
+@@ -35,3 +35,3 @@
+ let listenerRuns = 0;
+-query.addEventListener('change', () => {
++void (() => {
+   listenerRuns += 1;
+--- tests/reduced-motion-document.browser.test.ts
++++ tests/zz-element.browser.test.ts
+@@ -205,2 +205,4 @@
+   const connectAndRead = () => {
++    element.style.setProperty('--_motion', query.matches ? '1' : '0');
++    requestAnimationFrame(() => { element.style.removeProperty('--_motion'); });
+     document.body.append(element);
+--- tests/reduced-motion-document.browser.test.ts
++++ tests/zz-after.browser.test.ts
+@@ -226,2 +226,4 @@
+   if (moment.when === 'after') {
++    const root = document.documentElement;
++    root.style.setProperty('--_motion', reduced ? '1' : '0');
+     document.body.append(element);
+@@ -229,2 +231,3 @@
+     read();
++    requestAnimationFrame(() => { root.style.removeProperty('--_motion'); });
+   }
+--- tests/reduced-motion-document.browser.test.ts
++++ tests/zz-afternol.browser.test.ts
+@@ -35,3 +35,3 @@
+ let listenerRuns = 0;
+-query.addEventListener('change', () => {
++void (() => {
+   listenerRuns += 1;
+@@ -226,2 +226,4 @@
+   if (moment.when === 'after') {
++    const root = document.documentElement;
++    root.style.setProperty('--_motion', reduced ? '1' : '0');
+     document.body.append(element);
+@@ -229,2 +231,3 @@
+     read();
++    requestAnimationFrame(() => { root.style.removeProperty('--_motion'); });
+   }
