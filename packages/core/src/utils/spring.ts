@@ -249,7 +249,9 @@ let waiting: Map<Spring, () => void> | undefined;
  *
  * A call to `to` or `set` puts the value's animation above every animation of
  * the property made before the call, so the latest call wins. An animation of
- * the property made after the call covers it until the next call.
+ * the property made after the call covers it until the next call. In
+ * {@link startTogether}, the value's animation is made only when the callback
+ * has returned, so it is above every animation that the callback makes.
  *
  * The property is named as in CSS. It accepts every value the spring passes
  * through, overshoot included, and its computed value is a `<number>`: a custom
@@ -452,7 +454,9 @@ export class Spring {
  * Until then each property keeps the value that it had before, and
  * {@link Spring.animation} is still the replaced one. So the first call of a
  * `Spring` doesn't see a value that another `Spring` gets in the same
- * `callback`.
+ * `callback`. An animation that `callback` itself makes of a spring's property,
+ * such as with `element.animate()`, is below the spring's, even when
+ * `callback` makes it after the call.
  *
  * A `callback` that changes the style between two calls of `to` makes the
  * browser compute it again.

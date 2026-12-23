@@ -770,6 +770,19 @@ describe('#1030: startTogether', () => {
     expect(computedValue(element)).toBe(0.6);
   });
 
+  it('should make one animation for all the calls of a spring', () => {
+    const spring = createSpring(createElement(FAST_SPATIAL));
+    const constructor = vi.spyOn(window, 'Animation');
+
+    startTogether(() => {
+      spring.set(1);
+      spring.to(0);
+      spring.to(1);
+    });
+
+    expect(constructor).toHaveBeenCalledTimes(1);
+  });
+
   it('should keep the value and the animation of a spring until the callback returns', () => {
     const element = createElement(FAST_SPATIAL);
     const spring = createSpring(element);

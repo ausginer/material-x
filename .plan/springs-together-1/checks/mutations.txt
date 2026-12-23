@@ -67,3 +67,11 @@ AssertionError: expected [ 2 ] to deeply equal [ 1 ]
    Tests  1 failed | 2 passed (3)
 
 Unmutated: 68 and 3 rows pass.
+
+For reviewer-2 of the feature proof, on 2da11a52b with the row that it asks for, in Chromium 158:
+-- every covered call makes an Animation
+  × should make one animation for all the calls of a spring 113ms
+AssertionError: expected "Animation" to be called 1 times, but got 3 times
+   Tests  1 failed | 68 passed (69)
+
+Unmutated: 69 rows pass.
