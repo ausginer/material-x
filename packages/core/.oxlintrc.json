@@ -11,9 +11,9 @@
       "excludeFiles": ["src/**/*.stories.{ts,tsx}"],
       "rules": {
         "ydin/host-first": "error",
-        "ydin/no-alias": "off",
+        "ydin/no-alias": "error",
         "ydin/no-mutation-observer": "off",
-        "ydin/no-use-this": "off"
+        "ydin/no-use-this": "error"
       }
     }
   ]

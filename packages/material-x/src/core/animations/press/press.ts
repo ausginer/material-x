@@ -134,11 +134,10 @@ export function usePress(
       return;
     }
 
-    const { pointerId } = event;
     pointerPress = new AbortController();
 
-    const onPointerEnd = ({ pointerId: id, type }: PointerEvent) => {
-      if (id !== pointerId) {
+    const onPointerEnd = ({ pointerId, type }: PointerEvent) => {
+      if (pointerId !== event.pointerId) {
         return;
       }
 
@@ -172,9 +171,10 @@ export function usePress(
   });
 
   // A listener that cancels the drag may run after this one, so the press reads
-  // `defaultPrevented` in a task after the dispatch. It ends only the press in
-  // which the drag started.
+  // `defaultPrevented` in a task after the dispatch.
   target.addEventListener('dragstart', (event) => {
+    // The press in which the drag started, the only one that the drag ends. By
+    // that task, another one may be in progress.
     const press = pointerPress;
 
     if (!press) {
@@ -190,13 +190,13 @@ export function usePress(
   });
 
   if (target instanceof HTMLButtonElement) {
-    target.addEventListener('keydown', (event) => {
-      if (event.key === ' ' && !event.repeat) {
+    target.addEventListener('keydown', ({ key: name, repeat }) => {
+      if (name === ' ' && !repeat) {
         key(true);
       }
     });
-    target.addEventListener('keyup', (event) => {
-      if (event.key === ' ') {
+    target.addEventListener('keyup', ({ key: name }) => {
+      if (name === ' ') {
         stop('key');
       }
     });
