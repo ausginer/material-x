@@ -1,8 +1,10 @@
 # The text of `trait-flattener-plugin.md` for #1024 and #987
 
-**What this is.** The change of [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md) that this unit needs, for #992 r3, #993 r3, #994 r2 and #1002 r2, by the architect, 2026-12-23. It takes the place of the sentences in the [report](trait-keys-report.md#the-sentences-for-agentsdocstrait-flattener-pluginmd). It also has the sentences of this document that [#987's report](../duplicate-member-1/duplicate-member-report.md#sentences-that-no-longer-hold) lists, because they are in the same paragraphs.
+**What this is.** The change of [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md) that this unit needs, for #992 r3, #993 r3, #994 r2 and #1002 r3, by the architect, 2026-12-23. It takes the place of the sentences in the [report](trait-keys-report.md#the-sentences-for-agentsdocstrait-flattener-pluginmd). It also has the sentences of this document that [#987's report](../duplicate-member-1/duplicate-member-report.md#sentences-that-no-longer-hold) lists, because they are in the same paragraphs.
 
 It is for a pull request of project documents, after [#966's text](https://github.com/ausginer/material-x/blob/repo/prebundled-base-1/.plan/prebundled-base-1/trait-flattener-plugin-text.md), which changes other places. It is true once #1024 is on `main`. Written against `ed73d0c24`, where each old text below occurs once.
+
+**#992 and #993 close with that pull request, and not with #1024,** because their property 3 is this text: sections 4, 6, 7, 8, 11 and 12 for #992, and sections 5 and 10 for #993. So #1024's description says `Refs #992` and `Refs #993`, and the pull request of this text says `Closes` for both. The architect accepts the two at its head, by reading those sections there. Their other properties hold at `15eb3eb57` ([recheck](../reviews/trait-keys-1/feature-proof-recheck-claude.md)).
 
 _What the plugin does to each module_, on a built trait module (_"Each step leaves its result recognizable…"_), stays, as #994 says.
 
@@ -47,7 +49,13 @@ New:
 ```md
 the trait's TypeScript source, or, for a `.js`, its declarations. A field with no declared type, such as layer (b)'s generated `observedAttributes`, takes the kind of its literal value.
 
-**The declarations of a `.js` module** are the file that TypeScript's `bundler` resolution finds for the import that reaches the module, as rolldown's resolver finds it. When it finds none, as for a relative import of a built module whose declarations are elsewhere, they are the file that it finds for a subpath that the package's `exports` maps to the module, and else the `.d.ts` beside it. A `types` condition is read also after `default`, when the file that `default` gives has no declarations. One form of a manifest that TypeScript reads isn't read: a versioned condition, such as `types@>=5`. A plain `types` beside it is read. When a package has no declarations that are read, the kind comes from the value in the `.js`, so a value whose kind can't be read is `static-kind`, and a static that the package declares as a tuple isn't refused when its value is an array.
+**The declarations of a `.js` module** are the file that TypeScript's `bundler` resolution finds for the import that reaches the module, as rolldown's resolver finds it. When it finds none, as for a relative import of a built module whose declarations are elsewhere, they are the file that it finds for a subpath that the package's `exports` maps to the module, and else the `.d.ts` beside it. A `types` condition is read also after `default`, when the file that `default` gives has no declarations. When a package has no declarations that are read, the kind comes from the value in the `.js`, so a value whose kind can't be read is `static-kind`, and a static that the package declares as a tuple isn't refused when its value is an array.
+
+Three rare forms of a package are read otherwise than TypeScript reads them:
+
+- a versioned condition, such as `types@>=5`, isn't read. A plain `types` beside it is;
+- when the declarations come from `exports` and several entries give the module, the entry that the import names under the manifest's own `name` comes first, and then the manifest's order decides. TypeScript goes by the name that the package is installed under, and by the narrowest pattern, so it can take another entry. The difference shows only when the entries' declarations differ about a static;
+- when the declarations come from `exports`, a `.ts` beside the `.js` isn't read.
 ```
 
 ## 4. The same section, the row of the simple kind
@@ -188,7 +196,7 @@ The later trait wins. Silent when the component defines the key. |
 New, and no text goes:
 
 ```md
-| `types-resolver.ts` | The file that TypeScript finds for an import's types |
+| `types-resolver.ts` | The file that rolldown's resolver finds for an import's types. What it doesn't find, `composition/declarations.ts` looks for in the package's `exports` |
 ```
 
 ## 14. _Verification_, the end of the first item
@@ -225,7 +233,7 @@ New:
 ## 16. The change record, a new last row, with the date on which it lands
 
 ```md
-| 2026-12-23 | Composition, The copy, Statics, Layers keep their meaning, Emitted component, Diagnostics, Plugin architecture, Verification | **Changed for `repo:RD-26`'s two amendments of 2026-12-23** (#967, #992, #993, #994, #1002). Each public key has one source in the flattened class, and a member that loses its key isn't copied; before, every trait's members were. A component's element that exists only in the types leaves the trait's member, a field with no value over a trait's key is `component-field`, and a static method or accessor beside a merged static is `static-kind-mismatch`. Before, the first two could remove the trait's value or fail a library build with a parse error, and the last lost a value with no message. A package's declarations are the file that TypeScript finds. Before, the plugin read `types` only beside `default` in one entry of `exports` |
+| 2026-12-23 | Composition, The copy, Statics, Layers keep their meaning, Emitted component, Diagnostics, Plugin architecture, Verification | **Changed for `repo:RD-26`'s two amendments of 2026-12-23** (#967, #992, #993, #994, #1002). Each public key has one source in the flattened class, and a member that loses its key isn't copied; before, every trait's members were. A component's element that exists only in the types leaves the trait's member, a field with no value over a trait's key is `component-field`, and a static method or accessor beside a merged static is `static-kind-mismatch`. Before, the first two could remove the trait's value or fail a library build with a parse error, and the last lost a value with no message. A package's declarations are the file that TypeScript finds, but for three rare forms. Before, the plugin read `types` only beside `default` in one entry of `exports` |
 ```
 
 ## 17. Two other documents, for #987
