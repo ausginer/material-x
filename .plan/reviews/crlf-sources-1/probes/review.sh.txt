@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# The review's reading of #1011: bash review.sh <repository> <parent> <head> <empty directory>
+set -euo pipefail
+REPO="$(realpath "$1")"; PARENT="$2"; HEAD_="$3"; W="$(realpath "$4")"
+export GIT_CONFIG_SYSTEM=/dev/null GIT_CONFIG_GLOBAL=/dev/null
+printf '[core]\n\tautocrlf = true\n' > "$W/crlf.gitconfig"
+# raw <clone>: each tracked regular file whose bytes on disk aren't its committed blob
+raw() { (cd "$W/$1"; git ls-files -s | awk -F'\t' '$1 !~ /^120000|^160000/' > "$W/$1.index"
+  cut -f2 "$W/$1.index" | git -c core.quotePath=false hash-object --no-filters --stdin-paths > "$W/$1.disk"
+  awk '{print $2}' "$W/$1.index" | paste - "$W/$1.disk" <(cut -f2 "$W/$1.index") | awk -F'\t' '$1!=$2' > "$W/$1.differs"
+  echo "  files: $(wc -l < "$W/$1.index"), with bytes on disk that aren't the blob's: $(wc -l < "$W/$1.differs")"); }
+load='import(process.cwd()+"/packages/tproc/src/store/Store.ts").then((m)=>m.loadStore(new URL("file://"+process.cwd()+"/packages/tproc/tokens/"))).then(()=>console.log("loads"),(e)=>console.log(e.message.replace(process.cwd(),"")))'
+read_() { echo "$1"; raw "$1"; (cd "$W/$1"
+  echo "  i/lf and w/crlf: $(git ls-files --eol | grep -cE '^i/lf +w/crlf' || true)"
+  echo "  git status: $(git status --short | wc -l) changed"
+  echo "  entry.sh: $( (.scripts/entry.sh repo:RD-6 2>&1 || true) | head -1 | cut -c1-60)"
+  echo "  token store: $(node -e "$load" 2>&1 | tail -1)"
+  echo "  oxfmt core/src: $( ("$REPO/node_modules/.bin/oxfmt" -c .oxfmtrc.json --check packages/core/src 2>&1 || true) | grep -E 'issues|correct' | head -1)"); }
+clone() { local name="$1" at="$2"; git clone -q --no-local --no-checkout "$REPO" "$W/$name"; git -C "$W/$name" checkout -q --detach "$at"; }
+clone parent-plain "$PARENT"; read_ parent-plain
+clone head-plain "$HEAD_"; read_ head-plain
+export GIT_CONFIG_GLOBAL="$W/crlf.gitconfig"
+clone parent-crlf "$PARENT"; read_ parent-crlf
+clone head-crlf "$HEAD_"; read_ head-crlf
+echo "parent-plain against head-plain:"; diff -rq --no-dereference -x .git "$W/parent-plain" "$W/head-plain" | sed "s#$W/##g" || true
+echo "head-plain against head-crlf:"; diff -rq --no-dereference -x .git "$W/head-plain" "$W/head-crlf" | sed "s#$W/##g" || true
+for g in head-plain head-crlf; do [ "$g" = head-plain ] && export GIT_CONFIG_GLOBAL=/dev/null || export GIT_CONFIG_GLOBAL="$W/crlf.gitconfig"
+  (cd "$W/$g"; git add --renormalize .; echo "$g, git add --renormalize .: $(git diff --cached --name-only | wc -l) changed"; git diff --cached --name-only | head); done
+export GIT_CONFIG_GLOBAL=/dev/null; cd "$W/head-plain"
+echo "line ends in the index:"; git ls-files --eol | awk '{print $1}' | sort | uniq -c
+echo "committed with CRLF or mixed:"; git ls-files --eol | grep -E '^i/(crlf|mixed)' || true
+echo "the -text rule removed, then renormalized:"
+sed -i 's/checks\/\*\* -text -whitespace/checks\/** -whitespace/' .gitattributes; git add --renormalize .; git diff --cached --name-only; git reset -q --hard
+echo "files with text unset:"; git ls-files -z | git check-attr --stdin -z text | tr '\0' '\n' | paste - - - > "$W/attr"; cut -f3 "$W/attr" | sort | uniq -c
+awk -F'\t' '$3=="unset"{print $1}' "$W/attr" | sort > "$W/unset"; git ls-files | grep -E '(^|/)\.plan/(.*/)?checks/' | sort > "$W/want"
+echo "against each file under a record's checks/:"; diff "$W/unset" "$W/want" && echo "  the same set, $(wc -l < "$W/want")"
+echo "binary for git, by extension:"; git ls-files --eol | grep '^i/-text' | cut -f2 | sed 's/.*\.//' | sort | uniq -c
+echo "text for git with a binary extension:"; git ls-files --eol | grep -vE '^i/-text' | cut -f2 | grep -E '\.(png|jpe?g|gif|webp|avif|woff2?|ttf|otf|ico|gz|zip|br|wasm|pdf|mp4|webm)$' || true

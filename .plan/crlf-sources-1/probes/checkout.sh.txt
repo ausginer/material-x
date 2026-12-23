@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# What works in a checkout in which git converts line ends: bash checkout.sh <repository>
+# It works in clones in a new temporary directory, prints it, and deletes nothing.
+set -euo pipefail
+REPO="${1:?}"; W="$(mktemp -d)"; AT="${AT:-be900149d}"; echo "work directory: $W" >&2
+export GIT_CONFIG_GLOBAL=/dev/null
+load='import(process.cwd()+"/packages/tproc/src/store/Store.ts").then((m)=>m.loadStore(new URL("file://"+process.cwd()+"/packages/tproc/tokens/"))).then(()=>console.log("loads"),(e)=>console.log(e.message.replace(process.cwd(),"")))'
+# reading <source> <name> [git clone option]...
+reading() { local from="$1" name="$2"; shift 2; git clone -q --shared --no-checkout "$@" "$from" "$W/$name"; git -C "$W/$name" checkout -q "$(cat "$W/$(basename "$from").at" 2>/dev/null || echo "$AT")"
+  (cd "$W/$name"
+  echo "  text files, by line end on disk: $(git ls-files --eol | awk '$2!="w/-text"{print $2}' | sort | uniq -c | tr -s ' \n' ' ')"
+  echo "  changed for git status: $(git status --short | wc -l)"
+  echo "  .scripts/entry.sh repo:RD-6: $( (.scripts/entry.sh repo:RD-6 2>&1 || true) | head -1 | cut -c1-90)"
+  echo "  tproc's token store: $(node -e "$load")"
+  echo "  oxfmt --check packages/core/src: $( ("$REPO/node_modules/.bin/oxfmt" -c .oxfmtrc.json --check packages/core/src 2>&1 || true) | grep -E 'issues|correct' | head -1)"); }
+# ruled <name> <rule>: a clone whose head has the rule as .gitattributes' first line
+ruled() { git clone -q --shared --no-checkout "$REPO" "$W/$1"; (cd "$W/$1" && git checkout -q "$AT" && { echo "$2"; git show "$AT:.gitattributes"; } > .gitattributes && git -c user.name=probe -c user.email=probe@example.invalid commit -q --no-verify -m rule .gitattributes && git rev-parse HEAD > "$W/$1.at"); }
+ruled store 'packages/tproc/tokens/** -text'; ruled all '* text=auto eol=lf'
+echo "no conversion"; reading "$REPO" lf
+for s in core.autocrlf=true core.eol=crlf; do n="${s/=/-}"
+  echo "$s"; reading "$REPO" "$n" -c "$s"
+  echo "$s, with the rule: packages/tproc/tokens/** -text"; reading "$W/store" "$n-store" -c "$s"
+  echo "$s, with the rule: * text=auto eol=lf"; reading "$W/all" "$n-all" -c "$s"; done
+echo "no conversion, with the rule: * text=auto eol=lf"; reading "$W/all" lf-all
