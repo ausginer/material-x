@@ -7,6 +7,16 @@ A reading by the architect on `repo/crlf-sources-1`, at `be900149d`, on Linux, 2
 - **`@ydinjs/vite-traits-plugin`, `@ydinjs/vite-custom-element-assets` and `@ydinjs/macros` read sources with CRLF line ends correctly.** Nothing is to be repaired in them, and the unit for #976, #977, #978, #979 and #995 gets no work from this reading.
 - **The repository itself doesn't work in a clone in which git converts line ends.** That is #1011. Its repair is in `.gitattributes` and in none of the three packages, and Linux proves it, so it is a unit of its own and not part of the Windows unit.
 
+## The repair of #1011
+
+At `db5c29d02`, [`.gitattributes`](../../.gitattributes) gives every file `text=auto eol=lf`, and the transcripts under a record's `checks/` have `-text`. [`repair.sh`](probes/repair.sh.txt) compares clones of that commit and of its parent, on Linux, and gives [these readings](checks/repair.txt).
+
+- **With `core.autocrlf = true`,** no file that is committed with LF has CRLF on disk, `entry.sh` prints the entry, tproc's token store loads, and `oxfmt --check packages/core/src` passes. At the parent each of the four fails. Every file, the 483 that are binary for git included, has the bytes that it has in a clone without the setting.
+- **Without the setting,** `.gitattributes` is the only file that differs from the parent's checkout, and `git status` shows nothing changed, also after git reads each file again.
+- **A new file with CRLF gets LF when it is added,** on every machine. `-text` keeps a new transcript as it was captured, which `.gitattributes` promises.
+
+A clone from before the repair keeps the line ends that it has until git writes its files again.
+
 ## What was compared
 
 [`plugins.sh`](probes/plugins.sh.txt) makes two clones, one with `core.autocrlf = true`, and gives [these readings](checks/plugins.txt). tproc's token store stays LF in both, because of #1011.
