@@ -33,7 +33,7 @@ The flattened class has one source for each key, instance and static keys apart:
 
 None of these is changed here: a decision is the architect's, and `.agents/docs/` has a pull request of its own.
 
-- `repo:RD-26` property 2: _"It copies each trait's members in list order, before the component's own."_
+- `repo:RD-26` property 2: _"It copies each trait's members in list order, before the component's own."_ (Amended on 2026-12-23 by the architect, after this report.)
 - `.agents/docs/trait-flattener-plugin.md`, _Layers keep their meaning_: _"The flattened class holds every trait's members in list order, before the component's own, and its `super` is the base."_
 - The same document, _The emitted component_: _"At the start of its body go the merged statics, each trait's private fields and members, the trait's fields first, …"_
 - `.agents/docs/architecture.md`, on layer (a): _"copies each trait's members in list order"_, and `packages/core/README.md`: _"it copies each trait's members into the class, in list order"_.
