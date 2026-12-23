@@ -1713,7 +1713,8 @@
     "observedAttributes": [
       "layout",
       "alert",
-      "closedby"
+      "closedby",
+      "aria-label"
     ],
     "reflection": [
       {
@@ -6515,7 +6516,10 @@
       "disabled",
       "name",
       "error",
-      "required"
+      "required",
+      "aria-label",
+      "aria-labelledby",
+      "aria-describedby"
     ],
     "reflection": [
       {

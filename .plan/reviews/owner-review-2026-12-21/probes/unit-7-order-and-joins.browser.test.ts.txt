@@ -1,0 +1,78 @@
+
+import { describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/switch-button.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import { nextFrame, slotChanged } from './browser.ts';
+import { createIndicator as createCircle, read } from './progress-indicator/circle.ts';
+
+const q = (e: Element, s: string) => e.shadowRoot!.querySelector<HTMLElement>(s)!;
+function focused(): Element | null {
+  let active = document.activeElement;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active;
+}
+async function mount(html: string): Promise<HTMLElement> {
+  const f = document.createElement('div'); f.innerHTML = html; document.body.append(f);
+  await slotChanged(); await nextFrame(); return f;
+}
+const stops = (g: Element) => [...g.children].map((m) => q(m, '.host, [part="impl"]').getAttribute('tabindex'));
+
+describe('probe2', () => {
+  it('x1: the first backward key after a forward one lands on the remove button', async () => {
+    const f = await mount('<mx-chip-set aria-label="C"><mx-assist-chip>A</mx-assist-chip><mx-input-chip removelabel="Remove B">B</mx-input-chip><mx-assist-chip>C</mx-assist-chip><mx-assist-chip>D</mx-assist-chip></mx-chip-set>');
+    const [, b, c] = f.firstElementChild!.children;
+    q(b!, '[part="remove"]').focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focused()).toBe(q(c!, '[part="impl"]'));
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(focused()).toBe(q(b!, '[part="remove"]'));
+  });
+  it('x1b: the first forward key after a backward one lands on the first action', async () => {
+    const f = await mount('<mx-chip-set aria-label="C"><mx-assist-chip>A</mx-assist-chip><mx-input-chip removelabel="Remove B">B</mx-input-chip><mx-assist-chip>C</mx-assist-chip></mx-chip-set>');
+    const [a, b] = f.firstElementChild!.children;
+    q(b!, '[part="impl"]').focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(focused()).toBe(q(a!, '[part="impl"]'));
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focused()).toBe(q(b!, '[part="impl"]'));
+  });
+  it('m12: a member that a change of its slot attribute brings in gets no second tab stop', async () => {
+    const f = await mount('<mx-connected-button-group value="b"><mx-switch-button value="a">a</mx-switch-button><mx-switch-button value="b">b</mx-switch-button><mx-switch-button value="c" slot="none">c</mx-switch-button></mx-connected-button-group>');
+    const g = f.firstElementChild!;
+    g.lastElementChild!.removeAttribute('slot');
+    await slotChanged(); await nextFrame();
+    expect(stops(g)).toEqual(['-1', null, '-1']);
+  });
+  it('x3: the same in a chip set', async () => {
+    const f = await mount('<mx-chip-set aria-label="C"><mx-assist-chip>A</mx-assist-chip><mx-assist-chip slot="none">B</mx-assist-chip></mx-chip-set>');
+    const g = f.firstElementChild!;
+    g.lastElementChild!.removeAttribute('slot');
+    await slotChanged(); await nextFrame();
+    expect(stops(g)).toEqual([null, '-1']);
+  });
+  it('m15 info', async () => {
+    const out: Record<string, unknown> = { engine: server.browser };
+    const errors: string[] = [];
+    addEventListener('error', (e) => errors.push(e.message));
+    const i = createCircle({ value: '0.5', wavy: '' });
+    const parent = i.parentElement!;
+    await nextFrame(); await nextFrame(); await new Promise((r) => setTimeout(r, 700));
+    const arc = q(i, '.arc') as unknown as SVGPathElement;
+    const len = () => Math.round(arc.getTotalLength() * 10) / 10;
+    out['wave'] = len();
+    i.remove(); await nextFrame();
+    try { i.setAttribute('value', '1'); } catch (e) { out['threw'] = String(e); }
+    out['path'] = arc.getAttribute('d') === arc.querySelectorAll('animate')[1]!.getAttribute('to') ? 'ring' : 'wave';
+    parent.append(i);
+    out['sync'] = len();
+    for (const k of ['raf1', 'raf2', 'raf3']) { await new Promise((r) => requestAnimationFrame(r)); out[k] = len(); }
+    await new Promise((r) => setTimeout(r, 300)); out['later'] = len();
+    const c = await read(i); out['radius'] = [20, 60, 100].map((a) => Math.round((c.centre('active', a) ?? 0) * 10) / 10);
+    out['errors'] = errors;
+    expect('INFO ' + JSON.stringify(out)).toBe('');
+  });
+});

@@ -25,6 +25,7 @@ export function readEdit(host: HTMLElement): Edit | undefined {
     return undefined;
   }
 
+  // What the user entered, which the write below replaces.
   const { value, selectionStart, selectionEnd, selectionDirection } = control;
   control.value = control.defaultValue;
 

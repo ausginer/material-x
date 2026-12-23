@@ -3,7 +3,7 @@ import {
   useRovingTabindex,
 } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import { ControlledElement } from '@ydinjs/core/element.js';
-import { groupContext } from '../button/useGroupMember.ts';
+import { groupContext } from '../button/hooks/useGroupMember.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 

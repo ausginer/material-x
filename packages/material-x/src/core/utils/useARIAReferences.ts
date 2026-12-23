@@ -37,6 +37,7 @@ export function useARIAReferences(
   fallback?: () => readonly Element[] | null,
 ): () => void {
   const resolve = () => {
+    // Each list is read once, because a read resolves the attribute's ids.
     let labelledBy = host.ariaLabelledByElements;
 
     if (!labelledBy?.length) {

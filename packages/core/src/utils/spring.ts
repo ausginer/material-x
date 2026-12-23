@@ -317,7 +317,9 @@ export class Spring {
     }
 
     const style = getComputedStyle(this.#element);
+    // Read once, so that the check and the motion have one time.
     const time = this.#animation?.currentTime as number;
+    // Where the value is now, which a motion in progress moves off its target.
     let position = this.#target;
     let current = 0;
 

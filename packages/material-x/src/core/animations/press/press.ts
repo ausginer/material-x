@@ -124,57 +124,64 @@ export function usePress(
     }
   };
 
-  target.addEventListener('pointerdown', (event) => {
-    if (
-      !event.isPrimary ||
-      (event.pointerType !== 'touch' && event.button !== 0) ||
-      pointerPress ||
-      isDisabled()
-    ) {
-      return;
-    }
-
-    const { pointerId } = event;
-    pointerPress = new AbortController();
-
-    const onPointerEnd = ({ pointerId: id, type }: PointerEvent) => {
-      if (id !== pointerId) {
+  target.addEventListener(
+    'pointerdown',
+    ({ button, isPrimary, pointerId, pointerType }) => {
+      if (
+        !isPrimary ||
+        (pointerType !== 'touch' && button !== 0) ||
+        pointerPress ||
+        isDisabled()
+      ) {
         return;
       }
 
-      const isTouchDelayed = touchTimer !== undefined;
-      resetPointer();
+      pointerPress = new AbortController();
 
-      if (isTouchDelayed) {
-        // A tap shorter than the delay starts its press and ends it at once.
-        if (type === 'pointercancel') {
+      const onPointerEnd = ({ pointerId: endedId, type }: PointerEvent) => {
+        if (endedId !== pointerId) {
           return;
         }
 
+        const isTouchDelayed = touchTimer !== undefined;
+        resetPointer();
+
+        if (isTouchDelayed) {
+          // A tap shorter than the delay starts its press and ends it at once.
+          if (type === 'pointercancel') {
+            return;
+          }
+
+          start('pointer');
+        }
+
+        stop('pointer');
+      };
+
+      const options = { capture: true, signal: pointerPress.signal };
+      host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
+      host.ownerDocument.addEventListener(
+        'pointercancel',
+        onPointerEnd,
+        options,
+      );
+
+      if (pointerType === 'touch') {
+        touchTimer = setTimeout(() => {
+          touchTimer = undefined;
+          start('pointer');
+        }, TOUCH_DELAY_MS);
+      } else {
         start('pointer');
       }
-
-      stop('pointer');
-    };
-
-    const options = { capture: true, signal: pointerPress.signal };
-    host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
-    host.ownerDocument.addEventListener('pointercancel', onPointerEnd, options);
-
-    if (event.pointerType === 'touch') {
-      touchTimer = setTimeout(() => {
-        touchTimer = undefined;
-        start('pointer');
-      }, TOUCH_DELAY_MS);
-    } else {
-      start('pointer');
-    }
-  });
+    },
+  );
 
   // A listener that cancels the drag may run after this one, so the press reads
-  // `defaultPrevented` in a task after the dispatch. It ends only the press in
-  // which the drag started.
+  // `defaultPrevented` in a task after the dispatch.
   target.addEventListener('dragstart', (event) => {
+    // The press in which the drag started, the only one that the drag ends. By
+    // that task, another one may be in progress.
     const press = pointerPress;
 
     if (!press) {
@@ -190,13 +197,13 @@ export function usePress(
   });
 
   if (target instanceof HTMLButtonElement) {
-    target.addEventListener('keydown', (event) => {
-      if (event.key === ' ' && !event.repeat) {
+    target.addEventListener('keydown', ({ key: name, repeat }) => {
+      if (name === ' ' && !repeat) {
         key(true);
       }
     });
-    target.addEventListener('keyup', (event) => {
-      if (event.key === ' ') {
+    target.addEventListener('keyup', ({ key: name }) => {
+      if (name === ' ') {
         stop('key');
       }
     });

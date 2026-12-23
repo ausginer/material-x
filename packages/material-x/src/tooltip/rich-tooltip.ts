@@ -17,13 +17,13 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import template from './rich-tooltip.tpl.html' with { type: 'html' };
-import sharedStyles from './styles/main.css.ts' with { type: 'css' };
-import richStyles from './styles/rich/main.css.ts' with { type: 'css' };
 import {
   useTooltipBehavior,
   type TooltipControl,
-} from './useTooltipBehavior.ts';
+} from './hooks/useTooltipBehavior.ts';
+import template from './rich-tooltip.tpl.html' with { type: 'html' };
+import sharedStyles from './styles/main.css.ts' with { type: 'css' };
+import richStyles from './styles/rich/main.css.ts' with { type: 'css' };
 
 @trait
 export class RichTooltipLike extends AnyElement {

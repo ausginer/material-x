@@ -1,0 +1,120 @@
+The feature proof's readings of unit 7 at b8d246696, 2026-12-23. The base is
+d80bf83bd, unit 6. The mutations, the probes and the sizes ran in scratch
+worktrees of those commits, one engine at a time.
+
+== 1. Unmutated
+
+Chromium, 135 test files of material-x that test the changed source, without the
+visual rows: 8327 passed, 11 skipped, 0 failed.
+Core in Chromium: 569 passed. The lint plugin: 32 passed.
+The files of section 2 without a mutation, with probes/unit-7-moved-behaviour:
+  chromium  3610 passed, 4 skipped
+  firefox   3514 passed, 100 skipped
+  webkit    3492 passed, 122 skipped
+CI: verify's run 51314245043 on b8d246696 passes in each job, chromium,
+firefox, webkit, docs, measurements and static among them.
+
+== 2. The mutations: rows that fail, as "the package's rows + my probes'"
+
+m1 to m17 are the implementer's, written again from his list. x1 and x2 are mine.
+
+                              chromium firefox  webkit
+m1                                 3+0     2+0     2+0
+m2                                 2+0     1+0     1+0
+m3                                 3+0     3+0     3+0
+m4                                 0+0     0+0     0+0
+m5                                 1+0     1+0     1+0
+m6                                 0+1     0+1     0+1
+m7                                 2+0     2+0     2+0
+m8                                 0+2     0+2     0+2
+m9                                 2+0     2+0     2+0
+m10                                2+0     2+0     2+0
+m11                                0+1     0+1     0+1
+m12                                0+0     0+0     0+0
+m13                                1+0     0+0     1+0
+m14                                1+0     1+0     1+0
+m15                                0+1     0+1     0+1
+m16                                1+0     1+0     1+0
+m17                                0+1     0+1     0+1
+x1-backward-key-after-roving       0+0     0+0     0+0
+x2-no-focusin                      9+0    10+0     9+0
+
+m4 is written there so that a state with another element's name is still cut at
+its colon, and nothing fails. As the implementer has it, with only the check of
+the prefix removed, form-state-restore fails 0 rows in Chromium and WebKit and 1
+in Firefox: "should give mx-slider no other element's state when mx-checkbox is
+defined first".
+
+m13's row is in button-group-focus.spec.browser.test.ts: "should follow the
+focused control after a click and a letter". The row says that the engine decides
+whether the letter shows the focus, and in Firefox it doesn't.
+
+x1 puts useBackwardKey after useRovingTabindex in the chip set.
+x2 removes useMembersFocusVisible's focusin listener.
+
+With probes/unit-7-order-and-joins, in each of the three engines:
+  x1   2 of its rows fail: after a change of direction, an arrow lands on the
+       wrong button of the input chip
+  m12  1 row fails: a switch button whose slot attribute is removed joins the
+       group, and the group has two tab stops
+  x3   the same in the chip set, with updateTabStop() removed from its update:
+       1 of the probe's rows fails, and no row of chip-set.browser.test.ts
+
+m15, a circle that goes from 0.5 to 1 while it is out of the document. The arc's
+length is 142.7 as the wave and 138.2 as the ring:
+              path while out  at the return  first frame  later
+  chromium    ring            138.2          138.2        138.2
+    m15       wave            142.7          138.2        138.2
+  firefox     ring            142.7          138.2        138.2
+    m15       wave            138.2          138.2        138.2
+  webkit      ring            138.2          138.2        138.2
+    m15       wave            142.7          138.2        138.2
+
+== 3. The base against the head
+
+The probes' 13 rows pass on d80bf83bd and on b8d246696, in the three engines.
+
+probes/unit-7-registrations, in Chromium, records each addEventListener call and
+each controller given to use while an element is constructed, for the 57 elements:
+  - For each target, event type and phase, each element has the same number of
+    listeners. Where there are several, they are in the same order.
+  - For each lifecycle callback, each element has the same functions in the same
+    order, except the slider's. Its disconnection ends the press after the
+    observer of useARIAReferences stops, and before it on the base. Its
+    formDisabled is two functions in place of one, in the same order.
+The built CSS files are the same. In the declarations, two import paths differ,
+of button/hooks/useGroupMember.js, which moved. In custom-elements.json, the
+default "place" of the search view's private field #place is gone.
+
+== 4. Size
+
+size-limit gives each of the 48 rows of checks/unit-7.txt, before and after, and
+no other row of the 58 differs.
+
+complete, in bytes. "Listed" is with the entries in the order of files.json. The
+others are over 40 orders of the same imports, the base and the head in the same
+order each time:
+  the hooks  122db6d08  minified 617, as listed 302, mean 210, least 51, median 211, most 446
+  the names  d80e9e9ce  minified 96, as listed 37, mean -2, least -116, median 15, most 127
+  the unit              minified 713, as listed 339, mean 209, least 68, median 199, most 389
+
+The hooks of each component alone on the base, as listed:
+               minified  Brotli
+moved              0    -23
+slider           151    111
+textfield         98     69
+search           115     90
+checkbox          34     52
+circular          33    -12
+inputchip         54    112
+chipset          116    152
+menu              49     -1
+connected         63     89
+rail              10     79
+links             34     89
+useConnected     -18     62
+useValueRestore is counted in the slider and in the text fields. The Brotli
+column adds up to 869 and not to 302.
+
+With useRemovedFocus's find and indexOf as one indexOf, complete is 2 bytes
+smaller minified and 7 in Brotli.

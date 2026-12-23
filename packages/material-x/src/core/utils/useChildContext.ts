@@ -71,6 +71,7 @@ export function useChildContext<
     accepts: (name) => !!handlers[name],
     give(values) {
       for (const name in values) {
+        // The handler takes the value from before the write.
         const old = given[name];
         const value = values[name];
 
@@ -81,6 +82,7 @@ export function useChildContext<
       }
     },
     withdraw() {
+      // The parent's values, which are taken back once `given` holds none.
       const values = given;
       link.onChange = undefined;
       given = {};
