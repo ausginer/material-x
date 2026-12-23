@@ -79,6 +79,18 @@ export function useInteractiveListItemCore(
  * stopped and cancelled, and the item's parent gets one `click` with the same
  * values. A press on the space moves no focus.
  *
+ * A press on an element in `actions` never gives the focus to the native
+ * element, also when a listener on that element stops the press's events
+ * (`repo:RD-234`). What takes the focus at the point of the press gets it. A
+ * press on a disabled control moves no focus, and its `pointerdown` is
+ * cancelled. A press on any other place that takes no focus, such as a text or
+ * the gap of an `mx-split-button`, takes the focus from what had it, as it does
+ * outside an item.
+ *
+ * One press still gives the focus to the native element: one on a disabled
+ * control inside a closed shadow root of a page's own element in `actions`. The
+ * item can't see that control, and hears no `mousedown` for the press.
+ *
  * An element in `actions` can give the item the `click` of a press across its
  * own two buttons, as `mx-split-button` and `mx-input-chip` do. The item gives
  * that `click` away in the same way (`repo:RD-227`).
@@ -112,13 +124,49 @@ export function useInteractiveListItemBehavior(
     !event.composedPath().includes(target) &&
     actions.assignedNodes().length > 0;
 
-  // The host delegates focus, so a press on its own box would focus the native
-  // element.
-  host.addEventListener('mousedown', (event) => {
-    if (isOnSpace(event)) {
-      event.preventDefault();
-    }
-  });
+  // The host delegates focus, so a press on anything around the native element
+  // that takes no focus would focus the native element. This listener and the
+  // next one are in the capture phase, so that a listener on an element in
+  // `actions` that stops the event doesn't hide it from the item.
+  host.addEventListener(
+    'mousedown',
+    (event) => {
+      if (isOnSpace(event)) {
+        event.preventDefault();
+      } else if (event.composedPath().includes(actions)) {
+        // The browser moves the focus after this event, in the same task, and
+        // passes over an inert element.
+        target.inert = true;
+        setTimeout(() => {
+          target.inert = false;
+        });
+      }
+    },
+    { capture: true },
+  );
+
+  // A press on a disabled control fires no `mousedown`, and moves no focus when
+  // its `pointerdown` is cancelled. A disabled `<fieldset>` isn't such a
+  // control: a link in it takes focus.
+  host.addEventListener(
+    'pointerdown',
+    (event) => {
+      const path = event.composedPath();
+
+      if (
+        path
+          .slice(0, Math.max(0, path.indexOf(actions)))
+          .some(
+            (node) =>
+              node instanceof Element &&
+              node.matches(':disabled:not(fieldset)'),
+          )
+      ) {
+        event.preventDefault();
+      }
+    },
+    { capture: true },
+  );
 
   // In the capture phase, so that it also runs before the page's capture
   // listeners on the host. A press's click has the number of presses as its

@@ -1,0 +1,26 @@
+# The implementer's readings for RD-234, 2026-12-23, in slot n, in Playwright's Chromium, on f434492c4 with the repair in the working tree.
+
+#### tests/list/list-item-actions.browser.test.ts, --project 'browser*'
+Tests  92 passed (92): the 75 rows before this unit and 17 new ones
+
+#### tests/list tests/chip tests/button tests/tooltip, --project 'browser*' --project 'spec*'
+Test Files  50 passed (50)
+Tests  3304 passed | 2 skipped (3306)
+
+#### list-item-actions.browser.test.ts, all rows, with ListInteractiveItemCore.ts changed: the number of failed rows and the rows that name the property
+# Each change was made alone, on the repaired source, and taken back.
+the source before the repair: 8 failed | for each item: the gap, the disabled native button, the disabled mx-icon-button. The text and the disabled button in an element that stops the events
+a disabled control's pointerdown not cancelled: 5 failed | for each item: the disabled native button, the disabled mx-icon-button. The disabled button in an element that stops the events
+every pointerdown in actions cancelled: 17 failed | among them, for each item: the first and the second button of the split button. Rows of RD-227 on the click of a press across two buttons fail too
+the <fieldset> not left out: 1 failed | the link in a disabled fieldset
+the native element not made inert: 3 failed | for each item: the gap. The text in an element that stops the events
+the native element left inert: 4 failed | for each item: focus() after a press in the gap, and the present row on the ripple of a press on the action
+mousedown not in the capture phase: 1 failed | the text in an element that stops the events
+pointerdown not in the capture phase: 1 failed | the disabled button in an element that stops the events
+#1004: a component's click given away whatever its target: 2 failed | for each item: the split button inside a <span>
+
+#### sizes, bytes of Brotli, "just size", without and with the repair
+list/list-button-item: 7758 -> 7820 (+62)
+list/list-link-item: 7972 -> 8034 (+62)
+complete: 56671 -> 56766 (+95)
+The other 55 rows are the same, list/list, list/list-item and list/sortable-list among them.
