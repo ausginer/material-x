@@ -180,8 +180,9 @@ export function bound<I extends object, S extends object = {}>(): Bound<I, S> {
  * Names a component's base and its traits:
  * `const XBase: Composed<typeof Base, [typeof A, typeof B]> = compose(Base)`,
  * extended by one class. The build replaces the constant with the base and
- * copies the traits' members into the class. A trait that composes other
- * traits passes its bound, and gets the bound back.
+ * copies the traits' members into the class, except those that a later trait's
+ * member or the component's own replaces. A trait that composes other traits
+ * passes its bound, and gets the bound back.
  *
  * @param base - The base, or a trait's bound.
  * @throws {Error} When `base` isn't a bound: the module wasn't built.
