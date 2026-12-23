@@ -173,9 +173,32 @@
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
 
+/*
+ * One line of as many whole shapes as fit, and at most six. The first row takes
+ * the room's whole height, so the shapes that don't fit are in rows below the
+ * room, which clips them. A track's least width is a share of the room less one
+ * gap, a little under the width that the track gets, so rounding can't push a
+ * shape off the line.
+ */
 .home-shapes {
+  display: grid;
+  grid-template-rows: 100%;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(140px, 100% / 6 - 8px), 1fr)
+  );
+  gap: 8px;
+  place-items: center;
   block-size: 200px;
   margin-block: 32px;
+  overflow: clip;
+  /* Forced colours would give each shape the page's background. */
+  forced-color-adjust: none;
+
+  > span {
+    inline-size: 100%;
+    aspect-ratio: 1;
+  }
 }
 
 /* The bands */
@@ -594,8 +617,17 @@
 
   .home-shapes {
     grid-row: 3;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100px, 100% / 3 - 8px), 1fr)
+    );
     block-size: auto;
     margin-block: 0 24px;
+
+    /* The room's height, which a track can be wider than. */
+    > span {
+      inline-size: min(100%, 112px);
+    }
   }
 
   .home-band {

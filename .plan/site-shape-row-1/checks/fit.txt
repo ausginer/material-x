@@ -1,0 +1,29 @@
+Readings of 2026-12-23, Chromium, fresh builds of b6b35df22 and of the branch.
+
+320 {"room":[288,112],"shown":3,"cut":0,"size":"90.7","gap":"8.0","sideways":0} animations 0 sections unmoved true
+360 {"room":[328,112],"shown":3,"cut":0,"size":"104.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+400 {"room":[368,112],"shown":3,"cut":0,"size":"112.0","gap":"13.3","sideways":0} animations 0 sections unmoved true
+412 {"room":[380,112],"shown":3,"cut":0,"size":"112.0","gap":"17.3","sideways":0} animations 0 sections unmoved true
+430 {"room":[398,112],"shown":3,"cut":0,"size":"112.0","gap":"23.3","sideways":0} animations 0 sections unmoved true
+455 {"room":[423,112],"shown":3,"cut":0,"size":"112.0","gap":"31.7","sideways":0} animations 0 sections unmoved true
+456 {"room":[424,112],"shown":4,"cut":0,"size":"100.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+480 {"room":[448,112],"shown":4,"cut":0,"size":"106.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+560 {"room":[528,112],"shown":4,"cut":0,"size":"112.0","gap":"22.0","sideways":0} animations 0 sections unmoved true
+599 {"room":[567,112],"shown":5,"cut":0,"size":"107.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+600 {"room":[456,200],"shown":3,"cut":0,"size":"146.7","gap":"8.0","sideways":0} animations 0 sections unmoved true
+640 {"room":[496,200],"shown":3,"cut":0,"size":"160.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+720 {"room":[576,200],"shown":3,"cut":0,"size":"186.7","gap":"8.0","sideways":0} animations 0 sections unmoved true
+768 {"room":[624,200],"shown":4,"cut":0,"size":"150.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+839 {"room":[695,200],"shown":4,"cut":0,"size":"167.8","gap":"8.0","sideways":0} animations 0 sections unmoved true
+840 {"room":[696,200],"shown":4,"cut":0,"size":"168.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+900 {"room":[756,200],"shown":5,"cut":0,"size":"144.8","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1000 {"room":[856,200],"shown":5,"cut":0,"size":"164.8","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1024 {"room":[880,200],"shown":6,"cut":0,"size":"140.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1100 {"room":[956,200],"shown":6,"cut":0,"size":"152.7","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1199 {"room":[1055,200],"shown":6,"cut":0,"size":"169.2","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1200 {"room":[1056,200],"shown":6,"cut":0,"size":"169.3","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1280 {"room":[1120,200],"shown":6,"cut":0,"size":"180.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1440 {"room":[1120,200],"shown":6,"cut":0,"size":"180.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+1920 {"room":[1120,200],"shown":6,"cut":0,"size":"180.0","gap":"8.0","sideways":0} animations 0 sections unmoved true
+base {"html":783698,"htmlBrotli":29669,"sheets":1,"css":16885,"cssBrotli":4073}
+branch {"html":784369,"htmlBrotli":29693,"sheets":1,"css":22960,"cssBrotli":5513}

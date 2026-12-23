@@ -1,0 +1,36 @@
+/** Compares Home with the row and Home of the base build at 25 widths, and weighs the two. Arguments: the base's dist and the branch's. */
+import { readdir, readFile } from 'node:fs/promises';
+import { brotliCompressSync } from 'node:zlib';
+import { launchBrowser, openPage, waitForFonts } from '<root>/packages/site/tests/support/site.ts';
+import { serveSite } from '<root>/packages/site/tests/support/serve.ts';
+const dists = process.argv.slice(2);
+const browser = await launchBrowser();
+const read = async (dist: string) => {
+  const server = await serveSite(dist);
+  const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+  await page.goto(server.url);
+  await page.waitForFunction(() => !document.querySelector(':not(:defined)'));
+  await waitForFonts(page);
+  const result: Record<number, any> = {};
+  for (const width of [320,360,400,412,430,455,456,480,560,599,600,640,720,768,839,840,900,1000,1024,1100,1199,1200,1280,1440,1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(150);
+    result[width] = await page.evaluate(() => {
+      const room = document.querySelector('.home-shapes')!.getBoundingClientRect();
+      const boxes = [...document.querySelectorAll('.home-shapes > *')].map((shape) => shape.getBoundingClientRect());
+      const drawn = boxes.filter(({ top }) => top < room.bottom);
+      return {
+        sections: [...document.querySelectorAll('main > :not(script)')].map((e) => { const { top, height } = e.getBoundingClientRect(); return [top + scrollY, height]; }),
+        row: { room: [room.width, room.height], shown: drawn.length, cut: drawn.filter((b) => b.bottom > room.bottom + 0.1 || b.right > room.right + 0.1).length, size: drawn[0]?.width.toFixed(1), gap: drawn[1] && (drawn[1].left - drawn[0]!.right).toFixed(1), sideways: document.documentElement.scrollWidth - innerWidth },
+        animations: document.querySelector('.home-shapes')!.getAnimations({ subtree: true }).length,
+      };
+    });
+  }
+  await page.context().close(); await server.close();
+  return result;
+};
+const base = await read(dists[0]!), branch = await read(dists[1]!);
+for (const width in branch) console.log(width, JSON.stringify(branch[width].row), 'animations', branch[width].animations, 'sections unmoved', JSON.stringify(base[width].sections) === JSON.stringify(branch[width].sections));
+await browser.close();
+const weigh = async (dist: string) => { const html = await readFile(dist + '/index.html'); const text = html.toString(); let css = 0, br = 0, n = 0; for (const f of (await readdir(dist + '/_astro')).filter((f) => f.endsWith('.css') && text.includes(f))) { const b = await readFile(dist + '/_astro/' + f); css += b.length; br += brotliCompressSync(b).length; n++; } return { html: html.length, htmlBrotli: brotliCompressSync(html).length, sheets: n, css, cssBrotli: br }; };
+console.log('base', JSON.stringify(await weigh(dists[0]!))); console.log('branch', JSON.stringify(await weigh(dists[1]!)));
