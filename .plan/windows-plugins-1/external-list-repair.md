@@ -14,6 +14,8 @@ When none does, the build fails with `trait-unresolved`, and the error names the
 
 ## Two cases that #995 doesn't name, for the architect
 
+_(Ruled on 2026-12-23 by the architect: both stay as the code has them, and #995 r4 names both. The first has to hold in every order of the list, which is [Step 5](windows-plugins-plan.md#step-5--the-findings-of-the-recheck) of the plan.)_
+
 - **The component's own specifier counts, also when only a pattern of `exports` gives it.** Property 4 names the path and a subpath named in full. By those words alone, a list in its trait's module that the component imports as `published/by/traits.js`, through `"./by/*.js"`, would be an error, although the component imports that very module by the package's name.
 - **A build that leaves only some of the package's modules external.** With rolldown's `external: ['published/lists.js']`, a list there whose trait is in `published/traits.js` is an error, because the import would be bundled, and the trait copied. The error goes away when the build leaves `published/traits.js` external too. A component that names that trait itself is bundled as before, because that is what the build's configuration says.
 

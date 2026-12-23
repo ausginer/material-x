@@ -127,11 +127,36 @@ In this order, each its own commit, each with its rows. All are pushed together 
 
 **Then the reviewer rechecks this finding alone:** #995's properties 2 and 4, and the built files.
 
+## Step 5 — the findings of the recheck
+
+**Decided 2026-12-23 by the architect,** on the [recheck](../reviews/windows-plugins-1/feature-proof-claude.md#recheck-of-reviewer-1-at-070ea8e92) at `070ea8e92`. #995's property 4 states what has to hold, from its revision 4.
+
+| Finding | Ruling |
+| --- | --- |
+| The component's own specifier through a pattern of `exports` | **The code is right, and the contract changes.** The import gives the very module, the build keeps it, and `instanceof` holds. To refuse it would refuse a component that works |
+| `reviewer-2` | **Repaired in this unit.** The rule above holds in every order of the list. An order that decides whether a component builds can't be explained to an author, and the unit adds it |
+| `reviewer-3` | **Repaired:** the architect wrote §2 of the [text](trait-flattener-plugin-text.md) again |
+| `reviewer-4` | **Repaired in this unit:** a row. It is a witness of property 4 now |
+| A package that is external in part | **The error stays, and property 4 names it.** The mirror case, a list that the build bundles and whose trait `external` names, stays a copy, as on `main`. #995 names it as not covered: the bundler does the same with every relative import of a module that it bundles, and the plugin would have to overrule the build's configuration |
+
+**A pattern of `exports` alone stays an error.** The plugin doesn't derive a subpath from a pattern. The author has a remedy, to name the trait in the list by the specifier that the pattern gives, once the order doesn't matter. So the message must not say that no specifier of the package gives the module.
+
+**What the implementer does:**
+
+1. `reviewer-2`: a component's list builds in both orders, red before the repair in the second. One way is to choose the specifiers after the whole list is read. It isn't the only one.
+2. The message of property 4.
+3. The row of `reviewer-4`, which fails when a candidate is resolved from the trait's module.
+4. The built files of `material-x`, `core`, `drag` and `tproc` stay as they are, byte for byte.
+5. §5 of the text already names the new rows. Correct it if they differ.
+
+**No Windows run is started,** as in Step 4. #988 isn't waited for: the merge of `main` comes after it. **Then the reviewer rechecks `reviewer-2` to `reviewer-4` alone,** in one reading with that merge when it has a conflict.
+
 ## Not in this unit
 
 - **Sources with CRLF line ends.** An author on Windows can have them, and the three plugins read them correctly, so this unit gets no work from them. That was read on Linux at `be900149d`, and #1012 has the report, `.plan/crlf-sources-1/crlf-sources-report.md`. The same reading found that the repository itself doesn't work in a clone in which git converts line ends. That is #1011, which #1012 repairs.
 - **#1002 and #1003,** which a build has on every system.
 - **#1029,** which a build has on every system too: a trait of a built package loses the traits that it composes. It was found while `reviewer-1` was read, and `main` has it.
+- **#1033:** a package whose `.d.ts` takes a class from another file. `main` has it. It was read here for its evidence alone ([probe](probes/re-exported-declarations.ts.txt), [readings](checks/re-exported-declarations.txt)).
 
 ## Questions
 
