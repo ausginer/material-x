@@ -191,6 +191,38 @@ describe('coordinator.sh prepare', () => {
     expect(await readCleared(fixture)).toBe('Mx A\n');
   });
 
+  it('should call a cleared session ready only when every reading for a time is idle', async () => {
+    const fixture = await createFixture();
+    const idle = { name: 'Mx A', id: 's2' };
+    await savePanes(fixture, [11]);
+    await onClear(
+      fixture,
+      'Mx A',
+      `${become(fixture, idle)}
+(
+  sleep 0.05
+  ${become(fixture, { ...idle, status: 'busy' })}
+  sleep 0.4
+  ${become(fixture, idle)}
+  sleep 0.1
+  ${become(fixture, { ...idle, status: 'busy' })}
+) > /dev/null 2>&1 &
+`,
+    );
+
+    // The session has to stay idle for 300 ms, and never does.
+    const { code, out } = await run(
+      fixture,
+      ['prepare', JSON.stringify([{ session: 'Mx A', clear: true }])],
+      { COORDINATOR_TEST_IDLE_MS: '3000' },
+    );
+
+    expect(code).toBe(1);
+    expect(JSON.parse(out)).toMatchObject({
+      sessions: [{ ready: false, cleared: true, id: 's2' }],
+    });
+  }, 15_000);
+
   it('should refuse a cleared session that stays busy, and say that it is cleared', async () => {
     const fixture = await createFixture();
     await savePanes(fixture, [11]);

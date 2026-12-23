@@ -175,7 +175,8 @@ prepare: makes each session ready for a task, and sends nothing. <sessions> has:
   { session, clear }  session is its name, and clear says whether to clear it
 
   With clear, it runs clear-session.sh once and waits up to 20 s until the session
-  is idle. Without it, the session must be idle and have at most 300,000 tokens.
+  has been idle for 2 s. Without it, the session must be idle and have at most
+  300,000 tokens.
 
   { sessions: Array<{ session, ready: true, cleared: boolean, id }
       | { session, ready: false, cleared: boolean | null, id: string | null,

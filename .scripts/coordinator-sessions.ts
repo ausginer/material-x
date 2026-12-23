@@ -64,6 +64,11 @@ const TOKENS = 300_000;
 const IDLE = Number(process.env['COORDINATOR_TEST_IDLE_MS'] ?? 20_000);
 /** How often its state is read in that time. */
 const READINGS = 40;
+/**
+ * How long a cleared session must stay idle. Its file can say `idle` before
+ * `/clear` is done.
+ */
+const STEADY = IDLE / 10;
 const MIB = 1024 * 1024;
 
 async function execute(file: string, args: readonly string[]): Promise<Run> {
@@ -209,20 +214,29 @@ function readObjection({ status, tokens }: Session): string | null {
         : null;
 }
 
-/** Waits until the session is idle, and resolves with the last reading. */
+/**
+ * Waits until the session is idle in every reading for `STEADY`, and resolves
+ * with the last reading. Its status isn't `idle` when the time is up.
+ */
 async function untilIdle(name: string): Promise<Session | string> {
   const end = Date.now() + IDLE;
+  let idleSince: number | null = null;
 
   while (true) {
     // Each reading follows the one before.
     /* oxlint-disable no-await-in-loop */
     const session = await findSession(name);
 
-    if (
-      (typeof session !== 'string' && session.status === 'idle') ||
-      Date.now() >= end
-    ) {
+    if (typeof session !== 'string' && session.status === 'idle') {
+      idleSince ??= Date.now();
+
+      if (Date.now() - idleSince >= STEADY) {
+        return session;
+      }
+    } else if (Date.now() >= end) {
       return session;
+    } else {
+      idleSince = null;
     }
 
     await delay(IDLE / READINGS);
