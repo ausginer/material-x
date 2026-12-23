@@ -1,0 +1,275 @@
+chromium version: 158.0.8127.18
+chromium ends, in-long-page, before: 32 [32], events [none], page at 342, container at 0
+chromium ends, a wheel up to the first and past it: 30 [30], events [input 30, change 30], draws "30 31", page at 342, container at 0
+chromium ends, a wheel up that starts from the first: 30 [30], events [none], page at 342, container at 0
+chromium ends, a press above the first: 30 [30], focus range, events [none]
+chromium ends, four keys towards the start at the first: 30 [30], focus range, events [none]
+chromium ends, a press below the first: 31 [31], focus range, events [input 31, change 31]
+chromium ends, End: 200 [200], focus range, events [input 200, change 200], draws "199 200"
+chromium ends, ArrowDown and PageDown at the last: 200 [200], focus range, events [none]
+chromium ends, a wheel down that starts from the last: 200 [200], focus range, events [none], page at 342, container at 0
+chromium ends, a wheel of 100px up from the last: 198 [198], focus range, events [input 198, change 198]
+chromium ends, a write of 999, at once: 200 [200], focus range, events [none], draws "199 200"
+chromium ends, a write of the first: 30 [30], focus range, events [none], draws "30 31"
+chromium ends, PageDown from the first: 47 [47], focus range, events [input 47, change 47]
+chromium ends, in-scrolling-container, before: 32 [32], events [none], page at 0, container at 74
+chromium ends, a wheel up to the first and past it: 30 [30], events [input 30, change 30], draws "30 31", page at 0, container at 74
+chromium ends, a wheel up that starts from the first: 30 [30], events [none], page at 0, container at 74
+chromium ends, a press above the first: 30 [30], focus range, events [none]
+chromium ends, four keys towards the start at the first: 30 [30], focus range, events [none]
+chromium ends, a press below the first: 31 [31], focus range, events [input 31, change 31]
+chromium ends, End: 200 [200], focus range, events [input 200, change 200], draws "199 200"
+chromium ends, ArrowDown and PageDown at the last: 200 [200], focus range, events [none]
+chromium ends, a wheel down that starts from the last: 200 [200], focus range, events [none], page at 0, container at 74
+chromium ends, a wheel of 100px up from the last: 198 [198], focus range, events [input 198, change 198]
+chromium ends, a write of 999, at once: 200 [200], focus range, events [none], draws "199 200"
+chromium ends, a write of the first: 30 [30], focus range, events [none], draws "30 31"
+chromium ends, PageDown from the first: 47 [47], focus range, events [input 47, change 47]
+chromium loop, a wheel up past the first of 1 to 12: 11 [11], events [input 1, input 12, input 11, change 11]
+chromium loop, a wheel of 60px in a list of two: 1 [1], events [input 1, change 1], draws "0 1 0"
+chromium loop, three ArrowDown in a list of two: 0 [0], focus range, events [input 0, change 0, input 1, change 1, input 0, change 0]
+chromium target, a press 6px below the container: 12 [12], focus range, events [input 12, change 12]
+chromium target, a press 20px below it: 12 [12], events [none]
+chromium long, first: 5000 [5000], events [none]
+chromium long, Home: 0 [0], focus range, events [input 0, change 0], draws "0 1"
+chromium long, End: 9999 [9999], focus range, events [input 9999, change 9999], draws "9998 9999"
+chromium long, five PageDown to the middle: 5000 [5000], focus range, events [5 input, 5 change, last change 5000], draws "4999 5000 5001"
+chromium long, five PageUp back: 0 [0], focus range, events [5 input, 5 change, last change 0], draws "0 1"
+chromium long, 100 wheels of 120px from the first: 231 [231], focus range, events [100 input, 1 change, last change 231], draws "230 231 232"
+chromium long, 100 wheels of 120px back: 0 [0], focus range, events [100 input, 1 change, last change 0], draws "0 1"
+chromium long, typed 9999 after Enter: 9999 [9999], focus range, events [input 9, input 99, input 999, input 9999, change 9999], draws "9998 9999"
+chromium long, median of 20 first drawings in ms, 0 to 9999 | 0 to 10: 7.70 | 6.40
+chromium exact, 100 ArrowDown from 0 to 10 by 0.1: 100 inputs, 100 different, 0 inexact, at 10 [10.0], focus range
+chromium exact, 100 wheels of 52px back: 100 inputs, 100 different, 0 inexact, at 0 [0.0], focus range
+chromium exact, every value of the list as a number and as its text: 0 wrong of 101
+chromium typing, 1 to 12: "19" 1 [typed "1"], events [input 1] left 1 [typed "1"], events [change 1] | "00" 5 [typed "0"], events [none] left 5 [typed "5"], events [none] | "012" 1 [typed "01"], events [input 1] left 1 [typed "1"], events [change 1] | "x7" 7 [typed "7"], events [input 7] left 7 [typed "7"], events [change 7] | "1.5" 1 [typed "1"], events [input 1] left 1 [typed "1"], events [change 1]
+chromium typing, 50 to 250: "3" 100 [typed "100"], events [none] left 100 [typed "100"], events [none] | "7" 100 [typed "7"], events [none] left 100 [typed "100"], events [none] | "249" 249 [typed "249"], events [input 249] left 249 [typed "249"], events [change 249] | "251" 100 [typed "25"], events [none] left 100 [typed "100"], events [none] | "0999" 99 [typed "099"], events [input 99] left 99 [typed "99"], events [change 99] | "-5" 100 [typed "5"], events [none] left 100 [typed "100"], events [none]
+chromium typing, 50 to 250 by 10: "5" 100 [typed "5"], events [none] left 100 [typed "100"], events [none] | "55" 100 [typed "5"], events [none] left 100 [typed "100"], events [none] | "120" 120 [typed "120"], events [input 120] left 120 [typed "120"], events [change 120] | "125" 100 [typed "12"], events [none] left 100 [typed "100"], events [none] | "25" 100 [typed "25"], events [none] left 100 [typed "100"], events [none]
+chromium typing, 30 to 200 by 0.5: "72.5" 72.5 [typed "72.5"], events [input 72.5] left 72.5 [typed "72.5"], events [change 72.5] | "72,5" 72.5 [typed "72.5"], events [input 72.5] left 72.5 [typed "72.5"], events [change 72.5] | "72.3" 72 [typed "72."], events [none] left 72 [typed "72.0"], events [none] | "200.5" 200 [typed "200."], events [input 200] left 200 [typed "200.0"], events [change 200] | "99." 99 [typed "99."], events [input 99] left 99 [typed "99.0"], events [change 99] | ".5" 72 [typed "5"], events [none] left 72 [typed "72.0"], events [none]
+chromium typing, the same in German: "72.5" 72.5 [typed "72,5"], events [input 72.5] left 72.5 [typed "72,5"], events [change 72.5] | "72,5" 72.5 [typed "72,5"], events [input 72.5] left 72.5 [typed "72,5"], events [change 72.5]
+chromium typing, -30 to 50: "-" 4 [typed "-"], events [none] left 4 [typed "4"], events [none] | "-5" -5 [typed "-5"], events [input -5] left -5 [typed "-5"], events [change -5] | "-31" -3 [typed "-3"], events [input -3] left -3 [typed "-3"], events [change -3] | "-0" 0 [typed "-0"], events [input 0] left 0 [typed "0"], events [change 0] | "51" 5 [typed "5"], events [input 5] left 5 [typed "5"], events [change 5]
+chromium typing, inputmode of whole | decimal | negative: numeric | decimal | text
+chromium typing, 9 refused in the middle of 50, then Backspace: 50 [typed "50"], focus text, events [none]
+chromium typing, and after it: 0 [typed "0"], focus text, events [input 0]
+chromium open, before: 7 [07], focus range, events [none], slider "7" invalid=false focused=true valuemin=0 valuemax=59 valuetext=7
+chromium open, Enter: 7 [typed "07"], focus text, events [none], textbox "07" invalid=false focused=true
+chromium open, 12 typed: 12 [typed "12"], focus text, events [input 1, input 12], mode attribute null
+chromium open, Enter: 12 [12], focus range, events [change 12], slider "12" invalid=false focused=true valuemin=0 valuemax=59 valuetext=12, form not submitted
+chromium open, ArrowDown then: 13 [13], focus range, events [input 13, change 13]
+chromium open, Space: 13 [typed "13"], focus text, events [none], textbox "13" invalid=false focused=true
+chromium open, 12 typed: 12 [typed "12"], focus text, events [input 1, input 12], mode attribute null
+chromium open, Enter: 12 [12], focus range, events [change 12], slider "12" invalid=false focused=true valuemin=0 valuemax=59 valuetext=12, form not submitted
+chromium open, ArrowDown then: 13 [13], focus range, events [input 13, change 13]
+chromium open, 5 typed and Tab: 5 [05], events [input 5, change 5], the next 2.7 [2,7], focus range, events [none]
+chromium open, Enter in mode="input": 33 [typed "33"], focus text, events [input 3, input 33, change 33], form not submitted
+chromium form, submitted: [["minutes","5"],["distance","2.7"],["typed","33"]]
+chromium form, reset: 7 [07], events [submit]
+chromium escape, opened: 72 [72], focus range, events [none], dialog open
+chromium escape, 120 typed: 120 [typed "120"], focus text, events [input 120]; Escape: 72 [72], focus range, events [input 72], dialog open
+chromium escape, 9 typed: 72 [typed "9"], focus text, events [none]; Escape: 72 [72], focus range, events [none], dialog open
+chromium escape, 1 typed: 72 [typed "1"], focus text, events [none]; Escape: 72 [72], focus range, events [none], dialog open
+chromium escape, 200 typed: 200 [typed "200"], focus text, events [input 200]; Escape: 72 [72], focus range, events [input 72], dialog open
+chromium escape, 130 typed, 88 written by the page, 1 typed, Escape: 88 [88], focus range, events [input 130], dialog open
+chromium escape, the next Escape: 88 [undefined], events [cancel, close], dialog closed
+chromium escape, mode="input", 130 typed: 130 [typed "130"], focus text, events [input 130]; Escape: 130 [typed "130"], events [cancel, change 130, close], dialog closed
+chromium change, 40 notches of 120px, 50ms apart: 1 change, 41 scrollend, standing still between two scrolls median 50ms, longest 260ms, at 5092 [5092]
+chromium change, 40 notches of 120px, 83ms apart: 1 change, 41 scrollend, standing still between two scrolls median 83ms, longest 266ms, at 5092 [5092]
+chromium change, 40 notches of 120px, 131ms apart: 1 change, 41 scrollend, standing still between two scrolls median 133ms, longest 264ms, at 5092 [5092]
+chromium change, 40 notches of 120px, 183ms apart: 1 change, 41 scrollend, standing still between two scrolls median 183ms, longest 271ms, at 5092 [5092]
+chromium change, 40 notches of 120px, 223ms apart: 4 change, 41 scrollend, standing still between two scrolls median 218ms, longest 262ms, at 5092 [5092]
+chromium change, 40 notches of 120px, 332ms apart: 1 change, 41 scrollend, standing still between two scrolls median 1ms, longest 277ms, at 5080 [5080]
+chromium inside, focus() on the outer element: hour, 7 [07], focus range, events [none]
+chromium inside, Tab and Tab: minute, button
+chromium inside, sizes, names and descriptions: 120×140, rows 60px apart, "Hour", described by "The shop opens at 8" | 120×140, rows 60px apart, "Minute", described by "The shop opens at 8"
+chromium inside, the tree with the error: slider "Hour" 7, "The shop opens at 8", invalid=true | slider "Minute" 30, "The shop opens at 8", invalid=true
+chromium inside, a wheel of 60px on the hour: 8 [08], events [input 8], prints 08:30
+chromium inside, the button: hour, 8 [typed "08"], focus text, events [none]
+chromium inside, 1145 typed: minute, 11 [typed "11"], events [input 1, input 11, input 4, input 45] 45 [typed "45"], focus text, events [none], prints 11:45
+chromium inside, the outer form: []
+chromium react, the next number chosen, then two more renders: 73 [73.0], focus range, events [input 73, change 73]; 73 [73.0], events [none], Render again (3)
+chromium mode, written and focus() in one task: 72 [typed "72.0"], focus text; back: 72 [72.0], focus range, events [none]
+chromium hidden, created and changed under hidden, moved in the document, a write in reverse order: 44 [44]; 44 [44]; 149 [149], events [none]
+chromium finger, a swipe of 250px up: 38, 6 input, 1 change, page at 372
+chromium finger, the same with a pause of 600ms in it: 43, 5 input, 1 change, page at 372
+chromium finger, 400px down from 33, past the first, 30: 30, 3 input, 1 change, page at 372
+chromium finger, 200px down at the first: 30, 0 input, 0 change, page at 372
+firefox version: 159.0
+firefox ends, in-long-page, before: 32 [32], events [none], page at 342, container at 0
+firefox ends, a wheel up to the first and past it: 30 [30], events [input 30, change 30], draws "30 31", page at 342, container at 0
+firefox ends, a wheel up that starts from the first: 30 [30], events [none], page at 342, container at 0
+firefox ends, a press above the first: 30 [30], focus range, events [none]
+firefox ends, four keys towards the start at the first: 30 [30], focus range, events [none]
+firefox ends, a press below the first: 31 [31], focus range, events [input 31, change 31]
+firefox ends, End: 200 [200], focus range, events [input 200, change 200], draws "199 200"
+firefox ends, ArrowDown and PageDown at the last: 200 [200], focus range, events [none]
+firefox ends, a wheel down that starts from the last: 200 [200], focus range, events [none], page at 942, container at 0
+firefox ends, a wheel of 100px up from the last: 200 [200], focus range, events [none]
+firefox ends, a write of 999, at once: 200 [200], focus range, events [none], draws "199 200"
+firefox ends, a write of the first: 30 [30], focus range, events [none], draws "30 31"
+firefox ends, PageDown from the first: 47 [47], focus range, events [input 47, change 47]
+firefox ends, in-scrolling-container, before: 32 [32], events [none], page at 0, container at 74
+firefox ends, a wheel up to the first and past it: 30 [30], events [input 30, change 30], draws "30 31", page at 0, container at 74
+firefox ends, a wheel up that starts from the first: 30 [30], events [none], page at 0, container at 74
+firefox ends, a press above the first: 30 [30], focus range, events [none]
+firefox ends, four keys towards the start at the first: 30 [30], focus range, events [none]
+firefox ends, a press below the first: 31 [31], focus range, events [input 31, change 31]
+firefox ends, End: 200 [200], focus range, events [input 200, change 200], draws "199 200"
+firefox ends, ArrowDown and PageDown at the last: 200 [200], focus range, events [none]
+firefox ends, a wheel down that starts from the last: 200 [200], focus range, events [none], page at 0, container at 428
+firefox ends, a wheel of 100px up from the last: 200 [200], focus range, events [none]
+firefox ends, a write of 999, at once: 200 [200], focus range, events [none], draws "199 200"
+firefox ends, a write of the first: 30 [30], focus range, events [none], draws "30 31"
+firefox ends, PageDown from the first: 47 [47], focus range, events [input 47, change 47]
+firefox loop, a wheel up past the first of 1 to 12: 11 [11], events [input 1, input 12, input 11, change 11]
+firefox loop, a wheel of 60px in a list of two: 1 [1], events [input 1, change 1], draws "0 1 0"
+firefox loop, three ArrowDown in a list of two: 0 [0], focus range, events [input 0, change 0, input 1, change 1, input 0, change 0]
+firefox target, a press 6px below the container: 12 [12], focus range, events [input 12, change 12]
+firefox target, a press 20px below it: 12 [12], events [none]
+firefox long, first: 5000 [5000], events [none]
+firefox long, Home: 0 [0], focus range, events [input 0, change 0], draws "0 1"
+firefox long, End: 9999 [9999], focus range, events [input 9999, change 9999], draws "9998 9999"
+firefox long, five PageDown to the middle: 5000 [5000], focus range, events [5 input, 5 change, last change 5000], draws "4999 5000 5001"
+firefox long, five PageUp back: 0 [0], focus range, events [5 input, 5 change, last change 0], draws "0 1"
+firefox long, 100 wheels of 120px from the first: 231 [231], focus range, events [99 input, 1 change, last change 231], draws "230 231 232"
+firefox long, 100 wheels of 120px back: 0 [0], focus range, events [100 input, 1 change, last change 0], draws "0 1"
+firefox long, typed 9999 after Enter: 9999 [9999], focus range, events [input 9, input 99, input 999, input 9999, change 9999], draws "9998 9999"
+firefox long, median of 20 first drawings in ms, 0 to 9999 | 0 to 10: 5.00 | 4.00
+firefox exact, 100 ArrowDown from 0 to 10 by 0.1: 100 inputs, 100 different, 0 inexact, at 10 [10.0], focus range
+firefox exact, 100 wheels of 52px back: 100 inputs, 100 different, 0 inexact, at 0 [0.0], focus range
+firefox exact, every value of the list as a number and as its text: 0 wrong of 101
+firefox typing, 1 to 12: "19" 1 [typed "1"], events [input 1] left 1 [typed "1"], events [change 1] | "00" 5 [typed "0"], events [none] left 5 [typed "5"], events [none] | "012" 1 [typed "01"], events [input 1] left 1 [typed "1"], events [change 1] | "x7" 7 [typed "7"], events [input 7] left 7 [typed "7"], events [change 7] | "1.5" 1 [typed "1"], events [input 1] left 1 [typed "1"], events [change 1]
+firefox typing, 50 to 250: "3" 100 [typed "100"], events [none] left 100 [typed "100"], events [none] | "7" 100 [typed "7"], events [none] left 100 [typed "100"], events [none] | "249" 249 [typed "249"], events [input 249] left 249 [typed "249"], events [change 249] | "251" 100 [typed "25"], events [none] left 100 [typed "100"], events [none] | "0999" 99 [typed "099"], events [input 99] left 99 [typed "99"], events [change 99] | "-5" 100 [typed "5"], events [none] left 100 [typed "100"], events [none]
+firefox typing, 50 to 250 by 10: "5" 100 [typed "5"], events [none] left 100 [typed "100"], events [none] | "55" 100 [typed "5"], events [none] left 100 [typed "100"], events [none] | "120" 120 [typed "120"], events [input 120] left 120 [typed "120"], events [change 120] | "125" 100 [typed "12"], events [none] left 100 [typed "100"], events [none] | "25" 100 [typed "25"], events [none] left 100 [typed "100"], events [none]
+firefox typing, 30 to 200 by 0.5: "72.5" 72.5 [typed "72.5"], events [input 72.5] left 72.5 [typed "72.5"], events [change 72.5] | "72,5" 72.5 [typed "72.5"], events [input 72.5] left 72.5 [typed "72.5"], events [change 72.5] | "72.3" 72 [typed "72."], events [none] left 72 [typed "72.0"], events [none] | "200.5" 200 [typed "200."], events [input 200] left 200 [typed "200.0"], events [change 200] | "99." 99 [typed "99."], events [input 99] left 99 [typed "99.0"], events [change 99] | ".5" 72 [typed "5"], events [none] left 72 [typed "72.0"], events [none]
+firefox typing, the same in German: "72.5" 72.5 [typed "72,5"], events [input 72.5] left 72.5 [typed "72,5"], events [change 72.5] | "72,5" 72.5 [typed "72,5"], events [input 72.5] left 72.5 [typed "72,5"], events [change 72.5]
+firefox typing, -30 to 50: "-" 4 [typed "-"], events [none] left 4 [typed "4"], events [none] | "-5" -5 [typed "-5"], events [input -5] left -5 [typed "-5"], events [change -5] | "-31" -3 [typed "-3"], events [input -3] left -3 [typed "-3"], events [change -3] | "-0" 0 [typed "-0"], events [input 0] left 0 [typed "0"], events [change 0] | "51" 5 [typed "5"], events [input 5] left 5 [typed "5"], events [change 5]
+firefox typing, inputmode of whole | decimal | negative: numeric | decimal | text
+firefox typing, 9 refused in the middle of 50, then Backspace: 50 [typed "50"], focus text, events [none]
+firefox typing, and after it: 0 [typed "0"], focus text, events [input 0]
+firefox open, before: 7 [07], focus range, events [none], Playwright's snapshot "- slider \"Minutes\": \"7\""
+firefox open, Enter: 7 [typed "07"], focus text, events [none], Playwright's snapshot "- textbox \"Minutes\": \"07\""
+firefox open, 12 typed: 12 [typed "12"], focus text, events [input 1, input 12], mode attribute null
+firefox open, Enter: 12 [12], focus range, events [change 12], Playwright's snapshot "- slider \"Minutes\": \"12\"", form not submitted
+firefox open, ArrowDown then: 13 [13], focus range, events [input 13, change 13]
+firefox open, Space: 13 [typed "13"], focus text, events [none], Playwright's snapshot "- textbox \"Minutes\": \"13\""
+firefox open, 12 typed: 12 [typed "12"], focus text, events [input 1, input 12], mode attribute null
+firefox open, Enter: 12 [12], focus range, events [change 12], Playwright's snapshot "- slider \"Minutes\": \"12\"", form not submitted
+firefox open, ArrowDown then: 13 [13], focus range, events [input 13, change 13]
+firefox open, 5 typed and Tab: 5 [05], events [input 5, change 5], the next 2.7 [2,7], focus range, events [none]
+firefox open, Enter in mode="input": 33 [typed "33"], focus text, events [input 3, input 33, change 33], form not submitted
+firefox form, submitted: [["minutes","5"],["distance","2.7"],["typed","33"]]
+firefox form, reset: 7 [07], events [submit]
+firefox escape, opened: 72 [72], focus range, events [none], dialog open
+firefox escape, 120 typed: 120 [typed "120"], focus text, events [input 120]; Escape: 72 [72], focus range, events [input 72], dialog open
+firefox escape, 9 typed: 72 [typed "9"], focus text, events [none]; Escape: 72 [72], focus range, events [none], dialog open
+firefox escape, 1 typed: 72 [typed "1"], focus text, events [none]; Escape: 72 [72], focus range, events [none], dialog open
+firefox escape, 200 typed: 200 [typed "200"], focus text, events [input 200]; Escape: 72 [72], focus range, events [input 72], dialog open
+firefox escape, 130 typed, 88 written by the page, 1 typed, Escape: 88 [88], focus range, events [input 130], dialog open
+firefox escape, the next Escape: 88 [undefined], events [cancel, close], dialog closed
+firefox escape, mode="input", 130 typed: 130 [typed "130"], focus text, events [input 130]; Escape: 130 [typed "130"], events [cancel, change 130, close], dialog closed
+firefox change, 40 notches of 120px, 54ms apart: 1 change, 1 scrollend, standing still between two scrolls median 0ms, longest 0ms, at 5092 [5092]
+firefox change, 40 notches of 120px, 82ms apart: 1 change, 1 scrollend, standing still between two scrolls median 0ms, longest 0ms, at 5092 [5092]
+firefox change, 40 notches of 120px, 124ms apart: 1 change, 1 scrollend, standing still between two scrolls median 0ms, longest 0ms, at 5092 [5092]
+firefox change, 40 notches of 120px, 175ms apart: 1 change, 1 scrollend, standing still between two scrolls median 0ms, longest 0ms, at 5092 [5092]
+firefox change, 40 notches of 120px, 217ms apart: 1 change, 3 scrollend, standing still between two scrolls median 217ms, longest 217ms, at 5092 [5092]
+firefox change, 40 notches of 120px, 317ms apart: 1 change, 22 scrollend, standing still between two scrolls median 233ms, longest 248ms, at 5097 [5097]
+firefox inside, focus() on the outer element: hour, 7 [07], focus range, events [none]
+firefox inside, Tab and Tab: minute, button
+firefox inside, sizes, names and descriptions: 120×140, rows 60px apart, "Hour", described by "The shop opens at 8" | 120×140, rows 60px apart, "Minute", described by "The shop opens at 8"
+firefox inside, a wheel of 60px on the hour: 8 [08], events [input 8], prints 08:30
+firefox inside, the button: hour, 8 [typed "08"], focus text, events [none]
+firefox inside, 1145 typed: minute, 11 [typed "11"], events [input 1, input 11, input 4, input 45] 45 [typed "45"], focus text, events [none], prints 11:45
+firefox inside, the outer form: []
+firefox react, the next number chosen, then two more renders: 73 [73.0], focus range, events [input 73, change 73]; 73 [73.0], events [none], Render again (3)
+firefox mode, written and focus() in one task: 72 [typed "72.0"], focus text; back: 72 [72.0], focus range, events [none]
+firefox hidden, created and changed under hidden, moved in the document, a write in reverse order: 44 [44]; 44 [44]; 149 [149], events [none]
+webkit version: 27.2
+webkit ends, in-long-page, before: 32 [32], events [none], page at 342, container at 0
+webkit ends, a wheel up to the first and past it: 30 [30], events [input 31, input 30, change 30], draws "30 31", page at 342, container at 0
+webkit ends, a wheel up that starts from the first: 30 [30], events [none], page at 342, container at 0
+webkit ends, a press above the first: 30 [30], focus range, events [none]
+webkit ends, four keys towards the start at the first: 30 [30], focus range, events [none]
+webkit ends, a press below the first: 31 [31], focus range, events [input 31, change 31]
+webkit ends, End: 200 [200], focus range, events [input 200, change 200], draws "199 200"
+webkit ends, ArrowDown and PageDown at the last: 200 [200], focus range, events [none]
+webkit ends, a wheel down that starts from the last: 200 [200], focus range, events [none], page at 342, container at 0
+webkit ends, a wheel of 100px up from the last: 198 [198], focus range, events [input 199, input 198, change 198]
+webkit ends, a write of 999, at once: 200 [200], focus range, events [none], draws "199 200"
+webkit ends, a write of the first: 30 [30], focus range, events [none], draws "30 31"
+webkit ends, PageDown from the first: 47 [47], focus range, events [input 47, change 47]
+webkit ends, in-scrolling-container, before: 32 [32], events [none], page at 0, container at 74
+webkit ends, a wheel up to the first and past it: 30 [30], events [input 31, input 30, change 30], draws "30 31", page at 0, container at 74
+webkit ends, a wheel up that starts from the first: 30 [30], events [none], page at 0, container at 74
+webkit ends, a press above the first: 30 [30], focus range, events [none]
+webkit ends, four keys towards the start at the first: 30 [30], focus range, events [none]
+webkit ends, a press below the first: 31 [31], focus range, events [input 31, change 31]
+webkit ends, End: 200 [200], focus range, events [input 200, change 200], draws "199 200"
+webkit ends, ArrowDown and PageDown at the last: 200 [200], focus range, events [none]
+webkit ends, a wheel down that starts from the last: 200 [200], focus range, events [none], page at 0, container at 74
+webkit ends, a wheel of 100px up from the last: 198 [198], focus range, events [input 199, input 198, change 198]
+webkit ends, a write of 999, at once: 200 [200], focus range, events [none], draws "199 200"
+webkit ends, a write of the first: 30 [30], focus range, events [none], draws "30 31"
+webkit ends, PageDown from the first: 47 [47], focus range, events [input 47, change 47]
+webkit loop, a wheel up past the first of 1 to 12: 11 [11], events [input 1, input 12, input 11, change 11]
+webkit loop, a wheel of 60px in a list of two: 1 [1], events [input 1, change 1], draws "0 1 0"
+webkit loop, three ArrowDown in a list of two: 0 [0], focus range, events [input 0, change 0, input 1, change 1, input 0, change 0]
+webkit target, a press 6px below the container: 12 [12], focus range, events [input 12, change 12]
+webkit target, a press 20px below it: 12 [12], events [none]
+webkit long, first: 5000 [5000], events [none]
+webkit long, Home: 0 [0], focus range, events [input 0, change 0], draws "0 1"
+webkit long, End: 9999 [9999], focus range, events [input 9999, change 9999], draws "9998 9999"
+webkit long, five PageDown to the middle: 5000 [5000], focus range, events [5 input, 5 change, last change 5000], draws "4999 5000 5001"
+webkit long, five PageUp back: 0 [0], focus range, events [5 input, 5 change, last change 0], draws "0 1"
+webkit long, 100 wheels of 120px from the first: 231 [231], focus range, events [200 input, 1 change, last change 231], draws "230 231 232"
+webkit long, 100 wheels of 120px back: 0 [0], focus range, events [199 input, 1 change, last change 0], draws "0 1"
+webkit long, typed 9999 after Enter: 9999 [9999], focus range, events [input 9, input 99, input 999, input 9999, change 9999], draws "9998 9999"
+webkit long, median of 20 first drawings in ms, 0 to 9999 | 0 to 10: 9.00 | 8.00
+webkit exact, 100 ArrowDown from 0 to 10 by 0.1: 100 inputs, 100 different, 0 inexact, at 10 [10.0], focus range
+webkit exact, 100 wheels of 52px back: 100 inputs, 100 different, 0 inexact, at 0 [0.0], focus range
+webkit exact, every value of the list as a number and as its text: 0 wrong of 101
+webkit typing, 1 to 12: "19" 1 [typed "1"], events [input 1] left 1 [typed "1"], events [change 1] | "00" 5 [typed "0"], events [none] left 5 [typed "5"], events [none] | "012" 1 [typed "01"], events [input 1] left 1 [typed "1"], events [change 1] | "x7" 7 [typed "7"], events [input 7] left 7 [typed "7"], events [change 7] | "1.5" 1 [typed "1"], events [input 1] left 1 [typed "1"], events [change 1]
+webkit typing, 50 to 250: "3" 100 [typed "100"], events [none] left 100 [typed "100"], events [none] | "7" 100 [typed "7"], events [none] left 100 [typed "100"], events [none] | "249" 249 [typed "249"], events [input 249] left 249 [typed "249"], events [change 249] | "251" 100 [typed "25"], events [none] left 100 [typed "100"], events [none] | "0999" 99 [typed "099"], events [input 99] left 99 [typed "99"], events [change 99] | "-5" 100 [typed "5"], events [none] left 100 [typed "100"], events [none]
+webkit typing, 50 to 250 by 10: "5" 100 [typed "5"], events [none] left 100 [typed "100"], events [none] | "55" 100 [typed "5"], events [none] left 100 [typed "100"], events [none] | "120" 120 [typed "120"], events [input 120] left 120 [typed "120"], events [change 120] | "125" 100 [typed "12"], events [none] left 100 [typed "100"], events [none] | "25" 100 [typed "25"], events [none] left 100 [typed "100"], events [none]
+webkit typing, 30 to 200 by 0.5: "72.5" 72.5 [typed "72.5"], events [input 72.5] left 72.5 [typed "72.5"], events [change 72.5] | "72,5" 72.5 [typed "72.5"], events [input 72.5] left 72.5 [typed "72.5"], events [change 72.5] | "72.3" 72 [typed "72."], events [none] left 72 [typed "72.0"], events [none] | "200.5" 200 [typed "200."], events [input 200] left 200 [typed "200.0"], events [change 200] | "99." 99 [typed "99."], events [input 99] left 99 [typed "99.0"], events [change 99] | ".5" 72 [typed "5"], events [none] left 72 [typed "72.0"], events [none]
+webkit typing, the same in German: "72.5" 72.5 [typed "72,5"], events [input 72.5] left 72.5 [typed "72,5"], events [change 72.5] | "72,5" 72.5 [typed "72,5"], events [input 72.5] left 72.5 [typed "72,5"], events [change 72.5]
+webkit typing, -30 to 50: "-" 4 [typed "-"], events [none] left 4 [typed "4"], events [none] | "-5" -5 [typed "-5"], events [input -5] left -5 [typed "-5"], events [change -5] | "-31" -3 [typed "-3"], events [input -3] left -3 [typed "-3"], events [change -3] | "-0" 0 [typed "-0"], events [input 0] left 0 [typed "0"], events [change 0] | "51" 5 [typed "5"], events [input 5] left 5 [typed "5"], events [change 5]
+webkit typing, inputmode of whole | decimal | negative: numeric | decimal | text
+webkit typing, 9 refused in the middle of 50, then Backspace: 50 [typed "50"], focus text, events [none]
+webkit typing, and after it: 0 [typed "0"], focus text, events [input 0]
+webkit open, before: 7 [07], focus range, events [none], Playwright's snapshot "- slider \"Minutes\": \"7\""
+webkit open, Enter: 7 [typed "07"], focus text, events [none], Playwright's snapshot "- textbox \"Minutes\": \"07\""
+webkit open, 12 typed: 12 [typed "12"], focus text, events [input 1, input 12], mode attribute null
+webkit open, Enter: 12 [12], focus range, events [change 12], Playwright's snapshot "- slider \"Minutes\": \"12\"", form not submitted
+webkit open, ArrowDown then: 13 [13], focus range, events [input 13, change 13]
+webkit open, Space: 13 [typed "13"], focus text, events [none], Playwright's snapshot "- textbox \"Minutes\": \"13\""
+webkit open, 12 typed: 12 [typed "12"], focus text, events [input 1, input 12], mode attribute null
+webkit open, Enter: 12 [12], focus range, events [change 12], Playwright's snapshot "- slider \"Minutes\": \"12\"", form not submitted
+webkit open, ArrowDown then: 13 [13], focus range, events [input 13, change 13]
+webkit open, 5 typed and Tab: 5 [05], events [input 5, change 5], the next 2.7 [2,7], focus range, events [none]
+webkit open, Enter in mode="input": 33 [typed "33"], focus text, events [input 3, input 33, change 33], form not submitted
+webkit form, submitted: [["minutes","5"],["distance","2.7"],["typed","33"]]
+webkit form, reset: 7 [07], events [submit]
+webkit escape, opened: 72 [72], focus range, events [none], dialog open
+webkit escape, 120 typed: 120 [typed "120"], focus text, events [input 120]; Escape: 72 [72], focus range, events [input 72], dialog open
+webkit escape, 9 typed: 72 [typed "9"], focus text, events [none]; Escape: 72 [72], focus range, events [none], dialog open
+webkit escape, 1 typed: 72 [typed "1"], focus text, events [none]; Escape: 72 [72], focus range, events [none], dialog open
+webkit escape, 200 typed: 200 [typed "200"], focus text, events [input 200]; Escape: 72 [72], focus range, events [input 72], dialog open
+webkit escape, 130 typed, 88 written by the page, 1 typed, Escape: 88 [88], focus range, events [input 130], dialog open
+webkit escape, the next Escape: 88 [undefined], events [cancel, close], dialog closed
+webkit escape, mode="input", 130 typed: 130 [typed "130"], focus text, events [input 130]; Escape: 130 [typed "130"], events [cancel, change 130, close], dialog closed
+webkit change, 40 notches of 120px, 41ms apart: 1 change, 2 scrollend, standing still between two scrolls median 0ms, longest 0ms, at 5092 [5092]
+webkit change, 40 notches of 120px, 71ms apart: 1 change, 2 scrollend, standing still between two scrolls median 0ms, longest 0ms, at 5092 [5092]
+webkit change, 40 notches of 120px, 124ms apart: 1 change, 12 scrollend, standing still between two scrolls median 16ms, longest 20ms, at 5092 [5092]
+webkit change, 40 notches of 120px, 179ms apart: 1 change, 41 scrollend, standing still between two scrolls median 61ms, longest 96ms, at 5092 [5092]
+webkit change, 40 notches of 120px, 219ms apart: 1 change, 41 scrollend, standing still between two scrolls median 99ms, longest 135ms, at 5092 [5092]
+webkit change, 40 notches of 120px, 341ms apart: 2 change, 45 scrollend, standing still between two scrolls median 205ms, longest 715ms, at 5092 [5092]
+webkit inside, focus() on the outer element: hour, 7 [07], focus range, events [none]
+webkit inside, Tab and Tab: minute, button
+webkit inside, sizes, names and descriptions: 120×140, rows 60px apart, "Hour", described by "The shop opens at 8" | 120×140, rows 60px apart, "Minute", described by "The shop opens at 8"
+webkit inside, a wheel of 60px on the hour: 8 [08], events [input 8], prints 08:30
+webkit inside, the button: hour, 8 [typed "08"], focus text, events [none]
+webkit inside, 1145 typed: minute, 11 [typed "11"], events [input 1, input 11, input 4, input 45] 45 [typed "45"], focus text, events [none], prints 11:45
+webkit inside, the outer form: []
+webkit react, the next number chosen, then two more renders: 73 [73.0], focus range, events [input 73, change 73]; 73 [73.0], events [none], Render again (3)
+webkit mode, written and focus() in one task: 72 [typed "72.0"], focus text; back: 72 [72.0], focus range, events [none]
+webkit hidden, created and changed under hidden, moved in the document, a write in reverse order: 44 [44]; 44 [44]; 149 [149], events [none]

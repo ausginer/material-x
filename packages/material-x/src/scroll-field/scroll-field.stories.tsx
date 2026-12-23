@@ -552,8 +552,12 @@ export const LongList = (): JSX.Element => (
   <Field label="0 to 9999" max={9999} value={5000} />
 );
 
-/** A field whose fling is bounded by `around` rows on each side. */
-function Fling({ around }: Readonly<{ around: number }>): JSX.Element {
+/** A field that prints how many numbers each movement went. */
+function Fling({
+  label,
+  ...props
+}: ComponentProps<'mx-scroll-field'> &
+  Readonly<{ label: string }>): JSX.Element {
   const ref = useRef<ScrollField>(null);
   const [lines, setLines] = useState<readonly string[]>([]);
 
@@ -561,23 +565,18 @@ function Fling({ around }: Readonly<{ around: number }>): JSX.Element {
     const field = ref.current!;
     const controller = new AbortController();
     const { signal } = controller;
-
-    // The prototype's own probe: a page can't reach the rows.
-    field
-      .shadowRoot!.querySelector('.scroller')!
-      .replaceChildren(
-        ...Array.from({ length: around * 2 + 1 }, () =>
-          document.createElement('i'),
-        ),
-      );
-    field.value = 1001;
-    field.value = 1000;
-
-    let from = 1000;
+    let { value } = field;
+    let gone = 0;
     let start = 0;
+
     field.addEventListener(
       'input',
       () => {
+        const count = field.max! + 1;
+        const step = field.value - value;
+        // In a list that loops, a step past its end is the short way around.
+        gone += field.loop ? step - Math.round(step / count) * count : step;
+        ({ value } = field);
         start ||= performance.now();
       },
       { signal },
@@ -585,8 +584,8 @@ function Fling({ around }: Readonly<{ around: number }>): JSX.Element {
     field.addEventListener(
       'change',
       () => {
-        const line = `${Math.abs(field.value - from)} numbers in ${Math.round(performance.now() - start)}ms`;
-        from = field.value;
+        const line = `${Math.abs(gone)} numbers in ${Math.round(performance.now() - start)}ms`;
+        gone = 0;
         start = 0;
         setLines((previous) => [line, ...previous].slice(0, 6));
       },
@@ -594,20 +593,15 @@ function Fling({ around }: Readonly<{ around: number }>): JSX.Element {
     );
 
     return () => controller.abort();
-  }, [around]);
+  }, []);
 
   return (
     <div>
-      <div>{around} rows on each side</div>
-      <mx-scroll-field
-        ref={ref}
-        aria-label={`${around} rows`}
-        max={2000}
-        value={1000}
-      />
+      <div>{label}</div>
+      <mx-scroll-field ref={ref} aria-label={label} {...props} />
       <div>
         <output style={{ whiteSpace: 'pre' }}>
-          {lines.join('\n') || 'Fling hard'}
+          {lines.join('\n') || 'Fling it'}
         </output>
       </div>
     </div>
@@ -615,13 +609,12 @@ function Fling({ around }: Readonly<{ around: number }>): JSX.Element {
 }
 
 /**
- * How far one fling goes. A line with as many numbers as the field has rows
- * means that the field ended before the fling did.
+ * How far one fling goes, in a long list and in a list that loops. Only the end
+ * of the list stops it.
  */
 export const HowFarAFlingGoes = (): JSX.Element => (
   <div style={COLUMN}>
-    <Fling around={30} />
-    <Fling around={60} />
-    <Fling around={120} />
+    <Fling label="0 to 2000" max={2000} value={1000} />
+    <Fling label="0 to 59, loops" max={59} value={30} mindigits={2} loop />
   </div>
 );

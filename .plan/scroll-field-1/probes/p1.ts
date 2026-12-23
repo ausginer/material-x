@@ -79,13 +79,20 @@ async function open(story: string, width = 800, height = 700): Promise<Page> {
     w.drawn = (index: number) => {
       const scroller = w.part(index, '.scroller');
       const box = scroller.getBoundingClientRect();
-      return [...scroller.children]
-        .filter((element: any) => {
-          const { top, bottom, height } = element.getBoundingClientRect();
-          return height && bottom > box.top + 1 && top < box.bottom - 1;
-        })
-        .map((element: any) => element.dataset.text)
-        .join(' ');
+      return (
+        [...scroller.children]
+          .filter((element: any) => {
+            const { top, bottom, height } = element.getBoundingClientRect();
+            return height && bottom > box.top + 1 && top < box.bottom - 1;
+          })
+          // An element draws whichever row needs it, so their order says nothing.
+          .sort(
+            (a: any, b: any) =>
+              a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+          )
+          .map((element: any) => element.dataset.text)
+          .join(' ')
+      );
     };
     w.take = () => {
       const all = w.log.splice(0);

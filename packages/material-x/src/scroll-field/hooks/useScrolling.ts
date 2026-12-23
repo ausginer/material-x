@@ -39,26 +39,37 @@ export type Scrolling = Readonly<{
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
- * How long a field stands still before its movement has ended. An engine can
- * end the scroll after each notch of a wheel, and WebKit can drop a smooth
- * scroll that replaces another one, with no `scrollend`.
+ * How long a field stands still after a wheel before it goes to a number, and
+ * before its movement has ended. An engine can end the scroll after each notch
+ * of a wheel, and WebKit can drop a smooth scroll that replaces another one,
+ * with no `scrollend`.
  */
 const REST_MS = 200;
+
+/**
+ * The most rows that the scroll container has a place for. An engine limits how
+ * high a box can be, and a list that loops has no height of its own.
+ */
+const MAX_PLACES = 20_000;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+function modulo(value: number, divisor: number): number {
+  return ((value % divisor) + divisor) % divisor;
+}
+
 /**
- * A native scroll container that chooses one row of a list. Its children are a
- * window of the list around the chosen row, and they are written again around
- * the new one when the scrolling rests. Where a list ends, the children past
- * its end are hidden, so the container can't scroll there. The number of
- * children bounds how far one fling goes.
+ * A native scroll container that chooses one row of a list. It is as high as
+ * the list, and each row has its own place in it. The container's children are
+ * given to the rows around the middle as it scrolls, and a row keeps its child
+ * for as long as it can be seen, so a size that is in transition goes on.
  *
- * The user's own scrolling chooses the row in the middle. A key, a press and an
- * assistive technology's adjustment choose their row at once, and the
- * scrolling only shows it.
+ * The user's own scrolling chooses the row in the middle, and when it has ended
+ * the field goes to the nearest row. A key, a press and an assistive
+ * technology's adjustment choose their row at once, and the scrolling only shows
+ * it.
  */
 export function useScrolling(
   host: ControlledElement,
@@ -67,68 +78,108 @@ export function useScrolling(
 ): Scrolling {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const cells = scroller.children as HTMLCollectionOf<HTMLElement>;
+  /** How many rows are drawn on each side of the middle. */
+  const reach = (cells.length - 1) / 2;
+  /** The place that each cell draws. */
+  const drawn: number[] = [];
   let rows: Rows = { count: 1, isLooping: false, text: () => '' };
   let index = 0;
-  // The index that the middle cell draws.
+  // How many places there are, and the index that the first one has.
+  let places = 1;
   let base = 0;
-  // The cell that the field scrolls to by itself, or null.
+  // The place in the middle, and the one where the last movement ended. The
+  // event of a wheel can come after its scroll has begun, so the place at the
+  // event is too late.
+  let middle = 0;
+  let rested = 0;
+  // The place that the first cell draws, give or take a number of all cells.
+  let origin = 0;
+  // The place that the field scrolls to by itself, or null.
   let destination: number | null = null;
   // Whether the scroll position is the field's. It isn't without a box, and it
   // is lost when the element moves in the document.
   let isPlaced = false;
   let isMoved = false;
+  let isTouched = false;
   let isWheeled = false;
+  // Where the last wheel went: 1 is towards the end of the list.
+  let direction = 0;
   let rest: ReturnType<typeof setTimeout> | undefined;
-  let chosen: Element | undefined;
+  let chosen: HTMLElement | undefined;
 
-  const half = () => (cells.length - 1) / 2;
-  const wrap = (next: number) =>
-    rows.isLooping ? ((next % rows.count) + rows.count) % rows.count : next;
-  const indexAt = (cell: number) => wrap(base + cell - half());
-  /** The first and the last cell that aren't hidden. */
-  const first = () => (rows.isLooping ? 0 : Math.max(0, half() - base));
-  const last = () =>
-    rows.isLooping
-      ? cells.length - 1
-      : Math.min(cells.length - 1, half() - base + rows.count - 1);
-  const cellHeight = () => cells[half()]!.offsetHeight;
-  /** The cell at a distance from the middle of the scroll container. */
-  const cellAt = (distance: number) =>
+  const indexAt = (place: number) =>
+    rows.isLooping ? modulo(base + place, rows.count) : base + place;
+  const rowHeight = () => chosen!.offsetHeight;
+  /** The place at a distance from the middle of the scroll container. */
+  const placeAt = (distance: number) =>
     clamp(
-      first() + Math.round((scroller.scrollTop + distance) / cellHeight()),
-      first(),
-      last(),
+      Math.round((scroller.scrollTop + distance) / rowHeight()),
+      0,
+      places - 1,
     );
 
-  const draw = (cell: number) => {
-    if (cells[cell] !== chosen) {
+  /** Gives the cells to the rows around the place in the middle. */
+  const draw = () => {
+    for (let place = middle - reach; place <= middle + reach; place += 1) {
+      const at = modulo(place - origin, cells.length);
+
+      if (drawn[at] !== place) {
+        const cell = cells[at]!;
+        drawn[at] = place;
+        cell.hidden = place < 0 || place >= places;
+        cell.dataset['text'] = cell.hidden ? '' : rows.text(indexAt(place));
+        cell.style.translate = `0 calc(${place} * var(--_row-height))`;
+      }
+    }
+
+    const next = cells[modulo(middle - origin, cells.length)]!;
+
+    if (next !== chosen) {
       chosen?.classList.remove('chosen');
-      chosen = cells[cell];
-      chosen?.classList.add('chosen');
+      chosen = next;
+      chosen.classList.add('chosen');
     }
   };
-  const scrollTo = (cell: number, behavior: ScrollBehavior) => {
-    scroller.scrollTo({ top: (cell - first()) * cellHeight(), behavior });
+  const scrollTo = (place: number, behavior: ScrollBehavior) => {
+    scroller.scrollTo({ top: place * rowHeight(), behavior });
   };
+  /** Whether a place isn't in the middle. An engine can round the position. */
+  const isOff = (place: number) =>
+    Math.abs(scroller.scrollTop - place * rowHeight()) >= 1;
   const stopWaiting = () => {
     clearTimeout(rest);
     rest = undefined;
   };
-  /** Writes the cells around `middle` and puts it in the middle. */
-  const place = (middle: number) => {
-    base = middle;
+  /**
+   * Puts the row at `next` in the middle at once, as far from both ends of the
+   * container as the list allows. The cell in the middle stays there.
+   */
+  const place = (next: number) => {
+    const half = MAX_PLACES / 2;
+    const previous = middle;
+    places = rows.isLooping ? MAX_PLACES : Math.min(rows.count, MAX_PLACES);
+    base = rows.isLooping
+      ? next - half
+      : clamp(next - half, 0, rows.count - places);
+    middle = next - base;
+    rested = middle;
+    origin += middle - previous;
     destination = null;
     isPlaced = true;
     stopWaiting();
 
-    for (let cell = 0; cell < cells.length; cell += 1) {
-      const isInList = cell >= first() && cell <= last();
-      cells[cell]!.hidden = !isInList;
-      cells[cell]!.dataset['text'] = isInList ? rows.text(indexAt(cell)) : '';
-    }
+    scroller.style.setProperty('--_places', String(places));
+    drawn.length = 0;
+    draw();
+    scrollTo(middle, 'instant');
+  };
+  /** Shows a choice that isn't the user's, at its full size at once. */
+  const present = () => {
+    place(index);
 
-    draw(half());
-    scrollTo(half(), 'instant');
+    for (const animation of scroller.getAnimations({ subtree: true })) {
+      animation.finish();
+    }
   };
   const take = (next: number) => {
     if (next !== index) {
@@ -137,77 +188,108 @@ export function useScrolling(
       input(index);
     }
   };
-  const settle = () => {
+  const report = () => {
     if (isMoved) {
       isMoved = false;
       change();
     }
   };
+  /** Waits until the field stands still, and ends the movement. */
   const wait = () => {
     stopWaiting();
     rest = setTimeout(() => {
       rest = undefined;
 
-      if (!isPlaced) {
+      if (!isPlaced || isTouched) {
         return;
       }
 
-      if (destination === null) {
-        take(indexAt(cellAt(0)));
+      if (destination === null && isOff(placeAt(0))) {
+        settle();
+        return;
       }
 
-      if (destination !== null || cellAt(0) !== half()) {
+      // The scroll to the destination was dropped, or the container's end is
+      // near and the list's may not be.
+      if (
+        (destination !== null && isOff(destination)) ||
+        (places === MAX_PLACES &&
+          Math.abs(middle - MAX_PLACES / 2) > MAX_PLACES / 4)
+      ) {
         place(index);
       }
 
-      settle();
+      destination = null;
+      rested = middle;
+      report();
     }, REST_MS);
   };
-  const isGoing = () => destination !== null;
-  const go = (from: number, delta: number) => {
+  /** Scrolls to a place and chooses its row. */
+  const travel = (next: number) => {
+    destination = next;
+    take(indexAt(next));
+
+    // A listener can write another choice, which the field then shows.
+    if (destination === next) {
+      wait();
+      scrollTo(next, REDUCED_MOTION.matches ? 'instant' : 'smooth');
+    }
+  };
+  /** Goes to the nearest row, and after a wheel one row at least. */
+  const settle = () => {
+    const nearest = placeAt(0);
+
+    travel(
+      isWheeled && nearest === rested
+        ? clamp(nearest + direction, 0, places - 1)
+        : nearest,
+    );
+  };
+  /** The place that the next step starts from. */
+  const current = () => destination ?? placeAt(0);
+  /** Goes `delta` rows further for the user. */
+  const go = (delta: number) => {
     if (!delta) {
       return;
     }
 
-    const next = indexAt(from + delta);
-    let cell = from + delta;
+    let next = current() + delta;
+    const way = next - middle;
 
-    if (!cells[cell]) {
+    if (Math.abs(way) > reach) {
       // Farther than the cells reach: the field scrolls the last part of the
       // way.
-      const reach = clamp(delta, -half(), half());
-      place(wrap(next - reach));
-      cell = half() + reach;
+      const last = clamp(way, -reach, reach);
+      place(indexAt(next - last));
+      next = middle + last;
     }
 
-    destination = cell;
-    take(next);
-
-    // A listener can write another choice, which the field then shows.
-    if (index === next && isGoing()) {
-      wait();
-      scrollTo(cell, REDUCED_MOTION.matches ? 'instant' : 'smooth');
-      settle();
+    travel(next);
+    report();
+  };
+  /** Stops where it is when the field was scrolling by itself. */
+  const stop = () => {
+    if (destination !== null) {
+      destination = null;
+      scroller.scrollTo({ top: scroller.scrollTop, behavior: 'instant' });
     }
   };
-  /** The cell that the next step starts from. */
-  const current = () => destination ?? cellAt(0);
 
   useConnected(host, () => {
     isPlaced = false;
   });
   // The observer runs after each connection, when the field gets a box or loses
-  // it, and when its size changes.
+  // it, and when its size changes. The position holds for each height.
   useResizeObserver(
     host,
     () => {
-      if (scroller.clientHeight) {
-        place(index);
-      } else {
+      if (!scroller.clientHeight) {
         isPlaced = false;
+        report();
+      } else if (!isPlaced) {
+        present();
+        report();
       }
-
-      settle();
     },
     {},
     [scroller],
@@ -219,61 +301,57 @@ export function useScrolling(
       return;
     }
 
-    stopWaiting();
-    const cell = cellAt(0);
-    draw(cell);
+    middle = placeAt(0);
+    draw();
+    wait();
 
-    if (destination !== null) {
-      wait();
-      return;
-    }
-
-    take(indexAt(cell));
-
-    // A wheel goes on where the cells end and the list doesn't. The position
-    // isn't changed under a finger.
-    if (
-      isWheeled &&
-      ((cell === 0 && (rows.isLooping || index > 0)) ||
-        (cell === cells.length - 1 &&
-          (rows.isLooping || index < rows.count - 1)))
-    ) {
-      place(index);
-      wait();
+    if (destination === null) {
+      take(indexAt(middle));
     }
   });
   scroller.addEventListener('scrollend', () => {
-    // An end short of the destination is the end of a scroll that a later one
-    // replaced.
-    if (destination === null || destination === cellAt(0)) {
-      wait();
+    // A finger has left. A wheel may go on.
+    if (
+      isPlaced &&
+      !isTouched &&
+      !isWheeled &&
+      destination === null &&
+      isOff(placeAt(0))
+    ) {
+      settle();
     }
   });
 
   // From here the scrolling is the user's again.
   scroller.addEventListener(
     'wheel',
-    () => {
-      destination = null;
+    ({ deltaY }) => {
+      // The movement goes on from the row that the field was going to.
+      rested = destination ?? rested;
+      stop();
       isWheeled = true;
-
-      if (rest !== undefined) {
-        wait();
-      }
+      direction = Math.sign(deltaY) || direction;
+      wait();
     },
     { passive: true },
   );
   scroller.addEventListener(
     'touchstart',
     () => {
-      destination = null;
+      isTouched = true;
       isWheeled = false;
+      stop();
       stopWaiting();
     },
     { passive: true },
   );
-  scroller.addEventListener('touchend', wait);
-  scroller.addEventListener('touchcancel', wait);
+
+  const release = ({ targetTouches }: TouchEvent) => {
+    isTouched = targetTouches.length > 0;
+    wait();
+  };
+  scroller.addEventListener('touchend', release);
+  scroller.addEventListener('touchcancel', release);
 
   for (const area of [scroller, target]) {
     // The control has the focus and the keys, and not the scroll container.
@@ -283,8 +361,7 @@ export function useScrolling(
     });
     area.addEventListener('click', ({ clientY }) => {
       const { top, height } = scroller.getBoundingClientRect();
-      const from = current();
-      go(from, cellAt(clientY - top - height / 2) - from);
+      go(placeAt(clientY - top - height / 2) - current());
     });
   }
 
@@ -298,22 +375,17 @@ export function useScrolling(
         isMoved = false;
 
         if (isPlaced) {
-          place(index);
+          present();
         }
       }
     },
     move(delta) {
-      const from = current();
-      const at = indexAt(from);
+      const at = indexAt(current());
 
-      go(
-        from,
-        rows.isLooping ? delta : clamp(at + delta, 0, rows.count - 1) - at,
-      );
+      go(rows.isLooping ? delta : clamp(at + delta, 0, rows.count - 1) - at);
     },
     goTo(next) {
-      const from = current();
-      go(from, next - indexAt(from));
+      go(next - indexAt(current()));
     },
   };
 }

@@ -5,11 +5,13 @@
  * drawn, and the scroll container keeps its box, and so its position, under it.
  *
  * `--_items-gap` is the space between two numbers. A component that has scroll
- * fields sets it on the element for another distance.
+ * fields sets it on the element for another distance, in whole pixels.
  */
 :host {
   /* The numbers are drawn about 40px high when chosen and 32px otherwise. */
   --_row-height: calc(var(--_items-gap) + 36px);
+  /* The script sets how many numbers the scroll container has a place for. */
+  --_places: 1;
 
   position: relative;
   display: inline-block;
@@ -36,8 +38,10 @@
   position: relative;
   block-size: 100%;
   overflow: hidden scroll;
+  /* A number that grows moves its text, and the browser would move the scroll
+   * position with it. */
+  overflow-anchor: none;
   overscroll-behavior: contain;
-  scroll-snap-type: y mandatory;
   scrollbar-width: none;
   border-radius: inherit;
   outline: none;
@@ -47,13 +51,20 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 
-  /* The first and the last number of a list can stand in the middle. */
+  /* The first and the last number of a list can stand in the middle, and each
+   * number of it has its place. */
   &::before,
   &::after {
     content: '';
     display: block;
     box-sizing: border-box;
     block-size: calc(50% - var(--_row-height) / 2);
+  }
+
+  &::after {
+    block-size: calc(
+      50% - var(--_row-height) / 2 + var(--_places) * var(--_row-height)
+    );
   }
 
   /* The longest number gives the field its width. */
@@ -76,14 +87,16 @@
     padding-inline: 24px;
   }
 
+  /* The script gives each one its place. */
   i {
-    display: block;
+    position: absolute;
+    inset-block-start: calc(50% - var(--_row-height) / 2);
+    inset-inline: 0;
     block-size: var(--_row-height);
     contain: strict;
     direction: ltr;
     font-style: normal;
     line-height: var(--_row-height);
-    scroll-snap-align: center;
     transition: font-size var(--_selection-duration) var(--_selection-easing);
     white-space: nowrap;
 
