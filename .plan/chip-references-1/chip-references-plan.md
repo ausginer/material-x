@@ -26,7 +26,7 @@ One session decides, implements and documents this unit. An independent reviewer
 
 ## Rows and witnesses
 
-Each fails at `46a493889`, except the rows of property 4 and those that say so.
+Each fails at `46a493889`, except the rows of property 4, those that say so and [those of the amendment](#amendments).
 
 - **`RD-155` property 16, and property 1 for the primary button:** the rows of `tests/core/utils/useARIAReferences.browser.test.ts`, for the four chips. The input chip's native element there is its primary button.
 - **Property 1, the remove button:** it has neither attribute while the host has both, set by the attribute and by the property. It passes before the repair, and its mutation is a description on both buttons.
@@ -51,3 +51,7 @@ Each fails at `46a493889`, except the rows of property 4 and those that say so.
 - **#974 first.** This branch starts from its head. After its merge, this branch merges `main`.
 - **#1009,** unit 7 of the owner's review, moves the rest of the input chip's constructor into hooks of the same folder, and keeps the line `useARIA(this, primary)`. Whichever merges second replaces that line with the hook's call.
 - **#991 and #1007** change which list a tooltip takes for its own. A chip reads only the list on its host, so the order doesn't matter.
+
+## Amendments
+
+- **2026-12-23, after the code.** _Rows and witnesses_ said that only the rows of property 4 and of the remove button fail to show the defect. The run at `46a493889` found three more kinds that pass there, because they read that something is absent: the eight rows of `useARIAReferences.browser.test.ts` in which the host loses its list, the row in which a remove-only chip's host loses its description, and the row that a remove-only chip's remove button has no `aria-labelledby`. They guard the repair. The mutation without `withoutReferences` in the core also changes no result, as [the report](chip-references-report.md#mutations) says. The design didn't change.
