@@ -1108,6 +1108,256 @@ describe('mx-select press on the whole field (#1020)', () => {
     expect(isOpen(select)).toBe(false);
   });
 
+  type Point = readonly [number, number];
+
+  const OUTSIDE: Point = [700, 500];
+
+  /** A viewport point on the value's text. */
+  function textOf(select: Select): Point {
+    const { left, top, height } = fieldOf(select).getBoundingClientRect();
+
+    return [left + 10, top + height / 2];
+  }
+
+  /** The viewport point of the arrow's middle. */
+  function arrowOf(select: Select): Point {
+    const { right, top } = containerOf(select).getBoundingClientRect();
+
+    return [right - ARROW, top + HEIGHT / 2];
+  }
+
+  /** Presses at one viewport point and releases at another. */
+  async function pressAcross(
+    select: Select,
+    from: Point,
+    to: Point,
+  ): Promise<void> {
+    await settleAnimations(select);
+    await commands.pointerPress(...from);
+    await commands.pointerMove(...to, 2);
+    await commands.pointerRelease();
+    await nextFrame();
+  }
+
+  function createLabelFor(select: Select): HTMLElement {
+    const label = document.createElement('label');
+    label.htmlFor = 'fruit';
+    label.textContent = 'Fruit';
+    select.id = 'fruit';
+    select.before(label);
+
+    return label;
+  }
+
+  describe('with its ends on two parts', () => {
+    const PATHS = [false, true].flatMap((isOutlined) =>
+      (
+        [
+          ['the text', 'the arrow', textOf, arrowOf],
+          ['the arrow', 'the text', arrowOf, textOf],
+        ] as const
+      ).map(
+        ([from, to, fromOf, toOf]) =>
+          [
+            from,
+            to,
+            isOutlined ? 'an outlined select' : 'a filled select',
+            isOutlined,
+            fromOf,
+            toOf,
+          ] as const,
+      ),
+    );
+
+    it.each(PATHS)(
+      'should open on a press from %s to %s of %s',
+      async (_, __, ___, isOutlined, fromOf, toOf) => {
+        const select = createField({ isOutlined });
+
+        await pressAcross(select, fromOf(select), toOf(select));
+
+        expect(isOpen(select)).toBe(true);
+      },
+    );
+
+    it.each(PATHS)(
+      'should close on a second press from %s to %s of %s and stay closed',
+      async (_, __, ___, isOutlined, fromOf, toOf) => {
+        const select = createField({ isOutlined });
+
+        await pressAcross(select, fromOf(select), toOf(select));
+        const wasOpen = isOpen(select);
+        await pressAcross(select, fromOf(select), toOf(select));
+
+        expect([wasOpen, isOpen(select)]).toEqual([true, false]);
+      },
+    );
+
+    it('should open on a press from the text to the label of an outlined select', async () => {
+      const select = createField({ isOutlined: true });
+      // The label's centre is on the field's top edge.
+      select.style.marginBlockStart = '40px';
+      await settleAnimations(select);
+
+      await pressAcross(
+        select,
+        textOf(select),
+        centerOf(select.querySelector('[slot=label]')!),
+      );
+
+      expect(isOpen(select)).toBe(true);
+    });
+
+    it.runIf(server.browser === 'chromium')(
+      'should open on a touch that moves from the text to the room below it',
+      async () => {
+        const select = createField();
+        const [x] = textOf(select);
+        const { bottom } = fieldOf(select).getBoundingClientRect();
+
+        await commands.touch('touchStart', [x, bottom - 1]);
+        await commands.touch('touchMove', [x, bottom + 2]);
+        await commands.touch('touchEnd');
+
+        await expect.poll(() => isOpen(select)).toBe(true);
+      },
+    );
+
+    it.runIf(server.browser === 'chromium')(
+      'should open on a pen’s press from the text to the arrow',
+      async () => {
+        const select = createField();
+
+        await commands.pen('down', ...textOf(select));
+        await commands.pen('up', ...arrowOf(select));
+
+        await expect.poll(() => isOpen(select)).toBe(true);
+      },
+    );
+
+    it('should not open while disabled', async () => {
+      const select = createField();
+      select.disabled = true;
+
+      await pressAcross(select, textOf(select), arrowOf(select));
+
+      expect(isOpen(select)).toBe(false);
+    });
+  });
+
+  it('should stay closed on a label’s press after a press that ended outside', async () => {
+    const select = createField({ label: '' });
+    const label = createLabelFor(select);
+
+    await pressAcross(select, textOf(select), OUTSIDE);
+    await press(label);
+
+    expect([document.activeElement, isOpen(select)]).toEqual([select, false]);
+  });
+
+  it('should stay closed on a label’s press after a press of the right button', async () => {
+    const select = createField({ label: '' });
+    const label = createLabelFor(select);
+
+    await commands.pointerPress(...textOf(select), 'right');
+    await commands.pointerRelease('right');
+    await press(label);
+
+    expect([document.activeElement, isOpen(select)]).toEqual([select, false]);
+  });
+
+  it('should stay closed on a label’s press after a press that ended outside and one that began there', async () => {
+    const select = createField({ label: '' });
+    const label = createLabelFor(select);
+
+    await pressAcross(select, textOf(select), OUTSIDE);
+    await pressAcross(select, OUTSIDE, textOf(select));
+    await press(label);
+
+    expect([document.activeElement, isOpen(select)]).toEqual([select, false]);
+  });
+
+  // A script's `click()` on the label moves no focus before the `click`.
+  it.each([
+    [
+      'a press that ended outside',
+      async (select: Select) => {
+        await pressAcross(select, textOf(select), OUTSIDE);
+      },
+    ],
+    [
+      'a press of the right button',
+      async (select: Select) => {
+        await commands.pointerPress(...textOf(select), 'right');
+        await commands.pointerRelease('right');
+      },
+    ],
+    [
+      'a press from the text to the arrow and Escape',
+      async (select: Select) => {
+        await pressAcross(select, textOf(select), arrowOf(select));
+        await userEvent.keyboard('{Escape}');
+      },
+    ],
+  ])(
+    'should stay closed on a click() of its label after %s',
+    async (_, act) => {
+      const select = createField({ label: '' });
+      const label = createLabelFor(select);
+
+      await act(select);
+      label.click();
+
+      expect(isOpen(select)).toBe(false);
+    },
+  );
+
+  describe('with the page’s pointer-events', () => {
+    it.each([
+      ['the arrow', 'the select', arrowOf, false],
+      ['the text', 'the select', textOf, false],
+      ['the arrow', 'an ancestor', arrowOf, true],
+      ['the text', 'an ancestor', textOf, true],
+    ] as const)(
+      'should take no press on %s with none on %s',
+      async (_, __, pointOf, isAncestor) => {
+        const parent = document.createElement('div');
+        document.body.append(parent);
+        const select = createField({ parent });
+        (isAncestor ? parent : select).style.pointerEvents = 'none';
+        const events: string[] = [];
+
+        for (const type of ['pointerdown', 'click']) {
+          select.addEventListener(type, () => {
+            events.push(type);
+          });
+        }
+
+        await commands.pointerPress(...pointOf(select));
+        await commands.pointerRelease();
+
+        expect([
+          events,
+          document.activeElement === select,
+          isOpen(select),
+        ]).toEqual([[], false, false]);
+      },
+    );
+
+    it('should open on a press on the arrow with auto on the select and none on an ancestor', async () => {
+      const parent = document.createElement('div');
+      parent.style.pointerEvents = 'none';
+      document.body.append(parent);
+      const select = createField({ parent });
+      select.style.pointerEvents = 'auto';
+
+      await commands.pointerPress(...arrowOf(select));
+      await commands.pointerRelease();
+
+      expect(isOpen(select)).toBe(true);
+    });
+  });
+
   describe('inside a label', () => {
     function createLabelled(): readonly [Select, HTMLElement] {
       const label = document.createElement('label');
@@ -1134,6 +1384,33 @@ describe('mx-select press on the whole field (#1020)', () => {
       await nextFrame();
 
       expect(isOpen(select)).toBe(true);
+    });
+
+    it('should open and stay open on a press from the text to the arrow', async () => {
+      const [select] = createLabelled();
+
+      await pressAcross(select, textOf(select), arrowOf(select));
+
+      expect(isOpen(select)).toBe(true);
+    });
+
+    it('should close and stay closed on a second press from the text to the arrow', async () => {
+      const [select] = createLabelled();
+
+      await pressAcross(select, textOf(select), arrowOf(select));
+      const wasOpen = isOpen(select);
+      await pressAcross(select, textOf(select), arrowOf(select));
+
+      expect([wasOpen, isOpen(select)]).toEqual([true, false]);
+    });
+
+    it('should stay closed on a press from the label’s text to the field after a press that ended outside', async () => {
+      const [select, text] = createLabelled();
+
+      await pressAcross(select, textOf(select), OUTSIDE);
+      await pressAcross(select, centerOf(text), textOf(select));
+
+      expect(isOpen(select)).toBe(false);
     });
   });
 });

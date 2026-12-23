@@ -31,6 +31,17 @@ export function useListbox(
   // Whether the menu was open when the current press began. Light dismiss
   // closes it before the press's `click`, which then doesn't open it again.
   let wasOpen = false;
+  // Whether the current press began on a part of the select, and whether it
+  // ended on one too. A press with its ends on two parts has its `click` at
+  // the host, as a label's activation does, and only its two ends tell them
+  // apart. A touch's `click` goes to one part, so it needs neither.
+  let hasBegun = false;
+  let hasEnded = false;
+
+  const forgetPress = () => {
+    hasBegun = false;
+    hasEnded = false;
+  };
 
   const isOpen = () => menu.matches(':popover-open');
 
@@ -73,8 +84,16 @@ export function useListbox(
     }
   });
 
-  host.addEventListener('pointerdown', () => {
+  host.addEventListener('pointerdown', (event) => {
     wasOpen = isOpen();
+    hasBegun =
+      event.pointerType !== 'touch' &&
+      event.button === 0 &&
+      event.composedPath()[0] !== host;
+    hasEnded = false;
+  });
+  host.addEventListener('pointerup', (event) => {
+    hasEnded = hasBegun && event.composedPath()[0] !== host;
   });
   host.addEventListener('click', (event) => {
     const path = event.composedPath();
@@ -85,20 +104,21 @@ export function useListbox(
     // Read before the reset: the press ends with this `click`, and a later
     // `click` without a press doesn't take its state.
     const pressedOpen = wasOpen;
+    const isPress = hasEnded || path[0] !== host;
 
     wasOpen = false;
+    forgetPress();
 
     if (option) {
       if (isEnabled(option)) {
         choose(option);
       }
     } else if (
-      // A label's activation has the host as its innermost target, where a press
-      // on the field has an element of the shadow tree or of a slot. A press on
-      // the menu's own box isn't a press on the field. A menu that is out of the
-      // document can't be shown.
+      // A label's activation has the host as its innermost target and isn't a
+      // press, and a press on the menu's own box isn't a press on the field. A
+      // menu that is out of the document can't be shown.
       host.isConnected &&
-      path[0] !== host &&
+      isPress &&
       !path.includes(menu) &&
       !pressedOpen
     ) {
@@ -107,8 +127,14 @@ export function useListbox(
   });
   host.addEventListener('focusout', ({ relatedTarget }) => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    if (isOpen() && !host.contains(relatedTarget as Node | null)) {
-      menu.hidePopover();
+    if (!host.contains(relatedTarget as Node | null)) {
+      // A press that ended outside sends the host nothing. The next press
+      // outside takes the focus, so it doesn't continue that one.
+      forgetPress();
+
+      if (isOpen()) {
+        menu.hidePopover();
+      }
     }
   });
 

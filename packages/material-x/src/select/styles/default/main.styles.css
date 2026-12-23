@@ -37,10 +37,12 @@
 
 /* The field takes a press at every point of its container. A label's activation
  * has the host as its innermost target, so the container is what tells a press
- * on the field's empty room and on the arrow from it. The outline's positioned
- * sections would cover the field's parts, and take no pointer. */
+ * on the field's empty room and on the arrow from it. The value is the host's,
+ * so that a page's `none` on the select or around it stops the press. The
+ * outline's positioned sections would cover the field's parts, and take no
+ * pointer. */
 :host .notched-outline {
-  pointer-events: auto;
+  pointer-events: inherit;
 
   > * {
     pointer-events: none;
