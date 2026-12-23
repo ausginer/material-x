@@ -45,7 +45,6 @@ import {
   type ImportRemovals,
   type LocalImport,
   syntheticExportName,
-  unwrapTS,
   walk,
   type TopClass,
 } from '../syntax.ts';
@@ -688,13 +687,13 @@ export function transformTraitModule(
           continue;
         }
         const name = staticValueName(className, key);
-        const value = unwrapTS(element.value);
-        // In a built module, the bundler can write a short literal in place of
-        // the constant's name, so the export says that the value is hoisted.
+        // A built module has the value's constant already. The static doesn't
+        // say so: the bundler can write a short literal in place of the name.
+        // It can also rename the constant, or shorten a shared chunk's exports.
         if (exportedAs.has(name)) {
           continue;
         }
-        if (value.type === 'Identifier' && value.name === name) {
+        if (topLevel.has(name)) {
           exportBinding(name, name);
           continue;
         }

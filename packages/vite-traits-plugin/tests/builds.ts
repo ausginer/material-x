@@ -11,9 +11,9 @@ const EXTERNAL = [/^@ydinjs\//u];
 
 const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
 
-/** Builds the module `input` into `outDir` as a library. */
+/** Builds the module `input`, or several by name, into `outDir` as a library. */
 export type Build = (
-  input: string,
+  input: string | Readonly<Record<string, string>>,
   outDir: string,
   plugins: Plugin[],
   tsconfig?: string,
@@ -23,7 +23,7 @@ export type Build = (
 export const BUILDS: Readonly<Record<'rolldown' | 'tsdown' | 'vite', Build>> = {
   rolldown: async (input, outDir, plugins, tsconfig) => {
     const bundle = await rolldown({
-      input,
+      input: typeof input === 'string' ? input : { ...input },
       external: EXTERNAL,
       plugins,
       logLevel: 'warn',
@@ -35,7 +35,7 @@ export const BUILDS: Readonly<Record<'rolldown' | 'tsdown' | 'vite', Build>> = {
   tsdown: (input, outDir, plugins, tsconfig = TSCONFIG) =>
     tsdown({
       config: false,
-      entry: input,
+      entry: typeof input === 'string' ? input : { ...input },
       outDir,
       format: 'esm',
       platform: 'neutral',
@@ -53,13 +53,17 @@ export const BUILDS: Readonly<Record<'rolldown' | 'tsdown' | 'vite', Build>> = {
   vite: (input, outDir, plugins) =>
     vite({
       configFile: false,
-      root: dirname(input),
+      root: typeof input === 'string' ? dirname(input) : dirname(outDir),
       logLevel: 'silent',
       plugins,
       build: {
         outDir,
         minify: false,
-        lib: { entry: input, formats: ['es'], fileName: 'foo' },
+        lib: {
+          entry: typeof input === 'string' ? input : { ...input },
+          formats: ['es'],
+          ...(typeof input === 'string' ? { fileName: 'foo' } : {}),
+        },
         rolldownOptions: { external: EXTERNAL },
       },
     }),

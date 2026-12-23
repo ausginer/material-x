@@ -78,8 +78,32 @@ function pathsOf(target: ExportTarget): readonly string[] {
   return target ? Object.values(target).flatMap(pathsOf) : [];
 }
 
+/** The conditions that TypeScript's `bundler` resolution matches for an import. */
+const CONDITIONS = new Set(['types', 'import', 'default']);
+
+/**
+ * Every path that `target` gives under TypeScript's conditions, in the order in
+ * which TypeScript tries them. It goes on when a path has no declarations, so a
+ * `types` after a `default` counts, which Node and rolldown don't reach.
+ */
+function triedPaths(target: ExportTarget): readonly string[] {
+  if (typeof target === 'string') {
+    return [target];
+  }
+  if (Array.isArray(target)) {
+    return target.flatMap(triedPaths);
+  }
+
+  return Object.entries(target ?? {}).flatMap(([condition, inner]) =>
+    CONDITIONS.has(condition) ? triedPaths(inner) : [],
+  );
+}
+
+/** A subpath of a package, and the paths that TypeScript tries for its types. */
+type Subpath = Readonly<{ subpath: string; tried: readonly string[] }>;
+
 /** The subpaths of a package that `exports` maps to the file `path`. */
-function subpathsTo(exports: ExportTarget, path: string): readonly string[] {
+function subpathsTo(exports: ExportTarget, path: string): readonly Subpath[] {
   const entries: ReadonlyArray<readonly [string, ExportTarget]> =
     exports &&
     typeof exports === 'object' &&
@@ -101,17 +125,30 @@ function subpathsTo(exports: ExportTarget, path: string): readonly string[] {
 
       return pattern.replaceAll('*', () => star) === path &&
         (subpath === key || !exact.has(subpath))
-        ? [subpath]
+        ? [
+            {
+              subpath,
+              tried: triedPaths(target).map((tried) =>
+                tried.replaceAll('*', () => star),
+              ),
+            },
+          ]
         : [];
     }),
   );
 }
 
+/** The declarations beside the JavaScript file `path`, or another file itself. */
+function declarationsBeside(path: string): string {
+  return path.replace(/\.(m|c)?js$/u, '.d.$1ts');
+}
+
 /**
  * The declarations of the JavaScript module `id`: the file that TypeScript
  * finds for `origin`; or for a subpath of the package that `exports` maps to
- * `id`, since a relative import of a built module names no subpath; or else the
- * file beside it.
+ * `id`, the subpath of `origin` first; or else the file beside it. The second
+ * finds what rolldown's resolver doesn't, and what a relative import doesn't
+ * name.
  */
 async function declarationFile(
   loader: ModuleLoader,
@@ -125,20 +162,35 @@ async function declarationFile(
   }
   const found = await manifestOf(loader, id);
   if (found) {
-    const path = `./${relative(found.dir, id).replaceAll('\\', '/')}`;
-    for (const subpath of subpathsTo(found.manifest.exports ?? null, path)) {
-      // oxlint-disable-next-line no-await-in-loop
-      const types = await loader.resolveTypes(
-        found.manifest.name + subpath.slice(1),
-        join(found.dir, 'package.json'),
-      );
-      if (types) {
-        return types;
+    const subpaths = subpathsTo(
+      found.manifest.exports ?? null,
+      `./${relative(found.dir, id).replaceAll('\\', '/')}`,
+    );
+    const files = [
+      ...subpaths.filter(
+        ({ subpath }) =>
+          found.manifest.name + subpath.slice(1) === origin?.specifier,
+      ),
+      ...subpaths,
+    ].flatMap(({ tried }) =>
+      tried.map((path) => join(found.dir, declarationsBeside(path))),
+    );
+    for (const file of files) {
+      if (!TYPESCRIPT.has(extensionOf(file))) {
+        continue;
+      }
+      try {
+        // oxlint-disable-next-line no-await-in-loop
+        await loader.loadDeclared(file);
+
+        return file;
+      } catch {
+        // TypeScript goes on to the next path.
       }
     }
   }
 
-  return id.replace(/\.(m|c)?js$/u, '.d.$1ts');
+  return declarationsBeside(id);
 }
 
 /**

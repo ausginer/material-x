@@ -352,7 +352,7 @@ export function checkMergedStatics(
         : 'a static accessor field';
     fail(
       CODE.STATIC_KIND_MISMATCH,
-      `${key} is ${other} and ${form} in the component, which doesn't merge; write a static field, whose value merges with the trait's`,
+      `${key} is ${other} and ${form} in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's`,
       element.start,
     );
   }

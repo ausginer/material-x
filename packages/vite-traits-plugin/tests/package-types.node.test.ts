@@ -70,6 +70,64 @@ const FORMS: ReadonlyArray<
   ],
   ['types after import', { exports: { '.': { import: CODE, types: TYPES } } }],
   [
+    'types after default',
+    { exports: { '.': { default: CODE, types: TYPES } } },
+  ],
+  [
+    'types after default in import',
+    { exports: { '.': { import: { default: CODE, types: TYPES } } } },
+  ],
+  [
+    'types after default, with no subpath',
+    { exports: { default: CODE, types: TYPES } },
+  ],
+  [
+    'types after default in a pattern',
+    { exports: { './*': { default: './dist/*.js', types: './types/*.d.ts' } } },
+    {},
+    'pkg/index',
+  ],
+  [
+    'types after default in an array of targets',
+    { exports: { '.': [CODE, { types: TYPES }] } },
+  ],
+  [
+    'types after default, in the second of two subpaths for one JavaScript file',
+    {
+      exports: {
+        '.': { default: CODE, types: './types/other.d.ts' },
+        './base': { default: CODE, types: TYPES },
+      },
+    },
+    { 'types/other.d.ts': base('readonly [string]') },
+    'pkg/base',
+  ],
+  [
+    'types after default for a superclass that a relative import reaches',
+    {
+      exports: {
+        '.': { types: './types/child.d.ts', import: './dist/child.js' },
+        './root': {
+          default: './dist/root.js',
+          types: './types/deep/root.d.ts',
+        },
+      },
+    },
+    {
+      ...CHILD,
+      'dist/root.js': BASE_CODE,
+      'types/deep/root.d.ts': base('readonly string[]'),
+    },
+  ],
+  [
+    'types after default and other declarations beside the JavaScript, which decide',
+    { exports: { '.': { default: CODE, types: TYPES } } },
+    {
+      'dist/index.d.ts': base('readonly string[]'),
+      'types/index.d.ts': base('readonly [string]'),
+    },
+  ],
+  [
     'a subpath that maps to null, first',
     { exports: { './internal/*': null, '.': { types: TYPES, default: CODE } } },
   ],
@@ -224,18 +282,24 @@ describe.each(Object.entries(BUILDS))(
       },
     );
 
-    it("should refuse a base's static that the declarations of types and import declare as a tuple", async () => {
-      await expect(
-        names(build, `${host}-tuple`, overBase('pkg'), {
-          'dist/index.js':
-            "export class Base {\n  static names = ['base'];\n}\n",
-          'types/index.d.ts': base('readonly [string]'),
-          ...manifest({ exports: { '.': { types: TYPES, import: CODE } } }),
-        }),
-      ).rejects.toThrow(
-        /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*\/pkg\/types\/index\.d\.ts:2:3/u,
-      );
-    });
+    it.each([
+      ['types and import', { types: TYPES, import: CODE }],
+      ['types after default', { default: CODE, types: TYPES }],
+    ])(
+      "should refuse a base's static that the declarations of %s declare as a tuple",
+      async (name, entry) => {
+        await expect(
+          names(build, `${host}-tuple-${name}`, overBase('pkg'), {
+            'dist/index.js':
+              "export class Base {\n  static names = ['base'];\n}\n",
+            'types/index.d.ts': base('readonly [string]'),
+            ...manifest({ exports: { '.': entry } }),
+          }),
+        ).rejects.toThrow(
+          /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*\/pkg\/types\/index\.d\.ts:2:3/u,
+        );
+      },
+    );
 
     it("should give the kind of a trait's static, and the list of a tuple alias, with types and import", async () => {
       await expect(

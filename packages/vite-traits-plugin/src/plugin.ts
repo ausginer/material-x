@@ -462,12 +462,14 @@ async function analyzeSite(
     }
   }
   checkLanguages(refs, traits, ctx.id, pos);
+  // Before the check of `super`, which a getter that extends the merged value
+  // reads: only this error says what to write in its place.
+  checkMergedStatics(site.consumer, traits, pos);
   const layers = checkLayers(site.consumer, traits, pos);
   warnings.push(...layers.warnings);
   checkMemberScope(ctx, site.consumer, traits, pos);
   checkPrivateNames(site.consumer, traits, pos);
   checkComponentFields(site.consumer, traits);
-  checkMergedStatics(site.consumer, traits, pos);
   const base = site.call.arguments[0]!;
   const superClass = site.consumer.superClass!;
   const baseKinds = new Map<string, StaticKind | null>();

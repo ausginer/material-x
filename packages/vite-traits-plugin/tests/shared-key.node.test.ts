@@ -428,7 +428,7 @@ const MERGED_WITH_MEMBER: ReadonlyArray<
       [
         `an array static and ${form} of the component`,
         component(staticList('first'), '', member),
-        `make is array in First and ${form} in the component, which doesn't merge; write a static field`,
+        `make is array in First and ${form} in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's`,
       ] as const,
   ),
 ];
@@ -591,18 +591,36 @@ describe.each(Object.entries(BUILDS))(
       },
     );
 
-    it("should refuse the component's observedAttributes getter over core's Nameable", async () => {
+    it.each([
+      ['its own value', "['label']"],
+      ["the trait's value too", "[...super.observedAttributes, 'label']"],
+    ])(
+      "should refuse the component's observedAttributes getter over core's Nameable that returns %s",
+      async (name, value) => {
+        await expect(
+          built(
+            build,
+            `${host}-nameable-getter-${name.replaceAll(/\W+/gu, '-')}`,
+            named(
+              `static get observedAttributes(): readonly string[] { return ${value}; }`,
+            ),
+          ),
+        ).rejects.toThrow(
+          'trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component',
+        );
+      },
+    );
+
+    it("should refuse the component's observedAttributes field that reads super over core's Nameable", async () => {
       await expect(
         built(
           build,
-          `${host}-nameable-getter`,
+          `${host}-nameable-field-super`,
           named(
-            "static get observedAttributes(): readonly string[] { return ['label']; }",
+            "static observedAttributes: readonly string[] = [...super.observedAttributes, 'label'];",
           ),
         ),
-      ).rejects.toThrow(
-        'trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component',
-      );
+      ).rejects.toThrow('trait-flattener (class-super-trait-member)');
     });
 
     it("should merge the component's observedAttributes field with core's Nameable's", async () => {
