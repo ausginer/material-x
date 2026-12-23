@@ -25,7 +25,7 @@ In Chromium, the file passed in 10 of 10 further runs. The 336 rows of `tests/ta
 
 ## Size
 
-In bytes, with and without the check. The Brotli readings were the same in each of four builds of either source.
+In bytes, from the source without the check to the source with it. The Brotli readings were the same in each of four builds of either source.
 
 | Row             | Minified         | Brotli         |
 | --------------- | ---------------- | -------------- |
