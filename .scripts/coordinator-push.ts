@@ -3,6 +3,7 @@
  * that is there. A push during a run cancels it, and a commit with `[noci]` gets
  * a reduced run only after a full one has passed.
  */
+import { join } from 'node:path';
 import { git, isBranchName, Refusal } from './coordinator-checkout.ts';
 import { messageOf } from './coordinator-entries.ts';
 import { FAILURES, pause, readOpen } from './coordinator-github.ts';
@@ -27,7 +28,8 @@ type Reading =
   | Readonly<{ state: 'none' }>
   /** The branch already has the commit. */
   | Readonly<{ state: 'there' }>
-  | Readonly<{ state: 'passed'; run: string }>
+  /** `verify` has passed on `head`. */
+  | Readonly<{ state: 'passed'; head: string; run: string }>
   | Readonly<{ state: 'refused'; refused: readonly string[] }>;
 
 const SHA = /^[0-9a-f]{40}$/u;
@@ -36,27 +38,35 @@ const SHA = /^[0-9a-f]{40}$/u;
  * creates the run some time after the push.
  */
 const RUNLESS = 10;
+/** Has the `pre-push` hook that stops a push over another head. */
+const HOOKS = join(import.meta.dirname, 'coordinator-hooks');
 
 /** Runs `git` in the repository that has this file. */
 async function read(...args: readonly string[]): Promise<string> {
   return await git(import.meta.dirname, args);
 }
 
+/** The head of `origin`'s branch, or `null`. */
+async function readHead(branch: string): Promise<string | null> {
+  const [head] = (
+    await read('ls-remote', 'origin', `refs/heads/${branch}`)
+  ).split('\t');
+
+  return head === '' ? null : head!;
+}
+
 /** The head of `origin`'s branch, whose commits are here then, or `null`. */
 async function fetchHead(branch: string): Promise<string | null> {
-  const ref = `refs/heads/${branch}`;
-  const [head] = (await read('ls-remote', 'origin', ref)).split('\t');
+  const head = await readHead(branch);
 
-  if (!head) {
-    return null;
+  if (head !== null) {
+    await read(
+      'fetch',
+      '--quiet',
+      'origin',
+      `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
+    );
   }
-
-  await read(
-    'fetch',
-    '--quiet',
-    'origin',
-    `+${ref}:refs/remotes/origin/${branch}`,
-  );
 
   return head;
 }
@@ -117,7 +127,7 @@ async function readOnce(branch: string, commit: string): Promise<Reading> {
   return refused.length > 0
     ? { state: 'refused', refused }
     : verdict?.result === 'passed'
-      ? { state: 'passed', run: verdict.run! }
+      ? { state: 'passed', head, run: verdict.run! }
       : { state: verdict?.result === 'pending' ? 'pending' : 'none' };
 }
 
@@ -190,21 +200,39 @@ export async function push(branch: string, commit: string): Promise<Pushed> {
     return refuse(["this repository doesn't have the commit"]);
   }
 
-  const reading = await untilDecided(branch, commit);
+  // A push that finds another head on the branch waits for that head's run.
+  /* oxlint-disable no-await-in-loop */
+  while (true) {
+    const reading = await untilDecided(branch, commit);
 
-  if (reading.state === 'refused') {
-    return refuse(reading.refused);
+    if (reading.state === 'refused') {
+      return refuse(reading.refused);
+    }
+
+    if (reading.state === 'there') {
+      return { branch, commit, pushed: true, verify: null };
+    }
+
+    try {
+      await read(
+        '-c',
+        `core.hooksPath=${HOOKS}`,
+        '-c',
+        `coordinator.head=${reading.head}`,
+        'push',
+        '--quiet',
+        'origin',
+        `${commit}:refs/heads/${branch}`,
+      );
+
+      return { branch, commit, pushed: true, verify: reading.run };
+    } catch (error) {
+      const head = await readHead(branch).catch(() => reading.head);
+
+      if (head === reading.head) {
+        return refuse([`the push failed: ${messageOf(error)}`]);
+      }
+    }
   }
-
-  if (reading.state === 'there') {
-    return { branch, commit, pushed: true, verify: null };
-  }
-
-  try {
-    await read('push', '--quiet', 'origin', `${commit}:refs/heads/${branch}`);
-  } catch (error) {
-    return refuse([`the push failed: ${messageOf(error)}`]);
-  }
-
-  return { branch, commit, pushed: true, verify: reading.run };
+  /* oxlint-enable no-await-in-loop */
 }

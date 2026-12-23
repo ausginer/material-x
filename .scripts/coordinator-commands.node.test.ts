@@ -1007,6 +1007,73 @@ describe('coordinator.sh push', () => {
     expect(await readRemote(fixture)).toBe(last);
   });
 
+  it('should not push over a head that lands after the last reading of the branch', async () => {
+    const { fixture, node, next } = await createBranch();
+    const last = await commit(fixture, { 'src/a.ts': 'newest\n' });
+    await save(fixture, [
+      list(node),
+      list({ ...node, head: next, checks: PASSED.slice(0, 3) }),
+      list({
+        ...node,
+        head: next,
+        checks: PASSED.map((check) => ({ ...check, run: 2 })),
+      }),
+    ]);
+    const release = await hold(fixture, 1);
+    const result = pushTo(fixture, last);
+    await called(fixture, 1);
+    await git(
+      fixture.main,
+      'push',
+      '-q',
+      'origin',
+      `${next}:refs/heads/branch-1`,
+    );
+    await release();
+
+    const { code, err, json } = await result;
+
+    expect({ code, err }).toEqual({ code: 0, err: '' });
+    expect(json).toMatchObject({ pushed: true, verify: `${URL}2` });
+    expect(await countCalls(fixture)).toBe(3);
+    expect(await readRemote(fixture)).toBe(last);
+  });
+
+  it('should say why origin refused the push when the head has not moved', async () => {
+    const { fixture, node, next } = await createBranch();
+    await writeFile(
+      join(fixture.main, '../origin.git/hooks/pre-receive'),
+      "#!/usr/bin/env sh\necho 'not today' >&2\nexit 1\n",
+      { mode: 0o755 },
+    );
+    await save(fixture, [list(node)]);
+
+    const { code, json } = await pushTo(fixture, next);
+
+    expect(code).toBe(1);
+    expect(json).toMatchObject({
+      pushed: false,
+      refused: [expect.stringContaining('not today') as unknown],
+    });
+    expect(await readRemote(fixture)).toBe(node.head);
+  });
+
+  it('should wait for a run that is pending in more than 10 readings', async () => {
+    const { fixture, node, next } = await createBranch();
+    await save(fixture, [
+      ...Array.from({ length: 12 }, () =>
+        list({ ...node, checks: PASSED.slice(0, 3) }),
+      ),
+      list(node),
+    ]);
+
+    const { code, json } = await pushTo(fixture, next);
+
+    expect(code).toBe(0);
+    expect(json).toMatchObject({ pushed: true, verify: `${URL}1` });
+    expect(await countCalls(fixture)).toBe(13);
+  });
+
   const refusals: ReadonlyArray<
     readonly [what: string, fields: Partial<Node> | null, refused: string]
   > = [

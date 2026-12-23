@@ -5,7 +5,7 @@
  */
 import { execFile } from 'node:child_process';
 import {
-  copyFile,
+  cp,
   mkdir,
   mkdtemp,
   readdir,
@@ -209,9 +209,10 @@ export async function createFixture(): Promise<Fixture> {
   await Promise.all([
     ...scripts.map(
       async (name) =>
-        await copyFile(
+        await cp(
           join(REPOSITORY, '.scripts', name),
           join(main, '.scripts', name),
+          { recursive: true },
         ),
     ),
     writeFile(join(gh, 'gh'), STUB_GH, { mode: 0o755 }),
