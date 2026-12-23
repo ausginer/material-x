@@ -18,7 +18,7 @@ A finding with the label is one issue, from its observation to its closure.
 
 A prompt names a finding as `#N rM` and copies none of its text. When the body names a decision, the prompt also names the commit at which the decision is read: `#N rM, decisions at <sha>`. Only a prompt and an acceptance pin a revision. A decision or a plan names `#N` alone.
 
-1. Run `node .scripts/finding.ts <number> r<revision>` with the pinned revision.
+1. Run `.scripts/finding.sh <number> r<revision>` with the pinned revision.
 2. When the tool refuses, or the revision is later than the pinned one, stop and report it.
 3. Read each decision that the body names, at the pinned commit: with `.scripts/entry.sh` in a worktree that is at it, or with `git show <sha>:<path>`. When the prompt names no commit, or the branch has a later text of a property or an answer, stop and report it.
 
