@@ -4,7 +4,6 @@
  * the declaration by its source name, in a development and a production build.
  */
 import { resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { compileCSS } from '../src/css/css.ts';
 
@@ -14,8 +13,8 @@ vi.mock(import('../src/utils.ts'), async (importOriginal) => ({
     Promise.resolve({ '--_level': '--mx-a', '--_motion': '--mx-b' }),
 }));
 
-const PASSING = pathToFileURL(resolve('/package/src/a/main.css.ts'));
-const FAILING = pathToFileURL(resolve('/package/src/b/main.css.ts'));
+const PASSING = resolve('/package/src/a/main.css.ts');
+const FAILING = resolve('/package/src/b/main.css.ts');
 const CSS = ':host { transition-property: --_level; }';
 
 describe('compileCSS', () => {
@@ -31,10 +30,7 @@ describe('compileCSS', () => {
 
     it('should name the failing module by a path that leads to it alone', async () => {
       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThrow(
-        new RegExp(
-          `^${RegExp.escape(fileURLToPath(FAILING).replace(/\.ts$/u, ''))}: `,
-          'u',
-        ),
+        new RegExp(`^${RegExp.escape(FAILING.replace(/\.ts$/u, ''))}: `, 'u'),
       );
     });
 

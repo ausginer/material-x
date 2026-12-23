@@ -7,6 +7,7 @@ import {
   build as viteBuild,
   type PluginOption,
   type ViteDevServer,
+  normalizePath,
 } from 'vite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as development from '../src/index.ts';
@@ -150,6 +151,11 @@ async function compile(
   return compiled;
 }
 
+/** A path in the form in which `host` writes its ids. */
+function hostPath(host: string, path: string): string {
+  return host === 'rolldown' ? path : normalizePath(path);
+}
+
 describe.each(Object.keys(HOSTS))('with %s (#978)', (host) => {
   it('should compile a template with an include', async () => {
     const compiled = await compile(host, {
@@ -182,6 +188,32 @@ describe.each(Object.keys(HOSTS))('with %s (#978)', (host) => {
     expect(compiled.get('main.css.ts')).toMatch(
       /replaceSync\(`:host \{\s*color: red;\s*\}`\)/u,
     );
+  });
+
+  it('should name the included file whose include is a cycle as the host writes its path', async () => {
+    const dir = await tree({
+      'main.ts': "export { default } from './host.tpl.html';\n",
+      'host.tpl.html': '<!--#include "./lib/part.tpl.html"-->\n',
+      'lib/part.tpl.html': '<!--#include "../host.tpl.html"-->\n',
+    });
+
+    await expect(
+      HOSTS[host]!(dir, plugins(development, false, new Map())),
+    ).rejects.toThrow(
+      `${hostPath(host, join(dir, 'lib/part.tpl.html'))}: the include of "../host.tpl.html" is a cycle`,
+    );
+  });
+
+  it('should name a stylesheet that fails to compile as the host writes its path', async () => {
+    const dir = await tree({
+      'main.ts': "export { default } from './main.css.ts';\n",
+      'main.css.ts':
+        "export default ':host { transition-property: --_level; }';\n",
+    });
+
+    await expect(
+      HOSTS[host]!(dir, plugins(development, false, new Map())),
+    ).rejects.toThrow(`${hostPath(host, join(dir, 'main.css'))}: `);
   });
 });
 
