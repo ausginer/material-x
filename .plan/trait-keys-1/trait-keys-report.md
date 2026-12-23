@@ -30,6 +30,8 @@ No component of this repository changes: the built files of `@ydinjs/core` and `
 
 ## A departure from #1002, for the architect
 
+_(Accepted by the architect on 2026-12-23: #1002 r1 states the limit, and `repo:RD-26` property 5 with it. The build doesn't always fail over such a package: a static that its declarations give as a tuple passes ([readings](checks/unread-forms.txt)).)_
+
 Property 1 says _every form that TypeScript's `bundler` resolution reads_. Two aren't read, and a component over such a package fails with `static-kind` as before, unless the `.d.ts` is beside the `.js`:
 
 - **`types` after `default`.** TypeScript goes on when `default` gives JavaScript with no declarations. The resolver stops there. `types` after `import` is read.
@@ -41,6 +43,8 @@ Property 1 says _every form that TypeScript's `bundler` resolution reads_. Two a
 - **#988,** at `e6123f3cc`, conflicts with this branch in four files: `declarations.ts`, where its guard for a `null` target is in the code that this unit replaces and `subpathsTo` covers it, and `plugin.ts`, `syntax.ts` and `tests/helpers.ts`, where each side adds a method to `ModuleLoader`, `bundledSpecifier` there and `resolveTypes` here. Whichever comes second keeps both methods.
 
 ## The sentences for `repo:RD-26`
+
+_(Written on 2026-12-23, as the second amendment of that date in [`repo:RD-26`](../decisions/RD-26.md).)_
 
 An architect writes them. Each replaces the text named before it, or is added where it says.
 
@@ -61,6 +65,8 @@ An architect writes them. Each replaces the text named before it, or is added wh
 > A `.js` module's static and member kinds come from the file that TypeScript's `bundler` resolution finds for the import that reaches the module, in every form of the package's manifest but a `types` after `default` and a versioned `types@…`. A module that no import and no entry of `exports` gives declarations for has the `.d.ts` beside it.
 
 ## The sentences for `.agents/docs/trait-flattener-plugin.md`
+
+_(The final text, by the architect, is [`trait-flattener-plugin-text.md`](trait-flattener-plugin-text.md). It takes the place of the sentences below.)_
 
 **_Statics merged by kind_, the first paragraph.** _"the trait's TypeScript source, or the `.d.ts` that its package's `types` condition names for a `.js`"_ becomes:
 

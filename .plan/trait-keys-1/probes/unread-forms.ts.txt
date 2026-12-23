@@ -1,0 +1,39 @@
+// What a build gives for a base from a package whose manifest has a form that the plugin doesn't read (#1002), beside
+// TypeScript's own resolution. Run with node, from any place: set L to the repository's root, with packages/core built.
+// It writes its projects beside itself.
+import { mkdir, mkdtemp, writeFile, symlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+const L = process.env.L!;
+const { rolldown } = await import(L+'/node_modules/rolldown/dist/index.mjs');
+const { ResolverFactory } = await import(L+'/node_modules/rolldown/dist/experimental-index.mjs');
+const { viteTraitsPlugin } = await import(L+'/packages/vite-traits-plugin/src/plugin.ts');
+const js='./dist/index.js', ty='./types/index.d.ts';
+const forms:any={
+ first:{'.':{types:ty,default:js}},
+ typesAfterImport:{'.':{import:js,types:ty}},
+ typesAfterDefault:{'.':{default:js,types:ty}},
+ versioned:{'.':{'types@>=5':ty,default:js}},
+ versionedThenPlain:{'.':{'types@>=5':ty,types:'./old/index.d.ts',default:js}},
+ versionedNested:{'.':{import:{'types@>=5':ty,default:js}}},
+};
+const arr='readonly string[]', tup="readonly ['base']";
+const d=(t:string)=>'export declare class Base {\n  static readonly names: '+t+';\n}\n';
+for (const [name,exports] of Object.entries(forms)) for (const [kind,type,value] of [['array/call',arr,'list()'],['tuple/array',tup,"['base']"]]) for (const beside of [false,true]) {
+  const dir=await mkdtemp(join(import.meta.dirname, 'p-'));
+  const put=async(p:string,t:string)=>{await mkdir(dirname(join(dir,p)),{recursive:true});await writeFile(join(dir,p),t);};
+  await put('package.json','{"name":"project","type":"module"}');
+  await put('node_modules/pkg/package.json',JSON.stringify({name:'pkg',version:'1.0.0',type:'module',exports}));
+  await put('node_modules/pkg/dist/index.js',"const list = () => ['base'];\nexport class Base { static names = "+value+'; }\n');
+  await put('node_modules/pkg/types/index.d.ts',d(type)); await put('node_modules/pkg/old/index.d.ts',d(type));
+  if(beside) await put('node_modules/pkg/dist/index.d.ts',d(type));
+  await mkdir(join(dir,'node_modules/@ydinjs'),{recursive:true}); await symlink(L+'/packages/core',join(dir,'node_modules/@ydinjs/core'));
+  await put('named.ts',"import { trait, bound } from '@ydinjs/core/traits/composition.js';\nconst B = bound<object>();\n@trait\nexport class Named extends B { static readonly names: readonly string[] = ['trait']; }\n");
+  await put('c.ts',"import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { Base } from 'pkg';\nimport { Named } from './named.ts';\nconst X: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends X {}\n");
+  await put('tsconfig.json',JSON.stringify({compilerOptions:{module:'esnext',moduleResolution:'bundler',target:'esnext',strict:true,noEmit:true,skipLibCheck:true,types:[]},files:['t.ts']}));
+  await put('t.ts',"import { Base } from 'pkg';\nexport const x = Base.names;\n");
+  let ts=''; try{ts=execFileSync(L+'/node_modules/.bin/tsc',['-p','.','--traceResolution'],{cwd:dir,encoding:'utf8'});}catch(e:any){ts=e.stdout;}
+  const tsf=/Module name 'pkg' was successfully resolved to '([^']*)'/.exec(ts)?.[1]?.replace(dir+'/node_modules/pkg','')??'none';
+  let out; try{const b=await rolldown({input:join(dir,'c.ts'),plugins:[viteTraitsPlugin()],logLevel:'silent'});const {output}=await b.generate({});out='builds '+(/names = \[.*/.exec(output[0].code)?.[0]??'');}catch(e:any){out='FAILS '+(/\([a-z-]+\): [^\n]*/.exec(e.message)?.[0]??e.message.slice(0,300)).replace(dir,'');}
+  console.log(name.padEnd(20),kind.padEnd(12),beside?'.d.ts beside':'            ','| tsc',tsf,'|',out);
+}
