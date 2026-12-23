@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rolldown } from 'rolldown';
@@ -14,8 +14,10 @@ import { COMPOSITION, EXTERNAL, project } from './hosts.ts';
  * which its build leaves external (#995).
  */
 const PACKAGE = 'published';
+/** A package that has a copy of its own of the first one. */
+const MIDDLE = 'middle';
 /** What the builds with no `dependencies` of their own to read leave out. */
-const LEFT_OUT = [...EXTERNAL, new RegExp(`^${PACKAGE}/`, 'u')];
+const LEFT_OUT = [...EXTERNAL, new RegExp(`^(?:${PACKAGE}|${MIDDLE})/`, 'u')];
 const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
 
 /** The package's source, which is built as its author builds it. */
@@ -63,6 +65,12 @@ const LISTED = { types: './lists.d.ts', import: './lists.js' };
 
 /** The package's modules, each exported by its path. */
 const BY_PATH: Exports = { './traits.js': TRAITS, './lists.js': LISTED };
+
+/** The package's traits given by a pattern alone, whose subpath isn't a path. */
+const BY_PATTERN: Exports = {
+  './lists.js': LISTED,
+  './by/*.js': { types: './*.d.ts', import: './*.js' },
+};
 
 /** Builds the library with rolldown, which leaves `external` out. */
 async function rolldownBuild(
@@ -140,7 +148,11 @@ async function library(
       name: 'library',
       version: '1.0.0',
       type: 'module',
-      dependencies: { [PACKAGE]: '1.0.0', '@ydinjs/core': '1.0.0' },
+      dependencies: {
+        [PACKAGE]: '1.0.0',
+        [MIDDLE]: '1.0.0',
+        '@ydinjs/core': '1.0.0',
+      },
     }),
     'component.ts': `import { bound, compose, trait, type Bound, type Composed } from '${COMPOSITION}';\n${component}`,
     'traits.ts': PUBLISHED,
@@ -325,11 +337,77 @@ export class Component extends B {}
     });
 
     it("should be imported by the component's own specifier for a list in its trait's module", async () => {
-      const built = await build(overList('List', 'by/traits.js'), {
-        './by/*.js': { types: './*.d.ts', import: './*.js' },
-      });
+      const built = await build(overList('List', 'by/traits.js'), BY_PATTERN);
 
       await expectImported(built, 'by/traits.js');
+    });
+
+    it.each([
+      ['before', '[typeof Described, ...Again]'],
+      ['after', '[...Again, typeof Described]'],
+    ])(
+      "should be imported by the component's own specifier for a trait that it names %s a list of it",
+      async (_place, list) => {
+        const built = await build(
+          `import type { Described } from '${PACKAGE}/by/traits.js';
+import type { Again } from '${PACKAGE}/lists.js';
+class Base {}
+const B: Composed<typeof Base, ${list}> = compose(Base);
+export class Component extends B {}
+`,
+          BY_PATTERN,
+        );
+
+        await expectImported(built, 'by/traits.js');
+      },
+    );
+
+    it('should be imported by the specifier that a later component of the module names a listed trait by', async () => {
+      const built = await build(
+        `import type { Described } from '${PACKAGE}/by/traits.js';
+import type { Again } from '${PACKAGE}/lists.js';
+class Base {}
+const B: Composed<typeof Base, Again> = compose(Base);
+export class Component extends B {}
+const L: Composed<typeof Base, [typeof Described]> = compose(Base);
+export class Later extends L {}
+`,
+        BY_PATTERN,
+      );
+
+      await expectImported(built, 'by/traits.js');
+    });
+
+    it('should fail with trait-unresolved for a listed trait of another installed copy', async () => {
+      const dir = await library(
+        `import type { Mid } from '${MIDDLE}/index.js';
+class Base {}
+const B: Composed<typeof Base, Mid> = compose(Base);
+export class Component extends B {}
+`,
+        BY_PATH,
+        {
+          [`node_modules/${MIDDLE}/package.json`]: JSON.stringify({
+            name: MIDDLE,
+            version: '1.0.0',
+            type: 'module',
+          }),
+          [`node_modules/${MIDDLE}/index.js`]: 'export {};\n',
+          [`node_modules/${MIDDLE}/index.d.ts`]: `import type { Again } from '${PACKAGE}/lists.js';
+export type Mid = readonly [...Again];
+`,
+        },
+      );
+      const installed = join(dir, 'node_modules');
+      await cp(
+        join(installed, PACKAGE),
+        join(installed, MIDDLE, 'node_modules', PACKAGE),
+        { recursive: true },
+      );
+
+      await expect(host(dir)).rejects.toThrow(
+        /trait-unresolved\).*Described.*middle[\\/]node_modules[\\/]published[\\/]traits\.js/u,
+      );
     });
 
     it('should be imported by its name for a listed trait that its own import map names', async () => {
@@ -357,6 +435,14 @@ export type Mapped = readonly [typeof Described];
 
       await expect(built).rejects.toThrow(
         /trait-unresolved\).*Described.*published[\\/]traits\.js/u,
+      );
+    });
+
+    it("should not be said to give a listed trait's module by no specifier when a pattern of exports does", async () => {
+      const built = build(overList('Again', 'lists.js'), BY_PATTERN);
+
+      await expect(built).rejects.toThrow(
+        /published[\\/]traits\.js, and none of the specifiers that the list is read through, /u,
       );
     });
   },

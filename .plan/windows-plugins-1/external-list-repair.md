@@ -41,3 +41,18 @@ A bare specifier in a package's list, which is the way to a trait of a second pa
 | A specifier of the package's own `imports` isn't the component's | 3: the import map |
 | The error, with a path from the component in its place | 4: each error |
 | A candidate is resolved from the component, not from the trait's module | **None.** The host's answer, asked from the component, already refuses each candidate that only the package can use |
+
+## Step 5: `reviewer-2` and `reviewer-4`, on #995 r4
+
+Built on `ba80c0200`, and read on Linux on 2026-12-23 with this repair in the working tree. The readings above are of `070ea8e92`. No Windows run was started.
+
+- **The order (`reviewer-2`).** The plugin first reads the trait lists of every component of the module, and then chooses the specifiers. So a specifier counts wherever it is in the list. It counts also when only a later component of the same module names the trait by it, which #995 doesn't name: otherwise the order of two components in a file would decide.
+- **The message** lists what was tried, and doesn't say that no specifier of the package gives the module: _"trait Described is in \<file\>, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build"_.
+- **Another installed copy (`reviewer-4`)** has its row. The last line of the table above no longer holds: that mutation now fails 3 rows.
+
+**Readings:**
+
+- **Rows:** 15 new ones, 5 in each of `tsdown`, `rolldown` and Vite's library build. Before the repair 9 failed: the trait after the list, the later component, and the message. The trait before the list and the other installed copy passed, because the code was right there.
+- **Mutations:** a candidate resolved from the trait's module fails the 3 rows of the other copy. Specifiers chosen for each component before the next one's list is read fail the 3 rows of the later component.
+- **`just test-build-plugins`:** 529, 75 and 304 rows pass.
+- **Built files:** the 926 of `core`, `drag`, `tproc` and `material-x` are the same, byte for byte, with the plugin's source of `ba80c0200` and with the repair.

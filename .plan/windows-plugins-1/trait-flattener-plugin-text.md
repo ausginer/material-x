@@ -36,7 +36,7 @@ Add:
 
 > - a component whose trait, base and trait list's alias are each in another file, and one with core's `Nameable`, in rolldown, tsdown, Vite's build and on its dev server; a trait that reads another module of the component's own package, linked by a relative path; and a trait's doc in a tsdown build's declarations (`tests/hosts.node.test.ts`);
 > - a global that a module names in a type annotation, as a key of a destructuring or in a default value, as a base and in a trait's member, and one that the component's module binds, refused, in rolldown and on the dev server (`tests/global-names.node.test.ts`);
-> - the traits, a trait list's alias and a base of an installed package that tsdown, rolldown and Vite's build leave external, run from the built file, and a trait that comes through a list alias: in its trait's module, in another module, and where `exports` gives the trait's module another subpath, a pattern, with the component's own specifier before the list and after it, or no subpath, which is an error, as is a trait of another installed copy of the package (`tests/external.node.test.ts`);
+> - the traits, a trait list's alias and a base of an installed package that tsdown, rolldown and Vite's build leave external, run from the built file, and a trait that comes through a list alias: in its trait's module, in another module, and where `exports` gives the trait's module another subpath, a pattern, with the component's own specifier before the list, after it and in a later component of the module, or no subpath, which is an error, as is a trait of another installed copy of the package (`tests/external.node.test.ts`);
 
 After the list add:
 

@@ -19,8 +19,10 @@ import {
   baseStaticKind,
   chainTraits,
   findSites,
-  resolveTraits,
+  listTraits,
+  reachTraits,
   traitIdentities,
+  type ListedTrait,
   type Site,
 } from './composition/annotation.ts';
 import { linkConverters, mayReadConverters } from './composition/converters.ts';
@@ -594,10 +596,11 @@ async function analyzeSite(
   r: Resolver,
   ctx: ModuleCtx,
   site: Site,
+  listed: readonly ListedTrait[],
   warnings: FlattenerWarning[],
 ): Promise<AnalyzedComposition> {
   const pos = site.declarator.start;
-  const refs = await resolveTraits(r, ctx, site);
+  const refs = await reachTraits(r, site, listed);
   const traits: TraitIR[] = [];
   for (const ref of refs) {
     // oxlint-disable-next-line no-await-in-loop
@@ -706,10 +709,15 @@ export async function flattenModule(
   }
 
   const warnings: FlattenerWarning[] = [];
-  const compositions: AnalyzedComposition[] = [];
+  const lists: Array<readonly [Site, readonly ListedTrait[]]> = [];
   for (const site of sites) {
     // oxlint-disable-next-line no-await-in-loop
-    compositions.push(await analyzeSite(r, ctx, site, warnings));
+    lists.push([site, await listTraits(r, ctx, site)]);
+  }
+  const compositions: AnalyzedComposition[] = [];
+  for (const [site, listed] of lists) {
+    // oxlint-disable-next-line no-await-in-loop
+    compositions.push(await analyzeSite(r, ctx, site, listed, warnings));
   }
   const lowering = edit();
   lowerCompositions(lowering, code, program, compositions, removals);

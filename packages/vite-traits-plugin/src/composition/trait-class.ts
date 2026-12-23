@@ -170,7 +170,7 @@ export async function consumerSpecifier(
       (await r.loader.externalSpecifier(originId, r.consumerId)) ??
       fail(
         CODE.TRAIT_UNRESOLVED,
-        `trait ${name} is in ${originId}, which no specifier of its package that the build leaves external gives`,
+        `trait ${name} is in ${originId}, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build`,
         pos,
       )
     );
