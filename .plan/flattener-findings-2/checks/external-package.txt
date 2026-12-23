@@ -1,0 +1,7 @@
+probes/external-package.ts.txt: main at c0c661a77, branch at f90bc34fb (#987). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, Node 26.13.1, 2026-12-23.
+The frame of each parse error is cut. A line "same" has one reading for both.
+
+trait | external by package.json | FAIL [plugin trait-flattener] gen-UwxQ4L/trait.ts:4:6 RolldownError: trait-flattener (trait-unresolved): trait PA can't be resolved
+trait | bundled | builds ["pa"] pa
+base | external by package.json | FAIL [plugin trait-flattener] gen-UwxQ4L/base.ts:6:6 RolldownError: trait-flattener (static-kind): PB.list: the base's class chain can't be read to find its kind
+base | bundled | builds ["pb","t"] undefined
