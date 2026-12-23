@@ -1,0 +1,78 @@
+// Run: copy to packages/material-x/tests/chip-proof.browser.test.ts, build with `aube exec just _test-builds` at the root, then in packages/material-x:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/chip-proof.browser.test.ts
+// It writes its readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const settle = async () => { await nextFrame(); await nextFrame(); };
+const FORMS: Record<string, readonly [string, string]> = {
+  'mx-assist-chip': ['mx-assist-chip', ''],
+  'mx-suggestion-chip': ['mx-suggestion-chip', ''],
+  'mx-filter-chip': ['mx-filter-chip', ''],
+  'mx-input-chip': ['mx-input-chip', 'removelabel="Remove"'],
+  'mx-input-chip removeonly': ['mx-input-chip', 'removelabel="Remove" removeonly'],
+};
+const markup = (form: string, extra = '') => { const [tag, a] = FORMS[form]!; return '<' + tag + ' id="host" ' + a + ' ' + extra + '>Label</' + tag + '>'; };
+const text = (l: readonly Element[] | null) => l === null ? 'null' : '[' + l.map((e) => e.textContent).join(',') + ']';
+const read = (host: any) => [...host.shadowRoot.querySelectorAll('.host, .primary, .remove')].map((b: any) =>
+  b.className + ' L=' + (b.hasAttribute('aria-labelledby') ? text(b.ariaLabelledByElements) : '-') + ' D=' + (b.hasAttribute('aria-describedby') ? text(b.ariaDescribedByElements) : '-') + ' label=' + b.ariaLabel).join('; ');
+async function tree(sel = '#host') {
+  if (server.browser !== 'chromium') return '';
+  const found: unknown[] = [];
+  const visit = (n: any) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) { n.forEach(visit); return; } if (n.role === 'button') found.push([n.name, n.description]); visit(n.children); };
+  visit(await commands.readAccessibilityTree(sel));
+  return ' | tree ' + JSON.stringify(found);
+}
+const $ = (s: string) => document.querySelector<any>(s)!;
+const say = async (what: string, host = $('#host')) => { rows.push(what + ': ' + read(host) + (host.isConnected ? await tree() : '')); };
+
+it('A references in the tree', async () => {
+  for (const form of Object.keys(FORMS)) for (const rel of ['aria-labelledby', 'aria-describedby']) {
+    document.body.innerHTML = '<p id="t">Ref</p>' + markup(form, rel + '="t"');
+    await settle(); await say('A ' + form + ' ' + rel);
+  }
+  for (const form of Object.keys(FORMS)) {
+    document.body.innerHTML = '<p id="t">Ref</p>' + markup(form, 'aria-label="Own" aria-labelledby="t"');
+    await settle(); await say('A2 ' + form + ' aria-label and aria-labelledby');
+    $('#host').removeAttribute('aria-labelledby'); await settle(); await say('A3 ' + form + ' then no aria-labelledby');
+  }
+});
+it('B tooltips', async () => {
+  for (const tip of ['mx-tooltip', 'mx-rich-tooltip']) for (const form of Object.keys(FORMS)) {
+    document.body.innerHTML = '<' + tip + ' id="tip">' + markup(form) + (tip === 'mx-rich-tooltip' ? '<span slot="subhead">Sub</span>' : '') + '<span slot="supporting-text">Tip</span></' + tip + '>';
+    await settle(); await say('B ' + tip + ' ' + form);
+    const host = $('#host');
+    if (form.startsWith('mx-input')) {
+      host.removeonly = !host.removeonly; await settle(); await say('B2 ' + tip + ' ' + form + ' toggled');
+      const extra = document.createElement('span'); extra.slot = 'supporting-text'; extra.textContent = 'More'; $('#tip').append(extra);
+      await settle(); await say('B3 ' + tip + ' text added');
+      host.removeonly = !host.removeonly; await settle(); await say('B4 ' + tip + ' toggled back');
+    }
+    document.body.append(host); await settle(); await say('B5 ' + tip + ' ' + form + ' taken out of the tooltip');
+  }
+});
+it('C removeonly sequences', async () => {
+  const fresh = async (a: string) => { document.body.innerHTML = '<p id="t">Ref</p><p id="u">Two</p><mx-chip-set>' + '<mx-input-chip id="host" removelabel="Remove" ' + a + '>Label</mx-input-chip></mx-chip-set>'; await settle(); return $('#host'); };
+  let h = await fresh('aria-describedby="t" removeonly'); h.setAttribute('removeonly', 'x'); await settle(); await say('C1 removeonly rewritten');
+  h.setAttribute('aria-describedby', 'u'); await settle(); await say('C2 describedby changed with removeonly');
+  h.removeAttribute('aria-describedby'); await settle(); await say('C3 describedby removed');
+  h = await fresh('aria-describedby="t"'); h.setAttribute('aria-describedby', 'u'); h.removeonly = true; h.removeonly = false; h.removeonly = true; await settle(); await say('C4 many in a task');
+  h = await fresh('aria-describedby="t" removeonly'); const p = h.parentElement; h.remove(); h.removeAttribute('aria-describedby'); h.removeonly = false; p.append(h); await settle(); await say('C5 lost while out');
+  h = await fresh('aria-describedby="t" removeonly'); const p2 = h.parentElement; h.remove(); h.setAttribute('aria-describedby', 'u'); p2.append(h); await settle(); await say('C6 changed while out');
+  h = await fresh(''); const c = document.createElement('mx-input-chip') as any; c.id = 'host'; c.ariaDescribedByElements = [$('#t')]; c.removeonly = true; c.removelabel = 'R'; h.replaceWith(c); await settle(); await say('C7 created, list then removeonly', c);
+  h = await fresh('aria-describedby="t" removeonly'); const k = h.cloneNode(true); h.replaceWith(k); await settle(); await say('C8 clone', k);
+  h = await fresh('aria-describedby="t" removeonly aria-label="Own"'); h.setAttribute('aria-label', 'Own2'); await settle(); await say('C9 aria-label changed with removeonly');
+  h = await fresh('aria-describedby="t"'); h.focus(); h.removeonly = true; await settle(); rows.push('C10 active after change: ' + (h.shadowRoot.activeElement?.className ?? 'none')); await say('C10');
+  h = await fresh('aria-describedby="t" disabled removeonly'); await say('C11 disabled');
+  h = await fresh('aria-describedby="late"'); await say('C12 before the late text'); const l = document.createElement('p'); l.id = 'late'; l.textContent = 'Late'; document.body.append(l); await settle(); await say('C12 after the late text'); h.removeonly = true; await settle(); await say('C12 then removeonly');
+});
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });
