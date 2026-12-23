@@ -6,6 +6,8 @@
 
 **Lens:** feature proof.
 
+**#1007 r1 was rechecked at `0b1c5412e`,** and [its section](#recheck-at-0b1c5412e) has the present verdict. The sections before it describe `87e4dad69`.
+
 **Verdict: not accepted at `87e4dad69` until the architect decides feature-1.** The six witnesses and the three properties of #1007 hold in Chromium, Firefox and WebKit, and no order of writes that I tried makes the tooltip's memory wrong about who wrote last. But in WebKit, a button that the page takes out of a tooltip can now keep its text, which it doesn't at `9f932ee32`. The memory follows #1007's property 1 there, and the result is against `RD-155` property 7.
 
 **CI is pending.** `verify` run `51318398176` on `87e4dad69` had its `chromium`, `firefox` and `webkit` jobs in progress when this was written. The unmutated pass in Firefox and WebKit waits for it.
@@ -122,3 +124,95 @@ All eleven were repeated in the three engines, and none is read from the impleme
 ## Observation
 
 A clone of an anchor, or of a tooltip with its anchor, copies the empty `aria-describedby` and not the list. A tooltip takes that attribute for the page's, so the clone has no description. I read it for a clone of the anchor in the three engines, at both states, so #1013 doesn't cause it, and #1007 doesn't name it.
+
+## Recheck at `0b1c5412e`
+
+**Files were read at:** `0b1c5412e`, the head of PR #1013, in slot h. **Change reviewed:** `b5d531a36`, `39f3be8a3` and `0b1c5412e`, against `87e4dad69`.
+
+**Governing records:** #1007 r1, and [`repo:RD-155`](../../decisions/RD-155.md) properties 7, 12 and 14 with the thirteenth amendment. The implementer's [report](../../tooltip-own-list-1/tooltip-own-list-report.md#the-repair-of-r1).
+
+**Verdict: not accepted at `0b1c5412e` until the architect decides recheck-1.** Feature-1 to feature-3 are repaired, and the ten witnesses and the fifth row hold in Chromium, Firefox and WebKit. But the tooltip now takes a description of the page's for its own, and overwrites it, when the page names the tooltip's text and an element that comes into the document later. At `87e4dad69` and at `9f932ee32` the page's description stays.
+
+**CI is pending.** `verify` run `51335339097` on `0b1c5412e` had passed `static`, `docs` and `measurements`, and its `chromium`, `firefox` and `webkit` jobs were in progress when this was written. Nothing is accepted before it passes. `rich-tooltip` and `tooltip-description` also passed locally in Firefox and WebKit.
+
+### What was run
+
+One engine at a time, while other sessions ran tests in the container:
+
+- **Unmutated in Chromium:** `tests/tooltip`, `split-button.browser.test.ts` and `axe.browser.test.ts`, 491 pass and 2 are skipped. The text field's and the select's own rows are read from the implementer's record, because r1 changes nothing for them.
+- **`rich-tooltip` and `tooltip-description`:** 137 pass in Chromium, and 101 pass and 36 are skipped in each of the other two.
+- **Eight mutations in the three engines** ([readings](checks/same-list-mutations.txt)).
+- **A new probe of 42 sequences,** on a native button and an `mx-button`, which read the same: at the head, and with the source of `87e4dad69` and of `9f932ee32`, in the three engines ([probe](probes/page-writes.browser.test.ts.txt), [readings](checks/page-writes.txt)).
+- **The architect's probe and my first one** give the architect's readings of his form, line by line, in the three engines. My first probe prints 128 lines in Chromium and 110 in the other two, not the 118 and 102 of the implementer's record.
+
+**Not covered:** Safari itself, a screen reader, and the sizes, which are the implementer's. #1025, the cloned button, is a finding of its own and wasn't taken. No baselines proposal is recorded, and the unit changes no visual row.
+
+### The contract
+
+| Part of #1007 r1 | Reading |
+| --- | --- |
+| Witnesses 1 to 6 | Hold in the three engines |
+| Witnesses 7 and 8, the same elements | Hold, and fail with the source of `87e4dad69` in the three engines |
+| Witness 9, an empty attribute and a second tooltip | Holds, and fails with the source of `87e4dad69` in WebKit alone, as the contract says |
+| Witness 10, a write on a former anchor | Holds, and fails in the three engines when the observer stays |
+| The fifth row, the same elements in one task with a move of the tooltip | Holds. It is the only row that fails when each record that `describe` takes ends the ownership, in the three engines |
+| Property 1, by `RD-155` property 7 | Holds by the comparison, but not for recheck-1 |
+| Properties 2 and 3 | Hold, by the row and by the source |
+
+The thirteenth amendment has its status sentence.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| `useTooltipBehavior.ts` as at `87e4dad69` | 3 | 3 | 4 |
+| The observer stays on a former anchor | 1 | 1 | 1 |
+| A record that `describe` takes always ends the ownership | 1 | 1 | 1 |
+| A record that the callback gets always ends it | 2 | 2 | 3 |
+| The callback doesn't compare | 4 | 4 | 4 |
+| The comparison without the lengths | 4 | 4 | 4 |
+| The comparison without the elements | 1 | 1 | 1 |
+| `describe` takes no records before it writes | 1 | 1 | 1 |
+
+These eight were repeated in the three engines. The numbers are failed rows, and in Chromium they are the implementer's. The rows that differ in WebKit are witness 9's. Four are read from the implementer's Chromium record: only the first anchor is observed, a new anchor inherits the ownership, an anchor that leaves isn't cleared, and `describe` doesn't take the record of its own write. I ran these four in the three engines at `87e4dad69`.
+
+### Property 12 and the two pages
+
+**They say what the code does in each engine.**
+
+- **An empty `aria-describedby` over the tooltip's text:** in WebKit it changes nothing. A new text replaces the old one, and an anchor that leaves has no description. In Chromium and Firefox it takes the text off, and the text stays off.
+- **An empty list,** and an empty attribute that the anchor has before the tooltip: no text in the three engines, also after a new text.
+- **The new limit, a write in one task with a removal:** the same elements in every engine, and the empty attribute in WebKit, give what the limit says. An anchor that is inserted later outside has the tooltip's text, and one whose text was replaced has no description.
+- **The limit is no wider than its text.** A tooltip that leaves the document with its anchor and its text, is written on there in a later task, and comes back, keeps its list.
+
+The pages' sentence that an anchor with a description of the page's _"keeps it, and the tooltip adds nothing"_ isn't right in the case of recheck-1.
+
+### Finding recheck-1: the tooltip overwrites a description of the page's that names its text and an element that comes later
+
+**Tier A, for the architect. The repair of r1 brings it.**
+
+- **Current behavior:** the page writes `aria-describedby="help note"` on a button that has the tooltip's text. `help` is the text's element, and `note` isn't in the document yet. At that moment the list has the text alone, so the tooltip takes the write for one that changes nothing, and at once writes its own list over the page's. When the note is inserted, in a later task or already in a microtask after the write, it isn't in the button's description. When the button leaves the tooltip, it has no description. A list of the same two elements in `ariaDescribedByElements` does the same. So does a note that is in the document at the write and is taken out in the same task.
+- **At `87e4dad69` and `9f932ee32`:** the button has the text and the note as soon as the note is inserted, and keeps both when it leaves. One sequence is lost at `9f932ee32` too, by #1007's defect: a tooltip that moves before the note comes.
+- **Not affected:** a note that is in the document at the end of the task that writes the attribute, and a write that names the note without the text. By the source, an attribute that the button has before the tooltip describes it, as in the page's markup, isn't affected either.
+- **Contract:** `RD-155` property 7 says both that _"a description of the page's, before or after, is kept"_, and that the tooltip compares the elements when it learns of the write. The code does the second, and here the first doesn't hold. The amendment itself rejects another form because it would remove _"a list whose element the page hasn't inserted yet"_. No limit in property 12 names the case.
+- **Why it is a problem:** `tooltip.mdx` tells a page that wants both descriptions to name the tooltip's text too, and its example is `aria-describedby="save-help save-note"`. A page that sets this and renders the note a moment later, such as an error or a text that it loads, loses the note for a person who uses a screen reader. The page's own attribute is replaced by an empty one, and nothing reports it.
+- **Evidence:** the sequences that begin with _"ids of the text and of a note"_ and _"elements: the text and a note"_ in the [readings](checks/page-writes.txt), in the three engines and at the three states.
+- **Required property:** for the architect. Either a description of the page's that names more than the tooltip's text is kept when its other elements come later, with a row that holds it, or property 12 and the two pages name the case as a limit.
+
+### Finding recheck-2: a list in another order ends the ownership, and property 7 says that it doesn't
+
+**Tier C, for the architect. The text of the decision and the code differ, and the code's behavior serves the page.**
+
+- **Current behavior:** the page writes the tooltip's two texts in the other order. The list becomes the page's: its order stays, and a button that leaves the tooltip keeps both texts. In Firefox and WebKit, a list that names the one text twice does the same. Chromium drops the second mention, so the list stays the tooltip's there.
+- **Contract:** property 7 says that a write ends the ownership when it _"changes which elements it has"_, and that one which _"leaves the same elements in it"_ doesn't. Neither write changes which elements the list has.
+- **Why it is only tier C:** a page that sets an order wants it, and the tooltip would otherwise write its own order over it. The tooltip pages say nothing of an order.
+- **Evidence:** _"two texts in the other order"_ and _"the text twice"_ in the [readings](checks/page-writes.txt).
+- **Required property:** property 7 says whether the order counts, and the code does that.
+
+### Writes in one task with a move, a removal or a new text
+
+Apart from recheck-1 and property 12's limit, no such write is missed or counts wrongly in the three engines:
+
+- **The same elements,** in one task with a second text, a move into the second tooltip, a move there and back, a removal and an insertion there, a move of the text with the anchor, and a removal and return of the tooltip: the list stays the tooltip's.
+- **The page's own element,** in one task with a move out or a removal: the button keeps it, also when it is inserted later.
+- **An empty list,** in one task with a removal or a move into the second tooltip: it stays empty.
+- **Null,** in one task with a new text or a move out: the button has the new text, or none.
+- **A new text that the page also names itself,** in one task: the list is the page's, because its elements changed.
