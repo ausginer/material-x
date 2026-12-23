@@ -51,7 +51,7 @@ _(Added by the architect on 2026-12-23, on `fp-4` of the [recheck](../reviews/tr
 ## Limits
 
 - **Not read:** Vite's dev server, a page that runs the built application, and `customConditions`.
-- **#988,** at `e6123f3cc`, conflicts with this branch in four files: `declarations.ts`, where its guard for a `null` target is in the code that this unit replaces and `subpathsTo` covers it, and `plugin.ts`, `syntax.ts` and `tests/helpers.ts`, where each side adds a method to `ModuleLoader`, `bundledSpecifier` there and `resolveTypes` here. Whichever comes second keeps both methods.
+- **#988,** at `e6123f3cc`, conflicts with this branch in four files: `declarations.ts`, where its guard for a `null` target is in the code that this unit replaces and `subpathsTo` covers it, and `plugin.ts`, `syntax.ts` and `tests/helpers.ts`, where each side adds a method to `ModuleLoader`, `bundledSpecifier` there and `resolveTypes` here. Whichever comes second keeps both methods. _(Merged on 2026-12-23, with #988 on `main` at `d49db633b`: `declarations.ts` is this unit's, and the other three files keep both methods. The rows of #988 in `tests/optimizer.node.test.ts` pass, the two of a `null` target included.)_
 
 ## The sentences for `repo:RD-26`
 

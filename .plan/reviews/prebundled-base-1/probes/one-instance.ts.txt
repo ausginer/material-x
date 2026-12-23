@@ -1,0 +1,22 @@
+// The row "should link a trait that the package's tuple alias lists and its exports doesn't
+// name to the instance that the package has", with cacheDir '.cache/vite', 80 times in a file.
+// Usage: copy packages/vite-traits-plugin/tests/optimizer.node.test.ts beside itself, put this
+// block in place of everything from `describe.each(CACHES)` on, and run the copy with Vitest.
+// Variants: "in turn" awaits one import and then the other. "default cacheDir" passes {} for
+// the configuration. "native" imports the two files of each saved project in plain Node.
+describe('one instance', () => {
+  it.each(Array.from({ length: 80 }, (_, i) => i))('%i', async () => {
+    const dir = await project(
+      OVER_PACKAGE_LIST,
+      installed({ ...(await listing()), 'index.js': "export { Named } from './named.js';\n" }),
+    );
+    const { entries } = await serve(dir, PAGE, { cacheDir: '.cache/vite' });
+    const copyOf = (name: string): string =>
+      entries.find(({ src }) => src === join(dir, 'node_modules/pkg', name))!.file;
+    const [trait, pkg] = (await Promise.all(
+      [copyOf('named.js'), copyOf('index.js')].map(async (path) => await import(pathToFileURL(path).href)),
+    )) as any[];
+    // The probe saved `dir` here when the two differ.
+    expect(trait.Named === pkg.Named).toBe(true);
+  });
+});

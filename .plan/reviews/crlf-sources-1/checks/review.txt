@@ -1,0 +1,101 @@
+$ bash review.sh <slot j> 866837044 3f4dca833 <work directory>   (on Linux, git 2.47.3, 2026-12-23)
+
+parent-plain
+  files: 11620, with bytes on disk that aren't the blob's: 0
+  i/lf and w/crlf: 0
+  git status: 0 changed
+  entry.sh: #### RD-6 — One workflow verifies every push to `main` and
+  token store: loads
+  oxfmt core/src: All matched files use the correct format.
+head-plain
+  files: 11622, with bytes on disk that aren't the blob's: 0
+  i/lf and w/crlf: 0
+  git status: 0 changed
+  entry.sh: #### RD-6 — One workflow verifies every push to `main` and
+  token store: loads
+  oxfmt core/src: All matched files use the correct format.
+parent-crlf
+  files: 11620, with bytes on disk that aren't the blob's: 11127
+  i/lf and w/crlf: 11127
+  git status: 0 changed
+  entry.sh: env: ‘sh\r’: No such file or directory
+  token store: Token store file doesn't match the manifest: /packages/tproc/tokens/context.json
+  oxfmt core/src: Format issues found in above 31 files. Run without `--check` to fix.
+head-crlf
+  files: 11622, with bytes on disk that aren't the blob's: 0
+  i/lf and w/crlf: 0
+  git status: 0 changed
+  entry.sh: #### RD-6 — One workflow verifies every push to `main` and
+  token store: loads
+  oxfmt core/src: All matched files use the correct format.
+parent-plain against head-plain:
+Files parent-plain/.gitattributes and head-plain/.gitattributes differ
+Only in head-plain/.plan/crlf-sources-1/checks: repair.txt
+Files parent-plain/.plan/crlf-sources-1/crlf-sources-report.md and head-plain/.plan/crlf-sources-1/crlf-sources-report.md differ
+Only in head-plain/.plan/crlf-sources-1/probes: repair.sh.txt
+head-plain against head-crlf:
+head-plain, git add --renormalize .: 1 changed
+packages/site/fonts/LICENSE-roboto-flex.txt
+head-crlf, git add --renormalize .: 1 changed
+packages/site/fonts/LICENSE-roboto-flex.txt
+line ends in the index:
+      3 i/
+    483 i/-text
+  11130 i/lf
+      3 i/mixed
+      6 i/none
+committed with CRLF or mixed:
+i/mixed w/mixed attr/-text            	.plan/reviews/safari-timeout-1/checks/timeout-run-steps.txt
+i/mixed w/mixed attr/-text            	.plan/tokens-source-1/checks/site-addresses.txt
+i/mixed w/mixed attr/-text            	packages/box-quad/.plan/reviews/storybook-1/checks/demo-comparison.txt
+the -text rule removed, then renormalized:
+.gitattributes
+.plan/reviews/safari-timeout-1/checks/timeout-run-steps.txt
+.plan/tokens-source-1/checks/site-addresses.txt
+packages/box-quad/.plan/reviews/storybook-1/checks/demo-comparison.txt
+packages/site/fonts/LICENSE-roboto-flex.txt
+files with text unset:
+   7679 auto
+   3946 unset
+against each file under a record's checks/:
+  the same set, 3946
+binary for git, by extension:
+     75 gz
+    378 png
+      1 tgz
+      6 ttf
+     23 woff2
+text for git with a binary extension:
+
+$ bash more.sh <work directory> <slot j>   (git's warnings about line ends left out)
+
+paths:
+.plan/checks/a: text: unset	.plan/checks/a: eol: lf	.plan/checks/a: whitespace: unset
+.plan/u/checks/a: text: unset	.plan/u/checks/a: eol: lf	.plan/u/checks/a: whitespace: unset
+.plan/u/reviews/checks/d/a.png: text: unset	.plan/u/reviews/checks/d/a.png: eol: lf	.plan/u/reviews/checks/d/a.png: whitespace: unset
+packages/x/.plan/checks/a: text: unset	packages/x/.plan/checks/a: eol: lf	packages/x/.plan/checks/a: whitespace: unset
+packages/x/.plan/reviews/r/checks/a/b: text: unset	packages/x/.plan/reviews/r/checks/a/b: eol: lf	packages/x/.plan/reviews/r/checks/a/b: whitespace: unset
+packages/x/src/checks/a: text: auto	packages/x/src/checks/a: eol: lf	packages/x/src/checks/a: whitespace: unspecified
+.plan/u/checks.txt: text: auto	.plan/u/checks.txt: eol: lf	.plan/u/checks.txt: whitespace: unspecified
+.plan/u/mychecks/a: text: auto	.plan/u/mychecks/a: eol: lf	.plan/u/mychecks/a: whitespace: unspecified
+.plan/u/checks-old/a: text: auto	.plan/u/checks-old/a: eol: lf	.plan/u/checks-old/a: whitespace: unspecified
+.plan/u/probes/a.txt: text: auto	.plan/u/probes/a.txt: eol: lf	.plan/u/probes/a.txt: whitespace: unspecified
+checks/a: text: auto	checks/a: eol: lf	checks/a: whitespace: unspecified
+a.plan/u/checks/a: text: auto	a.plan/u/checks/a: eol: lf	a.plan/u/checks/a: whitespace: unspecified
+eol=lf removed, committed, checked out with autocrlf=true:
+      3 i/ w/
+    483 i/-text w/-text
+      1 i/crlf w/crlf
+   7324 i/lf w/crlf
+   3805 i/lf w/lf
+      3 i/mixed w/mixed
+      6 i/none w/none
+a clone of the parent updated to the head, then rewritten:
+3f4dca83
+11125
+0
+0
+#### RD-6 — One workflow verifies every push to `main` and
+core.eol=crlf in the user's settings:
+0
+0

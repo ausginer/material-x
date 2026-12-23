@@ -63,6 +63,7 @@ export function loader(
     loadDeclared: async (id) =>
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     resolveTypes: typesResolver(),
+    bundledSpecifier: () => null,
   };
 }
 

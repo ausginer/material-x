@@ -584,4 +584,10 @@ export interface ModuleLoader {
    * the file `importer`. `null` when it finds JavaScript alone, or nothing.
    */
   resolveTypes(specifier: string, importer: string): Promise<string | null>;
+  /**
+   * The specifier that reaches module `id` in the host's bundled copy of its
+   * package, where the module's path would give a second instance. `null` for a
+   * module that the host serves from its own file.
+   */
+  bundledSpecifier(id: string): string | null;
 }

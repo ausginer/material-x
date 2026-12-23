@@ -1,0 +1,281 @@
+# Probe: ../probes/press-parts.browser.test.ts.txt, for repo:RD-227 and #945. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the
+# architect, 2026-12-22, in slot q. The run's tests passed, which says only that the probe ran. Vitest's own lines are left out.
+# "base" is e7c875747. "form" is the same tree with the source change at the end of this file. It isn't a required text.
+# The chip has a border of 14px and a height of 80px, so that its own box has a place that neither button takes. The split button has its own size.
+# first and second are the component's two buttons: the primary and the remove button of the chip, the leading and the trailing button of the
+# split button. own is the chip's border, or the gap between the split button's two buttons. icon and bold are elements of the page's own in the
+# primary or the leading button: one in the icon slot, one in the label.
+# P: the element of the shadow tree at each place. none is what Firefox gives for the host itself.
+# S: a real mouse press that starts at the first place and is released at the second, with a text field focused before it. capture: is what a
+# capture listener for click on an element around the component hears, host: what a listener on the component hears of click, remove and
+# secondaryaction, above: what a bubble listener on that element around it hears. parent is the component's parent. untrusted: a script
+# dispatched the event. active: the element that has focus afterwards, and after the > the one in its shadow tree. waves left: the ripple's
+# animations 600ms after the release.
+# C: clicks of a script, and what a press leaves behind for the clicks after it.
+# L: the component in the <summary> of a closed <details>, and a press.
+# I: a press between two elements of the page's own in the native element of a list item that has an action.
+
+#### chromium, base
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+P chip, the element of its shadow tree at each place: first=press-target second=press-target own=mx-input-chip icon=press-target bold=press-target
+S chip, first to first: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>primary waves left=0
+S chip, second to second: [capture:click detail=1 target=host, host:remove untrusted target=host, above:remove untrusted target=host] active=host>remove waves left=0
+S chip, own to own: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>primary waves left=0
+S chip, first to second: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>primary waves left=0
+S chip, second to first: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>remove waves left=0
+S chip, first to own: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>primary waves left=0
+S chip, second to own: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>remove waves left=0
+S chip, own to first: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>primary waves left=0
+S chip, own to second: [capture:click detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host] active=host>primary waves left=0
+S chip, icon to bold: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>primary waves left=0
+S chip, bold to icon: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>primary waves left=0
+S chip, icon to first: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>primary waves left=0
+C chip, click(), then a dispatched click with detail 1: [capture:click untrusted detail=0 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host, capture:click untrusted detail=1 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host]
+C chip, after a press across: click(), a press on each button: [capture:click untrusted detail=0 target=host, capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host, capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host, capture:click detail=1 target=host, host:remove untrusted target=host, above:remove untrusted target=host]
+L chip in a summary, first to second: open=true toggles=1
+L chip in a summary, first to first: open=false toggles=0
+L chip in a summary, own to own: open=true toggles=1
+P chip removeonly, the element of its shadow tree at each place: first=mx-input-chip second=press-target own=mx-input-chip icon=mx-input-chip bold=mx-input-chip
+S chip removeonly, first to first: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, second to second: [capture:click detail=1 target=host, host:remove untrusted target=host, above:remove untrusted target=host] active=host>remove waves left=0
+S chip removeonly, own to own: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, first to second: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, second to first: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, first to own: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, second to own: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, own to first: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, own to second: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, icon to bold: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, bold to icon: [capture:click detail=1 target=host] active=host>remove waves left=0
+S chip removeonly, icon to first: [capture:click detail=1 target=host] active=host>remove waves left=0
+C chip removeonly, click(), then a dispatched click with detail 1: [capture:click untrusted detail=0 target=host, capture:click untrusted detail=1 target=host]
+C chip removeonly, after a press across: click(), a press on each button: [capture:click untrusted detail=0 target=host, capture:click detail=1 target=host, capture:click detail=1 target=host, host:remove untrusted target=host, above:remove untrusted target=host]
+L chip removeonly in a summary, first to second: open=true toggles=1
+L chip removeonly in a summary, first to first: open=true toggles=1
+L chip removeonly in a summary, own to own: open=true toggles=1
+P chip disabled, the element of its shadow tree at each place: first=press-target second=press-target own=mx-input-chip icon=press-target bold=press-target
+S chip disabled, first to first: [] active=body waves left=0
+S chip disabled, second to second: [] active=body waves left=0
+S chip disabled, own to own: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, first to second: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, second to first: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, first to own: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, second to own: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, own to first: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, own to second: [capture:click detail=1 target=host] active=body waves left=0
+S chip disabled, icon to bold: [] active=body waves left=0
+S chip disabled, bold to icon: [] active=body waves left=0
+S chip disabled, icon to first: [] active=body waves left=0
+C chip disabled, click(), then a dispatched click with detail 1: [capture:click untrusted detail=0 target=host, capture:click untrusted detail=1 target=host]
+C chip disabled, after a press across: click(), a press on each button: [capture:click untrusted detail=0 target=host]
+L chip disabled in a summary, first to second: open=true toggles=1
+L chip disabled in a summary, first to first: open=false toggles=0
+L chip disabled in a summary, own to own: open=true toggles=1
+P split, the element of its shadow tree at each place: first=lead second=tail own=host icon=lead bold=lead
+S split, first to first: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>lead waves left=0
+S split, second to second: [capture:click detail=1 target=host, host:secondaryaction untrusted target=host, above:secondaryaction untrusted target=host] active=host>tail waves left=0
+S split, own to own: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=body waves left=0
+S split, first to second: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>lead waves left=0
+S split, second to first: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>tail waves left=0
+S split, first to own: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>lead waves left=0
+S split, second to own: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>tail waves left=0
+S split, own to first: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=body waves left=0
+S split, own to second: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=body waves left=0
+S split, icon to bold: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>lead waves left=0
+S split, bold to icon: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>lead waves left=0
+S split, icon to first: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host] active=host>lead waves left=0
+C split, click(), then a dispatched click with detail 1: [capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host, capture:click untrusted detail=1 target=host, host:click untrusted detail=1 target=host, above:click untrusted detail=1 target=host]
+C split, after a press across: click(), a press on each button: [capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host, above:click untrusted detail=0 target=host, capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host, capture:click detail=1 target=host, host:secondaryaction untrusted target=host, above:secondaryaction untrusted target=host]
+L split in a summary, first to second: open=true toggles=1
+L split in a summary, first to first: open=false toggles=0
+L split in a summary, own to own: open=true toggles=1
+P split disabled, the element of its shadow tree at each place: first=lead second=tail own=host icon=lead bold=lead
+S split disabled, first to first: [] active=body waves left=0
+S split disabled, second to second: [] active=body waves left=0
+S split disabled, own to own: [] active=body waves left=0
+S split disabled, first to second: [] active=body waves left=0
+S split disabled, second to first: [] active=body waves left=0
+S split disabled, first to own: [] active=body waves left=0
+S split disabled, second to own: [] active=body waves left=0
+S split disabled, own to first: [] active=body waves left=0
+S split disabled, own to second: [] active=body waves left=0
+S split disabled, icon to bold: [] active=body waves left=0
+S split disabled, bold to icon: [] active=body waves left=0
+S split disabled, icon to first: [] active=body waves left=0
+C split disabled, click(), then a dispatched click with detail 1: [capture:click untrusted detail=1 target=host, host:click untrusted detail=1 target=host, above:click untrusted detail=1 target=host]
+C split disabled, after a press across: click(), a press on each button: []
+L split disabled in a summary, first to second: open=false toggles=0
+L split disabled in a summary, first to first: open=false toggles=0
+L split disabled in a summary, own to own: open=false toggles=0
+I list item with an action, icon to bold: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host]
+I list item with an action, bold to icon: [capture:click detail=1 target=host, host:click detail=1 target=host, above:click detail=1 target=host]
+I list item with an action, icon to icon: [capture:click detail=1 target=icon, host:click detail=1 target=icon, above:click detail=1 target=icon]
+
+#### firefox, base: the lines that differ from chromium's
+P chip, the element of its shadow tree at each place: first=press-target second=press-target own=none icon=press-target bold=press-target
+P chip removeonly, the element of its shadow tree at each place: first=none second=press-target own=none icon=none bold=none
+P chip disabled, the element of its shadow tree at each place: first=press-target second=press-target own=none icon=press-target bold=press-target
+
+#### webkit, base: the lines that differ from chromium's
+L split disabled in a summary, first to second: open=true toggles=1
+L split disabled in a summary, own to own: open=true toggles=1
+
+#### chromium, form: the lines that differ from base
+S chip, first to second: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>primary waves left=0
+S chip, second to first: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>remove waves left=0
+S chip, second to own: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>remove waves left=0
+S chip, own to second: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>primary waves left=0
+S chip removeonly, first to second: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>remove waves left=0
+S chip removeonly, second to first: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>remove waves left=0
+S chip removeonly, second to own: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>remove waves left=0
+S chip removeonly, own to second: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>remove waves left=0
+S split, first to second: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>lead waves left=0
+S split, second to first: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>tail waves left=0
+S split, first to own: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>lead waves left=0
+S split, second to own: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=host>tail waves left=0
+S split, own to first: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=body waves left=0
+S split, own to second: [capture:click detail=1 target=host, capture:click untrusted detail=1 target=parent, above:click untrusted detail=1 target=parent] active=body waves left=0
+
+#### firefox, form: the lines that differ from chromium's form
+P chip, the element of its shadow tree at each place: first=press-target second=press-target own=none icon=press-target bold=press-target
+P chip removeonly, the element of its shadow tree at each place: first=none second=press-target own=none icon=none bold=none
+P chip disabled, the element of its shadow tree at each place: first=press-target second=press-target own=none icon=press-target bold=press-target
+
+#### webkit, form: the lines that differ from chromium's form
+L split disabled in a summary, first to second: open=true toggles=1
+L split disabled in a summary, own to own: open=true toggles=1
+
+#### Sizes, `just size` in packages/material-x, Brotli bytes, base -> form. Every other row has the same size.
+button/split-button: 11511 -> 11638 (+127)
+chip/input-chip: 5537 -> 5633 (+96)
+list/list-button-item: 7604 -> 7596 (-8)
+list/list-link-item: 7851 -> 7817 (-34)
+complete: 56767 -> 56806 (+39)
+
+#### The package's own rows, on the form, in chromium
+tests/chip, tests/button/split-button.browser.test.ts and tests/list: 11 files, 637 tests, all passed.
+
+#### The form
+diff --git a/packages/material-x/src/button/split-button.ts b/packages/material-x/src/button/split-button.ts
+index 8ce32936b..f3d17a7be 100644
+--- a/packages/material-x/src/button/split-button.ts
++++ b/packages/material-x/src/button/split-button.ts
+@@ -17,6 +17,7 @@ import '../button-group/connected-button-group.ts';
+ import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
++import { usePressParts } from '../core/utils/usePressParts.ts';
+ import '../icon/icon.ts';
+ import './button.ts';
+ import {
+@@ -103,6 +104,8 @@ export default class SplitButton extends SplitButtonConstructor {
+ 
+     const trailing = root.querySelector('mx-icon-button')!;
+ 
++    usePressParts(this, [root.querySelector('mx-button')!, trailing]);
++
+     trailing.addEventListener('click', (event) => {
+       event.stopPropagation();
+       this.dispatchEvent(
+diff --git a/packages/material-x/src/chip/input-chip.ts b/packages/material-x/src/chip/input-chip.ts
+index f3b55b042..337affa02 100644
+--- a/packages/material-x/src/chip/input-chip.ts
++++ b/packages/material-x/src/chip/input-chip.ts
+@@ -35,6 +35,7 @@ import {
+   useFocusForwarding,
+ } from '../core/traits/focus-forwarding.ts';
+ import { useCore } from '../core/utils/useCore.ts';
++import { usePressParts } from '../core/utils/usePressParts.ts';
+ import { useChipActions } from './ChipCore.ts';
+ import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
+ import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
+@@ -111,6 +112,7 @@ export default class InputChip extends InputChipConstructor {
+     const remove = root.querySelector<HTMLButtonElement>('.remove')!;
+     const innards = internals(this);
+ 
++    usePressParts(this, [remove]);
+     useARIA(this, primary);
+     useFocusForwarding(this, primary);
+     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, this, primary);
+diff --git a/packages/material-x/src/core/utils/usePressParts.ts b/packages/material-x/src/core/utils/usePressParts.ts
+new file mode 100644
+index 000000000..55b63fd9e
+--- /dev/null
++++ b/packages/material-x/src/core/utils/usePressParts.ts
+@@ -0,0 +1,50 @@
++/**
++ * Gives a `click` of the browser's that isn't the host's to the host's parent.
++ */
++export function giveClickToParent(host: HTMLElement, event: MouseEvent): void {
++  event.stopImmediatePropagation();
++  // An ancestor's own action, such as a `<summary>`'s, runs for a stopped click
++  // too, and would run again for the parent's.
++  event.preventDefault();
++  // A capture listener above the host may have removed it.
++  host.parentNode?.dispatchEvent(new PointerEvent('click', event));
++}
++
++/**
++ * Gives the host's parent the `click` of a press that starts in one part of the
++ * host and ends in another. The parts are each control and the rest of the host.
++ */
++export function usePressParts(
++  host: HTMLElement,
++  controls: readonly Element[],
++): void {
++  let start: Element | undefined;
++  let isAcross = false;
++
++  const partOf = (event: Event) =>
++    controls.find((control) => event.composedPath().includes(control));
++
++  host.addEventListener(
++    'mousedown',
++    (event) => {
++      start = partOf(event);
++    },
++    { capture: true },
++  );
++  host.addEventListener(
++    'mouseup',
++    (event) => {
++      isAcross = partOf(event) !== start;
++    },
++    { capture: true },
++  );
++  host.addEventListener(
++    'click',
++    (event) => {
++      if (isAcross && event.isTrusted && event.detail > 0) {
++        giveClickToParent(host, event);
++      }
++    },
++    { capture: true },
++  );
++}
+diff --git a/packages/material-x/src/list/ListInteractiveItemCore.ts b/packages/material-x/src/list/ListInteractiveItemCore.ts
+index 996f48d01..4f25b3b63 100644
+--- a/packages/material-x/src/list/ListInteractiveItemCore.ts
++++ b/packages/material-x/src/list/ListInteractiveItemCore.ts
+@@ -19,6 +19,7 @@ import {
+   useARIAReferences,
+   withoutReferences,
+ } from '../core/utils/useARIAReferences.ts';
++import { giveClickToParent } from '../core/utils/usePressParts.ts';
+ import {
+   type ListItemCoreTraits,
+   useListItemCore,
+@@ -119,12 +120,7 @@ export function useInteractiveListItemBehavior(
+     'click',
+     (event) => {
+       if (event.isTrusted && event.detail > 0 && isOnSpace(event)) {
+-        event.stopImmediatePropagation();
+-        // An ancestor's own action, such as a `<summary>`'s, runs for a stopped
+-        // click too, and would run again for the parent's.
+-        event.preventDefault();
+-        // A capture listener above the host may have removed it.
+-        host.parentNode?.dispatchEvent(new PointerEvent('click', event));
++        giveClickToParent(host, event);
+       }
+     },
+     { capture: true },

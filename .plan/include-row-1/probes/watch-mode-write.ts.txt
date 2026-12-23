@@ -1,0 +1,25 @@
+// #984. The steps of the row of "an include in watch mode". Copy to a .ts file in
+// packages/vite-custom-element-assets/tests and run `node <file>.ts <times> <ms between reads>`.
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { watch } from 'rolldown';
+import { constructHTMLTemplate } from '../src/index.ts';
+const n = Number(process.argv[2]); const poll = Number(process.argv[3] ?? 100);
+const root = await mkdtemp(join(import.meta.dirname, 'gen-watch-'));
+let lost = 0, again = 0;
+for (let i = 0; i < n; i++) {
+  const dir = join(root, 'c' + i);
+  await mkdir(join(dir, 'lib'), { recursive: true });
+  await writeFile(join(dir, 'host.ts'), "import template from './host.tpl.html';\nexport { template };\n");
+  await writeFile(join(dir, 'host.tpl.html'), '<button><!--#include "./lib/a.tpl.html"--></button>\n');
+  await writeFile(join(dir, 'lib/a.tpl.html'), '<i><!--#include "./b.tpl.html"--></i>\n');
+  await writeFile(join(dir, 'lib/b.tpl.html'), '<b></b>\n');
+  const w = watch({ input: join(dir, 'host.ts'), cwd: dir, plugins: [constructHTMLTemplate()], logLevel: 'silent', output: { dir: join(dir, 'out') } });
+  const has = async (t: string, ms: number) => { const end = performance.now() + ms; for (;;) { const s = await readFile(join(dir, 'out/host.js'), 'utf8').catch(() => ''); if (s.includes(t)) return true; if (performance.now() > end) return false; await new Promise((r) => setTimeout(r, poll)); } };
+  await has('<b>', 10000);
+  await writeFile(join(dir, 'lib/b.tpl.html'), '<b class="new"></b>\n');
+  if (!(await has('new', 2500))) { lost++; await writeFile(join(dir, 'lib/b.tpl.html'), '<b class="new"></b>\n'); if (await has('new', 2500)) again++; }
+  await w.close();
+}
+await rm(root, { recursive: true, force: true });
+console.log(JSON.stringify({ watchMode: true, poll, n, lost, again }));

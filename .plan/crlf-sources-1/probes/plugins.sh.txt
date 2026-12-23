@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# The three plugins with LF and with CRLF sources: bash plugins.sh <repository>
+# It works in two clones in a new temporary directory, one as git makes it on
+# Windows by default, prints that directory, and writes nothing in the repository.
+set -euo pipefail
+REPO="${1:?}"; W="$(mktemp -d)"; HERE="$(cd "$(dirname "$0")" && pwd)"; export PROBES="$W/probes" NX_DAEMON=false
+AT="${AT:-be900149d}"; echo "work directory: $W" >&2
+mkdir -p "$PROBES"; for f in "$HERE"/*.mjs.txt; do cp "$f" "$PROBES/$(basename "$f" .txt)"; done
+git clone -q --shared --no-checkout "$REPO" "$W/lf"; git -C "$W/lf" checkout -q "$AT"
+git clone -q --shared --no-checkout -c core.autocrlf=true "$REPO" "$W/crlf"; git -C "$W/crlf" checkout -q "$AT"
+# tproc's token store can't be loaded with CRLF (checkout.sh), so it stays as committed.
+cp -r "$W/lf/packages/tproc/tokens/." "$W/crlf/packages/tproc/tokens/"
+NAMES="core tproc macros vite-traits-plugin vite-custom-element-assets material-x"
+for c in lf crlf; do (cd "$W/$c"; aube ci > "$W/$c-ci.log" 2>&1; PATH="$PWD/node_modules/.bin:$PATH" nx run-many -t build --projects="${NAMES// /,}" --skip-nx-cache --output-style=static > "$W/$c-build.log" 2>&1; echo "$c: built, sources $(git ls-files --eol packages/*/src | awk '{print $2}' | sort | uniq -c | tr -s ' \n' ' ')"); done
+echo; echo "## The built files"; node "$PROBES/build-compare.mjs" "$W/lf" "$W/crlf" $(printf 'packages/%s ' $NAMES) | tee "$W/built.txt"
+echo; echo "## The mappings that differ"; MAPS="$(awk '/^packages\//{p=$1} /^MAPDIFF/{for(i=2;i<=NF;i++) if($i!="(mappings)") print p"/"$i}' "$W/built.txt")"; node "$PROBES/map-compare.mjs" "$W/lf" "$W/crlf" $MAPS
+export PATH="$W/lf/node_modules/.bin:$PATH"
+for p in macros vite-traits-plugin vite-custom-element-assets; do
+  echo; echo "## $p: its tests, with LF"; cd "$W/lf/packages/$p"; cp "$PROBES/suites.config.mjs" crlf.config.mjs; cp crlf.config.mjs "$W/crlf/packages/$p/"
+  vitest run -c vitest.config.ts 2>&1 | grep -E "^ +(Tests|Test Files)" || true
+  echo "## $p: its tests, with each file that they write in CRLF"; export CRLF_LOG="$W/$p-written.log"; : > "$CRLF_LOG"
+  (cd "$W/crlf/packages/$p"; CRLF_MODE=write vitest run -c crlf.config.mjs 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > "$W/$p-write.log" || true; grep -E "^ +(Tests|Test Files)|^ FAIL|^[-+] +(\"pos\"|[0-9]+)" "$W/$p-write.log" || true; echo "files written with CRLF: $(sort -u "$CRLF_LOG" | wc -l)")
+  echo "## $p: each call of its functions, a second time with CRLF"; export DIFF_LOG="$W/$p-calls.jsonl"; : > "$DIFF_LOG"
+  CRLF_MODE=diff vitest run -c crlf.config.mjs > "$W/$p-diff.log" 2>&1 || true; node "$PROBES/suites-summary.mjs" "$DIFF_LOG"
+done
+echo; echo "## Through the hosts"; cd "$W/lf"; node "$PROBES/hosts.mjs" "$W/lf" 2>&1 | grep -vE '^=====|^ *$|Syntax error|`----|,-\[|^ +[0-9]+ \|'
+echo; echo "## The markup in the engines"; node "$PROBES/markup.mjs" "$W/lf"
