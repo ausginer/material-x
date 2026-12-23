@@ -30,6 +30,13 @@ const PACKAGE: Files = {
   'types/index.d.ts': base('readonly string[]'),
 };
 
+/** A class of the package over another of its modules. */
+const CHILD: Files = {
+  'dist/child.js':
+    "import { Base as Root } from './root.js';\n\nexport class Base extends Root {}\n",
+  'types/child.d.ts': 'export declare class Base {}\n',
+};
+
 const manifest = (fields: object): Files => ({
   'package.json': JSON.stringify({
     name: 'pkg',
@@ -83,18 +90,31 @@ const FORMS: ReadonlyArray<
     'pkg/base',
   ],
   [
-    'a superclass that a relative import reaches, in a subpath of its own',
+    'a superclass that a relative import reaches, with declarations of another path',
     {
       exports: {
         '.': { types: './types/child.d.ts', import: './dist/child.js' },
-        './*': { types: './types/*.d.ts', import: './dist/*.js' },
+        './root': { types: './types/deep/root.d.ts', import: './dist/root.js' },
       },
     },
     {
-      'dist/child.js':
-        "import { Base as Root } from './index.js';\n\nexport class Base extends Root {}\n",
-      // A bundler can give the declarations no import of that module.
-      'types/child.d.ts': 'export declare class Base {}\n',
+      ...CHILD,
+      'dist/root.js': BASE_CODE,
+      'types/deep/root.d.ts': base('readonly string[]'),
+    },
+  ],
+  [
+    'a superclass that a relative import reaches, in a pattern',
+    {
+      exports: {
+        '.': { types: './types/child.d.ts', import: './dist/child.js' },
+        './parts/*': { types: './types/deep/*.d.ts', import: './dist/*.js' },
+      },
+    },
+    {
+      ...CHILD,
+      'dist/root.js': BASE_CODE,
+      'types/deep/root.d.ts': base('readonly string[]'),
     },
   ],
   [

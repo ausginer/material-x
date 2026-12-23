@@ -1,0 +1,20 @@
+Mutations of packages/vite-traits-plugin/src, each with `vitest run` of the package's suite.
+
+At 644 rows:
+a declare or abstract element counts as a definition: Tests  49 failed | 595 passed (644)
+a types-only element stays in the class: Tests  27 failed | 617 passed (644)
+a types-only element is removed with no semicolon: Tests  1 failed | 643 passed (644)
+a field with no value is accepted: Tests  49 failed | 595 passed (644)
+an abstract accessor counts as defined: Tests  3 failed | 641 passed (644)
+the merged statics aren't checked: Tests  39 failed | 605 passed (644)
+a built static's export isn't read: Tests  36 failed | 608 passed (644)
+the import isn't resolved for its types: Tests  6 failed | 638 passed (644)
+no second resolution: Tests  3 failed | 641 passed (644)
+
+At 647 rows, tests/package-types.node.test.ts alone:
+exports isn't read for a relative import: Tests  6 failed | 45 passed (51)
+
+#987's source (08b89c9c9) with this unit's rows, and src/types-resolver.ts kept, because the tests' loader imports it:
+tests/shared-key.node.test.ts: 120 failed | 57 passed (177)
+tests/built-static.node.test.ts: 36 failed | 6 passed (42)
+tests/package-types.node.test.ts: 42 failed | 9 passed (51)
