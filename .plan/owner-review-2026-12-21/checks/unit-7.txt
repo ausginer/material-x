@@ -71,10 +71,64 @@ m10  useMenuKeyboard: a cancelled Tab closes the menu                      2
 m11  useLinkTreatment: a disabled link gets its tab stop at once           0
 m12  useConnectedMembers: a read doesn't choose the tab stop again         0
 m13  useMembersFocusVisible: no keydown listener                           0
+     in the spec rows, added on 2026-12-23 from the feature proof         1
 m14  useEndWidthLayout: no transitionend listener                          1
 m15  useArcShape: a disconnected element still counts as connected         0
 m16  useDockedPlace: a disconnection doesn't stop the resize listener      1
 m17  useResultsKeyboard: a cancelled ArrowDown still moves focus           0
 
-The rows of m6, m8, m11, m12, m13, m15 and m17 passed. The behaviour of each
-comes from the constructor as it was, and no row that was there before reads it.
+The behaviour rows of m6, m8, m11, m12, m13, m15 and m17 passed. The behaviour of
+each comes from the constructor as it was. A spec row reads m13's: "should follow
+the focused control after a click and a letter", in
+button-group-focus.spec.browser.test.ts. No row that was there before reads the
+other six.
+
+After the feature proof, on 2026-12-23, in Chromium. Each mutation ran on the
+files of the rows named, and was undone.
+
+The plan's six rows, with the number of rows that failed, all of them new:
+
+x1   chip-set.ts: useBackwardKey is called after useRovingTabindex         2
+m6   as above                                                              1
+m8   as above                                                              1
+m11  as above, in the docked and the floating toolbar                      2
+m12  as above                                                              1
+     TabsCore.ts: a read doesn't choose the tab stop again,
+     in mx-tabs and in mx-link-tabs                                        2
+m17  as above                                                              1
+
+useDialogEvents, on tests/dialog/dialog.browser.test.ts:
+
+without the cancel listener                                                8
+without the close listener                                                 6
+
+The select's five parts, by the names of unit 6's feature proof:
+
+x1   Alt+Space doesn't choose in the open menu                             1
+x2   the form value isn't written again after a restore                    1
+x9   a later change of the label slot is ignored                           1
+x13  a key with Meta is handled                                            2
+x16  closed: Alt with Home, End or a character opens                       3
+x17  open: Alt with a move key or a character moves                        6
+
+press.ts: the press ends at any pointer's release                          1
+     a new row of press.browser.test.ts. Without it, no row of tests/button,
+     button-group, fab, card, list, core/animations and switch-press fails, nor
+     any spec row of tests/button, switch and list.
+
+Bytes of Brotli, by .scripts/size-reading.ts, of the rows that differ from the
+"after" column above. No row is over its limit.
+
+button/button                                  7955   7991 +36
+button/icon-button                             8287   8285 -2
+button/link-button                             7948   7951 +3
+button/link-icon-button                        8395   8390 -5
+button/switch-button                           8540   8554 +14
+button/switch-icon-button                      8966   8961 -5
+button/split-button                           11670  11661 -9
+dialog/dialog                                  3773   3778 +5
+list/list-button-item                          7721   7714 -7
+list/list-link-item                            7946   7939 -7
+switch/switch                                  6920   6936 +16
+text-field/text-field                         12133  12123 -10
+complete                                      56935  56834 -101
