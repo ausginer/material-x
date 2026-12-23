@@ -169,3 +169,21 @@ The comment and the reading now say that Vitest mocks a module through Playwrigh
 - **Not run locally:** Firefox, WebKit and the rest of the suite in Chromium. The pending jobs read them.
 - **No baselines proposal is owed:** the merge draws nothing that `main` doesn't.
 - **The last point that the section above left is closed:** #969 is on `main` and #941 is closed, so #963's description doesn't need to name it.
+
+## Recheck of the second merge with `main`, at `29ee7dfd9`
+
+**Files read at `29ee7dfd9`** (`29ee7dfd94056a38223fe2fb12afc37be540bdb6`), in slot d, on 2026-12-23, on the coordinator's task. It merges `main` at `be900149d` into `b5764bf34`, and it is #963's head. The recheck covers the merge alone. `main` brought one commit since the merge base `c0c661a77`: #970, ten files.
+
+**Verdict: no finding. The merge is accepted at `29ee7dfd9`, on the condition that `verify` run [51306481559](https://github.com/ausginer/material-x/actions/runs/51306481559) passes on it.** It had given no result when this was written.
+
+| Question | Reading |
+| --- | --- |
+| Is #970's text whole? | **Yes.** Nine of its files are `main`'s blobs. In `CONTRIBUTING.md`, the lines that the merge adds and removes against the branch are the ones that #970 adds and removes on `main` |
+| Do #963's paths stay? | **Yes.** The lines that the merge adds and removes against `main` are the ones that #963 had against `c0c661a77`. `CONTRIBUTING.md` is the only file that both sides changed |
+| Does anything of #970 name an old path? | **No.** No line that it adds has `.scripts` in it. Its one `utils.ts` is `menu/utils.ts`, a component's module |
+
+- **The conflict:** the resolution differs from Git's own merge only by the removed markers and the place of #963's row. The Change record keeps #970's five rows of 2026-12-22 in their order, and #963's row of the same date comes after them.
+- **No link depends on the merge.** #970 changes no heading in `CONTRIBUTING.md` or `.agents/`, and #963 adds no link to an anchor of `CONTRIBUTING.md`.
+- **The old names left in `CONTRIBUTING.md`** are the two in rows of the Change record that the section above names.
+
+**What ran:** `oxfmt --check` passes on `CONTRIBUTING.md` and `attribute-vs-state-styling.md`, and `git diff --check` is clean. No test ran and no mutation was repeated, because the merge brings only Markdown. No baselines proposal is owed. #970's rules themselves aren't reviewed here.
