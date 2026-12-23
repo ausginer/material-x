@@ -30,6 +30,7 @@ import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
+import { useDialogEvents } from './hooks/useDialogEvents.ts';
 import styles from './styles/main.css.ts' with { type: 'css' };
 
 export type DialogLayout = 'basic' | 'full-screen';
@@ -174,20 +175,7 @@ export default class Dialog extends DialogConstructor {
       },
     });
 
-    // A dialog's `cancel` and `close` don't bubble and aren't composed,
-    // so the host fires its own. The page prevents the host's `cancel`.
-    this.#dialog.addEventListener('cancel', (event) => {
-      if (
-        !this.dispatchEvent(
-          new Event('cancel', { cancelable: event.cancelable }),
-        )
-      ) {
-        event.preventDefault();
-      }
-    });
-    this.#dialog.addEventListener('close', () => {
-      this.dispatchEvent(new Event('close'));
-    });
+    useDialogEvents(this, this.#dialog);
 
     // The full-screen header takes its on-scroll colour while the content is
     // scrolled from its start. Each opening reads the position again, because

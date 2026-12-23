@@ -124,51 +124,58 @@ export function usePress(
     }
   };
 
-  target.addEventListener('pointerdown', (event) => {
-    if (
-      !event.isPrimary ||
-      (event.pointerType !== 'touch' && event.button !== 0) ||
-      pointerPress ||
-      isDisabled()
-    ) {
-      return;
-    }
-
-    pointerPress = new AbortController();
-
-    const onPointerEnd = ({ pointerId, type }: PointerEvent) => {
-      if (pointerId !== event.pointerId) {
+  target.addEventListener(
+    'pointerdown',
+    ({ button, isPrimary, pointerId, pointerType }) => {
+      if (
+        !isPrimary ||
+        (pointerType !== 'touch' && button !== 0) ||
+        pointerPress ||
+        isDisabled()
+      ) {
         return;
       }
 
-      const isTouchDelayed = touchTimer !== undefined;
-      resetPointer();
+      pointerPress = new AbortController();
 
-      if (isTouchDelayed) {
-        // A tap shorter than the delay starts its press and ends it at once.
-        if (type === 'pointercancel') {
+      const onPointerEnd = ({ pointerId: endedId, type }: PointerEvent) => {
+        if (endedId !== pointerId) {
           return;
         }
 
+        const isTouchDelayed = touchTimer !== undefined;
+        resetPointer();
+
+        if (isTouchDelayed) {
+          // A tap shorter than the delay starts its press and ends it at once.
+          if (type === 'pointercancel') {
+            return;
+          }
+
+          start('pointer');
+        }
+
+        stop('pointer');
+      };
+
+      const options = { capture: true, signal: pointerPress.signal };
+      host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
+      host.ownerDocument.addEventListener(
+        'pointercancel',
+        onPointerEnd,
+        options,
+      );
+
+      if (pointerType === 'touch') {
+        touchTimer = setTimeout(() => {
+          touchTimer = undefined;
+          start('pointer');
+        }, TOUCH_DELAY_MS);
+      } else {
         start('pointer');
       }
-
-      stop('pointer');
-    };
-
-    const options = { capture: true, signal: pointerPress.signal };
-    host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
-    host.ownerDocument.addEventListener('pointercancel', onPointerEnd, options);
-
-    if (event.pointerType === 'touch') {
-      touchTimer = setTimeout(() => {
-        touchTimer = undefined;
-        start('pointer');
-      }, TOUCH_DELAY_MS);
-    } else {
-      start('pointer');
-    }
-  });
+    },
+  );
 
   // A listener that cancels the drag may run after this one, so the press reads
   // `defaultPrevented` in a task after the dispatch.
