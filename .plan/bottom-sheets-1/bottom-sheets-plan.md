@@ -324,7 +324,7 @@ The implementer asked at step 3 whether the dialog gets `tabindex="-1"`, because
 
 Before this section, B4 said _"no handle is drawn and nothing in the shadow tree takes focus"_, and B5 ended _"Tab from before the sheet reaches the handle first, then the content."_ B19, B15's sentence on the ring and the documentation's bullet on a long text didn't exist. The text for `accessibility.md` said _"first in the Tab order"_ and had neither the dialog's stop nor the long text.
 
-**`mx-dialog` has both defects on `main`,** the scroller that is a slot and the edge that hides the ring ([probe](probes/dialog-focus.browser.test.ts.txt), [output](checks/dialog-focus.txt)). `mx-search-view` has the first. This unit doesn't repair them.
+**`mx-dialog` has both defects on `main`,** the scroller that is a slot and the edge that hides the ring ([probe](probes/dialog-focus.browser.test.ts.txt), [output](checks/dialog-focus.txt)). `mx-search-view` has the first. They are #1051 and #1052, and this unit doesn't repair them.
 
 **Not read:** Safari itself, a screen reader, and forced colors on a real Windows theme.
 
