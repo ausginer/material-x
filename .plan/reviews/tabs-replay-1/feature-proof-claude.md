@@ -106,3 +106,97 @@ None is read from the implementer's record alone. In M3 and M4, the rows that wa
 
 - Safari itself, the painted pixels, and `moveBefore()`.
 - `main` in Firefox and WebKit with the probe of the closed box: the comparison there is the other probe's.
+
+# Recheck at `c84e4e8ad`, for #745 r5
+
+**Files read at:** `c84e4e8ad`, with `main` at `be900149d` merged. The source is that of `74b570264`. Written by the reviewer on 2026-12-23, on the coordinator's task. The [report's answers](../../tabs-replay-1/tabs-replay-report.md#the-answers-to-the-feature-proof) and the plan's last section are part of the subject.
+
+**Verdict: accepted, with one new finding of tier B.** The three findings are repaired, and I know no wrong behavior. The new finding is a missing row, and no behavior depends on it now. I don't hold the merge for it. Whether the row is added before the merge is the architect's decision.
+
+| Finding | Tier | State |
+| --- | --- | --- |
+| reviewer-1: a box that closes without `display: none` | A | **Repaired,** for the narrower property that we agreed on |
+| reviewer-2: the row for a tab that is selected again | B | **Repaired** |
+| reviewer-3: two declarations that do nothing | C | **Repaired** |
+| reviewer-4: no row for a box under `content-visibility: auto` | B | **New** |
+
+## The discussion about reviewer-1
+
+One round, and we agreed. It was about the property, and the code is proved below.
+
+- **The architect accepted the three findings with their tiers,** and proposed a narrower property. A tab that is selected in a skipped box is in its place. A box that is skipped after the selection may show the rest of the motion, or the old place in its first frames.
+- **I agreed, with one condition and two changes to the text.** The condition: a tab that is selected again in the closed box, during its own earlier motion, stays inside the property. His draft broke that case in the three engines. The changes: the bound is two frames and not _"its first frames"_, and the plan names the change from `main` under `content-visibility: auto`.
+- **He accepted all of it.** #745 r5 and the plan have it.
+
+**Given up by name:** the rest of the motion in a box that opens before the motion's end, and the old place for at most two frames. `main` does both.
+
+## reviewer-1: repaired
+
+- **A tab selected in a skipped box is in its place, with no animation, from the task of the opening on.** This holds in the three engines for `<details>`, `until-found`, `content-visibility: hidden` and `auto`, and for `mx-tabs` and `mx-link-tabs` ([output](checks/recheck-readings.txt)).
+- **The case that I found in the draft holds:** the tab that is selected again reads 0 in every run, in the four boxes and the three engines. So does another tab that is selected there while the first one's motion runs.
+- **No whole motion plays at a late opening.** A box that closed during the motion and opened after 700ms was in place from the third frame on in each of 192 runs. The old place showed for no frame or one, and for two in Firefox under `auto`. The bound is exact.
+- **Each part of the repair has a row that fails without it:** M7 to M10 below.
+
+## reviewer-2: repaired
+
+M6, which no row caught in Chromium and Firefox, now fails two rows in each engine. M5 and M12, the two ways not to end the running motion in time, fail the row in each engine too.
+
+## reviewer-3: repaired
+
+The sheet no longer declares the two properties, nothing in `src/tabs` names them, and the report is corrected.
+
+## reviewer-4 (B): no row fails when tabs under `content-visibility: auto` play the whole motion again
+
+**Contract.** #745 r5, property 3, names the boxes that it covers: a closed `<details>`, `hidden="until-found"`, _"or one that `content-visibility` skips"_. The plan's design, point 5, relies on `checkVisibility()` _"with `contentVisibilityAuto`"_.
+
+**Observed.** M11 removes that option. Every row passes: the two files in the three engines, and all of `tests/tabs` in Chromium. The behavior breaks in the three engines. Tabs are scrolled out of view in a `content-visibility: auto` box, the page selects the fourth tab, and the box is scrolled back after 100ms. The shift in px, in the task of the return and in the next frames:
+
+| Source | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| The head | 0 in each | 0 in each | 0 in each |
+| M11 | -600 42 42 54 44 | -600 -600 -600 -547 -430 -287 | -596 -596 43 56 51 |
+
+The three rows use a `<details>`, which `checkVisibility()` reports without the option.
+
+**If it stays.** The head is right, so nobody sees anything today. If the option is lost, a tab that the page selects out of view slides when it is scrolled into view soon after, and no run reports it. I know no page that has tabs in such a box. The repository's site has none.
+
+**About the contract:** its witness names rows in a `<details>` only, and the rows follow it. I agreed to the property and didn't say this in the round.
+
+**Required property.** A row fails, in each engine, on a source that treats a box skipped by `content-visibility: auto` as drawn.
+
+## The row that unit 6 of #900 saw fail
+
+**This unit's rows don't do that.** _"secondary tabs in a primary tab's panel, during the motion"_ passes in 40 of 40 runs in each engine, on a loaded machine. On `main` at `be900149d`, with its own rows and source, it fails in 18 of 40 in Chromium here. The other 17 rows of the group passed 40 of 40 in each engine too. That includes the one that failed once in Firefox in the first review and that I couldn't explain.
+
+## The merge of `main`
+
+The changed source follows the rules that `be900149d` brought. `to` holds a call's result, the script reads `indicator.style` in place, and nothing calls `internals` on another host. Nothing in `main`'s part touches `src/tabs` or `tests/tabs`.
+
+## Runs of the recheck
+
+**`verify`:** [run 51311090806](https://github.com/ausginer/material-x/actions/runs/51311090806) passes on `c84e4e8ad`. The affected files pass in its `firefox` and `webkit` jobs, and the nine visual rows of the tabs pass, so no baselines proposal is owed.
+
+**Chromium, here:** 320 rows of `tests/tabs`, `reduced-motion` and `private-properties` pass.
+
+**What stays the same:** the 16 curves of the first review are equal to `main`'s in each engine, and the plan's probe reads 42 of 42.
+
+**Mutations repeated in the three engines** ([output](checks/recheck-mutations.txt)), as failed rows:
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| M1 `src/tabs` of `main` | 10 | 10 | 10 |
+| M2 the same without `animationcancel` | 13 | 13 | 14 |
+| M3 no transition in the sheet | 9 | 9 | 9 |
+| M4 no layout read between the two places | 8 | 8 | 8 |
+| M5 the running motion never ended | 4 | 4 | 4 |
+| M6 the running motion goes on | 2 | 2 | 2 |
+| M7 `src/tabs` of `7f46a0f9b` | 3 | 2 | 2 |
+| M8 no last layout read | 1 | 0 | 0 |
+| M9 the width in place of `checkVisibility()` | 2 | 2 | 2 |
+| M10 `checkVisibility()` before the running motion is ended | 1 | 1 | 1 |
+| M11 `checkVisibility()` without `contentVisibilityAuto` (mine) | **0** | **0** | **0** |
+| M12 the running motion ended after the own place is read | 2 | 1 | 1 |
+
+None is read from the implementer's record alone. M8 fails in Chromium only, and the plan says why: only Chromium starts the transition when it next draws the indicator.
+
+**Not read:** Safari itself, and the painted pixels.
