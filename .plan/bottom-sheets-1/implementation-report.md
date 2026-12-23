@@ -65,7 +65,7 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 ## Step 2: the shared functions and the layer
 
-**Status: implemented.** The layer has no user in the package until step 3.
+**Status: implemented.** Step 3 is its first user.
 
 **The shared functions,** in `packages/material-x/src/core/utils/`. `useDialogEvents` is the file of `mx-dialog`, moved with its content unchanged. `focusDialog` is the end of `Dialog.showModal()`. `mx-dialog` uses both, and its rows pass with no edit.
 
@@ -118,6 +118,72 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 **Checks.** In Chromium, `tests/dialog` has 59 behaviour rows passing and 1 skipped by its own condition, its 49 spec rows pass, and `tests/core/hidden.browser.test.ts` passes its 361. `mx-dialog`'s visual rows didn't run. Format, lint and typecheck pass on the changed files. No whole suite ran.
 
+## Step 3: the element
+
+**Status: implemented,** by `RD-197` with its fourth amendment of 2026-12-23, whose branch is merged at `cd3372f37`.
+
+**The layer's condition.** When the host is disconnected, `useDialogLayer` closes the dialog and ends a closing only if the layer isn't shown any more.
+
+**The element.** `bottom-sheet.ts` connects `useDialogEvents`, `useDialogLayer` and `useHeights`. `hooks/useHeights.ts` has the two heights and the drag, a behavior on `draggable`. P1's `popover` on the dialog, its return of focus and its pointer code are gone. `@ydinjs/drag` is a required peer.
+
+**Two choices of the code:**
+
+- **`expanded` is false right after `close()`,** and not from the later `close` event, so the page can set it at once for the next opening. The dialog's `beforetoggle` does it. `useDialogLayer` fires one on the closed dialog too, during an opening that interrupts a closing, so the listener reads `open`.
+- **The closing keeps its height** by a transition of `max-block-size` with `step-end`, for as long as the slide. A close during a drag starts from the drag's height.
+
+**The rows** are in `tests/bottom-sheet/`: 67 for behaviour, 31 for the drag, 27 for the motion and 25 spec rows. `useDialogLayer.browser.test.ts` has the rows on `append()` and `moveBefore()`. The suites that list elements have the sheet. Each change below was made alone and restored, in Chromium unless it says otherwise:
+
+| Change | Rows that fail |
+| --- | --- |
+| the layer hidden once the standard dialog is open | B7's covering row, and 4 more |
+| no initial focus | B11, 4 |
+| `focusDialog` without its last `dialog.focus()` | B11 with nothing slotted that takes focus, 2 |
+| `initial` ignored; its focus moved | B11's `initial` row, for each |
+| no `close()` on leaving the document | B3's and B10's rows on a removal, 5 |
+| the close at every disconnection | the hook's and B18's `moveBefore()` rows, 4 |
+| the close only out of the document | the hook's and B10's `append()` rows, 4 |
+| no reset of `returnValue` | B8 and B10, 3; in Firefox 4 |
+| the host's prevented `cancel` not forwarded | B8's, B10's and B12's prevented rows, 4 |
+| `closedby="closerequest"` on the modal sheet | the click on the scrim, 3 |
+| `change` when the page sets `expanded` | B3, and others, 7 |
+| no reset of `expanded` | B3's closings, 6 |
+| that reset without its reading of `open` | B3, the page's value for the next opening |
+| no top margin; no collapsed limit | B2's heights, 2 and 3 |
+| no `overscroll-behavior` | B2's wheel, and the computed value |
+| no `touch-action` | B12's touch rows, 2 |
+| the reduced-motion multiplier off | B14, and the row of `reduced-motion.browser.test.ts` |
+| a literal scrim colour | B8 with `--md-sys-color-scrim` |
+| the exit left to `display` and `overlay` | in Firefox and WebKit, B16's rows on the drawn closing and others, 9 each. In Chromium those rows pass, and 6 others fail |
+| the layer hidden at the close | B16's drawn closing, and others, 21 |
+| the layer shown again at the close | B17, 6 |
+| the dialog a popover at the close | B17, 6 |
+| the closing's height not held | B16's drawn closing, and B12 on `close()` during a drag, 6 |
+| no transition when a drag closes the sheet | B16, the dismissing drag |
+| `pointer-events: auto` on the dialog | B7's row with the page's `none` |
+| the content before the handle | B5's Tab row, B19's first and the tree's |
+| the slot as the scroller | B19's first |
+| the forced-colors edge on the focused dialog | B15's ring |
+| Escape settled as a release | B12's Escape row, expanded |
+| the release's speed at 0 | B12's fast rows, 4 |
+| a speed that outlasts a rest | B12's rest |
+| `start` draws nothing | B12's first position and its 10px sideways |
+| the drag goes on after a close | B12's close and opening in one task |
+
+**Two readings of the engines:**
+
+- **WebKit keeps an old media result.** An element that joins the page takes the result that its shared stylesheet had when an element last used it, if the window crossed a breakpoint while none did. The next resize corrects it. A plain element with `adoptedStyleSheets` does the same, so each element of the package with an `@media` on the window's size can show it: a sheet that the page creates anew after a rotation, for one, can have the other width and margins. The spec rows resize while their sheet is connected. The code has no workaround.
+- **Chromium clicks nothing on a tap within about 100 ms of a touch fling.** A plain button does the same, and a tap 300 ms after it clicks. The tap's row runs before the touch drag's.
+
+**Size,** `aube exec just size` in `packages/material-x`, Brotli bytes, with the limits of the plan:
+
+| Row | Reading | Limit |
+| --- | --: | --: |
+| bottom-sheet/bottom-sheet | 6275 | 6400 |
+| complete | 58302 |  |
+| what the sheet adds to `complete`, from 56.87 kB without its entry | about 1430 | 1700 |
+
+**Checks.** The four files of the sheet and `useDialogLayer`'s pass in Chromium, Firefox and WebKit, except that the drag's file ran in Chromium only, and its rows didn't run elsewhere. In Chromium, `tests/core`, `tests/dialog`, `tests/support`, the axe, press-target, preflight-restore, traits, reduced-motion, package-entries and manifest-exports suites pass, 2110 rows, and so does drag's whole suite after the merge, 1381. Format, lint and typecheck pass on the changed files. **Not run:** material-x's whole suite, its visual rows and a screen reader.
+
 ## What is left
 
-- **Step 3** rebuilds the prototype's element on the layer. The element still has P1's code.
+- **Step 4:** the documentation page and the README, the site's page and its rows, the visual rows, and the status sentences once the pull request has its number.

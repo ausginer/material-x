@@ -26,7 +26,8 @@ export type OpenDialogLayer = (modal: boolean, initial?: boolean) => void;
  * layer already hides the dialog.
  *
  * From the close on, the dialog is inert. A host that leaves the document closes
- * its dialog, with no motion.
+ * its dialog, with no motion, unless the browser keeps the layer shown, as
+ * Chromium does for `moveBefore()`.
  */
 export function useDialogLayer(
   host: ControlledElement,
@@ -74,8 +75,12 @@ export function useDialogLayer(
 
   use(host, {
     disconnected() {
-      dialog.close();
-      end();
+      // The browser hides a layer that leaves the document. `moveBefore()` can
+      // keep it shown, with the dialog as it was.
+      if (!isShown()) {
+        dialog.close();
+        end();
+      }
     },
   });
 

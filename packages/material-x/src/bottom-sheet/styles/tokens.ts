@@ -29,11 +29,8 @@ const grouper: Grouper = (tokenName) =>
 
 /*
  * Values that no token of `md.comp.sheet.bottom` gives:
- * - the scrim's colour, and its opacity, `mx-dialog`'s value, which no page
- *   of the spec copy states and no set of the store has;
  * - the slide and the change of height, on `md.sys.motion`'s expressive
- *   default spatial spring, and the scrim's fade on the expressive default and
- *   fast effects;
+ *   default spatial spring;
  * - the measurements (`components/bottom-sheets`, "Specs", "Measurements"):
  *   the maximum width, the top margin, and the top and side margins in a
  *   window wider than 640px; the drag handle's padding above and below its
@@ -44,14 +41,8 @@ const grouper: Grouper = (tokenName) =>
  *   of the screen height").
  */
 const NAMED_TOKENS: TokenSet = {
-  'scrim.color': 'md.sys.color.scrim',
-  'scrim.opacity': 0.32,
   'spatial.easing': motionEffects['expressive.default-spatial'],
   'spatial.duration': motionEffects['expressive.default-spatial.duration'],
-  'enter.easing': motionEffects['expressive.default-effects'],
-  'enter.duration': motionEffects['expressive.default-effects.duration'],
-  'exit.easing': motionEffects['expressive.fast-effects'],
-  'exit.duration': motionEffects['expressive.fast-effects.duration'],
   'container.max-width': '640px',
   'container.top-margin': '72px',
   'container.wide.top-margin': '56px',

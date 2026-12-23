@@ -3,14 +3,14 @@
  * content, fixed at the window's bottom edge, as wide as the window up to its
  * maximum width and centred. It is as tall as its content, at most the
  * collapsed limit, or the window less the top margin while expanded, and the
- * content scrolls inside it. A modal sheet is in the top layer as a modal
- * dialog, and a standard sheet as a manual popover, so the page's positioned
- * content doesn't cover either.
+ * content scrolls inside it. It is in the layer of `core/styles/dialog-layer`,
+ * which keeps it above the page until its closing has been drawn, draws the
+ * modal sheet's scrim, and hides the closed sheet.
  *
  * Opening slides the sheet up from below the window, and closing slides it
- * down, on the spatial spring; a change of height moves the top edge on the
- * same spring. While a pointer drags the handle, the height follows it, with
- * no transition.
+ * down, on the spatial spring, with the height that it had; a change of height
+ * moves the top edge on the same spring. While a pointer drags the handle, the
+ * height follows it, with no transition.
  */
 :host {
   --_expanded-max-height: calc(100% - var(--_container-top-margin));
@@ -30,6 +30,7 @@
   inline-size: auto;
   max-inline-size: none;
   block-size: auto;
+  display: flex;
   max-block-size: min(
     var(
       --md-bottom-sheet-collapsed-max-height,
@@ -48,13 +49,11 @@
     var(--_elevation-umbra), var(--_elevation-penumbra),
     var(--_elevation-ambient);
   translate: 0 100%;
-  /* The exit: the closed sheet's transitions, through which it keeps its
-   * layout and its height. */
+  /* The closing, through which the sheet keeps its height: `step-end` changes
+   * it once the slide has ended. */
   transition:
     translate var(--_spatial-duration) var(--_spatial-easing),
-    max-block-size 0s linear var(--_spatial-duration),
-    display var(--_spatial-duration) allow-discrete,
-    overlay var(--_spatial-duration) allow-discrete;
+    max-block-size var(--_spatial-duration) step-end;
 
   /* The container's colour continues below the window's edge, where the
    * spring's overshoot lifts the sheet. */
@@ -72,50 +71,26 @@
 }
 
 .host[open] {
-  display: flex;
   translate: 0 0;
   transition:
     translate var(--_spatial-duration) var(--_spatial-easing),
     max-block-size var(--_spatial-duration) var(--_spatial-easing);
 }
 
-/* While a pointer drags the handle, the height is the drag's. */
+/* While a pointer drags the handle, the height is the drag's. A sheet that
+ * closes during the drag starts from it, with its transition. */
 .host.dragging {
   max-block-size: min(var(--_drag-height), var(--_expanded-max-height));
-  transition: none;
 }
 
 /* The heights are read with no transition at a drag's start. */
-.host.measuring {
+.host[open]:is(.measuring, .dragging) {
   transition: none;
-}
-
-.host::backdrop {
-  background-color: transparent;
-}
-
-.host:modal::backdrop {
-  background-color: color-mix(
-    in srgb,
-    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
-    transparent
-  );
-  opacity: 0;
-  transition: opacity var(--_exit-duration) var(--_exit-easing);
-}
-
-.host[open]:modal::backdrop {
-  opacity: 1;
-  transition: opacity var(--_enter-duration) var(--_enter-easing);
 }
 
 @starting-style {
   .host[open] {
     translate: 0 100%;
-  }
-
-  .host[open]:modal::backdrop {
-    opacity: 0;
   }
 }
 
@@ -132,7 +107,7 @@
   box-sizing: content-box;
   margin: 0;
   border: 0;
-  padding-block: var(--_drag-handle-padding);
+  padding: var(--_drag-handle-padding) 0;
   inline-size: 100%;
   block-size: var(--_drag-handle-height);
   border-radius: inherit;
@@ -172,9 +147,9 @@
   cursor: grabbing;
 }
 
-/* The content's scrolling doesn't reach the page. */
+/* The content's scrolling doesn't reach the page. The scroller isn't the slot,
+ * which Chromium doesn't make a Tab stop for the keyboard to scroll. */
 .content {
-  display: block;
   flex: 1 1 auto;
   min-block-size: 0;
   overflow: auto;
@@ -201,9 +176,10 @@
 }
 
 /* Forced colors replace the container's fill and its elevation, so the
- * container keeps an edge, and the handle's visible part is drawn. */
+ * container keeps an edge, and the handle's visible part is drawn. The edge
+ * would hide the dialog's focus ring, so it gives way to it. */
 @media (forced-colors: active) {
-  .host {
+  .host:not(:focus-visible) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }

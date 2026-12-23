@@ -147,6 +147,7 @@ describe('resolveTokenContract', () => {
   it.each([
     ['dialog', 'container.elevation', '6'],
     ['full-screen-dialog', 'header.container.height', '56px'],
+    ['bottom-sheet', 'drag-handle.width', '32px'],
     ['plain-tooltip', 'gap.trigger-tooltip', '4px'],
     ['rich-tooltip', 'container.elevation', '3'],
     ['snackbar', 'with-two-lines.container.height', '68px'],

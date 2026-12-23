@@ -415,6 +415,25 @@ describe('useDialogLayer: leaving the document', () => {
   );
 
   it.each(VARIANTS)(
+    'should close an open %s dialog that is appended to another parent',
+    async (_variant, modal) => {
+      let closes = 0;
+      host.addEventListener('close', () => {
+        closes += 1;
+      });
+      await open(modal);
+      const place = document.createElement('div');
+      document.body.append(place);
+      place.append(host);
+      const state = [host.dialog.open, isShown(), hasBox()];
+      await expect.poll(() => closes).toBe(1);
+      await nextFrame();
+
+      expect([state, closes]).toEqual([[false, false, false], 1]);
+    },
+  );
+
+  it.each(VARIANTS)(
     'should end the closing of a %s dialog, which opens again',
     async (_variant, modal) => {
       await open(modal);
@@ -433,6 +452,106 @@ describe('useDialogLayer: leaving the document', () => {
     },
   );
 });
+
+/** The layer and the dialog alone, which do nothing about a move. */
+class PlainLayer extends HTMLElement {
+  readonly layer: HTMLElement;
+  readonly dialog: HTMLDialogElement;
+
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.append(template.content.cloneNode(true));
+    this.layer = root.querySelector<HTMLElement>('.layer')!;
+    this.dialog = root.querySelector('dialog')!;
+  }
+}
+
+customElements.define('test-plain-layer', PlainLayer);
+
+describe.skipIf(!('moveBefore' in Element.prototype))(
+  'useDialogLayer: moveBefore()',
+  () => {
+    function move(element: Element): void {
+      const place = document.createElement('div');
+      document.body.append(place);
+      // Chromium draws the opening again in a parent that it hasn't styled yet.
+      place.getBoundingClientRect();
+      (
+        place as unknown as { moveBefore: (node: Node, child: null) => void }
+      ).moveBefore(element, null);
+    }
+
+    /** Whether the browser keeps an open layer shown through the move. */
+    function isKept(modal: boolean): boolean {
+      const plain = document.createElement('test-plain-layer') as PlainLayer;
+      document.body.append(plain);
+      plain.layer.showPopover();
+
+      if (modal) {
+        plain.dialog.showModal();
+      } else {
+        plain.dialog.show();
+      }
+
+      move(plain);
+      const kept = plain.layer.matches(':popover-open');
+      plain.remove();
+
+      return kept;
+    }
+
+    it.each(VARIANTS)(
+      'should keep a %s dialog open where the browser keeps its layer, and close it otherwise',
+      async (_variant, modal) => {
+        const kept = isKept(modal);
+        let closes = 0;
+        host.addEventListener('close', () => {
+          closes += 1;
+        });
+        await open(modal);
+        move(host);
+        const state = [
+          host.dialog.open,
+          host.dialog.matches(':modal'),
+          isShown(),
+          hasBox(),
+        ];
+        await expect.poll(() => closes).toBe(kept ? 0 : 1);
+        await nextFrame();
+
+        expect([state, closes]).toEqual([
+          [kept, kept && modal, kept, kept],
+          kept ? 0 : 1,
+        ]);
+
+        if (!kept) {
+          await open(modal);
+        }
+
+        expect([
+          host.dialog.open,
+          host.dialog.matches(':modal'),
+          drawnAt(),
+        ]).toEqual([true, modal, 0]);
+      },
+    );
+
+    it.each(VARIANTS)(
+      'should end the closing of a moved %s dialog',
+      async (_variant, modal) => {
+        await open(modal);
+        host.dialog.close();
+        await closingAt(SLIDE / 4);
+        move(host);
+        finish();
+        await expect.poll(isShown).toBe(false);
+
+        expect([hasBox(), host.dialog.inert]).toEqual([false, false]);
+      },
+    );
+  },
+);
 
 describe('useDialogLayer: an opening while another popover opens or closes', () => {
   /** Calls `open` in the `beforetoggle` of a popover's change to `state`. */

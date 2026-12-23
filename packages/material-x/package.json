@@ -330,9 +330,6 @@
     "@types/react": {
       "optional": true
     },
-    "@ydinjs/drag": {
-      "optional": true
-    },
     "react": {
       "optional": true
     }
