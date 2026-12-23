@@ -125,3 +125,47 @@ The comment and the reading now say that Vitest mocks a module through Playwrigh
 - **The conditions of the two earlier verdicts are met:** run 51071711045 passed on `bc28dd05e`, and run 51083721989 passed on `a21657c48`, their `firefox` jobs included.
 - **Left:** `verify` on the pushed head, with its `chromium`, `firefox` and `webkit` jobs, and none of them has read the merge.
 - **Left, if #963 merges with #969's commits in it:** #963's description says `Refs #955` and nothing of #941, which #969's description closes.
+
+## Recheck of the merge with `main`, at `2103f65c7`
+
+**Files read at `2103f65c7`** (`2103f65c7b60eb1444bd33e83be7b0f3e9cf9cc7`), in slot d, on 2026-12-23, on the coordinator's task. It merges `main` at `c0c661a77` into `13e7b445b`, and it is #963's head. The recheck covers the merge alone.
+
+**Verdict: no finding. The merge is accepted at `2103f65c7`, on the condition that `verify` run [51298742719](https://github.com/ausginer/material-x/actions/runs/51298742719) passes on it.** When this was written, `static` and `docs` had passed, and `measurements`, `chromium`, `firefox` and `webkit` were in progress.
+
+**What `main` brought** since the merge base `4cae95967`: #961, #962, #965, #968, #969, #971, #972 and #980. #959 was already in that base, so the branch had it. The task names #959 and doesn't name #965, which changes `architecture.md`.
+
+### The implementer's claims
+
+| Claim | Reading |
+| --- | --- |
+| The branch's version stands in the three conflicted files | **Holds.** Git's own merge of the two parents differs from the commit in three files, and only by the conflict markers and `main`'s side |
+| No other file was changed by hand | **Holds.** `main`'s patch without #969's files and the merge's patch are the same, except for the line numbers of two hunks in `architecture.md`, where the branch had added lines above |
+| Nothing that `main` brought names an old path outside `.plan/` | **Holds.** No line that the merge adds outside `.plan/` has `.scripts` in it. In the whole tree outside `.plan/`, the old names left are those of `call-graph.ts`, which is still in the root, and two rows of `CONTRIBUTING.md`'s change record |
+
+- **Nothing of #969 is lost.** Against `main`, its record differs in the two hand edits that the section above accepts. `vitest-config.ts` differs in its imports and in the comment at Firefox's setting.
+- **In `.plan/`, `main` brought five old names:** `finding.ts` in four review reports and `entry.node.test.ts` in one. They stay, by `RD-224` property 9.
+
+### Dependence on the old layout that no path shows
+
+**None found.**
+
+- **Under `.scripts/`, `main` changed only `vitest-config.ts`,** by #969. It added no script, and changed no `Justfile`, workflow, package manifest, test configuration or skill, so no new file needs a place in `RD-224`'s table.
+- **The projects' file patterns find `main`'s new tests.** `vitest list` has `tooltip-description.browser.test.ts` and `useChildContext.browser.test.ts` in `browser/material-x`.
+- **The tests that `main` added or changed for the build plugins and for the lint configuration** take nothing from `.scripts/`, and pass here.
+- **The probes that `main` brought** name no script. Those that say how to run them start in a package or take a checkout as an argument.
+- **`architecture.md` has both changes:** the branch's text on `.scripts/`, and #965's text on the kinds of components.
+
+### What ran, and what is left
+
+| Command, on the merge | Result |
+| --- | --- |
+| `just _test-builds` | exit 0 |
+| The `repo` project | 517 of 517 pass |
+| The node projects of `vite-traits-plugin`, `macros`, `oxlint-plugin` and `mutator` | 719 of 719 pass |
+| `main`'s two new browser files, in Chromium | 57 of 57 pass |
+
+- **Lint, formatting and the type checks** are read from `static`, which passed on this head.
+- **Mutations repeated in the three engines:** none, because the merge has no code of its own. **Read from the implementer's record:** none.
+- **Not run locally:** Firefox, WebKit and the rest of the suite in Chromium. The pending jobs read them.
+- **No baselines proposal is owed:** the merge draws nothing that `main` doesn't.
+- **The last point that the section above left is closed:** #969 is on `main` and #941 is closed, so #963's description doesn't need to name it.
