@@ -182,7 +182,7 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 | complete | 58302 |  |
 | what the sheet adds to `complete`, from 56.87 kB without its entry | about 1430 | 1700 |
 
-**Checks.** The four files of the sheet and `useDialogLayer`'s pass in Chromium, Firefox and WebKit. Skipped by their conditions: the touch rows outside Chromium, B2's wheel in Firefox, and the forced colors, `moveBefore()` and B19's first row in WebKit. In Chromium, `tests/core`, `tests/dialog`, `tests/support`, the axe, press-target, preflight-restore, traits, reduced-motion, package-entries and manifest-exports suites pass, 2110 rows, and so does drag's whole suite after the merge, 1381. Format, lint and typecheck pass on the changed files. **Not run:** material-x's whole suite, its visual rows and a screen reader.
+**Checks.** The four files of the sheet and `useDialogLayer`'s pass in Chromium, Firefox and WebKit. Skipped by their conditions: the touch and tree rows outside Chromium, B2's wheel in Firefox, and the forced colors, `moveBefore()` and B19's first row in WebKit. **For the architect:** the plan's stopping boundary doesn't list the condition on B2's wheel. It is that of `mx-dialog`'s row, because Playwright's wheel can't show the property in Firefox, and the row on the computed `overscroll-behavior` runs in every engine. In Chromium, `tests/core`, `tests/dialog`, `tests/support`, the axe, press-target, preflight-restore, traits, reduced-motion, package-entries and manifest-exports suites pass, 2110 rows, and so does drag's whole suite after the merge, 1381. Format, lint and typecheck pass on the changed files. **Not run:** material-x's whole suite, its visual rows and a screen reader.
 
 ## What is left
 
