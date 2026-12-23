@@ -1,26 +1,26 @@
 # Prototype P1 of the scroll field — report
 
-**Status: built, and it needs a repair before the owner goes on.** On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) says what replaces the snapping and the rows that are written again. So the readings of the scrolling below, and point 1 of the next list, hold for `3a63e5668` alone. It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1` from `77f3c8ca9`. The code is commit `3a63e5668`. It builds (a) of Q1 to Q5, which are the owner's answers.
+**Status: repaired, and it waits for the owner.** On 2026-12-23 he saw two faults, a number that shrinks and grows again after the rest and a fling that hardly goes on. The [plan's repair](scroll-field-plan.md#the-repair-of-p1) is built, and the readings below are of the repaired code, commit `da900fc35`. It is a prototype and not accepted for production. Written by the implementer on 2026-12-22 and 2026-12-23 for #956, against [`repo:RD-225`](../decisions/RD-225.md) and [the plan](scroll-field-plan.md#prototype-p1), on `proto/scroll-field-1`. It builds (a) of Q1 to Q5. The owner has answered Q1, and Q2 to Q5 are the recommended answers.
 
-**No reading contradicts `RD-225`,** and none of the plan's stopping conditions was met.
+**No reading contradicts `RD-225`,** and none of the plan's stopping conditions was met. One reading beyond the field's standing time changed, and [Known defects](#known-defects) has it.
 
 ## Try it
 
-From `packages/material-x`:
+From `packages/material-x` in the worktree `e`:
 
 ```sh
 aube exec just docs-prepare
-aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6010 --ci
+aube exec storybook dev --config-dir ../../.storybook -h 0.0.0.0 -p 6006 --ci
 ```
 
-The stories are under **Scroll field (prototype P1)**. When another Storybook has port 6010, this one takes the next free port and prints it. On 2026-12-22 a Storybook of the worktree `f` had 6010 for a time.
+The stories are under **Scroll field (prototype P1)**. The command was run on 2026-12-23. When another Storybook has port 6006, this one takes the next free port and prints it: that day the worktree `f` had 6006, and this one got 6007.
 
-**On a phone,** the two ways of the [time pickers' report](https://github.com/ausginer/material-x/blob/a8af367c1/.plan/time-pickers-1/prototype-p1.md#try-it) apply, with this port. The implementer tried neither. On 2026-12-23 the owner reached the Storybook on his Android phone at `localhost:6006`.
+**On a phone,** open `http://localhost:6006`. The owner reached the Storybook that way on his Android phone, in Brave, on 2026-12-23. So **this Storybook needs port 6006 itself:** stop the one of the other worktree first, or the phone shows that one's stories. How his phone's port is forwarded isn't recorded, and the implementer didn't try it. For another port or another phone, the [time pickers' report](https://github.com/ausginer/material-x/blob/a8af367c1/.plan/time-pickers-1/prototype-p1.md#try-it) describes two ways, which nobody tried.
 
 ## What to try and decide
 
-1. **How Far A Fling Goes,** on a phone: a hard fling with 30, 60 and 120 rows on each side. Each line prints how many numbers one fling went. This decides how many rows a field holds.
-2. **End And Loop** and **Weight,** on a phone: how the end of a list feels.
+1. **On the phone first: How Far A Fling Goes,** with a long list and one that loops. Fling softly and hard, and look at the short last step to the number. Each line prints how many numbers one movement went. Then stop a fling with a finger: the field stays until the finger leaves.
+2. **Weight** and **End And Loop:** slow notches of a mouse, of which each goes one number at least, and the end of a list on the phone. The number in the middle grows once and stays.
 3. **Weight,** with the keyboard: is ArrowUp as the previous, smaller number right for a weight?
 4. **Weight** and **In Dialog:** Enter or Space to type, Enter to keep the number, and Escape to take it back. In the dialog, a line prints whether the field took the key.
 5. **In Long Page** and **In Scrolling Container:** is a field that takes the page's wheel or swipe a nuisance?
@@ -32,7 +32,7 @@ The stories are under **Scroll field (prototype P1)**. When another Storybook ha
 | Path in `packages/material-x/src/scroll-field/` | What it has |
 | --- | --- |
 | `scroll-field.ts`, `scroll-field-like.ts` | The element and its attributes |
-| `hooks/useScrolling.ts` | The scrolling. It knows rows and no numbers, and imports nothing of this folder |
+| `hooks/useScrolling.ts` | The scrolling. It knows rows and no numbers, imports nothing of this folder, and has the same interface to the element as before the repair |
 | `hooks/useRange.ts` | The native range, with the keys and an assistive technology's adjustment |
 | `hooks/useTyping.ts` | The text field, Enter, Space and Escape, and the accessor `onTypedComplete` |
 | `hooks/useDecimalSeparator.ts` | The language's separator |
@@ -44,24 +44,56 @@ The stories are under **Scroll field (prototype P1)**. When another Storybook ha
 
 ## Chosen, and why
 
-- **61 rows, 30 on each side of the value.** They are written again around the value when the field rests. A wheel goes on past them, because the rows are also written again when it reaches the last one. A fling stops there, because a position that changes under a finger can end the gesture. The number is a guess until a phone is read.
-- **A list that ends hides the rows that don't exist.** The scroll container is then only as long as the list, so the platform itself stops at the end. A space of half the field's height stands before the first row and after the last one.
-- **A movement has ended after 200ms without a scroll.** The next section has the readings. `change` comes that much later than the last movement. A key and a press fire it at once.
-- **A key that goes farther than 30 rows** shows the new number after a scroll over the last 30.
+- **The scroll container is as long as the list, and each row has its own place in it.** 61 elements draw the rows around the middle, 30 on each side, and are given to other rows as it scrolls. A row keeps its element while it can be seen.
+- **At most 20,000 places.** A longer list and one that loops have a part of the list there, with the number in the middle of it. When the field rests more than 5,000 rows from that middle, the position moves back to it, and each element keeps its number. So a movement has 5,000 rows at least before a wall that isn't the list's end. A hard fling went 45.
+- **A list that ends** has its places alone, so the platform itself stops at the end. A space of half the field's height, less half a row, stands before the first row and after the last one.
+- **A finger and a wheel end differently.** After a finger the field goes to the number at `scrollend`. After a wheel it goes there when it has stood still for 200ms.
+- **A movement has ended after 200ms without a scroll,** the last step to the number included, and then `change` comes. A key and a press fire it at once, before the number is in the middle, as before the repair.
+- **The browser's scroll anchoring is off** (`overflow-anchor: none`). A number that grows moves its text by 7px, and WebKit moved the scroll position with it. The field then rested up to 14px off its number, and a scroll that was under way lost its rest.
+- **A key that goes farther than 30 rows** shows the new number after a scroll over the last 30. The number in the middle changes at the start and keeps its size.
 - **A number is counted in whole units of its last decimal,** so 0.3 is 3 / 10 and not a sum.
 - **A deletion is never refused,** also when it leaves a text that begins no number, such as 00 from 100. The value stays, as for every such text.
 - **The large type is on the numbers and not on the scroll container.** Firefox scrolls by lines of the container's font, and with the 57px type one notch went 8 numbers. It goes 2 now, as in Chromium.
 - **The width of three digits is about 127px in Roboto,** the number and its padding, which is above the token's 120px.
 
-## Readings
+## Readings of the repair
 
-[`probes/p1.ts`](probes/p1.ts), output in [`checks/p1.txt`](checks/p1.txt), with real mouse, wheel and key input in Playwright's Chromium 158, Firefox 159 and WebKit 27.2. The typing was read again in Chromium after the last edit of the code, a lint repair, and was the same. A result without an engine's name is the same in the three.
+[`probes/witnesses.ts`](probes/witnesses.ts), output in [`checks/witnesses.txt`](checks/witnesses.txt), in Playwright's Chromium 158, Firefox 159 and WebKit 27.2. The same probe on the code before the repair is in [`checks/witnesses-before.txt`](checks/witnesses-before.txt), in Chromium and without R2. The touch is dispatched, and only Chromium can be given one.
+
+| # | Before, in Chromium | Repaired |
+| --- | --- | --- |
+| R1, the number grows once | It shrank by 13px after a wheel, a key, a press and a fling | It shrinks by 1px at most, where the spring comes back from 58px to 57px. A page's write is at its full size at once. The same in the three engines |
+| R2, the way of a fling | Not read again. The plan has 16 to 64px at 2100px/s | 203, 845, 1828 and 2336px at 1000, 2100, 3000 and 8000px/s. Without the last step 189, 820, 1845 and 2340px. **Weight** and a loop are the same, four flings each |
+| R3, no empty middle | None of 69 and 52 drawn frames | None of 123 drawn frames, and none of 126 with the processor six times slower |
+| R4, wheels | 104 of 2px, 26 of 8px and 6 of 20px went nothing | The next table |
+| R5, a finger holds the field | A finger that rests: yes. One that stops a fling or a key's way: no | Yes for the three, and after it leaves the field goes to its number |
+| R6, one `change`, in the middle | It held | It holds for each wheel and each fling. No `input` came without another number. With reduced motion the last step is one frame |
+
+| Notches                  | Asked | Chromium | Firefox | WebKit |
+| ------------------------ | ----: | -------: | ------: | -----: |
+| 40 of 120px, 16ms apart  |  92.3 |       92 |      92 |     92 |
+| 40 of 120px, 65ms apart  |  92.3 |       92 |      92 |     92 |
+| 20 of 120px, 165ms apart |  46.2 |       46 |      46 |     46 |
+| 12 of 120px, 315ms apart |  27.7 |       24 |      29 |     28 |
+| 12 of 120px, 500ms apart |  27.7 |       24 |      27 |     24 |
+| 70 of 3px, 16ms apart    |     4 |        4 |       4 |      4 |
+| 104 of 2px, 60ms apart   |     4 |        4 |       4 |      4 |
+| 26 of 8px, 120ms apart   |     4 |        4 |       4 |      4 |
+| 12 of 20px, 250ms apart  |   4.6 |        6 |       6 |     12 |
+| 6 of 20px, 700ms apart   |   2.3 |        6 |       6 |      6 |
+
+- **A position that moves:** a loop that rests 6,000 rows from its middle comes back to it, with the same number in the same element, also with 1.1 pixels for a px in Chromium and WebKit. The scroll to there was a script's.
+- **A list of 0 to 1000000:** PageDown, Home, End, PageUp, an arrow at each end and ten notches rest on the right number.
+
+## Readings of the rest
+
+[`probes/p1.ts`](probes/p1.ts), run again on the repaired code in the three engines, output in [`checks/p1-repaired.txt`](checks/p1-repaired.txt), with real mouse, wheel and key input. [`checks/p1.txt`](checks/p1.txt) is the output before the repair. A result without an engine's name is the same in the three.
 
 - **The ends:** a wheel, keys, a press and a page's write reach the first and the last value, and the field rests on it with nothing drawn past it. From there, a wheel, four keys and a press towards the outside change nothing and fire nothing.
-- **The page doesn't scroll at an end,** in the long page and in the scrolling container. **For Firefox this needs a real wheel.** Playwright's own wheel scrolled the page, also with a plain `<div>` that has `overscroll-behavior: contain` ([`checks/platform.txt`](checks/platform.txt)). With a wheel of the X server, the page and the container stayed, and a notch inwards left the first and the last value ([`checks/firefox-native.txt`](checks/firefox-native.txt)). With Playwright's wheel, a notch up from the last value did nothing in Firefox, because the page still had the wheel.
+- **The page doesn't scroll at an end,** in the long page and in the scrolling container. **For Firefox this needs a real wheel.** Playwright's own wheel scrolled the page, also with a plain `<div>` that has `overscroll-behavior: contain` ([`checks/platform.txt`](checks/platform.txt)). With a wheel of the X server, the page and the container stayed, and a notch inwards left the first and the last value ([`checks/firefox-native-repaired.txt`](checks/firefox-native-repaired.txt)). With Playwright's wheel, a notch up from the last value did nothing in Firefox, because the page still had the wheel.
 - **`loop`:** the last value follows the first by a wheel and by a key, also in a list of two.
 - **The 48px target:** a press 6px below the container goes to the next value, and one 20px below it does nothing.
-- **A long list, 0 to 9999:** Home, End, five PageDown to 5000 and five PageUp back are right. A hundred quick notches of 120px went 231 numbers in Chromium, 200 in Firefox and 76 in WebKit. The first drawing takes 1.8ms, 2ms and 3ms, and one of 0 to 10 about the same.
+- **A long list, 0 to 9999:** Home, End, five PageDown to 5000 and five PageUp back are right. A hundred quick notches of 120px went 231 numbers in each engine. Before the repair it was 231, 200 and 76. In Chromium the first drawing took 2.8 and 3.4ms, and 3.3 and 4.6ms before the repair, read in turns on a busy machine. One of 0 to 10 takes about the same.
 - **The exact number:** 100 keys and 100 notches through 0 to 10 in steps of 0.1 gave every value once, and each equals the number that its text gives.
 - **Typing:** the table below.
 - **Enter and Space:** the focus moves from the range to the text field and back. Chromium's accessibility tree has one slider with its value and bounds, then one text box, then the slider. In Firefox and WebKit this is Playwright's snapshot and not the engine's tree. The Enter that ends the typing doesn't submit the form, and `mode` isn't written.
@@ -82,34 +114,36 @@ The stories are under **Scroll field (prototype P1)**. When another Storybook ha
 
 A point and a comma both type the separator, and a German field draws the comma.
 
-**One `change` for one movement: 40 notches of 120px.** The first number is how many `change` events came with the 200ms. The second is the longest time that the field stood still between two notches, so a shorter standing time gives more than one.
+**One `change` for one movement: 40 notches of 120px.** How many `change` events came with the 200ms, before the repair and after it. The time between two notches differs by up to 26ms between the runs.
 
 | Notches apart, about | Chromium | Firefox   | WebKit   |
 | -------------------- | -------- | --------- | -------- |
-| 33ms                 | 1, 17ms  | 1, 51ms   | 1, 48ms  |
-| 65ms                 | 1, 16ms  | 1, 82ms   | 1, 81ms  |
-| 115ms                | 1, 16ms  | 1, 131ms  | 1, 81ms  |
-| 165ms                | 1, 150ms | 1, 184ms  | 1, 65ms  |
-| 215ms                | 1, 201ms | 23, 222ms | 1, 114ms |
-| 315ms                | 3, 303ms | 40, 217ms | 3, 210ms |
+| 33 to 54ms           | 1, now 1 | 1, now 1  | 1, now 1 |
+| 65 to 83ms           | 1, now 1 | 1, now 1  | 1, now 1 |
+| 115 to 131ms         | 1, now 1 | 1, now 1  | 1, now 1 |
+| 165 to 183ms         | 1, now 1 | 1, now 1  | 1, now 1 |
+| 210 to 223ms         | 1, now 4 | 23, now 1 | 1, now 1 |
+| 307 to 341ms         | 3, now 1 | 40, now 1 | 3, now 2 |
 
-With 150ms, Firefox gave 21 at 165ms apart. With the X server's wheel, Firefox gave one at every distance up to 320ms, because it scrolls smoothly from one notch to the next.
+At about 315ms the next notch comes while the field goes to its number, so the movement goes on. With the X server's wheel, Firefox gave one at every distance up to 320ms.
 
 **WebKit needed one repair more** than the three of the time pickers: `select()` in a `focus` listener is undone when `showModal()` gives the focus, so the field selects again in a microtask. Of the three, the first isn't needed here: the numbers are drawn by CSS, so no text node is replaced under a press.
 
 **Size,** Brotli, by `just size`:
 
-| Entry                                 |  Bytes |
-| ------------------------------------- | -----: |
-| `scroll-field/scroll-field`           |  6,231 |
-| `complete` with it                    | 60,097 |
-| `complete` without it, the same build | 56,753 |
+| Entry                                |  Bytes |
+| ------------------------------------ | -----: |
+| `scroll-field/scroll-field`          |  6,478 |
+| `complete` with it                   | 60,326 |
+| `complete` without it, on 2026-12-22 | 56,753 |
 
-So it adds 3,344 bytes to the whole library.
+So it adds 3,573 bytes to the whole library. The repair is 247 of the entry's bytes and 229 of `complete`'s.
 
 ## Not read, or not known
 
-- **No phone, no real Safari and no screen reader.** Emulated touch has no inertia, so nothing here says how far a fling goes.
+- **No phone, no iPhone, no real Safari, no real trackpad and no screen reader.** The flings are dispatched touches in Chromium on a desktop. How the last step feels, and whether a slow phone draws every number, is for the owner's phone.
+- A finger in Firefox and WebKit, because Playwright can't dispatch one there.
+- A movement of more than 5,000 rows by a user's input.
 - The X server's wheel gave 6 lines a notch. Whether a real mouse in Firefox gives 6 or 3 isn't known.
 - An input method's composition in the text field.
 - A field that is hidden and shown again within one frame.
@@ -122,8 +156,8 @@ So it adds 3,344 bytes to the whole library.
 
 ## Known defects
 
-- **WebKit loses way when the notches of a wheel come fast:** 16 numbers for 40 notches at 32ms apart, and 80 at 161ms. Playwright's WebKit was read, and not Safari.
-- **Slow notches are movements of their own:** a stand of more than 200ms between two gives a `change` each. The plan asks for one `change` for one movement, and the readings hold that up to the distances in the table.
+- **A notch that comes while the field goes to its number can lose a part of its way:** 12 notches at 315ms apart went 24 numbers of 27.7 in Chromium.
+- **Slow notches are movements of their own:** a stand of more than 200ms between two can give a `change` each. In Chromium, 40 notches about 220ms apart gave 4, where they gave 1 before the repair. Up to 183ms apart, one movement gives one `change` in the three engines.
 - A page's listener in the capture phase above the field also gets the text field's and the range's own `input`, before the value changes and also for a refused character.
 - A press on the text field selects the whole number, so the mouse can't place the caret. The arrow keys can.
 - A host `aria-valuetext` doesn't pass to the text field, where that attribute has no meaning. `RD-225` property 9 says that it passes to the control.
