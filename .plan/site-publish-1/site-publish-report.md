@@ -1,6 +1,6 @@
 # The site at the Pages root: the implementer's report
 
-Written on 2026-12-23, on `repo/site-publish-1` from `c45856ba2`, for #54, [`repo:RD-235`](../decisions/RD-235.md) and [`repo:RD-236`](../decisions/RD-236.md), against the [plan](site-publish-plan.md). **Steps 1 to 3 of the order of work are done.** Steps 2 and 3 are on the merge of `a1e07895d`, which has #963.
+Written on 2026-12-23, on `repo/site-publish-1` from `c45856ba2`, for #54, [`repo:RD-235`](../decisions/RD-235.md) and [`repo:RD-236`](../decisions/RD-236.md), against the [plan](site-publish-plan.md). **Steps 1 to 4 of the order of work are done,** on #1054. Steps 2 and 3 are on the merge of `a1e07895d`, which has #963.
 
 ## Step 1
 
@@ -25,6 +25,11 @@ Written on 2026-12-23, on `repo/site-publish-1` from `c45856ba2`, for #54, [`rep
 
 - **The roadmap's step** runs the recipe in `packages/site` for at most 60 s. When the recipe fails, the step ends with 0 and a warning, which has the exit status, the date of the reading that the site then shows, and the recipe's output.
 - **The star count's step** reads it with the job's token, and leaves `MX_STAR_COUNT` empty when it can't.
+- **The job's first run on GitHub's runners,** 51388493962 at `fa5991f4c`, passed in 3 min 52 s:
+  - the recipe read 26 issues in 11 s, with no credential and no warning, and the star count was 8;
+  - `docs-build` took 103 s;
+  - `docs-smoke` took 81 s, and 410 of 410 pages passed.
+- **The job's limit** is 8 minutes, twice that run rounded up to a whole minute. The later runs' times are in #1054's description.
 
 ## Rows
 
@@ -61,7 +66,7 @@ PB3's mutations, each alone, over nine pages of the composition: Home, `/compone
 
 | Mutation | What fails |
 | --- | --- |
-| Storybook built for `/material-x/` | Storybook's pages, on requests that get 404 |
+| Storybook built for `/material-x/` | Storybook's manager, on requests that get 404 |
 | `withDocsBase` as it was | _Reference/API_, on its three links |
 | The title of the button's stories changed, and with it the id | `/components/buttons/`, on its link to Storybook |
 | The API reference's links to `../?path=` kept | `api/` and `api/material-x/`, on a link that only the redirect repairs |

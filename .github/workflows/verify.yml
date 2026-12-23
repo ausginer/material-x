@@ -43,7 +43,8 @@ env:
 
 # Each job's timeout-minutes is about twice its longest run observed on pull
 # request #27 (`.plan/ci-verification-1/ci-verification-report.md`), and
-# `docs`'s on its first runs (`.plan/docs-gate-1/docs-gate-report.md`).
+# `docs`'s on the first with the site in it
+# (`.plan/site-publish-1/site-publish-report.md`).
 # `chromium`'s, `firefox`'s and `webkit`'s are twice their longest successful
 # runs in the 30 runs of `.plan/ci-timeouts-2/checks/test-job-reading.txt`,
 # rounded up to a whole minute.
@@ -343,7 +344,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
