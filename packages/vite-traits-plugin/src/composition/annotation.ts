@@ -259,11 +259,12 @@ async function addTrait(
   let ctx: ModuleCtx;
   let className = name;
   let rawSpecifier = '';
-  let { origin } = scope;
+  let origin: ImportOrigin | undefined;
   // The module of a tuple alias is read for its code only when it declares
   // the trait's class, whose members are copied.
   if (await declaresClass(x.r, scope.moduleId, name)) {
     ctx = await loadCtx(x.r, scope.moduleId);
+    ({ origin } = scope);
   } else {
     const imported = scope.imports.get(name);
     const id = imported

@@ -125,13 +125,12 @@ async function declarationFile(
   }
   const found = await manifestOf(loader, id);
   if (found) {
-    const { dir, manifest } = found;
-    const path = `./${relative(dir, id).replaceAll('\\', '/')}`;
-    for (const subpath of subpathsTo(manifest.exports ?? null, path)) {
+    const path = `./${relative(found.dir, id).replaceAll('\\', '/')}`;
+    for (const subpath of subpathsTo(found.manifest.exports ?? null, path)) {
       // oxlint-disable-next-line no-await-in-loop
       const types = await loader.resolveTypes(
-        manifest.name + subpath.slice(1),
-        join(dir, 'package.json'),
+        found.manifest.name + subpath.slice(1),
+        join(found.dir, 'package.json'),
       );
       if (types) {
         return types;
