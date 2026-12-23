@@ -17,7 +17,7 @@
    - **An item without an element in `actions`** isn't affected. A press on the page's own padding there still focuses the native element, as RD-220 has it.
 2. **The JSDoc of that function** says what RD-234 properties 1, 3 and 4 say, and has the limit of property 6. `list.mdx` and the JSDoc of the two elements stay true as they are.
 3. **The rows** of #989 and #1004, in `tests/list/list-item-actions.browser.test.ts`. The present rows pass unedited: in the form, those of the lists, the chips, the buttons and the tooltips pass in Chromium.
-4. **Mutations,** each alone, each failing a row: a disabled control's `pointerdown` not cancelled; every `pointerdown` in `actions` cancelled; the `<fieldset>` not left out; the native element not made `inert`; the native element left `inert`; the two listeners not in the capture phase; and #1004's, the item gives away a component's click whatever its target is.
+4. **Mutations,** each alone, each failing a row: a disabled control's `pointerdown` not cancelled; every `pointerdown` in `actions` cancelled; the `<fieldset>` not left out; the native element not made `inert`; the native element left `inert`; each of the two listeners not in the capture phase; and #1004's, the item gives away a component's click whatever its target is.
 5. **The record:** a report in this directory, and the status sentence of RD-234 with the pull request's number.
 
 ## Baselines
@@ -26,7 +26,7 @@ None is expected to change: nothing here draws.
 
 ## Size of the work
 
-About 30 lines in one function, its JSDoc, and about sixteen rows.
+About 30 lines in one function, its JSDoc, and about seventeen rows.
 
 ## Not read
 
