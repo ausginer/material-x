@@ -1,0 +1,55 @@
+// #984. The row's steps, each time in a new directory and on a new server. Copy to
+// a .ts file in packages/vite-custom-element-assets/tests and run
+//   node <file>.ts <mode> <times> <ms to wait for the change>
+// Modes: `row` writes as the row does, `ready` waits for the watcher's `ready`
+// first, `watched` waits until the watcher lists the file, and `rewrite` writes
+// again until the change is served.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createServer } from 'vite';
+import { constructHTMLTemplate } from '../src/index.ts';
+const [mode = 'row', n = '30', wait = '2000'] = process.argv.slice(2);
+const HOST = "import template from './host.tpl.html';\nexport { template };\n";
+const root = await mkdtemp(join(import.meta.dirname, 'gen-probe-'));
+const out = [];
+for (let i = 0; i < Number(n); i++) {
+  const dir = join(root, 'case-' + i);
+  await mkdir(join(dir, 'lib'), { recursive: true });
+  await writeFile(join(dir, 'host.ts'), HOST);
+  await writeFile(join(dir, 'host.tpl.html'), '<button><!--#include "./lib/a.tpl.html"--></button>\n');
+  await writeFile(join(dir, 'lib/a.tpl.html'), '<i><!--#include "./b.tpl.html"--></i>\n');
+  await writeFile(join(dir, 'lib/b.tpl.html'), '<b></b>\n');
+  const server = await createServer({ configFile: false, root: dir, logLevel: 'silent', plugins: [constructHTMLTemplate()], server: { hmr: false } });
+  const t0 = performance.now();
+  let ready = -1, change = -1;
+  const isReady = new Promise<void>((r) => server.watcher.once('ready', () => { ready = performance.now() - t0; r(); }));
+  server.watcher.on('all', (e, f) => { if (change < 0 && f.endsWith('b.tpl.html')) change = performance.now() - t0; });
+  const served = async () => {
+    const { client } = server.environments;
+    const host = await client.transformRequest('/host.ts');
+    const url = /from "([^"]+tpl\.html[^"]*)"/u.exec(host?.code ?? '')?.[1];
+    return (await client.transformRequest(url!))?.code ?? '';
+  };
+  if (mode === 'ready') await isReady;
+  if (mode !== 'at-once') { await served(); await served(); }
+  if (mode === 'watched') while (!Object.entries(server.watcher.getWatched()).some(([d, f]) => d.endsWith('/lib') && f.includes('b.tpl.html'))) await new Promise((r) => setTimeout(r, 5));
+  const watched = Object.entries(server.watcher.getWatched()).some(([d, f]) => d.endsWith('/lib') && f.includes('b.tpl.html'));
+  const wrote = performance.now() - t0;
+  await writeFile(join(dir, 'lib/b.tpl.html'), '<b class="new"></b>\n');
+  const end = performance.now() + Number(wait);
+  let ok = false;
+  // The first request holds the old text in the at-once mode only when it runs before the write.
+  while (!(ok = (await served()).includes('new')) && performance.now() < end) { if (mode === 'rewrite') await writeFile(join(dir, 'lib/b.tpl.html'), '<b class="new"></b>\n'); await new Promise((r) => setTimeout(r, 50)); }
+  await isReady;
+  let again: boolean | undefined;
+  if (!ok) {
+    await writeFile(join(dir, 'lib/b.tpl.html'), '<b class="new"></b>\n');
+    const e2 = performance.now() + Number(wait);
+    while (!(again = (await served()).includes('new')) && performance.now() < e2) await new Promise((r) => setTimeout(r, 50));
+  }
+  out.push({ ok, again, watched, wrote: Math.round(wrote), ready: Math.round(ready), change: Math.round(change) });
+  await server.close();
+}
+await rm(root, { recursive: true, force: true });
+const bad = out.filter((o) => !o.ok);
+console.log(JSON.stringify({ mode, n: out.length, lost: bad.length, lostWroteBeforeReady: bad.filter((o) => o.wrote < o.ready).length, againOk: bad.filter((o) => o.again).length, okWroteBeforeReady: out.filter((o) => o.ok && o.wrote < o.ready).length, sample: [...bad.slice(0, 4), ...out.filter(o=>o.ok).slice(0, 4)] }));

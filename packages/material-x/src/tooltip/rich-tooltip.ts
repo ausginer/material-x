@@ -77,7 +77,8 @@ const RichTooltipConstructor: Composed<
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
  * An anchor that has the page's `aria-describedby` or
- * `ariaDescribedByElements` keeps it, and the tooltip adds nothing.
+ * `ariaDescribedByElements` keeps it, and the tooltip adds nothing until the
+ * page removes it.
  *
  * A text field or a select has its own supporting text in its description, and
  * the tooltip's text comes after it. Its host's `ariaDescribedByElements`
