@@ -9,8 +9,6 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -127,6 +125,10 @@ const DialogConstructor: Composed<
  * @event close - Fired each time the dialog closes.
  */
 export default class Dialog extends DialogConstructor {
+  static override readonly observedAttributes: readonly string[] = [
+    'aria-label',
+  ];
+
   readonly #dialog: HTMLDialogElement;
   readonly #content: HTMLSlotElement;
   readonly #slots: readonly HTMLSlotElement[];
@@ -148,19 +150,16 @@ export default class Dialog extends DialogConstructor {
     useARIA(this, dialog, (name, value) =>
       name === 'aria-label' ? value : null,
     );
-
-    const name = () => {
-      setOwnARIA(
-        dialog,
-        'aria-labelledby',
-        this.hasAttribute('aria-label') ? null : 'headline',
-      );
-    };
-
-    useConnected(this, name);
-    useMutationObserver(this, name, { attributeFilter: ['aria-label'] });
+    setOwnARIA(dialog, 'aria-labelledby', 'headline');
 
     useAttributes(this, {
+      'aria-label': (_, value) => {
+        setOwnARIA(
+          dialog,
+          'aria-labelledby',
+          value === null ? 'headline' : null,
+        );
+      },
       closedby: transfer(dialog, 'closedby', (value) =>
         value === 'any' ? 'any' : 'closerequest',
       ),

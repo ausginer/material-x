@@ -1,0 +1,72 @@
+// What a component gets from a trait whose package has its own version of a dependency (#1003).
+// Usage, from packages/vite-traits-plugin: put this file and the reviewer's lib.ts beside a directory that has the plugin's src, and run
+// node trait-links.ts <that directory> [case]. "lib" as the case runs the library builds of every case alone.
+import { run, comp, pj, one, built, traitTypes, chromium, which, viteTraitsPlugin, put, HERE } from './lib.ts';
+import { mkdtemp, rm, symlink, mkdir, readdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+const only = new RegExp(process.argv[3] ?? '.');
+const NAMED = await built('Named');
+const NP = 'node_modules/pkg/';
+const NX = { ...one, './named.js': { types: './named.d.ts', default: './named.js' } };
+const HX = { ...NX, './helper.js': './helper.js' };
+const v = (code: string, n: string) => code.replace(/(["'])Named\1(?=[\],\s])/g, JSON.stringify('v' + n));
+// dep whose trait calls a relative helper
+const dep = (d: string, n: string, exports: any = HX) => ({
+  [d + 'package.json']: pj('dep', exports, { version: n + '.0.0' }),
+  [d + 'index.js']: "export { Named } from './named.js';\nexport { help } from './helper.js';\n",
+  [d + 'index.d.ts']: "import type { Named } from './named.js';\nexport { Named } from './named.js';\nexport declare const help: () => string;\nexport type DepList = readonly [typeof Named];\n",
+  [d + 'helper.js']: "export const help = () => 'v" + n + "';\n",
+  [d + 'named.js']: "import { help } from './helper.js';\n" + v(NAMED, n).replace('return 1', 'return help()'),
+  [d + 'named.d.ts']: traitTypes('Named'),
+});
+const LISTS: Record<string, string> = {
+  spread: "import type { DepList } from 'dep';\nexport { Named } from 'dep';\nexport type List = readonly [...DepList];\n",
+  spec: "import type { Named } from 'dep/named.js';\nexport { Named } from 'dep';\nexport type List = readonly [typeof Named];\n",
+};
+const pkg = (d: string, list: string) => ({ [d + 'package.json']: pj('pkg', one, { dependencies: { dep: '2' } }), [d + 'index.js']: "export { Named } from 'dep';\n", [d + 'index.d.ts']: LISTS[list]! });
+// pkg's own trait calls dep's function
+const OWN = "import { help } from 'dep';\n" + NAMED.replace('return 1', 'return help()');
+const pkgOwn = (d: string) => ({ [d + 'package.json']: pj('pkg', one, { dependencies: { dep: '2' } }), [d + 'index.js']: OWN, [d + 'index.d.ts']: traitTypes('Named') });
+const C = { list: comp("import type { List } from 'pkg';\nclass Base {}", '...List'), own: comp("import { Named } from 'pkg';\nclass Base {}", 'typeof Named') };
+const main = "import { C } from './component.ts';\nimport { Named } from 'pkg';\nconst c = new C() as any;\n(globalThis as any).result = { hi: c.hiNamed(), names: (C as any).names, inst: c instanceof Named };\n";
+const two = (list: string, ex?: any) => ({ files: { ...pkg(NP, list), ...dep(NP + 'node_modules/dep/', '2', ex), ...dep('node_modules/dep/', '1', ex), 'component.ts': C.list, 'main.ts': main } });
+const strict = (files: any, ex?: any, c = C.list) => { const S = 'node_modules/.store/'; return { files: { ...files(S + 'pkg@1/node_modules/pkg/'), ...dep(S + 'dep@2/node_modules/dep/', '2', ex), 'component.ts': c, 'main.ts': main }, links: { 'node_modules/pkg': '.store/pkg@1/node_modules/pkg', [S + 'pkg@1/node_modules/dep']: '../../dep@2/node_modules/dep' } }; };
+const same = (files: any, c = C.list) => ({ files: { ...files(NP), ...dep('node_modules/dep/', '2'), 'component.ts': c, 'main.ts': main } });
+const cases: Record<string, any> = {
+  'Y1 two versions, alias of dep, whose trait calls a relative helper': two('spread'),
+  'Y2 as Y1, the helper is not exported': two('spread', NX),
+  'Y3 two versions, listed by specifier': two('spec'),
+  'Y4 two versions, pkg own trait calls dep': { files: { ...pkgOwn(NP), ...dep(NP + 'node_modules/dep/', '2'), ...dep('node_modules/dep/', '1'), 'component.ts': C.own, 'main.ts': main } },
+  'Y5 strict, listed by specifier': strict((d: string) => pkg(d, 'spec')),
+  'Y6 strict, spread, helper not exported': strict((d: string) => pkg(d, 'spread'), NX),
+  'Y7 strict, pkg own trait calls dep': strict(pkgOwn, undefined, C.own),
+  'Y8 one version, listed by specifier': same((d: string) => pkg(d, 'spec')),
+  'Y9 one version, own trait': same(pkgOwn, C.own),
+  'Z1 one version, alias of dep, whose trait calls a relative helper': same((d: string) => pkg(d, 'spread')),
+  'Z2 as Z1, the helper is not exported': { files: { ...same((d: string) => pkg(d, 'spread')).files, 'node_modules/dep/package.json': pj('dep', NX, { version: '2.0.0' }) } },
+};
+const browser = await chromium.launch();
+for (const [n, k] of Object.entries(cases)) if (only.test(n)) await run(n, k, browser);
+await browser.close();
+// library builds with rolldown: which packages stay external
+for (const [n, k] of Object.entries(cases)) for (const [how, ext] of Object.entries({ 'both bundled': [], 'dep external': [/^dep/], 'both external': [/^dep/, /^pkg/], 'pkg external': [/^pkg/] })) {
+  if (!only.test(n) && !only.test('lib')) continue;
+  const dir = await mkdtemp(join(HERE, 'gen-'));
+  try {
+    await put(dir, 'package.json', '{"name":"x","version":"1.0.0","type":"module"}');
+    for (const [f, t] of Object.entries(k.files)) await put(dir, f, t as string);
+    for (const [f, t] of Object.entries(k.links ?? {})) { await mkdir(dirname(join(dir, f)), { recursive: true }); await symlink(t as string, join(dir, f)); }
+    let out: string;
+    try {
+      const b = await rolldown({ input: join(dir, 'main.ts'), external: [/^@ydinjs/u, ...ext], plugins: viteTraitsPlugin(), logLevel: 'silent' });
+      await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close();
+      const f = (await readdir(join(dir, 'out'))).find((x) => x.endsWith('.js'))!;
+      try { await import(pathToFileURL(join(dir, 'out', f)).href); out = JSON.stringify((globalThis as any).result); } catch (e: any) { out = 'RUN FAIL ' + e.message; }
+    } catch (e: any) { out = 'BUILD FAIL ' + e.message; }
+    console.log('lib', n.slice(0, 2), how, '[' + which + ']', stripVTControlCharacters(out).replaceAll(dir, '<dir>').split('\n').filter((l) => l.trim()).slice(0, 3).join(' / ').slice(0, 330));
+  } finally { await rm(dir, { recursive: true, force: true }); (globalThis as any).result = undefined; }
+}
+process.exit(0);
