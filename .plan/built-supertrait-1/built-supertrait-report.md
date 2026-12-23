@@ -12,7 +12,7 @@
 
 - **The call tells whether a trait composes others.** `compose(TBase)` has an argument and `bound()` has none, in source and in built JavaScript, also where a bundler renamed or moved the two functions.
 - **The list comes from the module's declarations:** the source itself, or the `.d.ts` of a built module. The class there names the constant that has the annotation, so the constant's name in the JavaScript doesn't matter.
-- **A trait that composes others and has no list that can be read is `trait-list`.** The error names the trait and its module.
+- **A trait that composes others and has no list that can be read is `trait-list`.** The error names the trait and its module, whether the list is missing or can't be expanded, such as an alias that can't be read. When a listed trait composes others too, the error names the trait whose own list fails.
 - **A built trait's own `compose(TBase)` isn't `composition-shape`.** Only a class with the generated `Symbol.hasInstance` method counts as one.
 - **`trait … can't be resolved` names the module that lists the trait,** when that isn't the component. The author of the component didn't write that name.
 
@@ -33,6 +33,30 @@
 - **The built packages:** the 892 files of `core`, `drag`, `tproc` and `material-x` are the same, byte for byte (SHA-256), after `just clean-build` and without Nx's cache, with the plugin's source of `d378e07ef` and with the repair.
 - `just test-build-plugins`, and format, lint and typecheck of `vite-traits-plugin`.
 - **Not run:** Windows, and a browser. The dev server's row reads the served text and loads the optimizer's copies in Node.
+
+## The repair of the feature proof's two findings
+
+The [feature proof](../reviews/built-supertrait-1/feature-proof-claude.md) at `7a015c8f4` left two findings open. Both are repaired on 2026-12-23, from `81ea2355a`.
+
+- **`reviewer-1`:** an error from the expansion of a trait's list knew only the list's text. It now begins with the trait and its module: _"in the list of Over, from …/composed.js: List isn't a tuple alias that can be read"_. That holds for each `trait-list` error of the expansion, a cycle included, and for a trait from source too. An error in the component's own list is as it was.
+- **`reviewer-2`:** two rows fail when the source of a trait builds with a composition that has no annotation, or with one that is exported. The code was right and didn't change.
+
+**Rows:** nine more, so the plugin has 554, and all pass on Linux. Four are in `tests/built-supertrait.node.test.ts`: a list alias and a spread of one that can't be read, with the package bundled and external. Five are in `tests/diagnostics.node.test.ts`: the two for `reviewer-2`, a trait's list inside another trait's, a cycle of two traits, and the component's own list.
+
+**Mutations,** each alone, on the 554 rows:
+
+| Undone or changed                                         | Rows that fail |
+| --------------------------------------------------------- | -------------- |
+| A trait's list is expanded without the trait's name       | 6              |
+| An element or an alias that can't be read doesn't name it | 5              |
+| A cycle doesn't name it                                   | 1              |
+| The outermost trait is named in place of the list's own   | 2              |
+| The module isn't named                                    | 6              |
+| Every trait class counts as a built one (`reviewer-2`)    | 2              |
+
+The reviewer's probes `list-alias.ts.txt`, with `CORE_IN=1`, and `trait-shape.ts.txt` were run again. The first names `B` or `C` and its module for the alias and for the spread, with the package bundled and external. The second gives `composition-shape` for both sources.
+
+**Not run again:** the comparison of the built packages and the other two build plugins' rows, because only the text of an error changes. **Not changed:** `trait-list` for a trait with a constructor or private members that the base's chain already composes names that trait and not the one whose list has it. Its list was read, so property 2 doesn't cover it.
 
 ## For the architect: a list that names a trait with no module
 

@@ -228,6 +228,11 @@ type Expansion = Readonly<{
   /** Aliases and supertraits being expanded, for cycles. */
   path: Set<string>;
   pos: number;
+  /**
+   * The start of the text of the list's errors: the trait that composes the
+   * list, and its module. Empty for the list of a component.
+   */
+  origin: string;
 }>;
 
 /**
@@ -254,7 +259,7 @@ async function expandList(
   type: TSType,
 ): Promise<void> {
   const refuse = (detail: string): never =>
-    fail(CODE.TRAIT_LIST, detail, x.pos);
+    fail(CODE.TRAIT_LIST, `${x.origin}${detail}`, x.pos);
 
   if (type.type === 'TSTypeOperator') {
     if (type.operator !== 'readonly') {
@@ -352,7 +357,7 @@ async function addTrait(
 
   const key = `${ctx.id}\0${className}`;
   if (x.path.has(key)) {
-    fail(CODE.TRAIT_LIST, `${name} composes itself`, x.pos);
+    fail(CODE.TRAIT_LIST, `${x.origin}${name} composes itself`, x.pos);
   }
   if (x.out.some((ref) => ref.ctx.id === ctx.id && ref.name === className)) {
     return;
@@ -368,7 +373,11 @@ async function addTrait(
       );
     }
     x.path.add(key);
-    await expandList(x, scopeOfTrait, list);
+    await expandList(
+      { ...x, origin: `in the list of ${name}, from ${ctx.id}: ` },
+      scopeOfTrait,
+      list,
+    );
     x.path.delete(key);
   }
 
@@ -393,6 +402,7 @@ export async function listTraits(
     out: [],
     path: new Set(),
     pos: site.declarator.start,
+    origin: '',
   };
   await expandList(x, scope!, site.list);
 
@@ -648,6 +658,7 @@ export async function chainTraits(
         out: [],
         path: new Set(),
         pos: site.declarator.start,
+        origin: '',
       };
       // oxlint-disable-next-line no-await-in-loop
       await expandList(x, scope, annotation.typeArguments.params[1]);

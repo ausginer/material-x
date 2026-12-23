@@ -12,7 +12,7 @@ Replace _"A composition that a trait class extends is a supertrait's, and stays 
 
 Replace _"A supertrait's own list is expanded before the supertrait."_ with:
 
-> A supertrait's own list is expanded before the supertrait. A trait has one when it extends a call with an argument, `compose(TBase)`, and none when it extends `bound()`. The list is read from the module's source, or from the `.d.ts` of a built module, where the class names the constant that has the annotation. When the declarations are missing or don't give the list, the error is `trait-list`, and it names the trait.
+> A supertrait's own list is expanded before the supertrait. A trait has one when it extends a call with an argument, `compose(TBase)`, and none when it extends `bound()`. The list is read from the module's source, or from the `.d.ts` of a built module, where the class names the constant that has the annotation. When the declarations are missing or don't give the list, or the list can't be expanded, such as an alias that can't be read, the error is `trait-list`, and it names the trait whose list it is and that trait's module.
 
 ## 3. §Diagnostics, the table
 
@@ -28,7 +28,7 @@ In the row `trait-unresolved`, at the end, add:
 
 Add:
 
-> - a trait of a built package that composes another one, through a tuple, a list alias and a spread of one, against the same traits from source, with the package bundled and external; the errors for a package with no declarations and for a listed trait that has no module; and a bound with two type arguments (`tests/built-supertrait.node.test.ts`); and the same trait on Vite's dev server, from the optimizer's copy (`tests/optimizer.node.test.ts`);
+> - a trait of a built package that composes another one, through a tuple, a list alias and a spread of one, against the same traits from source, with the package bundled and external; the errors for a package with no declarations, for a list alias that can't be read and for a listed trait that has no module; and a bound with two type arguments (`tests/built-supertrait.node.test.ts`); and the same trait on Vite's dev server, from the optimizer's copy (`tests/optimizer.node.test.ts`);
 
 ## 5. The change record, a new last row, with the date on which it lands
 

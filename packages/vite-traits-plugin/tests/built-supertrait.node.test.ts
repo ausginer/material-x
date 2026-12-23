@@ -119,6 +119,24 @@ async function library(
   return dir;
 }
 
+/**
+ * Moves the declarations of the package's `traits` to a file whose name no
+ * JavaScript module has, as a bundler of declarations does.
+ */
+async function moveDeclarations(dir: string): Promise<void> {
+  const installed = join(dir, 'node_modules', PACKAGE);
+  const types = join(installed, 'composed.d.ts');
+  await rename(join(installed, 'traits.d.ts'), join(installed, 'chunk.d.ts'));
+  await writeFile(
+    join(installed, 'traits.d.ts'),
+    "export { Described } from './chunk.js';\n",
+  );
+  await writeFile(
+    types,
+    (await readFile(types, 'utf8')).replace('./traits.js', './chunk.js'),
+  );
+}
+
 /** Builds the component of `dir` with rolldown, and loads it. */
 async function build(
   dir: string,
@@ -219,24 +237,24 @@ describe.each<readonly [string, ReadonlyArray<RegExp | string>]>([
       );
     });
 
-    // A bundler of declarations gives them files of its own, whose names no
-    // JavaScript module has.
+    it.each([
+      ['a list alias', 'List'],
+      ['a spread of a list alias', '[...List]'],
+    ])(
+      "should fail with trait-list, the trait's name and its module when the trait composes %s that can't be read",
+      async (_form, list) => {
+        const dir = await library(FROM_PACKAGE, list);
+        await moveDeclarations(dir);
+
+        await expect(build(dir, external)).rejects.toThrow(
+          /\(trait-list\): in the list of Over, from .*published[\\/]composed\.js: List isn't a tuple alias/u,
+        );
+      },
+    );
+
     it("should fail with trait-unresolved when the package's declarations name the other in a file that has no module", async () => {
       const dir = await library(FROM_PACKAGE);
-      const installed = join(dir, 'node_modules', PACKAGE);
-      const types = join(installed, 'composed.d.ts');
-      await rename(
-        join(installed, 'traits.d.ts'),
-        join(installed, 'chunk.d.ts'),
-      );
-      await writeFile(
-        join(installed, 'traits.d.ts'),
-        "export { Described } from './chunk.js';\n",
-      );
-      await writeFile(
-        types,
-        (await readFile(types, 'utf8')).replace('./traits.js', './chunk.js'),
-      );
+      await moveDeclarations(dir);
 
       await expect(build(dir, external)).rejects.toThrow(
         /\(trait-unresolved\): trait Described can't be resolved from .*published[\\/]composed\.js/u,
