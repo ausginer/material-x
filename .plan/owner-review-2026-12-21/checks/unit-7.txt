@@ -1,0 +1,80 @@
+Bytes of Brotli, by size-limit, on 2026-12-23: unit 6's head d80bf83bd, which
+unit 7 starts from, and unit 7's source. Every row of 58 that differs. No row
+is over its limit.
+
+row                                             before  after difference
+button/button                                     7992   7955 -37
+button/icon-button                                8314   8287 -27
+button/link-button                                7924   7948 +24
+button/link-icon-button                           8352   8395 +43
+button/switch-button                              8496   8540 +44
+button/switch-icon-button                         8956   8966 +10
+button/split-button                              11625  11670 +45
+button-group/button-group                         4462   4470 +8
+button-group/connected-button-group               5920   5962 +42
+card/link-card                                    4149   4157 +8
+card/button-card                                  4061   4065 +4
+checkbox/checkbox                                 5656   5680 +24
+chip/assist-chip                                  4720   4727 +7
+chip/chip-set                                     4067   4107 +40
+chip/filter-chip                                  5263   5257 -6
+chip/input-chip                                   5605   5620 +15
+chip/suggestion-chip                              4739   4734 -5
+dialog/dialog                                     3782   3773 -9
+fab/fab                                           5290   5283 -7
+fab/link-fab                                      5317   5331 +14
+menu/menu                                         4839   4856 +17
+navigation/navigation-bar                         1989   1991 +2
+navigation/navigation-item                        4773   4781 +8
+navigation/navigation-rail                        2842   2830 -12
+progress-indicator/circular-progress-indicator    3764   3772 +8
+list/list-item                                    3496   3511 +15
+list/list-button-item                             7712   7721 +9
+list/list-link-item                               7927   7946 +19
+list/sortable-list                               10776  10778 +2
+radio/radio                                       4930   4932 +2
+search/search-view                                4644   4665 +21
+select/option                                     2644   2662 +18
+select/select                                     9913   9952 +39
+slider/slider                                     4650   4671 +21
+snackbar/snackbar                                 2706   2686 -20
+switch/switch                                     6937   6920 -17
+tabs/tabs                                         3945   3966 +21
+tabs/tab                                          5135   5144 +9
+tabs/tab-panel                                    1139   1148 +9
+tabs/link-tabs                                    3544   3571 +27
+tabs/link-tab                                     5169   5197 +28
+text-field/multiline-text-field                   5787   5812 +25
+text-field/text-field                            12078  12133 +55
+toolbar/docked-toolbar                            3221   3235 +14
+toolbar/floating-toolbar                          3688   3699 +11
+tooltip/rich-tooltip                              3733   3710 -23
+tooltip/tooltip                                   3021   3003 -18
+complete                                         56596  56935 +339
+
+The built shape/*.css files are the same as before.
+
+Mutations of the hooks, each run in Chromium on the component's own behaviour
+rows and then undone, with the number of rows that failed:
+
+m1   useSliderPress: the press doesn't end when the slider is disabled     3
+m2   useSliderPress: the press doesn't end at a disconnection              2
+m3   useValueRestore: a restored state replaces an edit                    3
+m4   useValueRestore: another element's state is taken                     0
+     in Firefox, whose bug the check is for                                1
+m5   useSliderARIA: valuetext doesn't reach the input                      1
+m6   useRemovedFocus: the remove listener isn't in the capture phase       0
+m7   useBackwardKey: no key goes backward                                  2
+m8   useTabStops: removeonly doesn't move the tab stop                     0
+m9   useMark: a disconnection ends no reveal                               2
+m10  useMenuKeyboard: a cancelled Tab closes the menu                      2
+m11  useLinkTreatment: a disabled link gets its tab stop at once           0
+m12  useConnectedMembers: a read doesn't choose the tab stop again         0
+m13  useMembersFocusVisible: no keydown listener                           0
+m14  useEndWidthLayout: no transitionend listener                          1
+m15  useArcShape: a disconnected element still counts as connected         0
+m16  useDockedPlace: a disconnection doesn't stop the resize listener      1
+m17  useResultsKeyboard: a cancelled ArrowDown still moves focus           0
+
+The rows of m6, m8, m11, m12, m13, m15 and m17 passed. The behaviour of each
+comes from the constructor as it was, and no row that was there before reads it.
