@@ -184,7 +184,11 @@ type Failures = {
 4. **`.agents/docs/coordinator-setup.md`:** step 5 of _Direct send_ names `prepare`, and §Context readings names `status sessions` in place of the `jq` command. The lines of the owner's status line script stay.
 5. **`.agents/docs/work-queue.md` §The board:** the coordinator sets a status with `board`, and starts a unit with `start`.
 6. **The records:** the status sentences of `RD-229` and of the notes in `RD-214` and `RD-177`, once the pull request has its number. The pull request says `Closes #986`.
-   - **When `RD-224` is on this branch,** add this note at its end, as written: _"**Changed 2026-12-23 by [`repo:RD-229`](RD-229.md):** `coordinator.sh`'s code also runs `clear-session.sh`, which stays in the root. `RD-96` property 3.2 reserves it by its name, so property 5's purpose holds."_ If this unit merges first, the unit of #963 adds it.
+   - **When `RD-224` is on this branch,** add this note at its end. If this unit merges first, the unit of #963 adds it.
+
+     ```md
+     **Changed 2026-12-23 by [`repo:RD-229`](RD-229.md):** `coordinator.sh`'s code also runs `clear-session.sh`, which stays in the root. `RD-96` property 3.2 reserves it by its name, so property 5's purpose holds.
+     ```
 
 **The implementer runs none of the commands that write against the real repository, board, sessions or files.** `status` and `failures` only read, and each is run for real: `status` once with every part, and `failures` for the runs of [reading 3](#readings).
 
@@ -205,20 +209,29 @@ globalThis.run = async (...args) => {
   }
 };
 
-// Sends only to a session that `prepare` calls ready.
+// Sends only to a session that `prepare` calls ready. The `[ref]` is needed,
+// because offline Remote Control sessions can have the same name.
 globalThis.send = async (session, clear, summary, message) => {
   const { sessions } = await run(
     'prepare',
     JSON.stringify([{ session, clear }]),
   );
-  return sessions[0].ready
-    ? await tools.SendMessage({
-        to: session,
-        summary,
-        message,
-        notify_when_idle: true,
-      })
-    : sessions[0];
+
+  if (!sessions[0].ready) {
+    return sessions[0];
+  }
+
+  const listing = await tools.ListAgents({});
+  const { ref } = listing.sections
+    .flatMap(({ rows }) => rows)
+    .find(({ name, type }) => name === session && type === 'interactive');
+
+  return await tools.SendMessage({
+    to: `${session} [${ref}]`,
+    summary,
+    message,
+    notify_when_idle: true,
+  });
 };
 
 // Runs `wait` or `push` beside the next scripts, and logs its end.
@@ -231,7 +244,7 @@ globalThis.background = (...args) => {
 ```
 
 - **After two hours,** a `wait` without a change moves to the background, and the log has its task and its file.
-- **Two live sessions with one name** make `prepare` refuse, so `send` needs no `[ref]`.
+- **Two sessions with one name in `mx`** make `prepare` refuse, so `send` finds the one that it checked.
 
 ## Witnesses
 
@@ -275,4 +288,5 @@ Read by the architect on 2026-12-23.
 3. **Annotations and logs.** In 43 failed runs of `verify`, the newest ones, 69 jobs failed or were cancelled. In all the test jobs but two, the number of titled annotations is the number of the log's `FAIL` lines. The two are in run 49555838769: a test failed with an `ENOENT` error that has no stack, and got no annotation. The same run has a lint failure, whose two errors have annotations, and a job that ran out of time, with an untitled one. Run 50655145840 has a formatting failure, with no annotation but the exit code's. Run 49511475876 has a failure of the docs smoke test, whose `FAIL` line only the log has. The most failures in one job were 8, so what GitHub does with many more wasn't read. The `FAIL` lines cover that case.
 4. **A log's size.** The log of job 157797389139 has 5,227 lines, and 152 of them name `DragFault`, an error that the drag tests cause on purpose. Its one failure is one annotation of about 800 characters.
 5. **New branches.** From 2026-12-22 on, nearly every branch that the coordinator made started at `origin/main`, three started at another branch, and two already existed.
-6. **The function `run` works as written,** for `status` and for a usage error, in a REPL script against this branch. `send` and `background` weren't run, because their commands don't exist yet.
+6. **The function `run` works as written,** for `status` and for a usage error, in a REPL script against this branch. The lookup of the `[ref]` in `send` works too. The rest of `send`, and `background`, weren't run, because their commands don't exist yet.
+7. **`ListAgents` has names twice.** Beside the running sessions, it lists offline Remote Control sessions, and several of them have the name of a running one, such as `Mx Architect`.
