@@ -8,7 +8,7 @@ Written by the reviewer on 2026-12-23, on the coordinator's task.
 
 **Rechecked on 2026-12-23: #998 is accepted at `0cec5eefc`, on the condition that `verify` passes on it,** as the [recheck](#recheck-at-0cec5eefc) says. The run that the verdict below waits for was cancelled by the next push, so it gives no reading. The rest of this report is as it was written at `d24fb8053`.
 
-**Rechecked again on 2026-12-23, after the move to `.scripts/coordinator/`: #998 is accepted at `3b3f64115`, on the condition that `verify` passes on it,** as the [second recheck](#recheck-at-3b3f64115) says. It also says when the acceptance covers the merge of `main` after #963.
+**Rechecked again on 2026-12-23, after the move to `.scripts/coordinator/`: #998 is accepted at `3b3f64115`, and `verify` passed on it,** as the [second recheck](#recheck-at-3b3f64115) says. It also says when the acceptance covers the merge of `main` after #963.
 
 **Verdict: no blocking finding. #998 is accepted at `d24fb8053`, on the condition that `verify` run [51306981776](https://github.com/ausginer/material-x/actions/runs/51306981776) passes on it.** The run was in progress when this was written: `static` had passed, and `chromium`, `firefox`, `webkit`, `docs` and `measurements` were pending. Four findings don't block: three of tier B and one of tier C. No wrong `ready` was found. `push` can push over a head that it hasn't checked, when another push lands in the last seconds of its wait (reviewer-1).
 
@@ -142,7 +142,7 @@ The coordinator said that an architect corrects "three functions" in the plan. T
 
 - **Read:** `a1becbb64`, whole; what the two merges changed in the unit's own files and documents; and both merges against the merge that git makes by itself. The rest of what they bring is `main`'s and #963's, and wasn't reviewed again.
 - **Ran locally:** the seven test files of `.scripts/coordinator/`, `.scripts/records/`, `cl.sh` and `clear-session.sh`, 422 of 422 rows, 223 of them the unit's; four mutations, each of which fails a row; `oxfmt --check` and `git diff --check`, both clean; and `status sessions memory`, for real, from the new folder.
-- **From CI:** `static`, `docs` and `measurements` had passed on `3b3f64115` when this was written. `chromium`, `firefox` and `webkit` were in progress. The run that the first recheck waited for, 51312526129, was cancelled, so it gives no reading.
+- **From CI:** `static`, `docs` and `measurements` had passed on `3b3f64115` when this was written. `chromium`, `firefox` and `webkit` were in progress. The run then passed whole, the three engines included, so the condition is met. The run that the first recheck waited for, 51312526129, was cancelled, so it gives no reading.
 - **Not run,** as before: any command that writes against the live systems.
 
 | Subject | Reading |
