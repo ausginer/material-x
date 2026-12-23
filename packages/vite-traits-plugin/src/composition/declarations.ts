@@ -33,10 +33,11 @@ export type DeclarationScope = Readonly<{
 
 const TYPESCRIPT = new Set(['ts', 'mts', 'cts', 'tsx']);
 
-/** What a manifest's `exports` gives for one subpath. */
-export type ExportTarget =
+/** What `exports` gives for a subpath. `null` closes the subpath. */
+type ExportTarget =
   | string
-  | Readonly<{ types?: string; default?: string }>;
+  | Readonly<{ types?: string; default?: string }>
+  | null;
 
 /**
  * The `.d.ts` for the JavaScript module `id`: the `types` condition of the
@@ -63,6 +64,7 @@ async function declarationFile(
       const path = `./${relative(dir, id).replaceAll('\\', '/')}`;
       for (const target of Object.values(manifest.exports ?? {})) {
         if (
+          target &&
           typeof target === 'object' &&
           target.default === path &&
           target.types

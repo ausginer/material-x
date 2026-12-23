@@ -61,7 +61,7 @@ export function loader(
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     loadDeclared: async (id) =>
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
-    bundledSpecifier: () => Promise.resolve(null),
+    bundledSpecifier: () => null,
   };
 }
 

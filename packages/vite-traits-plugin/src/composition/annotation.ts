@@ -319,7 +319,7 @@ async function addTrait(
   x.out.push({
     name: className,
     ctx,
-    specifier: await consumerSpecifier(x.r, ctx.id, rawSpecifier),
+    specifier: consumerSpecifier(x.r, ctx.id, rawSpecifier),
     install: found.install,
     cls: found.cls,
   });

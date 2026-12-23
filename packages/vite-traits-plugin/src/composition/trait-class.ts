@@ -52,7 +52,6 @@ import {
   declaredClass,
   staticField,
   type DeclarationScope,
-  type ExportTarget,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
@@ -145,56 +144,24 @@ export async function declaresClass(
   ).has(name);
 }
 
-/** The nearest `package.json` above a module that names its package. */
-export type PackageManifest = Readonly<{
-  dir: string;
-  name: string;
-  exports?: Readonly<Record<string, ExportTarget>>;
-}>;
-
-/** The package that holds module `id`, or `null` when none is found. */
-export async function packageOf(
-  loader: Pick<ModuleLoader, 'loadDeclared'>,
-  id: string,
-): Promise<PackageManifest | null> {
-  for (let dir = dirname(id); ; dir = dirname(dir)) {
-    try {
-      // The nearest manifest is found by walking up, one read at a time.
-      // oxlint-disable-next-line no-await-in-loop
-      const manifest = await loader.loadDeclared(join(dir, 'package.json'));
-      const { name, exports } = JSON.parse(
-        manifest,
-      ) as Partial<PackageManifest>;
-      if (name) {
-        return { dir, name, exports };
-      }
-    } catch {
-      // No manifest that can be read is in this directory.
-    }
-    if (dirname(dir) === dir) {
-      return null;
-    }
-  }
-}
-
 /**
  * The specifier the consumer imports module `originId` through: empty for the
- * consumer itself, a package specifier as it is, the one that the host's
- * bundle of the module's package is reached through, and otherwise a path from
- * the consumer.
+ * consumer itself, a package specifier as it is, the name of the host's bundled
+ * copy when it serves the module from one, and otherwise a path from the
+ * consumer.
  */
-export async function consumerSpecifier(
+export function consumerSpecifier(
   r: Resolver,
   originId: string,
   rawSpecifier: string,
-): Promise<string> {
+): string {
   if (originId === r.consumerId) {
     return '';
   }
   if (rawSpecifier && !rawSpecifier.startsWith('.')) {
     return rawSpecifier;
   }
-  const bundled = await r.loader.bundledSpecifier(originId);
+  const bundled = r.loader.bundledSpecifier(originId);
   if (bundled) {
     return bundled;
   }
@@ -218,19 +185,29 @@ async function rebase(
   if (!id) {
     return null;
   }
-  const manifest = await packageOf(r.loader, id);
-  if (!manifest) {
-    return null;
+  for (let dir = dirname(id); ; dir = dirname(dir)) {
+    let name: string | undefined;
+    try {
+      // The nearest manifest is found by walking up, one read at a time.
+      // oxlint-disable-next-line no-await-in-loop
+      const manifest = await r.loader.loadDeclared(join(dir, 'package.json'));
+      ({ name } = JSON.parse(manifest) as { name?: string });
+    } catch {
+      name = undefined;
+    }
+    if (name) {
+      // A consumer in the same package reaches the module by its path.
+      if (r.consumerId.startsWith(`${dir}/`)) {
+        const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
+        return path.startsWith('.') ? path : `./${path}`;
+      }
+      const path = relative(dir, id).replaceAll('\\', '/');
+      return path ? `${name}/${path}` : name;
+    }
+    if (dirname(dir) === dir) {
+      return null;
+    }
   }
-  const { dir, name } = manifest;
-  // A consumer in the same package reaches the module by its path.
-  if (r.consumerId.startsWith(`${dir}/`)) {
-    const path = relative(dirname(r.consumerId), id).replaceAll('\\', '/');
-    return path.startsWith('.') ? path : `./${path}`;
-  }
-  const path = relative(dir, id).replaceAll('\\', '/');
-
-  return path ? `${name}/${path}` : name;
 }
 
 /** Every relative import of module `ctx`, rebased onto a package. */
