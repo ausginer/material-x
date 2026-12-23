@@ -28,6 +28,15 @@ Added on 2026-12-22 by the architect, on `feature-1` and `feature-2` of the [fea
 4. **Mutations,** each alone, each failing a row: the item keeps the click; the item takes every script's click with a press's values; the item gives its parent no click.
 5. **The record:** the report, the status sentences of the amendments of RD-227 and RD-220, and #974's description, which says that the list items behave as before.
 
+## After the recheck
+
+Added on 2026-12-23 by the architect, on the [recheck](../reviews/press-across-1/feature-proof-recheck-claude.md) of #974 at `bade2cff2`, which accepts the unit. Nothing here changes #974's code or rows.
+
+- **The sizes:** RD-227's costs have the implementation's, on `main`.
+- **The `disabled` item:** the implementer's two rows are the witness, and #945 names it.
+- **`recheck-1`** is #1004. It doesn't hold #974, because the behavior is right and #945 asks for no such row. The repair of #989 edits the same test file, so it can take it along.
+- **The press on a disabled element in `actions`** is #989's fault, and #989 has it. My [readings](checks/disabled-action.txt) show the same harm: the item gets the focus, and the next Enter activates it. One reading matters for the decision there: for such a press the item hears a `pointerdown` and no `mousedown`, in the three engines. What the item does for a press on the space, which is to cancel the `mousedown`, can't reach it.
+
 ## Other branches
 
 - **#900's unit 4** (`material-x/child-context-1` at `9306a242b`) changes the two elements' modules on other lines than this repair: the chip's receiver, its focus state and its template. It doesn't touch the chip's click listener or the split button's.
