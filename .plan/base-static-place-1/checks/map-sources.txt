@@ -1,0 +1,48 @@
+# probes/map-sources.ts.txt at 64e3e8f86, slot n, 2026-12-22, Node v26.13.1. Each line: the
+# map that a plugin before gives, the host, the combined map's sources, their
+# text, and the entry of the place, from 0. The place is 1 13 as written.
+
+
+none | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+none | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+null source | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+null source | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+empty source | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+empty source | dev | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+id | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+id | dev | ["<r>/src/m.js"]  | content absent | entry "<r>/src/m.js" 1 13
+basename | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+basename | dev | ["m.js"]  | content written | entry "m.js" 1 13
+root-relative | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+root-relative | dev | ["src/m.js"]  | content written | entry "src/m.js" 1 13
+sourceRoot | rolldown | ["<r>/src/m.js"] /elsewhere/ | content written | entry "<r>/src/m.js" 1 13
+sourceRoot | dev | ["m.js"] /elsewhere/ | content written | entry "m.js" 1 13
+other absolute | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+other absolute | dev | ["<r>/src/partial.js"]  | content written | entry "<r>/src/partial.js" 1 13
+other relative | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+other relative | dev | ["../lib/partial.js"]  | content written | entry "../lib/partial.js" 1 13
+other, no text | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+other, no text | dev | ["<r>/src/partial.js"]  | content absent | entry "<r>/src/partial.js" 1 13
+two sources, no text, the module first | rolldown | ["<r>/src/m.js","<r>/src/partial.js"]  | content written | entry "<r>/src/partial.js" 11 0
+two sources, no text, the module first | dev | ["<r>/src/m.js","<r>/src/partial.js"]  | content absent | entry "<r>/src/partial.js" 11 0
+two sources, no text, the other first | rolldown | ["<r>/src/partial.js","<r>/src/m.js"]  | content written | entry "<r>/src/partial.js" 11 0
+two sources, no text, the other first | dev | ["<r>/src/partial.js","<r>/src/m.js"]  | content absent | entry "<r>/src/partial.js" 11 0
+file url | rolldown | ["<r>/src/m.js"]  | content written | entry "<r>/src/m.js" 1 13
+file url | dev | ["file://<r>/src/m.js"]  | content absent | entry "file://<r>/src/m.js" 1 13
+
+# probes/map-texts.ts.txt. Two sources in a build, by whether the map has their texts, whether another
+# plugin with a map follows, and the order: i is the module, p is partial.js.
+# The combined map's sources, and their texts.
+
+ip texts true twice false ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n","PARTIAL"]
+ip texts true twice true ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n","PARTIAL"]
+ip texts false twice false ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+ip texts false twice true ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+ip texts null twice false ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+ip texts null twice true ["<r>/m.js","<r>/partial.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts true twice false ["<r>/partial.js","<r>/m.js"] ["PARTIAL","export const a = 1;\nexport const MARK = 2;\n"]
+pi texts true twice true ["<r>/partial.js","<r>/m.js"] ["PARTIAL","export const a = 1;\nexport const MARK = 2;\n"]
+pi texts false twice false ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts false twice true ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts null twice false ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]
+pi texts null twice true ["<r>/partial.js","<r>/m.js"] ["export const a = 1;\nexport const MARK = 2;\n"]

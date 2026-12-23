@@ -27,6 +27,8 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { descriptionContext } from '../core/utils/descriptionContext.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import '../menu/menu.ts';
@@ -139,6 +141,10 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * **Name.** Put the name in the `label` slot, or use a `<label>`, a host
  * `aria-labelledby` or a host `aria-label`. The order is `aria-labelledby`,
  * `aria-label`, the slot, `<label>`.
+ *
+ * **Description.** The `support` slot describes the select, and the text of a
+ * tooltip around it comes after. An `aria-describedby` or
+ * `ariaDescribedByElements` on the host replaces both.
  *
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Nothing
@@ -320,10 +326,14 @@ export default class Select extends SelectConstructor {
       root.querySelector<HTMLElement>('.notched-outline')!,
     );
 
+    // The text of the tooltip that the select is the anchor of.
+    let tooltipText: readonly Element[] = [];
+
     // The label slot names the combobox only while the host has no name of
     // its own: the internals' references are the default for
     // `aria-labelledby`, which the name computation takes before a host
-    // `aria-label`.
+    // `aria-label`. The support slot and the tooltip's text describe it in the
+    // same way, while the page doesn't.
     const sync = () => {
       update();
 
@@ -335,7 +345,7 @@ export default class Select extends SelectConstructor {
           ? labels
           : null;
 
-      const descriptions = supportSlot.assignedElements();
+      const descriptions = [...supportSlot.assignedElements(), ...tooltipText];
       innards.ariaDescribedByElements =
         descriptions.length > 0 && !this.hasAttribute('aria-describedby')
           ? descriptions
@@ -352,6 +362,12 @@ export default class Select extends SelectConstructor {
     useMutationObserver(this, sync, OBSERVED);
     labelSlot.addEventListener('slotchange', sync);
     supportSlot.addEventListener('slotchange', sync);
+    useChildContext(this, descriptionContext, {
+      description(value = []) {
+        tooltipText = value;
+        sync();
+      },
+    });
 
     useAttributes(this, {
       value: update,

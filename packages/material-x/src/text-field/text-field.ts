@@ -20,6 +20,10 @@ export type {
  * rather than `aria-invalid` and `aria-required` on the host. Put the error
  * message in the `support` slot.
  *
+ * **Description.** The `support` slot and then the `counter` slot describe the field, and the text of a
+ * tooltip around it comes after. An `aria-describedby` or
+ * `ariaDescribedByElements` on the host replaces them all.
+ *
  * **Prerendering.** A value that the user typed in a prerendered field before
  * its script ran is kept with its selection, as the user's value, and no
  * `input` or `change` fires for it. Read `value` when the page's own script

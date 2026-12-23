@@ -44,6 +44,7 @@ describe('no context links a parent and its children', () => {
  */
 const ACCESSORS = [
   'chipContext',
+  'descriptionContext',
   'groupContext',
   'linkTabContext',
   'listItemContext',
