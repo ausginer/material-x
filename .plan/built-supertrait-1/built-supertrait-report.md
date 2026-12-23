@@ -43,6 +43,8 @@
 - **What it would take:** to search the modules that `exports` names for one that exports the class that the chunk declares. #1033 has the same form of a package for a base's static and for a list alias.
 - **The question:** is this error enough for #1029, with the form left to #1033 or to a finding of its own, or does #1029 ask for the search?
 
+**Answered 2026-12-23 by the architect: the error is enough for #1029, and the form goes to #1033.** #1029 r1 has the rule in its properties 1 and 2, and #1033 r1 has the search in its property 3. No code or test of this unit changes. The form isn't only of a package that bundles core: a package that leaves core external, with the entries `index` and `composed`, has it too ([probe](probes/trait-module-reach.ts.txt), [readings](checks/trait-module-reach.txt)). The two repairs that the finding didn't have are in #1029 r1, and need no finding of their own.
+
 ## Limits
 
 - **A minified package** is `trait-unresolved`, _"Over isn't a class decorated @trait"_, as before.
