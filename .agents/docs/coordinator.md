@@ -110,7 +110,7 @@ globalThis.background = (...args) => {
 
 - **They make no decision.** A new helper that decides or checks something is a command of `coordinator.sh` with a test, and not a function in the session.
 - **`send` resolves with the refusal** when the session isn't ready, and has sent nothing then. The [role definition](../../.claude/agents/coordinator.md#sessions) says when to clear and what follows each refusal.
-- **`sendUnchecked` is for the three cases that the [role definition](../../.claude/agents/coordinator.md#sending) names,** in which `send` always refuses. Every other message goes through `send`.
+- **`sendUnchecked` is for the four cases that the [role definition](../../.claude/agents/coordinator.md#sending) names.** One of them is a message about the task that an idle session still has, because the limit of 300,000 tokens is for a new task only. Every other message goes through `send`.
 - **After two hours,** a `wait` or a `push` that hasn't ended moves to the background, and the log has its task and its file.
 
 ## Follow the pull requests

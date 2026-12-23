@@ -80,7 +80,7 @@ type Prepared = {
 ```
 
 - **`clear-session.sh`'s exit** gives `cleared`: 0 is `true`, 1 is `false`, 2 is `null`. `refused` has its line.
-- **After a clear, it waits up to 20 s for `idle`.** A session that isn't idle by then is `ready: false` with `cleared: true`.
+- **After a clear, it waits up to 20 s until the session has been `idle` for 2 s,** because the file may say `idle` before `/clear` is done. A session that isn't idle by then is `ready: false` with `cleared: true`. One that becomes idle just before the 20 s are up gets up to 2 s more.
 - **`id`** is the session's id at the end of the call. After `cleared: null`, a different id in `status sessions` shows that the clear came through.
 - **The sessions of one call are prepared at the same time.** A name given twice is a wrong form.
 
@@ -175,11 +175,12 @@ type Failures = {
    - **Node.js's built-in modules, `git`, `gh` and `tmux`** are what the code can use, and `clear-session.sh` for `prepare`.
    - **Existing code is used where it is the same thing:** `verify`'s reading, the slots, the lock, and the condition that a pull request is armed.
 2. **`.agents/docs/coordinator.md`:**
-   - **A new section, _Call the command from the session_,** with the three functions [below](#the-functions-that-stay-in-the-session), and the rule of `RD-229` property 10 for a new helper.
+   - **A new section, _Call the command from the session_,** with the four functions [below](#the-functions-that-stay-in-the-session), and the rule of `RD-229` property 10 for a new helper.
    - **§Follow the pull requests:** `opened` and `head` end `wait` only for a baselines proposal or a fork. A proposal's new head owes the inspection of its changed images. A `verify` that failed is read with `failures`.
    - **§Route one bounded task:** `start` at a unit's start.
 3. **`.claude/agents/coordinator.md`:**
    - **§Sessions:** a session is cleared and checked with `prepare`. The three cases keep today's rules: ready, send; refused with nothing typed, tell the owner and try again when you next act; typed and not proved, tell the owner and never ask for a clear again until the id changed. The rules on when to clear stay.
+   - **§Sending:** the four cases for `sendUnchecked`, as `RD-229` property 10 says.
    - **§The coordinator's command:** the new commands in one sentence each, and a link to the new section. `wait` and `push` run in the background.
 4. **`.agents/docs/coordinator-setup.md`:** step 5 of _Direct send_ names `prepare`, and §Context readings names `status sessions` in place of the `jq` command. The lines of the owner's status line script stay.
 5. **`.agents/docs/work-queue.md` §The board:** the coordinator sets a status with `board`, and starts a unit with `start`.
@@ -192,7 +193,7 @@ type Failures = {
 
 **The implementer runs none of the commands that write against the real repository, board, sessions or files.** `status` and `failures` only read, and each is run for real: `status` once with every part, and `failures` for the runs of [reading 3](#readings).
 
-**After the merge, the coordinator** reads the new section, defines the three functions, and deletes `.coordinator/repl.js`, `.coordinator/follow.sh` and the note's line about them. Its running session keeps the old role definition until it restarts, so the section is in `coordinator.md`, which it reads after each compaction.
+**After the merge, the coordinator** reads the new section, defines the four functions, and deletes `.coordinator/repl.js`, `.coordinator/follow.sh` and the note's line about them. Its running session keeps the old role definition until it restarts, so the section is in `coordinator.md`, which it reads after each compaction.
 
 ## The functions that stay in the session
 
@@ -209,18 +210,9 @@ globalThis.run = async (...args) => {
   }
 };
 
-// Sends only to a session that `prepare` calls ready. The `[ref]` is needed,
-// because offline Remote Control sessions can have the same name.
-globalThis.send = async (session, clear, summary, message) => {
-  const { sessions } = await run(
-    'prepare',
-    JSON.stringify([{ session, clear }]),
-  );
-
-  if (!sessions[0].ready) {
-    return sessions[0];
-  }
-
+// Sends without any check of the session. The `[ref]` is needed, because
+// offline Remote Control sessions can have the same name.
+globalThis.sendUnchecked = async (session, summary, message) => {
   const listing = await tools.ListAgents({});
   const { ref } = listing.sections
     .flatMap(({ rows }) => rows)
@@ -232,6 +224,18 @@ globalThis.send = async (session, clear, summary, message) => {
     message,
     notify_when_idle: true,
   });
+};
+
+// Sends only to a session that `prepare` calls ready.
+globalThis.send = async (session, clear, summary, message) => {
+  const { sessions } = await run(
+    'prepare',
+    JSON.stringify([{ session, clear }]),
+  );
+
+  return sessions[0].ready
+    ? await sendUnchecked(session, summary, message)
+    : sessions[0];
 };
 
 // Runs `wait` or `push` beside the next scripts, and logs its end.
