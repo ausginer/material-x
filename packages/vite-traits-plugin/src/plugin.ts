@@ -4,6 +4,7 @@ import {
   type SourceMapPayload,
   type SourceMapping,
 } from 'node:module';
+import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   RolldownMagicString,
@@ -12,7 +13,7 @@ import {
   type PluginContext,
   type TransformPluginContext,
 } from 'rolldown';
-import type { Plugin } from 'vite';
+import type { Environment, Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
 import {
   baseStaticKind,
@@ -40,6 +41,7 @@ import {
 import {
   moduleCtx,
   normalizeTraitClass,
+  packageOf,
   type ModuleCtx,
   type Resolver,
 } from './composition/trait-class.ts';
@@ -138,8 +140,25 @@ function emit(
       };
 }
 
-function isCandidate(id: string): boolean {
-  return CANDIDATE.test(id) && !id.includes('/node_modules/.vite/');
+/**
+ * The dependency optimizer of the environment that transforms the module, on
+ * Vite's dev server. It alone knows which files are its own: `cacheDir` moves
+ * them. A context of another host has no environment.
+ */
+function optimizerOf({ environment }: Readonly<{ environment?: Environment }>) {
+  return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+}
+
+/**
+ * Whether the plugin transforms module `id`. The optimizer's own modules
+ * bundle packages' built code, and the dev server serves them as the optimizer
+ * wrote them.
+ */
+function isCandidate(
+  context: Readonly<{ environment?: Environment }>,
+  id: string,
+): boolean {
+  return CANDIDATE.test(id) && !optimizerOf(context)?.isOptimizedDepFile(id);
 }
 
 /** The edits that lower a module's layer (b), or `null` when it has none. */
@@ -350,7 +369,10 @@ function loweredForReader(
 }
 
 /**
- * A loader through the host's resolver, and Node's for `@ydinjs/*` packages.
+ * A loader through the host's resolver, and Node's for `@ydinjs/*` packages. On
+ * Vite's dev server, an import that resolves to the dependency optimizer's copy
+ * of a package gives the package's own file, as in a build.
+ *
  * It reads a module for its code with the build's macros expanded, when the
  * build has `@ydinjs/macros`'s expansion, in `context`, so the component that
  * `context` transforms watches the macro modules that the expansion uses. It
@@ -366,15 +388,37 @@ function hostLoader(
   Readonly<{ place(file: string, pos: number): Promise<string> }> {
   // The expansions that the loader read, by module.
   const expansions = new Map<string, Expansion>();
+  // The package files that the dev server serves from the dependency
+  // optimizer's copies, each with the specifier that gave its copy, or `null`
+  // for one that another such file imports.
+  const bundled = new Map<string, string | null>();
 
-  return {
+  const loader: ReturnType<typeof hostLoader> = {
     resolve: async (specifier, importer) => {
       const resolved = await context.resolve(specifier, importer, {
         skipSelf: true,
       });
       if (resolved && !resolved.external) {
         const onDisk = resolved.id.split('?', 1)[0]!;
+        const optimizer = optimizerOf(context);
+        if (optimizer?.isOptimizedDepFile(onDisk)) {
+          // The copy has no `.d.ts` and may not be written yet. Its code is the
+          // file that it bundles, which its entry names.
+          const source = optimizer.metadata.depInfoList.find(
+            ({ file, src }) => file === onDisk && src,
+          )?.src;
+          if (!source) {
+            return null;
+          }
+          bundled.set(source, specifier);
+
+          return source;
+        }
         if (onDisk.startsWith('/')) {
+          if (bundled.has(importer) && !bundled.has(onDisk)) {
+            bundled.set(onDisk, null);
+          }
+
           return onDisk;
         }
       }
@@ -402,6 +446,24 @@ function hostLoader(
     },
     loadDeclared: async (id) =>
       loweredForReader(id, await readFile(id, 'utf8')),
+    bundledSpecifier: async (id) => {
+      const specifier = bundled.get(id);
+      if (specifier !== null) {
+        return specifier ?? null;
+      }
+      const manifest = await packageOf(loader, id);
+      if (!manifest) {
+        return null;
+      }
+      const path = `./${relative(manifest.dir, id)}`;
+      const [subpath = path] =
+        Object.entries(manifest.exports ?? {}).find(
+          ([, target]) =>
+            (typeof target === 'string' ? target : target.default) === path,
+        ) ?? [];
+
+      return manifest.name + subpath.slice(1);
+    },
     /**
      * Offset `pos` of the text that the loader read from module `file`, as
      * `file:line:column` of the file as written, each from 1, as an editor
@@ -424,6 +486,8 @@ function hostLoader(
       return writtenPlace(file, place, expansion);
     },
   };
+
+  return loader;
 }
 
 /** Analyzes one composition into what lowering reads. */
@@ -598,7 +662,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
         kind === 'serve' ||
         id.includes('?') ||
         !id.startsWith('/') ||
-        !isCandidate(id)
+        !CANDIDATE.test(id)
       ) {
         return null;
       }
@@ -642,7 +706,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     },
     transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
-      if (!isCandidate(cleanId) || !code.includes('attribute')) {
+      if (!isCandidate(this, cleanId) || !code.includes('attribute')) {
         return null;
       }
       try {
@@ -668,7 +732,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     },
     async transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
-      if (!isCandidate(cleanId)) {
+      if (!isCandidate(this, cleanId)) {
         return null;
       }
       if (

@@ -579,4 +579,10 @@ export interface ModuleLoader {
    * import.
    */
   loadDeclared(id: string): Promise<string>;
+  /**
+   * The package specifier that reaches module `id` in a host that serves its
+   * package's modules from a bundle, where the module's path would give a
+   * second instance. `null` for a module that the host serves from its file.
+   */
+  bundledSpecifier(id: string): Promise<string | null>;
 }

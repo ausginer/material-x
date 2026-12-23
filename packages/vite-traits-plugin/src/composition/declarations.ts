@@ -33,7 +33,10 @@ export type DeclarationScope = Readonly<{
 
 const TYPESCRIPT = new Set(['ts', 'mts', 'cts', 'tsx']);
 
-type ExportTarget = string | Readonly<{ types?: string; default?: string }>;
+/** What a manifest's `exports` gives for one subpath. */
+export type ExportTarget =
+  | string
+  | Readonly<{ types?: string; default?: string }>;
 
 /**
  * The `.d.ts` for the JavaScript module `id`: the `types` condition of the
