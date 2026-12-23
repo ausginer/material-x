@@ -5,7 +5,7 @@ The repair of #981 r1 and #982 r1, by the implementer in slot h on 2026-12-23, f
 ## What changed
 
 - **`useTooltipBehavior.ts`** observes `aria-describedby` on its anchor with one `MutationObserver`, and describes the anchor again when the attribute is gone. The observer leaves an element that isn't the anchor any more. The tooltip gives `useChildren` no `append`. `useChildren` keeps the option, which `mx-connected-button-group` uses.
-- **`tooltip.mdx` and `rich-tooltip.mdx`** say in _Accessibility_ that the text comes back, that an empty `ariaDescribedByElements` keeps the anchor without a description, and WebKit's limit with an empty `aria-describedby`. The JSDoc of the two elements and `accessibility.md` agree with them.
+- **`tooltip.mdx` and `rich-tooltip.mdx`** say in _Accessibility_ that the text comes back, that an empty `ariaDescribedByElements` keeps the anchor without a description, and WebKit's limit with an empty `aria-describedby`. The JSDoc of the two elements agrees with them. `accessibility.md` follows in a pull request of its own.
 - **Nine rows:** seven in `rich-tooltip.browser.test.ts` for #981, and one for each text field in `tooltip-description.browser.test.ts` for #982.
 
 ## Verification
