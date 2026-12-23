@@ -63,9 +63,6 @@ export function useListbox(
   };
 
   useFormDisabled(host, (disabled) => {
-    // A press on a disabled select takes no focus, so no `focusout` ends it.
-    hasBegun = false;
-
     if (disabled) {
       menu.hidePopover();
     }
@@ -85,6 +82,17 @@ export function useListbox(
   host.addEventListener('pointerdown', (event) => {
     wasOpen = isOpen();
     hasBegun = event.composedPath()[0] !== host;
+    // A press that ends outside sends the host nothing, and neither does the
+    // start of the next one there, so only the document can tell that the next
+    // press isn't this one. In the bubble phase, the listener would get this
+    // `pointerdown` too.
+    host.ownerDocument.addEventListener(
+      'pointerdown',
+      () => {
+        hasBegun = false;
+      },
+      { capture: true, once: true },
+    );
   });
   host.addEventListener('pointerup', (event) => {
     hasEnded = hasBegun && event.composedPath()[0] !== host;
@@ -127,14 +135,8 @@ export function useListbox(
   });
   host.addEventListener('focusout', ({ relatedTarget }) => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    if (!host.contains(relatedTarget as Node | null)) {
-      // A press that ended outside sends the host nothing. The next press
-      // outside takes the focus, so it doesn't continue that one.
-      hasBegun = false;
-
-      if (isOpen()) {
-        menu.hidePopover();
-      }
+    if (isOpen() && !host.contains(relatedTarget as Node | null)) {
+      menu.hidePopover();
     }
   });
 

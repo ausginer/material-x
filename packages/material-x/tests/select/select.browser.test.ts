@@ -1527,6 +1527,37 @@ describe('mx-select press on the whole field (#1020)', () => {
 
       expect(isOpen(select)).toBe(false);
     });
+
+    // The canceled `mousedown` keeps the focus on the select, so the select
+    // gets no event when a press begins on the label.
+    it.each([
+      [
+        'two presses on the value’s text',
+        async (select: Select) => {
+          await pressAcross(select, textOf(select), textOf(select));
+          await pressAcross(select, textOf(select), textOf(select));
+        },
+      ],
+      [
+        'a press that ended outside',
+        async (select: Select) => {
+          await pressAcross(select, textOf(select), OUTSIDE);
+        },
+      ],
+    ])(
+      'should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after %s',
+      async (_, act) => {
+        const [select, text] = createLabelled();
+        text.addEventListener('mousedown', (event) => {
+          event.preventDefault();
+        });
+
+        await act(select);
+        await pressAcross(select, centerOf(text), textOf(select));
+
+        expect(isOpen(select)).toBe(false);
+      },
+    );
   });
 });
 
