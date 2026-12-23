@@ -106,18 +106,26 @@ export default class Carousel extends CarouselConstructor {
       },
     });
 
-    const update = () => {
-      arrangement.update(getItems());
-      updateFocus(getItems());
-      neighbours.update();
-    };
-
     // The items' own attributes that change which of them are shown or take
     // focus.
-    useMutationObserver(this, update, {
-      attributeFilter: ['hidden', 'disabled'],
-      subtree: true,
-    });
+    useMutationObserver(
+      this,
+      () => {
+        arrangement.update(getItems());
+        updateFocus(getItems());
+        neighbours.update();
+      },
+      {
+        attributeFilter: ['hidden', 'disabled'],
+        subtree: true,
+      },
+    );
+
+    // A layout or a greatest width changes neither which items are shown nor
+    // which take focus, so the tab stop, whose choice forces style, stays.
+    const arrange = () => {
+      arrangement.update(getItems());
+    };
 
     useAttributes(this, {
       layout: (oldValue, newValue) => {
@@ -127,9 +135,9 @@ export default class Carousel extends CarouselConstructor {
           writeFullScreen(item, newValue === 'full-screen');
         }
 
-        update();
+        arrange();
       },
-      largemaxwidth: update,
+      largemaxwidth: arrange,
     });
   }
 }

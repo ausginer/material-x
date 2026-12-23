@@ -1,0 +1,321 @@
+##### node carousel-styles.mjs chromium <origin> as-is, before: 44ce719a8
+== chromium 158.0.8127.18, headless
+-- as it is
+  layout to hero: 5 forced styles, 2 layouts, 27.5ms:  (132);  (121);  (1);  (1);  (130)
+  layout to center-aligned-hero: 5 forced styles, 2 layouts, 52.7ms:  (132);  (121);  (1);  (1);  (130)
+  layout to multi-browse: 5 forced styles, 2 layouts, 9.7ms:  (132);  (121);  (1);  (1);  (130)
+  largemaxwidth to 120: 5 forced styles, 2 layouts, 13.9ms:  (121);  (121);  (1);  (1);  (130)
+  largemaxwidth removed: 5 forced styles, 2 layouts, 16.8ms:  (121);  (121);  (1);  (1);  (130)
+  layout to uncontained: 1 forced styles, 1 layouts, 10.3ms:  (132)
+  layout back to multi-browse: 1 forced styles, 1 layouts, 14.1ms:  (132)
+  the first item removed: 5 forced styles, 2 layouts, 7.6ms:  (0);  (109);  (1);  (1);  (117)
+  an item put first: 2 forced styles, 2 layouts, 12.7ms:  (13);  (117)
+  the second item hidden: 5 forced styles, 2 layouts, 7.1ms:  (1);  (98);  (1);  (1);  (104)
+  press, pointerdown: 5 forced styles, 1 layouts, 2.0ms:  (12);  (1);  (1);  (1);  (1)
+  press, mousedown: 0 forced styles, 0 layouts, 0.0ms: 
+  release, pointerup: 3 forced styles, 0 layouts, 2.6ms:  (12);  (1);  (1)
+  release, mouseup: 0 forced styles, 0 layouts, 0.0ms: 
+  release, click: 1 forced styles, 0 layouts, 0.3ms:  (1)
+##### the same, after
+== chromium 158.0.8127.18, headless
+-- as it is
+  layout to hero: 1 forced styles, 1 layouts, 4.5ms:  (132)
+  layout to center-aligned-hero: 1 forced styles, 1 layouts, 3.8ms:  (132)
+  layout to multi-browse: 1 forced styles, 1 layouts, 1.3ms:  (132)
+  largemaxwidth to 120: 1 forced styles, 1 layouts, 3.1ms:  (121)
+  largemaxwidth removed: 1 forced styles, 1 layouts, 3.1ms:  (121)
+  layout to uncontained: 0 forced styles, 0 layouts, 0.0ms: 
+  layout back to multi-browse: 0 forced styles, 0 layouts, 0.0ms: 
+  the first item removed: 2 forced styles, 2 layouts, 5.4ms:  (0);  (118)
+  an item put first: 2 forced styles, 2 layouts, 10.8ms:  (13);  (117)
+  the second item hidden: 2 forced styles, 2 layouts, 6.2ms:  (1);  (106)
+  press, pointerdown: 3 forced styles, 1 layouts, 2.5ms:  (12);  (3);  (1)
+  press, mousedown: 0 forced styles, 0 layouts, 0.0ms: 
+  release, pointerup: 1 forced styles, 0 layouts, 0.7ms:  (12)
+  release, mouseup: 0 forced styles, 0 layouts, 0.0ms: 
+  release, click: 1 forced styles, 0 layouts, 0.3ms:  (3)
+##### node pressed-change.mjs chromium <origin>, after
+== chromium 158.0.8127.18, headless
+  pressed second item: the third removed: 3 forced styles, 2 layouts, 6.1ms:  (0);  (0);  (118)
+  pressed second item: the first hidden: 2 forced styles, 2 layouts, 3.5ms:  (1);  (106)
+  pressed second item: layout to hero: 1 forced styles, 1 layouts, 13.4ms:  (107)
+##### node drawn-boxes.mjs <engine> <origin> <file>, before against after
+chromium, firefox and webkit: 23 states of the layout and 7 of a press, greatest difference 0.000px
+##### node p1.mjs chromium, after
+== chromium 158.0.8127.18
+ltr multi-browse: starts @0.00 [0:186 1:122 2:56], ends @9.00 [7:56 8:122 9:186], greatest gap error 0.02px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr uncontained: 205x205 205x205 205x205, scroll 1742
+ltr hero: starts @0.00 [0:316 1:56], ends @9.00 [8:56 9:316], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr center-aligned-hero: starts @0.00 [0:252 1:56 2:56], ends @9.00 [7:56 8:56 9:252], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr full-screen: 412x520 412x520 412x520, scroll 4824
+rtl multi-browse: starts @0.00 [0:186 1:122 2:56], ends @9.00 [7:56 8:122 9:186], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl uncontained: 205x205 205x205 205x205, scroll 1742
+rtl hero: starts @0.00 [0:316 1:56], ends @9.00 [8:56 9:316], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl center-aligned-hero: starts @0.00 [0:252 1:56 2:56], ends @9.00 [7:56 8:56 9:252], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl full-screen: 412x520 412x520 412x520, scroll 4824
+ltr multi-browse: starts @0.00 [0:187 1:187 2:187 3:187 4:124 5:56], ends @6.00 [4:56 5:124 6:187 7:187 8:187 9:187], greatest gap error 0.02px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00
+ltr hero: starts @0.00 [0:448 1:448 2:56], ends @8.00 [7:56 8:448 9:448], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
+ltr center-aligned-hero: starts @0.00 [0:416 1:416 2:56 3:56], ends @8.00 [6:56 7:56 8:416 9:416], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
+multi-browse Tab focus item 0 width 186 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse ArrowRight focus item 1 width 186 @1.00 [1:186 2:122 3:56], greatest step in a frame 0.27, turns 0
+multi-browse ArrowRight x3 focus item 4 width 186 @4.00 [4:186 5:122 6:56], greatest step in a frame 0.52, turns 0
+multi-browse End focus item 9 width 186 @9.00 [7:56 8:122 9:186], greatest step in a frame 1.27, turns 0
+multi-browse ArrowRight at the end focus item 9 width 186 @9.00 [7:56 8:122 9:186], greatest step in a frame 0.00, turns 0
+multi-browse ArrowLeft focus item 8 width 186 @8.00 [7:56 8:186 9:122], greatest step in a frame 0.27, turns 0
+multi-browse Home focus item 0 width 186 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.85, turns 0
+multi-browse Tab out focus body @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse press on the second item focus item 1 width 122 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+hero Tab focus item 0 width 316 @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero ArrowRight focus item 1 width 316 @1.00 [1:316 2:56], greatest step in a frame 0.22, turns 0
+hero ArrowRight x3 focus item 4 width 316 @4.00 [4:316 5:56], greatest step in a frame 0.40, turns 0
+hero End focus item 9 width 316 @9.00 [8:56 9:316], greatest step in a frame 0.53, turns 0
+hero ArrowRight at the end focus item 9 width 316 @9.00 [8:56 9:316], greatest step in a frame 0.00, turns 0
+hero ArrowLeft focus item 8 width 316 @8.00 [8:316 9:56], greatest step in a frame 0.22, turns 0
+hero Home focus item 0 width 316 @0.00 [0:316 1:56], greatest step in a frame 0.66, turns 0
+hero Tab out focus body @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero press on the second item focus item 1 width 56 @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero Tab focus item 0 width 252 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero ArrowRight focus item 1 width 252 @1.00 [0:56 1:252 2:56], greatest step in a frame 0.24, turns 0
+center-aligned-hero ArrowRight x3 focus item 4 width 252 @4.00 [3:56 4:252 5:56], greatest step in a frame 0.45, turns 0
+center-aligned-hero End focus item 9 width 252 @9.00 [7:56 8:56 9:252], greatest step in a frame 0.58, turns 0
+center-aligned-hero ArrowRight at the end focus item 9 width 252 @9.00 [7:56 8:56 9:252], greatest step in a frame 0.00, turns 0
+center-aligned-hero ArrowLeft focus item 8 width 252 @8.00 [7:56 8:252 9:56], greatest step in a frame 0.24, turns 0
+center-aligned-hero Home focus item 0 width 252 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.75, turns 0
+center-aligned-hero Tab out focus body @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero press on the second item focus item 1 width 56 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+host tabindex: mixed, plain , 0
+hits at each stop go to the item under the pointer 0 wrong
+items: scrolled to the fifth: Place 5 @4.00 [4:186 5:122 6:56]
+items: Add at the end: Place 5 @4.00 [4:186 5:122 6:56]
+items: Remove the last: Place 5 @4.00 [4:186 5:122 6:56]
+items: Add at the start: Place 5 @5.00 [5:186 6:122 7:56]
+items: Remove the first: Place 5 @4.00 [4:186 5:122 6:56]
+items: Remove the first: Place 5 @3.00 [3:186 4:122 5:56]
+reduced motion starts @0.00 [0:186 1:186], the last item ends 0.0px before the end of the room
+resize from the fourth item: @3.00 [3:186 4:122 5:56]; 600 @3.00 [3:184 4:184 5:120 6:56]; 1000 @3.00 [3:187 4:187 5:187 6:187 7:124 8:56]; 412.5 @3.00 [3:187 4:121.5 5:56]
+pressed, held: @0.00 [0:183 1:129.5 2:52]
+released: @0.00 [0:187 1:121.5 2:56]
+labels 1.00 block, 1.00 none, 0.00 none
+
+##### node p2.mjs chromium, after, P3 beside P2
+== chromium 158.0.8127.18
+P3 focus() alone: @0 to item 3 @1.00 [1:186 2:122 3:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 focus(): @0 to item 3 @3.00 [3:186 4:122 5:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 scrollIntoView() nearest: @0 to item 3 @2.00 [2:186 3:122 4:56]; @0 to item 6 @5.00 [5:186 6:122 7:56]; @0 to item 9 @8.00 [7:56 8:186 9:122]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 a box, with its animation held, moves over a scroll of 300px by 0.00px
+P3 largemaxwidth: none @0.00 [0:186 1:122 2:56] (null); attribute 120 @0.00 [0:108 1:108 2:84 3:56] (120); property 150 @0.00 [0:108 1:108 2:84 3:56] (150); attribute removed @0.00 [0:186 1:122 2:56] (null); property 120 @0.00 [0:108 1:108 2:84 3:56] (120); property null @0.00 [0:186 1:122 2:56] (null)
+P2 focus() alone: @0 to item 3 @1.00 [1:186 2:122 3:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 focus(): @0 to item 3 @3.00 [3:186 4:122 5:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 scrollIntoView() nearest: @0 to item 3 @2.00 [2:186 3:122 4:56]; @0 to item 6 @5.00 [5:186 6:122 7:56]; @0 to item 9 @8.00 [7:56 8:186 9:122]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 a box, with its animation held, moves over a scroll of 300px by 0.00px
+P2 largemaxwidth: none @0.00 [0:186 1:122 2:56] (null); attribute 120 @0.00 [0:108 1:108 2:84 3:56] (120); property 150 @0.00 [0:108 1:108 2:84 3:56] (150); attribute removed @0.00 [0:186 1:122 2:56] (null); property 120 @0.00 [0:108 1:108 2:84 3:56] (120); property null @0.00 [0:186 1:122 2:56] (null)
+multi-browse reduced motion, a box is off its cell by up to 0.00px
+hero reduced motion, a box is off its cell by up to 0.00px
+center-aligned-hero reduced motion, a box is off its cell by up to 0.00px
+P3 focus, first: indicator solid, reaches 5px; room at the left 5.0, right 199.0, top 8.0, bottom 8.0
+P2 focus, first: indicator solid, reaches 5px; room at the left 5.0, right 199.0, top 8.0, bottom 8.0
+focus, first: pixels that differ between P3 and P2 0 of 96180, by up to 0
+P3 focus, last: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+P2 focus, last: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+focus, last: pixels that differ between P3 and P2 0 of 96180, by up to 0
+P3 focus, first, right to left: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+P2 focus, first, right to left: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+focus, first, right to left: pixels that differ between P3 and P2 0 of 96180, by up to 0
+hover, first: pixels that differ between P3 and P2 0 of 96180, by up to 0
+hover, last: pixels that differ between P3 and P2 0 of 96180, by up to 0
+##### node p1.mjs firefox, after
+== firefox 159.0
+ltr multi-browse: starts @0.00 [0:186 1:122 2:56], ends @9.00 [7:56 8:122 9:186], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr uncontained: 205x205 205x205 205x205, scroll 1742
+ltr hero: starts @0.00 [0:316 1:56], ends @9.00 [8:56 9:316], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr center-aligned-hero: starts @0.00 [0:252 1:56 2:56], ends @9.00 [7:56 8:56 9:252], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr full-screen: 412x520 412x520 412x520, scroll 4824
+rtl multi-browse: starts @0.00 [0:186 1:122 2:56], ends @9.00 [7:56 8:122 9:186], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl uncontained: 205x205 205x205 205x205, scroll 1742
+rtl hero: starts @0.00 [0:316 1:56], ends @9.00 [8:56 9:316], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl center-aligned-hero: starts @0.00 [0:252 1:56 2:56], ends @9.00 [7:56 8:56 9:252], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl full-screen: 412x520 412x520 412x520, scroll 4824
+ltr multi-browse: starts @0.00 [0:187 1:187 2:187 3:187 4:124 5:56], ends @6.00 [4:56 5:124 6:187 7:187 8:187 9:187], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00
+ltr hero: starts @0.00 [0:448 1:448 2:56], ends @8.00 [7:56 8:448 9:448], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
+ltr center-aligned-hero: starts @0.00 [0:416 1:416 2:56 3:56], ends @8.00 [6:56 7:56 8:416 9:416], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
+multi-browse Tab focus mx-carousel @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse Tab again focus item 0 width 186 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse ArrowRight focus item 1 width 186 @1.00 [1:186 2:122 3:56], greatest step in a frame 0.19, turns 0
+multi-browse ArrowRight x3 focus item 4 width 186 @4.00 [4:186 5:122 6:56], greatest step in a frame 0.38, turns 0
+multi-browse End focus item 9 width 186 @9.00 [7:56 8:122 9:186], greatest step in a frame 0.52, turns 0
+multi-browse ArrowRight at the end focus item 9 width 186 @9.00 [7:56 8:122 9:186], greatest step in a frame 0.00, turns 0
+multi-browse ArrowLeft focus item 8 width 186 @8.00 [7:56 8:186 9:122], greatest step in a frame 0.19, turns 0
+multi-browse Home focus item 0 width 186 @0.00 [0:186 1:122 2:56], greatest step in a frame 1.52, turns 0
+multi-browse Tab out focus body @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse press on the second item focus item 1 width 122 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+hero Tab focus mx-carousel @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero Tab again focus item 0 width 316 @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero ArrowRight focus item 1 width 316 @1.00 [1:316 2:56], greatest step in a frame 0.13, turns 0
+hero ArrowRight x3 focus item 4 width 316 @4.00 [4:316 5:56], greatest step in a frame 0.51, turns 0
+hero End focus item 9 width 316 @9.00 [8:56 9:316], greatest step in a frame 0.89, turns 0
+hero ArrowRight at the end focus item 9 width 316 @9.00 [8:56 9:316], greatest step in a frame 0.00, turns 0
+hero ArrowLeft focus item 8 width 316 @8.00 [8:316 9:56], greatest step in a frame 0.11, turns 0
+hero Home focus item 0 width 316 @0.00 [0:316 1:56], greatest step in a frame 1.12, turns 0
+hero Tab out focus body @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero press on the second item focus item 1 width 56 @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero Tab focus mx-carousel @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero Tab again focus item 0 width 252 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero ArrowRight focus item 1 width 252 @1.00 [0:56 1:252 2:56], greatest step in a frame 0.18, turns 0
+center-aligned-hero ArrowRight x3 focus item 4 width 252 @4.00 [3:56 4:252 5:56], greatest step in a frame 0.52, turns 0
+center-aligned-hero End focus item 9 width 252 @9.00 [7:56 8:56 9:252], greatest step in a frame 0.91, turns 0
+center-aligned-hero ArrowRight at the end focus item 9 width 252 @9.00 [7:56 8:56 9:252], greatest step in a frame 0.00, turns 0
+center-aligned-hero ArrowLeft focus item 8 width 252 @8.00 [7:56 8:252 9:56], greatest step in a frame 0.19, turns 0
+center-aligned-hero Home focus item 0 width 252 @0.00 [0:252 1:56 2:56], greatest step in a frame 1.10, turns 0
+center-aligned-hero Tab out focus body @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero press on the second item focus item 1 width 56 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+host tabindex: mixed, plain , 0
+hits at each stop go to the item under the pointer 0 wrong
+items: scrolled to the fifth: Place 5 @4.00 [4:186 5:122 6:56]
+items: Add at the end: Place 5 @4.00 [4:186 5:122 6:56]
+items: Remove the last: Place 5 @4.00 [4:186 5:122 6:56]
+items: Add at the start: Place 5 @5.00 [5:186 6:122 7:56]
+items: Remove the first: Place 5 @4.00 [4:186 5:122 6:56]
+items: Remove the first: Place 5 @3.00 [3:186 4:122 5:56]
+reduced motion starts @0.00 [0:186 1:186], the last item ends 0.0px before the end of the room
+resize from the fourth item: @3.00 [3:186 4:122 5:56]; 600 @3.00 [3:184 4:184 5:120 6:56]; 1000 @3.00 [3:187 4:187 5:187 6:187 7:124 8:56]; 412.5 @3.00 [3:187 4:121.5 5:56]
+pressed, held: @0.00 [0:183 1:129.5 2:52]
+released: @0.00 [0:187 1:121.5 2:56]
+labels 1.00 block, 1.00 none, 0.00 none
+
+##### node p2.mjs firefox, after, P3 beside P2
+== firefox 159.0
+P3 focus() alone: @0 to item 3 @1.00 [1:186 2:122 3:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 focus(): @0 to item 3 @3.00 [3:186 4:122 5:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 scrollIntoView() nearest: @0 to item 3 @2.00 [2:186 3:122 4:56]; @0 to item 6 @5.00 [5:186 6:122 7:56]; @0 to item 9 @8.00 [7:56 8:186 9:122]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 a box, with its animation held, moves over a scroll of 300px by 0.00px
+P3 largemaxwidth: none @0.00 [0:186 1:122 2:56] (null); attribute 120 @0.00 [0:108 1:108 2:84 3:56] (120); property 150 @0.00 [0:108 1:108 2:84 3:56] (150); attribute removed @0.00 [0:186 1:122 2:56] (null); property 120 @0.00 [0:108 1:108 2:84 3:56] (120); property null @0.00 [0:186 1:122 2:56] (null)
+P2 focus() alone: @0 to item 3 @1.00 [1:186 2:122 3:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 focus(): @0 to item 3 @3.00 [3:186 4:122 5:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 scrollIntoView() nearest: @0 to item 3 @2.00 [2:186 3:122 4:56]; @0 to item 6 @5.00 [5:186 6:122 7:56]; @0 to item 9 @8.00 [7:56 8:186 9:122]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 a box, with its animation held, moves over a scroll of 300px by 0.00px
+P2 largemaxwidth: none @0.00 [0:186 1:122 2:56] (null); attribute 120 @0.00 [0:108 1:108 2:84 3:56] (120); property 150 @0.00 [0:108 1:108 2:84 3:56] (150); attribute removed @0.00 [0:186 1:122 2:56] (null); property 120 @0.00 [0:108 1:108 2:84 3:56] (120); property null @0.00 [0:186 1:122 2:56] (null)
+multi-browse reduced motion, a box is off its cell by up to 0.00px
+hero reduced motion, a box is off its cell by up to 0.00px
+center-aligned-hero reduced motion, a box is off its cell by up to 0.00px
+P3 focus, first: indicator solid, reaches 5px; room at the left 5.0, right 199.0, top 8.0, bottom 8.0
+P2 focus, first: indicator solid, reaches 5px; room at the left 5.0, right 199.0, top 8.0, bottom 8.0
+focus, first: pixels that differ between P3 and P2 0 of 96180, by up to 0
+P3 focus, last: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+P2 focus, last: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+focus, last: pixels that differ between P3 and P2 0 of 96180, by up to 0
+P3 focus, first, right to left: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+P2 focus, first, right to left: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+focus, first, right to left: pixels that differ between P3 and P2 0 of 96180, by up to 0
+hover, first: pixels that differ between P3 and P2 0 of 96180, by up to 0
+hover, last: pixels that differ between P3 and P2 0 of 96180, by up to 0
+##### node p1.mjs webkit, after
+== webkit 27.2
+ltr multi-browse: starts @0.00 [0:186 1:122 2:56], ends @9.00 [7:56 8:122 9:186], greatest gap error 0.02px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr uncontained: 205x205 205x205 205x205, scroll 1742
+ltr hero: starts @0.00 [0:316 1:56], ends @9.00 [8:56 9:316], greatest gap error 0.02px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr center-aligned-hero: starts @0.00 [0:252 1:56 2:56], ends @9.00 [7:56 8:56 9:252], greatest gap error 0.03px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+ltr full-screen: 412x520 412x520 412x520, scroll 4824
+rtl multi-browse: starts @0.00 [0:186 1:122 2:56], ends @9.00 [7:56 8:122 9:186], greatest gap error 0.02px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl uncontained: 205x205 205x205 205x205, scroll 1742
+rtl hero: starts @0.00 [0:316 1:56], ends @9.00 [8:56 9:316], greatest gap error 0.02px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl center-aligned-hero: starts @0.00 [0:252 1:56 2:56], ends @9.00 [7:56 8:56 9:252], greatest gap error 0.03px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00 9.00
+rtl full-screen: 412x520 412x520 412x520, scroll 4824
+ltr multi-browse: starts @0.00 [0:187 1:187 2:187 3:187 4:124 5:56], ends @6.00 [4:56 5:124 6:187 7:187 8:187 9:187], greatest gap error 0.02px, edge error at a stop 0.02px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00
+ltr hero: starts @0.00 [0:448 1:448 2:56], ends @8.00 [7:56 8:448 9:448], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
+ltr center-aligned-hero: starts @0.00 [0:416 1:416 2:56 3:56], ends @8.00 [6:56 7:56 8:416 9:416], greatest gap error 0.00px, edge error at a stop 0.00px, rests 0.00 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
+multi-browse Tab focus item 0 width 186 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse ArrowRight focus item 1 width 186 @1.00 [1:186 2:122 3:56], greatest step in a frame 0.37, turns 0
+multi-browse ArrowRight x3 focus item 4 width 186 @4.00 [4:186 5:122 6:56], greatest step in a frame 0.63, turns 0
+multi-browse End focus item 9 width 186 @9.00 [7:56 8:122 9:186], greatest step in a frame 2.90, turns 0
+multi-browse ArrowRight at the end focus item 9 width 186 @9.00 [7:56 8:122 9:186], greatest step in a frame 0.00, turns 0
+multi-browse ArrowLeft focus item 8 width 186 @8.00 [7:56 8:186 9:122], greatest step in a frame 0.29, turns 0
+multi-browse Home focus item 0 width 186 @0.00 [0:186 1:122 2:56], greatest step in a frame 2.56, turns 0
+multi-browse Tab out focus body @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+multi-browse press on the second item focus item 1 width 122 @0.00 [0:186 1:122 2:56], greatest step in a frame 0.00, turns 0
+hero Tab focus item 0 width 316 @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero ArrowRight focus item 1 width 316 @1.00 [1:316 2:56], greatest step in a frame 0.31, turns 0
+hero ArrowRight x3 focus item 4 width 316 @4.00 [4:316 5:56], greatest step in a frame 0.69, turns 0
+hero End focus item 9 width 316 @9.00 [8:56 9:316], greatest step in a frame 1.36, turns 0
+hero ArrowRight at the end focus item 9 width 316 @9.00 [8:56 9:316], greatest step in a frame 0.00, turns 0
+hero ArrowLeft focus item 8 width 316 @8.00 [8:316 9:56], greatest step in a frame 0.21, turns 0
+hero Home focus item 0 width 316 @0.00 [0:316 1:56], greatest step in a frame 1.82, turns 0
+hero Tab out focus body @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+hero press on the second item focus item 1 width 56 @0.00 [0:316 1:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero Tab focus item 0 width 252 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero ArrowRight focus item 1 width 252 @1.00 [0:56 1:252 2:56], greatest step in a frame 0.32, turns 0
+center-aligned-hero ArrowRight x3 focus item 4 width 252 @4.00 [3:56 4:252 5:56], greatest step in a frame 0.37, turns 0
+center-aligned-hero End focus item 9 width 252 @9.00 [7:56 8:56 9:252], greatest step in a frame 0.81, turns 0
+center-aligned-hero ArrowRight at the end focus item 9 width 252 @9.00 [7:56 8:56 9:252], greatest step in a frame 0.00, turns 0
+center-aligned-hero ArrowLeft focus item 8 width 252 @8.00 [7:56 8:252 9:56], greatest step in a frame 0.22, turns 0
+center-aligned-hero Home focus item 0 width 252 @0.00 [0:252 1:56 2:56], greatest step in a frame 1.45, turns 0
+center-aligned-hero Tab out focus body @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+center-aligned-hero press on the second item focus item 1 width 56 @0.00 [0:252 1:56 2:56], greatest step in a frame 0.00, turns 0
+host tabindex: mixed, plain , 0
+hits at each stop go to the item under the pointer 0 wrong
+items: scrolled to the fifth: Place 5 @4.00 [4:186 5:122 6:56]
+items: Add at the end: Place 5 @4.00 [4:186 5:122 6:56]
+items: Remove the last: Place 5 @4.00 [4:186 5:122 6:56]
+items: Add at the start: Place 5 @5.00 [5:186 6:122 7:56]
+items: Remove the first: Place 5 @4.00 [4:186 5:122 6:56]
+items: Remove the first: Place 5 @3.00 [3:186 4:122 5:56]
+reduced motion starts @0.00 [0:186 1:186], the last item ends 0.0px before the end of the room
+resize from the fourth item: @3.00 [3:186 4:122 5:56]; 600 @3.00 [3:184 4:184 5:120 6:56]; 1000 @3.00 [3:187 4:187 5:187 6:187 7:124 8:56]; 412.5 @3.00 [3:187 4:121.5 5:56]
+pressed, held: @0.00 [0:183 1:129.4 2:52]
+released: @0.00 [0:187 1:121.5 2:56]
+labels 1.00 block, 1.00 none, 0.00 none
+
+##### node p2.mjs webkit, after, P3 beside P2
+== webkit 27.2
+P3 focus() alone: @0 to item 3 @1.00 [1:186 2:122 3:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 focus(): @0 to item 3 @3.00 [3:186 4:122 5:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 scrollIntoView() nearest: @0 to item 3 @2.00 [2:186 3:122 4:56]; @0 to item 6 @5.00 [5:186 6:122 7:56]; @0 to item 9 @8.00 [7:56 8:186 9:122]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P3 a box, with its animation held, moves over a scroll of 300px by 0.00px
+P3 largemaxwidth: none @0.00 [0:186 1:122 2:56] (null); attribute 120 @0.00 [0:108 1:108 2:84 3:56] (120); property 150 @0.00 [0:108 1:108 2:84 3:56] (150); attribute removed @0.00 [0:186 1:122 2:56] (null); property 120 @0.00 [0:108 1:108 2:84 3:56] (120); property null @0.00 [0:186 1:122 2:56] (null)
+P2 focus() alone: @0 to item 3 @1.00 [1:186 2:122 3:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 focus(): @0 to item 3 @3.00 [3:186 4:122 5:56]; @0 to item 6 @6.00 [6:186 7:122 8:56]; @0 to item 9 @9.00 [7:56 8:122 9:186]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 scrollIntoView() nearest: @0 to item 3 @2.00 [2:186 3:122 4:56]; @0 to item 6 @5.00 [5:186 6:122 7:56]; @0 to item 9 @8.00 [7:56 8:186 9:122]; @9 to item 5 @5.00 [5:186 6:122 7:56]; @9 to item 2 @2.00 [2:186 3:122 4:56]; @9 to item 0 @0.00 [0:186 1:122 2:56]
+P2 a box, with its animation held, moves over a scroll of 300px by 0.00px
+P2 largemaxwidth: none @0.00 [0:186 1:122 2:56] (null); attribute 120 @0.00 [0:108 1:108 2:84 3:56] (120); property 150 @0.00 [0:108 1:108 2:84 3:56] (150); attribute removed @0.00 [0:186 1:122 2:56] (null); property 120 @0.00 [0:108 1:108 2:84 3:56] (120); property null @0.00 [0:186 1:122 2:56] (null)
+multi-browse reduced motion, a box is off its cell by up to 0.02px
+hero reduced motion, a box is off its cell by up to 0.02px
+center-aligned-hero reduced motion, a box is off its cell by up to 0.02px
+P3 focus, first: indicator solid, reaches 5px; room at the left 5.0, right 199.0, top 8.0, bottom 8.0
+P2 focus, first: indicator solid, reaches 5px; room at the left 5.0, right 199.0, top 8.0, bottom 8.0
+focus, first: pixels that differ between P3 and P2 0 of 96180, by up to 0
+P3 focus, last: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+P2 focus, last: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+focus, last: pixels that differ between P3 and P2 0 of 96180, by up to 0
+P3 focus, first, right to left: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+P2 focus, first, right to left: indicator solid, reaches 5px; room at the left 199.0, right 5.0, top 8.0, bottom 8.0
+focus, first, right to left: pixels that differ between P3 and P2 0 of 96180, by up to 0
+hover, first: pixels that differ between P3 and P2 0 of 96180, by up to 0
+hover, last: pixels that differ between P3 and P2 0 of 96180, by up to 0
+##### p3.mjs, the source before (old) and after (new) in turns: old new new old old new, at a load average of 57 to 73 on 12 threads
+firefox | 412 to 600 from the last item | boxes | old: 12 runs, greatest step median 53.98, max 115.7; gap off by up to 0.02, by more than 1 in 0; fewest frames 72
+firefox | 412 to 600 from the last item | boxes | new: 12 runs, greatest step median 76.05, max 105.68; gap off by up to 0.02, by more than 1 in 0; fewest frames 74
+firefox | 412 to 600 from the last item | presented | old: 12 runs, greatest step median 51, max 89; gap off by up to 1, by more than 1 in 0; fewest frames 12
+firefox | 412 to 600 from the last item | presented | new: 12 runs, greatest step median 54, max 128; gap off by up to 1, by more than 1 in 0; fewest frames 13
+firefox | add after the fifth | boxes | old: 12 runs, greatest step median 18.9, max 41.48; gap off by up to 0.02, by more than 1 in 0; fewest frames 75
+firefox | add after the fifth | boxes | new: 12 runs, greatest step median 30.58, max 67.2; gap off by up to 0.02, by more than 1 in 0; fewest frames 70
+firefox | add after the fifth | presented | old: 12 runs, greatest step median 30, max 35; gap off by up to 0, by more than 1 in 0; fewest frames 14
+firefox | add after the fifth | presented | new: 12 runs, greatest step median 31, max 50; gap off by up to 0, by more than 1 in 0; fewest frames 12
+firefox | multi-browse to hero | boxes | old: 12 runs, greatest step median 35.42, max 66.37; gap off by up to 0.02, by more than 1 in 0; fewest frames 70
+firefox | multi-browse to hero | boxes | new: 12 runs, greatest step median 34.7, max 79.72; gap off by up to 0.02, by more than 1 in 0; fewest frames 78
+firefox | multi-browse to hero | presented | old: 12 runs, greatest step median 36, max 52; gap off by up to 1, by more than 1 in 0; fewest frames 14
+firefox | multi-browse to hero | presented | new: 12 runs, greatest step median 35, max 80; gap off by up to 1, by more than 1 in 0; fewest frames 12
+firefox | right to left, add after the fifth, at rest | boxes | old: 12 runs, greatest step median 35.02, max 66.63; gap off by up to 0.02, by more than 1 in 0; fewest frames 65
+firefox | right to left, add after the fifth, at rest | boxes | new: 12 runs, greatest step median 18.4, max 44.22; gap off by up to 0.02, by more than 1 in 0; fewest frames 75
+firefox | right to left, add after the fifth, at rest | presented | old: 12 runs, greatest step median 34, max 67; gap off by up to 6, by more than 1 in 1; fewest frames 10
+firefox | right to left, add after the fifth, at rest | presented | new: 12 runs, greatest step median 22, max 44; gap off by up to 1, by more than 1 in 0; fewest frames 12
+webkit | 412 to 600 during an addition, smooth scroll | boxes | old: 12 runs, greatest step median 269.72, max 383.7; gap off by up to 0.03, by more than 1 in 0; fewest frames 35
+webkit | 412 to 600 during an addition, smooth scroll | boxes | new: 12 runs, greatest step median 278.59, max 377.7; gap off by up to 0.03, by more than 1 in 0; fewest frames 36
+webkit | 412 to 600 from the fifth item, smooth scroll | boxes | old: 9 runs, greatest step median 283.98, max 379.08; gap off by up to 3.02, by more than 1 in 2; fewest frames 34
+webkit | 412 to 600 from the fifth item, smooth scroll | boxes | new: 9 runs, greatest step median 222.7, max 374.42; gap off by up to 4, by more than 1 in 2; fewest frames 45
+webkit | 412 to 600 from the last item, smooth scroll | boxes | old: 9 runs, greatest step median 192.98, max 213.09; gap off by up to 0.03, by more than 1 in 0; fewest frames 45
+webkit | 412 to 600 from the last item, smooth scroll | boxes | new: 9 runs, greatest step median 172.73, max 233.88; gap off by up to 7.17, by more than 1 in 1; fewest frames 55
+webkit | 412 to 600, and back during it, smooth scroll | boxes | old: 9 runs, greatest step median 292.14, max 336.8; gap off by up to 8.13, by more than 1 in 3; fewest frames 40
+webkit | 412 to 600, and back during it, smooth scroll | boxes | new: 9 runs, greatest step median 279.03, max 336.72; gap off by up to 8.14, by more than 1 in 2; fewest frames 53
+webkit | 412 to 600, smooth scroll | boxes | old: 9 runs, greatest step median 360.67, max 379.73; gap off by up to 0.03, by more than 1 in 0; fewest frames 31
+webkit | 412 to 600, smooth scroll | boxes | new: 9 runs, greatest step median 281.3, max 357.11; gap off by up to 6.02, by more than 1 in 4; fewest frames 50
+webkit | removed during 412 to 600, smooth scroll | boxes | old: 9 runs, greatest step median 277.13, max 365.38; gap off by up to 8.16, by more than 1 in 2; fewest frames 56
+webkit | removed during 412 to 600, smooth scroll | boxes | new: 9 runs, greatest step median 235.81, max 301.67; gap off by up to 8.16, by more than 1 in 3; fewest frames 64

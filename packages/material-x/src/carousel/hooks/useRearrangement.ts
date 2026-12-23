@@ -1,4 +1,4 @@
-import { Spring } from '@ydinjs/core/utils/spring.js';
+import { Spring, startTogether } from '@ydinjs/core/utils/spring.js';
 import '../motion.runtime.ts';
 import { type Arrangement, GAP, type Place, placeBetween } from '../arrange.ts';
 import type { CarouselItemHost } from '../utils.ts';
@@ -241,21 +241,15 @@ export function useRearrangement(
     });
 
     shifts = next;
-    distance.set(1);
-    distance.to(0);
-    speed.set(0);
-    speed.to(0, 1);
-
-    const springs = slot.getAnimations();
-
-    // Chromium can start an animation a little after the frame that draws it
-    // first. Without the fill, the items would be at their new places there.
-    for (const { effect } of springs) {
-      effect!.updateTiming({ fill: 'both' });
-    }
+    startTogether(() => {
+      distance.set(1);
+      distance.to(0);
+      speed.set(0);
+      speed.to(0, 1);
+    });
 
     // A replaced spring's `finished` rejects.
-    Promise.all(springs.map(({ finished }) => finished)).then(
+    Promise.all([distance.animation!.finished, speed.animation!.finished]).then(
       () => {
         end();
         onEnd();

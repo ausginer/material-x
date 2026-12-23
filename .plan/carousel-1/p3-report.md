@@ -115,3 +115,29 @@ The rearrangement costs about 2240 bytes in the carousel, and about 100 in an it
 - `tests/private-properties.browser.test.ts` fails for `mx-carousel`, by `--_cell-width` and `--_end-space`, and for `mx-floating-toolbar`, as with P2. `tests/reduced-motion.node.test.ts` passes.
 - As with P2, there are no component tests and no `.mdx` page, and forced colors weren't looked at.
 - No real device, touch, screen reader, real Safari or Firefox with a GPU was read.
+
+## The follow-up: fewer forced styles
+
+**Built 2026-12-23,** from `44ce719a8`, for the [plan](carousel-plan.md#p3s-follow-up) and `RD-222` property 17. The sections above are of P3 before it. `spring.ts` and `press.ts` are those of `2ceb32232`, the branch of #1030's unit. The carousel starts its two springs in one `startTogether`, waits for their `animation`, and sets no fill. A change of `layout` or `largemaxwidth` arranges the items, and chooses no tab stop and tells no neighbour.
+
+**To run it,** from `packages/material-x`: `aube exec just docs-dev`, on port 6006. Storybook serves `@ydinjs/core` from its built files, which git ignores. In a new checkout, or after another branch was built there, run `aube exec just build` in `packages/core` first.
+
+**What the owner tries:** _Carousel (prototype P3)_, _Changing Layout_, in his Firefox. He presses the buttons for the layouts and for `largemaxwidth`, and judges the freeze after the click. _Changing Items_ and _Changing Width_ have the same motion. If the freeze is still there, he records one click with Firefox's profiler, and the profile goes to the architect.
+
+| Forced styles in Chromium                                  | Before | After |
+| ---------------------------------------------------------- | ------ | ----- |
+| `layout` between two arranged layouts, and `largemaxwidth` | 5      | 1     |
+| `layout` to and from `uncontained`                         | 1      | 0     |
+| An item removed or hidden                                  | 5      | 2     |
+| An item moved to the start                                 | 2      | 2     |
+| `pointerdown`, with the ripple's two                       | 5      | 3     |
+| `pointerup`                                                | 3      | 1     |
+| `click`, the ripple's                                      | 1      | 1     |
+
+- **The motion is the same.** With the springs held at set times, no drawn box differs between the two sources, in the three engines ([reading](checks/p3-fewer-styles.txt), [probe](probes/drawn-boxes.mjs)).
+- **`p1.mjs` and `p2.mjs` read what they read before,** in the three engines, but for one width of 129.4 in place of 129.5px in WebKit. The greatest step in a frame, which `p1.mjs` prints too, wasn't compared.
+- **`p3.mjs` ran on a busy machine,** at a load average of about 60 on 12 threads, so its frames are further apart and its steps greater than in P3's reading: up to 68px at rest in Chromium, 191px in Firefox and 131px in WebKit ([reading](checks/p3-fewer-styles-frames.txt)). The presses are the same, but for WebKit's during an addition: there the press met the new item, and not the one after it, and the new item got wider by 8px as it should. That the pointer came at another moment of the motion is inferred. The source before and after, run in turns under that load, differ in no clear way. In Firefox the greatest presented step was 89px before and 128px after, with medians of 51 and 54px in the same case. A presented gap that is off by 6px was read once with each source.
+- **WebKit's gap during a smooth scroll** (2, above) is off by up to 8.16px with both, in 7 of 57 runs before and 12 of 57 after. That is too few to say whether it became more frequent.
+- **One change forces style three times, and property 17 allows two:** an item is removed while the item beside it is held pressed ([probe](probes/pressed-change.mjs)). Which call adds it wasn't followed. It isn't in the plan's list of readings, and nothing was changed for it.
+- **The rows of the press** in the button, the group, the list and the switch pass in Chromium, and so do the rows of `Spring` from #1030's branch, which aren't copied here.
+- **Whether the freeze is gone isn't known.** Only the owner's Firefox shows it.
