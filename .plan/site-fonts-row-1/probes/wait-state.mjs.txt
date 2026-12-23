@@ -1,0 +1,71 @@
+// Repeats the steps of FN7's row and records the document that its wait passes on.
+// It opens / as withPage does, without the row's record of the frames, runs the
+// read of waitForFonts, and counts the loaded faces after it.
+// SITE is the site's directory, with a build in dist, and ENGINE the engine.
+// N=<count>: the loads. SAMPLE=1: a timer of the page also reads, until 300 ms
+//   after the load event, whether the wait would pass with a list that isn't the
+//   six faces.
+// READY=interactive|complete: the wait also asks for that state of the document,
+//   or a later one, as a repair of the wait would.
+// NODE_CORES=<list>: once the browser runs, this process moves to these cores and
+//   leaves the browser's processes on the ones that load.sh gave them both.
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+const { SITE, ENGINE, N = '100', SAMPLE, READY = 'loading' } = process.env;
+process.env.SITE_ENGINE = ENGINE;
+const load = (path) => import(pathToFileURL(SITE + '/tests/support/' + path).href);
+const { serveSite } = await load('serve.ts');
+const { DIST, launchBrowser, openPage } = await load('site.ts');
+const browser = await launchBrowser();
+if (process.env.NODE_CORES) execFileSync('taskset', ['-a', '-p', '-c', process.env.NODE_CORES, String(process.pid)]);
+console.log(ENGINE, browser.version(), 'node', process.version);
+const read = (ready) => {
+  const state = {
+    readyState: document.readyState,
+    nodes: document.querySelectorAll('*').length,
+    hasRules: document.querySelector('#text-fonts') !== null,
+    status: document.fonts.status,
+    isWaiting: document.documentElement?.hasAttribute('data-fonts') ?? null,
+    faces: document.fonts.size,
+    loaded: [...document.fonts].filter(({ status }) => status === 'loaded').length,
+  };
+  return { ...state, isDone: state.status === 'loaded' && state.isWaiting === false && { loading: true, interactive: state.readyState !== 'loading', complete: state.readyState === 'complete' }[ready] };
+};
+const firsts = new Map(), lists = new Map(), samples = new Map();
+const count = (map, key) => map.set(key, (map.get(key) ?? 0) + 1);
+for (let n = 0; n < Number(N); n += 1) {
+  const server = await serveSite(DIST, undefined, { maxAge: 600 });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+  if (SAMPLE) {
+    await page.addInitScript(() => {
+      window.__odd = [];
+      window.__reads = 0;
+      setInterval(() => {
+        if (document.fonts.status !== 'loaded' || document.documentElement.hasAttribute('data-fonts')) return;
+        window.__reads += 1;
+        const loaded = [...document.fonts].filter(({ status }) => status === 'loaded').length;
+        if (loaded !== 6) window.__odd.push(document.readyState + (document.querySelector('#text-fonts') ? ', with the rules, ' : ', without the rules, ') + loaded + ' of ' + document.fonts.size);
+      }, 1);
+    });
+  }
+  await page.goto(server.url, { waitUntil: 'commit' });
+  let state = await page.evaluate(read, READY);
+  count(firsts, state.isDone ? 'passes: ' + JSON.stringify(state) : 'waits, ' + (state.hasRules ? 'with the rules' : 'without the rules'));
+  while (!state.isDone) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    state = await page.evaluate(read, READY);
+  }
+  const { loaded } = await page.evaluate(read, READY);
+  count(lists, 'the wait passed ' + (state.hasRules ? 'with' : 'without') + ' the rules in the page, and the list then has ' + loaded);
+  if (SAMPLE) {
+    await page.waitForLoadState();
+    await page.waitForTimeout(300);
+    const [odd, reads] = await page.evaluate(() => [window.__odd, window.__reads]);
+    count(samples, odd.length === 0 ? 'none' : [...new Set(odd)].join('; '));
+    samples.reads = (samples.reads ?? 0) + reads;
+  }
+  await Promise.all([page.context().close(), server.close()]);
+}
+await browser.close();
+for (const [name, map] of [['first read', firsts], ['list', lists], ...(SAMPLE ? [['odd samples of ' + samples.reads, samples]] : [])])
+  for (const [key, value] of map) console.log(name + ': ' + value + ' x ' + key);
