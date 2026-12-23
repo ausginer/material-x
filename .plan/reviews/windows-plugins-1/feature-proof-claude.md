@@ -1,8 +1,41 @@
 # Feature proof of the build plugins and the macros on Windows (repo:RD-231, #976, #977, #978, #979, #995)
 
-**Verdict at `070ea8e92`: `reviewer-1` is repaired, and #995's properties 2 and 4 are proved for their witnesses.** Three findings are new: `reviewer-2` and `reviewer-3` of tier B, and `reviewer-4` of tier C. The architect has to rule on the first, together with a case that #995's property 4 refuses by its words. The unit's acceptance also waits for `verify`. The first reading, at `a41a0324f`, is [below](#the-first-reading-at-a41a0324f).
+**Verdict at `a5b9e8799`: `reviewer-2`, `reviewer-3` and `reviewer-4` are repaired, and #995's property 4 is proved for its witnesses.** One finding of tier B is new, `reviewer-5`, a rare case that the same ruling of the architect can settle. #995 owes a sentence on the later component. The unit's acceptance also waits for `verify`.
+
+## Recheck of `reviewer-2` to `reviewer-4` at `a5b9e8799`
+
+**Contract:** #995 r4, property 4, and Step 5 of the [plan](../../windows-plugins-1/windows-plugins-plan.md) at `ba80c0200`. **Scope:** these three findings, the later component, and the built files. It was read on Linux, and no Windows run was started. The [readings](checks/recheck-a5b9e8799.txt) have every case.
+
+| Finding | At `a5b9e8799` |
+| --- | --- |
+| `reviewer-2` (B), the order of the list | **Repaired.** The trait before the package's list and after it build alike in `tsdown`, `rolldown` and Vite's build, with the import kept and `instanceof` `true`. So does a list of the library's own that names the trait after the package's list. The error no longer says that no specifier of the package gives the module. |
+| `reviewer-3` (B), §2 of the text | **Repaired.** The two sentences are gone, and what §2 now says of the order, of a list that the build bundles and of a second package was run and holds. It doesn't mention the later component, as below. |
+| `reviewer-4` (C), another installed copy | **Repaired.** The new row fails in the three builds when a candidate is resolved from the trait's module. |
+
+**The built files** of material-x, core, drag and tproc are the same as `main`'s, byte for byte.
+
+**Tests and mutations.** The recipe's 529, 75 and 304 rows pass, and the changed files pass the format, lint and type checks. With the source of `51aad825b`, 9 of the 15 new rows fail. Four mutations were run in Node, both of the implementer's among them, and each fails its rows.
+
+### The later component: the architect owes a sentence
+
+**The behavior is right.** The import gives the very module, the build keeps it, and otherwise the order of two components in a file would decide.
+
+**Property 4 doesn't cover it.** It counts a specifier by which _"the component, or a module whose list it takes"_ imports a trait or a list. A later component is neither. The words can also be read of the component's whole module, but then they claim too much: an import of the trait that no list uses doesn't count, and that build fails.
+
+The sentence has to say which imports of the component's module count. §2 of the text needs the same words, because it names only _"a specifier through which its trait list is read"_. `reviewer-5` belongs to the same ruling.
+
+### New finding
+
+#### reviewer-5 (B): a base's specifier counts only when its component comes first in the file
+
+- **Current behavior.** `exports` gives the trait's module through a pattern alone. One component takes the package's list. Another component of the same file has a base class from that module, imported as `published/by/traits.js`, and a trait with a static. With the base's component first, the file builds. With it second, it fails with `trait-unresolved`.
+- **Why it is a problem.** The order of two components in a file decides whether it builds, which is what the repair of `reviewer-2` sets out to end. By property 4's words a base's import doesn't count, so the order that builds departs from the contract. What it builds is right: the import is kept, and `instanceof` is `true`.
+- **Evidence.** The [probe](probes/external-own-specifier.ts.txt), the same in the three builds. By reading: the loader records each specifier that it resolves, and a base is resolved while its component is analyzed, after every list is read. A component whose own base comes by that specifier fails too, as property 4 says.
+- **Required property.** Whether a base's specifier counts doesn't depend on the order of the components. The architect decides which of the two it is.
 
 ## Recheck of `reviewer-1` at `070ea8e92`
+
+**Verdict at `070ea8e92`: `reviewer-1` is repaired, and #995's properties 2 and 4 are proved for their witnesses.** Three findings are new: `reviewer-2` and `reviewer-3` of tier B, and `reviewer-4` of tier C. The architect has to rule on the first, together with a case that #995's property 4 refuses by its words. The unit's acceptance also waits for `verify`. The first reading, at `a41a0324f`, is [below](#the-first-reading-at-a41a0324f).
 
 **Contract:** #995 r3, properties 2 and 4, and Step 4 of the [plan](../../windows-plugins-1/windows-plugins-plan.md). **Scope:** this finding alone, the built files, and §2 and §5 of the [text for `trait-flattener-plugin.md`](../../windows-plugins-1/trait-flattener-plugin-text.md). It was read on Linux, and no Windows run was started. The [readings](checks/recheck-070ea8e92.txt) have every case.
 
