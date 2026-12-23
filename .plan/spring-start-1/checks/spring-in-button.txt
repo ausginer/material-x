@@ -1,0 +1,4 @@
+##### node spring-in-button.mjs chromium, with the Storybook of proto/carousel-1 at 98550de0a
+== chromium 158.0.8127.18, headless
+while another element scrolls: of 60 releases, 0 show the shape at rest for a frame, and 0 have a current time below 0
+without a scroll: of 60 releases, 0 show the shape at rest for a frame, and 0 have a current time below 0
