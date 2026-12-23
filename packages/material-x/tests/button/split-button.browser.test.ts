@@ -7,6 +7,7 @@ import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
 import '../../src/tooltip/tooltip.ts';
 import {
+  centreOf,
   nextFrame,
   nextPaint,
   pressFocuses,
@@ -30,6 +31,12 @@ import {
   pressEnter,
 } from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+import {
+  type Point,
+  pressAcross,
+  putInSummary,
+  recordPresses,
+} from '../support/press-across.ts';
 import { appendSizesFixture } from './split-button-sizes.ts';
 
 type Part = 'leading' | 'trailing';
@@ -122,6 +129,182 @@ describe('mx-split-button events', () => {
       }),
     );
   });
+});
+
+describe('mx-split-button press across its parts', () => {
+  type Place = Part | 'gap' | 'side';
+
+  const EVENT_TYPES = ['click', 'secondaryaction'] as const;
+
+  async function createInParent(
+    content = 'Save',
+  ): Promise<HTMLElementTagNameMap['mx-split-button']> {
+    const splitButton = createSplitButton({ secondarylabel: 'More' });
+    splitButton.innerHTML = content;
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    parent.append(splitButton);
+    await nextFrame();
+
+    return splitButton;
+  }
+
+  /** `gap` is between the two buttons, and `side` beside the trailing one. */
+  function pointAt(splitButton: HTMLElement, place: Place): Point {
+    const [lead, tail] = PARTS.map((part) =>
+      getNativeButton(splitButton, part).getBoundingClientRect(),
+    ) as [DOMRect, DOMRect];
+    const x = {
+      leading: lead.left + lead.width / 2,
+      trailing: tail.left + tail.width / 2,
+      gap: (lead.right + tail.left) / 2,
+      side: tail.right + 20,
+    }[place];
+
+    return [x, lead.top + lead.height / 2];
+  }
+
+  async function slide(splitButton: HTMLElement, from: Place, to: Place) {
+    await pressAcross(pointAt(splitButton, from), pointAt(splitButton, to));
+  }
+
+  const ACROSS = [
+    ['leading', 'trailing'],
+    ['trailing', 'leading'],
+    ['leading', 'gap'],
+    ['trailing', 'gap'],
+    ['leading', 'side'],
+    ['trailing', 'side'],
+    ['gap', 'leading'],
+    ['side', 'trailing'],
+  ] as const;
+
+  it.each(ACROSS)(
+    'should fire nothing on the split button for a press from %s to %s',
+    async (from, to) => {
+      const splitButton = await createInParent();
+      const log = recordPresses(splitButton, EVENT_TYPES);
+
+      await slide(splitButton, from, to);
+
+      expect(log.host).toEqual([]);
+    },
+  );
+
+  it.each(ACROSS)(
+    "should fire one click on the split button's parent for a press from %s to %s",
+    async (from, to) => {
+      const splitButton = await createInParent();
+      const log = recordPresses(splitButton, EVENT_TYPES);
+
+      await slide(splitButton, from, to);
+
+      expect(log.above).toEqual([splitButton.parentElement]);
+    },
+  );
+
+  it.each([
+    ['gap', 'gap'],
+    ['gap', 'side'],
+  ] as const)(
+    'should fire one click on the split button for a press from %s to %s',
+    async (from, to) => {
+      const splitButton = await createInParent();
+      const log = recordPresses(splitButton, EVENT_TYPES);
+
+      await slide(splitButton, from, to);
+
+      expect(log).toEqual({ host: ['click'], above: [splitButton] });
+    },
+  );
+
+  it("should fire one click on the split button for a press between two of the page's elements in the leading button", async () => {
+    const splitButton = await createInParent('<i>Save</i> <b>all</b>');
+    const [first, second] = splitButton.children;
+    const log = recordPresses(splitButton, EVENT_TYPES);
+
+    await pressAcross(centreOf(first!), centreOf(second!));
+
+    expect(log.host).toEqual(['click']);
+  });
+
+  it('should fire the event of each button at a press on it after a press across them', async () => {
+    const splitButton = await createInParent();
+    await slide(splitButton, 'trailing', 'leading');
+    const log = recordPresses(splitButton, EVENT_TYPES);
+
+    await slide(splitButton, 'leading', 'leading');
+    await slide(splitButton, 'trailing', 'trailing');
+
+    expect(log.host).toEqual(['click', 'secondaryaction']);
+  });
+
+  it('should fire nothing on the split button when the right button is pressed during a press from trailing to leading and released after it', async () => {
+    const splitButton = await createInParent();
+    const log = recordPresses(splitButton, EVENT_TYPES);
+    const leading = pointAt(splitButton, 'leading');
+
+    await commands.pointerPress(...pointAt(splitButton, 'trailing'));
+    await commands.pointerPress(...leading, 'right');
+    await commands.pointerRelease();
+    await commands.pointerRelease('right');
+    await nextFrame();
+
+    expect(log.host).toEqual([]);
+  });
+
+  it.each([
+    ['open', 'the page lets the click be', false],
+    ['keep closed', 'a capture listener above cancels the clicks', true],
+  ] as const)(
+    'should %s the details whose summary holds the split button when %s',
+    async (_, __, isCancelled) => {
+      const splitButton = await createInParent();
+      const details = await putInSummary(splitButton, isCancelled);
+
+      await slide(splitButton, 'trailing', 'leading');
+
+      expect(details.open).toBe(!isCancelled);
+    },
+  );
+
+  it.each([
+    ['leading', 'trailing'],
+    ['trailing', 'leading'],
+  ] as const)(
+    'should leave the focus on %s after a press from it to %s',
+    async (from, to) => {
+      const splitButton = await createInParent();
+
+      await slide(splitButton, from, to);
+
+      expect(splitButton.shadowRoot!.activeElement).toBe(
+        getMember(splitButton, from),
+      );
+    },
+  );
+
+  it.each([
+    ['leading', 'trailing'],
+    ['trailing', 'leading'],
+  ] as const)(
+    'should end the ripple of %s after a press from it to %s',
+    async (from, to) => {
+      const splitButton = await createInParent();
+      const ripple = getMember(splitButton, from).shadowRoot!.querySelector(
+        '.ripple',
+      )!;
+      const animations = () => ripple.getAnimations({ subtree: true }).length;
+
+      await commands.pointerPress(...pointAt(splitButton, from));
+      const pressed = animations();
+      await commands.pointerMove(...pointAt(splitButton, to), 4);
+      await commands.pointerRelease();
+
+      expect(pressed).toBeGreaterThan(0);
+      await expect.poll(animations, { timeout: 2000 }).toBe(0);
+    },
+  );
 });
 
 describe('mx-split-button secondarylabel', () => {
