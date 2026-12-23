@@ -1,6 +1,6 @@
 # The coordinator's helper functions as commands
 
-**Status: decided 2026-12-23 as [`repo:RD-229`](../decisions/RD-229.md), and not implemented.** `RD-229` has the required properties and the reasons. This plan has the interface, the work, the witnesses and the readings. For #986.
+**Status: decided 2026-12-23 as [`repo:RD-229`](../decisions/RD-229.md), and implemented by #998.** `RD-229` has the required properties and the reasons. This plan has the interface, the work, the witnesses and the readings. For #986.
 
 **One unit, one pull request, on this branch,** `repo/coordinator-tool-2`. The owner merges it, because it changes `.scripts/coordinator*`, `.agents/docs/` and `.claude/agents/`.
 
