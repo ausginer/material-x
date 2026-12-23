@@ -47,6 +47,10 @@
       "types": "./controllers/useFormReset.d.ts",
       "default": "./controllers/useFormReset.js"
     },
+    "./controllers/useFormStateRestore.js": {
+      "types": "./controllers/useFormStateRestore.d.ts",
+      "default": "./controllers/useFormStateRestore.js"
+    },
     "./controllers/useIntersectionObserver.js": {
       "types": "./controllers/useIntersectionObserver.d.ts",
       "default": "./controllers/useIntersectionObserver.js"

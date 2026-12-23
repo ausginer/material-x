@@ -1,6 +1,5 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import {
   ControlledElement,
   internals,
@@ -11,9 +10,9 @@ import type {
   Disableable,
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
-import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
 import menuItemTemplate from './menu-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
 import { menuItemLabels, readLabel } from './utils.ts';
@@ -75,12 +74,7 @@ export default class MenuItem extends MenuItemConstructor {
       }),
     });
 
-    // The consumer's `tabindex` stands.
-    const claims = new AttributeClaimer(this);
-
-    useConnected(this, () => {
-      claims.set({ tabindex: '-1' });
-    });
+    useDefaultAttributes(this, { tabindex: '-1' });
 
     // A disabled item's `click` stops at the item: a capturing listener at the
     // target runs before every bubbling one.
