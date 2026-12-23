@@ -1,7 +1,13 @@
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { build, createServer, type InlineConfig, type Logger } from 'vite';
+import {
+  build,
+  createServer,
+  type InlineConfig,
+  type Logger,
+  type ViteDevServer,
+} from 'vite';
 import { afterEach, describe, expect, it } from 'vitest';
 import { viteTraitsPlugin } from '../src/plugin.ts';
 import { FIXTURES, transform } from './helpers.ts';
@@ -163,9 +169,30 @@ type Served = Readonly<{
 }>;
 
 /**
+ * Waits until the optimizer of `server` has written its cache.
+ * `server.close()` cancels a run of the optimizer and doesn't wait for the
+ * files that the run is still writing, so they can appear in a project while
+ * the project is removed.
+ */
+async function optimized({ environments }: ViteDevServer): Promise<void> {
+  const optimizer = environments.client.depsOptimizer;
+  await optimizer?.scanProcessing;
+  const processing = (): ReadonlyArray<Promise<void>> =>
+    Object.values(optimizer?.metadata.discovered ?? {}).flatMap(
+      (entry) => entry.processing ?? [],
+    );
+  // A run can find entries that the next run writes.
+  while (processing().length > 0) {
+    // oxlint-disable-next-line no-await-in-loop
+    await Promise.all(processing());
+  }
+}
+
+/**
  * Starts a dev server on `dir` and asks for `paths` in turn, as a page does,
- * and then for the optimizer's copies that the last one imports. The optimizer
- * has written its cache by then, so the next server on `dir` starts with it.
+ * and then for the optimizer's copies that the last one imports. The server
+ * closes once the optimizer has written its cache, so the next server on `dir`
+ * starts with it.
  */
 async function serve(
   dir: string,
@@ -225,6 +252,7 @@ async function serve(
       // oxlint-disable-next-line no-await-in-loop
       code = await (await ask(paths.at(-1)!)).text();
     }
+    await optimized(server);
 
     return {
       statuses,
@@ -622,25 +650,31 @@ describe("a trait that a pre-bundled package's tuple alias lists", () => {
     ]);
   });
 
-  it('should be served from its own file when it is of a package that the optimizer excludes', async () => {
-    const dir = await project(OVER_PACKAGE_LIST, {
-      ...installed({
-        'index.js': 'export {};\n',
-        'index.d.ts':
-          "import type { List as Listed } from 'dep';\nexport type List = readonly [...Listed];\n",
-      }),
-      ...packageAt('node_modules/dep', await listing()),
-    });
-    const { statuses, code, entries } = await serve(dir, PAGE, {
-      optimizeDeps: { exclude: ['dep'] },
-    });
+  it.each<readonly [string, string]>([
+    ['its name', 'dep'],
+    ['a subpath', 'dep/sub'],
+  ])(
+    'should be served from its own file when it is of a package that the optimizer excludes, imported by %s',
+    async (_, specifier) => {
+      const dir = await project(OVER_PACKAGE_LIST, {
+        ...installed({
+          'index.js': 'export {};\n',
+          'index.d.ts': `import type { List as Listed } from '${specifier}';\nexport type List = readonly [...Listed];\n`,
+        }),
+        ...packageAt('node_modules/dep', await listing(), {
+          '.': INDEX,
+          './sub': INDEX,
+        }),
+      });
+      const { statuses, code, entries } = await serve(dir, PAGE, {
+        optimizeDeps: { exclude: ['dep'] },
+      });
 
-    expect([statuses, traitPaths(code), entries.map(({ id }) => id)]).toEqual([
-      [200, 200, 200],
-      ['/node_modules/dep/named.js'],
-      ['pkg'],
-    ]);
-  });
+      expect([statuses, traitPaths(code), entries.map(({ id }) => id)]).toEqual(
+        [[200, 200, 200], ['/node_modules/dep/named.js'], ['pkg']],
+      );
+    },
+  );
 });
 
 describe('a linked package that the optimizer includes', () => {
