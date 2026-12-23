@@ -1,0 +1,54 @@
+# Readings at b12929e29, in a separate worktree. 2026-12-23, Vite 8.4.0-beta.1, Vitest 5.1.0, 12 threads.
+# Other sessions' runs shared the machine: the load average was 9 to 35.
+
+## tests/optimizer.node.test.ts under load, its own vitest run each time, six at once
+the file of e6123f3cc: 12 of 240 runs fail, one row in each
+  8  ENOTEMPTY: 5 "should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts",
+                3 "should place an error about a refused value in the package's own file"
+  3  Port ... is already in use, in three other rows
+  1  "should link a trait that the package's tuple alias lists and its exports doesn't name to the instance
+     that the package has", cacheDir outside node_modules: expected [Function Named] to be [Function Named]
+  projects left in tests/fixtures: 20, with nothing but deps_temp_<hash>/pkg.js and pkg.js.map
+the file of b12929e29: 1 of 240 runs fails
+  1  Port 42013 is already in use, "should serve a component with the package's trait on the first start"
+  projects left: 0
+
+## the file of b12929e29, with a listing of deps_temp_* when close() has resolved and 250 ms later
+60 runs, six at once. 1 fails: Port 37609 is already in use.
+  a file or directory that appears after close(): none, in any row
+  4 of the closes still had a deps_temp_* directory, which was gone 250 ms later
+  an entry still being processed when the wait starts: the two refusal rows with both cacheDirs, 239 of 240,
+  and the two rows on an excluded package, 120 of 120. No other row. The longest wait: 96 ms.
+
+## the wait when the optimizer can't settle, one project each, the requests of the row on a refused value
+the package has a syntax error:             the row times out, and Vitest prints the optimizer's PARSE_ERROR
+the package imports a file that is missing: the row times out, and Vitest prints UNRESOLVED_IMPORT
+the package imports a package that is missing, a page asked only for its HTML, a component that doesn't parse,
+noDiscovery with include: the wait ends
+
+## probes/one-instance.ts.txt: rounds in which the two copies give two classes
+                                             rounds   two classes
+the file of b12929e29, six at once             1920   6, and 6 when repeated
+the file of e6123f3cc, six at once             1920   10
+b12929e29, imported in turn, six at once       1920   0
+b12929e29, default cacheDir, six at once       1920   0
+b12929e29, one run at a time                   1920   3
+b12929e29, beside the plugin's whole suite     2000   4 (25 runs of the suite)
+the 16 projects saved from the first run of line one and from line two, imported together in plain Node: one class in 16 of 16
+In the one that was read, pkg.js is `export { Named } from "./mxflat_..._named__js.js"`, the trait's own copy.
+
+## mutations, against the 31 rows
+none                                          0 fail
+exclude: only the whole name (reviewer-7)     1  the row on a subpath
+no check of exclude                           2  both rows on an excluded package
+no new entry                                  7
+a new entry under noDiscovery too             1
+no lookup of an existing entry                3
+a bundled file's import isn't tracked         8
+the copy itself is read                       26, 26, 25, 26
+the path test in place of the optimizer's     1
+no null guard                                 2
+the source of be900149d                       28 in 6 of 6 runs
+
+## the unmutated head
+the plugin's suite: 14 files, 401 tests pass. oxfmt, oxlint, eslint on the test file and the plugin's typecheck: clean.

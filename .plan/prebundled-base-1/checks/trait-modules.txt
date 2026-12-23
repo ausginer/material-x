@@ -1,0 +1,849 @@
+# The architect's readings for reviewer-3, reviewer-1, reviewer-2 and reviewer-4 of #988, 2026-12-23.
+# Vite 8.4.0-beta.1, Playwright's Chromium. [main] is the plugin's source at c0c661a77, [head] at dafb56ebb.
+# [proto] is [head] with probes/optimizer-entry.diff.txt: a provisional form that shows the properties hold together, not the code to write.
+# The cases are in probes/trait-modules.ts.txt (A, E, N, T, X), which extends the review's probes/aliases.ts.txt,
+# and in the review's probes/linked.ts.txt (B, D, G, H, L). Both need the review's probes/lib.ts.txt beside them.
+# "loads" counts the page's load events: 1 is the first load, 2 is one reload.
+# A log line "page reload <slot b>/…/composition.js" is Vite's answer to a file of the linked @ydinjs/core that changed on disk
+# during the run. It isn't the optimizer's reload.
+
+### T1 to T7 and X7 on main, head and proto, then A, E, N and X1 to X6 on proto, then the linked and strict cases on proto, 3 rounds.
+# The mxflat/… names are the entries that the prototype registers.
+## T1 types elsewhere, flat types and default [main]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+## T2 types elsewhere, types and import [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+## T3 types elsewhere, nested in import [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+## T4 types elsewhere, the exports sugar [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+## T5 types elsewhere, wildcard [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/index
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg_index.js:4:2
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/index
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg_index.js:4:2
+## T6 types elsewhere, no exports, main and types [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+## T7 an array target [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+## X7 two versions of the package that holds the trait [main]
+  build ok {"nested":2,"own":1}
+  dev first: undefined loads 1 errors ["500 /component.ts","500 /other.ts"] | deps dep pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: Internal server error: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts","500 /other.ts"] | deps dep pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: Internal server error: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+## T1 types elsewhere, flat types and default [head]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## T2 types elsewhere, types and import [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T3 types elsewhere, nested in import [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T4 types elsewhere, the exports sugar [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T5 types elsewhere, wildcard [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/index
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/index
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T6 types elsewhere, no exports, main and types [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T7 an array target [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## X7 two versions of the package that holds the trait [head]
+  build ok {"nested":2,"own":1}
+  dev first: {"nested":1,"own":1} loads 1 errors [] | deps dep dep/named.js pkg
+     log: dependencies optimized: dep, dep/named.js, pkg
+  dev next: {"nested":1,"own":1} loads 1 errors [] | deps dep dep/named.js pkg
+## T1 types elsewhere, flat types and default [proto]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## T2 types elsewhere, types and import [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T3 types elsewhere, nested in import [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T4 types elsewhere, the exports sugar [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T5 types elsewhere, wildcard [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/index
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/index
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T6 types elsewhere, no exports, main and types [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## T7 an array target [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/dist/index.js:3:3
+## X7 two versions of the package that holds the trait [proto]
+  build ok {"nested":2,"own":1}
+  dev first: {"nested":2,"own":1} loads 1 errors [] | deps dep mxflat/node_modules/dep/named.js mxflat/node_modules/pkg/node_modules/dep/named.js pkg composition-D6zrIROX
+     log: dependencies optimized: dep, mxflat/node_modules/dep/named.js, mxflat/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"nested":2,"own":1} loads 1 errors [] | deps dep mxflat/node_modules/dep/named.js mxflat/node_modules/pkg/node_modules/dep/named.js pkg composition-D6zrIROX
+## A1 unexported, index re-exports all of it (export *) [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat/node_modules/pkg/named.js pkg named-Dc7IhxGP
+     log: dependency optimized: mxflat/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg named-Dc7IhxGP
+## A2 unexported, index re-exports the class by name [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg named-z0QOYEcM
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg named-z0QOYEcM
+## A3 unexported, no runtime entry reaches it [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## E1 exports null for a subpath, base in the package [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+## E2 exports nested conditions [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## E3 exports import/require strings [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## E4 exports wildcard onto dist [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/dist/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/dist/named.js pkg
+## E5 exports wildcard identity [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## E6 no exports field (main) [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## N1 null subpath after the entry, base in the entry [proto]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E7 null subpath, alias [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+## X1 as E4, the page imports the trait by its exported subpath [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [proto]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## X4 as A1, the component imported on a click [proto]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps mxflat/node_modules/pkg/named.js pkg named-D3DdK573
+     log: dependency optimized: mxflat/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/pkg/named.js pkg named-D3DdK573
+## X5 as A1, noDiscovery with include [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## X6 as A1, cacheDir outside node_modules [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat/node_modules/pkg/named.js pkg named-CM_GfkIT
+     log: dependency optimized: mxflat/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg named-CM_GfkIT
+## G1 a copied member uses a module that the package does not export [proto]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat/linked/named.js pkg named-BgNdZJPT
+     log: dependency optimized: mxflat/linked/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/linked/named.js pkg named-BgNdZJPT
+## L4 as L1, the component imports the trait itself [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-Sa_Nyf6y
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-Sa_Nyf6y
+## L3 linked, no include, alias [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/.store/dep@1/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [proto]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+## G1 a copied member uses a module that the package does not export [proto]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/linked/named.js pkg named-CddtwYZ6
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/linked/named.js pkg named-CddtwYZ6
+## L4 as L1, the component imports the trait itself [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-5L2NuXpk
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-5L2NuXpk
+## L3 linked, no include, alias [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/dep/named.js pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 2 errors [] | deps pkg
+     log: page reload <slot b>/packages/core/traits/composition.js
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [proto]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+## G1 a copied member uses a module that the package does not export [proto]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+     log: dependencies optimized: pkg/helper.js, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/linked/named.js pkg named-CeymdK9q
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat/linked/named.js pkg named-CeymdK9q
+## L4 as L1, the component imports the trait itself [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-BMJEGogD
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-BMJEGogD
+## L3 linked, no include, alias [proto]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/dep/named.js pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [proto]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [proto]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [proto]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+
+### T8, T9 and X8 on main, head and proto
+## T8 as T2, the .d.ts declares a tuple and the .js has an array [main]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## T9 as T8, with types and default [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## X8 as X7, the alias lists the trait by its specifier [main]
+  build ok {"nested":2}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## T8 as T2, the .d.ts declares a tuple and the .js has an array [head]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## T9 as T8, with types and default [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/types/index.d.ts:2:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/types/index.d.ts:2:3
+## X8 as X7, the alias lists the trait by its specifier [head]
+  build ok {"nested":2}
+  dev first: {"nested":2} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"nested":1} loads 1 errors [] | deps dep/named.js pkg
+## T8 as T2, the .d.ts declares a tuple and the .js has an array [proto]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## T9 as T8, with types and default [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/types/index.d.ts:2:3
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/types/index.d.ts:2:3
+## X8 as X7, the alias lists the trait by its specifier [proto]
+  build ok {"nested":2}
+  dev first: {"nested":2} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"nested":2} loads 1 errors [] | deps dep/named.js pkg
+
+### X7 and X8 again, with the merged static read: each version's trait has the static ['v<version>']
+## X8 as X7, the alias lists the trait by its specifier [main]
+  build ok {"nested":2,"names":["v1"]}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## X7 two versions of the package that holds the trait [main]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]}
+  dev first: undefined loads 1 errors ["500 /component.ts","500 /other.ts"] | deps dep pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: Internal server error: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+     log: dependencies optimized: dep, pkg
+  dev next: undefined loads 1 errors ["500 /component.ts","500 /other.ts"] | deps dep pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: Internal server error: trait-flattener (trait-list): DepList isn't a tuple alias that can be read
+## X8 as X7, the alias lists the trait by its specifier [head]
+  build ok {"nested":2,"names":["v1"]}
+  dev first: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+     log: dependencies optimized: dep/named.js, pkg
+  dev next: {"nested":1,"names":["v1"]} loads 2 errors [] | deps dep/named.js pkg
+     log: page reload <slot b>/packages/core/traits/composition.js
+## X7 two versions of the package that holds the trait [head]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]}
+  dev first: {"nested":1,"names":["v1"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep dep/named.js pkg
+  dev next: {"nested":1,"names":["v1"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep dep/named.js pkg
+## X8 as X7, the alias lists the trait by its specifier [proto]
+  build ok {"nested":2,"names":["v1"]}
+  dev first: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+     log: dependencies optimized: dep/named.js, pkg
+  dev next: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+## X7 two versions of the package that holds the trait [proto]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]}
+  dev first: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat/node_modules/dep/named.js mxflat/node_modules/pkg/node_modules/dep/named.js pkg composition-D6zrIROX
+     log: dependencies optimized: dep, mxflat/node_modules/dep/named.js, mxflat/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat/node_modules/dep/named.js mxflat/node_modules/pkg/node_modules/dep/named.js pkg composition-D6zrIROX
+## E1 exports null for a subpath, base in the package [proto]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+## X3 the exported subpath named.js is another file [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat/node_modules/pkg/named.js pkg
+## X5 as A1, noDiscovery with include [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+
+### X11 and X12 on main, head and proto
+## X11 a trait of the package calls a function of its dependency, two versions [main]
+  build ok {"copied":"v1"}
+  dev first: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg.js?v=…' does not provide an export named '__mxflat_help_92005ecf'"] | deps pkg
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg.js?v=…' does not provide an export named '__mxflat_help_92005ecf'
+  dev next: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg.js?v=…' does not provide an export named '__mxflat_help_92005ecf'"] | deps pkg
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg.js?v=…' does not provide an export named '__mxflat_help_92005ecf'
+## X12 as X11, strict layout, one version [main]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg.js?v=…' does not provide an export named '__mxflat_help_92005ecf'"] | deps pkg
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg.js?v=…' does not provide an export named '__mxflat_help_92005ecf'
+## X11 a trait of the package calls a function of its dependency, two versions [head]
+  build ok {"copied":"v1"}
+  dev first: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+     log: dependency optimized: dep
+  dev next: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+## X12 as X11, strict layout, one version [head]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen/component.ts". Does the file exist?
+## X11 a trait of the package calls a function of its dependency, two versions [proto]
+  build ok {"copied":"v1"}
+  dev first: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+     log: dependency optimized: dep
+  dev next: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+## X12 as X11, strict layout, one version [proto]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen/component.ts". Does the file exist?
+
+### The first form of the prototype, whose entries are named by the package and not by the file: 3 rounds, then X on head
+### round 1
+## A1 unexported, index re-exports all of it (export *) [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-Ck9G3vPx
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-Ck9G3vPx
+## A2 unexported, index re-exports the class by name [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-BWUB4T4A
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-BWUB4T4A
+## A3 unexported, no runtime entry reaches it [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E2 exports nested conditions [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E3 exports import/require strings [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E4 exports wildcard onto dist [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/dist/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/dist/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/dist/named.js
+## E5 exports wildcard identity [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E6 no exports field (main) [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## X1 as E4, the page imports the trait by its exported subpath [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [proto]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## X4 as A1, the component imported on a click [proto]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps pkg pkg/__mxflat__/named.js named-CxO2GfGo
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/__mxflat__/named.js named-CxO2GfGo
+## X5 as A1, noDiscovery with include [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Vite Internal Error: registerMissingImport is not supported in dev client
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Vite Internal Error: registerMissingImport is not supported in dev client
+## X6 as A1, cacheDir outside node_modules [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-Dkx4fJ3W
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-Dkx4fJ3W
+### round 2
+## A1 unexported, index re-exports all of it (export *) [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-9zCdQcVR
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-9zCdQcVR
+## A2 unexported, index re-exports the class by name [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-D_ELyNd6
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-D_ELyNd6
+## A3 unexported, no runtime entry reaches it [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E2 exports nested conditions [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E3 exports import/require strings [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E4 exports wildcard onto dist [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/dist/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/dist/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/dist/named.js
+## E5 exports wildcard identity [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E6 no exports field (main) [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## X1 as E4, the page imports the trait by its exported subpath [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [proto]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## X4 as A1, the component imported on a click [proto]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps pkg pkg/__mxflat__/named.js named-C904XzuL
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/__mxflat__/named.js named-C904XzuL
+## X5 as A1, noDiscovery with include [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Vite Internal Error: registerMissingImport is not supported in dev client
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Vite Internal Error: registerMissingImport is not supported in dev client
+## X6 as A1, cacheDir outside node_modules [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-BHRNP_Pu
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-BHRNP_Pu
+### round 3
+## A1 unexported, index re-exports all of it (export *) [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-B8_0llCC
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-B8_0llCC
+## A2 unexported, index re-exports the class by name [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/__mxflat__/named.js named-HbMqyPXU
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-HbMqyPXU
+## A3 unexported, no runtime entry reaches it [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E2 exports nested conditions [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E3 exports import/require strings [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E4 exports wildcard onto dist [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/dist/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/dist/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/dist/named.js
+## E5 exports wildcard identity [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+     log: dependencies optimized: pkg, pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## E6 no exports field (main) [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## X1 as E4, the page imports the trait by its exported subpath [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [proto]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [proto]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js
+## X4 as A1, the component imported on a click [proto]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps pkg pkg/__mxflat__/named.js named-V_cL_pr-
+     log: dependency optimized: pkg/__mxflat__/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/__mxflat__/named.js named-V_cL_pr-
+## X5 as A1, noDiscovery with include [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Vite Internal Error: registerMissingImport is not supported in dev client
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Vite Internal Error: registerMissingImport is not supported in dev client
+## X6 as A1, cacheDir outside node_modules [proto]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-98Do7THL
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/__mxflat__/named.js named-98Do7THL
+### head X
+## X1 as E4, the page imports the trait by its exported subpath [head]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg pkg/named
+     log: Internal server error: Failed to resolve import "pkg/dist/named.js" from "gen/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg pkg/named
+     log: Internal server error: Failed to resolve import "pkg/dist/named.js" from "gen/component.ts". Does the file exist?
+## X2 as E4, the page imports it on a click [head]
+  build ok {"inst":true}
+  dev first: undefined loads 1 after click: reloads 0, page state "kept" errors ["500 /component.ts"] | deps pkg pkg/named
+     log: Internal server error: Failed to resolve import "pkg/dist/named.js" from "gen/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 after click: reloads 0, page state "kept" errors ["500 /component.ts"] | deps pkg pkg/named
+     log: Internal server error: Failed to resolve import "pkg/dist/named.js" from "gen/component.ts". Does the file exist?
+## X3 the exported subpath named.js is another file [head]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=…' does not provide an export named '$named'"] | deps pkg pkg/named.js
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=…' does not provide an export named '$named'
+     log: dependencies optimized: pkg, pkg/named.js
+  dev next: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=…' does not provide an export named '$named'"] | deps pkg pkg/named.js
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=…' does not provide an export named '$named'
+## X4 as A1, the component imported on a click [head]
+  build ok {"inst":true}
+  dev first: "idle" loads 1 after click: reloads 0, page state "kept" errors ["500 /component.ts","Failed to fetch dynamically imported module: http://127.0.0.1:33633/component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:33633/component.ts
+  dev next: "idle" loads 1 after click: reloads 0, page state "kept" errors ["500 /component.ts","Failed to fetch dynamically imported module: http://127.0.0.1:43001/component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:43001/component.ts
+## X5 as A1, noDiscovery with include [head]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## X6 as A1, cacheDir outside node_modules [head]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+
+### The unit's tests with the prototype in place of src/plugin.ts: vitest run -c vitest.config.ts
+388 rows: 386 pass and 2 fail. Both are "should link a trait that the package's own tuple alias lists to the copy", with each cacheDir.
+They expect the copy's name, deps/pkg_named.js, and the prototype names it deps/mxflat_node___modules_pkg_named__js.js.
+
+### probes/declaration-forms.ts.txt: TypeScript's reading of the same package forms. An error at line 3, the control, means that the declarations were found
+T1 types, default: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+T2 types, import: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+T3 nested in import: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+T4 exports sugar: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+T5 wildcard: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+T6 main and types: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+T7 array: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.
+E1 null first: a.ts(3,14): error TS2322: Type 'readonly string[]' is not assignable to type 'number'.

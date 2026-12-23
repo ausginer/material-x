@@ -12,7 +12,7 @@ import {
   type PluginContext,
   type TransformPluginContext,
 } from 'rolldown';
-import type { Plugin } from 'vite';
+import type { createIdResolver, Environment, Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
 import {
   baseStaticKind,
@@ -138,9 +138,29 @@ function emit(
       };
 }
 
-function isCandidate(id: string): boolean {
-  return CANDIDATE.test(id) && !id.includes('/node_modules/.vite/');
+/**
+ * The dependency optimizer of the environment that transforms the module, on
+ * Vite's dev server. It alone knows which files are its own: `cacheDir` moves
+ * them. A context of another host has no environment.
+ */
+function optimizerOf({ environment }: Readonly<{ environment?: Environment }>) {
+  return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
 }
+
+/**
+ * Whether the plugin transforms module `id`. The optimizer's own modules
+ * bundle packages' built code, and the dev server serves them as the optimizer
+ * wrote them.
+ */
+function isCandidate(
+  context: Readonly<{ environment?: Environment }>,
+  id: string,
+): boolean {
+  return CANDIDATE.test(id) && !optimizerOf(context)?.isOptimizedDepFile(id);
+}
+
+/** Vite's own resolver, as {@link createIdResolver} gives it. */
+type IdResolver = ReturnType<typeof createIdResolver>;
 
 /** The edits that lower a module's layer (b), or `null` when it has none. */
 function lowering(id: string, code: string): RolldownMagicString | null {
@@ -350,7 +370,14 @@ function loweredForReader(
 }
 
 /**
- * A loader through the host's resolver, and Node's for `@ydinjs/*` packages.
+ * A loader through the host's resolver, and Node's for `@ydinjs/*` packages. On
+ * Vite's dev server, an import that resolves to the dependency optimizer's copy
+ * of a package gives the package's own file, as in a build. An import in such a
+ * file gives the file that the optimizer bundles for it, through
+ * `resolveBundled`: the host would answer it from the project's entries, whose
+ * package can be of another version, and would register what it doesn't have,
+ * which reloads the page.
+ *
  * It reads a module for its code with the build's macros expanded, when the
  * build has `@ydinjs/macros`'s expansion, in `context`, so the component that
  * `context` transforms watches the macro modules that the expansion uses. It
@@ -362,18 +389,52 @@ function loweredForReader(
 function hostLoader(
   context: PluginContext,
   macros: MacrosApi | undefined,
+  resolveBundled: IdResolver | undefined,
 ): ModuleLoader &
   Readonly<{ place(file: string, pos: number): Promise<string> }> {
   // The expansions that the loader read, by module.
   const expansions = new Map<string, Expansion>();
+  const optimizer = optimizerOf(context);
+  // The package files that the dev server serves from the optimizer's copies.
+  const bundled = new Set<string>();
 
   return {
     resolve: async (specifier, importer) => {
+      // A copy imports a package that `exclude` names through the host.
+      if (
+        bundled.has(importer) &&
+        !optimizer!.options.exclude?.some(
+          (name) => specifier === name || specifier.startsWith(`${name}/`),
+        )
+      ) {
+        const source = (
+          await resolveBundled!(context.environment, specifier, importer)
+        )?.split('?', 1)[0];
+        if (!source?.startsWith('/')) {
+          return null;
+        }
+        bundled.add(source);
+
+        return source;
+      }
       const resolved = await context.resolve(specifier, importer, {
         skipSelf: true,
       });
       if (resolved && !resolved.external) {
         const onDisk = resolved.id.split('?', 1)[0]!;
+        if (optimizer?.isOptimizedDepFile(onDisk)) {
+          // The copy has no `.d.ts` and may not be written yet. Its code is the
+          // file that it bundles, which its entry names.
+          const source = optimizer.metadata.depInfoList.find(
+            ({ file, src }) => file === onDisk && src,
+          )?.src;
+          if (!source) {
+            return null;
+          }
+          bundled.add(source);
+
+          return source;
+        }
         if (onDisk.startsWith('/')) {
           return onDisk;
         }
@@ -402,6 +463,28 @@ function hostLoader(
     },
     loadDeclared: async (id) =>
       loweredForReader(id, await readFile(id, 'utf8')),
+    // An entry of the optimizer is a specifier of its copy. A module that has none
+    // gets one for its file, whether or not its package exports it, and the
+    // optimizer then shares the module between that entry's copy and the others.
+    bundledSpecifier: (id) => {
+      if (!optimizer || !bundled.has(id)) {
+        return null;
+      }
+      // The first start's scan has added the entries that the project imports:
+      // the host waits for it before it gives a copy.
+      const known = optimizer.metadata.depInfoList.find(
+        ({ src }) => src === id,
+      );
+      if (known) {
+        return known.id;
+      }
+
+      // Without discovery the optimizer takes no entry, and the module is served
+      // from its own file.
+      return optimizer.options.noDiscovery
+        ? null
+        : optimizer.registerMissingImport(`mxflat${id}`, id).id;
+    },
     /**
      * Offset `pos` of the text that the loader read from module `file`, as
      * `file:line:column` of the file as written, each from 1, as an editor
@@ -577,6 +660,10 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   let kind: BuildKind = 'library';
   // The expansion of `@ydinjs/macros`, when the build has it.
   let macros: MacrosApi | undefined;
+  // Resolves an import as the dev server's dependency optimizer does when it
+  // bundles a package: with Vite's alias and resolver, without the project's
+  // plugins, and without a registration.
+  let resolveBundled: IdResolver | undefined;
 
   const report = (
     context: TransformPluginContext,
@@ -599,7 +686,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
         kind === 'serve' ||
         id.includes('?') ||
         !id.startsWith('/') ||
-        !isCandidate(id)
+        !CANDIDATE.test(id)
       ) {
         return null;
       }
@@ -632,18 +719,24 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
 
       return null;
     },
-    configResolved(config) {
+    async configResolved(config) {
       macros = macrosApi(config.plugins) ?? macros;
 
       if (config.command === 'serve') {
         kind = 'serve';
+        // Loaded here alone, so a build with tsdown doesn't load Vite.
+        const vite = await import('vite');
+        resolveBundled = vite.createIdResolver(config, {
+          asSrc: false,
+          scan: true,
+        });
       } else {
         kind = config.build.lib ? 'library' : 'application';
       }
     },
     transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
-      if (!isCandidate(cleanId) || !code.includes('attribute')) {
+      if (!isCandidate(this, cleanId) || !code.includes('attribute')) {
         return null;
       }
       try {
@@ -669,7 +762,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     },
     async transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
-      if (!isCandidate(cleanId)) {
+      if (!isCandidate(this, cleanId)) {
         return null;
       }
       if (
@@ -680,7 +773,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       ) {
         return null;
       }
-      const loader = hostLoader(this, macros);
+      const loader = hostLoader(this, macros, resolveBundled);
       try {
         const result = await flattenModule(
           code,

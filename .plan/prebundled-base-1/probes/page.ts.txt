@@ -1,0 +1,36 @@
+
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { chromium } from 'playwright';
+import { rolldown } from 'rolldown';
+import { createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+// A page in Chromium on the dev server's first and next start: the base and the
+// traits are in packages under node_modules, one trait through a tuple alias.
+const COMP='@ydinjs/core/traits/composition.js';
+const dir=await mkdtemp(join(import.meta.dirname,'gen-'));
+const put=async(p:string,t:string)=>{await mkdir(dirname(join(dir,p)),{recursive:true});await writeFile(join(dir,p),t)};
+const trait=(n:string)=>"import { bound, trait } from '"+COMP+"';\n@trait\nexport class "+n+" extends bound<object>() {\n  static readonly names: readonly string[] = ['"+n+"'];\n  hi"+n+"(){return 1}\n}\n";
+const types=(n:string)=>"export declare class "+n+" {\n  static readonly names: readonly string[];\n  hi"+n+"(): number;\n}\n";
+const built=async(n:string)=>{await put(n+'.ts',trait(n));const b=await rolldown({input:join(dir,n+'.ts'),external:[/^@ydinjs/u],plugins:viteTraitsPlugin()});return (await b.generate({format:'es'})).output[0].code};
+try{
+ await put('package.json','{"name":"x","type":"module"}');
+ await put('index.html','<!doctype html><script type="module" src="/main.ts"></script>');
+ await put('node_modules/pkg/package.json',JSON.stringify({name:'pkg',version:'1.0.0',type:'module',exports:{'.':{types:'./index.d.ts',default:'./index.js'},'./named':{types:'./named.d.ts',default:'./named.js'},'./listed.js':{types:'./listed.d.ts',default:'./listed.js'}}}));
+ await put('node_modules/pkg/index.js',"export class Base {\n  static names = ['base'];\n}\n");
+ await put('node_modules/pkg/index.d.ts',"import type { Listed } from './listed.js';\nexport declare class Base {\n  static readonly names: readonly string[];\n}\nexport type List = readonly [typeof Listed];\n");
+ await put('node_modules/pkg/named.js',await built('Named'));await put('node_modules/pkg/named.d.ts',types('Named'));
+ await put('node_modules/pkg/listed.js',await built('Listed'));await put('node_modules/pkg/listed.d.ts',types('Listed'));
+ await put('component.ts',"import { compose, type Composed } from '"+COMP+"';\nimport { Base, type List } from 'pkg';\nimport { Named } from 'pkg/named';\nconst B: Composed<typeof Base, [typeof Named, ...List]> = compose(Base);\nexport class C extends B {}\n");
+ await put('main.ts',"import { C } from './component.ts';\nimport { Base } from 'pkg';\nimport { Named } from 'pkg/named';\nimport { Listed } from 'pkg/listed.js';\nconst c = new C();\n(globalThis as any).result = { extendsBase: Object.getPrototypeOf(C) === Base, named: c instanceof Named, listed: c instanceof Listed, names: C.names, calls: (c as any).hiNamed() + (c as any).hiListed() };\n");
+ const browser=await chromium.launch();
+ for(const cacheDir of ['node_modules/.vite','.cache/vite'])for(const start of ['first','next']){
+  const s=await createServer({root:dir,configFile:false,logLevel:'silent',plugins:viteTraitsPlugin(),cacheDir:join(dir,cacheDir),server:{host:'127.0.0.1',port:0}});await s.listen();
+  const page=await browser.newPage();const errors:string[]=[];let loads=0;page.on('pageerror',e=>errors.push(e.message));page.on('load',()=>{loads+=1});page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url())});
+  await page.goto(s.resolvedUrls!.local[0]!);await page.waitForTimeout(2500);
+  console.log(cacheDir,start,'start:',JSON.stringify(await page.evaluate('globalThis.result')),'loads',loads,'errors',JSON.stringify(errors));
+  await page.close();await s.close();
+ }
+ await browser.close();
+}finally{await rm(dir,{recursive:true,force:true})}
+process.exit(0);
