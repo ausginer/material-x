@@ -1,0 +1,125 @@
+# The rows and the mutations of #1007 r1, the implementer, 2026-12-23, in slot h, one engine at a time.
+# Playwright's Chromium, Firefox and WebKit. "good" ran rich-tooltip and tooltip-description.browser.test.ts, each other run rich-tooltip alone.
+# good: no mutation. base: useTooltipBehavior.ts as at 87e4dad69. base991: as at 9f932ee32.
+# staysOnFormer: the observer stays on a former anchor. takenAlwaysEnds: a record that `describe` takes always ends the ownership.
+# callbackAlwaysEnds: a record that the callback gets always ends it. callbackNeverEnds: the callback doesn't compare.
+# noLength, noElements: the comparison without the lengths, or without the elements. noTakeBefore: `describe` takes no records before it writes.
+# firstOnly: only the first anchor is observed. keepWritten: a new anchor inherits the former one's ownership. noClear: an anchor that leaves isn't cleared.
+# noTakeAfter: `describe` doesn't take the record of its own write. It then runs without end, so the mutation stops the observer after 200 runs and throws.
+
+#### good chromium (exit 0)
+Tests 137 passed (137)
+#### base chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 3 failed | 86 passed (89)
+#### staysOnFormer chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:789 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+Tests 1 failed | 88 passed (89)
+#### takenAlwaysEnds chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 1 failed | 88 passed (89)
+#### base991 chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:681 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:690 > mx-tooltip describes its anchor (T19) > should set the list to a text that the page adds after it removed the first
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:712 > mx-tooltip describes its anchor (T19) > should set a second tooltip's list on an anchor that leaves the document and enters it
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:789 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 8 failed | 81 passed (89)
+#### noLength chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:582 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:736 > mx-tooltip describes its anchor (T19) > should keep the page's empty ariaDescribedByElements when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:832 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:852 > mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+Tests 4 failed | 85 passed (89)
+#### noElements chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:569 > mx-tooltip describes its anchor (T19) > should keep the page's ariaDescribedByElements set after, when the text changes
+Tests 1 failed | 88 passed (89)
+#### callbackAlwaysEnds chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+Tests 2 failed | 87 passed (89)
+#### callbackNeverEnds chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:569 > mx-tooltip describes its anchor (T19) > should keep the page's ariaDescribedByElements set after, when the text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:582 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:736 > mx-tooltip describes its anchor (T19) > should keep the page's empty ariaDescribedByElements when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:852 > mx-tooltip describes its anchor (T19) > should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+Tests 4 failed | 85 passed (89)
+#### noTakeBefore chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:832 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+Tests 1 failed | 88 passed (89)
+#### firstOnly chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:817 > mx-tooltip describes its anchor (T19) > should set the list again on an anchor that replaced the first when it loses the page's description
+Tests 1 failed | 88 passed (89)
+#### keepWritten chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:842 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby on an anchor that replaces the first
+Tests 1 failed | 88 passed (89)
+#### noClear chromium (exit 1)
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:593 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:701 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the document and returns outside the tooltip
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:712 > mx-tooltip describes its anchor (T19) > should set a second tooltip's list on an anchor that leaves the document and enters it
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:726 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves in one task with the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+Tests 5 failed | 84 passed (89)
+#### noTakeAfter chromium (exit 1)
+Error: describe runs without end
+Errors  9 errors
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:569 > mx-tooltip describes its anchor (T19) > should keep the page's ariaDescribedByElements set after, when the text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:582 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:614 > mx-tooltip describes its anchor (T19) > should set the list again when the page removes its own aria-describedby
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:627 > mx-tooltip describes its anchor (T19) > should set the list again when the page sets its own ariaDescribedByElements to null
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:642 > mx-tooltip describes its anchor (T19) > should set the list again when the page removes the attribute of the tooltip's own list
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:653 > mx-tooltip describes its anchor (T19) > should describe an mx-split-button's leading native button again when the page sets the host's list to null
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:736 > mx-tooltip describes its anchor (T19) > should keep the page's empty ariaDescribedByElements when the page replaces the text
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:817 > mx-tooltip describes its anchor (T19) > should set the list again on an anchor that replaced the first when it loses the page's description
+FAIL |browser (chromium)| tests/tooltip/rich-tooltip.browser.test.ts:832 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+Tests 9 failed | 80 passed (89)
+#### good firefox (exit 0)
+Tests 101 passed | 36 skipped (137)
+#### base firefox (exit 1)
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 3 failed | 78 passed | 8 skipped (89)
+#### staysOnFormer firefox (exit 1)
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:789 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+Tests 1 failed | 80 passed | 8 skipped (89)
+#### takenAlwaysEnds firefox (exit 1)
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 1 failed | 80 passed | 8 skipped (89)
+#### callbackAlwaysEnds firefox (exit 1)
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+FAIL |browser/firefox (firefox)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+Tests 2 failed | 79 passed | 8 skipped (89)
+#### good webkit (exit 0)
+Tests 101 passed | 36 skipped (137)
+#### base webkit (exit 1)
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:774 > mx-tooltip describes its anchor (T19) > should not leave the first tooltip's text on an anchor that enters a second tooltip after the page wrote an empty aria-describedby
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 4 failed | 77 passed | 8 skipped (89)
+#### staysOnFormer webkit (exit 1)
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:789 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+Tests 1 failed | 80 passed | 8 skipped (89)
+#### takenAlwaysEnds webkit (exit 1)
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:803 > mx-tooltip describes its anchor (T19) > should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+Tests 1 failed | 80 passed | 8 skipped (89)
+#### callbackAlwaysEnds webkit (exit 1)
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:747 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor that leaves the tooltip after the page set the same elements
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:760 > mx-tooltip describes its anchor (T19) > should set the list to the new element when the page replaces the text after it set the same elements
+FAIL |browser/webkit (webkit)| tests/tooltip/rich-tooltip.browser.test.ts:774 > mx-tooltip describes its anchor (T19) > should not leave the first tooltip's text on an anchor that enters a second tooltip after the page wrote an empty aria-describedby
+Tests 3 failed | 78 passed | 8 skipped (89)
+
+#### The wider rows in Chromium, no mutation
+browser: tests/tooltip, tests/text-field, tests/select, split-button.browser.test.ts, axe.browser.test.ts: 993 passed, 7 skipped
+spec: tests/tooltip, tests/text-field, tests/select: 782 passed
+
+#### The probes, no mutation, in each engine
+../probes/same-list.browser.test.ts.txt: the 30 lines are those of "form" in same-list.txt.
+../../reviews/tooltip-own-list-1/probes/own-writes.browser.test.ts.txt: 118 lines in Chromium, 102 in Firefox and in WebKit. They are those of
+87e4dad69 in own-writes.txt, but for the lines that same-list.txt gives as changed by the form: 4, 4 and 14, which read as the form's.
