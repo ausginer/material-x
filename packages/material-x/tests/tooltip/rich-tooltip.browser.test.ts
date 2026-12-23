@@ -744,6 +744,76 @@ describe('mx-tooltip describes its anchor (T19)', () => {
     expect(anchor.ariaDescribedByElements).toEqual([]);
   });
 
+  it('should clear the list from an anchor that leaves the tooltip after the page set the same elements', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    anchor.ariaDescribedByElements = [
+      host.querySelector('[slot="supporting-text"]')!,
+    ];
+    await nextFrame();
+    document.body.append(anchor);
+    await slotChanged();
+
+    expect(anchor.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('should set the list to the new element when the page replaces the text after it set the same elements', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    const former = host.querySelector('[slot="supporting-text"]')!;
+    anchor.ariaDescribedByElements = [former];
+    await nextFrame();
+    const text = createText();
+    former.replaceWith(text);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([text]);
+  });
+
+  // In WebKit, the empty attribute leaves the tooltip's list as it was.
+  it("should not leave the first tooltip's text on an anchor that enters a second tooltip after the page wrote an empty aria-describedby", async () => {
+    const first = await createTooltip(NATIVE_BUTTON);
+    const second = await createTooltip('', 'Delete');
+    const anchor = anchorOf(first);
+    anchor.setAttribute('aria-describedby', '');
+    await nextFrame();
+    second.prepend(anchor);
+    await slotChanged();
+
+    // For an empty attribute, Firefox gives null and the others an empty list.
+    expect(anchor.ariaDescribedByElements ?? []).not.toContain(
+      first.querySelector('[slot="supporting-text"]'),
+    );
+  });
+
+  it('should set the list to the new element when the page writes on a former anchor and replaces the text in one task', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const former = anchorOf(host);
+    const anchor = document.createElement('button');
+    former.replaceWith(anchor);
+    await nextFrame();
+    const text = createText();
+    former.setAttribute('aria-describedby', 'own');
+    host.querySelector('[slot="supporting-text"]')!.replaceWith(text);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([text]);
+  });
+
+  it('should set the list to the new element after the page set the same elements in one task with a move of the tooltip', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    const former = host.querySelector('[slot="supporting-text"]')!;
+    anchor.ariaDescribedByElements = [former];
+    document.body.append(host);
+    await nextFrame();
+    const text = createText();
+    former.replaceWith(text);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([text]);
+  });
+
   it("should set the list again on an anchor that replaced the first when it loses the page's description", async () => {
     const host = await createTooltip(NATIVE_BUTTON);
     const anchor = document.createElement('button');
