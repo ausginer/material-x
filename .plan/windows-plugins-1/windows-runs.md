@@ -10,3 +10,11 @@ The runs of `.github/workflows/windows-dev.yml` while the unit is developed, as 
 | 4 | `b2c40bc74` | With that row's address corrected, and a new row in which two modules of an external package list one trait: does every row pass? | [51340028822](https://github.com/ausginer/material-x/actions/runs/51340028822) | Yes: 491, 75, 304 rows pass in `vite-traits-plugin`, `vite-custom-element-assets` and `macros`, and none is skipped. The job takes 3 minutes. [Readings](checks/windows-run-4.txt) | Yes |
 
 Three runs were started, and each gave a reading, so 7 of the 10 are left. The unit's last commit moves the job into `verify.yml`, and its later runs are `verify`'s.
+
+## The first run in `verify`
+
+The run of #1053 at its opening, [51387599343](https://github.com/ausginer/material-x/actions/runs/51387599343), at `341c622b0`, which merges `main` at `a1e07895d`. By the coordinator's count it is the fourth of the 10, so 6 are left.
+
+- **Every row passes on Windows:** 529, 75 and 304 in `vite-traits-plugin`, `vite-custom-element-assets` and `macros`, and none is skipped. The 38 rows for a trait that comes through an external package's list ran there for the first time.
+- **The job takes 2 minutes 57 seconds,** from 16:56:21 to 16:59:18 UTC. `aube ci` takes 93 seconds, because the cache had no packages for Windows, the recipe takes 32, and saving the cache takes 12. A run that finds the cache wasn't read.
+- **It doesn't decide `verify`'s time.** It ended 2 seconds before `chromium` started.
