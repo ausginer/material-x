@@ -1,0 +1,179 @@
+The prototype P1 on main at be900149d (merge 7b626e82a of this branch), 2026-12-23,
+with probes/layer.patch.txt (against origin/proto/fab-menu-1 at db42192a4) and
+probes/layer.browser.test.ts.txt. One engine at a time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/fab-menu/probe.browser.test.ts --maxWorkers=1
+
+A   the FAB menu in an ancestor that clips, has a transform and is under a later
+    fixed sibling with a z-index. Its animations are paused 60 ms into the
+    closing. "layer" is the design with the layer, "data-nolayer" the one before.
+    The screenshots layer-<engine>-*.png show what is drawn. In WebKit's, the
+    paused close button is drawn at the FAB's size, though its box reads 70.5.
+B   a page's manual popover that opens over the open FAB menu, and the closing
+    after it. It covers the closing part in the three engines (seen in the
+    screenshots, which aren't saved).
+C   each way to close: frames while closing, frames that draw the FAB beside a
+    close button of another size, frames with the corner off, frames with the
+    close button between the two sizes.
+D   a press on the FAB during closing; removal while open and while closing.
+E   inside a page's open auto popover, and inside a modal dialog.
+F   the elements that name and describe the FAB's button and the close button,
+    and Chromium's tree by CDP.
+G,I a tooltip around the FAB menu, and in I around an mx-select on main.
+H   the corner, in four pairs of directions, open and closing.
+J   :focus-within on the popover and on the host. Read in a second run, in which
+    C and D also ran with the popover's :focus-within in place of the
+    prototype's own test, with the same results but for the counts of frames.
+
+===== chromium =====
+## A layer open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false anims 18 items 0.12|0.45|1.00 close {"x":265.515625,"y":260,"width":70.484375,"height":70.484375,"top":260,"right":336,"bottom":330.484375,"left":265.515625} fab {"x":240,"y":260,"width":96,"height":96,"top":260,"right":336,"bottom":356,"left":240}
+end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## A data-nolayer open=false layer=false closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false anims 18 items 0.12|0.45|1.00 close {"x":265.515625,"y":260,"width":70.484375,"height":70.484375,"top":260,"right":336,"bottom":330.484375,"left":265.515625} fab {"x":240,"y":260,"width":96,"height":96,"top":260,"right":336,"bottom":356,"left":240}
+end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## B end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+## C close | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 25 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C escape | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 24 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C item | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 25 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C outside | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus before | closing frames 24 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus before
+## C tab | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus after | closing frames 27 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus after
+## C shift-tab | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus before | closing frames 26 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus before
+## D hit while closing mx-icon
+reopened open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true mx-fab-menu>close
+removed open open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+opens again open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+removed closing open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+opens again open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true mx-fab-menu>close
+## E outer popover open true open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+after Escape: outer true open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+dialog true open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+after Escape: dialog true open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+## F closed impl n/t close n/t Page name / Page text / {"invalid":"false","focusable":true,"expanded":false,"describedby":""}
+open impl n/t close n/t Page name / Page text / {"invalid":"false","focusable":true,"focused":true,"expanded":true,"describedby":""} || Edit the page /  / {"invalid":"false","focusable":true} || Share /  / {"invalid":"false","focusable":true} || Archive /  / {"invalid":"false","focusable":true}
+mx-tooltip impl Tip text close Tip text Create / Tip text / {"invalid":"false","focusable":true,"expanded":false,"describedby":""}
+mx-rich-tooltip impl Tip text close Tip text Create / Tip text / {"invalid":"false","focusable":true,"expanded":false,"describedby":""}
+## G hover: tip true covers []
+pressed: menu open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true tip false 
+pointer on an item: tip false 
+Escape 1: open false tip false 
+Escape 2: open false tip false 
+Tab to it: focus mx-fab-menu>fab>host state true tip true covers []
+Enter: open true focus mx-fab-menu>close state true tip false 
+Tab to an item, 1.7s: focus mx-fab-menu-item>host state false tip false 
+Escape: open false focus mx-fab-menu>fab>host tip true covers []
+## I open true tip false
+pointer on an item: tip true {"x":135.35609436035156,"y":372.01226806640625,"width":85.28779602050781,"height":23.975494384765625,"top":372.01226806640625,"right":220.64389038085938,"bottom":395.9877624511719,"left":135.35609436035156} item {"x":103.09375,"y":336,"width":102.90625,"height":56,"top":336,"right":206,"bottom":392,"left":103.09375}
+Escape: tip false open true
+mx-select open, tip false
+pointer on an option: tip true
+## H ltr ltr regular open 0.0,0.0 closing 0.0,0.0
+## H ltr ltr large open 0.0,0.0 closing 0.0,0.0
+## H rtl rtl regular open 0.0,0.0 closing 0.0,0.0
+## H rtl rtl large open 0.0,0.0 closing 0.0,0.0
+## H ltr rtl regular open 0.0,0.0 closing 0.0,0.0
+## H ltr rtl large open 0.0,0.0 closing 0.0,0.0
+## H rtl ltr regular open 0.0,0.0 closing 0.0,0.0
+## H rtl ltr large open 0.0,0.0 closing 0.0,0.0
+## J close focused: popover true host false
+item focused: popover true host false focus mx-fab-menu-item>host
+
+===== firefox =====
+## A layer open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false anims 17 items 0.12|0.45|1.00 close {"x":265.5,"y":260,"width":70.5,"height":70.5,"top":260,"right":336,"bottom":330.5,"left":265.5} fab {"x":240,"y":260,"width":96,"height":96,"top":260,"right":336,"bottom":356,"left":240}
+end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## A data-nolayer open=false layer=false closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false anims 17 items 0.12|0.45|1.00 close {"x":265.5,"y":260,"width":70.5,"height":70.5,"top":260,"right":336,"bottom":330.5,"left":265.5} fab {"x":240,"y":260,"width":96,"height":96,"top":260,"right":336,"bottom":356,"left":240}
+end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## B end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+## C close | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 24 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C escape | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 25 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C item | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 25 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C outside | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus before | closing frames 25 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus before
+## C tab | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus after | closing frames 26 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus after
+## C shift-tab | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus before | closing frames 21 FAB drawn beside another size 0 corner off 0 between sizes 9 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus before
+## D hit while closing mx-icon
+reopened open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true mx-fab-menu>close
+removed open open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+opens again open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+removed closing open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+opens again open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true mx-fab-menu>close
+## E outer popover open true open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+after Escape: outer true open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+dialog true open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+after Escape: dialog true open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+## F closed impl n/t close n/t 
+open impl n/t close n/t 
+mx-tooltip impl Tip text close Tip text 
+mx-rich-tooltip impl Tip text close Tip text 
+## G hover: tip true covers []
+pressed: menu open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true tip false 
+pointer on an item: tip false 
+Escape 1: open false tip false 
+Escape 2: open false tip false 
+Tab to it: focus mx-fab-menu>fab>host state true tip true covers []
+Enter: open true focus mx-fab-menu>close state true tip false 
+Tab to an item, 1.7s: focus mx-fab-menu-item>host state false tip false 
+Escape: open false focus mx-fab-menu>fab>host tip true covers []
+## I open true tip false
+pointer on an item: tip true {"x":135.3000030517578,"y":372,"width":85.41665649414062,"height":24,"top":372,"right":220.71665954589844,"bottom":396,"left":135.3000030517578} item {"x":103.11666870117188,"y":336,"width":102.88333129882812,"height":56,"top":336,"right":206,"bottom":392,"left":103.11666870117188}
+Escape: tip false open true
+mx-select open, tip false
+pointer on an option: tip true
+## H ltr ltr regular open 0.0,0.0 closing 0.0,0.0
+## H ltr ltr large open 0.0,0.0 closing 0.0,0.0
+## H rtl rtl regular open 0.0,0.0 closing 0.0,0.0
+## H rtl rtl large open 0.0,0.0 closing 0.0,0.0
+## H ltr rtl regular open 0.0,0.0 closing 0.0,0.0
+## H ltr rtl large open 0.0,0.0 closing 0.0,0.0
+## H rtl ltr regular open 0.0,0.0 closing 0.0,0.0
+## H rtl ltr large open 0.0,0.0 closing 0.0,0.0
+## J close focused: popover true host true
+item focused: popover true host true focus mx-fab-menu-item>host
+
+===== webkit =====
+## A layer open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false anims 15 items 0.12|0.45|1.00 close {"x":265.515625,"y":260,"width":70.484375,"height":70.484375,"top":260,"right":336,"bottom":330.484375,"left":265.515625} fab {"x":240,"y":260,"width":96,"height":96,"top":260,"right":336,"bottom":356,"left":240}
+end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## A data-nolayer open=false layer=false closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false anims 15 items 0.12|0.45|1.00 close {"x":265.515625,"y":260,"width":70.484375,"height":70.484375,"top":260,"right":336,"bottom":330.484375,"left":265.515625} fab {"x":240,"y":260,"width":96,"height":96,"top":260,"right":336,"bottom":356,"left":240}
+end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## B end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+## C close | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 24 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C escape | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 23 FAB drawn beside another size 0 corner off 0 between sizes 11 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C item | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus mx-fab-menu>fab>host | closing frames 22 FAB drawn beside another size 0 corner off 0 between sizes 2 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus mx-fab-menu>fab>host
+## C outside | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus before | closing frames 26 FAB drawn beside another size 0 corner off 0 between sizes 4 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus before
+## C tab | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus after | closing frames 21 FAB drawn beside another size 0 corner off 0 between sizes 9 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus after
+## C shift-tab | opened focus mx-fab-menu>close | after open=false layer=true closing=true drawn=true fabOpacity=0 fabVis=visible expanded=false focus before | closing frames 20 FAB drawn beside another size 0 corner off 0 between sizes 10 furthest first true | end open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false focus before
+## D hit while closing mx-icon
+reopened open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true mx-fab-menu>close
+removed open open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+opens again open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+removed closing open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+opens again open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true mx-fab-menu>close
+## E outer popover open true open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+after Escape: outer true open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+dialog true open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true
+after Escape: dialog true open=false layer=false closing=false drawn=false fabOpacity=1 fabVis=visible expanded=false
+## F closed impl n/t close n/t 
+open impl n/t close n/t 
+mx-tooltip impl Tip text close Tip text 
+mx-rich-tooltip impl Tip text close Tip text 
+## G hover: tip true covers []
+pressed: menu open=true layer=true closing=false drawn=true fabOpacity=1 fabVis=hidden expanded=true tip false 
+pointer on an item: tip false 
+Escape 1: open false tip false 
+Escape 2: open false tip false 
+Tab to it: focus mx-fab-menu>fab>host state true tip true covers []
+Enter: open true focus mx-fab-menu>close state true tip false 
+Tab to an item, 1.7s: focus mx-fab-menu-item>host state false tip false 
+Escape: open false focus mx-fab-menu>fab>host tip true covers []
+## I open true tip false
+pointer on an item: tip true {"x":134.59646606445312,"y":371.7978210449219,"width":86.81338500976562,"height":24.40435791015625,"top":371.7978210449219,"right":221.40985107421875,"bottom":396.2021789550781,"left":134.59646606445312} item {"x":103.09375,"y":336,"width":102.90625,"height":56,"top":336,"right":206,"bottom":392,"left":103.09375}
+Escape: tip false open true
+mx-select open, tip false
+pointer on an option: tip true
+## H ltr ltr regular open 0.0,0.0 closing 0.0,0.0
+## H ltr ltr large open 0.0,0.0 closing 0.0,0.0
+## H rtl rtl regular open 0.0,0.0 closing 0.0,0.0
+## H rtl rtl large open 0.0,0.0 closing 0.0,0.0
+## H ltr rtl regular open 0.0,0.0 closing 0.0,0.0
+## H ltr rtl large open 0.0,0.0 closing 0.0,0.0
+## H rtl ltr regular open 0.0,0.0 closing 0.0,0.0
+## H rtl ltr large open 0.0,0.0 closing 0.0,0.0
+## J close focused: popover true host false
+item focused: popover true host false focus mx-fab-menu-item>host
