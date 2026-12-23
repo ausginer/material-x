@@ -54,8 +54,62 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 - **A getter over the last event.** The hooks read the same values, and the new rows pass with it. A sample allocates nothing more, and only a behavior that reads the time pays for the number. The `Drag` then keeps the last event alive as long as it is kept itself. _draggable alone_ reads 2180 B, 9 B more than the field, and _complete_ 7661 B, 12 B more. It was a trial and isn't in the tree.
 - **The field, with its cost accepted.** `DRD-83` property 2, `DRI-17` and the row's limit change. One small object per move is short-lived, and its effect on a frame wasn't measured.
 
-## Step 2: what it needs
+## Step 2: the shared functions and the layer
 
-- **The decision above,** only if the drag's release is to be written against its final form. Both options give a behavior the same `Drag.timeStamp`, so steps 2 and 3 can be written before it.
-- `dialog/hooks/useDialogEvents.ts` holds the host's `cancel` and `close` and moves to `core/utils/` unchanged. The focus of an opening is still in `Dialog.showModal()`, with `focuses()` beside the class, and becomes the second shared function.
-- The layer with the held closing is new code. No file of `core/utils/` has a part of it.
+**Status: implemented.** The layer has no user in the package until step 3.
+
+**The shared functions,** in `packages/material-x/src/core/utils/`. `useDialogEvents` is the file of `mx-dialog`, moved with its content unchanged. `focusDialog` is the end of `Dialog.showModal()`. `mx-dialog` uses both, and its rows pass with no edit.
+
+**The layer.** `useDialogLayer(host, layer, dialog)` returns the function that opens the dialog, and `core/styles/dialog-layer` is its one sheet and its scrim's tokens. The hook watches the dialog's `open`, so it holds a closing by any cause. It waits for the animations inside the layer, and knows no height and no slide. The component keeps what it does for `mx-dialog` now: a call on an open dialog, `returnValue`, `closedby` and `focusDialog`.
+
+**What the engines needed,** each found by a row or a probe:
+
+- **An opening during a closing, in another popover's `beforetoggle`.** The layer can be hidden there and not shown again, so the refused opening would cut the closing, against `RD-159` property 6. The hook first shows the closed dialog itself as a popover for the length of one call. That throws in the three engines before the layer changes. The dialog is inert for that call, so it takes no focus. A temporary element does the same, and `RD-136` forbids one in the shadow tree.
+- **The scrim of a sheet opened again, in WebKit.** It jumped from 0.79 to 0.97 of its opacity, because WebKit continues the backdrop's transition from an outdated value when the layer leaves the top layer. A write of each animation's `currentTime` to itself prevents it.
+
+**Two readings of the decisions, to confirm:**
+
+- A sheet that leaves the document while open fires `close`, because the hook closes the native dialog. `RD-197` says that such a sheet is closed, and doesn't name the event.
+- The hook shows the layer for both variants. The side sheet's standard form, which doesn't show the layer, isn't covered, and its unit extends the hook.
+
+**The rows** are in `tests/core/utils/useDialogLayer.browser.test.ts`, on a test element with a slide of its own: 47 rows, which pass in Chromium, Firefox and WebKit. Each change below was made alone and restored, in Chromium unless it says otherwise:
+
+| Change | Rows that fail |
+| --- | --- |
+| the layer hidden at the close | the closing drawn between its places, and others |
+| the layer shown again at the close | the order under what was opened over it, 6 |
+| the dialog not inert at the close | the closing drawn between its places, and others |
+| a closing ends a later one | the closing that follows an opening and an earlier closing at once |
+| an opening leaves the closing in force | the order after a reopening, the drawn place, the second closing, 5 |
+| the dialog left inert by an opening | the drawn place, the other variant, 6 |
+| no `close()` on leaving the document | open and removed, 2 |
+| no end of the closing on leaving the document | closing and removed, 2 |
+| no style read before the other variant | the other variant from its start, 2 |
+| the layer not shown again for the same variant | the order after a reopening, standard dialog |
+| no trial before the layer is hidden | the opening refused during a closing, 2 |
+| the trial's `popover` left on the dialog | the same, and 5 more |
+| the dialog not inert for the trial | the return of focus after a close and an opening in one task, 2 |
+| no write of `currentTime`, in WebKit | the drawn place, modal dialog |
+| `initial` ignored; its motion not finished | the `initial` row, for each |
+| the layer as large as the window, taking presses | the presses and the page's `pointer-events`, 4 |
+| a literal scrim colour | the token's row |
+| a scrim for a standard dialog | the scrim's fade, and 2 more |
+| the dialog's own backdrop kept | the backdrop's row |
+| `focusDialog` without `autofocus` | `mx-dialog`'s `autofocus` row |
+| `useDialogEvents` without `preventDefault()`; without `close` | `mx-dialog`'s closing rows, 4 and 6 |
+
+**One change survives:** `focusDialog` without its last step, `dialog.focus()`. In Chromium the native dialog already has focus there. The step is `mx-dialog`'s from before this unit, and I didn't try the change in Firefox or WebKit.
+
+**Size,** `aube exec just size` in `packages/material-x`, Brotli bytes. No row sees the layer yet. The last column is a trial that imported the hook and its sheet into `dialog.ts`, and isn't in the tree.
+
+| Row           | Before | After | With the layer |
+| ------------- | -----: | ----: | -------------: |
+| dialog/dialog |   3778 |  3775 |           4212 |
+| complete      |  58092 | 58064 |          58494 |
+
+**Checks.** In Chromium, `tests/dialog` has 59 behaviour rows passing and 1 skipped by its own condition, its 49 spec rows pass, and `tests/core/hidden.browser.test.ts` passes its 361. `mx-dialog`'s visual rows didn't run. Format, lint and typecheck pass on the changed files. No whole suite ran.
+
+## What is left
+
+- **Step 1** waits for the decision on [the contradiction](#the-contradiction).
+- **Step 3** rebuilds the prototype's element on the layer. The element still has P1's code.
