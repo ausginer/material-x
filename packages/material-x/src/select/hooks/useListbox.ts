@@ -31,17 +31,12 @@ export function useListbox(
   // Whether the menu was open when the current press began. Light dismiss
   // closes it before the press's `click`, which then doesn't open it again.
   let wasOpen = false;
-  // Whether the current press began on a part of the select, and whether it
-  // ended on one too. A press with its ends on two parts has its `click` at
-  // the host, as a label's activation does, and only its two ends tell them
-  // apart. A touch's `click` goes to one part, so it needs neither.
+  // Whether the current press began on a part of the select, and whether a
+  // press that did has just ended on one. A press with its ends on two parts
+  // has its `click` at the host, as a label's activation does, and only its two
+  // ends tell them apart.
   let hasBegun = false;
   let hasEnded = false;
-
-  const forgetPress = () => {
-    hasBegun = false;
-    hasEnded = false;
-  };
 
   const isOpen = () => menu.matches(':popover-open');
 
@@ -68,6 +63,9 @@ export function useListbox(
   };
 
   useFormDisabled(host, (disabled) => {
+    // A press on a disabled select takes no focus, so no `focusout` ends it.
+    hasBegun = false;
+
     if (disabled) {
       menu.hidePopover();
     }
@@ -86,14 +84,15 @@ export function useListbox(
 
   host.addEventListener('pointerdown', (event) => {
     wasOpen = isOpen();
-    hasBegun =
-      event.pointerType !== 'touch' &&
-      event.button === 0 &&
-      event.composedPath()[0] !== host;
-    hasEnded = false;
+    hasBegun = event.composedPath()[0] !== host;
   });
   host.addEventListener('pointerup', (event) => {
     hasEnded = hasBegun && event.composedPath()[0] !== host;
+    // The `click` of such a press comes in the same task. A press may have
+    // none, as on a disabled select, and a later `click` isn't its own.
+    setTimeout(() => {
+      hasEnded = false;
+    });
   });
   host.addEventListener('click', (event) => {
     const path = event.composedPath();
@@ -107,7 +106,8 @@ export function useListbox(
     const isPress = hasEnded || path[0] !== host;
 
     wasOpen = false;
-    forgetPress();
+    // A label around the select may send its own `click` in the same task.
+    hasEnded = false;
 
     if (option) {
       if (isEnabled(option)) {
@@ -130,7 +130,7 @@ export function useListbox(
     if (!host.contains(relatedTarget as Node | null)) {
       // A press that ended outside sends the host nothing. The next press
       // outside takes the focus, so it doesn't continue that one.
-      forgetPress();
+      hasBegun = false;
 
       if (isOpen()) {
         menu.hidePopover();
