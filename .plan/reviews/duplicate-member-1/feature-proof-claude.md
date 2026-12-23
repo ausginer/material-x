@@ -4,6 +4,8 @@
 
 **Governing records:** #967 r1, read with `.scripts/finding.ts 967 r1`; `repo:RD-26` property 4; the implementer's [report](../../duplicate-member-1/duplicate-member-report.md).
 
+**Rechecked at `f90bc34fb`:** accepted, with `verify` pending. See the [recheck](#recheck-at-f90bc34fb).
+
 **Verdict: not accepted at `5d3a4c389`.** Every witness of #967 holds in the three builds. `fp-1` blocks: some components that kept their trait's method on `main` now lose it, with no warning. `fp-2` blocks nothing in this pull request. `fp-3` to `fp-6` are on `main` too and are outside #967.
 
 | Finding | Tier | On `main` | Claim |
@@ -139,3 +141,70 @@ I searched the documents, the READMEs, the skills, the decisions and the source 
 - Vite's dev server and an application build. The implementer's probe shows that the dev server serves each case.
 - An object static with a static method, and a trait's module that stays external in the component's build.
 - The neighbours of the change. That is the integrity lens.
+
+## Recheck at `f90bc34fb`
+
+By another reviewer session, 2026-12-23. **Diff reviewed:** `dca6378a0..f90bc34fb`, the repair of `fp-1` and `fp-2`.
+
+**Verdict: accepted at `f90bc34fb`, once `verify` passes there.** `fp-1` is repaired in every form that it named, and `fp-2` is resolved. One narrower form of `fp-1` is left, `fp-7`. It is Tier A, and I don't hold the unit for it, for the reasons that it gives.
+
+| Finding | Tier | State | Claim |
+| --- | --- | --- | --- |
+| `fp-1` | A | repaired in the forms that it named | A component's member that exists only in the types removes the trait's method |
+| `fp-2` | C | resolved | The list of sentences lacks three |
+| `fp-7` | A | new, doesn't block, routed | A static that exists only in the types removes both traits' members when the later one is a simple static |
+| `fp-8` | B | new, on `main` too | An `abstract accessor` over a trait's accessor pair fails in `rolldown` and `tsdown` |
+
+### `fp-1` and `fp-2`
+
+- **Every form in `fp-1`'s table reads as on `main`:** the method with no body, instance and static, in the three builds, and the field with no value over a method, an accessor pair and a static method in Vite's, with `useDefineForClassFields` on and off. The field fails again in `rolldown` and `tsdown` ([readings](checks/recheck-shared-keys.txt) of this proof's first probe, and the implementer's [readings](../../duplicate-member-1/checks/types-only-members.txt)).
+- **The ordinary cases of #967 hold.** The 42 cases of that probe give what they gave at `5d3a4c389`, except the forms that the repair is about.
+- **`fp-2`:** the report lists the three sentences, and both comments are now exact.
+- **The packages don't have the case.** None of the 58 classes in `packages/core/src` and `packages/material-x/src` whose modules call `compose` has a public member that exists only in the types, so the repair changes nothing in their JavaScript. I read this from the source and didn't build the packages.
+
+### Other forms
+
+I built 31 more cases with `main`'s plugin and the branch's ([probe](probes/recheck-type-only.ts.txt), [readings](checks/recheck-type-only.txt)).
+
+- **These keep the trait's member as on `main`:** a method with no body under a quoted key, a computed literal key or a constant's key; two signatures with no body; an abstract getter; an index signature; a merged interface; and a later trait's own member that exists only in the types.
+- **These fields with no value also read as on `main`:** optional, `readonly`, decorated, and over two traits' methods or pairs.
+- **A parameter property** defines the instance's own value, as on `main`.
+- **Two traits with one method and the component's method with no body** now build in `rolldown` and `tsdown` with the later trait's method and no warning, as in Vite's build on `main`. #992 r0, property 2, covers the missing warning.
+
+### `fp-7`: a static that exists only in the types removes both traits' members
+
+- **Behavior.** The first trait has `static make(): string` or a static accessor pair, the second has `static make: string = 'b'`, and the component has one of these:
+
+  | The component has | Build | `main` | `f90bc34fb` |
+  | --- | --- | --- | --- |
+  | `declare static make: string;` | Vite | the first trait's member | **no `make`** |
+  | the same | `rolldown`, `tsdown` | the build fails | **builds, no `make`** |
+  | `static make: string;`, with `useDefineForClassFields: false` | Vite | the first trait's member | **no `make`** |
+  | the same | `rolldown`, `tsdown` | the build fails | **builds, no `make`** |
+
+  No build warns. With the option on, `static make: string;` gives `undefined` in Vite on both sides, and `rolldown` and `tsdown` now build it with `undefined`.
+
+- **Evidence.** The [readings](checks/recheck-type-only.txt), which also show the same loss with `5d3a4c389`'s `rules.ts`: the unit's first commit brought it, and neither this proof nor the repair saw it. [TypeScript accepts](checks/recheck-types.txt) the four combinations. `static make?(): string;` loses the member too, in the three builds, and TypeScript refuses it.
+- **How it happens.** The later simple static wins the key, so the first trait's member is left out. The simple static is then not emitted either, because the component has a static of that key.
+- **What it violates.** Property 4, by which the second trait's `'b'` wins, and `fp-1`'s required property. The report says that such an element _"doesn't remove a trait's method or accessor pair"_, and its exception names only the simple static.
+- **Why I don't hold the unit for it.**
+  - No build on `main` gives the right value either: Vite's gives the first trait's member, where the types say the second's string.
+  - What is left on the branch is #992's first row, a simple static that a type-only static removes. The same loss is on `main` with one trait.
+  - It needs two traits that share one static key as two kinds of member, and a redeclaration of that key. No component of this repository has it.
+- **If it stays.** The types promise a string, the value is `undefined`, and a library build that failed now succeeds without it.
+- **Required property.** The class has the second trait's value in the three builds, as it has without the component's field.
+- **Routed.** #992 r0 requires this in its property 1 for the `declare` field, but its witnesses have one trait each, and it says that `c0c661a77` and `5d3a4c389` give the same results, which isn't true here. **To the architect:** whether #992 gets this witness, and whether it also covers the field with no value, which it leaves as it is. Repairing it in this unit instead is the coordinator's call.
+
+### `fp-8`: an `abstract accessor` over a trait's accessor pair
+
+`abstract accessor label: string;` in an abstract component, over a trait's pair, fails in `rolldown` and `tsdown` with the parse error, and builds with Vite, on `main` and on the branch ([readings](checks/recheck-type-only.txt)). [TypeScript accepts it](checks/recheck-types.txt), also over a pair of a trait that lost no key. It is `fp-3`'s defect in a form that `fp-3`, the report and #992 r0 don't name: #992 has the `abstract` field over a method only. **To the architect,** for #992.
+
+### Runs at `f90bc34fb`
+
+- **Node:** `vite-traits-plugin` 412 of 412 and `macros` 280 of 280.
+- **Chromium:** `traits-baseline.browser.test.ts`, the one browser file that the repair changes, passes with the plugin built from this commit. I didn't repeat the rows of `select`, `slider` and `text-field`, because the repair doesn't change what the packages build.
+- **Firefox and WebKit: pending.** `verify` run 51302901317 on `f90bc34fb` had passed `static`; its `firefox` job was running and `chromium`, `webkit`, `docs` and `measurements` were queued.
+- **Mutations** ([record](checks/recheck-mutations.txt)). All are in a build plugin whose rows run in Node alone, so none was repeated in the three engines. Repeated in Node: the whole exception removed, 13 rows fail; a method with no body counts, 7; a field with no value counts, 4; a `declare` field counts, 1; the component's own key no longer wins, 7. The last four agree with the implementer's record. No row has `fp-7`'s case.
+- **Baselines:** no proposal exists and none is owed.
+
+**Not covered:** Vite's dev server, and an object static with a static method of the same key.
