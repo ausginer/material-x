@@ -13,6 +13,7 @@ At `db5c29d02`, [`.gitattributes`](../../.gitattributes) gives every file `text=
 
 - **With `core.autocrlf = true`,** no file that is committed with LF has CRLF on disk, `entry.sh` prints the entry, tproc's token store loads, and `oxfmt --check packages/core/src` passes. At the parent each of the four fails. Every file, the 483 that are binary for git included, has the bytes that it has in a clone without the setting.
 - **Without the setting,** `.gitattributes` is the only file that differs from the parent's checkout, and `git status` shows nothing changed, also after git reads each file again.
+- **One text file outside `checks/` was committed with CRLF,** `packages/site/fonts/LICENSE-roboto-flex.txt`, so at `db5c29d02` it had CRLF on disk against the rule, and `git add --renormalize .` rewrote it. A later commit gives it LF and changes nothing else in it. Nothing in the repository compares its bytes. After that commit, a renormalization [changes no file](checks/renormalize.txt), and this licence is the one file besides `.gitattributes` whose bytes the repair changes.
 - **A new file with CRLF gets LF when it is added,** on every machine. `-text` keeps a new transcript as it was captured, which `.gitattributes` promises.
 
 A clone from before the repair keeps the line ends that it has until git writes its files again.
