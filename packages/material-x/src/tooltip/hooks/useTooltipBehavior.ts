@@ -1,6 +1,6 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
-import { descriptionContext } from '../core/utils/descriptionContext.ts';
-import { useChildren } from '../core/utils/useChildren.ts';
+import { descriptionContext } from '../../core/utils/descriptionContext.ts';
+import { useChildren } from '../../core/utils/useChildren.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -127,6 +127,7 @@ export function useTooltipBehavior(
   };
 
   const isWritten = (element: Element) => {
+    // Read once, because each read resolves the attribute's ids.
     const list = element.ariaDescribedByElements;
 
     return (
