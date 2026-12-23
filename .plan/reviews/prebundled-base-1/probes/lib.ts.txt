@@ -1,0 +1,55 @@
+
+import { mkdir, mkdtemp, rm, writeFile, symlink, realpath } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build, createServer } from 'vite';
+import { chromium } from 'playwright';
+export const HERE=import.meta.dirname;
+export const COMP='@ydinjs/core/traits/composition.js';
+export const which=process.argv[2]!;
+const { viteTraitsPlugin } = await import('./'+which+'/src/plugin.ts');
+export { viteTraitsPlugin };
+export const put=async(dir:string,p:string,t:string)=>{await mkdir(dirname(join(dir,p)),{recursive:true});await writeFile(join(dir,p),t)};
+export const traitSrc=(n:string)=>"import { bound, trait } from '"+COMP+"';\n@trait\nexport class "+n+" extends bound<object>() {\n  static readonly names: readonly string[] = ['"+n+"'];\n  hi"+n+"(){return 1}\n}\n";
+export const traitTypes=(n:string)=>"export declare class "+n+" {\n  static readonly names: readonly string[];\n  hi"+n+"(): number;\n}\n";
+export async function built(n:string){const d=await mkdtemp(join(HERE,'t-'));try{await put(d,n+'.ts',traitSrc(n));const b=await rolldown({input:join(d,n+'.ts'),external:[/^@ydinjs/u],plugins:viteTraitsPlugin()});return (await b.generate({format:'es'})).output[0].code}finally{await rm(d,{recursive:true,force:true})}}
+export const BASE_JS="export class Base {\n  static names = ['base'];\n}\n";
+export const BASE_TS="export declare class Base {\n  static readonly names: readonly string[];\n}\n";
+export type Case={files:Record<string,string>,links?:Record<string,string>,config?:any,plugins?:any[],lazy?:boolean,starts?:string[],copy?:Record<string,string>,noBuild?:boolean,wait?:number};
+export async function run(name:string,k:Case,browser:any){
+ console.log('## '+name+' ['+which+']');
+ const dir=await mkdtemp(join(HERE,'gen-'));
+ const clean=(m:string)=>stripVTControlCharacters(m).replaceAll(dir,'<dir>');
+ try{
+  await put(dir,'package.json','{"name":"x","version":"1.0.0","type":"module"}');
+  await put(dir,'index.html','<!doctype html><script type="module" src="/main.ts"></script>');
+  for(const[f,t]of Object.entries(k.files))await put(dir,f,t);
+  for(const[f,t]of Object.entries(k.links??{})){await mkdir(dirname(join(dir,f)),{recursive:true});await symlink(t,join(dir,f))}
+  const {cp}=await import('node:fs/promises');
+  for(const[f,t]of Object.entries(k.copy??{}))await cp(t,join(dir,f),{recursive:true,filter:s=>!/\/(node_modules|src|tests|\.plan|docs)(\/|$)/.test(s.slice(t.length))});
+  if(!k.noBuild){try{await build({root:dir,configFile:false,logLevel:'silent',plugins:[...viteTraitsPlugin(),...(k.plugins??[])],build:{outDir:join(dir,'dist'),minify:false}});
+   const {readdir}=await import('node:fs/promises');
+   const {preview}=await import('vite');const p=await preview({root:dir,configFile:false,logLevel:'silent',build:{outDir:join(dir,'dist')},preview:{host:'127.0.0.1',port:0}});
+   const page=await browser.newPage();const errs:string[]=[];page.on('pageerror',(e:any)=>errs.push(e.message));await page.goto(p.resolvedUrls!.local[0]!);if(k.lazy){await page.waitForTimeout(500);await page.evaluate('globalThis.go()')}await page.waitForTimeout(700);
+   console.log('  build ok',JSON.stringify(await page.evaluate('globalThis.result')),errs.length?errs:'');await page.close();await p.close();
+  }catch(e){console.log('  build FAIL',clean((e as Error).message).split('\n').slice(0,3).join(' / '))}}
+  for(const start of k.starts??['first','next']){
+   const logs:string[]=[];const log=(m:string)=>{logs.push(clean(m).split('\n')[0]!)};
+   const customLogger:any={info:log,warn:log,warnOnce:log,clearScreen(){},hasErrorLogged:()=>false,hasWarned:false,error:log};
+   const s=await createServer({root:dir,configFile:false,customLogger,...k.config,plugins:[...viteTraitsPlugin(),...(k.plugins??[])],server:{host:'127.0.0.1',port:0}});await s.listen();
+   const page=await browser.newPage();const errors:string[]=[];let loads=0;const urls:string[]=[];page.on('pageerror',(e:any)=>errors.push(e.message));page.on('load',()=>{loads+=1});page.on('response',(r:any)=>{urls.push(r.url().replace(/^http:\/\/[^/]+/,''));if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+clean(r.url()).replace(/^http:\/\/[^/]+/,''))});
+   await page.goto(s.resolvedUrls!.local[0]!);await page.waitForTimeout(k.wait??2500);
+   let note='';
+   if(k.lazy){await page.evaluate('globalThis.typed = "kept"');const before=loads;await page.evaluate('void globalThis.go()').catch(()=>{});await page.waitForTimeout(k.wait??2500);note=' after click: reloads '+(loads-before)+', page state '+JSON.stringify(await page.evaluate('globalThis.typed'))}
+   console.log('  dev '+start+':',JSON.stringify(await page.evaluate('globalThis.result')),'loads',loads+note,'errors',JSON.stringify([...new Set(errors)]),'| deps',s.environments.client.depsOptimizer!.metadata.depInfoList.map((d:any)=>d.id).join(' '));
+   for(const l of new Set(logs))if(!/hmr update|Pre-transform/.test(l)&&l.trim())console.log('     log:',l.slice(0,330));
+   if((k as any).urls)console.log('     urls:',[...new Set(urls)].filter(u=>(k as any).urls.test(u)).join(' '));
+   await page.close();await s.close();
+  }
+ }finally{await rm(dir,{recursive:true,force:true})}
+}
+export const comp=(imports:string,list:string)=>"import { compose, type Composed } from '"+COMP+"';\n"+imports+"\nconst B: Composed<typeof Base, ["+list+"]> = compose(Base);\nexport class C extends B {}\n";
+export const pj=(name:string,exports:any,extra={})=>JSON.stringify({name,version:'1.0.0',type:'module',exports,...extra});
+export const one={'.':{types:'./index.d.ts',default:'./index.js'}};
+export {chromium};
