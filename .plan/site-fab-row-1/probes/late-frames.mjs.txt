@@ -6,9 +6,11 @@
 //   for that long, so that no frame is drawn.
 // STOP_PEN=<ms>: the same for a pen that can't hover, once the pen has left the
 //   third FAB. The pen's own events wait for a frame, so STOP is too early.
+// NEVER=open|closed: the page's script never gives a FAB of the row that value
+//   of `extended`, so that no FAB opens, or none closes.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-const { DELAY, STOP, STOP_PEN, SITE } = process.env;
+const { DELAY, STOP, STOP_PEN, NEVER, SITE } = process.env;
 const playwright = createRequire(SITE + '/package.json')('playwright');
 const ps = (...args) => { try { return execFileSync('ps', args, { encoding: 'utf8' }); } catch { return ''; } };
 const descendants = (pid) => ps('-o', 'pid=', '--ppid', String(pid)).split('\n').map(Number).filter(Boolean).flatMap((kid) => [kid, ...descendants(kid)]);
@@ -21,6 +23,7 @@ for (const name of ['chromium', 'firefox', 'webkit']) {
     browser.newContext = async (settings) => {
       const context = await newContext(settings);
       if (DELAY) await context.addInitScript((ms) => { addEventListener('DOMContentLoaded', () => { const style = document.createElement('style'); style.textContent = ':root, mx-fab { --md-fab-unfold-duration: ' + ms + 'ms; --md-fab-unfold-easing: steps(1, end); }'; document.head.append(style); }); }, Number(DELAY));
+      if (NEVER) await context.addInitScript((never) => { const { setAttribute } = Element.prototype; Element.prototype.setAttribute = function (name, value) { if (name === 'extended' && value === never && this.matches('.entry-row mx-fab')) return; setAttribute.call(this, name, value); }; }, NEVER);
       if (STOP) {
         const gpu = descendants(process.pid).filter((pid) => ps('-o', 'args=', '-p', String(pid)).includes('--type=gpu-process'));
         await context.exposeBinding('__opened', () => { for (const pid of gpu) process.kill(pid, 'SIGSTOP'); setTimeout(() => { for (const pid of gpu) process.kill(pid, 'SIGCONT'); }, Number(STOP)); });

@@ -3685,7 +3685,10 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
     height: number,
   ];
 
+  type Extended = 'open' | 'closed';
+
   type Reading = Readonly<{
+    extended: string | null;
     box: Box;
     icon: Box;
     label: Box;
@@ -3704,6 +3707,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
         };
 
         return {
+          extended: element.getAttribute('extended'),
           box: boxOf(element.shadowRoot!.querySelector('[part="impl"]')!),
           icon: boxOf(element.querySelector('mx-icon')!),
           label: boxOf(element.shadowRoot!.querySelector('slot:not([name])')!),
@@ -3719,6 +3723,41 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       },
       [ENTRY_FABS, index] as const,
     );
+
+  /**
+   * Waits until the FAB at `index` has the `extended` value `expected`, its
+   * motion has ended and a frame has been drawn after that end. After 5 s
+   * without that value it waits for the other two alone, so that the row reads
+   * the FAB as it is and fails with its state.
+   */
+  const settle = (page: Page, index: number, expected: Extended) =>
+    page.evaluate(
+      async ([selector, at, value]) => {
+        const element = document.querySelectorAll(selector)[at]!;
+        const deadline = performance.now() + 5000;
+        let settledFrames = 0;
+
+        // A callback runs before its frame is drawn, so the second settled
+        // frame in a row shows that the first one was drawn. A box read before
+        // that can be the one from before the motion's end.
+        while (settledFrames < 2) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame at a time
+          await new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+          const isSettled =
+            (element.getAttribute('extended') === value ||
+              performance.now() > deadline) &&
+            element.shadowRoot!.getAnimations().length === 0;
+          settledFrames = isSettled ? settledFrames + 1 : 0;
+        }
+      },
+      [ENTRY_FABS, index, expected] as const,
+    );
+
+  /** The FAB's `extended` at each of `readings`, in order. */
+  const listExtended = (...readings: readonly Reading[]) =>
+    readings.map(({ extended }) => extended).join(', ');
 
   /**
    * Reads the FAB at `index` at each frame until `stop` is called: the
@@ -3898,7 +3937,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
             // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
             await prepare?.(page, index);
             // oxlint-disable-next-line no-await-in-loop -- read after it settles
-            await page.waitForTimeout(800);
+            await settle(page, index, 'closed');
             // oxlint-disable-next-line no-await-in-loop -- read in order
             const before = await read(page, index);
             // oxlint-disable-next-line no-await-in-loop -- read in order
@@ -3906,7 +3945,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
             // oxlint-disable-next-line no-await-in-loop -- one press at a time
             await open(page, target);
             // oxlint-disable-next-line no-await-in-loop -- read after it settles
-            await page.waitForTimeout(800);
+            await settle(page, index, 'open');
             // oxlint-disable-next-line no-await-in-loop -- read in order
             const frames = await stop();
             // oxlint-disable-next-line no-await-in-loop -- read in order
@@ -3914,7 +3953,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
             // oxlint-disable-next-line no-await-in-loop -- one press at a time
             await close(page, target);
             // oxlint-disable-next-line no-await-in-loop -- read after it settles
-            await page.waitForTimeout(800);
+            await settle(page, index, 'closed');
             // oxlint-disable-next-line no-await-in-loop -- read in order
             const after = await read(page, index);
             const staying = Object.values(STAYING[side]);
@@ -3924,6 +3963,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
 
             results.push({
               side,
+              extended: listExtended(before, opened, after),
               grows:
                 side === 'down'
                   ? height! >= 24 && Math.abs(width!) <= 0.5
@@ -3952,9 +3992,15 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
             });
           }
 
-          expect(results).toEqual(
+          expect(
+            results,
+            `\`extended\` at each reading: ${results
+              .map(({ side, extended }) => `${side}: ${extended}`)
+              .join('; ')}`,
+          ).toEqual(
             (['right', 'left', 'down'] as const).map((side) => ({
               side,
+              extended: 'closed, open, closed',
               grows: true,
               staysAtItsEdges: true,
               iconDrift: true,
@@ -3989,7 +4035,6 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
     try {
       await page.evaluate(() => document.fonts.ready);
       await page.locator('.entry-row').scrollIntoViewIfNeeded();
-      const results = [];
 
       for (const [index, side] of (
         ['right', 'left', 'down'] as const
@@ -4004,18 +4049,18 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
         const moveTo = (point: Readonly<{ x: number; y: number }>) =>
           page.mouse.move(point.x, point.y, { steps: 5 });
         /** Waits for the FAB to settle, then reads it. */
-        const settle = async () => {
-          await page.waitForTimeout(800);
+        const readSettled = async (expected: Extended) => {
+          await settle(page, index, expected);
           return await read(page, index);
         };
         const click = async () => {
           await page.mouse.down();
           await page.mouse.up();
-          return await settle();
+          return await readSettled('open');
         };
         const leave = async () => {
           await page.mouse.move(0, 0, { steps: 5 });
-          return await settle();
+          return await readSettled('closed');
         };
         /** Brings the mouse onto the FAB with its button held, by `way`. */
         const holdOver = async (way: (typeof RELEASES)[number]) => {
@@ -4037,7 +4082,7 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
         };
 
         // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
-        const before = await settle();
+        const before = await readSettled('closed');
         // oxlint-disable-next-line no-await-in-loop -- read in order
         const pressedBeside = await page.evaluate(
           ([selector, at, point]) =>
@@ -4056,13 +4101,13 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
           // oxlint-disable-next-line no-await-in-loop -- one move at a time
           await holdOver(way);
           // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
-          await page.waitForTimeout(800);
+          await settle(page, index, 'closed');
           // oxlint-disable-next-line no-await-in-loop -- read in order
           const stop = await watch(page, index);
           // oxlint-disable-next-line no-await-in-loop -- one move at a time
           await page.mouse.up();
           // oxlint-disable-next-line no-await-in-loop -- read after it settles
-          const released = await settle();
+          const released = await readSettled('open');
           // oxlint-disable-next-line no-await-in-loop -- read in order
           const frames = await stop();
           // oxlint-disable-next-line no-await-in-loop -- read in order
@@ -4086,42 +4131,53 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
             label[3] > 0 &&
             isSame(others.flat(), before.others.flat());
 
-          results.push({
-            side,
-            way,
-            pressedBeside,
-            grows:
-              side === 'down'
-                ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
-                : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
-            staysAtItsEdges: [released.box, ...frames].every((box) => {
-              const at = box.length === 4 ? edges(box as Box) : box;
-              return staying.every(
-                (edge) => Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
-              );
-            }),
-            iconDrift:
-              Math.max(
-                Math.hypot(
-                  released.icon[0] - before.icon[0],
-                  released.icon[1] - before.icon[1],
-                ),
-                ...frames.map((frame) => frame[4]!),
-              ) <= 0.5,
-            openAfterRelease: isOpen(released),
-            openAfterClick: isOpen(clicked),
-            closedAfterLeaving: isClosed(left),
-            openAfterHoverAndClick: isOpen(clickedAgain),
-            closedAfterLeavingAgain: isClosed(leftAgain),
-          });
-        }
-      }
+          const extended = listExtended(
+            before,
+            released,
+            clicked,
+            left,
+            clickedAgain,
+            leftAgain,
+          );
 
-      expect(results).toEqual(
-        (['right', 'left', 'down'] as const).flatMap((side) =>
-          RELEASES.map((way) => ({
+          // Compared here, because a FAB that doesn't open or close costs each
+          // of these readings the whole wait.
+          expect(
+            {
+              side,
+              way,
+              extended,
+              pressedBeside,
+              grows:
+                side === 'down'
+                  ? grownHeight! >= 24 && Math.abs(grownWidth!) <= 0.5
+                  : grownWidth! >= 24 && Math.abs(grownHeight!) <= 0.5,
+              staysAtItsEdges: [released.box, ...frames].every((box) => {
+                const at = box.length === 4 ? edges(box as Box) : box;
+                return staying.every(
+                  (edge) =>
+                    Math.abs(at[edge] - edges(before.box)[edge]!) <= 0.5,
+                );
+              }),
+              iconDrift:
+                Math.max(
+                  Math.hypot(
+                    released.icon[0] - before.icon[0],
+                    released.icon[1] - before.icon[1],
+                  ),
+                  ...frames.map((frame) => frame[4]!),
+                ) <= 0.5,
+              openAfterRelease: isOpen(released),
+              openAfterClick: isOpen(clicked),
+              closedAfterLeaving: isClosed(left),
+              openAfterHoverAndClick: isOpen(clickedAgain),
+              closedAfterLeavingAgain: isClosed(leftAgain),
+            },
+            `\`extended\` at each reading: ${extended}`,
+          ).toEqual({
             side,
             way,
+            extended: 'closed, open, open, closed, open, closed',
             pressedBeside: true,
             grows: true,
             staysAtItsEdges: true,
@@ -4131,9 +4187,9 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
             closedAfterLeaving: true,
             openAfterHoverAndClick: true,
             closedAfterLeavingAgain: true,
-          })),
-        ),
-      );
+          });
+        }
+      }
     } finally {
       await page.context().close();
     }
