@@ -33,8 +33,9 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { useChipActions } from './ChipCore.ts';
+import { chipContext } from './ChipCore.ts';
 import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
 import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
 
@@ -117,20 +118,19 @@ export default class InputChip extends InputChipConstructor {
     // In a set, the chip is the set's tab stop or not. The tab stop is the
     // button that had focus last, so that Shift+Tab from the remove button
     // leaves the set. Outside a set, each button is a tab stop.
-    let isInSet = false;
-    let isTabStop = true;
+    let tabStop: boolean | undefined;
     let last = primary;
 
     const updateTabStops = () => {
       setAttribute(
         primary,
         'tabindex',
-        isInSet && (!isTabStop || last !== primary) ? '-1' : null,
+        tabStop !== undefined && (!tabStop || last !== primary) ? '-1' : null,
       );
       setAttribute(
         remove,
         'tabindex',
-        isInSet && (!isTabStop || last !== remove) ? '-1' : null,
+        tabStop !== undefined && (!tabStop || last !== remove) ? '-1' : null,
       );
     };
 
@@ -150,20 +150,21 @@ export default class InputChip extends InputChipConstructor {
       }),
     });
 
-    useChipActions(this, {
-      setTabStop(value) {
-        isInSet = true;
-        isTabStop = value;
-        updateTabStops();
+    useChildContext(
+      this,
+      chipContext,
+      {
+        tabStop(value) {
+          tabStop = value;
+          updateTabStops();
+        },
       },
-      focusLast() {
-        remove.focus();
+      {
+        focusLast() {
+          remove.focus();
+        },
       },
-      leave() {
-        isInSet = false;
-        updateTabStops();
-      },
-    });
+    );
 
     const dispatchRemove = () => {
       this.dispatchEvent(new Event('remove', { bubbles: true }));

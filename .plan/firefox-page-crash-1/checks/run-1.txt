@@ -1,0 +1,44 @@
+Run 1 of 3: https://github.com/ausginer/material-x/actions/runs/51014300947, job 157498074027, 2026-12-22, on be3509803.
+loop.sh 180 100 3 at that commit: rounds of 100 pairs of shipped/firefox (hot-path) and consumer/firefox (classes), each round in one Vitest process and one Firefox.
+The lines of the log's Loop step, and before them what the capture saw of the page that kill-page.sh ended with SIGABRT.
+
+08:47:32. image=ubuntu24 20261129.29.1
+08:47:32. processor=AMD EPYC 9V45 96-Core Processor, 4 processors
+08:47:35. SIGABRT to 4608: ner/.cache/ms-playwright/firefox-1572/firefox/browser 3 tab 
+08:47:35. SIGABRT to 4670: ner/.cache/ms-playwright/firefox-1572/firefox/browser 5 tab 
+08:47:37. 2026-12-22T08:47:35.911Z vitest:browser:playwright [8a85c073-dc4f-4b70-8836-1884c91c624f][firefox] the page crashed
+08:47:37. Error: The firefox page crashed while running tests. This can happen if the browser ran out of memory.
+08:47:42. -rw-r--r-- 1 root root 133050368 Dec 22 08:47 core
+08:47:42. -rw-r--r-- 1 root root 98361344 Dec 22 08:47 core
+08:54:46. 08:54:46 round 1: exit 0, 199 changes, 0 crashes; in all 199 changes, 0 crashes; 14878 MB available
+09:01:29. 09:01:29 round 2: exit 0, 199 changes, 0 crashes; in all 398 changes, 0 crashes; 14854 MB available
+09:08:17. 09:08:17 round 3: exit 0, 199 changes, 0 crashes; in all 597 changes, 0 crashes; 14842 MB available
+09:15:02. 09:15:02 round 4: exit 0, 199 changes, 0 crashes; in all 796 changes, 0 crashes; 14837 MB available
+09:21:47. 09:21:47 round 5: exit 0, 199 changes, 0 crashes; in all 995 changes, 0 crashes; 14827 MB available
+09:28:37. 09:28:37 round 6: exit 0, 199 changes, 0 crashes; in all 1194 changes, 0 crashes; 14859 MB available
+09:35:20. 09:35:20 round 7: exit 0, 199 changes, 0 crashes; in all 1393 changes, 0 crashes; 14825 MB available
+09:42:06. 09:42:06 round 8: exit 0, 199 changes, 0 crashes; in all 1592 changes, 0 crashes; 14841 MB available
+09:48:54. 09:48:54 round 9: exit 0, 199 changes, 0 crashes; in all 1791 changes, 0 crashes; 14814 MB available
+09:55:50. 09:55:50 round 10: exit 0, 199 changes, 0 crashes; in all 1990 changes, 0 crashes; 14844 MB available
+10:02:27. 10:02:27 round 11: exit 0, 199 changes, 0 crashes; in all 2189 changes, 0 crashes; 14803 MB available
+10:09:16. 10:09:16 round 12: exit 0, 199 changes, 0 crashes; in all 2388 changes, 0 crashes; 14780 MB available
+10:16:05. 10:16:05 round 13: exit 0, 199 changes, 0 crashes; in all 2587 changes, 0 crashes; 14798 MB available
+10:22:42. 10:22:42 round 14: exit 0, 199 changes, 0 crashes; in all 2786 changes, 0 crashes; 14832 MB available
+10:29:27. 10:29:27 round 15: exit 0, 199 changes, 0 crashes; in all 2985 changes, 0 crashes; 14808 MB available
+10:36:09. 10:36:09 round 16: exit 0, 199 changes, 0 crashes; in all 3184 changes, 0 crashes; 14844 MB available
+10:42:52. 10:42:52 round 17: exit 0, 199 changes, 0 crashes; in all 3383 changes, 0 crashes; 14836 MB available
+10:49:28. 10:49:28 round 18: exit 0, 199 changes, 0 crashes; in all 3582 changes, 0 crashes; 14778 MB available
+10:56:07. 10:56:07 round 19: exit 0, 199 changes, 0 crashes; in all 3781 changes, 0 crashes; 14831 MB available
+11:02:41. 11:02:41 round 20: exit 0, 199 changes, 0 crashes; in all 3980 changes, 0 crashes; 14843 MB available
+11:09:29. 11:09:29 round 21: exit 0, 199 changes, 0 crashes; in all 4179 changes, 0 crashes; 14795 MB available
+11:16:13. 11:16:13 round 22: exit 0, 199 changes, 0 crashes; in all 4378 changes, 0 crashes; 14821 MB available
+11:23:01. 11:23:01 round 23: exit 0, 199 changes, 0 crashes; in all 4577 changes, 0 crashes; 14810 MB available
+11:29:44. 11:29:44 round 24: exit 0, 199 changes, 0 crashes; in all 4776 changes, 0 crashes; 14828 MB available
+11:36:30. 11:36:30 round 25: exit 0, 199 changes, 0 crashes; in all 4975 changes, 0 crashes; 14779 MB available
+11:43:06. 11:43:06 round 26: exit 0, 199 changes, 0 crashes; in all 5174 changes, 0 crashes; 14794 MB available
+11:49:53. 11:49:53 round 27: exit 0, 199 changes, 0 crashes; in all 5373 changes, 0 crashes; 14799 MB available
+11:49:53. RESULT rounds=27 changes=5373 crashes=0
+
+Fatal signals during the loop, without 31, which Firefox's sandbox handles:
+
+Kernel log lines with segfault, trap, oom or killed: 0

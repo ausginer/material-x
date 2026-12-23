@@ -1,0 +1,21 @@
+The witnesses of the repair. Read on 2026-12-22 in the development container, Firefox 159.0 (Playwright 1.65.0, build 1572), one browser at a time.
+PROBE_IMPORT_MAPS isn't set in any run.
+
+MX_TEST_ENGINES=firefox PROBE_HOLD=300 node .plan/firefox-page-crash-1/probes/open-pages.ts 20
+
+Before, at 55b9f29ac, which is main at 4cae95967 merged into this branch, without the setting:
+OPENED 1 2026-12-22T14:31:51.532Z crash, url http://127.0.0.1:23316/__vitest_test__/?sessionId=bbbac518-f51c-42fc-a128-1e96b487fe36, crash at 1996 ms, 2 files held 300 ms
+exit 3
+
+After, the same tree with the setting in .scripts/vitest-config.ts:
+OPENED 20 no crash, 40 files held 300 ms
+exit 0
+
+A page that is killed while a test file runs, with the setting:
+PROBE_CONSUMER=classes .plan/firefox-page-crash-1/probes/kill-page.sh <output directory>
+exit 1
+Error: The firefox page crashed while running tests. This can happen if the browser ran out of memory.
+Serialized Error: { code: 'VITEST_BROWSER_CONNECTION_CLOSED' }
+ Test Files  1 passed (2)
+      Tests  1 passed | 4 skipped (12)
+     Errors  1 error

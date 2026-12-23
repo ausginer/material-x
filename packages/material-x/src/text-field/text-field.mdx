@@ -23,6 +23,11 @@ export const importSnippet =
 export const usageSnippet = `<mx-text-field>
   <div slot="label">Email</div>
 </mx-text-field>`;
+export const describedSnippet = `<mx-text-field aria-describedby="card-error card-note">
+  <span slot="label">Card number</span>
+  <span slot="support" id="card-error">Enter 16 digits</span>
+</mx-text-field>
+<p id="card-note">You can change the card later.</p>`;
 
 <Meta of={Stories} />
 
@@ -112,6 +117,10 @@ field.addEventListener('input', () => {
 
 - **Labeling:** Provide a visible label slot for accessible naming.
 - **Support text:** Use support/counter slots for helper and validation guidance.
+- **Description:** the `support` slot, then the `counter` slot, and then the text of a tooltip around the field. An `aria-describedby` or `ariaDescribedByElements` on the host replaces all of them. To keep the supporting text with it, name the element in the `support` slot too:
+
+<Source code={describedSnippet} language="html" />
+
 - **Keyboard:** Input remains focusable and editable with native text-field behavior.
 - **Disabled:** `disabled` prevents user editing and interaction.
 

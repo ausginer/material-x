@@ -30,6 +30,12 @@ export const changeSnippet = `select.addEventListener('change', (event) => {
 export const resetSnippet = `form.addEventListener('reset', () => {
   select.value = 'banana';
 });`;
+export const describedSnippet = `<mx-select aria-describedby="card-error card-note">
+  <span slot="label">Card</span>
+  <span slot="support" id="card-error">Choose a card</span>
+  <mx-option>Visa</mx-option>
+</mx-select>
+<p id="card-note">You can change the card later.</p>`;
 
 <Meta of={Stories} />
 
@@ -157,7 +163,10 @@ A press on the field opens and closes the menu. A press on an option chooses it.
 
 - **The host is a combobox,** with a listbox popup of options. Focus stays on the host, and the active option is its active descendant.
 - **Name:** Use the `label` slot or a `<label>`. The order is a host `aria-labelledby`, a host `aria-label`, the slot, a `<label>`.
-- **Description:** the `support` slot, unless the host has `aria-describedby`.
+- **Description:** the `support` slot, and then the text of a tooltip around the select. An `aria-describedby` or `ariaDescribedByElements` on the host replaces both. To keep the supporting text with it, name the element in the `support` slot too:
+
+<Source code={describedSnippet} language="html" />
+
 - **Value:** the selected option's label.
 - **Disabled:** a disabled select or one in a disabled `<fieldset>` takes no focus and no press.
 - **Focus:** the select writes `tabindex="0"` when it connects without one. A `tabindex` you set stands.

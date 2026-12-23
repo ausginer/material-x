@@ -1,0 +1,69 @@
+// #978. The assets plugin's paths, in the forms that Windows has. Not a run on Windows.
+// Copy to a .ts file and run `node <file>.ts <checkout>`, on Linux; the checkout
+// has its dependencies installed and @ydinjs/vite-custom-element-assets built.
+// The plugin gets Node's Windows forms of the `node:url` functions. Node refuses
+// an import of `C:\x\y` on Linux as it does on Windows: `C:` reads as a scheme.
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const root = resolve(process.argv[2]!);
+const windows = process.argv[3] !== '--control';
+// The worker's preloads get their paths from generation.ts, so this leaves the
+// second fault behind them visible.
+const preloadsRepaired = process.argv.includes('--preloads-repaired');
+const URL_SHIM = `data:text/javascript,${encodeURIComponent(`import * as url from 'node:url';
+export const fileURLToPath = (value) => {
+  const at = new URL(value);
+  if (at.protocol === 'file:' && !/^\\/[A-Z]:/.test(at.pathname)) at.pathname = '/C:' + at.pathname;
+  return url.fileURLToPath(at, { windows: true });
+};
+export const pathToFileURL = (path) => url.pathToFileURL(path, { windows: true });`)}`;
+registerHooks({
+  resolve(specifier, context, next) {
+    const parent = context.parentURL ?? '';
+    return windows && specifier === 'node:url' &&
+      parent.includes('/packages/vite-custom-element-assets/src/') &&
+      !(preloadsRepaired && parent.endsWith('/generation.ts'))
+      ? { url: URL_SHIM, shortCircuit: true }
+      : next(specifier, context);
+  },
+});
+const source = `${root}/packages/vite-custom-element-assets/src`;
+const { constructCSSStyles, constructCSSTokens, constructHTMLTemplate } = await import(`${source}/index.ts`);
+const { loadPropList } = await import(`${source}/utils.ts`);
+
+const dir = await mkdtemp(join(tmpdir(), 'windows-assets-'));
+await writeFile(join(dir, 'x.tpl.html'), '<slot></slot>');
+await writeFile(join(dir, 'x.ctr.css'), ':host { color: red; }');
+await writeFile(join(dir, 'x.css.ts'), "export default ':host { color: red; }';");
+const context = {
+  addWatchFile() {},
+  fs: { readFile: (file: string, options: object) => readFile(file.replace(/^C:/u, '').replaceAll('\\', '/'), options) },
+};
+const forms = windows
+  ? [(path: string) => `C:${path}`, (path: string) => `C:${path}`.replaceAll('/', '\\')]
+  : [(path: string) => path];
+
+async function report(name: string, run: () => Promise<unknown>): Promise<void> {
+  try {
+    await run();
+    console.log(`  ${name.padEnd(28)} loads`);
+  } catch (error) {
+    const { code, message, cause } = error as Error & { code?: string; cause?: { code?: string } };
+    console.log(`  ${name.padEnd(28)} FAILS: ${[code, cause?.code && `cause ${cause.code}`].filter(Boolean).join(', ')} ${message.split('\n')[0]!.replace(root, '<checkout>').replace(root.replaceAll('/', '\\'), '<checkout>')}`);
+  }
+}
+for (const to of forms) {
+  console.log(`## paths as ${to('/x/y')}`);
+  await report('x.tpl.html?raw', () => constructHTMLTemplate().load.handler.call(context, `${to(join(dir, 'x.tpl.html'))}?raw`));
+  await report('x.ctr.css?raw', () => constructCSSStyles().load.handler.call(context, `${to(join(dir, 'x.ctr.css'))}?raw`));
+  const tokens = constructCSSTokens();
+  await report('x.css.ts', () => tokens.load.handler.call(context, to(join(dir, 'x.css.ts'))));
+  tokens.closeBundle();
+}
+console.log('## the private-property list of a production build');
+await report('loadPropList()', loadPropList);
+await rm(dir, { recursive: true, force: true });
+process.exit(0);

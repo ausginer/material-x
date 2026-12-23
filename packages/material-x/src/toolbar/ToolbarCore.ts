@@ -3,13 +3,13 @@ import {
   useRovingTabindex,
 } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import { ControlledElement } from '@ydinjs/core/element.js';
-import { groupMembers } from '../button/useGroupMember.ts';
+import { groupContext } from '../button/useGroupMember.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 
 /** Accepts an element of the button family, which a toolbar roves over. */
 function isButton(element: Element): element is ControlledElement {
-  return groupMembers.has(element);
+  return groupContext.has(element);
 }
 
 /**
@@ -33,31 +33,24 @@ export class ToolbarCore extends ControlledElement {
     const root = useCore(this, [template], { role: 'toolbar' }, styles);
     const slot = 'slot:not([name])';
 
-    let buttons: readonly ControlledElement[] = [];
-
     const updateTabStop = useRovingTabindex(this, {
       slot,
       isItem: isButton,
       getAxis: () => getAxis(this),
       // The controller reads the slot apart from the toolbar, so an item may
       // not be held by this toolbar yet, or be held by another parent since.
-      applyTabStop(button, isTabStop) {
-        if (buttons.includes(button)) {
-          groupMembers.get(button)!.setTabStop(isTabStop);
-        }
+      // `giveTo` then gives nothing.
+      applyTabStop(button, tabStop) {
+        buttons.giveTo(button, { tabStop });
       },
     });
 
-    useChildren(
+    const buttons = useChildren(
       this,
       root.querySelector<HTMLSlotElement>(slot)!,
-      groupMembers,
+      groupContext,
       {
-        leave(_, member) {
-          member.setTabStop(true);
-        },
-        update(current) {
-          buttons = current;
+        update() {
           // The tab stop follows the buttons at once: a button that joins after
           // the controller's read of the same change gets its own.
           updateTabStop();

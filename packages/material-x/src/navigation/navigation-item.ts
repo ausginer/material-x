@@ -23,16 +23,15 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { Holder } from '../core/utils/Holder.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
-import { navigationItems } from './utils.ts';
+import { navigationContext } from './utils.ts';
 
 export type NavigationItemProperties = Simplify<
   LinkableProps & SelectableProps
@@ -105,9 +104,11 @@ export default class NavigationItem extends NavigationItemConstructor {
       }),
     });
 
-    // A container finds the item by it, and lays it out.
-    navigationItems.set(this, { holder: new Holder() });
-    useConnectionAnnouncement(this);
+    useChildContext(this, navigationContext, {
+      horizontal(value = false) {
+        toggleState(innards, 'layout-horizontal', value);
+      },
+    });
   }
 }
 
