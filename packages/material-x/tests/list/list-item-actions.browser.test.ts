@@ -4,7 +4,7 @@
  * (`repo:RD-146`, #279).
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
 // An undefined mx-icon shows its name as text, which takes `actions` to its
 // cap and leaves `trail`'s width to the flex row rather than to its own rule.
@@ -261,6 +261,335 @@ describe.each(INTERACTIVE)('%s with an action', (tag) => {
       actionDisabled: action.matches(':disabled, [disabled]'),
     }).toEqual({ itemDisabled: true, active: action, actionDisabled: false });
   });
+});
+
+/** Two native buttons for `actions`, with a gap between them. */
+function buttonsWithGap(): readonly [HTMLElement, HTMLElement] {
+  const create = (text: string): HTMLElement => {
+    const button = document.createElement('button');
+    button.slot = 'actions';
+    button.textContent = text;
+
+    return button;
+  };
+  const first = create('One');
+  first.style.marginInlineEnd = '20px';
+
+  return [first, create('Two')];
+}
+
+/**
+ * Records the events of `types` that a listener on the item hears, in the
+ * capture phase too.
+ */
+function recordEvents(
+  item: HTMLElement,
+  types: readonly string[],
+): ReadonlySet<string> {
+  const heard = new Set<string>();
+
+  for (const type of types) {
+    for (const capture of [true, false]) {
+      item.addEventListener(
+        type,
+        (event) => {
+          event.preventDefault();
+          heard.add(type);
+        },
+        { capture },
+      );
+    }
+  }
+
+  return heard;
+}
+
+/** Presses the user's access key for `accesskey="k"`. */
+async function pressAccessKey(): Promise<void> {
+  if (server.browser === 'firefox') {
+    await userEvent.keyboard('{Alt>}{Shift>}k{/Shift}{/Alt}');
+    return;
+  }
+
+  // A key that `userEvent` presses with Alt reaches no access key in Chromium.
+  const key = { modifiers: 1, key: 'k', code: 'KeyK' };
+  const session = cdp();
+  await session.send('Input.dispatchKeyEvent', {
+    ...key,
+    type: 'rawKeyDown',
+    windowsVirtualKeyCode: 75,
+  });
+  await session.send('Input.dispatchKeyEvent', {
+    ...key,
+    type: 'char',
+    text: 'k',
+    unmodifiedText: 'k',
+  });
+  await session.send('Input.dispatchKeyEvent', {
+    ...key,
+    type: 'keyUp',
+    windowsVirtualKeyCode: 75,
+  });
+}
+
+describe.each(INTERACTIVE)('%s with actions and the pointer', (tag) => {
+  /** The places of the space around the actions, one in each of its boxes. */
+  const SPACES = ['trailing space', 'gap between the actions'] as const;
+
+  const pointIn = (
+    space: (typeof SPACES)[number],
+    item: HTMLElement,
+    [first, second]: readonly [HTMLElement, HTMLElement],
+  ): readonly [number, number] => {
+    const [, y] = centerOf(first);
+
+    return space === 'trailing space'
+      ? [item.getBoundingClientRect().right - 4, y]
+      : [
+          (first.getBoundingClientRect().right +
+            second.getBoundingClientRect().left) /
+            2,
+          y,
+        ];
+  };
+
+  /** A text field with focus, outside the list. */
+  const focusField = (): HTMLElement => {
+    const field = document.createElement('input');
+    document.body.append(field);
+    field.focus();
+
+    return field;
+  };
+
+  it.each(['the item', 'an ancestor'])(
+    'should take no press with pointer-events: none on %s',
+    async (place) => {
+      const [action] = buttonsWithGap();
+      const item = await createItem(tag, [action]);
+      const styled = place === 'the item' ? item : item.parentElement!;
+      styled.style.pointerEvents = 'none';
+      const heard = recordEvents(item, ['pointerdown', 'click']);
+      const focused: Array<Element | null> = [];
+
+      await pressAt(...centerOf(controlOf(item)));
+      focused.push(document.activeElement);
+      await pressAt(...centerOf(action));
+      focused.push(document.activeElement);
+
+      expect({ heard: [...heard], focused }).toEqual({
+        heard: [],
+        focused: [document.body, document.body],
+      });
+    },
+  );
+
+  it.each(SPACES)(
+    'should give the click of a press in its %s to the list',
+    async (space) => {
+      const actions = buttonsWithGap();
+      const item = await createItem(tag, actions);
+      const list = item.parentElement!;
+      const heard = recordEvents(item, ['click']);
+      const targets = recordClicks(list);
+
+      await pressAt(...pointIn(space, item, actions));
+
+      expect({ heard: [...heard], targets }).toEqual({
+        heard: [],
+        targets: [list],
+      });
+    },
+  );
+
+  it.each(SPACES)(
+    'should move no focus on a press in its %s',
+    async (space) => {
+      const actions = buttonsWithGap();
+      const item = await createItem(tag, actions);
+      const field = focusField();
+
+      await pressAt(...pointIn(space, item, actions));
+
+      expect(document.activeElement).toBe(field);
+    },
+  );
+
+  it('should give the list a click with the values of the press', async () => {
+    const actions = buttonsWithGap();
+    const item = await createItem(tag, actions);
+    const list = item.parentElement!;
+    const read = ({
+      bubbles,
+      button,
+      cancelable,
+      clientX,
+      clientY,
+      composed,
+      detail,
+      pointerType,
+    }: PointerEvent) => ({
+      bubbles,
+      button,
+      cancelable,
+      clientX,
+      clientY,
+      composed,
+      detail,
+      pointerType,
+    });
+    // The list's capture listener hears the browser's click and then the other.
+    const clicks: Array<ReturnType<typeof read>> = [];
+    list.addEventListener(
+      'click',
+      (event) => {
+        clicks.push(read(event));
+      },
+      { capture: true },
+    );
+
+    await pressAt(...pointIn('trailing space', item, actions));
+
+    expect(clicks).toHaveLength(2);
+    expect(clicks[1]).toEqual(clicks[0]);
+  });
+
+  it.each([
+    ['open', 'the page lets the click be', false],
+    ['keep closed', 'the list cancels the click', true],
+  ] as const)(
+    'should %s the details whose summary holds the list on a press in its trailing space when %s',
+    async (_, __, isCancelled) => {
+      const actions = buttonsWithGap();
+      const item = await createItem(tag, actions);
+      const list = item.parentElement!;
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      details.append(summary);
+      document.body.append(details);
+      summary.append(list);
+      await nextFrame();
+
+      if (isCancelled) {
+        list.addEventListener('click', (event) => {
+          event.preventDefault();
+        });
+      }
+
+      await pressAt(...pointIn('trailing space', item, actions));
+
+      expect(details.open).toBe(!isCancelled);
+    },
+  );
+
+  it.each(['the action', 'the trailing space'])(
+    'should end its ripple after a press from its label to %s',
+    async (place) => {
+      const [action] = buttonsWithGap();
+      const item = await createItem(tag, [action]);
+      const ripple = item.shadowRoot!.querySelector('.ripple')!;
+      const animations = (): number =>
+        ripple.getAnimations({ subtree: true }).length;
+      const { left } = controlOf(item).getBoundingClientRect();
+      const [, y] = centerOf(controlOf(item));
+      const end =
+        place === 'the action'
+          ? centerOf(action)
+          : ([item.getBoundingClientRect().right - 4, y] as const);
+
+      await commands.pointerPress(left + 30, y);
+      const pressed = animations();
+      await commands.pointerMove(...end, 4);
+      await commands.pointerRelease();
+
+      expect(pressed).toBeGreaterThan(0);
+      // The pointer stays on the item, so nothing but the release ends the wave.
+      await expect.poll(animations, { timeout: 2000 }).toBe(0);
+    },
+  );
+
+  it('should fire its click on click()', async () => {
+    const item = await createItem(tag, buttonsWithGap());
+    const targets = recordClicks(item);
+
+    item.click();
+
+    expect(targets).toEqual([item]);
+  });
+
+  it('should fire its click on a dispatched click with the detail of a press', async () => {
+    const item = await createItem(tag, buttonsWithGap());
+    const targets = recordClicks(item);
+
+    item.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+
+    expect(targets).toEqual([item]);
+  });
+
+  // The test's keys reach no access key in the other engines.
+  it.runIf(['chromium', 'firefox'].includes(server.browser)).each([
+    ['an element in actions', buttonsWithGap],
+    ['no actions', () => []],
+  ] as const)(
+    'should fire its click on its access key with %s',
+    async (_, createActions) => {
+      const item = await createItem(tag, createActions(), {
+        attributes: { accesskey: 'k' },
+      });
+      const clicks: Array<readonly [EventTarget | null, boolean]> = [];
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        clicks.push([event.target, event.isTrusted]);
+      });
+
+      await pressAccessKey();
+
+      await expect.poll(() => clicks).toEqual([[item, true]]);
+    },
+  );
+
+  it("should fire its click on a press on the page's padding without actions", async () => {
+    const item = await createItem(tag, []);
+    item.style.display = 'block';
+    item.style.paddingInlineEnd = '40px';
+    const targets = recordClicks(item);
+    const { right } = item.getBoundingClientRect();
+    const [, y] = centerOf(item);
+
+    await pressAt(right - 10, y);
+
+    expect(targets).toEqual([item]);
+  });
+});
+
+describe('a press that moves between an interactive item and its action', () => {
+  // A link's own drag takes a press that starts on a link in Firefox and
+  // WebKit, so only the button item has a press from its label.
+  it.each([
+    ['mx-list-button-item', 'label'],
+    ['mx-list-button-item', 'action'],
+    ['mx-list-link-item', 'action'],
+  ] as const)(
+    'should fire no click on an %s on a press that starts on its %s and ends on the other one',
+    async (tag, from) => {
+      const [action] = buttonsWithGap();
+      const item = await createItem(tag, [action]);
+      const heard = recordEvents(item, ['click']);
+      const { left } = controlOf(item).getBoundingClientRect();
+      const [, y] = centerOf(controlOf(item));
+      const label = [left + 30, y] as const;
+      const [start, end] =
+        from === 'label'
+          ? [label, centerOf(action)]
+          : [centerOf(action), label];
+
+      await commands.pointerPress(...start);
+      await commands.pointerMove(...end, 4);
+      await commands.pointerRelease();
+
+      expect([...heard]).toEqual([]);
+    },
+  );
 });
 
 describe.each(ITEMS)('%s actions layout', (tag) => {

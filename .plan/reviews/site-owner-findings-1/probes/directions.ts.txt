@@ -1,0 +1,136 @@
+// ===== narrow.ts (node <file> <engine> ...)
+
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const engine = process.argv[2] ?? 'chromium';
+const width = Number(process.argv[3] ?? 360);
+const server = await serveSite('<slot>/packages/site/dist');
+const b = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const ctx = await b.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: engine !== 'firefox' ? false : false });
+const p = await ctx.newPage();
+await p.goto(server.url + 'components/extended-fab/');
+await p.waitForFunction(() => customElements.get('mx-fab'));
+await p.evaluate(() => document.fonts.ready);
+const row = p.locator('.entry-row');
+await row.scrollIntoViewIfNeeded();
+await p.waitForTimeout(800);
+const snap = () => p.evaluate(() => {
+  const b = (e: Element) => { const r = e.getBoundingClientRect(); return [Math.round(r.left+scrollX), Math.round(r.top+scrollY), Math.round(r.width), Math.round(r.height)]; };
+  const fabs = [...document.querySelectorAll('.entry-row mx-fab')];
+  const row = document.querySelector('.entry-row .variant-row')!;
+  return {
+    scrollW: document.documentElement.scrollWidth, innerW: innerWidth,
+    row: b(row), rowScrollW: (row as HTMLElement).scrollWidth,
+    lis: [...row.children].map(b),
+    impl: fabs.map((f) => b(f.shadowRoot!.querySelector('[part=impl]')!)),
+    ext: fabs.map((f) => f.getAttribute('extended')),
+    font: fabs.map((f) => { const s = f.shadowRoot!.querySelector('slot:not([name])')!; const cs = getComputedStyle(f); return cs.fontFamily; }),
+    fontsOk: document.fonts.check('16px Roboto'),
+    others: [...document.querySelectorAll('.variant-row > li, .variant-label, h2, h3, .neighbours')].map(b).flat(),
+  };
+});
+const before = await snap();
+const out: any = { engine, width, before: { ...before, others: undefined } };
+const fabs = p.locator('.entry-row mx-fab');
+for (let i = 0; i < 3; i++) {
+  await fabs.nth(i).tap();
+  await p.waitForTimeout(800);
+  const o = await snap();
+  out['open' + i] = { impl: o.impl[i], ext: o.ext, scrollW: o.scrollW, othersSame: JSON.stringify(o.others) === JSON.stringify(before.others) };
+  await fabs.nth(i).tap();
+  await p.waitForTimeout(800);
+  const c = await snap();
+  out['closed' + i] = { ext: c.ext, impl: c.impl[i] };
+}
+console.log(JSON.stringify(out));
+await b.close(); await server.close();
+
+// ===== rtl.ts (node <file> <engine> ...)
+
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const engine = process.argv[2] ?? 'chromium';
+const width = Number(process.argv[3] ?? 1280);
+const touch = process.argv[4] === 'touch';
+const server = await serveSite('<slot>/packages/site/dist');
+const b = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const ctx = await b.newContext({ viewport: { width, height: 900 }, hasTouch: touch });
+const p = await ctx.newPage();
+await p.goto(server.url + 'components/extended-fab/');
+await p.waitForFunction(() => customElements.get('mx-fab'));
+await p.evaluate(() => document.fonts.ready);
+await p.locator('.entry-row').scrollIntoViewIfNeeded();
+await p.waitForTimeout(800);
+const read = () => p.evaluate(() => {
+  const b = (e: Element) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; };
+  return [...document.querySelectorAll('.entry-row mx-fab')].map((f) => ({
+    ext: f.getAttribute('extended'),
+    wrapper: b(f.parentElement!), wrapperDir: getComputedStyle(f.parentElement!).direction,
+    hostDir: getComputedStyle(f).direction, hostDisplay: getComputedStyle(f).display, hostBox: b(f),
+    rtl: f.matches(':dir(rtl)'),
+    impl: b(f.shadowRoot!.querySelector('[part=impl]')!), implDir: getComputedStyle(f.shadowRoot!.querySelector('[part=impl]')!).direction,
+    icon: b(f.querySelector('mx-icon')!),
+    label: b(f.shadowRoot!.querySelector('slot:not([name])')!),
+  }));
+});
+const closed = await read();
+const fabs = p.locator('.entry-row mx-fab');
+await fabs.nth(1).hover();
+await p.waitForTimeout(900);
+const open = await read();
+console.log(JSON.stringify({ engine, width, touch, closed: closed[1], open: open[1], rightClosed: closed[0].impl, downClosed: closed[2].impl }));
+await b.close(); await server.close();
+
+// ===== css.ts (node <file> <engine> ...)
+
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const engine = process.argv[2] ?? 'chromium';
+const server = await serveSite('<slot>/packages/site/dist');
+const b = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+await p.goto(server.url + 'components/extended-fab/', { waitUntil: 'domcontentloaded', timeout: 90000 });
+await p.waitForFunction(() => customElements.get('mx-fab'));
+const r = await p.evaluate(() => {
+  const f = document.querySelectorAll('.entry-row mx-fab')[1]!;
+  const w = f.parentElement!, inst = w.parentElement!, impl = f.shadowRoot!.querySelector('[part=impl]')!;
+  const pick = (e: Element, ks: string[]) => { const cs = getComputedStyle(e); return Object.fromEntries(ks.map((k) => [k, cs.getPropertyValue(k)])); };
+  const ks = ['display','direction','text-align','justify-content','justify-items','align-items','margin-left','margin-right','inline-size','position','float'];
+  return { inst: [inst.className, pick(inst, ks)], wrapper: pick(w, ks), impl: [impl.tagName, impl.parentNode === f.shadowRoot, pick(impl, ks)] };
+});
+console.log(JSON.stringify(r));
+await b.close(); await server.close();
+
+// ===== shot.ts (node <file> <engine> ...)
+
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+const engine = process.argv[2] ?? 'chromium';
+const out = process.argv[3];
+const server = await serveSite('<slot>/packages/site/dist');
+const b = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+await p.goto(server.url + 'components/extended-fab/', { waitUntil: 'domcontentloaded', timeout: 90000 });
+await p.waitForFunction(() => customElements.get('mx-fab'));
+await p.evaluate(() => document.fonts.ready);
+const row = p.locator('.entry-row');
+await row.scrollIntoViewIfNeeded();
+await p.waitForTimeout(600);
+await row.screenshot({ path: out.replace('hovered', 'closed') });
+await p.locator('.entry-row mx-fab').nth(1).hover();
+await p.waitForTimeout(900);
+await row.screenshot({ path: out });
+await b.close(); await server.close();
+
+// ===== the config of the mutation runs, packages/site/vitest.review-853.config.ts while they ran; REVIEW_ENGINE=<engine> aube exec vitest run -c vitest.review-853.config.ts -t '#853'
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    include: ['tests/rows/components.node.test.ts'],
+    env: { SITE_ENGINE: process.env['REVIEW_ENGINE'] ?? 'chromium' },
+    testTimeout: 30_000,
+    hookTimeout: 60_000,
+    provide: { siteBuildFailure: null },
+  },
+});

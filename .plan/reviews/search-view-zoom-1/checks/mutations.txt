@@ -1,0 +1,142 @@
+# Feature proof of #903: the mutations of the docked view's height at 263fbfaff, over the 177 rows of the window file and the view's spec file. M0 has the view's third file too. Runner: probes/run.sh.txt.
+### chromium M0 unmutated
+ Test Files  3 passed (3)
+      Tests  243 passed (243)
+### chromium M1: 199% for 200%
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected 477.59375 to be close to 480, received difference is 2.40625, but expected 0.05
+AssertionError: expected [ 477.59375, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  3 failed | 174 passed (177)
+### chromium M2: the declaration of 2174350cd, with the division outside min()
+ Test Files  2 passed (2)
+      Tests  177 passed (177)
+### chromium M3: M2 with each number multiplied by the row's zoom of 1.5, as Safari 27.2 computes it there
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+AssertionError: expected [ 720, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  6 failed | 171 passed (177)
+### chromium M4: no limit of two thirds
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec (chromium)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+AssertionError: expected [ 656, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  3 failed | 174 passed (177)
+### chromium M5: no limit of the room
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 174 passed (177)
+### chromium M6: dvh for the percentage
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 176 passed (177)
+### chromium M7: dvh for the percentage in the room alone
+ Test Files  2 passed (2)
+      Tests  177 passed (177)
+### firefox M1: 199% for 200%
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected 477.6000061035156 to be close to 480, received difference is 2.399993896484375, but expected 0.05
+AssertionError: expected [ 477.6000061035156, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  3 failed | 174 passed (177)
+### firefox M2: the declaration of 2174350cd, with the division outside min()
+ Test Files  2 passed (2)
+      Tests  177 passed (177)
+### firefox M3: M2 with each number multiplied by the row's zoom of 1.5, as Safari 27.2 computes it there
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+AssertionError: expected [ 720, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  6 failed | 171 passed (177)
+### firefox M4: no limit of two thirds
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+AssertionError: expected [ 656, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  3 failed | 174 passed (177)
+### firefox M5: no limit of the room
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 174 passed (177)
+### firefox M6: dvh for the percentage
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 176 passed (177)
+### firefox M7: dvh for the percentage in the room alone
+ Test Files  2 passed (2)
+      Tests  177 passed (177)
+### webkit M1: 199% for 200%
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected 477.59375 to be close to 480, received difference is 2.40625, but expected 0.05
+AssertionError: expected [ 477.59375, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  3 failed | 173 passed | 1 skipped (177)
+### webkit M2: the declaration of 2174350cd, with the division outside min()
+ Test Files  2 passed (2)
+      Tests  176 passed | 1 skipped (177)
+### webkit M3: M2 with each number multiplied by the row's zoom of 1.5, as Safari 27.2 computes it there
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+AssertionError: expected [ 720, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  6 failed | 170 passed | 1 skipped (177)
+### webkit M4: no limit of two thirds
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+AssertionError: expected [ 656, true, 'auto' ] to deeply equal [ NumberCloseTo 480 (1 digit), …(2) ]
+ Test Files  2 failed (2)
+      Tests  3 failed | 173 passed | 1 skipped (177)
+### webkit M5: no limit of the room
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 173 passed | 1 skipped (177)
+### webkit M6: dvh for the percentage
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed | 1 skipped (177)
+### webkit M7: dvh for the percentage in the room alone
+ Test Files  2 passed (2)
+      Tests  176 passed | 1 skipped (177)

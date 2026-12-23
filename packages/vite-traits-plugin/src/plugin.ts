@@ -1,10 +1,16 @@
 import { readFile } from 'node:fs/promises';
+import {
+  SourceMap,
+  type SourceMapPayload,
+  type SourceMapping,
+} from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   RolldownMagicString,
   VERSION,
   type Plugin as RolldownPlugin,
   type PluginContext,
+  type TransformPluginContext,
 } from 'rolldown';
 import type { Plugin } from 'vite';
 import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
@@ -38,10 +44,7 @@ import {
   type Resolver,
 } from './composition/trait-class.ts';
 import { transformTraitModule } from './composition/trait-module.ts';
-import {
-  moveExportBeforeDecorators,
-  positionWithoutStage,
-} from './declaration-doc.ts';
+import { moveExportBeforeDecorators } from './declaration-doc.ts';
 import {
   CODE,
   diagnosticText,
@@ -50,12 +53,6 @@ import {
   type FlattenerWarning,
 } from './diagnostics.ts';
 import type { StaticKind, TraitIR } from './ir.ts';
-import {
-  type DescriptorIndex,
-  mayReadDescriptors,
-  mayUseParts,
-  transformParts,
-} from './parts/parts.ts';
 import {
   invalidateModule,
   parseModule,
@@ -200,19 +197,156 @@ type DecodedMappings = ReadonlyArray<ReadonlyArray<readonly number[]>>;
 
 /**
  * The place, `[line, column]` from 0, in the source of decoded `mappings`, of
- * a generated place. A misuse is outside the edits, so the segment that starts
- * its text carries it; a place with no segment stays.
+ * a generated place. The maps are hires, so text outside the edits has a
+ * segment per character. Text that an edit wrote has at most one, at its
+ * start, so a place in it is where the edit is in the source: the last segment
+ * before the place, on its line or an earlier one.
  */
 function originalPlace(
   mappings: DecodedMappings,
   line: number,
   column: number,
 ): [number, number] {
-  const segment = mappings[line]?.findLast(([start]) => start! <= column);
+  const segment =
+    mappings[line]?.findLast(([start]) => start! <= column) ??
+    mappings
+      .slice(0, line)
+      .findLast(({ length }) => length > 0)!
+      .at(-1)!;
 
-  return segment && segment.length >= 4
-    ? [segment[2]!, segment[3]! + column - segment[0]!]
-    : [line, column];
+  return [segment[2]!, segment[3]!];
+}
+
+/** The place, `[line, column]` from 0, of offset `pos` in `text`. */
+function placeIn(text: string, pos: number): [number, number] {
+  const lines = text.slice(0, pos).split('\n');
+
+  return [lines.length - 1, lines.at(-1)!.length];
+}
+
+/** The offset in `text` of a place from 0. */
+function offsetOf(text: string, line: number, column: number): number {
+  return text
+    .split('\n')
+    .slice(0, line)
+    .reduce((offset, { length }) => offset + length + 1, column);
+}
+
+/** The lines of `text` around a place from 0, with a mark under the place. */
+function codeFrame(text: string, line: number, column: number): string {
+  const all = text.split(/\r?\n/u);
+  const first = Math.max(0, line - 2);
+  const lines = all.slice(first, line + 3);
+  const width = String(first + lines.length).length;
+  const rows = lines.map(
+    (source, index) =>
+      `${String(first + index + 1).padStart(width)} | ${source}`,
+  );
+  // The spaces keep each tab, so the mark is under the place at any tab width.
+  const indent = all[line]!.slice(0, column).replaceAll(/\S/gu, ' ');
+  rows.splice(line - first + 1, 0, `${' '.repeat(width)} | ${indent}^`);
+
+  return rows.join('\n');
+}
+
+/** What a host is given of a diagnostic in the module that it transforms. */
+type HostDiagnostic = Readonly<{
+  message: string;
+  id: string;
+  pos?: number;
+  /** The line from 1 and the column from 0, as Rollup counts them. */
+  loc?: { file: string; line: number; column: number };
+  frame?: string;
+}>;
+
+/**
+ * The diagnostic at offset `pos` of `code`, the text of module `id` that
+ * `context`'s transform got, with its place as written.
+ *
+ * Vite's dev server maps the place of an offset back itself, and makes the
+ * frame from `code`. In a build, the host's source map gives the place. It
+ * covers every plugin that changed the text before. The diagnostic has a
+ * position only when that map has the module's own text with the place, and
+ * always has its message.
+ */
+function hostDiagnostic(
+  context: TransformPluginContext,
+  kind: BuildKind,
+  id: string,
+  code: string,
+  { code: name, message, pos }: FlattenerError | FlattenerWarning,
+): HostDiagnostic {
+  const diagnostic = { message: diagnosticText(name, message), id };
+  if (pos === undefined || kind === 'serve') {
+    return { ...diagnostic, pos };
+  }
+  const map = context.getCombinedSourcemap();
+  const {
+    originalSource = '',
+    originalLine = 0,
+    originalColumn = 0,
+  } = new SourceMap(map as unknown as SourceMapPayload).findEntry(
+    ...placeIn(code, pos),
+  ) as Partial<SourceMapping>;
+  // Rolldown declares a text for each source, but a map from another plugin can
+  // lack one or all.
+  const texts = map.sourcesContent as ReadonlyArray<string | null> | undefined;
+  const text =
+    originalSource.split('?', 1)[0] === id
+      ? texts?.[map.sources.indexOf(originalSource)]
+      : null;
+  const line = text?.split(/\r?\n/u)[originalLine];
+
+  return text == null || line === undefined || originalColumn > line.length
+    ? diagnostic
+    : {
+        ...diagnostic,
+        pos: offsetOf(text, originalLine, originalColumn),
+        loc: { file: id, line: originalLine + 1, column: originalColumn },
+        frame: codeFrame(text, originalLine, originalColumn),
+      };
+}
+
+/**
+ * A place, `[line, column]` from 0, of module `file` with its macros expanded
+ * by `expansion`, or as written without one, as `file:line:column` of the file
+ * as written, each from 1, as an editor opens it.
+ */
+function writtenPlace(
+  file: string,
+  place: [number, number],
+  expansion: Expansion | undefined,
+): string {
+  const [line, column] = expansion
+    ? originalPlace(expansion.map.mappings, ...place)
+    : place;
+
+  return `${file}:${line + 1}:${column + 1}`;
+}
+
+/**
+ * {@link lowered} for a module that another one reads. Layer (b)'s errors are
+ * at offsets of `code`, the text before the lowering, so their message names
+ * the place in the module, and they have no position in the module that reads
+ * it.
+ *
+ * @param expansion - The expansion that `code` is of, when it is of one.
+ */
+function loweredForReader(
+  id: string,
+  code: string,
+  expansion?: Expansion,
+): string {
+  try {
+    return lowered(id, code);
+  } catch (error) {
+    if (error instanceof FlattenerError) {
+      const place = writtenPlace(id, placeIn(code, error.pos!), expansion);
+      throw new FlattenerError(error.code, `${error.message}, at ${place}`);
+    }
+
+    throw error;
+  }
 }
 
 /**
@@ -264,37 +398,30 @@ function hostLoader(
         expansions.set(id, expansion);
       }
 
-      return lowered(id, expansion?.code ?? code);
+      return loweredForReader(id, expansion?.code ?? code, expansion);
     },
-    loadDeclared: async (id) => lowered(id, await readFile(id, 'utf8')),
+    loadDeclared: async (id) =>
+      loweredForReader(id, await readFile(id, 'utf8')),
     /**
      * Offset `pos` of the text that the loader read from module `file`, as
      * `file:line:column` of the file as written, each from 1, as an editor
      * opens it. The place is mapped back through the lowering of layer (b),
      * and then through the macros' expansion when the loader read the module
-     * for its code. A misuse is reported only from such a read.
+     * for its code. An error with an offset is reported from such a read, or
+     * from the `.d.ts` of a module in built JavaScript, read as written.
      */
     place: async (file, pos) => {
       const expansion = expansions.get(file);
       const code = expansion?.code ?? (await readFile(file, 'utf8'));
       const magic = lowering(file, code);
-      const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
-      let line = lines.length - 1;
-      let column = lines.at(-1)!.length;
+      const place = magic
+        ? originalPlace(
+            magic.generateDecodedMap({ hires: true }).mappings,
+            ...placeIn(magic.toString(), pos),
+          )
+        : placeIn(code, pos);
 
-      if (magic) {
-        [line, column] = originalPlace(
-          magic.generateDecodedMap({ hires: true }).mappings,
-          line,
-          column,
-        );
-      }
-
-      if (expansion) {
-        [line, column] = originalPlace(expansion.map.mappings, line, column);
-      }
-
-      return `${file}:${line + 1}:${column + 1}`;
+      return writtenPlace(file, place, expansion);
     },
   };
 }
@@ -369,14 +496,12 @@ export type FlattenResult = Readonly<{
 
 /**
  * Step 2 for one module, whose layer (b) is already lowered: its trait
- * classes' transform, the links of its `converters(Trait)` calls, its parts,
- * then the flattening of its compositions. Throws a
- * {@link FlattenerError} for a build error.
+ * classes' transform, the links of its `converters(Trait)` calls, then the
+ * flattening of its compositions. Throws a {@link FlattenerError} for a build
+ * error.
  *
  * @param loader - Reads other modules, with layer (b) lowered.
  * @param createMagic - Gives the magic string of `code` that the edits go to.
- * @param descriptors - The descriptors of the modules that the parts step
- *   read, shared across one build's modules.
  */
 export async function flattenModule(
   code: string,
@@ -384,7 +509,6 @@ export async function flattenModule(
   kind: BuildKind,
   loader: ModuleLoader,
   createMagic: () => RolldownMagicString = () => new RolldownMagicString(code),
-  descriptors: DescriptorIndex = new Map(),
 ): Promise<FlattenResult> {
   const program = parseModule(id, code);
   const ctx = moduleCtx(id, code, program);
@@ -409,16 +533,6 @@ export async function flattenModule(
     dependencies: new Set(),
   };
   await linkConverters(r, ctx, removals, edit);
-  await transformParts(
-    code,
-    id,
-    program,
-    loader,
-    descriptors,
-    removals,
-    edit,
-    r.dependencies,
-  );
   const sites = findSites(ctx);
   if (sites.length === 0) {
     if (magic) {
@@ -452,8 +566,7 @@ export function lowerForAnalysis(id: string, code: string): string {
  *
  * 1. `trait-attributes` lowers layer (b) in a trait's own module.
  * 2. `trait-flattener` transforms each trait module, so that a component can
- *    link its brand and statics, composes each class's parts, and then
- *    flattens each composition.
+ *    link its brand and statics, and then flattens each composition.
  *
  * The flattener reads every other module through a loader that applies step
  * 1, so a trait from the same package is read already lowered. An error fails
@@ -464,41 +577,17 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   // The expansion of `@ydinjs/macros`, when the build has it.
   let macros: MacrosApi | undefined;
 
-  // Per module id, the names that the classes whose `export` the `load` stage
-  // moved are exported as.
-  const moved = new Map<string, ReadonlySet<string>>();
-
-  /** A diagnostic's position in `code`, as it would be without the stage. */
-  const position = (
-    id: string,
-    code: string,
-    pos: number | undefined,
-  ): number | undefined => {
-    const exports = moved.get(id);
-
-    return exports && pos !== undefined
-      ? positionWithoutStage(parseModule(id, code), code, exports, pos)
-      : pos;
-  };
-
   const report = (
-    context: PluginContext,
+    context: TransformPluginContext,
     id: string,
     code: string,
     error: unknown,
   ): never => {
     if (error instanceof FlattenerError) {
-      return context.error({
-        message: diagnosticText(error.code, error.message),
-        id,
-        pos: position(id, code, error.pos),
-      });
+      return context.error(hostDiagnostic(context, kind, id, code, error));
     }
     throw error;
   };
-
-  // The descriptors of each module that the parts step read.
-  const descriptors: DescriptorIndex = new Map();
 
   const attributes: Plugin & RolldownPlugin = {
     name: 'trait-attributes',
@@ -522,17 +611,15 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       }
       const stage = moveExportBeforeDecorators(id, code);
       if (!stage) {
-        moved.delete(id);
         return null;
       }
-      moved.set(id, stage.exports);
       // A module that a plugin loads isn't watched unless the plugin says so,
       // and a rebuild must load the changed file again.
       this.addWatchFile(id);
 
       return {
-        code: stage.magic.toString(),
-        map: stage.magic
+        code: stage.toString(),
+        map: stage
           .generateMap({ source: id, includeContent: true, hires: true })
           .toString(),
       };
@@ -578,25 +665,21 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     name: 'trait-flattener',
     watchChange(id) {
       invalidateModule(id);
-      moved.delete(id);
-      descriptors.delete(id);
     },
     async transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
       if (!isCandidate(cleanId)) {
         return null;
       }
-      const loader = hostLoader(this, macros);
       if (
         !TRAIT_WORD.test(code) &&
         !code.includes('compose(') &&
         !code.includes('Symbol.hasInstance') &&
-        !mayReadConverters(code) &&
-        !mayUseParts(code) &&
-        !(await mayReadDescriptors(code, cleanId, loader, descriptors))
+        !mayReadConverters(code)
       ) {
         return null;
       }
+      const loader = hostLoader(this, macros);
       try {
         const result = await flattenModule(
           code,
@@ -604,28 +687,23 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           kind,
           loader,
           editable(code, meta, kind),
-          descriptors,
         );
         for (const dependency of result.dependencies) {
           this.addWatchFile(dependency);
         }
         for (const warning of result.warnings) {
-          this.warn({
-            message: diagnosticText(warning.code, warning.message),
-            id: cleanId,
-            pos: position(cleanId, code, warning.pos),
-          });
+          this.warn(hostDiagnostic(this, kind, cleanId, code, warning));
         }
 
         return result.magic
           ? emit(result.magic, cleanId, meta, kind, this.meta.rolldownVersion)
           : null;
       } catch (error) {
-        // A misuse in another module, such as a part's declaration that this
-        // module reads, is at an offset of that module's text. Rolldown gives
-        // a transform's error the id of the module being transformed, and
-        // prints a `loc` as a line of that module, so the message names the
-        // place, and the error has no position.
+        // An error about a trait or a base's static in another file is at an
+        // offset of that file's text. Rolldown gives a transform's error the id
+        // of the module being transformed, and prints a `loc` as a line of that
+        // module, so the message names the place, and the error has no
+        // position.
         if (
           error instanceof FlattenerError &&
           error.id !== undefined &&

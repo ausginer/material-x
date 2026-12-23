@@ -15,17 +15,20 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { SCRATCH_GIT_ENV } from './scratch-git.ts';
 
 type Result = Readonly<{ code: number; out: string; err: string }>;
 
 const REPOSITORY = resolve(import.meta.dirname, '..');
+
+const SCRATCH_ENV = { ...process.env, ...SCRATCH_GIT_ENV };
 
 const run = async (root: string, args: readonly string[]): Promise<Result> =>
   await new Promise<Result>((done) => {
     execFile(
       join(root, '.scripts/entry.sh'),
       [...args],
-      { cwd: root },
+      { cwd: root, env: root === REPOSITORY ? process.env : SCRATCH_ENV },
       (error, stdout, stderr) => {
         done({
           code: (error as Readonly<{ code?: number }> | null)?.code ?? 0,
@@ -163,13 +166,18 @@ describe('entry.sh in a fixture repository', () => {
       '#### RD-1 — First\n\nOne.\n\n#### RD-1 — Second\n\nTwo.\n',
     );
     await new Promise<void>((done, reject) => {
-      execFile('git', ['init', '-q'], { cwd: root }, (error: Error | null) => {
-        if (error) {
-          reject(error);
-        } else {
-          done();
-        }
-      });
+      execFile(
+        'git',
+        ['init', '-q'],
+        { cwd: root, env: SCRATCH_ENV },
+        (error: Error | null) => {
+          if (error) {
+            reject(error);
+          } else {
+            done();
+          }
+        },
+      );
     });
   });
 
@@ -195,13 +203,18 @@ describe('entry.sh in a fixture repository', () => {
 
 const git = async (cwd: string, args: readonly string[]): Promise<void> => {
   await new Promise<void>((done, reject) => {
-    execFile('git', [...args], { cwd }, (error: Error | null) => {
-      if (error) {
-        reject(error);
-      } else {
-        done();
-      }
-    });
+    execFile(
+      'git',
+      [...args],
+      { cwd, env: SCRATCH_ENV },
+      (error: Error | null) => {
+        if (error) {
+          reject(error);
+        } else {
+          done();
+        }
+      },
+    );
   });
 };
 

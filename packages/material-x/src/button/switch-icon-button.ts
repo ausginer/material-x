@@ -2,9 +2,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import { useButtonCore } from './ButtonCore.ts';
 import {
   type SwitchIconButtonCoreTraits,
@@ -40,12 +38,14 @@ const SwitchIconButtonConstructor: Composed<
  * semantics.
  *
  * @attr {"filled"|"outlined"|"elevated"|"tonal"|"standard"} color - Visual
- * style variant. Without the attribute, `filled`.
+ * style variant. Without the attribute, `filled`. In a toolbar, without the
+ * attribute or a button group's color, the toolbar's colors.
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,
  * `round`.
- * @attr {"wide"|"narrow"} width - Container width style.
+ * @attr {"narrow"|"default"|"wide"} width - Container width style. Without the
+ * attribute, `default`.
  * @attr {string} value - Submitted form value.
  * @attr {boolean} checked - Current switch checked state.
  * @attr {boolean} disabled - Disables interaction and form participation.
@@ -60,6 +60,9 @@ const SwitchIconButtonConstructor: Composed<
  *
  * @csspart impl - Internal native button with the switch role: the visual
  * container and the focus target.
+ *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
@@ -80,7 +83,6 @@ const SwitchIconButtonConstructor: Composed<
  * is controlled: activation doesn't change `checked`.
  * @event change - Fired after `input` when the switch is activated.
  */
-@withParts($ripple)
 export default class SwitchIconButton extends SwitchIconButtonConstructor {
   static override formAssociated = true;
 

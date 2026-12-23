@@ -10,7 +10,7 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { Disableable } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { groupMembers } from '../button/useGroupMember.ts';
+import { groupContext } from '../button/useGroupMember.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -29,11 +29,11 @@ export type ConnectedButtonGroupCSSProperties = ButtonGroupCoreCSSProperties;
 type Member = ControlledElement & Checkable & Valuable & Disableable;
 
 /**
- * Accepts a member of the button family that can take the group's tab stop.
- * Only the switch buttons, which are checkable, give one.
+ * Accepts a member of the button family that can take the group's tab stop:
+ * one that takes the group's `value`, as only the switch buttons do.
  */
 function canTakeTabStop(element: Element): element is Member {
-  return !!groupMembers.get(element)?.setTabStop;
+  return !!groupContext.get(element)?.accepts('value');
 }
 
 const ConnectedButtonGroupConstructor: Composed<
@@ -79,12 +79,9 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       [connectedStyles],
     );
 
-    let members: readonly ControlledElement[] = [];
-
     const updateTabStop = useRovingTabindex(this, {
       isItem: canTakeTabStop,
-      getCurrent: (members) =>
-        members.find((member) => member.value === this.value),
+      getCurrent: (items) => items.find((item) => item.value === this.value),
       // Selection follows focus, as in a native radio group. The group is
       // controlled: it dispatches the events and leaves `value` to the page.
       onKeyFocus(member) {
@@ -96,20 +93,16 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
         }
       },
       // The controller reads the slot apart from the group, so an item may not
-      // be a member yet, or be held by another group since. The group gives
-      // the tab stop only to a member that it holds.
-      applyTabStop(member, isTabStop) {
-        if (members.includes(member)) {
-          groupMembers.get(member)!.setTabStop!(isTabStop);
-        }
+      // be a member yet, or be held by another group since. `giveTo` then
+      // gives nothing.
+      applyTabStop(member, tabStop) {
+        members.giveTo(member, { tabStop });
       },
     });
 
     useAttributes(this, { value: updateTabStop });
 
     const innards = internals(this);
-    let first: ControlledElement | undefined;
-    let last: ControlledElement | undefined;
 
     // A member has the `focus-visible` state of its own control, which the
     // group's host never matches.
@@ -117,7 +110,7 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       toggleState(
         innards,
         'focus-visible',
-        members.some((member) => member.matches(':state(focus-visible)')),
+        members.get().some((member) => member.matches(':state(focus-visible)')),
       );
     };
 
@@ -126,47 +119,31 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
     // `:focus-visible` without a `focusin`.
     this.addEventListener('keydown', updateFocusVisible);
 
-    // Moves an end's state from the member that had it to `next`, and
-    // returns `next`.
-    const moveEnd = (
-      end: ControlledElement | undefined,
-      next: ControlledElement | undefined,
-      state: string,
-    ) => {
-      if (end !== next) {
-        if (end) {
-          toggleState(internals(end), state, false);
-        }
-
-        if (next) {
-          toggleState(internals(next), state, true);
-        }
-      }
-
-      return next;
-    };
-
     // The ends are the first and the last member without `hidden`. They read
     // no style, so a member that a page's style alone hides or shows doesn't
-    // move them. A member that leaves the group loses its end's state.
+    // move them.
+    let last: ControlledElement | undefined;
     const markEnds = () => {
-      const shown = members.filter((member) => !member.hidden);
-      first = moveEnd(first, shown[0], 'group-first');
-      last = moveEnd(last, shown.at(-1), 'group-last');
+      const shown = members.get().filter((member) => !member.hidden);
+      last = shown.at(-1);
+
+      for (const member of members.get()) {
+        members.giveTo(member, {
+          first: member === shown[0],
+          last: member === last,
+        });
+      }
     };
 
     // It observes the members alone, for the group's whole life, so a
     // member's `hidden` that changes while the group is out is heard.
     const observer = new MutationObserver(markEnds);
 
-    useButtonGroupMembers(
-      this,
-      root.querySelector('slot')!,
-      (current) => {
-        members = current;
+    const members = useButtonGroupMembers(this, root.querySelector('slot')!, {
+      update(current) {
         observer.disconnect();
 
-        for (const member of members) {
+        for (const member of current) {
           observer.observe(member, { attributeFilter: ['hidden'] });
         }
 
@@ -178,14 +155,17 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       // A member that joins after the last one gets its end in the task that
       // inserts it, so its first frame has its final corners. The read that
       // the join queues observes it and moves the tab stop.
-      (member) => {
+      append(member) {
         if (!member.hidden) {
-          last = moveEnd(last, member, 'group-last');
-          // The first end, when the group has no other shown member.
-          first ??= moveEnd(first, member, 'group-first');
+          if (last) {
+            members.giveTo(last, { last: false });
+          }
+
+          members.giveTo(member, { first: !last, last: true });
+          last = member;
         }
       },
-    );
+    });
   }
 }
 

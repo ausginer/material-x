@@ -1,0 +1,44 @@
+The layer probe: a copy of dialog.visual.browser.test.ts whose V8 row reads the
+compositor's layers through Chromium's DevTools protocol instead of taking the
+screenshot. Run as tests/dialog/zzprobe.visual.browser.test.ts, then deleted.
+
+--- packages/material-x/tests/dialog/dialog.visual.browser.test.ts	2026-12-19 14:21:35.613128170 +0000
++++ packages/material-x/tests/dialog/zzprobe.visual.browser.test.ts	2026-12-19 16:00:19.820049683 +0000
+@@ -4,7 +4,7 @@
+  */
+ import '../../src/top-app-bar/top-app-bar.ts';
+ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+-import { commands, page, userEvent } from 'vitest/browser';
++import { cdp, commands, page, userEvent } from 'vitest/browser';
+ import { nextFrame, settleAnimations, whenFontsReady } from '../browser.ts';
+ import menuIconsFontUrl from '../support/fonts/menu-icons.ttf?url';
+ import switchIconsFontUrl from '../support/fonts/switch-icons.ttf?url';
+@@ -221,9 +221,24 @@
+     await commands.emulateForcedColors(true);
+     const dialog = await openScrolled();
+ 
+-    // The full-screen dialog fills the window, past the frame's margins.
+-    await expect
+-      .element(page.elementLocator(dialog.dialog))
+-      .toMatchScreenshot('dialog-full-screen-scrolled-forced-colors.png');
++    const session = cdp();
++    const events: any[] = [];
++    session.on('LayerTree.layerTreeDidChange', (e: any) => { events.push(e); });
++    await session.send('LayerTree.enable');
++    for (let i = 0; i < 10; i++) {
++      document.body.style.outlineColor = i % 2 ? 'red' : 'transparent';
++      // oxlint-disable-next-line no-await-in-loop
++      await new Promise((r) => requestAnimationFrame(r));
++    }
++    
++    const layers: any[] = events.findLast((e) => e.layers)?.layers ?? [];
++    const out = [];
++    for (const l of layers) {
++      // oxlint-disable-next-line no-await-in-loop
++      const r: any = await session.send('LayerTree.compositingReasons', { layerId: l.layerId }).catch(() => ({}));
++      const desc: any = l.backendNodeId ? await session.send('DOM.describeNode', { backendNodeId: l.backendNodeId }).catch((e: any) => ({ node: { nodeName: String(e) } })) : { node: {} };
++      out.push([JSON.stringify(l.transform ?? null), desc.node.nodeName, JSON.stringify(desc.node.attributes ?? []), l.layerId, l.parentLayerId, l.offsetX, l.offsetY, l.width, l.height, l.drawsContent, l.backendNodeId, (r.compositingReasonIds ?? []).join(',')].join(' '));
++    }
++    throw new Error('EVENTS ' + events.length + '\nLAYERS\n' + out.join('\n'));
+   });
+ });

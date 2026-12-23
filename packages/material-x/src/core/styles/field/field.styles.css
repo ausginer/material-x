@@ -74,8 +74,8 @@
   * - L — leading icon (optional)
   * - P — prefix (optional)
   * - I — Input field. Its first column has no width once the field is laid out,
-  *   and an outlined field's label sizes the field by it. The other two are
-  *   flexible while the field has a supporting text or a counter
+  *   and the label sizes the field by it. The other two are flexible while the
+  *   field has a supporting text or a counter
   * - S — suffix (optional)
   * - T — trailing icon (optional)
   * - z — the inline-end padding
@@ -86,27 +86,55 @@
   * row of the grid and displays container/active indicator for the field.
  */
 :host {
-  --_default-margin-block: calc(
+  --_field-height: var(
+    --md-text-field-container-height,
+    var(--_container-height)
+  );
+  --_field-line-height: var(
+    --md-text-field-input-line-height,
+    var(--_input-text-line-height)
+  );
+  /*
+   * The label at rest, the icons and an outlined field's input line are
+   * centred in this height, from the top edge. The rest of the field's height
+   * is below them. The multiline field's sheet limits it.
+   */
+  --_placement-height: var(--_field-height);
+  /* The room above and below a part of the input's line. */
+  --_input-margin-block: calc(
+      (var(--_placement-height) - var(--_field-line-height)) / 2
+    )
+    calc(
+      var(--_field-height) -
+        (var(--_placement-height) + var(--_field-line-height)) / 2
+    );
+  /* The room above the label at rest. */
+  --_label-margin-block: calc(
+    (var(--_placement-height) - var(--_label-text-line-height)) / 2
+  );
+  /*
+   * A filled field with a value has the populated label's band above the
+   * input's line. The band starts below the top edge by the focus padding, or
+   * by half of the room that the band and the line leave in the placement
+   * height where that is less. The rest of the height is below the line, so a
+   * multiline field grows downward and its label stays in place.
+   */
+  --_filled-padding-block-start: min(
+    var(--_container-focus-padding-block),
     (
-        var(--md-text-field-container-height, var(--_container-height)) -
-          var(--md-text-field-input-line-height, var(--_input-text-line-height))
+        var(--_placement-height) - var(--_label-text-populated-line-height) -
+          var(--_field-line-height)
       ) /
       2
   );
   --_filled-margin-block: calc(
-      (
-          (
-              var(--md-text-field-container-height, var(--_container-height)) -
-                var(
-                  --md-text-field-input-line-height,
-                  var(--_input-text-line-height)
-                )
-            ) /
-            2
-        ) +
-        var(--_container-focus-padding-block)
+      var(--_filled-padding-block-start) +
+        var(--_label-text-populated-line-height)
     )
-    var(--_container-focus-padding-block);
+    calc(
+      var(--_field-height) - var(--_filled-padding-block-start) -
+        var(--_label-text-populated-line-height) - var(--_field-line-height)
+    );
   --_padding-inline-start: var(
     --md-text-field-container-padding-inline,
     var(--_container-padding-inline)
@@ -125,7 +153,7 @@
     var(--_padding-inline-start) /* a */
     var(--_lead-column-size, 0) /* L */
     var(--_prefix-column-size, 0) /* P */
-    var(--_label-column-size, 0) /* I */
+    0% /* I */
     var(--_input-column-size, auto) /* I */
     var(--_input-column-size, auto) /* I */
     var(--_suffix-column-size, 0) /* S */
@@ -169,8 +197,12 @@ slot:has-slotted {
   );
 }
 
+/*
+ * The prefix's own minimum sizes its column. `min-content` would also take the
+ * label's, which spans the column.
+ */
 :host:has(.prefix:has-slotted) {
-  --_prefix-column-size: min-content;
+  --_prefix-column-size: minmax(auto, 0px);
 }
 
 :host:has(.suffix:has-slotted) {
@@ -246,10 +278,7 @@ slot:has-slotted {
   font-family: var(--_input-text-font);
   font-weight: var(--_input-text-weight);
   font-size: var(--_input-text-size);
-  line-height: var(
-    --md-text-field-input-line-height,
-    var(--_input-text-line-height)
-  );
+  line-height: var(--_field-line-height);
   letter-spacing: var(--_input-text-tracking);
   color: var(--_input-text-color);
 }
@@ -275,10 +304,7 @@ slot:has-slotted {
   font-family: var(--_input-text-font);
   font-weight: var(--_input-text-weight);
   font-size: var(--_input-text-size);
-  line-height: var(
-    --md-text-field-input-line-height,
-    var(--_input-text-line-height)
-  );
+  line-height: var(--_field-line-height);
   letter-spacing: var(--_input-text-tracking);
   text-wrap: nowrap;
 }
@@ -294,6 +320,7 @@ slot:has-slotted {
 }
 
 .prefix {
+  min-inline-size: min-content;
   grid-area: P;
   color: var(--_input-text-prefix-color);
   margin-inline-end: var(
@@ -311,10 +338,20 @@ slot:has-slotted {
   );
 }
 
+/*
+ * The label is in the grid, so that a field that takes its width from its
+ * content has room for the label at rest. The label spans the prefix's column
+ * and the first input column. A percentage column is `auto` while the grid
+ * takes its width from its content, and `0%` is zero once the grid is laid
+ * out. So the label doesn't change the columns of a laid-out field, whatever
+ * its length. Its zero block size keeps its line height out of the row's.
+ */
 .label {
-  position: absolute;
-  grid-column: P / S; /* P I S */
-  max-width: min-content;
+  position: relative;
+  grid-area: 1 / P-start / auto / span 2;
+  place-self: start;
+  min-inline-size: 0;
+  block-size: 0;
 
   & :has-slotted {
     transform-origin: bottom left;
@@ -327,7 +364,7 @@ slot:has-slotted {
       --md-text-field-focus-easing,
       var(--_focus-easing)
     );
-    margin-block: var(--_default-margin-block);
+    margin-block: var(--_label-margin-block);
   }
 }
 
@@ -348,8 +385,8 @@ slot:has-slotted {
   /*
    * The label scales from its bottom edge, so its line box ends at its resting
    * bottom plus the translation, and is its resting line height scaled. The
-   * translation centres that box below the top padding, in the band of the
-   * populated line height (#162):
+   * translation centres that box in the band of the populated line height,
+   * which starts at the filled padding (#162):
    *
    *   padding + (populated line height + scale × line height) / 2
    *     − (margin + line height)
@@ -357,13 +394,13 @@ slot:has-slotted {
   .label :has-slotted {
     translate: 0
       calc(
-        var(--_container-focus-padding-block) +
+        var(--_filled-padding-block-start) +
           (
             var(--_label-text-populated-line-height) +
               var(--_label-text-populated-scale) *
               var(--_label-text-line-height)
           ) /
-          2 - var(--_default-margin-block) - var(--_label-text-line-height)
+          2 - var(--_label-margin-block) - var(--_label-text-line-height)
       );
     scale: var(--_label-text-populated-scale);
 
@@ -389,7 +426,21 @@ slot:has-slotted {
   grid-area: L;
   color: var(--_leading-icon-color);
   font-size: var(--md-text-field-leading-icon-size, var(--_leading-icon-size));
-  margin-block: var(--_default-margin-block);
+  margin-block: calc(
+      (
+          var(--_placement-height) -
+            var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
+        ) /
+        2
+    )
+    calc(
+      var(--_field-height) -
+        (
+          var(--_placement-height) +
+            var(--md-text-field-leading-icon-size, var(--_leading-icon-size))
+        ) /
+        2
+    );
   margin-inline-end: var(--_leading-icon-gap, 0);
 }
 
@@ -400,7 +451,21 @@ slot:has-slotted {
     --md-text-field-trailing-icon-size,
     var(--_trailing-icon-size)
   );
-  margin-block: var(--_default-margin-block);
+  margin-block: calc(
+      (
+          var(--_placement-height) -
+            var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+        ) /
+        2
+    )
+    calc(
+      var(--_field-height) -
+        (
+          var(--_placement-height) +
+            var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+        ) /
+        2
+    );
   margin-inline-start: var(--_trailing-icon-gap, 0);
 }
 
@@ -408,20 +473,7 @@ slot:has-slotted {
  * Positioning
  * =========================== */
 .input {
-  margin-block: calc(
-      (
-          (
-              var(--md-text-field-container-height, var(--_container-height)) -
-                var(
-                  --md-text-field-input-line-height,
-                  var(--_input-text-line-height)
-                )
-            ) /
-            2
-        ) +
-        var(--_container-focus-padding-block)
-    )
-    var(--_container-focus-padding-block);
+  margin-block: var(--_filled-margin-block);
 }
 
 /* ===========================

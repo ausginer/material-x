@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+
+// Reviewer's probe of #887 r0 property 1 ("with the same input line height and
+// icon sizes") and property 2 (mx-text-field at another height), PR #893.
+type Init = { props: Record<string, string>; outlined: boolean; label: boolean; value?: string; icons: boolean; focus: boolean };
+
+async function render(tag: string, i: Init): Promise<HTMLElement & { value: string }> {
+  const f = document.createElement(tag) as HTMLElement & { value: string };
+  f.toggleAttribute('outlined', i.outlined);
+  for (const [k, v] of Object.entries(i.props)) f.style.setProperty(k, v);
+  if (i.label) { const s = document.createElement('span'); s.slot = 'label'; s.textContent = 'Email address'; f.append(s); }
+  if (i.icons) for (const slot of ['lead', 'trail']) { const s = document.createElement('span'); s.slot = slot; s.style.cssText = 'display:inline-block;inline-size:1em;block-size:1em'; f.append(s); }
+  if (i.value != null) f.value = i.value;
+  document.body.append(f);
+  if (i.focus) (f.shadowRoot!.querySelector('.input') as HTMLElement).focus();
+  await nextPaint();
+  await settleAnimations(f);
+  return f;
+}
+
+function edges(f: HTMLElement, sel: string): [number, number] {
+  const t = f.getBoundingClientRect().top;
+  const b = f.shadowRoot!.querySelector(sel)!.getBoundingClientRect();
+  return [b.top - t, b.bottom - t];
+}
+
+const STATES = [
+  ['rest', { label: true, focus: false }],
+  ['label+value', { label: true, value: 'Ann', focus: false }],
+  ['value only', { label: false, value: 'Ann', focus: false }],
+  ['focused', { label: true, focus: true }],
+] as const;
+const PROPS = [
+  ['lead 40px', { '--md-text-field-leading-icon-size': '40px' }],
+  ['trail 20px', { '--md-text-field-trailing-icon-size': '20px' }],
+  ['line 20px', { '--md-text-field-input-line-height': '20px' }],
+  ['default', {}],
+] as const;
+
+describe('probe #887', () => {
+  it.each(['72px', '120px'])('multiline at %s matches 56px', async (h) => {
+    const bad: string[] = [];
+    for (const [pn, props] of PROPS) for (const outlined of [false, true]) for (const [sn, s] of STATES) for (const icons of [false, true]) {
+      const init = { ...s, icons, outlined } as Omit<Init, 'props'>;
+      const sels = [...(init.label ? ['[part=label] slot'] : []), ...(icons ? ['[part=lead]', '[part=trail]'] : []), '.input'];
+      const tall = await render('mx-multiline-text-field', { ...init, props: { ...props, '--md-text-field-container-height': h } });
+      const te = sels.map((x) => edges(tall, x));
+      const th = tall.getBoundingClientRect().height;
+      tall.remove();
+      const ref = await render('mx-multiline-text-field', { ...init, props: { ...props, '--md-text-field-container-height': '56px' } });
+      const re = sels.map((x) => edges(ref, x));
+      ref.remove();
+      if (Math.abs(th - parseFloat(h)) > 0.05) bad.push(`${pn} ${outlined ? 'O' : 'F'} ${sn} icons=${icons} height ${th}`);
+      sels.forEach((x, k) => {
+        if (Math.abs(te[k]![0] - re[k]![0]) > 0.05 || Math.abs(te[k]![1] - re[k]![1]) > 0.05)
+          bad.push(`${pn} ${outlined ? 'O' : 'F'} ${sn} icons=${icons} ${x} tall=${te[k]} ref=${re[k]}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('mx-text-field at 120px centres the label at rest and the icons', async () => {
+    const bad: string[] = [];
+    for (const outlined of [false, true]) {
+      const f = await render('mx-text-field', { props: { '--md-text-field-container-height': '120px' }, outlined, label: true, icons: true, focus: false });
+      for (const x of ['[part=label] slot', '[part=lead]', '[part=trail]']) {
+        const [a, b] = edges(f, x);
+        if (Math.abs((a + b) / 2 - 60) > 0.05) bad.push(`${outlined ? 'O' : 'F'} ${x} middle ${(a + b) / 2}`);
+      }
+      f.remove();
+    }
+    expect(bad).toEqual([]);
+  });
+});

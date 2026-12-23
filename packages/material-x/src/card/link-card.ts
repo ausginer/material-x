@@ -2,7 +2,6 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -10,7 +9,6 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { Simplify } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type InteractiveCardCoreCSSProperties,
   type InteractiveCardCoreEvents,
@@ -58,14 +56,17 @@ const LinkCardConstructor: Composed<
  *
  * @summary A card that is one link: its whole box is the target.
  *
- * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
- * default.
+ * @attr {"filled"|"elevated"|"outlined"} variant - Card variant. Without the
+ * attribute, `filled`.
  * @attr {string} href - Link destination URL.
  * @attr {string} target - Navigation target (for example `_blank`).
  *
  * @slot - Card content.
  *
  * @csspart impl - Internal native anchor element, the card's box.
+ *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @cssprop --md-card-container-color - Overrides the container color.
  * @cssprop --md-card-container-shape - Overrides the container corner radius.
@@ -80,7 +81,6 @@ const LinkCardConstructor: Composed<
  *
  * @event click - Fired when the card is activated.
  */
-@withParts($ripple)
 export default class LinkCard extends LinkCardConstructor {
   constructor() {
     super();

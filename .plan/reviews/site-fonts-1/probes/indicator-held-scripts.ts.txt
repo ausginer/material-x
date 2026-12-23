@@ -1,0 +1,44 @@
+// The review's probe of the wait's indicator with the scripts and the text fonts held (FN4's second row, before
+// its scripts arrive): for each load, the time of the first frame, of the first frame that shows the indicator,
+// and of the end of the wait, over 4 s. Loads run CONCURRENCY at a time.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <path> <loads> [concurrency]
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const [PATH = '', LOADS = '10', CONCURRENCY = '1'] = process.argv.slice(2);
+function record() {
+  const s = { first: null, shown: null, ended: null, frames: 0 };
+  window.__ind = s;
+  const read = () => {
+    const now = performance.now();
+    s.frames += 1;
+    s.first ??= now;
+    const e = document.querySelector('mx-loading-indicator.page-loader');
+    if (s.shown === null && e && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) s.shown = now;
+    if (s.ended === null && document.querySelector('main') && !document.documentElement.hasAttribute('data-fonts')) s.ended = now;
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+}
+const browser = await launchBrowser();
+const never = new Promise(() => {});
+async function one() {
+  const server = await serveSite(DIST, undefined, { maxAge: 600, hold: (f) => (f.endsWith('.js') || /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(f) ? never : undefined) });
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } }, { isCached: true });
+  try {
+    await page.addInitScript(record);
+    await page.goto(server.url + PATH, { waitUntil: 'commit' });
+    await sleep(4000);
+    const s = await page.evaluate(() => window.__ind);
+    return [s.first, s.shown, s.ended].map((v) => (v === null ? '-' : Math.round(v))).join('/') + '(' + s.frames + ')';
+  } finally {
+    await Promise.all([page.context().close(), server.close()]);
+  }
+}
+const out = [];
+let left = Number(LOADS);
+await Promise.all(Array.from({ length: Number(CONCURRENCY) }, async () => { while (left-- > 0) out.push(await one()); }));
+await browser.close();
+const late = out.filter((r) => { const shown = r.split('/')[1]; return shown === '-' || Number(shown) > 1000; }).length;
+console.log(ENGINE, '/' + PATH, 'concurrency', CONCURRENCY, '| first frame/indicator shown/wait ended, ms (frames):', out.join(' '), '| loads with no indicator by 1 s:', late, 'of', out.length);

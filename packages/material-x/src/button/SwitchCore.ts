@@ -1,4 +1,4 @@
-import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
+import { Bool } from '@ydinjs/core/attribute.js';
 import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
@@ -43,9 +43,10 @@ export type SwitchCore = InstanceType<
  * Attaches a switch button's behavior to its target, a `<button role="switch">`,
  * and to its `.ripple` element, both of which the component finds in the root
  * that `useButtonCore` gives it. The switch is controlled: activation dispatches `input` and `change` and changes no state.
- * The `checked` custom state, the form value and the button's own
- * `aria-checked` follow the host's `checked` only. A host's `aria-checked`
- * comes before the own one.
+ * The `checked` custom state and the button's own `aria-checked` follow the
+ * host's `checked` only. A host's `aria-checked` comes before the own one. The
+ * form value follows the host's `checked` and `value`: it is `value`, or `on`
+ * without one, while the switch is checked, and there is none while it isn't.
  */
 export function useSwitchBehavior(
   host: SwitchCore,
@@ -57,25 +58,13 @@ export function useSwitchBehavior(
   // selected. Removing the group's `value` clears the previous selection and
   // leaves every other switch to the consumer. Leaving the group changes
   // nothing.
-  //
-  // The group's tab stop is the target's: a `tabindex` of -1 takes it out of
-  // the tab order, and the host's `tabindex` stays the page's.
-  useButtonBehavior(
-    host,
-    target,
-    ripple,
-    undefined,
-    (oldValue, newValue) => {
-      if (newValue != null) {
-        host.checked = newValue === host.value;
-      } else if (oldValue != null && oldValue === host.value) {
-        host.checked = false;
-      }
-    },
-    (isTabStop) => {
-      setAttribute(target, 'tabindex', isTabStop ? null : '-1');
-    },
-  );
+  useButtonBehavior(host, target, ripple, undefined, (oldValue, newValue) => {
+    if (newValue != null) {
+      host.checked = newValue === host.value;
+    } else if (oldValue != null && oldValue === host.value) {
+      host.checked = false;
+    }
+  });
   useValidatable(host, target);
 
   // An unchecked switch says so before `checked` first changes.

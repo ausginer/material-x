@@ -13,13 +13,13 @@ const entry: ContentEntry = {
 </mx-fab>`,
   },
   omitted: ['extended'],
-  absences: { color: 'Tertiary' },
-  tokenSets: ['md.comp.fab.small'],
+  defaults: { size: 'regular', color: 'tertiary', extended: 'none' },
+  tokenSets: ['md.comp.fab'],
   accessibility: [
     {
       icon: 'label',
       title: 'Name',
-      text: `A FAB that shows only an icon needs an aria-label: the icon isn't part of its name.`,
+      text: `A FAB with no label in its default slot needs an aria-label: the icon isn't part of its name.`,
     },
     {
       icon: 'keyboard',

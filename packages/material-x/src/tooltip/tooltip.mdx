@@ -106,8 +106,8 @@ The anchor is the first element in the default slot, one element, and the text i
 
 ## Anchors
 
-- An anchor that takes focus itself, such as a `<button>`, and the package's buttons, icon buttons, FABs, navigation items and search bars show the tooltip on focus.
-- A page's own element of `display: contents`, and `mx-split-button`, whose focus is in a nested button, show it on hover and a long press only.
+- Every focusable element of the package, and every other anchor that takes focus itself, such as a `<button>`, shows the tooltip on focus.
+- A page's own element of `display: contents` shows it on hover and a long press only.
 - The tooltip is placed at its anchor. Styles on the anchor itself can separate the two, and so can Firefox. _Layout_ says which styles those are and how to move the two together, and _Placement_ says where Firefox misplaces a tooltip.
 
 ## Layout
@@ -143,6 +143,8 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 
 <Source code={describedSnippet} language="html" />
 
+- **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
+- **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows the tooltip, and Escape closes it.
 
 ## Anatomy

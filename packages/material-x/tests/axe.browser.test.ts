@@ -660,6 +660,11 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-tooltip><mx-icon-button aria-label="Settings">${ICON}</mx-icon-button><span slot="supporting-text">Settings</span></mx-tooltip>`,
       change: showTooltip,
     },
+    {
+      state: 'open, around a text field with a supporting text',
+      html: `<mx-tooltip><mx-text-field>${LABEL_SLOT}<span slot="support">Required</span></mx-text-field><span slot="supporting-text">As on your card</span></mx-tooltip>`,
+      change: showTooltip,
+    },
   ],
   'mx-rich-tooltip': [
     {
@@ -864,6 +869,26 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'named, expanded',
       html: `<mx-navigation-rail aria-label="Main" expanded><mx-icon-button slot="menu" color="standard" aria-label="Menu" aria-expanded="true">${ICON}</mx-icon-button><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-rail>`,
+    },
+  ],
+  'mx-docked-toolbar': [
+    {
+      state: 'named, with icon buttons and a checked switch icon button',
+      html: `<mx-docked-toolbar aria-label="Formatting"><mx-icon-button aria-label="Undo">${ICON}</mx-icon-button><mx-switch-icon-button checked aria-label="Bold">${ICON}</mx-switch-icon-button><mx-icon-button disabled aria-label="Redo">${ICON}</mx-icon-button></mx-docked-toolbar>`,
+    },
+    {
+      state: 'named, vibrant and centered',
+      html: `<mx-docked-toolbar aria-label="Formatting" color="vibrant" arrangement="centered"><mx-icon-button aria-label="Undo">${ICON}</mx-icon-button><mx-icon-button aria-label="Redo">${ICON}</mx-icon-button></mx-docked-toolbar>`,
+    },
+  ],
+  'mx-floating-toolbar': [
+    {
+      state: 'named, horizontal, with a FAB',
+      html: `<mx-floating-toolbar aria-label="Formatting"><mx-icon-button aria-label="Undo">${ICON}</mx-icon-button><mx-switch-icon-button checked aria-label="Bold">${ICON}</mx-switch-icon-button><mx-fab slot="fab" aria-label="Compose">${ICON_SLOT}</mx-fab></mx-floating-toolbar>`,
+    },
+    {
+      state: 'named, vertical and vibrant',
+      html: `<mx-floating-toolbar aria-label="Formatting" layout="vertical" color="vibrant"><mx-icon-button aria-label="Undo">${ICON}</mx-icon-button><mx-icon-button aria-label="Redo">${ICON}</mx-icon-button></mx-floating-toolbar>`,
     },
   ],
   'mx-tabs': [

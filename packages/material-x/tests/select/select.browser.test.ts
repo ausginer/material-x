@@ -1635,7 +1635,7 @@ describe('mx-select color', () => {
 });
 
 describe('mx-select notched outline part', () => {
-  it("should hold the notched outline's three sections where the template's marker stands", () => {
+  it("should hold the notched outline's three sections where the template includes them", () => {
     const select = createSelect();
     const outline = select.shadowRoot!.firstElementChild!;
 
@@ -1813,6 +1813,408 @@ describe('mx-select outlined label and notch (#748)', () => {
       1,
     );
   });
+});
+
+describe('mx-select filled label room (#828)', () => {
+  const LONG_LABEL = 'A label that is as long as the whole field and then some';
+
+  type RoomInit = Readonly<{
+    label: string;
+    value?: string;
+    isOutlined?: boolean;
+    hasIcon?: boolean;
+    support?: string;
+    /** The host's inline size, which the select takes from its content by default. */
+    inlineSize?: string;
+    /** The inline size of the flex container that holds the select. */
+    containerSize?: string;
+  }>;
+
+  function createRoomSelect({
+    label,
+    value,
+    isOutlined = false,
+    hasIcon = false,
+    support,
+    inlineSize = 'auto',
+    containerSize = '1000px',
+  }: RoomInit): Select {
+    const parent = document.createElement('div');
+    parent.style.cssText = `display: flex; align-items: start; inline-size: ${containerSize};`;
+    document.body.append(parent);
+
+    const select = createSelect({
+      label,
+      options: ['Ann', 'Ann Smith-Jones of the North'],
+      value,
+      parent,
+    });
+    select.toggleAttribute('outlined', isOutlined);
+    select.style.inlineSize = inlineSize;
+
+    if (hasIcon) {
+      const icon = document.createElement('span');
+      icon.slot = 'lead';
+      icon.style.cssText =
+        'display: inline-block; inline-size: 24px; block-size: 24px;';
+      select.append(icon);
+    }
+
+    if (support) {
+      const element = document.createElement('span');
+      element.slot = 'support';
+      element.textContent = support;
+      select.append(element);
+    }
+
+    return select;
+  }
+
+  it.each([
+    ['alone', false],
+    ['beside a leading icon', true],
+  ])(
+    "should end the label at rest %s in the value's cell when its content gives its width",
+    async (_, hasIcon) => {
+      const select = createRoomSelect({ label: 'Email address', hasIcon });
+      await nextPaint();
+
+      const label = select
+        .querySelector('[slot=label]')!
+        .getBoundingClientRect();
+
+      expect(label.width).toBeGreaterThan(0);
+      expect(label.right).toBeLessThanOrEqual(
+        fieldOf(select).getBoundingClientRect().right + 0.5,
+      );
+    },
+  );
+
+  const CONTENTS = [
+    ['a label alone', {}],
+    [
+      'a leading icon and a supporting text',
+      { hasIcon: true, support: 'Supporting text' },
+    ],
+  ] as const;
+
+  it.each(
+    CONTENTS.flatMap(([content, init]) =>
+      ['1000px', '100px'].map(
+        (containerSize) => [content, containerSize, init] as const,
+      ),
+    ),
+  )(
+    'should be as wide as the outlined select with %s in a container %s wide, without a value and with one shorter and one longer than its label',
+    async (_, containerSize, init) => {
+      const pairs = [undefined, 'Ann', 'Ann Smith-Jones of the North'].map(
+        (value) =>
+          [false, true].map((isOutlined) =>
+            createRoomSelect({
+              ...init,
+              label: 'Email address',
+              value,
+              isOutlined,
+              containerSize,
+            }),
+          ),
+      );
+      await nextPaint();
+
+      for (const [filled, outlined] of pairs) {
+        expect(filled!.getBoundingClientRect().width).toBeCloseTo(
+          outlined!.getBoundingClientRect().width,
+          1,
+        );
+      }
+    },
+  );
+
+  it('should place the arrow of a select without a value where a label of one letter does, with a label longer than a select 200px wide', async () => {
+    const [short, long] = ['A', LONG_LABEL].map((label) =>
+      createRoomSelect({ label, inlineSize: '200px' }),
+    );
+    await nextPaint();
+
+    const getValueEnd = (select: Select) =>
+      select.getBoundingClientRect().right -
+      fieldOf(select).getBoundingClientRect().right;
+
+    expect(getValueEnd(long!)).toBeCloseTo(getValueEnd(short!), 1);
+  });
+
+  it.each([
+    ['the value', false],
+    ['the value after a leading icon', true],
+  ])(
+    'should place %s where a label of one letter does, with a label longer than a select 200px wide',
+    async (_, hasIcon) => {
+      const [short, long] = ['A', LONG_LABEL].map((label) =>
+        createRoomSelect({
+          label,
+          value: 'Ann',
+          hasIcon,
+          inlineSize: '200px',
+        }),
+      );
+      await nextPaint();
+
+      const getValueStart = (select: Select) =>
+        fieldOf(select).getBoundingClientRect().left -
+        select.getBoundingClientRect().left;
+
+      expect(getValueStart(long!)).toBeCloseTo(getValueStart(short!), 1);
+    },
+  );
+});
+
+describe('mx-select container height (#795)', () => {
+  /** The cases of #795's properties 2 and 3: two heights and a line height. */
+  const PLACE_CASES = [
+    ['at 40px', { '--md-text-field-container-height': '40px' }, 40],
+    ['at 72px', { '--md-text-field-container-height': '72px' }, 72],
+    [
+      'with an input line height of 30px',
+      { '--md-text-field-input-line-height': '30px' },
+      56,
+    ],
+  ] as const;
+
+  /**
+   * The cases of #795's property 1, each with the height that the container
+   * takes under its custom properties.
+   */
+  const HEIGHT_CASES = [
+    ...PLACE_CASES,
+    [
+      'with an input line height of 20px beside the arrow',
+      { '--md-text-field-input-line-height': '20px' },
+      56,
+    ],
+    [
+      'with a leading icon of 40px',
+      { '--md-text-field-leading-icon-size': '40px' },
+      56,
+    ],
+  ] as const;
+
+  type HeightInit = Readonly<{
+    properties: Readonly<Record<string, string>>;
+    isOutlined?: boolean;
+    hasLabel?: boolean;
+    value?: string;
+    hasIcon?: boolean;
+    isFocused?: boolean;
+  }>;
+
+  async function renderSelect({
+    properties,
+    isOutlined = false,
+    hasLabel = true,
+    value,
+    hasIcon = false,
+    isFocused = false,
+  }: HeightInit): Promise<Select> {
+    const select = createSelect({ label: hasLabel ? 'Fruit' : '', value });
+    select.toggleAttribute('outlined', isOutlined);
+
+    for (const [name, propertyValue] of Object.entries(properties)) {
+      select.style.setProperty(name, propertyValue);
+    }
+
+    if (hasIcon) {
+      // A box of 1em is as large as the size that the slot's font size gives
+      // an icon.
+      const icon = document.createElement('span');
+      icon.slot = 'lead';
+      icon.style.cssText =
+        'display: inline-block; inline-size: 1em; block-size: 1em;';
+      select.append(icon);
+    }
+
+    if (isFocused) {
+      select.focus();
+    }
+
+    await nextPaint();
+    await settleAnimations(select);
+
+    return select;
+  }
+
+  /** The block offset of a box's centre from the select's centre. */
+  function getCentreOffset(
+    select: Select,
+    top: number,
+    height: number,
+  ): number {
+    const host = select.getBoundingClientRect();
+
+    return top + height / 2 - (host.top + host.height / 2);
+  }
+
+  /**
+   * The arrow is the host's `::after`, which has no box that a script reads.
+   * It is a grid item at the start of the first row, so its top is the host's
+   * top and its margin.
+   */
+  function getArrowCentreOffset(select: Select): number {
+    const arrow = getComputedStyle(select, '::after');
+
+    return getCentreOffset(
+      select,
+      select.getBoundingClientRect().top +
+        Number.parseFloat(arrow.marginBlockStart),
+      Number.parseFloat(arrow.blockSize),
+    );
+  }
+
+  const STATES = [
+    ['a label at rest', {}],
+    ['a label and a value', { value: 'Apple' }],
+    ['a value without a label', { hasLabel: false, value: 'Apple' }],
+    ['a focused label', { isFocused: true }],
+  ] as const;
+
+  it.each(
+    HEIGHT_CASES.flatMap(([name, properties, height]) =>
+      [false, true].map(
+        (isOutlined) =>
+          [
+            isOutlined ? 'outlined' : 'filled',
+            height,
+            name,
+            isOutlined,
+            properties,
+          ] as const,
+      ),
+    ),
+  )(
+    'should make the %s container %ipx high %s, in each state, with and without a leading icon',
+    async (_, height, __, isOutlined, properties) => {
+      for (const [state, init] of STATES) {
+        for (const hasIcon of [false, true]) {
+          // oxlint-disable-next-line no-await-in-loop -- one select at a time keeps one focus
+          const select = await renderSelect({
+            ...init,
+            properties,
+            isOutlined,
+            hasIcon,
+          });
+
+          expect(
+            select.getBoundingClientRect().height,
+            `${state}, ${hasIcon ? 'with' : 'without'} a leading icon`,
+          ).toBeCloseTo(height, 1);
+
+          select.remove();
+        }
+      }
+    },
+  );
+
+  /** The populated label's middle and the value's line from the top edge. */
+  const FILLED_PLACES = [
+    [PLACE_CASES[0], 8, 16, 40],
+    [PLACE_CASES[1], 16, 24, 48],
+    [PLACE_CASES[2], 13, 21, 51],
+  ] as const;
+
+  it.each(
+    FILLED_PLACES.map(
+      ([[name, properties], ...places]) =>
+        [name, properties, ...places] as const,
+    ),
+  )(
+    'should centre the label of a filled select with a value in its band and start the value where the band ends, %s',
+    async (_, properties, labelMiddle, valueStart, valueEnd) => {
+      const select = await renderSelect({ properties, value: 'Apple' });
+      const { top } = select.getBoundingClientRect();
+      const label = select
+        .shadowRoot!.querySelector('[part=label] slot')!
+        .getBoundingClientRect();
+      const value = fieldOf(select).getBoundingClientRect();
+
+      expect(label.top + label.height / 2 - top, 'label').toBeCloseTo(
+        labelMiddle,
+        1,
+      );
+      expect(value.top - top, 'value start').toBeCloseTo(valueStart, 1);
+      expect(value.bottom - top, 'value end').toBeCloseTo(valueEnd, 1);
+    },
+  );
+
+  it.each(
+    PLACE_CASES.flatMap(([name, properties]) =>
+      [false, true].map(
+        (isOutlined) =>
+          [
+            isOutlined ? 'outlined' : 'filled',
+            name,
+            isOutlined,
+            properties,
+          ] as const,
+      ),
+    ),
+  )(
+    'should centre the label at rest, the leading icon and the arrow of the %s select %s',
+    async (_, __, isOutlined, properties) => {
+      const [bare, withIcon] = await Promise.all(
+        [false, true].map(
+          async (hasIcon) =>
+            await renderSelect({ properties, isOutlined, hasIcon }),
+        ),
+      );
+      const offsetOf = (select: Select, selector: string) => {
+        const { top, height } = select
+          .shadowRoot!.querySelector(selector)!
+          .getBoundingClientRect();
+
+        return getCentreOffset(select, top, height);
+      };
+
+      expect(offsetOf(bare!, '[part=label] slot'), 'label').toBeCloseTo(0, 1);
+      expect(
+        offsetOf(withIcon!, '[part=label] slot'),
+        'label with a leading icon',
+      ).toBeCloseTo(0, 1);
+      expect(offsetOf(withIcon!, '[part=lead]'), 'leading icon').toBeCloseTo(
+        0,
+        1,
+      );
+      expect(getArrowCentreOffset(bare!), 'arrow').toBeCloseTo(0, 1);
+    },
+  );
+
+  it.each(PLACE_CASES)(
+    'should place the label of an outlined select with a value on the top edge where it is by default, %s',
+    async (_, properties) => {
+      const [select, reference] = await Promise.all(
+        [properties, {}].map(
+          async (selectProperties) =>
+            await renderSelect({
+              properties: selectProperties,
+              isOutlined: true,
+              value: 'Apple',
+            }),
+        ),
+      );
+      const getLabelCentre = (element: Select) => {
+        const label = element
+          .shadowRoot!.querySelector('[part=label] slot')!
+          .getBoundingClientRect();
+
+        return (
+          label.top + label.height / 2 - element.getBoundingClientRect().top
+        );
+      };
+
+      expect(getLabelCentre(select!)).toBeCloseTo(
+        getLabelCentre(reference!),
+        1,
+      );
+    },
+  );
 });
 
 describe.each(['filled', 'outlined'])(

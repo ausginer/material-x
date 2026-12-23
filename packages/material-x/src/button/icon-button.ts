@@ -4,9 +4,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import { useButtonCore, useButtonBehavior } from './ButtonCore.ts';
 import iconButtonTemplate from './icon-button.tpl.html' with { type: 'html' };
 import {
@@ -30,17 +28,22 @@ const IconButtonConstructor: Composed<
  * @summary Icon buttons communicate compact actions with icon-only content.
  *
  * @attr {"filled"|"outlined"|"elevated"|"tonal"|"standard"} color - Visual
- * style variant. Without the attribute, `filled`.
+ * style variant. Without the attribute, `filled`. In a toolbar, without the
+ * attribute or a button group's color, the toolbar's colors.
  * @attr {"xsmall"|"small"|"medium"|"large"|"xlarge"} size - Button size.
  * Without the attribute, `small`.
  * @attr {"round"|"square"} shape - Button shape. Without the attribute,
  * `round`.
- * @attr {"wide"|"narrow"} width - Container width style.
+ * @attr {"narrow"|"default"|"wide"} width - Container width style. Without the
+ * attribute, `default`.
  * @attr {boolean} disabled - Disables interaction and form participation.
  *
  * @slot - Icon content.
  *
  * @csspart impl - Internal native button element.
+ *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @cssprop --md-button-container-height - Overrides button height.
  * @cssprop --md-button-leading-space - Overrides start padding.
@@ -56,7 +59,6 @@ const IconButtonConstructor: Composed<
  *   listener has cancelled it, so a capture listener above the element sees it
  *   and then its replacement.
  */
-@withParts($ripple)
 export default class IconButton extends IconButtonConstructor {
   static override formAssociated = true;
 

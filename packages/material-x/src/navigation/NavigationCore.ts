@@ -1,10 +1,9 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { ControlledElement, internals } from '@ydinjs/core/element.js';
-import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { ControlledElement } from '@ydinjs/core/element.js';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import navigationCoreTemplate from './navigation-core.tpl.html' with { type: 'html' };
-import { HORIZONTAL_STATE, navigationItems } from './utils.ts';
+import { navigationContext } from './utils.ts';
 
 /**
  * How a container computes its items' layout: the name of the attribute it
@@ -18,9 +17,8 @@ export type NavigationLayoutSource = readonly [
 
 /**
  * A navigation container: a `navigation` landmark whose default slot takes
- * `mx-navigation-item` elements, and which gives its items their layout as a
- * custom state. The container's own traits observe the attribute
- * that the layout source names. An element whose shadow tree has more than
+ * `mx-navigation-item` elements, and which gives its items their layout. The
+ * container's own traits observe the attribute that the layout source names. An element whose shadow tree has more than
  * the slot gives its own template, which comes before the shared one.
  */
 export class NavigationCore extends ControlledElement {
@@ -38,31 +36,15 @@ export class NavigationCore extends ControlledElement {
       styles,
     );
 
-    // An attribute present at upgrade reaches `attrChanged` before the
-    // container reads its items.
-    let horizontal = false;
-
-    const getItems = useChildren(
+    const items = useChildren(
       this,
       root.querySelector('slot:not([name])')!,
-      navigationItems,
-      {
-        join(item) {
-          toggleState(internals(item), HORIZONTAL_STATE, horizontal);
-        },
-        leave(item) {
-          toggleState(internals(item), HORIZONTAL_STATE, false);
-        },
-      },
+      navigationContext,
     );
 
     useAttributes(this, {
       [attribute]: (_, value) => {
-        horizontal = isHorizontal(value);
-
-        for (const item of getItems()) {
-          toggleState(internals(item), HORIZONTAL_STATE, horizontal);
-        }
+        items.give({ horizontal: isHorizontal(value) });
       },
     });
   }

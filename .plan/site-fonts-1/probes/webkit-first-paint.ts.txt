@@ -1,0 +1,88 @@
+// The architect's probe for #804's ruling on WebKit, 2026-12-17: when a page draws its first frame while
+// a subresource isn't answered, by what its closed elements have in their styles.
+// Run with node from packages/site: node webkit-first-paint.ts <a built site>
+// It rewrites the built pages as it serves them. Nothing here is the site's code, and "taken out" is
+// not a repair: it removes the three features from the built files to show what the pages then do.
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { extname, join, resolve } from 'node:path';
+
+const require = createRequire(resolve('package.json'));
+const playwright = require('playwright');
+const p5 = require('parse5');
+const DIST = resolve(process.argv[2]);
+const TYPES = { '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png' };
+const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+const PAGES = ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/', '404.html'];
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+
+// The site's own fonts, as #804 asks for them. No request for one is answered.
+const face = (family, weight, file, display) => '@font-face{font-family:"' + family + '";font-weight:' + weight + ';font-display:' + display + ';src:url(/fonts/' + file + '.woff2) format("woff2")}';
+const TEXT = face('Roboto Flex', '100 1000', 'flex', 'swap') + ['400', '500', '700'].map((w) => face('Roboto', w, 'roboto', 'swap')).join('') + face('Roboto Mono', '400', 'mono', 'swap');
+const ICONS = face('Material Symbols Outlined', '400', 'icons', 'block');
+const PRELOADS = ['flex', 'roboto', 'mono', 'icons'].map((f) => '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/' + f + '.woff2">').join('');
+const head = (html, rest = '') => { const google = /<link rel="stylesheet" href="https:\/\/fonts[^>]*>/; return html.replace(/<link rel="preconnect"[^>]*>/g, '').replace(google, () => PRELOADS + '<style id="text-fonts">' + TEXT + '</style><style>' + ICONS + '</style>' + rest).replace(google, ''); };
+// The wait of wait-prototype-page.txt, its ringsvg.
+const SCRIPT = '(()=>{const r=document.documentElement,f=document.getElementById("text-fonts").sheet;r.dataset.fonts="waiting";const end=()=>{r.removeAttribute("data-fonts")};setTimeout(()=>{if(r.dataset.fonts){f.disabled=true;end()}},3000);Promise.allSettled(["1000 16px Roboto Flex","400 16px Roboto","500 16px Roboto","700 16px Roboto","400 16px Roboto Mono"].map(t=>document.fonts.load(t))).then(end,end)})()';
+const STYLE = '.page-loader{display:none}:root[data-fonts] body>:not(.page-loader){visibility:hidden!important;opacity:0!important}:root[data-fonts] .page-loader{display:block;position:fixed;inset:0;margin:auto;animation:page-loader 1ms 200ms both}@keyframes page-loader{from{visibility:hidden}to{visibility:visible}}';
+const RING = '<svg class="page-loader" width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="green" stroke-width="4"></circle></svg>';
+const wait = (html) => head(html, '<style>' + STYLE + '</style><script>' + SCRIPT + '</script>').replace('<body>', () => '<body>' + RING);
+const takeOut = (text) => text.replace(/position-try-fallbacks:[^;}]*/g, 'position-try-fallbacks:none').replace(/anchor\((?:--[\w-]+ )?(?:top|center|start|end)\)/g, '0px').replace(/anchor-size\([^()]*\)/g, '0px');
+
+async function serve({ page, html = (x) => x, text = (x) => x }) {
+  const server = createServer(async (q, r) => { try {
+    const path = decodeURIComponent(new URL(q.url, 'http://x').pathname);
+    if (path.startsWith('/fonts/')) return;
+    if (path === '/late.png') { await sleep(2000); return void r.writeHead(200, { 'content-type': 'image/png' }).end(PIXEL); }
+    if (page) return void r.writeHead(path === '/material-x/' ? 200 : 404, { 'content-type': TYPES['.html'] }).end(page);
+    let file = join(DIST, path.replace('/material-x/', '')); if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    const type = extname(file); let body = await readFile(file);
+    if (type === '.html' || type === '.css' || type === '.js') body = text(body.toString());
+    r.writeHead(200, { 'content-type': TYPES[type] ?? 'application/octet-stream' }).end(type === '.html' ? html(body) : body);
+  } catch { r.writeHead(404).end(); } });
+  await new Promise((f) => server.listen(0, '127.0.0.1', f));
+  return { url: 'http://127.0.0.1:' + server.address().port + '/material-x/', close() { server.closeAllConnections(); server.close(); } };
+}
+async function firstPaint(browser, url, scripts, ms) {
+  const context = await browser.newContext({ javaScriptEnabled: scripts, viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const page = await context.newPage(); await page.goto(url, { waitUntil: 'commit' }); await sleep(ms);
+  const at = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime); await context.close();
+  return at === undefined ? 'never' : String(Math.round(at));
+}
+async function element(file, tag) {
+  let found; const walk = (n) => { for (const c of n.childNodes ?? []) { if (!found && c.nodeName === tag && c.childNodes.some((x) => x.nodeName === 'template')) found = c; walk(c); if (c.content) walk(c.content); } };
+  walk(p5.parse(await readFile(join(DIST, file), 'utf8'))); return p5.serializeOuter(found);
+}
+const words = '<p>' + 'Some words of a page that a visitor reads. '.repeat(40) + '</p>';
+const small = (body, css = '') => '<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial}' + css + '</style></head><body>' + words + body + '<img src="/late.png" width="50" height="50" alt=""></body></html>';
+const popover = '<div popover class="h"></div>';
+const SMALL = {
+  'no such element': small(''),
+  'a closed popover, with no such style': small(popover, '.h{top:0}'),
+  'a closed popover, position-area': small(popover, '.h{position-area:top}'),
+  'a closed popover, position-try-fallbacks': small(popover, '.h{position-area:top;position-try-fallbacks:flip-block}'),
+  'a closed popover, anchor()': small(popover, '.h{top:anchor(top)}'),
+  'a closed popover, anchor-size()': small(popover, '.h{width:anchor-size(width)}'),
+  'a closed dialog, anchor()': small('<dialog class="h"></dialog>', '.h{top:anchor(top)}'),
+  'a closed popover, anchor() in :popover-open alone': small(popover, '.h:popover-open{top:anchor(top)}'),
+  'a closed popover, anchor(), in a parent with display: none': small('<div style="display:none">' + popover + '</div>', '.h{top:anchor(top)}'),
+  'mx-menu from /components/': small(await element('components/index.html', 'mx-menu')),
+  'mx-select from /components/': small(await element('components/index.html', 'mx-select')),
+  'mx-search-view, docked, from /404.html': small(await element('404.html', 'mx-search-view')),
+  'mx-text-field from /components/': small(await element('components/index.html', 'mx-text-field')),
+};
+console.log('The first contentful paint, in ms after the navigation.\n');
+console.log('1. A small page in Arial, whose one image is answered after 2 s. Two loads with scripts enabled.');
+for (const engine of ['webkit', 'chromium', 'firefox']) {
+  const browser = await playwright[engine].launch(); console.log(engine, browser.version());
+  for (const [name, page] of Object.entries(SMALL)) { const s = await serve({ page }); console.log('  ' + name.padEnd(60), await firstPaint(browser, s.url, true, 2800), await firstPaint(browser, s.url, true, 2800)); s.close(); }
+  await browser.close();
+}
+console.log('\n2. The built pages with the site\'s own font rules, and no font ever answered. Two loads.');
+const browser = await playwright.webkit.launch();
+for (const [state, text] of [['as built', (x) => x], ['with the three features taken out', takeOut]]) for (const [kind, scripts, html, ms] of [['scripts disabled, read for 4 s', false, head, 4000], ['scripts enabled, with the wait of 3 s and its indicator, read for 4 s', true, wait, 4000]]) {
+  console.log('webkit, ' + state + ', ' + kind);
+  const s = await serve({ html, text }); for (const path of PAGES) console.log('  /' + path.padEnd(34), await firstPaint(browser, s.url + path, scripts, ms), await firstPaint(browser, s.url + path, scripts, ms)); s.close();
+}
+await browser.close();

@@ -1,0 +1,214 @@
+// #911's feature proof: what a style reads right after settleAnimations, for the
+// kinds of animation and target that #909's property 1 names. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { settleAnimations } from './browser.ts';
+import { control, renderToolbar } from './toolbar/toolbar.fixtures.ts';
+
+const REPEATS = 30;
+
+const task = async () =>
+  await new Promise<void>((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => {
+      port1.close();
+      resolve();
+    };
+    port2.postMessage(null);
+  });
+
+/** Looks once in each task until the animation is finished or unlisted. */
+async function ended(list: () => Animation[]): Promise<'finished' | 'left'> {
+  let [animation] = list();
+  while (animation && animation.playState !== 'finished') {
+    await task();
+    [animation] = list();
+  }
+  return animation ? 'finished' : 'left';
+}
+
+type Case = Readonly<{
+  root: HTMLElement;
+  start: () => void;
+  list: () => Animation[];
+  read: () => string;
+  end: string;
+}>;
+
+const div = (parent: Node = document.body) => parent.appendChild(document.createElement('div'));
+const sheet = (parent: Node, css: string) => {
+  const style = document.createElement('style');
+  style.textContent = css;
+  parent.appendChild(style);
+};
+const pseudoCss = '.a::before { content: ""; opacity: 0; } .a.on::before { opacity: 1; transition: opacity 50ms linear; }';
+
+const cases: Record<string, () => Case> = {
+  'pseudo-element of the element': () => {
+    const root = div();
+    root.className = 'a';
+    sheet(root, pseudoCss);
+    return {
+      root,
+      start: () => { getComputedStyle(root, '::before').opacity; root.classList.add('on'); },
+      list: () => root.getAnimations({ subtree: true }),
+      read: () => getComputedStyle(root, '::before').opacity,
+      end: '1',
+    };
+  },
+  'pseudo-element in a nested shadow tree': () => {
+    const root = div();
+    const inner = div(root.attachShadow({ mode: 'open' }));
+    const shadow = inner.attachShadow({ mode: 'open' });
+    sheet(shadow, pseudoCss);
+    const target = div(shadow);
+    target.className = 'a';
+    return {
+      root,
+      start: () => { getComputedStyle(target, '::before').opacity; target.classList.add('on'); },
+      list: () => shadow.getAnimations(),
+      read: () => getComputedStyle(target, '::before').opacity,
+      end: '1',
+    };
+  },
+  'inherited by a child in a shadow tree': () => {
+    const root = div();
+    const target = div(root.attachShadow({ mode: 'open' }));
+    root.style.cssText = 'color: rgb(0, 0, 0)';
+    return {
+      root,
+      start: () => { getComputedStyle(root).color; root.style.cssText = 'color: rgb(200, 0, 0); transition: color 50ms linear'; },
+      list: () => root.getAnimations(),
+      read: () => getComputedStyle(target).color,
+      end: 'rgb(200, 0, 0)',
+    };
+  },
+  'layout property, read from the box': () => {
+    const root = div();
+    root.style.cssText = 'width: 0px; height: 5px';
+    return {
+      root,
+      start: () => { root.getBoundingClientRect(); root.style.cssText = 'width: 100px; height: 5px; transition: width 50ms linear'; },
+      list: () => root.getAnimations(),
+      read: () => String(root.getBoundingClientRect().width),
+      end: '100',
+    };
+  },
+  'script animation without a fill': () => {
+    const root = div();
+    return {
+      root,
+      start: () => { root.animate({ opacity: [0, 0.5] }, 50); },
+      list: () => root.getAnimations(),
+      read: () => getComputedStyle(root).opacity,
+      end: '1',
+    };
+  },
+  'script animation with a forwards fill': () => {
+    const root = div();
+    return {
+      root,
+      start: () => { root.animate({ opacity: [0, 0.5] }, { duration: 50, fill: 'forwards' }); },
+      list: () => root.getAnimations(),
+      read: () => getComputedStyle(root).opacity,
+      end: '0.5',
+    };
+  },
+  'CSS animation with a forwards fill': () => {
+    const root = div();
+    sheet(root, '@keyframes probe { from { opacity: 0 } to { opacity: 0.5 } }');
+    return {
+      root,
+      start: () => { root.style.animation = 'probe 50ms linear forwards'; },
+      list: () => root.getAnimations(),
+      read: () => getComputedStyle(root).opacity,
+      end: '0.5',
+    };
+  },
+  'one ended and one running transition': () => {
+    const root = div();
+    root.style.cssText = 'opacity: 0; width: 0px';
+    return {
+      root,
+      start: () => { getComputedStyle(root).opacity; root.style.cssText = 'opacity: 1; width: 100px; transition: opacity 50ms linear, width 5s linear'; },
+      list: () => root.getAnimations().filter((a) => (a as CSSTransition).transitionProperty === 'opacity'),
+      read: () => getComputedStyle(root).opacity + ' ' + getComputedStyle(root).width,
+      end: '1 100px',
+    };
+  },
+};
+
+it.each(Object.keys(cases))('%s', async (name) => {
+  const seen = { finished: 0, left: 0, staleBefore: 0, staleAfter: 0, staleAfterLeft: 0 };
+  for (let index = 0; index < REPEATS; index++) {
+    const { root, start, list, read, end } = cases[name]!();
+    start();
+    const state = await ended(list);
+    seen[state] += 1;
+    // Every other repeat reads the style first, to show that it was stale.
+    if (index % 2 && read() !== end) seen.staleBefore += 1;
+    await settleAnimations(root);
+    if (read() !== end) {
+      seen.staleAfter += 1;
+      if (state === 'left') seen.staleAfterLeft += 1;
+    }
+    root.remove();
+  }
+  console.log('PROBE', name, JSON.stringify(seen));
+  expect(seen.staleAfter).toBe(0);
+});
+
+it('started at a random moment of the transition', async () => {
+  let stale = 0;
+  for (let index = 0; index < 150; index++) {
+    const root = div();
+    root.style.opacity = '0';
+    getComputedStyle(root).opacity;
+    root.style.cssText = 'opacity: 1; transition: opacity 30ms linear';
+    getComputedStyle(root).opacity;
+    const until = performance.now() + Math.random() * 45;
+    while (performance.now() < until) await task();
+    await settleAnimations(root);
+    if (getComputedStyle(root).opacity !== '1') stale += 1;
+    root.remove();
+  }
+  console.log('PROBE random moment', JSON.stringify({ stale, of: 150 }));
+  expect(stale).toBe(0);
+});
+
+it('the hovered state layer of a toolbar button', async () => {
+  const seen = { finished: 0, left: 0, stale: 0 };
+  for (let index = 0; index < 30; index++) {
+    const toolbar = await renderToolbar(
+      'mx-floating-toolbar',
+      '<mx-switch-icon-button aria-label="S"><mx-icon>star</mx-icon></mx-switch-icon-button>',
+      '',
+    );
+    const button = toolbar.querySelector<HTMLElement>('mx-switch-icon-button')!;
+    const ripple = button.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+    const opacity = () => getComputedStyle(ripple, '::before').opacity;
+    const list = () =>
+      button.shadowRoot!.getAnimations().filter((a) => (a as CSSTransition).transitionProperty === 'opacity');
+    const read = new Promise<string>((resolve) => {
+      button.addEventListener(
+        'pointerover',
+        () => {
+          void (async () => {
+            while (!list().length && opacity() !== '0.08') await task();
+            seen[await ended(list)] += 1;
+            await settleAnimations(button);
+            resolve(opacity());
+          })();
+        },
+        { once: true },
+      );
+    });
+    await userEvent.hover(control(button));
+    if ((await read) !== '0.08') seen.stale += 1;
+    await userEvent.unhover(control(button));
+    toolbar.remove();
+  }
+  console.log('PROBE toolbar', JSON.stringify(seen));
+  expect(seen.stale).toBe(0);
+});

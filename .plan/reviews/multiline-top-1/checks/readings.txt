@@ -1,0 +1,49 @@
+#887 r0 feature proof: readings other than the mutations, 2026-12-20, at
+5c8222f338c295b539f90c2fbaa58070bc87160f (material-x/multiline-top-1, PR #893).
+
+1. Unmutated affected files, Chromium, local: checks/mutations.txt, section U.
+   18 files passed, 1965 rows, 5 skipped.
+
+2. CI: verify run 50633793628 (https://github.com/ausginer/material-x/actions/runs/50633793628),
+   headSha 5c8222f338c295b539f90c2fbaa58070bc87160f, conclusion success. Every job passed
+   (records and deploy skipped). From the job logs:
+   - firefox: text-field.browser (274 tests | 2 skipped), text-field.spec (390),
+     field-rtl.spec (114), select.browser (187 | 3 skipped), select.spec (214),
+     select-a11y (30 | 23 skipped), select-motion (4), select-option-order (1), option (11),
+     forced-colors.spec (213), form-state-restore (21), entered-value (32),
+     validatable (132 | 9 skipped), fieldset-disabled (40), slotted-content (29),
+     aria-own-value (59) passed; axe.browser is skipped (159 skipped).
+     Test Files  276 passed | 3 skipped (279)
+   - webkit: the same files and counts passed, except that forced-colors.spec and
+     axe.browser are skipped (213 and 159 skipped).
+     Test Files  275 passed | 4 skipped (279)
+   - chromium: Test Files  389 passed (389). Among them manifest-exports.node (60) and the visual rows
+     of forced-colors.visual (27 tests) and select.visual (4 tests), which passed against
+     the committed images. No visual file draws mx-text-field or mx-multiline-text-field
+     above 56px.
+
+3. Row counts. Chromium at the head, TF + SEL: -t '#887' gives "12 passed | 449 skipped
+   (461)"; -t '#887|container height|#828' gives "113 passed | 348 skipped (461)". These
+   are the record's numbers. The #795 rows that the unit drops are the two of "should centre
+   the label at rest and the icons of the %s field at 72px" for mx-multiline-text-field
+   (filled, outlined): PLACE_CASES is filtered to height <= 56 for that element only. Each
+   other #795 row of mx-multiline-text-field still runs, the 72px height, filled-place and
+   outlined-top-edge rows among them. select.browser.test.ts is unchanged.
+
+4. Review probe (probes/tall-multiline.browser.test.ts.txt), run as
+   tests/text-field/zz-887-probe.browser.test.ts and then deleted: mx-multiline-text-field
+   at 72px and at 120px against 56px, with a leading icon of 40px, a trailing icon of 20px,
+   an input line of 20px and the defaults, filled and outlined, in the four states, with
+   and without icons: the container's height, and the edges of the label, the icons and
+   the input line. And mx-text-field at 120px with icons: the label at rest and the icons'
+   middles at 60px. chromium, firefox, webkit: 3 passed each. Under M1, Chromium fails the
+   two multiline rows.
+
+5. Baselines: PR #893 has no labels, and no pull request has base material-x/multiline-top-1.
+   The unit changes no screenshot.
+
+6. repo:RD-20, which #887 r0 names for the engine floor: .plan/decisions/RD-20.md is the
+   same at origin/main and at the head (git diff --stat empty).
+
+7. origin/main is at 340be3173, one commit after the branch's base 062b7f758. That commit
+   changes the site and the repository's record, and no file of packages/material-x.

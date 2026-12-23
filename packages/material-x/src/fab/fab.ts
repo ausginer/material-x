@@ -3,14 +3,12 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Disableable,
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
 import template from './fab.tpl.html' with { type: 'html' };
@@ -32,18 +30,25 @@ const FABConstructor: Composed<
  *
  * @summary Floating action buttons represent a promoted primary action.
  *
- * @attr {"medium"|"large"} size - Container size. Omit to use the default
- * size.
- * @attr {"primary"|"secondary"} color - Color variant. Omit to use the
- * tertiary default.
- * @attr {"open"|"closed"} extended - Extended label state.
+ * @attr {"regular"|"medium"|"large"} size - Container size. Without the
+ * attribute, `regular`.
+ * @attr {"tertiary"|"primary"|"secondary"} color - Color variant. Without the
+ * attribute, `tertiary`. In a floating toolbar's `fab` slot, without the
+ * attribute or `tonal`, the toolbar's FAB colors.
+ * @attr {"none"|"open"|"closed"} extended - Extended form: `none` draws a FAB
+ * with its icon alone, `open` an extended FAB with its label, and `closed` an
+ * extended FAB with its label hidden. Without the attribute, `none`.
  * @attr {boolean} tonal - Enables tonal style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  *
- * @slot - Label content for extended FAB.
+ * @slot - The label. It is visible only while `extended` is `open`, and it
+ * names the FAB in each form when the page gives no other name.
  * @slot icon - Leading icon content.
  *
  * @csspart impl - Internal native button element.
+ *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @cssprop --md-fab-container-height - Overrides container height.
  * @cssprop --md-fab-container-width - Overrides container width.
@@ -58,7 +63,6 @@ const FABConstructor: Composed<
  *
  * @event click - Fired when the FAB is activated.
  */
-@withParts($ripple)
 export default class FAB extends FABConstructor {
   static override formAssociated = true;
 

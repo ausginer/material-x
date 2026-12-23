@@ -1,0 +1,39 @@
+// recheck2-1: the layers that Chromium composites for a page with scripts disabled, in a window as high as the page as
+// the comparison rows open it (#876), with the repair's svg.page-loader in three forms: as built, with
+// pointer-events: none in place of visibility: hidden (the form at a8174107f), and not displayed, as on the upgraded
+// page. For each layer that draws it prints the element, its size and Chromium's compositing reasons.
+// Run from packages/site after a build: node <this file>
+const W = process.cwd();
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser();
+const FORMS = {
+  'as built': '',
+  'pointer-events: none': 'svg.page-loader { visibility: visible; pointer-events: none; }',
+  'not displayed': 'svg.page-loader { display: none !important; }',
+};
+for (const [path, width] of [['', 1280], ['', 800], ['', 599], ['components/', 599]]) {
+  for (const [form, rule] of Object.entries(FORMS)) {
+    const server = await serveSite(DIST);
+    const page = await openPage(browser, { javaScriptEnabled: false, viewport: { width, height: 900 } });
+    if (rule) await page.route((u) => u.pathname.endsWith('/'), async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('</head>', () => '<style>' + rule + '</style></head>') }); });
+    await page.goto(server.url + path);
+    await page.waitForLoadState();
+    await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
+    await page.waitForTimeout(500);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('LayerTree.enable');
+    const layers = await new Promise((res) => { cdp.on('LayerTree.layerTreeDidChange', (e) => { if (e.layers) res(e.layers); }); page.evaluate(() => new Promise(requestAnimationFrame)).catch(() => {}); });
+    await page.waitForTimeout(300);
+    const named = [];
+    for (const l of layers.filter((l) => l.drawsContent)) {
+      let n = '(no node)';
+      if (l.backendNodeId) { try { const { node } = await cdp.send('DOM.describeNode', { backendNodeId: l.backendNodeId }); const c = node.attributes?.indexOf('class') ?? -1; n = node.localName + (c >= 0 ? '.' + node.attributes[c + 1].split(' ')[0] : ''); } catch {} }
+      const { compositingReasonIds } = await cdp.send('LayerTree.compositingReasons', { layerId: l.layerId });
+      named.push(n + ' ' + Math.round(l.width) + 'x' + Math.round(l.height) + ' [' + compositingReasonIds.join('+') + ']');
+    }
+    console.log('/' + path, width + 'px |', form, '|', named.length, 'layers |', named.join(', '));
+    await page.context().close(); await server.close();
+  }
+}
+await browser.close();

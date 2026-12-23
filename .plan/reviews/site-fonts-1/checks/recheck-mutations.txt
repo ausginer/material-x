@@ -1,0 +1,251 @@
+# The output of the recheck's batches at d2c33ac38 (probes/recheck-mutations.txt), failing rows and their assertions.
+# Run in slot f, one file at a time, Chromium, Firefox and WebKit in that order within a batch.
+
+## R1: X1, S860, C838
+ 3 files changed, 1 insertion(+), 27 deletions(-)
+ ❯ |rows| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 36 skipped) 10513ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 3249ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 2709ms
+ ❯ |rows| tests/rows/spec-page.node.test.ts (49 tests | 9 failed | 40 skipped) 13438ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 320px 1750ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 600px 1750ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 840px 1830ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px 1140ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px 1275ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px 1102ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px 1260ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px 1382ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px 1172ms
+ ❯ |rows/firefox| tests/rows/spec-page.node.test.ts (49 tests | 9 failed | 40 skipped) 32826ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 320px 7696ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 600px 3119ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 840px 2326ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px 2320ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px 2672ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px 2733ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px 2675ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px 3119ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px 3045ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 36 skipped) 18445ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 7226ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 3456ms
+ ❯ |rows/webkit| tests/rows/spec-page.node.test.ts (49 tests | 9 failed | 40 skipped) 17289ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 320px 2516ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 600px 2360ms
+     × should end each word in its column, and break none of the title or a table, on components/buttons at 840px 2430ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 320px 1576ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 600px 1479ms
+     × should end each word in its column, and break none of the title or a table, on foundations/layout/bidirectionality-rtl at 840px 1659ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 320px 1516ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 600px 1486ms
+     × should end each word in its column, and break none of the title, on /spec/ with its notice open at 840px 1825ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (39 tests | 1 failed | 36 skipped) 10955ms
+     × should show the heading that it names at its place from the first drawn frame when the text fonts come after 1.5 s 3664ms
+AssertionError: text fonts served: expected 8 to be 5 // Object.is equality
+AssertionError: expected { documentOverflow: 224, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 40, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 72, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 171, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: +0, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { documentOverflow: 19, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: expected { Object (documentOverflow, text, ...) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: first 451, prompt 353: expected 98 to be less than or equal to 3
+AssertionError: expected { documentOverflow: 16, …(4) } to deeply equal { Object (documentOverflow, text, ...) }
+AssertionError: text fonts served: expected 6 to be 3 // Object.is equality
+ Test Files  6 failed (6)
+      Tests  32 failed | 4 passed | 228 skipped (264)
+VITEST EXIT 1
+
+######## R3: the indicator without its role (14), and the text fonts with font-display: block
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ ❯ |rows| tests/rows/fonts.node.test.ts (39 tests | 8 failed | 25 skipped) 29731ms
+     × should draw /'s text within 1 s with scripts disabled 1298ms
+     × should draw /get-started/'s text within 1 s with scripts disabled 1305ms
+     × should draw /components/'s text within 1 s with scripts disabled 1277ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 1279ms
+     × should draw /spec/'s text within 1 s with scripts disabled 1272ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 1340ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 1000ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 996ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (39 tests | 8 failed | 25 skipped) 32402ms
+     × should draw /'s text within 1 s with scripts disabled 1264ms
+     × should draw /get-started/'s text within 1 s with scripts disabled 1224ms
+     × should draw /components/'s text within 1 s with scripts disabled 1269ms
+     × should draw /roadmap/'s text within 1 s with scripts disabled 1286ms
+     × should draw /spec/'s text within 1 s with scripts disabled 1725ms
+     × should draw /spec/components/navigation-rail/'s text within 1 s with scripts disabled 1435ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 1181ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1102ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 31 skipped) 23700ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 1291ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1075ms
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ '', '' ] to deeply equal [ '- progressbar "Loading"', …(1) ]
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ '', '' ] to deeply equal [ '- progressbar "Loading"', …(1) ]
+ Test Files  3 failed (3)
+      Tests  18 failed | 18 passed | 81 skipped (117)
+######## R2: a forced style read in core's useShadowDOM (8)
+ 1 file changed, 1 insertion(+)
+core build 0
+ ❯ |rows| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 37 skipped) 2434ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 1177ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1064ms
+ ❯ |rows/firefox| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 37 skipped) 4015ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 2110ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1252ms
+ ❯ |rows/webkit| tests/rows/fonts.node.test.ts (39 tests | 2 failed | 37 skipped) 16120ms
+     × should keep the indicator and its motion on / while its scripts arrive, and show none on a second page whose fonts are cached 14858ms
+     × should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page whose fonts are cached 1167ms
+AssertionError: rotation in frame 24 of 40: expected 0 to be greater than or equal to 383.24
+AssertionError: rotation in frame 22 of 42: expected 0 to be greater than or equal to 349.96
+AssertionError: the wait ended before the row had read it: expected 3 to be less than 3
+AssertionError: rotation in frame 22 of 43: expected 0 to be greater than or equal to 366
+AssertionError: rotation in frame 23 of 41: expected 0 to be greater than or equal to 366.5979999393225
+AssertionError: rotation in frame 21 of 42: expected 0 to be greater than or equal to 333.36600005533546
+ Test Files  3 failed (3)
+      Tests  6 failed | 111 skipped (117)
+core build 0
+######## R4: the first sheet of each root left out of the snapshot
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ❯ |rows| tests/rows/snapshot.node.test.ts (63 tests | 12 failed | 51 skipped) 59215ms
+     × should draw / at 412px, off, as upgraded 5322ms
+     × should draw / at 412px, held, as upgraded 4499ms
+     × should draw / at 800px, off, as upgraded 5831ms
+     × should draw / at 800px, held, as upgraded 6392ms
+     × should draw / at 1280px, off, as upgraded 5916ms
+     × should draw / at 1280px, held, as upgraded 6404ms
+     × should draw /components/ at 412px, off, as upgraded 4075ms
+     × should draw /components/ at 412px, held, as upgraded 3685ms
+     × should draw /components/ at 800px, off, as upgraded 3892ms
+     × should draw /components/ at 800px, held, as upgraded 3986ms
+     × should draw /components/ at 1280px, off, as upgraded 4391ms
+     × should draw /components/ at 1280px, held, as upgraded 4582ms
+ ❯ |rows| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 35917ms
+     × should draw the elements on / at 599px, off, as upgraded 5146ms
+     × should draw the elements on / at 599px, held, as upgraded 5938ms
+     × should draw the elements on / at 1280px, off, as upgraded 6262ms
+     × should draw the elements on / at 1280px, held, as upgraded 5622ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 2710ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 3060ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 3631ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 3383ms
+ ❯ |rows/firefox| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 35447ms
+     × should draw the elements on / at 599px, off, as upgraded 4951ms
+     × should draw the elements on / at 599px, held, as upgraded 3765ms
+     × should draw the elements on / at 1280px, off, as upgraded 4960ms
+     × should draw the elements on / at 1280px, held, as upgraded 4612ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 3480ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 3162ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 4654ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 5272ms
+ ❯ |rows/firefox| tests/rows/snapshot.node.test.ts (63 tests | 12 failed | 51 skipped) 69728ms
+     × should draw / at 412px, off, as upgraded 6858ms
+     × should draw / at 412px, held, as upgraded 5210ms
+     × should draw / at 800px, off, as upgraded 7002ms
+     × should draw / at 800px, held, as upgraded 6429ms
+     × should draw / at 1280px, off, as upgraded 6537ms
+     × should draw / at 1280px, held, as upgraded 5898ms
+     × should draw /components/ at 412px, off, as upgraded 4161ms
+     × should draw /components/ at 412px, held, as upgraded 4833ms
+     × should draw /components/ at 800px, off, as upgraded 5280ms
+     × should draw /components/ at 800px, held, as upgraded 6166ms
+     × should draw /components/ at 1280px, off, as upgraded 4859ms
+     × should draw /components/ at 1280px, held, as upgraded 5634ms
+ ❯ |rows/webkit| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 63594ms
+     × should draw the elements on / at 599px, off, as upgraded 9773ms
+     × should draw the elements on / at 599px, held, as upgraded 8567ms
+     × should draw the elements on / at 1280px, off, as upgraded 9909ms
+     × should draw the elements on / at 1280px, held, as upgraded 14097ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 4366ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 4298ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 6014ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 6454ms
+ ❯ |rows/webkit| tests/rows/snapshot.node.test.ts (63 tests | 12 failed | 51 skipped) 77850ms
+     × should draw / at 412px, off, as upgraded 5899ms
+     × should draw / at 412px, held, as upgraded 5457ms
+     × should draw / at 800px, off, as upgraded 7093ms
+     × should draw / at 800px, held, as upgraded 7925ms
+     × should draw / at 1280px, off, as upgraded 7099ms
+     × should draw / at 1280px, held, as upgraded 7277ms
+     × should draw /components/ at 412px, off, as upgraded 3979ms
+     × should draw /components/ at 412px, held, as upgraded 3971ms
+     × should draw /components/ at 800px, off, as upgraded 5941ms
+     × should draw /components/ at 800px, held, as upgraded 6802ms
+     × should draw /components/ at 1280px, off, as upgraded 8050ms
+     × should draw /components/ at 1280px, held, as upgraded 8216ms
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ Test Files  6 failed (6)
+      Tests  60 failed | 321 skipped (381)
+
+######## R5: icons drawn red before their upgrade (RED)
+ ❯ |rows| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 62170ms
+     × should draw the elements on / at 599px, off, as upgraded 8976ms
+     × should draw the elements on / at 599px, held, as upgraded 8786ms
+     × should draw the elements on / at 1280px, off, as upgraded 9955ms
+     × should draw the elements on / at 1280px, held, as upgraded 11213ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 4745ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 5450ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 6509ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 6075ms
+ ❯ |rows/firefox| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 224632ms
+     × should draw the elements on / at 599px, off, as upgraded 11781ms
+     × should draw the elements on / at 599px, held, as upgraded 24095ms
+     × should draw the elements on / at 1280px, off, as upgraded 32083ms
+     × should draw the elements on / at 1280px, held, as upgraded 30038ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 30036ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 30033ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 30010ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 30014ms
+ ❯ |rows/webkit| tests/rows/home.node.test.ts (64 tests | 8 failed | 56 skipped) 235645ms
+     × should draw the elements on / at 599px, off, as upgraded 30048ms
+     × should draw the elements on / at 599px, held, as upgraded 30040ms
+     × should draw the elements on / at 1280px, off, as upgraded 31008ms
+     × should draw the elements on / at 1280px, held, as upgraded 30022ms
+     × should draw the elements on /get-started/ at 599px, off, as upgraded 30050ms
+     × should draw the elements on /get-started/ at 599px, held, as upgraded 30599ms
+     × should draw the elements on /get-started/ at 1280px, off, as upgraded 30608ms
+     × should draw the elements on /get-started/ at 1280px, held, as upgraded 22252ms
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+Error: Test timed out in 30000ms.
+Error: Test timed out in 30000ms.
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+ Test Files  3 failed (3)
+      Tests  24 failed | 168 skipped (192)
+# R5 by engine: Chromium 8 rows failed on images; Firefox 2 on images and 6 at the 30 s limit; WebKit 1 on images and 7 at the 30 s limit.
+
+## FN6's faults and the review's own edits of the check: the build's message, or its end
+=== the check removed | exit 0
+15:45:02 [build] Complete!
+=== the check reading a list in place of the pages | exit 0
+15:45:08 [build] Complete!
+=== an mx-icon's text not read | exit 1
+15:45:14 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold kayaking, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a data-icon value not read | exit 1
+15:45:19 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold sailing, surfing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a style rule's string not read | exit 1
+15:45:24 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold kayaking, sailing: run `just fonts` in packages/site and commit its diff
+A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads
+=== a content that names no icon not reported | exit 1
+15:45:31 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+=== a rule that names the family in font not read | exit 1
+15:45:37 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+The icon font doesn't hold kayaking, sailing, surfing: run `just fonts` in packages/site and commit its diff
+=== own O1a: a rule in the icon font that holds a nested @media, in spec.styles.css | exit 0
+15:45:43 [build] Complete!
+=== own O1b: a rule in the icon font that holds a nested &:hover, in spec.styles.css | exit 0
+15:45:48 [build] Complete!
+=== own O2: place-content in a rule in the icon font, [data-icon]::before | exit 1
+15:45:54 [ERROR] [site-icon-check] An unhandled error occurred while running the "astro:build:done" hook
+A rule in the icon font has the content center, which names no icon that src/fonts/icons.ts reads
+=== own O3: a rule in the icon font in the picker sheet that its script adopts | exit 0
+15:45:59 [build] Complete!
+

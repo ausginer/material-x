@@ -1,0 +1,50 @@
+/**
+ * Whether the `focus-visible` state of each component that delegates focus
+ * equals the real `:focus-visible` of its focused element after the focused
+ * component is disabled, removed, moved, made inert, hidden or given
+ * `display: none`: at once, after a frame and after three frames, with the
+ * `focusin` and `focusout` events that its root got. Run against unit 1's
+ * `useFocusVisible` before its `disconnected` callback.
+ */
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+import { PRESSABLE, TEXT_FIELDS } from './focusable.fixtures.ts';
+import { deepActiveElement } from './tooltip/tooltip.fixtures.ts';
+
+const real = (h: Element) => {
+  const a = deepActiveElement();
+  let n: Node | null = a;
+  while (n && n !== h) {
+    const r = n.getRootNode();
+    n = r instanceof ShadowRoot ? r.host : null;
+  }
+  return !!n && !!a?.matches(':focus-visible');
+};
+
+it('p', { timeout: 200000 }, async () => {
+  const rows: string[] = [];
+  for (const act of ['disabled', 'remove', 'reinsert', 'inert', 'hidden', 'display'])
+    for (const [tag, markup] of [...PRESSABLE, ...TEXT_FIELDS]) {
+      if (act !== 'disabled' && !['mx-button', 'mx-split-button', 'mx-slider', 'mx-text-field', 'mx-input-chip', 'mx-link-card'].includes(tag)) continue;
+      document.body.innerHTML = '<button>b</button>' + markup;
+      const h = document.querySelector<HTMLElement>(tag)!;
+      await nextFrame();
+      document.querySelector('button')!.focus();
+      await userEvent.keyboard(TAB);
+      const ev: string[] = [];
+      for (const t of ['focusin', 'focusout']) h.shadowRoot!.addEventListener(t, () => ev.push(t));
+      const r = () => `s=${+h.matches(':state(focus-visible)')} r=${+real(h)}`;
+      const c = [r()];
+      if (act === 'disabled') h.setAttribute('disabled', '');
+      if (act === 'remove') h.remove();
+      if (act === 'reinsert') { h.remove(); document.body.append(h); }
+      if (act === 'inert') h.inert = true;
+      if (act === 'hidden') h.hidden = true;
+      if (act === 'display') h.style.display = 'none';
+      c.push(r()); await nextFrame(); c.push(r()); await nextFrame(); await nextFrame(); c.push(r());
+      rows.push(`${act} ${tag}: ${c.join(' | ')} [${ev}]`);
+    }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

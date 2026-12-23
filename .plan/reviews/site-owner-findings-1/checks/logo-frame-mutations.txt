@@ -1,0 +1,316 @@
+# #894 at d9e5994923409de705b28349b9103dffda926a45: the review's mutations, read on 2026-12-20 in slot f.
+# Code: ../probes/logo-frame-mutations.js.txt. Each mutation is a fresh build; failing rows, their assertions and the totals.
+# Unmutated, the site's whole suite in Chromium (MX_TEST_ENGINES=chromium aube exec just test, with its own build):
+#   Test Files  22 passed (22)
+#   Tests  733 passed (733)
+# The machine was shared with another slot's vitest run during that suite.
+
+# M1: the logo in the file's colours as given
+
+## chromium
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+Tests  3 failed | 13 passed (16)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+Tests  3 failed | 10 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+AssertionError: expected { …(4) } to deeply equal { lines: [ …(5) ], …(3) }
+Tests  3 failed | 13 passed (16)
+
+# M2: the name drawn as text in Roboto Flex
+
+## chromium
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: Canno… { log: [] }" instead of resolving
+Caused by: Error: locator.evaluate: TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: Canno… { log: [] }" instead of resolving
+Caused by: Error: locator.evaluate: TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+AssertionError: expected 86.1 to be close to 70.3, received difference is 15.799999999999997, but expected 0.05
+AssertionError: expected { logo: [ 16, 16, 108.3, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 126.1, 32 ], …(2) }
+Tests  6 failed | 10 passed (16)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "Error: locator.evaluate: can't access pro… { log: [] }" instead of resolving
+Caused by: Error: locator.evaluate: can't access property "querySelectorAll", name is undefined
+AssertionError: promise rejected "Error: locator.evaluate: can't access pro… { log: [] }" instead of resolving
+Caused by: Error: locator.evaluate: can't access property "querySelectorAll", name is undefined
+AssertionError: expected 86.1 to be close to 70.3, received difference is 15.799999999999997, but expected 0.05
+AssertionError: expected { logo: [ 16, 16, 108.3, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 126.1, 32 ], …(2) }
+Tests  6 failed | 7 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the light scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the circle primary and the lines and the name on-surface in the dark scheme
+× tests/rows/logo.node.test.ts > LG1: the logo is in the theme's colours > should draw the picked seed's roles in the dark scheme
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: undef… { log: [] }" instead of resolving
+Caused by: Error: locator.evaluate: TypeError: undefined is not an object (evaluating 'name.querySelectorAll')
+AssertionError: promise rejected "Error: locator.evaluate: TypeError: undef… { log: [] }" instead of resolving
+Caused by: Error: locator.evaluate: TypeError: undefined is not an object (evaluating 'name.querySelectorAll')
+AssertionError: expected 86.1 to be close to 70.3, received difference is 15.799999999999997, but expected 0.05
+AssertionError: expected { logo: [ 16, 16, 106, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 126.1, 32 ], …(2) }
+Tests  6 failed | 10 passed (16)
+
+# M3: no rel="expect" link
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 44, 40, 28 ] to deeply equal []
+Tests  1 failed | 15 passed (16)
+
+## firefox
+Tests  13 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/page-change.node.test.ts > PC1: the first frame > should draw a page whose HTML pauses after the top bar only after the pause
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 29, 16, 27 ] to deeply equal []
+Tests  1 failed | 15 passed (16)
+
+# M4: no fade: the @view-transition rule removed
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+Tests  2 failed | 14 passed (16)
+
+## firefox
+Tests  13 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+Tests  2 failed | 14 passed (16)
+
+# M5: the fade under reduced motion too
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, [] ]
+Tests  1 failed | 15 passed (16)
+
+## firefox
+Tests  13 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > should run no transition under reduced motion
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, …(1) ] to deeply equal [ false, [] ]
+Tests  1 failed | 15 passed (16)
+
+# M6: the icon without its dark form
+
+## chromium
+× tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
+Tests  1 failed | 15 passed (16)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
+Tests  1 failed | 12 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG4: the icon > should draw the mark on its plate in the dark scheme
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { plate: [ 1, 1, …(1) ], …(3) } to deeply equal { …(4) }
+Tests  1 failed | 15 passed (16)
+
+# M7: a restored page loads the picker on pageshow
+
+## chromium
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal []
+AssertionError: expected [ …(6) ] to deeply equal []
+Tests  2 failed | 6 passed (8)
+
+# M7b: implementer's M7: fetch of the picker's chunk with no-store on a persisted pageshow
+
+## chromium
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at / > should request nothing with the theme and the scheme unchanged
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > at /roadmap/ > should request nothing with the theme and the scheme unchanged
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep a theme and a scheme picked on it at / without storage
+× tests/rows/back-forward-cache.node.test.ts > #807: a page restored from the back/forward cache > should keep the default theme picked on it after another at / without storage
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected [ Array(1) ] to deeply equal []
+Tests  4 failed | 4 passed (8)
+
+# M8: the link without aria-label (RD-192 p5)
+
+## chromium
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should be one link to Home named ydinjs
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected +0 to be 1 // Object.is equality
+Tests  1 failed | 15 passed (16)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should be one link to Home named ydinjs
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected +0 to be 1 // Object.is equality
+Tests  1 failed | 12 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should be one link to Home named ydinjs
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected +0 to be 1 // Object.is equality
+Tests  1 failed | 15 passed (16)
+
+# M9: a gap of 12px (RD-192 p1)
+
+## chromium
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 12 to be close to 8, received difference is 4, but expected 0.05
+Tests  1 failed | 15 passed (16)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 12 to be close to 8, received difference is 4, but expected 0.05
+Tests  1 failed | 12 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 12 to be close to 8, received difference is 4, but expected 0.05
+Tests  1 failed | 15 passed (16)
+
+# M10: the logo without inline-size: fit-content (RD-192 p7)
+
+## chromium
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { logo: [ 16, 16, 727.4, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 729.8, 32 ], …(2) }
+Tests  1 failed | 15 passed (16)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { logo: [ 16, 16, 727.5, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 729.9, 32 ], …(2) }
+Tests  1 failed | 12 passed | 3 skipped (16)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should keep its boxes and outlines with every font refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { logo: [ 16, 16, 727.4, 32 ], …(2) } to deeply equal { logo: [ 16, 16, 729.8, 32 ], …(2) }
+Tests  1 failed | 15 passed (16)
+
+# M11: main named for its own view transition (RD-193 p2)
+
+## chromium
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, StringMatching{…} ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, StringMatching{…} ]
+Tests  2 failed | 14 passed (16)
+
+## webkit
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back
+× tests/rows/page-change.node.test.ts > PC2: the cross-fade > with no preference for reduced motion > should fade the root alone for at most 250ms on a press and a step back, with the scripts refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, StringMatching{…} ]
+AssertionError: expected [ true, …(1) ] to deeply equal [ true, StringMatching{…} ]
+Tests  2 failed | 14 passed (16)
+
+# M12: the brand book's middle proportions: mark 46px, name as at 40px, gap 12px
+
+## chromium
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 46, 46 ] to deeply equal [ 32, 32 ]
+Tests  1 failed | 11 passed (12)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 46, 46 ] to deeply equal [ 32, 32 ]
+Tests  1 failed | 11 passed (12)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG2: the mark and then the name > should have the mark 32px high and then the name 28px high, 8px apart
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 46, 46 ] to deeply equal [ 32, 32 ]
+Tests  1 failed | 11 passed (12)
+
+# M13: the logo at least 240px wide
+
+## chromium
+× tests/rows/logo.node.test.ts > LG3: at 360px > should hold the logo and the buttons in one row, and not scroll sideways
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 256 to be less than or equal to 236
+Tests  1 failed | 11 passed (12)
+
+## firefox
+× tests/rows/logo.node.test.ts > LG3: at 360px > should hold the logo and the buttons in one row, and not scroll sideways
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 256 to be less than or equal to 236
+Tests  1 failed | 11 passed (12)
+
+## webkit
+× tests/rows/logo.node.test.ts > LG3: at 360px > should hold the logo and the buttons in one row, and not scroll sideways
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 256 to be less than or equal to 236
+Tests  1 failed | 11 passed (12)
+
+# PK12, picker.node.test.ts in WebKit (CI's failure, reproduced)
+
+## webkit, unmutated head, the whole file
+ × tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts 1116ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 57 passed (58)
+
+## webkit, with M3 (no rel="expect" link), the row alone (-t 'while the page arrives in parts')
+✓ tests/rows/picker.node.test.ts > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+Tests  1 passed | 57 skipped (58)

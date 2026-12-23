@@ -1,15 +1,20 @@
 /**
  * `repo:RD-143`'s rows on the site's pages, in the project's engine: the
  * serialized elements before their upgrade, with scripts off and with their
- * definitions held, against the upgraded page.
+ * definitions held, against the upgraded page. TB4, of
+ * `.plan/site-spec-toolbar-1/site-spec-toolbar-plan.md`, reads the links of a
+ * container with one tab stop (`repo:RD-213`).
  */
+import { readdir } from 'node:fs/promises';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page, ViewportSize } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MARKER } from '../../src/snapshot/page.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, launchBrowser } from '../support/site.ts';
+import { DIST, launchBrowser, readBuiltFile } from '../support/site.ts';
 import {
   compareBoxes,
+  COMPARISON_TIMEOUT,
   compareWithUpgraded,
   defineAndRead,
   openState,
@@ -18,6 +23,7 @@ import {
   type Difference,
   type LoadState,
 } from '../support/snapshot.ts';
+import { attribute, findAll } from '../support/spec.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -257,6 +263,130 @@ describe('PL-1: a link before the upgrade', () => {
   }
 });
 
+describe('TB4: a link in a container with one tab stop', () => {
+  it('should be a tab stop in each serialized root of the build', async () => {
+    const files = (await readdir(DIST, { recursive: true })).filter((file) =>
+      file.endsWith('.html'),
+    );
+    const readings = await Promise.all(
+      files.map(async (file) => {
+        const links = findAll(
+          parse(await readBuiltFile(file)),
+          (element) =>
+            element.tagName === 'template' &&
+            attribute(element, 'shadowrootmode') !== undefined,
+        ).flatMap((root) =>
+          findAll(
+            (root as DefaultTreeAdapterMap['template']).content,
+            (element) =>
+              element.tagName === 'a' &&
+              attribute(element, 'href') !== undefined,
+          ),
+        );
+
+        return {
+          file,
+          hasLinks: links.length > 0,
+          out: links
+            .filter((link) => attribute(link, 'tabindex') === '-1')
+            .map((link) => attribute(link, 'href')),
+        };
+      }),
+    );
+
+    expect(readings.length).toBeGreaterThan(0);
+    // The chrome of every page has links.
+    expect(readings.filter(({ hasLinks }) => !hasLinks)).toEqual([]);
+    expect(readings.filter(({ out }) => out.length > 0)).toEqual([]);
+  }, 60_000);
+
+  const RAIL = 'spec/components/navigation-rail/';
+
+  it('should take Tab from Copy as Markdown to the download and to Original, scripts off', async () => {
+    const page = await open(RAIL, 'off', WIDE);
+    const pressTab = async () => {
+      await page.keyboard.press('Tab');
+      return await page.evaluate(() => {
+        const { localName, parentElement } = document.activeElement!;
+        return `${parentElement!.className} > ${localName}`;
+      });
+    };
+
+    try {
+      await page.locator('.copy-markdown button').focus();
+
+      expect([await pressTab(), await pressTab()]).toEqual([
+        'spec-toolbar > mx-link-icon-button',
+        'spec-toolbar > mx-link-button',
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should reach each link of the section bar with Tab, scripts off', async () => {
+    const page = await open('components/buttons/', 'off', WIDE);
+
+    try {
+      const count = await page.locator('.section-bar mx-link-tab').count();
+      const order = await readTabOrder(page);
+
+      expect(count).toBeGreaterThan(1);
+      expect(order.filter((stop) => stop.startsWith('mx-link-tab '))).toEqual(
+        Array.from({ length: count }, (_, index) => `mx-link-tab #${index}`),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const order of ['containers', 'items'] as const) {
+    it(`should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the ${order} defined first`, async () => {
+      const page = await open(RAIL, 'held', WIDE);
+      const read = () =>
+        page.evaluate(() => {
+          const actions = [
+            ...document.querySelectorAll(
+              '.spec-toolbar > :is(mx-button, mx-link-icon-button, mx-link-button)',
+            ),
+          ].map((action) => action.shadowRoot!.querySelector('button, a')!);
+
+          return {
+            isDefined: customElements.get('mx-docked-toolbar') !== undefined,
+            focused: actions.map(
+              (action) =>
+                (action.getRootNode() as ShadowRoot).activeElement === action,
+            ),
+            stops: actions.filter(
+              (action) => action.getAttribute('tabindex') !== '-1',
+            ).length,
+          };
+        });
+
+      try {
+        await page.locator('.download a').focus();
+        const before = await read();
+        await page.evaluate((chosen) => {
+          window.__release!(chosen);
+        }, order);
+        await page.evaluate(
+          () =>
+            new Promise((resolve) => {
+              requestAnimationFrame(resolve);
+            }),
+        );
+
+        expect([before, await read()]).toEqual([
+          { isDefined: false, focused: [false, true, false], stops: 3 },
+          { isDefined: true, focused: [false, true, false], stops: 1 },
+        ]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
 /** Each root's tree, by its host's name and index, in tree order. */
 function readRoots(page: Page): Promise<Array<readonly [string, string]>> {
   return page.evaluate(() => {
@@ -308,14 +438,18 @@ describe('PL-3: no jump and no flash', () => {
   for (const path of ['', 'components/']) {
     for (const width of [412, 800, 1280]) {
       for (const state of ['off', 'held'] as const) {
-        it(`should draw /${path} at ${width}px, ${state}, as upgraded`, async () => {
-          await expect(
-            compare(path, state, {
-              width,
-              height: 900,
-            }),
-          ).resolves.toEqual({ animations: [], boxes: [], images: [] });
-        });
+        it(
+          `should draw /${path} at ${width}px, ${state}, as upgraded`,
+          async () => {
+            await expect(
+              compare(path, state, {
+                width,
+                height: 900,
+              }),
+            ).resolves.toEqual({ animations: [], boxes: [], images: [] });
+          },
+          COMPARISON_TIMEOUT,
+        );
       }
     }
   }

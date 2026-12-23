@@ -49,7 +49,13 @@
     --md-text-field-trailing-icon-size,
     var(--_trailing-icon-size)
   );
-  margin-block: var(--_default-margin-block);
+  margin-block: calc(
+    (
+        var(--_field-height) -
+          var(--md-text-field-trailing-icon-size, var(--_trailing-icon-size))
+      ) /
+      2
+  );
   margin-inline-start: var(--_trailing-icon-gap);
   background-color: var(--_trailing-icon-color);
   clip-path: polygon(29.1667% 41.6667%, 50% 62.5%, 70.8333% 41.6667%);
@@ -130,7 +136,6 @@
     --_input-text-prefix-gap: initial;
     --_input-text-suffix-color: initial;
     --_input-text-suffix-gap: initial;
-    --_label-column-size: initial;
     --_label-text-opacity: initial;
     --_lead-column-size: initial;
     --_leading-icon-gap: initial;

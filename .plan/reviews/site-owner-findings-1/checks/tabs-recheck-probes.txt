@@ -1,0 +1,164 @@
+# Probes of #884's recheck at 23b89037d, on a build of that head, by the reviewer, 2026-12-20, one engine at a time.
+# Probe: ../probes/tabs-recheck-probe.ts.txt. A frame line is: shown section | aria-current | tabs drawn as selected |
+# parsing state, and "x N" counts equal frames in a row. "drawn" is a tab whose indicator passes checkVisibility with
+# opacity and visibility counted, as #852 r2's rows read it.
+
+## The Chromium suite, unmutated (packages/site, `aube exec just test`, MX_TEST_ENGINES=chromium), its failure
+vitest run -c vitest.config.ts 
+
+ RUN  v5.1.0 <repo>/packages/site
+
+ ❯ |rows| tests/rows/components.node.test.ts (165 tests | 1 failed) 236850ms
+   ❯ CC4: the section bar (39)
+     × should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script held 2032ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/components.node.test.ts:1261 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a press on Tokens, with the script held
+AssertionError: expected [ { loading: true, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "current": [
++       "#playground",
++     ],
++     "drawn": [],
++     "loading": true,
++     "shown": [
++       "playground",
++     ],
++   },
++ ]
+
+ ❯ tests/rows/components.node.test.ts:1273:57
+    1271|           shown: ['tokens'],
+    1272|         });
+    1273|         await expect(readWrongTabs(page, '#playground')).resolves.toEq…
+       |                                                         ^
+    1274|       } finally {
+    1275|         await page.context().close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+## writes: every write in the document, with the entry held (a load at each address), and with the entry held and
+## served (a press on Tokens, Back, an address change). "(undefined)" is a tab that hasn't upgraded.
+writes load "" ["rule #playground{display:block} x2","attr mx-link-tab[#playground] aria-current (undefined) x2"]
+  marker changes []
+writes load "#tokens" ["rule .component-section:is(#tokens,:has(#tokens)){display:block} x1","attr mx-link-tab[#playground] selected (undefined) x1","attr mx-link-tab[#playground] aria-current (undefined) x1","attr mx-link-tab[#playground] data-snapshot-state (undefined) x1","attr mx-link-tab[#tokens] selected (undefined) x1","attr mx-link-tab[#tokens] aria-current (undefined) x2","attr mx-link-tab[#tokens] data-snapshot-state (undefined) x1","rule .component-section:is(#tokens,:has(#tokens)),.component-body:not(:has(>#tokens.component-section,>.component-section #to x1"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#tokens]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#accessibility-title" ["attr mx-link-tab[#playground] selected (undefined) x1","attr mx-link-tab[#playground] aria-current (undefined) x1","attr mx-link-tab[#playground] data-snapshot-state (undefined) x1","attr mx-link-tab[#accessibility] selected (undefined) x1","attr mx-link-tab[#accessibility] aria-current (undefined) x2","attr mx-link-tab[#accessibility] data-snapshot-state (undefined) x1","rule .component-section:is(#accessibility-title,:has(#accessibility-title)),.component-body:not(:has(>#accessibility-title.co x1"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#accessibility]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#no-such-id" ["attr mx-link-tab[#playground] selected (undefined) x2","attr mx-link-tab[#playground] aria-current (undefined) x2","attr mx-link-tab[#playground] data-snapshot-state (undefined) x2"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#playground]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#picker" ["attr mx-link-tab[#playground] selected (undefined) x2","attr mx-link-tab[#playground] aria-current (undefined) x2","attr mx-link-tab[#playground] data-snapshot-state (undefined) x2"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#playground]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes press, Back, address change held ["rule .component-section:is(#tokens,:has(#tokens)),.component-body:not(:has(>#tokens.component-section,>.component-section #to x1","attr mx-link-tab[#playground] selected (undefined) x3","attr mx-link-tab[#playground] aria-current (undefined) x4","attr mx-link-tab[#playground] data-snapshot-state (undefined) x3","attr mx-link-tab[#tokens] selected (undefined) x2","attr mx-link-tab[#tokens] aria-current (undefined) x2","attr mx-link-tab[#tokens] data-snapshot-state (undefined) x2","rule #playground{display:block} x2","rule .component-section:is(#accessibility-title,:has(#accessibility-title)),.component-body:not(:has(>#accessibility-title.co x2","attr mx-link-tab[#accessibility] selected (undefined) x1","attr mx-link-tab[#accessibility] aria-current (undefined) x2","attr mx-link-tab[#accessibility] data-snapshot-state (undefined) x1"]
+writes press, Back, address change served ["rule .component-section:is(#tokens,:has(#tokens)),.component-body:not(:has(>#tokens.component-section,>.component-section #to x1","attr mx-link-tab[#playground] selected (defined) x3","attr mx-link-tab[#playground] aria-current (defined) x4","attr mx-link-tab[#tokens] selected (defined) x2","attr mx-link-tab[#tokens] aria-current (defined) x2","rule #playground{display:block} x2","rule .component-section:is(#accessibility-title,:has(#accessibility-title)),.component-body:not(:has(>#accessibility-title.co x2","attr mx-link-tab[#accessibility] selected (defined) x1","attr mx-link-tab[#accessibility] aria-current (defined) x2"]
+writes load "" ["text style x2","attr mx-link-tab[#playground] aria-current (undefined) x2"]
+  marker changes []
+writes load "#tokens" ["text style x2","attr mx-link-tab[#playground] selected (undefined) x1","attr mx-link-tab[#playground] aria-current (undefined) x1","attr mx-link-tab[#playground] data-snapshot-state (undefined) x1","attr mx-link-tab[#tokens] selected (undefined) x1","attr mx-link-tab[#tokens] aria-current (undefined) x2","attr mx-link-tab[#tokens] data-snapshot-state (undefined) x1"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#tokens]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#accessibility-title" ["attr mx-link-tab[#playground] selected (undefined) x1","attr mx-link-tab[#playground] aria-current (undefined) x1","attr mx-link-tab[#playground] data-snapshot-state (undefined) x1","attr mx-link-tab[#accessibility] selected (undefined) x1","attr mx-link-tab[#accessibility] aria-current (undefined) x2","attr mx-link-tab[#accessibility] data-snapshot-state (undefined) x1","text style x1"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#accessibility]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#no-such-id" ["attr mx-link-tab[#playground] selected (undefined) x2","attr mx-link-tab[#playground] aria-current (undefined) x2","attr mx-link-tab[#playground] data-snapshot-state (undefined) x2"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#playground]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#picker" ["attr mx-link-tab[#playground] selected (undefined) x2","attr mx-link-tab[#playground] aria-current (undefined) x2","attr mx-link-tab[#playground] data-snapshot-state (undefined) x2"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#playground]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes press, Back, address change held ["text style x5","attr mx-link-tab[#playground] selected (undefined) x3","attr mx-link-tab[#playground] aria-current (undefined) x4","attr mx-link-tab[#playground] data-snapshot-state (undefined) x3","attr mx-link-tab[#tokens] selected (undefined) x2","attr mx-link-tab[#tokens] aria-current (undefined) x2","attr mx-link-tab[#tokens] data-snapshot-state (undefined) x2","attr mx-link-tab[#accessibility] selected (undefined) x1","attr mx-link-tab[#accessibility] aria-current (undefined) x2","attr mx-link-tab[#accessibility] data-snapshot-state (undefined) x1"]
+writes press, Back, address change served ["text style x5","attr mx-link-tab[#playground] selected (defined) x3","attr mx-link-tab[#playground] aria-current (defined) x4","attr mx-link-tab[#tokens] selected (defined) x2","attr mx-link-tab[#tokens] aria-current (defined) x2","attr mx-link-tab[#accessibility] selected (defined) x1","attr mx-link-tab[#accessibility] aria-current (defined) x2"]
+writes load "" ["text script x1","text style x1","rule #playground{display:block} x2","attr mx-link-tab[#playground] aria-current (undefined) x2"]
+  marker changes []
+writes load "#tokens" ["text script x1","text style x1","rule .component-section:is(#tokens,:has(#tokens)){display:block} x1","attr mx-link-tab[#playground] selected (undefined) x1","attr mx-link-tab[#playground] aria-current (undefined) x1","attr mx-link-tab[#playground] data-snapshot-state (undefined) x1","attr mx-link-tab[#tokens] selected (undefined) x1","attr mx-link-tab[#tokens] aria-current (undefined) x2","attr mx-link-tab[#tokens] data-snapshot-state (undefined) x1","rule .component-section:is(#tokens,:has(#tokens)),.component-body:not(:has(>#tokens.component-section,>.component-section #to x1"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#tokens]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#accessibility-title" ["text script x1","text style x1","attr mx-link-tab[#playground] selected (undefined) x1","attr mx-link-tab[#playground] aria-current (undefined) x1","attr mx-link-tab[#playground] data-snapshot-state (undefined) x1","attr mx-link-tab[#accessibility] selected (undefined) x1","attr mx-link-tab[#accessibility] aria-current (undefined) x2","attr mx-link-tab[#accessibility] data-snapshot-state (undefined) x1","rule .component-section:is(#accessibility-title,:has(#accessibility-title)),.component-body:not(:has(>#accessibility-title.co x1"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#accessibility]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#no-such-id" ["text script x1","text style x1","attr mx-link-tab[#playground] selected (undefined) x2","attr mx-link-tab[#playground] aria-current (undefined) x2","attr mx-link-tab[#playground] data-snapshot-state (undefined) x2"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#playground]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes load "#picker" ["text script x1","text style x1","attr mx-link-tab[#playground] selected (undefined) x2","attr mx-link-tab[#playground] aria-current (undefined) x2","attr mx-link-tab[#playground] data-snapshot-state (undefined) x2"]
+  marker changes ["mx-link-tab[#playground]: \"selected tabs-scrollable has-default\" -> \"tabs-scrollable has-default\"","mx-link-tab[#playground]: \"tabs-scrollable has-default\" -> \"selected tabs-scrollable has-default\""]
+writes press, Back, address change held ["rule .component-section:is(#tokens,:has(#tokens)),.component-body:not(:has(>#tokens.component-section,>.component-section #to x1","attr mx-link-tab[#playground] selected (undefined) x3","attr mx-link-tab[#playground] aria-current (undefined) x4","attr mx-link-tab[#playground] data-snapshot-state (undefined) x3","attr mx-link-tab[#tokens] selected (undefined) x2","attr mx-link-tab[#tokens] aria-current (undefined) x2","attr mx-link-tab[#tokens] data-snapshot-state (undefined) x2","rule #playground{display:block} x2","rule .component-section:is(#accessibility-title,:has(#accessibility-title)),.component-body:not(:has(>#accessibility-title.co x2","attr mx-link-tab[#accessibility] selected (undefined) x1","attr mx-link-tab[#accessibility] aria-current (undefined) x2","attr mx-link-tab[#accessibility] data-snapshot-state (undefined) x1"]
+writes press, Back, address change served ["rule .component-section:is(#tokens,:has(#tokens)),.component-body:not(:has(>#tokens.component-section,>.component-section #to x1","attr mx-link-tab[#playground] selected (defined) x3","attr mx-link-tab[#playground] aria-current (defined) x4","attr mx-link-tab[#tokens] selected (defined) x2","attr mx-link-tab[#tokens] aria-current (defined) x2","rule #playground{display:block} x2","rule .component-section:is(#accessibility-title,:has(#accessibility-title)),.component-body:not(:has(>#accessibility-title.co x2","attr mx-link-tab[#accessibility] selected (defined) x1","attr mx-link-tab[#accessibility] aria-current (defined) x2"]
+## history: RD-200 property 1 after presses, Back, Forward and address changes, with the entry held, refused and served
+chromium
+history held ["press tokens ok 26 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 25 end accessibility|#accessibility|#accessibility|parsed x1","back ok 25 end tokens|#tokens|#tokens|parsed x1","back ok 24 end playground|#playground|#playground|parsed x1","forward ok 25 end tokens|#tokens|#tokens|parsed x1","address #variants ok 25 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 24 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 25 end playground|#playground|#playground|parsed x1"]
+history refused ["press tokens ok 26 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 25 end accessibility|#accessibility|#accessibility|parsed x1","back ok 25 end tokens|#tokens|#tokens|parsed x1","back ok 24 end playground|#playground|#playground|parsed x1","forward ok 24 end tokens|#tokens|#tokens|parsed x1","address #variants ok 26 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 24 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 25 end playground|#playground|#playground|parsed x1"]
+history served ["press tokens ok 26 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 25 end accessibility|#accessibility|#accessibility|parsed x1","back ok 25 end tokens|#tokens|#tokens|parsed x1","back ok 24 end playground|#playground|#playground|parsed x1","forward ok 24 end tokens|#tokens|#tokens|parsed x1","address #variants ok 25 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 25 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 24 end playground|#playground|#playground|parsed x1"]
+firefox
+history held ["press tokens ok 27 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 28 end accessibility|#accessibility|#accessibility|parsed x1","back ok 25 end tokens|#tokens|#tokens|parsed x1","back ok 24 end playground|#playground|#playground|parsed x1","forward ok 24 end tokens|#tokens|#tokens|parsed x1","address #variants ok 25 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 26 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 25 end playground|#playground|#playground|parsed x1"]
+history refused ["press tokens ok 27 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 27 end accessibility|#accessibility|#accessibility|parsed x1","back ok 25 end tokens|#tokens|#tokens|parsed x1","back ok 24 end playground|#playground|#playground|parsed x1","forward ok 24 end tokens|#tokens|#tokens|parsed x1","address #variants ok 25 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 25 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 25 end playground|#playground|#playground|parsed x1"]
+history served ["press tokens ok 29 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 27 end accessibility|#accessibility|#accessibility|parsed x1","back ok 25 end tokens|#tokens|#tokens|parsed x1","back ok 25 end playground|#playground|#playground|parsed x1","forward ok 25 end tokens|#tokens|#tokens|parsed x1","address #variants ok 25 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 25 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 26 end playground|#playground|#playground|parsed x1"]
+webkit
+history held ["press tokens ok 27 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 28 end accessibility|#accessibility|#accessibility|parsed x1","back ok 26 end tokens|#tokens|#tokens|parsed x1","back ok 26 end playground|#playground|#playground|parsed x1","forward ok 25 end tokens|#tokens|#tokens|parsed x1","address #variants ok 26 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 26 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 26 end playground|#playground|#playground|parsed x1"]
+history refused ["press tokens ok 25 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 28 end accessibility|#accessibility|#accessibility|parsed x1","back ok 24 end tokens|#tokens|#tokens|parsed x1","back ok 26 end playground|#playground|#playground|parsed x1","forward ok 25 end tokens|#tokens|#tokens|parsed x1","address #variants ok 26 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 26 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 26 end playground|#playground|#playground|parsed x1"]
+history served ["press tokens ok 28 end tokens|#tokens|#tokens|parsed x1","press accessibility ok 28 end accessibility|#accessibility|#accessibility|parsed x1","back ok 27 end tokens|#tokens|#tokens|parsed x1","back ok 27 end playground|#playground|#playground|parsed x1","forward ok 26 end tokens|#tokens|#tokens|parsed x1","address #variants ok 25 end variants|#variants|#variants|parsed x1","address #accessibility-title ok 26 end accessibility|#accessibility|#accessibility|parsed x1","address #no-such-id ok 26 end playground|#playground|#playground|parsed x1"]
+## parts: loads in parts, a pause after the tabs and one after the named element (ids outside the sections, in the first section)
+chromium
+parts #picker held ok |#playground||loading x14 ; |||loading x30 ; playground|#playground|#playground|parsed x28
+parts #picker served ok |#playground||loading x14 ; |||loading x30 ; playground|#playground|#playground|parsed x56
+parts #playground-title held ok |#playground||loading x14 ; playground|#playground|#playground|loading x30 ; playground|#playground|#playground|parsed x60
+parts #playground-title served ok |#playground||loading x14 ; playground|#playground|#playground|loading x30 ; playground|#playground|#playground|parsed x60
+parts #tokens held ok |#playground||loading x15 ; tokens|#tokens|#tokens|loading x30 ; tokens|#tokens|#tokens|parsed x58
+parts #tokens served ok |#playground||loading x13 ; tokens|#tokens|#tokens|loading x30 ; tokens|#tokens|#tokens|parsed x59
+firefox
+parts #picker held ok |||loading x29 ; playground|#playground|#playground|parsed x29
+parts #picker served ok |#playground||loading x12 ; |||loading x30 ; playground|#playground|#playground|parsed x60
+parts #playground-title held ok |#playground||loading x13 ; playground|#playground|#playground|loading x30 ; playground|#playground|#playground|parsed x61
+parts #playground-title served ok |#playground||loading x13 ; playground|#playground|#playground|loading x30 ; playground|#playground|#playground|parsed x59
+parts #tokens held ok |#playground||loading x13 ; |#tokens|#tokens|loading x16 ; tokens|#tokens|#tokens|loading x14 ; tokens|#tokens|#tokens|parsed x60
+parts #tokens served ok |#playground||loading x13 ; |#tokens|#tokens|loading x16 ; tokens|#tokens|#tokens|loading x14 ; tokens|#tokens|#tokens|parsed x60
+webkit
+parts #picker held ok |#playground||loading x10 ; |||loading x29 ; playground|#playground|#playground|parsed x31
+parts #picker served ok |#playground||loading x8 ; |||loading x30 ; playground|#playground|#playground|parsed x56
+parts #playground-title held ok |#playground||loading x10 ; playground|#playground|#playground|loading x29 ; playground|#playground|#playground|parsed x62
+parts #playground-title served ok |#playground||loading x9 ; playground|#playground|#playground|loading x29 ; playground|#playground|#playground|parsed x60
+parts #tokens held ok |#playground||loading x9 ; tokens|#tokens|#tokens|loading x28 ; tokens|#tokens|#tokens|parsed x64
+parts #tokens served ok |#playground||loading x8 ; tokens|#tokens|#tokens|loading x29 ; tokens|#tokens|#tokens|parsed x61
+## bare: loads at the bare address and at #tokens with the entry held; frames that show a section and draw another tab or none.
+## Chromium, 40 loads one at a time, then 60 loads six at a time.
+bare "" loads with a frame that shows a section and draws another tab or none: 0/40
+bare "#tokens" loads with a frame that shows a section and draws another tab or none: 0/40
+bare "" loads with a frame that shows a section and draws another tab or none: 2/60
+   [{"loading":true,"shown":["playground"],"drawn":[],"vis":["#playground"],"opacity":"0","matches":true,"afterScript":"section","tabs":4,"roots":4}]
+   [{"loading":true,"shown":["playground"],"drawn":[],"vis":["#playground"],"opacity":"0","matches":true,"afterScript":"section","tabs":4,"roots":4}]
+bare "#tokens" loads with a frame that shows a section and draws another tab or none: 0/60
+## inside: one pause of 400ms inside the shown section, after its heading; the bar's computed opacity, and whether it matches
+## :has(+ style + script + *)
+chromium
+inside "" held loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x23 ; loading|playground|#playground|opacity 1|matches true x23 ; parsed|playground|#playground|opacity 1|matches true x25
+inside "" served loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x24 ; loading|playground|#playground|opacity 1|matches true x24 ; parsed|playground|#playground|opacity 1|matches true x24
+inside "#tokens" held loading|||opacity 0|matches false x1 ; loading|tokens|#tokens|opacity 1|matches true x47 ; parsed|tokens|#tokens|opacity 1|matches true x25
+inside "#tokens" served loading|||opacity 0|matches false x1 ; loading|tokens|#tokens|opacity 1|matches true x46 ; parsed|tokens|#tokens|opacity 1|matches true x24
+inside "#accessibility-title" held loading|||opacity 0|matches false x1 ; loading|accessibility|#accessibility|opacity 1|matches true x47 ; parsed|accessibility|#accessibility|opacity 1|matches true x24
+inside "#accessibility-title" served loading|||opacity 0|matches false x1 ; loading|accessibility|#accessibility|opacity 1|matches true x47 ; parsed|accessibility|#accessibility|opacity 1|matches true x24inside "#playground" held loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x23 ; loading|playground|#playground|opacity 1|matches true x23 ; parsed|playground|#playground|opacity 1|matches true x26
+inside "#playground" served loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x24 ; loading|playground|#playground|opacity 1|matches true x24 ; parsed|playground|#playground|opacity 1|matches true x24
+inside "#playground-title" held loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x23 ; loading|playground|#playground|opacity 1|matches true x24 ; parsed|playground|#playground|opacity 1|matches true x24
+inside "#playground-title" served loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x24 ; loading|playground|#playground|opacity 1|matches true x24 ; parsed|playground|#playground|opacity 1|matches true x24
+inside "" held loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x23 ; loading|playground|#playground|opacity 1|matches true x24 ; parsed|playground|#playground|opacity 1|matches true x24
+inside "" served loading|||opacity 0|matches false x1 ; loading|playground||opacity 0|matches true x24 ; loading|playground|#playground|opacity 1|matches true x24 ; parsed|playground|#playground|opacity 1|matches true x23
+firefox
+inside "" held loading|playground|#playground|opacity 1|matches true x35 ; parsed|playground|#playground|opacity 1|matches true x36
+inside "" served loading|playground|#playground|opacity 1|matches true x45 ; parsed|playground|#playground|opacity 1|matches true x24
+inside "#tokens" held loading|tokens|#tokens|opacity 1|matches true x45 ; parsed|tokens|#tokens|opacity 1|matches true x25
+inside "#tokens" served loading|||opacity 0|matches false x1 ; loading|tokens|#tokens|opacity 1|matches true x43 ; parsed|tokens|#tokens|opacity 1|matches true x23
+inside "#accessibility-title" held loading|accessibility|#accessibility|opacity 1|matches true x45 ; parsed|accessibility|#accessibility|opacity 1|matches true x26
+inside "#accessibility-title" served loading|||opacity 0|matches false x1 ; loading|accessibility|#accessibility|opacity 1|matches true x44 ; parsed|accessibility|#accessibility|opacity 1|matches true x24
+webkit
+inside "" held loading|playground|#playground|opacity 1|matches true x41 ; parsed|playground|#playground|opacity 1|matches true x25
+inside "" served loading|playground|#playground|opacity 1|matches true x41 ; parsed|playground|#playground|opacity 1|matches true x20
+inside "#tokens" held loading|tokens|#tokens|opacity 1|matches true x40 ; parsed|tokens|#tokens|opacity 1|matches true x25
+inside "#tokens" served loading|tokens|#tokens|opacity 1|matches true x39 ; parsed|tokens|#tokens|opacity 1|matches true x21
+inside "#accessibility-title" held loading|||opacity 1|matches true x1 ; loading|accessibility|#accessibility|opacity 1|matches true x41 ; parsed|accessibility|#accessibility|opacity 1|matches true x25
+inside "#accessibility-title" served loading|||opacity 1|matches true x1 ; loading|accessibility|#accessibility|opacity 1|matches true x41 ; parsed|accessibility|#accessibility|opacity 1|matches true x21
+## flip: Chromium, two pauses at the bare address: after the Playground heading and before the Variants section
+flip held loading|opacity 0|variants false|playground children - x1 ; loading|opacity 0|variants false|playground children 1 x23 ; loading|opacity 1|variants false|playground children 2 x24 ; loading|opacity 1|variants true|playground children 2 x24 ; parsed|opacity 1|variants true|playground children 2 x18
+flip served loading|opacity 0|variants false|playground children - x1 ; loading|opacity 0|variants false|playground children 1 x23 ; loading|opacity 0|variants false|playground children 2 x1 ; loading|opacity 1|variants false|playground children 2 x23 ; loading|opacity 1|variants true|playground children 2 x24 ; parsed|opacity 1|variants true|playground children 2 x18
+## stale: Chromium, one pause of 3s after the Playground heading, read 1.2s after the navigation. A: no script added to
+## the page; B: a script that reads the bar's opacity in each frame; C: one that reads the sections and the indicators.
+## "afterShot" is read after a screenshot (A's is ./tabs-recheck-bar-hidden-chromium.png).
+A {"before":{"readyState":"loading","heading":true,"opacity":"0","matches":true},"afterShot":{"readyState":"loading","heading":true,"opacity":"0","matches":true},"shotErr":null}B {"before":{"readyState":"loading","heading":true,"opacity":"0","matches":true},"afterShot":{"readyState":"loading","heading":true,"opacity":"0","matches":true},"shotErr":null}C {"before":{"readyState":"loading","heading":true,"opacity":"0","matches":true},"afterShot":{"readyState":"loading","heading":true,"opacity":"0","matches":true},"shotErr":null}
+## The same with a second pause of 2.5s after the tabs, before the script: the bar is drawn at the heading's pause.
+A {"before":{"readyState":"loading","heading":true,"opacity":"1","matches":true},"afterShot":{"readyState":"loading","heading":true,"opacity":"1","matches":true},"shotErr":null}B {"before":{"readyState":"loading","heading":true,"opacity":"1","matches":true},"afterShot":{"readyState":"loading","heading":true,"opacity":"1","matches":true},"shotErr":null}C {"before":{"readyState":"loading","heading":true,"opacity":"1","matches":true},"afterShot":{"readyState":"loading","heading":true,"opacity":"1","matches":true},"shotErr":null}

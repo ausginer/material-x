@@ -24,7 +24,7 @@ import { useAriaNotifyPolyfill } from '../core/polyfills/aria-notify/aria-notify
 import { identity } from '../core/utils/fns.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { ReorderEvent } from './ReorderEvent.ts';
-import { listItems, type SortableItem } from './utils.ts';
+import { listItemContext, type SortableItem } from './utils.ts';
 
 const DESCRIPTION = 'Use the arrow keys to move';
 
@@ -170,8 +170,6 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
  */
 const COMMIT_TIMEOUT = 500;
 
-const DRAG_STATE = 'drag';
-
 /**
  * The list's state from a command's start until the next operation's. Nothing
  * clears it, because it matters only to the placeholder and the lifted item,
@@ -284,7 +282,7 @@ export function useSortable(
     slot
       .assignedElements()
       .filter((element): element is ControlledElement =>
-        listItems.has(element),
+        listItemContext.has(element),
       );
 
   let items: readonly ControlledElement[] = [];
@@ -297,7 +295,9 @@ export function useSortable(
     axis: y(),
     // The item finds its own handle: the list reads no element inside it.
     handle: (item) =>
-      isDisabled(item) ? null : (listItems.get(item)?.handle() ?? item),
+      isDisabled(item)
+        ? null
+        : (listItemContext.get(item)?.actions.handle() ?? item),
     displacement: layoutAnimation({
       timing: useCSSProps(host, LAYOUT_CSS_PROPS),
     }),
@@ -312,12 +312,12 @@ export function useSortable(
       // state change share one style update, so the item's style is computed
       // once in the top layer before the state raises it.
       getComputedStyle(dragged).getPropertyValue('--_level');
-      toggleState(internals(dragged), DRAG_STATE, true);
+      children.giveTo(dragged, { dragged: true });
     },
     onEnd: (result) => {
       const item = dragged!;
       const ended = proposal;
-      toggleState(internals(item), DRAG_STATE, false);
+      children.giveTo(item, { dragged: false });
       dragged = null;
       proposal = null;
 
@@ -351,10 +351,7 @@ export function useSortable(
     },
   };
 
-  useChildren(host, slot, listItems, {
-    // Each item applies the semantics to its own elements, with `sortItem`.
-    join: (_, item) => item.sort(sortItem),
-    leave: (_, item) => item.sort(null),
+  const children = useChildren(host, slot, listItemContext, {
     update(current) {
       if (
         current.length !== items.length ||
@@ -366,9 +363,17 @@ export function useSortable(
         controller?.invalidate();
       }
 
+      // The dragged item can leave the list and return while the drag waits.
+      if (dragged) {
+        children.giveTo(dragged, { dragged: true });
+      }
+
       proposal?.commit();
     },
   });
+
+  // Each item applies the semantics to its own elements, with `sortItem`.
+  children.give({ writer: sortItem });
 
   // A controller per connection. Destroying it ends a drag without a
   // landing, which a cancel would attempt on a placeholder that left the
@@ -384,7 +389,7 @@ export function useSortable(
       proposal = null;
 
       if (dragged) {
-        toggleState(internals(dragged), DRAG_STATE, false);
+        children.giveTo(dragged, { dragged: false });
         dragged = null;
       }
     },

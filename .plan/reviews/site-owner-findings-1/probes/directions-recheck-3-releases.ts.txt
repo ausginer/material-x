@@ -1,0 +1,89 @@
+// The third recheck's probe of #878 at ba1cade58: A, a mouse that presses on a
+// FAB, slips off it with the button held, comes back and releases it there; C, a
+// press on the FAB released outside it; B, a press beside it released over it. node <file> <engine>, after a
+// build of the site.
+import { chromium, firefox, webkit } from '<slot>/node_modules/playwright/index.mjs';
+import { serveSite } from '<slot>/packages/site/tests/support/serve.ts';
+
+const engine = process.argv[2] ?? 'chromium';
+const server = await serveSite('<slot>/packages/site/dist');
+const browser = await ({ chromium, firefox, webkit } as any)[engine].launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+await page.goto(server.url + 'components/extended-fab/');
+await page.waitForFunction(() => customElements.get('mx-fab'));
+await page.evaluate(() => document.fonts.ready);
+await page.locator('.entry-row').scrollIntoViewIfNeeded();
+await page.evaluate(() => {
+  (window as any).events = [];
+  document.querySelectorAll('.entry-row mx-fab').forEach((fab, index) => {
+    for (const type of ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'click']) {
+      fab.addEventListener(type, (event: any) =>
+        (window as any).events.push(index + ' ' + type + ' ' + (event.pointerType ?? '') + '#' + (event.pointerId ?? '') + ' b' + (event.buttons ?? '') + ' -> ' + fab.getAttribute('extended')));
+    }
+  });
+});
+await page.waitForTimeout(800);
+const fabs = page.locator('.entry-row mx-fab');
+const state = async () => {
+  await page.waitForTimeout(800);
+  return page.evaluate(() => [...document.querySelectorAll('.entry-row mx-fab')].map((f) => f.getAttribute('extended')).join(','));
+};
+const out: Record<string, unknown> = { engine };
+for (const index of [0, 1, 2]) {
+  const box = (await fabs.nth(index).locator('[part="impl"]').boundingBox())!;
+  const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const beside = { x: center.x, y: box.y - 12 };
+  const r: Record<string, unknown> = {};
+  r.besideIsOutside = await page.evaluate(([i, p]: any) => !document.querySelectorAll('.entry-row mx-fab')[i]!.contains(document.elementFromPoint(p.x, p.y)), [index, beside]);
+  await page.evaluate(() => { (window as any).events = []; getSelection()?.removeAllRanges(); });
+  // A: over the FAB, press, slip off with the button held, come back, release.
+  await page.mouse.move(5, 5, { steps: 5 });
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  r.A_over = await state();
+  await page.mouse.down();
+  r.A_pressed = await state();
+  await page.mouse.move(beside.x, beside.y, { steps: 5 });
+  r.A_slippedOff = await state();
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  r.A_back = await state();
+  await page.mouse.up();
+  r.A_released = await state();
+  await page.mouse.down(); await page.mouse.up();
+  r.A_clicked = await state();
+  await page.mouse.move(5, 5, { steps: 5 });
+  r.A_away = await state();
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  r.A_overAgain = await state();
+  await page.mouse.down(); await page.mouse.up();
+  r.A_clickedAgain = await state();
+  await page.mouse.move(5, 5, { steps: 5 });
+  r.A_awayAgain = await state();
+  r.A_events = await page.evaluate(() => (window as any).events);
+  // C: over the FAB, press, slip off with the button held, release outside.
+  await page.evaluate(() => { (window as any).events = []; getSelection()?.removeAllRanges(); });
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  r.C_over = await state();
+  await page.mouse.down();
+  await page.mouse.move(beside.x, beside.y, { steps: 5 });
+  await page.mouse.up();
+  r.C_releasedOutside = await state();
+  await page.mouse.move(5, 5, { steps: 5 });
+  r.C_away = await state();
+  r.C_events = await page.evaluate(() => (window as any).events);
+  // B: the witness's sequence, pressed beside the FAB.
+  await page.evaluate(() => { (window as any).events = []; getSelection()?.removeAllRanges(); });
+  await page.mouse.move(beside.x, beside.y, { steps: 5 });
+  await page.mouse.down();
+  await page.mouse.move(center.x, center.y, { steps: 5 });
+  await page.mouse.up();
+  r.B_released = await state();
+  await page.mouse.down(); await page.mouse.up();
+  r.B_clicked = await state();
+  await page.mouse.move(5, 5, { steps: 5 });
+  r.B_away = await state();
+  r.B_events = await page.evaluate(() => (window as any).events);
+  out['fab' + index] = r;
+}
+console.log(JSON.stringify(out, null, 1));
+await browser.close();
+await server.close();

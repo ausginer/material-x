@@ -31,11 +31,12 @@
  * handed out, or an address that isn't `<scope>:<family>`. Exit 1 is a failure
  * that reserved nothing, such as a fetch that fails twice.
  */
-import { execFile, spawn } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { appendFile, readFile, stat } from 'node:fs/promises';
 import { join, posix, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { headings, SCOPES, workingTree, type Document } from './entry.ts';
+import { lock } from './lock.ts';
 
 const REPOSITORY = resolve(import.meta.dirname, '..');
 
@@ -200,33 +201,6 @@ async function inWorktrees(
   );
 
   return found.flat();
-}
-
-/**
- * Holds an exclusive `flock(1)` on `path` until the returned function runs. The
- * holder exits when its standard input closes, which this process's exit does too.
- */
-async function lock(path: string): Promise<() => Promise<void>> {
-  const holder = spawn(
-    'flock',
-    ['--exclusive', path, 'sh', '-c', 'echo held && exec cat'],
-    { stdio: ['pipe', 'pipe', 'inherit'] },
-  );
-
-  await new Promise<void>((done, reject) => {
-    holder.stdout.once('data', () => done());
-    holder.once('error', reject);
-    holder.once('exit', (code) =>
-      reject(new Error(`flock exited with ${code} before it held ${path}`)),
-    );
-  });
-
-  return async () =>
-    await new Promise<void>((done) => {
-      holder.removeAllListeners('exit');
-      holder.once('exit', () => done());
-      holder.stdin.end();
-    });
 }
 
 /** The numbers of `address`'s family that the ledger's lines hand out. */

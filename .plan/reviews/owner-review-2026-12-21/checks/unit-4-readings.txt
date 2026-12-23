@@ -1,0 +1,86 @@
+The feature proof's readings of unit 4 at b8c4c936d, 2026-12-22, in slot k.
+Each mutation ran alone, on the source of b8c4c936d, and was reverted after it.
+
+== 1. Unmutated
+
+Chromium, tests/{button,button-group,chip,list,navigation,select,tabs,toolbar,
+core/utils}/, parent-child*, fieldset-disabled, custom-states-collected,
+default-keywords, first-paint, press-target, slotted-content, closing-place and
+aria-own-value, without the visual rows:
+  83 files passed, 4801 rows passed, 14 skipped
+The five files of section 2, with the 4 rows of probes/unit-4-squeeze:
+  chromium  351 passed
+  firefox   337 passed, 14 skipped
+  webkit    337 passed, 14 skipped
+core tests/controllers, Chromium: 297 passed. oxlint-plugin: 32 passed.
+Root just lint, just typecheck, just fmt-check: exit 0.
+just size --json: 58 rows. Each of the 32 rows of the implementer's table has
+his "after" value, complete 56383 included.
+
+== 2. The implementer's mutations, repeated: failed rows of the files' rows
+
+                                                    chromium  firefox   webkit
+m1  the release withdraws nothing                   19 of 55  19 of 55  19 of 55
+m2  an unchanged value is delivered again            1 of 11   1 of 11   1 of 11
+m3  a value goes to an element not held              2 of 11   2 of 11   2 of 11
+m4  a later child gets no shared values             16 of 55  16 of 55  16 of 55
+m5  a released child still reports                   1 of 11   1 of 11   1 of 11
+m6  another parent's join doesn't withdraw           9 of 65   9 of 65   9 of 65
+m7  a member that leaves settles by its spring       1 of 43   1 of 43   1 of 43
+m8  the group ignores a member's report              3 of 43   3 of 43   3 of 43
+m9  a returning item gets no drag state              1 of 239  1 of 239  1 of 239
+m10 an item keeps its drag state on leaving          3 of 239  3 of 239  3 of 239
+m11 a button keeps its tab stop value                4 of 44   4 of 44   4 of 44
+m12 a chip keeps its tab stop value                  1 of 54   1 of 54   1 of 54
+m13 a panel keeps its tab                            2 of 54   2 of 54   2 of 54
+m14 the connected group takes every button           1 of 43   1 of 43   1 of 43
+(Firefox and WebKit skip 14 of sortable-list's 239 rows.)
+m8 fails #728's row in each engine, Firefox included.
+
+== 3. The reviewer's mutations, Chromium
+
+"kept": the handler ignores the withdrawal of that one value.
+x1  color, size, shape kept                          5 of 188
+x2  disabled kept                                   12 of 256
+x3  first kept                                       3 of 54
+x4  last kept                                        3 of 54
+x5  pressedBefore kept                               0 of 261  SURVIVES
+x6  a press from before the join isn't told          0 of 634  SURVIVES
+x7  an option's selected kept                        3 of 54
+x8  an option's active kept                          1 of 54
+x9  a navigation item's horizontal kept              3 of 54
+x10 a tab's secondary kept                           4 of 54
+x11 a tab's scrollable kept                          2 of 54
+x12 a tab's tabStop kept                             2 of 54
+x13 a tab's panel kept                               1 of 90
+x14 a panel's shown kept                             2 of 54
+x15 a list item's writer kept                        2 of 54
+x16 an input chip's tabStop kept                     1 of 54
+x18 the group doesn't settle on a read               1 of 43
+x20 append gives a first member no first             0 of 522  survives
+x21 append leaves last on the member before          0 of 522  survives
+
+x5 and x6 also survive in Firefox (231 and 192 rows) and WebKit (231 and 192).
+x5: button-group.browser, button-group-leave and parent-child*.
+x6: in Chromium, button-group/ without visual rows, button/press* and
+parent-child*. In Firefox and WebKit, button-group.browser, -order, -late-switch,
+press.browser, press.spec and parent-child.browser.
+
+x20 and x21: a page that reads the states in the task of the insertion sees the
+wrong end until the microtask of the queued read. No corner transition starts
+(probes/unit-4-ends, 0 in each case). x20's equivalent also survives on the
+source of 0031746d6, so that gap is older than the unit.
+
+== 4. The squeeze probe, probes/unit-4-squeeze: [before, after] of each member
+
+A group of three, whose middle member is held pressed. The four lines are the
+same in Chromium, Firefox and WebKit at b8c4c936d.
+late      the group is defined during the press   [0,1] [0,0] [1,0]
+return    both neighbours, in the group           [0,1] [1,0]
+          out of it                               [0,0] [0,0]
+          back in it                              [0,1] [1,0]
+move      the last member, in a second group      [0,0]
+reinsert  the first, removed and put back in one task   [0,1]
+
+At 0031746d6, Chromium: "late" is [0,0] [0,0] [0,0]. The rest is the same.
+With x5, Chromium: "return" out of the group is [0,0] [1,0], and "move" is [1,0].

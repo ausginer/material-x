@@ -195,6 +195,7 @@ type WorkspaceTestConfigOptions = Readonly<{
   viteTraitsPluginRoot: URL;
   viteCustomElementAssetsRoot: URL;
   mutatorRoot: URL;
+  oxlintPluginRoot: URL;
   macrosRoot: URL;
   siteRoot: URL;
 }>;
@@ -287,6 +288,21 @@ function createEngineProvider(
 
   if (engine === 'safari') {
     return webdriverio();
+  }
+
+  if (engine === 'firefox') {
+    return playwright({
+      contextOptions: { deviceScaleFactor: 1 },
+      launchOptions: {
+        // Vitest turns this preference on, and its page adds an import map each
+        // time it opens. Firefox before 162 then resets its preloaded modules,
+        // and an assertion crashes the page when one of them is already linked,
+        // which depends on the order in which the modules arrive. With the
+        // preference off, Vitest mocks modules through its server. Remove the
+        // setting when Playwright's Firefox is 162 or later.
+        firefoxUserPrefs: { 'dom.multiple_import_maps.enabled': false },
+      },
+    });
   }
 
   return playwright({ contextOptions: { deviceScaleFactor: 1 } });
@@ -810,6 +826,19 @@ function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   ];
 }
 
+function createOxlintPluginTestProjects(
+  root: URL,
+  scope?: string,
+): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
 function createMacrosTestProjects(root: URL, scope?: string): [UserConfig] {
   return [
     createNodeTestProject({
@@ -878,6 +907,14 @@ export function createMutatorTestConfig(root: URL): UserConfig {
   return {
     test: {
       projects: assignGroupOrder(createMutatorTestProjects(root)),
+    },
+  };
+}
+
+export function createOxlintPluginTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(createOxlintPluginTestProjects(root)),
     },
   };
 }
@@ -1041,6 +1078,10 @@ export function createWorkspaceTestConfig(
           'vite-custom-element-assets',
         ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
+        ...createOxlintPluginTestProjects(
+          options.oxlintPluginRoot,
+          'oxlint-plugin',
+        ),
         ...createMacrosTestProjects(options.macrosRoot, 'macros'),
         ...createSiteTestProjects(options.siteRoot, 'site'),
         repoNode,

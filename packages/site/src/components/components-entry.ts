@@ -1,8 +1,9 @@
 /**
  * The entry of `/components/` and of the component pages (`repo:RD-172`
  * property 15): the material-x elements that the pages draw, the previews and
- * the instances included, and the filter, the playground, the section bar's
- * selection and the copy buttons. The chrome's entry defines the chrome's
+ * the instances included, and the filter, the playground, the copy buttons
+ * and the opening of the extended FABs in an entry's own rows. The page
+ * inlines the section bar's script. The chrome's entry defines the chrome's
  * elements, `mx-card` and `mx-icon` among them.
  */
 import '@ydinjs/material-x/badge/badge.js';
@@ -38,13 +39,14 @@ import '@ydinjs/material-x/tabs/tab.js';
 import '@ydinjs/material-x/tabs/tab-panel.js';
 import '@ydinjs/material-x/tabs/tabs.js';
 import '@ydinjs/material-x/text-field/text-field.js';
+import '@ydinjs/material-x/toolbar/floating-toolbar.js';
 import '@ydinjs/material-x/tooltip/tooltip.js';
 import { setUpTokenCopy } from '../spec/token-copy.ts';
 import { setUpPlayground } from './playground.ts';
-import { setUpSectionBar } from './section-bar.ts';
 import { setUpStatusFilter } from './status-filter.ts';
+import { setUpUnfolding } from './unfolding.ts';
 
 setUpStatusFilter(document);
 setUpPlayground(document);
-setUpSectionBar(document);
 setUpTokenCopy(document);
+setUpUnfolding(document);

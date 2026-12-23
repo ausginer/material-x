@@ -17,7 +17,7 @@ const entry: ContentEntry = {
 </mx-dialog>`,
   },
   omitted: ['closedby'],
-  absences: { layout: 'Basic' },
+  defaults: { layout: 'basic' },
   tokenSets: ['md.comp.dialog'],
   accessibility: [
     {

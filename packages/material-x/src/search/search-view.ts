@@ -32,7 +32,7 @@ import { useCore } from '../core/utils/useCore.ts';
 import template from './search-view.tpl.html' with { type: 'html' };
 import styles from './styles/view/main.css.ts' with { type: 'css' };
 
-export type SearchViewLayout = 'docked';
+export type SearchViewLayout = 'full-screen' | 'docked';
 
 @trait
 export class SearchViewLike extends AnyElement {
@@ -98,8 +98,10 @@ const SearchViewConstructor: Composed<
  * @summary Search views are focused search: a modal dialog with a search field,
  * the page's header actions and the page's results.
  *
- * @attr {"docked"} layout - Docks the view on the page's anchor, under a scrim.
- * Omit for a full-screen view. The page chooses it by its window size class.
+ * @attr {"full-screen"|"docked"} layout - `full-screen` fills the window,
+ * and `docked` docks the view on the page's anchor, under a scrim. Without
+ * the attribute, `full-screen`. The page chooses it by its window size
+ * class.
  * @attr {string} placeholder - The hinted search text, which names the field
  * and the view, unless the view has `aria-label` or `aria-labelledby`. The
  * view's `aria-describedby` describes the field.
@@ -111,6 +113,9 @@ const SearchViewConstructor: Composed<
  *
  * @csspart impl - The native dialog element.
  * @csspart field - The search field.
+ *
+ * @cssstate focus-visible - The search field matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @event close - Fired each time the view closes.
  * @event input - Fired as the user types in the field.

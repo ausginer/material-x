@@ -1,4 +1,4 @@
-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { setAttribute, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
@@ -24,7 +24,6 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -132,17 +131,14 @@ export function useButtonCore(
  * `disabled` attribute, which disables a `<button>`. `onGroupValue` takes the
  * group's `value`.
  *
- * `setTabStop` takes the button in or out of the tab order as its group's tab
- * stop. A button that gives it is one that a connected group's keys move
- * between, and it is in the tab order again when it leaves the group.
- *
- * The `focus-visible` custom state follows the target's `:focus-visible`,
- * which the host never matches, so that a group's styles can read it.
+ * `setTabStop` takes the button in or out of the tab order as the tab stop of
+ * the connected group or the toolbar that holds it, and by default writes the
+ * target's `tabindex`. The button is in the tab order again when it leaves
+ * that parent.
  *
  * The button's press moves the target's `--_press`, because the host has no
  * box (`repo:RD-156`, `repo:RD-168` property 2). It ends when the button is
- * disabled, and the group that holds the button takes it through the button's
- * membership.
+ * disabled, and the button reports it to the group that holds it.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -151,13 +147,16 @@ export function useButtonBehavior(
   setDisabled: (disabled: boolean) => void = (disabled) =>
     target.toggleAttribute('disabled', disabled),
   onGroupValue?: GroupValueCallback,
-  setTabStop?: (isTabStop: boolean) => void,
+  // The tab stop is the target's: a `tabindex` of -1 takes it out of the tab
+  // order, and the host's `tabindex` stays the page's.
+  setTabStop: (isTabStop: boolean) => void = (isTabStop) => {
+    setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+  },
 ): void {
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
-  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 
@@ -171,7 +170,7 @@ export function useButtonBehavior(
     target,
     target,
     () => isDisabled,
-    (pressed) => member.press(pressed),
+    (pressed) => setPressed(pressed),
   );
 
   const updateDisabled = () => {
@@ -191,25 +190,14 @@ export function useButtonBehavior(
     updateDisabled();
   });
 
-  const member = useGroupMember(
+  const setPressed = useGroupMember(
     host,
+    target,
     (disabled) => {
       isGroupDisabled = disabled;
       updateDisabled();
     },
-    onGroupValue,
     setTabStop,
+    onGroupValue,
   );
-
-  // After a pointer press, a key can make the focused control match
-  // `:focus-visible` without a `focusin`. In a `keydown`, the control already
-  // matches as the key makes it, and a listener of the host's ancestors runs
-  // after this one.
-  const updateFocusVisible = () => {
-    toggleState(innards, 'focus-visible', target.matches(':focus-visible'));
-  };
-
-  host.addEventListener('focusin', updateFocusVisible);
-  host.addEventListener('focusout', updateFocusVisible);
-  host.addEventListener('keydown', updateFocusVisible);
 }

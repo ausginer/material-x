@@ -1,0 +1,372 @@
+#911's feature proof: commands, readings and mutations, 2026-12-21.
+
+Read at a1ea86afeab6a5afd68bb0a76d6c3e1fe09f0c30. From packages/material-x: MX_TEST_ENGINES=<engine> aube exec just test <files> --reporter=verbose, one engine at a time. Each mutation replaced tests/browser.ts alone and was restored; git status was clean at the end. Other sessions ran browsers on the machine at the same time. "load" is the 1 minute load average at the start of the run.
+
+"The rows" are tests/settle-animations.browser.test.ts. "The probe" is probes/settled-styles.browser.test.ts.txt, copied to tests/zz-911-probe.browser.test.ts and removed after. The output below keeps the result lines and the probe's counts.
+
+In the probe's counts: "finished" repeats settled while the animation was listed as finished, "left" ones after it had left the list. "staleBefore" counts a value that wasn't the end value just before settling, read in every second repeat only. "staleAfter" counts one right after settling, in every repeat.
+
+## 1. The head, unmutated: the rows and the probe
+
+### head chromium: exit 0, load 3.16
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 86ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 715ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+PROBE pseudo-element of the element {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element of the element 2004ms
+PROBE pseudo-element in a nested shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element in a nested shadow tree 2115ms
+PROBE inherited by a child in a shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > inherited by a child in a shadow tree 2103ms
+PROBE layout property, read from the box {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > layout property, read from the box 2463ms
+PROBE script animation without a fill {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > script animation without a fill 2150ms
+PROBE script animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > script animation with a forwards fill 2309ms
+PROBE CSS animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > CSS animation with a forwards fill 2325ms
+PROBE one ended and one running transition {"finished":0,"left":30,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > one ended and one running transition 2332ms
+PROBE random moment {"stale":0,"of":150}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:162 > started at a random moment of the transition 3713ms
+PROBE toolbar {"finished":0,"left":30,"stale":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 4589ms
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+
+### head firefox: exit 0, load 3.86
+PROBE pseudo-element of the element {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element of the element 4314ms
+PROBE pseudo-element in a nested shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element in a nested shadow tree 5452ms
+PROBE inherited by a child in a shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > inherited by a child in a shadow tree 6208ms
+PROBE layout property, read from the box {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > layout property, read from the box 4633ms
+PROBE script animation without a fill {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > script animation without a fill 6922ms
+PROBE script animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > script animation with a forwards fill 7015ms
+PROBE CSS animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > CSS animation with a forwards fill 5562ms
+PROBE one ended and one running transition {"finished":0,"left":30,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > one ended and one running transition 5815ms
+PROBE random moment {"stale":0,"of":150}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:162 > started at a random moment of the transition 4986ms
+PROBE toolbar {"finished":0,"left":30,"stale":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 7255ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 97ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 1182ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 56ms
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+
+### head webkit: exit 0, load 3.05
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 158ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 125ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+PROBE pseudo-element of the element {"finished":30,"left":0,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element of the element 2056ms
+PROBE pseudo-element in a nested shadow tree {"finished":25,"left":5,"staleBefore":14,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element in a nested shadow tree 2059ms
+PROBE inherited by a child in a shadow tree {"finished":26,"left":4,"staleBefore":14,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > inherited by a child in a shadow tree 2027ms
+PROBE layout property, read from the box {"finished":28,"left":2,"staleBefore":14,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > layout property, read from the box 2075ms
+PROBE script animation without a fill {"finished":25,"left":5,"staleBefore":13,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > script animation without a fill 2239ms
+PROBE script animation with a forwards fill {"finished":30,"left":0,"staleBefore":13,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > script animation with a forwards fill 2075ms
+PROBE CSS animation with a forwards fill {"finished":30,"left":0,"staleBefore":12,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > CSS animation with a forwards fill 2139ms
+PROBE one ended and one running transition {"finished":29,"left":1,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > one ended and one running transition 2074ms
+PROBE random moment {"stale":0,"of":150}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:162 > started at a random moment of the transition 4162ms
+PROBE toolbar {"finished":0,"left":30,"stale":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 4629ms
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+
+## 2. M1: tests/browser.ts as at 2174350cd (property 1)
+
+### M1 base helper chromium: exit 0, load 5.20
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 179ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 709ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 54ms
+PROBE pseudo-element of the element {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element of the element 2276ms
+PROBE pseudo-element in a nested shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element in a nested shadow tree 2132ms
+PROBE inherited by a child in a shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > inherited by a child in a shadow tree 2117ms
+PROBE layout property, read from the box {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > layout property, read from the box 2216ms
+PROBE script animation without a fill {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > script animation without a fill 2066ms
+PROBE script animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > script animation with a forwards fill 2133ms
+PROBE CSS animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > CSS animation with a forwards fill 2166ms
+PROBE one ended and one running transition {"finished":0,"left":30,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:142 > one ended and one running transition 2317ms
+PROBE random moment {"stale":0,"of":150}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:162 > started at a random moment of the transition 3690ms
+PROBE toolbar {"finished":0,"left":30,"stale":0}
+ ✓ |browser (chromium)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 4612ms
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+
+### M1 base helper firefox: exit 0, load 4.61
+PROBE pseudo-element of the element {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element of the element 4466ms
+PROBE pseudo-element in a nested shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element in a nested shadow tree 5424ms
+PROBE inherited by a child in a shadow tree {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > inherited by a child in a shadow tree 4984ms
+PROBE layout property, read from the box {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > layout property, read from the box 5568ms
+PROBE script animation without a fill {"finished":0,"left":30,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > script animation without a fill 6417ms
+PROBE script animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > script animation with a forwards fill 6176ms
+PROBE CSS animation with a forwards fill {"finished":30,"left":0,"staleBefore":0,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > CSS animation with a forwards fill 6252ms
+PROBE one ended and one running transition {"finished":0,"left":30,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:142 > one ended and one running transition 6134ms
+PROBE random moment {"stale":0,"of":150}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:162 > started at a random moment of the transition 5467ms
+PROBE toolbar {"finished":0,"left":30,"stale":0}
+ ✓ |browser/firefox (firefox)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 7313ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 95ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 1200ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 52ms
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+
+### M1 base helper webkit: exit 1, load 4.15
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 176ms
+ × |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 235ms
+   → expected '0.96' to be '1' // Object.is equality
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 54ms
+PROBE pseudo-element of the element {"finished":30,"left":0,"staleBefore":15,"staleAfter":30,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element of the element 2133ms
+   → expected 30 to be +0 // Object.is equality
+PROBE pseudo-element in a nested shadow tree {"finished":30,"left":0,"staleBefore":15,"staleAfter":30,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > pseudo-element in a nested shadow tree 2021ms
+   → expected 30 to be +0 // Object.is equality
+PROBE inherited by a child in a shadow tree {"finished":27,"left":3,"staleBefore":13,"staleAfter":27,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > inherited by a child in a shadow tree 2021ms
+   → expected 27 to be +0 // Object.is equality
+PROBE layout property, read from the box {"finished":23,"left":7,"staleBefore":11,"staleAfter":23,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > layout property, read from the box 2183ms
+   → expected 23 to be +0 // Object.is equality
+PROBE script animation without a fill {"finished":24,"left":6,"staleBefore":12,"staleAfter":24,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > script animation without a fill 2256ms
+   → expected 24 to be +0 // Object.is equality
+PROBE script animation with a forwards fill {"finished":30,"left":0,"staleBefore":13,"staleAfter":27,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > script animation with a forwards fill 2072ms
+   → expected 27 to be +0 // Object.is equality
+PROBE CSS animation with a forwards fill {"finished":30,"left":0,"staleBefore":12,"staleAfter":22,"staleAfterLeft":0}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > CSS animation with a forwards fill 2198ms
+   → expected 22 to be +0 // Object.is equality
+PROBE one ended and one running transition {"finished":24,"left":6,"staleBefore":15,"staleAfter":0,"staleAfterLeft":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:142 > one ended and one running transition 2348ms
+PROBE random moment {"stale":1,"of":150}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:162 > started at a random moment of the transition 3666ms
+   → expected 1 to be +0 // Object.is equality
+PROBE toolbar {"finished":1,"left":29,"stale":1}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 4703ms
+   → expected 1 to be +0 // Object.is equality
+AssertionError: expected '0.96' to be '1' // Object.is equality
+AssertionError: expected 23 to be +0 // Object.is equality
+AssertionError: expected 24 to be +0 // Object.is equality
+AssertionError: expected 22 to be +0 // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  10 failed | 3 passed (13)
+
+## 3. M2: no settled check, so every listed animation is finished again (property 2)
+
+@@ -176,3 +176,2 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
+         (animation) =>
+-          (animation.playState !== 'finished' || !settled.has(animation)) &&
+           animation.effect?.getComputedTiming().iterations !== Infinity,
+### M2 no settled check chromium: exit 1, load 5.30
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 190ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 662ms
+ × |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 137ms
+   → The settling finishes the same animation endlessly
+Error: The settling finishes the same animation endlessly
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+
+### M2 no settled check firefox: exit 1, load 5.52
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 164ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 1365ms
+ × |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 176ms
+   → The settling finishes the same animation endlessly
+Error: The settling finishes the same animation endlessly
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+
+### M2 no settled check webkit: exit 1, load 5.48
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 166ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 136ms
+ × |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 124ms
+   → The settling finishes the same animation endlessly
+Error: The settling finishes the same animation endlessly
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+
+## 4. M3: marks only the animations that it saw running
+
+@@ -185,4 +185,6 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
+     for (const animation of unsettled) {
++      if (animation.playState !== 'finished') {
++        settled.add(animation);
++      }
+       animation.finish();
+-      settled.add(animation);
+     }
+### M3 marks only animations it saw running chromium: exit 0, load 5.44
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 148ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 713ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+### M3 marks only animations it saw running firefox: exit 0, load 5.48
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 162ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 1249ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 71ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+### M3 marks only animations it saw running webkit: exit 0, load 5.36
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 143ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 126ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 54ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+The probe's two forwards cases (-t forwards), Chromium:
+  head: exit 0, 2 passed, each {"finished":30,"left":0,"staleAfter":0}
+  M3:   exit 124, stopped by a 60 s timeout before either case ended
+The 60 files of section 7 with M3, Chromium: exit 124, stopped by a 300 s timeout. Before that, one row had failed:
+  tests/default-keywords.browser.test.ts:549 > mx-select color > should read the open menu's container background colour with color="standard" as without color (#872): Test timed out in 15000ms.
+  At the head the same 60 files pass in full.
+An earlier M3 run with a filter of several words is discarded: just split the filter, so other files ran.
+
+## 5. M4: the settled check alone, with no playState check
+
+@@ -176,3 +176,3 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
+         (animation) =>
+-          (animation.playState !== 'finished' || !settled.has(animation)) &&
++          !settled.has(animation) &&
+           animation.effect?.getComputedTiming().iterations !== Infinity,
+### M4 settled check alone chromium: exit 0, load 5.33
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 158ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 729ms
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+### M4 settled check alone firefox: exit 0, load 4.99
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 151ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 1032ms
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 53ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+### M4 settled check alone webkit: exit 0, load 4.91
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:68 > should run no finite animation a frame after settling an element whose host transitions after its first style read 144ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:99 > should give a style its end value when the transition ended before the call 125ms
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:107 > should return when a finished animation stays in the list because of its forwards fill 54ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+## 6. The probe's toolbar case with 300 repeats in place of 30, WebKit
+
+### toolbar x300 head webkit: exit 0, load 4.91
+PROBE toolbar {"finished":8,"left":292,"stale":0}
+ ✓ |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 45074ms
+ Test Files  1 passed (1)
+      Tests  1 passed | 9 skipped (10)
+
+### toolbar x300 base webkit: exit 1, load 3.99
+PROBE toolbar {"finished":10,"left":290,"stale":10}
+ × |browser/webkit (webkit)| tests/zz-911-probe.browser.test.ts:180 > the hovered state layer of a toolbar button 45683ms
+   → expected 10 to be +0 // Object.is equality
+AssertionError: expected 10 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+
+## 7. The non-visual files that use the helper, directly or through a shared fixture, at the head, Chromium
+
+exit 0, load 6.24
+ Test Files  60 passed (60)
+      Tests  4339 passed | 18 skipped (4357)
+
+tests/settle-animations.browser.test.ts
+tests/fab/fab-hover.browser.test.ts
+tests/text-field/text-field.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/closing-place.browser.test.ts
+tests/text-field/field-rtl.spec.browser.test.ts
+tests/fab/link-fab.spec.browser.test.ts
+tests/fab/fab-disabled-press.browser.test.ts
+tests/snackbar/snackbar.spec.browser.test.ts
+tests/parent-child.browser.test.ts
+tests/snackbar/snackbar.browser.test.ts
+tests/dialog/dialog.browser.test.ts
+tests/button/split-button.browser.test.ts
+tests/button/link-icon-button.spec.browser.test.ts
+tests/tabs/tabs-reduced-motion.browser.test.ts
+tests/button/button-disabled-press.browser.test.ts
+tests/button/press.browser.test.ts
+tests/button/split-button.spec.browser.test.ts
+tests/slider/slider.spec.browser.test.ts
+tests/tabs/tabs.spec.browser.test.ts
+tests/toolbar/toolbar.browser.test.ts
+tests/button/press.spec.browser.test.ts
+tests/slotted-content.browser.test.ts
+tests/tabs/tabs.browser.test.ts
+tests/toolbar/floating-toolbar.spec.browser.test.ts
+tests/tabs/link-tabs.spec.browser.test.ts
+tests/core/focus-layer.spec.browser.test.ts
+tests/toolbar/docked-toolbar.spec.browser.test.ts
+tests/tabs/link-tabs.browser.test.ts
+tests/search/search-view.browser.test.ts
+tests/checkbox/checkbox.spec.browser.test.ts
+tests/card/interactive-card.spec.browser.test.ts
+tests/navigation/navigation-rail.browser.test.ts
+tests/button-group/button-group-leave.browser.test.ts
+tests/tooltip/tooltip.spec.browser.test.ts
+tests/search/search-bar.spec.browser.test.ts
+tests/navigation/navigation-item.browser.test.ts
+tests/button-group/button-group-focus.spec.browser.test.ts
+tests/switch/switch.browser.test.ts
+tests/list/sortable-list.browser.test.ts
+tests/button-group/button-group.browser.test.ts
+tests/search/search-bar.browser.test.ts
+tests/tooltip/tooltip-motion.browser.test.ts
+tests/navigation/navigation-rail.spec.browser.test.ts
+tests/button-group/button-group-rtl.spec.browser.test.ts
+tests/list/list-item-press.browser.test.ts
+tests/tooltip/rich-tooltip.spec.browser.test.ts
+tests/button-group/button-group.spec.browser.test.ts
+tests/list/list-item-actions.browser.test.ts
+tests/navigation/navigation-bar.spec.browser.test.ts
+tests/press-target.browser.test.ts
+tests/button-group/button-group-late-switch.browser.test.ts
+tests/select/select.spec.browser.test.ts
+tests/select/select.browser.test.ts
+tests/list/list-item-press.spec.browser.test.ts
+tests/list/list-item.browser.test.ts
+tests/list/list-item.spec.browser.test.ts
+tests/chip/chip.spec.browser.test.ts
+tests/chip/chip-set.browser.test.ts
+tests/chip/chip.browser.test.ts

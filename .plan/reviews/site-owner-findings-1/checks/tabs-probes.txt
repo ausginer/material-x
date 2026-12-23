@@ -1,0 +1,335 @@
+# Feature proof of #884 (#852, RD-190), probes and readings
+# Read 2026-12-20 by the reviewer, on repo/site-tabs-1 at 0fd5ca6d1, in slot e, from `just build`'s dist of the head.
+# Probe code: ../probes/tabs-probe.ts.txt (modes ui, later, drawn, noise), ../probes/tabs-hidden-variants-fixed.ts.txt,
+# ../probes/tabs-initcheck.ts.txt. Each engine ran alone, one after another.
+
+## The site's whole suite, Chromium, unmutated (MX_TEST_ENGINES=chromium aube exec just test in packages/site)
+RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+ Test Files  19 passed (19)
+      Tests  678 passed (678)
+   Start at  11:08:02
+   Duration  434.75s (tests 98%, import 2%)
+
+## CI: verify run 50616846884 on 0fd5ca6d1, success. Its firefox and webkit jobs (156185714983, 156185714960):
+rows/site/firefox tests/rows/spec-page.node.test.ts (63 tests) passed
+rows/site/firefox tests/rows/components.node.test.ts (149 tests) passed
+rows/site/firefox tests/rows/output.node.test.ts (2 tests) passed
+rows/site/webkit tests/rows/spec-page.node.test.ts (63 tests) passed
+rows/site/webkit tests/rows/components.node.test.ts (149 tests) passed
+rows/site/webkit tests/rows/output.node.test.ts (2 tests) passed
+
+## ui, chromium
+B1 load #tokens {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":546,"length":2} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=false ind=1/hidden/47x3@514","#tokens sel=true ind=1/visible/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B1 press variants {"shown":["variants"],"current":["#variants"],"selected":["#variants"],"bar":80,"hash":"#variants","scrollY":546,"length":3} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=true ind=1/visible/47x3@514","#tokens sel=false ind=1/hidden/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B1 back {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":546,"length":3} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=false ind=1/hidden/47x3@514","#tokens sel=true ind=1/visible/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B2 current tab {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":426,"length":2} {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"#playground","scrollY":426,"length":3}
+B3 arrow #variants {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":426,"length":2} enter {"shown":["variants"],"current":["#variants"],"selected":["#variants"],"bar":200,"hash":"#variants","scrollY":426,"length":3}
+B4 1280 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 1280 buttons bar under top bar -165
+B4 1280 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 1280 divider bar under top bar -165
+B4 840 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 840 buttons bar under top bar -197
+B4 840 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 840 divider bar under top bar -197
+B4 412 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 412 buttons bar under top bar -389
+B4 412 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 412 divider bar under top bar -389
+B5 away and back {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":546,"length":4}
+B5 reload {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":546,"length":4} tokens top 144
+B6 back to first {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":426,"length":2} {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":426,"length":3}
+done chromium ui
+## ui, firefox
+B1 load #tokens {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":1} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=false ind=1/hidden/47x3@514","#tokens sel=true ind=1/visible/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B1 press variants {"shown":["variants"],"current":["#variants"],"selected":["#variants"],"bar":80,"hash":"#variants","scrollY":545,"length":2} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=true ind=1/visible/47x3@514","#tokens sel=false ind=1/hidden/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B1 back {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":2} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=false ind=1/hidden/47x3@514","#tokens sel=true ind=1/visible/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B2 current tab {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":425,"length":1} {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"#playground","scrollY":425,"length":2}
+B3 arrow #variants {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":425,"length":1} enter {"shown":["variants"],"current":["#variants"],"selected":["#variants"],"bar":200,"hash":"#variants","scrollY":425,"length":2}
+B4 1280 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 1280 buttons bar under top bar -165
+B4 1280 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 1280 divider bar under top bar -165
+B4 840 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 840 buttons bar under top bar -197
+B4 840 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 840 divider bar under top bar -197
+B4 412 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 412 buttons bar under top bar -389
+B4 412 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 412 divider bar under top bar -389
+B5 away and back {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":3}
+B5 reload {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":3} tokens top 144
+B6 back to first {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":425,"length":1} {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":200,"hash":"","scrollY":425,"length":2}
+done firefox ui
+
+## ui, webkit
+B1 load #tokens {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":2} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=false ind=1/hidden/47x3@514","#tokens sel=true ind=1/visible/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B1 press variants {"shown":["variants"],"current":["#variants"],"selected":["#variants"],"bar":80,"hash":"#variants","scrollY":545,"length":3} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=true ind=1/visible/47x3@514","#tokens sel=false ind=1/hidden/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B1 back {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":3} ["#playground sel=false ind=1/hidden/68x3@410","#variants sel=false ind=1/hidden/47x3@514","#tokens sel=true ind=1/visible/41x3@597","#accessibility sel=false ind=1/hidden/74x3@674"]
+B2 current tab {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":201,"hash":"","scrollY":424,"length":2} {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":201,"hash":"#playground","scrollY":424,"length":3}
+B3 arrow #variants {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":201,"hash":"","scrollY":424,"length":2} enter {"shown":["variants"],"current":["#variants"],"selected":["#variants"],"bar":201,"hash":"#variants","scrollY":424,"length":3}
+B4 1280 buttons topBar 64 start 65 tokens:65 accessibility:65 playground:65 accessibility:65
+B4 end 1280 buttons bar under top bar -165
+B4 1280 divider topBar 64 start 65 tokens:65 accessibility:65 playground:65 accessibility:65
+B4 end 1280 divider bar under top bar -165
+B4 840 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 840 buttons bar under top bar -197
+B4 840 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 840 divider bar under top bar -197
+B4 412 buttons topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 412 buttons bar under top bar -389
+B4 412 divider topBar 64 start 64 tokens:64 accessibility:64 playground:64 accessibility:64
+B4 end 412 divider bar under top bar -389
+B5 away and back {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":4}
+B5 reload {"shown":["tokens"],"current":["#tokens"],"selected":["#tokens"],"bar":80,"hash":"#tokens","scrollY":545,"length":4} tokens top 144
+B6 back to first {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":201,"hash":"","scrollY":424,"length":2} {"shown":["playground"],"current":["#playground"],"selected":["#playground"],"bar":201,"hash":"","scrollY":424,"length":3}
+done webkit ui
+
+## later, chromium
+app-bars playground 10 same []
+badges playground 3 same []
+button-groups variants 13 same []
+button-groups playground 1 same []
+buttons variants 26 same []
+buttons playground 2 same []
+cards variants 9 same []
+cards playground 3 same []
+checkbox playground 8 same []
+chips playground 3 same []
+dialogs playground 0 same []
+divider variants 30 same []
+divider playground 10 same []
+extended-fab variants 16 same []
+extended-fab playground 2 same []
+floating-action-button variants 12 same []
+floating-action-button playground 2 same []
+icon-buttons variants 32 same []
+icon-buttons playground 2 same []
+lists playground 17 same []
+loading-indicator playground 1 same []
+menus variants 18 same []
+menus playground 9 same []
+navigation-bar variants 10 same []
+navigation-bar playground 5 same []
+navigation-rail playground 6 same []
+progress-indicators playground 13 DIFF 3 [[10,"svg 534,134,52,52","svg 532,132,56,56"],[11,"g 537,137,46,47","g 535,135,51,51"],[12,"path 537,137,46,47","path 535,135,51,51"]]
+radio-button playground 19 same []
+search playground 2 same []
+sliders variants 35 same []
+sliders playground 7 same []
+snackbar playground 0 same []
+split-button variants 26 same []
+split-button playground 2 same []
+switch playground 6 same []
+tabs variants 16 same []
+tabs playground 4 same []
+text-fields playground 9 same []
+tooltips playground 3 same []
+done chromium later
+
+## later, firefox
+app-bars playground 10 same []
+badges playground 3 same []
+button-groups variants 13 same []
+button-groups playground 1 same []
+buttons variants 26 same []
+buttons playground 2 same []
+cards variants 9 same []
+cards playground 3 same []
+checkbox playground 8 same []
+chips playground 3 same []
+dialogs playground 0 same []
+divider variants 30 same []
+divider playground 10 same []
+extended-fab variants 16 same []
+extended-fab playground 2 same []
+floating-action-button variants 12 same []
+floating-action-button playground 2 same []
+icon-buttons variants 32 same []
+icon-buttons playground 2 same []
+lists playground 17 same []
+loading-indicator playground 1 same []
+menus variants 18 same []
+menus playground 9 same []
+navigation-bar variants 10 same []
+navigation-bar playground 5 same []
+navigation-rail playground 6 same []
+progress-indicators playground 13 DIFF 3 [[10,"svg 534,134,53,53","svg 532,132,55,55"],[11,"g 526,126,69,69","g 524,124,72,72"],[12,"path 526,126,69,69","path 524,124,72,72"]]
+radio-button playground 19 same []
+search playground 2 same []
+sliders variants 35 same []
+sliders playground 7 same []
+snackbar playground 0 same []
+split-button variants 26 same []
+split-button playground 2 same []
+switch playground 6 same []
+tabs variants 16 same []
+tabs playground 4 same []
+text-fields playground 9 same []
+tooltips playground 3 same []
+done firefox later
+
+## later, webkit
+app-bars playground 10 same []
+badges playground 3 same []
+button-groups variants 13 same []
+button-groups playground 1 same []
+buttons variants 26 same []
+buttons playground 2 same []
+cards variants 9 same []
+cards playground 3 same []
+checkbox playground 8 same []
+chips playground 3 same []
+dialogs playground 0 same []
+divider variants 30 same []
+divider playground 10 same []
+extended-fab variants 16 same []
+extended-fab playground 2 same []
+floating-action-button variants 12 same []
+floating-action-button playground 2 same []
+icon-buttons variants 32 same []
+icon-buttons playground 2 same []
+lists playground 17 same []
+loading-indicator playground 1 same []
+menus variants 18 same []
+menus playground 9 same []
+navigation-bar variants 10 same []
+navigation-bar playground 5 same []
+navigation-rail playground 6 same []
+progress-indicators playground 13 DIFF 3 [[10,"svg 534,134,53,53","svg 532,132,56,56"],[11,"g 536,136,47,48","g 535,135,50,50"],[12,"path 536,136,47,48","path 535,135,50,50"]]
+radio-button playground 19 same []
+search playground 2 same []
+sliders variants 35 same []
+sliders playground 7 same []
+snackbar playground 0 same []
+split-button variants 26 same []
+split-button playground 2 same []
+switch playground 6 same []
+tabs variants 16 same []
+tabs playground 4 same []
+text-fields playground 9 same []
+tooltips playground 3 same []
+done webkit later
+
+## drawn, chromium
+drawn held load #tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 52 frames with another tab drawn 51 ["tokens|#playground"]
+drawn held press Tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 103 frames with another tab drawn 49 ["tokens|#playground"]
+drawn refused load #tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 51 frames with another tab drawn 50 ["tokens|#playground"]
+drawn refused press Tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 100 frames with another tab drawn 49 ["tokens|#playground"]
+drawn served load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 52 frames with another tab drawn 5 ["tokens|#playground"]
+drawn served press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 102 frames with another tab drawn 0 []
+done chromium drawn
+
+## drawn, firefox
+drawn held load #tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 55 frames with another tab drawn 53 ["tokens|#playground"]
+drawn held press Tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 101 frames with another tab drawn 49 ["tokens|#playground"]
+drawn refused load #tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 50 frames with another tab drawn 49 ["tokens|#playground"]
+drawn refused press Tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 103 frames with another tab drawn 49 ["tokens|#playground"]
+drawn served load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 48 frames with another tab drawn 2 ["tokens|#playground"]
+drawn served press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 101 frames with another tab drawn 0 []
+done firefox drawn
+
+## drawn, webkit
+drawn held load #tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 50 frames with another tab drawn 50 ["tokens|#playground"]
+drawn held press Tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 101 frames with another tab drawn 49 ["tokens|#playground"]
+drawn refused load #tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 50 frames with another tab drawn 50 ["tokens|#playground"]
+drawn refused press Tokens {"shown":"tokens","current":"#tokens","drawn":"#playground","upgraded":false} frames 99 frames with another tab drawn 47 ["tokens|#playground"]
+drawn served load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 48 frames with another tab drawn 2 ["tokens|#playground"]
+drawn served press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 101 frames with another tab drawn 0 []
+done webkit drawn
+
+## noise, chromium
+noise two loads at no address [] [[10,"svg 532,132,56,56","svg 532,132,55,55"]]
+markup <mx-linear-progress-indicator aria-label="Loading photos" data-snapshot-state="indeterminate"></mx-linear-progress-indicator>
+<mx-circular-progress-indicator aria-label="Loading photos" data-snapshot-state="indeterminate"></mx-circular-progress-indicator>
+done chromium noise
+
+## noise, firefox
+noise two loads at no address [[10,"svg 534,134,52,52","svg 532,132,56,56"],[11,"g 526,126,67,67","g 524,124,73,73"],[12,"path 526,126,67,67","path 524,124,73,73"]] [[10,"svg 532,132,56,56","svg 532,132,55,55"],[11,"g 524,124,73,73","g 524,124,72,72"],[12,"path 524,124,73,73","path 524,124,72,72"]]
+markup <mx-linear-progress-indicator aria-label="Loading photos" data-snapshot-state="indeterminate"></mx-linear-progress-indicator>
+<mx-circular-progress-indicator aria-label="Loading photos" data-snapshot-state="indeterminate"></mx-circular-progress-indicator>
+done firefox noise
+
+## noise, webkit
+noise two loads at no address [[10,"svg 532,132,56,56","svg 532,132,57,57"]] [[10,"svg 532,132,57,57","svg 532,132,56,56"],[11,"g 535,135,51,51","g 535,135,50,50"],[12,"path 535,135,51,51","path 535,135,50,50"]]
+markup <mx-linear-progress-indicator aria-label="Loading photos" data-snapshot-state="indeterminate"></mx-linear-progress-indicator>
+<mx-circular-progress-indicator aria-label="Loading photos" data-snapshot-state="indeterminate"></mx-circular-progress-indicator>
+done webkit noise
+
+## The implementer's tabs-hidden-variants probe, as recorded, in the three engines
+buttons {"real":"0/65","offscreen":"0/65","zero":"0/65"}
+tabs {"real":"0/58","offscreen":"0/58","zero":"0/58"}
+sliders {"real":"0/35","offscreen":"0/35","zero":"0/35"}
+progress-indicators {"none":true}
+button-groups {"real":"0/130","offscreen":"0/130","zero":"0/130"}
+navigation-bar {"real":"0/34","offscreen":"0/34","zero":"0/34"}
+navigation-rail {"none":true}
+chips {"none":true}
+split-button {"real":"0/143","offscreen":"0/143","zero":"0/143"}
+extended-fab {"real":"0/40","offscreen":"0/40","zero":"0/40"}
+loading-indicator {"none":true}
+text-fields {"none":true}
+menus {"real":"0/18","offscreen":"0/18","zero":"0/18"}
+lists {"none":true}
+switch {"none":true}
+buttons {"real":"0/65","offscreen":"55/65 e.g. button 324,100,117,56 vs button 8,212,117,56","zero":"65/65 e.g. button 8,100,117,56 vs button 0,100,117,56"}
+tabs {"real":"0/58","offscreen":"44/58 e.g. mx-tabs 269,100,221,104 vs mx-tabs 8,260,221,104","zero":"58/58 e.g. mx-tabs 8,100,221,104 vs mx-tabs 0,100,221,104"}
+sliders {"real":"0/35","offscreen":"35/35 e.g. mx-slider 8,108,240,68 vs mx-slider 8,100,240,68","zero":"35/35 e.g. mx-slider 8,108,240,68 vs mx-slider 0,100,0,68"}
+progress-indicators {"none":true}
+button-groups {"real":"0/130","offscreen":"120/130 e.g. mx-button-group 320,100,278,56 vs mx-button-group 8,212,278,56","zero":"130/130 e.g. mx-button-group 8,100,272,56 vs mx-button-group 0,100,272,56"}
+navigation-bar {"real":"0/34","offscreen":"17/34 e.g. mx-navigation-bar 160,100,282,64 vs mx-navigation-bar 8,220,282,64","zero":"34/34 e.g. mx-navigation-bar 8,100,112,64 vs mx-navigation-bar 0,100,0,80"}
+navigation-rail {"none":true}
+chips {"none":true}
+split-button {"real":"0/143","offscreen":"132/143 e.g. mx-connected-button-group 186,100,142,40 vs mx-connected-button-group 8,196,142,40","zero":"143/143 e.g. mx-connected-button-group 8,100,138,40 vs mx-connected-button-group 0,100,138,40"}
+extended-fab {"real":"0/40","offscreen":"40/40 e.g. button 8,140,133,56 vs button 8,100,133,56","zero":"40/40 e.g. button 8,140,133,56 vs button 0,100,64,56"}
+loading-indicator {"none":true}
+text-fields {"none":true}
+menus {"real":"0/18","offscreen":"0/18","zero":"18/18 e.g. mx-select 8,100,111,56 vs mx-select 0,100,111,56"}
+lists {"none":true}
+switch {"none":true}
+buttons {"real":"0/65","offscreen":"0/65","zero":"0/65"}
+tabs {"real":"0/58","offscreen":"0/58","zero":"0/58"}
+sliders {"real":"0/35","offscreen":"0/35","zero":"0/35"}
+progress-indicators {"none":true}
+button-groups {"real":"0/130","offscreen":"0/130","zero":"0/130"}
+navigation-bar {"real":"0/34","offscreen":"0/34","zero":"0/34"}
+navigation-rail {"none":true}
+chips {"none":true}
+split-button {"real":"0/143","offscreen":"0/143","zero":"0/143"}
+extended-fab {"real":"0/40","offscreen":"0/40","zero":"0/40"}
+loading-indicator {"none":true}
+text-fields {"none":true}
+menus {"real":"0/18","offscreen":"0/18","zero":"0/18"}
+lists {"none":true}
+switch {"none":true}
+
+## Where its init script's style lands (tabs-initcheck): Chromium and WebKit throw, so no mutation; Firefox adds it on both loads
+chromium {"hadRoot":false,"added":"TypeError: Cannot read properties of null (reading 'append')","m":false,"variantsShown":"none"} second load {"m":false}
+firefox {"hadRoot":true,"added":true,"m":true,"variantsShown":"block"} second load {"m":true}
+webkit {"hadRoot":false,"added":"TypeError: null is not an object (evaluating 'document.documentElement.append')","m":false,"variantsShown":"none"} second load {"m":false}
+
+## The same reading with the style in the first load's served HTML only (tabs-hidden-variants-fixed)
+chromium buttons {"real":"style false, 0/65","offscreen":"style block, 0/65","zero":"style block, 0/65"}
+chromium tabs {"real":"style false, 0/58","offscreen":"style block, 0/58","zero":"style block, 0/58"}
+chromium sliders {"real":"style false, 0/35","offscreen":"style block, 0/35","zero":"style block, 0/35"}
+chromium button-groups {"real":"style false, 0/130","offscreen":"style block, 0/130","zero":"style block, 0/130"}
+chromium navigation-bar {"real":"style false, 0/34","offscreen":"style block, 0/34","zero":"style block, 0/34"}
+chromium split-button {"real":"style false, 0/143","offscreen":"style block, 0/143","zero":"style block, 0/143"}
+chromium extended-fab {"real":"style false, 0/40","offscreen":"style block, 0/40","zero":"style block, 0/40"}
+chromium menus {"real":"style false, 0/18","offscreen":"style block, 0/18","zero":"style block, 0/18"}firefox buttons {"real":"style false, 0/65","offscreen":"style block, 0/65","zero":"style block, 0/65"}
+firefox tabs {"real":"style false, 0/58","offscreen":"style block, 0/58","zero":"style block, 0/58"}
+firefox sliders {"real":"style false, 0/35","offscreen":"style block, 0/35","zero":"style block, 0/35"}
+firefox button-groups {"real":"style false, 0/130","offscreen":"style block, 0/130","zero":"style block, 0/130"}
+firefox navigation-bar {"real":"style false, 0/34","offscreen":"style block, 0/34","zero":"style block, 0/34"}
+firefox split-button {"real":"style false, 0/143","offscreen":"style block, 0/143","zero":"style block, 0/143"}
+firefox extended-fab {"real":"style false, 0/40","offscreen":"style block, 0/40","zero":"style block, 0/40"}
+firefox menus {"real":"style false, 0/18","offscreen":"style block, 0/18","zero":"style block, 0/18"}webkit buttons {"real":"style false, 0/65","offscreen":"style block, 0/65","zero":"style block, 0/65"}
+webkit tabs {"real":"style false, 0/58","offscreen":"style block, 0/58","zero":"style block, 0/58"}
+webkit sliders {"real":"style false, 0/35","offscreen":"style block, 0/35","zero":"style block, 0/35"}
+webkit button-groups {"real":"style false, 0/130","offscreen":"style block, 0/130","zero":"style block, 0/130"}
+webkit navigation-bar {"real":"style false, 0/34","offscreen":"style block, 0/34","zero":"style block, 0/34"}
+webkit split-button {"real":"style false, 0/143","offscreen":"style block, 0/143","zero":"style block, 0/143"}
+webkit extended-fab {"real":"style false, 0/40","offscreen":"style block, 0/40","zero":"style block, 0/40"}
+webkit menus {"real":"style false, 0/18","offscreen":"style block, 0/18","zero":"style block, 0/18"}

@@ -1,0 +1,186 @@
+# The failure of verify run 50609332715 on a8174107f, its chromium job 156162158682, and the review's readings of it.
+# Its firefox and webkit jobs passed. Playwright 1.65.0, 2026-12-20.
+
+## CI's chromium job: the 5 rows that failed, each a page with scripts disabled ('off') against its upgraded page
+FAIL   rows/site  tests/rows/components.node.test.ts > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, off, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-link-card #16",
++     "mx-link-card #16 a #0",
++   ],
+  }
+
+
+
+ FAIL   rows/site  tests/rows/home.node.test.ts > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-link-card #2",
++     "mx-link-card #2 a #0",
++     "mx-slider #0",
++     "mx-link-card #3",
++     "mx-link-card #3 a #0",
++     "mx-icon #21",
++   ],
+  }
+
+
+
+ FAIL   rows/site  tests/rows/home.node.test.ts > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-link-card #2",
++     "mx-link-card #2 a #0",
++     "mx-link-card #3",
++     "mx-link-card #3 a #0",
++     "mx-icon #21",
++   ],
+  }
+
+
+
+ FAIL   rows/site  tests/rows/snapshot.node.test.ts > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-link-card #3",
++     "mx-link-card #3 a #0",
++     "mx-icon #21",
++   ],
+  }
+
+
+
+ FAIL   rows/site  tests/rows/snapshot.node.test.ts > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+AssertionError: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+
+- Expected
++ Received
+
+
+  {
+    "animations": [],
+    "boxes": [],
+-   "images": [],
++   "images": [
++     "mx-link-card #2",
++     "mx-link-card #2 a #0",
++     "mx-link-card #3",
++     "mx-link-card #3 a #0",
++     "mx-icon #21",
++   ],
+  }
+# Test Files  3 failed | 386 passed (389), Tests  5 failed | 13950 passed | 36 skipped (13991)
+# Each 'held' row of the same pages passed. verify 50536085570 on 5c64f8214, before the repair of /roadmap/, passed.
+
+## Local, in slot f, Chromium: probes/recheck-2-under-loader.ts.txt. The page with scripts disabled in a window as high as
+## the upgraded page, as compareWithUpgraded opens it: svg.page-loader's box, and the boxes of the cards, icons and sliders
+## within 400px of it. x, y, width, height in CSS pixels of the page.
+chromium SR2 / 1280px | svg and the cards, icons and sliders within 400px of it: svg [616,2472,48,48], mx-link-card #0 [128,2347,271,204], mx-link-card #1 [411,2347,271,204], mx-link-card #2 [694,2347,271,204], mx-slider #0 [710,2401,239,44], mx-link-card #3 [977,2347,271,204], mx-icon #21 [1059,2413,20,20], mx-link-card #4 [128,2563,271,204], mx-link-card #5 [411,2563,271,204], mx-link-card #6 [694,2563,271,204], mx-icon #22 [762,2617,24,24], mx-icon #23 [818,2617,24,24], mx-icon #24 [874,2617,24,24], mx-link-card #7 [977,2563,271,204], mx-icon #25 [262,2799,24,24]
+chromium SR2 / 599px | svg and the cards, icons and sliders within 400px of it: svg [276,3634,48,48], mx-link-card #0 [16,3266,278,204], mx-link-card #1 [306,3266,278,204], mx-link-card #2 [16,3482,278,204], mx-slider #0 [32,3536,246,44], mx-link-card #3 [306,3482,278,204], mx-icon #21 [391,3548,20,20], mx-link-card #4 [16,3698,278,204], mx-link-card #5 [306,3698,278,204], mx-link-card #6 [16,3914,278,204], mx-icon #22 [87,3968,24,24], mx-icon #23 [143,3968,24,24], mx-icon #24 [199,3968,24,24], mx-link-card #7 [306,3914,278,204]
+chromium PL-3 / 800px | svg and the cards, icons and sliders within 400px of it: svg [376,3530,48,48], mx-link-card #0 [120,3201,322,204], mx-link-card #1 [454,3201,322,204], mx-link-card #2 [120,3417,322,204], mx-slider #0 [136,3471,290,44], mx-link-card #3 [454,3417,322,204], mx-icon #21 [562,3483,20,20], mx-link-card #4 [120,3633,322,204], mx-link-card #5 [454,3633,322,204], mx-link-card #6 [120,3849,322,204], mx-icon #22 [213,3903,24,24], mx-icon #23 [269,3903,24,24], mx-icon #24 [325,3903,24,24], mx-link-card #7 [454,3849,322,204]
+chromium PL-3 / 1280px | svg and the cards, icons and sliders within 400px of it: svg [616,2472,48,48], mx-link-card #0 [128,2347,271,204], mx-link-card #1 [411,2347,271,204], mx-link-card #2 [694,2347,271,204], mx-slider #0 [710,2401,239,44], mx-link-card #3 [977,2347,271,204], mx-icon #21 [1059,2413,20,20], mx-link-card #4 [128,2563,271,204], mx-link-card #5 [411,2563,271,204], mx-link-card #6 [694,2563,271,204], mx-icon #22 [762,2617,24,24], mx-icon #23 [818,2617,24,24], mx-icon #24 [874,2617,24,24], mx-link-card #7 [977,2563,271,204], mx-icon #25 [262,2799,24,24]
+chromium CG1 /components/ 599px | svg and the cards, icons and sliders within 400px of it: svg [276,2521,48,48], mx-link-card #12 [24,1961,270,204], mx-link-card #13 [306,1961,270,204], mx-link-card #14 [24,2177,270,204], mx-icon #21 [151,2231,16,16], mx-icon #22 [151,2275,16,16], mx-link-card #15 [24,2451,270,204], mx-link-card #16 [306,2451,270,204], mx-link-card #17 [24,2725,270,204], mx-icon #23 [96,2789,24,24], mx-icon #24 [198,2789,24,24], mx-link-card #18 [306,2725,270,204], mx-link-card #19 [24,2941,270,204], mx-link-card #20 [306,2941,270,204]
+## Local, Chromium: probes/recheck-2-comparison.ts.txt, 4 repeats in one process; the keys whose images differ in each run
+chromium SR2 / 1280px | window height 4992 | svg.page-loader box 616,2472,48,48
+chromium SR2 / 1280px | as built | none | none | none | none
+chromium SR2 / 1280px | svg hidden | none | none | none | none
+chromium SR2 / 599px | window height 7315 | svg.page-loader box 276,3634,48,48
+chromium SR2 / 599px | as built | none | none | none | none
+chromium SR2 / 599px | svg hidden | none | none | none | none
+chromium PL-3 / 800px | window height 7107 | svg.page-loader box 376,3530,48,48
+chromium PL-3 / 800px | as built | none | none | none | none
+chromium PL-3 / 800px | svg hidden | none | none | none | none
+chromium CG1 /components/ 599px | window height 5090 | svg.page-loader box 276,2521,48,48
+chromium CG1 /components/ 599px | as built | none | none | none | none
+chromium CG1 /components/ 599px | svg hidden | none | none | none | none
+ 10:20:48 up 11 days, 16:10,  0 users,  load average: 4.99, 4.38, 6.55
+## The same, 3 repeats in each of 4 processes at once
+## process 1
+chromium SR2 / 1280px | window height 4992 | svg.page-loader box 616,2472,48,48
+chromium SR2 / 1280px | as built | none | none | none
+chromium SR2 / 1280px | svg hidden | none | none | none
+chromium SR2 / 599px | window height 7315 | svg.page-loader box 276,3634,48,48
+chromium SR2 / 599px | as built | none | none | none
+chromium SR2 / 599px | svg hidden | none | none | none
+chromium PL-3 / 800px | window height 7107 | svg.page-loader box 376,3530,48,48
+chromium PL-3 / 800px | as built | none | none | none
+chromium PL-3 / 800px | svg hidden | none | none | none
+chromium CG1 /components/ 599px | window height 5090 | svg.page-loader box 276,2521,48,48
+chromium CG1 /components/ 599px | as built | none | none | none
+chromium CG1 /components/ 599px | svg hidden | none | none | none
+## process 2
+chromium SR2 / 1280px | window height 4992 | svg.page-loader box 616,2472,48,48
+chromium SR2 / 1280px | as built | none | none | none
+chromium SR2 / 1280px | svg hidden | none | none | none
+chromium SR2 / 599px | window height 7315 | svg.page-loader box 276,3634,48,48
+chromium SR2 / 599px | as built | none | none | none
+chromium SR2 / 599px | svg hidden | none | none | none
+chromium PL-3 / 800px | window height 7107 | svg.page-loader box 376,3530,48,48
+chromium PL-3 / 800px | as built | none | none | none
+chromium PL-3 / 800px | svg hidden | none | none | none
+chromium CG1 /components/ 599px | window height 5090 | svg.page-loader box 276,2521,48,48
+chromium CG1 /components/ 599px | as built | none | none | none
+chromium CG1 /components/ 599px | svg hidden | none | none | none
+## process 3
+chromium SR2 / 1280px | window height 4992 | svg.page-loader box 616,2472,48,48
+chromium SR2 / 1280px | as built | none | none | none
+chromium SR2 / 1280px | svg hidden | none | none | none
+chromium SR2 / 599px | window height 7315 | svg.page-loader box 276,3634,48,48
+chromium SR2 / 599px | as built | none | none | none
+chromium SR2 / 599px | svg hidden | none | none | none
+chromium PL-3 / 800px | window height 7107 | svg.page-loader box 376,3530,48,48
+chromium PL-3 / 800px | as built | none | none | none
+chromium PL-3 / 800px | svg hidden | none | none | none
+chromium CG1 /components/ 599px | window height 5090 | svg.page-loader box 276,2521,48,48
+chromium CG1 /components/ 599px | as built | none | none | none
+chromium CG1 /components/ 599px | svg hidden | none | none | none
+## process 4
+chromium SR2 / 1280px | window height 4992 | svg.page-loader box 616,2472,48,48
+chromium SR2 / 1280px | as built | none | none | none
+chromium SR2 / 1280px | svg hidden | none | none | none
+chromium SR2 / 599px | window height 7315 | svg.page-loader box 276,3634,48,48
+chromium SR2 / 599px | as built | none | none | none
+chromium SR2 / 599px | svg hidden | none | none | none
+chromium PL-3 / 800px | window height 7107 | svg.page-loader box 376,3530,48,48
+chromium PL-3 / 800px | as built | none | none | none
+chromium PL-3 / 800px | svg hidden | none | none | none
+chromium CG1 /components/ 599px | window height 5090 | svg.page-loader box 276,2521,48,48
+chromium CG1 /components/ 599px | as built | none | none | none
+chromium CG1 /components/ 599px | svg hidden | none | none | none
+## Local, Chromium: the comparison rows of the three files after a fresh build
+# MX_TEST_ENGINES=chromium vitest run -c vitest.config.ts tests/rows/home.node.test.ts tests/rows/snapshot.node.test.ts tests/rows/components.node.test.ts -t 'as upgraded'
+ Test Files  3 passed (3)
+      Tests  28 passed | 219 skipped (247)
+# The site's whole suite in Chromium at 09:49 had passed them too: Test Files 20 passed (20), Tests 693 passed (693).

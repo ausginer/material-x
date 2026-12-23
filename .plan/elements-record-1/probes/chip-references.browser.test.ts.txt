@@ -1,0 +1,79 @@
+// Probe: whether a chip's button gets the elements that its host references by aria-labelledby and aria-describedby, and the text of a
+// tooltip around the chip. Readings: ../checks/chip-references.txt.
+// Run: copy to packages/material-x/tests/chip-references.browser.test.ts, build the workspace's packages that material-x needs, then, in
+// packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/chip-references.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const RELATIONS = [
+  ['aria-labelledby', 'ariaLabelledByElements'],
+  ['aria-describedby', 'ariaDescribedByElements'],
+] as const;
+const FORMS: Record<string, readonly [tag: string, attributes: string]> = {
+  'mx-button': ['mx-button', ''],
+  'mx-assist-chip': ['mx-assist-chip', ''],
+  'mx-suggestion-chip': ['mx-suggestion-chip', ''],
+  'mx-filter-chip': ['mx-filter-chip', ''],
+  'mx-input-chip': ['mx-input-chip', 'removelabel="Remove"'],
+  'mx-input-chip removeonly': ['mx-input-chip', 'removelabel="Remove" removeonly'],
+};
+const markup = (form: string, extra = '') => { const [tag, attributes] = FORMS[form]!; return '<' + tag + ' id="host" ' + attributes + ' ' + extra + '>Label</' + tag + '>'; };
+const settle = async () => { await nextFrame(); await nextFrame(); };
+const buttonsOf = (host: Element) => [...host.shadowRoot!.querySelectorAll<HTMLElement>('.host, .primary, .remove')];
+
+/** Every button of Chromium's own tree under the host, as name and description. */
+async function readTree(): Promise<string> {
+  if (server.browser !== 'chromium') return 'not read';
+  const found: unknown[] = [];
+  const visit = (node: any) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (node.role === 'button') found.push({ name: node.name, description: node.description });
+    visit(node.children);
+  };
+  visit(await commands.readAccessibilityTree('#host'));
+  return JSON.stringify(found);
+}
+
+it('reads the relations', async () => {
+  for (const form of Object.keys(FORMS)) {
+    for (const [name, property] of RELATIONS) {
+      for (const way of ['attribute', 'property'] as const) {
+        document.body.innerHTML = '<p id="text">Referenced text</p>' + markup(form);
+        const host = document.querySelector<HTMLElement>('#host')!;
+        if (way === 'attribute') host.setAttribute(name, 'text');
+        else host[property] = [document.querySelector('#text')!];
+        await settle();
+        const buttons = buttonsOf(host).map((b) => b.className + ' attribute=' + JSON.stringify(b.getAttribute(name)) + ' elements=' + (b[property]?.length ?? 0));
+        rows.push('R ' + form + ', ' + name + ' by ' + way + ': ' + buttons.join('; ') + ' | tree ' + (await readTree()));
+      }
+    }
+    document.body.innerHTML = markup(form, 'aria-label="Own name"');
+    await settle();
+    rows.push('L ' + form + ', aria-label: ' + buttonsOf(document.querySelector('#host')!).map((b) => b.className + '=' + JSON.stringify(b.getAttribute('aria-label'))).join('; ') + ' | tree ' + (await readTree()));
+  }
+});
+
+it('reads a tooltip around each', async () => {
+  for (const tooltip of ['mx-tooltip', 'mx-rich-tooltip']) {
+    for (const form of Object.keys(FORMS)) {
+      document.body.innerHTML = '<' + tooltip + '>' + markup(form) + '<span slot="supporting-text">Tip text</span></' + tooltip + '>';
+      await settle();
+      const host = document.querySelector<HTMLElement>('#host')!;
+      rows.push('T ' + tooltip + ' around ' + form + ': host elements=' + (host.ariaDescribedByElements?.length ?? 0) + '; ' + buttonsOf(host).map((b) => b.className + ' elements=' + (b.ariaDescribedByElements?.length ?? 0)).join('; ') + ' | tree ' + (await readTree()));
+    }
+  }
+});
+
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });

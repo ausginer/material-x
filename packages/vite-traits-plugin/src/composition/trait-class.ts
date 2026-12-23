@@ -49,7 +49,8 @@ import {
 } from '../syntax.ts';
 import {
   declarationsOf,
-  staticTypes,
+  declaredClass,
+  staticField,
   type DeclarationScope,
 } from './declarations.ts';
 import { kindOfType, kindOfValue } from './statics.ts';
@@ -231,8 +232,12 @@ async function rebases(
   return map;
 }
 
-/** How a name of the trait's module is reached from the consumer. */
-type Linker = (name: string) => BindingRef;
+/**
+ * How a name of the trait's module is reached from the consumer. A name that
+ * the consumer can't reach fails at `pos`, the offset in that module of the
+ * code that reads it.
+ */
+type Linker = (name: string, pos: number) => BindingRef;
 
 /**
  * A linker for module `ctx`, reached from the consumer through `specifier`:
@@ -250,7 +255,7 @@ function linker(
   rebased: ReadonlyMap<string, string | null>,
   traitName: string,
 ): Linker {
-  return (name) => {
+  return (name, pos) => {
     if (specifier === '') {
       return { specifier: '', exportName: name, local: true };
     }
@@ -263,6 +268,8 @@ function linker(
         return fail(
           CODE.TRAIT_UNRESOLVED,
           `${traitName} reads ${name}, imported from ${imported.specifier}, which no package specifier reaches`,
+          pos,
+          ctx.id,
         );
       }
       return { specifier: target, exportName: imported.imported };
@@ -278,6 +285,8 @@ function linker(
       return fail(
         CODE.TRAIT_MEMBER,
         `${traitName} reads ${name}, which isn't an import or a module variable`,
+        pos,
+        ctx.id,
       );
     }
 
@@ -331,7 +340,7 @@ function copiedSource(
     }
     const linked = links.get(name) ?? {
       name,
-      ref: link(name),
+      ref: link(name, reference.start),
       occurrences: [],
     };
     links.set(name, {
@@ -359,10 +368,18 @@ function copiedSource(
   };
 }
 
-/** A refusal of `trait-member` for the copied source `where` names. */
-function refusal(where: string, at: number): Fail {
+/**
+ * A refusal of `trait-member` for the copied source of `ref`'s member
+ * `member`, which starts at `at`.
+ */
+function refusal(ref: TraitRef, member: string, at: number): Fail {
   return (detail, pos) =>
-    fail(CODE.TRAIT_MEMBER, `${where}: ${detail}`, pos ?? at);
+    fail(
+      CODE.TRAIT_MEMBER,
+      `${ref.name}.${member}: ${detail}`,
+      pos ?? at,
+      ref.ctx.id,
+    );
 }
 
 /** One copyable member: a method or an accessor half, static or not. */
@@ -379,7 +396,8 @@ function normalizeMember(
     ? privateKey.name
     : staticKeyName(element.key, element.computed);
   const refuse = refusal(
-    `${ref.name}.${isPrivate ? '#' : ''}${key ?? '[computed]'}`,
+    ref,
+    `${isPrivate ? '#' : ''}${key ?? '[computed]'}`,
     element.start,
   );
 
@@ -437,7 +455,7 @@ function normalizeField(
   local: boolean,
 ): FieldIR {
   const { name } = element.key;
-  const refuse = refusal(`${ref.name}.#${name}`, element.start);
+  const refuse = refusal(ref, `#${name}`, element.start);
 
   if (element.decorators.length > 0) {
     refuse('a field has a decorator');
@@ -490,7 +508,7 @@ function normalizeConstructor(
   link: Linker,
   local: boolean,
 ): ConstructorIR {
-  const refuse = refusal(`${ref.name}.constructor`, element.start);
+  const refuse = refusal(ref, 'constructor', element.start);
   const { value } = element;
   const { body } = value;
 
@@ -593,6 +611,7 @@ export async function normalizeTraitClass(
           CODE.TRAIT_MEMBER,
           `${name}: a trait has no static block`,
           element.start,
+          ctx.id,
         );
       case 'MethodDefinition':
         if (element.kind === 'constructor') {
@@ -601,6 +620,7 @@ export async function normalizeTraitClass(
               CODE.TRAIT_MEMBER,
               `${name}.constructor: a trait has one constructor and no overload signature`,
               element.start,
+              ctx.id,
             );
           }
           constructorBody = normalizeConstructor(ref, element, link, local);
@@ -632,6 +652,7 @@ export async function normalizeTraitClass(
             CODE.TRAIT_FIELD,
             `${name}: a public instance field can't be copied; make it private, declare it, or write an accessor`,
             element.start,
+            ctx.id,
           );
         }
         if (element.value === null) {
@@ -643,6 +664,7 @@ export async function normalizeTraitClass(
             CODE.TRAIT_MEMBER,
             `${name}.#${element.key.name}: a static private member would be copied into each component; keep state shared across components in a module binding`,
             element.start,
+            ctx.id,
           );
         }
         if (key === undefined) {
@@ -650,20 +672,28 @@ export async function normalizeTraitClass(
             CODE.TRAIT_MEMBER,
             `${name}: a static field's key is computed`,
             element.start,
+            ctx.id,
           );
         }
         // oxlint-disable-next-line no-await-in-loop
         scope ??= await declarationsOf(r.loader, ctx.id, ctx.code);
         const type = scope
-          ? staticTypes(scope, cls.node.id?.name ?? name).get(key)
+          ? staticField(declaredClass(scope, cls.node.id?.name ?? name), key)
+              ?.typeAnnotation?.typeAnnotation
           : undefined;
-        const where = `${name}.${key}`;
+        const refuse = (detail: string): never =>
+          fail(
+            CODE.STATIC_KIND,
+            `${name}.${key} ${detail}`,
+            element.start,
+            ctx.id,
+          );
         let kind: StaticKind | null;
         if (scope && type) {
           // oxlint-disable-next-line no-await-in-loop
-          kind = (await kindOfType(r.loader, scope, type, where)) ?? 'simple';
+          kind = (await kindOfType(r.loader, scope, type, refuse)) ?? 'simple';
         } else {
-          kind = kindOfValue(literalValue(ctx, element.value), where);
+          kind = kindOfValue(literalValue(ctx, element.value), refuse);
         }
         const hoisted = staticValueName(cls.node.id?.name ?? name, key);
         statics.push({
@@ -680,6 +710,7 @@ export async function normalizeTraitClass(
           CODE.TRAIT_MEMBER,
           `${name}: an accessor field; @attribute(Converter) declares it`,
           element.start,
+          ctx.id,
         );
       case 'TSAbstractAccessorProperty':
       case 'TSAbstractMethodDefinition':
@@ -693,7 +724,7 @@ export async function normalizeTraitClass(
 
   let brand: BindingRef;
   if (ref.install.kind === 'method') {
-    brand = link(ref.install.brand);
+    brand = link(ref.install.brand, cls.node.start);
   } else {
     const exportName = brandName(cls.node.id?.name ?? name, ctx.topLevel);
     brand = local

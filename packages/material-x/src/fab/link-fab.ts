@@ -2,7 +2,6 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -10,7 +9,6 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject } from 'type-fest';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
 import { useFABBehavior, useFABCore } from './FABCore.ts';
@@ -32,20 +30,27 @@ const LinkFABConstructor: Composed<
  * @summary Link FABs are floating action buttons that navigate: an anchor
  * drawn as `mx-fab`.
  *
- * @attr {"medium"|"large"} size - Container size. Omit to use the default
- * size.
- * @attr {"primary"|"secondary"} color - Color variant. Omit to use the
- * tertiary default.
- * @attr {"open"|"closed"} extended - Extended label state.
+ * @attr {"regular"|"medium"|"large"} size - Container size. Without the
+ * attribute, `regular`.
+ * @attr {"tertiary"|"primary"|"secondary"} color - Color variant. Without the
+ * attribute, `tertiary`. In a floating toolbar's `fab` slot, without the
+ * attribute or `tonal`, the toolbar's FAB colors.
+ * @attr {"none"|"open"|"closed"} extended - Extended form: `none` draws a FAB
+ * with its icon alone, `open` an extended FAB with its label, and `closed` an
+ * extended FAB with its label hidden. Without the attribute, `none`.
  * @attr {boolean} tonal - Enables tonal style.
  * @attr {string} href - Link destination URL. Without it, the element isn't a
  * link and isn't a tab stop.
  * @attr {string} target - Navigation target (for example `_blank`).
  *
- * @slot - Label content for extended FAB.
+ * @slot - The label. It is visible only while `extended` is `open`, and it
+ * names the FAB in each form when the page gives no other name.
  * @slot icon - Leading icon content.
  *
  * @csspart impl - Internal native anchor element.
+ *
+ * @cssstate focus-visible - The native link matches `:focus-visible`, which the
+ * element itself never does.
  *
  * @cssprop --md-fab-container-height - Overrides container height.
  * @cssprop --md-fab-container-width - Overrides container width.
@@ -60,7 +65,6 @@ const LinkFABConstructor: Composed<
  *
  * @event click - Fired when the link is activated.
  */
-@withParts($ripple)
 export default class LinkFAB extends LinkFABConstructor {
   constructor() {
     super();

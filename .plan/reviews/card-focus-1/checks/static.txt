@@ -1,0 +1,13 @@
+# verify run 51090700497 on ff4c2a881, job static (157759996281), conclusion failure. The first failing step's own lines.
+tests/card/interactive-card.spec.browser.test.ts:350:36: This assertion is unnecessary since it does not change the type of the expression.
+tests/card/interactive-card.spec.browser.test.ts:370:23: This assertion is unnecessary since it does not change the type of the expression.
+Found 0 warnings and 2 errors.
+error: recipe `lint` failed on line 97 with exit code 1
+
+# Locally, in packages/material-x: aube exec oxlint tests/card src/card
+## at ff4c2a881: exit 1
+tests/card/interactive-card.spec.browser.test.ts:350:36: error typescript(no-unnecessary-type-assertion): This assertion is unnecessary since it does not change the type of the expression.
+tests/card/interactive-card.spec.browser.test.ts:370:23: error typescript(no-unnecessary-type-assertion): This assertion is unnecessary since it does not change the type of the expression.
+## at ff4c2a881 with InteractiveCardCore.ts of 55f1570bb: exit 0, no output
+# ESLint reports the same two errors at ff4c2a881 and no other in src/card and tests/card. The package's typecheck passes.
+# main's static job at 55f1570bb passes (run 51084133807, job 157736929421).

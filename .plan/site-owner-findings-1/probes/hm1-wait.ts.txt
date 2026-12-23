@@ -1,0 +1,80 @@
+// The probe of HM1's timeout in WebKit (runs 50648518970 and 50664702353). It serves a built Home as
+// HM1's row "should keep each section of the first screen in its place from its first frame" does
+// (packages/site/tests/rows/home.node.test.ts, readArrival): in four parts, each of which follows once
+// a frame outside the font wait has drawn the last section of the part before it. When no such frame
+// comes within STALL ms, it records the page's state, and then sends each remaining part 500 ms after
+// the one before it and counts the frames after each.
+//
+// SITE_ENGINE=<engine> node hm1-wait.ts <site dir> <dist dir> <runs> <font hold ms> [width] [stall ms]
+//   The site dir is packages/site of a checkout with node_modules. The dist dir is a built site, or a
+//   copy of one whose CSS was changed.
+//
+// Times are in ms from the navigation's start. attrEnd: the wait's end. firstFrame: the first animation
+// frame. fcp: the first contentful paint.
+const [siteDir, dist, runsArg = '5', holdArg = '0', widthArg = '320', stallArg = '6000'] = process.argv.slice(2);
+const { launchBrowser, openPage, ENGINE } = await import(siteDir + '/tests/support/site.ts');
+const { serveSite } = await import(siteDir + '/tests/support/serve.ts');
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const PARTS = [
+  ['.code-card', '<section class="recolour"'],
+  ['.recolour', '<div class="home-shapes"'],
+  ['.home-shapes', '<section class="home-band home-why"'],
+];
+const NAMES = ['h1', '.home-hero', '.code-card', '.recolour', '.home-shapes'];
+const browser = await launchBrowser();
+for (let run = 0; run < Number(runsArg); run++) {
+  const page = await openPage(browser, { viewport: { width: Number(widthArg), height: 900 } });
+  const state = () => page.evaluate(() => ({
+    frames: window.__all.length,
+    drawn: window.__places.length,
+    attrEnd: window.__attrEnd && Math.round(window.__attrEnd),
+    fcp: Math.round(performance.getEntriesByType('paint').find((entry) => entry.name === 'first-contentful-paint')?.startTime ?? -1),
+    readyState: document.readyState,
+    parsed: ['.code-card', '.recolour', '.home-shapes', 'footer'].filter((name) => document.querySelector(name)).at(-1) ?? null,
+  }));
+  let stall = null;
+  const arriving = await serveSite(dist, undefined, {
+    splitPage: (html) => PARTS.map(([, next]) => html.indexOf(next)),
+    hold: (path) => (path.endsWith('.woff2') && Number(holdArg) ? sleep(Number(holdArg)) : undefined),
+    pause: async (index) => {
+      const last = PARTS[index]?.[0];
+      if (!last) return;
+      if (stall) { await sleep(500); stall.push('after part ' + (index + 1) + ' ' + JSON.stringify(await state())); return; }
+      await page.waitForFunction((name) => window.__places?.some((place) => name in place), last, { timeout: Number(stallArg) }).catch(async (error) => {
+        stall = ['no frame of part ' + (index + 1) + ' in ' + stallArg + ' ms (' + error.name + ') ' + JSON.stringify(await state())];
+      });
+    },
+  });
+  await page.addInitScript((names) => {
+    window.__places = []; window.__all = []; window.__attrEnd = null;
+    let isSeen = false;
+    new MutationObserver(() => {
+      const isWaiting = document.documentElement?.hasAttribute('data-fonts');
+      if (isWaiting) isSeen = true;
+      else if (isSeen) window.__attrEnd ??= performance.now();
+    }).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-fonts'] });
+    const read = () => {
+      window.__all.push(performance.now());
+      if (!window.__isWaiting()) {
+        const place = {};
+        for (const name of names) {
+          const element = document.querySelector('.home > ' + name);
+          if (element) place[name] = Math.round(element.getBoundingClientRect().top);
+        }
+        window.__places.push(place);
+      }
+      requestAnimationFrame(read);
+    };
+    requestAnimationFrame(read);
+  }, NAMES);
+  await page.goto(arriving.url);
+  await page.waitForFunction(() => '.home-shapes' in (window.__places.at(-1) ?? {}), null, { timeout: 10000 }).catch(() => {});
+  const end = await state();
+  const firstFrame = await page.evaluate(() => Math.round(window.__all[0] ?? -1));
+  const tops = await page.evaluate(() => { const r = {}; for (const p of window.__places) for (const [k, v] of Object.entries(p)) (r[k] ??= new Set()).add(v); return Object.entries(r).filter(([k, v]) => k !== '.home-shapes' && v.size > 1).map(([k, v]) => k + ' ' + [...v].join('/')); });
+  console.log(ENGINE + ' ' + widthArg + 'px hold ' + holdArg + (stall ? ' STALL' : ' ok') + ' attrEnd ' + end.attrEnd + ' firstFrame ' + firstFrame + ' fcp ' + end.fcp + (tops.length ? ' moved ' + tops.join() : ''));
+  for (const line of stall ?? []) console.log('  ' + line);
+  await page.context().close();
+  await arriving.close();
+}
+await browser.close();

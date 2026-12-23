@@ -6,9 +6,9 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-export type FABSize = 'medium' | 'large';
-export type FABColor = 'primary' | 'secondary';
-export type FABExtended = 'open' | 'closed';
+export type FABSize = 'regular' | 'medium' | 'large';
+export type FABColor = 'tertiary' | 'primary' | 'secondary';
+export type FABExtended = 'none' | 'open' | 'closed';
 
 @trait
 export class FABLike extends AnyElement {

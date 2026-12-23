@@ -1,0 +1,17 @@
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/e/packages/site/tests/support/serve.ts';
+const pw = createRequire('/workspaces/worktrees/e/packages/site/package.json')('playwright');
+const server = await serveSite('/workspaces/worktrees/e/packages/site/dist');
+for (const e of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[e].launch();
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await p.addInitScript(() => { window.__hadRoot = !!document.documentElement; try { const s = document.createElement('style'); s.id = 'm'; s.textContent = '#variants{display:block!important}'; document.documentElement.append(s); window.__added = true; } catch (x) { window.__added = String(x); } });
+  await p.goto(server.url + 'components/buttons/');
+  await p.waitForFunction(() => customElements.get('mx-link-tabs'));
+  const r1 = await p.evaluate(() => ({ hadRoot: window.__hadRoot, added: window.__added, m: !!document.getElementById('m'), variantsShown: getComputedStyle(document.querySelector('#variants')).display }));
+  await p.goto('about:blank'); await p.goto(server.url + 'components/buttons/#variants');
+  const r2 = await p.evaluate(() => ({ m: !!document.getElementById('m') }));
+  console.log(e, JSON.stringify(r1), 'second load', JSON.stringify(r2));
+  await b.close();
+}
+await server.close();

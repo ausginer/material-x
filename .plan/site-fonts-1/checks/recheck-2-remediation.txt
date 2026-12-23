@@ -1,0 +1,66 @@
+# The remediation of #857's second recheck, on repo/site-fonts-1 at 1fe403726 with the changes of this remediation, each run
+# after a fresh build of material-x and the site. Playwright 1.65.0, 2026-12-20.
+
+## recheck2-1: probes/loader-layers.ts.txt in Chromium, scripts disabled, a window as high as the page
+/ 1280px | as built | 5 layers | (no node) 0x0 [],  1280x4992 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 837x205 [Overlap], (no node) 554x205 [Overlap]
+/ 1280px | pointer-events: none | 7 layers | (no node) 0x0 [],  1280x4992 [RootScroller+OverflowScrolling], a.host 554x205 [Overlap], (no node) 554x205 [Overlap], ::before 34x34 [Overlap], span.outline 837x205 [Overlap], (no node) 554x205 [Overlap]
+/ 1280px | not displayed | 5 layers | (no node) 0x0 [],  1280x4992 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 837x205 [Overlap], (no node) 554x205 [Overlap]
+/ 800px | as built | 4 layers | (no node) 0x0 [],  800x7107 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 656x205 [Overlap]
+/ 800px | pointer-events: none | 6 layers | (no node) 0x0 [],  800x7107 [RootScroller+OverflowScrolling], a.host 656x205 [Overlap], (no node) 322x205 [Overlap], ::before 34x34 [Overlap], span.outline 656x205 [Overlap]
+/ 800px | not displayed | 4 layers | (no node) 0x0 [],  800x7107 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 656x205 [Overlap]
+/ 599px | as built | 5 layers | (no node) 0x0 [],  599x7315 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 567x205 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/ 599px | pointer-events: none | 7 layers | (no node) 0x0 [],  599x7315 [RootScroller+OverflowScrolling], a.host 567x205 [Overlap], (no node) 278x205 [Overlap], ::before 34x34 [Overlap], span.outline 567x205 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/ 599px | not displayed | 5 layers | (no node) 0x0 [],  599x7315 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 567x205 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/components/ 599px | as built | 5 layers | (no node) 0x0 [],  599x5090 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 551x204 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/components/ 599px | pointer-events: none | 8 layers | (no node) 0x0 [],  599x5090 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 551x204 [Overlap], a.host 551x204 [Overlap], (no node) 57x56 [Overlap], (no node) 270x204 [Overlap], mx-navigation-bar 599x64 [Overlap]
+/components/ 599px | not displayed | 5 layers | (no node) 0x0 [],  599x5090 [RootScroller+OverflowScrolling], ::before 34x34 [Overlap], span.outline 551x204 [Overlap], mx-navigation-bar 599x64 [Overlap]
+
+## recheck2-1: probes/noscript-loader.ts.txt on the final form, every font held, a window 900px high
+# "svg shown" is checkVisibility() without its visibility option: the SVG is displayed, under visibility: hidden.
+chromium / | first contentful paint without 260 ms with 156 ms | svg shown true | indicator shown false | middle without div.home-buttons with div.home-buttons | accessibility tree same | same image
+chromium /get-started/ | first contentful paint without 168 ms with 156 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+chromium /components/ | first contentful paint without 172 ms with 160 ms | svg shown true | indicator shown false | middle without mx-link-card.tile with mx-link-card.tile | accessibility tree same | same image
+chromium /roadmap/ | first contentful paint without 164 ms with 200 ms | svg shown true | indicator shown false | middle without mx-card.roadmap-card with mx-card.roadmap-card | accessibility tree same | same image
+chromium /spec/ | first contentful paint without 188 ms with 184 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+chromium /spec/components/navigation-rail/ | first contentful paint without 168 ms with 164 ms | svg shown true | indicator shown false | middle without a with a | accessibility tree same | same image
+firefox / | first contentful paint without 427 ms with 128 ms | svg shown true | indicator shown false | middle without div.home-buttons with div.home-buttons | accessibility tree same | same image
+firefox /get-started/ | first contentful paint without 99 ms with 87 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+firefox /components/ | first contentful paint without 90 ms with 82 ms | svg shown true | indicator shown false | middle without mx-link-card.tile with mx-link-card.tile | accessibility tree same | same image
+firefox /roadmap/ | first contentful paint without 56 ms with 61 ms | svg shown true | indicator shown false | middle without mx-card.roadmap-card with mx-card.roadmap-card | accessibility tree same | same image
+firefox /spec/ | first contentful paint without 80 ms with 74 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+firefox /spec/components/navigation-rail/ | first contentful paint without 119 ms with 144 ms | svg shown true | indicator shown false | middle without a with a | accessibility tree same | same image
+webkit / | first contentful paint without 239 ms with 287 ms | svg shown true | indicator shown false | middle without div.home-buttons with div.home-buttons | accessibility tree same | same image
+webkit /get-started/ | first contentful paint without 160 ms with 173 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+webkit /components/ | first contentful paint without 291 ms with 246 ms | svg shown true | indicator shown false | middle without mx-link-card.tile with mx-link-card.tile | accessibility tree same | same image
+webkit /roadmap/ | first contentful paint without none with 77 ms | svg shown true | indicator shown false | middle without mx-card.roadmap-card with mx-card.roadmap-card | accessibility tree same | no frame without the repair
+webkit /spec/ | first contentful paint without 73 ms with 79 ms | svg shown true | indicator shown false | middle without li with li | accessibility tree same | same image
+webkit /spec/components/navigation-rail/ | first contentful paint without 138 ms with 131 ms | svg shown true | indicator shown false | middle without a with a | accessibility tree same | same image
+
+## recheck2-2: FN6 with the family matched in its case alone, as before this remediation
+# vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts -t FN6 (Chromium)
+× should fail the build of a page that names icons in its own markup, its style and a style sheet in its script, naming them and the recipe 25ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/fonts.node.test.ts:703 > FN6: an icon that the font lacks > should fail the build of a page that names icons in its own markup, its style and a style sheet in its script, naming them and the recipe
+AssertionError: expected 'aube exec -- astro build --outDir tes…' to contain 'The icon font doesn\'t hold kayaking,…'
+- Expected
++ Received
+- The icon font doesn't hold kayaking, rowing, sailing, surfing: run `just fonts` in packages/site and commit its diff
++ 10:49:13 [build] ✓ Completed in 348ms.
++ 10:49:13 [vite] ✓ built in 439ms
++ 10:49:13 [vite] ✓ built in 89ms
++ 10:49:15 ✓ Completed in 1.89s.
++ 10:49:15 [build] ✓ Completed in 2.46s.
++ The icon font doesn't hold kayaking, rowing, sailing: run `just fonts` in packages/site and commit its diff
+    705|       "The icon font doesn't hold kayaking, rowing, sailing, surfing: …
+      Tests  1 failed | 1 passed | 38 skipped (40)
+
+## The final form
+# vitest run -c vitest.config.ts, the site's whole suite in Chromium:
+Test Files  20 passed (20)
+      Tests  693 passed (693)
+# MX_TEST_ENGINES=webkit ... tests/rows/fonts.node.test.ts --project rows/webkit (the skipped row is #860's reload reading):
+Test Files  1 passed (1)
+      Tests  39 passed | 1 skipped (40)
+# MX_TEST_ENGINES=firefox ... tests/rows/fonts.node.test.ts --project rows/firefox:
+Test Files  1 passed (1)
+      Tests  40 passed (40)

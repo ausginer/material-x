@@ -1,0 +1,61 @@
+// A candidate for the architect, not the site's code (#804 property 8, FN3 in WebKit): with scripts disabled,
+// the empty <svg class="page-loader"> stays displayed, fixed in the middle of the window, and mx-loading-indicator
+// stays under display: none. The probe adds the rule to each page's head as it serves it, in one of two forms:
+//   media:    <style>@media (scripting: none) { svg.page-loader { display: block; position: fixed; inset: 0; margin: auto; pointer-events: none; } }</style>
+//   noscript: <noscript><style>svg.page-loader { display: block; ... }</style></noscript>
+// With the fonts never answered and scripts disabled it reads, for each of the six pages: the first contentful
+// paint within 1.5 s, whether (scripting: none) matches, the element at the middle of the window, and whether the
+// image at 1.5 s differs from the image as built. With scripts enabled and the fonts at once, it reads whether
+// the svg is displayed once the wait has ended.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file>
+// A screenshot waits for the page's fonts by default, and these are held.
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1';
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, waitForFonts } = await import(W + '/tests/support/site.ts');
+const never = new Promise(() => {});
+const browser = await launchBrowser();
+const RULE = 'svg.page-loader { display: block; position: fixed; inset: 0; margin: auto; pointer-events: none; }';
+const FORMS = {
+  'as built': null,
+  media: '<style>@media (scripting: none) { ' + RULE + ' }</style>',
+  noscript: '<noscript><style>' + RULE + '</style></noscript>',
+};
+const PATHS = ['', 'get-started/', 'components/', 'roadmap/', 'spec/', 'spec/components/navigation-rail/'];
+async function open(path, form, scripts, fontsHeld) {
+  const server = await serveSite(DIST, undefined, fontsHeld ? { hold: (f) => (f.endsWith('.woff2') ? never : undefined) } : undefined);
+  const context = await browser.newContext({ javaScriptEnabled: scripts, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  if (FORMS[form]) await page.route((url) => url.pathname.endsWith('/'), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</head>', () => FORMS[form] + '</head>') });
+  });
+  await page.goto(server.url + path, { waitUntil: 'commit' });
+  return { page, close: async () => { await context.close(); await server.close(); } };
+}
+for (const path of PATHS) {
+  const images = {};
+  for (const form of Object.keys(FORMS)) {
+    const { page, close } = await open(path, form, false, true);
+    await sleep(1500);
+    const read = await page.evaluate(() => ({
+      fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
+      scriptingNone: matchMedia('(scripting: none)').matches,
+      middle: (() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return e ? e.localName + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') : null; })(),
+      svgShown: document.querySelector('svg.page-loader').checkVisibility(),
+      indicatorShown: document.querySelector('mx-loading-indicator.page-loader').checkVisibility(),
+    }));
+    images[form] = read.fcp === null ? null : await page.screenshot();
+    await close();
+    const same = images[form] && images['as built'] ? (Buffer.compare(images[form], images['as built']) === 0 ? 'same image' : 'IMAGE DIFFERS') : 'no image to compare';
+    console.log(ENGINE, '/' + path, '|', form, '| scripts off, fonts held | first contentful paint', read.fcp === null ? 'none' : Math.round(read.fcp) + ' ms', '| (scripting: none)', read.scriptingNone, '| middle', read.middle, '| svg shown', read.svgShown, '| indicator shown', read.indicatorShown, '|', form === 'as built' ? '' : same);
+  }
+}
+for (const form of ['media', 'noscript']) {
+  const { page, close } = await open('roadmap/', form, true, false);
+  await page.waitForLoadState(); await waitForFonts(page); await sleep(300);
+  console.log(ENGINE, '/roadmap/ |', form, '| scripts on, fonts at once, after the wait | (scripting: none)', await page.evaluate(() => matchMedia('(scripting: none)').matches), '| svg shown', await page.evaluate(() => document.querySelector('svg.page-loader').checkVisibility()));
+  await close();
+}
+await browser.close();

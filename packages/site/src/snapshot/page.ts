@@ -46,6 +46,8 @@ export type Serialization = Readonly<{
   elements: readonly Serialized[];
   /** The `@property` rules, for the document's head. */
   properties: string;
+  /** The text that each sheet of the document was given, in their order. */
+  sheets: readonly string[];
   /** The sheets that can't be serialized, and why. */
   failures: readonly string[];
 }>;
@@ -281,7 +283,10 @@ export function findChanges(html: string): Change[] {
  * as a declarative root for its host's start tag, each nested one inside it.
  * Each root's sheets are `<style>`s before its own nodes, in adoption order,
  * with `:state(x)` read as `[marker~="x"]`, and each element's states are its
- * marker. It changes the running page, which the snapshot then closes.
+ * marker. A link that a container took out of the tab order is a tab stop
+ * (`repo:RD-213`). The document's adopted sheets are given texts too, for its
+ * head (`repo:RD-185`). It changes the running page, which the snapshot then
+ * closes.
  */
 export function serialize([name, marker]: readonly [
   name: string,
@@ -320,19 +325,23 @@ export function serialize([name, marker]: readonly [
   const rulesOf = (sheet: CSSStyleSheet) =>
     [...sheet.cssRules].map((rule) => rule.cssText).join('\n');
 
-  for (const root of roots) {
-    const styles = root.adoptedStyleSheets.flatMap((sheet, index) => {
+  /** The text that each sheet of `owner` was given, in their order. */
+  const readGivenTexts = (
+    owner: string,
+    sheets: readonly CSSStyleSheet[],
+  ): string[] =>
+    sheets.flatMap((sheet, index) => {
       const given = texts.get(sheet);
 
       // A constructed sheet that was never given a text is empty, and adds
-      // nothing to the root.
+      // nothing to its owner.
       if (given === undefined && sheet.cssRules.length === 0) {
         return [];
       }
 
       if (given === undefined) {
         failures.push(
-          `${describe(root.host)}: sheet ${index} has no given text, and ${sheet.cssRules.length} rules`,
+          `${owner}: sheet ${index} has no given text, and ${sheet.cssRules.length} rules`,
         );
         return [];
       }
@@ -344,15 +353,27 @@ export function serialize([name, marker]: readonly [
       parsed.replaceSync(given);
 
       if (rulesOf(parsed) !== rulesOf(sheet)) {
-        failures.push(
-          `${describe(root.host)}: sheet ${index} differs from its given text`,
-        );
+        failures.push(`${owner}: sheet ${index} differs from its given text`);
       }
 
+      return [given];
+    });
+
+  for (const root of roots) {
+    const styles = readGivenTexts(
+      describe(root.host),
+      root.adoptedStyleSheets,
+    ).map((given) => {
       const style = document.createElement('style');
       style.textContent = readMarker(given);
-      return [style];
+      return style;
     });
+
+    // The container's arrow keys reach its other links, and they need its
+    // script. Once upgraded, the container sets its one tab stop again.
+    for (const link of root.querySelectorAll('a[href][tabindex="-1"]')) {
+      link.removeAttribute('tabindex');
+    }
 
     // First, so that the parser puts each node of the root after every style
     // of the root, and no frame draws a node without them.
@@ -409,5 +430,7 @@ export function serialize([name, marker]: readonly [
     )
     .join('');
 
-  return { elements: serialized, properties, failures };
+  const sheets = readGivenTexts('document', document.adoptedStyleSheets);
+
+  return { elements: serialized, properties, sheets, failures };
 }

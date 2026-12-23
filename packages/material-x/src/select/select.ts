@@ -9,7 +9,6 @@ import {
   use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Disableable,
@@ -27,8 +26,9 @@ import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
-import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { descriptionContext } from '../core/utils/descriptionContext.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import '../menu/menu.ts';
@@ -38,7 +38,11 @@ import type { SelectLike, SelectLikeProps } from './select-like.ts';
 import selectTemplate from './select.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
-import { optionReceivers, type OptionReceiver } from './utils.ts';
+import {
+  type OptionActions,
+  optionContext,
+  type OptionValues,
+} from './utils.ts';
 
 export type {
   OptionCSSProperties,
@@ -89,9 +93,6 @@ const OBSERVED: MutationObserverInit = {
   attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
 };
 
-/** The option's label, which the field shows and typeahead matches. */
-const label = (option: Option): string => optionReceivers.get(option)!.label();
-
 /** The options that a page key moves by. */
 const PAGE = 10;
 
@@ -141,6 +142,10 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * `aria-labelledby` or a host `aria-label`. The order is `aria-labelledby`,
  * `aria-label`, the slot, `<label>`.
  *
+ * **Description.** The `support` slot describes the select, and the text of a
+ * tooltip around it comes after. An `aria-describedby` or
+ * `ariaDescribedByElements` on the host replaces both.
+ *
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Nothing
  * else changes either, a form reset included. Set `error` and `required`
@@ -158,8 +163,8 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @attr {string} value - The value of the selected option. No option is
  *   selected while no option has it.
  * @attr {boolean} outlined - Enables outlined style.
- * @attr {"vibrant"} color - Draws the menu in the vibrant colour style. Omit
- *   for the standard one.
+ * @attr {"standard"|"vibrant"} color - The menu's colour style. Without the
+ *   attribute, `standard`.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data. The form value is the
  *   selected option's value, and nothing is submitted while none is selected.
@@ -213,7 +218,6 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @event invalid - Fired at the host when a validity check finds it invalid.
  *   It doesn't bubble and is cancelable.
  */
-@withParts($notchedOutline)
 export default class Select extends SelectConstructor {
   static override formAssociated = true;
 
@@ -240,54 +244,43 @@ export default class Select extends SelectConstructor {
       slot,
       (previous, next) => {
         if (previous) {
-          toggleState(internals(previous), 'active', false);
+          options.giveTo(previous, { active: false });
         }
 
         if (next) {
-          toggleState(internals(next), 'active', true);
+          options.giveTo(next, { active: true });
         }
       },
     );
+    // The option's label, which the field shows and typeahead matches.
+    const label = (option: Option) => options.actionsOf(option).label();
     const typeahead = new Typeahead<Option>(label);
-    let options: readonly Option[] = [];
     let selected: Option | undefined;
     // Whether the menu was open when the current press began. Light dismiss
     // closes it before the press's `click`, which then doesn't open it again.
     let wasOpen = false;
 
     const isOpen = () => menu.matches(':popover-open');
-    const getEnabled = () => options.filter(isEnabled);
+    const getEnabled = () => options.get().filter(isEnabled);
 
     // Reads the options and the value, and shows the selected option: its
     // label in the field, its states, and the form value.
     const update = () => {
-      const assigned = getOptions();
+      const assigned = options.get();
       const value = this.getAttribute('value');
       const next =
         value == null
           ? undefined
           : assigned.find((option) => option.value === value);
 
-      for (const option of options) {
-        if (!assigned.includes(option)) {
-          toggleState(internals(option), 'selected', false);
-          internals(option).ariaSelected = 'false';
-        }
-      }
-
       if (active.active && !assigned.includes(active.active)) {
         active.set(null);
       }
 
       for (const option of assigned) {
-        const optionInnards = internals(option);
-        const isSelected = option === next;
-
-        toggleState(optionInnards, 'selected', isSelected);
-        optionInnards.ariaSelected = String(isSelected);
+        options.giveTo(option, { selected: option === next });
       }
 
-      options = assigned;
       selected = next;
       field.textContent = next ? label(next) : '';
 
@@ -296,15 +289,11 @@ export default class Select extends SelectConstructor {
     };
 
     // An option calls `update` when its label, `value` or `disabled` changes.
-    const getOptions = useChildren<OptionReceiver, Option>(
+    const options = useChildren<OptionValues, OptionActions, Option>(
       this,
       slot,
-      optionReceivers,
-      {
-        join: (_, option) => option.watch(update),
-        leave: (_, option) => option.watch(null),
-        update,
-      },
+      optionContext,
+      { update, change: update },
     );
 
     // Opens the menu with `option` active, or the selected or first enabled.
@@ -337,10 +326,14 @@ export default class Select extends SelectConstructor {
       root.querySelector<HTMLElement>('.notched-outline')!,
     );
 
+    // The text of the tooltip that the select is the anchor of.
+    let tooltipText: readonly Element[] = [];
+
     // The label slot names the combobox only while the host has no name of
     // its own: the internals' references are the default for
     // `aria-labelledby`, which the name computation takes before a host
-    // `aria-label`.
+    // `aria-label`. The support slot and the tooltip's text describe it in the
+    // same way, while the page doesn't.
     const sync = () => {
       update();
 
@@ -352,7 +345,7 @@ export default class Select extends SelectConstructor {
           ? labels
           : null;
 
-      const descriptions = supportSlot.assignedElements();
+      const descriptions = [...supportSlot.assignedElements(), ...tooltipText];
       innards.ariaDescribedByElements =
         descriptions.length > 0 && !this.hasAttribute('aria-describedby')
           ? descriptions
@@ -369,6 +362,12 @@ export default class Select extends SelectConstructor {
     useMutationObserver(this, sync, OBSERVED);
     labelSlot.addEventListener('slotchange', sync);
     supportSlot.addEventListener('slotchange', sync);
+    useChildContext(this, descriptionContext, {
+      description(value = []) {
+        tooltipText = value;
+        sync();
+      },
+    });
 
     useAttributes(this, {
       value: update,
@@ -475,7 +474,7 @@ export default class Select extends SelectConstructor {
       const path = event.composedPath();
       const option = path.find(
         (node): node is Option =>
-          node instanceof Option && options.includes(node),
+          node instanceof Option && options.get().includes(node),
       );
       const pressedOpen = wasOpen;
 

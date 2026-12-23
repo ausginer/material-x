@@ -15,7 +15,6 @@
     "controllers/useRovingTabindex",
     "controllers/useShadowDOM",
     "element",
-    "parts",
     "traits/attribute-traits",
     "traits/checkable",
     "traits/composition",

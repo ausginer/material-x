@@ -20,7 +20,7 @@ import { useCore } from '../core/utils/useCore.ts';
 import template from './snackbar.tpl.html' with { type: 'html' };
 import styles from './styles/main.css.ts' with { type: 'css' };
 
-export type SnackbarLayout = 'stretch';
+export type SnackbarLayout = 'fit-content' | 'stretch';
 
 @trait
 export class SnackbarLike extends AnyElement {
@@ -66,9 +66,10 @@ const SnackbarConstructor: Composed<
  * @summary Snackbars show a short message about a process at the bottom of
  * the window, in front of the page, which stays interactive.
  *
- * @attr {"stretch"} layout - Material's compact snackbar: as wide as the
- * window less its margins. Omit for a snackbar as wide as its content, at the
- * window's bottom start. The page chooses it by its window size class.
+ * @attr {"fit-content"|"stretch"} layout - `fit-content` makes the snackbar
+ * as wide as its content, at the window's bottom start, and `stretch` as
+ * wide as the window less its margins, Material's compact snackbar. Without
+ * the attribute, `fit-content`. The page chooses it by its window size class.
  * @attr {number} timeout - The time in milliseconds after which the snackbar
  * closes itself, from `show()`. Omit to keep it open until it is closed.
  * Material asks for 4000 to 10000, only for a snackbar without an action whose

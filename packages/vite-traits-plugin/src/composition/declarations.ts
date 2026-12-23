@@ -6,7 +6,12 @@
  * `var X = class …` pairs with `declare class X`.
  */
 import { dirname, join, relative } from 'node:path';
-import type { Class, Program, TSType } from '@oxc-project/types';
+import type {
+  Class,
+  Program,
+  PropertyDefinition,
+  TSType,
+} from '@oxc-project/types';
 import {
   collectImports,
   collectTopClasses,
@@ -20,6 +25,8 @@ import {
 export type DeclarationScope = Readonly<{
   /** The id of the module the declarations describe. */
   moduleId: string;
+  /** The file the declarations are in: the module itself, or its `.d.ts`. */
+  file: string;
   program: Program;
   imports: ReadonlyMap<string, LocalImport>;
 }>;
@@ -81,7 +88,12 @@ export async function declarationsOf(
 ): Promise<DeclarationScope | null> {
   if (TYPESCRIPT.has(extensionOf(id))) {
     const program = parseModule(id, code ?? (await loader.loadDeclared(id)));
-    return { moduleId: id, program, imports: collectImports(program) };
+    return {
+      moduleId: id,
+      file: id,
+      program,
+      imports: collectImports(program),
+    };
   }
   const file = await declarationFile(loader, id);
   let text: string;
@@ -92,7 +104,7 @@ export async function declarationsOf(
   }
   const program = parseModule(file, text);
 
-  return { moduleId: id, program, imports: collectImports(program) };
+  return { moduleId: id, file, program, imports: collectImports(program) };
 }
 
 /** A class's declaration in `scope`, by binding name. */
@@ -103,31 +115,19 @@ export function declaredClass(
   return collectTopClasses(scope.program).get(name)?.node ?? null;
 }
 
-/**
- * The declared type of each static field of class `name`: its annotation, or
- * `null` for a field with none. A field missing from the declarations is
- * absent from the map.
- */
-export function staticTypes(
-  scope: DeclarationScope,
-  name: string,
-): Map<string, TSType | null> {
-  const types = new Map<string, TSType | null>();
-  for (const element of declaredClass(scope, name)?.body.body ?? []) {
-    if (
+/** Static field `key` of class `cls`, if the class has it. */
+export function staticField(
+  cls: Class | null,
+  key: string,
+): PropertyDefinition | undefined {
+  return cls?.body.body.find(
+    (element): element is PropertyDefinition =>
       element.type === 'PropertyDefinition' &&
       element.static &&
       !element.computed &&
-      element.key.type === 'Identifier'
-    ) {
-      types.set(
-        element.key.name,
-        element.typeAnnotation?.typeAnnotation ?? null,
-      );
-    }
-  }
-
-  return types;
+      element.key.type === 'Identifier' &&
+      element.key.name === key,
+  );
 }
 
 /**

@@ -1,0 +1,82 @@
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/button/button.ts';
+import { settleAnimations, slotChanged } from './browser.ts';
+
+const boxOf = (m: Element) => m.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const sq = (m: Element) => ['--_squeeze-before', '--_squeeze-after'].map((n) => getComputedStyle(boxOf(m)).getPropertyValue(n));
+afterEach(() => { document.body.replaceChildren(); });
+
+function group(n = 3): HTMLElement {
+  const g = document.createElement('mx-button-group');
+  for (let i = 0; i < n; i++) { const b = document.createElement('mx-button'); b.textContent = 'Button ' + i; g.append(b); }
+  document.body.append(g);
+  return g;
+}
+async function press(m: Element) {
+  const r = boxOf(m).getBoundingClientRect();
+  await commands.pointerPress(r.left + r.width / 2, r.top + r.height / 2);
+  onTestFinished(async () => { await commands.pointerRelease(); });
+}
+
+describe('probe', () => {
+  it('late group: a pressed button joins', async () => {
+    const g = group();
+    const [a, b, c] = [...g.children];
+    await press(b!);
+    await import('../src/button-group/button-group.ts');
+    await slotChanged();
+    await settleAnimations(g);
+    console.log('PROBE late', JSON.stringify([a, b, c].map((m) => sq(m!))));
+    await commands.pointerRelease();
+    await settleAnimations(g);
+    console.log('PROBE late released', JSON.stringify([a, b, c].map((m) => sq(m!))));
+  });
+  it('leaves, returns, and is squeezed again', async () => {
+    await import('../src/button-group/button-group.ts');
+    const g = group();
+    const [a, b, c] = [...g.children];
+    await slotChanged();
+    await press(b!);
+    await settleAnimations(g);
+    const s0 = [sq(a!), sq(c!)];
+    c!.remove(); a!.remove();
+    await slotChanged();
+    document.body.append(a!, c!);
+    const s1 = [sq(a!), sq(c!)];
+    g.prepend(a!); g.append(c!);
+    await slotChanged();
+    await settleAnimations(g);
+    const s2 = [sq(a!), sq(c!)];
+    console.log('PROBE return', JSON.stringify([s0, s1, s2]));
+    expect(s2).toEqual(s0);
+  });
+  it('moves to a second group in the same task, and the pressed one moves away', async () => {
+    await import('../src/button-group/button-group.ts');
+    const g = group(); const h = group(1);
+    const [a, b, c] = [...g.children];
+    await slotChanged();
+    await press(b!);
+    await settleAnimations(g);
+    h.append(c!);
+    const now = sq(c!);
+    await slotChanged();
+    const s1 = [sq(a!), sq(c!)];
+    h.append(b!);
+    await slotChanged();
+    await settleAnimations(g); await settleAnimations(h);
+    console.log('PROBE move', JSON.stringify([now, s1, sq(a!), sq(c!), sq(b!)]));
+  });
+  it('removed and reinserted in one task', async () => {
+    await import('../src/button-group/button-group.ts');
+    const g = group();
+    const [a, b] = [...g.children];
+    await slotChanged();
+    await press(b!);
+    await settleAnimations(g);
+    a!.remove(); g.prepend(a!);
+    await slotChanged();
+    await settleAnimations(g);
+    console.log('PROBE reinsert', JSON.stringify(sq(a!)));
+  });
+});

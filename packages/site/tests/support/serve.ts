@@ -10,7 +10,9 @@ const TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
   '.json': 'application/json',
+  '.svg': 'image/svg+xml',
   '.txt': 'text/plain',
+  '.woff2': 'font/woff2',
 };
 
 export type ServeOptions = Readonly<{
@@ -20,10 +22,26 @@ export type ServeOptions = Readonly<{
    */
   splitPage?: (html: string) => readonly number[];
   /**
+   * Serves each HTML page without its `<link rel="expect">`, for a row whose
+   * subject is the frames that an engine draws before the whole page has
+   * arrived. With the link, an engine that supports it draws none of them.
+   */
+  isWithoutExpect?: boolean;
+  /**
    * The pause's length in ms, or a function that gets the part's index and
-   * resolves when the next part may follow.
+   * resolves when the next part may follow. A rejection cuts the page there.
    */
   pause?: number | ((part: number) => Promise<void>);
+  /**
+   * Gets each path under the base, and its answer waits for the promise that
+   * this returns. A rejection makes the file a missing one.
+   */
+  hold?: (path: string) => Promise<unknown> | undefined;
+  /**
+   * How long a browser may keep each answer, in seconds, as GitHub Pages says
+   * 600. Without it, the server says nothing.
+   */
+  maxAge?: number;
 }>;
 
 export type SiteServer = Readonly<{
@@ -48,7 +66,7 @@ async function resolveFile(root: string, path: string): Promise<string> {
 export async function serveSite(
   root: string,
   base: string = BASE,
-  { splitPage, pause = 0 }: ServeOptions = {},
+  { splitPage, isWithoutExpect, pause = 0, hold, maxAge }: ServeOptions = {},
 ): Promise<SiteServer> {
   const requests: string[] = [];
   const server: Server = createServer((request, response) => {
@@ -64,24 +82,33 @@ export async function serveSite(
 
     void resolveFile(root, path)
       .then(async (file) => {
+        await hold?.(path);
+
         const body = await readFile(file);
         response.writeHead(200, {
           'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+          ...(maxAge !== undefined && { 'cache-control': `max-age=${maxAge}` }),
         });
 
-        if (!splitPage || extname(file) !== '.html') {
+        if ((!splitPage && !isWithoutExpect) || extname(file) !== '.html') {
           response.end(body);
           return;
         }
 
-        const html = body.toString('utf8');
+        const text = body.toString('utf8');
+        const html = isWithoutExpect
+          ? text.replace(/<link rel="expect"[^>]*>/u, '')
+          : text;
         let start = 0;
 
         // Each part as soon as it is written, so that the engine parses and
         // draws it before the next one arrives.
         response.socket?.setNoDelay(true);
 
-        for (const [part, end] of [...splitPage(html), html.length].entries()) {
+        for (const [part, end] of [
+          ...(splitPage?.(html) ?? []),
+          html.length,
+        ].entries()) {
           response.write(html.slice(start, end));
           start = end;
           // oxlint-disable-next-line no-await-in-loop -- a pause after each part
@@ -91,6 +118,13 @@ export async function serveSite(
         response.end();
       })
       .catch(async () => {
+        // The head of a page in parts says 200, and only a cut connection tells
+        // the client that the page isn't whole.
+        if (response.headersSent) {
+          response.destroy();
+          return;
+        }
+
         response
           .writeHead(404, { 'content-type': 'text/html' })
           .end(await readFile(join(root, '404.html')).catch(() => ''));
@@ -116,6 +150,8 @@ export async function serveSite(
             resolve();
           }
         });
+        // An answer that a row holds for ever keeps its connection.
+        server.closeAllConnections();
       }),
   };
 }

@@ -107,7 +107,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Anchors and layout
 
-The rich tooltip takes the same anchors as the plain tooltip: one that takes focus itself, such as a `<button>`, and the package's buttons, FABs, navigation items and search bars show it on focus. A page's own element of `display: contents`, and `mx-split-button`, show it on hover, a long press or a click only.
+The rich tooltip takes the same anchors as the plain tooltip: every focusable element of the package, and every other anchor that takes focus itself, such as a `<button>`, shows it on focus. A page's own element of `display: contents` shows it on hover, a long press or a click only.
 
 The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order`, its margins, and `position` and its insets, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
 
@@ -124,6 +124,8 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 
 - **Role:** the tooltip's popover has the role `tooltip`, and its actions keep their own roles.
 - **Description:** the tooltip sets its anchor's `ariaDescribedByElements` to the slotted subhead, then the text, so a screen reader reads them with the anchor, while the tooltip is closed too. The actions aren't in it: they are reached by Tab. An anchor with a description of the page's, an `aria-describedby` attribute or `ariaDescribedByElements`, keeps it, and the tooltip adds nothing.
+- **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
+- **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows a transient tooltip, Tab reaches its actions, and Escape closes it.
 
 ## Anatomy

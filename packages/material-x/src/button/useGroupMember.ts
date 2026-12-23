@@ -1,8 +1,11 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals } from '@ydinjs/core/element.js';
-import { switchState } from '@ydinjs/core/utils/DOM.js';
-import { Holder } from '../core/utils/Holder.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+import { Spring } from '@ydinjs/core/utils/spring.js';
+import {
+  type ChildContext,
+  useChildContext,
+} from '../core/utils/useChildContext.ts';
 import type { ButtonCore } from './ButtonCore.ts';
 
 /** The attributes whose values draw a button. */
@@ -23,8 +26,6 @@ export const GROUP_ATTRIBUTES: readonly GroupAttribute[] = [
   'value',
 ];
 
-const LOOK_ATTRIBUTES: readonly LookAttribute[] = ['color', 'size', 'shape'];
-
 /**
  * Takes a group's `value`, for a member that has one, with the group's
  * previous `value`. The first value after a member joins a group comes from
@@ -36,173 +37,151 @@ export type GroupValueCallback = (
 ) => void;
 
 /**
- * A button's membership of a button group: what the group that holds the
- * button gives it, and what the button gives that group.
- *
- * Each of `color`, `size` and `shape` has one custom state, the button's own
- * value when its attribute is set, else the group's, and none when neither is
- * set. The membership writes that state after each change of either source,
- * and only when the value that applies changes.
+ * What a button takes from the parent that holds it. A button group gives its
+ * own attributes, each `null` when the group doesn't have it. A toolbar gives
+ * only its tab stop.
  */
-export class GroupMember {
-  /** The holder of the release of the group that holds the member. */
-  readonly holder: Holder = new Holder();
+export type GroupMemberValues = Record<GroupAttribute, string | null> & {
   /**
-   * Takes the member in or out of the tab order, inside its own shadow tree,
-   * as the group's tab stop or not. Only a member that a connected group can
-   * give its tab stop has it.
+   * Whether the button is the tab stop of a connected group or a toolbar. A
+   * button that neither holds is in the tab order.
    */
-  readonly setTabStop?: ((isTabStop: boolean) => void) | undefined;
+  tabStop: boolean;
+  /** Whether the button is a connected group's first member. */
+  first: boolean;
+  /** Whether the button is a connected group's last member. */
+  last: boolean;
+  /** Whether the member before the button in a standard group is pressed. */
+  pressedBefore: boolean;
+  /** Whether the member after the button in a standard group is pressed. */
+  pressedAfter: boolean;
+};
 
-  readonly #host: ButtonCore;
-  readonly #innards: ElementInternals;
-  readonly #onGroupDisabled: (disabled: boolean) => void;
-  readonly #onGroupValue: GroupValueCallback | undefined;
-  // The group's current value of each attribute, `null` when no group gives
-  // one.
-  readonly #groupValues: Record<LookAttribute | 'value', string | null> = {
-    color: null,
-    size: null,
-    shape: null,
-    value: null,
-  };
-  // The state of each look attribute that the member wrote last.
-  readonly #states: Record<LookAttribute, string | null> = {
-    color: null,
-    size: null,
-    shape: null,
-  };
-  #press: ((pressed: boolean) => void) | undefined;
-
-  constructor(
-    host: ButtonCore,
-    onGroupDisabled: (disabled: boolean) => void,
-    onGroupValue?: GroupValueCallback,
-    setTabStop?: (isTabStop: boolean) => void,
-  ) {
-    this.#host = host;
-    this.#innards = internals(host);
-    this.#onGroupDisabled = onGroupDisabled;
-    this.#onGroupValue = onGroupValue;
-    this.setTabStop = setTabStop;
-  }
-
-  /**
-   * Takes the values of the group that joins the member, each read by `read`,
-   * and the group's `press` callback, if it gives one.
-   */
-  join(
-    read: (attr: GroupAttribute) => string | null,
-    press?: (pressed: boolean) => void,
-  ): void {
-    this.#press = press;
-
-    for (const attr of GROUP_ATTRIBUTES) {
-      this.receive(attr, read(attr));
-    }
-  }
-
-  /** Takes the group's new value of `attr`, `null` when it has none. */
-  receive(attr: GroupAttribute, value: string | null): void {
-    if (attr === 'disabled') {
-      this.#onGroupDisabled(value !== null);
-    } else if (attr === 'value') {
-      const oldValue = this.#groupValues.value;
-      this.#groupValues.value = value;
-      this.#onGroupValue?.(oldValue, value);
-    } else {
-      this.#groupValues[attr] = value;
-      this.update(attr);
-    }
-  }
-
-  /**
-   * Writes the state of `attr` from the button's own value and the group's,
-   * after a change of either.
-   */
-  update(attr: LookAttribute): void {
-    const value = this.#host[attr] ?? this.#groupValues[attr];
-    const state = this.#states[attr];
-
-    if (value !== state) {
-      switchState(this.#innards, state, value);
-      this.#states[attr] = value;
-    }
-  }
-
-  /**
-   * Drops the values, the `press` callback and the tab stop of the group that
-   * the member left. The group's `value` becomes `null` without a call of the
-   * member's callback.
-   */
-  leave(): void {
-    this.#press = undefined;
-
-    for (const attr of LOOK_ATTRIBUTES) {
-      this.#groupValues[attr] = null;
-      this.update(attr);
-    }
-
-    this.#onGroupDisabled(false);
-    this.#groupValues.value = null;
-    // A button outside a group is in the tab order, as a tab stop is.
-    this.setTabStop?.(true);
-  }
-
-  /**
-   * Gives the member's press, `true` when it starts and `false` when it ends,
-   * to the group that holds the member, if that group takes it.
-   */
-  press(pressed: boolean): void {
-    this.#press?.(pressed);
-  }
-}
+/** What a standard button group asks of its member. */
+export type GroupMemberActions = Readonly<{
+  /** Whether the button is pressed. The button reports each change. */
+  isPressed: () => boolean;
+}>;
 
 /**
- * The membership of each member of the button family, which a button group
- * finds its members by. It maps an element to its own membership.
+ * The buttons, which a button group and a toolbar find their children by. Only
+ * a switch button accepts `value`.
  *
  * @internal
  */
-export const groupMembers: WeakMap<Element, GroupMember> = new WeakMap<
-  Element,
-  GroupMember
->();
+export const groupContext: ChildContext<GroupMemberValues, GroupMemberActions> =
+  new WeakMap();
 
 /**
- * Makes `host` a possible member of a button group: everything that a group
- * does to its member. It registers the button's membership in
- * `groupMembers`, gives the membership each change of the button's own
- * `color`, `size` and `shape`, and announces the button's connections, which
- * a group reads its slot by.
+ * Makes `host` a possible member of a button group or a toolbar: everything
+ * that such a parent does to its button.
+ *
+ * Each of `color`, `size` and `shape` has one custom state, the button's own
+ * value when its attribute is set, else the group's, and none when neither is
+ * set.
+ *
+ * The presses of the button's neighbours move the `--_squeeze-before` and
+ * `--_squeeze-after` springs of `target`, the button's native element, which
+ * has a box where the host has none (`repo:RD-168` property 3).
  *
  * `onGroupDisabled` takes whether the group's `disabled` is set, and
- * `onGroupValue` the group's `value`. `setTabStop` takes the button in or out
- * of the tab order as a connected group's tab stop.
+ * `onGroupValue` the group's `value`, but not its end when the button leaves
+ * the group. `setTabStop` takes the button in or out of the tab order as the
+ * tab stop of a connected group or a toolbar.
  *
- * @returns The button's membership, whose `press` takes the button's press.
+ * @returns The function that takes the button's press, `true` when it starts
+ * and `false` when it ends.
  */
 export function useGroupMember(
   host: ButtonCore,
+  target: HTMLElement,
   onGroupDisabled: (disabled: boolean) => void,
+  setTabStop: (isTabStop: boolean) => void,
   onGroupValue?: GroupValueCallback,
-  setTabStop?: (isTabStop: boolean) => void,
-): GroupMember {
-  const member = new GroupMember(
-    host,
-    onGroupDisabled,
-    onGroupValue,
-    setTabStop,
-  );
-  groupMembers.set(host, member);
+): (pressed: boolean) => void {
+  const innards = internals(host);
+  // The group's value of each look attribute, and the state written last.
+  const given: Partial<Record<LookAttribute, string | null | undefined>> = {};
+  const states: Partial<Record<LookAttribute, string | null>> = {};
+  let isPressed = false;
+
+  const updateLook = (attr: LookAttribute) => {
+    const value = host[attr] ?? given[attr] ?? null;
+    const state = states[attr] ?? null;
+
+    if (value !== state) {
+      switchState(innards, state, value);
+      states[attr] = value;
+    }
+  };
+
+  const createLookHandler =
+    (attr: LookAttribute) => (value: string | null | undefined) => {
+      given[attr] = value;
+      updateLook(attr);
+    };
+
+  const createSqueezeHandler = (property: string) => {
+    // Most buttons never have a pressed neighbour, so the first press creates
+    // the spring.
+    let spring: Spring | undefined;
+
+    return (value: boolean | undefined, old: boolean | undefined) => {
+      if (value === undefined) {
+        // A button that left its group is at rest at once.
+        spring?.set(0);
+      } else if (value || old) {
+        spring ??= new Spring(
+          target,
+          property,
+          '--_press-stiffness',
+          '--_press-damping',
+        );
+        spring.to(value ? 1 : 0);
+      }
+    };
+  };
 
   useAttributes(host, {
-    color: () => member.update('color'),
-    size: () => member.update('size'),
-    shape: () => member.update('shape'),
+    color: () => updateLook('color'),
+    size: () => updateLook('size'),
+    shape: () => updateLook('shape'),
   });
 
-  useConnectionAnnouncement(host);
+  const notify = useChildContext(
+    host,
+    groupContext,
+    {
+      color: createLookHandler('color'),
+      size: createLookHandler('size'),
+      shape: createLookHandler('shape'),
+      disabled(value) {
+        onGroupDisabled(value != null);
+      },
+      value:
+        onGroupValue &&
+        ((value, old) => {
+          if (value !== undefined) {
+            onGroupValue(old ?? null, value);
+          }
+        }),
+      tabStop(value = true) {
+        setTabStop(value);
+      },
+      first(value = false) {
+        toggleState(innards, 'group-first', value);
+      },
+      last(value = false) {
+        toggleState(innards, 'group-last', value);
+      },
+      pressedBefore: createSqueezeHandler('--_squeeze-before'),
+      pressedAfter: createSqueezeHandler('--_squeeze-after'),
+    },
+    { isPressed: () => isPressed },
+  );
 
-  return member;
+  return (pressed) => {
+    isPressed = pressed;
+    notify();
+  };
 }

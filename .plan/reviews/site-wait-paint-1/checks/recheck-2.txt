@@ -1,0 +1,61 @@
+# The second recheck of #896, at 8746f0394, read by the reviewer on 2026-12-21 in slot c, in Playwright's
+# Chromium, Firefox and WebKit, one engine at a time. Each run of the row is a fresh build by the projects'
+# global setup, from packages/site, as:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts tests/rows/fonts.node.test.ts [-t '#895']
+# Other sessions' work shared the machine. The load average is given at the start and the end.
+# The mutations are edits of packages/site/src/layouts/Page.astro (M4, M6, M7) or of the row (M5), taken back
+# after each run.
+
+1. The row, in the order of the runs.
+
+the head, unmutated, chromium, the whole file, load 3.09 to 4.97
+  Tests  41 passed (41)
+M4, the logo's two SVGs replaced by text, chromium, -t '#895', load 4.97 to 4.75
+  Tests  1 passed | 40 skipped (41)
+M4, the logo's two SVGs replaced by text, firefox, -t '#895', load 4.75 to 10.58
+  Tests  1 passed | 40 skipped (41)
+M4, the logo's two SVGs replaced by text, webkit, -t '#895', load 10.58 to 7.96
+  AssertionError: expected null not to be null
+  Tests  1 failed | 40 skipped (41)
+M5, the row's cut after </main>, chromium, -t '#895', load 7.96 to 5.91
+  AssertionError: wait end 168 ms, paint 2221 ms, rest 2171 ms: expected 1797875769191.6 to be less than 1797875769142
+  Tests  1 failed | 40 skipped (41)
+M5, the row's cut after </main>, firefox, -t '#895', load 5.91 to 5.48
+  Tests  1 passed | 40 skipped (41)
+M5, the row's cut after </main>, webkit, -t '#895', load 5.48 to 4.89
+  AssertionError: wait end 505 ms, paint 2514 ms, rest 2510 ms: expected 1797876054814 to be less than 1797876054810
+  Tests  1 failed | 40 skipped (41)
+M6, the name's SVG alone replaced by text, webkit, -t '#895', load 4.89 to 18.10
+  AssertionError: wait end 382 ms, paint 2400 ms, rest 2384 ms: expected 1797876324594 to be less than 1797876324578
+  Tests  1 failed | 40 skipped (41)
+M7, the mark's SVG alone removed, webkit, -t '#895', load 18.10 to 7.51
+  Tests  1 passed | 40 skipped (41)
+M6, the name's SVG alone replaced by text, webkit, -t '#895', load 6.51 to 4.77
+  AssertionError: wait end 473 ms, paint 2491 ms, rest 2478 ms: expected 1797876606151 to be less than 1797876606138
+  Tests  1 failed | 40 skipped (41)
+M7, the mark's SVG alone removed, webkit, -t '#895', load 4.51 to 5.07
+  Tests  1 passed | 40 skipped (41)
+M4, the logo's two SVGs replaced by text, webkit, -t '#895', load 4.53 to 7.35
+  AssertionError: expected null not to be null
+  Tests  1 failed | 40 skipped (41)
+the head, unmutated, webkit, -t '#895', load 5.95 to 5.66
+  Tests  1 passed | 40 skipped (41)
+
+2. The ruling's probe, .plan/site-wait-paint-1/probes/cut-probe.ts.txt, in WebKit on Home, on the build of
+the run of the row just before it: node cut-probe.ts <dist> webkit 5 1 footer link
+
+M6, the name's SVG alone replaced by text, load 4.77
+  webkit / 1280px footer link: 0 of 5 paint before the rest; wait end 229..240..299, paint - wait end 2015..2028..2031, rest - wait end 2002..2003..2003; footer read at the wait's end 5, paint after the wait's end 5
+M7, the mark's SVG alone removed, load 5.07
+  webkit / 1280px footer link: 5 of 5 paint before the rest; wait end 187..192..298, paint - wait end 12..99..124, rest - wait end 2002..2003..2004; footer read at the wait's end 5, paint after the wait's end 5
+M4, the logo's two SVGs replaced by text, load 7.35
+  webkit / 1280px footer link: 5 without a reading, 5 of them with no paint 15 s after DOMContentLoaded; 0 of 0 paint before the rest; wait end undefined..undefined..undefined, paint - wait end undefined..undefined..undefined, rest - wait end undefined..undefined..undefined; footer read at the wait's end 0, paint after the wait's end 0
+the head, unmutated, load 5.66
+  webkit / 1280px footer link: 5 of 5 paint before the rest; wait end 257..281..735, paint - wait end 46..152..184, rest - wait end 2002..2003..2005; footer read at the wait's end 5, paint after the wait's end 5
+
+3. verify, run 50859464485 (pull_request), success. Its three engine jobs checked out 18a36636, the merge of
+8746f0394 into 2174350cd, which is main's head at the recheck.
+
+  chromium, job 156977730396: tests/rows/fonts.node.test.ts (41 tests); 393 files passed
+  firefox, job 156977731236: tests/rows/fonts.node.test.ts (41 tests); 280 files passed, 3 skipped
+  webkit, job 156977730400: tests/rows/fonts.node.test.ts (41 tests | 1 skipped); 279 files passed, 4 skipped

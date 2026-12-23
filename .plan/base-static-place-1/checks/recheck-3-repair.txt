@@ -1,0 +1,564 @@
+# The repair of the third recheck's finding, one rule for a build's position. Slot n, 2026-12-22, Node v26.13.1.
+
+# 1. The rows, of 370 in vite-traits-plugin and 280 in macros, whose suite reads the built plugin, built for each line
+# here. Each mutation is of the repaired source, alone, with the rows that fail. They replace m10 to m33 of
+# recheck-2-repair.txt. The 12 of recheck-repair.txt that are of other code weren't run again.
+the repair | vite-traits-plugin 0 of 370 | macros 0 of 280
+m10 a build's place without the host's map | vite-traits-plugin 34 of 370 | macros 16 of 280
+m11 a build's diagnostic without the line and column | vite-traits-plugin 19 of 370 | macros 16 of 280
+m12 a build's diagnostic without the frame | vite-traits-plugin 16 of 370 | macros 16 of 280
+m13 a build's offset in the flattener's text | vite-traits-plugin 7 of 370 | macros 0 of 280
+m14 the text's own place when a build's map has nothing | vite-traits-plugin 1 of 370 | macros 0 of 280
+m15 the dev server given the place as in a build | vite-traits-plugin 15 of 370 | macros 4 of 280
+m17 a build's place in another source put at the module | vite-traits-plugin 2 of 370 | macros 0 of 280
+m19 the first source's text for the module | vite-traits-plugin 3 of 370 | macros 0 of 280
+m22 null taken as a text | vite-traits-plugin 2 of 370 | macros 0 of 280
+m23 the list of texts taken as always there | vite-traits-plugin 2 of 370 | macros 0 of 280
+m24 the line taken as always in the text | vite-traits-plugin 2 of 370 | macros 0 of 280
+m25 the column taken as always in the line | vite-traits-plugin 2 of 370 | macros 0 of 280
+m27 the source's name compared with its query | vite-traits-plugin 1 of 370 | macros 0 of 280
+m34 the source's name made a path before the comparison (reviewer-10) | vite-traits-plugin 1 of 370 | macros 0 of 280
+plugin.ts of e7b27a307 | vite-traits-plugin 7 of 370 | macros 0 of 280
+
+# 2. Random maps, each result against the plugin of 6a73c437c, which reads no map. No report is lost.
+## probes/map-random.ts.txt, 2500 for the error and 2500 for the warning, seed 23
+{
+  'error: reported': 2384,
+  'warning: reported': 2381,
+  'warning: the host refuses the map, at the other commit too': 119,
+  'error: the host refuses the map, at the other commit too': 116
+}
+## the third recheck's probes/recheck-3-random.ts.txt, 1500 for each, seed 59
+{
+  'error, vite: reported': 486,
+  'warning, rolldown: reported': 966,
+  'warning, rolldown: the output is the same': 966,
+  'error, rolldown: reported': 958,
+  'warning, rolldown: the host refuses the map, with the same message': 41,
+  'warning, vite: the host refuses the map, with the same message': 271,
+  'warning, vite: reported': 222,
+  'warning, vite: the output is the same': 222,
+  'error, rolldown: the host refuses the map, with the same message': 46,
+  'error, vite: the host refuses the map, with the same message': 10
+}
+
+# 3. The module's id, by the third recheck's probes/recheck-3-ids.ts.txt, with no other plugin that changes the module
+## a file on the disk
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/consumer.ts:8:6, frame
+## a file whose directory has a space, # and %
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/a #b%20c/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/a #b%20c/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/a #b%20c/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/a #b%20c/consumer.ts:8:6, frame
+## a file whose name is not ASCII
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | <dir>/où.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | <dir>/où.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | <dir>/où.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | <dir>/où.ts:8:6, frame
+## virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual:consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual:consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual:consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual:consumer.ts:8:6, frame
+## virtual:My Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual:My Consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual:My Consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual:My Consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual:My Consumer.ts:8:6, frame
+## \0virtual:consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | \0virtual:consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | \0virtual:consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | \0virtual:consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | \0virtual:consumer.ts:8:6, frame
+## \0consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | \0consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | \0consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | \0consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | \0consumer.ts:8:6, frame
+## consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | consumer.ts:8:6, frame
+## virtual/consumer.ts, a bare id
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | virtual/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | virtual/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | virtual/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | virtual/consumer.ts:8:6, frame
+## /virtual/../consumer.ts, not normalised
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | /virtual/../consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | /virtual/../consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | /virtual/../consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | /virtual/../consumer.ts:8:6, frame
+## https://x.y/Consumer.ts
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | https://x.y/Consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | https://x.y/Consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | https://x.y/Consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | https://x.y/Consumer.ts:8:6, frame
+## file: URL
+  error, rolldown: failed; trait-flattener (static-kind): Base.names … | file://<dir>/consumer.ts:8:2, frame
+  error, vite build: failed; trait-flattener (static-kind): Base.names … | file://<dir>/consumer.ts:8:2, frame
+  warning, rolldown: succeeded; trait-flattener (trait-member-conflict): … | file://<dir>/consumer.ts:8:6, frame
+  warning, vite build: succeeded; trait-flattener (trait-member-conflict): … | file://<dir>/consumer.ts:8:6, frame
+
+# 4. A map whose only source is another file, by the second recheck's probes/recheck-2-one-source.ts.txt
+## transform, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## transform, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## transform, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:104:2, frame "104 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## transform, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+
+# 5. The built files of @ydinjs/core (93) and @ydinjs/material-x (655), built with the plugin of 6a73c437c and with the
+# repair, compared by sha256sum: no differences.
+
+# 6. The size of the plugin's source, packages/vite-traits-plugin/src, against 6a73c437c, by git diff --numstat and wc
+at e7b27a307: 35 lines and 1825 bytes more
+the repair: 170 lines added and 178 removed, so 8 lines fewer, and 231 bytes more
+
+# 7. The forms of a map, by probes/map-forms.ts.txt, which has one form more than in map-forms.txt: the module by its
+# name in its directory. On the dev server, every line is the same with the plugin of e7b27a307.
+## The new form with the plugin of e7b27a307
+## V  two sources, the module by its name in its directory
+  transform, host map: sources ["other.tpl","consumer.ts"], texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 303, consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 303, consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## Every form with the repair
+## V  no other plugin
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 836
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+## V  one source, its text null
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2167
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/consumer.ts"], texts undefined, mappings 2167
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, its name null
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2167
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources [""], texts undefined, mappings 2167
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, its name null, with its text
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2167
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources [""], texts [431], mappings 2167
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, a segment per line
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 59
+  transform, error, rolldown: FAILED REPORT | pos 288, <dir>/consumer.ts:8:0, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:0, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 365, <dir>/consumer.ts:8:0, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 59
+  load, error, rolldown: FAILED REPORT | pos 288, <dir>/consumer.ts:8:0, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:0, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 365, <dir>/consumer.ts:8:0, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## V  one source, only the first line mapped
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 4
+  transform, error, rolldown: FAILED REPORT | pos 0, <dir>/consumer.ts:1:0, "1 | import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 0, <dir>/consumer.ts:1:0, "1 | import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 4
+  load, error, rolldown: FAILED REPORT | pos 0, <dir>/consumer.ts:1:0, "1 | import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';"
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 0, <dir>/consumer.ts:1:0, "1 | import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';"
+  load, warning, dev server: succeeded; warned 1
+## V  one source, segments with no source
+  transform, host map: sources [], texts undefined, mappings 23
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 23
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  no source, no mappings
+  transform, host map: sources [], texts undefined, mappings 0
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources [], texts undefined, mappings 0
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, another file with no text, 100 lines down
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2168
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:108:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl"], texts undefined, mappings 2168
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:108:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, another file with no text, 2 lines down
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2167
+  transform, error, rolldown: FAILED REPORT | pos 341, <dir>/consumer.ts:10:2, "10 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:10:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl"], texts undefined, mappings 2167
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:10:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, another file with no text, 100 columns right
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2168
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:8:102, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl"], texts undefined, mappings 2168
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:8:102, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, another file with its text, 100 lines down
+  transform, host map: sources ["<dir>/consumer.ts"], texts [731], mappings 2168
+  transform, error, rolldown: FAILED REPORT | pos 590, <dir>/consumer.ts:108:2, "108 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:108:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 671, <dir>/consumer.ts:108:6, "108 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl"], texts [731], mappings 2168
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/other.tpl:108:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  one source, sections
+  transform, host map: sources [], texts undefined, mappings 0
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+  load, host map: sources [], texts undefined, mappings 0
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+## V  two sources, both texts
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the text of the module null
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,null], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,null], mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the texts shorter than the sources
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6], mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, no texts
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts undefined, mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, both texts null
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts undefined, mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the name of the module null
+  transform, host map: sources ["<dir>/other.tpl",""], texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:9:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, error, rolldown: FAILED The "paths[2]" argument must be of type string. Received null | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:9:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: FAILED The "paths[2]" argument must be of type string. Received null | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the module by its name in its directory
+  transform, host map: sources ["other.tpl","consumer.ts"], texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 303, consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the module as a file: URL
+  transform, host map: sources ["<dir>/other.tpl","file://<dir>/consumer.ts"], texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, file://<dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/file:<dir>/consumer.ts"], texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, file://<dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the names under a sourceRoot
+  transform, host map: sources ["other.tpl","consumer.ts"], root <dir>, texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], root <dir>, texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the names under a sourceRoot of another directory
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], root .., texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, ../<dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], root .., texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 303, ../<dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, the module with a query
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts?x"], texts [6,431], mappings 2172
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts?x:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts?x"], texts [6,431], mappings 2172
+  load, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts?x:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, a place in the other as a file: URL
+  transform, host map: sources ["file://<dir>/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2174
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, file://<dir>/other.tpl:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/file:<dir>/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2174
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, file://<dir>/other.tpl:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, a place in the other as a webpack: URL
+  transform, host map: sources ["webpack:///./other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2174
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, webpack:///other.tpl:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/webpack:/other.tpl","<dir>/consumer.ts"], texts [6,431], mappings 2174
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, webpack:///other.tpl:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, a place in the other under a sourceRoot
+  transform, host map: sources ["other.tpl","../consumer.ts"], root <dir>/sub, texts [6,431], mappings 2174
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/sub/other.tpl:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/sub/other.tpl","<dir>/consumer.ts"], root <dir>/sub, texts [6,431], mappings 2174
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/sub/other.tpl:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## V  two sources, a place in the other with a query
+  transform, host map: sources ["<dir>/other.tpl?raw","<dir>/consumer.ts"], texts [6,431], mappings 2174
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/other.tpl?raw:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl?raw","<dir>/consumer.ts"], texts [6,431], mappings 2174
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/other.tpl?raw:108:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  one source, a text that is too short
+  transform, host map: sources ["<dir>/consumer.ts"], texts [1], mappings 2167
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/consumer.ts"], texts [1], mappings 2167
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  one source, a text that is empty
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2167
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/consumer.ts"], texts [0], mappings 2167
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  two sources, a text of the module that is too short
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,1], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,1], mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  two sources, a text of the module with short lines
+  transform, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,50], mappings 2172
+  transform, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, host map: sources ["<dir>/other.tpl","<dir>/consumer.ts"], texts [6,50], mappings 2172
+  load, error, rolldown: FAILED REPORT | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 303, <dir>/consumer.ts:8:2, "9  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: succeeded; warned REPORT | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  a source index past the sources
+  transform, error, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, warning, dev server: FAILED Cannot read properties of undefined (reading 'map') | no pos, no loc, no frame; warned 1
+  load, error, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, warning, dev server: FAILED Cannot read properties of undefined (reading 'map') | no pos, no loc, no frame; warned 1
+## X  a negative line
+  transform, error, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:-42:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, error, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:-42:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  a negative column
+  transform, error, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:-48, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, error, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:-48, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  mappings that are no VLQ
+  transform, error, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, error, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  mappings cut in a segment
+  transform, error, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  transform, warning, rolldown: FAILED [before] plugin `before` threw an error | no pos, no loc, no frame
+  transform, warning, dev server: succeeded; warned 1
+  load, error, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, error, dev server: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8  |    static readonly names: readonly ['a'] = ['a'];"
+  load, warning, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, warning, dev server: succeeded; warned 1
+## X  no sources member
+  transform, host map: sources ["<dir>/consumer.ts"], texts [431], mappings 2167
+  transform, error, rolldown: FAILED REPORT | pos 290, <dir>/consumer.ts:8:2, "8 |   static readonly names: readonly ['a'] = ['a'];"
+  transform, error, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+  transform, warning, rolldown: succeeded; warned REPORT | pos 371, <dir>/consumer.ts:8:6, "8 | const B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);"
+  transform, warning, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+  load, error, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, error, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+  load, warning, rolldown: FAILED [UNLOADABLE_DEPENDENCY] Could not load <dir>/consumer.ts - plugin `before` threw an error. | no pos, no loc, no frame
+  load, warning, dev server: FAILED Cannot read properties of undefined (reading 'length') | no pos, no loc, no frame
+## X  a map that is no JSON
+  transform, error, rolldown: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  transform, error, dev server: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  transform, warning, rolldown: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  transform, warning, dev server: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  load, error, rolldown: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  load, error, dev server: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  load, warning, rolldown: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame
+  load, warning, dev server: FAILED Unexpected token 'o', "no map" is not valid JSON | no pos, no loc, no frame

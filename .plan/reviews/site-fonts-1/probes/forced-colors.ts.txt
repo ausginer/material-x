@@ -1,0 +1,34 @@
+// The review's look at the wait's indicator in forced colours (#804, witness of RD-183 property 7), in the
+// engine's emulation: / with the text fonts and the scripts held, light and dark, at 0.6 s, before the
+// upgrade, and once the scripts have come, after it. Writes a 160px square around the middle of the window.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <out dir>
+const W = process.cwd();
+const { setTimeout: sleep } = await import('node:timers/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage } = await import(W + '/tests/support/site.ts');
+const OUT = process.argv[2];
+const browser = await launchBrowser();
+for (const scheme of ['light', 'dark']) {
+  const scripts = Promise.withResolvers();
+  const server = await serveSite(DIST, undefined, {
+    hold: (file) => /\/roboto(?:-flex|-mono)?-latin\.[^/]+\.woff2$/u.test(file) ? new Promise(() => {}) : file.endsWith('.js') ? scripts.promise : undefined,
+  });
+  const page = await openPage(browser, { viewport: { width: 400, height: 400 }, forcedColors: 'active', colorScheme: scheme });
+  try {
+    await page.goto(server.url, { waitUntil: 'commit' });
+    await sleep(600);
+    const clip = { x: 120, y: 120, width: 160, height: 160 };
+    const before = await page.evaluate(() => { const e = document.querySelector('mx-loading-indicator.page-loader'); return { defined: e.matches(':defined'), forced: matchMedia('(forced-colors: active)').matches, display: getComputedStyle(e).display, waiting: document.documentElement.dataset.fonts }; });
+    await page.screenshot({ path: OUT + '/forced-' + scheme + '-' + ENGINE + '-before.png', clip, animations: 'allow' });
+    scripts.resolve(null);
+    await page.waitForFunction(() => document.querySelector('mx-loading-indicator.page-loader').matches(':defined'), undefined, { timeout: 3000 }).catch(() => {});
+    await sleep(300);
+    const after = await page.evaluate(() => { const e = document.querySelector('mx-loading-indicator.page-loader'); return { defined: e.matches(':defined'), waiting: document.documentElement.dataset.fonts }; });
+    await page.screenshot({ path: OUT + '/forced-' + scheme + '-' + ENGINE + '-after.png', clip, animations: 'allow' });
+    console.log(ENGINE, scheme, JSON.stringify({ before, after }));
+  } finally {
+    await page.context().close();
+    await server.close();
+  }
+}
+await browser.close();

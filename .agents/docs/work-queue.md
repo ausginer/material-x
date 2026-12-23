@@ -143,8 +143,7 @@ After a restart, the coordinator rebuilds its working summary from the queue and
 gh project list --owner ausginer                     # the Work queue project's number
 gh project item-list <number> --owner ausginer --limit 1000 --format json
 gh issue list --state open --limit 1000 --json number,title,labels
-gh pr list --state open --json number,title,headRefName,baseRefName
-git worktree list                                     # each slot's branch
+.scripts/coordinator.sh status                        # the open pull requests, and each slot's branch
 ```
 
 For each slot, read its branch's latest handoff or plan under `.plan/` or `packages/*/.plan/`.

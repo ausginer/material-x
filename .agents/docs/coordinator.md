@@ -50,48 +50,86 @@ Ask the owner about goals, scope, priorities and product tradeoffs. Route techni
 
 Keep durable results in their owning repository records, using qualified addresses such as `drag:DRD-13` or `repo:RD-1`. Do not create another decision ledger or import another project's identifier scheme. The work queue is not one: it holds what is next and whom it waits on, never a decision or a reason. Stop at an owner decision, a lack-of-progress checkpoint or the authorized completion boundary. Starting another phase and releasing each require authorization. A merge is armed as [Arm a pull request](#arm-a-pull-request) says, or is the owner's.
 
+## The owner's questions
+
+**`owner-stack.md`, in the main checkout's root, lists what waits for the owner's answer or act.** It is in the owner's language, and git ignores it there. Each question is a section `## <id> — <title>` that he can answer without reading anything else first. The owner edits the file by hand. The coordinator adds a question before asking it or waiting for the answer, and removes it once it is answered. A Claude coordinator changes the file only with `.scripts/coordinator.sh edit` (`repo:RD-214`).
+
+## Follow the pull requests
+
+**`.scripts/coordinator.sh wait` is how you follow every pull request** (`repo:RD-214`). It covers all of the repository's pull requests, so it takes no list of them, and it ends with a report of what changed. `.scripts/coordinator.sh status` reads the present state. Each event asks for this:
+
+- **`opened`:** nothing by itself, except for a baselines proposal, which owes an [inspection](#route-one-bounded-task).
+- **`head`:** nothing by itself.
+- **`verify`:** passed, continue with the unit's next step or arm it. Failed, route it to the implementer.
+- **`conflict`:** merge `main` into the branch, or route the resolution, as [Around an armed pull request](#arm-a-pull-request) says.
+- **`dequeued`:** the pull request is open and unarmed, unless `queued` says that it is in the queue again. Read the reason and the failed jobs, and arm it again or route the failure.
+- **`merged`:** it goes in the merge digest, and what waited for it can go on.
+- **`closed`:** find out why when you didn't expect it, and what the unit still owes.
+
+An auto-merge that someone switches off is no event. `status` shows it.
+
 ## Arm a pull request
 
-**You alone arm a pull request, and only one whose base is `main`** (`repo:RD-96`). To arm is to run `gh pr merge --auto <number>`. `main` requires a merge queue, so `gh` enqueues the pull request once its required checks pass, and the queue lands it by its own merge method, squash. If the owner removes the queue and the fallback of `repo:RD-96` property 12 applies, the command is `gh pr merge --auto --squash <number>`. No other role arms, enqueues or merges a pull request. Never merge directly, never pass `--admin`, and never arm a pull request whose base is another branch, such as the upper pull request of a stack or a baselines proposal.
+**You alone arm a pull request, and only one whose base is `main`** (`repo:RD-96`). To arm is to run [`.scripts/coordinator.sh arm`](#arm-with-the-command), which runs `gh pr merge --auto <number>`. `main` requires a merge queue, so `gh` enqueues the pull request once its required checks pass, and the queue lands it by its own merge method, squash. If the owner removes the queue and the fallback of `repo:RD-96` property 12 applies, the command is `gh pr merge --auto --squash <number>`. No other role arms, enqueues or merges a pull request. Never merge directly, never pass `--admin`, and never arm a pull request whose base is another branch, such as the upper pull request of a stack or a baselines proposal.
 
 **Arm a pull request when every condition holds:**
 
 1. it isn't a draft;
-2. the unit's feature proof, or its last recheck, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict;
+2. the unit's feature proof, or its last recheck, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict or changes [only records](#a-pull-request-that-changes-only-records). A pull request that changes only records needs no review;
 3. `verify` passed on the head;
 4. no question of the owner's is open on the unit, and the owner has had your [architect summary](#explain-architectural-decisions-before-implementation) of the unit, when the unit had an architect report. Having written it to him is enough: don't wait for an answer, also when the change is visible to users;
 5. it isn't owner-reserved;
-6. when its unit uses `record-baselines`, no pull request whose base is the unit's branch is open, and no run of `baselines.yml` for the branch is queued or in progress;
+6. no pull request from a `baselines/*` branch into the unit's branch is open, and no run of `baselines.yml` for the branch is queued or in progress;
 7. no release freeze is in force.
 
 **Owner-reserved pull requests.** The owner merges these, and you never arm or enqueue one:
 
 1. a baselines proposal, a pull request whose head is `baselines/*` (`repo:RD-13`, `repo:RD-77`);
-2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, `.scripts/clear-session.sh`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
+2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, `.scripts/clear-session.sh`, a file whose path starts with `.scripts/coordinator`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
 3. a pull request that changes anything under `.github/`, or `.npmrc`;
 4. a release pull request, one that changes the `version` of a package's `package.json` or a package's `CHANGELOG.md`;
 5. a pull request with the label `hold`.
 
-Decide 2 to 4 from what is pushed, as `repo:RD-77` property 5 decides `.github/`. Run this, with the pull request's head branch, in Bash, from whatever checkout you work in:
-
-```sh
-git fetch origin main <head> &&
-  paths="$(git diff --name-only origin/main...origin/<head>)" &&
-  versions="$(git diff origin/main...origin/<head> -- 'packages/*/package.json')" &&
-  ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/(cl|clear-session)\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
-  ! grep -qE '^[-+][[:space:]]*"version":' <<< "$versions"
-```
-
-It exits 0 only when the fetch and both diffs succeed and no reserved path or version change is in the pull request. Any other exit makes the pull request owner-reserved, a failed fetch or diff included.
+The command decides 2 to 4 from what is pushed, as `repo:RD-77` property 5 decides `.github/`.
 
 **`hold` is the owner's label.** The owner adds and removes it, and you add it only when the owner tells you to in chat. It is a coordination signal, and GitHub doesn't enforce it. Disarm a pull request that has it with `gh pr merge --disable-auto <number>`. A pull request that the queue already holds is removed with the queue's _Remove from queue_ on GitHub, because `gh` can't remove one.
 
 **Around an armed pull request:**
 
-- **The audit comment.** When you arm a pull request, comment on it with the head _A_, the review that accepted it, by path or link, and the `verify` run on the head. End the comment with `— COORDINATOR`.
+- **The audit comment.** The command writes it. When you arm a pull request by hand, comment on it yourself with the head _A_, the review that accepted it, by path or link, and the `verify` run on the head. For a pull request that changes only records, give the head and the `verify` run, and say that it changes only records, in place of the review. End the comment with `— COORDINATOR`.
 - **Nothing is routed to an armed branch.** Disarm the pull request before you route a task that pushes to its branch, and when a question of the owner's opens on the unit.
-- **Bringing `main` into a branch and retargeting a stack stay yours.** Merge `main` into a branch only when no session has an open task on that branch. A merge without a conflict keeps the acceptance. When the merge conflicts, disarm the pull request, and route the resolution to the implementer and then to a recheck.
+- **Bringing `main` into a branch and retargeting a stack stay yours.** Merge `main` into a branch only when no session has an open task on that branch. A merge without a conflict keeps the acceptance. When the merge conflicts, disarm the pull request, and route the resolution to the implementer and then to a recheck. When the pull request changes only records, route it to the role that wrote them, with no recheck.
 - **The merge digest.** Your next message to the owner lists each pull request that merged since the last digest, with its commit on `main`.
 - **A merged mistake is undone by a revert pull request,** never by a push to `main` or a rewrite. You may arm a revert without a review, once `verify` passes on it, when its diff is exactly `git revert` of one squash commit that you armed yourself. Every other revert meets the conditions above.
 
 **A release freezes arming.** From the owner's word that a release starts until his word that the release run has started, arm nothing, and disarm each armed pull request that the queue doesn't hold yet. The owner merges the release pull request once the queue is empty, so `main` stays at its merge commit until the tag's run starts (`repo:RD-27`, [releasing.md](releasing.md#one-release)).
+
+### Arm with the command
+
+**`.scripts/coordinator.sh arm` checks conditions 1, 2, 3, 5 and 6, arms the head that it checked, and writes the audit comment** (`repo:RD-214`). It takes many pull requests in one call, and arms them in the order given:
+
+```js
+const c = '/workspaces/material-x/.scripts/coordinator.sh';
+const armed = JSON.parse(
+  (
+    await $`${c} arm ${JSON.stringify([
+      { pr: 919, records: true },
+      { pr: 908, accepted, review },
+    ])}`.nothrow()
+  ).stdout,
+);
+```
+
+- **`accepted`** is the head _A_ as a full SHA, and **`review`** is the sentence of the audit comment that names the review, by path or link.
+- **`records: true`** is for a pull request that changes [only records](#a-pull-request-that-changes-only-records).
+- **These stay yours, before the call:** that the review accepted _A_ with no blocking finding, and conditions 4 and 7.
+- **A refusal exits 1 with the same JSON,** so call it with `.nothrow()`. `refused` names every condition that isn't met, and what the command can't read is one of them. A pull request that is refused doesn't hold the others. Exit 64 means that the form of the call is wrong: nothing was armed, and there is no JSON.
+- **`comment: null`** means that the pull request is armed without its audit comment: write the comment yourself.
+
+**Two cases stay by hand,** with `gh pr merge --auto <number>` and an audit comment that you write: a revert of your own squash commit, as [above](#arm-a-pull-request), and a pull request that the owner tells you to arm without a review.
+
+### A pull request that changes only records
+
+**A pull request whose every changed path is in the repository's `.plan/` or in a package's `.plan/` needs no review before you arm it** (`repo:RD-215`). It doesn't matter what the files are: evidence, a plan, a review or a decision. Condition 2 doesn't apply to it, and the other conditions do. So an open question of the owner's holds a pull request with a decision, and so does an architect summary that you haven't written yet.
+
+Give it to [the command](#arm-with-the-command) with `records: true`. The command refuses it, and names the paths, when one changed path is anything else. A moved file counts at both of its paths, so a source file moved into `.plan/` is a change of source. The label `hold` still reserves the pull request. After a refusal for its paths, the pull request needs its review.

@@ -1,0 +1,46 @@
+# A candidate repair of #884's feature proof, reviewer-1, read and not committed: it needs a decision (the report's
+# "reviewer-1: stopped for the architect"). 2026-12-20, Chromium, Firefox and WebKit, a build of 0fd5ca6d1 (head
+# 1189e692f) with section-bar.ts's show() given the lines below after its toggle of `selected`. The probe is the
+# feature proof's .plan/reviews/site-owner-findings-1/probes/tabs-probe.ts.txt, mode `drawn`, without its
+# screenshot: on Buttons, each frame's shown section against the tab whose indicator is visible.
+#
+# The lines:
+#         tab.toggleAttribute('selected', isCurrent);
+#         // Before the upgrade, a host with the build's declarative root draws
+#         // its selection from the snapshot's marker. The build's own load has no
+#         // root, so the serialized page is unchanged.
+#         if (tab.shadowRoot && !tab.matches(':defined')) {
+#           const before = tab.getAttribute('data-snapshot-state');
+#           const states = new Set(before?.split(' ').filter(Boolean));
+#           if (isCurrent) { states.add('selected'); } else { states.delete('selected'); }
+#           const after = [...states].join(' ');
+#           if (after !== (before ?? '')) {
+#             if (after) { tab.setAttribute('data-snapshot-state', after); } else { tab.removeAttribute('data-snapshot-state'); }
+#           }
+#         }
+#
+# The first attempt wrote the marker without the shadowRoot condition. The build's snapshot then failed every
+# component page: "added data-snapshot-state" and "mx-link-tab already has data-snapshot-state" (repo:RD-143
+# property 2, a page that a script changed fails the build).
+#
+# Without the lines, the feature proof read Playground drawn in 47 to 53 frames held or refused, and in 5 (Chromium)
+# or 2 (Firefox, WebKit) on a served load of #tokens.
+drawn held load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 51 frames with another tab drawn 0 []
+drawn held press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 101 frames with another tab drawn 0 []
+drawn refused load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 52 frames with another tab drawn 0 []
+drawn refused press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 101 frames with another tab drawn 0 []
+drawn served load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 50 frames with another tab drawn 0 []
+drawn served press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 99 frames with another tab drawn 0 []
+done chromium drawndrawn held load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 52 frames with another tab drawn 0 []
+drawn held press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 100 frames with another tab drawn 0 []
+drawn refused load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 49 frames with another tab drawn 0 []
+drawn refused press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 104 frames with another tab drawn 0 []
+drawn served load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 52 frames with another tab drawn 0 []
+drawn served press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 102 frames with another tab drawn 0 []
+done firefox drawndrawn held load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 49 frames with another tab drawn 0 []
+drawn held press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 98 frames with another tab drawn 0 []
+drawn refused load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 49 frames with another tab drawn 0 []
+drawn refused press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":false} frames 99 frames with another tab drawn 0 []
+drawn served load #tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 44 frames with another tab drawn 0 []
+drawn served press Tokens {"shown":"tokens","current":"#tokens","drawn":"#tokens","upgraded":true} frames 98 frames with another tab drawn 0 []
+done webkit drawn

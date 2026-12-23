@@ -1,0 +1,44 @@
+material-x and core built fresh at cd8ac593c and at 207d8616b with
+  nx run @ydinjs/material-x:build --skipNxCache
+and compared with ../probes/unit-2-compare.mjs.txt, on 2026-12-22.
+The 26 .tpl.html.js under "MORE" differ in one line each, the comment
+"// src/<name>.tpl.html<query>" that rolldown writes; diff gives 2 lines per file
+and no other. No entry's .js or .d.ts differs.
+
+files 657 657 only base [] only head []
+map: sourcesContent+mappings 29 
+.js MORE 26 [
+  'button/button.tpl.html.js',
+  'button/icon-button.tpl.html.js',
+  'button/link-button.tpl.html.js',
+  'button/link-icon-button.tpl.html.js',
+  'button/switch-button.tpl.html.js',
+  'button/switch-icon-button.tpl.html.js',
+  'card/button-card.tpl.html.js',
+  'card/link-card.tpl.html.js',
+  'checkbox/checkbox.tpl.html.js',
+  'chip/chip.tpl.html.js',
+  'chip/filter-chip.tpl.html.js',
+  'chip/input-chip.tpl.html.js',
+  'fab/fab.tpl.html.js',
+  'fab/link-fab.tpl.html.js',
+  'list/list-button-item.tpl.html.js',
+  'list/list-link-item.tpl.html.js',
+  'list/sortable-list.tpl.html.js',
+  'navigation/navigation-item.tpl.html.js',
+  'radio/radio.tpl.html.js',
+  'search/search-bar.tpl.html.js',
+  'select/select.tpl.html.js',
+  'switch/switch.tpl.html.js',
+  'tabs/link-tab.tpl.html.js',
+  'tabs/tab.tpl.html.js',
+  'text-field/multiline-text-field.tpl.html.js',
+  'text-field/text-field.tpl.html.js'
+]
+map: sourcesContent 1 [ 'navigation/navigation-item.tpl.html.js.map' ]
+entries 58
+
+## core
+files 98 95 only base [ 'parts.d.ts', 'parts.js', 'parts.js.map' ] only head []
+.json MORE 1 [ 'files.json' ]
+entries 31

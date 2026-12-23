@@ -1,0 +1,60 @@
+import { expect, it, onTestFinished } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { keysToEndOf } from './support/frame-page.ts';
+
+const VALUE = 'Ada';
+
+/** Each caret and selection of the value, in both directions. */
+const RANGES = [0, 1, 2, 3].flatMap((start) =>
+  [0, 1, 2, 3]
+    .filter((end) => end >= start)
+    .flatMap((end) =>
+      (['forward', 'backward'] as const).map(
+        (direction) => [start, end, direction] as const,
+      ),
+    ),
+);
+
+function create(tag: 'input' | 'textarea'): HTMLInputElement {
+  const field = document.createElement(tag) as HTMLInputElement;
+  field.setAttribute('value', VALUE);
+  if (tag === 'textarea') {
+    field.textContent = VALUE;
+  }
+  document.body.append(field);
+  onTestFinished(() => {
+    field.remove();
+  });
+
+  return field;
+}
+
+it.each(['input', 'textarea'] as const)(
+  'probe: %s, from the first focus by script',
+  async (tag) => {
+    const field = create(tag);
+    field.focus();
+    console.log(
+      'PROBE',
+      tag,
+      'first focus',
+      JSON.stringify([field.selectionStart, field.selectionEnd]),
+    );
+    await userEvent.keyboard(`${keysToEndOf(VALUE)}bc`);
+    expect(field.value).toBe('Adabc');
+  },
+);
+
+it.each(
+  (['input', 'textarea'] as const).flatMap((tag) =>
+    RANGES.map((range) => [tag, ...range] as const),
+  ),
+)('probe: %s, from %i to %i %s', async (tag, start, end, direction) => {
+  const field = create(tag);
+  field.focus();
+  field.setSelectionRange(start, end, direction);
+  await userEvent.keyboard(keysToEndOf(VALUE));
+  const caret = [field.selectionStart, field.selectionEnd];
+  await userEvent.keyboard('bc');
+  expect([caret, field.value]).toEqual([[3, 3], 'Adabc']);
+});

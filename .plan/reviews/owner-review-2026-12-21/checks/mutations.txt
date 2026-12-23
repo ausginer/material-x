@@ -1,0 +1,303 @@
+Each mutation written into the source alone and restored after its run, at cd8ac593c.
+%s stands for the element that the brackets name.
+
+#### m1_no_nested_state, in src/core/utils/useFocusVisible.ts, run on useFocusVisible.browser.test.ts, tooltip.browser.test.ts, rich-tooltip.browser.test.ts
+== chromium: 8 of 293 rows fail
+   rich-tooltip: should show on a real Tab onto %s  <mx-split-button>
+   tooltip: should show on a real Tab onto %s  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after a key that follows a click  <mx-split-button>
+   useFocusVisible: should go from %s when the focus leaves  <mx-split-button>
+   useFocusVisible: should go from a focused %s that leaves the document  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <mx-split-button>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-split-button>
+== firefox: 7 of 293 rows fail
+   rich-tooltip: should show on a real Tab onto %s  <mx-split-button>
+   tooltip: should show on a real Tab onto %s  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <mx-split-button>
+   useFocusVisible: should go from %s when the focus leaves  <mx-split-button>
+   useFocusVisible: should go from a focused %s that leaves the document  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <mx-split-button>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-split-button>
+== webkit: 7 of 293 rows fail
+   rich-tooltip: should show on a real Tab onto %s  <mx-split-button>
+   tooltip: should show on a real Tab onto %s  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <mx-split-button>
+   useFocusVisible: should go from %s when the focus leaves  <mx-split-button>
+   useFocusVisible: should go from a focused %s that leaves the document  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <mx-split-button>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-split-button>
+
+#### m2_no_keydown, in src/core/utils/useFocusVisible.ts, run on useFocusVisible.browser.test.ts
+== chromium: 22 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible of %s after a key that follows a click  <22 rows>
+== firefox: 0 of 146 rows fail
+== webkit: 0 of 146 rows fail
+
+#### m3_no_disconnected, in src/core/utils/useFocusVisible.ts, run on useFocusVisible.browser.test.ts
+== chromium: 0 of 146 rows fail
+== firefox: 24 of 146 rows fail
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+== webkit: 24 of 146 rows fail
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+
+#### m4_host_listeners, in src/core/utils/useFocusVisible.ts, run on useFocusVisible.browser.test.ts
+== chromium: 1 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible when a click moves the focus from one button to the other  <->
+== firefox: 2 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible when a click moves the focus from one button to the other  <->
+== webkit: 1 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible when a click moves the focus from one button to the other  <->
+
+#### m5_no_call, in src/core/utils/useCore.ts, run on useFocusVisible.browser.test.ts, tooltip.browser.test.ts, chip.browser.test.ts
+== chromium: 148 of 339 rows fail
+   tooltip: should show at once on a real Tab onto an %s  <mx-icon-button>
+   tooltip: should show on a real Tab onto %s  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should equal the real :focus-visible of %s after a key that follows a click  <24 rows>
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible of the field once the view opens  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a click  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a key that follows a click  <->
+   useFocusVisible: should go when the focus moves to a slotted result  <->
+   useFocusVisible: should go when the view closes  <->
+== firefox: 126 of 339 rows fail
+   tooltip: should show at once on a real Tab onto an %s  <mx-icon-button>
+   tooltip: should show on a real Tab onto %s  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should equal the real :focus-visible of %s after a key that follows a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible of the field once the view opens  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a click  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a key that follows a click  <->
+   useFocusVisible: should go when the focus moves to a slotted result  <->
+   useFocusVisible: should go when the view closes  <->
+== webkit: 126 of 339 rows fail
+   tooltip: should show at once on a real Tab onto an %s  <mx-icon-button>
+   tooltip: should show on a real Tab onto %s  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should equal the real :focus-visible of %s after a key that follows a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible of the field once the view opens  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a click  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a key that follows a click  <->
+   useFocusVisible: should go when the focus moves to a slotted result  <->
+   useFocusVisible: should go when the view closes  <->
+
+#### m6_tooltip_pseudo_only, in src/tooltip/useTooltipBehavior.ts, run on tooltip.browser.test.ts, rich-tooltip.browser.test.ts
+== chromium: 54 of 147 rows fail
+   rich-tooltip: should show on a real Tab onto %s  <24 rows>
+   rich-tooltip: should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves  <->
+   rich-tooltip: should go back the same way by Shift+Tab  <->
+   rich-tooltip: should close on Escape on an action and focus the anchor  <->
+   rich-tooltip: should focus the anchor on close() with focus on an action  <->
+   rich-tooltip: should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action  <->
+   tooltip: should show at once on a real Tab onto an %s  <mx-icon-button>
+   tooltip: should show on a real Tab onto %s  <24 rows>
+== firefox: 54 of 147 rows fail
+   rich-tooltip: should show on a real Tab onto %s  <24 rows>
+   rich-tooltip: should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves  <->
+   rich-tooltip: should go back the same way by Shift+Tab  <->
+   rich-tooltip: should close on Escape on an action and focus the anchor  <->
+   rich-tooltip: should focus the anchor on close() with focus on an action  <->
+   rich-tooltip: should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action  <->
+   tooltip: should show at once on a real Tab onto an %s  <mx-icon-button>
+   tooltip: should show on a real Tab onto %s  <24 rows>
+== webkit: 54 of 147 rows fail
+   rich-tooltip: should show on a real Tab onto %s  <24 rows>
+   rich-tooltip: should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves  <->
+   rich-tooltip: should go back the same way by Shift+Tab  <->
+   rich-tooltip: should close on Escape on an action and focus the anchor  <->
+   rich-tooltip: should focus the anchor on close() with focus on an action  <->
+   rich-tooltip: should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action  <->
+   tooltip: should show at once on a real Tab onto an %s  <mx-icon-button>
+   tooltip: should show on a real Tab onto %s  <24 rows>
+
+#### m6b_tooltip_state_only, in src/tooltip/useTooltipBehavior.ts, run on tooltip.browser.test.ts, rich-tooltip.browser.test.ts
+== chromium: 8 of 147 rows fail
+   rich-tooltip: should show when a menu closes on Escape and returns focus to the anchor, with no error  <->
+   rich-tooltip: should show when a popover opens with its autofocus on the anchor, with no error  <->
+   tooltip: should show at once on a real Tab onto a native <button>  <->
+   tooltip: should hide 1500 ms after Tab moves focus away  <->
+   tooltip: should stay open while the anchor has focus and the pointer leaves  <->
+   tooltip: should show when a menu closes on Escape and returns focus to the anchor, with no error  <->
+   tooltip: should show when a popover opens with its autofocus on the anchor, with no error  <->
+   tooltip: should show and hide on the input and its methods when the popover is manual, and add no listener  <->
+== firefox: 8 of 147 rows fail
+   rich-tooltip: should show when a menu closes on Escape and returns focus to the anchor, with no error  <->
+   rich-tooltip: should show when a popover opens with its autofocus on the anchor, with no error  <->
+   tooltip: should show at once on a real Tab onto a native <button>  <->
+   tooltip: should hide 1500 ms after Tab moves focus away  <->
+   tooltip: should stay open while the anchor has focus and the pointer leaves  <->
+   tooltip: should show when a menu closes on Escape and returns focus to the anchor, with no error  <->
+   tooltip: should show when a popover opens with its autofocus on the anchor, with no error  <->
+   tooltip: should show and hide on the input and its methods when the popover is manual, and add no listener  <->
+== webkit: 8 of 147 rows fail
+   rich-tooltip: should show when a menu closes on Escape and returns focus to the anchor, with no error  <->
+   rich-tooltip: should show when a popover opens with its autofocus on the anchor, with no error  <->
+   tooltip: should show at once on a real Tab onto a native <button>  <->
+   tooltip: should hide 1500 ms after Tab moves focus away  <->
+   tooltip: should stay open while the anchor has focus and the pointer leaves  <->
+   tooltip: should show when a menu closes on Escape and returns focus to the anchor, with no error  <->
+   tooltip: should show when a popover opens with its autofocus on the anchor, with no error  <->
+   tooltip: should show and hide on the input and its methods when the popover is manual, and add no listener  <->
+
+#### m7_no_forwarding, in src/button/split-button.ts, run on split-button.browser.test.ts
+== chromium: 1 of 77 rows fail
+   split-button: should focus the native button of the leading part on focus()  <->
+== firefox: not run
+== webkit: not run
+
+#### m8_no_delegates, in src/button/split-button.ts, run on split-button.browser.test.ts, useFocusVisible.browser.test.ts, tooltip.browser.test.ts
+== chromium: 7 of 307 rows fail
+   tooltip: should show on a real Tab onto %s  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after a key that follows a click  <mx-split-button>
+   useFocusVisible: should go from %s when the focus leaves  <mx-split-button>
+   useFocusVisible: should go from a focused %s that leaves the document  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <mx-split-button>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-split-button>
+== firefox: 6 of 307 rows fail
+   tooltip: should show on a real Tab onto %s  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <mx-split-button>
+   useFocusVisible: should go from %s when the focus leaves  <mx-split-button>
+   useFocusVisible: should go from a focused %s that leaves the document  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <mx-split-button>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-split-button>
+== webkit: 6 of 307 rows fail
+   tooltip: should show on a real Tab onto %s  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <mx-split-button>
+   useFocusVisible: should go from %s when the focus leaves  <mx-split-button>
+   useFocusVisible: should go from a focused %s that leaves the document  <mx-split-button>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <mx-split-button>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-split-button>
+
+#### m9_no_pe_none, in src/button/styles/split/main.styles.css, run on split-button.browser.test.ts
+== chromium: 1 of 77 rows fail
+   split-button: should focus nothing on a click between the parts or beside them  <->
+== firefox: 0 of 77 rows fail
+== webkit: 1 of 77 rows fail
+   split-button: should focus nothing on a click between the parts or beside them  <->
+
+#### m10_no_pe_auto, in src/button/styles/split/main.styles.css, run on split-button.browser.test.ts
+== chromium: 12 of 77 rows fail
+   split-button: should fire the event of a click on the leading button  <-,->
+   split-button: should fire the event of a click on the trailing button  <-,->
+   split-button: should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start  <->
+   split-button: should close at a second press on the trailing button, and open at a third  <->
+   split-button: should open at Enter after a press that begins on the trailing button with the menu open and ends away from it  <->
+   split-button: should open at a click() on the trailing button after a second press, and close at the next click()  <->
+   split-button: should expand the trailing button while the menu is open, and collapse it after a second press  <->
+   split-button: should focus the trailing button at Escape after a press, where a press focuses a native button  <->
+   split-button: should focus the leading part on a click on it  <->
+   split-button: should focus the trailing part on a click on it  <->
+== firefox: 12 of 77 rows fail
+   split-button: should fire the event of a click on the leading button  <-,->
+   split-button: should fire the event of a click on the trailing button  <-,->
+   split-button: should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start  <->
+   split-button: should close at a second press on the trailing button, and open at a third  <->
+   split-button: should open at Enter after a press that begins on the trailing button with the menu open and ends away from it  <->
+   split-button: should open at a click() on the trailing button after a second press, and close at the next click()  <->
+   split-button: should expand the trailing button while the menu is open, and collapse it after a second press  <->
+   split-button: should focus the trailing button at Escape after a press, where a press focuses a native button  <->
+   split-button: should focus the leading part on a click on it  <->
+   split-button: should focus the trailing part on a click on it  <->
+== webkit: 12 of 77 rows fail
+   split-button: should fire the event of a click on the leading button  <-,->
+   split-button: should fire the event of a click on the trailing button  <-,->
+   split-button: should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start  <->
+   split-button: should close at a second press on the trailing button, and open at a third  <->
+   split-button: should open at Enter after a press that begins on the trailing button with the menu open and ends away from it  <->
+   split-button: should open at a click() on the trailing button after a second press, and close at the next click()  <->
+   split-button: should expand the trailing button while the menu is open, and collapse it after a second press  <->
+   split-button: should focus the trailing button at Escape after a press, where a press focuses a native button  <->
+   split-button: should focus the leading part on a click on it  <->
+   split-button: should focus the trailing part on a click on it  <->
+
+#### m11_no_focusin, in src/core/utils/useFocusVisible.ts, run on useFocusVisible.browser.test.ts
+== chromium: 98 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible of the field once the view opens  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a click  <->
+   useFocusVisible: should go when the focus moves to a slotted result  <->
+   useFocusVisible: should go when the view closes  <->
+== firefox: 98 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible of the field once the view opens  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a click  <->
+   useFocusVisible: should go when the focus moves to a slotted result  <->
+   useFocusVisible: should go when the view closes  <->
+== webkit: 98 of 146 rows fail
+   useFocusVisible: should equal the real :focus-visible of %s after Tab  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of %s after a click  <mx-text-field,mx-multiline-text-field>
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should go from a focused %s that leaves the document  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should equal the real :focus-visible when a key moves the focus from the pressed button to the other  <->
+   useFocusVisible: should equal the real :focus-visible of the field once the view opens  <->
+   useFocusVisible: should equal the real :focus-visible of the field after a click  <->
+   useFocusVisible: should go when the focus moves to a slotted result  <->
+   useFocusVisible: should go when the view closes  <->
+
+#### m12_no_focusout, in src/core/utils/useFocusVisible.ts, run on useFocusVisible.browser.test.ts
+== chromium: 44 of 146 rows fail
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should go when the view closes  <->
+== firefox: 44 of 146 rows fail
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should go when the view closes  <->
+== webkit: 44 of 146 rows fail
+   useFocusVisible: should go from %s when the focus leaves  <24 rows>
+   useFocusVisible: should equal the real :focus-visible of a focused %s that is disabled  <17 rows>
+   useFocusVisible: should be new in a focusin and a focusout listener on %s  <mx-button,mx-split-button>
+   useFocusVisible: should go when the view closes  <->
+
+#### m7b_no_trait, in src/button/split-button.ts, run on split-button.browser.test.ts
+== chromium: 0 of 77 rows fail
+== firefox: 1 of 77 rows fail
+   split-button: should focus the native button of the leading part on focus()  <->
+== webkit: 0 of 77 rows fail
+
+#### m13_tooltip_any_focus, in src/tooltip/useTooltipBehavior.ts, run on tooltip.browser.test.ts, rich-tooltip.browser.test.ts
+== chromium: 2 of 147 rows fail
+   tooltip: should not show on a real click that focuses a native <button>  <->
+   tooltip: should not show on a real click that focuses an %s  <mx-icon-button>
+== firefox: 2 of 147 rows fail
+   tooltip: should not show on a real click that focuses a native <button>  <->
+   tooltip: should not show on a real click that focuses an %s  <mx-icon-button>
+== webkit: 2 of 147 rows fail
+   tooltip: should not show on a real click that focuses a native <button>  <->
+   tooltip: should not show on a real click that focuses an %s  <mx-icon-button>

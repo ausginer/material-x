@@ -28,16 +28,30 @@ Address a session by its `ListAgents` name, and add the `[ref]` when two names a
 
 Your session is compacted and never cleared. It runs until Claude Code compacts it by itself, without a warning and also in the middle of a turn. Say nothing about your own size, and don't read your own context file.
 
-**Keep the resume note current at all times:** `.coordinator/resume.md` in the main checkout, which git ignores there. It is the present state and not a journal, and it holds only what the queue, git and the records don't:
+**Keep the resume note current at all times:** `.coordinator/resume.md` in the main checkout, which git ignores there. It is the present state and not a journal, and it holds only what the queue, git, the records and `status` don't:
 
 - each task that is out, with its session, its input revision and what follows its return;
 - each verified return that isn't routed yet;
 - each held task, and each clear that exited 2;
-- the owner's words that are still in force, such as an approval, a pause or a session to keep, and the questions that wait for him.
+- the owner's words that are still in force, such as an approval, a pause or a session to keep.
+
+What `status` prints isn't in the note: a pull request's head, `verify`, conflict, arming and place in the queue, and a slot's branch and state. **The questions that wait for the owner are in `owner-stack.md`** ([`coordinator.md` §The owner's questions](../../.agents/docs/coordinator.md#the-owners-questions)), and the note doesn't repeat them. Write a question there before you ask it or wait for its answer.
+
+**Change the note and `owner-stack.md` only with [`edit`](#the-coordinators-command),** several entries in one call. The note stays under 10 KB, and `edit` refuses a batch that would take it over.
 
 **Write an entry before the step that it describes,** such as a clear or the sending of a task, and before you act on an owner's word. Remove an entry that no longer holds. A decision, a result or a finding goes to its record, never to the note alone.
 
-**After a compaction, read the note first,** then again the documents that _Start_ names. Compare the note with the queue, git and `ListAgents` before you send, clear or arm anything, because the step of the last entry may not have happened. The summary that the compaction leaves is no source for any of it.
+**After a compaction, read the note first,** then again the documents that _Start_ names. Run `status`, and start `wait` without a number, which prints a report again that you may not have read. Compare the note with the queue, `status` and `ListAgents` before you send, clear or arm anything, because the step of the last entry may not have happened. The summary that the compaction leaves is no source for any of it.
+
+## The coordinator's command
+
+`.scripts/coordinator.sh` edits your two files (`edit`), reads the open pull requests and the slots (`status`), waits for the next change of a pull request (`wait`), and arms the pull requests that you name (`arm`). You decide what to do and which ones to arm. Without an argument it prints its interface. Five facts for a script that calls it:
+
+- **One call takes many operations,** as one JSON argument: `${c} edit ${JSON.stringify([…])}`. One script can edit, read `status` and start `wait`. Each prints one line of JSON.
+- **A batch of `edit` is all or nothing, across both files.** On exit 64 nothing has changed, and the error names each operation that failed: correct the batch and send it whole. The result's `previous` has what each `replace` and `remove` took away. Read it, because the owner may have written into the entry.
+- **Arm with `arm`,** several pull requests in one call and with `.nothrow()`, because a refusal exits 1 with its reasons in the JSON. It checks what a script can decide and writes the audit comment. [`coordinator.md` §Arm with the command](../../.agents/docs/coordinator.md#arm-with-the-command) says what you check first, and which two cases you arm by hand.
+- **Run `wait` in the background, one at a time,** such as with `.timeout(5000)`. It ends with a numbered report. Act on the report or write what it asks for in the note, and then start `wait <report>`, which confirms it. An unconfirmed report is printed again at once.
+- **Read the first line of a background task's file,** `JSON.parse((await file(path).lines())[0])`, because the harness adds its own lines after it.
 
 ## Sending
 

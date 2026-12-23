@@ -1,0 +1,93 @@
+// #897's feature proof: a link button's tab stop through a toolbar's hold,
+// with `disabled` set while the toolbar holds it (RD-198 properties 3 and 4,
+// the plan's T13). Copied into tests/toolbar/ to run, and removed after.
+import '../../src/button/link-icon-button.ts';
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import {
+  control,
+  focused,
+  iconButton,
+  renderToolbar,
+  TOOLBARS,
+} from './toolbar.fixtures.ts';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+const LINK = '<mx-link-icon-button href="#l" aria-label="L"><mx-icon>star</mx-icon></mx-link-icon-button>';
+
+async function settle(): Promise<void> {
+  await slotChanged();
+  await nextFrame();
+  await nextFrame();
+}
+
+/** What Tab from a button before `element` focuses. */
+async function tabFromBefore(element: Element): Promise<Element | null> {
+  const before = document.createElement('button');
+  element.before(before);
+  before.focus();
+  await userEvent.keyboard(TAB);
+  const reached = focused();
+  before.remove();
+  return reached;
+}
+
+describe.each(TOOLBARS)('%s', (tag) => {
+  it('a link button disabled in the toolbar, moved out, then enabled, is a tab stop of its own', async () => {
+    const toolbar = await renderToolbar(tag, iconButton('A') + LINK);
+    const link = toolbar.querySelector('mx-link-icon-button')!;
+    const inToolbar = control(link).getAttribute('tabindex');
+
+    link.disabled = true;
+    await settle();
+    const outside = document.createElement('div');
+    document.body.append(outside);
+    outside.append(link);
+    await settle();
+    link.disabled = false;
+    await settle();
+
+    const reached = await tabFromBefore(link);
+
+    console.log(tag, 'moved-out', JSON.stringify({ inToolbar, after: control(link).getAttribute('tabindex'), reachedIsLink: reached === link }));
+    expect([inToolbar, control(link).getAttribute('tabindex'), reached === link]).toEqual(['-1', null, true]);
+  });
+
+  it('a link button that is the tab stop, disabled then enabled in the toolbar, leaves one tab stop', async () => {
+    const toolbar = await renderToolbar(tag, LINK + iconButton('A') + iconButton('B'));
+    const items = [...toolbar.children] as HTMLElement[];
+    const stops = () => items.filter((item) => control(item).tabIndex === 0).map((item) => item.getAttribute('aria-label'));
+    const initial = stops();
+    const link = items[0] as HTMLElement & { disabled: boolean };
+
+    link.disabled = true;
+    await settle();
+    const whileDisabled = stops();
+    link.disabled = false;
+    await settle();
+    const afterEnable = stops();
+
+    console.log(tag, 'stop-toggle', JSON.stringify({ initial, whileDisabled, afterEnable }));
+    expect(afterEnable.length).toBe(1);
+  });
+
+  it('a link button that is not the tab stop, disabled then enabled in the toolbar, stays out of the tab order', async () => {
+    const toolbar = await renderToolbar(tag, iconButton('A') + LINK + iconButton('B'));
+    const items = [...toolbar.children] as HTMLElement[];
+    const stops = () => items.filter((item) => control(item).tabIndex === 0).map((item) => item.getAttribute('aria-label'));
+    const link = items[1] as HTMLElement & { disabled: boolean };
+
+    link.disabled = true;
+    await settle();
+    link.disabled = false;
+    await settle();
+
+    console.log(tag, 'nonstop-toggle', JSON.stringify(stops()));
+    expect(stops()).toEqual(['A']);
+  });
+});

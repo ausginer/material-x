@@ -6,8 +6,8 @@ import {
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
-/** The layout of a bar's items. Omitted, the items are vertical. */
-export type NavigationLayout = 'horizontal';
+/** The layout of a bar's items. Without the attribute, `vertical`. */
+export type NavigationLayout = 'vertical' | 'horizontal';
 
 @trait
 export class NavigationBarLike extends AnyElement {

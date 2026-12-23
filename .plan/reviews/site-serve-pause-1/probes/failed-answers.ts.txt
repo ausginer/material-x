@@ -1,0 +1,83 @@
+// What a client gets when an answer of serveSite fails, and whether an error is left unhandled.
+// node probe.ts <serve.ts> <site dir>
+import { createRequire } from 'node:module';
+import { once } from 'node:events';
+import { get } from 'node:http';
+import { setTimeout as wait } from 'node:timers/promises';
+import { readFile } from 'node:fs/promises';
+const [serve, site] = process.argv.slice(2) as [string, string];
+const { serveSite } = await import(serve);
+const playwright = createRequire(site + '/package.json')('playwright');
+const dist = site + '/dist';
+const whole = (await readFile(dist + '/index.html', 'utf8')).length;
+let unhandled: string[] = [];
+process.on('unhandledRejection', (e: any) => unhandled.push(e.code ?? e.message));
+process.on('uncaughtException', (e: any) => unhandled.push('uncaught ' + (e.code ?? e.message)));
+const gone = () => Promise.reject(new Error('gone'));
+async function client(name: string, options: object, path = '') {
+  unhandled = [];
+  const server = await serveSite(dist, undefined, options);
+  const got = await Promise.race([
+    (async () => {
+      let status = 0, text = '';
+      try {
+        const answer = await fetch(server.url + path);
+        status = answer.status;
+        for await (const chunk of answer.body!.pipeThrough(new TextDecoderStream())) text += chunk;
+        return `status ${status}, ${text.length} of ${whole} characters, ended whole`;
+      } catch (e: any) { return `status ${status}, ${text.length} of ${whole} characters, cut (${e.message})`; }
+    })(),
+    wait(2000, 'never ended in 2 s'),
+  ]);
+  await wait(50);
+  const again = await Promise.race([fetch(server.url + 'theme.css').then((a) => a.status), wait(1000, 'no answer')]);
+  await server.close();
+  console.log(`${name}: ${got}; unhandled: ${unhandled.join() || 'none'}; the next request: ${again}`);
+}
+await client('pause rejects at once after part 0', { splitPage: () => [100], pause: gone });
+await client('pause rejects 50 ms after part 0', { splitPage: () => [100], pause: async () => { await wait(50); await gone(); } });
+await client('pause throws, not async', { splitPage: () => [100], pause: () => { throw new Error('gone'); } });
+await client('pause rejects 50 ms after the last part', { splitPage: () => [100], pause: async (p: number) => { await wait(50); if (p === 1) await gone(); } });
+await client('isWithoutExpect alone, pause rejects after 50 ms', { isWithoutExpect: true, pause: async () => { await wait(50); await gone(); } });
+await client('splitPage throws', { splitPage: () => { throw new Error('gone'); } });
+await client('hold rejects, page in parts', { splitPage: () => [100], hold: gone });
+await client('no failure, in parts', { splitPage: () => [100], pause: 20 });
+{ // The client leaves first, then the pause rejects, as when a row's page closes.
+  unhandled = [];
+  const pause = Promise.withResolvers<never>();
+  const server = await serveSite(dist, undefined, { splitPage: () => [100], pause: () => pause.promise });
+  const request = get(server.url);
+  request.on('error', () => {});
+  const [answer] = await once(request, 'response');
+  answer.on('error', () => {});
+  await once(answer, 'data'); request.destroy(); await wait(50); pause.reject(new Error('gone')); await wait(100);
+  await server.close();
+  console.log('the client leaves, then the pause rejects: unhandled: ' + (unhandled.join() || 'none'));
+}
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+  for (const closes of [true, false]) {
+    unhandled = [];
+    const page = await browser.newPage();
+    let reason = '';
+    const paused = Promise.withResolvers<void>();
+    const server = await serveSite(dist, undefined, {
+      isWithoutExpect: true,
+      splitPage: (html: string) => [html.indexOf('<section class="recolour"')],
+      pause: async () => {
+        paused.resolve();
+        try { await page.waitForFunction('window.never', null, closes ? {} : { timeout: 500 }); }
+        catch (e: any) { reason = e.message.split('\n')[0]; throw e; }
+      },
+    });
+    const load = page.goto(server.url, { timeout: 5000 }).then((r: any) => 'goto ' + r.status(), (e: any) => 'goto: ' + e.message.split('\n')[0]);
+    await paused.promise; await wait(300);
+    if (closes) await page.close();
+    const result = await load; await wait(200);
+    const rest = closes ? '' : ', the rest of the page is there: ' + await page.evaluate('!!document.querySelector(".recolour")').catch((e: any) => e.message.split('\n')[0]);
+    if (!closes) await page.close();
+    await server.close(); await wait(50);
+    console.log(`${engine}, ${closes ? 'the page closes' : 'the wait times out in an open page'}: pause rejected (${reason}); ${result}${rest}; unhandled: ${unhandled.join() || 'none'}`);
+  }
+  await browser.close();
+}

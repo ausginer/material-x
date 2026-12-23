@@ -29,8 +29,9 @@ const NavigationBarConstructor: Composed<
  * @summary Navigation bars let people switch between a page's main
  * destinations in compact and medium windows.
  *
- * @attr {"horizontal"} layout - Lays the items out horizontally, with the icon
- * beside the label. Omit for vertical items, with the label below the icon.
+ * @attr {"vertical"|"horizontal"} layout - `vertical` puts each item's label
+ * below its icon, and `horizontal` beside it. Without the attribute,
+ * `vertical`.
  *
  * @slot - The `mx-navigation-item` elements.
  *

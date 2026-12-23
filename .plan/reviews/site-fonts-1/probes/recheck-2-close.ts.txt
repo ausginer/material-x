@@ -1,0 +1,62 @@
+// The review's reading of #861's close button in the message of a copy that failed, on /spec/components/navigation-rail/
+// at 1280px with the clipboard refused, as #850's rows open it, and with every file at once. It reads the button's
+// icon text, the drawn width and height of that text, and whether the icon font has loaded, with the committed icon
+// font and with the icon font of d2c33ac38, which lacks close, served in its place. It writes an image of the button.
+// Run from packages/site after a build: SITE_ENGINE=<engine> node <this file> <out-dir> <old-font>
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1';
+const W = process.cwd();
+const [OUT, OLD] = process.argv.slice(2);
+const { readFile, writeFile } = await import('node:fs/promises');
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, CLIPBOARD_PERMISSIONS, launchBrowser, openPage, waitForFonts } = await import(W + '/tests/support/site.ts');
+const browser = await launchBrowser();
+async function read(font) {
+  const server = await serveSite(DIST);
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, permissions: CLIPBOARD_PERMISSIONS });
+  if (font) {
+    const body = await readFile(font);
+    await page.route('**/material-symbols-outlined.*.woff2', (route) => route.fulfill({ body, contentType: 'font/woff2' }));
+  }
+  await page.addInitScript(() => {
+    const refusal = () => Promise.reject(new DOMException('Refused', 'NotAllowedError'));
+    navigator.clipboard.writeText = refusal;
+    navigator.clipboard.write = refusal;
+  });
+  await page.goto(server.url + 'spec/components/navigation-rail/');
+  await page.waitForFunction(() => customElements.get('mx-snackbar'));
+  await waitForFonts(page);
+  await page.locator('[data-token="md.comp.nav-rail.collapsed.container.color"]').first().click();
+  const button = page.locator('.copy-status [slot="close"]');
+  await button.waitFor();
+  await page.waitForTimeout(1000);
+  await waitForFonts(page);
+  const state = await button.evaluate((element) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let text = walker.nextNode();
+    while (text && !text.textContent.trim()) text = walker.nextNode();
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const box = range.getBoundingClientRect();
+    const style = getComputedStyle(text.parentElement);
+    return {
+      icon: text.textContent.trim(),
+      holder: text.parentElement.localName,
+      label: element.ariaLabel,
+      clip: { x: box.x - 16, y: box.y - 16, width: box.width + 32, height: box.height + 32 },
+      drawn: [box.width, box.height].map((n) => Math.round(n * 10) / 10).join('x'),
+      font: style.fontFamily + ' ' + style.fontSize,
+      loaded: document.fonts.check(style.fontSize + ' "Material Symbols Outlined"', 'close'),
+      faces: [...document.fonts].filter((face) => face.family.includes('Symbols')).map((face) => face.status).join(','),
+    };
+  });
+  const { clip } = state;
+  delete state.clip;
+  state.visible = await button.isVisible();
+  await writeFile(OUT + '/' + ENGINE + '-close-' + (font ? 'old-font' : 'committed') + '.png', await page.screenshot({ clip }));
+  await page.context().close();
+  await server.close();
+  return state;
+}
+console.log(ENGINE, 'committed font |', JSON.stringify(await read(null)));
+console.log(ENGINE, 'font of d2c33ac38 |', JSON.stringify(await read(OLD)));
+await browser.close();

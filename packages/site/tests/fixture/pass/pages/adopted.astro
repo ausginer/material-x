@@ -1,0 +1,25 @@
+---
+// Two sheets that a script adopts into the document, which set one property
+// each in its turn, so their order shows.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adopted</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+
+      const sheets = ['rgb(1, 2, 3)', 'rgb(4, 5, 6)'].map((color) => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(`x-odd{background-color:${color}}`);
+        return sheet;
+      });
+      document.adoptedStyleSheets = sheets;
+    </script>
+  </body>
+</html>

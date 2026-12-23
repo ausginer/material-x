@@ -337,3 +337,146 @@ export function renderSwitchStylesInOrder(
     .flatMap((state) => tokens.map((pack) => pack.value.render({ state })))
     .join('\n\n');
 }
+
+/**
+ * The color states of a button: its own `color` or its group's. A button
+ * with none of them takes a toolbar's colors (`repo:RD-199`).
+ */
+const COLOR_STATES = [
+  'filled',
+  'outlined',
+  'elevated',
+  'text',
+  'tonal',
+  'standard',
+] as const;
+
+const TOOLBAR_DISABLED_TOKENS: ReadonlySet<string> = new Set([
+  'container.opacity',
+  'icon.color',
+  'icon.opacity',
+  'label-text.color',
+  'label-text.opacity',
+]);
+
+/**
+ * The token of a toolbar's color set, `md.comp.toolbar.standard` or
+ * `.vibrant`, that gives a button's `tokenName` at the button's `path`,
+ * or nothing. The set has no selected opacities and no disabled container: a
+ * toolbar declares `disabled.container.opacity` as 0 itself.
+ */
+export function toolbarColorToken(
+  path: string,
+  tokenName: string,
+): string | undefined {
+  const index = path.indexOf('.');
+  const state = index < 0 ? path : path.slice(index + 1);
+  const selected = path.startsWith('selected.') ? 'selected.' : '';
+
+  if (state === 'disabled') {
+    return TOOLBAR_DISABLED_TOKENS.has(tokenName)
+      ? `disabled.${tokenName}`
+      : undefined;
+  }
+
+  const prefix = state === 'default' ? '' : `${state}.`;
+
+  switch (tokenName) {
+    case 'container.color':
+      return `${selected}button.container.color`;
+    case 'icon.color':
+    case 'label-text.color':
+      return `${selected}${prefix}${tokenName}`;
+    // At rest, the state layer is the press's ripple.
+    case 'state-layer.color':
+      return `${selected}${prefix || 'pressed.'}state-layer.color`;
+    case 'focus-layer.color':
+      return `${selected}focused.state-layer.color`;
+    case 'state-layer.opacity':
+      return `${prefix || 'pressed.'}state-layer.opacity`;
+    case 'press-layer.opacity':
+      return 'pressed.state-layer.opacity';
+    case 'focus-layer.opacity':
+      return 'focused.state-layer.opacity';
+    default:
+      return undefined;
+  }
+}
+
+/** The private custom property that a toolbar declares for its `token`. */
+export function toolbarColorProperty(token: string): string {
+  return `toolbar.${token}`;
+}
+
+/**
+ * Makes `renderer`'s declarations read a toolbar's colors: each value that
+ * a toolbar's color set gives becomes the toolbar's property, with the value
+ * as its fallback. Outside a toolbar no such property is set, and a button
+ * with a color state resets them ({@link renderToolbarColorReset}), so only a
+ * button in a toolbar with no color of its own or of its group's reads them.
+ */
+export function readToolbarColors(
+  renderer: DeclarationBlockRenderer,
+): DeclarationBlockRenderer {
+  return (path, declarations) => {
+    const read: Record<string, string | number> = {};
+
+    for (const [name, value] of Object.entries(declarations)) {
+      const token = toolbarColorToken(path, name);
+      read[name] = token
+        ? CSSVariable.ref(toolbarColorProperty(token), String(value))
+        : value;
+    }
+
+    return renderer(path, read);
+  };
+}
+
+/**
+ * The rule that resets a toolbar's colors on a button with a color state, so
+ * that its own color, or its group's, wins over the toolbar's.
+ */
+export function renderToolbarColorReset(): string {
+  const tokens = new Set<string>();
+
+  for (const selection of ['', 'selected.']) {
+    for (const state of BUTTON_STATES) {
+      for (const name of [
+        'container.color',
+        'container.opacity',
+        'icon.color',
+        'icon.opacity',
+        'label-text.color',
+        'label-text.opacity',
+        'state-layer.color',
+        'focus-layer.color',
+        'state-layer.opacity',
+        'press-layer.opacity',
+        'focus-layer.opacity',
+      ]) {
+        const token = toolbarColorToken(`${selection}${state}`, name);
+
+        if (token) {
+          tokens.add(token);
+        }
+      }
+    }
+  }
+
+  const host = selector(
+    ':host',
+    pseudoClass(
+      'is',
+      COLOR_STATES.map((color) => pseudoClass('state', color)).join(', '),
+    ),
+  );
+  const declarations = [...tokens]
+    .toSorted()
+    .map(
+      (token) =>
+        `  --_${CSSVariable.cssify(toolbarColorProperty(token))}: initial;`,
+    )
+    .join('\n');
+
+  return `${host} {\n${declarations}\n}`;
+}

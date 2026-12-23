@@ -1,0 +1,39 @@
+#828 r0: the repair and its witnesses, read in Chromium on 2026-12-19.
+
+The repair gives the filled element's label the outlined element's place in the
+grid, in packages/material-x/src/core/styles/field/field.styles.css: the label's
+column is 0%, the label spans the prefix's column and the first input column
+with a zero block size, and the prefix's column is minmax(auto, 0px) with the
+prefix's own min-content minimum. outlined.styles.css keeps only the label's
+anchor name. --_label-column-size is gone, and so is its line in the @layer
+lists of the text field's and the select's sheets.
+
+Rows: "<tag> filled label room (#828)" in
+packages/material-x/tests/text-field/text-field.browser.test.ts, for
+mx-text-field and mx-multiline-text-field, and "mx-select filled label room
+(#828)" in packages/material-x/tests/select/select.browser.test.ts.
+
+Witness, the field sheets before the repair (tests unchanged), -t "label room":
+  21 failed | 99 passed. Every property 1 row (label alone, leading icon,
+  prefix, suffix, trailing icon; select alone and leading icon), and the
+  property 2 rows with a label alone in containers 1000px and 100px wide, and
+  with all the parts in a container 1000px wide. The property 2 rows with all
+  the parts in a container 100px wide pass before the repair, as #828 expects.
+  The property 3 rows pass before the repair, as #828 expects.
+
+Mutation A, the label's column max-content (as wide as the label):
+  10 failed | 110 passed. The suffix and trailing icon rows of both text fields
+  (#828 and #748), and the select's arrow rows (#828 and #748).
+Mutation B, the prefix's column min-content (it takes the label's minimum):
+  4 failed | 116 passed. The value-after-a-prefix rows of both text fields
+  (#828 and #748).
+Mutation C, the label's column auto: 0 failed. The input spans the label's
+  column and the label's minimum is 0, so an auto column moves nothing. The
+  rows of the value without a prefix discriminate no mutation read here; they
+  stand beside the #748 rows as the same guard for the filled variant.
+
+Property 4: packages/material-x, aube exec just test (every project, Chromium):
+  173 files, 9440 passed | 23 skipped. packages/site,
+  tests/rows/snapshot-fixture.node.test.ts: 45 passed.
+
+Not read: Firefox and WebKit (CI's verify reads them), Safari.

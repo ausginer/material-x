@@ -73,6 +73,26 @@ const INHERITED: Readonly<
     ],
   ],
   ...Object.fromEntries(
+    [
+      'mx-button',
+      'mx-link-button',
+      'mx-switch-button',
+      'mx-icon-button',
+      'mx-link-icon-button',
+      'mx-switch-icon-button',
+      'mx-fab',
+      'mx-link-fab',
+    ].map((name) => [
+      name,
+      [
+        [
+          /^--_toolbar-/u,
+          'a toolbar declares its colors, its FAB values and its items’ targets on its host, on the floating toolbar’s container or on its items, and a button or a FAB with no color of its own reads them (repo:RD-199)',
+        ],
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
     ['mx-list-item', 'mx-list-button-item', 'mx-list-link-item'].map((name) => [
       name,
       [

@@ -31,6 +31,9 @@ import {
   tarballDigests,
   REPOSITORY_URL,
 } from './release-check.ts';
+import { SCRATCH_GIT_ENV } from './scratch-git.ts';
+
+Object.assign(process.env, SCRATCH_GIT_ENV);
 
 const REPOSITORY = 'owner/repo';
 
