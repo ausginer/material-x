@@ -38,7 +38,7 @@ Property 1 says _every form that TypeScript's `bundler` resolution reads_. Two a
 ## Limits
 
 - **Not read:** Vite's dev server, a page that runs the built application, and `customConditions`.
-- **#988** has `packageOf` in `trait-class.ts`, which walks to the nearest named manifest, as `manifestOf` in `declarations.ts` does here. Whichever comes second keeps one. #988's `ModuleLoader` also gets a method, beside `resolveTypes` here.
+- **#988,** at `e6123f3cc`, conflicts with this branch in four files: `declarations.ts`, where its guard for a `null` target is in the code that this unit replaces and `subpathsTo` covers it, and `plugin.ts`, `syntax.ts` and `tests/helpers.ts`, where each side adds a method to `ModuleLoader`, `bundledSpecifier` there and `resolveTypes` here. Whichever comes second keeps both methods.
 
 ## The sentences for `repo:RD-26`
 
