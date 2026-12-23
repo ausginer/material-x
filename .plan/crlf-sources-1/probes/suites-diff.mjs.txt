@@ -1,0 +1,26 @@
+// Runs a plugin's function a second time on the same source with CRLF, and logs where the two results differ in more than line ends.
+import {appendFileSync} from 'node:fs'; import {createRequire} from 'node:module';
+const req=createRequire(process.cwd()+'/src/x.js'); const {RolldownMagicString}=await import(req.resolve('rolldown').replace('.cjs','.mjs')); const {parseSync}=req('oxc-parser');
+const {decodedMappings,TraceMap,originalPositionFor}=req('@jridgewell/trace-mapping');
+const C=s=>s.replace(/\r?\n/g,'\r\n'),N=s=>s.replace(/\r\n/g,'\n'); const LOG=process.env.DIFF_LOG; const out=(o)=>appendFileSync(LOG,JSON.stringify(o)+'\n');
+const pos=(s,p)=>p===undefined?undefined:p+(N(s).slice(0,p).split('\n').length-1);
+const isLF=s=>!s.includes('\r');
+// Compares, for each character that both texts have, the place that each map gives.
+function maps(fn,src,ta,ma,tb,mb){ const A=new TraceMap(JSON.parse(ma)),B=new TraceMap(JSON.parse(mb)); const la=ta.split('\n'),lb=tb.split('\n').map(l=>l.replace(/\r$/,'')); const at=[]; let j=0,empty=0; for(const l of la){ while(j<lb.length&&lb[j]!==l&&lb[j]===''){j++;empty++} if(lb[j]!==l)return 'text'; at.push(j++) } if(j!==lb.length)return 'text';
+ const sl=src.split('\n'); let eq=0,end=0; const other=[]; la.forEach((l,i)=>{ for(let c=0;c<l.length;c++){ const a=originalPositionFor(A,{line:i+1,column:c}),b=originalPositionFor(B,{line:at[i]+1,column:c}); if(a.line===b.line&&a.column===b.column)eq++; else if(a.line===b.line&&b.column===(sl[b.line-1]?.length))end++; else if(other.length<4)other.push([i+1,c,l.slice(0,90),a.line,a.column,b.line,b.column]); }}); return {eq,end,other,empty}; }
+const magicOf=(m)=>m&&{text:m.toString(),map:m.generateMap({source:'s',includeContent:true,hires:true}).toString()};
+const attempt=async(f)=>{try{return {value:await f()}}catch(e){return {error:e}}};
+const err=(e)=>e&&{code:e.code,pos:e.pos,message:e.message};
+function judge(fn,id,src,a,b,texts){ const ea=err(a.error),eb=err(b.error); if(ea||eb){ const want=ea&&{...ea,pos:ea.id&&ea.id!==id?ea.pos:pos(src,ea.pos)}; const same=ea&&eb&&JSON.stringify({...want,message:N(want.message)})===JSON.stringify({...eb,message:N(eb.message)}); return out({fn,id,kind:'error',same,ea:same?undefined:want,eb:same?undefined:eb});}
+ const [x,y]=[texts(a.value),texts(b.value)]; if(!x||!y) return out({fn,id,kind:'none',same:!x===!y}); const same=x.text===N(y.text); const m=x.map&&maps(fn,src,x.text,x.map,y.text,y.map); out({fn,id,kind:'text',same,map:m,...(same?{}:{a:x.text.slice(0,1500),b:y.text.slice(0,1500)})}); }
+const loaderC=l=>({...l,resolve:l.resolve,load:async i=>C(await l.load(i)),loadDeclared:async i=>C(await l.loadDeclared(i))});
+export function diff(fn,f,a){
+ const src=a[fn==='flattenModule'||fn==='expandModule'||fn==='lowerAttributes'||fn==='compileHTML'||fn==='includeHTML'?0:1]; if(typeof src!=='string'||!isLF(src)) return f(...a);
+ if(fn==='moveExportBeforeDecorators'||fn==='lowerAttributes'){ const go=g=>{try{return {value:g()}}catch(e){return {error:e}}}; const v=fn==='lowerAttributes'?[C(src),parseSync('m.ts',C(src)).program]:[a[0],C(src)]; const plain=fn==='lowerAttributes'?[src,parseSync('m.ts',src).program]:a; judge(fn,a[0].slice(0,0),src,go(()=>f(...plain)),go(()=>f(...v)),magicOf); return f(...a); }
+ return (async()=>{ let va,pa,t; 
+  if(fn==='flattenModule'){ const [code,id,kind,loader]=a; va=[C(code),id,kind,loaderC(loader)]; pa=[code,id,kind,loader]; t=r=>magicOf(r.magic); const [x,y]=[await attempt(()=>f(...pa)),await attempt(()=>f(...va))]; 
+    if(x.error||y.error){ const e=x.error; if(e?.id&&e.id!==id){ const s=await loader.load(e.id).catch(()=>''); const w={code:e.code,pos:pos(s,e.pos),message:e.message}; const g=err(y.error); out({fn,id,kind:'error-other',same:JSON.stringify(w)===JSON.stringify(g),w,g}); } else judge(fn,id,src,x,y,t);} else { judge(fn,id,src,x,y,t); const w=(r,m)=>JSON.stringify(r.warnings.map(q=>[q.code,q.message,m(q.pos)])); if(x.value.warnings.length) out({fn,id,kind:'warnings',same:w(x.value,p=>pos(src,p))===w(y.value,p=>p)}); } return f(...a); }
+  if(fn==='expandModule'){ const x=await attempt(()=>f(...a)),y=await attempt(()=>f(C(src),a[1],a[2])); if(x.value?.diagnostics.length||y.value?.diagnostics.length){ const w=JSON.stringify(x.value.diagnostics.map(d=>({...d,pos:pos(src,d.pos)}))),g=JSON.stringify(y.value.diagnostics); out({fn,id:a[1],kind:'error',same:w===N(g),w,g}); } else judge(fn,a[1],src,x,y,r=>r.code===undefined?null:{text:r.code,map:r.map.toString()}); if(x.error)throw x.error; return x.value; }
+  if(fn==='includeHTML'){ if(a[3]?.length) return f(...a); const x=await attempt(()=>f(...a)),y=await attempt(()=>f(C(src),a[1],async p=>C(await a[2](p)))); judge(fn,a[1],src,x,y,r=>({text:r})); if(x.error)throw x.error; return x.value; }
+  if(fn==='compileHTML'||fn==='compileCSS'){ const x=await attempt(()=>f(...a)),y=await attempt(()=>f(...(fn==='compileHTML'?[C(src),a[1]]:[a[0],C(src),a[2]]))); judge(fn,String(a[fn==='compileHTML'?1:0]),src,x,y,r=>({text:r.code})); if(x.error)throw x.error; return x.value; }
+ })(); }
