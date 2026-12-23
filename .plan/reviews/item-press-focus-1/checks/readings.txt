@@ -1,0 +1,277 @@
+# The reviewer's readings for the feature proof of RD-234 at 83cd254fd, 2026-12-23, in slot n. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, one at a time.
+# Each line: the item, or "outside" for the same element outside a list | the case | the focus after the press with ListInteractiveItemCore.ts of 46a493889 ==> and with the reviewed one.
+# One reading for a line means that the three engines agree. A text field, "field", has the focus before each press unless the case says otherwise.
+# "item>host" is the item's native element, "mx-test-body" is no element. a, s, w and f are the elements of the case. A FACE is a form-associated custom element.
+
+#### Elements in a <span> in actions: ../probes/focus.browser.test.ts.txt
+# A case of this probe on the gap of a disabled split button pressed the wrong point and is left out. The next block has it.
+mx-list-button-item | select listbox, enabled option | s ==> s
+mx-list-button-item | select listbox, disabled option | s ==> field
+mx-list-button-item | select listbox, disabled optgroup | s ==> field
+mx-list-button-item | link in a disabled page FACE | a ==> field
+mx-list-button-item | enabled input in the root of a disabled page FACE | f>inner ==> field
+mx-list-button-item | enabled input in the root of a page FACE in a disabled fieldset | f>inner ==> field
+mx-list-button-item | enabled native button in trail of a disabled mx-text-field | a ==> field
+mx-list-button-item | disabled button in a focusable span | w ==> field
+mx-list-button-item | mx-icon-button in a focusable span, disabled | chromium mx-test-body ==> field ; firefox w ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | button that cancels its mousedown, item had focus | item>host ==> item>host
+mx-list-button-item | button that cancels its mousedown, field had focus | field ==> field
+mx-list-button-item | mousedown listener calls item.focus() and cancels | item>host ==> field
+mx-list-button-item | click listener calls item.focus() | chromium a ==> a ; firefox a ==> a ; webkit item>host ==> item>host
+mx-list-button-item | mx-checkbox | a ==> a
+mx-list-button-item | mx-checkbox disabled | item>host ==> mx-test-body
+mx-list-button-item | mx-switch | a ==> a
+mx-list-button-item | mx-switch disabled | item>host ==> field
+mx-list-button-item | mx-switch in a disabled fieldset | item>host ==> field
+mx-list-button-item | mx-button disabled | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | mx-slider | a>input ==> a>input
+mx-list-button-item | mx-slider disabled | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | mx-text-field | a>field ==> a>field
+mx-list-button-item | mx-text-field disabled | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | mx-select disabled | item>host ==> field
+mx-list-button-item | disabled item of an open mx-menu | a ==> a
+mx-list-button-item | item of an open mx-menu | field ==> field
+mx-list-button-item | disabled mx-icon-button in an mx-tooltip | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | disabled mx-input-chip | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | button, item had focus | a ==> a
+mx-list-button-item | button right after a press on a disabled one | a ==> a
+mx-list-button-item | label of the item | item>host ==> item>host
+mx-list-button-item | label of a disabled item | mx-test-body ==> mx-test-body
+mx-list-button-item | label of an item in a disabled fieldset | item>host ==> item>host
+mx-list-button-item | selection by a drag from a text in actions to the label | "bel textsel" ==> "bel textsel"
+mx-list-button-item | selection by a drag from a text in actions to a text below | chromium "ectable\nText" ==> "ectable\nText" ; firefox "ectable\n\nText" ==> "ectable\n\nText" ; webkit "ectable\nText" ==> "ectable\nText"
+mx-list-link-item | select listbox, enabled option | s ==> s
+mx-list-link-item | select listbox, disabled option | s ==> field
+mx-list-link-item | select listbox, disabled optgroup | s ==> field
+mx-list-link-item | link in a disabled page FACE | a ==> field
+mx-list-link-item | enabled input in the root of a disabled page FACE | f>inner ==> field
+mx-list-link-item | enabled input in the root of a page FACE in a disabled fieldset | f>inner ==> field
+mx-list-link-item | enabled native button in trail of a disabled mx-text-field | a ==> field
+mx-list-link-item | disabled button in a focusable span | w ==> field
+mx-list-link-item | mx-icon-button in a focusable span, disabled | chromium mx-test-body ==> field ; firefox w ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | button that cancels its mousedown, item had focus | item>host ==> item>host
+mx-list-link-item | button that cancels its mousedown, field had focus | field ==> field
+mx-list-link-item | mousedown listener calls item.focus() and cancels | item>host ==> field
+mx-list-link-item | click listener calls item.focus() | chromium a ==> a ; firefox a ==> a ; webkit item>host ==> item>host
+mx-list-link-item | mx-checkbox | a ==> a
+mx-list-link-item | mx-checkbox disabled | item>host ==> mx-test-body
+mx-list-link-item | mx-switch | a ==> a
+mx-list-link-item | mx-switch disabled | item>host ==> field
+mx-list-link-item | mx-switch in a disabled fieldset | item>host ==> field
+mx-list-link-item | mx-button disabled | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | mx-slider | a>input ==> a>input
+mx-list-link-item | mx-slider disabled | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | mx-text-field | a>field ==> a>field
+mx-list-link-item | mx-text-field disabled | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | mx-select disabled | item>host ==> field
+mx-list-link-item | disabled item of an open mx-menu | a ==> a
+mx-list-link-item | item of an open mx-menu | field ==> field
+mx-list-link-item | disabled mx-icon-button in an mx-tooltip | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | disabled mx-input-chip | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | button, item had focus | a ==> a
+mx-list-link-item | button right after a press on a disabled one | a ==> a
+mx-list-link-item | label of the item | item>host ==> item>host
+mx-list-link-item | label of a disabled item | mx-test-body ==> mx-test-body
+mx-list-link-item | label of an item in a disabled fieldset | item>host ==> item>host
+mx-list-link-item | selection by a drag from a text in actions to the label | "bel textsel" ==> "bel textsel"
+mx-list-link-item | selection by a drag from a text in actions to a text below | chromium "ectable\nText" ==> "ectable\nText" ; firefox "ectable\n\nText" ==> "ectable\n\nText" ; webkit "ectable\nText" ==> "ectable\nText"
+outside | select listbox, enabled option | s ==> s
+outside | select listbox, disabled option | s ==> s
+outside | select listbox, disabled optgroup | s ==> s
+outside | link in a disabled page FACE | a ==> a
+outside | enabled input in the root of a disabled page FACE | f>inner ==> f>inner
+outside | enabled input in the root of a page FACE in a disabled fieldset | f>inner ==> f>inner
+outside | enabled native button in trail of a disabled mx-text-field | a ==> a
+outside | disabled button in a focusable span | w ==> w
+outside | mx-icon-button in a focusable span, disabled | chromium mx-test-body ==> mx-test-body ; firefox w ==> w ; webkit mx-test-body ==> mx-test-body
+outside | button that cancels its mousedown, field had focus | field ==> field
+outside | mx-checkbox | a ==> a
+outside | mx-checkbox disabled | mx-test-body ==> mx-test-body
+outside | mx-switch | a ==> a
+outside | mx-switch disabled | mx-test-body ==> mx-test-body
+outside | mx-switch in a disabled fieldset | mx-test-body ==> mx-test-body
+outside | mx-button disabled | mx-test-body ==> mx-test-body
+outside | mx-slider | a>input ==> a>input
+outside | mx-slider disabled | mx-test-body ==> mx-test-body
+outside | mx-text-field | a>field ==> a>field
+outside | mx-text-field disabled | mx-test-body ==> mx-test-body
+outside | mx-select disabled | mx-test-body ==> mx-test-body
+outside | disabled mx-icon-button in an mx-tooltip | mx-test-body ==> mx-test-body
+outside | disabled mx-input-chip | mx-test-body ==> mx-test-body
+outside | button right after a press on a disabled one | a ==> a
+mx-list-button-item | right press on a text | item>host ==> mx-test-body
+mx-list-button-item | right press on a disabled button | item>host ==> field
+mx-list-button-item | right press on a button | a ==> a
+outside | right press on a text | mx-test-body ==> mx-test-body
+outside | right press on a disabled button | mx-test-body ==> mx-test-body
+outside | right press on a button | a ==> a
+
+#### The package's components: ../probes/focus-components.browser.test.ts.txt
+mx-list-link-item | disabled mx-checkbox as the element in actions | field ==> field
+mx-list-link-item | disabled mx-switch as the element in actions | item>host ==> field
+mx-list-button-item | mx-icon-button in trail of a disabled mx-text-field | a>host ==> field
+mx-list-button-item | mx-icon-button in trail of an enabled mx-text-field | a>host ==> a>host
+mx-list-button-item | mx-icon-button in trail of an mx-text-field in a disabled fieldset, itself disabled too | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-button-item | link in support of a disabled mx-text-field | a ==> field
+mx-list-button-item | gap of a disabled mx-split-button | item>host ==> field
+mx-list-button-item | gap of an enabled mx-split-button | item>host ==> mx-test-body
+mx-list-button-item | disabled mx-checkbox in a span | item>host ==> mx-test-body
+mx-list-button-item | disabled native checkbox in a span | item>host ==> field
+mx-list-link-item | mx-icon-button in trail of a disabled mx-text-field | a>host ==> field
+mx-list-link-item | mx-icon-button in trail of an enabled mx-text-field | a>host ==> a>host
+mx-list-link-item | mx-icon-button in trail of an mx-text-field in a disabled fieldset, itself disabled too | chromium mx-test-body ==> field ; firefox item>host ==> field ; webkit mx-test-body ==> field
+mx-list-link-item | link in support of a disabled mx-text-field | a ==> field
+mx-list-link-item | gap of a disabled mx-split-button | item>host ==> field
+mx-list-link-item | gap of an enabled mx-split-button | item>host ==> mx-test-body
+mx-list-link-item | disabled mx-checkbox in a span | item>host ==> mx-test-body
+mx-list-link-item | disabled native checkbox in a span | item>host ==> field
+outside | mx-icon-button in trail of a disabled mx-text-field | a>host ==> a>host
+outside | mx-icon-button in trail of an enabled mx-text-field | a>host ==> a>host
+outside | mx-icon-button in trail of an mx-text-field in a disabled fieldset, itself disabled too | mx-test-body ==> mx-test-body
+outside | link in support of a disabled mx-text-field | a ==> a
+outside | gap of a disabled mx-split-button | mx-test-body ==> mx-test-body
+outside | gap of an enabled mx-split-button | mx-test-body ==> mx-test-body
+outside | disabled mx-checkbox in a span | mx-test-body ==> mx-test-body
+outside | disabled native checkbox in a span | mx-test-body ==> mx-test-body
+
+#### Three mutations that no row of tests/list fails, and the item's own label: ../probes/focus-label.browser.test.ts.txt
+# "base" is 46a493889. J, K and L are the last three mutations below.
+mx-list-button-item | label of the item
+  chromium: J=mx-test-body, K=item>host, L=item>host, reviewed=item>host, base=item>host
+  firefox: J=mx-test-body, K=item>host, L=item>host, reviewed=item>host, base=item>host
+  webkit: J=mx-test-body, K=item>host, L=item>host, reviewed=item>host, base=item>host
+mx-list-button-item | label of a disabled item
+  chromium: J=mx-test-body, K=field, L=field, reviewed=mx-test-body, base=mx-test-body
+  firefox: J=mx-test-body, K=field, L=field, reviewed=mx-test-body, base=mx-test-body
+  webkit: J=mx-test-body, K=field, L=field, reviewed=mx-test-body, base=mx-test-body
+mx-list-button-item | label of an item in a disabled page FACE
+  chromium: J=mx-test-body, K=field, L=field, reviewed=item>host, base=item>host
+  firefox: J=mx-test-body, K=field, L=field, reviewed=item>host, base=item>host
+  webkit: J=mx-test-body, K=field, L=field, reviewed=item>host, base=item>host
+mx-list-link-item | label of the item
+  chromium: J=mx-test-body, K=item>host, L=item>host, reviewed=item>host, base=item>host
+  firefox: J=mx-test-body, K=item>host, L=item>host, reviewed=item>host, base=item>host
+  webkit: J=mx-test-body, K=item>host, L=item>host, reviewed=item>host, base=item>host
+mx-list-link-item | label of a disabled item
+  chromium: J=mx-test-body, K=mx-test-body, L=mx-test-body, reviewed=mx-test-body, base=mx-test-body
+  firefox: J=mx-test-body, K=mx-test-body, L=mx-test-body, reviewed=mx-test-body, base=mx-test-body
+  webkit: J=mx-test-body, K=mx-test-body, L=mx-test-body, reviewed=mx-test-body, base=mx-test-body
+mx-list-link-item | label of an item in a disabled page FACE
+  chromium: J=mx-test-body, K=field, L=field, reviewed=item>host, base=item>host
+  firefox: J=mx-test-body, K=field, L=field, reviewed=item>host, base=item>host
+  webkit: J=mx-test-body, K=field, L=field, reviewed=item>host, base=item>host
+
+#### tests/list/list-item-actions.browser.test.ts, --project 'browser*', with ListInteractiveItemCore.ts changed, each change alone
+# "other" is skipped: in WebKit, the four rows of the access key, which are older than this unit.
+#### unmutated
+chromium: 92 passed, 0 failed, 0 other
+firefox: 92 passed, 0 failed, 0 other
+webkit: 88 passed, 0 failed, 4 other
+the same rows in each engine:
+#### A pointerdown of a disabled control not cancelled
+chromium: 87 passed, 5 failed, 0 other
+firefox: 87 passed, 5 failed, 0 other
+webkit: 83 passed, 5 failed, 4 other
+the same rows in each engine:
+  an interactive item and the focus after a press in a page's own element in actions should not have the focus after a press on a disabled button in an element that stops the events of the press
+  mx-list-button-item and the focus after a press on an element in actions should move no focus on a press on a disabled mx-icon-button
+  mx-list-button-item and the focus after a press on an element in actions should move no focus on a press on a disabled native button
+  mx-list-link-item and the focus after a press on an element in actions should move no focus on a press on a disabled mx-icon-button
+  mx-list-link-item and the focus after a press on an element in actions should move no focus on a press on a disabled native button
+#### B every pointerdown in actions cancelled
+chromium: 75 passed, 17 failed, 0 other
+firefox: 75 passed, 17 failed, 0 other
+webkit: 71 passed, 17 failed, 4 other
+the same rows in each engine:
+  an interactive item and the focus after a press in a page's own element in actions should leave the focus to a link in a disabled fieldset
+  mx-list-button-item and the focus after a press on an element in actions should leave the focus to a split button on a press on its first button
+  mx-list-button-item and the focus after a press on an element in actions should leave the focus to a split button on a press on its second button
+  mx-list-button-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-input-chip from its first button to its second one
+  mx-list-button-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-input-chip from its second button to its first one
+  mx-list-button-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-split-button from its first button to its second one
+  mx-list-button-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-split-button from its second button to its first one
+  mx-list-button-item with a press across the two buttons of a component in actions should give the list the click of such a press while it is disabled
+  mx-list-button-item with a press across the two buttons of a component in actions should leave the click of such a press to the element in actions around the component
+  mx-list-link-item and the focus after a press on an element in actions should leave the focus to a split button on a press on its first button
+  mx-list-link-item and the focus after a press on an element in actions should leave the focus to a split button on a press on its second button
+  mx-list-link-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-input-chip from its first button to its second one
+  mx-list-link-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-input-chip from its second button to its first one
+  mx-list-link-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-split-button from its first button to its second one
+  mx-list-link-item with a press across the two buttons of a component in actions should give the list the click of a press on an mx-split-button from its second button to its first one
+  mx-list-link-item with a press across the two buttons of a component in actions should give the list the click of such a press while it is disabled
+  mx-list-link-item with a press across the two buttons of a component in actions should leave the click of such a press to the element in actions around the component
+#### C fieldset not left out
+chromium: 91 passed, 1 failed, 0 other
+firefox: 91 passed, 1 failed, 0 other
+webkit: 87 passed, 1 failed, 4 other
+the same rows in each engine:
+  an interactive item and the focus after a press in a page's own element in actions should leave the focus to a link in a disabled fieldset
+#### D native element not made inert
+chromium: 89 passed, 3 failed, 0 other
+firefox: 89 passed, 3 failed, 0 other
+webkit: 85 passed, 3 failed, 4 other
+the same rows in each engine:
+  an interactive item and the focus after a press in a page's own element in actions should not have the focus after a press on a text in an element that stops the events of the press
+  mx-list-button-item and the focus after a press on an element in actions should not have the focus after a press in the gap of a split button
+  mx-list-link-item and the focus after a press on an element in actions should not have the focus after a press in the gap of a split button
+#### E native element left inert
+chromium: 88 passed, 4 failed, 0 other
+firefox: 88 passed, 4 failed, 0 other
+webkit: 84 passed, 4 failed, 4 other
+the same rows in each engine:
+  mx-list-button-item and the focus after a press on an element in actions should take the focus from focus() after a press in the gap of a split button
+  mx-list-button-item with an action should start no ripple on a press and on Enter on the action
+  mx-list-link-item and the focus after a press on an element in actions should take the focus from focus() after a press in the gap of a split button
+  mx-list-link-item with an action should start no ripple on a press and on Enter on the action
+#### F mousedown not in capture
+chromium: 91 passed, 1 failed, 0 other
+firefox: 91 passed, 1 failed, 0 other
+webkit: 87 passed, 1 failed, 4 other
+the same rows in each engine:
+  an interactive item and the focus after a press in a page's own element in actions should not have the focus after a press on a text in an element that stops the events of the press
+#### G pointerdown not in capture
+chromium: 91 passed, 1 failed, 0 other
+firefox: 91 passed, 1 failed, 0 other
+webkit: 87 passed, 1 failed, 4 other
+the same rows in each engine:
+  an interactive item and the focus after a press in a page's own element in actions should not have the focus after a press on a disabled button in an element that stops the events of the press
+#### H given click taken whatever its target
+chromium: 90 passed, 2 failed, 0 other
+firefox: 90 passed, 2 failed, 0 other
+webkit: 86 passed, 2 failed, 4 other
+the same rows in each engine:
+  mx-list-button-item with a press across the two buttons of a component in actions should leave the click of such a press to the element in actions around the component
+  mx-list-link-item with a press across the two buttons of a component in actions should leave the click of such a press to the element in actions around the component
+#### I mousedown on the space not cancelled
+chromium: 88 passed, 4 failed, 0 other
+firefox: 88 passed, 4 failed, 0 other
+webkit: 84 passed, 4 failed, 4 other
+the same rows in each engine:
+  mx-list-button-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-button-item with actions and the pointer should move no focus on a press in its trailing space
+  mx-list-link-item with actions and the pointer should move no focus on a press in its gap between the actions
+  mx-list-link-item with actions and the pointer should move no focus on a press in its trailing space
+#### J inert on every press, the native element's too
+chromium: 92 passed, 0 failed, 0 other
+firefox: 92 passed, 0 failed, 0 other
+webkit: 88 passed, 0 failed, 4 other
+the same rows in each engine:
+#### K disabled looked for in the whole path
+chromium: 92 passed, 0 failed, 0 other
+firefox: 92 passed, 0 failed, 0 other
+webkit: 88 passed, 0 failed, 4 other
+the same rows in each engine:
+#### L without Math.max
+chromium: 92 passed, 0 failed, 0 other
+firefox: 92 passed, 0 failed, 0 other
+webkit: 88 passed, 0 failed, 4 other
+the same rows in each engine:
+
+#### tests/list, --project 'browser*', Chromium, with the last three mutations
+J: 454 passed, 0 failed
+K: 454 passed, 0 failed
+L: 454 passed, 0 failed
+
+#### tests/list tests/chip tests/button tests/tooltip, --project 'browser*' --project 'spec*', Chromium, unmutated
+Test Files  50 passed (50)
+Tests  3304 passed | 2 skipped (3306)
