@@ -6,6 +6,8 @@ Written by the reviewer on 2026-12-23, on the coordinator's task.
 
 **Governing records:** [`repo:RD-229`](../../decisions/RD-229.md) and its [plan](../../coordinator-tool-2/coordinator-tool-2-plan.md), and [`repo:RD-214`](../../decisions/RD-214.md) and [`repo:RD-177`](../../decisions/RD-177.md) as they are on this branch.
 
+**Rechecked on 2026-12-23: #998 is accepted at `0cec5eefc`, on the condition that `verify` passes on it,** as the [recheck](#recheck-at-0cec5eefc) says. The run that the verdict below waits for was cancelled by the next push, so it gives no reading. The rest of this report is as it was written at `d24fb8053`.
+
 **Verdict: no blocking finding. #998 is accepted at `d24fb8053`, on the condition that `verify` run [51306981776](https://github.com/ausginer/material-x/actions/runs/51306981776) passes on it.** The run was in progress when this was written: `static` had passed, and `chromium`, `firefox`, `webkit`, `docs` and `measurements` were pending. Four findings don't block: three of tier B and one of tier C. No wrong `ready` was found. `push` can push over a head that it hasn't checked, when another push lands in the last seconds of its wait (reviewer-1).
 
 ## Scope
@@ -94,3 +96,40 @@ The unit's rows have a stub in place of `clear-session.sh` and of tmux. This pro
 - **`comment: null` and `board: false` have no cause,** as the plan's interface says. A call of `board` gives the status's cause.
 - **A refusal can be too long for `run`.** Claude Code cuts a failed command's output: 11,000 characters arrived whole, and 20,000 didn't parse. `run` then throws the cut text. The longest list of paths among the last 60 commits of `main` has 4,437 characters, so one refusal of `arm` doesn't reach it. Output with exit 0 arrives whole: 100,610 characters of `failures` parsed.
 - **The permission rule `Bash(.scripts/clear-session.sh *)`** in `.claude/settings.json` is the owner's (`RD-177` property 9). It names a script that the coordinator no longer runs directly, and no rule names `coordinator.sh`.
+
+## Recheck at 0cec5eefc
+
+**No blocking finding. #998 is accepted at `0cec5eefc`** (`0cec5eefcb92e9f5b8c79ad934a715f3ef8db839`), **on the condition that `verify` run [51312526129](https://github.com/ausginer/material-x/actions/runs/51312526129) passes on it.** reviewer-1 to reviewer-4 are resolved, and the addition to `prepare` holds. One new finding, reviewer-5, is of tier B and doesn't block. Written by the reviewer on 2026-12-23, on the coordinator's task.
+
+- **Read:** `d24fb8053..0cec5eefc`, whole. What it doesn't change stands as proved above.
+- **From CI:** nothing yet. Run 51312526129 was pending when this was written, and none of its jobs had started.
+- **Ran locally:** both test files, 223 of 223 rows; the eight mutations of [checks/mutations.md](checks/mutations.md#at-0cec5eefc), each of which fails a row; the probes below; `oxfmt --check` and `git diff --check`, both clean. Lint and the type check are left to CI's `static`.
+- **Not run,** as before: any command that writes against the live systems, and a push to GitHub.
+
+| Subject | Reading |
+| --- | --- |
+| reviewer-1, a head that lands during the last reading | **Resolved.** The hook compares the head that the push's own connection found with the head whose `verify` was read. Without the hook, with a hook that lets every head through, or without the new wait, the new row fails |
+| reviewer-1, a head that lands after the hook has its reading | **Resolved.** Probed: the branch moved while the hook ran. `origin` refused the update, and `push` read the new head's run before it pushed. When the new head wasn't in the commit's history, `push` refused, and the other head stayed on the branch |
+| Property 8, "never with force" | **Holds.** The push has no force option, and a push that fails without a moved head is refused with `origin`'s text |
+| reviewer-2, the way to send | **Resolved** for the three cases that it named. The code block of `coordinator.md` ran as it is, with stand-ins for the tools: `send` sends after `ready: true` and nothing after a refusal, and `sendUnchecked` takes the interactive session of two with one name. reviewer-5 is a fourth case |
+| reviewer-3, the owner's stop word | **Resolved.** The owner's text names `prepare` with `clear: true`. The role definition says that `prepare` runs `clear-session.sh`, and what to do on either wording |
+| reviewer-4, a long pending run | **Resolved.** The mutation that survived now fails the new row |
+| New: 2 s of `idle` after a clear | **Holds.** Probed with the real `clear-session.sh` and tmux on a server of its own. A session that was `idle` for 0.8 s after its new id, then busy for 3 s, was `ready` only after that, in 6.9 s. One that stayed `idle` took 2.8 s. What a live Claude Code writes is still unread, so a first `idle` of more than 2 s would pass |
+
+### A session of more than 300,000 tokens that stops in the middle of its task has no permitted message (reviewer-5)
+
+**Tier B.** Not blocking. The first proof's reviewer-2 missed this case.
+
+- **Contract:** [`.claude/agents/coordinator.md`](../../../.claude/agents/coordinator.md) §Returns: "If an idle notice arrives without a closing message, check the repository, then ask the session once."
+- **Behavior:** when that session has more than 300,000 tokens, `send` without a clear refuses. `sendUnchecked` is allowed "only in these three cases", and this is none of them: the session isn't busy, the owner didn't say to keep it, and no clear was typed. §Sessions says of such a refusal "clear that one", and also "Clear only after you have verified the session's last return", which there isn't. A correction to an idle session of that size, and an answer to its question, have the same gap.
+- **How likely:** `status sessions` had one role session at 299,308 tokens and another at 293,159 during the first proof.
+- **Consequence:** a coordinator that follows the text either sends nothing, or clears a session in the middle of its task and loses that context. Before this unit, the token limit was a rule for tasks alone, and nothing refused the question.
+- **Required property:** the documents say how to reach a session about the task that it still has, whatever its size.
+
+### For the architect's correction of the records
+
+The coordinator said that an architect corrects "three functions" in the plan. The same change is due in more places:
+
+- **`RD-229` property 10** lists three functions, and `sendUnchecked` is a fourth.
+- **`RD-229` property 5 and the plan's §`prepare`** say that it waits until the session is idle, and not for 2 s of it. A session that becomes idle just before the 20 s are up gets up to 2 s more.
+- **The description of #998** says "three functions" and 219 rows.

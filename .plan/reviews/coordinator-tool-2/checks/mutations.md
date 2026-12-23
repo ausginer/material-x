@@ -45,3 +45,18 @@ A first round failed as a whole, because the scratch copy had no `tsconfig.base.
 | E twice                     | `coordinator-edit.ts`     | 2                  |
 | E reread                    | `coordinator-edit.ts`     | 4                  |
 | R role check                | `coordinator.ts`          | 1                  |
+
+## At 0cec5eefc
+
+The same way, for what the repair changed. All eight fail a row, and the last `U` is the one that survived above.
+
+| Mutation | File | Rows that fail |
+| --- | --- | --- |
+| U no hook | `coordinator-push.ts` | 1 |
+| U hook lets every head through | `coordinator-hooks/pre-push` | 1 |
+| U hook expects the commit and not the head that was read | `coordinator-push.ts` | 6 |
+| U a moved head is a refusal and no new wait | `coordinator-push.ts` | 1 |
+| U every failed push waits again | `coordinator-push.ts` | 1 |
+| U runless counts pending | `coordinator-push.ts` | 1 |
+| P first idle is enough | `coordinator-sessions.ts` | 1 |
+| P busy does not start the time again | `coordinator-sessions.ts` | 1 |
