@@ -3,10 +3,13 @@
  * they meant once they are joined in one class body, and the conflict
  * warning.
  *
- * The flattened class holds every trait's members in list order, before the
- * component's own, and its `super` is the base. A key that two traits supply
- * takes the later trait's member, as object assignment does; the warning
- * names the pair unless the component declares the key itself.
+ * The flattened class holds the traits' members in list order, before the
+ * component's own, and its `super` is the base. Each key has one source: the
+ * component when it defines the key, and otherwise the last trait that
+ * supplies it, as object assignment does. The members that lose are left out,
+ * because rolldown refuses a TypeScript class that has one key twice. The
+ * warning names two traits that supply one key, unless the component declares
+ * the key itself.
  */
 import type {
   Class,
@@ -69,9 +72,17 @@ export function componentLayer(consumer: Class): Readonly<{
   members: ReadonlyArray<Pick<MemberIR, 'key' | 'kind' | 'static'>>;
   /** Slot keys of every member and field. */
   declared: ReadonlySet<string>;
+  /**
+   * Those that the component defines at runtime whatever the host's settings:
+   * all but a method with no body, a `declare` field and a field with no value.
+   * `useDefineForClassFields` decides whether a field with no value defines its
+   * key, and only the host applies it.
+   */
+  defined: ReadonlySet<string>;
 }> {
   const members: Array<Pick<MemberIR, 'key' | 'kind' | 'static'>> = [];
   const declared = new Set<string>();
+  const defined = new Set<string>();
   for (const element of consumer.body.body) {
     if (
       element.type !== 'MethodDefinition' &&
@@ -87,13 +98,21 @@ export function componentLayer(consumer: Class): Readonly<{
     if (key === undefined) {
       continue;
     }
-    declared.add(slotKey({ key, static: element.static }));
+    const slot = slotKey({ key, static: element.static });
+    declared.add(slot);
+    const mayBeTypesOnly =
+      (element.type === 'MethodDefinition' && !element.value.body) ||
+      (element.type === 'PropertyDefinition' &&
+        (element.value === null || element.declare));
+    if (!mayBeTypesOnly) {
+      defined.add(slot);
+    }
     if (element.type === 'MethodDefinition' && element.kind !== 'constructor') {
       members.push({ key, kind: element.kind, static: element.static });
     }
   }
 
-  return { members, declared };
+  return { members, declared, defined };
 }
 
 /** A trait's members with a public key: a renamed private name never conflicts. */
@@ -124,23 +143,47 @@ function conflict(
   };
 }
 
+/** A composition's traits without what loses its key, and the warnings. */
+export type ResolvedLayers = Readonly<{
+  /**
+   * The traits in list order, each with only the public members and simple
+   * statics that the component takes from it.
+   */
+  traits: readonly TraitIR[];
+  warnings: readonly FlattenerWarning[];
+}>;
+
 /**
- * Applies the layer rules to a composition and returns its conflict warnings.
- * A lone getter or setter over an earlier layer's pair is an error, because
+ * Applies the layer rules to a composition and gives each key its one source.
+ * A lone getter or setter over an earlier layer's accessor is an error, because
  * it would join halves from two layers.
  */
 export function checkLayers(
   consumer: Class,
   traits: readonly TraitIR[],
   pos: number,
-): FlattenerWarning[] {
+): ResolvedLayers {
   const warnings: FlattenerWarning[] = [];
   const own = componentLayer(consumer);
-  const supplied = new Map<string, Readonly<{ slot: Slot; trait: string }>>();
+  // The last trait that supplies each key.
+  const supplied = new Map<string, Readonly<{ slot: Slot; trait: TraitIR }>>();
+
+  const supply = (
+    slot: string,
+    key: string,
+    kind: Slot,
+    trait: TraitIR,
+  ): void => {
+    const earlier = supplied.get(slot);
+    if (earlier && !own.declared.has(slot)) {
+      warnings.push(conflict(earlier.trait.name, trait.name, key, pos));
+    }
+    supplied.set(slot, { slot: kind, trait });
+  };
 
   const enter = (
     keys: ReturnType<typeof layer>,
-    trait: string | null,
+    trait: TraitIR | null,
   ): void => {
     for (const [slot, entry] of keys) {
       const earlier = supplied.get(slot);
@@ -148,33 +191,22 @@ export function checkLayers(
       if (half && earlier?.slot === 'accessor') {
         fail(
           trait === null ? CODE.CLASS_ACCESSOR_HALF : CODE.TRAIT_ACCESSOR_HALF,
-          `${trait === null ? 'the component' : `trait ${trait}`} declares one half of ${entry.key}, which trait ${earlier.trait} supplies as an accessor`,
+          `${trait === null ? 'the component' : `trait ${trait.name}`} declares one half of ${entry.key}, which trait ${earlier.trait.name} supplies as an accessor`,
           pos,
         );
       }
-      if (trait === null) {
-        continue;
+      if (trait) {
+        supply(slot, entry.key, entry.method ? 'method' : 'accessor', trait);
       }
-      if (earlier && !own.declared.has(slot)) {
-        warnings.push(conflict(earlier.trait, trait, entry.key, pos));
-      }
-      supplied.set(slot, { slot: entry.method ? 'method' : 'accessor', trait });
     }
   };
 
-  const simple = new Map<string, string>();
   for (const trait of traits) {
-    enter(layer(publicMembers(trait)), trait.name);
-    for (const value of trait.statics) {
-      const slot = slotKey({ key: value.key, static: true });
-      if (value.kind !== 'simple') {
-        continue;
+    enter(layer(publicMembers(trait)), trait);
+    for (const { key, kind } of trait.statics) {
+      if (kind === 'simple') {
+        supply(slotKey({ key, static: true }), key, 'value', trait);
       }
-      const earlier = simple.get(slot) ?? supplied.get(slot)?.trait;
-      if (earlier !== undefined && !own.declared.has(slot)) {
-        warnings.push(conflict(earlier, trait.name, value.key, pos));
-      }
-      simple.set(slot, trait.name);
     }
   }
   enter(layer(own.members), null);
@@ -206,7 +238,22 @@ export function checkLayers(
     }
   });
 
-  return warnings;
+  const wins = (trait: TraitIR, slot: string): boolean =>
+    !own.defined.has(slot) && supplied.get(slot)!.trait === trait;
+
+  return {
+    traits: traits.map((trait) => ({
+      ...trait,
+      members: trait.members.filter(
+        (member) => member.private || wins(trait, slotKey(member)),
+      ),
+      statics: trait.statics.filter(
+        ({ key, kind }) =>
+          kind !== 'simple' || wins(trait, slotKey({ key, static: true })),
+      ),
+    })),
+    warnings,
+  };
 }
 
 /**
