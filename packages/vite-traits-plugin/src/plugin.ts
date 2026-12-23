@@ -459,7 +459,8 @@ async function analyzeSite(
     }
   }
   checkLanguages(refs, traits, ctx.id, pos);
-  warnings.push(...checkLayers(site.consumer, traits, pos));
+  const layers = checkLayers(site.consumer, traits, pos);
+  warnings.push(...layers.warnings);
   checkMemberScope(ctx, site.consumer, traits, pos);
   checkPrivateNames(site.consumer, traits, pos);
   checkComponentFields(site.consumer, traits);
@@ -475,7 +476,7 @@ async function analyzeSite(
   const baseSource = ctx.code.slice(base.start, base.end);
 
   return {
-    traits,
+    traits: layers.traits,
     constructorSite: constructorSite(site.consumer, traits, pos),
     kinds: staticKinds(traits, { name: baseSource, kinds: baseKinds }, pos),
     baseSource,

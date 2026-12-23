@@ -1,0 +1,208 @@
+Read 2026-12-23 at c84e4e8ad: tests/tabs/tabs-reduced-motion.browser.test.ts and tests/reduced-motion.browser.test.ts, one engine at a time, in a copy of slot o. Other sessions loaded the machine.
+
+M0 the head. M1 src/tabs of be900149d, with animationstart in the rows. M2 the same without its animationcancel listener. M3 no transition in the sheet.
+M4 no layout read between the two places. M5 transition: none never written. M6 moveIndicatorFrom returns while the indicator's own motion runs.
+M7 src/tabs of 7f46a0f9b. M8 no last layout read. M9 to.width > 0 in place of checkVisibility(). M10 checkVisibility() before the running motion is ended.
+M11 checkVisibility() without contentVisibilityAuto. M12 the running motion ended after the indicator's own place is read.
+
+chromium M0_head: Tests  120 passed (120)
+chromium M1_main: Tests  10 failed | 110 passed (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > should draw the indicator of mx-link-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+chromium M2_main_nocancel: Tests  13 failed | 107 passed (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-link-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+chromium M3_no_transition: Tests  9 failed | 111 passed (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+chromium M4_no_mid_read: Tests  8 failed | 112 passed (120)
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+chromium M5_not_ended: Tests  4 failed | 116 passed (120)
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+chromium M6_goes_on: Tests  2 failed | 118 passed (120)
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+chromium M7_reviewed: Tests  3 failed | 117 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+   mx-tabs indicator motion > tabs in a <details> > should end the motion in its duration when it closes in the selection’s task
+chromium M8_no_last_read: Tests  1 failed | 119 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should end the motion in its duration when it closes in the selection’s task
+chromium M9_width: Tests  2 failed | 118 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+chromium M10_check_first: Tests  1 failed | 119 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+chromium M11_no_auto: Tests  120 passed (120)
+chromium M12_ended_after_read: Tests  2 failed | 118 passed (120)
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+firefox M0_head: Tests  120 passed (120)
+firefox M1_main: Tests  10 failed | 110 passed (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > should draw the indicator of mx-link-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+firefox M2_main_nocancel: Tests  13 failed | 107 passed (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-link-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+firefox M3_no_transition: Tests  9 failed | 111 passed (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+firefox M4_no_mid_read: Tests  8 failed | 112 passed (120)
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+firefox M5_not_ended: Tests  4 failed | 116 passed (120)
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+firefox M6_goes_on: Tests  2 failed | 118 passed (120)
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+firefox M7_reviewed: Tests  2 failed | 118 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+firefox M8_no_last_read: Tests  120 passed (120)
+firefox M9_width: Tests  2 failed | 118 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+firefox M10_check_first: Tests  1 failed | 119 passed (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+firefox M11_no_auto: Tests  120 passed (120)
+firefox M12_ended_after_read: Tests  1 failed | 119 passed (120)
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+webkit M0_head: Tests  115 passed | 5 skipped (120)
+webkit M1_main: Tests  10 failed | 105 passed | 5 skipped (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > should draw the indicator of mx-link-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+webkit M2_main_nocancel: Tests  14 failed | 101 passed | 5 skipped (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+   mx-tabs indicator motion > should draw the indicator of mx-link-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container has no display in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden in the selection’s task, and it returns 3 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+webkit M3_no_transition: Tests  9 failed | 106 passed | 5 skipped (120)
+   #183 reduced motion > property 1: the computed durations > should take no time for mx-tab’s motion, and keep its colour’s
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+webkit M4_no_mid_read: Tests  8 failed | 107 passed | 5 skipped (120)
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   mx-tabs indicator motion > should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+webkit M5_not_ended: Tests  4 failed | 111 passed | 5 skipped (120)
+   mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+webkit M6_goes_on: Tests  2 failed | 113 passed | 5 skipped (120)
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+webkit M7_reviewed: Tests  2 failed | 113 passed | 5 skipped (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+webkit M8_no_last_read: Tests  115 passed | 5 skipped (120)
+webkit M9_width: Tests  2 failed | 113 passed | 5 skipped (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab while it is closed
+webkit M10_check_first: Tests  1 failed | 114 passed | 5 skipped (120)
+   mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+webkit M11_no_auto: Tests  115 passed | 5 skipped (120)
+webkit M12_ended_after_read: Tests  1 failed | 114 passed | 5 skipped (120)
+   mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+M11 with all of tests/tabs (behavior and spec) and reduced-motion, Chromium: 255 passed (255).
+The head with tests/tabs (behavior and spec), reduced-motion and private-properties, Chromium: 320 passed (320).

@@ -861,15 +861,65 @@ describe('the conflict warning', () => {
     ]);
   });
 
-  it("should emit the later trait's method after the earlier one's", async () => {
+  it("should emit only the later trait's method", async () => {
     const { code } = await run(
       `${conflict}${component('typeof First, typeof Second')}`,
     );
     const body = code.slice(code.indexOf('export class Foo'));
 
-    expect(body.indexOf("return 'second'")).toBeGreaterThan(
-      body.indexOf("return 'first'"),
+    expect([
+      body.includes("return 'first'"),
+      body.includes("return 'second'"),
+    ]).toEqual([false, true]);
+  });
+
+  it("should emit no trait's method when the component defines the key", async () => {
+    const { code } = await run(
+      `${conflict}${component('typeof First, typeof Second', "  describe(): string { return 'own'; }")}`,
     );
+    const body = code.slice(code.indexOf('export class Foo'));
+
+    expect(body.match(/return '\w+'/gu)).toEqual(["return 'own'"]);
+  });
+
+  it("should keep the trait's method under a declare field of the component", async () => {
+    const { code } = await run(
+      `${conflict}${component('typeof First, typeof Second', '  declare describe: () => string;')}`,
+    );
+    const body = code.slice(code.indexOf('export class Foo'));
+
+    expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
+  });
+
+  it.each([
+    ['a method with no body', '  describe?(): string;'],
+    ['a field with no value', '  describe!: () => string;'],
+    ['a declare field with a value', '  declare readonly describe = 1;'],
+  ])(
+    "should keep the trait's method under %s of the component",
+    async (_name, own) => {
+      const { code } = await run(
+        `${conflict}${component('typeof First, typeof Second', own)}`,
+      );
+      const body = code.slice(code.indexOf('export class Foo'));
+
+      expect(body.match(/return '\w+'/gu)).toEqual(["return 'second'"]);
+    },
+  );
+
+  it('should not import what only a left out method reads', async () => {
+    const { code } = await run(
+      `import { First } from './first.ts';\nimport { Second } from './second.ts';\n${component('typeof First, typeof Second')}`,
+      {
+        'first.ts': `export const first = 'first';\n${traitClass('First', '  describe(): string { return first; }')}`,
+        'second.ts': `export const second = 'second';\n${traitClass('Second', '  describe(): string { return second; }')}`,
+      },
+    );
+
+    expect([
+      code.includes('import { first as'),
+      code.includes('import { second as'),
+    ]).toEqual([false, true]);
   });
 
   it("should take the later trait's simple static", async () => {

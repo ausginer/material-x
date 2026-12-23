@@ -130,7 +130,7 @@ Each unit is one branch and one pull request. All of them come after the site's 
 
 ## Unit 5: the rules
 
-It applies [`contributing-text.md`](contributing-text.md) to `CONTRIBUTING.md` as `main` has it, with its Change record rows.
+It applies [`contributing-text.md`](contributing-text.md) to `CONTRIBUTING.md` as `main` has it, with its Change record rows. It also changes the one sentence of `.agents/docs/attribute-vs-state-styling.md` that let a parent write a child's states.
 
 ## Unit 6: the select, the dialog and the shared hooks
 
@@ -157,6 +157,8 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 
 **Rows owed:** `aria-label`, `aria-labelledby` and `aria-describedby` set and then removed on a rendered select, each read on the element that takes the name; the same change while the select is disconnected, read before it connects again; no `aria-*` attribute in `custom-elements.json`; core's browser test of `useFormStateRestore`. The `traits-baseline` snapshot changes by the added names alone.
 
+**A test title** (added 2026-12-22): in `packages/material-x/tests/parent-child.node.test.ts`, `describe('no context links a parent and its children')` becomes `describe('no child looks its parent up through a context')`. Every link is a `ChildContext` now, and the row excludes only core's former `useContext` and its emitter. The row itself doesn't change.
+
 ## Unit 7: the other components
 
 | Where at `2174350cd` | The hook |
@@ -169,11 +171,17 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 | `list/ListItemCore.ts:102`, `core/utils/useConnectionAnnouncement.ts:21` | `useConnected` |
 | the constructors of the slider, the search view, the input chip, the menu and the connected button group | each behaviour that RD-205 property 1 names |
 | `button/useGroupMember.ts`, `list/useSortable.ts`, `tooltip/useTooltipBehavior.ts` | moved to `hooks/` |
+| `text-field/TextFieldCore.ts:146`, `useTextFieldARIA` (added 2026-12-22) | moved to `text-field/hooks/`, because it isn't one of a shared core's two functions |
+
+**What stays where it is** (RD-205 property 4, amended 2026-12-22): the two functions of each shared core, such as `ButtonCore.ts`'s, each trait's hook in the trait's module, and the hooks in the folders of `src/core/`, such as the ripple's.
 
 **The names** (RD-206), in every file of `core` and `material-x`. The [readings](checks/lint.txt) list the shapes that the rule reports: `dialog.ts`, `search-view.ts`, `slider.ts`, `TextFieldCore.ts` and `snackbar.ts`, whose change the owner made himself in the main checkout ([patch](prototypes/snackbar/snackbar.patch.txt)). It isn't there any more, and the unit makes it again, with `close()`'s `popover` and the `from` of the `focusin` listener. `returnTo` in `snackbar.ts`, `held` in `Holder.ts` and `previous` in `ActiveDescendant.ts` stay, each with its reason, because the field is written after the read. The event fields:
 
 - in the parameter: `chip/chip-set.ts:62`, `core/animations/ripple/ripple.ts:105`;
-- read in place: `menu/menu.ts:216`, `chip/input-chip.ts:182`, `core/animations/press/press.ts:137`, and core's `useRovingTabindex.ts:448`.
+- read in place: `menu/menu.ts:216`, `chip/input-chip.ts:182`, `core/animations/press/press.ts:137`, and core's `useRovingTabindex.ts:448`;
+- no second name for `event.target` (added 2026-12-22, read at `55f1570bb`): `chip` in `chip/chip-set.ts:95` and `child` in `core/utils/useChildren.ts:143`. No lint rule reports these two.
+
+**A lint message** (added 2026-12-22): `ydin/no-alias`'s message for a parameter offers reading in place only when the function also uses the parameter whole. RD-206 property 4 allows it for any parameter that isn't an event, and the unit changes the message to say so.
 
 `accessibility.md` names `src/list/useSortable.ts`, whose path changes with the move.
 
@@ -189,7 +197,7 @@ If the diff is too large for one review, the unit splits in two: the hooks, and 
 
 **What moves** (RD-207 property 4): `connected-button-group.ts:160` (`hidden`), `useSortable.ts:133` (`disabled`), and `useRovingTabindex.ts:347` for the tabs, the chip set, the connected group and the toolbars. The item of a sortable list already follows its own `disabled`, and a plain list's items carry no sortable code (RD-126 property 8), so the item reports the change and the list acts on it.
 
-**What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, and `useMutationObserver.ts:21`, which is the hook itself.
+**What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, `useTooltipBehavior.ts`'s observer of the anchor, which #991 added (RD-207's amendment of 2026-12-23), and `useMutationObserver.ts:21`, which is the hook itself.
 
 ## What a user of the package sees
 
@@ -210,6 +218,7 @@ The rest has no effect on a page.
 - **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan says it in [FM-D4](https://github.com/ausginer/material-x/blob/170ecc058/.plan/fab-menu-1/fab-menu-plan.md#fm-d4--what-the-owners-review-changes-in-the-prototypes-code). The FAB menu has one form, and its item is always a button ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/170ecc058/.plan/decisions/RD-196.md) properties 1 and 9). The FAB menu gives its items no value, so the two need no `ChildContext`.
 - **#418, the select on a native input:** takes the select after unit 6.
 - **Issues whose text changes:** #257, the slider's press, is done by unit 7. #581, the documentation of the parts, has no subject after unit 2, and core's release then waits for nothing of #584. #567 lists `@withParts` in the macros' iteration 4, and it goes from there.
+- **The packages other than `core` and `material-x`, `@ydinjs/drag` among them:** the variables from before the rule stay ([`repo:RD-206`](../decisions/RD-206.md) property 6). That decision's Q1, whether a read taken out of a loop is a third case, is the owner's, and no unit here waits on it.
 
 ## The owner's question
 

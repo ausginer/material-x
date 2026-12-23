@@ -6,8 +6,8 @@
  * - each merged static: an array concatenates the base's value, each trait's
  *   and the component's own, in that order; an object spreads them; any other
  *   kind takes the last trait's value unless the component declares the key;
- * - each trait's private fields and members, in list order, with each private
- *   name the trait declares renamed `#<name>_<hash>`;
+ * - each trait's private fields and the members it wins, in list order, with
+ *   each private name the trait declares renamed `#<name>_<hash>`;
  * - `static { impl(this, …brands); }`, when the list has a trait. An empty
  *   list brands nothing, so it gets neither the block nor the import.
  *
@@ -49,6 +49,7 @@ export type ConstructorSite = Readonly<{ at: number | null }>;
 
 /** A composition, analyzed and ready to emit. */
 export type AnalyzedComposition = Readonly<{
+  /** Each with only the members and simple statics that win their key. */
   traits: readonly TraitIR[];
   /** `null` when no trait of the list has a constructor. */
   constructorSite: ConstructorSite | null;
@@ -191,8 +192,10 @@ function mergedStatics(
       ? key
       : JSON.stringify(key);
     if (kind === 'simple') {
-      if (!mine) {
-        fields.push(`  static ${property} = ${values.at(-1)!};`);
+      // No value is left when a later trait's static method or accessor wins.
+      const [value] = values;
+      if (!mine && value) {
+        fields.push(`  static ${property} = ${value};`);
       }
       continue;
     }

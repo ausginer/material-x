@@ -250,7 +250,7 @@ const NESTED = {
 const WAIT = { timeout: 10_000, interval: 100 } as const;
 
 /** The time of a row that waits for more than one rebuild. */
-const REBUILDS = 40_000;
+const REBUILDS = 50_000;
 
 describe('an include on the dev server', () => {
   let server: ViteDevServer;
@@ -280,6 +280,20 @@ describe('an include on the dev server', () => {
     return markup((await client.transformRequest(url!))?.code);
   }
 
+  /**
+   * Writes `text` to the file `name` of `lib` once the server watches the file.
+   * The watcher goes through the root after `createServer` returns, and a write
+   * before it reaches the file gives no event. It lists a file in the same step
+   * that starts to watch it. The `ready` event can come before that step.
+   */
+  async function change(name: string, text: string): Promise<void> {
+    const lib = join(dir, 'lib');
+    await vi.waitFor(() => {
+      expect(server.watcher.getWatched()[lib]).toContain(name);
+    }, WAIT);
+    await writeFile(join(lib, name), text);
+  }
+
   it("should be replaced by the file's markup", async () => {
     await expect(served()).resolves.toBe('<button><i><b></b></i></button>');
   });
@@ -288,14 +302,14 @@ describe('an include on the dev server', () => {
     'should be replaced again after an included file changes, directly and through another',
     async () => {
       await served();
-      await writeFile(join(dir, 'lib/b.tpl.html'), '<b class="new"></b>\n');
+      await change('b.tpl.html', '<b class="new"></b>\n');
       await vi.waitFor(async () => {
         expect(await served()).toBe(
           '<button><i><b class=new></b></i></button>',
         );
       }, WAIT);
 
-      await writeFile(join(dir, 'lib/a.tpl.html'), '<u></u>\n');
+      await change('a.tpl.html', '<u></u>\n');
       await vi.waitFor(async () => {
         expect(await served()).toBe('<button><u></u></button>');
       }, WAIT);
