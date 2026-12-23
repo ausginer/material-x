@@ -1,7 +1,7 @@
 # The repository's verification: formatting, lint and types, the test suite in
-# Chromium, Firefox and Playwright's WebKit, on Linux and headless, and the docs
-# site, built and loaded in Chromium. Real Safari runs outside the gate, in
-# `safari.yml`, weekly and on demand (`repo:RD-12`).
+# Chromium, Firefox and Playwright's WebKit, on Linux and headless, and what
+# GitHub Pages serves, built and loaded in Chromium. Real Safari runs outside
+# the gate, in `safari.yml`, weekly and on demand (`repo:RD-12`).
 # `verify` is the one check the branch rule requires (`repo:RD-6`). `deploy`
 # publishes the docs build to GitHub Pages from `main` only (`repo:RD-14`).
 # `measurements` reports sizes and allocations and never fails the run
@@ -336,13 +336,14 @@ jobs:
         env:
           MX_TEST_ENGINES: webkit
 
-  # Builds the docs site and loads every page of it (`repo:RD-14`). On `main`,
-  # its artifact is what `deploy` publishes.
+  # Builds the site with Storybook and the API reference below it, and loads
+  # every page of the three (`repo:RD-14`, `repo:RD-235`). On `main`, its
+  # artifact is what `deploy` publishes.
   docs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -362,6 +363,29 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: chromium
+      # The site's roadmap shows the board as this run reads it, and nothing is
+      # committed (`repo:RD-236`). A failed recipe writes nothing, so the build
+      # then reads the committed reading. A warning's line breaks are `%0A`.
+      - name: Read the roadmap's board
+        working-directory: packages/site
+        run: |
+          status=0
+          output="$(timeout 60 aube exec just roadmap 2>&1)" || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "$output"
+          else
+            message="The recipe exited with $status, so the site shows the reading of $(jq -r .date roadmap-reading.json)."$'\n'"$output"
+            message="${message//'%'/%25}"
+            message="${message//$'\r'/%0D}"
+            echo "::warning title=Roadmap::${message//$'\n'/%0A}"
+          fi
+      # The site's GitHub button has no count when this step can't read it.
+      - name: Read the star count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count="$(timeout 60 gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)" || count=
+          echo "MX_STAR_COUNT=$count" >> "$GITHUB_ENV"
       - run: aube exec just docs-build
       - run: aube exec just docs-smoke
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
