@@ -1,0 +1,32 @@
+spring.js as built, before (715c7f770) and after, bundled by its exports and minified with rolldown
+
+before (715c7f770's class)
+Spring                   2038 B min 1016 B brotli
+springTransition         1319 B min 708 B brotli
+Spring,springTransition  2335 B min 1158 B brotli
+
+after
+Spring                   2106 B min 1043 B brotli
+Spring,startTogether     2312 B min 1154 B brotli
+springTransition         1319 B min 708 B brotli
+Spring,springTransition,startTogether 2609 B min 1290 B brotli
+
+The size rows, in Brotli bytes: the row, before, after, the difference. A row that isn't listed
+didn't change.
+
+core
+element 285 285 0
+
+material-x
+button/button 7967 8115 148
+button/icon-button 8341 8444 103
+button/link-button 7956 8055 99
+button/link-icon-button 8355 8488 133
+button/switch-button 8504 8639 135
+button/switch-icon-button 8972 9070 98
+button/split-button 11669 11747 78
+list/list-button-item 7710 7814 104
+list/list-link-item 7968 8064 96
+switch/switch 6914 7011 97
+text-field/text-field 12094 12209 115
+complete 56539 56687 148

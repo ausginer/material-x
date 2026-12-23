@@ -1,0 +1,69 @@
+Each mutation alone, in Chromium 158, with the rows that fail and what they read.
+
+spring.ts, by packages/core/tests/utils/spring.browser.test.ts
+-- startTogether only calls the callback
+  × should keep the value and the animation of a spring until the callback returns 151ms
+  × should start the springs of an inner startTogether with the outer one 6ms
+  × should update the style at most 5 times for 40 springs on 40 elements 112ms
+AssertionError: expected [ 0.7, false ] to deeply equal [ 0.3, true ]
+AssertionError: expected Animation{} to be undefined
+AssertionError: expected 40 to be less than or equal to 5
+   Tests  3 failed | 65 passed (68)
+-- a spring keeps its first place
+  × should show the spring of one property that was called last 182ms
+AssertionError: expected 0.4 to be 0.6 // Object.is equality
+   Tests  1 failed | 67 passed (68)
+-- a waiting spring reads its replaced animation
+AssertionError: expected [ +0, 0.126216, 0.658714 ] to deeply equal [ +0, 0.26375, 0.814102 ]
+AssertionError: expected [ 0.41955, 0.347206, 0.636515 ] to deeply equal [ 0.658792, 0.873107, 1.0782 ]
+AssertionError: expected +0 to be 1 // Object.is equality
+   Tests  4 failed | 64 passed (68)
+-- no finally
+  × should start the springs that moved before the callback throws, and throw its error 144ms
+AssertionError: expected +0 to be 0.7 // Object.is equality
+   Tests  1 failed | 67 passed (68)
+-- an inner call starts its own
+  × should start the springs of an inner startTogether with the outer one 95ms
+AssertionError: expected Animation{} to be undefined
+   Tests  1 failed | 67 passed (68)
+-- the state changes only at the start
+AssertionError: expected [ +0, 0.126216, 0.658714 ] to deeply equal [ +0, 0.26375, 0.814102 ]
+AssertionError: expected [ +0, 0.126216, 0.658714 ] to deeply equal [ 0.658792, 0.873107, 1.0782 ]
+AssertionError: expected +0 to be 1 // Object.is equality
+   Tests  4 failed | 64 passed (68)
+-- the calls start at once inside, then again
+  × should keep the value and the animation of a spring until the callback returns 100ms
+  × should start the springs of an inner startTogether with the outer one 48ms
+  × should update the style at most 5 times for 40 springs on 40 elements 102ms
+AssertionError: expected [ 0.7, false ] to deeply equal [ 0.3, true ]
+AssertionError: expected Animation{} to be undefined
+AssertionError: expected 40 to be less than or equal to 5
+   Tests  3 failed | 65 passed (68)
+-- the scope never ends
+AssertionError: expected +0 to be 0.7 // Object.is equality
+AssertionError: expected +0 to be 0.7 // Object.is equality
+AssertionError: expected +0 to be 0.4 // Object.is equality
+   Tests  11 failed | 57 passed (68)
+-- animation is undefined
+  × should be the animation that to made 157ms
+  × should be the animation that set made 6ms
+  × should keep the value and the animation of a spring until the callback returns 5ms
+AssertionError: expected undefined to be Animation{} // Object.is equality
+AssertionError: expected [ 0.7, true ] to deeply equal [ 0.7, false ]
+   Tests  3 failed | 65 passed (68)
+
+press.ts, by packages/material-x/tests/button-group/button-group-press-styles.browser.test.ts
+-- no scope at the start of a press
+  × should update the style once in the keydown of Space that presses it 243ms
+AssertionError: expected [ 3 ] to deeply equal [ 1 ]
+   Tests  1 failed | 2 passed (3)
+-- no scope at its end
+  × should update the style once in the pointerup that releases it 338ms
+AssertionError: expected [ 3 ] to deeply equal [ 1 ]
+   Tests  1 failed | 2 passed (3)
+-- no scope at the disconnection
+  × should update the style once when it leaves the document pressed 227ms
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+   Tests  1 failed | 2 passed (3)
+
+Unmutated: 68 and 3 rows pass.
