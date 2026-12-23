@@ -26,4 +26,30 @@
 3. **The field adds about as much as one fractional coordinate.** Its bytes are in `#move`, where the kernel reads the event.
 4. **With the field, one object per move still reads apart from none.** The highest of the nine readings without an object is 23.49 B, and the lowest of the five with the smallest one is 34.84 B.
 
-**Not read:** the effect on a frame's time, a move from a touch or a pen, another engine, and the getter of the [implementation report](../../../../.plan/bottom-sheets-1/implementation-report.md#the-contradiction).
+## With a whole-number time
+
+Read the same day, after the owner answered that the row keeps its limit of 16 and reads a whole-number time. In the row, before its list is composed, `Event.prototype`'s `timeStamp` getter was replaced by one that rounds the value, and restored after the test. The moves are the row's own, on whole pixels.
+
+**The whole file,** by the architect, on the source of `cc86af218` and at `68fd4143a`, on a loaded machine. The first event's time before and after rounding is in [the readings](2026-12-23-sample-numbers.json) as `time`.
+
+| Readings | `Drag.timeStamp` | The kernel's bytes per move, one figure per run |
+| --- | --- | --- |
+| `field-int-whole-time` | written | 7.85, 9.85, 8.96, 9.28, 12.61, 5.39 |
+| `field-obj1-int-whole-time` | written, and `{ x: this.#phase }` | 30.73, 31.03, 38.93, 31.89, 31.75 |
+
+The row at its limit of 16 also passed in three runs before these, without a printed figure.
+
+**That row alone,** by Mx Architect Explainer, in a scratch clone at `cc86af218`, on a loaded machine. The coordinator relayed the figures, and the bytes per function weren't kept.
+
+| `Drag.timeStamp` | Time | The kernel's bytes per move, one figure per run |
+| --- | --- | --- |
+| written | as it is | 22.15, 18.88, 19.27, 17.65, 18.40, 18.41 |
+| written | whole | 10.63, 7.85, 9.84, 7.80, 10.52, 5.57 |
+| written, and `{ x: this.#phase }` | whole | 35.36, 31.32, 28.93, 30.75, 32.89, 29.09, 27.64, 27.81, 33.96, 34.77, 33.77 |
+| not written | whole | 5.25, 8.67, 4.77 |
+
+**Finding 5. With a whole time, a limit of 16 separates the kernel from one object per move,** in the whole file and in the row alone. The highest reading without an object is 12.61 B, and the lowest with one is 27.64 B.
+
+**Not read here:** the whole suite in one run, and CI.
+
+**Not read in either part:** the effect on a frame's time, a move from a touch or a pen, another engine, and the getter of the [implementation report](../../../../.plan/bottom-sheets-1/implementation-report.md#the-contradiction).

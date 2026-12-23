@@ -364,5 +364,138 @@
         "lift.ts:translate": 17780
       }
     }
+  ],
+  "field-int-whole-time": [
+    {
+      "kernelPerMove": 7.85,
+      "time": [5416.5, 5417],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 4488,
+        "sortable/y.ts:resolve": 7020,
+        "kernel/session.ts:handleEvent": 2356,
+        "sortable/operation.ts:move": 25092,
+        "lift.ts:translate": 18828
+      }
+    },
+    {
+      "kernelPerMove": 9.85,
+      "time": [4148.099999904633, 4148],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 3924,
+        "sortable/y.ts:resolve": 7716,
+        "kernel/session.ts:stepTarget": 84,
+        "kernel/session.ts:handleEvent": 2872,
+        "sortable/operation.ts:move": 26060,
+        "lift.ts:translate": 17624
+      }
+    },
+    {
+      "kernelPerMove": 8.96,
+      "time": [5762.200000047684, 5762],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 4152,
+        "sortable/y.ts:resolve": 6876,
+        "kernel/session.ts:handleEvent": 2688,
+        "sortable/operation.ts:move": 25444,
+        "lift.ts:translate": 17488
+      }
+    },
+    {
+      "kernelPerMove": 9.28,
+      "time": [4342, 4342],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 4140,
+        "sortable/y.ts:resolve": 7296,
+        "kernel/session.ts:handleEvent": 2784,
+        "sortable/operation.ts:move": 25304,
+        "lift.ts:translate": 17360
+      }
+    },
+    {
+      "kernelPerMove": 12.61,
+      "time": [4065.5, 4066],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 4212,
+        "sortable/y.ts:resolve": 7296,
+        "kernel/session.ts:handleEvent": 3784,
+        "sortable/operation.ts:move": 24992,
+        "lift.ts:translate": 18380
+      }
+    },
+    {
+      "kernelPerMove": 5.39,
+      "time": [6224.700000047684, 6225],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 3792,
+        "sortable/y.ts:resolve": 6036,
+        "kernel/session.ts:handleEvent": 1616,
+        "sortable/operation.ts:move": 23872,
+        "lift.ts:translate": 17120
+      }
+    }
+  ],
+  "field-obj1-int-whole-time": [
+    {
+      "kernelPerMove": 30.73,
+      "time": [4355.799999952316, 4356],
+      "bytes": {
+        "shared/invalidation.ts:FrameTask.#fire": 168,
+        "sortable/operation.ts:updateInsertion": 4356,
+        "sortable/y.ts:resolve": 6600,
+        "kernel/session.ts:handleEvent": 2092,
+        "kernel/session.ts:#move_1": 7128,
+        "sortable/operation.ts:move": 23712,
+        "lift.ts:translate": 17392
+      }
+    },
+    {
+      "kernelPerMove": 31.03,
+      "time": [4909.399999976158, 4909],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 3360,
+        "sortable/y.ts:resolve": 6600,
+        "kernel/session.ts:handleEvent": 2564,
+        "kernel/session.ts:#move_1": 6744,
+        "sortable/operation.ts:move": 25380,
+        "lift.ts:translate": 17872
+      }
+    },
+    {
+      "kernelPerMove": 38.93,
+      "time": [6419.700000047684, 6420],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 4416,
+        "sortable/y.ts:resolve": 6312,
+        "kernel/session.ts:handleEvent": 2464,
+        "kernel/session.ts:#move_1": 9216,
+        "sortable/operation.ts:move": 24780,
+        "lift.ts:translate": 19508
+      }
+    },
+    {
+      "kernelPerMove": 31.89,
+      "time": [5106.300000071526, 5106],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 5052,
+        "sortable/y.ts:resolve": 6672,
+        "sortable/rect-index.ts:collect": 308,
+        "kernel/session.ts:handleEvent": 1744,
+        "kernel/session.ts:#move_1": 7824,
+        "sortable/operation.ts:move": 26252,
+        "lift.ts:translate": 17864
+      }
+    },
+    {
+      "kernelPerMove": 31.75,
+      "time": [3600.399999976158, 3600],
+      "bytes": {
+        "sortable/operation.ts:updateInsertion": 3648,
+        "sortable/y.ts:resolve": 6456,
+        "kernel/session.ts:handleEvent": 2852,
+        "kernel/session.ts:#move_1": 6672,
+        "sortable/operation.ts:move": 23456,
+        "lift.ts:translate": 19812
+      }
+    }
   ]
 }
