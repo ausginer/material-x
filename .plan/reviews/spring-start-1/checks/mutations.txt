@@ -1,0 +1,114 @@
+# tests/utils/spring.browser.test.ts of packages/core at d3fd5d19a, one engine at a time.
+# Each mutation replaced spring.ts, and the file was restored after its run.
+# M0_control   the head as it is
+# M1_forwards  fill 'both' -> 'forwards'
+# M2_lone      [target, target] -> target, a lone keyframe
+# M3_noclamp   Math.max(time, 0) / 1000 -> time / 1000
+# M4_novelocity  current = speed -> current = time < 0 ? 0 : speed
+# M5_backwards fill 'both' -> 'backwards'. The output of its run was cut, so its list names 16 of 18.
+# M6_main      spring.ts of origin/main, be900149d
+
+## chromium
+M0_control: 53 passed (53)
+M1_forwards: 2 failed | 51 passed
+    - should show the value that it starts from before its animation starts
+    - should show a set value before its animation starts
+M2_lone: 1 failed | 52 passed
+    - should show a set value before its animation starts
+M3_noclamp: 2 failed | 51 passed
+    - should start a retarget from the value shown before its animation starts
+    - should start a retarget with the replaced velocity before its animation starts
+M4_novelocity: 1 failed | 52 passed
+    - should start a retarget with the replaced velocity before its animation starts
+M5_backwards: 18 failed | 35 passed
+    - should not overshoot with an effects spring
+    - should settle the fast spatial spring at its reading on its target
+    - should settle the default spatial spring at its reading on its target
+    - should settle the slow spatial spring at its reading on its target
+    - should settle the fast effects spring at its reading on its target
+    - should settle the default effects spring at its reading on its target
+    - should settle the slow effects spring at its reading on its target
+    - should move to its target at once under reduced motion
+    - should move a standard property by its CSS name
+    - should leave one animation of two springs on one property
+    - should show and move its value after a later animation of the property
+    - should show its target and value above an animation of the property made after it
+    - should show and move its value above an infinite animation of the property
+    - should show the spring of one property that was called last
+    - should leave one animation of 200 springs on one property
+    - should hold a set value at rest
+M6_main: 4 failed | 49 passed
+    - should show the value that it starts from before its animation starts
+    - should show a set value before its animation starts
+    - should start a retarget from the value shown before its animation starts
+    - should start a retarget with the replaced velocity before its animation starts
+
+## firefox
+M0_control: 53 passed (53)
+M1_forwards: 2 failed | 51 passed
+    - should show the value that it starts from before its animation starts
+    - should show a set value before its animation starts
+M2_lone: 1 failed | 52 passed
+    - should show a set value before its animation starts
+M3_noclamp: 2 failed | 51 passed
+    - should start a retarget from the value shown before its animation starts
+    - should start a retarget with the replaced velocity before its animation starts
+M4_novelocity: 1 failed | 52 passed
+    - should start a retarget with the replaced velocity before its animation starts
+M5_backwards: 18 failed | 35 passed
+    - should not overshoot with an effects spring
+    - should settle the fast spatial spring at its reading on its target
+    - should settle the default spatial spring at its reading on its target
+    - should settle the slow spatial spring at its reading on its target
+    - should settle the fast effects spring at its reading on its target
+    - should settle the default effects spring at its reading on its target
+    - should settle the slow effects spring at its reading on its target
+    - should move to its target at once under reduced motion
+    - should move a standard property by its CSS name
+    - should leave one animation of two springs on one property
+    - should show and move its value after a later animation of the property
+    - should show its target and value above an animation of the property made after it
+    - should show and move its value above an infinite animation of the property
+    - should show the spring of one property that was called last
+    - should leave one animation of 200 springs on one property
+    - should hold a set value at rest
+M6_main: 4 failed | 49 passed
+    - should show the value that it starts from before its animation starts
+    - should show a set value before its animation starts
+    - should start a retarget from the value shown before its animation starts
+    - should start a retarget with the replaced velocity before its animation starts
+
+## webkit
+M0_control: 53 passed (53)
+M1_forwards: 2 failed | 51 passed
+    - should show the value that it starts from before its animation starts
+    - should show a set value before its animation starts
+M2_lone: 1 failed | 52 passed
+    - should show a set value before its animation starts
+M3_noclamp: 2 failed | 51 passed
+    - should start a retarget from the value shown before its animation starts
+    - should start a retarget with the replaced velocity before its animation starts
+M4_novelocity: 1 failed | 52 passed
+    - should start a retarget with the replaced velocity before its animation starts
+M5_backwards: 18 failed | 35 passed
+    - should not overshoot with an effects spring
+    - should settle the fast spatial spring at its reading on its target
+    - should settle the default spatial spring at its reading on its target
+    - should settle the slow spatial spring at its reading on its target
+    - should settle the fast effects spring at its reading on its target
+    - should settle the default effects spring at its reading on its target
+    - should settle the slow effects spring at its reading on its target
+    - should move to its target at once under reduced motion
+    - should move a standard property by its CSS name
+    - should leave one animation of two springs on one property
+    - should show and move its value after a later animation of the property
+    - should show its target and value above an animation of the property made after it
+    - should show and move its value above an infinite animation of the property
+    - should show the spring of one property that was called last
+    - should leave one animation of 200 springs on one property
+    - should hold a set value at rest
+M6_main: 4 failed | 49 passed
+    - should show the value that it starts from before its animation starts
+    - should show a set value before its animation starts
+    - should start a retarget from the value shown before its animation starts
+    - should start a retarget with the replaced velocity before its animation starts
