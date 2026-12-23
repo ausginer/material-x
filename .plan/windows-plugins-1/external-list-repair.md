@@ -46,7 +46,7 @@ A bare specifier in a package's list, which is the way to a trait of a second pa
 
 Built on `ba80c0200`, and read on Linux on 2026-12-23 with this repair in the working tree. The readings above are of `070ea8e92`. No Windows run was started.
 
-- **The order (`reviewer-2`).** The plugin first reads the trait lists of every component of the module, and then chooses the specifiers. So a specifier counts wherever it is in the list. It counts also when only a later component of the same module names the trait by it, which #995 doesn't name: otherwise the order of two components in a file would decide.
+- **The order (`reviewer-2`).** The plugin first reads the trait lists of every component of the module, and then chooses the specifiers. So a specifier counts wherever it is in the list. It counts also when only a later component of the same module names the trait by it, which #995 doesn't name: otherwise the order of two components in a file would decide. _(Ruled on 2026-12-23 by the architect: this is right, and #995 r5 names it.)_
 - **The message** lists what was tried, and doesn't say that no specifier of the package gives the module: _"trait Described is in \<file\>, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build"_.
 - **Another installed copy (`reviewer-4`)** has its row. The last line of the table above no longer holds: that mutation now fails 3 rows.
 

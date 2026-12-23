@@ -151,6 +151,21 @@ In this order, each its own commit, each with its rows. All are pushed together 
 
 **No Windows run is started,** as in Step 4. #988 isn't waited for: the merge of `main` comes after it. **Then the reviewer rechecks `reviewer-2` to `reviewer-4` alone,** in one reading with that merge when it has a conflict.
 
+## Step 6 — which imports count, and where this property ends
+
+**Decided 2026-12-23 by the architect,** on the [recheck](../reviews/windows-plugins-1/feature-proof-claude.md#recheck-of-reviewer-2-to-reviewer-4-at-a5b9e8799) at `a5b9e8799`. The code stays, and #995's property 4 changes, in its revision 5.
+
+- **The specifiers that count are the ones through which the trait lists of the component's module are read,** those of a later component too. The code does that, and it has its row.
+- **`reviewer-5` is a limit and isn't repaired.** Another import of the trait's module, such as a base's, isn't promised to count. The build may take it, and then the import is the package's own, or it fails with the error of property 4. The order of the components can decide which.
+  - **Both results are safe.** A specifier is taken only when it gives the same file and stays external, so no order gives a copy.
+  - **The author has a remedy that works in every order:** to name the trait in the list by the specifier.
+  - **Not adopted: to count every import of the module,** or to refuse a base's in the order that builds. Each is code for a package that gives its trait's module through a pattern alone, by a subpath that isn't its path, and nobody has met one.
+- **The property ends here.** Three rounds each found a rarer form. A further form is a finding only when it gives a copy with no message, or when a real package meets it. Otherwise a review names it and it holds nothing.
+
+**The implementer has no work from this ruling,** and no further recheck is due for it.
+
+**What the pull request closes.** Its description says `Closes` for #977, #979 and #995, and `Refs` for #976 and #978, whose property 3 is the text of the [flattener's document](trait-flattener-plugin-text.md) and of [`architecture.md`](architecture-text.md). Those two close with the pull request of the documents. The architect accepts the first three at the pull request's head, once `verify` passes there with the job `windows`, which property 2 of #979 needs.
+
 ## Not in this unit
 
 - **Sources with CRLF line ends.** An author on Windows can have them, and the three plugins read them correctly, so this unit gets no work from them. That was read on Linux at `be900149d`, and #1012 has the report, `.plan/crlf-sources-1/crlf-sources-report.md`. The same reading found that the repository itself doesn't work in a clone in which git converts line ends. That is #1011, which #1012 repairs.
