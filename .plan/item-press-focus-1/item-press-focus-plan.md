@@ -20,6 +20,22 @@
 4. **Mutations,** each alone, each failing a row: a disabled control's `pointerdown` not cancelled; every `pointerdown` in `actions` cancelled; the `<fieldset>` not left out; the native element not made `inert`; the native element left `inert`; each of the two listeners not in the capture phase; and #1004's, the item gives away a component's click whatever its target is.
 5. **The record:** a report in this directory, and the status sentence of RD-234 with the pull request's number.
 
+## The work after the feature proof
+
+**By the architect, 2026-12-23,** on the [feature proof](../reviews/item-press-focus-1/feature-proof-claude.md) at `83cd254fd` and RD-234 as amended. Where it differs from _The work_, this section applies.
+
+1. **The `pointerdown` listener.** When something between the target and the `actions` slot is disabled, a `<fieldset>` aside, the item looks in the same part of the path for an element of RD-234 property 2's list that isn't disabled. Without one, the `pointerdown` is cancelled as today. With one, it isn't, and the native element is `inert` until the next task, as after a `mousedown`. A form is at the end of the [readings](checks/ruling.txt). It isn't a required text. Its points that matter:
+   - **An `mx-input-chip` isn't form-associated,** so it never matches `:disabled`, and its root delegates focus. Its `disabled` attribute says that it takes none.
+   - **`:read-write`** finds an editable element and leaves out one with `contenteditable="false"`.
+   - **A disabled `<fieldset>` still isn't something disabled here.** A press on a text in it would otherwise leave the focus where it was, against property 4.
+   - **The `inert` moment stays in this branch too,** for an element that the test finds and the browser doesn't focus.
+2. **The JSDoc of the function** says properties 2 and 3 as amended, has the three cases of property 6, and says that `focus()` on the item does nothing in a `mousedown` listener on an element in `actions`.
+3. **The rows** that #989 has gained. The present ones pass unedited: with the form, those of the lists, the chips, the buttons and the tooltips pass in Chromium.
+4. **Mutations,** each alone, each failing a row, beside those of _The work_: the `pointerdown` cancelled whatever takes focus there; each kind of property 2's list left out of the test; the `disabled` attribute not read; the native element not made `inert` in this branch; the native element made `inert` for every press; and a disabled element looked for in the whole path, not only inside the slot. The one of _The work_ that doesn't leave out the `<fieldset>` no longer fails the row of the link, which the new test finds. It fails the row of the text in a disabled `<fieldset>`.
+5. **The report** in this directory gains the amendment's part. The status sentence of the amendment gets the pull request's number, like the decision's.
+
+About 20 lines in the same function, and about fifteen rows. Nothing here draws.
+
 ## Baselines
 
 None is expected to change: nothing here draws.
