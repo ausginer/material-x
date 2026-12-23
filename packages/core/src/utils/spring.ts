@@ -236,10 +236,10 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * The value has one `Animation` at most, which holds it at rest. Its
  * `currentTime` is the state: pausing or seeking it moves where the next spring
  * starts. Below 0, as a browser can give it in the first frame, the value is the
- * one that the call started from. Each call replaces the `Animation`, so read it
- * from `getAnimations()` after the call to pause or seek it. A later call
- * cancels it, and its `finished` then rejects. The class writes no attribute
- * and no inline style.
+ * one that `to` started from, or the one that `set` was given. Each call
+ * replaces the `Animation`, so read it from `getAnimations()` after the call to
+ * pause or seek it. A later call cancels it, and its `finished` then rejects.
+ * The class writes no attribute and no inline style.
  *
  * A call to `to` or `set` puts the value's animation above every animation of
  * the property made before the call, so the latest call wins. An animation of
