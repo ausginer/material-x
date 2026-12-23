@@ -1,5 +1,53 @@
 # Feature proof of the build plugins and the macros on Windows (repo:RD-231, #976, #977, #978, #979, #995)
 
+**Verdict at `070ea8e92`: `reviewer-1` is repaired, and #995's properties 2 and 4 are proved for their witnesses.** Three findings are new: `reviewer-2` and `reviewer-3` of tier B, and `reviewer-4` of tier C. The architect has to rule on the first, together with a case that #995's property 4 refuses by its words. The unit's acceptance also waits for `verify`. The first reading, at `a41a0324f`, is [below](#the-first-reading-at-a41a0324f).
+
+## Recheck of `reviewer-1` at `070ea8e92`
+
+**Contract:** #995 r3, properties 2 and 4, and Step 4 of the [plan](../../windows-plugins-1/windows-plugins-plan.md). **Scope:** this finding alone, the built files, and §2 and §5 of the [text for `trait-flattener-plugin.md`](../../windows-plugins-1/trait-flattener-plugin-text.md). It was read on Linux, and no Windows run was started. The [readings](checks/recheck-070ea8e92.txt) have every case.
+
+| Asked | At `070ea8e92` |
+| --- | --- |
+| Property 2 | **Holds.** In `tsdown`, `rolldown` and Vite's library build, the built file imports the trait's module by the package's name, declares no brand of the trait, and `instanceof` is `true`. It holds for each witness, and in the [probe](probes/external-recheck.ts.txt) for five shapes more, such as a package with no `exports` and one with the root alone. |
+| Property 4 | **Holds.** A module that `exports` doesn't name, or gives as `null`, fails with `trait-unresolved` in the three builds, and the error names the trait and its file. |
+| The built files | **The same as `main`'s,** byte for byte: 659 of material-x, 93 of core, 90 of drag and 47 of tproc. |
+| §2 of the text | Right, except for two sentences: `reviewer-3`. |
+| §5 of the text | Right. It names the rows that are there. |
+
+**Tests and mutations.** The recipe's 514, 75 and 304 rows pass. Eight mutations were run in Node, because no affected row runs in a browser. Seven fail their rows. The eighth is the one that no row caught in the implementer's [record](../../windows-plugins-1/external-list-repair.md), and it isn't equivalent: `reviewer-4`. Two are read from that record: an external path that is read from disk, and a specifier of the package's own `imports`.
+
+### New findings
+
+#### reviewer-2 (B): the component's own specifier counts only when it is read before the list
+
+- **Current behavior.** `exports` gives the trait's module through the pattern `"./by/*.js"` alone. The component lists the trait as `Described`, imported from `published/by/traits.js`, and spreads the package's list `Again`, which has the same trait. `[typeof Described, ...Again]` builds. `[...Again, typeof Described]` fails with `trait-unresolved`, _"which no specifier of its package that the build leaves external gives"_.
+- **Why it is a problem.** The order decides whether a component builds, and the message is untrue, because the component's next import gives the module. On `main` both fail, with another error.
+- **Evidence.** The [probe](probes/external-recheck.ts.txt), the same in the three builds. The unit's row has the list in its trait's module, where the list's own import is always read first.
+- **Required property.** Whether a component's own specifier counts doesn't depend on the order in which its traits are listed.
+
+#### reviewer-3 (B): §2 of the text says two things that don't always hold
+
+- **_"by the specifier that it uses itself"_** isn't true in `reviewer-2`'s order.
+- **_"The trait's module is never copied into the component's build"_** isn't true of a trait that the package's list takes from a second package. When the library doesn't depend on that package, `tsdown`'s default bundles it, and the component isn't an instance of the trait. #1003 allows that second instance when both get the same file, and Step 4 leaves the case to it, so the plugin breaks no property there. But the sentence denies it. On `main` that build fails. It also isn't true of a list that the build bundles, which is the second case below.
+- **Required property.** The text states a guarantee only for the traits for which it holds.
+
+#### reviewer-4 (C): no row reads that the specifier gives the same file from the component
+
+- **Current behavior.** The code is right. A library has one copy of `published`, and its dependency `middle` has another. When the library takes a list of `middle` that spreads `published`'s, the build fails with `trait-unresolved`, because the library's `published/traits.js` is another file.
+- **Why it is a problem.** Property 4 asks for _"that same file from the component"_, and nothing fails when that is lost. With each candidate resolved from the trait's module, the three builds succeed in this case and import the library's copy in silence. All 41 rows pass with that change. The record says that the host's answer already refuses such a candidate, and here it doesn't.
+- **Evidence.** The [probe](probes/external-versions.ts.txt), as committed and with the change ([readings](checks/recheck-070ea8e92.txt)).
+- **Required property.** A row fails when a specifier that gives another file from the component is taken.
+
+### The two cases that #995 doesn't name
+
+**The component's own specifier, given only by a pattern: the behavior is right, and it needs the architect.** The component imports that very module by the package's name, the build keeps the import, and `instanceof` is `true`, so property 2 holds. But property 4 lists the ways in which a module can be imported, and says that the build fails otherwise. By those words this build has to fail. The code departs from the contract, so the contract has to change or the code has to. `reviewer-2` belongs to the same ruling.
+
+**A package that is external in part: the error is right as it is, and #995 should say so.** With the list's module external and the trait's not, the import would be bundled, and the component would get a copy in silence. An error is better, and `main` fails too. Property 4's words don't ask for this error, because the trait's path does give the file. No code has to change for it.
+
+**Its mirror is a silent copy.** With `external: ['published/traits.js']` alone, the list in `published/lists.js` is bundled, and so is the trait that it reaches by a relative path. An author can come to this easily, because the list is a type and the built file never imports its module. `main` does the same, and a bundler treats the package's other relative imports in the same way, so it isn't a finding against this unit. The architect may want it named beside the other.
+
+## The first reading, at `a41a0324f`
+
 **Verdict at `a41a0324f`: #976, #977, #978, #979 and the job of `repo:RD-231` are proved. #995 isn't, for one finding of tier A, `reviewer-1`.** A library that takes a trait through a list alias of an external package gets a second copy of the trait's module, and the build reports nothing. The unit's acceptance also waits for `verify`, which hasn't run.
 
 **Read at** `a41a0324f`. The unit's own diff is what comes beside `5bb38c3d2`, which has `main` at `ed73d0c24`, #988 and #990. **Contract:** #976 r2, #977 r2, #978 r1, #979 r1 and #995 r2, `repo:RD-231` at `cce55bf3f`, and the [plan](../../windows-plugins-1/windows-plugins-plan.md).
@@ -8,9 +56,9 @@
 
 **Not read:** the job inside `verify.yml` on GitHub, tsdown's watch mode on Windows, a network path (`\\server\share`), and Vite's server environments. **No Windows run was started.** The count stays at 3 of 10.
 
-## Finding
+### Finding
 
-### reviewer-1 (A): a trait that comes through a list alias of an external package is copied into the library
+#### reviewer-1 (A): a trait that comes through a list alias of an external package is copied into the library
 
 - **Current behavior.** The library's component composes `Own` from `published/traits.js`, which is `readonly [typeof Described]`. The package stays external. The built file has no import of `published`. It holds the trait's module instead, with a brand of its own. It is the same when the list is in another module than its trait, and in `tsdown` with its default, `rolldown` and Vite's build.
 - **Why it is a problem.** The component isn't an instance of the package's trait: `new Component() instanceof Described` is `false` for the class that `published` exports, and code that asks for the trait passes over the component. No error or warning says so. When the component names the trait itself, the import stays and `instanceof` is `true`.
@@ -20,7 +68,7 @@
 - **Required property.** #995's property 2: the built file imports what it needs from the package by the package's name, and holds none of the package's modules. Property 1 makes a list alias one of the ways in which a package's traits are read.
 - **For the architect.** Property 2's witness names only the first witness's built file, and #1003's property 6 asks for the same of external packages, in another unit. Whether this unit repairs it is the architect's call. Until it is repaired, §2 of the unit's [text for `trait-flattener-plugin.md`](../../windows-plugins-1/trait-flattener-plugin-text.md), _"the built component still imports the package by its name"_, isn't true of a list.
 
-## The four points that the implementer named
+### The four points that the implementer named
 
 | Point | Reading |
 | --- | --- |
@@ -29,7 +77,7 @@
 | The dev server's stale stylesheet (#978) was never seen red by itself | **Its row catches it.** With Windows' forms imitated on Linux and the repair in place, the 18 rows pass. With only the comparison of the changed file undone, that row alone fails, with the old color. Run 1's probe read both forms on Windows: `\` from the worker, and `/` from Vite's `handleHotUpdate`. So no Windows run was needed. |
 | The job's script and its reading of `NEEDS` | **Gives property 6.** Every job was tried with every result in both modes ([probe](probes/needs.sh.txt)). A `windows` that failed, was cancelled or was skipped fails a full run. One that isn't skipped fails a reduced run. A missing job fails it too. |
 
-## The properties
+### The properties
 
 | Contract | Reading |
 | --- | --- |
@@ -48,7 +96,7 @@
 
 Between run 4's commit and the head, no source, test or recipe changed. Run 4 therefore reads the head's plugins.
 
-## Tests, mutations and engines
+### Tests, mutations and engines
 
 - **Locally:** the recipe's 870 rows and the 28 of `ci-scope.node.test.ts` pass, unmutated, and so do the format, lint and type checks of the changed files.
 - **One timeout under load.** In the first run, with other sessions at work, _"should typecheck a component that composes both traits and declares its own #x"_ passed Vitest's limit of 5 s. It then passed four times, in 1.5 to 2 s where its time was read. Its whole file took 1.6 s on Windows. The unit doesn't change the row, and this isn't a finding.
@@ -56,7 +104,7 @@ Between run 4's commit and the head, no source, test or recipe changed. Run 4 th
 - **Mutations repeated,** in Node, because no affected row runs in a browser: one or more for each repair, and each fails its rows ([readings](checks/mutations.txt)). None was run in the three engines, and none was read from the implementer's record.
 - **Baselines:** the unit has no proposal and changes no visual row.
 
-## What waits for `verify`
+### What waits for `verify`
 
 The pull request isn't open, so there is no run on this head. These wait for the first full one:
 
