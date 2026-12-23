@@ -8,6 +8,8 @@ Written by the reviewer on 2026-12-23, on the coordinator's task.
 
 **Rechecked on 2026-12-23: #998 is accepted at `0cec5eefc`, on the condition that `verify` passes on it,** as the [recheck](#recheck-at-0cec5eefc) says. The run that the verdict below waits for was cancelled by the next push, so it gives no reading. The rest of this report is as it was written at `d24fb8053`.
 
+**Rechecked again on 2026-12-23, after the move to `.scripts/coordinator/`: #998 is accepted at `3b3f64115`, on the condition that `verify` passes on it,** as the [second recheck](#recheck-at-3b3f64115) says. It also says when the acceptance covers the merge of `main` after #963.
+
 **Verdict: no blocking finding. #998 is accepted at `d24fb8053`, on the condition that `verify` run [51306981776](https://github.com/ausginer/material-x/actions/runs/51306981776) passes on it.** The run was in progress when this was written: `static` had passed, and `chromium`, `firefox`, `webkit`, `docs` and `measurements` were pending. Four findings don't block: three of tier B and one of tier C. No wrong `ready` was found. `push` can push over a head that it hasn't checked, when another push lands in the last seconds of its wait (reviewer-1).
 
 ## Scope
@@ -133,3 +135,74 @@ The coordinator said that an architect corrects "three functions" in the plan. T
 - **`RD-229` property 10** lists three functions, and `sendUnchecked` is a fourth.
 - **`RD-229` property 5 and the plan's §`prepare`** say that it waits until the session is idle, and not for 2 s of it. A session that becomes idle just before the 20 s are up gets up to 2 s more.
 - **The description of #998** says "three functions" and 219 rows.
+
+## Recheck at 3b3f64115
+
+**No blocking finding. #998 is accepted at `3b3f64115`** (`3b3f64115de9a6b81758febb35cb69c1aa062133`), **on the condition that `verify` run [51337593651](https://github.com/ausginer/material-x/actions/runs/51337593651) passes on it.** reviewer-5 is resolved. One new finding, reviewer-6, is of tier B and doesn't block. Written by the reviewer on 2026-12-23, on the coordinator's task.
+
+- **Read:** `a1becbb64`, whole; what the two merges changed in the unit's own files and documents; and both merges against the merge that git makes by itself. The rest of what they bring is `main`'s and #963's, and wasn't reviewed again.
+- **Ran locally:** the seven test files of `.scripts/coordinator/`, `.scripts/records/`, `cl.sh` and `clear-session.sh`, 422 of 422 rows, 223 of them the unit's; four mutations, each of which fails a row; `oxfmt --check` and `git diff --check`, both clean; and `status sessions memory`, for real, from the new folder.
+- **From CI:** `static`, `docs` and `measurements` had passed on `3b3f64115` when this was written. `chromium`, `firefox` and `webkit` were in progress. The run that the first recheck waited for, 51312526129, was cancelled, so it gives no reading.
+- **Not run,** as before: any command that writes against the live systems.
+
+| Subject | Reading |
+| --- | --- |
+| `2351f1060`, the merge of `main` | It is exactly git's own merge, without a conflict |
+| `3b3f64115`, the merge of #963's branch | Two files conflicted, `coordinator-checkout.ts` and `coordinator.node.test.ts`, and the resolution keeps both sides. Beyond them, the merge moves the unit's new files, corrects three relative paths, copies the whole folders in the fixture as `RD-224`'s plan says, and adds one sentence each to `RD-224` and to the unit's plan |
+| The unit's code against `0cec5eefc` | Only paths differ, with #963's own changes: `.scripts/shared/` in the reserved paths, and its rows. The logic of no command changed |
+| `RD-224` property 5, what the command runs | **Holds.** The command's code imports only `coordinator/`, `shared/` and Node.js. Only the tests' fixture imports from `vitest/` |
+| Paths that the documents name | Each `.scripts/` path outside the records exists, except the two that `RD-224`'s plan expects |
+| reviewer-5, a message about the open task | **Resolved.** The role definition, `coordinator.md`, `RD-229` property 10 and the plan say the same: four cases, and the limit of 300,000 tokens is for a new task only. §Returns names `sendUnchecked` for the question. The command didn't change, and `prepare` still refuses above the limit |
+
+| Mutation                                                 | Rows that fail |
+| -------------------------------------------------------- | -------------- |
+| `prepare` looks for `clear-session.sh` in its own folder | 5              |
+| `push` looks for its hook in the root of `.scripts/`     | 1              |
+| `start` looks for the slots inside the main checkout     | 16             |
+| `arm` doesn't reserve `.scripts/shared/`                 | 1              |
+
+### After a refused clear, the owner's word to send has no permitted way (reviewer-6)
+
+**Tier B.** Not blocking. The text was the same at `0cec5eefc`, and both earlier passes missed it.
+
+- **Contract:** [`coordinator-setup.md`](../../../.agents/docs/coordinator-setup.md#direct-send) step 5 tells the owner that when a session can't be cleared, such as one with an open prompt or one outside tmux, the coordinator "holds the task until you clear the session or tell it to send". On `main`, the role definition says the same for a refused clear: it holds the task until, among others, "the owner tells you to send". The unit's plan says that the three results of a clear "keep today's rules".
+- **Behavior:** the role definition now has the owner's word only for `cleared: null`. For `cleared: false` it says to hold the task and call `prepare` again. `prepare` without a clear refuses a session outside tmux, one that isn't idle, and one above 300,000 tokens. `sendUnchecked` is "only in these four cases", and a task after a refused clear is none of them, unless the owner told the coordinator to keep the session.
+- **How wide:** an idle session of at most 300,000 tokens with unsent text isn't affected, because `send` without a clear reaches it.
+- **Consequence:** the owner says "send", and a coordinator that follows its text holds the task or asks him again.
+- **Required property:** the owner's instruction and the role definition agree on what his word to send does after a clear that typed nothing.
+
+### The merge of `main` after #963
+
+**The acceptance covers that merge when the command below exits 0 on it.** A merge with a conflict owes a recheck ([`coordinator.md`](../../../.agents/docs/coordinator.md#arm-a-pull-request)). The command is that recheck, made in advance, for this one merge. When it exits with anything else, the merge needs a reading. `verify` must pass on the final head in both cases.
+
+**Rehearsed** with a squash of #963 at `9ce83f0c9` onto `main` at `ed73d0c24`. The merge conflicts in the four files that the implementer named, and in no other. Everything outside them is the same as in `3b3f64115`, so this branch's side of the four gives exactly its tree.
+
+In bash, in a checkout that has fetched `origin`, with the merge commit as the argument:
+
+```bash
+check_merge() {
+  a=3b3f64115de9a6b81758febb35cb69c1aa062133
+  files='.plan/decisions/RD-224.md
+.scripts/coordinator/coordinator-checkout.ts
+.scripts/coordinator/coordinator.node.test.ts
+.scripts/coordinator/coordinator.ts'
+  git diff --quiet "$a" "$1^1" -- . ':(exclude).plan/reviews/coordinator-tool-2' &&
+    git diff --quiet 9ce83f0c93192514f0fbf02d74b7580dca2ae7b0 "$1^2" -- $files &&
+    git diff --quiet "$a" "$1" -- $files &&
+    auto=$(git merge-tree --write-tree "$1^1" "$1^2" | head -n 1) &&
+    [ "$(git diff --no-renames --name-only "$auto" "$1")" = "$files" ]
+}
+
+check_merge <merge commit> && echo covered
+```
+
+It holds when each of these is true:
+
+1. since `3b3f64115`, the branch changed only this review's folder before the merge;
+2. `main` has the four files as #963 has them at `9ce83f0c9`, so nothing else on `main` changed them;
+3. the merge has the four files as `3b3f64115` has them;
+4. every other file is as git merges it by itself. So another change on `main` doesn't stop it.
+
+**Tried on nine made-up merges.** It holds for the right one, for one after a review commit, and for one with another change on `main`. It refuses conflict markers left in, an edit in one of the four, an edit in another file, another change of `main`'s that the merge lost, a change of one of the four on `main`, and a commit of code before the merge.
+
+**A correction for reviewer-6 on this branch before the merge stops the command,** by the first condition. It then needs a reading of its own.
