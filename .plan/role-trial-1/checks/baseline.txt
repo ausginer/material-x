@@ -1,0 +1,90 @@
+# Role trial: the baseline, read 2026-12-22
+
+Source: the session transcripts changed in the last 8 days, each message's usage counted once (usage.py, which writes out.json). A session is assigned to the branch that its prompts name most often, so a session that served two units counts for one. "files" are the source and test paths that a role's tool calls name, not only edited ones.
+
+| Role | Sessions | Output tokens | Cache writes | Cache reads |
+| --- | --- | --- | --- | --- |
+| Architect | 228 | 6954000 | 38027791 | 643037125 |
+| Implementer | 170 | 5968413 | 35723012 | 907838266 |
+| Reviewer | 139 | 4727544 | 25395957 | 572830095 |
+
+## Units with both an architect and an implementer session
+
+- material-x/search-view-window-1: arch 8s out=271658 | impl 5s out=135716 | rev 4s out=176241 | files arch=23 impl=21 common=13
+- repo/site-restored-theme-1: arch 3s out=33260 | impl 3s out=61613 | rev 3s out=72307 | files arch=6 impl=10 common=6
+- repo/safari-triage-2: arch 3s out=79906 | impl 1s out=12706 | rev 1s out=17301 | files arch=18 impl=8 common=3
+- repo/site-home-1: arch 12s out=479275 | impl 8s out=436274 | rev 4s out=168231 | files arch=77 impl=91 common=52
+- material-x/tooltip-popover-focus-1: arch 2s out=45982 | impl 1s out=16980 | rev 1s out=28865 | files arch=26 impl=4 common=4
+- repo/site-logo-frame-1: arch 2s out=59146 | impl 2s out=118027 | rev 1s out=71704 | files arch=10 impl=28 common=8
+- material-x/field-height-1: arch 1s out=32032 | impl 1s out=44666 | rev 1s out=34113 | files arch=8 impl=10 common=5
+- repo/site-fab-directions-1: arch 4s out=77169 | impl 3s out=125414 | rev 3s out=117071 | files arch=4 impl=22 common=3
+- drag/benchmark-checks-1: arch 3s out=52083 | impl 2s out=30956 | rev 1s out=25448 | files arch=12 impl=4 common=2
+- repo/site-owner-findings-1: arch 5s out=165936 | impl 4s out=115080 | rev 3s out=114778 | files arch=54 impl=24 common=16
+- material-x/filled-label-room-1: arch 2s out=22779 | impl 3s out=49030 | rev 3s out=75531 | files arch=3 impl=9 common=2
+- material-x/fab-label-1: arch 2s out=30468 | impl 3s out=56678 | rev 2s out=64898 | files arch=12 impl=27 common=8
+- material-x/entered-value-1: arch 3s out=107585 | impl 2s out=78336 | rev 2s out=61541 | files arch=44 impl=23 common=19
+- material-x/menu-second-press-1: arch 6s out=199885 | impl 4s out=58753 | rev 4s out=184025 | files arch=18 impl=6 common=4
+- material-x/button-one-line-1: arch 2s out=32114 | impl 2s out=43075 | rev 1s out=35777 | files arch=9 impl=9 common=4
+- material-x/menu-docs-1: arch 2s out=92298 | impl 4s out=57898 | rev 3s out=97389 | files arch=26 impl=12 common=8
+- repo/site-tables-1: arch 2s out=26980 | impl 1s out=70242 | rev 1s out=37128 | files arch=2 impl=15 common=1
+- material-x/notched-outline-1: arch 3s out=136198 | impl 3s out=107005 | rev 2s out=92625 | files arch=28 impl=28 common=16
+- repo/site-fonts-1: arch 10s out=315725 | impl 5s out=444792 | rev 4s out=316697 | files arch=30 impl=47 common=24
+- material-x/menu-placement-1: arch 3s out=73822 | impl 4s out=115617 | rev 3s out=81352 | files arch=10 impl=14 common=6
+- repo/safari-triage-1: arch 5s out=282611 | impl 3s out=126839 | rev 3s out=86086 | files arch=80 impl=68 common=48
+- repo/site-spec-toolbar-1: arch 3s out=71676 | impl 2s out=39018 | rev 2s out=48625 | files arch=19 impl=12 common=4
+- repo/site-tile-height-1: arch 3s out=33125 | impl 1s out=26568 | rev 1s out=46564 | files arch=9 impl=10 common=5
+- core/drop-use-slot-1: arch 3s out=139579 | impl 2s out=19722 | rev 3s out=89785 | files arch=51 impl=10 common=4
+- core/click-activation-doc-1: arch 3s out=26417 | impl 2s out=14849 | rev 2s out=21884 | files arch=10 impl=1 common=1
+- repo/coordinator-tool-1: arch 2s out=52290 | impl 2s out=94836 | rev 2s out=65273 | files arch=0 impl=0 common=0
+- repo/site-components-1: arch 7s out=298442 | impl 5s out=217704 | rev 3s out=134938 | files arch=86 impl=74 common=28
+- material-x/default-keywords-1: arch 3s out=103762 | impl 2s out=63958 | rev 1s out=72740 | files arch=12 impl=75 common=10
+- repo/site-select-press-1: arch 1s out=5832 | impl 1s out=13184 | rev 1s out=17889 | files arch=1 impl=1 common=1
+- material-x/field-rtl-1: arch 2s out=47583 | impl 2s out=40570 | rev 1s out=27326 | files arch=14 impl=8 common=4
+- repo/oxlint-plugin-1: arch 2s out=51255 | impl 1s out=51340 | rev 2s out=51543 | files arch=5 impl=1043 common=5
+- material-x/tooltip-closed-removed-1: arch 2s out=31068 | impl 3s out=37683 | rev 3s out=52347 | files arch=6 impl=8 common=5
+- repo/site-wait-paint-1: arch 4s out=103287 | impl 4s out=82127 | rev 2s out=76767 | files arch=9 impl=8 common=5
+- material-x/toolbars-1: arch 4s out=134013 | impl 3s out=226591 | rev 2s out=125566 | files arch=43 impl=97 common=24
+- drag/native-disposable-stack-1: arch 1s out=34881 | impl 1s out=13838 | rev 1s out=29077 | files arch=11 impl=10 common=10
+- material-x/field-columns-1: arch 3s out=84648 | impl 4s out=96142 | rev 2s out=93657 | files arch=14 impl=14 common=7
+- material-x/group-own-value-1: arch 6s out=199732 | impl 4s out=130969 | rev 2s out=84705 | files arch=44 impl=47 common=23
+- repo/docs-smoke-1: arch 2s out=60852 | impl 1s out=10816 | rev 1s out=14888 | files arch=19 impl=0 common=0
+- repo/project-docs-1: arch 1s out=5970 | impl 2s out=35123 | rev 2s out=33621 | files arch=3 impl=93 common=3
+- material-x/safari-closedby-1: arch 1s out=53285 | impl 1s out=9737 | rev 1s out=17038 | files arch=9 impl=6 common=4
+- material-x/owner-review-1: arch 5s out=204627 | impl 2s out=64551 | rev 2s out=60645 | files arch=61 impl=43 common=15
+- repo/spec-page-width-1: arch 1s out=8701 | impl 2s out=40373 | rev 2s out=49419 | files arch=1 impl=4 common=1
+- material-x/search-view-room-1: arch 1s out=4118 | impl 1s out=6488 | rev 1s out=12533 | files arch=1 impl=2 common=1
+- repo/coordinator-arm-1: arch 1s out=14068 | impl 2s out=59946 | rev 1s out=42402 | files arch=0 impl=0 common=0
+- repo/template-include-1: arch 2s out=51299 | impl 2s out=90787 | rev 2s out=61452 | files arch=13 impl=94 common=8
+- material-x/tooltip-close-rows-1: arch 3s out=54443 | impl 1s out=22752 | rev 1s out=26636 | files arch=14 impl=5 common=5
+- material-x/webkit-first-frame-1: arch 1s out=9015 | impl 2s out=115269 | rev 2s out=62726 | files arch=1 impl=32 common=1
+- material-x/focus-reveal-1: arch 1s out=25308 | impl 1s out=24123 | rev 1s out=43941 | files arch=6 impl=15 common=5
+- proto/fab-menu-1: arch 1s out=21447 | impl 1s out=152586 | rev 0s out=0 | files arch=14 impl=53 common=7
+- repo/site-row-limits-1: arch 1s out=6915 | impl 1s out=11343 | rev 1s out=11680 | files arch=2 impl=3 common=2
+- material-x/bottom-sheets-1: arch 5s out=199503 | impl 1s out=106195 | rev 0s out=0 | files arch=34 impl=17 common=2
+- material-x/key-action-docs-1: arch 1s out=3275 | impl 1s out=4048 | rev 1s out=5387 | files arch=0 impl=0 common=0
+- repo/site-tabs-1: arch 5s out=149458 | impl 4s out=314797 | rev 3s out=203573 | files arch=11 impl=26 common=7
+- repo/component-listeners-docs-1: arch 1s out=29648 | impl 2s out=20364 | rev 2s out=36025 | files arch=17 impl=12 common=4
+- material-x/toolbar-key-action-1: arch 1s out=13540 | impl 1s out=10594 | rev 1s out=19484 | files arch=1 impl=6 common=1
+- material-x/multiline-top-1: arch 1s out=5669 | impl 1s out=32293 | rev 1s out=33155 | files arch=1 impl=16 common=1
+- repo/site-serve-pause-1: arch 1s out=15236 | impl 1s out=10948 | rev 1s out=24415 | files arch=2 impl=4 common=2
+- material-x/settle-animations-1: arch 1s out=4203 | impl 1s out=12539 | rev 1s out=20715 | files arch=2 impl=3 common=2
+- material-x/dialog-prevented-cancel-1: arch 2s out=28166 | impl 1s out=21592 | rev 1s out=23310 | files arch=7 impl=6 common=5
+- material-x/checkbox-reveal-1: arch 1s out=46133 | impl 2s out=170484 | rev 1s out=25862 | files arch=20 impl=39 common=8
+- repo/site-theme-roles-1: arch 1s out=5057 | impl 1s out=16750 | rev 1s out=30689 | files arch=2 impl=2 common=2
+- repo/choice-labels-row-1: arch 1s out=5455 | impl 1s out=15409 | rev 1s out=18258 | files arch=2 impl=4 common=2
+- repo/spec-copy-row-1: arch 2s out=12135 | impl 1s out=6301 | rev 2s out=33259 | files arch=1 impl=1 common=1
+- repo/site-picker-press-1: arch 1s out=4134 | impl 1s out=9158 | rev 1s out=14240 | files arch=1 impl=4 common=1
+- core/pack-files-2: arch 1s out=5221 | impl 1s out=7245 | rev 1s out=14530 | files arch=0 impl=0 common=0
+- material-x/manifest-inputmode-1: arch 4s out=64067 | impl 2s out=14295 | rev 2s out=38235 | files arch=25 impl=10 common=7
+- material-x/search-dialog-reopen-row-1: arch 1s out=6821 | impl 1s out=8612 | rev 1s out=16284 | files arch=1 impl=3 common=1
+- proto/time-pickers-1: arch 1s out=57993 | impl 1s out=104485 | rev 0s out=0 | files arch=7 impl=50 common=4
+- repo/home-upgrade-rows-1: arch 1s out=11987 | impl 1s out=42610 | rev 1s out=52342 | files arch=0 impl=4 common=0
+- material-x/list-item-press-1: arch 2s out=62062 | impl 1s out=38750 | rev 1s out=48172 | files arch=20 impl=8 common=7
+- repo/site-fab-tokens-1: arch 1s out=3558 | impl 1s out=6036 | rev 1s out=16822 | files arch=3 impl=5 common=1
+- repo/default-keyword-rule-1: arch 1s out=19849 | impl 1s out=7938 | rev 1s out=19235 | files arch=5 impl=1 common=0
+- proto/carousel-1: arch 2s out=120081 | impl 3s out=156753 | rev 0s out=0 | files arch=15 impl=98 common=15
+- material-x/menu-rows-1: arch 1s out=9557 | impl 1s out=15021 | rev 1s out=28059 | files arch=1 impl=4 common=1
+- repo/picker-waits-1: arch 1s out=4866 | impl 1s out=17838 | rev 0s out=0 | files arch=1 impl=3 common=1
+- material-x/child-context-1: arch 2s out=30743 | impl 1s out=62649 | rev 1s out=45491 | files arch=10 impl=54 common=4
+- material-x/search-view-zoom-1: arch 2s out=17053 | impl 1s out=18090 | rev 1s out=21376 | files arch=5 impl=3 common=2
+- drag/dry-checks-1: arch 1s out=17230 | impl 1s out=13071 | rev 1s out=11188 | files arch=14 impl=3 common=0
