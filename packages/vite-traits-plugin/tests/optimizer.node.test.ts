@@ -1,4 +1,5 @@
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -469,6 +470,81 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
     expect(new Set(linked.map((url) => url.split('?', 1)[0]))).toEqual(
       new Set([`/${cache}/deps/pkg.js`]),
     );
+  });
+
+  it("should give a component the trait that the package's trait composes, of the package's instance", async () => {
+    const over = await transform('/over.ts', {
+      files: {
+        '/named.ts': TRAIT,
+        '/over.ts': `import { bound, compose, trait, type Bound, type Composed } from '${COMPOSITION}';
+import type { Named } from './named.ts';
+const TBase: Bound<object> = bound();
+const TOver: Composed<typeof TBase, [typeof Named]> = compose(TBase);
+
+@trait
+export class Over extends TOver {
+  over() { return 'over'; }
+}
+`,
+      },
+    });
+    const dir = await project(
+      component(
+        "import type { Over } from 'pkg/over.js';\nclass Base {}",
+        'typeof Over',
+      ),
+      installed(
+        {
+          'index.js': "export { Named } from './named.js';\n",
+          'index.d.ts': "export { Named } from './named.js';\n",
+          'named.js': await builtTrait('trait', 'name() { return 1; }'),
+          'named.d.ts': TRAIT_TYPES,
+          'over.js': stripTypeScriptTypes(over.code),
+          'over.d.ts': `import type { Bound, Composed } from '${COMPOSITION}';
+import type { Named } from './named.js';
+declare const TBase: Bound<object>;
+declare const TOver: Composed<typeof TBase, [typeof Named]>;
+export declare class Over extends TOver {
+  over(): string;
+}
+`,
+        },
+        {
+          '.': { types: './index.d.ts', default: './index.js' },
+          './over.js': { types: './over.d.ts', default: './over.js' },
+        },
+      ),
+    );
+    await writeFile(
+      join(dir, 'main.ts'),
+      "import './component.ts';\nimport { Named } from 'pkg';\nconsole.log(Named);\n",
+    );
+    const { statuses, code, errors, entries } = await serve(
+      dir,
+      PAGE,
+      cached(dir),
+    );
+    const [trait, pkg] = (await Promise.all(
+      ['named.js', 'index.js'].map(
+        async (name) =>
+          await import(
+            pathToFileURL(
+              entries.find(
+                ({ src }) => src === viteJoin(dir, 'node_modules/pkg', name),
+              )!.file,
+            ).href
+          ),
+      ),
+    )) as ReadonlyArray<Readonly<{ Named: unknown }>>;
+
+    expect({ statuses, errors }).toEqual({
+      statuses: [200, 200, 200],
+      errors: '',
+    });
+    expect(code).toContain(MERGED);
+    expect(code).toMatch(/name\(\) \{[^}]*\}\s*over\(\) \{/u);
+    expect(code).toMatch(/impl\(this, \w+, \w+\)/u);
+    expect(trait!.Named).toBe(pkg!.Named);
   });
 
   it("should serve the optimizer's copy as the optimizer wrote it", async () => {
