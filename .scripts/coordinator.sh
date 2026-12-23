@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
-# Does the coordinator's mechanical work: `wait`, `status`, `edit` and
-# `arm`. Without an argument it prints its usage.
+# Does the coordinator's mechanical work. Without an argument it prints its
+# usage, with every command.
 #
 #     .scripts/coordinator.sh status
 #

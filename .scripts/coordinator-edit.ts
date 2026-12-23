@@ -1,6 +1,6 @@
 /**
- * `edit`: adds, replaces and removes entries of `owner-stack.md` and of the
- * coordinator's note by id.
+ * `edit`: adds, replaces, amends and removes entries of `owner-stack.md` and of
+ * the coordinator's note by id.
  *
  * Both files stay Markdown that a person edits. The edits work on the file's
  * lines and never print the file from a parsed form, so all text outside the
@@ -25,7 +25,12 @@ type Remove =
   | Readonly<{ op: 'remove'; ask: string }>
   | Readonly<{ op: 'remove'; task: string }>;
 
-export type Operation = Add | Replace | Remove;
+/** Replaces one passage in the entry's text and leaves the rest of it. */
+type Amend =
+  | Readonly<{ op: 'amend'; ask: string; old: string; new: string }>
+  | Readonly<{ op: 'amend'; task: string; old: string; new: string }>;
+
+export type Operation = Add | Replace | Remove | Amend;
 type AskOperation = Extract<Operation, Readonly<{ ask: string }>>;
 type TaskOperation = Extract<Operation, Readonly<{ task: string }>>;
 
@@ -87,11 +92,13 @@ const FIELDS: Readonly<
     add: { title: false, text: false },
     replace: { title: true, text: false },
     remove: {},
+    amend: { old: false, new: false },
   },
   task: {
     add: { section: false, text: false },
     replace: { section: true, text: false },
     remove: {},
+    amend: { old: false, new: false },
   },
 };
 
@@ -317,6 +324,66 @@ function headingOf(id: string, title: string): string {
   return `## ${id} — ${title.trim()}\n`;
 }
 
+/**
+ * The file with one passage of the entry's text replaced. `text` is where the
+ * text starts in the file, and `readEntries` reads a file's entries.
+ */
+function amend(
+  { lines }: Outline,
+  entry: Entry,
+  text: number,
+  operation: Amend,
+  readEntries: (file: Outline) => readonly Entry[],
+): string {
+  const { old, new: replacement } = operation;
+
+  if (old === '') {
+    throw new Refusal('"old" is empty');
+  }
+
+  if (/[\r\n]/u.test(old + replacement)) {
+    throw new Refusal('"old" or "new" has a line break');
+  }
+
+  const source = lines.join('');
+  const passages = source.slice(text, offsetOf(lines, entry.last));
+  const at = passages.indexOf(old);
+
+  if (at === -1) {
+    throw new Refusal("the entry's text doesn't have the passage");
+  }
+
+  if (passages.includes(old, at + 1)) {
+    throw new Refusal("the entry's text has the passage more than once");
+  }
+
+  const amended =
+    source.slice(0, text + at) +
+    replacement +
+    source.slice(text + at + old.length);
+  const file = outline(amended);
+  const last = withoutBlanks(file.lines, {
+    start: entry.start,
+    end: entry.last,
+  });
+
+  // The text has as many lines as before. So a line that became an entry or a
+  // section, or stopped being the entry's, moves the entry's end or its start.
+  if (
+    file.open ||
+    readEntries(file).find(({ start }) => start === entry.start)?.last !== last
+  ) {
+    throw new Refusal('a line would start or end an entry or a section');
+  }
+
+  return amended;
+}
+
+/** How many characters the lines before `line` have. */
+function offsetOf(lines: readonly string[], line: number): number {
+  return lines.slice(0, line).join('').length;
+}
+
 function applyAsk(source: string, operation: AskOperation): Applied {
   const { ask: id } = operation;
   const file = outline(source);
@@ -335,6 +402,16 @@ function applyAsk(source: string, operation: AskOperation): Applied {
 
   const { lines } = file;
   const entry = findEntry(entries, id);
+
+  if (operation.op === 'amend') {
+    const text = offsetOf(lines, entry.start + 1);
+
+    return {
+      source: amend(file, entry, text, operation, asks),
+      previous: null,
+    };
+  }
+
   const previous = textOf(lines, entry);
 
   return {
@@ -393,6 +470,16 @@ function applyTask(source: string, operation: TaskOperation): Applied {
 
   const { lines } = file;
   const entry = findEntry(entries, id);
+
+  if (operation.op === 'amend') {
+    const text = offsetOf(lines, entry.start) + `- **${id}:**`.length;
+
+    return {
+      source: amend(file, entry, text, operation, tasks),
+      previous: null,
+    };
+  }
+
   const previous = textOf(lines, entry);
   const removed = splice(lines, entry.start, entry.end, '');
 
@@ -439,7 +526,7 @@ function toOperation(value: unknown): Operation {
   const { op, [target]: id, ...rest } = fields;
 
   if (typeof op !== 'string' || !Object.hasOwn(FIELDS[target], op)) {
-    throw new Refusal('"op" is not add, replace or remove');
+    throw new Refusal('"op" is not add, replace, amend or remove');
   }
 
   if (typeof id !== 'string' || !ID.test(id)) {

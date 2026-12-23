@@ -1,212 +1,43 @@
 /**
  * `.scripts/coordinator.sh`, driven through the shell wrapper in a scratch
- * repository that holds copies of the scripts, with a stub `gh` on `PATH`. So
- * no run reads or writes this repository's files or GitHub.
+ * repository: `edit`, `wait`, `status` and `arm`, and what every command shares.
  */
-import { execFile } from 'node:child_process';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
 import {
-  copyFile,
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
-import { afterAll, describe, expect, it, vi } from 'vitest';
-import { SCRATCH_GIT_ENV } from './scratch-git.ts';
-
-Object.assign(process.env, SCRATCH_GIT_ENV);
-
-type Result = Readonly<{ code: number; out: string; err: string }>;
-
-type Fixture = Readonly<{
-  main: string;
-  /** A worktree of the repository, on the branch `slot`. */
-  slot: string;
-  gh: string;
-}>;
-
-type Env = Readonly<Record<string, string>>;
-
-const REPOSITORY = resolve(import.meta.dirname, '..');
-
-/**
- * Answers its n-th call with `answers/<n>.json`, after `answers/<n>.go` exists
- * when `answers/<n>.wait` does. Without that file it fails with `answers/fail`.
- */
-const STUB_GH = `#!/usr/bin/env sh
-cd "\${0%/*}/answers"
-n=1
-until mkdir "call-$n" 2>/dev/null; do n=$((n + 1)); done
-for arg do printf '%s\\n' "$arg"; done > "call-$n/arguments"
-if [ -e "$n.wait" ]; then
-  until [ -e "$n.go" ]; do sleep 0.02; done
-fi
-if [ -e "$n.json" ]; then
-  cat "$n.json"
-else
-  cat fail >&2
-  exit 1
-fi
-`;
-
-const OWNER_STACK = `# Waits for you
-
-Text of the owner's.
-
-## #661 — A report
-
-- **661-report:** file it.
-
-\`\`\`md
-## not-an-entry — inside a code block
-\`\`\`
-
-## gecko — Another report
-No blank line above.
-
-## Unlabelled section
-
-Its text.
-`;
-
-const NOTE = `# Note
-
-- **before:** an item outside a section
-
-## Words in force
-
-- An unlabelled item.
-- **priority:** the site first
-  and then the rest
-
-  after a blank line
-
-## Out now
-- **#908:** sent
-- an old item without an id
-- **#911:** armed
-
-## Next
-
-\`\`\`
-- **#1:** inside a code block
-\`\`\`
-`;
-
-const fixtures: string[] = [];
-
-afterAll(async () => {
-  await Promise.all(
-    fixtures.map(
-      async (base) => await rm(base, { recursive: true, force: true }),
-    ),
-  );
-});
-
-async function execute(
-  file: string,
-  args: readonly string[],
-  cwd: string,
-  env: Env = {},
-): Promise<Result> {
-  return await new Promise((done) => {
-    execFile(
-      file,
-      [...args],
-      { cwd, env: { ...process.env, ...env } },
-      (error, out, err) => {
-        done({
-          code: error ? (typeof error.code === 'number' ? error.code : -1) : 0,
-          out,
-          err,
-        });
-      },
-    );
-  });
-}
-
-/** Runs `git` with an identity of its own, because a machine may have none. */
-async function tryGit(
-  cwd: string,
-  ...args: readonly string[]
-): Promise<Result> {
-  return await execute('git', ['-c', 'commit.gpgsign=false', ...args], cwd, {
-    GIT_AUTHOR_NAME: 'Fixture',
-    GIT_AUTHOR_EMAIL: 'fixture@example.invalid',
-    GIT_COMMITTER_NAME: 'Fixture',
-    GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
-  });
-}
-
-async function git(cwd: string, ...args: readonly string[]): Promise<string> {
-  const { code, out, err } = await tryGit(cwd, ...args);
-
-  if (code !== 0) {
-    throw new Error(`git ${args.join(' ')}: ${err}`);
-  }
-
-  return out.trim();
-}
-
-/** A repository with its scripts committed, a worktree, and the two files. */
-async function createFixture(): Promise<Fixture> {
-  const base = await mkdtemp(join(tmpdir(), 'coordinator-'));
-  fixtures.push(base);
-  const main = join(base, 'main');
-  const slot = join(base, 'x');
-  const gh = join(base, 'bin');
-  const scripts = (await readdir(join(REPOSITORY, '.scripts'))).filter(
-    (name) =>
-      name === 'lock.ts' ||
-      (name.startsWith('coordinator') && !name.includes('.test.')),
-  );
-
-  await Promise.all([
-    mkdir(join(main, '.scripts'), { recursive: true }),
-    mkdir(join(gh, 'answers'), { recursive: true }),
-  ]);
-  await Promise.all([
-    ...scripts.map(
-      async (name) =>
-        await copyFile(
-          join(REPOSITORY, '.scripts', name),
-          join(main, '.scripts', name),
-        ),
-    ),
-    writeFile(join(gh, 'gh'), STUB_GH, { mode: 0o755 }),
-    writeFile(join(gh, 'answers/fail'), 'gh: no saved answer\n'),
-  ]);
-  await git(main, 'init', '-q', '-b', 'main');
-  await writeFile(
-    join(main, '.gitignore'),
-    '/.coordinator/\n/owner-stack.md\n',
-  );
-  await git(main, 'add', '.');
-  await git(main, 'commit', '-q', '-m', 'fixture');
-  await git(main, 'worktree', 'add', '-q', '-b', 'slot', slot);
-  await mkdir(join(main, '.coordinator'));
-  await writeFile(join(main, 'owner-stack.md'), OWNER_STACK);
-  await writeFile(join(main, '.coordinator/resume.md'), NOTE);
-
-  return { main, slot, gh };
-}
-
-async function run(
-  { slot, gh }: Fixture,
-  args: readonly string[],
-  env: Env = {},
-): Promise<Result> {
-  return await execute(join(slot, '.scripts/coordinator.sh'), args, slot, {
-    PATH: `${gh}:${process.env['PATH']!}`,
-    CLAUDE_CODE_AGENT: 'coordinator',
-    COORDINATOR_TEST_INTERVAL_MS: '10',
-    ...env,
-  });
-}
+  type Result,
+  type Fixture,
+  type Env,
+  OWNER_STACK,
+  NOTE,
+  tryGit,
+  git,
+  createFixture,
+  run,
+  type Check,
+  type Node,
+  URL,
+  at,
+  toCommit,
+  page,
+  answer,
+  repository,
+  save,
+  countCalls,
+  called,
+  hold,
+  PASSED,
+  failed,
+  failure,
+  createOrigin,
+  commit,
+  start,
+  push,
+  propose,
+  saveSession,
+  savePanes,
+} from './coordinator-fixture.ts';
 
 async function edit(
   fixture: Fixture,
@@ -228,202 +59,6 @@ async function readFiles({ main }: Fixture): Promise<Files> {
 }
 
 const UNCHANGED: Files = { ownerStack: OWNER_STACK, note: NOTE };
-
-type Check = Readonly<{
-  name: string;
-  /** `null` while it runs. */
-  conclusion: string | null;
-  id: number;
-  run?: number;
-  workflow?: string;
-}>;
-
-type Removal = Readonly<{
-  id: string;
-  reason: string;
-  commit?: string;
-  at?: string;
-}>;
-
-type Node = Readonly<{
-  number: number;
-  head?: string;
-  branch?: string;
-  base?: string;
-  fork?: boolean;
-  mergeable?: string;
-  queue?: Readonly<{ position: number; state: string }>;
-  autoMerge?: boolean;
-  draft?: boolean;
-  labels?: readonly string[];
-  checks?: readonly Check[];
-  /** The commit that has the checks, when GitHub doesn't list the head yet. */
-  listed?: string;
-  removals?: readonly Removal[];
-  updatedAt?: string;
-  closedAt?: string;
-  /** The commit on the base branch, for one that merged. */
-  merged?: string;
-}>;
-
-const URL = 'https://github.com/ausginer/material-x/actions/runs/';
-
-/** The time on one day, as GitHub writes it. */
-function at(time: string): string {
-  return `2026-12-21T${time}Z`;
-}
-
-function toCommit(oid: string, checks: readonly Check[] = []): unknown {
-  return {
-    oid,
-    statusCheckRollup:
-      checks.length === 0
-        ? null
-        : {
-            contexts: {
-              totalCount: checks.length,
-              nodes: checks.map(
-                ({
-                  name,
-                  conclusion,
-                  id,
-                  run: runId = 1,
-                  workflow = 'verify',
-                }) => ({
-                  databaseId: id,
-                  name,
-                  status: conclusion === null ? 'IN_PROGRESS' : 'COMPLETED',
-                  conclusion,
-                  checkSuite: {
-                    workflowRun: {
-                      databaseId: runId,
-                      url: `${URL}${runId}`,
-                      workflow: { name: workflow },
-                    },
-                  },
-                }),
-              ),
-            },
-          },
-  };
-}
-
-function toNode({
-  number,
-  head = 'a1',
-  branch = `branch-${number}`,
-  base = 'main',
-  fork = false,
-  mergeable = 'MERGEABLE',
-  queue,
-  autoMerge,
-  draft = false,
-  labels = [],
-  checks,
-  listed = head,
-  removals = [],
-  updatedAt = at('12:00:00'),
-  closedAt,
-  merged,
-}: Node): unknown {
-  return {
-    number,
-    title: `Title ${number}`,
-    headRefOid: head,
-    headRefName: branch,
-    baseRefName: base,
-    updatedAt: closedAt ?? updatedAt,
-    timelineItems: {
-      nodes: removals.map(
-        ({ id, reason, commit, at: createdAt = at('12:00:00') }) => ({
-          id,
-          reason,
-          createdAt,
-          beforeCommit: commit ? { oid: commit } : null,
-        }),
-      ),
-    },
-    ...(closedAt
-      ? {
-          state: merged ? 'MERGED' : 'CLOSED',
-          closedAt,
-          mergeCommit: merged ? { oid: merged } : null,
-        }
-      : {
-          isCrossRepository: fork,
-          isDraft: draft,
-          mergeable,
-          autoMergeRequest: autoMerge ? { enabledAt: updatedAt } : null,
-          mergeQueueEntry: queue ?? null,
-          labels: { nodes: labels.map((name) => ({ name })) },
-          commits: { nodes: [{ commit: toCommit(listed, checks) }] },
-        }),
-  };
-}
-
-function page(nodes: readonly Node[], cursor: string | null = null): unknown {
-  return {
-    pageInfo: { hasNextPage: cursor !== null, endCursor: cursor },
-    nodes: nodes.map(toNode),
-  };
-}
-
-/** GitHub's answer to a reading of every pull request. */
-function answer(
-  open: readonly Node[],
-  closed: readonly Node[] = [],
-  cursor: string | null = null,
-): unknown {
-  return repository({ open: page(open), closed: page(closed, cursor) });
-}
-
-function repository(fields: Readonly<Record<string, unknown>>): unknown {
-  return { data: { repository: fields } };
-}
-
-/** Saves the answers of `gh`'s next calls, from the one after `calls`. */
-async function save(
-  { gh }: Fixture,
-  answers: readonly unknown[],
-  calls = 0,
-): Promise<void> {
-  await Promise.all(
-    answers.map(async (value, index) => {
-      // `undefined` leaves the call without an answer, so that it fails.
-      if (value !== undefined) {
-        await writeFile(
-          join(gh, `answers/${calls + index + 1}.json`),
-          JSON.stringify(value),
-        );
-      }
-    }),
-  );
-}
-
-async function countCalls({ gh }: Fixture): Promise<number> {
-  return (await readdir(join(gh, 'answers'))).filter((name) =>
-    name.startsWith('call-'),
-  ).length;
-}
-
-/** Waits until `gh` was called `calls` times. */
-async function called(fixture: Fixture, calls: number): Promise<void> {
-  await vi.waitFor(
-    async () => {
-      expect(await countCalls(fixture)).toBe(calls);
-    },
-    { timeout: 10_000, interval: 10 },
-  );
-}
-
-/** Holds the answer of call `n` until the returned function runs. */
-async function hold({ gh }: Fixture, n: number): Promise<() => Promise<void>> {
-  await writeFile(join(gh, `answers/${n}.wait`), '');
-
-  return async () => {
-    await writeFile(join(gh, `answers/${n}.go`), '');
-  };
-}
 
 type Report = Readonly<{
   report: number;
@@ -453,38 +88,15 @@ async function change(
   return await wait(fixture, '1');
 }
 
+/** A baselines proposal, whose new head ends a wait. */
+const PROPOSED: Node = { number: 1, branch: 'baselines/x' };
+
 function event(
   pr: number,
   fields: Readonly<Record<string, unknown>>,
   head = 'a1',
 ): Readonly<Record<string, unknown>> {
   return { pr, title: `Title ${pr}`, head, ...fields };
-}
-
-const PASSED: readonly Check[] = [
-  { name: 'records', conclusion: 'SKIPPED', id: 1 },
-  { name: 'static', conclusion: 'SUCCESS', id: 2 },
-  { name: 'webkit', conclusion: 'SUCCESS', id: 3 },
-  { name: 'verify', conclusion: 'SUCCESS', id: 4 },
-];
-
-/** A full run whose `webkit` failed, with the check numbers from `id` on. */
-function failed(id = 1, runId = 1): readonly Check[] {
-  return [
-    { name: 'records', conclusion: 'SKIPPED', id, run: runId },
-    { name: 'static', conclusion: 'SUCCESS', id: id + 1, run: runId },
-    { name: 'webkit', conclusion: 'FAILURE', id: id + 2, run: runId },
-    { name: 'verify', conclusion: 'FAILURE', id: id + 3, run: runId },
-  ];
-}
-
-function failure(runId = 1): Readonly<Record<string, unknown>> {
-  return {
-    result: 'failed',
-    mode: 'full',
-    run: `${URL}${runId}`,
-    failedJobs: ['webkit'],
-  };
 }
 
 describe('coordinator.sh edit', () => {
@@ -721,6 +333,134 @@ describe('coordinator.sh edit', () => {
     ).toEqual(['## gecko — Another report\nThe owner says (b).']);
   });
 
+  it('should amend a passage and change no other byte, in entries that were changed by hand', async () => {
+    const fixture = await createFixture();
+    const files = {
+      ownerStack: OWNER_STACK.replace('file it.', 'file  it (b).\r'),
+      note: NOTE.replace('and then the rest', 'and then  the *rest*  '),
+    };
+    await writeFile(join(fixture.main, 'owner-stack.md'), files.ownerStack);
+    await writeFile(join(fixture.main, '.coordinator/resume.md'), files.note);
+
+    const { code, out } = await edit(fixture, [
+      { op: 'amend', ask: '#661', old: 'it (b)', new: 'both ($&)' },
+      { op: 'amend', task: 'priority', old: 'the *rest*', new: '' },
+    ]);
+
+    expect(code).toBe(0);
+    expect(JSON.parse(out)).toMatchObject({ previous: [null, null] });
+    expect(await readFiles(fixture)).toEqual({
+      ownerStack: files.ownerStack.replace('it (b)', () => 'both ($&)'),
+      note: files.note.replace('the *rest*', ''),
+    });
+  });
+
+  it('should amend the text that an earlier operation of the batch wrote', async () => {
+    const fixture = await createFixture();
+
+    const { code } = await edit(fixture, [
+      { op: 'replace', task: '#908', text: 'accepted at A' },
+      { op: 'amend', task: '#908', old: 'at A', new: 'at B' },
+    ]);
+
+    expect(code).toBe(0);
+    expect((await readFiles(fixture)).note).toBe(
+      NOTE.replace('**#908:** sent', '**#908:** accepted at B'),
+    );
+  });
+
+  const amendments: ReadonlyArray<
+    readonly [
+      what: string,
+      amendment: Readonly<Record<string, string>>,
+      cause: string,
+    ]
+  > = [
+    [
+      "a passage that isn't there",
+      { task: '#908', old: 'armed', new: 'x' },
+      "doesn't have the passage",
+    ],
+    [
+      'a passage of the title alone',
+      { ask: 'gecko', old: 'Another', new: 'x' },
+      "doesn't have the passage",
+    ],
+    [
+      'a passage that is there twice',
+      { task: 'priority', old: 'the ', new: 'x' },
+      'more than once',
+    ],
+    [
+      'a passage that overlaps itself',
+      { task: 'aaa', old: 'aa', new: 'x' },
+      'more than once',
+    ],
+    ['an empty passage', { task: '#908', old: '', new: 'x' }, '"old" is empty'],
+    [
+      'a line break in the passage',
+      { task: 'priority', old: 'first\n  and', new: 'x' },
+      'has a line break',
+    ],
+    [
+      'a line break in the replacement',
+      { task: '#908', old: 'sent', new: 'x\ny' },
+      'has a line break',
+    ],
+    [
+      'a replacement that makes a line an entry',
+      { task: 'priority', old: '  and then', new: '- **x:** and' },
+      'would start or end',
+    ],
+    [
+      'a replacement that makes a line a section',
+      { ask: 'gecko', old: 'No blank', new: '## No blank' },
+      'would start or end',
+    ],
+    [
+      'a replacement that ends the entry before a line of it',
+      { task: 'priority', old: '  and then', new: 'and then' },
+      'would start or end',
+    ],
+    [
+      "a replacement that takes the entry's mark",
+      { task: '#908', old: ' sent', new: 'x' },
+      'would start or end',
+    ],
+    [
+      'a replacement that opens a code block',
+      { ask: 'gecko', old: 'No blank', new: '```' },
+      'would start or end',
+    ],
+    [
+      "a replacement that opens a code block at the file's end",
+      { task: 'aaa', old: 'last', new: '```' },
+      'would start or end',
+    ],
+    [
+      'an amendment without its replacement',
+      { task: '#908', old: 'sent' },
+      '"new" is not a string',
+    ],
+  ];
+
+  for (const [what, amendment, cause] of amendments) {
+    it(`should refuse ${what}, and change neither file`, async () => {
+      const fixture = await createFixture();
+      const note = `${NOTE}\n- **aaa:** aaa\n  last\n`;
+      await writeFile(join(fixture.main, '.coordinator/resume.md'), note);
+
+      const { code, out, err } = await edit(fixture, [
+        { op: 'remove', ask: '#661' },
+        { op: 'amend', ...amendment },
+      ]);
+
+      expect({ code, out }).toEqual({ code: 64, out: '' });
+      expect(err).toContain(cause);
+      expect(await readFiles(fixture)).toEqual({ ...UNCHANGED, note });
+    });
+  }
+
   describe("the note's limit", () => {
     const LIMIT = 10_240;
 
@@ -747,6 +487,20 @@ describe('coordinator.sh edit', () => {
         `the note would have ${LIMIT + 13} bytes, more than its limit of ${LIMIT}`,
       );
       expect(err).toMatch(/longest entries, in bytes: long \(\d+\), short \(/u);
+      expect(await readFiles(fixture)).toEqual(before);
+    });
+
+    it('should refuse an amendment that takes the note over its limit', async () => {
+      const fixture = await createFixture();
+      await fill(fixture, LIMIT);
+      const before = await readFiles(fixture);
+
+      const { code, err } = await edit(fixture, [
+        { op: 'amend', task: 'short', old: 'é', new: 'éé' },
+      ]);
+
+      expect(code).toBe(64);
+      expect(err).toContain(`the note would have ${LIMIT + 2} bytes`);
       expect(await readFiles(fixture)).toEqual(before);
     });
 
@@ -961,11 +715,14 @@ describe('coordinator.sh wait', () => {
       answer([{ number: 1, mergeable: 'CONFLICTING' }]),
       answer([{ number: 1, mergeable: 'UNKNOWN' }]),
       answer([{ number: 1, mergeable: 'CONFLICTING' }]),
-      answer([{ number: 1, mergeable: 'CONFLICTING' }, { number: 2 }]),
+      answer([
+        { number: 1, mergeable: 'CONFLICTING' },
+        { number: 2, branch: 'baselines/x' },
+      ]),
     );
 
     expect(report.events).toEqual([
-      event(2, { event: 'opened', branch: 'branch-2', base: 'main' }),
+      event(2, { event: 'opened', branch: 'baselines/x', base: 'main' }),
     ]);
   });
 
@@ -1062,7 +819,7 @@ describe('coordinator.sh wait', () => {
     const fixture = await createFixture();
     await save(fixture, [
       answer([{ number: 1 }]),
-      answer([{ number: 1, head: 'a2' }]),
+      answer([{ ...PROPOSED, head: 'a2' }]),
     ]);
 
     const first = await wait(fixture);
@@ -1101,7 +858,7 @@ describe('coordinator.sh wait', () => {
     await save(fixture, [
       answer([{ number: 1 }]),
       answer([{ number: 1 }]),
-      answer([{ number: 1, head: 'a2' }]),
+      answer([{ ...PROPOSED, head: 'a2' }]),
     ]);
     await wait(fixture);
     const release = await hold(fixture, 2);
@@ -1122,10 +879,10 @@ describe('coordinator.sh wait', () => {
     const fixture = await createFixture();
     await save(fixture, [
       answer([{ number: 1 }]),
-      answer([{ number: 1, head: 'a2' }]),
-      answer([{ number: 1, head: 'a3' }]),
-      answer([{ number: 1, head: 'a3' }]),
-      answer([{ number: 1, head: 'a4' }]),
+      answer([{ ...PROPOSED, head: 'a2' }]),
+      answer([{ ...PROPOSED, head: 'a3' }]),
+      answer([{ ...PROPOSED, head: 'a3' }]),
+      answer([{ ...PROPOSED, head: 'a4' }]),
     ]);
     await wait(fixture);
     const releaseOlder = await hold(fixture, 2);
@@ -1200,7 +957,7 @@ describe('coordinator.sh wait', () => {
         [{ number: 2, updatedAt: at('12:30:00') }],
         [{ ...old, updatedAt: at('12:30:00') }],
       ),
-      answer([{ number: 2, head: 'a2' }], []),
+      answer([{ number: 2, branch: 'baselines/x', head: 'a2' }], []),
     );
 
     expect(report.events).toEqual([
@@ -1215,7 +972,7 @@ describe('coordinator.sh wait', () => {
       {
         data: {
           repository: {
-            open: page([{ number: 1, head: 'a9' }]),
+            open: page([{ ...PROPOSED, head: 'a9' }]),
             closed: page([]),
           },
         },
@@ -1224,7 +981,7 @@ describe('coordinator.sh wait', () => {
       { data: null, errors: [{ message: 'Something went wrong' }] },
       // No list has it, so it isn't known to be closed.
       answer([]),
-      answer([{ number: 1, head: 'a2' }]),
+      answer([{ ...PROPOSED, head: 'a2' }]),
     );
 
     expect(report.events).toEqual([
@@ -1245,10 +1002,166 @@ describe('coordinator.sh wait', () => {
     expect({ code, out }).toEqual({ code: 1, out: '' });
     expect(err).toContain('gh: HTTP 502');
     expect(await countCalls(fixture)).toBe(21);
-    await save(fixture, [answer([{ number: 1, head: 'a2' }])], 21);
+    await save(fixture, [answer([{ ...PROPOSED, head: 'a2' }])], 21);
     expect((await wait(fixture)).events).toEqual([
       event(1, { event: 'head', before: 'a1' }, 'a2'),
     ]);
+  });
+
+  it('should keep an opened pull request and a new head for the report of the next event', async () => {
+    const fixture = await createFixture();
+    await save(fixture, [
+      answer([{ number: 1 }]),
+      answer([{ number: 1 }, { number: 2 }]),
+      answer([{ number: 1, head: 'a2' }, { number: 2 }]),
+      answer([
+        { number: 1, head: 'a3' },
+        { number: 2, head: 'a4' },
+      ]),
+      answer([
+        { number: 1, head: 'a3', checks: failed() },
+        { number: 2, head: 'a4' },
+      ]),
+    ]);
+    await wait(fixture);
+
+    const report = await wait(fixture, '1');
+
+    expect(report).toEqual({
+      report: 2,
+      events: [
+        event(1, { event: 'head', before: 'a1' }, 'a3'),
+        event(1, { event: 'verify', verify: failure() }, 'a3'),
+        event(2, { event: 'opened', branch: 'branch-2', base: 'main' }, 'a4'),
+      ],
+    });
+    expect(await countCalls(fixture)).toBe(5);
+  });
+
+  it('should not report a kept change again after the report that had it', async () => {
+    const fixture = await createFixture();
+    await save(fixture, [
+      answer([{ number: 1 }]),
+      answer([{ number: 1, head: 'a2' }, { number: 2 }]),
+      answer([{ number: 1, head: 'a2', checks: failed() }, { number: 2 }]),
+      answer([
+        { number: 1, head: 'a2', checks: failed() },
+        { number: 2, checks: failed() },
+      ]),
+    ]);
+    await wait(fixture);
+    await wait(fixture, '1');
+
+    const { events } = await wait(fixture, '2');
+
+    expect(events).toEqual([event(2, { event: 'verify', verify: failure() })]);
+  });
+
+  it('should keep the change of a pull request that the answer of the next event lacks', async () => {
+    const fixture = await createFixture();
+    await save(fixture, [
+      answer([{ number: 1 }, { number: 2 }]),
+      answer([{ number: 1, head: 'a2' }, { number: 2 }]),
+      answer([{ number: 2, checks: failed() }]),
+      answer([
+        { number: 1, head: 'a2', checks: failed() },
+        { number: 2, checks: failed() },
+      ]),
+    ]);
+    await wait(fixture);
+    await wait(fixture, '1');
+
+    const { events } = await wait(fixture, '2');
+
+    expect(events).toEqual([
+      event(1, { event: 'head', before: 'a1' }, 'a2'),
+      event(1, { event: 'verify', verify: failure() }, 'a2'),
+    ]);
+  });
+
+  const inspected: ReadonlyArray<readonly [what: string, node: Node]> = [
+    ['a baselines proposal that opens', { number: 2, branch: 'baselines/x' }],
+    ["a fork's pull request that opens", { number: 2, fork: true }],
+    ['a new head of a baselines proposal', { ...PROPOSED, head: 'a2' }],
+    ["a new head of a fork's", { number: 1, fork: true, head: 'a2' }],
+  ];
+
+  for (const [what, node] of inspected) {
+    it(`should end at ${what}`, async () => {
+      const report = await change(
+        answer([{ number: 1 }]),
+        answer(node.number === 1 ? [node] : [{ number: 1 }, node]),
+      );
+
+      expect(report.events).toEqual([
+        node.number === 1
+          ? event(1, { event: 'head', before: 'a1' }, 'a2')
+          : event(2, {
+              event: 'opened',
+              branch: node.branch ?? 'branch-2',
+              base: 'main',
+            }),
+      ]);
+    });
+  }
+
+  it('should report what a killed wait has seen, and a conflict that came back', async () => {
+    const fixture = await createFixture();
+    const release = await hold(fixture, 4);
+    await save(fixture, [
+      answer([{ number: 1 }]),
+      answer([{ number: 1, mergeable: 'CONFLICTING' }]),
+      answer([{ number: 1, head: 'a2' }]),
+      answer([{ number: 1, head: 'a2' }]),
+      answer([{ number: 1, head: 'a2', mergeable: 'CONFLICTING' }]),
+    ]);
+    await wait(fixture);
+    await wait(fixture, '1');
+    const killed = await run(fixture, ['wait', '2'], {}, 1500);
+    expect(await countCalls(fixture)).toBe(4);
+    await release();
+
+    const report = await wait(fixture, '2');
+
+    expect(killed.out).toBe('');
+    expect(report.events).toEqual([
+      event(1, { event: 'head', before: 'a1' }, 'a2'),
+      event(1, { event: 'conflict' }, 'a2'),
+    ]);
+  });
+
+  it('should read a state file that has no reported heads, and report nothing in it again', async () => {
+    const fixture = await createFixture();
+    await writeFile(
+      join(fixture.main, '.coordinator/pull-requests.json'),
+      JSON.stringify({
+        revision: 7,
+        report: {
+          report: 3,
+          events: [event(1, { event: 'head', before: 'a0' })],
+        },
+        confirmed: false,
+        since: Date.parse(at('11:50:00')),
+        closed: {},
+        open: { 1: { head: 'a1', check: 4, conflict: true, removals: [] } },
+      }),
+    );
+    await save(fixture, [
+      answer([{ number: 1, checks: PASSED, mergeable: 'CONFLICTING' }]),
+      answer([{ number: 1, head: 'a2', checks: failed(5, 2) }]),
+    ]);
+
+    const again = await wait(fixture);
+    const next = await wait(fixture, '3');
+
+    expect(again.report).toBe(3);
+    expect(next).toEqual({
+      report: 4,
+      events: [
+        event(1, { event: 'head', before: 'a1' }, 'a2'),
+        event(1, { event: 'verify', verify: failure(2) }, 'a2'),
+      ],
+    });
   });
 });
 
@@ -1422,6 +1335,91 @@ describe('coordinator.sh status', () => {
     expect(JSON.parse(out)).toMatchObject({ unconfirmed: 1 });
   });
 
+  it('should read only the parts that it is asked for', async () => {
+    const fixture = await createFixture();
+
+    const { code, out } = await run(fixture, ['status', 'sessions', 'memory']);
+
+    expect(code).toBe(0);
+    expect(JSON.parse(out)).toEqual({ sessions: null, memory: null });
+    expect(await countCalls(fixture)).toBe(0);
+  });
+
+  it('should read every part without an argument', async () => {
+    const fixture = await createFixture();
+    await save(fixture, [repository({ open: page([]) })]);
+    await savePanes(fixture, [11]);
+    await saveSession(fixture, 11, { name: 'Mx A', id: 's1', tokens: 5 });
+    const cgroup = join(fixture.main, '../cgroup');
+    await writeFile(join(cgroup, 'memory.max'), '17179869184\n');
+    await writeFile(
+      join(cgroup, 'memory.stat'),
+      'anon 10485760\nanon_thp 1048576\n',
+    );
+
+    const { out } = await run(fixture, ['status']);
+
+    expect(JSON.parse(out)).toEqual({
+      pullRequests: [],
+      slots: expect.any(Array) as unknown,
+      unconfirmed: null,
+      sessions: [{ name: 'Mx A', status: 'idle', id: 's1', tokens: 5 }],
+      memory: { anon: 10, limit: 16_384 },
+    });
+  });
+
+  it('should give no limit for a container without one', async () => {
+    const fixture = await createFixture();
+    const cgroup = join(fixture.main, '../cgroup');
+    await writeFile(join(cgroup, 'memory.max'), 'max\n');
+    await writeFile(join(cgroup, 'memory.stat'), 'anon 1048576\n');
+
+    const { out } = await run(fixture, ['status', 'memory']);
+
+    expect(JSON.parse(out)).toEqual({ memory: { anon: 1, limit: null } });
+  });
+
+  it('should list the sessions of the panes, each with the tokens of its own reading', async () => {
+    const fixture = await createFixture();
+    await savePanes(fixture, [11, 12, 13, 14, 15]);
+    await saveSession(fixture, 10, { name: 'Mx A', id: 'ended' });
+    await saveSession(fixture, 11, { name: 'Mx A', id: 's1', tokens: 5 });
+    await saveSession(fixture, 12, {
+      name: 'Mx B/C',
+      id: 's2',
+      status: 'busy',
+      tokens: 7,
+      read: 'another',
+    });
+    await saveSession(fixture, 13, { name: 'Mx Coordinator', id: 's3' });
+    await saveSession(fixture, 14, { name: 'Mx D', id: 's4', parked: true });
+
+    const { out } = await run(fixture, ['status', 'sessions']);
+
+    // Process 15 runs no session.
+    expect(JSON.parse(out)).toEqual({
+      sessions: [
+        { name: 'Mx A', status: 'idle', id: 's1', tokens: 5 },
+        { name: 'Mx B/C', status: 'busy', id: 's2', tokens: null },
+        { name: 'Mx D', status: 'in the background', id: 's4', tokens: null },
+      ],
+    });
+  });
+
+  it('should give no sessions, and the other parts, when tmux or a session file cannot be read', async () => {
+    const fixture = await createFixture();
+
+    const without = await run(fixture, ['status', 'sessions', 'unconfirmed']);
+    await savePanes(fixture, [11]);
+    await writeFile(join(fixture.main, '../claude/sessions/11.json'), '{');
+    const broken = await run(fixture, ['status', 'sessions', 'unconfirmed']);
+
+    for (const { code, out } of [without, broken]) {
+      expect(code).toBe(0);
+      expect(JSON.parse(out)).toEqual({ sessions: null, unconfirmed: null });
+    }
+  });
+
   it("should fail with gh's message", async () => {
     const fixture = await createFixture();
 
@@ -1440,83 +1438,6 @@ type Recording = Readonly<{ branch: string; status: string }>;
 
 const REVIEW = 'The feature proof is `.plan/reviews/x/proof.md`.';
 const COMMENT = 'https://github.com/ausginer/material-x/pull/1#issuecomment-1';
-
-/** A fixture whose `origin` has `main`, with two source files. */
-async function createOrigin(): Promise<Fixture> {
-  const fixture = await createFixture();
-  const { main } = fixture;
-  const origin = join(main, '../origin.git');
-  await git(main, 'init', '-q', '--bare', origin);
-  await git(main, 'remote', 'add', 'origin', origin);
-  await commit(fixture, {
-    'src/a.ts': 'a\n',
-    'src/b.ts': 'b\n',
-    '.agents/docs/x.md': 'x\n',
-    'packages/x/package.json': '{\n  "name": "x",\n  "version": "1.0.0"\n}\n',
-  });
-  await git(main, 'push', '-q', 'origin', 'main');
-
-  return fixture;
-}
-
-/** Commits the files on the current branch. `null` removes one. */
-async function commit(
-  { main }: Fixture,
-  files: Readonly<Record<string, string | null>>,
-): Promise<string> {
-  for (const [path, text] of Object.entries(files)) {
-    const target = join(main, path);
-
-    if (text === null) {
-      // oxlint-disable-next-line no-await-in-loop
-      await rm(target);
-    } else {
-      // oxlint-disable-next-line no-await-in-loop
-      await mkdir(dirname(target), { recursive: true });
-      // oxlint-disable-next-line no-await-in-loop
-      await writeFile(target, text);
-    }
-  }
-
-  await git(main, 'add', '-A');
-  await git(main, 'commit', '-q', '-m', 'change');
-
-  return await git(main, 'rev-parse', 'HEAD');
-}
-
-/** Starts the branch `branch-<number>` from `origin`'s `main`. */
-async function start({ main }: Fixture, number: number): Promise<void> {
-  await git(main, 'checkout', '-q', '-b', `branch-${number}`, 'origin/main');
-}
-
-/** Pushes the current branch, and resolves with its open pull request. */
-async function push(
-  { main }: Fixture,
-  number: number,
-  fields: Partial<Node> = {},
-): Promise<Node> {
-  await git(main, 'push', '-q', 'origin', `HEAD:refs/heads/branch-${number}`);
-
-  return {
-    number,
-    head: await git(main, 'rev-parse', 'HEAD'),
-    checks: PASSED,
-    ...fields,
-  };
-}
-
-/** A pull request whose one commit has the files. */
-async function propose(
-  fixture: Fixture,
-  number: number,
-  files: Readonly<Record<string, string | null>>,
-  fields?: Partial<Node>,
-): Promise<Node> {
-  await start(fixture, number);
-  await commit(fixture, files);
-
-  return await push(fixture, number, fields);
-}
 
 function accept({ number, head }: Node, accepted: string = head!): ArmEntry {
   return { pr: number, accepted, review: REVIEW };
@@ -2345,20 +2266,41 @@ describe('coordinator.sh arm', () => {
 });
 
 describe('coordinator.sh', () => {
-  it('should let another role run status alone', async () => {
+  it('should let another role run status and failures alone', async () => {
     const fixture = await createFixture();
     const env = { CLAUDE_CODE_AGENT: 'implementer' };
-    await save(fixture, [repository({ open: page([]) })]);
+    await savePanes(fixture, [11]);
+    await saveSession(fixture, 11, { name: 'Mx A', id: 's1', tokens: 5 });
 
-    const results = [
+    const refused = [
       await edit(fixture, [{ op: 'remove', ask: 'gecko' }], env),
       await run(fixture, ['wait'], env),
       await run(fixture, ['arm', '[]'], env),
+      await run(fixture, ['prepare', '[{"session":"Mx A","clear":true}]'], env),
+      await run(
+        fixture,
+        ['start', '[{"slot":"x","branch":"new","issues":[1]}]'],
+        env,
+      ),
+      await run(fixture, ['board', '[{"item":1,"status":"Next"}]'], env),
+      await run(fixture, ['push', 'slot', 'a'.repeat(40)], env),
+    ];
+    const callsBefore = await countCalls(fixture);
+    const cleared = await readdir(join(fixture.gh, 'clear'));
+    await save(fixture, [repository({ open: page([]) })]);
+    const readings = [
       await run(fixture, ['status'], env),
+      // Its first request has no answer, so it fails after the check of the role.
+      await run(fixture, ['failures', '1'], env),
     ];
 
-    expect(results.map(({ code }) => code)).toEqual([64, 64, 64, 0]);
-    expect(results[0]!.err).toContain('this session is implementer');
+    expect(refused.map(({ code }) => code)).toEqual(refused.map(() => 64));
+    expect({ callsBefore, cleared }).toEqual({ callsBefore: 0, cleared: [] });
+    expect(readings.map(({ code }) => code)).toEqual([0, 1]);
+    for (const { err } of refused) {
+      expect(err).toContain('this session is implementer');
+    }
+
     expect(await readFiles(fixture)).toEqual(UNCHANGED);
     expect(await readdir(join(fixture.main, '.coordinator'))).toEqual([
       'resume.md',
@@ -2379,9 +2321,19 @@ describe('coordinator.sh', () => {
     const fixture = await createFixture();
 
     const results = await Promise.all(
-      [[], ['arm'], ['edit'], ['status', 'x'], ['wait', '1', '2']].map(
-        async (args) => await run(fixture, args),
-      ),
+      [
+        [],
+        ['arm'],
+        ['edit'],
+        ['status', 'sessions', 'x'],
+        ['wait', '1', '2'],
+        ['prepare'],
+        ['start', '[]', '[]'],
+        ['board'],
+        ['push', 'x'],
+        ['failures'],
+        ['clear', '[]'],
+      ].map(async (args) => await run(fixture, args)),
     );
 
     for (const { code, out, err } of results) {

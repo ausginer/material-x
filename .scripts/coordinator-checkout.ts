@@ -4,7 +4,7 @@
  */
 import { execFile } from 'node:child_process';
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { lock } from './lock.ts';
 
 /** A call that is refused for its form or its content, and changed nothing. */
@@ -61,6 +61,17 @@ export async function git(
       },
     );
   });
+}
+
+/** Whether git takes the name for a branch as it is. It expands `@{-1}`. */
+export async function isBranchName(name: string): Promise<boolean> {
+  const taken = await git(import.meta.dirname, [
+    'check-ref-format',
+    '--branch',
+    name,
+  ]).catch(() => null);
+
+  return taken?.trimEnd() === name;
 }
 
 /** Each worktree's fields by name, the main checkout's first. */
@@ -199,6 +210,21 @@ async function countUnpushed(
   return known === ''
     ? null
     : Number(await git(path, ['rev-list', '--count', `${remote}..HEAD`]));
+}
+
+/**
+ * The directory of the slot, or `null` when there is none. `cl` keeps the slots
+ * in `worktrees/` beside the main checkout. Another worktree, such as a scratch
+ * one with the same name, is no slot.
+ */
+export async function findSlot(slot: string): Promise<string | null> {
+  const [main, ...others] = await worktrees();
+  const path = join(dirname(main!.get('worktree')!), 'worktrees', slot);
+
+  return others.some((fields) => fields.get('worktree') === path) &&
+    (await exists(path))
+    ? path
+    : null;
 }
 
 /** Every worktree whose directory exists. */
