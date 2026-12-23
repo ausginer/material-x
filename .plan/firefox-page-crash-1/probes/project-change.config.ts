@@ -23,7 +23,7 @@ import {
   createDragTestConfig,
   DRAG_CONSUMER,
   DRAG_SHIPPED_BROWSER_TESTS,
-} from '../../../.scripts/vitest-config.ts';
+} from '../../../.scripts/vitest/vitest-config.ts';
 import { dragBrowserCommands } from '../../../packages/drag/tests/support/commands.node.ts';
 import workspaceConfig from '../../../vitest.config.ts';
 

@@ -4,7 +4,7 @@
 
 **One unit, one pull request, on this branch,** `repo/coordinator-tool-2`. The owner merges it, because it changes `.scripts/coordinator*`, `.agents/docs/` and `.claude/agents/`.
 
-**#963 moves the command's files** to `.scripts/coordinator/` (`repo:RD-224`), and isn't merged. The work can start before it. If #963 merges first, merge `main` here and put the new files in that folder. If this unit merges first, #963 moves them. The new files' names start with `coordinator-` in both cases, so the reserved prefix covers them.
+**#963 moves the command's files** to `.scripts/coordinator/` (`repo:RD-224`), and isn't merged. The work can start before it. If #963 merges first, merge `main` here and put the new files in that folder. If this unit merges first, #963 moves them. The new files' names start with `coordinator-` in both cases, so the reserved prefix covers them. **On 2026-12-23, #963's branch was merged into this one,** and the new files are in that folder.
 
 ## The interface
 
