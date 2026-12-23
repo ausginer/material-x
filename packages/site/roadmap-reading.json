@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-23",
   "issues": [
     {
       "issue": 531,
@@ -17,14 +17,42 @@
     },
     {
       "issue": 174,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-15T11:10:34Z"
+    },
+    {
+      "issue": 682,
       "status": "In progress",
       "state": "open",
       "stateReason": null,
       "closedAt": null
     },
     {
-      "issue": 682,
-      "status": "Queued",
+      "issue": 936,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 939,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 937,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 938,
+      "status": "In progress",
       "state": "open",
       "stateReason": null,
       "closedAt": null
@@ -65,6 +93,13 @@
       "closedAt": null
     },
     {
+      "issue": 883,
+      "status": "Waiting on owner",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
       "issue": 111,
       "status": "Not urgent",
       "state": "open",
@@ -77,6 +112,13 @@
       "state": "open",
       "stateReason": null,
       "closedAt": null
+    },
+    {
+      "issue": 882,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-21T18:19:48Z"
     },
     {
       "issue": 680,

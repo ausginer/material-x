@@ -26,6 +26,34 @@
     "icon": "bottom_panel_open"
   },
   {
+    "issue": 936,
+    "title": "Date pickers",
+    "summary": "Docked and modal pickers for one date or a range of dates.",
+    "page": "components/date-pickers",
+    "icon": "calendar_month"
+  },
+  {
+    "issue": 939,
+    "title": "Time pickers",
+    "summary": "A dial and a text input for a time.",
+    "page": "components/time-pickers",
+    "icon": "schedule"
+  },
+  {
+    "issue": 937,
+    "title": "Side sheets",
+    "summary": "Sheets that hold secondary content, anchored to the side of the window.",
+    "page": "components/side-sheets",
+    "icon": "right_panel_open"
+  },
+  {
+    "issue": 938,
+    "title": "Carousel",
+    "summary": "A row of items that scrolls and changes their size.",
+    "page": "components/carousel",
+    "icon": "view_carousel"
+  },
+  {
     "issue": 512,
     "title": "@ydinjs/core released",
     "summary": "The first release of the core that material-x builds its elements on.",
@@ -59,6 +87,13 @@
     "icon": "arrow_drop_down_circle"
   },
   {
+    "issue": 883,
+    "title": "FAB menu",
+    "summary": "A FAB that opens into a set of related actions.",
+    "page": "components/fab-menu",
+    "icon": "add_circle"
+  },
+  {
     "issue": 111,
     "title": "@ydinjs/signals",
     "summary": "A signals package with declared dependencies, in place of the event emitter in core.",
@@ -69,6 +104,13 @@
     "title": "Tests with screen readers",
     "summary": "Each component tested with the screen readers that people use.",
     "icon": "record_voice_over"
+  },
+  {
+    "issue": 882,
+    "title": "Toolbars",
+    "summary": "Docked and floating toolbars for a page's frequent actions.",
+    "page": "components/toolbars",
+    "icon": "more_horiz"
   },
   {
     "issue": 680,
