@@ -131,6 +131,7 @@ In this order, each its own commit, each with its rows. All are pushed together 
 
 - **Sources with CRLF line ends.** An author on Windows can have them, and the three plugins read them correctly, so this unit gets no work from them. That was read on Linux at `be900149d`, and #1012 has the report, `.plan/crlf-sources-1/crlf-sources-report.md`. The same reading found that the repository itself doesn't work in a clone in which git converts line ends. That is #1011, which #1012 repairs.
 - **#1002 and #1003,** which a build has on every system.
+- **#1029,** which a build has on every system too: a trait of a built package loses the traits that it composes. It was found while `reviewer-1` was read, and `main` has it.
 
 ## Questions
 
