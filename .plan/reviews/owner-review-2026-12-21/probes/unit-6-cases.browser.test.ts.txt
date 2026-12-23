@@ -1,0 +1,53 @@
+import { internals } from '@ydinjs/core/element.js';
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import type Select from '../../src/select/select.ts';
+
+// Reads two cases with real keys: Alt+Space in the open menu, and a select
+// that leaves the document while its menu is open and comes back.
+const lines: string[] = [];
+
+function create(): Select {
+  document.body.innerHTML =
+    '<div id="a"><mx-select><span slot="label">Fruit</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select></div><div id="b"></div>';
+  return document.querySelector('mx-select')!;
+}
+
+const read = (select: Select) => ({
+  open: internals(select).shadowRoot!.querySelector('.menu')!.matches(':popover-open'),
+  expanded: internals(select).ariaExpanded,
+  state: select.matches(':state(open)'),
+  descendant: internals(select).ariaActiveDescendantElement?.textContent ?? null,
+});
+
+afterEach(async () => {
+  document.body.replaceChildren();
+  await commands.writeFile('./zz-trace-cases.txt', lines.join('\n'));
+});
+
+it('Alt+Space', async () => {
+  const select = create();
+  const events: string[] = [];
+  document.body.addEventListener('change', (e) => events.push((e.target as Element).textContent!), { once: true });
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+  const before = read(select);
+  let prevented = false;
+  addEventListener('keydown', (e) => { if (e.key === ' ') prevented = e.defaultPrevented; });
+  await userEvent.keyboard('{Alt>} {/Alt}');
+  lines.push(JSON.stringify([server.browser, 'alt+space', before, read(select), events, prevented]));
+});
+
+it('leaves the document while open', async () => {
+  const select = create();
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  const before = read(select);
+  document.querySelector('#b')!.append(select);
+  await new Promise((resolve) => { requestAnimationFrame(() => setTimeout(resolve, 100)); });
+  lines.push(JSON.stringify([server.browser, 'moved while open', before, read(select)]));
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}{Escape}');
+  lines.push(JSON.stringify([server.browser, 'then opened and closed', read(select)]));
+});

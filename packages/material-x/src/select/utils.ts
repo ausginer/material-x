@@ -1,4 +1,9 @@
 import type { ChildContext } from '../core/utils/useChildContext.ts';
+import type Option from './option.ts';
+
+export function isEnabled(option: Option): boolean {
+  return !option.disabled;
+}
 
 /** What a select gives its option. */
 export type OptionValues = {

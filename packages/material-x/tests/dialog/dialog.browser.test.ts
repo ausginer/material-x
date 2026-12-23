@@ -614,6 +614,41 @@ describe('mx-dialog role and name (D16)', () => {
     ]).toEqual(['Confirm', false]);
   });
 
+  it('should name the dialog by the headline slot again without the host’s aria-label', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
+  it('should drop the headline’s name at once for an aria-label set while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.remove();
+
+    dialog.host.setAttribute('aria-label', 'Confirm');
+
+    expect(dialog.dialog.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('should give the dialog the headline’s name again at once for an aria-label removed while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    dialog.host.remove();
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
   it('should give the dialog no role of its own, and alertdialog with alert', async () => {
     const dialog = await createDialog();
     const roles = [dialog.dialog.getAttribute('role')];
