@@ -84,10 +84,9 @@ export function useTabBehavior(
       getBox: () => target.getBoundingClientRect(),
       getIndicatorBox: () => indicator.getBoundingClientRect(),
       moveIndicatorFrom(from) {
-        const { style } = indicator;
         // Ends a motion that still runs, so that `to` is the indicator's own
         // place and not one on its way there.
-        style.transition = 'none';
+        indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
         // An indicator that isn't rendered, or is in a box that skips its
@@ -95,15 +94,15 @@ export function useTabBehavior(
         if (indicator.checkVisibility({ contentVisibilityAuto: true })) {
           // The shift of the inline start, and the ratio of the widths, from
           // the inline start, which is the box's left edge in either direction.
-          style.transform = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
+          indicator.style.transform = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
           // Computes the style at `from`, which the sheet's transition starts
           // from. Nothing else keeps the motion, so an indicator that loses its
           // box loses the motion too, and none starts when the box returns.
           indicator.getBoundingClientRect();
-          style.transform = '';
+          indicator.style.transform = '';
         }
 
-        style.transition = '';
+        indicator.style.transition = '';
         // Starts the transition now. In a box that skips its content before the
         // next frame, it would otherwise start only when the box opens again.
         indicator.getBoundingClientRect();
