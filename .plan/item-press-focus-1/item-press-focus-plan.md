@@ -36,6 +36,23 @@
 
 About 20 lines in the same function, and about fifteen rows. Nothing here draws.
 
+## The work after the recheck
+
+**By the architect, 2026-12-24,** on the [recheck](../reviews/item-press-focus-1/feature-proof-recheck-claude.md) at `6cf5f6d39` and RD-234 as amended on that day. Where it differs from the sections above, this section applies.
+
+**The approach holds.** The three findings are of one kind: the test for what takes focus asks an element's `disabled` attribute, which is neither necessary nor sufficient. The two listeners, the cancelled `pointerdown`, the `inert` moment and the order of properties 2 and 3 stay. No other way that RD-234 rejects became better: each still needs this test for a touch.
+
+1. **What takes focus.** The test reads no `disabled` attribute of an element. An element that `:disabled` matches takes none, a `<fieldset>` aside. An element whose open root delegates focus takes it when something in that root does, by the same test, so also through another such root. This replaces the first point of _The work after the feature proof_, on the `mx-input-chip`: the buttons in its root say that it is disabled.
+2. **What is disabled.** Beside what `:disabled` matches, a `<fieldset>` aside, an `<a>` with `aria-disabled="true"`. One with an `href` or a `tabindex` still gets its focus, because the test of 1 finds it.
+3. **The JSDoc of the function** says properties 2 and 3 as amended, with a button that its group disables and a disabled link, and the wider second case of property 6.
+4. **The rows** that #989 has gained. The present ones pass unedited with the approach, in Chromium.
+5. **Mutations,** each alone, each failing a row: a `disabled` attribute counted as disabled again; an element whose root delegates focus counted whatever is in that root; another such root in it not looked into; the disabled link not something disabled; and a disabled `<fieldset>` that has a `tabindex` counted as taking no focus. The mutation _the `disabled` attribute not read_ of the section above is gone. The others of both sections are run again, because the code that they change is in the same listener.
+6. **The report** in this directory gains the second amendment's part, and the amendment's status sentence gets the pull request's number.
+
+**The readings** are in [checks/ruling-2.txt](checks/ruling-2.txt), by [this probe](probes/ruling-2.browser.test.ts.txt), in the three engines and with a tap in Chromium. They also have the earlier probes with the approach: only the lines of the three findings change. They show one case that the recheck doesn't name: a disabled `mx-split-button` is `recheck-1` too, because its inner group disables its buttons.
+
+About 15 lines in the same function and about six rows. Nothing here draws.
+
 ## Baselines
 
 None is expected to change: nothing here draws.
