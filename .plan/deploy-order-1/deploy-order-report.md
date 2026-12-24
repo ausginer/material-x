@@ -52,4 +52,4 @@ Property 1 of the finding accepts both.
 
 ## For the architect
 
-Property 2 of `repo:RD-14` says that `deploy` holds `pages: write` and `id-token: write`. It now also holds `contents: read` and `deployments: read`, as property 5 of the finding allows. The decision isn't edited here.
+Property 2 of `repo:RD-14` says that `deploy` holds `pages: write` and `id-token: write`. It now also holds `contents: read` and `deployments: read`, as property 5 of the finding allows. The implementer didn't edit the decision. The architect amended it on 2026-12-24, on this branch.
