@@ -1,0 +1,56 @@
+The implementer's runs of 2026-12-24, in Chromium. Each fault is an edit of the source or of a file, a
+build and a run of the rows named beside it, in packages/site/tests/rows/fonts.node.test.ts.
+
+## the wait removed: waitForTextFonts returns at once | FN2
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come within the limit 1786ms
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come after the limit 5695ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come within the limit 1683ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come after the limit 5696ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1679ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5693ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1678ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5688ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1696ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5743ms
+      Tests  10 failed | 39 skipped (49)
+
+## Google's own Latin file (195,612 bytes) in place of the pinned one | FN7
+## the tracking of spec.styles.css under 1200px left, and Home's figures at weight 1000 | FN11
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 378ms
+     × should give the page titles weight 680 and a tracking of -0.02em at 360px 1215ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 360px 289ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 1280px 323ms
+      Tests  4 failed | 5 passed | 40 skipped (49)
+
+## the tracking of spec.styles.css under 600px left, the coverage figures at weight 1000, and the step
+## numbers without the tracking | FN11
+     × should give the page titles weight 680 and a tracking of -0.02em at 360px 1163ms
+     × should give the coverage figures weight 680 and a tracking of -0.02em at 360px 271ms
+     × should give the coverage figures weight 680 and a tracking of -0.02em at 1280px 292ms
+     × should give the step numbers weight 680 and a tracking of -0.02em at 360px 217ms
+     × should give the step numbers weight 680 and a tracking of -0.02em at 1280px 277ms
+      Tests  5 failed | 3 passed | 41 skipped (49)
+
+## FN11 again, after its wait changed to a drawn frame: the tracking of spec.styles.css under 600px left,
+## and the three other places at weight 1000
+     × should give the page titles weight 680 and a tracking of -0.02em at 360px 950ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 360px 197ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 1280px 307ms
+     × should give the coverage figures weight 680 and a tracking of -0.02em at 360px 229ms
+     × should give the coverage figures weight 680 and a tracking of -0.02em at 1280px 286ms
+     × should give the step numbers weight 680 and a tracking of -0.02em at 360px 227ms
+     × should give the step numbers weight 680 and a tracking of -0.02em at 1280px 232ms
+      Tests  7 failed | 1 passed | 41 skipped (49)
+
+## the pin of the recipe, by subset-font 2.10.0
+google pinned equals committed true
+an axis that the file lacks rejects: hb_subset_input_pin_axis_location (harfbuzz) returned zero when pinning ZZZZ to 1, indicating failure. Maybe the axis does not exist in the font?
+a file without axes rejects: hb_subset_input_pin_axis_location (harfbuzz) returned zero when pinning opsz to 72, indicating failure. Maybe the axis does not exist in the font?
+## the load event with every request to another origin held, in WebKit, 2.5 s after the navigation
+## width, page, [document.readyState, document.fonts.status], requests held
+360 / [ 'complete', 'loaded' ] 0 
+360 /spec/ [ 'complete', 'loaded' ] 0 
+360 /spec/components/navigation-rail/ [ 'complete', 'loaded' ] 0 
+1280 / [ 'complete', 'loaded' ] 0 
+1280 /spec/ [ 'complete', 'loaded' ] 0 
+1280 /spec/components/navigation-rail/ [ 'interactive', 'loaded' ] 1 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fi
