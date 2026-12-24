@@ -1,0 +1,86 @@
+# Mutations of the feature proof of #1054, 2026-12-24. Condensed from the runs' output.
+# At debd522d9, whose code is 014c5a6e0. Each mutant alone, from its own whole build, snapshot and Pagefind included.
+# Each build was put in packages/site/dist, and publish.node.test.ts (16 rows) ran on it with the global setup's
+# builds left out, one engine at a time. Other sessions used the machine.
+#
+# control: no change
+# redirect-removed: Page.astro never puts the redirect in the head
+# replace-after-load, assign-after-load: the call in a listener of the load event
+# assign-after-load-task: the call in a task after the load event (setTimeout 0)
+# assign-in-head: location.assign for location.replace, in place
+# overflow-wrap-back: overflow-wrap: anywhere on .size-chart code
+# columns-removed: no grid-template-columns on .size-chart li
+# align-content-removed: no align-content on .roadmap-card
+# sitemap-keeps-404: no filter of 404/ in sitemap.ts
+
+## chromium
+control: 16 of 16 pass
+redirect-removed: 3 of 16 fail
+  publish.node.test.ts:64 > PB1: an old Storybook address > should open the same page of Storybook, with the query and the fragment
+  publish.node.test.ts:78 > PB1: an old Storybook address > should lead Back to the page before
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+replace-after-load: 1 of 16 fail
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-after-load: 1 of 16 fail
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-after-load-task: 2 of 16 fail
+  publish.node.test.ts:78 > PB1: an old Storybook address > should lead Back to the page before
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-in-head: 16 of 16 pass
+overflow-wrap-back: 1 of 16 fail
+  publish.node.test.ts:171 > PB7: two drawings > should break no label of the size chart inside a word, and put none over another, at 1200px
+columns-removed: 16 of 16 pass
+align-content-removed: 3 of 16 fail
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 840px
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 1280px
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 1920px
+sitemap-keeps-404: 1 of 16 fail
+  publish.node.test.ts:148 > PB2: the sitemap > should list the address of each page of the build but 404.html
+
+## firefox
+control: 16 of 16 pass
+redirect-removed: 3 of 16 fail
+  publish.node.test.ts:64 > PB1: an old Storybook address > should open the same page of Storybook, with the query and the fragment
+  publish.node.test.ts:78 > PB1: an old Storybook address > should lead Back to the page before
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+replace-after-load: 1 of 16 fail
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-after-load: 1 of 16 fail
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-after-load-task: 2 of 16 fail
+  publish.node.test.ts:78 > PB1: an old Storybook address > should lead Back to the page before
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-in-head: 16 of 16 pass
+overflow-wrap-back: 1 of 16 fail
+  publish.node.test.ts:171 > PB7: two drawings > should break no label of the size chart inside a word, and put none over another, at 1200px
+columns-removed: 16 of 16 pass
+align-content-removed: 3 of 16 fail
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 840px
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 1280px
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 1920px
+sitemap-keeps-404: 1 of 16 fail
+  publish.node.test.ts:148 > PB2: the sitemap > should list the address of each page of the build but 404.html
+
+## webkit
+control: 16 of 16 pass
+redirect-removed: 3 of 16 fail
+  publish.node.test.ts:64 > PB1: an old Storybook address > should open the same page of Storybook, with the query and the fragment
+  publish.node.test.ts:78 > PB1: an old Storybook address > should lead Back to the page before
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+replace-after-load: 1 of 16 fail
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-after-load: 1 of 16 fail
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-after-load-task: 2 of 16 fail
+  publish.node.test.ts:78 > PB1: an old Storybook address > should lead Back to the page before
+  publish.node.test.ts:93 > PB1: an old Storybook address > should draw nothing of Home while Storybook loads
+assign-in-head: 16 of 16 pass
+overflow-wrap-back: 1 of 16 fail
+  publish.node.test.ts:171 > PB7: two drawings > should break no label of the size chart inside a word, and put none over another, at 1200px
+columns-removed: 16 of 16 pass
+align-content-removed: 3 of 16 fail
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 840px
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 1280px
+  publish.node.test.ts:231 > PB7: two drawings > should give every issue link of the roadmap one height at 1920px
+sitemap-keeps-404: 1 of 16 fail
+  publish.node.test.ts:148 > PB2: the sitemap > should list the address of each page of the build but 404.html
