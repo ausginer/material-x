@@ -172,7 +172,7 @@ describe('SD3: where a description comes from', () => {
     );
 
     expect(data['description']).toEqual([
-      `The fixture opens with marks, code, a link, an escaped * and a break. ${NOTICE}`,
+      `The fixture opens with marks, code, a link, and an escaped *. ${NOTICE}`,
     ]);
   });
 

@@ -11,7 +11,7 @@ Left out of this copy:
 
 - "Baseline" and its parts, Specs tab — <https://m3.material.io/components/fixture/specs#baseline>
 
-The _fixture_ opens with **marks**, `code`, a [link](https://example.com/), an escaped \* and a<br>break
+The _fixture_ opens with **marks**, `code`, a [link](https://example.com/), and an escaped \*
 
 ## Overview
 

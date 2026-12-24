@@ -1,31 +1,56 @@
 # Descriptions and link previews: the implementer's report
 
-**Status: in progress, stopped on 2026-12-24 for a restart of the container.** For #1036, [`repo:RD-240`](../decisions/RD-240.md) and the [plan](site-descriptions-plan.md), on `main` at `458ef2d87`. No pull request is open.
+**Status: complete, on 2026-12-24.** For #1036, [`repo:RD-240`](../decisions/RD-240.md) and the [plan](site-descriptions-plan.md), on `main` at `4e34f649e`. The feature proof and the owner's review of the picture and the texts are next. Step 5 of the plan, the live links, waits for the deploy.
 
-## Done
+## For the owner
 
-- **The code** of all seven properties, with rows SD1 to SD4 in `packages/site/tests/rows/descriptions.node.test.ts`. `listPages` is in `tests/support/site.ts`, with the same text as in #1054.
-- **The picture:** `link-preview.png`, drawn by `src/preview/integration.ts`, is [here as built](preview-built.png), 64,873 bytes.
-- **The 79 `/spec/` descriptions** are equal to those in [`readings.txt`](checks/readings.txt), compared by a script.
-- The site's `typecheck` passes. `fmt` and `lint` were clean before the last edit of `Page.astro`, which was formatted after it.
+- **The picture:** [`preview-built.png`](preview-built.png), the same bytes as the last build's.
+- **The texts:** [`page-texts.md`](page-texts.md), each page's title and description.
 
-## Read in part
+## What was built
 
-The site's suite in Chromium was stopped before it ended. Its builds passed. **SD1 to SD4 had given no result.** Three files had reported failures:
+All seven properties. The layout writes the data, `src/preview/integration.ts` draws `link-preview.png`, and `src/spec/sentence.ts` reads the copy's sentences. The rows SD1 to SD4 are in `packages/site/tests/rows/descriptions.node.test.ts`. `listPages` is in `tests/support/site.ts`, with the same text as in #1054, which was open at the end of this work.
 
-| File                    | Failed                                         |
-| ----------------------- | ---------------------------------------------- |
-| `fonts.node.test.ts`    | 13 of 41                                       |
-| `home.node.test.ts`     | 4 of 64                                        |
-| `snapshot.node.test.ts` | 2 of 32, the two that serialize the site again |
+**One addition to the plan's rows.** No page of the copy opens with a sentence that has Markdown: each of the 78 sentences is in its source as it is. So the plan's witness _a lead's Markdown kept_ failed no row. The fixture copy's page now opens with a sentence that has marks, and a case of SD3 reads its description.
 
-Most of them ended at about 30 s, or at 120 s or more, and the machine's load average was near 80 shortly before. An earlier build also failed in the snapshot, on a 30 s limit for `/spec/components/menus/`, and that page serialized when it was read with one other page. So the load is the likely cause, but **no run has shown it: these rows must pass before the unit is done.**
+## Tests, in Chromium only
 
-## Left
+| Run | Result |
+| --- | --- |
+| The suite, before the added case | 816 of 820. Two rows of FN3, one of G10 and one of SP13 ran out of time in a poll, with a load average up to about 30 |
+| Those three files and SD1 to SD4 | 140 of 140 |
+| The suite on the merge with `main`, with the added case | 836 of 837. SP3 counts the line breaks of the fixture's page, and the added sentence had one |
+| After that line break was taken out: the six files that read the fixtures' builds, SD1 to SD4 included | 345 of 345 |
 
-1. Run SD1 to SD4, and then the suite, in Chromium: `just test --project rows` in `packages/site`.
-2. The plan's mutations for SD1 to SD4, and by hand that a build whose font file is missing fails.
-3. The table with each page's title and description, in this folder, for the owner.
-4. The time that the picture adds to the build, and the HTML that a page gains.
-5. Merge `main` if #1054 has landed, whose `listPages` is the same.
-6. The pull request, with _Closes #1036_, and then the status sentence of `RD-240`.
+The suite wasn't run whole again after the last edit, which changes the fixture's sentence and its expected text only. The failures that the report of the stopped session listed, in `fonts`, `home` and `snapshot`, didn't come back in the last whole run.
+
+The site's `fmt-check`, `lint` and `typecheck` pass. No lint or typecheck applies to the Markdown files. The links of the changed records were checked by hand.
+
+## Witnesses
+
+Each is a mutation of the source, a build and a run of the four rows. Without a mutation, all pass. For SD1 to SD3, the build had `MX_SNAPSHOT=off` and the built picture was put in place. For SD4, the build drew the picture and left out the snapshot.
+
+| Mutation                                      | Fails                    |
+| --------------------------------------------- | ------------------------ |
+| `/roadmap/` without its description           | SD1, SD3                 |
+| The address without its base                  | SD1                      |
+| The picture's address relative                | SD1                      |
+| The data on `404.html`                        | SD1                      |
+| _Spec_ not in the titles                      | SD2                      |
+| The notice alone as each `/spec/` description | SD2, SD3                 |
+| The _Components_ page's sentences not read    | SD3                      |
+| A lead's link kept as Markdown                | SD3, the added case only |
+| A lead's emphasis kept as Markdown            | SD3, the added case only |
+| A height of 600px                             | SD1, SD4                 |
+| The dark scheme's colours                     | SD4                      |
+
+The two of a lead's Markdown ran before the line break was taken out of the fixture's sentence, which kept its link and its emphasis.
+
+**The font,** by hand: a build without `roboto-flex-latin.woff2` exits with 1, on `ENOENT` in `site-link-preview`. A build whose file isn't a font exits with 1, on the error of `document.fonts.load`.
+
+## Sizes
+
+- **The picture:** 64,873 bytes. It took 382 and 453 ms in two builds, with the browser's start.
+- **A page's HTML:** the data adds 854 to 1,342 bytes, with a median of 1,069. The median is 344 bytes with gzip and 196 with Brotli.
+- **Scripts, styles and requests:** none added.
+- **A description:** 50 to 289 characters, on 112 pages.
