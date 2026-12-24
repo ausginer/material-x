@@ -6,7 +6,7 @@
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { PNG } from 'pngjs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
 import { readContentEntries } from '../../src/components/content.ts';
 import '../support/require-build.ts';
@@ -188,14 +188,54 @@ describe('SD3: where a description comes from', () => {
 });
 
 describe('SD4: the picture', () => {
-  it('should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme', async () => {
-    const file = await readFile(resolve(DIST, 'link-preview.png'));
-    const { width, height, data } = PNG.sync.read(file);
+  const { light } = theme.schemes;
+  let file: Buffer;
+  let picture: PNG;
+
+  beforeAll(async () => {
+    file = await readFile(resolve(DIST, 'link-preview.png'));
+    picture = PNG.sync.read(file);
+  });
+
+  /** The pixels that have exactly `color`, as in `#1a2b3c`. */
+  function findPixels(color: string): ReadonlyArray<readonly [number, number]> {
+    const { width, height, data } = picture;
+    const value = Number.parseInt(color.slice(1), 16);
+
+    return Array.from({ length: width * height }, (_, index) => index)
+      .filter((index) => data.readUIntBE(index * 4, 3) === value)
+      .map((index) => [index % width, Math.floor(index / width)]);
+  }
+
+  it('should be a PNG of 1200 by 630px under 300 kB, on the light surface of the default theme', () => {
+    const { width, height, data } = picture;
 
     expect([width, height]).toEqual([1200, 630]);
     expect(file.length).toBeLessThan(300_000);
-    expect(`#${data.toString('hex', 0, 3)}`).toBe(
-      theme.schemes.light.surface.toLowerCase(),
-    );
+    expect(`#${data.toString('hex', 0, 3)}`).toBe(light.surface.toLowerCase());
+  });
+
+  // Each part is read by a colour that no other part has on its side of the
+  // plate's edge. The plate's own pixels give its place.
+  it('should show the name and the heading left of the plate, and the mark inside it', () => {
+    const plate = findPixels(light.primaryContainer);
+
+    expect(plate.length, 'plate').toBeGreaterThan(0);
+
+    const xs = plate.map(([x]) => x).toSorted((a, b) => a - b);
+    const [left, right] = [xs[0]!, xs.at(-1)!];
+    // The pixels are in the order of their rows.
+    const [top, bottom] = [plate[0]![1], plate.at(-1)![1]];
+    const countLeft = (color: string) =>
+      findPixels(color).filter(([x]) => x < left).length;
+    const countInside = (color: string) =>
+      findPixels(color).filter(
+        ([x, y]) => x >= left && x <= right && y >= top && y <= bottom,
+      ).length;
+
+    expect(countLeft(light.onSurfaceVariant), 'name').toBeGreaterThan(0);
+    expect(countLeft(light.primary), 'heading').toBeGreaterThan(0);
+    expect(countInside(light.onSurface), "mark's squares").toBeGreaterThan(0);
+    expect(countInside(light.primary), "mark's dot").toBeGreaterThan(0);
   });
 });

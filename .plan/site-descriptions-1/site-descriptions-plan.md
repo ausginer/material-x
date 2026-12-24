@@ -64,16 +64,16 @@ They read the files of the build.
 | SD1 | `RD-240` 1, 4 and 7: each HTML file but `404.html` has each item of the data exactly once, not empty. The description equals `og:description`, the `<title>` equals `og:title`, `og:url` is the file's own address, and `og:image` names a file of the build. `404.html` has none |
 | SD2 | `RD-240` 1 and 3: over all pages, no two descriptions and no two titles are the same |
 | SD3 | `RD-240` 2: the description of a component's page is its entry's summary. Those of `/spec/components/buttons/`, `/spec/styles/elevation/` and `/spec/components/scroll-fields/` have the three kinds of sentence, each with the notice, and no description has Markdown |
-| SD4 | `RD-240` 5: the picture is a PNG of 1200 by 630px and less than 300 kB, and its corner has the default theme's light `surface` |
+| SD4 | `RD-240` 5: the picture is a PNG of 1200 by 630px and less than 300 kB, and its corner has the default theme's light `surface`. It has each part, read by the part's colour in the light scheme: the plate in `primaryContainer`, the name in `onSurfaceVariant` and the heading in `primary` left of the plate, and the mark in `onSurface` and `primary` inside the plate |
 
 **Witnesses,** each a mutation that fails its row:
 
 - **SD1:** one page kind without its description; the address without its base; the picture's address relative; the data put on `404.html`.
 - **SD2:** _Spec_ removed from the titles; the notice alone as each `/spec/` description.
 - **SD3:** the _Components_ page's sentences not read; a lead's Markdown kept.
-- **SD4:** another height; the dark scheme's colours.
+- **SD4:** another height; the dark scheme's colours; the name, the heading, the mark and the plate's colour, each left out in turn.
 
-By hand, in the report: the built picture itself, and that a build whose font file is missing fails.
+By hand, in the report: the built picture itself, and that a build whose font file is missing fails. SD4 shows that each part of the picture is there. Only the reading by hand shows that its words, shapes and spacing are right, so a change of the drawing, the logo or the heading needs a new one.
 
 ## Order of work
 

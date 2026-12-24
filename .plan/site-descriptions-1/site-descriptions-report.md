@@ -30,19 +30,26 @@ The site's `fmt-check`, `lint` and `typecheck` pass. No lint or typecheck applie
 
 Each is a mutation of the source, a build and a run of the four rows. Without a mutation, all pass. For SD1 to SD3, the build had `MX_SNAPSHOT=off` and the built picture was put in place. For SD4, the build drew the picture and left out the snapshot.
 
-| Mutation                                      | Fails                    |
-| --------------------------------------------- | ------------------------ |
-| `/roadmap/` without its description           | SD1, SD3                 |
-| The address without its base                  | SD1                      |
-| The picture's address relative                | SD1                      |
-| The data on `404.html`                        | SD1                      |
-| _Spec_ not in the titles                      | SD2                      |
-| The notice alone as each `/spec/` description | SD2, SD3                 |
-| The _Components_ page's sentences not read    | SD3                      |
-| A lead's link kept as Markdown                | SD3, the added case only |
-| A lead's emphasis kept as Markdown            | SD3, the added case only |
-| A height of 600px                             | SD1, SD4                 |
-| The dark scheme's colours                     | SD4                      |
+| Mutation                                      | Fails                      |
+| --------------------------------------------- | -------------------------- |
+| `/roadmap/` without its description           | SD1, SD3                   |
+| The address without its base                  | SD1                        |
+| The picture's address relative                | SD1                        |
+| The data on `404.html`                        | SD1                        |
+| _Spec_ not in the titles                      | SD2                        |
+| The notice alone as each `/spec/` description | SD2, SD3                   |
+| The _Components_ page's sentences not read    | SD3                        |
+| A lead's link kept as Markdown                | SD3, the added case only   |
+| A lead's emphasis kept as Markdown            | SD3, the added case only   |
+| A height of 600px                             | SD1, SD4                   |
+| The dark scheme's colours                     | SD4                        |
+| The picture without its name                  | SD4, on the name           |
+| The picture without its heading               | SD4, on the heading        |
+| The picture without its mark                  | SD4, on the mark's squares |
+| The mark without its squares                  | SD4, on the mark's squares |
+| The mark without its dot                      | SD4, on the mark's dot     |
+| The plate without its colour                  | SD4, on the plate          |
+| All of the picture's content hidden           | SD4, on the plate          |
 
 The two of a lead's Markdown ran before the line break was taken out of the fixture's sentence, which kept its link and its emphasis.
 
@@ -50,12 +57,12 @@ The two of a lead's Markdown ran before the line break was taken out of the fixt
 
 ## Answers to the feature proof
 
-On the [feature proof](../reviews/site-descriptions-1/feature-proof-claude.md) of `71c53a2c7`. All three are accepted and repaired. The runs above were from `packages/site` only, which is why they missed the first.
+On the [feature proof](../reviews/site-descriptions-1/feature-proof-claude.md) of `71c53a2c7`. All four are accepted and repaired. The runs above were from `packages/site` only, which is why they missed the first.
 
 - **reviewer-1:** the row gives `readContentEntries` the path of the entries, from the test file's own directory. In Chromium, `descriptions.node.test.ts` passes 13 of 13 from the repository's root (`--project rows/site`) and 13 of 13 from `packages/site`.
 - **reviewer-2:** Home imports the layout first, and a comment there says why. The build then has `main`'s order: the inline style with `chrome.styles.css`, then the file of `home.styles.css`. No row holds this order. With the repair, `descriptions`, `home`, `chrome` and `output` pass from `packages/site`, 155 of 155.
 - **reviewer-3:** the text says _on a rounded plate_, and names no colour. The picture's bytes are the same.
-- **reviewer-4** is with an architect, and nothing changed for it.
+- **reviewer-4:** SD4 has a second case, as the architect ruled. It finds the plate by its own pixels, then the name and the heading left of it, and the mark inside it, each by its colour. All of the SD4 mutations ran against it. With it, `descriptions.node.test.ts` passes 14 of 14 in Chromium, from the repository's root and from `packages/site`.
 
 ## Sizes
 
