@@ -176,12 +176,12 @@
 }
 
 /* Forced colors replace the container's fill and its elevation, so the
- * container keeps an edge, and the handle's visible part is drawn. The edge
+ * container keeps an edge, and the handle's visible part is drawn. The edge is
+ * outside the box, where content as wide as the sheet doesn't cover it. It
  * would hide the dialog's focus ring, so it gives way to it. */
 @media (forced-colors: active) {
   .host:not(:focus-visible) {
     outline: 1px solid CanvasText;
-    outline-offset: -1px;
   }
 
   .handle::before {

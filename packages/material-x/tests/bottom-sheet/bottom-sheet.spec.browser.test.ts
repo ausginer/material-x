@@ -336,7 +336,8 @@ describe.skipIf(server.browser === 'webkit')(
       const canvasText = resolveComputed('color', 'CanvasText');
       await commands.emulateForcedColors(false);
 
-      expect(drawn).toEqual(['solid', '1px', '-1px', canvasText, canvasText]);
+      // An offset below 0 draws the edge under content as wide as the sheet.
+      expect(drawn).toEqual(['solid', '1px', '0px', canvasText, canvasText]);
     });
 
     it('should draw the browser’s ring, and not the edge, on the dialog that the keyboard opened and focused', async () => {

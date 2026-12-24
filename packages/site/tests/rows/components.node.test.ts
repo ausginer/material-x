@@ -643,7 +643,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(28);
+    expect(withPage).toHaveLength(29);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -1988,7 +1988,7 @@ describe('CC7: variants', () => {
   }, 180_000);
 
   it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
-    for (const name of ['dialogs', 'snackbar']) {
+    for (const name of ['bottom-sheets', 'dialogs', 'snackbar']) {
       expect(ids(`components/${name}`), name).toEqual([
         'playground',
         'tokens',
@@ -2651,8 +2651,11 @@ describe('CC12: columns', () => {
   }
 });
 
-/** A button of the open subject, in its markup or in its own root. */
-const SUBJECT_BUTTONS = 'button:visible';
+/**
+ * A button of the open subject, in its markup or in its own root, but for a
+ * bottom sheet's drag handle, which changes the sheet's height.
+ */
+const SUBJECT_BUTTONS = 'button:visible:not(.handle)';
 
 describe('CC13: opening and closing', () => {
   type Press = (page: Page, target: Locator) => Promise<void>;
@@ -2664,10 +2667,11 @@ describe('CC13: opening and closing', () => {
   };
 
   for (const [way, press] of Object.entries(ways)) {
-    for (const [name, tag, layout] of [
-      ['dialogs', 'mx-dialog', null],
-      ['dialogs', 'mx-dialog', 'full-screen'],
-      ['snackbar', 'mx-snackbar', null],
+    for (const [name, tag, layout, buttonCount] of [
+      ['bottom-sheets', 'mx-bottom-sheet', null, 8],
+      ['dialogs', 'mx-dialog', null, 2],
+      ['dialogs', 'mx-dialog', 'full-screen', 2],
+      ['snackbar', 'mx-snackbar', null, 1],
     ] as const) {
       it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
         const page = await openComponents(1280, {
@@ -2694,10 +2698,9 @@ describe('CC13: opening and closing', () => {
           await expect(isOpen()).resolves.toBe(false);
           await press(page, show);
           await expect.poll(isOpen).toBe(true);
-          const count = await buttons.count();
-          expect(count).toBe(tag === 'mx-dialog' ? 2 : 1);
+          await expect(buttons.count()).resolves.toBe(buttonCount);
 
-          for (let at = 0; at < count; at += 1) {
+          for (let at = 0; at < buttonCount; at += 1) {
             // oxlint-disable-next-line no-await-in-loop -- one press at a time
             await press(page, buttons.nth(at));
             // oxlint-disable-next-line no-await-in-loop -- read after the press
@@ -2714,7 +2717,36 @@ describe('CC13: opening and closing', () => {
     }
   }
 
-  it('should draw Show on those two pages alone', () => {
+  for (const [way, press] of Object.entries(ways)) {
+    it(`should change the bottom sheet's height by its handle, and leave it open as a modal sheet, by ${way}`, async () => {
+      const page = await openComponents(1280, {
+        path: 'components/bottom-sheets/',
+        hasTouch: way === 'touch',
+      });
+
+      try {
+        const dialog = page.locator('.playground-instance dialog');
+        const read = () =>
+          dialog.evaluate((element) => ({
+            height: element.getBoundingClientRect().height,
+            isModal: element.matches(':modal'),
+          }));
+
+        await press(page, page.locator('.playground-show button'));
+        await expect.poll(read).toEqual({ height: 450, isModal: true });
+
+        const handle = page.locator('.playground-instance .handle');
+        await press(page, handle);
+        await expect.poll(async () => (await read()).height).toBe(510);
+        await press(page, handle);
+        await expect.poll(read).toEqual({ height: 450, isModal: true });
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should draw Show on those three pages alone', () => {
     expect(
       [...pages]
         .filter(
@@ -2722,7 +2754,11 @@ describe('CC13: opening and closing', () => {
         )
         .map(([address]) => address)
         .sort(),
-    ).toEqual(['components/dialogs', 'components/snackbar']);
+    ).toEqual([
+      'components/bottom-sheets',
+      'components/dialogs',
+      'components/snackbar',
+    ]);
   });
 });
 

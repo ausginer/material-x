@@ -4,7 +4,7 @@
  * radio button as a press does. The page keeps the state of each instance, and
  * the playground's code and controls show the attributes at once. The copy
  * button copies the code as shown. A subject that only a script opens has a
- * _Show_ button that opens it, and its own buttons close it.
+ * _Show_ button that opens it, and the buttons of its markup close it.
  */
 import type Snackbar from '@ydinjs/material-x/snackbar/snackbar.js';
 import {
@@ -23,7 +23,7 @@ import { writeStartTag } from './start-tag.ts';
 
 type Control = HTMLElement & { value: string | null; checked: boolean };
 
-/** A dialog or a snackbar. */
+/** A dialog, a bottom sheet or a snackbar. */
 type Openable = Element & {
   showModal?: () => void;
   close: () => void;
@@ -123,7 +123,12 @@ export function setUpPlayground(document: Document): void {
       }
     });
     opened.addEventListener('click', ({ target }) => {
-      if ((target as Element).closest('mx-button, mx-icon-button')) {
+      // A press on a bottom sheet's drag handle has the sheet as its target.
+      if (
+        (target as Element).closest(
+          'mx-button, mx-icon-button, mx-list-button-item',
+        )
+      ) {
         opened.close();
       }
     });

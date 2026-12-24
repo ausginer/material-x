@@ -186,4 +186,11 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 ## What is left
 
-- **Step 4:** the documentation page and the README, the site's page and its rows, the visual rows, and the status sentences once the pull request has its number.
+**Step 4 is in progress.** Its files are written and committed as work in progress, because the container restarts.
+
+- **Written:** `bottom-sheet.mdx` and its stories, the README's line, the site's page (`content/bottom-sheets.ts`, its places in `elements.ts`, `components-entry.ts`, `pages.ts` and `playground.ts`), the site's rows, and the visual rows V1 to V6 without baselines.
+- **Changed in step 3's code:** in forced colors, the container's edge is drawn outside the box and not 1px inside it. V6 showed that a list as wide as the sheet covered its sides. B15's row expects the new offset. Neither the row nor V6 has run since the change.
+- **Read so far, in Chromium:** V1 to V6 drew what the plan lists, before that change, as screenshots of a scratch copy tagged `playwright`. The site's page opens the sheet from _Show_, and its handle changes the height from 450px to 510px in a window 900px tall. The root typecheck passed before that change, and lint passed on the other changed files.
+- **Open: the documentation page crashes its renderer.** In `.docs` as `docs-build` leaves it, `iframe.html?viewMode=docs&id=bottom-sheet--docs` ended twice with Playwright's _Target crashed_. The machine was loaded and short of memory, so the cause isn't known: it may be the memory, the number of frames (eight stories with `inline: false`), or a story. No other documentation page was compared. The page and its stories haven't been seen drawn.
+- **Not run:** the site's suite, with the new and changed rows; B15 after the change; the other rows of the sheet; `docs-smoke`; the witnesses of the new rows.
+- **Waits for the pull request:** the baselines from CI, and the status sentences with its number.

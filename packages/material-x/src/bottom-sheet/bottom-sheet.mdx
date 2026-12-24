@@ -1,0 +1,295 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './bottom-sheet.stories';
+
+export const TAG = 'mx-bottom-sheet';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/bottom-sheet/bottom-sheet.js';`;
+export const usageSnippet = `<mx-button id="actions">File actions</mx-button>
+<mx-bottom-sheet id="sheet" aria-label="File actions">
+  <mx-list>
+    <mx-list-button-item data-value="copy">Copy link</mx-list-button-item>
+    <mx-list-button-item data-value="rename">Rename</mx-list-button-item>
+    <mx-list-button-item data-value="delete">Delete</mx-list-button-item>
+  </mx-list>
+</mx-bottom-sheet>`;
+export const openSnippet = `const sheet = document.getElementById('sheet');
+document.getElementById('actions').addEventListener('click', () => {
+  sheet.showModal();
+});
+for (const item of sheet.querySelectorAll('mx-list-button-item')) {
+  item.addEventListener('click', () => sheet.close(item.dataset.value));
+}
+sheet.addEventListener('close', () => {
+  if (sheet.returnValue === 'copy') {
+    // Copy the link.
+  }
+});`;
+export const standardSnippet = `<mx-bottom-sheet id="player" aria-label="Now playing">
+  <!-- the song and its controls -->
+  <mx-icon-button id="stop" color="standard" aria-label="Stop">
+    <mx-icon>stop</mx-icon>
+  </mx-icon-button>
+</mx-bottom-sheet>`;
+export const standardScript = `const player = document.getElementById('player');
+document.getElementById('play').addEventListener('click', () => {
+  player.show();
+});
+document.getElementById('stop').addEventListener('click', () => {
+  player.close();
+});`;
+export const initialSnippet = `const play = document.getElementById('play');
+player.show({ initial: true });
+document.getElementById('stop').addEventListener('click', () => {
+  player.close();
+  play.focus();
+});`;
+export const handleSnippet = `<mx-bottom-sheet handle handlelabel="Resize" aria-label="Places">
+  <mx-list><!-- a long list --></mx-list>
+</mx-bottom-sheet>`;
+export const expandedSnippet = `// Opens the sheet expanded.
+sheet.expanded = true;
+sheet.showModal();
+
+// Changes the height of the open sheet, from a button of the page's own.
+toggle.addEventListener('click', () => {
+  sheet.expanded = !sheet.expanded;
+  toggle.ariaLabel = sheet.expanded ? 'Collapse' : 'Expand';
+});`;
+export const heightSnippet = `#places {
+  --md-bottom-sheet-collapsed-max-height: 200px;
+}`;
+export const widthSnippet = `@media (width > 640px) {
+  #places::part(impl) {
+    max-inline-size: min(800px, 100% - 112px);
+  }
+}`;
+export const scrimSnippet = `#places {
+  --md-sys-color-scrim: #1a237e;
+}`;
+export const focusSnippet = `sheet.showModal();
+sheet.querySelector('mx-list-button-item').focus();`;
+export const longTextSnippet = `<mx-bottom-sheet aria-label="Terms of use">
+  <div tabindex="0"><!-- a long text --></div>
+</mx-bottom-sheet>`;
+export const headingSnippet = `<mx-bottom-sheet aria-labelledby="places-title">
+  <h2 id="places-title">Places</h2>
+</mx-bottom-sheet>`;
+export const unsavedSnippet = `let edited = false;
+field.addEventListener('input', () => {
+  edited = true;
+});
+sheet.addEventListener('cancel', (event) => {
+  // When cancel isn't cancelable, the sheet closes whatever the page does.
+  if (edited && event.cancelable) {
+    event.preventDefault();
+    confirm.showModal(); // a dialog over the sheet
+  }
+});
+sheet.addEventListener('close', () => {
+  if (edited && sheet.returnValue === '') {
+    // Closed without an answer: keep the edits, such as in a draft.
+  }
+});`;
+
+<Meta of={Stories} />
+
+# Bottom sheet
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-bottom-sheet` is both of Material's bottom sheets. The method that opens it chooses the variant: `showModal()` opens a modal sheet, over a scrim, and `show()` a standard sheet, beside the page. Its content is the page's, and scrolls when it is taller than the sheet.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+The sheet needs `@ydinjs/drag`, a peer dependency of `@ydinjs/material-x`.
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page opens the sheet, and each action closes it with its own value, which the page reads at `close`:
+
+<Source code={openSnippet} language="js" />
+
+## Examples
+
+### Actions
+
+A modal sheet of actions takes the place of a menu on a phone.
+
+<Canvas of={Stories.Actions} />
+
+### A long list
+
+The handle expands the sheet and collapses it, by a press or by a drag.
+
+<Canvas of={Stories.LongList} />
+
+### A player
+
+A standard sheet leaves the page interactive. The page closes it.
+
+<Canvas of={Stories.Player} />
+
+## Playground
+
+<LinkTo kind="Bottom sheet" story="Playground">
+  Playground
+</LinkTo>
+
+## Modal and standard sheets
+
+- **`showModal()`** opens the modal sheet and makes the page outside it inert. Escape, a click on the scrim and a drag of the handle far down request its close.
+- **`show()`** opens the standard sheet, with no scrim. The page stays interactive, and only the page closes the sheet: Escape, a click outside the sheet and a drag don't. The page's own content doesn't cover it, whatever its `z-index`. A menu or a dialog that opens later is drawn over it.
+
+<Source code={standardSnippet} language="html" />
+
+<Source code={standardScript} language="js" />
+
+A call of the method that opened the sheet does nothing while the sheet is open, and a call of the other one throws an `InvalidStateError`. Close the sheet before you open it as the other variant.
+
+### Open when the page loads
+
+`show({ initial: true })` opens a standard sheet as part of the page: focus doesn't move, and the sheet doesn't slide in. Nothing had focus before it opened, so when a press in the sheet closes it, the page moves focus itself:
+
+<Source code={initialSnippet} language="js" />
+
+<Canvas of={Stories.OpenOnLoad} />
+
+## Heights
+
+An open sheet is collapsed or expanded.
+
+- **Collapsed,** it is as tall as its content, at most half the window's height.
+- **Expanded,** it is as tall as its content, at most the window's height less a margin at the top: 72px, or 56px in a window wider than 640px.
+
+A sheet whose content fits the collapsed height has that one height.
+
+### The drag handle
+
+With `handle`, the sheet draws a handle above its content. Give it a name in `handlelabel`, in the page's language.
+
+<Source code={handleSnippet} language="html" />
+
+- A press on the handle, Enter or Space expands the sheet or collapses it.
+- A drag of the handle changes the height. On release, the sheet settles at the nearer height, or at the one that a fast release points to. Escape during the drag returns it to the height that it had.
+- On a modal sheet, a release far below the collapsed height, or a fast one downward from below it, requests the close. If the page prevents `cancel`, the sheet settles collapsed.
+- A drag of the content scrolls the content and doesn't move the sheet.
+
+### `expanded`
+
+The page reads and sets the height through the property `expanded`. Set it before an opening to open the sheet expanded. Each closing sets it to `false`. The sheet fires `change` when the handle changes it, and not when the page does. The custom state `expanded` matches meanwhile: `mx-bottom-sheet:state(expanded)`.
+
+Without a handle, give the user a button of the page's own that changes a sheet with two heights:
+
+<Source code={expandedSnippet} language="js" />
+
+This sheet has such a button and a close button in a header of the page's own. Material asks for a close button in a modal sheet as tall as the window. `mx-top-app-bar` isn't made for the sheet: it follows the scroll of the document.
+
+<Canvas of={Stories.PageControls} />
+
+### Size
+
+`--md-bottom-sheet-collapsed-max-height` changes the collapsed sheet's greatest height:
+
+<Source code={heightSnippet} language="css" />
+
+The sheet is as wide as the window, up to 640px, and centred. In a wider window, at least 56px stay free on each side. The `impl` part changes its greatest width:
+
+<Source code={widthSnippet} language="css" />
+
+## Opening and closing
+
+- An opening focuses the first slotted element with `autofocus`, else the first slotted element that takes focus, else the sheet. It doesn't focus the handle.
+- An element inside a slotted one, such as an item of a list, isn't found. The page focuses it after it opens the sheet:
+
+<Source code={focusSnippet} language="js" />
+
+- A close request fires `cancel`, which the page may prevent to keep the sheet open, and then closes the sheet. `requestClose(value)` is one, on either variant. `close(value)` closes the sheet at once, without `cancel`.
+- Each time the sheet closes, focus returns to the element that had it when the sheet opened, and the sheet fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` otherwise.
+- The closed sheet then slides out. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
+- `open` reads whether the sheet is open. `hidden` hides an open sheet, and doesn't close it.
+
+### Limits
+
+- `show()` and `showModal()` throw an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call them from that popover's `toggle` listener instead.
+- **The scrim's colour** is `--md-sys-color-scrim`. On the sheet, it changes the sheet's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
+
+<Source code={scrimSnippet} language="css" />
+
+- **Removing an open sheet** from the document closes it and fires `close`, and doesn't return focus. Call `close()` first. A sheet that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
+- **Safari before 27.3:** a click on the modal sheet's scrim does nothing, and Escape in an open menu or an open select in the sheet closes the sheet too.
+
+### Unsaved input
+
+The page prevents `cancel` while its form has edits, and asks in a dialog over the sheet. The browser can close the modal sheet on an Escape whatever the page does, such as after the page has prevented an earlier one. The `cancel` event's `cancelable` is then `false`. So the page asks only when `cancel` is cancelable, and keeps the edits at `close`:
+
+<Source code={unsavedSnippet} language="js" />
+
+<Canvas of={Stories.UnsavedInput} />
+
+## In a wide window
+
+Material uses bottom sheets in compact and medium windows, and suggests a side sheet with the same content in an expanded one. The package has no side sheet yet.
+
+## Accessibility
+
+- **Role:** the sheet's role is `dialog`. The modal sheet makes the page outside it inert.
+- **Name:** name the sheet with `aria-label`, or with `aria-labelledby` on a slotted heading. `handlelabel` names the handle, and is required with `handle`.
+
+<Source code={headingSnippet} language="html" />
+
+- **Handle:** it is a button, 48px tall and as wide as the sheet. A press or a key does what a drag does, so no height needs a drag. Assistive technology isn't told which height the sheet has.
+- **Keyboard:** Tab and Shift+Tab move through the handle and then the slotted elements. In Firefox and Safari, Tab also stops at the sheet itself, before the handle, and in Firefox at a content that scrolls.
+- **A long text in which nothing takes focus,** such as terms: give it `tabindex="0"`. The opening then focuses it, and the keyboard scrolls it in every browser. Without it, the keyboard doesn't reach the text in Safari.
+
+<Source code={longTextSnippet} language="html" />
+
+<Canvas of={Stories.LongText} />
+
+- **Reduced motion:** the slide and the change of height take no time, and the scrim still fades.
+
+## Anatomy
+
+- The handle, with `handle`: a button of the sheet's own.
+- Default slot: the content, which scrolls.
+
+## Theming
+
+Uses Material 3 Expressive bottom sheet tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/bottom-sheets/overview](https://m3.material.io/components/bottom-sheets/overview)
+- Not built: Android's predictive back, and a minimized standard sheet.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}
