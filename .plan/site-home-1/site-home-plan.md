@@ -120,6 +120,8 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 
 **HM1, amended 2026-12-16 by the architect,** on S4's repair of the hero's move under 600px ([report](site-home-report.md#the-heros-jump-under-600px)). Its last sentence is new, and replaces nothing.
 
+**HM1, amended 2026-12-23 by the architect:** from the merge of `repo:RD-237`'s unit, the shape row's room isn't empty. The [shape row's plan](../site-shape-row-1/site-shape-row-plan.md#rows) has the clause that replaces it.
+
 **Engines.** HM10, CC1, CC2, CC5, SR1 and SR2 read layout, media queries, focus, the clipboard and the declarative roots, which engines implement differently, so S4 asks for a feature proof, and its rows run in the three engines' jobs.
 
 ## Rulings on the report's open points, 2026-12-16

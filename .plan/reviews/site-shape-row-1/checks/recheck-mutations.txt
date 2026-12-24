@@ -1,0 +1,74 @@
+Readings of 2026-12-24 at ea8f0ca7c: HM13 with probes/mutate-forced.ts, one engine at a time, on the build that the run of home.node.test.ts below made. The stylesheet had the same checksum before and after.
+
+== [chromium] unmutated
+exit 0; Tests  7 passed | 102 skipped (109)
+== [chromium] the forced-colours rule removed
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  AssertionError: expected [ 'rgb(255, 255, 255)', …(5) ] to not include 'rgb(255, 255, 255)'
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ Array(6) ] to not include 'rgb(0, 0, 0)'
+== [chromium] one shape alone loses its colour
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  AssertionError: expected [ 'rgb(76, 102, 43)', …(5) ] to not include 'rgb(255, 255, 255)'
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(177, 209, 138)', …(5) ] to not include 'rgb(0, 0, 0)'
+== [chromium] the shapes take the system text colour
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  AssertionError: expected [ Array(6) ] to deeply equal [ 'rgb(76, 102, 43)', …(5) ]
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(255, 255, 255)', …(5) ] to deeply equal [ 'rgb(177, 209, 138)', …(5) ]
+== [chromium] one shape takes the dark scheme's value always
+exit 1; Tests  1 failed | 6 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  AssertionError: expected [ 'rgb(177, 209, 138)', …(5) ] to deeply equal [ 'rgb(76, 102, 43)', …(5) ]
+== [chromium] the row chooses the light scheme
+exit 1; Tests  1 failed | 6 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(76, 102, 43)', …(5) ] to deeply equal [ 'rgb(177, 209, 138)', …(5) ]
+== [chromium] the row chooses the dark scheme
+exit 1; Tests  1 failed | 6 passed | 102 skipped (109)
+  FAIL  |rows| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  AssertionError: expected [ 'rgb(177, 209, 138)', …(5) ] to deeply equal [ 'rgb(76, 102, 43)', …(5) ]
+== [firefox] unmutated
+exit 0; Tests  7 passed | 102 skipped (109)
+== [firefox] the forced-colours rule removed
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(255, 255, 255)', …(5) ] to not include 'rgb(255, 255, 255)'
+== [firefox] one shape alone loses its colour
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(76, 102, 43)', …(5) ] to not include 'rgb(255, 255, 255)'
+== [firefox] the shapes take the system text colour
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ Array(6) ] to deeply equal [ 'rgb(76, 102, 43)', …(5) ]
+== [firefox] one shape takes the dark scheme's value always
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(177, 209, 138)', …(5) ] to deeply equal [ 'rgb(76, 102, 43)', …(5) ]
+== [firefox] the row chooses the light scheme
+exit 0; Tests  7 passed | 102 skipped (109)
+== [firefox] the row chooses the dark scheme
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the light scheme emulated
+  FAIL  |rows/firefox| tests/rows/home.node.test.ts:1223 > HM13: the shape row's colours > should keep the colours of the page's scheme in forced colours with the dark scheme emulated
+  AssertionError: expected [ 'rgb(177, 209, 138)', …(5) ] to deeply equal [ 'rgb(76, 102, 43)', …(5) ]
+
+The whole file, unmutated, in Chromium, on a fresh build: MX_TEST_ENGINES=chromium aube exec just test tests/rows/home.node.test.ts --testTimeout=180000
+vitest run -c vitest.config.ts tests/rows/home.node.test.ts --testTimeout=180000
+
+ RUN  v5.1.0 <root>/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  109 passed (109)
+   Start at  13:44:36
+   Duration  202.54s (tests 99%, import 1%)

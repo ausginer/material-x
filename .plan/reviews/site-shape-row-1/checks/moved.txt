@@ -1,0 +1,5 @@
+Readings of 2026-12-23 at 846c54ef4: probes/moved.ts.
+
+chromium widths 23 sections 12 moved at []
+firefox widths 23 sections 12 moved at []
+webkit widths 23 sections 12 moved at []
