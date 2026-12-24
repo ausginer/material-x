@@ -13,7 +13,7 @@ for(; n<Number(N) && Date.now()-start<540000; n++){
   await p.goto(s.url,{waitUntil:'commit'}); await waitForFonts(p);
   const width=()=>p.evaluate(()=>{const l=document.createElement('span');l.textContent='Material 3 Expressive, components';l.style.cssText='position:absolute;white-space:nowrap;letter-spacing:0;font:400 100px "Roboto"';document.body.append(l);const {width}=l.getBoundingClientRect();l.remove();return width.toFixed(1)});
   const t=Date.now(), at=()=>'@'+(Date.now()-t);
-  const first=await read(p); 
+  const first=await read(p);
   let w0=''; if(first[0]!=='6') w0=' width '+await width();
   await p.screenshot(); const shot=at(); const a=[]; let bad=false;
   for(let i=0;i<10;i++){const r=await read(p); let w=''; if(i===0||r[0]!=='6'){w=' w'+await width(); if(!w.includes('1549.7')) bad=true;} if(r[0]!=='6') bad=true; a.push(r[0]+w+at()); await wait(i<5?30:200);}
