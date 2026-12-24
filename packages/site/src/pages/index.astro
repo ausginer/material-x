@@ -4,6 +4,7 @@
  * figure is written here.
  */
 import CodeCard from '../code/CodeCard.astro';
+import { highlight } from '../code/highlight.ts';
 import { HERO_SNIPPETS } from '../code/snippets.ts';
 import ComponentTile from '../components/ComponentTile.astro';
 import { formatSize } from '../components/sizes.ts';
@@ -31,6 +32,7 @@ import '@ydinjs/material-x/shape/pentagon.css';
 import '@ydinjs/material-x/shape/puffy-diamond.css';
 import '@ydinjs/material-x/shape/sunny.css';
 import '../picker/controls.styles.css';
+import '../styles/code.styles.css';
 import '../styles/links.styles.css';
 import '../styles/home.styles.css';
 
@@ -268,7 +270,7 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
           Page release {releaseDay(excerpt.page.release)}
         </span>
       </p>
-      <pre tabindex="0"><code>{excerpt.text}</code></pre>
+      <pre tabindex="0"><code set:html={await highlight(excerpt.text, 'markdown')} /></pre>
     </div>
   </section>
 

@@ -6,7 +6,9 @@
  * from the same text, in the card's _Renders_ well.
  */
 import '../styles/code-card.styles.css';
-import { snippetText, type Snippet } from './snippets.ts';
+import '../styles/code.styles.css';
+import { highlightSnippet } from './highlight.ts';
+import type { Snippet } from './snippets.ts';
 
 type Props = {
   /** What the tabs choose, which names them. A card with one snippet has none. */
@@ -15,6 +17,7 @@ type Props = {
 };
 
 const { label, snippets } = Astro.props;
+const codes = await Promise.all(snippets.map(highlightSnippet));
 const rendered = snippets.find(({ markup }) => markup !== undefined);
 ---
 
@@ -30,10 +33,10 @@ const rendered = snippets.find(({ markup }) => markup !== undefined);
           </mx-tab>{' '}
         </>
       ))}
-      {snippets.map((snippet) => (
+      {codes.map((code) => (
         <>
           <mx-tab-panel slot="panel">
-            <pre tabindex="0"><code>{snippetText(snippet)}</code></pre>
+            <pre tabindex="0"><code set:html={code} /></pre>
           </mx-tab-panel>{' '}
         </>
       ))}
@@ -41,7 +44,7 @@ const rendered = snippets.find(({ markup }) => markup !== undefined);
   ) : (
     <>
       <p class="code-label">{snippets[0]!.label}</p>
-      <pre tabindex="0"><code>{snippetText(snippets[0]!)}</code></pre>
+      <pre tabindex="0"><code set:html={codes[0]} /></pre>
     </>
   )}
   <p class="code-status" role="status"></p>
