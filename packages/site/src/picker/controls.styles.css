@@ -57,9 +57,16 @@
   cursor: pointer;
 }
 
+/*
+ * Forced colours would replace the seed with the page's background, and put
+ * that background behind the check, over the shape. The seed is the control's
+ * content, and white is at least 3:1 with each seed, so both keep their own
+ * colours.
+ */
 .swatch .shape,
 .swatch mx-icon {
   grid-area: 1 / 1;
+  forced-color-adjust: none;
   pointer-events: none;
 }
 
