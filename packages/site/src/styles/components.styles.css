@@ -514,7 +514,7 @@
   line-height: var(--md-sys-typescale-title-large-line-height);
 }
 
-/* At the large size, a title's longest word is wider than half a 360px window. */
+/* At the large size, a word of a title is wider than its card's content at 360px. */
 @media (width < 600px) {
   .neighbour-title {
     font-size: var(--md-sys-typescale-title-medium-size);
