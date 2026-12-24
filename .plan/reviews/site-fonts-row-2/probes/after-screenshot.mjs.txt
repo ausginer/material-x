@@ -1,0 +1,23 @@
+// SITE=<packages/site, built> N=<loads> node after-screenshot.mjs: WebKit, a fresh browser for each load, HTML cut after 16 bytes for 500 ms.
+// Reads the faces after waitForFonts, takes a screenshot at once, and reads the faces and a line's width for about 1.2 s.
+const { SITE, N='150' } = process.env; process.env.SITE_ENGINE='webkit'; process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY='1';
+const { serveSite } = await import(SITE+'/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage, waitForFonts } = await import(SITE+'/tests/support/site.ts');
+const read=(p)=>p.evaluate(()=>[...document.fonts].filter(f=>f.status==='loaded').length+' of '+document.fonts.size);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms)); const start=Date.now(); let n=0, odd=0;
+for(; n<Number(N) && Date.now()-start<540000; n++){
+  const cut=16, b=await launchBrowser();
+  const s=await serveSite(DIST,undefined,{maxAge:600,splitPage:()=>[cut],pause:(p)=>p===0?wait(500):Promise.resolve()});
+  const p=await openPage(b,{viewport:{width:1280,height:900}});
+  await p.clock.install({time:0}); await p.clock.pauseAt(1000);
+  await p.goto(s.url,{waitUntil:'commit'}); await waitForFonts(p);
+  const width=()=>p.evaluate(()=>{const l=document.createElement('span');l.textContent='Material 3 Expressive, components';l.style.cssText='position:absolute;white-space:nowrap;letter-spacing:0;font:400 100px "Roboto"';document.body.append(l);const {width}=l.getBoundingClientRect();l.remove();return width.toFixed(1)});
+  const t=Date.now(), at=()=>'@'+(Date.now()-t);
+  const first=await read(p); 
+  let w0=''; if(first[0]!=='6') w0=' width '+await width();
+  await p.screenshot(); const shot=at(); const a=[]; let bad=false;
+  for(let i=0;i<10;i++){const r=await read(p); let w=''; if(i===0||r[0]!=='6'){w=' w'+await width(); if(!w.includes('1549.7')) bad=true;} if(r[0]!=='6') bad=true; a.push(r[0]+w+at()); await wait(i<5?30:200);}
+  if(first[0]!=='6'||bad){odd++; console.log(bad?'AFTER':'before',n,'first',first+w0,'shot',shot,a.join(', '));}
+  await b.close(); await s.close();
+}
+console.log('loads',n,'odd',odd);
