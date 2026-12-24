@@ -498,11 +498,10 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      # The whole history, with `origin/main` as it is now, tells which of the
-      # deployed commits are newer.
+      # Only for the script. It reads `main` from GitHub: `origin/main` is this
+      # run's own commit here, also when `main` has moved on.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
