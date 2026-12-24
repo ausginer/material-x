@@ -6,7 +6,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cdp, commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
 import '../../src/button/split-button.ts';
+import '../../src/button-group/button-group.ts';
 import '../../src/chip/input-chip.ts';
 // An undefined mx-icon shows its name as text, which takes `actions` to its
 // cap and leaves `trail`'s width to the flex row rather than to its own rule.
@@ -933,6 +935,10 @@ describe('mx-list-button-item and the focus after a press on something disabled'
       'a select drawn as a list, on its disabled option',
       '<select size="3" class="focused pressed"><option>One<option disabled>Two<option>Three</select>',
     ],
+    [
+      'a link with a disabled attribute around a disabled button',
+      '<a href="#other" disabled class="focused"><button disabled class="pressed">Go</button></a>',
+    ],
   ])('should leave the focus to %s', async (_, html) => {
     const item = await createWith(html);
     focusField();
@@ -940,6 +946,53 @@ describe('mx-list-button-item and the focus after a press on something disabled'
     await pressAt(...centerOf(item.querySelector('.pressed')!));
 
     expect(document.activeElement).toBe(item.querySelector('.focused'));
+  });
+
+  it('should leave the focus to an input that a root around a disabled button delegates to through another root', async () => {
+    const inner = 'test-inner-delegate';
+    const outer = 'test-outer-delegate';
+
+    for (const [name, content] of [
+      [inner, '<input>'],
+      [outer, `<slot></slot><${inner}></${inner}>`],
+    ] as const) {
+      customElements.define(
+        name,
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({
+              mode: 'open',
+              delegatesFocus: true,
+            }).innerHTML = content;
+          }
+        },
+      );
+    }
+
+    const item = await createWith(
+      `<${outer}><button disabled>Go</button></${outer}>`,
+    );
+    const nested = item
+      .querySelector(outer)!
+      .shadowRoot!.querySelector(inner)!.shadowRoot!;
+    focusField();
+
+    await pressAt(...centerOf(item.querySelector('button')!));
+
+    expect(nested.activeElement).toBe(nested.querySelector('input'));
+  });
+
+  it('should take the focus from the text field and not have it after a press on a disabled button in a disabled fieldset with a tabindex', async () => {
+    const item = await createWith(
+      '<fieldset disabled tabindex="0"><button disabled>Go</button></fieldset>',
+    );
+    const field = focusField();
+
+    await pressAt(...centerOf(item.querySelector('button')!));
+
+    // Firefox gives the focus of such a press to nothing, also outside a list.
+    expect([field, item]).not.toContain(document.activeElement);
   });
 
   it('should not have the focus after a press on a disabled button in a span whose tabindex is empty', async () => {
@@ -960,6 +1013,40 @@ describe('mx-list-button-item and the focus after a press on something disabled'
     const field = focusField();
 
     await pressAt(...centerOf(item.querySelector('mx-input-chip')!));
+
+    expect(document.activeElement).toBe(field);
+  });
+
+  it.each([
+    [
+      'an mx-icon-button in a disabled mx-button-group',
+      '<mx-button-group disabled><mx-icon-button aria-label="More" class="pressed">x</mx-icon-button></mx-button-group>',
+    ],
+    [
+      'a disabled mx-link-button',
+      '<mx-link-button href="#other" disabled class="pressed">Go</mx-link-button>',
+    ],
+  ])('should move no focus on a press on %s', async (_, html) => {
+    const item = await createWith(html);
+    const field = focusField();
+
+    await pressAt(
+      ...centerOf(boxOf(item.querySelector<HTMLElement>('.pressed')!)),
+    );
+
+    expect(document.activeElement).toBe(field);
+  });
+
+  it('should move no focus on a press on the first button of a disabled mx-split-button', async () => {
+    const split = createTwoButtons('mx-split-button');
+    split.slot = 'actions';
+    split.setAttribute('disabled', '');
+    const item = await createItem('mx-list-button-item', [split], {
+      width: '600px',
+    });
+    const field = focusField();
+
+    await pressAt(...centerOf(buttonBox(item, 'mx-split-button', 'first')));
 
     expect(document.activeElement).toBe(field);
   });

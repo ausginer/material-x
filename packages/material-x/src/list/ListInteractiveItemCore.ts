@@ -47,11 +47,30 @@ export type ListInteractiveItemCore = InstanceType<
   Composed<typeof ControlledElement, ListInteractiveItemCoreTraits>
 >;
 
-// The elements that take the focus of a press unless they are disabled. An
-// element whose shadow root delegates focus is another, which no selector finds.
+// What the browser disables. A disabled `<fieldset>` isn't something disabled
+// here: a press on a text in it takes the focus from what had it, and one with a
+// `tabindex` can take the focus itself.
+const DISABLED = ':disabled:not(fieldset)';
+
+// The elements that take the focus of a press unless they are disabled.
 // `:read-write` finds an editable element.
 const FOCUSABLE =
   'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
+
+/**
+ * Whether an element takes the focus of a press on it. One whose shadow root
+ * delegates focus does when an element in that root does. So a component that
+ * its group disables doesn't, because the native element in its root is
+ * disabled. The component's own `disabled` attribute doesn't say that.
+ */
+function takesFocus(element: Element): boolean {
+  return (
+    !element.matches(DISABLED) &&
+    (element.matches(FOCUSABLE) ||
+      (!!element.shadowRoot?.delegatesFocus &&
+        [...element.shadowRoot.querySelectorAll('*')].some(takesFocus)))
+  );
+}
 
 /**
  * Gives an interactive list item its shadow root, which delegates focus.
@@ -91,18 +110,22 @@ export function useInteractiveListItemCore(
  * inside something disabled, such as a button in `trail` of a disabled
  * `mx-text-field`, and around it, such as a `<span tabindex="0">` around a
  * disabled button. A press on something disabled without such an element moves
- * no focus, and its `pointerdown` is cancelled. A press on any other place that
- * takes no focus, such as a text or the gap of an `mx-split-button`, takes the
- * focus from what had it, as it does outside an item.
+ * no focus, and its `pointerdown` is cancelled. A button that its group
+ * disables is something disabled too, and so is a disabled link, which is an
+ * `<a>` with `aria-disabled="true"`, as in a disabled `mx-link-button`. A press
+ * on any other place that takes no focus, such as a text or the gap of an
+ * `mx-split-button`, takes the focus from what had it, as it does outside an
+ * item.
  *
  * Three presses in `actions` don't follow this:
  *
  * - One on a disabled control inside a closed shadow root of a page's own
  *   element gives the focus to the native element. The item can't see that
  *   control, and hears no `mousedown` for the press.
- * - One inside a disabled element, on something that takes focus and that the
- *   item can't recognize, such as a control in a closed shadow root there, moves
- *   no focus.
+ * - One on something disabled moves no focus when what takes focus in it or
+ *   around it is something that the item can't recognize, such as a control in a
+ *   closed shadow root, or an element whose root delegates focus only to such a
+ *   control.
  * - A touch on something disabled gives the focus to the native element when the
  *   item finds an element there that looks focusable and takes no focus, such as
  *   a `<span>` whose `tabindex` is empty. With a mouse it doesn't.
@@ -172,10 +195,9 @@ export function useInteractiveListItemBehavior(
   );
 
   // The item can hear no `mousedown` for a press on something disabled, and such
-  // a press moves no focus when its `pointerdown` is cancelled. That would take the focus from an element in
-  // it or around it too, so the item looks for one first. A disabled
-  // `<fieldset>` isn't something disabled here: a press on a text in it takes
-  // the focus from what had it.
+  // a press moves no focus when its `pointerdown` is cancelled. That would take
+  // the focus from an element in it or around it too, so the item looks for one
+  // first. The browser has no disabled link, so `aria-disabled` marks one.
   host.addEventListener(
     'pointerdown',
     (event) => {
@@ -184,19 +206,15 @@ export function useInteractiveListItemBehavior(
         .slice(0, Math.max(0, path.indexOf(actions)))
         .filter((node) => node instanceof Element);
 
-      if (!elements.some((node) => node.matches(':disabled:not(fieldset)'))) {
+      if (
+        !elements.some((node) =>
+          node.matches(`${DISABLED},a[aria-disabled="true"]`),
+        )
+      ) {
         return;
       }
 
-      if (
-        elements.some(
-          (node) =>
-            // An `mx-input-chip` isn't form-associated, so only its attribute
-            // says that it is disabled.
-            !node.matches(':disabled,[disabled]') &&
-            (node.matches(FOCUSABLE) || node.shadowRoot?.delegatesFocus),
-        )
-      ) {
+      if (elements.some(takesFocus)) {
         passOverTarget();
       } else {
         event.preventDefault();
