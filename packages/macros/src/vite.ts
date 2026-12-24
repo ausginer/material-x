@@ -1,6 +1,6 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { isBuiltin } from 'node:module';
-import { dirname, extname, isAbsolute, join, resolve } from 'node:path';
+import { dirname, extname, isAbsolute, join, resolve, sep } from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 import type { PluginContext, Plugin as RolldownPlugin } from 'rolldown';
@@ -224,7 +224,7 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
       const run = async () => {
         const real = await realpath(target);
 
-        if (real.split('/').includes('node_modules')) {
+        if (real.split(sep).includes('node_modules')) {
           const name = await packageName(real);
 
           if (name !== OWN_PACKAGE && (!name || !allow.has(name))) {

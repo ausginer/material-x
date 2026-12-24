@@ -91,6 +91,16 @@ test-safari *ARGS: _test-builds
     done <<< "$projects"
     exit "$failed"
 
+# Run the tests of the packages whose plugins an author's build runs, which
+# have to work on Windows too (`repo:RD-231`): the traits plugin, the assets
+# plugin and the macros. It builds only what their tests import, and each
+# package has its own Vitest configuration, because the root's reads
+# material-x's stylesheets and needs more builds. A failing package doesn't
+# stop the next one, and the recipe then fails.
+test-build-plugins:
+    nx run-many -t build --projects=core,vite-custom-element-assets,vite-traits-plugin,macros --skipNxCache
+    failed=0; for name in vite-traits-plugin vite-custom-element-assets macros; do (cd "packages/$name" && just test) || failed=1; done; exit "$failed"
+
 # The packages that tests, stories and the Vite configuration import by name
 # resolve to their builds, as a consumer's do: material-x's sortable list imports
 # drag. drag's consumer project also builds drag in its global setup, and

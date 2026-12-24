@@ -56,6 +56,7 @@ type RunJobs = Readonly<{
 /** The jobs that make a successful run a full one. */
 const FULL_JOBS: readonly string[] = [
   'static',
+  'windows',
   'chromium',
   'firefox',
   'webkit',
