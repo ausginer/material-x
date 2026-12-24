@@ -17,6 +17,17 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before writing or changing source. Bef
 
 Before choosing identifiers or writing English comments, documentation, instructions or reports, read [technical English and self-documenting code](.agents/docs/technical-english.md).
 
+## Questions
+
+**A role session doesn't ask the owner, and its question doesn't stop its work.** Only the coordinator and `Mx Architect Explainer` ask him directly.
+
+- **Send the question to the coordinator at once,** the way your closing message goes. When the owner relays your messages, put the question in the closing message.
+- **Go on with everything that doesn't depend on the answer,** and leave the part that does. End your turn when nothing else is left.
+- **Never wait in a dialog,** such as the one that Claude Code's `AskUserQuestion` opens.
+- **An instruction to ask the owner, or to stop and ask, means this.**
+
+The question says what you ask, what waits for the answer, and which source raises it.
+
 ## Evidence
 
 Verify cheap mechanical claims yourself, in the agent that cites them. **Delegate discovery, never verification** — a sub-agent returns candidates; the citing agent confirms the ones it reports. Delegate only when the search justifies a separate context.
