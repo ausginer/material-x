@@ -30,6 +30,16 @@ In Firefox, the dark scheme's rows with forced colours on pass without the repai
 
 **The built site has the styles twice:** in Home's style sheet, and as text in the picker's module, which adds them when it loads. A mutation of the built files must change both.
 
+## Ruling on the review's feature-1
+
+**Ruled 2026-12-24 by the architect: the cost is accepted, and the code stays as it is at `a32ea2d27`.** In the dark scheme, the black layer takes the chosen blue and violet swatches from 3.14 to 3.20:1 with the container behind them, at rest, to 2.62 to 2.77:1 in the other states ([the review](../reviews/site-swatch-tick-1/feature-proof-claude.md)). #1057 r2 says that this contrast isn't part of it.
+
+- **The chosen swatch is still identified.** Its white tick has 5.19:1 or more with these two seeds in those states, and the keyboard's focus also has its ring.
+- **No single layer colour gives both contrasts.** The green seed has 3.20:1 with the tick at rest, so its layer must be dark. Violet has 3.14:1 with the dark container at rest, so its layer must be light there. A colour for each seed and scheme would make some swatches darker and others lighter in the same state, and would still leave the case below.
+- **A swatch that isn't chosen has no tick, so there the contrast matters.** The review didn't read it. In the dark scheme under the pointer, blue has 2.76:1 and violet 2.71:1, which this unit causes. In the light scheme at rest, green has 2.61:1 and coral 2.81:1, on `main` too. The [probe](probes/unchosen.ts.txt) and its [readings](checks/unchosen.txt) are in Chromium. #1071 has this defect, and asks the owner whether each swatch gets a thin line around it, which would repair both schemes.
+
+This unit doesn't wait for #1071: the pointer is on the swatch while the loss lasts, and the repair of #1057 doesn't change with the answer.
+
 ## Not read
 
 - Windows' own contrast themes, and real Safari.
