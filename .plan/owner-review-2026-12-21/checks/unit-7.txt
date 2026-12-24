@@ -194,3 +194,27 @@ complete                                        56834  +238   56856   57036  +18
 
 A mutation again, on the 160 rows of chip.browser.test.ts, in Chromium:
 useARIA in place of useButtonARIA                                          7
+
+After the second merge of main, on 2026-12-24. Bytes of Brotli, by
+.scripts/checks/size-reading.ts. "main" is 29c2de1b7, by CI's measurements job,
+and "merged" is ce27f7ea9, read here. The rows that differ from the table of the
+first merge. No row is over its limit.
+
+row                                             main  merged  unit
+tooltip/rich-tooltip                            3805    3798    -7
+tooltip/tooltip                                 3090    3080   -10
+complete                                       56886   57111  +225
+
+A mutation, on the 309 rows of tests/tooltip, in Chromium: the hook as it was at
+6c0eb908b, without #1013's change. 9 rows fail, all in
+rich-tooltip.browser.test.ts:
+
+- should set the list to the new element when the page replaces the text
+- should set the list to a text that the page adds after it removed the first
+- should clear the list from an anchor that leaves the document and returns outside the tooltip
+- should set a second tooltip's list on an anchor that leaves the document and enters it
+- should clear the list from an anchor that leaves in one task with the text
+- should set the list to the new element when the page replaces the text after it set the same elements
+- should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+- should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+- should keep the page's aria-describedby that names the text alone on an anchor that leaves the tooltip

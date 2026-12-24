@@ -101,3 +101,28 @@ An earlier whole run on a machine with a load of about 100 ended with an error a
 **CI:** `verify` passes at `fabcdbccc`, in the three engines ([run](https://github.com/ausginer/material-x/actions/runs/51590765523)).
 
 **Size:** `complete` is 57,036 B, 202 more than at the accepted head. `main` brings 260 of them, and the unit's own part goes from 238 to 180. The [readings](checks/unit-7.txt) have each row that the unit changes.
+
+## After the second merge of main
+
+**2026-12-24.** `main` at `29c2de1b7` is merged into the accepted head `6c0eb908b`, as `ce27f7ea9`. It brings #1013, which changes the tooltips' hook (`repo:RD-155`), and #1053, which changes the build plugins.
+
+**One conflict, in `tooltip/hooks/useTooltipBehavior.ts`.** #1013 changed the file at its old path and replaced `isWritten` with `readPageWrite`. The unit had added a comment in `isWritten`. The hook is now `main`'s file whole, apart from the unit's two import paths. The unit's comment is gone with the function, and `main`'s `readPageWrite` has its own reason for the variable. The old file stays removed.
+
+**#1053 and the rest merged without a conflict.** Neither side changed a file of the other's, apart from the hook.
+
+**How the unit's diff differs from the accepted one.** `458ef2d87..6c0eb908b` and `29c2de1b7..ce27f7ea9`, compared without the records and the line numbers, have the same 72 files. Only the hook differs, at its old path and at its new one. There the unit's own change is the move and the two import paths, and no longer the comment in `isWritten`.
+
+**The mutation:** with the hook as it was at `6c0eb908b`, without #1013's change, 9 rows of `rich-tooltip.browser.test.ts` fail in Chromium. One is _should set the list to the new element when the page replaces the text_. The [readings](checks/unit-7.txt) name all nine.
+
+**The rows,** all passing:
+
+| Rows | Result |
+| --- | --- |
+| `tests/tooltip`, behaviour and spec, in Chromium | 307, and 2 skipped |
+| the same in Firefox | 259, 11 expected failures and 39 skipped |
+| the same in WebKit | 268, and 41 skipped |
+| material-x's behaviour rows, in Chromium | 5785, and 22 skipped, in 116 files |
+
+The root `just lint`, `just fmt-check` and `just typecheck` exit 0. `verify` reads the rest.
+
+**Size:** `complete` is 57,111 B, against 56,886 on `main`, so the unit's own part goes from 180 to 225. Of the other rows, only the two tooltips' differ from the readings of the first merge.
