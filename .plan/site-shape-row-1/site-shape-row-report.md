@@ -31,3 +31,13 @@ In `packages/site/tests/rows/home.node.test.ts`: HM1 as the plan amends it, HM12
 ## The pictures
 
 In [`screenshots/`](screenshots/), from the finished build, with the site's own fonts loaded ([probe](probes/pictures.ts.txt)): [desktop, light](screenshots/desktop-light.png) and [dark](screenshots/desktop-dark.png) at 1440x1000, [phone, light](screenshots/phone-light.png) and [dark](screenshots/phone-dark.png) at 412x915, and [desktop after Blue and _Vibrant_](screenshots/desktop-light-blue-vibrant.png). The owner's judgement of them is pending.
+
+## The repair of `reviewer-1`
+
+2026-12-24, on the [feature proof](../reviews/site-shape-row-1/feature-proof-claude.md)'s finding. The defect was in HM13's forced-colours test alone, which took the emulated scheme for the page's. In forced colours, Firefox draws the page in the light scheme also when the dark one is emulated.
+
+The test now expects the values of the scheme that the engine draws the page in, as [`repo:RD-237`](../decisions/RD-237.md)'s note of the same day reads property 5. It takes that scheme from the page's background, which is white or black in forced colours. That is enough here because the test doesn't press the bar's _Dark_ switch.
+
+HM13's 7 tests pass in Chromium and in Firefox. With the forced-colours rule removed, both forced-colours tests fail in each ([output](checks/forced-scheme-repair.txt)). In Firefox both of them read the light scheme, so no reading there covers a dark page.
+
+An earlier run of all the HM rows, at a load average of about 80, passed HM13 in Chromium. In Firefox six of HM13's tests ran out of their 30 seconds without a reading, and none did in the run above.

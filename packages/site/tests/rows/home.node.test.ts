@@ -1182,6 +1182,15 @@ describe("HM13: the shape row's colours", () => {
         shapes.map((shape) => getComputedStyle(shape).backgroundColor),
       );
 
+  /**
+   * The scheme that the engine draws the page in, by the page's background in
+   * the forced colours of Playwright's engines.
+   */
+  const FORCED_SCHEMES: Readonly<Record<string, 'light' | 'dark'>> = {
+    'rgb(255, 255, 255)': 'light',
+    'rgb(0, 0, 0)': 'dark',
+  };
+
   for (const colorScheme of ['light', 'dark'] as const) {
     it(`should give each shape its role's colour in the ${colorScheme} scheme`, async () => {
       const page = await open('', 1280, { colorScheme });
@@ -1209,9 +1218,10 @@ describe("HM13: the shape row's colours", () => {
     });
 
     // Playwright's WebKit has no forced colours. A full-page screenshot turns
-    // the emulation off in Chromium, so the row takes none.
+    // the emulation off in Chromium, so the row takes none. Firefox draws the
+    // page in the light scheme here, also when the dark one is emulated.
     it.skipIf(ENGINE === 'webkit')(
-      `should keep the scheme's colours in forced colours in the ${colorScheme} scheme`,
+      `should keep the colours of the page's scheme in forced colours with the ${colorScheme} scheme emulated`,
       async () => {
         const page = await open('', 1280, {
           colorScheme,
@@ -1224,10 +1234,12 @@ describe("HM13: the shape row's colours", () => {
             getComputedStyle(document.body).backgroundColor,
           ]);
           const colors = await readColors(page);
+          const drawnScheme = FORCED_SCHEMES[background];
 
           expect(isForced).toBe(true);
+          expect(drawnScheme).toBeDefined();
           expect(colors).not.toContain(background);
-          expect(colors).toEqual(colorsOf(STARTING_SEED, colorScheme));
+          expect(colors).toEqual(colorsOf(STARTING_SEED, drawnScheme!));
         } finally {
           await page.context().close();
         }
