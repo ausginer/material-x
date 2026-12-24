@@ -75,10 +75,14 @@ const BUTTONS = 'components/buttons';
 type TabFrame = Readonly<{
   loading: boolean;
   /**
-   * Where the parser is against the section bar's script: before it adds the
-   * script, inside its text, or past its end tag, where the script has run.
+   * How far the load is with the section bar's script: `before` the parser adds
+   * it, `inside` while it is in the page and hasn't run, as when the page stops
+   * inside its text, or `after` it has run. A page that stops after the
+   * script's end tag is at `after`, with no section parsed.
    */
   stage: 'before' | 'inside' | 'after';
+  /** The length of the script's text that the parser has added. */
+  scriptLength: number;
   /** Whether the frame draws the tabs: the bar and its tabs are visible. */
   bar: boolean;
   shown: readonly string[];
@@ -1054,13 +1058,16 @@ describe('CC4: the section bar', () => {
             opacityProperty: true,
             visibilityProperty: true,
           }) ?? false;
+        const script = document.querySelector('.section-bar + style + script');
         let stage: TabFrame['stage'] = 'before';
 
-        // The parser runs the script at its end tag, before it adds the
-        // first section.
-        if (document.getElementById('playground')) {
+        // The script sets the history entry's state from `null` in the run
+        // that ends the hold on the tabs, so no frame comes between the two.
+        // The first section doesn't tell that the script has run: a page that
+        // stops after the script's end tag draws the tabs without it.
+        if (history.state !== null) {
           stage = 'after';
-        } else if (document.querySelector('.section-bar + style + script')) {
+        } else if (script) {
           stage = 'inside';
         }
 
@@ -1068,6 +1075,7 @@ describe('CC4: the section bar', () => {
         tabFrames.push({
           loading: document.readyState === 'loading',
           stage,
+          scriptLength: script?.textContent.length ?? 0,
           // A tab's host is `display: contents`, and its link is its box.
           bar:
             isVisible(bar) &&
@@ -1598,6 +1606,26 @@ describe('CC4: the section bar', () => {
       () => (window as unknown as { __tabFrames: TabFrame[] }).__tabFrames,
     );
 
+  /**
+   * The frames that `openWithScripts` recorded on `page` while the parser was
+   * inside the text of the section bar's script. Firefox can also draw a frame
+   * between the end of the text and the script's run, on a page that doesn't
+   * stall, so a frame with the whole text isn't one of them.
+   */
+  const readStalledFrames = (page: Page) =>
+    page.evaluate(() => {
+      const { length } = document.querySelector(
+        '.section-bar + style + script',
+      )!.textContent;
+
+      return (
+        window as unknown as { __tabFrames: TabFrame[] }
+      ).__tabFrames.filter(
+        ({ stage, scriptLength }) =>
+          stage === 'inside' && scriptLength < length,
+      );
+    });
+
   // The parser adds the section bar's script at its start tag and runs it at
   // its end tag, so the tabs as built would mark Playground over no section
   // while the HTML stalls between the two (`repo:RD-202` property 1).
@@ -1614,7 +1642,7 @@ describe('CC4: the section bar', () => {
           await page.waitForTimeout(800);
           const frames = await readTabFrames(page);
 
-          expect(frames.some(({ stage }) => stage === 'inside')).toBe(true);
+          expect(await readStalledFrames(page)).not.toEqual([]);
           expect(
             frames.filter(({ stage, bar }) => stage !== 'after' && bar),
           ).toEqual([]);
@@ -1664,11 +1692,9 @@ describe('CC4: the section bar', () => {
     const page = await openWithScripts('held', { site, media: 'print' });
 
     try {
-      const frames = await readTabFrames(page);
+      const frames = await readStalledFrames(page);
 
-      expect(frames.some(({ stage, bar }) => stage === 'inside' && bar)).toBe(
-        true,
-      );
+      expect(frames.some(({ bar }) => bar)).toBe(true);
     } finally {
       await page.context().close();
 

@@ -1,0 +1,24 @@
+import { files, run, load, err, say, ROOT, join, side, readdir, readFile, type Host } from './harness.ts';
+const CORE = '@ydinjs/core/traits/composition.js';
+const H = "import { bound, compose, trait, type Composed } from '" + CORE + "';\n";
+{
+  const d = join(ROOT, 'dts');
+  await files(d, { 'package.json': '{"type":"module"}', 'foo.ts': H + "import type { Bound } from '" + CORE + "';\nconst B0: Bound<object> = bound<object>();\n@trait\nexport class A extends B0 {\n static make: string = 'a';\n describe(): string { return 'a'; }\n}\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof A]> = compose(Base);\n/** Foo */\nexport abstract class Foo extends FooBase {\n /** narrower */\n declare static make: 'a';\n /** d */\n declare describe: () => 'a';\n z: number = 1;\n abstract accessor q: string;\n}\n" });
+  try { await run('tsdown', join(d, 'foo.ts'), join(d, 'out'), { dts: true }); const fs = await readdir(join(d, 'out')); const f = fs.find((x) => /\.d\.m?ts$/.test(x))!; say(side, 'DTS', await readFile(join(d, 'out', f), 'utf8')); } catch (e) { say(side, 'DTS ERR', err(e)); }
+}
+const traitSrc = (v: string) => "import { bound, trait } from '" + CORE + "';\nconst Bound = bound<object>();\n@trait\nexport class PA extends Bound {\n static make: " + v + ";\n}\n";
+for (const host of ['rolldown', 'tsdown', 'vite'] as Host[]) for (const [vn, v] of [['str', "string = 'pa'"], ['arr', "readonly string[] = ['pa']"]] as const) {
+  const d = join(ROOT, host + vn);
+  await files(d, { 'package.json': '{"type":"module"}', 't/pa.ts': traitSrc(v),
+    't/a.ts': "export * from './pa.ts';\n",
+    't/b.ts': "import { PA } from './pa.ts';\nexport const isPA = (x: unknown) => x instanceof PA;\n",
+    't/c.ts': H + "import { PA } from './pa.ts';\nclass Base {}\nconst CBase: Composed<typeof Base, [typeof PA]> = compose(Base);\nexport class C extends CBase {}\n" });
+  const pkg = join(d, 'node_modules/pkg');
+  await run(host, { a: join(d, 't/a.ts'), b: join(d, 't/b.ts'), c: join(d, 't/c.ts') }, pkg);
+  const all = await readdir(pkg);
+  const ext = all.includes('a.js') ? 'js' : 'mjs';
+  if (vn === 'str' && side === 'head') for (const x of all) say('--', host, x, '\n' + await readFile(join(pkg, x), 'utf8'));
+  await files(d, { 'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { './*': { default: './*.' + ext } } }),
+    'l/b/foo.ts': "// @ts-nocheck\nexport { isPA as Foo } from 'pkg/b';\n", 'l/c/foo.ts': "// @ts-nocheck\nexport { C as Foo } from 'pkg/c';\n" });
+  for (const u of ['b', 'c']) for (const h2 of ['rolldown', 'vite'] as Host[]) { try { await run(h2, join(d, 'l', u, 'foo.ts'), join(d, 'l', u, 'out' + h2)); const m = await load(join(d, 'l', u, 'out' + h2)); say(side, 'CHUNK', host, vn, 'consumer of', u, 'in', h2, '| OK', u === 'b' ? m.Foo({}) : m.Foo.make); } catch (e) { say(side, 'CHUNK', host, vn, 'consumer of', u, 'in', h2, '| ERR', err(e).split('\n')[0]!); } }
+}

@@ -20,11 +20,11 @@ import {
   type SortableConfig,
   type SortableController,
 } from '@ydinjs/drag/sortable.js';
-import { useAriaNotifyPolyfill } from '../core/polyfills/aria-notify/aria-notify.ts';
-import { identity } from '../core/utils/fns.ts';
-import { useChildren } from '../core/utils/useChildren.ts';
-import { ReorderEvent } from './ReorderEvent.ts';
-import { listItemContext, type SortableItem } from './utils.ts';
+import { useAriaNotifyPolyfill } from '../../core/polyfills/aria-notify/aria-notify.ts';
+import { identity } from '../../core/utils/fns.ts';
+import { useChildren } from '../../core/utils/useChildren.ts';
+import { ReorderEvent } from '../ReorderEvent.ts';
+import { listItemContext, type SortableItem } from '../utils.ts';
 
 const DESCRIPTION = 'Use the arrow keys to move';
 
@@ -315,6 +315,8 @@ export function useSortable(
       children.giveTo(dragged, { dragged: true });
     },
     onEnd: (result) => {
+      // The move that ended, which the announcement reads once the list holds
+      // neither.
       const item = dragged!;
       const ended = proposal;
       children.giveTo(item, { dragged: false });

@@ -1,0 +1,34 @@
+The architect's readings for the rulings after unit 7's feature proof, 2026-12-23,
+in slot b at df06e38a7, whose code is b8d246696's. Each mutation was made alone,
+unless said, and taken back.
+
+== 1. probes/unit-7-rulings.browser.test.ts.txt, in Chromium, Firefox and WebKit
+unmutated                                             9 passed (3 rows, 3 engines)
+the toolbar's and the tabs' mutations of section 2,
+  with useLinkTreatment's update also for a
+  disabled link, all three at once                    9 failed
+
+The rows: a button that joins a docked toolbar by the removal of its slot
+attribute gets tabindex -1; the same of a tab in mx-tabs; focus() on a disabled
+mx-link-button in a docked toolbar leaves focus on the body.
+
+== 2. A parent that doesn't choose its tab stop again after a read, in Chromium
+Each with tests/parent-child-sequences.browser.test.ts,
+tests/parent-child.browser.test.ts and the parent's own folder of tests, in the
+browser project.
+
+useConnectedMembers.ts without onUpdate() in update (m12)   347 passed, 0 failed
+chip-set.ts without updateTabStop() in update (x3)          191 passed, 1 failed
+ToolbarCore.ts without updateTabStop() in update            101 passed, 2 failed
+TabsCore.ts without updateTabStop() in update               114 passed, 0 failed
+
+The rows that fail are of parent-child-sequences.browser.test.ts, "should have the
+values of the parent it is assigned to in" the chip set and its chips, the
+mx-docked-toolbar and its buttons, and the mx-floating-toolbar and its buttons.
+
+== 3. Functions that use only an event's fields
+A script looked in packages/core/src and packages/material-x/src, without the
+stories and the styles, for an arrow function with one parameter named event, e or
+ev, each use of which is a read of a field. It found two in the code, both in
+core/animations/press/press.ts: the listeners of pointerdown and of dragstart. The
+second reads defaultPrevented in a later task.
