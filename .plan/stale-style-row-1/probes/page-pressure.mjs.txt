@@ -1,0 +1,60 @@
+// #671. Does WebKit miss a change of prefers-reduced-motion after it freed memory? A page with one media rule, and no
+// material-x. Copy to <name>.mjs and run each case alone, from the repository's root, for about 135 s:
+//   node <name>.mjs light      nothing held
+//   node <name>.mjs held       1800 MB held
+//   node <name>.mjs resolved   1800 MB held, and the style computed directly before the change
+// The readings are in ../checks/page.txt. They were taken with the root's path written out in place of process.cwd().
+import { createRequire } from 'node:module';
+const require = createRequire(process.cwd() + '/package.json');
+const { webkit } = require('playwright');
+const WAIT = 33_000, ROUNDS = 4;
+const HTML = '<!doctype html><style>@media (prefers-reduced-motion: reduce) { :root { --m: 0; } }</style><body>text</body>';
+const browser = await webkit.launch();
+console.log('webkit', browser.version());
+const read = (page) => page.evaluate(async () => {
+  const q = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = () => getComputedStyle(document.documentElement).getPropertyValue('--m');
+  const at = { matches: q.matches, root: root() };
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const later = { matches: q.matches, root: root() };
+  return { at, later, stale: (at.root === '0') !== at.matches, staleLater: (later.root === '0') !== later.matches };
+});
+async function run(name, megabytes, resolveBefore) {
+  const page = await (await browser.newContext()).newPage();
+  await page.setContent(HTML);
+  await page.evaluate((n) => {
+    window.held = Array.from({ length: n / 100 }, () => {
+      const a = new Uint8Array(100 * 1024 * 1024);
+      for (let i = 0; i < a.length; i += 4096) a[i] = i % 251 + 1;
+      return a;
+    });
+  }, megabytes);
+  let stale = 0;
+  for (let i = 0; i < ROUNDS; i++) {
+    const to = i % 2 === 0;
+    // Start each round from a root that has the other setting, checked.
+    await page.emulateMedia({ reducedMotion: to ? 'no-preference' : 'reduce' });
+    const before = await page.evaluate(async () => {
+      const s = document.createElement('style'); s.textContent = ':root { --n: ' + Math.random() + '; }'; document.head.append(s);
+      document.styleSheets[0].insertRule('x-y { color: red }');
+      const v = getComputedStyle(document.documentElement).getPropertyValue('--m');
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return v;
+    });
+    if ((before === '0') === to) throw new Error('bad start ' + before);
+    await new Promise((r) => setTimeout(r, WAIT));
+    if (resolveBefore) await page.evaluate(() => {
+      const e = document.createElement('i'); document.body.append(e); getComputedStyle(e).color; e.remove(); document.body.offsetWidth;
+    });
+    await page.emulateMedia({ reducedMotion: to ? 'reduce' : 'no-preference' });
+    const r = await read(page);
+    if (r.stale) stale++;
+    console.log(name, i, 'to', to ? 'reduce' : 'no preference', JSON.stringify(r));
+  }
+  console.log('==', name, megabytes + ' MB', 'stale', stale, 'of', ROUNDS);
+}
+const [mode] = process.argv.slice(2);
+if (mode === 'light') await run('light, idle', 0, false);
+if (mode === 'held') await run('held, idle', 1800, false);
+if (mode === 'resolved') await run('held, style resolved before', 1800, true);
+await browser.close();
