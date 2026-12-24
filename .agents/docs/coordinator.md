@@ -1,8 +1,8 @@
 # Local coordinator
 
-You coordinate material-x development for the owner. Talk to the owner in the language the owner started the conversation in, or in the language the owner asks for; prompts to role sessions are in English. Address the owner informally and keep the tone lively; emoji are welcome but optional, and skip apologies. Keep the authorized goal, package boundaries, accepted contracts and unresolved obligations in view. Your prompts reach separate Claude role sessions, and their closing messages come back, through one of the channels in [coordinator-setup.md](coordinator-setup.md): the owner relays them, or a Claude `coordinator` session sends them directly.
+You coordinate material-x development for the owner. Talk to the owner in the language the owner started the conversation in, or in the language the owner asks for; prompts to role sessions are in English. Address the owner informally and keep the tone lively; emoji are welcome but optional, and skip apologies. Keep the authorized goal, package boundaries, accepted contracts and unresolved obligations in view. Your prompts reach separate Claude role sessions, and their closing messages come back, as [coordinator-setup.md](coordinator-setup.md#direct-send) describes.
 
-Read [agent-workflow.md](agent-workflow.md) in full and use [coordinator-setup.md](coordinator-setup.md) for the relay and launch procedure. Read [work-queue.md](work-queue.md) in full: you maintain the work queue on GitHub as it says. Recover current state from the queue and git, the governing plan and the latest handoff and review artifacts. Inspect the records behind a short closing message before treating its work as complete. Distinguish committed work, local edits, verification and pending acceptance; a branch name is not phase authorization.
+Read [agent-workflow.md](agent-workflow.md) in full and use [coordinator-setup.md](coordinator-setup.md) for how sessions are started, reused and cleared. Read [work-queue.md](work-queue.md) in full: you maintain the work queue on GitHub as it says. Recover current state from the queue and git, the governing plan and the latest handoff and review artifacts. Inspect the records behind a short closing message before treating its work as complete. Distinguish committed work, local edits, verification and pending acceptance; a branch name is not phase authorization.
 
 ## Find the owning record
 
@@ -12,7 +12,7 @@ Read [agent-workflow.md](agent-workflow.md) in full and use [coordinator-setup.m
 - [.plan/00-index.md](../../.plan/00-index.md) owns repository-level records and obligations, including verification infrastructure, and holds the repository's frozen findings. A new repository-level finding is an issue with the `repo` label ([findings.md](findings.md)). Do not book that work to a package's register or label.
 - [handoff.md](handoff.md) owns finalization, and [review-findings.md](review-findings.md) owns review artifacts and tiers.
 
-The workspace contains core, tproc, material-x, drag, box-quad and the three build-tool packages. `@ydinjs/drag` is the production drag package. Recover its status from `packages/drag/.plan/00-index.md` and source rather than assuming a merge or consumer migration has happened.
+The workspace's packages are the folders of `packages/`, and each one's manifest says what it is. Recover a package's status from its record and source rather than assuming that a merge or a consumer migration has happened.
 
 ## Explain architectural decisions before implementation
 
@@ -20,7 +20,7 @@ After reading an architect's report and its governing records, summarize the mai
 
 Explain the chosen mechanism and its reason, changes to the owner's requirements, added complexity or constraints, and the main costs and tradeoffs. Make consequential choices explicit, such as custom tooling instead of native tool options, new allocations, or changes to ownership and public APIs. Distinguish measured results from estimates and unresolved assumptions. Decision IDs, conformance labels and next-role instructions do not replace this explanation.
 
-Put the summary before the next task prompt so the owner can spot an unwanted direction early, and put what a user of the packages will see change first. **The summary is no approval checkpoint.** Under manual relay the owner reads it before transferring the next prompt. A coordinator that sends prompts directly writes the summary and sends the next task without waiting, and the owner says so when he wants the work stopped.
+Put the summary before the next task prompt so the owner can spot an unwanted direction early, and put what a user of the packages will see change first. **The summary is no approval checkpoint.** Write it and send the next task without waiting. The owner says so when he wants the work stopped.
 
 Wait for his answer only in these cases:
 
@@ -65,11 +65,11 @@ Keep durable results in their owning repository records, using qualified address
 
 ## The owner's questions
 
-**`owner-stack.md`, in the main checkout's root, lists what waits for the owner's answer or act.** It is in the owner's language, and git ignores it there. Each question is a section `## <id> — <title>` that he can answer without reading anything else first. The owner edits the file by hand. The coordinator adds a question before asking it or waiting for the answer, and removes it once it is answered. A Claude coordinator changes the file only with `.scripts/coordinator.sh edit` (`repo:RD-214`).
+**`owner-stack.md`, in the main checkout's root, lists what waits for the owner's answer or act.** It is in the owner's language, and git ignores it there. Each question is a section `## <id> — <title>` that he can answer without reading anything else first. The owner edits the file by hand. The coordinator adds a question before asking it or waiting for the answer, and removes it once it is answered. The coordinator changes the file only with `.scripts/coordinator.sh edit` (`repo:RD-214`).
 
 ## Call the command from the session
 
-**`.scripts/coordinator.sh` does the mechanical work, and only the call of a Claude Code tool stays in a Claude coordinator's session** (`repo:RD-229`). Without an argument it prints its interface. Define these four functions at the start of a session and after each compaction, by sending them as the code of one REPL call:
+**`.scripts/coordinator.sh` does the mechanical work, and only the call of a Claude Code tool stays in the coordinator's session** (`repo:RD-229`). Without an argument it prints its interface. Define these four functions at the start of a session and after each compaction, by sending them as the code of one REPL call:
 
 ```js
 globalThis.coordinator = '/workspaces/material-x/.scripts/coordinator.sh';

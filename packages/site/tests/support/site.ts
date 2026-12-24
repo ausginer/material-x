@@ -137,15 +137,23 @@ export async function waitForChrome(page: Page): Promise<void> {
 }
 
 /**
- * Waits until the fonts have loaded and the page's wait for them has ended.
- * Playwright evaluates in a world of its
- * own, so this also runs in a page whose scripts are disabled. It polls the
- * status from Node, because Firefox never settles `document.fonts.ready` in
- * such a page.
+ * Waits until the page's load event has started, no font is loading and the
+ * page's wait for its fonts has ended. While the page is still being parsed,
+ * the last two are also true before the engine has read the fonts' rules and
+ * the script that starts the wait. A page whose load event a held request
+ * delays doesn't pass.
+ *
+ * The engine asks for the icon font only when it lays out an icon, which can be
+ * after this wait, so a row that needs that font waits for its face too.
+ *
+ * Playwright evaluates in a world of its own, so this also runs in a page whose
+ * scripts are disabled. It polls the status from Node, because Firefox never
+ * settles `document.fonts.ready` in such a page.
  */
 export async function waitForFonts(page: Page): Promise<void> {
   const isDone = await page.evaluate(
     () =>
+      document.readyState === 'complete' &&
       document.fonts.status === 'loaded' &&
       !document.documentElement.hasAttribute('data-fonts'),
   );

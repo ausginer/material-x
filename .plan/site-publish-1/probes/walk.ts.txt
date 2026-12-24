@@ -1,0 +1,25 @@
+
+import { createServer } from 'node:http';
+import { readFile, stat, writeFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/r/packages/site/package.json');
+const { chromium } = require('playwright');
+const DIST='/workspaces/worktrees/r/packages/site/dist'; const BASE='/material-x/';
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.md':'text/markdown','.txt':'text/plain','.wasm':'application/wasm'};
+const srv=createServer(async(q,s)=>{const p=decodeURIComponent(new URL(q.url,'http://x').pathname); if(!p.startsWith(BASE)){s.writeHead(404).end();return} let f=join(DIST,p.slice(BASE.length)); try{ if((await stat(f)).isDirectory()) f=join(f,'index.html'); const b=await readFile(f); s.writeHead(200,{'content-type':types[extname(f)]??'application/octet-stream'}).end(b);}catch{ s.writeHead(404,{'content-type':'text/html'}).end(await readFile(join(DIST,'404.html')));}});
+await new Promise(r=>srv.listen(0,'127.0.0.1',r)); const O='http://127.0.0.1:'+srv.address().port;
+const { execSync } = await import('node:child_process');
+const files=execSync('find '+DIST+' -name "*.html"').toString().trim().split('\n').map(f=>f.slice(DIST.length+1).replace(/index\.html$/,''));
+const b=await chromium.launch(); const out=[]; const links=new Map();
+for (const f of files){ const pg=await b.newPage({viewport:{width:1280,height:900}}); const errs=[]; const ext=new Set();
+ pg.on('pageerror',e=>errs.push('uncaught '+e)); pg.on('console',m=>{if(m.type()==='error')errs.push(m.text()+' '+m.location().url)}); pg.on('response',r=>{if(r.status()>=400&&r.url().startsWith(O))errs.push(r.status()+' '+r.url())});
+ await pg.route(u=>u.origin!==O, r=>{ext.add(new URL(r.request().url()).origin); return r.fulfill({status:200,contentType:'image/png',body:''})});
+ await pg.goto(O+BASE+f,{waitUntil:'load'}); await pg.waitForFunction(()=>!document.querySelector('body :not(:defined)'),null,{timeout:15000}).catch(()=>errs.push('undefined elements'));
+ const info=await pg.evaluate(()=>{ const hs=[]; const walk=r=>{for(const e of r.querySelectorAll('*')){ if(e.localName==='a'&&e.hasAttribute('href'))hs.push(e.href); if(e.shadowRoot)walk(e.shadowRoot);}}; walk(document); const q=s=>document.querySelector(s)?.getAttribute('content')??null; return {title:document.title,desc:q('meta[name=description]'),og:q('meta[property="og:title"]'),canon:document.querySelector('link[rel=canonical]')?.href??null,h1:[...document.querySelectorAll('h1')].map(h=>h.textContent.trim()),over:document.documentElement.scrollWidth-innerWidth,ids:[...document.querySelectorAll('[id]')].map(e=>e.id),hs}});
+ for(const h of new Set(info.hs)){ if(!links.has(h))links.set(h,[]); links.get(h).push(f);} out.push({f,errs,ext:[...ext],...info,hs:undefined}); await pg.close(); }
+const ids=new Map(out.map(o=>[O+BASE+o.f,new Set(o.ids)])); const broken=[]; const external=new Map();
+for(const [h,from] of links){ const u=new URL(h); if(u.origin!==O){external.set(h,from.length);continue} const page=u.origin+u.pathname; const r=await fetch(page); if(r.status>=400)broken.push([r.status,u.pathname+u.search,from.length,from[0]]); else if(u.hash&&ids.has(page)&&!ids.get(page).has(decodeURIComponent(u.hash.slice(1))))broken.push(['hash',u.pathname+u.hash,from.length,from[0]]);}
+await writeFile('/tmp/claude-1000/s/028859200244/scratchpad/s7/walk.json',JSON.stringify({out:out.map(o=>({...o,ids:undefined})),broken,external:[...external]},null,1));
+for (const [n,p] of [['home',''],['components','components/'],['buttons','components/buttons/'],['get-started','get-started/'],['roadmap','roadmap/'],['spec','spec/'],['404','nope/']]) for (const w of [1280,412]){ const pg=await b.newPage({viewport:{width:w,height:w>1000?900:915}}); await pg.goto(O+BASE+p); await pg.waitForTimeout(1500); await pg.screenshot({path:'/tmp/claude-1000/s/028859200244/scratchpad/s7/'+n+'-'+w+'.png',fullPage:n!=='spec'&&n!=='buttons'}); await pg.close(); }
+await b.close(); srv.close();

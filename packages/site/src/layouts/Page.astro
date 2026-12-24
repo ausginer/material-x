@@ -7,6 +7,7 @@ import {
 } from '../fonts/fonts.ts';
 import { waitForTextFonts } from '../fonts/wait-for-text-fonts.ts';
 import { starCount } from '../github.ts';
+import { openStorybookPage } from '../home/open-storybook-page.ts';
 import {
   DESTINATIONS,
   GET_STARTED,
@@ -92,6 +93,12 @@ const TEXT_FONTS_ID = 'text-fonts';
  */
 const FOOTER_ID = 'site-footer';
 const headScript = [
+  // Storybook's pages were at the root, so Home alone has their old addresses.
+  ...(section === 'home'
+    ? [
+        `(${openStorybookPage.toString()})(${JSON.stringify(url('storybook/'))})`,
+      ]
+    : []),
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
   `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,

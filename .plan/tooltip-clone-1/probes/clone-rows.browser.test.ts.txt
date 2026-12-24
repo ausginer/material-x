@@ -1,0 +1,17 @@
+// The witnesses of the clone finding, as rows. Run as zz-clone.browser.test.ts, under the name zz-clone-rows.browser.test.ts.
+import { beforeEach, expect, it } from 'vitest';
+import '../../src/tooltip/tooltip.ts';
+
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(() => { requestAnimationFrame(() => { setTimeout(resolve); }); }); }); });
+const MARK = 'data-mx-tooltip-described';
+const make = async (text: string) => { const t = document.createElement('mx-tooltip'); t.innerHTML = '<button>Save</button><span slot="supporting-text">' + text + '</span>'; document.body.append(t); await settle(); return t; };
+const anchorOf = (t: Element) => t.querySelector('button')!;
+const textOf = (t: Element) => t.querySelector('[slot]')!;
+const copy = <T extends Element>(e: T) => e.cloneNode(true) as T;
+beforeEach(() => { document.body.innerHTML = '<p id="own">Page</p>'; });
+
+it('1 the tooltip is cloned', async () => { const c = copy(await make('Tip')); document.body.append(c); await settle(); expect(anchorOf(c).ariaDescribedByElements).toEqual([textOf(c)]); });
+it('2 the button is cloned into a second tooltip', async () => { const b = copy(anchorOf(await make('Tip'))); const second = await make('Tip 2'); anchorOf(second).replaceWith(b); await settle(); expect(b.ariaDescribedByElements).toEqual([textOf(second)]); });
+it('3 the page gave an empty list, and the tooltip is cloned later', async () => { const t = await make('Tip'); anchorOf(t).ariaDescribedByElements = []; await settle(); const c = copy(t); document.body.append(c); await settle(); expect(anchorOf(c).ariaDescribedByElements ?? []).toEqual([]); });
+it('4 the page gives the clone an id before it inserts it', async () => { const c = copy(await make('Tip')); anchorOf(c).setAttribute('aria-describedby', 'own'); document.body.append(c); await settle(); expect(anchorOf(c).getAttribute('aria-describedby')).toBe('own'); });
+it('5 the button leaves the tooltip', async () => { const t = await make('Tip'); const a = anchorOf(t); const had = a.hasAttribute(MARK); document.body.append(a); await settle(); expect([had, a.hasAttribute(MARK), a.hasAttribute('aria-describedby')]).toEqual([true, false, false]); });

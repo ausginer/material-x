@@ -24,9 +24,13 @@ import { GET_STARTED, REPOSITORY_URL, url } from '../site.ts';
 import { MARKER } from '../snapshot/page.ts';
 import { pagePath, releaseDay } from '../spec/copy.ts';
 import { SEEDS, VARIANTS } from '../theme/seeds.ts';
+import '@ydinjs/material-x/shape/clover-4-leaf.css';
 import '@ydinjs/material-x/shape/cookie-4-sided.css';
 import '@ydinjs/material-x/shape/cookie-6-sided.css';
 import '@ydinjs/material-x/shape/cookie-9-sided.css';
+import '@ydinjs/material-x/shape/flower.css';
+import '@ydinjs/material-x/shape/pentagon.css';
+import '@ydinjs/material-x/shape/puffy-diamond.css';
 import '@ydinjs/material-x/shape/sunny.css';
 import '../picker/controls.styles.css';
 import '../styles/links.styles.css';
@@ -68,6 +72,18 @@ const selectionScript = `(${showPageSelection.toString()})(${[
   .map((value) => JSON.stringify(value))
   .join()})`;
 
+/**
+ * The shape row's shapes, each with its colour role (`repo:RD-237`). A narrow
+ * window shows the first ones.
+ */
+const SHAPES = [
+  ['flower', 'var(--md-sys-color-primary)'],
+  ['clover-4-leaf', 'var(--md-sys-color-tertiary-container)'],
+  ['sunny', 'var(--md-sys-color-primary-container)'],
+  ['pentagon', 'var(--md-sys-color-tertiary)'],
+  ['cookie-4-sided', 'var(--md-sys-color-secondary-container)'],
+  ['puffy-diamond', 'var(--md-sys-color-secondary)'],
+] as const;
 const REASONS = [
   {
     icon: 'database',
@@ -151,8 +167,13 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
     <ThemeControls name="bar-seed" />
   </section>
   <script is:inline set:html={selectionScript} />
-  {/* The room of the hero's shape row (`repo:RD-108` property 5). */}
-  <div class="home-shapes" aria-hidden="true"></div>
+  <div class="home-shapes" aria-hidden="true">
+    {SHAPES.map(([shape, color]) => (
+      <span
+        style={`clip-path: var(--md-shape-${shape}); background-color: ${color}`}
+      />
+    ))}
+  </div>
 
   <section class="home-band home-why" aria-labelledby="why">
     <h2 id="why">Why Material X.</h2>

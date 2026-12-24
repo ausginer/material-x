@@ -1,0 +1,21 @@
+Readings of 2026-12-23 at 846c54ef4: probes/forced-scheme.ts. The probe for light-dark() gives rgb(1, 1, 1) in the light scheme and rgb(2, 2, 2) in the dark one.
+
+chromium 158.0.8127.18
+chromium forced none emulated light {"forced":false,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(249, 250, 239)","h1":"rgb(26, 28, 22)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(1, 1, 1)","first":"rgb(76, 102, 43)","dark":false}
+chromium forced none emulated dark {"forced":false,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(18, 20, 14)","h1":"rgb(226, 227, 216)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(2, 2, 2)","first":"rgb(177, 209, 138)","dark":true}
+chromium forced active emulated light {"forced":true,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":false}
+chromium   after the Dark switch {"forced":true,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)","dark":true}
+chromium forced active emulated dark {"forced":true,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(0, 0, 0)","h1":"rgb(255, 255, 255)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)","dark":true}
+chromium   after the Dark switch {"forced":true,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(0, 0, 0)","h1":"rgb(255, 255, 255)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)","dark":false}
+firefox 159.0
+firefox forced none emulated light {"forced":false,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(249, 250, 239)","h1":"rgb(26, 28, 22)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(1, 1, 1)","first":"rgb(76, 102, 43)","dark":false}
+firefox forced none emulated dark {"forced":false,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(18, 20, 14)","h1":"rgb(226, 227, 216)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(2, 2, 2)","first":"rgb(177, 209, 138)","dark":true}
+firefox forced active emulated light {"forced":true,"prefersDark":false,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":false}
+firefox   after the Dark switch {"forced":true,"prefersDark":false,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":true}
+firefox forced active emulated dark {"forced":true,"prefersDark":true,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":true}
+firefox   after the Dark switch {"forced":true,"prefersDark":true,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":false}
+The row of HM13 alone, in Firefox: tests/rows/home.node.test.ts -t 'forced colours'
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+AssertionError at line 1230: expected (dark) rgb(177, 209, 138), rgb(31, 78, 75), rgb(53, 78, 22), rgb(160, 208, 203), rgb(64, 74, 51), rgb(191, 203, 173)
+received (light) rgb(76, 102, 43), rgb(188, 236, 231), rgb(205, 237, 163), rgb(56, 102, 99), rgb(220, 231, 200), rgb(88, 98, 73)
+Tests  1 failed | 1 passed | 107 skipped (109)

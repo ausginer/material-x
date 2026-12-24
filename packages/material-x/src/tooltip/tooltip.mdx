@@ -143,6 +143,7 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 
 <Source code={describedSnippet} language="html" />
 
+- **An element that comes into the document later,** such as an error message, is named by its id in `aria-describedby`, and it describes the anchor once it is there. A page that sets `ariaDescribedByElements` in place of the ids sets it once each of its elements is in the document. A list that has the tooltip's text and is set earlier leaves the later element out.
 - **When the page removes its own description,** by removing `aria-describedby` or by setting `ariaDescribedByElements` to null, the tooltip's text describes the anchor again. The tooltip's text also comes back when the page removes it in one of these ways.
 - **For an anchor without a description,** set its `ariaDescribedByElements` to an empty list, `[]`. In WebKit, Safari's engine, an empty `aria-describedby` that the page writes over the tooltip's text changes nothing, and the anchor keeps the text.
 - **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.

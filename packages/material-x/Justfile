@@ -63,10 +63,10 @@ docs-dev:
     just docs-prepare
     node ../../.scripts/docs/storybook.ts dev --config-dir ../../.storybook -h 0.0.0.0 -p 6006 --ci
 
-# Build Storybook site
+# Build Storybook into the docs' `storybook/`
 docs-build:
     just docs-prepare
-    node ../../.scripts/docs/storybook.ts build --config-dir ../../.storybook -o ../../.docs
+    node ../../.scripts/docs/storybook.ts build --config-dir ../../.storybook -o ../../.docs/storybook
 
 # Run tests
 test *ARGS:

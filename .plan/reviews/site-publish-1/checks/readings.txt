@@ -1,0 +1,57 @@
+# Readings of the feature proof of #1054, 2026-12-24. Condensed from the runs' output.
+
+# 1. The icon font and the board (finding feature-proof-1)
+# On the merge of 014c5a6e0 and 458ef2d87, in packages/site:
+#   SITE_ROADMAP=<dir> MX_SNAPSHOT=off astro build
+# <dir> holds the committed roadmap.json and a copy of roadmap-reading.json with one issue changed.
+unchanged reading: exit 0
+#659 open, reopened, Status In progress: exit 1
+  [site-icon-check] The icon font doesn't hold web_asset: run `just fonts` in packages/site and commit its diff
+#521 open, reopened, Status Not urgent: exit 1
+  [site-icon-check] The icon font doesn't hold view_sidebar: run `just fonts` in packages/site and commit its diff
+
+# 2. Deployments whose commit is an ancestor of the one deployed just before (finding feature-proof-2)
+# The last 100 deployments of github-pages, read with gh api and git merge-base --is-ancestor.
+46329d5ca at 2026-12-23T19:44:34Z after a260ad349 at 2026-12-23T19:44:30Z
+668916fca at 2026-12-23T13:47:27Z after 9f9e94be3 at 2026-12-23T13:47:04Z
+0069e561f at 2026-12-22T09:56:16Z after a6a375170 at 2026-12-22T09:53:48Z
+55e55d362 at 2026-12-17T15:42:25Z after 94d4270e2 at 2026-12-17T15:41:45Z
+# The jobs of the first pair: a260ad349, run 51421607252, deploy 19:44:36 to 19:44:52, success.
+#                             46329d5ca, run 51421605379, deploy 19:44:55 to 19:45:06, success.
+
+# 3. The workflow's two steps, their scripts cut out of verify.yml and run with bash -eo pipefail
+fetch answers 403 with a body that has %, CR and LF: exit 0, one warning line, all escaped, the reading unchanged
+fetch answers 502 from the fourth request: exit 0, warning, the reading unchanged
+fetch never settles: exit 0 after 62 s, warning with status 124, no process left, the reading unchanged
+the network as it is: exit 0, 26 issues, 34 s on a machine at a load near 80 (11 s in CI's run)
+star count, working token: MX_STAR_COUNT=8. Refused token: exit 0, MX_STAR_COUNT empty
+
+# 4. The github-pages artifact of run 51395238875, served as Pages serves it
+807 files, 76 MB unpacked, no dotfile, no symbolic link
+41361 links in its HTML files, Markdown files and llms.txt: none dead, none through the redirect
+  (the probe lists 15 of useRovingTabindex's pages, whose name ends in "index.html": the probe cuts the page's own address there)
+Storybook's index has the same 292 ids as the one live on 2026-12-24
+
+# 5. docs-build and docs-smoke on the merge of 014c5a6e0 and 458ef2d87
+docs-build, first try: failed in the site's snapshot, page.goto of /components/chips/ over 30 s, at a load of 85 to 100
+docs-build, second try: passed
+docs-smoke: 410 of 410 pages passed in 139.3 s
+
+# 6. The affected files, unmutated, in Chromium, at debd522d9
+# MX_TEST_ENGINES=chromium just test publish.node output.node roadmap.node home.node chrome.node components.node
+6 files, 392 of 392 rows passed, 1094 s
+
+# 7. The merge of debd522d9 with main at 29c2de1b7: tree 28c709cea, no conflict
+# Both sides change .github/workflows/verify.yml and Justfile. Merged, verify needs and checks windows and docs,
+# and docs has its two new steps and its limit of 10 minutes.
+# MX_TEST_ENGINES=chromium just test publish.node output.node roadmap.node home.node, on the merged tree
+4 files, 122 of 122 rows passed, 274 s
+
+# 8. The size chart at each width from 320px to 1920px, in steps of 4px, and Back (probes/chart-and-back.ts.txt)
+# The same in chromium, firefox and webkit, to 0.02px.
+as built: no label broken inside a word, none over another, no sideways scroll
+  the most that a label passes its column: 1.6px on each side, checkbox at 1200px
+without grid-template-columns: the same three
+  checkbox at 1200px passes its column by 3.2px, on the right alone, and its bar is 52.8px wide beside bars of 49.6px
+Back from the stand-in for Storybook, after a real press on a link and after a typed address:
+  /components/, the page before, with replace and with assign in the head

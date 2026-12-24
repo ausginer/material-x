@@ -1,5 +1,7 @@
 # A measurement tool for this repository
 
+**Moved here on 2026-12-24** from `.agents/docs/measure/brief.md`, because it is a proposal and not a rule ([`repo:RD-241`](../decisions/RD-241.md)). The text below is unchanged and is out of date in two places. The repository publishes packages now, `@ydinjs/box-quad` 1.0.0 among them. `packages/drag2`, whose prototype it describes, no longer exists, and its paths are read at `0870abd75`.
+
 **Status: brief.** Nothing here is built yet. `packages/drag2/bench/size/measure.ts`, read at `0870abd75`, is a working prototype of the size half, written for M-3 (contract 05 (`packages/drag2/.plan/contract/05-lifecycle-invariants.md` at `0870abd75`) §Measurements) and confined to one package. This document records why Size Limit was not enough for it, what the prototype does, and what a repository-wide replacement would have to be.
 
 The repository publishes nothing and is pre-alpha throughout, so the replacement is free to be opinionated and to break its own interfaces.

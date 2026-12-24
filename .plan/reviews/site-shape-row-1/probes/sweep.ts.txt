@@ -1,0 +1,31 @@
+/** The fit of Home's shape row at each window width, in one engine, on the built site. argv: device scale factor, step. */
+import { DIST, ENGINE, launchBrowser, openPage, waitForFonts } from '<root>/packages/site/tests/support/site.ts';
+import { serveSite } from '<root>/packages/site/tests/support/serve.ts';
+const [dpr = '1', step = '1', max = '1300'] = process.argv.slice(2);
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+const page = await openPage(browser, { viewport: { width: 320, height: 900 }, deviceScaleFactor: Number(dpr) });
+await page.goto(server.url); await waitForFonts(page);
+const bad: string[] = []; const counts: Record<string, string> = {}; let prev = -1; let n = 0;
+for (let width = 320; width <= Number(max); width += Number(step)) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.waitForFunction((w) => innerWidth === w, width);
+  const r = await page.evaluate(() => {
+    const e = document.querySelector('.home-shapes')!; const room = e.getBoundingClientRect();
+    const b = [...e.children].map((c) => c.getBoundingClientRect());
+    const drawn = b.filter((x) => x.top < room.bottom - 0.01 && x.left < room.right - 0.01);
+    return { w: room.width, h: room.height, side: document.documentElement.scrollWidth - innerWidth,
+      drawn: drawn.map((x) => [x.left - room.left, x.top - room.top, x.width, x.height]), rest: b.length - drawn.length };
+  });
+  n++;
+  const T = 0.1; const s = r.drawn[0]![2]!; const gaps = r.drawn.slice(1).map((d, i) => d[0]! - r.drawn[i]![0]! - s);
+  const p: string[] = [];
+  if (r.drawn.length < 3) p.push('fewer than 3'); if (width <= 430 && r.drawn.length !== 3) p.push('not 3');
+  if (r.w >= 880 && r.drawn.length !== 6) p.push('not 6');
+  if (r.h !== (width < 600 ? 112 : 200)) p.push('height ' + r.h); if (r.side > 0) p.push('sideways ' + r.side);
+  for (const [l, t, w, h] of r.drawn) if (l! < -T || t! < -T || l! + w! > r.w + T || t! + h! > r.h + T || Math.abs(w! - h!) > T || Math.abs(w! - s) > T || Math.abs(t! - r.drawn[0]![1]!) > T) p.push('cut or uneven ' + [l, t, w, h]);
+  if (Math.min(...gaps) < 8 - T || Math.max(...gaps) > s / 3 + T) p.push('gap ' + gaps);
+  if (r.drawn.length !== prev) { counts[width] = r.drawn.length + ' (room ' + r.w + ', size ' + s.toFixed(2) + ')'; prev = r.drawn.length; }
+  if (p.length) bad.push(width + ': ' + p.join('; '));
+}
+console.log(ENGINE, 'dpr', dpr, 'widths', n, 'changes', JSON.stringify(counts), 'violations', bad.length, bad.slice(0, 10));
+await browser.close(); await server.close();

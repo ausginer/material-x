@@ -1,0 +1,25 @@
+// @ts-nocheck
+import { cdp } from 'vitest/browser';
+import { expect, it } from 'vitest';
+import { Spring as MainSpring } from '../../src/utils/spring.ts';
+import { Spring, startTogether } from './probe-candidate.js';
+
+CSS.registerProperty({ name: '--probe', syntax: '<number>', inherits: true, initialValue: '0' });
+const count = async () => (await cdp().send('Performance.getMetrics')).metrics.find((m) => m.name === 'RecalcStyleCount').value;
+it.each([['main', MainSpring, (f) => f()], ['together', Spring, startTogether]])('%s', async (name, S, run) => {
+  await cdp().send('Performance.enable');
+  const out = [];
+  for (const n of [1, 5, 40]) {
+    const els = Array.from({ length: n }, () => { const e = document.createElement('div'); e.style.cssText = '--s: 800; --d: 0.6; opacity: var(--probe)'; document.body.append(e); return e; });
+    const springs = els.map((e) => new S(e, '--probe', '--s', '--d'));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The animation's frames update styles too, so it is held at once.
+    const before = await count();
+    run(() => springs.forEach((s) => s.to(1)));
+    els.forEach((e) => (e.style.display = 'none'));
+    const after = await count();
+    out.push(n + ' springs: ' + (after - before));
+    els.forEach((e) => e.remove());
+  }
+  expect(name + ' ' + out.join(', ')).toBe('');
+});
