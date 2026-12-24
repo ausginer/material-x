@@ -1,6 +1,7 @@
 /**
- * `wait`: ends at the first change of a pull request since the last report, and
- * reports every change that it found.
+ * `wait`: ends at the first change of a pull request that asks for something, and
+ * reports every change since the last report. A new head and an opened pull
+ * request ask for nothing by themselves, so they are in the next report.
  *
  * The state is one file in the main checkout: the last report, whether a call
  * confirmed it, and what was last known of each pull request. A report is in
@@ -10,7 +11,6 @@
  * and an answer is compared only with the revision that was there before the
  * request, so an answer from before another wait's report is dropped.
  */
-import { setTimeout as delay } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
 import {
   type Checkout,
@@ -20,6 +20,9 @@ import {
   replaceFiles,
 } from './coordinator-checkout.ts';
 import {
+  FAILURES,
+  pause,
+  PROPOSAL,
   type PullRequest,
   type PullRequests,
   readAll,
@@ -58,12 +61,19 @@ export type Report = Readonly<{
   events: ReadonlyArray<Of & Change>;
 }>;
 
-/** An event whose queue run isn't read yet. */
-type Found = Of & (Exclude<Change, { event: 'dequeued' }> | Dequeued);
+/** A change whose queue run isn't read yet. */
+type Unread = Exclude<Change, { event: 'dequeued' }> | Dequeued;
+type Found = Of & Unread;
 
 /** What was last known of an open pull request. */
 type Known = Readonly<{
   head: string;
+  /**
+   * The head at the last report, or `null` when no report has the pull request
+   * yet. A state file without it was written when each change was reported at
+   * once, so its `head` is the reported one.
+   */
+  reported?: string | null;
   /** The last check run of `verify` that finished, or 0. */
   check: number;
   conflict: boolean;
@@ -85,12 +95,6 @@ type State = Knowledge &
     report: Report | null;
     confirmed: boolean;
   }>;
-
-/** How many readings in a row can fail before `wait` does. */
-const FAILURES = 10;
-
-/** Milliseconds between two readings. The tests make it short. */
-const INTERVAL = Number(process.env['COORDINATOR_TEST_INTERVAL_MS'] ?? 60_000);
 
 async function readState(checkout: Checkout): Promise<State | null> {
   const text = await readText(checkout.pullRequests);
@@ -169,30 +173,60 @@ function dequeued(
     }));
 }
 
-/** The new head, when `known` has another one. */
-function movedHead(
-  { head }: PullRequest,
-  known: Known,
-): ReadonlyArray<Readonly<{ event: 'head'; before: string }>> {
-  return known.head === head ? [] : [{ event: 'head', before: known.head }];
+/** The head at the last report, or `null` when no report has the pull request. */
+function reportedHead(known: Known | undefined): string | null {
+  return known
+    ? known.reported === undefined
+      ? known.head
+      : known.reported
+    : null;
+}
+
+/** The changes that are measured from the last report, however many readings ago. */
+function sinceReport(
+  { head, branch, base }: PullRequest,
+  reported: string | null,
+): ReadonlyArray<Extract<Change, { event: 'opened' | 'head' }>> {
+  return reported === null
+    ? [{ event: 'opened', branch, base }]
+    : reported === head
+      ? []
+      : [{ event: 'head', before: reported }];
+}
+
+/** The pull requests once a report has each of them at its head. */
+function asReported(open: Knowledge['open']): Knowledge['open'] {
+  return Object.fromEntries(
+    Object.entries(open).map(([number, known]) => [
+      number,
+      { ...known, reported: known.head },
+    ]),
+  );
 }
 
 /**
- * What changed between the state and the answer, and what is known after it.
- * Without a state, every open pull request is new, and nothing else is news.
+ * What changed between the state and the answer, what is known after it, and
+ * whether a change asks for a report now. Without a state, every open pull
+ * request is new, and nothing else is news.
  */
 function compare(
   state: State | null,
   answer: PullRequests,
-): Readonly<{ found: readonly Found[]; knowledge: Knowledge }> {
+): Readonly<{
+  found: readonly Found[];
+  knowledge: Knowledge;
+  due: boolean;
+}> {
   const from = state?.since ?? answer.next;
   const closing = new Set(answer.closed.map(({ number }) => number));
   const open: Record<string, Known> = {};
   const closed: Record<string, string> = {};
   const found: Found[] = [];
+  // The first report is the state that the later ones start from.
+  let due = !state;
   const report = (
     { number, title, head }: PullRequest,
-    changes: ReadonlyArray<Exclude<Change, { event: 'dequeued' }> | Dequeued>,
+    changes: readonly Unread[],
   ): void => {
     found.push(
       ...changes.map((change) => ({ pr: number, title, head, ...change })),
@@ -203,8 +237,9 @@ function compare(
   for (const pullRequest of answer.open.filter(
     (candidate) => !closing.has(candidate.number),
   )) {
-    const { number, head, branch, base, verify, conflict, queue } = pullRequest;
+    const { number, head, branch, verify, conflict, queue } = pullRequest;
     const before = state?.open[number];
+    const reported = reportedHead(before);
     // What a new pull request already has is news too, but not to the first wait.
     const known = before ?? {
       head,
@@ -215,17 +250,23 @@ function compare(
         .map(({ id }) => id),
     };
 
-    report(pullRequest, [
-      ...(before ? [] : [{ event: 'opened', branch, base } as const]),
-      ...movedHead(pullRequest, known),
+    const quiet = sinceReport(pullRequest, reported);
+    const loud: readonly Unread[] = [
       ...(verify.check > known.check
         ? [{ event: 'verify', verify: verify.verify } as const]
         : []),
       ...(conflict && !known.conflict ? [{ event: 'conflict' } as const] : []),
       ...dequeued(pullRequest, known, queue !== null),
-    ]);
+    ];
+
+    report(pullRequest, [...quiet, ...loud]);
+    // A proposal's head owes an inspection, and a fork's comes from outside.
+    due ||=
+      loud.length > 0 ||
+      (quiet.length > 0 && (pullRequest.fork || branch.startsWith(PROPOSAL)));
     open[number] = {
       head,
+      reported,
       check: Math.max(verify.check, known.check),
       conflict: conflict ?? before?.conflict ?? false,
       removals: pullRequest.removals.map(({ id }) => id),
@@ -233,7 +274,7 @@ function compare(
   }
 
   for (const pullRequest of answer.closed) {
-    const { number, branch, base, closedAt, mergeCommit } = pullRequest;
+    const { number, closedAt, mergeCommit } = pullRequest;
     const known = state?.open[number];
     const time = Date.parse(closedAt);
 
@@ -244,11 +285,10 @@ function compare(
     // One that wasn't known as open has opened and closed since the last
     // answer, unless it closed before that and changed again, as by a comment.
     if (known || (state && time >= from && state.closed[number] !== closedAt)) {
+      due = true;
       report(pullRequest, [
-        ...(known ? movedHead(pullRequest, known) : []),
-        ...(known
-          ? dequeued(pullRequest, known, false)
-          : [{ event: 'opened', branch, base } as const]),
+        ...sinceReport(pullRequest, reportedHead(known)),
+        ...(known ? dequeued(pullRequest, known, false) : []),
         mergeCommit === null
           ? { event: 'closed' }
           : { event: 'merged', commit: mergeCommit },
@@ -264,8 +304,12 @@ function compare(
 
   return {
     found,
+    due,
     knowledge: {
-      open: { ...open, ...Object.fromEntries(missing) },
+      open: {
+        ...(due ? asReported(open) : open),
+        ...Object.fromEntries(missing),
+      },
       closed,
       since: missing.length > 0 ? from : Math.max(from, answer.next),
     },
@@ -326,7 +370,7 @@ export async function wait(
     try {
       const compared = compare(state, await readAll(state?.since));
       ({ knowledge } = compared);
-      events = await withQueueRuns(compared.found);
+      events = compared.due ? await withQueueRuns(compared.found) : [];
       failures = 0;
     } catch (error) {
       failures += 1;
@@ -335,7 +379,7 @@ export async function wait(
         throw error;
       }
 
-      await delay(INTERVAL);
+      await pause();
       continue;
     }
 
@@ -371,7 +415,7 @@ export async function wait(
     );
 
     if (outcome === null) {
-      await delay(INTERVAL);
+      await pause();
     } else if (outcome !== 'stale') {
       return outcome;
     }
