@@ -9,7 +9,7 @@
 import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import motion from '@ydinjs/tproc/default/motion-effects.js';
-import type { Browser, BrowserContextOptions, Page } from 'playwright';
+import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
@@ -2043,3 +2043,127 @@ describe.skipIf(ENGINE === 'webkit')(
     }
   },
 );
+
+type State = 'rest' | 'hover' | 'pressed' | 'focus';
+
+type Tick = Readonly<{
+  /** The colour drawn beside the tick, in its box. */
+  under: string;
+  /** The tick's contrast with that colour. */
+  ratio: number;
+}>;
+
+describe('#1057: the tick of the chosen swatch in each state', () => {
+  /**
+   * The tick as `swatch` draws it. No computed value has the state layer over
+   * the seed, so this reads the pixels.
+   */
+  const readTick = async (page: Page, swatch: Locator): Promise<Tick> => {
+    const { x, y } = (await swatch.boundingBox())!;
+    const { data: pixels } = PNG.sync.read(
+      await page.screenshot({
+        clip: { x: x + 14, y: y + 14, width: 20, height: 20 },
+      }),
+    );
+    const colors = Array.from(
+      { length: pixels.length / 4 },
+      (_, index) =>
+        `rgb(${[...pixels.subarray(index * 4, index * 4 + 3)].join(', ')})`,
+    );
+    // The tick leaves the corner of its box empty, and the pixels that it
+    // covers whole differ most from that corner.
+    const under = colors[0]!;
+
+    return {
+      under,
+      ratio: Math.max(...colors.map((color) => contrast(color, under))),
+    };
+  };
+
+  /** Chooses the seed of `swatch`, and reads its tick in each state. */
+  const readStates = async (
+    page: Page,
+    swatch: Locator,
+  ): Promise<Readonly<Record<State, Tick>>> => {
+    const radio = swatch.locator('input');
+
+    await radio.click();
+    await radio.blur();
+    await page.mouse.move(2, 2);
+    const rest = await readTick(page, swatch);
+
+    await swatch.hover();
+    const hover = await readTick(page, swatch);
+
+    await page.mouse.down();
+    const pressed = await readTick(page, swatch);
+
+    await page.mouse.up();
+    await page.mouse.move(2, 2);
+    // The arrow keys choose the seed beside this one, and then this one again.
+    // In WebKit they don't go from the last seed to the first or back.
+    const isFirst = (await radio.getAttribute('value')) === SEEDS[0]!.id;
+
+    await radio.focus();
+    await page.keyboard.press(isFirst ? 'ArrowRight' : 'ArrowLeft');
+    await page.keyboard.press(isFirst ? 'ArrowLeft' : 'ArrowRight');
+    const focus = await readTick(page, swatch);
+
+    return { rest, hover, pressed, focus };
+  };
+
+  // Playwright emulates forced colours in Chromium and Firefox, not WebKit.
+  const forcedModes =
+    ENGINE === 'webkit' ? (['none'] as const) : (['none', 'active'] as const);
+
+  for (const forcedColors of forcedModes) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      for (const [name, root] of [
+        ["Home's bar", BAR],
+        ['the popover', '#picker'],
+      ] as const) {
+        it(`should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in ${name} in the ${colorScheme} scheme with forced colours ${forcedColors}`, async () => {
+          const context = { colorScheme, forcedColors } as const;
+
+          await withPage(await open({ path: '', context }), async (page) => {
+            if (root === '#picker') {
+              await openPicker(page);
+              await waitForMotion(page);
+            }
+
+            const faint: string[] = [];
+            const unlayered: string[] = [];
+
+            for (const { id } of SEEDS) {
+              const swatch = page.locator(`${root} .swatch`, {
+                has: page.locator(`input[value="${id}"]`),
+              });
+              // oxlint-disable-next-line no-await-in-loop -- one seed at a time
+              const ticks = await readStates(page, swatch);
+
+              for (const [state, { under, ratio }] of Object.entries(ticks)) {
+                if (ratio < 3) {
+                  faint.push(`${id}, ${state}: ${ratio.toFixed(2)}`);
+                }
+
+                if (state !== 'rest' && under === ticks.rest.under) {
+                  unlayered.push(`${id}, ${state}`);
+                }
+              }
+            }
+
+            expect(faint).toEqual([]);
+            expect(unlayered).toEqual([]);
+            // A screenshot can turn the emulation off.
+            await expect(
+              page.evaluate(
+                () => matchMedia('(forced-colors: active)').matches,
+              ),
+            ).resolves.toBe(forcedColors === 'active');
+          });
+          // Sixteen screenshots, which take up to 21 s in WebKit on a busy machine.
+        }, 60_000);
+      }
+    }
+  }
+});

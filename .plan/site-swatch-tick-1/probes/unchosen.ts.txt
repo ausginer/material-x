@@ -1,0 +1,92 @@
+// Run from packages/site after `just build`, as a .ts file there: node unchosen.ts
+// Each swatch that isn't chosen, against the container beside it, at rest and under the pointer.
+import { chromium, type Locator, type Page } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST } from './tests/support/site.ts';
+
+const luminance = (color: readonly number[]) => {
+  const [r, g, b] = color.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+const contrast = (a: readonly number[], b: readonly number[]) => {
+  const [x, y] = [luminance(a), luminance(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+const readPixel = async (page: Page, swatch: Locator, offset: number) => {
+  const { x, y } = (await swatch.boundingBox())!;
+  const { data } = PNG.sync.read(
+    await page.screenshot({
+      clip: { x: x + offset, y: y + offset, width: 1, height: 1 },
+    }),
+  );
+  return [...data.subarray(0, 3)];
+};
+
+const browser = await chromium.launch({ channel: 'chromium' });
+const server = await serveSite(DIST);
+
+try {
+  console.log('Chromium', browser.version());
+  for (const root of ['.recolour', '#picker']) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      const context = await browser.newContext({
+        colorScheme,
+        viewport: { width: 1280, height: 800 },
+      });
+      await context.route(
+        ({ hostname }) => hostname !== '127.0.0.1',
+        (route) => route.abort(),
+      );
+      const page = await context.newPage();
+      await page.goto(server.url);
+      await page.waitForTimeout(1500);
+      if (root === '#picker') {
+        await page.locator('mx-icon-button.palette').click();
+        await page.waitForTimeout(800);
+      }
+      for (const variant of ['tonal-spot', 'vibrant', 'expressive']) {
+        await page
+          .locator(`${root} mx-switch-button[value="${variant}"]`)
+          .click();
+        const readings = new Map<string, { rest: number[]; hover: number[] }>();
+        const swatches = await page.locator(`${root} .swatch`).all();
+        for (const chosen of swatches) {
+          await chosen.locator('input').click();
+          await chosen.locator('input').blur();
+          for (const swatch of swatches) {
+            if (await swatch.locator('input').isChecked()) {
+              continue;
+            }
+            const id = (await swatch.locator('input').getAttribute('value'))!;
+            await page.mouse.move(2, 2);
+            await page.waitForTimeout(400);
+            const container = await readPixel(page, swatch, 1);
+            const rest = contrast(await readPixel(page, swatch, 14), container);
+            await swatch.hover();
+            await page.waitForTimeout(200);
+            const hover = contrast(await readPixel(page, swatch, 14), container);
+            const reading = readings.get(id) ?? { rest: [], hover: [] };
+            reading.rest.push(rest);
+            reading.hover.push(hover);
+            readings.set(id, reading);
+          }
+        }
+        for (const [id, { rest, hover }] of readings) {
+          const range = (values: readonly number[]) =>
+            `${Math.min(...values).toFixed(2)} to ${Math.max(...values).toFixed(2)}`;
+          console.log(
+            `${root} ${colorScheme} ${variant} ${id} | rest ${range(rest)} | hover ${range(hover)}`,
+          );
+        }
+      }
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}
