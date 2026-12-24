@@ -12,7 +12,8 @@
 # that launches a browser installs them offline from the cache (`repo:RD-21`).
 # A `merge_group` run is the merge queue's `verify` for an entry, on the merge
 # group's commit; it uploads no coverage and has no `measurements`
-# (`repo:RD-96`).
+# (`repo:RD-96`). `windows` runs the tests of the build plugins that have to
+# work on Windows (`repo:RD-231`).
 name: verify
 
 on:
@@ -46,7 +47,8 @@ env:
 # `docs`'s on its first runs (`.plan/docs-gate-1/docs-gate-report.md`).
 # `chromium`'s, `firefox`'s and `webkit`'s are twice their longest successful
 # runs in the 30 runs of `.plan/ci-timeouts-2/checks/test-job-reading.txt`,
-# rounded up to a whole minute.
+# rounded up to a whole minute. `windows`'s is about twice its longest run in
+# `.plan/windows-plugins-1/windows-runs.md`.
 jobs:
   # Decides the run's mode (`repo:RD-15`). `reduced` only if the head commit
   # carries `[noci]` and every change since the last fully verified commit is a
@@ -212,6 +214,38 @@ jobs:
       - run: aube exec just typecheck-declarations
       - run: aube exec just m3-spec-check
 
+  # The tests of the traits plugin, the assets plugin and the macros, which an
+  # author's build runs on Windows too (`repo:RD-231`). A build plugin that has
+  # to work there joins this job through its recipe. It launches no browser, so
+  # it doesn't wait for `system-deps`. Its steps run in Git's Bash, as the
+  # recipes do, and git converts no line ends, because the rows compare text.
+  windows:
+    needs: scope
+    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    runs-on: windows-2025
+    timeout-minutes: 6
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install aube
+        id: aube
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install -g "@endevco/aube@$AUBE_VERSION"
+          echo "store=$(aube store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.aube.outputs.store }}
+          key: aube-${{ runner.os }}-${{ env.AUBE_VERSION }}-${{ hashFiles('package-lock.json') }}
+      - run: aube ci
+      - run: aube exec just test-build-plugins
+
   chromium:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
@@ -374,7 +408,17 @@ jobs:
   verify:
     if: always() && github.event.pull_request.draft != true
     needs:
-      [scope, records, system-deps, static, chromium, firefox, webkit, docs]
+      [
+        scope,
+        records,
+        system-deps,
+        static,
+        windows,
+        chromium,
+        firefox,
+        webkit,
+        docs,
+      ]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -391,12 +435,12 @@ jobs:
           expect scope success
           case "$MODE" in
             full)
-              for job in system-deps static chromium firefox webkit docs; do expect "$job" success; done
+              for job in system-deps static windows chromium firefox webkit docs; do expect "$job" success; done
               expect records skipped
               ;;
             reduced)
               expect records success
-              for job in system-deps static chromium firefox webkit docs; do expect "$job" skipped; done
+              for job in system-deps static windows chromium firefox webkit docs; do expect "$job" skipped; done
               ;;
             *)
               echo "scope named no mode: '$MODE'"

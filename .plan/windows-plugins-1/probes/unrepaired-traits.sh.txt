@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# What the traits plugin's fault on Windows (#976) breaks in the build of core
+# and in the macros' tests. It runs on Linux, from the repository's root, after
+# `aube exec -- just _test-builds`:
+#
+#     bash .plan/windows-plugins-1/probes/unrepaired-traits.sh.txt
+#
+# The built plugin takes a file of the host only when its path starts with `/`.
+# The probe changes that to `C:`, so that no file qualifies, as on Windows. It
+# changes built files alone, which git ignores, and restores them.
+set -euo pipefail
+out="$(mktemp -d)"
+plugin=packages/vite-traits-plugin/index.js
+cp "$plugin" "${out:?}/index.js"
+
+build_core() {
+  (cd packages/core && aube exec -- tsdown --config tsdown.config.ts > /dev/null 2>&1)
+}
+keep_core() {
+  mkdir "${out:?}/$1"
+  (cd packages/core && git ls-files -oi --exclude-standard -- . \
+    | grep -E '\.(js|d\.ts)$' | grep -v node_modules | xargs cp --parents -t "$out/$1")
+}
+restore() {
+  cp "${out:?}/index.js" "$plugin"
+  build_core
+  rm -rf "${out:?}"
+}
+trap restore EXIT
+
+build_core
+keep_core linux
+sed -i 's/startsWith("\/")/startsWith("C:")/g' "$plugin"
+echo "conditions changed: $(grep -c 'startsWith("C:")' "$plugin")"
+
+echo; echo "== core, built by the changed plugin"
+build_core && echo 'the build succeeds'
+keep_core windows
+echo "files compared: $(find "$out/linux" -type f | wc -l)"
+(cd "$out" && diff -rq linux windows) || true
+
+echo; echo "== the macros' tests, with the changed plugin, by file"
+(cd packages/macros && aube exec -- vitest run -c vitest.config.ts \
+  --reporter=json --outputFile="$out/macros.json" > /dev/null 2>&1) || true
+node -e '
+const { testResults } = JSON.parse(require("fs").readFileSync(process.argv[1]));
+for (const { name, assertionResults: rows } of testResults) {
+  const failed = rows.filter(({ status }) => status === "failed").length;
+  console.log(name.split("/").at(-1) + ": " + failed + " of " + rows.length + " fail");
+}' "$out/macros.json"

@@ -1,5 +1,6 @@
-/** The repository's pull requests as the coordinator's command reads them. */
+/** GitHub as the coordinator's command reads it, and the pull requests in it. */
 import { execFile } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
 
 export type Verify = Readonly<{
   result: 'passed' | 'failed' | 'cancelled' | 'pending' | 'none';
@@ -128,13 +129,20 @@ type ClosedNode = PullRequestNode &
 type OpenPage = Page & Nodes<OpenNode>;
 type ClosedPage = Page & Nodes<ClosedNode>;
 
-const OWNER = 'ausginer';
+export const OWNER = 'ausginer';
 const NAME = 'material-x';
-const REPOSITORY = `${OWNER}/${NAME}`;
+export const REPOSITORY = 'ausginer/material-x';
 
 const WORKFLOW = 'verify';
+/** What the branch of a baselines proposal starts with. */
+export const PROPOSAL = 'baselines/';
+/** How many readings in a row can fail before a command that waits does. */
+export const FAILURES = 10;
+/** Milliseconds between two readings. The tests make it short. */
+const INTERVAL = Number(process.env['COORDINATOR_TEST_INTERVAL_MS'] ?? 60_000);
+
 /** The check that the branch rule requires, which reads the other jobs' results. */
-const VERDICT = 'verify';
+export const VERDICT = 'verify';
 /** The workflow's jobs that the verdict doesn't read. */
 const OUTSIDE: ReadonlySet<string> = new Set(['deploy', 'measurements']);
 const HARMLESS: ReadonlySet<string | null> = new Set([
@@ -198,7 +206,7 @@ const CLOSED = `closed: pullRequests(
   nodes { ${PULL_REQUEST} state closedAt mergeCommit { oid } }
 }`;
 
-function queryOf(fields: string, parameters = ''): string {
+export function queryOf(fields: string, parameters = ''): string {
   return `query${parameters} {
   repository(owner: "${OWNER}", name: "${NAME}") {
     ${fields}
@@ -206,8 +214,13 @@ function queryOf(fields: string, parameters = ''): string {
 }`;
 }
 
+/** Waits between two readings. */
+export async function pause(): Promise<void> {
+  await delay(INTERVAL);
+}
+
 /** What `gh` prints. Rejects with its message when it fails. */
-async function gh(args: readonly string[]): Promise<string> {
+export async function gh(args: readonly string[]): Promise<string> {
   return await new Promise((done, reject) => {
     execFile(
       'gh',
@@ -225,10 +238,10 @@ async function gh(args: readonly string[]): Promise<string> {
 }
 
 /**
- * The answer's repository. Rejects with `gh`'s message when `gh` fails, and
- * for an answer that has errors, because it lacks what they name.
+ * The answer's data. Rejects with `gh`'s message when `gh` fails, and for an
+ * answer that has errors, because it lacks what they name.
  */
-async function ask<T>(
+export async function request<T>(
   query: string,
   variables: Readonly<Record<string, string>> = {},
 ): Promise<T> {
@@ -243,7 +256,7 @@ async function ask<T>(
     ]),
   ]);
   const { data, errors } = JSON.parse(stdout) as Readonly<{
-    data?: Readonly<{ repository: T }>;
+    data?: T;
     errors?: ReadonlyArray<Readonly<{ message: string }>>;
   }>;
 
@@ -253,7 +266,20 @@ async function ask<T>(
     );
   }
 
-  return data.repository;
+  return data;
+}
+
+/** The repository of the answer. */
+export async function ask<T>(
+  query: string,
+  variables?: Readonly<Record<string, string>>,
+): Promise<T> {
+  const { repository } = await request<Readonly<{ repository: T }>>(
+    query,
+    variables,
+  );
+
+  return repository;
 }
 
 /** Reads the newest run of the workflow on the commit, at its last attempt. */
@@ -506,10 +532,14 @@ export async function armPullRequest(
   ]);
 }
 
-/** Comments on the pull request, and resolves with the comment's URL. */
-export async function comment(number: number, body: string): Promise<string> {
+/** Comments on the issue or the pull request, and resolves with the comment's URL. */
+export async function comment(
+  kind: 'issue' | 'pr',
+  number: number,
+  body: string,
+): Promise<string> {
   const url = await gh([
-    'pr',
+    kind,
     'comment',
     String(number),
     '--repo',

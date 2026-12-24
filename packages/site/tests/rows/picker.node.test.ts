@@ -23,6 +23,7 @@ import {
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
+  ENGINE,
   launchBrowser,
   openPage,
   readBuiltFile,
@@ -1669,3 +1670,127 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
     );
   });
 });
+
+/** The relative luminance of an `rgb()` colour, as WCAG defines it. */
+function luminance(color: string): number {
+  const [red, green, blue] = color.match(/\d+/gu)!.map((channel) => {
+    const value = Number(channel) / 255;
+
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrast(first: string, second: string): number {
+  const [dark, light] = [luminance(first), luminance(second)].sort(
+    (a, b) => a - b,
+  ) as [number, number];
+
+  return (light + 0.05) / (dark + 0.05);
+}
+
+// Playwright emulates forced colours in Chromium and Firefox, not WebKit.
+describe.skipIf(ENGINE === 'webkit')(
+  '#1042: the swatches in forced colours',
+  () => {
+    /** Home with forced colours on, and with the popover open. */
+    const openForced = async (colorScheme: Mode): Promise<Page> => {
+      const page = await open({
+        path: '',
+        context: { colorScheme, forcedColors: 'active' },
+      });
+
+      await openPicker(page);
+      await expect(
+        page.evaluate(() => matchMedia('(forced-colors: active)').matches),
+      ).resolves.toBe(true);
+      return page;
+    };
+
+    const readSwatches = (page: Page, root: string) =>
+      page.locator(`${root} .swatch`).evaluateAll((swatches) =>
+        swatches.map((swatch) => {
+          const check = getComputedStyle(swatch.querySelector('mx-icon')!);
+
+          return {
+            shape: getComputedStyle(swatch.querySelector('.shape')!)
+              .backgroundColor,
+            check: check.visibility === 'visible' ? check.color : null,
+          };
+        }),
+      );
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      // An engine paints the page's background behind text in forced colours,
+      // which no computed value shows, so the row reads the drawing.
+      it(`should draw each seed's colour around its check in the ${colorScheme} scheme`, async () => {
+        const context = { colorScheme, forcedColors: 'active' } as const;
+
+        await withPage(await open({ path: '', context }), async (page) => {
+          const swatches = await page.locator(`${BAR} .swatch`).all();
+
+          for (const [index, swatch] of swatches.entries()) {
+            // A point in the check's box that the check leaves empty.
+            // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+            const { x, y } = (await swatch.boundingBox())!;
+            const { data: pixel } = PNG.sync.read(
+              // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+              await page.screenshot({
+                clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
+              }),
+            );
+
+            expect(`rgb(${[...pixel.subarray(0, 3)].join(', ')})`).toBe(
+              toRGB(SEEDS[index]!.hex),
+            );
+          }
+
+          // A screenshot can turn the emulation off.
+          await expect(
+            page.evaluate(() => matchMedia('(forced-colors: active)').matches),
+          ).resolves.toBe(true);
+          expect(swatches).toHaveLength(SEEDS.length);
+        });
+      });
+
+      for (const [name, root] of [
+        ["Home's bar", BAR],
+        ['the popover', '#picker'],
+      ] as const) {
+        it(`should show each swatch of ${name} in its seed's colour in the ${colorScheme} scheme`, async () => {
+          await withPage(await openForced(colorScheme), async (page) => {
+            const swatches = await readSwatches(page, root);
+
+            expect(swatches.map(({ shape }) => shape)).toEqual(
+              SEEDS.map(({ hex }) => toRGB(hex)),
+            );
+          });
+        });
+
+        it(`should show the check of ${name} on the chosen swatch alone, at 3:1 or more with each seed, in the ${colorScheme} scheme`, async () => {
+          await withPage(await openForced(colorScheme), async (page) => {
+            for (const { id, hex } of SEEDS) {
+              // oxlint-disable-next-line no-await-in-loop -- one pick at a time
+              await page.locator(`${root} input[value="${id}"]`).click();
+              // oxlint-disable-next-line no-await-in-loop -- one pick at a time
+              const checks = (await readSwatches(page, root)).map(
+                ({ check }) => check,
+              );
+
+              expect(checks.map((check) => check !== null)).toEqual(
+                SEEDS.map((seed) => seed.id === id),
+              );
+              expect(
+                contrast(
+                  checks.find((check) => check !== null)!,
+                  toRGB(hex),
+                ),
+              ).toBeGreaterThanOrEqual(3);
+            }
+          });
+        });
+      }
+    }
+  },
+);

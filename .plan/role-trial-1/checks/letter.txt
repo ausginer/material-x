@@ -1,0 +1,32 @@
+# Mx Architect Explainer's letter, 2026-12-23, approved by the owner. The rules are the owner's; the wording is the architect's.
+
+## PART 1. The role trial is assessed: the roles stay apart, and one session is for simple units
+
+Rules
+1. Two roles are the default. The architect tries approaches as much as the choice needs. The plan states the properties, the witnesses, the chosen approach with its reason, and a link to the probes. It has no draft of the code. A probe's code is evidence and not a model: it isn't put into the production code. The implementer designs the code and may argue with the plan. The owner's reason: writing the code anew is our review of the plan.
+   - A probe answers one question, such as how a browser behaves, and ends there. When the answer needs most of a component, or the owner's eye, it is a prototype.
+   - The implementer builds a prototype for the owner, as agent-workflow.md §Architecture prototypes already says. That doesn't change. architect.md also has a paragraph for an architect who is explicitly asked for one: the architect decides whether it stays.
+2. One architect session does a whole unit only when its plan applies a solution that the project already has, in one package. When the code or the review shows that it needs a new mechanism, it goes back to two roles.
+3. Both schemes keep what the trial added: the author answers a finding with a repair or an argument, up to three rounds; a judge, an architect who hasn't worked on the unit, only when there is no agreement and something depends on the dispute; the reviewer also reports where the plan is wrong; and, for a unit of one session, another architect accepts the closure. The exact terms are in .coordinator/role-trial/terms.md, and the texts for assessing positions in assessment.md beside it. An argument of an implementer against the plan goes to its architect.
+
+What the trial read (output tokens in thousands, author + reviewer, without the closing by another architect)
+- #952: 35 + 39. #950: 43 + 30, its last recheck still running when read. #949: 58 + 52. #745: 105 + 81 (the author's session also accepted #952's closure). #942: 267 + 145.
+- Median 111. Ordinary units with at most two sessions per role: median 117 over two days (28 units), 76 over an earlier eight days (42 units), closings included. So merging saved nothing visible, and no clear difference in time.
+- Findings: 22, of which 16 concern the plan or the contract. In #952 and #949 about wording. In #942 and #745 the plan was wrong on behavior, and those two designed a new mechanism, while the other three applied an existing solution. Rule 2's line comes from there: a careful conclusion from five units.
+- Not read: whether an implementer would have caught those errors, and the same share in ordinary units.
+- No finding was declined as a whole, three discussions took one round each, and no judge was called.
+
+## PART 2. A role session's question goes through the coordinator and doesn't block
+
+What the owner saw: implementers call AskUserQuestion and stand waiting for his answer. He didn't set the plan and is as unsure as they are.
+
+The rule
+- No session asks the owner directly, except Mx Coordinator and Mx Architect Explainer.
+- A question doesn't stop the work. The session returns it to the coordinator at once, goes on with what doesn't depend on it, and ends its turn when nothing else is left. It never waits in a dialog.
+- The coordinator sends a question about the plan, the contract or the architecture to the architect first. Only what is the owner's to decide, such as goals, scope, priorities and a product's tradeoffs, goes to owner-stack.md.
+
+The cause: .claude/agents/implementer.md, line 17, says of an unsettled architectural decision: "use AskUserQuestion to raise it before proceeding with that part". It is the same on origin/repo/coordinator-tool-2 (PR #998), so mind the conflict.
+
+Suggestions of the Explainer
+- Repair that sentence, and put the rule once where every role reads it. agent-workflow.md §Blocking questions and lack of progress already describes a blocked return.
+- Add AskUserQuestion to disallowedTools in the definitions of implementer, reviewer, integrity and cleanup. Not tried with cl and the REPL's tools. architect.md can have only the text, because the Explainer's session runs on that definition.
