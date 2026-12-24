@@ -118,9 +118,9 @@ One organization project, `Work queue`, owned by `ausginer` and linked to `mater
 | Label | Meaning |
 | --- | --- |
 | `unregistered` | The observation isn't registered yet, and the architect owes that |
-| `pkg:core`, `pkg:material-x`, `pkg:drag`, `pkg:box-quad`, `pkg:tproc` | The package whose code changes |
-| `pkg:build-tools` | `vite-traits-plugin`, `vite-custom-element-assets` or `size-limit-preset-rolldown` |
-| `repo` | Repository-level: CI, the harness, the record tooling |
+| `pkg:<name>` | The package whose code changes. `gh label list` shows the packages that have a label |
+| `pkg:build-tools` | A build plugin or a development tool that has no label of its own |
+| `repo` | Repository-level: CI, the harness, the record tooling, the site |
 | `tier:A`, `tier:B`, `tier:C` | The tier of a finding that [`findings.md`](findings.md) governs, which the architect sets |
 
 - **No label states a tier,** except on a finding that [`findings.md`](findings.md) governs, where the label is the only copy of the tier. Elsewhere the tier is the record's, and the record re-tiers entries. A tier that matters for the order reaches the queue as the owner's order.

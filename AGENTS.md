@@ -21,7 +21,7 @@ Before choosing identifiers or writing English comments, documentation, instruct
 
 **A role session doesn't ask the owner, and its question doesn't stop its work.** Only the coordinator and `Mx Architect Explainer` ask him directly.
 
-- **Send the question to the coordinator at once,** the way your closing message goes. When the owner relays your messages, put the question in the closing message.
+- **Send the question to the coordinator at once,** the way your closing message goes. When the owner gave you the task himself, put the question in the closing message, which goes to him.
 - **Go on with everything that doesn't depend on the answer,** and leave the part that does. End your turn when nothing else is left.
 - **Never wait in a dialog,** such as the one that Claude Code's `AskUserQuestion` opens.
 - **An instruction to ask the owner, or to stop and ask, means this.**
@@ -46,7 +46,7 @@ Dependencies are installed and binaries run with aube (`aube install`, `aube add
 
 ## Where things are
 
-- For local coordination, start with [`.agents/docs/coordinator.md`](.agents/docs/coordinator.md) and [`.agents/docs/coordinator-setup.md`](.agents/docs/coordinator-setup.md). The owner relays prompts between Codex and standalone Claude role sessions, or a Claude `coordinator` session sends them directly; role definitions still govern those sessions.
+- For local coordination, start with [`.agents/docs/coordinator.md`](.agents/docs/coordinator.md) and [`.agents/docs/coordinator-setup.md`](.agents/docs/coordinator-setup.md). A `coordinator` session sends the role sessions their prompts, and role definitions still govern those sessions.
 - **A role session starts with `cl <profile> [<slot>]`** ([`.scripts/cl.sh`](.scripts/cl.sh)), which selects the role and the effort its definition declares. `--agent` alone applies the definition's model and not its `effort:`.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how code is written: source conventions, and the size and ownership policy. This is a library, not an application: write for a truthful fellow developer who would prefer better performance, a cleaner API and a smaller bundle over defensive checks against invalid usage.
 - [`.agents/docs/`](.agents/docs/) — conventions and design references: `@ydinjs` architecture, CSS inheritance, attribute-vs-state styling, accessibility, the test layers, the trait flattener plugin, where documentation belongs, how a unit is accepted, and how a release sweep is run.
