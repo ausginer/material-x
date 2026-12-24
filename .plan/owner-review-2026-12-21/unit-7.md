@@ -54,6 +54,29 @@ The [plan's section](owner-review-plan.md#unit-7-after-the-feature-proof) of tha
 - **The dialog's `cancel` and `close`** are `dialog/hooks/useDialogEvents.ts`. Without its `cancel` listener eight rows of the dialog fail, and without its `close` listener six, so it owes no new row.
 - **`press.ts`'s `pointerdown` listener** takes the event's fields in its parameter. In the inner listener, `pointerId` is `endedId`. No row that I ran read that comparison, so `press.browser.test.ts` has one more: the release of another pointer doesn't end the press.
 - **The select's five parts** that no row read have rows, and each fails without its part.
-- **The row for a restore calls `formStateRestoreCallback` itself,** after it writes another form value. No navigation that I tried shows the property. For a select that upgrades after the form is parsed, with options or without, the mutation passes in the three engines. By reading, the select's own connection writes its form value again after the restore. A page that writes its form after the definition gets no restore in Chromium.
+- **The row for a restore calls `formStateRestoreCallback` itself,** after it writes another form value, as Chromium and Firefox do for a select that is defined before its form.
+- **A navigation needs the hook** when the page defines `mx-select` in a classic script before its form. The page sets `value`, goes away and comes back, and the markup selects nothing. Without the hook, the form then submits the old value: in Chromium with options or without, and in Firefox only without options. With the hook it submits nothing, in the three engines. With the script after the form, no engine needs the hook. The [review](../reviews/owner-review-2026-12-21/feature-proof-unit-7-claude.md#the-restore-row-is-enough-reviewer-5-tier-c) has the [probe](../reviews/owner-review-2026-12-21/probes/unit-7-restore.browser.test.ts.txt). Until 2026-12-24 this said that no navigation shows the property, and that a page that writes its form after the definition gets no restore in Chromium (`reviewer-5`).
 
 **Verification, in Chromium:** material-x's behaviour rows, 5605 passing and 22 skipped, before the row of `press.browser.test.ts`, which passes with its file; its spec rows, 4198 passing and one skipped. **Node:** its 598 rows. Firefox and WebKit ran the restore file's rows of a controlled element alone, for the point above.
+
+## After the merge of main
+
+**In progress, 2026-12-24.** `main` at `458ef2d87` is merged into the accepted branch at `0290f8801`. The conflicts:
+
+| File | Resolution |
+| --- | --- |
+| `chip/input-chip.ts` | `usePressParts(this, [remove])` (#974) is first, and `useButtonARIA(this, primary, remove)` (#1047) takes the place of `useARIA`. `useTabStops` and `useChipActions` hold the rest, as before the merge |
+| `dialog/dialog.ts`, `menu/menu.ts` | the unit's side: `main` has #996's code there, which the unit had already changed |
+| `select-a11y.browser.test.ts` | the unit's row for a later label stays |
+| `RD-205.md`, `RD-206.md` | the unit's status sentences, and #1005's amendment of 2026-12-23 |
+
+Git carried #991's observer of the anchor into `tooltip/hooks/useTooltipBehavior.ts` without a conflict.
+
+**Mutations,** in Chromium, on the 160 rows of `chip.browser.test.ts`, which pass without them:
+
+- **`usePressParts` after `useChipActions`:** 13 rows fail, all of #974's. One is _should fire nothing on the chip for a press from primary to remove_.
+- **`useARIA` in place of `useButtonARIA`:** 7 rows on the references fail, and 3 others that took 28 to 56 s each. Those 3 weren't run again.
+
+**Lint, the format check and the typecheck** pass in `core` and `material-x`.
+
+**Not verified yet:** the whole Chromium run. It reported 5 of 116 behaviour files, with 5 failed rows, before it ended with an error on a loaded machine: three rows of `sortable-list.browser.test.ts` and two of `parent-child-sequences.browser.test.ts`. Each of the five timed out, and Chromium then stopped answering Vitest. Whether the merge causes any of them isn't known. The spec run was stopped, and the Node rows, core's rows, the lint plugin's rows and the sizes weren't run.
