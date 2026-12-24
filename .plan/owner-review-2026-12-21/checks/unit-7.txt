@@ -218,3 +218,22 @@ rich-tooltip.browser.test.ts:
 - should set the list to the new element when the page writes on a former anchor and replaces the text in one task
 - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
 - should keep the page's aria-describedby that names the text alone on an anchor that leaves the tooltip
+
+After the third merge of main, on 2026-12-24. Bytes of Brotli, by
+.scripts/checks/size-reading.ts, both read here. "main" is the source of core and
+material-x at e7fe2aaed, and "merged" is 4dff6a1b5. The rows that differ from the
+readings before this merge. No row is over its limit.
+
+row                                             main  merged  unit
+button/button                                   8089    8126   +37
+button/icon-button                              8447    8434   -13
+button/link-button                              8050    8075   +25
+button/link-icon-button                         8447    8550  +103
+button/switch-button                            8628    8662   +34
+button/switch-icon-button                       9172    9145   -27
+button/split-button                            11901   11932   +31
+list/list-button-item                           7865    7866    +1
+list/list-link-item                             8097    8118   +21
+switch/switch                                   7076    7089   +13
+text-field/text-field                          12245   12281   +36
+complete                                       56919   57178  +259

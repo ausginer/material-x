@@ -126,3 +126,19 @@ An earlier whole run on a machine with a load of about 100 ended with an error a
 The root `just lint`, `just fmt-check` and `just typecheck` exit 0. `verify` reads the rest.
 
 **Size:** `complete` is 57,111 B, against 56,886 on `main`, so the unit's own part goes from 180 to 225. Of the other rows, only the two tooltips' differ from the readings of the first merge.
+
+## After the third merge of main
+
+**2026-12-24.** `main` at `e7fe2aaed` is merged into the accepted head `0900aec4c`, as `4dff6a1b5`. It brings #1034: springs that start together compute the style once (`repo:RD-233`).
+
+**One conflict, in `core/src/utils/spring.ts`,** at the variable `time` in `to`. The code is `main`'s, and its comment joins the unit's reason for the variable. The unit's comment on `position` stays.
+
+**One change that isn't in the conflict.** #1034's new method `#start` had `const target = this.#target` and `const motion = this.#motion`. `repo:RD-206` doesn't allow such a second name, and `ydin/no-alias`, which this unit turns on, reports both. `#start` now reads the two fields in place. Nothing writes them while it runs, so its behavior is the same.
+
+**`press.ts` merged without a conflict.** Its three calls of `startTogether` are as on `main`, and the unit's diff of the file is the same as before.
+
+**How the unit's diff differs from the accepted one.** `29c2de1b7..0900aec4c` and `e7fe2aaed..4dff6a1b5`, compared without the records and the line numbers, have the same 72 files, and only `spring.ts` differs. The accepted diff added two comments there. The merged one has the same two, the first joined with `main`'s, and the change of `#start`.
+
+**The rows, in Chromium,** all passing: the 69 of core's `spring.browser.test.ts`, and the 288 of the six files that `button-group-press-styles.browser.test.ts` and `press.browser.test.ts` select. The root `just lint`, `just fmt-check` and `just typecheck` exit 0. `verify` reads the rest.
+
+**Size:** `complete` is 57,178 B, against 56,919 on `main`, so the unit's own part goes from 225 to 259. The [readings](checks/unit-7.txt) have each row that changes.
