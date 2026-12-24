@@ -1,0 +1,35 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTab, createTabs, indicatorOf, select, LABELS } from './tabs.fixtures.ts';
+// b is selected, then c 4 frames later. In that task c is removed, a new tab is
+// added after the last one, and b is selected again.
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const read = (x: HTMLElement) =>
+  [indicatorOf(x).getBoundingClientRect().left, x.shadowRoot!.getAnimations().length] as const;
+it('last tab', { timeout: 60_000 }, async () => {
+  const out: string[] = [];
+  for (const kind of ['tabs', 'link-tabs'] as const)
+    for (const count of [3, 4])
+      for (const add of [false, true]) {
+        document.body.replaceChildren();
+        const { tabs, items } = await createTabs({ kind, layout: 'scrollable', width: 800, selected: 0, labels: LABELS.slice(0, count) });
+        const [, b, c] = items;
+        await wait(500);
+        select(items, b!);
+        for (let i = 0; i < 4; i++) await nextFrame();
+        select(items, c!);
+        c!.remove();
+        if (add) {
+          const last = [...tabs.children].filter((e) => e.localName === c!.localName).at(-1)!;
+          last.after(createTab(kind, 'New'));
+        }
+        select(items, b!);
+        const raw = [read(b!)];
+        for (let i = 0; i < 24; i++) { await nextFrame(); raw.push(read(b!)); }
+        await wait(300);
+        const rest = read(b!)[0];
+        const bad = raw.filter(([l, a]) => Math.abs(l - rest) > 0.01 || a > 0);
+        out.push([kind, count === 3 ? 'c is the last tab' : 'c is before the last tab', add ? 'removed, a new tab added last' : 'removed', bad.length ? 'MOVES ' + bad.length + ' frames, from ' + (raw[0]![0] - rest).toFixed(1) : 'in place'].join(' | '));
+      }
+  throw new Error('PROBE\n' + out.join('\n') + '\nEND');
+});

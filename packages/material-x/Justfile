@@ -16,7 +16,7 @@ build:
 
 # Collect CSS custom properties
 build-prepare:
-    node ../../.scripts/css/collect-props.ts
+    node ../../.scripts/build/css/collect-props.ts
 
 # Build the JS library
 build-lib:
@@ -32,7 +32,7 @@ build-shapes:
 
 # Delete build artefacts
 clean-build:
-    node ../../.scripts/package-files.ts clean --package .
+    node ../../.scripts/build/package-files.ts clean --package .
 
 # Measure the size rows (builds first — Size Limit weighs built output). It
 # reads `@ydinjs/core`'s built output, so build core first.
@@ -52,7 +52,7 @@ publint:
 
 # Generate Storybook themes
 docs-themes:
-    node ../../.scripts/storybook-theme.ts
+    node ../../.scripts/docs/storybook-theme.ts
 
 # Prepare docs (themes + CSS props + CEM, in parallel)
 docs-prepare:
@@ -61,12 +61,12 @@ docs-prepare:
 # Start Storybook dev server
 docs-dev:
     just docs-prepare
-    node ../../.scripts/storybook.ts dev --config-dir ../../.storybook -h 0.0.0.0 -p 6006 --ci
+    node ../../.scripts/docs/storybook.ts dev --config-dir ../../.storybook -h 0.0.0.0 -p 6006 --ci
 
 # Build Storybook site
 docs-build:
     just docs-prepare
-    node ../../.scripts/storybook.ts build --config-dir ../../.storybook -o ../../.docs
+    node ../../.scripts/docs/storybook.ts build --config-dir ../../.storybook -o ../../.docs
 
 # Run tests
 test *ARGS:
@@ -104,4 +104,4 @@ lint-fix *FILES:
 
 # Debug a .css.ts file — prints compiled CSS (path relative to src)
 debug FILE:
-    node ../../.scripts/css/debug.ts {{ FILE }}
+    node ../../.scripts/build/css/debug.ts {{ FILE }}

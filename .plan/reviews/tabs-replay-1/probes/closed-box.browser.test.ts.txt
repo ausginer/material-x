@@ -1,0 +1,43 @@
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+/**
+ * Review probe for #745: the active indicator of tabs in a <details> or in a
+ * hidden="until-found" box that closes with the selection. The readings are
+ * the shift from the indicator's place, in the callback of each frame after
+ * the box is open again; nothing reads the layout before.
+ * It always fails: the readings are in the message.
+ */
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('probe', { timeout: 120_000 }, async () => {
+  const out: string[] = [];
+  for (const box of ['details', 'until-found'] as const) for (const moment of ['same task', 'timer, then the next frame callback', 'one second later'] as const) for (const away of [100, 1000]) {
+    const runs: string[] = [];
+    for (let n = 0; n < 3; n++) {
+      document.body.replaceChildren();
+      const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+      const d = document.createElement(box === 'details' ? 'details' : 'div');
+      document.body.append(d); d.append(tabs);
+      const close = () => { if (box === 'details') (d as HTMLDetailsElement).open = false; else d.setAttribute('hidden', 'until-found'); };
+      const open = () => { if (box === 'details') (d as HTMLDetailsElement).open = true; else d.removeAttribute('hidden'); };
+      open(); await nextFrame(); await nextFrame();
+      const item = items[3]!, rest = indicatorOf(item).getBoundingClientRect().left;
+      if (moment === 'same task') { select(items, item); close(); }
+      else if (moment === 'one second later') { select(items, item); await wait(1000); close(); }
+      else await new Promise<void>((r) => setTimeout(() => { select(items, item); requestAnimationFrame(() => { close(); r(); }); }, 5));
+      await wait(away); open();
+      const at: number[] = [];
+      for (let i = 0; i < 24; i++) { await nextFrame(); at.push(Math.round(indicatorOf(item).getBoundingClientRect().left - rest)); }
+      runs.push((at.every((x) => x === 0) ? 'in place' : 'moves ' + at.slice(0, 8).join(' ')));
+    }
+    out.push(box + ', closed ' + moment + ', open again after ' + away + 'ms: ' + runs.join(' | '));
+  }
+  // A tab selected again some frames after another tab, during its own motion.
+  document.body.replaceChildren();
+  const { items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+  select(items, items[3]!); for (let i = 0; i < 4; i++) await nextFrame();
+  select(items, items[1]!); for (let i = 0; i < 3; i++) await nextFrame();
+  const from = Math.round(indicatorOf(items[1]!).getBoundingClientRect().left); select(items, items[3]!);
+  out.push('selected again 3 frames after another: the line is at ' + from + 'px, and the motion starts at ' + Math.round(indicatorOf(items[3]!).getBoundingClientRect().left) + 'px');
+  expect.fail('PROBE\n' + out.join('\n') + '\nEND');
+});

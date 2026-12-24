@@ -1,0 +1,41 @@
+diff --git a/packages/material-x/src/select/hooks/useListbox.ts b/packages/material-x/src/select/hooks/useListbox.ts
+index 2cceac7d3..c3c1d9a97 100644
+--- a/packages/material-x/src/select/hooks/useListbox.ts
++++ b/packages/material-x/src/select/hooks/useListbox.ts
+@@ -1,5 +1,5 @@
+ import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
+-import { internals, type ControlledElement } from '@ydinjs/core/element.js';
++import { internals, use, type ControlledElement } from '@ydinjs/core/element.js';
+ import type { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import Option from '../option.ts';
+@@ -62,8 +62,19 @@ export function useListbox(
+     }
+   });
+ 
++  use(host, {
++    disconnected() {
++      if (!isOpen()) {
++        follow(false);
++      }
++    },
++  });
++
+   menu.addEventListener('beforetoggle', ({ newState }) => {
+-    const willOpen = newState === 'open';
++    follow(newState === 'open');
++  });
++
++  function follow(willOpen: boolean): void {
+ 
+     toggleState(innards, 'open', willOpen);
+     innards.ariaExpanded = String(willOpen);
+@@ -71,7 +82,7 @@ export function useListbox(
+     if (!willOpen) {
+       active.set(null);
+     }
+-  });
++  }
+ 
+   host.addEventListener('pointerdown', () => {
+     wasOpen = isOpen();

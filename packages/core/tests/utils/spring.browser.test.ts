@@ -142,6 +142,19 @@ function computedValue(element: Element): number {
   return parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY));
 }
 
+/**
+ * Moves the start of the element's animation to 1000 ms after its timeline's
+ * current time, so its current time is below 0.
+ */
+async function startLater(element: Element): Promise<void> {
+  const animation = animationOf(element);
+
+  await animation.ready;
+  animation.startTime = (animation.timeline!.currentTime as number) + 1000;
+
+  expect(animation.currentTime).toBeLessThan(0);
+}
+
 /** Resolves at the next animation frame. */
 async function frame(): Promise<void> {
   await new Promise((resolve) => {
@@ -540,6 +553,66 @@ describe('Spring', () => {
 
       expect(Math.abs(valueAt(element, ms) - (1 + x))).toBeLessThanOrEqual(
         TOLERANCE * 0.5 + PRECISION,
+      );
+    }
+  });
+
+  it('should show the value that it starts from before its animation starts', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    element.style.setProperty(PROPERTY, '0');
+    spring.set(1);
+    spring.to(0);
+    await startLater(element);
+
+    expect(computedValue(element)).toBe(1);
+  });
+
+  it('should show a set value before its animation starts', async () => {
+    const element = createElement(FAST_SPATIAL);
+
+    element.style.setProperty(PROPERTY, '0');
+    createSpring(element).set(1);
+    await startLater(element);
+
+    expect(computedValue(element)).toBe(1);
+  });
+
+  it('should start a retarget from the value shown before its animation starts', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    element.style.setProperty(PROPERTY, '0');
+    spring.set(1);
+    spring.to(0);
+    await startLater(element);
+    spring.to(1);
+
+    for (let i = 0; i < 4; i += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+      await frame();
+
+      expect(computedValue(element)).toBe(1);
+    }
+  });
+
+  it('should start a retarget with the replaced velocity before its animation starts', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.set(1);
+    spring.to(0, 10);
+    await startLater(element);
+    spring.to(0.5);
+
+    const amplitude = Math.hypot(0.5, 10 / Math.sqrt(800));
+
+    for (const ms of [0, 5, 10, 20]) {
+      const [x] = oracle(FAST_SPATIAL, 0.5, 10, ms / 1000);
+
+      expect(Math.abs(valueAt(element, ms) - (0.5 + x))).toBeLessThanOrEqual(
+        TOLERANCE * amplitude + PRECISION,
       );
     }
   });

@@ -99,6 +99,26 @@ Two other places repeated a replaced rule. `.agents/docs/attribute-vs-state-styl
 - **_"The rules below apply instead"_** could be read as replacing both cases, and now names the first.
 - **The three places for unit 7** are in [its section](owner-review-plan.md#unit-7-the-other-components) of the plan.
 
+## What Q1's answer changes, 2026-12-23
+
+**By the architect,** on the owner's answer to [`repo:RD-206`](../decisions/RD-206.md) Q1, a read taken out of a hot loop. #970 put the parts above into `CONTRIBUTING.md`. The text below is for a pull request of project documents of its own, which the owner merges. From that merge it replaces two bullets of _Shape_ above. Read against `CONTRIBUTING.md` at `be900149d`.
+
+The bullet _Give a value one name_ gets the third case, and its last sentence names `@ydinjs/drag` and another example:
+
+- **Give a value one name.** A local variable for a value that an expression in scope already names is an alias, such as `const dialog = this.#dialog`, and so is each name in a statement that destructures a parameter. A new variable for such a value is allowed in three cases: its initializer is a function call or a getter, it keeps the state of something that is written later, or it holds a read that is taken out of a hot loop, which is a loop in code that runs on each event or frame. For two getters, the shadow root and an event's fields, the rules below apply in place of the first case. A size measurement isn't a reason for an alias. A variable that holds a new value, such as a computed number, an object that the function makes or an arrow function, isn't a second name, and this rule doesn't limit it. Outside `@ydinjs/core`, `@ydinjs/material-x` and `@ydinjs/drag`, the variables from before this rule stay, such as a statement in `packages/macros` that destructures a parameter. Record: `repo:RD-206`.
+
+The bullet _Say why a kept variable is kept_ gets its second sentence:
+
+- **Say why a kept variable is kept.** A variable whose initializer is a getter or something that is written later has a comment with the reason. So does a read that is taken out of a hot loop, and its comment names the loop. A getter needs it most, because it reads as a plain property.
+
+The Change record gets one row at its end:
+
+| Date | Section | Change |
+| --- | --- | --- |
+| The day of the commit | Part I, Shape | **Changed:** at the owner's direction, a second name for a value is also allowed for a read taken out of a hot loop, with a comment that names the loop. **From the decision:** the variables of `@ydinjs/drag` from before the rule no longer stay. The section had two cases, a call's or a getter's result and the state of something that is written later, and its example of a variable that stays was a read that `@ydinjs/drag` takes out of a loop. Record: `repo:RD-206` Q1 |
+
+No other bullet changes. _Destructure an event in the parameter_ applies in place of the first case alone, so the third is open to an event's field too.
+
 ## Not in `CONTRIBUTING.md`
 
 - [`repo:RD-203`](../decisions/RD-203.md): `useCore` does it for every component, so its author has nothing to follow.

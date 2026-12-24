@@ -1,0 +1,68 @@
+#984, the dev server's row "should be replaced again after an included file changes, directly and through another"
+of packages/vite-custom-element-assets/tests/includes.node.test.ts. The scripts are in ../probes.
+
+## 2026-12-22, on a copy of 55f1570bb, Vite 8.4.0-beta.1, in the development container
+
+- dev-server-write.ts row: idle 1 of 30 lost; busy core (4 loops) 6 of 15. ready: idle 0 of 15, busy 2 of 15. watched: busy 0 of 25. rewrite: busy 0 of 25.
+- dev-server-write-plain.ts (no plugin): idle 2 of 20, busy 12 of 15. watch-mode-write.ts: busy 0 of 30.
+- The unmodified row, core shared with 10 loops: 1 failure in 6 runs. With 4 loops: 0 in 8.
+- slow-scan.mjs: today's row fails 5 of 5; waiting until watched passes 5 of 5; writing until seen passes 5 of 5.
+- `addWatchFile` removed for the included files: {"watched":"Tests  1 failed | 1 passed | 17 skipped (19) AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality","rewrite":"Tests  1 failed | 1 passed | 17 skipped (19) AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality"}
+
+The output of the runs with slow-scan.mjs. `today` is the unmodified row, `watched` waits before each write until the
+watcher lists the file, and `rewrite` writes again until the change is served. The saved output doesn't say what `whole` ran.
+
+{
+ "today": [
+  "Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected '<button><i><b></b></i></button>' to be '<but",
+  "Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected '<button><i><b></b></i></button>' to be '<but",
+  "Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected '<button><i><b></b></i></button>' to be '<but",
+  "Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected '<button><i><b></b></i></button>' to be '<but",
+  "Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected '<button><i><b></b></i></button>' to be '<but"
+ ],
+ "watched": [
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) "
+ ],
+ "rewrite": [
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) ",
+  "Tests  2 passed | 17 skipped (19) "
+ ],
+ "whole": [
+  "Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected '<button><i><b></b></i></button>' to be '<but"
+ ]
+}
+
+## 2026-12-23, at c0c661a77, with the packages built there
+
+vitest run -c vitest.config.ts tests/<copy>.node.test.ts -t "an include on the dev server"
+`delayed` is with NODE_OPTIONS=--import=<slow-scan.mjs>. `-nowatch` is with a copy of the plugin that calls addWatchFile
+for the template itself and not for the files that it includes.
+
+today            delayed  1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+today            delayed  1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+rewrite          delayed  2 passed | 17 skipped (19)
+rewrite          delayed  2 passed | 17 skipped (19)
+watched          delayed  2 passed | 17 skipped (19)
+watched          delayed  2 passed | 17 skipped (19)
+rewrite-nowatch  delayed  1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+rewrite-nowatch  normal   1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+watched-nowatch  delayed  1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+watched-nowatch  normal   1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+today-nowatch    normal   1 failed | 1 passed | 17 skipped (19)  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+today            normal   2 passed | 17 skipped (19)
+
+## CI
+
+Run 51084133807, attempt 1, job 157737114848 (chromium), at 55f1570bb of main: failed after 10007 ms.
+Run 51105556021, attempt 1, job 157812366424 (chromium), in the merge queue, #970's entry on 9bf45dd17, at b51dbb31f:
+  × should be replaced again after an included file changes, directly and through another 10007ms
+  AssertionError: expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…' // Object.is equality
+  ❯ tests/includes.node.test.ts:293:32
+  Tests  1 failed | 15118 passed | 36 skipped (15155)
