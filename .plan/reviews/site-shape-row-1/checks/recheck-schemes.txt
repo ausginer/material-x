@@ -1,0 +1,55 @@
+Readings of 2026-12-24 at ea8f0ca7c.
+
+probes/forced-scheme.ts: the probe for light-dark() gives rgb(1, 1, 1) in the light scheme and rgb(2, 2, 2) in the dark one.
+
+chromium 158.0.8127.18
+chromium forced none emulated light {"forced":false,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(249, 250, 239)","h1":"rgb(26, 28, 22)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(1, 1, 1)","first":"rgb(76, 102, 43)","dark":false}
+chromium forced none emulated dark {"forced":false,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(18, 20, 14)","h1":"rgb(226, 227, 216)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(2, 2, 2)","first":"rgb(177, 209, 138)","dark":true}
+chromium forced active emulated light {"forced":true,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":false}
+chromium   after the Dark switch {"forced":true,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)","dark":true}
+chromium forced active emulated dark {"forced":true,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(0, 0, 0)","h1":"rgb(255, 255, 255)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)","dark":true}
+chromium   after the Dark switch {"forced":true,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(0, 0, 0)","h1":"rgb(255, 255, 255)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)","dark":false}
+firefox 159.0
+firefox forced none emulated light {"forced":false,"prefersDark":false,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(249, 250, 239)","h1":"rgb(26, 28, 22)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(1, 1, 1)","first":"rgb(76, 102, 43)","dark":false}
+firefox forced none emulated dark {"forced":false,"prefersDark":true,"rootScheme":"light dark","rowScheme":"light dark","body":"rgb(18, 20, 14)","h1":"rgb(226, 227, 216)","lightDarkNone":"rgb(2, 2, 2)","lightDarkAuto":"rgb(2, 2, 2)","first":"rgb(177, 209, 138)","dark":true}
+firefox forced active emulated light {"forced":true,"prefersDark":false,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":false}
+firefox   after the Dark switch {"forced":true,"prefersDark":false,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":true}
+firefox forced active emulated dark {"forced":true,"prefersDark":true,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":true}
+firefox   after the Dark switch {"forced":true,"prefersDark":true,"rootScheme":"normal","rowScheme":"normal","body":"rgb(255, 255, 255)","h1":"rgb(0, 0, 0)","lightDarkNone":"rgb(1, 1, 1)","lightDarkAuto":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)","dark":false}
+
+probes/row-scheme.ts: a color-scheme that a stylesheet gives the row. The first shape is rgb(76, 102, 43) in the light scheme and rgb(177, 209, 138) in the dark one.
+
+chromium 158.0.8127.18
+chromium emulated light | no rule | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"light dark","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+chromium emulated light | color-scheme: light dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"light dark","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+chromium emulated light | color-scheme: dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"light dark","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+chromium emulated light | the row has the switch's scheme | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"light dark","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+chromium emulated dark | no rule | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"light dark","body":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"light dark","row":"light dark","body":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)"}
+chromium emulated dark | color-scheme: light dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"light dark","body":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"light dark","row":"light dark","body":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)"}
+chromium emulated dark | color-scheme: dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"dark","body":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"light dark","row":"dark","body":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)"}
+chromium emulated dark | the row has the switch's scheme | {"rootAttributes":"lang=en","forced":true,"root":"light dark","row":"light dark","body":"rgb(0, 0, 0)","first":"rgb(177, 209, 138)"}
+chromium   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"light dark","row":"light","body":"rgb(0, 0, 0)","first":"rgb(76, 102, 43)"}
+firefox 159.0
+firefox emulated light | no rule | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"normal","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"normal","row":"normal","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox emulated light | color-scheme: light dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"normal","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox emulated light | color-scheme: dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"normal","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox emulated light | the row has the switch's scheme | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"normal","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=dark","forced":true,"root":"normal","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox emulated dark | no rule | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"normal","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"normal","row":"normal","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox emulated dark | color-scheme: light dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"normal","row":"light dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox emulated dark | color-scheme: dark on the row | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"normal","row":"dark","body":"rgb(255, 255, 255)","first":"rgb(177, 209, 138)"}
+firefox emulated dark | the row has the switch's scheme | {"rootAttributes":"lang=en","forced":true,"root":"normal","row":"normal","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
+firefox   after the Dark switch {"rootAttributes":"lang=en data-scheme=light","forced":true,"root":"normal","row":"light","body":"rgb(255, 255, 255)","first":"rgb(76, 102, 43)"}
