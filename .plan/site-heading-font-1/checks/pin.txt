@@ -1,0 +1,30 @@
+$ node pin.mjs <google> <out>
+latin 195612 269 glyphs, axes opsz 8/14/144, wght 100/400/1000, wdth 25/100/151
+   pinned 15776 same twice 269 glyphs, no axes, GPOS
+   opsz-free 37296 same twice 269 glyphs, axes opsz 8/14/144
+latin-ext 143828 330 glyphs, axes opsz 8/14/144, wght 100/400/1000, wdth 25/100/151
+   pinned 10188 same twice 329 glyphs, no axes, GPOS
+   opsz-free 24148 same twice 330 glyphs, axes opsz 8/14/144
+cyrillic 104156 139 glyphs, axes opsz 8/14/144, wght 100/400/1000, wdth 25/100/151
+   pinned 6084 same twice 139 glyphs, no axes, GPOS
+   opsz-free 15436 same twice 139 glyphs, axes opsz 8/14/144
+cyrillic-ext 66536 94 glyphs, axes opsz 8/14/144, wght 100/400/1000, wdth 25/100/151
+   pinned 4200 same twice 93 glyphs, no axes, GPOS
+   opsz-free 10260 same twice 94 glyphs, axes opsz 8/14/144
+greek 67944 104 glyphs, axes opsz 8/14/144, wght 100/400/1000, wdth 25/100/151
+   pinned 4568 same twice 104 glyphs, no axes, GPOS
+   opsz-free 10928 same twice 104 glyphs, axes opsz 8/14/144
+vietnamese 53664 164 glyphs, axes opsz 8/14/144, wght 100/400/1000, wdth 25/100/151
+   pinned 4172 same twice 164 glyphs, no axes, GPOS
+   opsz-free 9576 same twice 164 glyphs, axes opsz 8/14/144
+q0 latin 269 glyphs, axes opsz 8/14/144, wght 100/400/1000
+q3 latin 269 glyphs, axes wght 100/400/1000, wdth 25/100/151
+
+$ node cmap.mjs <google> <out>
+latin characters 234 -> 234 lost 0 metrics {"chars":0,"family":"Roboto Flex","copyright":true,"weight":400,"width":5,"upm":2048,"asc":1900,"desc":-500,"gap":0} -> {"chars":0,"family":"Roboto Flex","copyright":true,"weight":680,"width":6,"upm":2048,"asc":1900,"desc":-500,"gap":0}
+latin-ext characters 236 -> 236 lost 0 metrics {"chars":0,"family":"Roboto Flex","copyright":true,"weight":400,"width":5,"upm":2048,"asc":1900,"desc":-500,"gap":0} -> {"chars":0,"family":"Roboto Flex","copyright":true,"weight":680,"width":6,"upm":2048,"asc":1900,"desc":-500,"gap":0}
+cyrillic characters 104 -> 104 lost 0 metrics {"chars":0,"family":"Roboto Flex","copyright":true,"weight":400,"width":5,"upm":2048,"asc":1900,"desc":-500,"gap":0} -> {"chars":0,"family":"Roboto Flex","copyright":true,"weight":680,"width":6,"upm":2048,"asc":1900,"desc":-500,"gap":0}
+cyrillic-ext characters 59 -> 59 lost 0 metrics {"chars":0,"family":"Roboto Flex","copyright":true,"weight":400,"width":5,"upm":2048,"asc":1900,"desc":-500,"gap":0} -> {"chars":0,"family":"Roboto Flex","copyright":true,"weight":680,"width":6,"upm":2048,"asc":1900,"desc":-500,"gap":0}
+greek characters 81 -> 81 lost 0 metrics {"chars":0,"family":"Roboto Flex","copyright":true,"weight":400,"width":5,"upm":2048,"asc":1900,"desc":-500,"gap":0} -> {"chars":0,"family":"Roboto Flex","copyright":true,"weight":680,"width":6,"upm":2048,"asc":1900,"desc":-500,"gap":0}
+vietnamese characters 114 -> 114 lost 0 metrics {"chars":0,"family":"Roboto Flex","copyright":true,"weight":400,"width":5,"upm":2048,"asc":1900,"desc":-500,"gap":0} -> {"chars":0,"family":"Roboto Flex","copyright":true,"weight":680,"width":6,"upm":2048,"asc":1900,"desc":-500,"gap":0}
+

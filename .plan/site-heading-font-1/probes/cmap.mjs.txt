@@ -1,0 +1,23 @@
+/** Compares the characters of each pinned file with those of Google's. Usage: node cmap.mjs <google dir> <out> */
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const fontverter = createRequire(createRequire(import.meta.url).resolve('subset-font'))('fontverter');
+const read = async (file) => {
+  const b = await fontverter.convert(await readFile(file), 'truetype'); const t = {};
+  for (let i = 0; i < b.readUInt16BE(4); i++) { const p = 12 + 16 * i; t[b.toString('latin1', p, p + 4)] = b.readUInt32BE(p + 8); }
+  const chars = new Set(); const c = t.cmap;
+  for (let i = 0; i < b.readUInt16BE(c + 2); i++) {
+    const s = c + b.readUInt32BE(c + 4 + 8 * i + 4); const format = b.readUInt16BE(s);
+    if (format === 12) for (let g = 0; g < b.readUInt32BE(s + 12); g++) { const p = s + 16 + 12 * g; for (let u = b.readUInt32BE(p); u <= b.readUInt32BE(p + 4); u++) chars.add(u); }
+    else if (format === 4) { const n = b.readUInt16BE(s + 6) / 2; for (let g = 0; g < n; g++) { const end = b.readUInt16BE(s + 14 + 2 * g), start = b.readUInt16BE(s + 16 + 2 * n + 2 * g); for (let u = start; u <= end && u < 0xffff; u++) chars.add(u); } }
+    else if (format !== 14) throw new Error('cmap format ' + format);
+  }
+  const names = t.name; let family = '';
+  for (let i = 0; i < b.readUInt16BE(names + 2); i++) { const p = names + 6 + 12 * i; if (b.readUInt16BE(p + 6) === 1 && b.readUInt16BE(p) === 3) { const o = names + b.readUInt16BE(names + 4) + b.readUInt16BE(p + 10); family = Buffer.from(b.subarray(o, o + b.readUInt16BE(p + 8))).swap16().toString('utf16le'); } }
+  return { chars, family, copyright: 'name' in t, weight: b.readUInt16BE(t['OS/2'] + 4), width: b.readUInt16BE(t['OS/2'] + 6), upm: b.readUInt16BE(t.head + 18), asc: b.readInt16BE(t.hhea + 4), desc: b.readInt16BE(t.hhea + 6), gap: b.readInt16BE(t.hhea + 8) };
+};
+const [,, dir, out] = process.argv;
+for (const s of ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'vietnamese']) {
+  const a = await read(`${dir}/q1-${s}.woff2`), p = await read(`${out}/pinned-${s}.woff2`);
+  console.log(s, 'characters', a.chars.size, '->', p.chars.size, 'lost', [...a.chars].filter((u) => !p.chars.has(u)).length, 'metrics', JSON.stringify({ ...a, chars: 0 }), '->', JSON.stringify({ ...p, chars: 0 }));
+}
