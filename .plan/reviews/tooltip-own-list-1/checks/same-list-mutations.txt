@@ -1,0 +1,138 @@
+# The mutations of #1007 r1, the reviewer, 2026-12-23, in slot h at 0b1c5412e, one engine at a time.
+# Each run: rich-tooltip.browser.test.ts and tooltip-description.browser.test.ts. Each name is the one of ../../../tooltip-own-list-1/checks/same-list-mutations.txt; base87 is its "base".
+
+#### base87 chromium
+3 failed | 134 passed (137)
+  - should clear the list from an anchor that leaves the tooltip after the page set the same elements
+  - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+  - should set the list to the new element when the page replaces the text after it set the same elements
+
+#### base87 firefox
+3 failed | 98 passed | 36 skipped (137)
+  - should clear the list from an anchor that leaves the tooltip after the page set the same elements
+  - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+  - should set the list to the new element when the page replaces the text after it set the same elements
+
+#### base87 webkit
+4 failed | 97 passed | 36 skipped (137)
+  - should clear the list from an anchor that leaves the tooltip after the page set the same elements
+  - should not leave the first tooltip's text on an anchor that enters a second tooltip after the page wrote an empty aria-describedby
+  - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+  - should set the list to the new element when the page replaces the text after it set the same elements
+
+#### callbackAlwaysEnds chromium
+2 failed | 135 passed (137)
+  - should clear the list from an anchor that leaves the tooltip after the page set the same elements
+  - should set the list to the new element when the page replaces the text after it set the same elements
+
+#### callbackAlwaysEnds firefox
+2 failed | 99 passed | 36 skipped (137)
+  - should clear the list from an anchor that leaves the tooltip after the page set the same elements
+  - should set the list to the new element when the page replaces the text after it set the same elements
+
+#### callbackAlwaysEnds webkit
+3 failed | 98 passed | 36 skipped (137)
+  - should clear the list from an anchor that leaves the tooltip after the page set the same elements
+  - should not leave the first tooltip's text on an anchor that enters a second tooltip after the page wrote an empty aria-describedby
+  - should set the list to the new element when the page replaces the text after it set the same elements
+
+#### callbackNeverEnds chromium
+4 failed | 133 passed (137)
+  - should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  - should keep the page's aria-describedby set after, when the text changes
+  - should keep the page's ariaDescribedByElements set after, when the text changes
+  - should keep the page's empty ariaDescribedByElements when the page replaces the text
+
+#### callbackNeverEnds firefox
+4 failed | 97 passed | 36 skipped (137)
+  - should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  - should keep the page's aria-describedby set after, when the text changes
+  - should keep the page's ariaDescribedByElements set after, when the text changes
+  - should keep the page's empty ariaDescribedByElements when the page replaces the text
+
+#### callbackNeverEnds webkit
+4 failed | 97 passed | 36 skipped (137)
+  - should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  - should keep the page's aria-describedby set after, when the text changes
+  - should keep the page's ariaDescribedByElements set after, when the text changes
+  - should keep the page's empty ariaDescribedByElements when the page replaces the text
+
+#### good chromium
+137 passed (137)
+
+#### good firefox
+101 passed | 36 skipped (137)
+
+#### good webkit
+101 passed | 36 skipped (137)
+
+#### noElements chromium
+1 failed | 136 passed (137)
+  - should keep the page's ariaDescribedByElements set after, when the text changes
+
+#### noElements firefox
+1 failed | 100 passed | 36 skipped (137)
+  - should keep the page's ariaDescribedByElements set after, when the text changes
+
+#### noElements webkit
+1 failed | 100 passed | 36 skipped (137)
+  - should keep the page's ariaDescribedByElements set after, when the text changes
+
+#### noLength chromium
+4 failed | 133 passed (137)
+  - should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  - should keep the page's aria-describedby set after, when the text changes
+  - should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+  - should keep the page's empty ariaDescribedByElements when the page replaces the text
+
+#### noLength firefox
+4 failed | 97 passed | 36 skipped (137)
+  - should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  - should keep the page's aria-describedby set after, when the text changes
+  - should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+  - should keep the page's empty ariaDescribedByElements when the page replaces the text
+
+#### noLength webkit
+4 failed | 97 passed | 36 skipped (137)
+  - should keep an empty ariaDescribedByElements that the page sets in place of the tooltip's list
+  - should keep the page's aria-describedby set after, when the text changes
+  - should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+  - should keep the page's empty ariaDescribedByElements when the page replaces the text
+
+#### noTakeBefore chromium
+1 failed | 136 passed (137)
+  - should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+
+#### noTakeBefore firefox
+1 failed | 100 passed | 36 skipped (137)
+  - should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+
+#### noTakeBefore webkit
+1 failed | 100 passed | 36 skipped (137)
+  - should keep the page's aria-describedby that it sets in one task with a move of the tooltip
+
+#### staysOnFormer chromium
+1 failed | 136 passed (137)
+  - should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+
+#### staysOnFormer firefox
+1 failed | 100 passed | 36 skipped (137)
+  - should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+
+#### staysOnFormer webkit
+1 failed | 100 passed | 36 skipped (137)
+  - should set the list to the new element when the page writes on a former anchor and replaces the text in one task
+
+#### takenAlwaysEnds chromium
+1 failed | 136 passed (137)
+  - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+
+#### takenAlwaysEnds firefox
+1 failed | 100 passed | 36 skipped (137)
+  - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+
+#### takenAlwaysEnds webkit
+1 failed | 100 passed | 36 skipped (137)
+  - should set the list to the new element after the page set the same elements in one task with a move of the tooltip
+#### Unmutated, Chromium alone: tests/tooltip, split-button.browser.test.ts, axe.browser.test.ts
+491 passed, 2 skipped (493)
