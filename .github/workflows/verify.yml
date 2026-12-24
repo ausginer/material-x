@@ -476,13 +476,18 @@ jobs:
 
   # Holds the Pages token, and runs only for `main`. Outside the gate: it needs
   # only `docs`, so a failure elsewhere doesn't hold the docs back. Deployments
-  # run one at a time, and each waits rather than being cancelled.
+  # run one at a time, and each waits rather than being cancelled. A commit older
+  # than one that Pages has served isn't published: the job then succeeds and
+  # names the newer commit (#1060). The job reads what was served itself, so no
+  # other deployment comes between that reading and its own.
   deploy:
     needs: docs
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      contents: read
+      deployments: read
       pages: write
       id-token: write
     environment:
@@ -493,8 +498,22 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # Only for the script. It reads `main` from GitHub: `origin/main` is this
+      # run's own commit here, also when `main` has moved on.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - id: order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .scripts/checks/deploy-order.ts
+      - if: steps.order.outputs.publish == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - id: deployment
+        if: steps.order.outputs.publish == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # Outside the gate: `verify` doesn't need it, and nothing in it fails the run.
