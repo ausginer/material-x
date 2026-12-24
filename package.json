@@ -20,7 +20,7 @@
     "lint:fix": "just lint-fix",
     "oxlint:migrate": "just oxlint-migrate",
     "typecheck": "just typecheck",
-    "postinstall": "node ./.scripts/link-tsserver.ts"
+    "postinstall": "node ./.scripts/dev/link-tsserver.ts"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",

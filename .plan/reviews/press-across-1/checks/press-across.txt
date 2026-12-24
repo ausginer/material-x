@@ -1,0 +1,226 @@
+# The reviewer's readings for #974 at b51402566, 2026-12-22, in slot q. Playwright's Chromium, Firefox and WebKit, one at a time.
+# Probe: ../probes/press-across.browser.test.ts.txt. "x hears click@y": a bubble listener on x heard a click whose target is y. (script): isTrusted is false.
+# In the list and label lines a slide starts on the trailing or remove button (a) and ends on the leading or primary one (b), unless the line says "b to a".
+# s is the component, w a <span> around the content, p the parent, l the <label>, i an <input>.
+
+#### At the head: the same in chromium, firefox and webkit
+mx-list-button-item / split: item hears click@item (script); list hears click@item (script) | hash=
+mx-list-button-item / chip: item hears click@item (script); list hears click@item (script) | hash=
+mx-list-button-item / native: list hears click@list (script) | hash=
+mx-list-button-item / native in span: item hears click@w; list hears click@w | hash=
+mx-list-button-item / split in span: item hears click@w (script); list hears click@w (script) | hash=
+mx-list-link-item / split: item hears click@item (script); list hears click@item (script) | hash=
+mx-list-link-item / chip: item hears click@item (script); list hears click@item (script) | hash=
+mx-list-link-item / native: list hears click@list (script) | hash=
+mx-list-link-item / native in span: item hears click@w; list hears click@w | hash=
+mx-list-link-item / split in span: item hears click@w (script); list hears click@w (script) | hash=
+disabled by nothing, first none, then leading to side: p hears click@p (script)
+disabled by nothing, first none, then trailing to side: p hears click@p (script)
+disabled by nothing, first none, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first none, then leading to gap: p hears click@p (script)
+disabled by nothing, first none, then gap to gap: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then leading to side: p hears click@p (script)
+disabled by nothing, first trailing to outside, then trailing to side: p hears click@p (script)
+disabled by nothing, first trailing to outside, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then leading to gap: p hears click@p (script)
+disabled by nothing, first trailing to outside, then gap to gap: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then leading to side: p hears click@p (script)
+disabled by nothing, first leading to outside, then trailing to side: p hears click@p (script)
+disabled by nothing, first leading to outside, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then leading to gap: p hears click@p (script)
+disabled by nothing, first leading to outside, then gap to gap: s hears click@s; p hears click@s
+disabled by nothing, first across, then leading to side: p hears click@p (script)
+disabled by nothing, first across, then trailing to side: p hears click@p (script)
+disabled by nothing, first across, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first across, then leading to gap: p hears click@p (script)
+disabled by nothing, first across, then gap to gap: s hears click@s; p hears click@s
+disabled by fieldset, first none, then leading to side: nothing
+disabled by fieldset, first none, then trailing to side: nothing
+disabled by fieldset, first none, then side to side: nothing
+disabled by fieldset, first none, then leading to gap: nothing
+disabled by fieldset, first none, then gap to gap: nothing
+disabled by fieldset, first trailing to outside, then leading to side: nothing
+disabled by fieldset, first trailing to outside, then trailing to side: nothing
+disabled by fieldset, first trailing to outside, then side to side: nothing
+disabled by fieldset, first trailing to outside, then leading to gap: nothing
+disabled by fieldset, first trailing to outside, then gap to gap: nothing
+disabled by fieldset, first leading to outside, then leading to side: nothing
+disabled by fieldset, first leading to outside, then trailing to side: nothing
+disabled by fieldset, first leading to outside, then side to side: nothing
+disabled by fieldset, first leading to outside, then leading to gap: nothing
+disabled by fieldset, first leading to outside, then gap to gap: nothing
+disabled by fieldset, first across, then leading to side: nothing
+disabled by fieldset, first across, then trailing to side: nothing
+disabled by fieldset, first across, then side to side: nothing
+disabled by fieldset, first across, then leading to gap: nothing
+disabled by fieldset, first across, then gap to gap: nothing
+disabled by attribute, first none, then leading to side: nothing
+disabled by attribute, first none, then trailing to side: nothing
+disabled by attribute, first none, then side to side: nothing
+disabled by attribute, first none, then leading to gap: nothing
+disabled by attribute, first none, then gap to gap: nothing
+disabled by attribute, first trailing to outside, then leading to side: nothing
+disabled by attribute, first trailing to outside, then trailing to side: nothing
+disabled by attribute, first trailing to outside, then side to side: nothing
+disabled by attribute, first trailing to outside, then leading to gap: nothing
+disabled by attribute, first trailing to outside, then gap to gap: nothing
+disabled by attribute, first leading to outside, then leading to side: nothing
+disabled by attribute, first leading to outside, then trailing to side: nothing
+disabled by attribute, first leading to outside, then side to side: nothing
+disabled by attribute, first leading to outside, then leading to gap: nothing
+disabled by attribute, first leading to outside, then gap to gap: nothing
+disabled by attribute, first across, then leading to side: nothing
+disabled by attribute, first across, then trailing to side: nothing
+disabled by attribute, first across, then side to side: nothing
+disabled by attribute, first across, then leading to gap: nothing
+disabled by attribute, first across, then gap to gap: nothing
+label / split a to b: l hears click@l (script); s hears click@s (script); l hears click@s (script) | focus=s
+label / split b to a: l hears click@l (script); s hears click@s (script); l hears click@s (script) | focus=s
+label / chip a to b: l hears click@l (script) | focus=s
+label / chip b to a: l hears click@l (script) | focus=s
+label / native a to b: l hears click@s0; one hears click@one; l hears click@one | focus=one
+label / native b to a: l hears click@s0; one hears click@one; l hears click@one | focus=one
+label / chip and input a to b: l hears click@l (script); i hears click@i (script); l hears click@i (script) | focus=i
+label / chip and input b to a: l hears click@l (script); i hears click@i (script); l hears click@i (script) | focus=i
+label / input and split a to b: l hears click@l (script); i hears click@i (script); l hears click@i (script) | focus=i
+label / input and split b to a: l hears click@l (script); i hears click@i (script); l hears click@i (script) | focus=i
+
+#### Without the change (usePressParts returns at once): the same in chromium and webkit
+mx-list-button-item / split: s hears click@s; item hears click@s; list hears click@s | hash=
+mx-list-button-item / chip: s hears click@s (script); item hears click@s (script); list hears click@s (script) | hash=
+mx-list-button-item / native: list hears click@list (script) | hash=
+mx-list-button-item / native in span: item hears click@w; list hears click@w | hash=
+mx-list-button-item / split in span: s hears click@s; item hears click@s; list hears click@s | hash=
+mx-list-link-item / split: s hears click@s; item hears click@s; list hears click@s | hash=
+mx-list-link-item / chip: s hears click@s (script); item hears click@s (script); list hears click@s (script) | hash=
+mx-list-link-item / native: list hears click@list (script) | hash=
+mx-list-link-item / native in span: item hears click@w; list hears click@w | hash=
+mx-list-link-item / split in span: s hears click@s; item hears click@s; list hears click@s | hash=
+disabled by nothing, first none, then leading to side: s hears click@s; p hears click@s
+disabled by nothing, first none, then trailing to side: s hears click@s; p hears click@s
+disabled by nothing, first none, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first none, then leading to gap: s hears click@s; p hears click@s
+disabled by nothing, first none, then gap to gap: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then leading to side: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then trailing to side: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then leading to gap: s hears click@s; p hears click@s
+disabled by nothing, first trailing to outside, then gap to gap: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then leading to side: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then trailing to side: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then leading to gap: s hears click@s; p hears click@s
+disabled by nothing, first leading to outside, then gap to gap: s hears click@s; p hears click@s
+disabled by nothing, first across, then leading to side: s hears click@s; p hears click@s
+disabled by nothing, first across, then trailing to side: s hears click@s; p hears click@s
+disabled by nothing, first across, then side to side: s hears click@s; p hears click@s
+disabled by nothing, first across, then leading to gap: s hears click@s; p hears click@s
+disabled by nothing, first across, then gap to gap: s hears click@s; p hears click@s
+disabled by fieldset, first none, then leading to side: nothing
+disabled by fieldset, first none, then trailing to side: nothing
+disabled by fieldset, first none, then side to side: nothing
+disabled by fieldset, first none, then leading to gap: nothing
+disabled by fieldset, first none, then gap to gap: nothing
+disabled by fieldset, first trailing to outside, then leading to side: nothing
+disabled by fieldset, first trailing to outside, then trailing to side: nothing
+disabled by fieldset, first trailing to outside, then side to side: nothing
+disabled by fieldset, first trailing to outside, then leading to gap: nothing
+disabled by fieldset, first trailing to outside, then gap to gap: nothing
+disabled by fieldset, first leading to outside, then leading to side: nothing
+disabled by fieldset, first leading to outside, then trailing to side: nothing
+disabled by fieldset, first leading to outside, then side to side: nothing
+disabled by fieldset, first leading to outside, then leading to gap: nothing
+disabled by fieldset, first leading to outside, then gap to gap: nothing
+disabled by fieldset, first across, then leading to side: nothing
+disabled by fieldset, first across, then trailing to side: nothing
+disabled by fieldset, first across, then side to side: nothing
+disabled by fieldset, first across, then leading to gap: nothing
+disabled by fieldset, first across, then gap to gap: nothing
+disabled by attribute, first none, then leading to side: nothing
+disabled by attribute, first none, then trailing to side: nothing
+disabled by attribute, first none, then side to side: nothing
+disabled by attribute, first none, then leading to gap: nothing
+disabled by attribute, first none, then gap to gap: nothing
+disabled by attribute, first trailing to outside, then leading to side: nothing
+disabled by attribute, first trailing to outside, then trailing to side: nothing
+disabled by attribute, first trailing to outside, then side to side: nothing
+disabled by attribute, first trailing to outside, then leading to gap: nothing
+disabled by attribute, first trailing to outside, then gap to gap: nothing
+disabled by attribute, first leading to outside, then leading to side: nothing
+disabled by attribute, first leading to outside, then trailing to side: nothing
+disabled by attribute, first leading to outside, then side to side: nothing
+disabled by attribute, first leading to outside, then leading to gap: nothing
+disabled by attribute, first leading to outside, then gap to gap: nothing
+disabled by attribute, first across, then leading to side: nothing
+disabled by attribute, first across, then trailing to side: nothing
+disabled by attribute, first across, then side to side: nothing
+disabled by attribute, first across, then leading to gap: nothing
+disabled by attribute, first across, then gap to gap: nothing
+label / split a to b: s hears click@s; l hears click@s | focus=s
+label / split b to a: s hears click@s; l hears click@s | focus=s
+label / chip a to b: s hears click@s (script); l hears click@s (script) | focus=s
+label / chip b to a: s hears click@s (script); l hears click@s (script) | focus=s
+label / native a to b: l hears click@s0; one hears click@one; l hears click@one | focus=one
+label / native b to a: l hears click@s0; one hears click@one; l hears click@one | focus=one
+label / chip and input a to b: s hears click@s (script); l hears click@s (script); i hears click@i; l hears click@i | focus=i
+label / chip and input b to a: s hears click@s (script); l hears click@s (script); i hears click@i; l hears click@i | focus=i
+label / input and split a to b: s hears click@s; l hears click@s; i hears click@i; l hears click@i | focus=i
+label / input and split b to a: s hears click@s; l hears click@s; i hears click@i; l hears click@i | focus=i
+
+#### Without the change, firefox: the lines that differ
+label / split a to b: s hears click@s; l hears click@s; s hears click@s; l hears click@s | focus=s
+label / split b to a: s hears click@s; l hears click@s; s hears click@s; l hears click@s | focus=s
+
+#### Rows: tests/chip/chip.browser.test.ts and tests/button/split-button.browser.test.ts, each mutation of usePressParts.ts alone
+chromium clean: 1410 passed (1410)
+chromium memory-not-ended: 1 failed | 247 passed (248)
+chromium null-start-not-checked: 1 failed | 247 passed (248)
+chromium other-buttons: 1 failed | 247 passed (248)
+chromium p1-not-stopped: 27 failed | 221 passed (248)
+chromium p1-rest-not-a-part: 24 failed | 224 passed (248)
+chromium p2-no-parent-click: 18 failed | 230 passed (248)
+chromium p2-not-cancelled: 2 failed | 246 passed (248)
+chromium p3-disabled-not-checked: 1 failed | 247 passed (248)
+chromium p4-detail-dropped: 1 failed | 247 passed (248)
+chromium p4-isTrusted-dropped: 1 failed | 247 passed (248)
+chromium p4-rest-given-away: 11 failed | 237 passed (248)
+chromium p4-script-click-taken: 3 failed | 245 passed (248)
+chromium start-not-forgotten: 1 failed | 247 passed (248)
+firefox memory-not-ended: 1 failed | 237 passed | 10 skipped (248)
+firefox null-start-not-checked: 1 failed | 237 passed | 10 skipped (248)
+firefox other-buttons: 1 failed | 237 passed | 10 skipped (248)
+firefox p1-not-stopped: 27 failed | 211 passed | 10 skipped (248)
+firefox p1-rest-not-a-part: 24 failed | 214 passed | 10 skipped (248)
+firefox p2-no-parent-click: 19 failed | 219 passed | 10 skipped (248)
+firefox p2-not-cancelled: 2 failed | 236 passed | 10 skipped (248)
+firefox p3-disabled-not-checked: 1 failed | 237 passed | 10 skipped (248)
+firefox p4-detail-dropped: 2 failed | 236 passed | 10 skipped (248)
+firefox p4-isTrusted-dropped: 1 failed | 237 passed | 10 skipped (248)
+firefox p4-rest-given-away: 11 failed | 227 passed | 10 skipped (248)
+firefox p4-script-click-taken: 3 failed | 235 passed | 10 skipped (248)
+firefox start-not-forgotten: 1 failed | 237 passed | 10 skipped (248)
+webkit memory-not-ended: 1 failed | 237 passed | 10 skipped (248)
+webkit null-start-not-checked: 1 failed | 237 passed | 10 skipped (248)
+webkit other-buttons: 1 failed | 237 passed | 10 skipped (248)
+webkit p1-not-stopped: 27 failed | 211 passed | 10 skipped (248)
+webkit p1-rest-not-a-part: 24 failed | 214 passed | 10 skipped (248)
+webkit p2-no-parent-click: 18 failed | 220 passed | 10 skipped (248)
+webkit p2-not-cancelled: 2 failed | 236 passed | 10 skipped (248)
+webkit p3-disabled-not-checked: 1 failed | 237 passed | 10 skipped (248)
+webkit p4-detail-dropped: 1 failed | 237 passed | 10 skipped (248)
+webkit p4-isTrusted-dropped: 1 failed | 237 passed | 10 skipped (248)
+webkit p4-rest-given-away: 11 failed | 227 passed | 10 skipped (248)
+webkit p4-script-click-taken: 3 failed | 235 passed | 10 skipped (248)
+webkit start-not-forgotten: 1 failed | 237 passed | 10 skipped (248)
+chromium without the change: 29 failed | 219 passed (248)
+firefox without the change: 29 failed | 209 passed | 10 skipped (248)
+webkit without the change: 29 failed | 209 passed | 10 skipped (248)
+# "chromium clean" is tests/chip, tests/button, tests/list and tests/button-group, unmutated.
+# firefox p2-no-parent-click and p4-detail-dropped each have one row more than the other engines, a timeout of 15 s:
+#   chip "should fire one click at click() after such a press", split button "as an initial attribute > should leave no tab stop".
+
+#### The two files unmutated in firefox, four runs, with other sessions running browsers in the container
+238 passed, 10 skipped
+1 failed, 237 passed, 10 skipped: split button "disabled > as an attribute set later > should fire no event for a click on the trailing button", timeout of 15 s
+2 failed, 236 passed, 10 skipped: chip "with removeonly > should fire nothing on the chip for a press from primary to remove" and "should fire one click at a press on primary whose mouse events the page stops, after such a press", timeouts of 15 s
+238 passed, 10 skipped

@@ -85,7 +85,7 @@ An auto-merge that someone switches off is no event. `status` shows it.
 **Owner-reserved pull requests.** The owner merges these, and you never arm or enqueue one:
 
 1. a baselines proposal, a pull request whose head is `baselines/*` (`repo:RD-13`, `repo:RD-77`);
-2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, `.scripts/clear-session.sh`, a file whose path starts with `.scripts/coordinator`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
+2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, `.scripts/clear-session.sh`, a file whose path starts with `.scripts/coordinator`, or anything under `.scripts/shared/`, `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
 3. a pull request that changes anything under `.github/`, or `.npmrc`;
 4. a release pull request, one that changes the `version` of a package's `package.json` or a package's `CHANGELOG.md`;
 5. a pull request with the label `hold`.

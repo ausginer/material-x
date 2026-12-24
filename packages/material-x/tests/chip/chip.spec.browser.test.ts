@@ -15,6 +15,7 @@ import {
   slotChanged,
   srgb,
 } from '../browser.ts';
+import { pseudoElementShadow } from '../support/elevation-layers.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
@@ -272,18 +273,20 @@ function corners(element: Element, pseudo?: string): readonly string[] {
 
 /** The alpha of each shadow that the box draws, its pseudo-elements' included. */
 function shadowAlphas(box: Element): readonly number[] {
-  return [undefined, '::before', '::after'].flatMap((pseudo) => {
-    const { boxShadow } = getComputedStyle(box, pseudo);
-
-    return boxShadow === 'none'
+  return [
+    getComputedStyle(box).boxShadow,
+    pseudoElementShadow(box, '::before'),
+    pseudoElementShadow(box, '::after'),
+  ].flatMap((boxShadow) =>
+    boxShadow === 'none'
       ? []
       : // A comma inside a colour function doesn't separate two shadows.
         boxShadow
           .split(/, (?![^(]*\))/u)
           .map(
             (layer) => srgb(/(?:rgba?|color)\([^)]*\)/u.exec(layer)![0])[3]!,
-          );
-  });
+          ),
+  );
 }
 
 /** The elevation level that the chip draws. */
@@ -439,10 +442,11 @@ describe.each(CHIPS)('$tag $name container (C1)', (testCase) => {
 
       expect({
         level: levelOf(chip),
-        shadow: shadowAlphas(boxOf(chip)).some((alpha) => alpha > 0),
+        visibleLayers: shadowAlphas(boxOf(chip)).filter((alpha) => alpha > 0)
+          .length,
       }).toEqual({
         level: Number(values['elevated.container.elevation']),
-        shadow: true,
+        visibleLayers: 3,
       });
     });
   }

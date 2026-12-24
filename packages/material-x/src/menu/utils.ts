@@ -14,6 +14,14 @@ export function readLabel(slot: HTMLSlotElement): string {
 }
 
 /**
+ * Whether `key`, a `KeyboardEvent.key`, is a character: one code point. The
+ * caller leaves out a key pressed with `Alt`, `Ctrl` or `Meta`.
+ */
+export function isCharacter(key: string): boolean {
+  return key.length === String.fromCodePoint(key.codePointAt(0)!).length;
+}
+
+/**
  * The label of each menu item, which the menu's typeahead matches. It maps an
  * item to the function that reads its label.
  *

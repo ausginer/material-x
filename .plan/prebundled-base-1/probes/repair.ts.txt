@@ -1,0 +1,60 @@
+import { rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { built, chromium, comp, HERE, one, pj, run, traitTypes } from './lib.ts';
+
+// Cases of the repair that the other probes don't have, each as a build and as a
+// dev server with a page in Chromium, on the first start and the next one.
+// Usage: node repair.ts <directory of the plugin beside this file> [case]
+const only = new RegExp(process.argv[3] ?? '.');
+const NAMED = await built('Named');
+const NAMED_FILES = { 'named.js': NAMED, 'named.d.ts': traitTypes('Named') };
+const at = (dir: string, files: Record<string, string>) =>
+  Object.fromEntries(Object.entries(files).map(([name, text]) => [dir + name, text]));
+const ALIAS = "import type { Named } from './named.js';\nexport { Named } from './named.js';\nexport type List = readonly [typeof Named];\n";
+const consumer = comp("import type { List } from 'pkg';\nclass Base {}", '...List');
+const main = (from: string) =>
+  `import { C } from './component.ts';\nimport { Named } from '${from}';\nconst c = new C();\n(globalThis as any).result = { hi: (c as any).hiNamed(), names: (C as any).names, inst: c instanceof Named };\n`;
+const PKG = { 'package.json': pj('pkg', one), 'index.js': "export { Named } from './named.js';\n", 'index.d.ts': ALIAS, ...NAMED_FILES };
+const linkedTo = (dir: string) => ({
+  files: { ...at(dir, PKG), 'component.ts': consumer, 'main.ts': main('pkg') },
+  links: { 'node_modules/pkg': '../' + dir.slice(0, -1) },
+});
+const DEP = {
+  'package.json': pj('dep', { ...one, './named.js': { types: './named.d.ts', default: './named.js' } }),
+  'index.js': "export class Dep {\n  static names = ['d'];\n}\n",
+  'index.d.ts': "import type { Named } from './named.js';\nexport declare class Dep {\n  static readonly names: readonly string[];\n}\nexport type DepList = readonly [typeof Named];\n",
+  ...NAMED_FILES,
+};
+const OVER_DEP = {
+  'package.json': pj('pkg', one, { dependencies: { dep: '1.0.0' } }),
+  'index.js': "import { Dep } from 'dep';\nexport class Base extends Dep {}\n",
+  'index.d.ts': "import { Dep, type DepList } from 'dep';\nexport declare class Base extends Dep {}\nexport type List = readonly [...DepList];\n",
+};
+const overDep = (config: object) => ({
+  files: {
+    ...at('node_modules/pkg/', OVER_DEP),
+    ...at('node_modules/dep/', DEP),
+    'component.ts': comp("import { Base, type List } from 'pkg';", '...List'),
+    'main.ts': main('dep/named.js'),
+  },
+  config,
+});
+const OUTSIDE = 'outside-root/node_modules/pkg/';
+const cases: Record<string, any> = {
+  'R1 a package that exclude names, under a pre-bundled one': overDep({ optimizeDeps: { exclude: ['dep'] } }),
+  'R2 as R1, with nothing excluded': overDep({}),
+  'R3 the package is outside the project root, not in exports': linkedTo('../' + OUTSIDE),
+  'R4 a path with a space, a plus and parentheses, not in exports': linkedTo('node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/'),
+};
+const browser = await chromium.launch();
+try {
+  for (const [name, value] of Object.entries(cases)) {
+    if (only.test(name)) {
+      await run(name, value, browser);
+    }
+  }
+} finally {
+  await browser.close();
+  await rm(join(HERE, 'outside-root'), { recursive: true, force: true });
+}
+process.exit(0);
