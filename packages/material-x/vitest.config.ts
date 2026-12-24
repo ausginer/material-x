@@ -1,7 +1,7 @@
 import type { UserConfigFnObject } from 'vite';
 import { defineConfig } from 'vitest/config';
 // eslint-disable-next-line import-x/no-relative-packages
-import { createMaterialXTestConfig } from '../../.scripts/vitest-config.ts';
+import { createMaterialXTestConfig } from '../../.scripts/vitest/vitest-config.ts';
 import { materialXBrowserCommands } from './tests/support/commands.node.ts';
 
 const config: UserConfigFnObject = defineConfig((env) =>

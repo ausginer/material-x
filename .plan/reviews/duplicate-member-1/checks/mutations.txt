@@ -1,0 +1,8 @@
+Mutations of src/composition/rules.ts, each with vitest run of vite-traits-plugin's suite, 400 rows. All in node.
+
+unmutated: 400 passed
+M1 own key does not win: Tests  7 failed | 393 passed (400)
+M2 every member kept: Tests  18 failed | 382 passed (400)
+M3 first trait wins: Failed Tests 23
+M4 bodiless method and declare not defined: Tests  400 passed (400)
+main's rules.ts, lower.ts and plugin.ts, tests/shared-key.node.test.ts alone: Tests  17 failed | 10 passed (27)

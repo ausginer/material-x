@@ -814,6 +814,48 @@ describe('mx-tooltip describes its anchor (T19)', () => {
     expect(anchor.ariaDescribedByElements).toEqual([text]);
   });
 
+  it("should keep the page's aria-describedby that names the text and an element that comes into the document later", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    const text = host.querySelector('[slot="supporting-text"]')!;
+    text.id = 'help';
+    anchor.setAttribute('aria-describedby', 'help note');
+    await nextFrame();
+    const note = document.createElement('p');
+    note.id = 'note';
+    document.body.append(note);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([text, note]);
+  });
+
+  it("should keep the page's aria-describedby that names the text alone on an anchor that leaves the tooltip", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    host.querySelector('[slot="supporting-text"]')!.id = 'help';
+    anchor.setAttribute('aria-describedby', 'help');
+    await nextFrame();
+    document.body.append(anchor);
+    await slotChanged();
+
+    expect(anchor.getAttribute('aria-describedby')).toBe('help');
+  });
+
+  it("should keep the page's order of the elements on an anchor that leaves the tooltip", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    const first = host.querySelector('[slot="supporting-text"]')!;
+    const second = createText();
+    host.append(second);
+    await slotChanged();
+    anchor.ariaDescribedByElements = [second, first];
+    await nextFrame();
+    document.body.append(anchor);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([second, first]);
+  });
+
   it("should set the list again on an anchor that replaced the first when it loses the page's description", async () => {
     const host = await createTooltip(NATIVE_BUTTON);
     const anchor = document.createElement('button');

@@ -2,7 +2,7 @@
 
 The repair of #1007 r0, by the implementer in slot h on 2026-12-23, from `9f932ee32`, the head of #991. It implements [`repo:RD-155`](../decisions/RD-155.md) property 7 where the code didn't hold it, and the part of the amendment of [`repo:RD-207`](../decisions/RD-207.md) that takes the text field and the select out of the observer.
 
-**#1007 r1 changed whose list it is,** and [its section](#the-repair-of-r1) has the present state. The sections before it describe `87e4dad69`.
+**#1007 r1 and r2 changed whose list it is,** and [the section on r2](#the-repair-of-r2) has the present state. [The section on r1](#the-repair-of-r1) describes `0b1c5412e`, and the sections before it `87e4dad69`.
 
 ## What changed
 
@@ -89,3 +89,33 @@ Brotli bytes:
 | `tooltip/tooltip`      | 3048        | 3082 (+34)  | +18          |
 | `tooltip/rich-tooltip` | 3763        | 3787 (+24)  | +23          |
 | `complete`             | 56614       | 56655 (+41) | +113         |
+
+## The repair of r2
+
+By the implementer in slot h on 2026-12-23, from `32b80cae3`, on recheck-1 and recheck-2 of the [feature proof](../reviews/tooltip-own-list-1/feature-proof-claude.md#recheck-at-0b1c5412e). It implements the fifteenth amendment of [`repo:RD-155`](../decisions/RD-155.md).
+
+- **`useTooltipBehavior.ts`** ends the tooltip's ownership of the list when the page's write leaves an `aria-describedby` with a value, whatever elements the list has. It is one condition, in the check that the observer's callback and `describe` share. The order of the elements counted already.
+- **Three rows** in `rich-tooltip.browser.test.ts`: the eleventh to the thirteenth witnesses.
+- **`tooltip.mdx`** says, after the example that names both descriptions, how a page names an element that comes into the document later (property 4 of #1007). `rich-tooltip.mdx` has no such example and doesn't change.
+
+The [readings](checks/named-ids-mutations.txt), in Chromium:
+
+| Run | Chromium |
+| --- | --- |
+| `rich-tooltip` and `tooltip-description` | 140 passed |
+| Without the check of the attribute's value, as at `0b1c5412e` | 2 failed: the eleventh and twelfth witnesses |
+| The elements compared without their order | 1 failed: the thirteenth witness |
+
+- **The architect's [probe](probes/named-ids.browser.test.ts.txt) and the reviewer's [probe](../reviews/tooltip-own-list-1/probes/page-writes.browser.test.ts.txt)** give each line that the architect recorded for his form in Chromium.
+- **In Chromium,** `tests/tooltip`, `tests/text-field`, `tests/select`, `split-button.browser.test.ts` and `axe.browser.test.ts`: 1778 passed, 7 skipped. The architect's form hadn't been run with the text fields, the select and the split button.
+- Format and lint of the changed files, and material-x's typecheck, pass. The three rows weren't run in Firefox and WebKit here, where the architect's probe has them. CI runs them. The mutations of r1 weren't repeated. Safari itself and a screen reader weren't read.
+
+Brotli bytes. The build without the check gives the sizes recorded for `0b1c5412e`:
+
+| Entry                  | `0b1c5412e` | Here        | Against #991 |
+| ---------------------- | ----------- | ----------- | ------------ |
+| `tooltip/tooltip`      | 3082        | 3090 (+8)   | +26          |
+| `tooltip/rich-tooltip` | 3787        | 3801 (+14)  | +37          |
+| `complete`             | 56655       | 56607 (−48) | +65          |
+
+The source of `complete` only grows, so its smaller size is an effect of the compression.

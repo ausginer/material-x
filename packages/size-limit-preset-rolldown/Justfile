@@ -7,7 +7,7 @@ build:
     tsdown --config tsdown.config.ts
 
 clean-build:
-    node ../../.scripts/package-files.ts clean --package .
+    node ../../.scripts/build/package-files.ts clean --package .
 
 typecheck:
     tsrs -p tsconfig.json --noEmit

@@ -1,0 +1,1159 @@
+The feature proof's runs for #1000 r0 at b0d746809, 2026-12-23, in the development container, one engine at a time, beside other sessions' work.
+"first" is the row "should open each FAB to its side, …, and close it, by <way>", and "released" is "should open each FAB after a mouse is released over it, …".
+old: the rows at a4fc39d7a. new: the rows at b0d746809. Each run lists its failed rows and the lines of their differences. A difference that several rows share is printed once.
+MUT is probes/mutations.mjs.txt. DELAY and NEVER are .plan/site-fab-row-1/probes/late-frames.mjs.txt.
+Copies of the head's file, each with one part of the wait removed:
+  noAnim: without "&& element.shadowRoot!.getAnimations().length === 0"
+  noFrame: "while (settledFrames < 1)"
+  noExt: without the condition on `extended`
+  noDeadline: "const deadline = Infinity"
+
+====== 0. The merge queue's failure: run 51311568067, job 158514802082 (webkit), faae0baf4
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   rows/site/webkit  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -20,13 +20,13 @@
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+====== 1. The whole file, unmutated, Chromium: MX_TEST_ENGINES=chromium just test tests/rows/components.node.test.ts
+ Test Files  1 passed (1)
+      Tests  200 passed (200)
+   Start at  11:30:00
+   Duration  921.77s (tests 99%, import 1%)
+====== 2. Faults of the page, Chromium. MUT=side was then a `translate` on the host, which moved nothing, so its two passes here are no reading. Section 3 has the one that turns the box.
+== c-old-side: exit 0
+      Tests  1 passed | 199 skipped (200)
+== c-new-side: exit 0
+      Tests  6 passed | 194 skipped (200)
+== c-old-icon: exit 1
+     × first by a pointer that hovers 8295ms
+AssertionError: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-icon: exit 1
+     × first by a pointer that hovers 3151ms
+     × first by the keyboard 3740ms
+     × first by touch 3394ms
+     × first by a pen that hovers 2879ms
+     × first by a pen that can't hover 3083ms
+     × released 3073ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  6 failed | 194 skipped (200)
+== c-old-iconPasses: exit 1
+     × first by a pointer that hovers 8165ms
+AssertionError: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-iconPasses: exit 1
+     × first by a pointer that hovers 3136ms
+     × first by the keyboard 3570ms
+     × first by touch 3310ms
+     × first by a pen that hovers 3008ms
+     × first by a pen that can't hover 3211ms
+     × released 3052ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
++   "iconDrift": false,
+      Tests  6 failed | 194 skipped (200)
+== c-old-other: exit 1
+     × first by a pointer that hovers 8112ms
+AssertionError: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-other: exit 1
+     × first by a pointer that hovers 3112ms
+     × first by the keyboard 3481ms
+     × first by touch 3288ms
+     × first by a pen that hovers 2878ms
+     × first by a pen that can't hover 3084ms
+     × released 3229ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  6 failed | 194 skipped (200)
+== c-old-otherSlow: exit 1
+     × first by a pointer that hovers 8067ms
+AssertionError: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-otherSlow: exit 1
+     × first by a pointer that hovers 3162ms
+     × first by the keyboard 3500ms
+     × first by touch 3355ms
+     × first by a pen that hovers 3146ms
+     × first by a pen that can't hover 3145ms
+     × released 2901ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "closedAfterLeaving": true,
+-   "closedAfterLeavingAgain": true,
++   "closedAfterLeaving": false,
++   "closedAfterLeavingAgain": false,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  6 failed | 194 skipped (200)
+== c-old-otherLate: exit 1
+     × first by a pointer that hovers 8111ms
+AssertionError: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-otherLate: exit 1
+     × released 2976ms
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "closedAfterLeaving": true,
+-   "closedAfterLeavingAgain": true,
++   "closedAfterLeaving": false,
++   "closedAfterLeavingAgain": false,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
+      Tests  1 failed | 5 passed | 194 skipped (200)
+== c-old-iconLate: exit 1
+     × first by a pointer that hovers 8397ms
+AssertionError: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-iconLate: exit 1
+     × released 2960ms
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
+      Tests  1 failed | 5 passed | 194 skipped (200)
+== c-old-closesItself: exit 1
+     × first by a pointer that hovers 8016ms
+AssertionError: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-closesItself: exit 1
+     × released 8385ms
+AssertionError: `extended` at each reading: closed, open, closed, closed, open, closed: 
+-   "extended": "closed, open, open, closed, open, closed",
++   "extended": "closed, open, closed, closed, open, closed",
+-   "openAfterClick": true,
++   "openAfterClick": false,
+      Tests  1 failed | 5 passed | 194 skipped (200)
+== c-old-opensAgain: exit 1
+     × first by a pointer that hovers 8830ms
+AssertionError: 
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+      Tests  1 failed | 199 skipped (200)
+== c-new-opensAgain: exit 1
+     × first by touch 17729ms
+AssertionError: `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+      Tests  1 failed | 5 passed | 194 skipped (200)
+== c-new-noGrow: exit 1
+     × first by a pointer that hovers 60008ms
+Error: Test timed out in 60000ms.
+      Tests  1 failed | 199 skipped (200)
+ALL DONE
+
+====== 3. The three engines, then WebKit under load.sh 12 10,11
+== chromium-new-DELAY: exit 0
+      Tests  6 passed | 194 skipped (200)
+== chromium-old-DELAY: exit 1
+     × first by a pointer that hovers 9032ms
+AssertionError: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  1 failed | 199 skipped (200)
+== chromium-noAnim-DELAY: exit 1
+     × first by a pointer that hovers 1312ms
+     × first by the keyboard 1739ms
+     × first by touch 1963ms
+     × first by a pen that hovers 1763ms
+     × first by a pen that can't hover 2004ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  5 failed | 195 skipped (200)
+== chromium-noFrame-DELAY: exit 0
+      Tests  5 passed | 195 skipped (200)
+== chromium-new-late: exit 0
+      Tests  5 passed | 195 skipped (200)
+== chromium-noExt-late: exit 1
+     × first by a pointer that hovers 4164ms
+     × first by the keyboard 1702ms
+     × first by touch 4187ms
+     × first by a pen that hovers 4010ms
+     × first by a pen that can't hover 4196ms
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: 
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  5 failed | 195 skipped (200)
+== chromium-noExt: exit 0
+      Tests  5 passed | 195 skipped (200)
+== chromium-new-NEVER-open: exit 1
+     × first by a pointer that hovers 18253ms
+     × first by the keyboard 17249ms
+     × first by touch 18090ms
+     × first by a pen that hovers 17733ms
+     × first by a pen that can't hover 18099ms
+     × released 18146ms
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: 
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+AssertionError: `extended` at each reading: closed, closed, closed, closed, closed, closed: 
+-   "extended": "closed, open, open, closed, open, closed",
+-   "grows": true,
++   "extended": "closed, closed, closed, closed, closed, closed",
++   "grows": false,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  6 failed | 194 skipped (200)
+== chromium-new-NEVER-closed: exit 1
+     × first by a pointer that hovers 18297ms
+     × first by the keyboard 26610ms
+     × first by touch 17643ms
+     × first by a pen that hovers 17433ms
+     × first by a pen that can't hover 17300ms
+     × released 12590ms
+AssertionError: `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+AssertionError: `extended` at each reading: right: closed, open, open; left: open, open, open; down: open, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+-     "grows": true,
++     "grows": false,
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+-     "grows": true,
++     "grows": false,
+AssertionError: `extended` at each reading: closed, open, open, open, open, open: 
+-   "closedAfterLeaving": true,
+-   "closedAfterLeavingAgain": true,
+-   "extended": "closed, open, open, closed, open, closed",
++   "closedAfterLeaving": false,
++   "closedAfterLeavingAgain": false,
++   "extended": "closed, open, open, open, open, open",
+      Tests  6 failed | 194 skipped (200)
+== chromium-noDeadline-NEVER-open: exit 1
+     × first by the keyboard 60005ms
+Error: Test timed out in 60000ms.
+      Tests  1 failed | 199 skipped (200)
+== chromium-new-side: exit 1
+     × first by a pointer that hovers 3190ms
+     × released 3136ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "staysAtItsEdges": true,
++   "staysAtItsEdges": false,
+      Tests  2 failed | 198 skipped (200)
+== chromium-new-sideDown: exit 1
+     × first by a pointer that hovers 3429ms
+     × released 18827ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "grows": true,
++     "grows": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "grows": true,
++   "grows": false,
+      Tests  2 failed | 198 skipped (200)
+== chromium-new-boxShift: exit 1
+     × first by a pointer that hovers 3516ms
+     × released 3495ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+-   "staysAtItsEdges": true,
++   "staysAtItsEdges": false,
+      Tests  2 failed | 198 skipped (200)
+== chromium-new-icon: exit 1
+     × first by a pointer that hovers 4000ms
+     × released 4508ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  2 failed | 198 skipped (200)
+== chromium-new-other: exit 1
+     × first by a pointer that hovers 3743ms
+     × released 3612ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  2 failed | 198 skipped (200)
+ENGINE chromium DONE
+== firefox-new-DELAY: exit 0
+      Tests  4 passed | 196 skipped (200)
+== firefox-old-DELAY: exit 1
+     × first by a pointer that hovers 12652ms
+AssertionError: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  1 failed | 199 skipped (200)
+== firefox-noAnim-DELAY: exit 1
+     × first by a pointer that hovers 5015ms
+     × first by the keyboard 1913ms
+     × first by touch 2362ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  3 failed | 197 skipped (200)
+== firefox-noFrame-DELAY: exit 0
+      Tests  3 passed | 197 skipped (200)
+== firefox-new-late: exit 0
+      Tests  3 passed | 197 skipped (200)
+== firefox-noExt-late: exit 1
+     × first by a pointer that hovers 7243ms
+     × first by the keyboard 1733ms
+     × first by touch 4396ms
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: 
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  3 failed | 197 skipped (200)
+== firefox-noExt: exit 0
+      Tests  3 passed | 197 skipped (200)
+== firefox-new-NEVER-open: exit 1
+     × first by a pointer that hovers 18918ms
+     × first by the keyboard 16287ms
+     × first by touch 17555ms
+     × released 17030ms
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: 
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+AssertionError: `extended` at each reading: closed, closed, closed, closed, closed, closed: 
+-   "extended": "closed, open, open, closed, open, closed",
+-   "grows": true,
++   "extended": "closed, closed, closed, closed, closed, closed",
++   "grows": false,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  4 failed | 196 skipped (200)
+== firefox-new-NEVER-closed: exit 1
+     × first by a pointer that hovers 19035ms
+     × first by the keyboard 26249ms
+     × first by touch 17456ms
+     × released 12705ms
+AssertionError: `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+AssertionError: `extended` at each reading: right: closed, open, open; left: open, open, open; down: open, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+-     "grows": true,
++     "grows": false,
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+-     "grows": true,
++     "grows": false,
+AssertionError: `extended` at each reading: closed, open, open, open, open, open: 
+-   "closedAfterLeaving": true,
+-   "closedAfterLeavingAgain": true,
+-   "extended": "closed, open, open, closed, open, closed",
++   "closedAfterLeaving": false,
++   "closedAfterLeavingAgain": false,
++   "extended": "closed, open, open, open, open, open",
+      Tests  4 failed | 196 skipped (200)
+== firefox-noDeadline-NEVER-open: exit 1
+     × first by the keyboard 60003ms
+Error: Test timed out in 60000ms.
+      Tests  1 failed | 199 skipped (200)
+== firefox-new-side: exit 1
+     × first by a pointer that hovers 5115ms
+     × released 3513ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "staysAtItsEdges": true,
++   "staysAtItsEdges": false,
+      Tests  2 failed | 198 skipped (200)
+== firefox-new-sideDown: exit 1
+     × first by a pointer that hovers 4907ms
+     × released 18988ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "grows": true,
++     "grows": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "grows": true,
++   "grows": false,
+      Tests  2 failed | 198 skipped (200)
+== firefox-new-boxShift: exit 1
+     × first by a pointer that hovers 4939ms
+     × released 3407ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+-   "staysAtItsEdges": true,
++   "staysAtItsEdges": false,
+      Tests  2 failed | 198 skipped (200)
+== firefox-new-icon: exit 1
+     × first by a pointer that hovers 4736ms
+     × released 3295ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  2 failed | 198 skipped (200)
+== firefox-new-other: exit 1
+     × first by a pointer that hovers 4679ms
+     × released 3252ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  2 failed | 198 skipped (200)
+ENGINE firefox DONE
+== webkit-new-DELAY: exit 0
+      Tests  4 passed | 196 skipped (200)
+== webkit-old-DELAY: exit 1
+     × first by a pointer that hovers 8362ms
+AssertionError: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  1 failed | 199 skipped (200)
+== webkit-noAnim-DELAY: exit 1
+     × first by a pointer that hovers 1391ms
+     × first by the keyboard 1243ms
+     × first by touch 2047ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  3 failed | 197 skipped (200)
+== webkit-noFrame-DELAY: exit 0
+      Tests  3 passed | 197 skipped (200)
+== webkit-new-late: exit 0
+      Tests  3 passed | 197 skipped (200)
+== webkit-noExt-late: exit 1
+     × first by a pointer that hovers 5267ms
+     × first by the keyboard 2593ms
+     × first by touch 4777ms
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: 
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      Tests  3 failed | 197 skipped (200)
+== webkit-noExt: exit 0
+      Tests  3 passed | 197 skipped (200)
+== webkit-new-NEVER-open: exit 1
+     × first by a pointer that hovers 18117ms
+     × first by the keyboard 17856ms
+     × first by touch 17722ms
+     × released 17492ms
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: 
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+AssertionError: `extended` at each reading: closed, closed, closed, closed, closed, closed: 
+-   "extended": "closed, open, open, closed, open, closed",
+-   "grows": true,
++   "extended": "closed, closed, closed, closed, closed, closed",
++   "grows": false,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  4 failed | 196 skipped (200)
+== webkit-new-NEVER-closed: exit 1
+     × first by a pointer that hovers 18102ms
+     × first by the keyboard 27051ms
+     × first by touch 17387ms
+     × released 12647ms
+AssertionError: `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+AssertionError: `extended` at each reading: right: closed, open, open; left: open, open, open; down: open, open, open: 
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+-     "grows": true,
++     "grows": false,
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+-     "grows": true,
++     "grows": false,
+AssertionError: `extended` at each reading: closed, open, open, open, open, open: 
+-   "closedAfterLeaving": true,
+-   "closedAfterLeavingAgain": true,
+-   "extended": "closed, open, open, closed, open, closed",
++   "closedAfterLeaving": false,
++   "closedAfterLeavingAgain": false,
++   "extended": "closed, open, open, open, open, open",
+      Tests  4 failed | 196 skipped (200)
+== webkit-noDeadline-NEVER-open: exit 1
+     × first by the keyboard 60004ms
+Error: Test timed out in 60000ms.
+      Tests  1 failed | 199 skipped (200)
+== webkit-new-side: exit 1
+     × first by a pointer that hovers 5090ms
+     × released 4261ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "staysAtItsEdges": true,
++   "staysAtItsEdges": false,
+      Tests  2 failed | 198 skipped (200)
+== webkit-new-sideDown: exit 1
+     × first by a pointer that hovers 4627ms
+     × released 21302ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "grows": true,
++     "grows": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "grows": true,
++   "grows": false,
+      Tests  2 failed | 198 skipped (200)
+== webkit-new-boxShift: exit 1
+     × first by a pointer that hovers 4374ms
+     × released 3600ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "staysAtItsEdges": true,
++     "staysAtItsEdges": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+-   "staysAtItsEdges": true,
++   "staysAtItsEdges": false,
+      Tests  2 failed | 198 skipped (200)
+== webkit-new-icon: exit 1
+     × first by a pointer that hovers 4365ms
+     × released 4299ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "iconDrift": false,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  2 failed | 198 skipped (200)
+== webkit-new-other: exit 1
+     × first by a pointer that hovers 6466ms
+     × released 5872ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+-     "othersStill": true,
++     "othersStill": false,
+AssertionError: `extended` at each reading: closed, open, open, closed, open, closed: 
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+      Tests  2 failed | 198 skipped (200)
+ENGINE webkit DONE
+== webkit-load-old-1: exit 1
+     × first by a pointer that hovers 25680ms
+     × first by the keyboard 20137ms
+     × first by touch 31020ms
+AssertionError: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+AssertionError: 
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
+-     "framesWhileOpening": true,
+-     "grows": true,
++     "framesWhileOpening": false,
++     "grows": false,
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
+AssertionError: 
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+      Tests  3 failed | 197 skipped (200)
+== webkit-load-new-1: exit 0
+      Tests  3 passed | 197 skipped (200)
+== webkit-load-old-2: exit 1
+     × first by the keyboard 20261ms
+     × first by touch 28929ms
+AssertionError: 
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
+-     "grows": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
++     "grows": false,
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
+-     "grows": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
++     "grows": false,
+AssertionError: 
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+      Tests  2 failed | 1 passed | 197 skipped (200)
+== webkit-load-new-2: exit 0
+      Tests  3 passed | 197 skipped (200)
+== webkit-load-old-3: exit 1
+     × first by a pointer that hovers 18890ms
+     × first by the keyboard 18059ms
+     × first by touch 26707ms
+AssertionError: 
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+-     "grows": true,
++     "grows": false,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+AssertionError: 
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
+-     "grows": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
++     "grows": false,
+AssertionError: 
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+-     "closesAgain": true,
++     "closesAgain": false,
+      Tests  3 failed | 197 skipped (200)
+== webkit-load-new-3: exit 0
+      Tests  3 passed | 197 skipped (200)
+EVERYTHING DONE
+
+====== 4. noFrame in WebKit under the same load
+== webkit-load-noFrame-1: exit 1
+     × first by the keyboard 23581ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      Tests  1 failed | 2 passed | 197 skipped (200)
+== webkit-load-noFrame-2: exit 1
+     × first by the keyboard 24838ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      Tests  1 failed | 2 passed | 197 skipped (200)
+== webkit-load-noFrame-3: exit 1
+     × first by the keyboard 25705ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      Tests  1 failed | 2 passed | 197 skipped (200)
+NOFRAME DONE
+
+====== 5. MUT=iconPasses, the icon that moves and returns: WebKit under the load, then WebKit and Firefox without it. The filter also matched three rows of other describes: "mx-dialog … by touch" failed in one run under the load and isn't this unit's.
+== webkit-load-new-iconPasses-1: exit 1
+     × first by the keyboard 34809ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  1 failed | 4 passed | 195 skipped (200)
+== webkit-load-new-iconPasses-2: exit 1
+     × first by the keyboard 32282ms
+     × first by touch 24754ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  2 failed | 3 passed | 195 skipped (200)
+== webkit-load-new-iconPasses-3: exit 1
+     × should open the mx-dialog by Show, close it by each of its buttons and open it again, by touch 15299ms
+     × first by the keyboard 35868ms
+Error: expect.poll() function didn't resolve in time.
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  2 failed | 3 passed | 195 skipped (200)
+== webkit-new-iconPasses: exit 1
+     × first by the keyboard 7141ms
+     × first by touch 7446ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  2 failed | 3 passed | 195 skipped (200)
+== firefox-new-iconPasses: exit 1
+     × first by the keyboard 5599ms
+     × first by touch 4549ms
+AssertionError: `extended` at each reading: right: closed, open, closed; left: closed, open, closed; down: closed, open, closed: 
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+-     "iconDrift": true,
++     "iconDrift": false,
+      Tests  2 failed | 3 passed | 195 skipped (200)
+PASSES DONE

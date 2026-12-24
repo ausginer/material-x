@@ -1,0 +1,22 @@
+// #984, property 1's witness. Copy to a .mjs file, and in
+// packages/vite-custom-element-assets run
+//   NODE_OPTIONS=--import=<file>.mjs aube exec just test tests/includes.node.test.ts -t "an include on the dev server"
+// It needs the packages' builds: `aube exec just _package-builds` at the root.
+// Delays by 1 s each asynchronous `stat`, `lstat` and `readdir` under a test's
+// `lib` directory, which only the scan of the dev server's watcher makes.
+import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+const slow = (path) => /gen-includes-[^/]*\/case-\d+\/lib(\/|$)/u.test(String(path));
+for (const name of ['stat', 'lstat', 'readdir']) {
+  const callback = fs[name];
+  fs[name] = Object.assign((path, ...rest) => {
+    if (slow(path)) setTimeout(() => callback(path, ...rest), 1000);
+    else callback(path, ...rest);
+  }, callback);
+  const promise = fs.promises[name];
+  fs.promises[name] = async (path, ...rest) => {
+    if (slow(path)) await new Promise((resolve) => { setTimeout(resolve, 1000); });
+    return await promise(path, ...rest);
+  };
+}
+syncBuiltinESMExports();

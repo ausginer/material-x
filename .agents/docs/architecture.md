@@ -27,10 +27,21 @@ The workspace also contains build-time packages: the private `@ydinjs/vite-trait
 │   │   └── tests/                    # browser, spec, visual, and Node tests
 │   ├── vite-traits-plugin/           # @ydinjs/vite-traits-plugin
 │   └── vite-custom-element-assets/   # private Vite asset transforms
-├── .scripts/                         # shared build and development tooling
+├── .scripts/                         # the commands called by their path, with their tests
+│   ├── build/                        # Vite and tsdown configuration, package files, CSS tools
+│   ├── checks/                       # what CI and the `just` recipes check or measure
+│   ├── coordinator/                  # the code of `coordinator.sh`
+│   ├── dev/                          # tools for a developer's machine
+│   ├── docs/                         # the documentation site and Storybook
+│   ├── m3-spec/                      # the Material 3 spec copy's tools
+│   ├── records/                      # the code of `entry.sh`, `next-id.sh` and `finding.sh`
+│   ├── shared/                       # modules that more than one folder uses
+│   └── vitest/                       # the test configuration and what it loads
 ├── nx.json                           # workspace task orchestration
 └── package.json                      # workspaces, installed with aube
 ```
+
+**The root of `.scripts/` holds only commands, each a script that somebody or an instruction calls by its path.** A command's shell file stays there and its code is in a folder. Every other script goes in the folder of its purpose, with its tests and their fixtures. A module that only the tests of several folders use goes in `vitest/` ([`repo:RD-224`](../../.plan/decisions/RD-224.md)).
 
 ## Core runtime: `@ydinjs/core`
 

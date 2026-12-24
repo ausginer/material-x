@@ -1,0 +1,201 @@
+# Read 2026-12-23 by the reviewer in slot m at 87f4f16dc, one engine at a time, in Playwright's Chromium, Firefox and WebKit.
+# In packages/material-x: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <files>. Each mutation ran in a clean tree and was restored.
+# After each "==": the engine, the run's name and the files that the mutation changed. Vitest's own lines are reduced to its totals and the failed rows.
+# base: the affected files, unmutated. probe-head: ../probes/feature-proof.browser.test.ts.txt. probe-nopos: the probe without position: relative.
+# P1-noshadow: no box-shadow on the container. P1-main: src/toolbar of 55f1570bb. P2-pseudo: the same, with content: "" on the container's two pseudo-elements.
+# P3-nocontent: no content in the sheets of the FAB, the elevated button, the chips, the interactive cards and the interactive list items, all at once.
+# P4-nopos: no position: relative. P4-nopos-blockrow: the same, with floating-toolbar.spec.browser.test.ts of ca1315a19, whose row has a block container.
+# Q: the red channel under the middle of the container on white, 1, 3, 5, 7, 9, 12, 15, 18 and 21px below its edge. 255 is no shadow.
+
+######## Chromium, whole
+== chromium base:
+exit 0
+      Tests  921 passed (921)
+ Test Files  10 passed (10)
+== chromium probe-head: ?? tests/review-probe.browser.test.ts
+exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+ENGINE chromium
+Q block container, next block white: 168 190 216 234 241 247 252 254 255
+Q documented rule vertical: 255 255 255 255 255 255 255 255 255
+Q documented rule: 255 255 255 255 255 255 255 255 255
+Q flex column, next item white: 168 190 216 234 241 247 252 254 255
+Q grid, next item white: 168 190 216 234 241 247 252 254 255
+Q plain: 168 190 216 234 241 247 252 254 255
+Q vertical: 171 195 219 236 242 248 252 254 255
+Q vibrant: 168 190 216 234 241 247 252 254 255
+== chromium probe-nopos:  M src/toolbar/styles/floating/main.styles.css ?? tests/review-probe.browser.test.ts
+exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+ENGINE chromium
+Q block container, next block white: 168 190 216 234 241 247 252 254 255
+Q documented rule vertical: 255 255 255 255 255 255 255 255 255
+Q documented rule: 255 255 255 255 255 255 255 255 255
+Q flex column, next item white: 255 255 255 255 255 255 255 255 255
+Q grid, next item white: 255 255 255 255 255 255 255 255 255
+Q plain: 168 190 216 234 241 247 252 254 255
+Q vertical: 171 195 219 236 242 248 252 254 255
+Q vibrant: 168 190 216 234 241 247 252 254 255
+== chromium P1-noshadow:  M src/toolbar/styles/floating/main.styles.css
+exit 1
+      Tests  2 failed | 57 passed (59)
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (horizontal)
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (vertical)
+ Test Files  1 failed (1)
+== chromium P1-main:  M src/toolbar/floating-toolbar.tpl.html  M src/toolbar/floating-toolbar.ts  M src/toolbar/styles/floating/main.css.ts  M src/toolbar/styles/floating/main.styles.css  M src/toolbar/styles/floating/tokens.ts
+exit 1
+      Tests  2 failed | 57 passed (59)
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (horizontal)
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:190 > mx-floating-toolbar container > should draw the set's container elevation (vertical)
+ Test Files  1 failed (1)
+== chromium P2-pseudo:  M src/toolbar/floating-toolbar.tpl.html  M src/toolbar/floating-toolbar.ts  M src/toolbar/styles/floating/main.css.ts  M src/toolbar/styles/floating/main.styles.css  M src/toolbar/styles/floating/tokens.ts
+exit 1
+      Tests  1 failed | 58 passed (59)
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:205 > mx-floating-toolbar container > should draw no layer of its elevation with the documentation's rule for a toolbar without a shadow
+ Test Files  1 failed (1)
+== chromium P3-nocontent:  M src/button/styles/elevated/main.styles.css  M src/card/styles/interactive/main.styles.css  M src/chip/styles/main.styles.css  M src/fab/styles/default/main.styles.css  M src/list/styles/item/interactive-box.styles.css
+exit 1
+      Tests  32 failed | 513 passed (545)
+ FAIL  tests/card/interactive-card.spec.browser.test.ts:252 > mx-button-card elevated box (IC-2) > should draw mx-card's shadow
+ FAIL  tests/card/interactive-card.spec.browser.test.ts:252 > mx-button-card filled box (IC-2) > should draw mx-card's shadow
+ FAIL  tests/card/interactive-card.spec.browser.test.ts:252 > mx-button-card outlined box (IC-2) > should draw mx-card's shadow
+ FAIL  tests/card/interactive-card.spec.browser.test.ts:252 > mx-link-card elevated box (IC-2) > should draw mx-card's shadow
+ FAIL  tests/card/interactive-card.spec.browser.test.ts:252 > mx-link-card filled box (IC-2) > should draw mx-card's shadow
+ FAIL  tests/card/interactive-card.spec.browser.test.ts:252 > mx-link-card outlined box (IC-2) > should draw mx-card's shadow
+ FAIL  tests/chip/chip.spec.browser.test.ts:435 > mx-assist-chip elevated container (C1) > should draw the container elevation's shadow
+ FAIL  tests/chip/chip.spec.browser.test.ts:435 > mx-filter-chip elevated container (C1) > should draw the container elevation's shadow
+ FAIL  tests/chip/chip.spec.browser.test.ts:435 > mx-suggestion-chip elevated container (C1) > should draw the container elevation's shadow
+ FAIL  tests/core/elevation.spec.browser.test.ts:118 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+ FAIL  tests/core/elevation.spec.browser.test.ts:245 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-button-item)
+ FAIL  tests/core/elevation.spec.browser.test.ts:245 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-link-item)
+ FAIL  tests/core/elevation.spec.browser.test.ts:38 > mx-button elevation layers > should draw the three elevation layers of its resting level
+ FAIL  tests/core/elevation.spec.browser.test.ts:59 > mx-button elevation layers > should draw its layers in its own shadow colour, after the elevation stylesheet
+ FAIL  tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+ FAIL  tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+ FAIL  tests/fab/fab.spec.browser.test.ts:150 > mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:150 > mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:150 > mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:183 > mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:183 > mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:183 > mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+ FAIL  tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:382 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's container elevation, at rest and hovered
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:404 > mx-floating-toolbar FAB's colors and elevation > should draw the FAB set's medium container elevation for a medium FAB
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:420 > mx-floating-toolbar FAB's colors and elevation > should draw a FAB with color=primary in its own colors, at the FAB set's elevation
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:445 > mx-floating-toolbar FAB's colors and elevation > should leave a FAB outside a toolbar its own colors and elevation
+ Test Files  5 failed | 1 passed (6)
+== chromium P4-nopos:  M src/toolbar/styles/floating/main.styles.css
+exit 1
+      Tests  1 failed | 58 passed (59)
+ FAIL  tests/toolbar/floating-toolbar.spec.browser.test.ts:220 > mx-floating-toolbar container > should be over the item that follows the toolbar in a page's flex container
+ Test Files  1 failed (1)
+== chromium P4-nopos-blockrow:  M src/toolbar/styles/floating/main.styles.css  M tests/toolbar/floating-toolbar.spec.browser.test.ts
+exit 0
+      Tests  59 passed (59)
+ Test Files  1 passed (1)
+== end:
+
+######## Firefox: the probe, and each run's totals. Each mutation fails the same rows as in Chromium, compared line by line.
+== firefox probe-head: ?? tests/review-probe.browser.test.ts
+exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+ENGINE firefox
+Q block container, next block white: 165 187 212 230 239 246 251 253 254
+Q documented rule vertical: 255 255 255 255 255 255 255 255 255
+Q documented rule: 255 255 255 255 255 255 255 255 255
+Q flex column, next item white: 165 187 212 230 239 246 251 253 254
+Q grid, next item white: 165 187 212 230 239 246 251 253 254
+Q plain: 165 187 212 230 239 246 251 253 254
+Q vertical: 167 188 214 231 240 247 251 253 254
+Q vibrant: 165 187 212 230 239 246 251 253 254
+== firefox probe-nopos:  M src/toolbar/styles/floating/main.styles.css ?? tests/review-probe.browser.test.ts
+exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+ENGINE firefox
+Q block container, next block white: 165 187 212 230 239 246 251 253 254
+Q documented rule vertical: 255 255 255 255 255 255 255 255 255
+Q documented rule: 255 255 255 255 255 255 255 255 255
+Q flex column, next item white: 255 255 255 255 255 255 255 255 255
+Q grid, next item white: 255 255 255 255 255 255 255 255 255
+Q plain: 165 187 212 230 239 246 251 253 254
+Q vertical: 167 188 214 231 240 247 251 253 254
+Q vibrant: 165 187 212 230 239 246 251 253 254
+
+== firefox probe-head: ?? tests/review-probe.browser.test.ts
+      Tests  2 passed (2)
+== firefox probe-nopos:  M src/toolbar/styles/floating/main.styles.css ?? tests/review-probe.browser.test.ts
+      Tests  2 passed (2)
+== firefox P1-noshadow:  M src/toolbar/styles/floating/main.styles.css
+      Tests  2 failed | 57 passed (59)
+== firefox P1-main:  M src/toolbar/floating-toolbar.tpl.html  M src/toolbar/floating-toolbar.ts  M src/toolbar/styles/floating/main.css.ts  M src/toolbar/styles/floating/main.styles.css  M src/toolbar/styles/floating/tokens.ts
+      Tests  2 failed | 57 passed (59)
+== firefox P2-pseudo:  M src/toolbar/floating-toolbar.tpl.html  M src/toolbar/floating-toolbar.ts  M src/toolbar/styles/floating/main.css.ts  M src/toolbar/styles/floating/main.styles.css  M src/toolbar/styles/floating/tokens.ts
+      Tests  1 failed | 58 passed (59)
+== firefox P3-nocontent:  M src/button/styles/elevated/main.styles.css  M src/card/styles/interactive/main.styles.css  M src/chip/styles/main.styles.css  M src/fab/styles/default/main.styles.css  M src/list/styles/item/interactive-box.styles.css
+      Tests  32 failed | 513 passed (545)
+== firefox P4-nopos:  M src/toolbar/styles/floating/main.styles.css
+      Tests  1 failed | 58 passed (59)
+== firefox P4-nopos-blockrow:  M src/toolbar/styles/floating/main.styles.css  M tests/toolbar/floating-toolbar.spec.browser.test.ts
+      Tests  59 passed (59)
+== end:
+
+######## WebKit: the probe, and each run's totals. Each mutation fails the same rows as in Chromium, compared line by line.
+== webkit probe-head: ?? tests/review-probe.browser.test.ts
+exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+ENGINE webkit
+Q block container, next block white: 168 188 213 230 241 247 251 254 255
+Q documented rule vertical: 255 255 255 255 255 255 255 255 255
+Q documented rule: 255 255 255 255 255 255 255 255 255
+Q flex column, next item white: 168 188 213 230 241 247 251 254 255
+Q grid, next item white: 168 188 213 230 241 247 251 254 255
+Q plain: 168 188 213 230 241 247 251 254 255
+Q vertical: 170 192 216 234 242 248 252 254 255
+Q vibrant: 168 188 213 230 241 247 251 254 255
+== webkit probe-nopos:  M src/toolbar/styles/floating/main.styles.css ?? tests/review-probe.browser.test.ts
+exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+ENGINE webkit
+Q block container, next block white: 168 188 213 230 241 247 251 254 255
+Q documented rule vertical: 255 255 255 255 255 255 255 255 255
+Q documented rule: 255 255 255 255 255 255 255 255 255
+Q flex column, next item white: 255 255 255 255 255 255 255 255 255
+Q grid, next item white: 255 255 255 255 255 255 255 255 255
+Q plain: 168 188 213 230 241 247 251 254 255
+Q vertical: 170 192 216 234 242 248 252 254 255
+Q vibrant: 168 188 213 230 241 247 251 254 255
+
+== webkit probe-head: ?? tests/review-probe.browser.test.ts
+      Tests  2 passed (2)
+== webkit probe-nopos:  M src/toolbar/styles/floating/main.styles.css ?? tests/review-probe.browser.test.ts
+      Tests  2 passed (2)
+== webkit P1-noshadow:  M src/toolbar/styles/floating/main.styles.css
+      Tests  2 failed | 57 passed (59)
+== webkit P1-main:  M src/toolbar/floating-toolbar.tpl.html  M src/toolbar/floating-toolbar.ts  M src/toolbar/styles/floating/main.css.ts  M src/toolbar/styles/floating/main.styles.css  M src/toolbar/styles/floating/tokens.ts
+      Tests  2 failed | 57 passed (59)
+== webkit P2-pseudo:  M src/toolbar/floating-toolbar.tpl.html  M src/toolbar/floating-toolbar.ts  M src/toolbar/styles/floating/main.css.ts  M src/toolbar/styles/floating/main.styles.css  M src/toolbar/styles/floating/tokens.ts
+      Tests  1 failed | 58 passed (59)
+== webkit P3-nocontent:  M src/button/styles/elevated/main.styles.css  M src/card/styles/interactive/main.styles.css  M src/chip/styles/main.styles.css  M src/fab/styles/default/main.styles.css  M src/list/styles/item/interactive-box.styles.css
+      Tests  32 failed | 493 passed | 20 skipped (545)
+== webkit P4-nopos:  M src/toolbar/styles/floating/main.styles.css
+      Tests  1 failed | 58 passed (59)
+== webkit P4-nopos-blockrow:  M src/toolbar/styles/floating/main.styles.css  M tests/toolbar/floating-toolbar.spec.browser.test.ts
+      Tests  59 passed (59)
+== end:
+
+######## The images of #985 (d82f949db) against those at 87f4f16dc, read with pngjs
+standard 316x96 316x96 changed 4998 lighter 0 bbox 6 15 244 95 min red of last 3 rows old 255 255 255 new 249 250 252 first row new 255
+vibrant 316x96 316x96 changed 4998 lighter 0 bbox 6 15 244 95 min red of last 3 rows old 255 255 255 new 249 250 252 first row new 255
+vertical 96x316 96x316 changed 5200 lighter 0 bbox 6 15 89 247 min red of last 3 rows old 255 255 255 new 255 255 255 first row new 255
+rtl 316x96 316x96 changed 4998 lighter 0 bbox 71 15 309 95 min red of last 3 rows old 255 255 255 new 249 250 252 first row new 255
