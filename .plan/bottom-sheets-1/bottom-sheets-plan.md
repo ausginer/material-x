@@ -137,6 +137,7 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 | B17 | **The order above the page,** per variant. A modal dialog, a manual popover and an `mx-snackbar`, each opened over the open sheet and overlapping it: at a fixed time of the closing, the overlap shows the thing above, and not the sheet or its scrim. The same for a dialog opened during closing. | Browser rows that read the overlap's pixels: the closing sheet takes no press, so `elementFromPoint` finds the thing above in any case. |
 | B18 | **Interrupted.** The method that opened the sheet, called during closing, continues from the drawn place, and with the manual popover of B17 still open, puts the sheet over it. The other method opens at once. A sheet removed while it closes, and connected again, is closed with no box, has fired `close` once, and opens as before. A sheet that `moveBefore()` moves is open, with no event, when the browser keeps the layer of a plain element shown through the same move, and closed with one `close` when it doesn't. The row is skipped where the browser has no `moveBefore()`. | Browser rows. |
 | B19 | **A long text from the keyboard.** The sheet has `handle` and one slotted text, taller than the sheet, in which nothing takes focus. Tab from the handle focuses the content's scroller, and End scrolls it to its end. With `tabindex="0"` on the text, the opening focuses the text, and End scrolls the content to its end. | Browser rows with real input. The first does the same with a plain scrolling `<div>` of the page that holds such a text, and is skipped where Tab doesn't stop at that one. It fails with the slot as the scroller. The second runs everywhere. |
+| B20 | **The window's present width.** The sheet's width and top margin are those of the window that it is drawn in, whatever the window was before. With no other sheet in the page: a sheet is drawn in an 800px window and removed, the window becomes 412px wide, and a new sheet is 412px wide with 72px above it, expanded. A sheet is drawn in a 412px window and removed, the window becomes 800px wide, and the same sheet, connected again, is 640px wide with 56px above it. In a 640px window the sheet is 640px wide with 72px above it, and in a 641px window 529px with 56px. | Spec rows, per variant for the first two. The first two fail on a media query of the window's width in the sheet's styles, in the engines that keep its old result. |
 
 **Witnesses for the implementer's report, drafted:**
 
@@ -160,6 +161,7 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 - `initial` ignored: B11's row fails;
 - the content before the handle in the template: B5's Tab row fails;
 - the slot as the scroller: B19's first row fails where it runs;
+- the wide window's margins in `@media (width > 640px)`: B20's row on the new sheet fails in WebKit, and its row on the sheet connected again in Firefox, which run that file only;
 - the forced-colors edge on the focused dialog too: B15 fails;
 - the behavior's `settle` treating Escape as a release: B12's Escape row fails;
 - the release's speed left at 0: B12's fast rows fail;
@@ -185,7 +187,7 @@ and calls `showModal()` from its share button's `click`, or `show()` for a sheet
 | Layer | File | What |
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The sheet's package registered from its `styles/tokens.ts` |
-| spec | `tests/bottom-sheet/bottom-sheet.spec.browser.test.ts` | B1, B2's sizes, B4, B8's backdrop, B15 |
+| spec | `tests/bottom-sheet/bottom-sheet.spec.browser.test.ts` | B1, B2's sizes, B4, B8's backdrop, B15, B20 |
 | browser | `tests/bottom-sheet/bottom-sheet.browser.test.ts`, `bottom-sheet-drag.browser.test.ts`, `bottom-sheet-motion.browser.test.ts` | B2's wheel, B3, B5 to B14, B16 to B19 |
 | visual | `tests/bottom-sheet/bottom-sheet.visual.browser.test.ts` | V1 to V6 |
 | suites that list elements | `tests/axe.browser.test.ts` (both variants, open), `hidden.browser.test.ts`, `reduced-motion.browser.test.ts`, `traits-baseline.browser.test.ts`, `press-target`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The element, as each suite lists the others |
@@ -232,7 +234,7 @@ After P1's checkpoint and the amendments, the branch merges `main` with #900's u
 3. **The element.**
    - `src/bottom-sheet/`: `bottom-sheet.ts`, `bottom-sheet.tpl.html`, `styles/` (`tokens.ts`, `main.styles.css`), and `hooks/`, from P1's code, as [the review's rules](#what-the-owners-review-changes-here) have it, with the drag as a behavior on `draggable` as [the probe](probes/draggable-sheet/bottom-sheet.ts) writes it. Where the probe reads `performance.now()`, the behavior reads `Drag.timeStamp`. The behavior's `start` draws the first position, because the sample that activates reaches `start` and not `move`. The controller is made in the constructor and never destroyed, so its listener on the handle is one that `CONTRIBUTING.md` _Component listeners_ allows. A close cancels a drag through the controller. The dialog is in the layer (`RD-197` property 2), and P1's `popover` on the dialog and its return of focus go.
    - `files.json`, `package.json`'s exports through the usual build, and `react.ts`. `package.json`'s `peerDependenciesMeta` stops marking `@ydinjs/drag` optional (property 14). `sortable-list`'s JSDoc and `list.mdx`, which call it an optional peer, say that it is a peer dependency, and `tests/package-entries.node.test.ts` reaches `@ydinjs/drag` from `bottom-sheet/bottom-sheet` as from `list/sortable-list`.
-   - The rows B1 to B19, and the suites that list elements.
+   - The rows B1 to B20, and the suites that list elements.
 4. **What shows it:** the documentation pages, the site's page with its rows, and the visual rows. Then the report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head. Once the pull request has its number, the status sentences of `RD-197`, of `DRD-83`, of `RD-159`'s amendments of 2026-12-22 and 2026-12-23 for this element, and of `RD-172`'s amendment of 2026-12-23.
 
 How the template places the handle and the content, how the behavior is written within `RD-197` property 10, and whether the sheet shares `mx-dialog`'s scrim literal are the implementer's.
@@ -334,29 +336,64 @@ The implementer asked for two rulings at `c6e8cfff6`.
 
 **1. B2's wheel row is skipped in Firefox: accepted.** Playwright's wheel can't show the property there, with or without `overscroll-behavior` ([probe](../dialog-1/probes/overscroll.ts), [output](../dialog-1/checks/overscroll.txt)). It is the limit of an instrument (`repo:RD-12` property 5), and `mx-dialog`'s row has the same condition. The row on the computed `overscroll-behavior` holds the mechanism in every engine. The stopping boundary now lists the condition. Before, its first item ended at _"a touch row where the driver gives no touch"_.
 
-**2. The window's width: work in progress, not ready to merge.** The session stopped here for a restart of the container. The [probe](probes/window-width.ts) and its [output](checks/window-width.txt) are complete in the three engines:
+**2. The window's width: the sheet changes,** as `RD-197`'s amendment of 2026-12-24 says. Its property 11 has the rule, and B20 its row. The [probe](probes/window-width.ts) and its [output](checks/window-width.txt) read, in the three engines:
 
 - **WebKit** draws a new element, and one connected again, by the `@media` result from before the window crossed 640px, when none was connected at that moment. A new sheet in a window that went from 800px to 412px is 300px wide. A change of 1px corrects it.
 - **Firefox does the same to an element that is connected again,** and not to a new one. The implementer's report names WebKit alone.
 - **Chromium** is right in every case.
 - **Three forms without that `@media` in the shadow tree are right in every case in the three engines:** the margins from `100vw` with a step at 640px, a document sheet's property with a style query, and a size container query on the layer.
 
-**The ruling that the readings point to,** still to be written into `RD-197` property 11 with its witness here:
+**The approach: the margins from `100vw`.** It changes the sheet's own styles alone. The document sheet would put a rule of one component into every page's document. The container query needs a layer as wide as the window, and the layer of `repo:RD-159` property 6 has no size, so that it takes no press. [The patch](probes/window-width.patch.txt) has the approach and two rows per variant. It is a trial, and not a required text, and it applies to the branch at `08169891e`. Its comment in the styles names #661, and the comment of the element names [WebKit bug 328087](https://bugs.webkit.org/show_bug.cgi?id=328087) instead. The implementer's report says that the code has no workaround, and changes with it.
 
-- **The sheet needs a change.** Its width and margins are those of the window that it is connected in, in every engine. The form recommended is the one from `100vw`, because it changes the sheet's own styles alone. [The patch](probes/window-width.patch.txt) has it and two rows per variant. It is a trial, and not a required text.
-- **No finding of the project's own.** At `c6e8cfff6` the sheet has the package's one `@media` on the window's size, and it isn't on `main`.
-- **No new report to WebKit.** It is [WebKit bug 328087](https://bugs.webkit.org/show_bug.cgi?id=328087), of 2026-10-19, open on 2026-12-24 with an unmerged repair ([pull request 77596](https://github.com/WebKit/WebKit/pull/77596)). That repair's text names accessibility settings too, so it bears on #661, whose report the owner hasn't written. #661's body should name the bug. For Firefox, one search found no report.
+**The patch's readings,** one engine at a time:
 
-**The patch's readings,** on the sheet's spec file, one engine at a time:
-
-| Styles | WebKit | Firefox | Chromium |
+| What ran | WebKit | Firefox | Chromium |
 | --- | --- | --- | --- |
-| `c6e8cfff6`'s, with the patch's rows | 3 of the 4 rows fail on their values | 2 of the 4 fail, the sheet connected again | 1 fails after 76 s. Its cause isn't read, and the summary kept shows no wrong value |
-| the patch's | the file passes: 27 rows, 2 skipped | not read | not read |
+| The spec file with the patch's rows, on `c6e8cfff6`'s styles | 3 of the 4 rows fail on their values | 2 of the 4 fail, the sheet connected again | passes |
+| The spec file with the patch | passes | passes | passes |
+| The sheet's four files and `useDialogLayer`'s, with the patch | 194 pass, 13 skipped | 202 pass, 5 skipped | 207 pass |
+| The sheet with the patch at 639, 640, 641, 700 and 752px | 639, 640, 529, 588 and 640px wide, with 72px above it up to 640px and 56px from 641px | the same | the same |
 
-**One run is unexplained.** With the patch, the sheet's four files and `useDialogLayer`'s in WebKit ended with 61 of 149 rows reported and one failure: B3's _should be false after a removal, with no change_, which read no `close`. Its transcript is lost. Whether the patch, the load of the machine or something else causes it isn't known.
+An earlier run in Chromium on `c6e8cfff6`'s styles had one failure after 76 s, with no wrong value in its summary. It didn't come back: the same file passes there in 28 s.
 
-**Left:** those five files with the patch in the three engines, the failure above first, and against `c6e8cfff6`'s styles if it comes back; the entry's size; then the amendment of `RD-197`, B1's or B2's row and witness, and the text for #661.
+**Size,** Brotli bytes: `bottom-sheet/bottom-sheet` is 6292 with the patch and 6275 without it, of 6400. `complete` is 58270 and 58302.
+
+**A limit, accepted:** where the page's root has `overflow-y: scroll` and the browser draws a classic scrollbar, Chromium's `100vw` leaves the scrollbar out, and a media query doesn't. In a 650px window it is 635px there, so the sheet takes the wide window's margins up to a scrollbar's width later. Firefox and WebKit read 650px, and so does Chromium when the root's `overflow` is `visible`.
+
+**B3's failure in WebKit: the row fails when its page doesn't run for more than a second, with either styles.** Once, with the patch, the row _should be false after a removal, with no change_ read no `close`, in a run that ended with 61 of 149 rows reported. The browser fires `close` in a task after the removal. The row polls for it, and Vitest's poll ends after 1000ms with no last look. When the page doesn't run between the first look and that task for longer than that, the row fails and `close` follows at once. Readings ([probe](probes/removal-stall.browser.test.ts.txt), [output](checks/removal-stall.txt)):
+
+- a stall of 1200ms after the first look fails the row 5 times of 5, with the failure's message, and `close` has fired after it. A stall of 500ms fails it 0 times of 5. **Both hold on `c6e8cfff6`'s styles too, so the patch isn't the cause;**
+- with WebKit's processes stopped from outside for 1.5 s at a time, the row fails with `close` 1ms after the poll's end;
+- `close` is late and never lost: 900 removals each fired it, at most 126ms after the removal, on one CPU beside the other files. The five files pass in WebKit in 9 runs of 9, on one CPU too.
+
+**That this happened in that run is inferred,** because its transcript is lost. The readings give the same message and no other way to it, and a run that didn't get to its end fits a machine that had stopped serving it. What stopped the page isn't known. **No row changes for it:** each row that polls has the same limit.
+
+**No finding of the project's own.** At `c6e8cfff6` the sheet has the package's one `@media` on the window's size, and it isn't on `main`.
+
+**No report to WebKit, for the width or for #661.** Both are WebKit bug 328087, of 2026-10-19, which is open on 2026-12-24 with an unmerged repair ([pull request 77596](https://github.com/WebKit/WebKit/pull/77596)):
+
+- WebKit keeps a style resolver that shadow roots with the same sheets share, after the last of them has left the document. `DocumentScope::collectResolverScopes` doesn't visit it, so its media results stay as they were.
+- That function serves the changes of the window's size, of the accessibility settings, with reduced motion among them, and of the appearance. In WebKit's `main` at `6f916b1e5` it has the defect, and the repair adds the shared resolvers to it. The bug's title names the window's size alone, and the repair's text names the three.
+- [The reading for #655](../webkit-reduced-motion-1/webkit-reduced-motion-report.md) names the same map and the same function as #661's cause.
+- **Not read:** a build of WebKit with the repair.
+
+**#661's title and body become:**
+
+> WebKit keeps a stale reduced-motion result in a new shadow root: remove the workaround once WebKit's own bug is repaired
+>
+> In WebKit, an element that joins the page after the user changed the reduced-motion setting can keep the old result, and material-x works around it. WebKit already has the defect as [bug 328087](https://bugs.webkit.org/show_bug.cgi?id=328087), reported for the window's size, and the repair proposed there covers this setting too, so no report of ours is needed. What remains is to remove the workaround once each Safari version that material-x supports has the repair. Size: small.
+>
+> Record: #655 and its reading in `.plan/webkit-reduced-motion-1/webkit-reduced-motion-report.md`, on `main`; the bug, in `.plan/bottom-sheets-1/bottom-sheets-plan.md` on `material-x/bottom-sheets-1` (#682), not yet on `main`.
+>
+> — COORDINATOR
+
+**A comment for the bug, if the owner wants to send one.** Nothing waits for it. It would keep the accessibility settings in the repair's scope:
+
+> The same happens with `prefers-reduced-motion`: a shadow root added after the setting changed matches `@media (prefers-reduced-motion: reduce)` against the old value, when no connected root used the same style sheets at the change. I read it in Playwright's WebKit build, with the setting emulated, and not in Safari. A page that shows it: https://github.com/ausginer/material-x/blob/main/.plan/webkit-reduced-motion-1/webkit-bug-page.html. A test for this setting beside the one for the viewport would cover it.
+
+**For Firefox,** two searches of its bug tracker found no report. With this form the sheet doesn't show the defect. Whether to report it is the owner's choice, and nothing waits for it.
+
+Until this section was finished, the text said that the ruling was still to be written, that B3's failure had no explanation, and that Firefox and Chromium weren't read with the patch. B20 and its witness didn't exist.
 
 ### What the plan said before 2026-12-23
 
