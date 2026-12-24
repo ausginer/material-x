@@ -12,7 +12,7 @@ import { readContentEntries } from '../../src/components/content.ts';
 import '../support/require-build.ts';
 import { byTag, plainText, readPage } from '../support/home.ts';
 import { DIST, listPages } from '../support/site.ts';
-import { attribute } from '../support/spec.ts';
+import { attribute, FIXTURE_DIST } from '../support/spec.ts';
 
 const ROOT = 'https://ausginer.github.io/material-x/';
 const NOTICE =
@@ -29,8 +29,8 @@ type Preview = Readonly<{
   data: Readonly<Record<string, readonly string[]>>;
 }>;
 
-async function readPreview(path: string): Promise<Preview> {
-  const page = await readPage(path);
+async function readPreview(path: string, dist?: string): Promise<Preview> {
+  const page = await readPage(path, dist);
   const items = byTag(page, 'meta').flatMap((element) => {
     const name = attribute(element, 'property') ?? attribute(element, 'name');
 
@@ -161,6 +161,19 @@ describe('SD3: where a description comes from', () => {
       );
       expect(data['description']?.[0]?.endsWith(NOTICE), path).toBe(true);
     }
+  });
+
+  // No page of the copy opens with a sentence that has marks, so the page of
+  // the fixture copy does.
+  it('should be the text of a sentence with Markdown, with a full stop', async () => {
+    const { data } = await readPreview(
+      'spec/components/fixture/',
+      FIXTURE_DIST,
+    );
+
+    expect(data['description']).toEqual([
+      `The fixture opens with marks, code, a link, an escaped * and a break. ${NOTICE}`,
+    ]);
   });
 
   it('should have no Markdown', () => {
