@@ -900,7 +900,11 @@ describe("FN11: the display text's letters", () => {
         for (const path of paths) {
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
           await withPage(path, { width }, async (page) => {
-            await waitForFonts(page);
+            // A drawn frame has the page's style sheets. The load event waits
+            // for the images of other origins, which don't come here.
+            await page.waitForFunction(
+              () => window.__fontFrames!.at(-1)?.isDrawn,
+            );
 
             const letters = await page.locator(selector).evaluateAll(
               (elements, part) =>
