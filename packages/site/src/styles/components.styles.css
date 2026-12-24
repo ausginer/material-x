@@ -410,6 +410,11 @@
  */
 .entry-row .variant-instance > * {
   inline-size: 160px;
+  /*
+   * A closed FAB's size. The block size of a vertical element is its width, and
+   * Chromium keeps the width that it computed before the FAB arrived (#1088).
+   */
+  min-block-size: 56px;
   text-align: start;
 }
 

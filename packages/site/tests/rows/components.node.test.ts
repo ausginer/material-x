@@ -4194,6 +4194,88 @@ describe('#853: the extended FAB opens to the right, to the left and down', () =
       await page.context().close();
     }
   }, 120_000);
+
+  it('should draw each FAB whole in its instance, and give it the pointer at its center, when the page is laid out before the content of the vertical one arrives (#1088)', async () => {
+    const rest = Promise.withResolvers<null>();
+    const parts = await serveSite(DIST, undefined, {
+      splitPage: (html) =>
+        [...html.matchAll(/<[^<>]*writing-mode: vertical-rl[^<>]*>/gu)].map(
+          ({ index, 0: tag }) => index + tag.length,
+        ),
+      pause: async (part) => {
+        if (part === 0) {
+          await rest.promise;
+        }
+      },
+    });
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+
+    try {
+      await page.goto(`${parts.url}components/extended-fab/#variants`, {
+        waitUntil: 'commit',
+      });
+      await page.waitForSelector('[style*="vertical-rl"]', {
+        state: 'attached',
+      });
+
+      // Reading the box makes the engine lay the page out.
+      const early = await page.evaluate(() => {
+        const context = document.querySelector('[style*="vertical-rl"]')!;
+        const { height } = context.parentElement!.getBoundingClientRect();
+
+        return { isDrawn: height > 0, fabs: context.children.length };
+      });
+
+      expect(early).toEqual({ isDrawn: true, fabs: 0 });
+
+      rest.resolve(null);
+      await page.waitForFunction(() => customElements.get('mx-fab'));
+      await waitForFonts(page);
+      await page.locator('.entry-row').scrollIntoViewIfNeeded();
+
+      const fabs = await page.evaluate(
+        (selector) =>
+          [...document.querySelectorAll(selector)].map((fab) => {
+            const box = fab
+              .shadowRoot!.querySelector('[part="impl"]')!
+              .getBoundingClientRect();
+            const area = fab
+              .closest('.variant-instance')!
+              .getBoundingClientRect();
+
+            return {
+              width: box.width,
+              isWhole:
+                box.left >= area.left &&
+                box.right <= area.right &&
+                box.top >= area.top &&
+                box.bottom <= area.bottom,
+              takesPointer:
+                document
+                  .elementFromPoint(
+                    box.left + box.width / 2,
+                    box.top + box.height / 2,
+                  )
+                  ?.closest('mx-fab') === fab,
+            };
+          }),
+        ENTRY_FABS,
+      );
+
+      expect(fabs).toEqual(
+        ['right', 'left', 'down'].map(() => ({
+          width: 56,
+          isWhole: true,
+          takesPointer: true,
+        })),
+      );
+    } finally {
+      rest.resolve(null);
+      await Promise.all([page.context().close(), parts.close()]);
+    }
+  });
 });
 
 describe("#851: a component page's tables fit from 600px", () => {
