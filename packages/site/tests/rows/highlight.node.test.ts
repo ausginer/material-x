@@ -716,45 +716,54 @@ describe('SH7: the colors', () => {
     }
   });
 
-  /** The color of the first part of each kind on the page, by its class. */
+  /** Each color of the parts of each kind on the page, after its class. */
   const readColors = (page: Page) =>
     page.evaluate(
       (names) =>
         names.map((name) => [
           name,
-          getComputedStyle(document.querySelector(`.${name}`)!).color,
+          ...new Set(
+            Array.from(
+              document.querySelectorAll(`.${name}`),
+              (part) => getComputedStyle(part).color,
+            ),
+          ),
         ]),
       CLASSES,
     );
 
-  for (const [index, mode] of MODES.entries()) {
-    it(`should draw each kind in its color in the ${mode} scheme, and in the same one after another seed is picked`, async () => {
-      const page = await open('get-started/', { colorScheme: mode });
-      const expectColors = async (seed: string) => {
-        const theme = schemes.schemes[schemeKey(seed, STARTING_VARIANT)]!;
+  for (const [path, absent] of [
+    // The excerpt is in a band that gives the comments' role another color.
+    ['', ['syntax-constant']],
+    ['get-started/', []],
+  ] as ReadonlyArray<readonly [string, readonly string[]]>) {
+    for (const [index, mode] of MODES.entries()) {
+      it(`should draw each kind on /${path} in its color in the ${mode} scheme, and in the same one after another seed is picked`, async () => {
+        const page = await open(path, { colorScheme: mode });
+        const expectColors = async (seed: string) => {
+          const theme = schemes.schemes[schemeKey(seed, STARTING_VARIANT)]!;
+          const comment = theme[schemes.roles.indexOf(COMMENT_ROLE)]!;
 
-        await expect
-          .poll(() => readColors(page))
-          .toEqual([
-            ...Object.entries(COLORS).map(([kind, colors]) => [
-              `syntax-${kind}`,
-              toRGB(colors[index]!),
-            ]),
-            [
-              'syntax-comment',
-              toRGB(theme[schemes.roles.indexOf(COMMENT_ROLE)]![index]!),
-            ],
-          ]);
-      };
+          await expect
+            .poll(() => readColors(page))
+            .toEqual(
+              [...Object.values(COLORS), comment].map((colors, at) =>
+                absent.includes(CLASSES[at]!)
+                  ? [CLASSES[at]]
+                  : [CLASSES[at], toRGB(colors[index]!)],
+              ),
+            );
+        };
 
-      try {
-        await expectColors(STARTING_SEED);
-        await page.locator('mx-icon-button.palette').click();
-        await page.locator('#picker input[value="coral"]').click();
-        await expectColors('coral');
-      } finally {
-        await page.context().close();
-      }
-    });
+        try {
+          await expectColors(STARTING_SEED);
+          await page.locator('mx-icon-button.palette').click();
+          await page.locator('#picker input[value="coral"]').click();
+          await expectColors('coral');
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
   }
 });
