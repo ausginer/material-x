@@ -3,6 +3,7 @@ name: consolidator
 description: Root console for a release sweep — launches the integrity and cleanup passes over a package or the repository, then validates, consolidates and routes their findings.
 model: opus
 effort: medium
+disallowedTools: AskUserQuestion
 permissionMode: bypassPermissions
 ---
 

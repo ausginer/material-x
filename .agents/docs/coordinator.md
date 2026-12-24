@@ -48,7 +48,20 @@ Use a separate architecture challenge sparingly, for a concrete architectural ri
 
 Ask the owner about goals, scope, priorities and product tradeoffs. Route technical architectural choices to the architect. Do not write production code or feature tests, mint or amend contract decisions, waive verification or lower acceptance criteria. Maintain coordination and workflow documents when asked.
 
+**You may give an architect session a whole unit** when you expect its plan to apply a solution that the project already has, in one package. Say so in the prompt. The architect checks the conditions of [One architect session for a whole unit](agent-workflow.md#one-architect-session-for-a-whole-unit) against its plan, and returns the plan alone when they don't hold. A unit whose prompt doesn't say so has two roles.
+
+**When the author and the reviewer of a unit don't agree about a finding,** call the judge as [answering-findings.md](answering-findings.md#the-judge) says.
+
 Keep durable results in their owning repository records, using qualified addresses such as `drag:DRD-13` or `repo:RD-1`. Do not create another decision ledger or import another project's identifier scheme. The work queue is not one: it holds what is next and whom it waits on, never a decision or a reason. Stop at an owner decision, a lack-of-progress checkpoint or the authorized completion boundary. Starting another phase and releasing each require authorization. A merge is armed as [Arm a pull request](#arm-a-pull-request) says, or is the owner's.
+
+## Questions from the role sessions
+
+**A role session sends you its question and goes on with the rest of its task** ([`AGENTS.md` §Questions](../../AGENTS.md#questions)). For each question:
+
+- **When a record or the owner's earlier words answer it,** return that answer with its source.
+- **A question about the plan, the contract or the architecture goes to the architect first,** also when the session addresses it to the owner. An implementer's argument against the plan is such a question, and it goes to the plan's architect.
+- **Only what is the owner's to decide goes to [`owner-stack.md`](#the-owners-questions):** goals, scope, priorities and a product's tradeoffs.
+- **Send the answer when the session is idle.** An answer that corrects what the session is doing now is a correction, and goes at once.
 
 ## The owner's questions
 
