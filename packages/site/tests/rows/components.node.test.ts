@@ -38,6 +38,7 @@ import {
 } from '../../src/roadmap/roadmap.ts';
 import { findChanges } from '../../src/snapshot/page.ts';
 import { readCopy } from '../../src/spec/copy.ts';
+import { SEEDS } from '../../src/theme/seeds.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
@@ -45,6 +46,7 @@ import {
   ENGINE,
   launchBrowser,
   openPage,
+  openPicker,
   waitForFonts,
 } from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
@@ -2082,11 +2084,11 @@ describe('CC8: tokens', () => {
           find(table, ({ tagName }) => tagName === 'tbody')!,
           ({ tagName }) => tagName === 'tr',
         ).map((row) => {
-          const [swatch] = byClass(row, 'swatch');
+          const [sample] = byClass(row, 'color-sample');
 
           return [
             ...findAll(row, ({ tagName }) => tagName === 'td').map(text),
-            swatch ? attribute(swatch, 'style') : null,
+            sample ? attribute(sample, 'style') : null,
           ];
         }),
       }));
@@ -2104,7 +2106,7 @@ describe('CC8: tokens', () => {
               store.isTokenDeprecated(token) ? `deprecated, ${value}` : value,
               resolved,
               resolved.startsWith('md.sys.color.')
-                ? `--swatch: var(--${resolved.replaceAll('.', '-')})`
+                ? `--sample-color: var(--${resolved.replaceAll('.', '-')})`
                 : null,
             ].map((cell) => cell?.replaceAll(/\s+/gu, ' ').trim() ?? null);
           }),
@@ -2130,8 +2132,8 @@ describe('CC8: tokens', () => {
     expect(sets).not.toContain('md.comp.fab.small');
   });
 
-  it("should draw a colour's swatch in its role's colour, in the light and the dark scheme", async () => {
-    async function readSwatches(scheme: 'light' | 'dark') {
+  it("should draw a color's sample in its role's color, in the light and the dark scheme", async () => {
+    async function readSamples(scheme: 'light' | 'dark') {
       const page = await openPage(browser, {
         viewport: { width: 1280, height: 900 },
         colorScheme: scheme,
@@ -2139,35 +2141,35 @@ describe('CC8: tokens', () => {
 
       try {
         await page.goto(`${server.url}${BUTTONS}/`);
-        const swatches = await page.evaluate(() =>
-          [...document.querySelectorAll<HTMLElement>('.swatch')].map(
-            (swatch) => {
-              const role = swatch.nextElementSibling!.textContent.trim();
+        const samples = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.color-sample')].map(
+            (sample) => {
+              const role = sample.nextElementSibling!.textContent.trim();
               const probe = document.createElement('span');
               probe.style.color = `var(--${role.replaceAll('.', '-')})`;
               document.body.append(probe);
               const expected = getComputedStyle(probe).color;
               probe.remove();
 
-              return [getComputedStyle(swatch).backgroundColor, expected];
+              return [getComputedStyle(sample).backgroundColor, expected];
             },
           ),
         );
 
-        return swatches;
+        return samples;
       } finally {
         await page.context().close();
       }
     }
 
-    for (const swatches of await Promise.all([
-      readSwatches('light'),
-      readSwatches('dark'),
+    for (const samples of await Promise.all([
+      readSamples('light'),
+      readSamples('dark'),
     ])) {
-      expect(swatches.length).toBeGreaterThan(0);
-      expect(
-        swatches.filter(([drawn, expected]) => drawn !== expected),
-      ).toEqual([]);
+      expect(samples.length).toBeGreaterThan(0);
+      expect(samples.filter(([drawn, expected]) => drawn !== expected)).toEqual(
+        [],
+      );
     }
   });
 
@@ -4453,5 +4455,113 @@ describe("#851: a component page's tables fit from 600px", () => {
       );
       expect(names.filter(({ broken }) => broken).length).toBeGreaterThan(0);
     }, 120_000);
+  }
+});
+
+describe("#1079: the token tables' color samples", () => {
+  const PATHS = [
+    'components/loading-indicator/',
+    'components/progress-indicators/',
+  ];
+
+  /** `path`'s page at `width`, which shows its token tables. */
+  const openTokens = (path: string, width: number): Promise<Page> =>
+    openComponents(width, { path: `${path}#tokens` });
+
+  /** The spec page that has the same path. */
+  const openSpec = async (path: string): Promise<Page> => {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+    });
+    await page.goto(`${server.url}spec/${path}`);
+
+    return page;
+  };
+
+  /** The box and the corners of each sample of the token tables. */
+  const readSamples = (page: Page): Promise<string[]> =>
+    page.locator('.token-table .color-sample').evaluateAll((samples) =>
+      samples.map((sample) => {
+        const { width, height } = sample.getBoundingClientRect();
+
+        return `${width}x${height}, ${getComputedStyle(sample).borderRadius}`;
+      }),
+    );
+
+  /** The box of each row of the token tables, from its table's corner. */
+  const readRows = (page: Page): Promise<number[][]> =>
+    page.locator('.token-table tr').evaluateAll((rows) =>
+      rows.map((row) => {
+        const { x, y, width, height } = row.getBoundingClientRect();
+        const table = row.closest('table')!.getBoundingClientRect();
+
+        return [x - table.x, y - table.y, width, height];
+      }),
+    );
+
+  /** What a component page's styles could give the popup's seeds. */
+  const readSeeds = (page: Page): Promise<string[]> =>
+    page.locator('#picker .swatch').evaluateAll((seeds) =>
+      seeds.map((seed) => {
+        const { border, backgroundColor } = getComputedStyle(seed);
+
+        return `${border}, ${backgroundColor}`;
+      }),
+    );
+
+  for (const path of PATHS) {
+    for (const width of [360, 1280]) {
+      it(`should draw each sample of /${path} as a rounded square of 20px at ${width}px, before the color popup opens and after`, async () => {
+        const page = await openTokens(path, width);
+
+        try {
+          const before = await readSamples(page);
+          await openPicker(page);
+          const after = await readSamples(page);
+
+          expect(before.length).toBeGreaterThan(0);
+          expect({
+            before: new Set(before),
+            after: new Set(after),
+          }).toEqual({
+            before: new Set(['20x20, 6px']),
+            after: new Set(['20x20, 6px']),
+          });
+        } finally {
+          await page.context().close();
+        }
+      });
+
+      it(`should keep the box of each row of /${path}'s token tables at ${width}px when the color popup opens`, async () => {
+        const page = await openTokens(path, width);
+
+        try {
+          const before = await readRows(page);
+          await openPicker(page);
+
+          expect(before.length).toBeGreaterThan(0);
+          await expect(readRows(page)).resolves.toEqual(before);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+
+    it(`should draw the popup's seeds on /${path} with the border and the background that they have on its spec page`, async () => {
+      const [page, specPage] = await Promise.all([
+        openTokens(path, 1280),
+        openSpec(path),
+      ]);
+
+      try {
+        await Promise.all([openPicker(page), openPicker(specPage)]);
+        const seeds = await readSeeds(page);
+
+        expect(seeds).toHaveLength(SEEDS.length);
+        expect(seeds).toEqual(await readSeeds(specPage));
+      } finally {
+        await Promise.all([page.context().close(), specPage.context().close()]);
+      }
+    });
   }
 });

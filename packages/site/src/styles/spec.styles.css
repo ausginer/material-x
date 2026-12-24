@@ -55,7 +55,8 @@
   /*
    * An image is no wider than the article and keeps its ratio. Material draws
    * its diagrams for a light page, so each lies on a light surface in either
-   * theme.
+   * theme. The alt text lies on that surface until the image loads, so its
+   * color is fixed too.
    */
   .spec-image img {
     display: block;
@@ -63,6 +64,7 @@
     block-size: auto;
     border-radius: 12px;
     background-color: #fff;
+    color: #1f1f1f;
     color-scheme: light;
   }
 
@@ -90,7 +92,8 @@
     font-weight: var(--md-sys-typescale-title-small-weight);
   }
 
-  td:first-child {
+  /* A token's name stays on one line with its copy button. */
+  td:has(> .copy-token) {
     white-space: nowrap;
   }
 }
