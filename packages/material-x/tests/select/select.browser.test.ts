@@ -1,3 +1,4 @@
+import { internals } from '@ydinjs/core/element.js';
 import {
   afterEach,
   describe,
@@ -569,16 +570,22 @@ describe('mx-select keyboard while closed', () => {
     ]);
   });
 
-  it.each(['{Escape}', TAB, '{Shift>}{Tab}{/Shift}', '{Control>}a{/Control}'])(
-    'should stay closed on %s',
-    async (key) => {
-      const select = createSelect();
+  it.each([
+    '{Escape}',
+    TAB,
+    '{Shift>}{Tab}{/Shift}',
+    '{Control>}a{/Control}',
+    '{Meta>}a{/Meta}',
+    '{Alt>}{Home}{/Alt}',
+    '{Alt>}{End}{/Alt}',
+    '{Alt>}a{/Alt}',
+  ])('should stay closed on %s', async (key) => {
+    const select = createSelect();
 
-      await focusAndOpen(select, key);
+    await focusAndOpen(select, key);
 
-      expect(isOpen(select)).toBe(false);
-    },
-  );
+    expect(isOpen(select)).toBe(false);
+  });
 
   it('should let a key it doesn’t handle go on', async () => {
     const select = createSelect();
@@ -691,6 +698,42 @@ describe('mx-select keyboard while open', () => {
       expect([isOpen(select), events.length]).toEqual([false, 2]);
     },
   );
+
+  it('should choose the active option and close on Alt+Space', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Alt>} {/Alt}');
+
+    expect([isOpen(select), events]).toEqual([
+      false,
+      [
+        ['input', optionNamed(select, 'Banana')],
+        ['change', optionNamed(select, 'Banana')],
+      ],
+    ]);
+  });
+
+  it.each([
+    '{Alt>}{ArrowDown}{/Alt}',
+    '{Alt>}{PageDown}{/Alt}',
+    '{Alt>}{PageUp}{/Alt}',
+    '{Alt>}{Home}{/Alt}',
+    '{Alt>}{End}{/Alt}',
+    '{Alt>}b{/Alt}',
+    '{Meta>}b{/Meta}',
+  ])('should keep the active option on %s', async (key) => {
+    const select = createSelect({ value: 'Cherry' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard(key);
+
+    expect([isOpen(select), activeOf(select)]).toEqual([
+      true,
+      optionNamed(select, 'Cherry'),
+    ]);
+  });
 
   it('should choose the active option and move focus on Tab', async () => {
     const select = createSelect({ value: 'Apple' });
@@ -1133,6 +1176,22 @@ describe('mx-select forms', () => {
     select.error = true;
 
     expect(select.matches(':state(error)')).toBe(true);
+  });
+
+  // A browser restores a form value, which may be another element's, and then
+  // calls the callback (#214). The row does both itself: after the navigations
+  // in `form-state-restore.browser.test.ts`, the select's read of its options
+  // writes the form value too.
+  it('should submit nothing after a restore while no option is selected', () => {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const select = createSelect({ parent: form });
+    select.name = 'fruit';
+    internals(select).setFormValue('other');
+
+    select.formStateRestoreCallback('other', 'restore');
+
+    expect(new FormData(form).has('fruit')).toBe(false);
   });
 
   it('should change nothing on a form reset', async () => {

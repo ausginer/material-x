@@ -351,6 +351,26 @@ describe.each(['tabs', 'link-tabs'] as const)('mx-%s keys', (kind) => {
     expect([first, document.activeElement]).toEqual([items[2], after]);
   });
 
+  // Shift+Tab from after the tabs reaches the last tab stop among them, and
+  // focus that enters a tab takes the tab stop from every other one.
+  it('should be one tab stop after a tab joins it by the removal of its slot attribute', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 0 });
+    const joining = createTab(kind, 'Late');
+    joining.slot = 'none';
+    tabs.append(joining);
+    await nextFrame();
+    joining.removeAttribute('slot');
+    await slotChanged();
+    await nextFrame();
+    const after = document.createElement('button');
+    document.body.append(after);
+
+    after.focus();
+    await userEvent.keyboard(`{Shift>}${TAB}{/Shift}`);
+
+    expect(document.activeElement).toBe(items[0]);
+  });
+
   it('should move focus with ArrowRight and wrap, and change no selection', async () => {
     const { tabs, items } = await createTabs({ kind, selected: 2 });
     const focused: Array<Element | null> = [];

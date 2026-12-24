@@ -47,7 +47,7 @@ const noAlias: Rule = {
         context.report({
           node,
           message:
-            'Read the private field where it is used. A variable that keeps its earlier state is suppressed with that reason (repo:RD-206 properties 1 and 2).',
+            'Read the private field where it is used. A variable that keeps its earlier state is suppressed with that reason, and a read taken out of a hot loop with a reason that names the loop (repo:RD-206 properties 1 and 2).',
         });
       } else if (
         (id.type === 'ObjectPattern' || id.type === 'ArrayPattern') &&
@@ -56,7 +56,7 @@ const noAlias: Rule = {
         context.report({
           node,
           message:
-            'Destructure the parameter in the parameter list, or read its fields in place when the function also uses it whole (repo:RD-206 property 4).',
+            "Destructure the parameter in the parameter list, or read its fields in place. An event's fields are read in place only when the function also uses the event whole. A read taken out of a hot loop is suppressed with a reason that names the loop (repo:RD-206 property 4).",
         });
       }
     },

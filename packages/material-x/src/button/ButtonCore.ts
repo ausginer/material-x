@@ -30,11 +30,14 @@ import {
 } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import './press.runtime.ts';
+import {
+  useGroupMember,
+  type GroupValueCallback,
+} from './hooks/useGroupMember.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import shapeStyles from './styles/shape/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
-import { useGroupMember, type GroupValueCallback } from './useGroupMember.ts';
 
 export type ButtonColor = 'filled' | 'outlined' | 'elevated' | 'text' | 'tonal';
 export type ButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
