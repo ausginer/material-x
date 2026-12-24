@@ -198,7 +198,7 @@ With `handle`, the sheet draws a handle above its content. Give it a name in `ha
 
 ### `expanded`
 
-The page reads and sets the height through the property `expanded`. Set it before an opening to open the sheet expanded. Each closing sets it to `false`. The sheet fires `change` when the handle changes it, and not when the page does. The custom state `expanded` matches meanwhile: `mx-bottom-sheet:state(expanded)`.
+The page reads and sets the height through the property `expanded`. Set it before an opening to open the sheet expanded. Each closing sets it to `false`. The sheet fires `change` when the handle changes it, and not when the page does. A field in the sheet fires a `change` of its own, which bubbles to the sheet, so check that the event's `target` is the sheet. The custom state `expanded` matches meanwhile: `mx-bottom-sheet:state(expanded)`.
 
 Without a handle, give the user a button of the page's own that changes a sheet with two heights:
 

@@ -184,13 +184,42 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 **Checks.** The four files of the sheet and `useDialogLayer`'s pass in Chromium, Firefox and WebKit. Skipped by their conditions: the touch and tree rows outside Chromium, B2's wheel in Firefox, and the forced colors, `moveBefore()` and B19's first row in WebKit. **For the architect:** the plan's stopping boundary doesn't list the condition on B2's wheel. It is that of `mx-dialog`'s row, because Playwright's wheel can't show the property in Firefox, and the row on the computed `overscroll-behavior` runs in every engine. In Chromium, `tests/core`, `tests/dialog`, `tests/support`, the axe, press-target, preflight-restore, traits, reduced-motion, package-entries and manifest-exports suites pass, 2110 rows, and so does drag's whole suite after the merge, 1381. Format, lint and typecheck pass on the changed files. **Not run:** material-x's whole suite, its visual rows and a screen reader.
 
+## Step 4: what shows it
+
+**Status: implemented,** but for what waits for the pull request ([below](#what-is-left)).
+
+**What there is.** `bottom-sheet.mdx` and its eight stories, the README's line, the site's page (`content/bottom-sheets.ts`, its places in `elements.ts`, `components-entry.ts`, `pages.ts` and `playground.ts`) with its rows, and the visual rows V1 to V6 without baselines.
+
+**The documentation page's crash isn't the sheet's.** The page had ended twice with Playwright's _Target crashed_, in the build of 2026-12-24, 12:53. In the same build, after the container's restart, it drew in each of 8 runs that ended. In 5 of them the [probe](probes/docs-page-crash.ts) loaded every frame and opened and closed every sheet, and the page's one renderer reached 156 to 175 MB ([output](checks/docs-page-crash.txt)). Seven frames of the sheet's stories take what seven of `mx-dialog`'s do, about 200 and 190 MB. `docs-smoke` loads the page beside three others and passes. **What ended the renderer then isn't proven:** the restart reset the container's counters, and no crash report of it was found. The likely cause is the machine's memory: the container has 16 GB for every session, and its use, with the file cache, reached that limit again after the restart, though without a kill.
+
+**Two repairs that looking at the drawn rows and stories asked for:**
+
+- **In forced colors, the container's edge is outside the box,** and not 1px inside it, where a list as wide as the sheet covered its sides. B15's row expects the new offset.
+- **A field in the sheet fires a `change` that bubbles to the sheet.** The story of the unsaved note took it for the sheet's own, and said _Collapsed_. The story checks the event's `target`, and the page says so under `expanded`.
+
+**Witnesses,** each made alone and restored, in Chromium:
+
+| Change | Rows that fail |
+| --- | --- |
+| the site: a press on an item of the list closes nothing | CC13, _Show_ and each button, 3 |
+| the site: any press in the sheet closes it, the handle's too | CC13, the handle's, 3 |
+| the site: the sheet isn't among the subjects that a script opens | CC13, 7, with the row on the pages that draw _Show_ |
+| the forced-colors edge 1px inside the box | B15's edge |
+
+**Checks, in Chromium alone:**
+
+- the sheet's four files after the forced-colors change, 150 rows;
+- V1 to V6 as screenshots of a scratch copy: each draws what the plan lists, and V6 has its edge;
+- the site's whole suite, 814 rows;
+- `docs-build` and `docs-smoke`, 306 of 306 pages. The stories were opened and looked at too, and so was the site's page in windows of 1280px and 412px;
+- format, lint and typecheck on the changed files.
+
+**Size** after the forced-colors change: `bottom-sheet/bottom-sheet` 6.26 kB, with a limit of 6.4, and `complete` 58.25 kB.
+
+**Not run after the forced-colors change:** Firefox and WebKit. **Not run at all:** material-x's whole suite and a screen reader.
+
 ## What is left
 
-**Step 4 is in progress.** Its files are written and committed as work in progress, because the container restarts.
-
-- **Written:** `bottom-sheet.mdx` and its stories, the README's line, the site's page (`content/bottom-sheets.ts`, its places in `elements.ts`, `components-entry.ts`, `pages.ts` and `playground.ts`), the site's rows, and the visual rows V1 to V6 without baselines.
-- **Changed in step 3's code:** in forced colors, the container's edge is drawn outside the box and not 1px inside it. V6 showed that a list as wide as the sheet covered its sides. B15's row expects the new offset. Neither the row nor V6 has run since the change.
-- **Read so far, in Chromium:** V1 to V6 drew what the plan lists, before that change, as screenshots of a scratch copy tagged `playwright`. The site's page opens the sheet from _Show_, and its handle changes the height from 450px to 510px in a window 900px tall. The root typecheck passed before that change, and lint passed on the other changed files.
-- **Open: the documentation page crashes its renderer.** In `.docs` as `docs-build` leaves it, `iframe.html?viewMode=docs&id=bottom-sheet--docs` ended twice with Playwright's _Target crashed_. The machine was loaded and short of memory, so the cause isn't known: it may be the memory, the number of frames (eight stories with `inline: false`), or a story. No other documentation page was compared. The page and its stories haven't been seen drawn.
-- **Not run:** the site's suite, with the new and changed rows; B15 after the change; the other rows of the sheet; `docs-smoke`; the witnesses of the new rows.
-- **Waits for the pull request:** the baselines from CI, and the status sentences with its number.
+- **`material-x/bottom-sheets-tab-1`,** with a change of the sheet's width, isn't merged. The documentation's _Size_, B1, V3 and the site's page state or draw the width, so they are read again after that merge.
+- **#1009 isn't on `main`.** The branch then merges `main`, and its pull request opens with `record-baselines`.
+- **After the pull request opens:** the baselines from CI, and the status sentences with its number.

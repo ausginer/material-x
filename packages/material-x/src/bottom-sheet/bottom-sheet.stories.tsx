@@ -76,7 +76,12 @@ function Report({
     );
     element.addEventListener(
       'change',
-      () => setReport(element.expanded ? 'Expanded' : 'Collapsed'),
+      ({ target }) => {
+        // A field in the sheet fires its own `change`, which reaches the sheet.
+        if (target === element) {
+          setReport(element.expanded ? 'Expanded' : 'Collapsed');
+        }
+      },
       { signal },
     );
     return () => controller.abort();
