@@ -53,6 +53,13 @@ About 20 lines in the same function, and about fifteen rows. Nothing here draws.
 
 About 15 lines in the same function and about six rows. Nothing here draws.
 
+## The rulings on the second recheck
+
+**By the architect, 2026-12-24,** on the [second recheck](../reviews/item-press-focus-1/feature-proof-recheck-2-claude.md), which accepts `190586723`. Neither ruling changes the code or a row of this unit.
+
+- **`recheck-4` is right, and is #1069.** The code is correct in both cases, #989 asks for neither witness, and nobody sees a difference today. So this unit's repair, which people do see, doesn't wait for two rows, and a new row here would need another full `verify` and another recheck. The rows are still owed: each change is a few characters that look like a simplification, and RD-234 excludes both. #1069 is small and can go with another unit that touches these rows.
+- **`recheck-5` is right that the figure was wrong, and RD-234's costs are corrected,** the two items' too. For the whole package neither 10 nor 45 is a fact about the code: CI reads 6 bytes fewer where the slot reads 45 more, for the same sources ([readings](checks/closure.txt)). The cost played no part in the amendment, so nothing else in the decision changes.
+
 ## Baselines
 
 None is expected to change: nothing here draws.
