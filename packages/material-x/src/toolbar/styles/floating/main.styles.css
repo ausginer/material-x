@@ -2,8 +2,11 @@
  * The host lays out the container and the FAB, which follows the container in
  * the toolbar's axis and is centred on it in the other (`repo:RD-198`
  * property 11). It draws nothing.
+ *
+ * The elevation's layers are computed on the host, where the level is set.
  */
 :host {
+  --_level: var(--_container-elevation);
   --_shape-full: calc(infinity * 1px);
   display: inline-flex;
   align-items: center;
@@ -26,10 +29,13 @@
 
 /*
  * The container is the toolbar's surface, as large as its content, raised to
- * the set's elevation (`repo:RD-198` property 6).
+ * the set's elevation (`repo:RD-198` property 6). It draws the three layers
+ * itself, so a page's `box-shadow` on the part replaces them all. It is
+ * positioned, so that the item after the toolbar in a page's flex or grid
+ * container doesn't cover its shadow.
  */
-.host {
-  --_level: var(--_container-elevation);
+.container {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--_container-between-space);
@@ -39,9 +45,12 @@
     var(--_container-trailing-space);
   border-radius: var(--_container-shape);
   background-color: var(--_container-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
 }
 
-:host([layout='vertical']) .host {
+:host([layout='vertical']) .container {
   flex-direction: column;
   min-block-size: auto;
   min-inline-size: var(--_vertical-container-width);
@@ -71,7 +80,7 @@ slot:not([name])::slotted(*) {
  * container keeps an edge, as the filled card does.
  */
 @media (forced-colors: active) {
-  .host {
+  .container {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }

@@ -1,0 +1,89 @@
+
+import { expect, it } from 'vitest';
+import { nextFrame, setReducedMotion } from '../browser.ts';
+import { createTab, createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+const own = (item: HTMLElement) => item.shadowRoot!.getAnimations().filter((a) => (a.effect as KeyframeEffect).target === indicatorOf(item));
+const box = (item: HTMLElement) => { const b = indicatorOf(item).getBoundingClientRect(); return b.left.toFixed(1) + '/' + b.width.toFixed(1); };
+const started = (item: HTMLElement) => new Promise<void>((r) => { for (const n of ['animationstart', 'transitionstart']) indicatorOf(item).addEventListener(n, () => r(), { once: true }); });
+async function trace(item: HTMLElement, rest: number, n = 26) {
+  const lefts: number[] = [], runs: number[] = [];
+  for (let i = 0; i < n; i++) { lefts.push(Math.round(indicatorOf(item).getBoundingClientRect().left - rest)); runs.push(own(item).length); await nextFrame(); }
+  return (lefts.every((l) => l === 0) && runs.every((r) => r === 0) ? 'IN PLACE ' : 'MOVES ') + lefts.slice(0, 9).join(' ') + ' | animations ' + runs.slice(0, 9).join('');
+}
+it('probe', { timeout: 300_000, tags: ['playwright'] }, async () => {
+  const out: string[] = [];
+  const log = async (name: string, f: () => Promise<string>) => { document.body.replaceChildren(); try { out.push(name + ': ' + await f()); } catch (e) { out.push(name + ': THROWS ' + e); } };
+  // B: the curve, sampled at fixed times.
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const variant of [undefined, 'secondary'] as const) for (const dir of ['ltr', 'rtl'] as const) for (const layout of [undefined, 'scrollable'] as const)
+    await log(['curve', kind, variant ?? 'primary', dir, layout ?? 'fixed'].join(' '), async () => {
+      const { items } = await createTabs({ kind, variant, dir, layout, width: 800, selected: 0 });
+      const from = box(items[0]!), to = box(items[3]!);
+      select(items, items[3]!);
+      const first = box(items[3]!);
+      const [a] = own(items[3]!);
+      a!.pause();
+      const at = [0, 0.1, 0.25, 0.5, 0.75, 0.99].map((t) => { a!.currentTime = t * Number(a!.effect!.getTiming().duration); return box(items[3]!); });
+      return 'from ' + from + ' first ' + first + ' at ' + at.join(' ') + ' to ' + to + ' ' + a!.effect!.getTiming().duration + ' ' + own(items[3]!).length;
+    });
+  // C: a selection during a running motion.
+  await log('interrupt: 0->3, 4 frames, ->1 starts from the moving line', async () => {
+    const { items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const s = started(items[3]!); select(items, items[3]!); await s; for (let i = 0; i < 4; i++) await nextFrame();
+    const from = box(items[3]!); select(items, items[1]!); return from + ' -> ' + box(items[1]!);
+  });
+  await log('reselect some frames later: 0->3, 2 frames, ->1, 3 frames, ->3', async () => {
+    const { items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const s = started(items[3]!); select(items, items[3]!); await s; for (let i = 0; i < 2; i++) await nextFrame();
+    select(items, items[1]!); for (let i = 0; i < 3; i++) await nextFrame();
+    const from = box(items[1]!), hidden = box(items[3]!), n = own(items[3]!).length; select(items, items[3]!); return 'former ' + from + ' own hidden ' + hidden + ' running ' + n + ' -> ' + box(items[3]!);
+  });
+  // D: reduced motion.
+  await setReducedMotion(true);
+  await log('reduced', async () => { const { items } = await createTabs({ width: 800, selected: 0 }); const rest = indicatorOf(items[3]!).getBoundingClientRect().left; select(items, items[3]!); return trace(items[3]!, rest); });
+  await setReducedMotion(false);
+  // H, I.
+  await log('select a tab that was just added', async () => {
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const item = createTab('tabs', 'New'); items[3]!.after(item); await nextFrame(); await nextFrame(); const rest = indicatorOf(item).getBoundingClientRect().left;
+    select([...items, item], item); return trace(item, rest);
+  });
+  await log('select in the task of the return', async () => {
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const rest = indicatorOf(items[3]!).getBoundingClientRect().left; tabs.style.display = 'none'; await nextFrame(); tabs.style.display = ''; select(items, items[3]!); return trace(items[3]!, rest);
+  });
+  await log('select while hidden', async () => {
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const rest = indicatorOf(items[3]!).getBoundingClientRect().left; tabs.style.display = 'none'; await nextFrame(); select(items, items[3]!); await nextFrame(); tabs.style.display = ''; return trace(items[3]!, rest);
+  });
+
+  const skip = {
+    'details': (d: HTMLElement) => [() => { (d as HTMLDetailsElement).open = false; }, () => { (d as HTMLDetailsElement).open = true; }],
+    'content-visibility hidden': (d: HTMLElement) => [() => { d.style.contentVisibility = 'hidden'; }, () => { d.style.contentVisibility = ''; }],
+    'until-found': (d: HTMLElement) => [() => { d.setAttribute('hidden', 'until-found'); }, () => { d.removeAttribute('hidden'); }],
+    'popover': (d: HTMLElement) => [() => { d.hidePopover(); }, () => { d.showPopover(); }],
+  } as const;
+  for (const [how, make] of Object.entries(skip)) for (const when of ['in the selection task', 'after the start', 'before the selection'] as const) for (const away of how === 'details' ? [3, 10, 40, 120] : [40])
+    await log('lost by ' + how + ' ' + when + ', away ' + away, async () => {
+      const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+      const d = document.createElement(how === 'details' ? 'details' : 'div');
+      if (how === 'popover') d.setAttribute('popover', 'manual');
+      document.body.append(d); d.append(tabs);
+      const [lose, back] = make(d); back!(); await nextFrame(); await nextFrame();
+      const item = items[3]!; const rest = indicatorOf(item).getBoundingClientRect().left;
+      if (when === 'before the selection') { lose!(); await nextFrame(); await nextFrame(); }
+      const s = started(item); select(items, item);
+      if (when === 'after the start') { await s; await nextFrame(); }
+      if (when !== 'before the selection') lose!();
+      for (let i = 0; i < away; i++) await nextFrame();
+      back!();
+      return trace(item, rest);
+    });
+  for (const away of [10, 60]) await log('selected off-screen under content-visibility auto, scrolled in ' + away + ' frames later, first read in the next frame', async () => {
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const sp = document.createElement('div'); sp.style.height = '6000px'; const d = document.createElement('div'); d.style.contentVisibility = 'auto'; d.style.containIntrinsicSize = 'auto 200px';
+    document.body.append(sp, d); d.append(tabs); d.scrollIntoView(); await nextFrame(); await nextFrame(); const item = items[3]!; const rest = indicatorOf(item).getBoundingClientRect().left;
+    window.scrollTo(0, 0); for (let i = 0; i < 4; i++) await nextFrame();
+    select(items, item); for (let i = 0; i < away; i++) await nextFrame(); d.scrollIntoView(); await nextFrame(); return trace(item, rest);
+  });
+  expect.fail('PROBE\n' + out.join('\n') + '\nEND');
+});

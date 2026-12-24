@@ -95,7 +95,7 @@
   "overrides": [
     {
       // Custom rules. An `.astro` file's scripts are TypeScript, as
-      // `.scripts/oxlint-migrate.ts` says.
+      // `.scripts/dev/oxlint-migrate.ts` says.
       "files": ["**/*.{ts,tsx,mts,cts}", "**/*.astro"],
       "rules": {
         "max-params": "allow",

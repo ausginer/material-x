@@ -118,7 +118,8 @@ Use the live example below to inspect interaction states:
 
 - **Semantics:** the chip is a native `<button>` that is a toggle button. Its `aria-pressed` follows `selected`.
 - **Controlled:** activation fires `click`, then `input`, then `change`, and changes no state. A `click` whose default a listener prevents fires neither `input` nor `change`.
-- **Name:** the label in the default slot names the chip. The checkmark isn't read: the pressed state says that the chip is selected.
+- **Name:** the label in the default slot names the chip, unless the chip has an `aria-label` or an `aria-labelledby`. The checkmark isn't read: the pressed state says that the chip is selected.
+- **Description:** an `aria-describedby` or `ariaDescribedByElements` on the chip, or the text of a tooltip around it, describes the chip's button.
 - **Icon:** a leading icon is decoration. Give it `aria-hidden="true"`, so that it isn't read with the label.
 - **In a set:** the set is one tab stop, and the arrow keys move between its chips without selecting them. `Space` and `Enter` activate the focused chip. `mx-chip-set`'s page describes the keyboard.
 - **Showing that chips act:** Material asks for a second sign that chips are interactive, for people with low vision or cognitive disabilities: a label before the set, such as **Select type**, page context such as **Filter results**, or a leading icon.

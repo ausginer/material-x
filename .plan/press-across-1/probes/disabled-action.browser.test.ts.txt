@@ -1,0 +1,55 @@
+// Probe for the architect's ruling on a press on a disabled element in an interactive list item's actions (#989): whether it is #989's fault.
+// Readings: ../checks/disabled-action.txt. Run: copy to packages/material-x/tests/zz-disabled-action.browser.test.ts, then, in
+// packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-disabled-action.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+const ACTIONS = {
+  'native button': '<button slot="actions" id="a">x</button>',
+  'native button, disabled': '<button slot="actions" id="a" disabled>x</button>',
+  'native button, disabled, in a span': '<span slot="actions" id="w"><button id="a" disabled>x</button></span>',
+  'icon button, disabled': '<mx-icon-button slot="actions" id="a" disabled aria-label="x">x</mx-icon-button>',
+  'split button, disabled': '<mx-split-button slot="actions" id="a" disabled secondarylabel="More">Go</mx-split-button>',
+  'input chip, disabled': '<mx-input-chip slot="actions" id="a" disabled removelabel="Remove">Chip</mx-input-chip>',
+  'text in a span': '<span slot="actions" id="a">text</span>',
+} as const;
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.localName : 'document');
+
+it('probe', async () => {
+  const out: string[] = [];
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+    for (const [label, html] of Object.entries(ACTIONS)) {
+      document.body.innerHTML = '<input id="field"><mx-list id="list" style="width: 600px"><' + tag + ' id="item" href="#went">Item' + html + '</' + tag + '></mx-list>';
+      await nextPaint();
+      history.replaceState(null, '', location.pathname + location.search);
+      const item = document.querySelector<HTMLElement>('#item')!;
+      const a = document.querySelector<HTMLElement>('#a')!;
+      const heard: string[] = [];
+      for (const type of ['pointerdown', 'mousedown', 'click']) {
+        item.addEventListener(type, (e) => heard.push(type + '@' + name(e.target)), { capture: true });
+      }
+      document.querySelector<HTMLElement>('#field')!.focus();
+      const root = a.shadowRoot?.querySelector('mx-button, .primary, .host') ?? a;
+      await commands.pointerPress(...centreOf(root));
+      await commands.pointerRelease();
+      await nextPaint();
+      const active = name(document.activeElement);
+      const press = heard.splice(0).join(' ') || 'nothing';
+      await userEvent.keyboard('{Enter}');
+      await nextPaint();
+      out.push(tag + ' / ' + label + ': item hears ' + press + ' | active=' + active + ' | then Enter: item hears ' + (heard.join(' ') || 'nothing') + ' hash=' + location.hash);
+    }
+  }
+  document.body.replaceChildren();
+  history.replaceState(null, '', location.pathname + location.search);
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n'));
+});

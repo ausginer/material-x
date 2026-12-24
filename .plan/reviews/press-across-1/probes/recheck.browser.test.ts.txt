@@ -1,0 +1,151 @@
+// Probe for the recheck of #974's feature proof, at bade2cff2: a list item that passes on the click of a press across the two buttons of a split
+// button or an input chip in its actions (RD-227 property 7), and the split button in a tooltip after the merge with #971. Readings: ../checks/recheck.txt.
+// Run: copy to packages/material-x/tests/zz-fp-recheck.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-fp-recheck.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { centreOf, nextFrame, nextPaint } from './browser.ts';
+
+const split = (a = '') => '<mx-split-button id="s" secondarylabel="More" ' + a + '>Go</mx-split-button>';
+const chip = (a = '') => '<mx-input-chip id="s" removelabel="Remove" ' + a + '>Chip</mx-input-chip>';
+type P = readonly [number, number];
+const $ = (id: string) => document.querySelector<HTMLElement>('#' + id) ?? document.querySelector('#shadowed')!.shadowRoot!.querySelector<HTMLElement>('#' + id)!;
+const native = (host: Element, sel: string) => host.shadowRoot!.querySelector(sel)!.shadowRoot!.querySelector<HTMLElement>('.host')!;
+function points(): { one: P; two: P; gap: P } {
+  const s = $('s');
+  if (s.localName === 'mx-split-button') {
+    const l = native(s, 'mx-button'), t = native(s, 'mx-icon-button');
+    return { one: centreOf(l), two: centreOf(t), gap: [(l.getBoundingClientRect().right + t.getBoundingClientRect().left) / 2, centreOf(l)[1]] };
+  }
+  const r = s.shadowRoot!.querySelector('.primary')!.getBoundingClientRect();
+  return { one: [r.left + 16, r.top + r.height / 2], two: centreOf(s.shadowRoot!.querySelector('.remove')!), gap: [0, 0] };
+}
+async function slide(a: P, b: P) {
+  await commands.pointerPress(...a);
+  await commands.pointerMove(...b, 4);
+  await commands.pointerRelease();
+  await nextFrame();
+}
+const out: string[] = [];
+const name = (t: EventTarget | null) => t instanceof ShadowRoot ? '#root' : (t as Element).id || (t as Element).localName;
+let events: string[] = [];
+function listen(ids: string[]) {
+  events = [];
+  const log = events;
+  for (const id of ids)
+    for (const type of ['click', 'secondaryaction', 'remove'])
+      $(id).addEventListener(type, (e) => { log.push(id + ' hears ' + type + '@' + name(e.target)); });
+}
+const report = (label: string, more = '') => { out.push(label + ': ' + (events.join('; ') || 'nothing') + more); };
+const list = (tag: string, inner: string, a = '') => '<mx-list id="list" style="inline-size: 600px"><' + tag + ' id="item" ' + a + (tag.includes('link') ? ' href="#went"' : '') + '>Item' + inner + '</' + tag + '></mx-list>';
+async function show(html: string) {
+  location.hash = '';
+  document.body.innerHTML = html;
+  await nextPaint(); await nextPaint();
+}
+it('probe', async () => {
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+    const S = 'slot="actions"';
+    for (const [label, inner, attrs] of [
+      ['split', split(S), ''], ['chip', chip(S), ''],
+      ['split, selected item', split(S), 'selected'], ['chip, selected item', chip(S), 'selected'],
+      ['split, disabled item', split(S), 'disabled'], ['chip, disabled item', chip(S), 'disabled'],
+      ['remove-only chip, disabled item', chip(S + ' removeonly'), 'disabled'],
+      ['disabled split', split(S + ' disabled'), ''], ['disabled chip', chip(S + ' disabled'), ''],
+      ['disabled split, disabled item', split(S + ' disabled'), 'disabled'],
+      ['split in a span', '<span id="w" slot="actions">' + split() + '</span>', ''],
+      ['split in a tooltip', '<mx-tooltip id="w" slot="actions">' + split() + '<span slot="supporting-text">Text</span></mx-tooltip>', ''],
+      ['split beside a chip', split(S) + '<mx-input-chip slot="actions" removelabel="R">C</mx-input-chip>', ''],
+    ] as const)
+      for (const dir of ['one to two', 'two to one']) {
+        await show(list(tag, inner, attrs));
+        const { one, two } = points();
+        listen(['s', 'item', 'list']);
+        await slide(...(dir === 'one to two' ? [one, two] as const : [two, one] as const));
+        report(tag + ' / ' + label + ', ' + dir, ' | hash=' + location.hash + ' focus=' + name(document.activeElement));
+      }
+
+    // The values of the click, at each place where a capture listener above hears it.
+    await show(list(tag, split(S)));
+    {
+      const { one, two } = points();
+      const seen: string[] = [];
+      const read = (e: Event) => { const c = e as PointerEvent; seen.push([name(c.target), c.isTrusted, c.detail, c.button, c.clientX - two[0] | 0, c.clientY - two[1] | 0, c.pointerType, c.shiftKey, c.bubbles, c.composed, c.cancelable, c.view === window].join(',')); };
+      document.body.addEventListener('click', read, { capture: true });
+      await slide(one, two);
+      document.body.removeEventListener('click', read, { capture: true });
+      out.push(tag + ' / the values above: ' + seen.join(' | '));
+    }
+
+    // The next presses and a key, after a press across.
+    for (const inner of [split(S), chip(S)]) {
+      await show(list(tag, inner));
+      const { one, two } = points();
+      await slide(one, two);
+      await slide(two, one);
+      listen(['s', 'item', 'list']);
+      const item = $('item').getBoundingClientRect();
+      const label: P = [item.left + 40, item.top + item.height / 2];
+      await slide(label, label); report(tag + ' / ' + $('s').localName + ', then the label', ' | hash=' + location.hash);
+      listen(['item']); await slide(one, one); report(tag + ' / ' + $('s').localName + ', then its first button');
+      listen(['item']); await slide(two, two); report(tag + ' / ' + $('s').localName + ', then its second button');
+      listen(['item']); { const o = document.createElement('button'); document.body.append(o); o.focus(); } $('item').focus(); await userEvent.keyboard('{Enter}'); report(tag + ' / ' + $('s').localName + ', then Enter on the item');
+      listen(['item']); $('s').focus(); await userEvent.keyboard('{Enter}'); report(tag + ' / ' + $('s').localName + ', then Enter on its first button');
+    }
+
+    // The item as a child of a shadow root.
+    await show('<div id="shadowed"></div>');
+    $('shadowed').attachShadow({ mode: 'open' }).innerHTML = list(tag, split(S)).replace(/^<mx-list[^>]*>/, '').replace('</mx-list>', '');
+    await nextPaint(); await nextPaint();
+    {
+      const { one, two } = points();
+      listen(['s', 'item', 'shadowed']);
+      const log = events;
+      $('shadowed').shadowRoot!.addEventListener('click', (e) => log.push('root hears click@' + name(e.target)));
+      await slide(one, two);
+      report(tag + ' / a child of a shadow root');
+    }
+
+    // The page's capture listener above stops the first click, or the second, or removes the item during it.
+    for (const at of ['s', 'item'])
+      for (const act of ['stops', 'removes the item at']) {
+        await show(list(tag, split(S)));
+        const { one, two } = points();
+        const log: string[] = [];
+        listen(['s', 'item', 'list']);
+        const all = events;
+        const errors: string[] = [];
+        const onError = (e: ErrorEvent) => { errors.push(e.message); };
+        window.addEventListener('error', onError);
+        const stop = (e: Event) => { log.push(name(e.target)); if (name(e.target) === at) act === 'stops' ? e.stopPropagation() : document.querySelector('#item')!.remove(); };
+        document.body.addEventListener('click', stop, { capture: true });
+        await slide(one, two);
+        document.body.removeEventListener('click', stop, { capture: true });
+        window.removeEventListener('error', onError);
+        out.push(tag + ' / a capture listener above ' + act + ' click@' + at + ': it hears ' + log.join(', ') + '; ' + (all.join('; ') || 'nothing') + ' | errors=' + errors.length);
+      }
+  }
+
+  // The merge with #971: a split button in a tooltip.
+  for (const [label, open, close] of [['tooltip', '<mx-tooltip id="t">', '</mx-tooltip>'], ['rich tooltip', '<mx-rich-tooltip id="t">', '</mx-rich-tooltip>'], ['persistent rich tooltip', '<mx-rich-tooltip id="t" persistent>', '</mx-rich-tooltip>']] as const)
+    for (const dir of ['one to two', 'two to one', 'one to gap', 'one to one', 'two to two', 'gap to gap']) {
+      await show('<div id="p" style="padding: 100px">' + open + split() + '<span slot="supporting-text" id="text">Text</span>' + close + '</div>');
+      const pt = points();
+      const [from, to] = dir.split(' to ') as ['one', 'two'];
+      const read = () => [native($('s'), 'mx-button'), native($('s'), 'mx-icon-button')].map((b) => b.ariaDescribedByElements?.map((e) => e.id).join('+') ?? 'none').join('/');
+      const before = read();
+      listen(['s', 't', 'p']);
+      await slide(pt[from], pt[to]);
+      report('split in a ' + label + ', ' + dir, ' | description ' + before + ' -> ' + read() + ' open=' + (($('t') as unknown as { open: boolean }).open) + ' focus=' + name(document.activeElement));
+    }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 200000);

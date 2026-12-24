@@ -23,7 +23,8 @@ export type TabActions = Readonly<{
   getIndicatorBox: () => DOMRect;
   /**
    * Moves the tab's indicator into its place from `from`, the box of the
-   * indicator of the item that was selected before it.
+   * indicator of the item that was selected before it. Without a width there,
+   * the indicator is drawn in its place, and a motion that it has ends.
    */
   moveIndicatorFrom: (from: DOMRect) => void;
 }>;

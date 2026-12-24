@@ -1,0 +1,27 @@
+# Read 2026-12-23 by the architect in slot m at 8e2aac9f8, the merge of main into the branch, in Playwright's Chromium.
+
+######## The end of the shadow
+# ../reviews/probes/feature-proof.browser.test.ts.txt with the offsets [14, 15, 16, 17, 18, 19, 20, 21, 22]: the red channel under the
+# middle of the container on white, that many px below its edge. The visual rows' frame ends after 15.
+Q plain: 250 252 253 253 254 255 255 255 255
+Q vibrant: 250 252 253 253 254 255 255 255 255
+Q vertical: 251 252 253 254 254 255 255 255 255
+
+######## What the comparator counts
+# ../probes/comparator-levels.ts.txt: the pixels of a grey image that differ from a white one, by @blazediff/core 1.10.0, which
+# @vitest/browser 5.1.0 imports, with the visual project's options (.scripts/vitest-config.ts): threshold 0.01, includeAA true.
+250 against 255: 576 of 576
+251 against 255: 576 of 576
+252 against 255: 576 of 576
+253 against 255: 0 of 576
+254 against 255: 0 of 576
+
+######## The card's row in default-keywords.browser.test.ts
+# In src/card/styles/interactive/main.styles.css, the content of .host::before and .host::after moved under :host([variant]).
+# In packages/material-x: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts <file>
+== tests/default-keywords.browser.test.ts
+ FAIL  tests/default-keywords.browser.test.ts:549 > mx-button-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+ FAIL  tests/default-keywords.browser.test.ts:549 > mx-link-card variant > should read the container's background colour, box shadow and border with variant="filled" as without variant (#872)
+      Tests  2 failed | 28 passed (30)
+== the same file at 55f1570bb, with -t card
+      Tests  3 passed | 27 skipped (30)
