@@ -604,6 +604,164 @@ describe('CP6: whole previews', () => {
   }
 });
 
+describe('#1086: the examples in the tiles', () => {
+  const previewOf = (name: string) =>
+    `.tile[href="${BASE}components/${name}/"] .tile-preview`;
+
+  it('should draw the label of the select in the tile of Menus', async () => {
+    const page = await openComponents(1280);
+
+    try {
+      const label = await page.evaluate((selector) => {
+        const preview = document.querySelector(selector)!;
+        const slotted = preview.querySelector('mx-select > [slot="label"]');
+
+        if (!slotted) {
+          return null;
+        }
+
+        const area = preview.getBoundingClientRect();
+        const box = slotted.getBoundingClientRect();
+
+        return {
+          text: slotted.textContent,
+          isDrawn:
+            slotted.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }) &&
+            box.width > 0 &&
+            box.height > 0,
+          isInside:
+            box.left >= area.left &&
+            box.right <= area.right &&
+            box.top >= area.top &&
+            box.bottom <= area.bottom,
+        };
+      }, previewOf('menus'));
+
+      expect(label).toEqual({ text: 'Fruit', isDrawn: true, isInside: true });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const width of [360, 1280]) {
+    it(`should draw a whole mx-snackbar in the tile of Snackbar, as an open one, at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        const read = await page.evaluate(async (selector) => {
+          const preview = document.querySelector(selector)!;
+          const example =
+            preview.querySelector<HTMLElementTagNameMap['mx-snackbar']>(
+              'mx-snackbar',
+            );
+
+          if (!example) {
+            return null;
+          }
+
+          const readLook = (snackbar: Element) => {
+            const container =
+              snackbar.shadowRoot!.querySelector('[part="impl"]')!;
+            const { backgroundColor, borderRadius, boxShadow, color, opacity } =
+              getComputedStyle(container);
+            const box = container.getBoundingClientRect();
+            const message = document.createRange();
+            message.selectNodeContents(
+              [...snackbar.childNodes].find((node) =>
+                node.textContent!.trim(),
+              )!,
+            );
+            const text = message.getBoundingClientRect();
+
+            return {
+              backgroundColor,
+              borderRadius,
+              boxShadow,
+              color,
+              opacity,
+              textStart: Math.round(text.left - box.left),
+              textOffCenter: Math.round(
+                text.top + text.height / 2 - (box.top + box.height / 2),
+              ),
+            };
+          };
+          const area = preview.getBoundingClientRect();
+          const container = example.shadowRoot!.querySelector('[part="impl"]')!;
+          const box = container.getBoundingClientRect();
+          const inTile = {
+            isVisible: container.checkVisibility(),
+            isWhole:
+              box.width > 0 &&
+              box.left >= area.left &&
+              box.right <= area.right &&
+              box.top >= area.top &&
+              box.bottom <= area.bottom,
+            isSilent:
+              example.closest('[inert]')?.getAttribute('aria-hidden') ===
+              'true',
+            look: readLook(example),
+          };
+
+          const open = example.cloneNode(true) as typeof example;
+          document.body.append(open);
+          open.show();
+          await Promise.all(
+            open.shadowRoot!.getAnimations().map(({ finished }) => finished),
+          );
+
+          return { inTile, open: readLook(open) };
+        }, previewOf('snackbar'));
+
+        expect(read?.inTile).toEqual({
+          isVisible: true,
+          isWhole: true,
+          isSilent: true,
+          look: read?.open,
+        });
+        expect(read?.open).toMatchObject({
+          opacity: '1',
+          textStart: 16,
+          textOffCenter: 0,
+        });
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should draw the cards in the tiles of Cards and Dialogs with the padding and the color that they have outside a tile', async () => {
+    const page = await openComponents(1280);
+
+    try {
+      const looks = await page.evaluate(
+        (selectors) =>
+          selectors.map((selector) => {
+            const card = document.querySelector(`${selector} > mx-card`)!;
+            const outside = card.cloneNode(true) as Element;
+            document.querySelector('main')!.append(outside);
+
+            const [inTile, expected] = [card, outside].map((each) => {
+              const { backgroundColor, padding } = getComputedStyle(each);
+              return { backgroundColor, padding };
+            });
+
+            return { inTile, expected };
+          }),
+        ['cards', 'dialogs'].map(previewOf),
+      );
+
+      expect(looks.map(({ inTile }) => inTile)).toEqual(
+        looks.map(({ expected }) => expected),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
 describe("CP5: the sources' line", () => {
   const readDate = (document: Document5) => {
     const time = find(
@@ -1808,6 +1966,53 @@ describe('CC5: controls from the manifest', () => {
       'fixture',
     ]);
   });
+
+  it('should have a control for error only where error draws something, and a note about it on the other pages (#1086)', () => {
+    const read = (name: string) => {
+      const document = pages.get(`components/${name}`)!;
+
+      return {
+        name,
+        hasControl: readControlsOf(document).some(
+          ([controlled]) => controlled === 'error',
+        ),
+        notes: findAll(
+          byClass(document, 'notes')[0]!,
+          ({ tagName }) => tagName === 'p',
+        )
+          .map(text)
+          .filter((note) => note.startsWith('error ')),
+      };
+    };
+
+    expect(
+      [
+        'switch',
+        'radio-button',
+        'sliders',
+        'checkbox',
+        'text-fields',
+        'menus',
+      ].map(read),
+    ).toEqual([
+      ...[
+        ['switch', 'switch'],
+        ['radio-button', 'radio button'],
+        ['sliders', 'slider'],
+      ].map(([name, element]) => ({
+        name,
+        hasControl: false,
+        notes: [
+          `error marks the ${element} as invalid for assistive technology, and draws nothing.`,
+        ],
+      })),
+      ...['checkbox', 'text-fields', 'menus'].map((name) => ({
+        name,
+        hasControl: true,
+        notes: [],
+      })),
+    ]);
+  });
 });
 
 describe('CC6: a control changes the subject', () => {
@@ -2220,6 +2425,58 @@ describe('CC9: previous and next', () => {
 
     expect(read).toEqual(withPage.map((_, at) => [path(at - 1), path(at + 1)]));
   });
+
+  for (const width of [360, 599]) {
+    it(`should draw the two links side by side and equally wide, each title inside its card's padding, on every component page at ${width}px (#1086)`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        for (const { address } of withPage) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, `${address}/`);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          const links = await page.evaluate(() => {
+            const cards = ['previous', 'next'].map((name) => {
+              const link = document.querySelector(`.${name}`)!;
+              const card = link.shadowRoot!.querySelector('a')!;
+              const { paddingLeft, paddingRight } = getComputedStyle(card);
+              const box = card.getBoundingClientRect();
+              const title = document.createRange();
+              title.selectNodeContents(link.querySelector('.neighbour-title')!);
+              const text = title.getBoundingClientRect();
+
+              return {
+                box,
+                isTitleInside:
+                  text.left >=
+                    box.left + Number.parseFloat(paddingLeft) - 0.5 &&
+                  text.right <=
+                    box.right - Number.parseFloat(paddingRight) + 0.5 &&
+                  text.top >= box.top &&
+                  text.bottom <= box.bottom,
+              };
+            });
+            const [previous, next] = cards.map(({ box }) => box);
+
+            return {
+              isOneRow:
+                previous!.top === next!.top && previous!.right < next!.left,
+              isEquallyWide: Math.abs(previous!.width - next!.width) <= 0.5,
+              areTitlesInside: cards.map(({ isTitleInside }) => isTitleInside),
+            };
+          });
+
+          expect(links, address).toEqual({
+            isOneRow: true,
+            isEquallyWide: true,
+            areTitlesInside: [true, true],
+          });
+        }
+      } finally {
+        await page.context().close();
+      }
+    }, 180_000);
+  }
 });
 
 describe('CC10: the tree', () => {

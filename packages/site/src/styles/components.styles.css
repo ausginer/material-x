@@ -484,7 +484,7 @@
 
 .neighbours {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-block-start: 24px;
 
@@ -512,4 +512,12 @@
 .neighbour-title {
   font-size: var(--md-sys-typescale-title-large-size);
   line-height: var(--md-sys-typescale-title-large-line-height);
+}
+
+/* At the large size, a title's longest word is wider than half a 360px window. */
+@media (width < 600px) {
+  .neighbour-title {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+  }
 }
