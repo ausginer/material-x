@@ -61,7 +61,7 @@ The [plan's section](owner-review-plan.md#unit-7-after-the-feature-proof) of tha
 
 ## After the merge of main
 
-**In progress, 2026-12-24.** `main` at `458ef2d87` is merged into the accepted branch at `0290f8801`. The conflicts:
+**2026-12-24.** `main` at `458ef2d87` is merged into the accepted branch at `0290f8801`. The conflicts:
 
 | File | Resolution |
 | --- | --- |
@@ -75,8 +75,29 @@ Git carried #991's observer of the anchor into `tooltip/hooks/useTooltipBehavior
 **Mutations,** in Chromium, on the 160 rows of `chip.browser.test.ts`, which pass without them:
 
 - **`usePressParts` after `useChipActions`:** 13 rows fail, all of #974's. One is _should fire nothing on the chip for a press from primary to remove_.
-- **`useARIA` in place of `useButtonARIA`:** 7 rows on the references fail, and 3 others that took 28 to 56 s each. Those 3 weren't run again.
+- **`useARIA` in place of `useButtonARIA`:** 7 rows fail: 5 on the references and 2 on a tooltip's text. On a loaded machine 3 others failed too, after 28 to 56 s each. They pass with the same mutation in a later run.
 
 **Lint, the format check and the typecheck** pass in `core` and `material-x`.
 
-**Not verified yet:** the whole Chromium run. It reported 5 of 116 behaviour files, with 5 failed rows, before it ended with an error on a loaded machine: three rows of `sortable-list.browser.test.ts` and two of `parent-child-sequences.browser.test.ts`. Each of the five timed out, and Chromium then stopped answering Vitest. Whether the merge causes any of them isn't known. The spec run was stopped, and the Node rows, core's rows, the lint plugin's rows and the sizes weren't run.
+**How the unit's diff differs from the accepted one.** The accepted diff is `d80bf83bd..b7b5e810b`, and the merged one is `458ef2d87..fabcdbccc`. Without the records and the line numbers, they have the same 72 files, and three files differ, each only by what `main` changed under the unit:
+
+- **`chip/input-chip.ts`:** the import lines next to the unit's. `useARIA`'s import isn't there, and `useAttributes`, `usePressParts` and `useButtonARIA` are.
+- **`tooltip/useTooltipBehavior.ts`, removed, and `tooltip/hooks/useTooltipBehavior.ts`, added:** the same change in both, which is #991's: the observer of the anchor, its comments, and no `append` callback.
+
+**The rows, in Chromium,** at `fabcdbccc`, all passing:
+
+| Rows | Result |
+| --- | --- |
+| `sortable-list.browser.test.ts` alone | 241 |
+| `parent-child-sequences.browser.test.ts` alone | 10 |
+| material-x's behaviour rows | 5768, and 22 skipped, in 116 files |
+| material-x's spec rows | 4201, and one skipped |
+| material-x's Node rows | 598 |
+| core's rows | 573 |
+| the lint plugin's rows | 32 |
+
+An earlier whole run on a machine with a load of about 100 ended with an error after 5 files. Three rows of `sortable-list.browser.test.ts` and two of `parent-child-sequences.browser.test.ts` had timed out. Both files pass alone and in the whole run, so the merge doesn't cause it.
+
+**CI:** `verify` passes at `fabcdbccc`, in the three engines ([run](https://github.com/ausginer/material-x/actions/runs/51590765523)).
+
+**Size:** `complete` is 57,036 B, 202 more than at the accepted head. `main` brings 260 of them, and the unit's own part goes from 238 to 180. The [readings](checks/unit-7.txt) have each row that the unit changes.
