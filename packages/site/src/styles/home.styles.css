@@ -272,16 +272,17 @@
 
   li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 160px 1fr auto;
     justify-items: center;
     row-gap: 4px;
     text-align: center;
   }
 
+  /* A word that is wider than its column goes past both edges, into the gaps. */
   code {
     font-size: 11px;
     letter-spacing: 0;
-    overflow-wrap: anywhere;
   }
 }
 

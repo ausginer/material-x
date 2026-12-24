@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import {
@@ -162,6 +162,15 @@ export async function waitForFonts(page: Page): Promise<void> {
     await setTimeout(50);
     await waitForFonts(page);
   }
+}
+
+/** Every page that the build writes, by its path under the output. */
+export async function listPages(): Promise<string[]> {
+  const entries = await readdir(DIST, { recursive: true });
+
+  return entries
+    .filter((entry) => entry.endsWith('.html') && !entry.startsWith('pagefind'))
+    .sort();
 }
 
 export function readBuiltFile(path: string): Promise<string> {

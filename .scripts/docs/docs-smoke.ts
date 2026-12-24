@@ -1,16 +1,25 @@
 /**
- * Loads the built docs site in Chromium and fails if any page of it breaks
- * (`repo:RD-14` property 6). It reads `.docs` as `just docs-build` leaves it
- * and builds nothing.
+ * Loads the built docs in Chromium and fails if any page of them breaks, or
+ * links a page that they don't hold (`repo:RD-235` property 5). It reads
+ * `.docs` as `just docs-build` leaves it and builds nothing.
  *
- * It serves `.docs` at the base path the build was made for, then opens the
- * manager's `index.html`, `iframe.html` for every entry of `index.json`,
- * `api/index.html`, and every section under `api/` that `api/index.html`
- * links. An entry passes when Storybook's preview reports it rendered, and the
- * manager when the preview it embeds reports that; an API page passes on its
- * `load` event. Any uncaught exception, console
- * error, failed or 4xx/5xx request under the server's origin, render error that
- * Storybook reports, or timeout fails the run.
+ * It serves `.docs` at the site's base path, then opens:
+ *
+ * - every page of the site that `sitemap.xml` lists, and `404.html`;
+ * - Storybook's manager, at `storybook/`, and its `iframe.html` for every
+ *   entry of its `index.json`;
+ * - `api/index.html`, and every section under `api/` that it links.
+ *
+ * A Storybook entry passes when Storybook's preview reports it rendered, and
+ * the manager when the preview it embeds reports that; every other page passes
+ * on its `load` event. Any uncaught exception, console error, failed or 4xx/5xx
+ * request under the server's origin, render error that Storybook reports, or
+ * timeout fails the run.
+ *
+ * Once a page has passed or failed, the check reads its links. A link to an
+ * address under the base fails the run when `.docs` holds no file for it, when
+ * it names an entry that Storybook's index doesn't have, or when only Home's
+ * redirect of Storybook's old addresses would bring it to its page.
  *
  * The result depends only on the build and the pinned browser: every request
  * outside the server's origin is answered by the check with an empty `200`
@@ -21,7 +30,7 @@
  * signal, whichever is later, and not after. An error the page raises only
  * after that is outside the check.
  *
- * The site is opened from an origin that isn't a secure context, and the first
+ * The docs are opened from an origin that isn't a secure context, and the first
  * page fails the run unless it reports `isSecureContext === false`. The deployed
  * site is served over HTTPS, but a Storybook that someone serves from another
  * machine over plain HTTP is not a secure context, and an API that needs one is
@@ -40,6 +49,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { root } from '../shared/utils.ts';
 
 const docs = new URL('.docs/', root);
+const storybook = new URL('storybook/', docs);
 const PAGE_TIMEOUT = 30_000;
 const CONCURRENCY = 4;
 
@@ -51,6 +61,7 @@ const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.js': 'text/javascript',
   '.json': 'application/json',
   '.map': 'application/json',
+  '.md': 'text/markdown',
   '.mjs': 'text/javascript',
   '.mp4': 'video/mp4',
   '.png': 'image/png',
@@ -60,6 +71,7 @@ const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.webm': 'video/webm',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.xml': 'application/xml',
 };
 
 // The preview's terminal events. One that names an error fails the entry.
@@ -87,22 +99,28 @@ type Target = Readonly<{
 
 const started = performance.now();
 
-// Vite emits every asset under `${base}assets/`, so the preview's own entry
-// script names the base the build was made for.
-const iframeHtml = await readFile(new URL('iframe.html', docs), 'utf8');
-const baseMatch =
-  /<script type="module"[^>]*\ssrc="([^"]*\/)assets\/iframe-/u.exec(iframeHtml);
-if (!baseMatch) {
-  throw new Error('No base path found in .docs/iframe.html');
+const sitemap = await readFile(new URL('sitemap.xml', docs), 'utf8');
+const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
+  ([, address]) => address!,
+);
+if (addresses.length === 0) {
+  throw new Error('.docs/sitemap.xml lists no pages');
 }
-const base = baseMatch[1]!;
+
+// Home's address, which every other page's starts with.
+const deployed = new URL(
+  addresses.reduce((home, address) =>
+    address.length < home.length ? address : home,
+  ),
+);
+const base = deployed.pathname;
 
 const index = JSON.parse(
-  await readFile(new URL('index.json', docs), 'utf8'),
+  await readFile(new URL('index.json', storybook), 'utf8'),
 ) as Readonly<{ entries: Readonly<Record<string, IndexEntry>> }>;
 const entries = Object.values(index.entries);
 if (entries.length === 0) {
-  throw new Error('.docs/index.json lists no entries');
+  throw new Error('.docs/storybook/index.json lists no entries');
 }
 
 // Every section that the API index links within `api/`. Reading them from the
@@ -118,44 +136,57 @@ process.stdout.write(
 );
 
 const targets: readonly Target[] = [
-  { name: 'index.html', path: '', preview: true },
+  ...addresses.map((address) => {
+    const path = address.slice(deployed.href.length);
+    return { name: path || 'Home', path, preview: false };
+  }),
+  { name: '404.html', path: '404.html', preview: false },
+  { name: 'storybook/', path: 'storybook/', preview: true },
   ...entries.map((entry) => ({
     name: `${entry.type} ${entry.id}`,
-    path: `iframe.html?id=${encodeURIComponent(entry.id)}&viewMode=${entry.type}`,
+    path: `storybook/iframe.html?id=${encodeURIComponent(entry.id)}&viewMode=${entry.type}`,
     preview: true,
   })),
   { name: 'api/index.html', path: 'api/index.html', preview: false },
   ...apiSections.map((path) => ({ name: path, path, preview: false })),
 ];
 
+/**
+ * The file that answers `path`, a percent-encoded path under the base, or
+ * `null`. A directory answers with its `index.html`, as on GitHub Pages.
+ */
+async function findFile(path: string): Promise<URL | null> {
+  const file = new URL(`./${path}`, docs);
+  try {
+    if (!(await stat(file)).isDirectory()) {
+      return file;
+    }
+    const page = new URL('index.html', `${file.href.replace(/\/$/u, '')}/`);
+    return (await stat(page)).isFile() ? page : null;
+  } catch {
+    return null;
+  }
+}
+
 async function serve(
   request: IncomingMessage,
   response: ServerResponse,
 ): Promise<void> {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-  if (!pathname.startsWith(base)) {
+  const file = pathname.startsWith(base)
+    ? await findFile(pathname.slice(base.length))
+    : null;
+  if (!file) {
     response.writeHead(404).end();
     return;
   }
 
-  let file = new URL(
-    `.${decodeURIComponent(pathname.slice(base.length - 1))}`,
-    docs,
-  );
-  try {
-    if ((await stat(file)).isDirectory()) {
-      file = new URL(`${file.pathname.replace(/\/?$/u, '/')}index.html`, file);
-    }
-    const body = await readFile(file);
-    response
-      .writeHead(200, {
-        'content-type':
-          CONTENT_TYPES[extname(file.pathname)] ?? 'application/octet-stream',
-      })
-      .end(body);
-  } catch {
-    response.writeHead(404).end();
-  }
+  response
+    .writeHead(200, {
+      'content-type':
+        CONTENT_TYPES[extname(file.pathname)] ?? 'application/octet-stream',
+    })
+    .end(await readFile(file));
 }
 
 const server = createServer((request, response) => {
@@ -203,6 +234,54 @@ function observePreview(events: readonly string[]): void {
       current = channel;
     },
   });
+}
+
+// Runs in a page, and returns the absolute address of each of its links without
+// the fragment. An element of material-x that is a link has its `href` on the
+// host. Storybook's `LinkTo` gets its address just after its page has rendered,
+// so the links are read once the page is idle.
+async function readLinks(): Promise<string[]> {
+  await new Promise((resolve) => {
+    requestIdleCallback(resolve, { timeout: 1000 });
+  });
+  const links = new Set<string>();
+  for (const element of document.querySelectorAll(
+    '[href]:not(base, link, use, image)',
+  )) {
+    const link = URL.parse(element.getAttribute('href')!, document.baseURI);
+    if (link) {
+      link.hash = '';
+      links.add(link.href);
+    }
+  }
+  return [...links];
+}
+
+/** Why a link doesn't lead to its page, or `null` when it does or leaves the base. */
+async function findLinkFailure(link: string): Promise<string | null> {
+  const { origin: target, pathname, searchParams } = new URL(link);
+  if (
+    (target !== origin && target !== deployed.origin) ||
+    !pathname.startsWith(base)
+  ) {
+    return null;
+  }
+
+  const path = pathname.slice(base.length);
+  const entry = searchParams.get('path');
+  if (/^(?:index\.html)?$/u.test(path) && entry?.startsWith('/')) {
+    return "only Home's redirect leads to its page";
+  }
+  if (!(await findFile(path))) {
+    return '.docs holds no file for it';
+  }
+  if (/^storybook\/?(?:index\.html)?$/u.test(path) && entry !== null) {
+    const id = /^\/(?:docs|story)\/(.+)$/u.exec(entry)?.[1];
+    if (id === undefined || !(id in index.entries)) {
+      return "Storybook's index has no such entry";
+    }
+  }
+  return null;
 }
 
 async function check(browser: Browser, target: Target): Promise<string[]> {
@@ -297,6 +376,18 @@ async function check(browser: Browser, target: Target): Promise<string[]> {
         `secure context: isSecureContext is ${secure} at ${origin}, where it must be false`,
       );
     }
+  }
+
+  try {
+    for (const link of await page.evaluate(readLinks)) {
+      // oxlint-disable-next-line no-await-in-loop -- keeps the page's order
+      const failure = await findLinkFailure(link);
+      if (failure !== null) {
+        observed.push(`dead link: ${link} (${failure})`);
+      }
+    }
+  } catch (error) {
+    observed.push(`links not read: ${(error as Error).message}`);
   }
 
   await page.close();
