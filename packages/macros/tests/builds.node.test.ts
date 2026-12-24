@@ -1,11 +1,11 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { originalPositionFor, TraceMap } from '@jridgewell/trace-mapping';
 import { viteTraitsPlugin } from '@ydinjs/vite-traits-plugin';
 import { rolldown } from 'rolldown';
 import { transformSync } from 'rolldown/utils';
-import { createServer, type PluginOption } from 'vite';
+import { createServer, normalizePath, type PluginOption } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { macros } from '../src/vite.ts';
 import {
@@ -30,7 +30,7 @@ const strips = vi.mocked(transformSync);
 
 /** The modules that the strip transformed, by file name. */
 function stripped(): string[] {
-  return strips.mock.calls.map(([id]) => id.split('/').at(-1)!).sort();
+  return strips.mock.calls.map(([id]) => basename(id)).sort();
 }
 
 let dirs: string[] = [];
@@ -206,6 +206,14 @@ const BUNDLERS: Readonly<Record<string, Bundler>> = {
     ).result;
   },
 };
+
+/** Joins a path as a host writes it. Vite writes `/` on every system. */
+type Join = (...parts: string[]) => string;
+
+const viteJoin: Join = (...parts) => normalizePath(join(...parts));
+
+/** How each bundler writes a path. */
+const JOINS: Readonly<Record<string, Join>> = { vite: viteJoin, tsdown: join };
 
 const ORDERS: Readonly<Record<string, () => PluginOption[]>> = {
   'the macros first': () => [macros(), viteTraitsPlugin()],
@@ -714,17 +722,23 @@ export const result: readonly string[] = [String(new C())];
 };
 
 /** `file:line:column`, each from 1, of the first `text` in a file of `tree`. */
-function placeIn(dir: string, tree: Tree, file: string, text: string): string {
+function placeIn(
+  path: Join,
+  dir: string,
+  tree: Tree,
+  file: string,
+  text: string,
+): string {
   const lines = (tree[file] as string)
     .slice(0, (tree[file] as string).indexOf(text))
     .split('\n');
 
-  return `${join(dir, file)}:${lines.length}:${lines.at(-1)!.length + 1}`;
+  return `${path(dir, file)}:${lines.length}:${lines.at(-1)!.length + 1}`;
 }
 
 describe.each(Object.entries(BUNDLERS))(
   'the flattener reads a trait with its call macros expanded, with %s',
-  (_, bundle) => {
+  (host, bundle) => {
     describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
       it('should copy the expansion, and link the import that a macro adds, and run', async () => {
         const dir = await tree({ ...TRAITS, ...CALLING_TRAITS });
@@ -741,7 +755,7 @@ describe.each(Object.entries(BUNDLERS))(
         await expect(
           failure(bundle(dir, 'refused-consumer.ts', plugins())),
         ).resolves.toContain(
-          `[own-refusal] refused, at ${placeIn(dir, files, 'refused.ts', 'refusing()')}`,
+          `[own-refusal] refused, at ${placeIn(JOINS[host]!, dir, files, 'refused.ts', 'refusing()')}`,
         );
       });
     });
@@ -885,7 +899,7 @@ export class Refused extends AnyElement {
 
 describe.each(Object.entries(BUNDLERS))(
   "the flattener's diagnostic in a module whose macros it expanded, with %s",
-  (_, bundle) => {
+  (host, bundle) => {
     describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
       it.each([
         ['on a line of its own', 'static {}'],
@@ -915,7 +929,9 @@ describe.each(Object.entries(BUNDLERS))(
 
           await expect(
             failure(bundle(dir, 'refused-consumer.ts', plugins())),
-          ).resolves.toContain(`, at ${placeIn(dir, files, 'refused.ts', at)}`);
+          ).resolves.toContain(
+            `, at ${placeIn(JOINS[host]!, dir, files, 'refused.ts', at)}`,
+          );
         },
       );
     });
@@ -924,7 +940,7 @@ describe.each(Object.entries(BUNDLERS))(
 
 describe.each(Object.entries(BUNDLERS))(
   "the flattener's diagnostic in a module that it reads as written, with %s",
-  (_, bundle) => {
+  (host, bundle) => {
     it.each(Object.entries(ORDERS))(
       'should be at the place in the file, %s',
       async (__, plugins) => {
@@ -942,7 +958,7 @@ export type Greeters = [typeof Greeter];
         await expect(
           failure(bundle(dir, 'alias-consumer.ts', plugins())),
         ).resolves.toContain(
-          `, at ${placeIn(dir, files, 'declared.ts', 'accessor plain')}`,
+          `, at ${placeIn(JOINS[host]!, dir, files, 'declared.ts', 'accessor plain')}`,
         );
       },
     );
@@ -998,7 +1014,7 @@ const REFUSED_STATICS = [
 
 describe.each(Object.entries(BUNDLERS))(
   "the flattener's error about the kind of a base's static, in a module whose macros it expanded, with %s (#942)",
-  (_, bundle) => {
+  (host, bundle) => {
     describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
       it.each(REFUSED_STATICS)(
         'should name the place in the file as written, for a refused %s',
@@ -1009,7 +1025,7 @@ describe.each(Object.entries(BUNDLERS))(
           await expect(
             failure(bundle(dir, 'base-consumer.ts', plugins())),
           ).resolves.toContain(
-            `Base.names ${detail}, at ${placeIn(dir, files, 'base.ts', member)}`,
+            `Base.names ${detail}, at ${placeIn(JOINS[host]!, dir, files, 'base.ts', member)}`,
           );
         },
       );
@@ -1080,7 +1096,7 @@ describe.each(Object.entries(ORDERS))(
   "the flattener's error about the kind of a base's static in the component's module, %s (#942)",
   (_, plugins) => {
     describe.each(OWN_BASES)('after %s', (_before, base) => {
-      describe.each(Object.entries(BUNDLERS))('with %s', (__, bundle) => {
+      describe.each(Object.entries(BUNDLERS))('with %s', (host, bundle) => {
         it.each(REFUSED_STATICS)(
           'should print the line in the file as written, for a refused %s',
           async (___, member, detail) => {
@@ -1092,7 +1108,7 @@ describe.each(Object.entries(ORDERS))(
             );
 
             expect(message).toContain(
-              `${join(dir, 'own-consumer.ts')}:${line}:${column}\n`,
+              `${JOINS[host]!(dir, 'own-consumer.ts')}:${line}:${column}\n`,
             );
             expect(message).toContain(`Base.names ${detail}\n`);
             expect(message).toContain(frame);
@@ -1124,7 +1140,7 @@ describe.each(Object.entries(ORDERS))(
 
             expect(error).toMatchObject({
               message: `trait-flattener (static-kind): Base.names ${detail}`,
-              loc: { file: join(dir, 'own-consumer.ts'), line, column },
+              loc: { file: viteJoin(dir, 'own-consumer.ts'), line, column },
             });
             expect(
               marked((error as Readonly<{ frame: string }>).frame).startsWith(
@@ -1168,7 +1184,7 @@ describe("the flattener's error about the kind of a base's static on Vite's dev 
         }>;
 
         expect([message, pos, loc]).toEqual([
-          `trait-flattener (static-kind): Base.names ${detail}, at ${placeIn(dir, files, 'base.ts', member)}`,
+          `trait-flattener (static-kind): Base.names ${detail}, at ${placeIn(viteJoin, dir, files, 'base.ts', member)}`,
           undefined,
           undefined,
         ]);

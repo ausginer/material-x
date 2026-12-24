@@ -1,0 +1,46 @@
+# The recheck's readings at a5b9e8799, on Linux, 2026-12-23. rolldown 1.3.2, Vite 8.4.0-beta.1.
+
+## probes/external-own-specifier.ts.txt. The package's exports gives lists.js, and traits.js through "./by/*.js" alone.
+# In each case but the first three, Component takes the package's list alone.
+tsdown | the trait before the list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+tsdown | the trait after the list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+tsdown | a list of the library that names it, after the package list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+tsdown | an earlier component names it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+tsdown | a later component names it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+tsdown | the module imports it and no list names it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+tsdown | only an earlier component has a base by it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+tsdown | only a later component has a base by it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+tsdown | only its own base is by it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+rolldown | the trait before the list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+rolldown | the trait after the list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+rolldown | a list of the library that names it, after the package list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+rolldown | an earlier component names it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+rolldown | a later component names it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+rolldown | the module imports it and no list names it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+rolldown | only an earlier component has a base by it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+rolldown | only a later component has a base by it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+rolldown | only its own base is by it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+Vite | the trait before the list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+Vite | the trait after the list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+Vite | a list of the library that names it, after the package list | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+Vite | an earlier component names it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+Vite | a later component names it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+Vite | the module imports it and no list names it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+Vite | only an earlier component has a base by it | imports ["published/by/traits.js"] | declares the brand: false | instanceof: true
+Vite | only a later component has a base by it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+Vite | only its own base is by it | fails: trait-flattener (trait-unresolved): trait Described is in <dir>/node_modules/published/traits.js, and none of the specifiers that the list is read through, the file's path in its package and the subpaths that exports names in full gives the component that file from outside the build
+
+## probes/external-versions.ts.txt, another installed copy: fails with trait-unresolved in tsdown, rolldown and Vite's build
+
+## tests/external.node.test.ts, 56 rows
+  the plugin's source of 51aad825b                        9 failed: the trait after the list, the later component and the message, in each host
+  a candidate is resolved from the trait's module         3 failed: the other installed copy
+  the specifiers are chosen for each component in turn    3 failed: the later component
+  the error, with a path from the component in its place  10 failed: each error
+  the old message                                         3 failed: the message
+
+## just test-build-plugins: 529, 75 and 304 rows pass
+
+## Built files, a5b9e8799 against main at ed73d0c24
+  the same, byte for byte: material-x 659, core 93, drag 90, tproc 47
+  only files of macros, vite-custom-element-assets and vite-traits-plugin differ, the same 15 paths as before

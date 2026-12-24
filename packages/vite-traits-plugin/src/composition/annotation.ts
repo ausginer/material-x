@@ -182,10 +182,17 @@ export function findSites(ctx: ModuleCtx): readonly Site[] {
   return sites;
 }
 
+/** A trait as a list names it, and the specifier of the import that gives it. */
+export type ListedTrait = Omit<TraitRef, 'specifier'> &
+  Readonly<{
+    /** Empty for a trait that the module of the list declares. */
+    rawSpecifier: string;
+  }>;
+
 /** State of one list's expansion. */
 type Expansion = Readonly<{
   r: Resolver;
-  out: TraitRef[];
+  out: ListedTrait[];
   /** Aliases and supertraits being expanded, for cycles. */
   path: Set<string>;
   pos: number;
@@ -319,18 +326,18 @@ async function addTrait(
   x.out.push({
     name: className,
     ctx,
-    specifier: consumerSpecifier(x.r, ctx.id, rawSpecifier),
+    rawSpecifier,
     install: found.install,
     cls: found.cls,
   });
 }
 
 /** The traits of a site, in order, supertraits expanded. */
-export async function resolveTraits(
+export async function listTraits(
   r: Resolver,
   ctx: ModuleCtx,
   site: Site,
-): Promise<readonly TraitRef[]> {
+): Promise<readonly ListedTrait[]> {
   const scope = await declarationsOf(r.loader, ctx.id, ctx.code);
   const x: Expansion = {
     r,
@@ -341,6 +348,31 @@ export async function resolveTraits(
   await expandList(x, scope!, site.list);
 
   return x.out;
+}
+
+/**
+ * The traits that {@link listTraits} gives for a site, each with the specifier
+ * that the consumer imports it through. The specifiers that the lists of the
+ * consumer are read through can reach a trait of another one, so every list is
+ * read before the first call.
+ */
+export async function reachTraits(
+  r: Resolver,
+  site: Site,
+  listed: readonly ListedTrait[],
+): Promise<readonly TraitRef[]> {
+  return await Promise.all(
+    listed.map(async ({ rawSpecifier, ...trait }) => ({
+      ...trait,
+      specifier: await consumerSpecifier(
+        r,
+        trait.ctx.id,
+        rawSpecifier,
+        trait.name,
+        site.declarator.start,
+      ),
+    })),
+  );
 }
 
 /** The class `name` names in module `ctx`, followed through one import. */
@@ -460,7 +492,9 @@ function brandIdentities(ctx: ModuleCtx, brand: string): string[] {
 }
 
 /** The identities of trait `ref`'s brand, as {@link brandIdentities}. */
-export function traitIdentities(ref: TraitRef): string[] {
+export function traitIdentities(
+  ref: Pick<TraitRef, 'name' | 'ctx' | 'install' | 'cls'>,
+): string[] {
   const brand =
     ref.install.kind === 'method'
       ? ref.install.brand

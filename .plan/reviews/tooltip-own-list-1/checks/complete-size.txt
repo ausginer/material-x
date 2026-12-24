@@ -1,0 +1,13 @@
+# The bundle of every runtime entry, built as size-limit-preset-rolldown builds it, the reviewer, 2026-12-23, in slot h. Bytes.
+# "base" is useTooltipBehavior.ts as at 9f932ee32, "head" is 87e4dad69. Only that file differs.
+# asIs is the order of files.json, which `just size` measures: it gives the same 56542 and 56614.
+
+order            state  minified  brotli  gzip
+asIs             base   361770    56542   78906
+asIs             head   361694    56614   78885
+reversed         base   361789    56534   77812
+reversed         head   361713    56420   77808
+tooltipsFirst    base   361776    56567   78754
+tooltipsFirst    head   361700    56625   78743
+withoutTooltips  base   352549    55257   77089
+withoutTooltips  head   352549    55257   77089
