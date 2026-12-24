@@ -14,7 +14,9 @@
 
 **Revised a sixth time 2026-12-23 by the architect,** on the owner's acceptance of P3, relayed by the coordinator, and on the freeze that he feels in Firefox after a press on a button that changes the carousel. `RD-222` has his answers, and its property 17 is new. What changed here is readings 32 and 33, the design's last item, [P3's result and its follow-up](#prototype-p3), and the production unit's rows C18 to C20 and its dependencies.
 
-**What comes next:** [P3's follow-up](#p3s-follow-up), once the unit of [#1030](https://github.com/ausginer/material-x/issues/1030) is pushed. The [production unit](#production) is complete, and no question of the owner's is open for it. It waits for units 1 to 7 of #900, and for #682, #883, #1008 and #1030. It doesn't wait for the follow-up.
+**Revised a seventh time 2026-12-24 by the architect,** on the owner's trial of [P3's follow-up](#p3s-follow-up), relayed by the coordinator, and on the three points that its report left. What changed here is readings 34 and 35, the follow-up's result, and in the [production unit](#production) its branch, its dependencies, row C20, rows C21 to C23 and one reading of the frames.
+
+**What comes next:** the [production unit](#production). It is complete, and no question of the owner's is open for it. It waits for #1009, which is unit 7 of #900, for unit 8 (`repo:RD-230`), and for #682, #883 and #1030 (#1034). #1008 is closed.
 
 ## Inputs
 
@@ -60,6 +62,9 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 31. **A rearrangement needs no script in a frame.** A damped spring is linear, so two registered numbers, moved by two springs, give every item's way from its old place and its old speed. P3's report has the design.
 32. **A change of the layout forces style five times in P3** (`RD-222`, _Forced styles_), and a press's springs three times. With the changes of the follow-up it is once each, and no drawn box differs, in the three engines ([reading](checks/p3-forced-styles.txt), [probe](probes/carousel-styles.mjs), with its [stand-in](probes/springs-together.mjs) for `startTogether`). The change of the layout to and from `uncontained` goes from one to none.
 33. **The owner's trace of Brave** has the same five, in a task of 27.9ms ([reading](checks/p3-layout-time.txt)). It is of the development build, where React adds its own time.
+
+34. **`useRovingTabindex` chooses the tab stop once more than the carousel asks,** because it reads the slot and the items' attributes itself. In the follow-up's source, a removal beside a pressed item forces style three times, an addition three times and five with a press, and the removal of the pressed item four times ([reading](checks/forced-style-callers.txt), [probe](probes/forced-style-callers.mjs)). With one choice after the change, and the neighbours' springs started with the rearrangement's, every removal, hiding and showing takes two. The removal of the pressed item, which has focus, still takes four: its press ends and the focus moves. An addition after the second item takes three, two of them in the one read of the scroll position, for a reason that wasn't followed. The planned source was emulated in Chromium by changing the served files, and its drawn boxes weren't compared.
+35. **WebKit's gap in the follow-up's runs** came where it did before: the carousel gets wider during a smooth scroll, with the pointer over it. All 57 runs with each source are of that kind. 12 have the gap with the follow-up's source and 7 with the one before, and none of the 12 runs that also add an item has it with either. The two sources don't differ clearly (p = 0.31, Fisher's exact test).
 
 **Not read:** whether a frame is lost in the owner's Firefox at a change, and that the forced styles are why; the carousel in a build without React's development mode; how often Firefox and WebKit compute the style; the forced styles of a change of the carousel's width; Firefox drawing with a GPU, or any build of it but Playwright's; a real device, real Safari, touch in Firefox or WebKit, a screen reader, whether Safari presents reading 29's frame, and a rearrangement or a press while the main thread is busy.
 
@@ -174,9 +179,23 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 
 **What the owner judges:** the freeze after a click, in his Firefox. If it is still there, he records it with Firefox's profiler, and the profile goes to the architect. Property 17 stands either way.
 
+**Result:** built at `f9e226a34` ([report](p3-report.md#the-follow-up-fewer-forced-styles)). **The owner tried it on 2026-12-24** in his Firefox: the freeze is gone. The prototype is finished, and nothing of it is built further.
+
 ## Production
 
-**Name: _Carousel_. Recipient: an implementer.** It implements `RD-222` properties 1 to 17, from P3's source, without the parts that only the prototype has. It starts after #1008 and #1030 have merged, and sets no fill on a `Spring`'s animation.
+**Name: _Carousel_. Recipient: an implementer.** It implements `RD-222` properties 1 to 17, from P3's source, without the parts that only the prototype has. It sets no fill on a `Spring`'s animation, because core's has it (#1016).
+
+**It starts after #1009, unit 8 of #900, #682, #883 and #1034 have merged.** Unit 8 is new here. The carousel is a user of `useRovingTabindex`, property 17 can't hold with the controller as it is (reading 34), and its new signature would have the carousel written twice.
+
+**Its branch is `material-x/carousel-1`,** which has the plan's first commit. The implementer merges `proto/carousel-1` into it, which is a fast-forward, and then `origin/main`, and takes `main`'s `spring.ts` and `press.ts`. `proto/carousel-1` stays as it is.
+
+**What differs from P3's source,** besides the prototype's own parts:
+
+- the children are a `ChildContext` (`repo:RD-204`), and P3's `carouselItems` parts go;
+- an item reports `hidden` and `disabled` through its link, and the carousel observes no attribute of an item (`repo:RD-207`, `repo:RD-230` property 6). The reports of one task make one arrangement;
+- `useRovingTabindex` takes the carousel's own items, so the check that an item is joined goes;
+- the neighbours' springs start in the `startTogether` of the rearrangement, between the read of the scroll position and the first write of a place. The carousel's `animation` is read after it returns;
+- `CONTRIBUTING.md`'s rules on hooks, names and observers, which are newer than P3, hold for the whole source.
 
 | Row | What it reads | Fails when |
 | --- | --- | --- |
@@ -199,9 +218,14 @@ Made 2026-12-22 with Playwright's Chromium 158, Firefox 159 and WebKit 27.2, hea
 | C17 | Under reduced motion, a press changes the width at once | the press value ignores the preference |
 | C18 | An item added, removed, hidden and shown, and a change of `layout`, of `largemaxwidth` and of the width that changes the numbers. With the springs held at 0, 60 and 160ms: at 0 each item is where it was drawn, a new one has no width, the gaps between the others are 8, and the stops are the new ones. A second change at 60ms starts where the items are. At the end each item is in its place | the motion starts at the new places or from rest, or the cells move with the drawing |
 | C19 | Nothing moves at the first arrangement, under reduced motion, to and from `uncontained` and `full-screen`, for a new order of the same items, and when every item is replaced. A change of the width that keeps the numbers moves the items at once | every arrangement starts the springs |
-| C20 | Chromium's count of style updates: at most one in the task that sets `layout` or `largemaxwidth`, at most two in a change of the items, and one in the `pointerup` of a pressed item between two others. No row reads a time | the springs start one after another, `getAnimations()` is read, or a change of the layout chooses the tab stop |
+| C20 | Chromium's count of style updates: at most one in the task that sets `layout` or `largemaxwidth`; at most two when an item is removed, hidden or shown, and when several are hidden in one task, each with no press and with the item beside it held pressed; at most three when one is added between two others; at most four when the pressed and focused item is removed; and one in the `pointerup` of a pressed item between two others. The page has no other script that reads the style. No row reads a time | the springs start one after another, a neighbour's spring starts apart from the rearrangement's, `getAnimations()` is read, the tab stop is chosen twice, or a change of the layout chooses it |
+| C21 | A scroll that ends between two stops comes to rest at a stop in the arranged layouts and in `full-screen`, and stays where it is in `uncontained`, until the page sets `scroll-snap-type` | the host has no snapping, or the page's own doesn't replace it |
+| C22 | `full-screen` and `uncontained`: the paddings, the gaps, the page's own widths, and the arrow keys of the block axis in `full-screen` | the arrangement's cells or its axis stay after a change of `layout` |
+| C23 | The label is opaque at the medium width and transparent at the small one, and no part of an item shows beyond the cut at a stop | the label's widths or the cut don't follow the arrangement |
 
 C4's witness runs in Firefox, which alone shows it. C11 reads the cause of the shake in any engine, so no row records frames. For C14, the carousel's sheet declares `--_cell-width` and `--_end-space` as `initial` on its host, in the layer that the other sheets have for this, and the slot keeps the values that script writes. An item inherits three private properties of the carousel, `--_carousel-padding`, `--_rearrange` and `--_rearrange-speed` (`RD-222` property 14), and P3's entries for them in that suite's list stay. C15's failure by the keyframes shows in Firefox, and in WebKit when the value moves on the box itself, and its other one in every engine. The four entries' size is read against P3's: 6881, 3186, 5950 and 6176 bytes. The suites that list every element take the four. The visual rows are each layout at a stop and between two, right to left, and in forced colors, and the pull request opens with `record-baselines`. The unit asks for a feature proof.
+
+**One reading of the frames, by the implementer, on the final source:** [`p3.mjs`](probes/p3.mjs) on the production stories, one engine at a time, committed with the machine's load beside it. It needs no quiet machine, because it asks where a gap opens and not how often. **It returns to the architect** when a gap between two shown items is off 8 by more than 1px in two of ten runs of one case. Outside that is WebKit's accepted gap, which is at most 8.5px, for one frame, in a change of the width during a smooth scroll with the pointer over the carousel. This is a probe's reading and no row, so CI doesn't run it.
 
 **The documentation** shows `aria-label` on the carousel, _Show all_, the buttons of Q1's answer, a label that adapts, `uncontained` with snapping, the block size that the page gives, how a page reads the first large item, that a page styles an item's content and not its `position` or `transform`, that the items stand still while the page blocks its main thread, that a page changes the items after `scrollend` when it can, because the browser can jump by an item otherwise, and that it moves the focus before it removes the focused item.
 
