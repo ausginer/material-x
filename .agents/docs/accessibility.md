@@ -16,6 +16,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - An element moved into another document reads no multiplier there. A frame that imports material-x adopts its own sheet into its own document (`repo:RD-153` property 8). `[Docs]`
 - A page that assigns `document.adoptedStyleSheets` without the sheets that it read from it drops material-x's sheet, and material-x's motion then ignores the preference until the page loads again (`repo:RD-153` property 8). `[Docs]`
 - In an engine without style queries for custom properties, the loading and progress indicators keep their full animations under the preference. The multiplier still applies (`repo:RD-153` property 8). `[Docs]`
+- WebKit can miss a change of the preference that comes just after it freed memory. The page, material-x's elements included, then keeps the old setting until WebKit computes the root's style again (`repo:RD-153` property 8).
 - A page's element that sets `--_motion` changes the motion of the elements below it. The name is private to the package, which doesn't guard it (`repo:RD-153` property 7).
 
 ## Badge
