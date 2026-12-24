@@ -1,6 +1,6 @@
 # Descriptions and link previews: the implementer's report
 
-**Status: complete, on 2026-12-24.** For #1036, [`repo:RD-240`](../decisions/RD-240.md) and the [plan](site-descriptions-plan.md), on `main` at `4e34f649e`. The feature proof and the owner's review of the picture and the texts are next. Step 5 of the plan, the live links, waits for the deploy.
+**Status: complete, on 2026-12-24.** For #1036, [`repo:RD-240`](../decisions/RD-240.md) and the [plan](site-descriptions-plan.md), merged with `main` at `d44576a9a`. The recheck of the feature proof's repairs is next. Step 5 of the plan, the live links, waits for the deploy.
 
 ## For the owner
 
@@ -63,6 +63,21 @@ On the [feature proof](../reviews/site-descriptions-1/feature-proof-claude.md) o
 - **reviewer-2:** Home imports the layout first, and a comment there says why. The build then has `main`'s order: the inline style with `chrome.styles.css`, then the file of `home.styles.css`. No row holds this order. With the repair, `descriptions`, `home`, `chrome` and `output` pass from `packages/site`, 155 of 155.
 - **reviewer-3:** the text says _on a rounded plate_, and names no colour. The picture's bytes are the same.
 - **reviewer-4:** SD4 has a second case, as the architect ruled. It finds the plate by its own pixels, then the name and the heading left of it, and the mark inside it, each by its colour. All of the SD4 mutations ran against it. With it, `descriptions.node.test.ts` passes 14 of 14 in Chromium, from the repository's root and from `packages/site`.
+
+## The merge with `main` at `d44576a9a`
+
+It has #1054 and #1056. The one conflict was in `packages/site/astro.config.ts`, and both sides are kept. The owner accepted the texts and the picture on 2026-12-24.
+
+In Chromium, on the merge:
+
+| Run | Result |
+| --- | --- |
+| `descriptions`, `publish`, `output` and `home`, from the repository's root | 141 of 141 |
+| The same files, from `packages/site` | 141 of 141 |
+| `just docs-build` | passes, and `.docs` holds the picture |
+| `just docs-smoke` | 410 of 410 pages |
+
+The site's `fmt-check`, `lint` and `typecheck` pass. The picture's bytes and the 113 rows of the table of texts are still those of the build, and Home's styles still follow the layout's.
 
 ## Sizes
 
