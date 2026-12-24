@@ -1133,14 +1133,23 @@ describe('mx-select press on the whole field (#1020)', () => {
     return [left + 30, bottom + 2];
   }
 
-  /** Presses at one viewport point and releases at another. */
+  /**
+   * Presses at one viewport point and releases at another, after a move to
+   * `through` with the button held.
+   */
   async function pressAcross(
     select: Select,
     from: Point,
     to: Point,
+    through?: Point,
   ): Promise<void> {
     await settleAnimations(select);
     await commands.pointerPress(...from);
+
+    if (through) {
+      await commands.pointerMove(...through, 2);
+    }
+
     await commands.pointerMove(...to, 2);
     await commands.pointerRelease();
     await nextFrame();
@@ -1247,6 +1256,24 @@ describe('mx-select press on the whole field (#1020)', () => {
       select.disabled = true;
 
       await pressAcross(select, textOf(select), arrowOf(select));
+
+      expect(isOpen(select)).toBe(false);
+    });
+  });
+
+  describe('that leaves the select and comes back', () => {
+    it('should open when it ends on the part where it began', async () => {
+      const select = createField();
+
+      await pressAcross(select, textOf(select), textOf(select), OUTSIDE);
+
+      expect(isOpen(select)).toBe(true);
+    });
+
+    it('should stay closed when it ends on another part', async () => {
+      const select = createField();
+
+      await pressAcross(select, textOf(select), arrowOf(select), OUTSIDE);
 
       expect(isOpen(select)).toBe(false);
     });
@@ -1558,6 +1585,25 @@ describe('mx-select press on the whole field (#1020)', () => {
         expect(isOpen(select)).toBe(false);
       },
     );
+
+    it('should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside', async () => {
+      const [select, text] = createLabelled();
+      text.addEventListener('mousedown', (event) => {
+        event.preventDefault();
+      });
+
+      await pressAcross(select, textOf(select), OUTSIDE);
+      window.addEventListener(
+        'pointerdown',
+        (event) => {
+          event.stopPropagation();
+        },
+        { capture: true, once: true },
+      );
+      await pressAcross(select, centerOf(text), textOf(select));
+
+      expect(isOpen(select)).toBe(false);
+    });
   });
 });
 

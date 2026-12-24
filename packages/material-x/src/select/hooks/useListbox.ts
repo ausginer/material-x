@@ -31,10 +31,10 @@ export function useListbox(
   // Whether the menu was open when the current press began. Light dismiss
   // closes it before the press's `click`, which then doesn't open it again.
   let wasOpen = false;
-  // Whether the current press began on a part of the select, and whether a
-  // press that did has just ended on one. A press with its ends on two parts
-  // has its `click` at the host, as a label's activation does, and only its two
-  // ends tell them apart.
+  // Whether the current press began on a part of the select and hasn't left the
+  // select since, and whether such a press has just ended on a part. A press
+  // with its ends on two parts has its `click` at the host, as a label's
+  // activation does, and only its two ends tell them apart.
   let hasBegun = false;
   let hasEnded = false;
 
@@ -82,17 +82,12 @@ export function useListbox(
   host.addEventListener('pointerdown', (event) => {
     wasOpen = isOpen();
     hasBegun = event.composedPath()[0] !== host;
-    // A press that ends outside sends the host nothing, and neither does the
-    // start of the next one there, so only the document can tell that the next
-    // press isn't this one. In the bubble phase, the listener would get this
-    // `pointerdown` too.
-    host.ownerDocument.addEventListener(
-      'pointerdown',
-      () => {
-        hasBegun = false;
-      },
-      { capture: true, once: true },
-    );
+  });
+  // The host gets no `pointerup` of a press that ends outside, and no
+  // `pointerdown` of one that begins there. So it can't tell a press that left
+  // and comes back from one that began outside, and forgets both.
+  host.addEventListener('pointerleave', () => {
+    hasBegun = false;
   });
   host.addEventListener('pointerup', (event) => {
     hasEnded = hasBegun && event.composedPath()[0] !== host;
