@@ -98,11 +98,15 @@ export type BuiltModule<T> = Readonly<{
   warnings: readonly string[];
 }>;
 
-/** Builds `input` with the flattener into the directory beside it, and runs it. */
+/**
+ * Builds `input` with the flattener, after `plugins`, into the directory beside
+ * it, and runs it.
+ */
 export async function buildAndImport<T>(
   build: Build,
   input: string,
   tsconfig?: string,
+  plugins: readonly Plugin[] = [],
 ): Promise<BuiltModule<T>> {
   const outDir = join(dirname(input), 'out');
   const warnings: string[] = [];
@@ -122,7 +126,7 @@ export async function buildAndImport<T>(
   await build(
     input,
     outDir,
-    [viteTraitsPlugin(), collector] as Plugin[],
+    [...plugins, viteTraitsPlugin(), collector] as Plugin[],
     tsconfig,
   );
   const module = (await import(

@@ -1,6 +1,7 @@
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'rolldown';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildAndImport, BUILDS, writeFiles, type Build } from './builds.ts';
 import { FIXTURES } from './helpers.ts';
@@ -14,6 +15,9 @@ const TYPES = './types/index.d.ts';
 const CODE = './dist/index.js';
 
 type Files = Readonly<Record<string, string>>;
+
+/** The manifest's fields for the two directories. */
+const SPLIT = { exports: { '.': { types: TYPES, default: CODE } } };
 
 const base = (type: string): string =>
   `export declare class Base {\n  static readonly names: ${type};\n}\n`;
@@ -37,9 +41,9 @@ const CHILD: Files = {
   'types/child.d.ts': 'export declare class Base {}\n',
 };
 
-const manifest = (fields: object): Files => ({
+const manifest = (fields: object, name = 'pkg'): Files => ({
   'package.json': JSON.stringify({
-    name: 'pkg',
+    name,
     version: '1.0.0',
     type: 'module',
     ...fields,
@@ -150,6 +154,19 @@ const FORMS: ReadonlyArray<
     { exports: { './internal/*': null, '.': { types: TYPES, default: CODE } } },
   ],
   [
+    'types after default and a null target, in an array of targets',
+    { exports: { '.': [null, { default: CODE, types: TYPES }] } },
+  ],
+  [
+    'its declarations in a package of their own, under @types',
+    { main: CODE },
+    {
+      '../@types/pkg/package.json':
+        '{"name":"@types/pkg","version":"1.0.0","types":"./index.d.ts"}',
+      '../@types/pkg/index.d.ts': base('readonly string[]'),
+    },
+  ],
+  [
     'a manifest in dist',
     { exports: { '.': { types: TYPES, default: CODE } } },
     { 'dist/package.json': '{"type":"module"}' },
@@ -254,12 +271,18 @@ afterAll(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
-/** Builds `source` beside the installed package `pkg`, and gives the static. */
+/**
+ * Builds `source` beside the installed package `pkg`, and gives the static.
+ *
+ * @param target - The module that an alias takes `pkg` to, by its path in the
+ *   directory of `pkg`.
+ */
 async function names(
   build: Build,
   name: string,
   source: string,
   files: Files,
+  target?: string,
 ): Promise<readonly string[]> {
   const work = join(dir, name.replaceAll(/\W+/gu, '-'));
   await writeFiles(work, {
@@ -272,12 +295,68 @@ async function names(
       ]),
     ),
   });
+  const alias: Plugin = {
+    name: 'alias',
+    resolveId: {
+      order: 'pre',
+      async handler(id) {
+        return id === 'pkg' && target !== undefined
+          ? await this.resolve(join(work, 'node_modules/pkg', target))
+          : null;
+      },
+    },
+  };
   const { module } = await buildAndImport<{
     Foo: { names: readonly string[] };
-  }>(build, join(work, 'foo.ts'));
+  }>(
+    build,
+    join(work, 'foo.ts'),
+    files['../../tsconfig.json'] && join(work, 'tsconfig.json'),
+    [alias],
+  );
 
   return module.Foo.names;
 }
+
+/** The files of a package beside `pkg`, in `dir`, whose static has `type`. */
+const beside = (
+  dir: string,
+  name: string,
+  type: string,
+  fields: object = SPLIT,
+): Files =>
+  Object.fromEntries(
+    Object.entries({
+      'dist/index.js': `const make = () => ['${dir}'];\n\nexport class Base {\n  static names = make();\n}\n`,
+      'types/index.d.ts': base(type),
+      ...manifest(fields, name),
+    }).map(([path, text]) => [`../${dir}/${path}`, text]),
+  );
+
+const ARRAY = 'readonly string[]';
+const TUPLE = 'readonly [string]';
+
+/**
+ * What is installed under the import's name, and the package that an alias takes
+ * the import to.
+ */
+const ALIASES: ReadonlyArray<
+  readonly [name: string, installed: object, other: string, fields?: object]
+> = [
+  ['another package', SPLIT, 'other'],
+  [
+    'another package with types after default',
+    SPLIT,
+    'other',
+    { exports: { '.': { default: CODE, types: TYPES } } },
+  ],
+  [
+    'another package, over one with module and types',
+    { module: CODE, types: TYPES },
+    'other',
+  ],
+  ['another installed copy', SPLIT, 'pkg'],
+];
 
 describe.each(Object.entries(BUILDS))(
   "a package's declarations through %s",
@@ -351,6 +430,74 @@ export { $named, __mxflat_Named_names_73428fba };
           },
         ),
       ).resolves.toEqual(['named']);
+    });
+
+    it.each(
+      ALIASES.map(
+        ([name, installed, other, fields = SPLIT]) =>
+          [name, installed, other, fields] as const,
+      ),
+    )(
+      'should read the declarations of %s that an alias takes the import to',
+      async (name, installed, other, fields) => {
+        const aliased = async (own: string, type: string) =>
+          await names(
+            build,
+            `${host}-alias-${name}-${type}`,
+            overBase('pkg'),
+            {
+              ...PACKAGE,
+              'types/index.d.ts': base(own),
+              ...manifest(installed),
+              ...beside('other', other, type, fields),
+            },
+            '../other/dist/index.js',
+          );
+
+        await expect(aliased(TUPLE, ARRAY)).resolves.toEqual([
+          'other',
+          'named',
+        ]);
+        await expect(aliased(ARRAY, TUPLE)).rejects.toThrow(
+          /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]other[\\/]types[\\/]index\.d\.ts:2:3/u,
+        );
+      },
+    );
+  },
+);
+
+// Vite reads `paths` only when its configuration asks for it.
+describe.each([
+  ['rolldown', BUILDS.rolldown],
+  ['tsdown', BUILDS.tsdown],
+] as const)(
+  "a package that the project's paths take an import to, through %s",
+  (host, build) => {
+    const mapped = async (own: string, type: string) =>
+      await names(build, `${host}-paths-${type}`, overBase('pkg'), {
+        ...PACKAGE,
+        'types/index.d.ts': base(own),
+        ...manifest(SPLIT),
+        ...beside('other', 'other', type, { main: CODE, types: TYPES }),
+        '../other/dist/index.d.ts': base(type),
+        '../../tsconfig.json': JSON.stringify({
+          compilerOptions: {
+            module: 'esnext',
+            moduleResolution: 'bundler',
+            target: 'esnext',
+            paths: { pkg: ['./node_modules/other'] },
+          },
+        }),
+      });
+
+    it('should give the kind of its static', async () => {
+      await expect(mapped(TUPLE, ARRAY)).resolves.toEqual(['other', 'named']);
+    });
+
+    it('should refuse its static that they declare as a tuple', async () => {
+      await expect(mapped(ARRAY, TUPLE)).rejects.toThrow(
+        /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]other[\\/]dist[\\/]index\.d\.ts:2:3/u,
+      );
     });
   },
 );

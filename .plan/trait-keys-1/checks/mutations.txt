@@ -34,3 +34,15 @@ tests/shared-key.node.test.ts: Tests  15 failed | 168 passed (183)
 tests/built-static.node.test.ts: Tests  36 failed | 48 passed (84)
 tests/trait-module.node.test.ts: Tests  1 failed | 27 passed (28)
 tests/package-types.node.test.ts:  24 failed | 57 passed (81)
+
+After the merge of main at 29c2de1b7 and the repair of fp-6 and fp-7, each with tests/package-types.node.test.ts and tests/optimizer.node.test.ts (137 rows):
+fp-7's repair removed: what the types' resolver finds always counts: Tests  18 failed | 119 passed (137)
+the package of the declarations is compared, not the one that the import names: Tests  3 failed | 134 passed (137)
+the declarations don't count when the resolver finds no module for the import: Tests  3 failed | 134 passed (137)
+the packages' directories aren't made real paths: Tests  1 failed | 136 passed (137)
+the types' resolver doesn't read a manifest's module: Tests  3 failed | 134 passed (137)
+no guard for null in pathsOf: Tests  9 failed | 128 passed (137), of which 5 are fp-6's, and 4 are the rows of paths, whose manifest has no exports
+no guard for null in triedPaths: Tests  3 failed | 134 passed (137), which are fp-6's array of targets in the three builds
+
+71293140d's source with these rows:
+Tests  18 failed | 119 passed (137), the same as with fp-7's repair removed

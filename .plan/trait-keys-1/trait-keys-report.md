@@ -50,6 +50,27 @@ _(Added by the architect on 2026-12-24, on `fp-6` and `fp-7` of the [recheck of 
 
 **A consumer can't compose a trait through an entry that takes it from a shared chunk.** Such an entry is a re-export, which the flattener doesn't follow (`repo:RF-66`, #77), whatever the static is. The rows for `fp-1` import a finished component and a function that reads the trait.
 
+## The merge with #1053 and the repair of the merge's recheck
+
+**By the implementer, 2026-12-24.** The merge takes `main` at `29c2de1b7`, with #1053. The repair is the commit after it, by the [ruling](merge-recheck-ruling.md) on `fp-6` and `fp-7`.
+
+**The merge:**
+
+- **`annotation.ts`.** A listed trait has #1053's `rawSpecifier` and this unit's `origin`. `reachTraits` stays as #1053 has it.
+- **`plugin.ts`.** The loader has `loadDeclared`, `isExternal` and `externalSpecifier` of #1053, and `resolveTypes` of this unit.
+- **One function in place of two, where git found no conflict.** #1053's `packageOf` and this unit's `manifestOf` both found the nearest manifest with a name. `packageOf` stays. It is now in `declarations.ts`, because `trait-class.ts` already imports that module.
+- **Windows, where git found no conflict.** The types' resolver gets the importer with the system's separators, as #1053's own resolver does, and the loader gives the file that it finds with the host's. One row of `package-types.node.test.ts` expected `/` in a path that rolldown and tsdown write, and now accepts both.
+
+**`fp-7`.** `resolveTypes` also takes the module that the build takes the import to. It gives nothing when that module is in another package than the one that the import names, and `declarationFile` then goes on to `exports` and the file beside the module.
+
+- The two packages are compared by the real paths of their directories. So separators don't matter, nor a symbolic link that Vite's `preserveSymlinks` keeps in its ids.
+- The resolver also reads a manifest's `module`. Without it, it finds no module for a package with only `module` and `types`, and an alias over such a package still gave the wrong declarations. The [sketch](probes/aliased-package.patch.txt) has that gap.
+- The [probe](probes/aliased-package.ts.txt) gives the sketch's [readings](checks/aliased-package.txt), line for line.
+
+**`fp-6`.** The rows of #1002's property 4: an array of targets with `null` first, in the three builds, and #988's two rows with `types` after `default` and the `.d.ts` in another directory.
+
+**Rows:** 869 in `vite-traits-plugin`, 304 in `macros` and 75 in `vite-custom-element-assets`, all passing on Linux through `just test-build-plugins`. The merge alone has 844. With the source of `71293140d`, 18 of the new rows fail, which are all those of `fp-7`. The [mutations](checks/mutations.txt) have the rest. The 772 built files of `core` and `material-x` are byte-identical with the plugin of `29c2de1b7` and with this one.
+
 ## Limits
 
 - **Not read:** Vite's dev server, a page that runs the built application, and `customConditions`.

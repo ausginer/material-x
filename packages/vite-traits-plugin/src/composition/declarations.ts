@@ -154,7 +154,8 @@ function declarationsBeside(path: string): string {
  * finds for `origin`; or for a subpath of the package that `exports` maps to
  * `id`, the subpath of `origin` first; or else the file beside it. The second
  * finds what rolldown's resolver doesn't, and what a relative import doesn't
- * name.
+ * name. It also finds those of the package that the build takes the import to in
+ * place of the one that the import names.
  */
 async function declarationFile(
   loader: ModuleLoader,
@@ -162,7 +163,8 @@ async function declarationFile(
   origin: ImportOrigin | undefined,
 ): Promise<string> {
   const imported =
-    origin && (await loader.resolveTypes(origin.specifier, origin.importer));
+    origin &&
+    (await loader.resolveTypes(origin.specifier, origin.importer, id));
   if (imported) {
     return imported;
   }

@@ -517,8 +517,8 @@ function hostLoader(
       return loweredForReader(id, expansion?.code ?? code, expansion);
     },
     loadDeclared,
-    resolveTypes: async (specifier, importer) => {
-      const path = await resolveTypes(specifier, importer);
+    resolveTypes: async (specifier, importer, id) => {
+      const path = await resolveTypes(specifier, importer, id);
 
       return path && asHost(path);
     },
