@@ -171,7 +171,7 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 **Two readings of the engines:**
 
-- **WebKit keeps an old media result.** An element that joins the page takes the result that its shared stylesheet had when an element last used it, if the window crossed a breakpoint while none did. The next resize corrects it. A plain element with `adoptedStyleSheets` does the same, so each element of the package with an `@media` on the window's size can show it: a sheet that the page creates anew after a rotation, for one, can have the other width and margins. The spec rows resize while their sheet is connected. The code has no workaround.
+- **WebKit keeps an old media result.** An element that joins the page takes the result that its shared stylesheet had when an element last used it, if the window crossed a breakpoint while none did. The next resize corrects it. A plain element with `adoptedStyleSheets` does the same, so each element of the package with an `@media` on the window's size can show it: a sheet that the page creates anew after a rotation, for one, can have the other width and margins. Firefox does it to an element that is connected again. The sheet has no such `@media` now ([below](#the-windows-present-width)).
 - **Chromium clicks nothing on a tap within about 100 ms of a touch fling.** A plain button does the same, and a tap 300 ms after it clicks. The tap's row runs before the touch drag's.
 
 **Size,** `aube exec just size` in `packages/material-x`, Brotli bytes, with the limits of the plan:
@@ -216,10 +216,33 @@ The row is tagged `measurement`, so CI reports it and doesn't fail on it. Its li
 
 **Size** after the forced-colors change: `bottom-sheet/bottom-sheet` 6.26 kB, with a limit of 6.4, and `complete` 58.25 kB.
 
-**Not run after the forced-colors change:** Firefox and WebKit. **Not run at all:** material-x's whole suite and a screen reader.
+**Not run at all:** material-x's whole suite and a screen reader.
+
+## The window's present width
+
+**Status: implemented,** by `RD-197` property 11 as amended on 2026-12-24, whose branch is merged at `a3a7dbf80`.
+
+**The styles** compute the margins from `100vw`, in place of the media query. They differ from the trial patch in one point: the top margin is the greater of the wide window's 56px and 72px less the step, one `max()` in place of a sum of two terms. The comment names WebKit bug 328087.
+
+**B20** has six rows in the spec file: a new sheet after the window became narrower and one connected again after it became wider, each per variant, and the windows of 640px and 641px. The file's comment that told its rows to resize with their sheet connected is gone, because the sheet no longer needs it.
+
+| What ran | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| the spec file on the old styles, the witness | 31 pass | 2 of B20's fail, the sheet connected again | 3 of B20's fail: the new sheet, both variants, and the standard sheet connected again |
+| the sheet's four files and `useDialogLayer`'s | 209 pass | 204 pass, 5 skipped | 196 pass, 13 skipped |
+
+These runs are the first in Firefox and WebKit after the forced-colors change too.
+
+**What the width changes, read again, in Chromium:**
+
+- **The documentation's _Size_** is right as it is written. At 412, 639, 640, 641, 700, 752 and 1200px, the sheet is 412, 639, 640, 529, 588, 640 and 640px wide, with 72px above it up to 640px and 56px from 641px. Its example for `::part(impl)` gives 800px at 1200px.
+- **B1** passes unchanged, and **V3** draws the sheet 640px wide and centred, as before.
+- **The site's page,** built again: the sheet is 640px wide in a window of 1280px, 588px in one of 700px and 412px in one of 412px. The 8 rows on the sheet and on the pages that draw _Show_ pass. The rest of the site's suite, `docs-build` and `docs-smoke` didn't run again.
+- The suites that list elements pass, 1023 rows and 11 skipped, and so do material-x's node rows, 601.
+
+**Size,** Brotli bytes: `bottom-sheet/bottom-sheet` 6276, of 6400, and `complete` 58346.
 
 ## What is left
 
-- **`material-x/bottom-sheets-tab-1`,** with a change of the sheet's width, isn't merged. The documentation's _Size_, B1, V3 and the site's page state or draw the width, so they are read again after that merge.
 - **#1009 isn't on `main`.** The branch then merges `main`, and its pull request opens with `record-baselines`.
 - **After the pull request opens:** the baselines from CI, and the status sentences with its number.

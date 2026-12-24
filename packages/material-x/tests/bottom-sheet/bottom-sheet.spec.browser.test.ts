@@ -1,6 +1,6 @@
 /**
  * `repo:RD-197`: `mx-bottom-sheet`'s visual contract, B1, B2's heights, B4,
- * B8's scrim and B15 of `.plan/bottom-sheets-1/bottom-sheets-plan.md`.
+ * B8's scrim, B15 and B20 of `.plan/bottom-sheets-1/bottom-sheets-plan.md`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, server, userEvent } from 'vitest/browser';
@@ -102,8 +102,6 @@ function shadowOffsets(shadow: string): number[] {
   );
 }
 
-// While the row's sheet is connected: WebKit keeps the result of a media query
-// for a new element when no element had its stylesheet at the resize.
 afterEach(async () => {
   await page.viewport(WINDOW.width, WINDOW.height);
 });
@@ -164,6 +162,57 @@ describe.each(VARIANTS)(
     );
   },
 );
+
+describe('mx-bottom-sheet in the window’s present width (B20)', () => {
+  /** The sheet's width, and the margin above it. */
+  const sizeOf = (sheet: Sheet) => {
+    const { width, top } = boxOf(sheet);
+
+    return [width, top];
+  };
+
+  it.each(VARIANTS)(
+    'should fit a window that became narrower before a new %s sheet joined the page',
+    async (_variant, modal) => {
+      const former = await openSheet(modal, { width: 800 });
+      former.host.remove();
+
+      // The window changes before the new sheet is connected.
+      expect(sizeOf(await openSheet(modal, { expanded: true }))).toEqual([
+        WINDOW.width,
+        LITERALS.topMargin.value,
+      ]);
+    },
+  );
+
+  it.each(VARIANTS)(
+    'should fit a window that became wider before the %s sheet joined the page again',
+    async (_variant, modal) => {
+      const sheet = await openSheet(modal);
+      sheet.host.remove();
+      await page.viewport(800, WINDOW.height);
+      document.body.append(sheet.host);
+      await open(sheet, modal, true);
+
+      expect(sizeOf(sheet)).toEqual([
+        LITERALS.width.value,
+        LITERALS.wideMargin.value,
+      ]);
+    },
+  );
+
+  it.each([
+    [640, 640, LITERALS.topMargin.value],
+    [641, 641 - 2 * LITERALS.wideMargin.value, LITERALS.wideMargin.value],
+  ])(
+    'should be drawn in a %dpx window %dpx wide, with %dpx above it',
+    async (width, ...expected) => {
+      expect(sizeOf(await openSheet(true, { width, expanded: true }))).toEqual(
+        expected,
+      );
+    },
+  );
+});
 
 describe('mx-bottom-sheet heights (B2)', () => {
   it.each([412, 800])(

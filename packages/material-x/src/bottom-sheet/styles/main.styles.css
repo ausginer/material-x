@@ -11,9 +11,22 @@
  * down, on the spatial spring, with the height that it had; a change of height
  * moves the top edge on the same spring. While a pointer drags the handle, the
  * height follows it, with no transition.
+ *
+ * A window wider than 640px leaves margins at the sheet's sides and a smaller
+ * one above it. The margins come from `100vw` and not from a media query,
+ * because WebKit gives an element that joins the page a media query's result
+ * from before the window changed (https://bugs.webkit.org/show_bug.cgi?id=328087),
+ * and Firefox one that joins it again. `--_wide` is 0 in a window up to 640px
+ * wide, and longer than every margin in a wider one.
  */
 :host {
-  --_expanded-max-height: calc(100% - var(--_container-top-margin));
+  --_wide: max(0px, (100vw - 640px) * 9999);
+  --_side-margin: min(var(--_wide), var(--_container-wide-side-margin));
+  --_top-margin: max(
+    var(--_container-top-margin) - var(--_wide),
+    var(--_container-wide-top-margin)
+  );
+  --_expanded-max-height: calc(100% - var(--_top-margin));
 
   display: contents;
 }
@@ -28,7 +41,10 @@
   border: 0;
   padding: 0;
   inline-size: auto;
-  max-inline-size: none;
+  max-inline-size: min(
+    var(--_container-max-width),
+    100% - 2 * var(--_side-margin)
+  );
   block-size: auto;
   display: flex;
   max-block-size: min(
@@ -61,7 +77,7 @@
     content: '';
     position: absolute;
     inset: 100% 0 auto;
-    block-size: var(--_container-top-margin);
+    block-size: var(--_top-margin);
     background-color: inherit;
   }
 }
@@ -159,20 +175,6 @@
 
 :host([handle]) .content {
   border-radius: 0;
-}
-
-/* A window wider than 640px leaves margins at the sheet's sides and top. */
-@media (width > 640px) {
-  :host {
-    --_container-top-margin: var(--_container-wide-top-margin);
-  }
-
-  .host {
-    max-inline-size: min(
-      var(--_container-max-width),
-      100% - 2 * var(--_container-wide-side-margin)
-    );
-  }
 }
 
 /* Forced colors replace the container's fill and its elevation, so the
