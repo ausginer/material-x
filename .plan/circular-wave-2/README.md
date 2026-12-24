@@ -22,3 +22,23 @@ The repair of #1058 r1, read on 2026-12-24 on `material-x/circular-wave-2`, from
 WebKit wasn't run here. CI runs it.
 
 **A third change during the second starts from the wrong shape, with the repair and without it.** The probe's second test reads it: a wave that has grown for 250 ms and then flattened for 100 ms has its troughs at 19.08dp, and a change back to the wave starts from 21.97dp. The arc then ends in the right shape. This repair doesn't change it.
+
+## The architect's rulings
+
+By the architect, 2026-12-24, at `4009d6d8e`, on the implementer's two questions, which the coordinator relayed.
+
+**The disable of `ydin/no-added-nodes` is allowed.** The ruling is in [`repo:RD-129`](../decisions/RD-129.md), because it holds for other components too.
+
+**The third change is a finding of its own, #1065,** and #1064 doesn't repair it. It is a real defect of tier A, and the plan's `CP-D4` already forbids it. It isn't #1058's: it happens in every engine, on changes in different frames, and it ends in the right shape. Its repair needs another mechanism, because the order of the two elements doesn't decide from which shape a change starts. #1058's third property said that every change in a later frame starts from the current shape, which was false on `main` too, so it now leaves this case out.
+
+[`third-change.browser.test.ts`](probes/third-change.browser.test.ts.txt) reads it in the three engines, with the same result with the repair and without it ([readings](checks/third-change.txt)). Three quick changes aren't needed. A wave that has grown to its end, flattens for 250 ms and turns back jumps from 19.28dp to 21.99dp:
+
+| Connected | Then | Troughs before the last change | 1 ms after it |
+| --- | --- | --- | --- |
+| Flat | The whole wave, flattening for 250 ms, back to the wave | 19.28dp | 21.99dp |
+| Wavy | The ring, growing for 100 ms, back to the ring | 20.40dp | 18.80dp |
+| Flat | Growing for 250 ms, flattening for 100 ms, back to the wave | 19.01dp | 21.99dp |
+| Wavy (control) | Flattening for 250 ms, back to the wave | 19.28dp | 19.29dp |
+| Flat (control) | Growing for 100 ms, back to the ring | 20.40dp | 20.39dp |
+
+A change that goes back to the shape of the connection is right, because the path's own `d` has that shape.
