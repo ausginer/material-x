@@ -127,6 +127,28 @@ body > mx-top-app-bar {
   fill: var(--md-sys-color-on-surface-variant);
 }
 
+/*
+ * The scheme button displays the icon of the scheme that a press chooses. A
+ * stored choice, which the head's script writes to the root, overrides the
+ * system's scheme.
+ */
+:root[data-scheme='light'] .scheme .to-light,
+:root[data-scheme='dark'] .scheme .to-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-scheme]) .scheme .to-light {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme]) .scheme .to-dark {
+    display: none;
+  }
+}
+
 mx-link-button {
   white-space: nowrap;
 }

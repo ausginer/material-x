@@ -115,12 +115,12 @@ export async function openPage(
 }
 
 const CHROME_ELEMENTS = [
+  'mx-icon-button',
   'mx-navigation-bar',
   'mx-navigation-item',
   'mx-navigation-rail',
   'mx-search-bar',
   'mx-search-view',
-  'mx-switch-icon-button',
   'mx-top-app-bar',
 ];
 
@@ -162,6 +162,38 @@ export async function waitForFonts(page: Page): Promise<void> {
     await setTimeout(50);
     await waitForFonts(page);
   }
+}
+
+/** What the top bar's scheme button shows. */
+export type SchemeButton = Readonly<{
+  /** The names of the icons that are displayed. */
+  icons: readonly string[];
+  name: string | null;
+}>;
+
+/** The button in the light scheme, where a press chooses the dark one. */
+export const CHOOSES_DARK: SchemeButton = {
+  icons: ['dark_mode'],
+  name: 'Switch to dark theme',
+};
+
+/** The button in the dark scheme, where a press chooses the light one. */
+export const CHOOSES_LIGHT: SchemeButton = {
+  icons: ['light_mode'],
+  name: 'Switch to light theme',
+};
+
+export function readSchemeButton(page: Page): Promise<SchemeButton> {
+  return page.locator('mx-icon-button.scheme').evaluate((button) => ({
+    icons: [...button.querySelectorAll('mx-icon')]
+      .filter((icon) => icon.checkVisibility())
+      .map(({ textContent }) => textContent),
+    name: button.getAttribute('aria-label'),
+  }));
+}
+
+export async function pressSchemeButton(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.scheme').click();
 }
 
 /** Every page that the build writes, by its path under the output. */
