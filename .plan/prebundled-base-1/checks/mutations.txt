@@ -1,0 +1,113 @@
+# Mutations of the repair, against tests/optimizer.node.test.ts (30 rows). A row with × fails.
+# Each runs on the unit's source with one change, and the last run is the source of be900149d (main).
+## the host resolves an import in a bundled file, still tracked
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be of the version that the package gets, not the project's
+     × should be served from its own file when it is of a package that the optimizer excludes
+   ❯ a linked package that the optimizer includes (1)
+     × should register no dependency for its base over a class of another package
+      Tests  3 failed | 27 passed (30)
+## no lookup of an existing entry
+   ❯ a pre-bundled package with the default cacheDir (9)
+     × should link a trait that the module of the package's tuple alias declares to the copy
+   ❯ a pre-bundled package with cacheDir outside node_modules (9)
+     × should link a trait that the module of the package's tuple alias declares to the copy
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be linked by the optimizer's own entry for its module
+      Tests  3 failed | 27 passed (30)
+## no new entry: the module is linked by its path
+   ❯ a pre-bundled package with the default cacheDir (9)
+     × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+   ❯ a pre-bundled package with cacheDir outside node_modules (9)
+     × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be served on the first start and on the next when exports doesn't name its module
+     × should be served on the first start and on the next when exports names its module with nested conditions
+     × should be served on the first start and on the next when exports names its module with import and no default
+     × should be served on the first start and on the next when exports names its module with a wildcard onto another directory
+     × should be of the version that the package gets, not the project's
+      Tests  7 failed | 23 passed (30)
+## a new entry under noDiscovery too
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be served from its own file when the optimizer takes no new entry
+      Tests  1 failed | 29 passed (30)
+## no check of exclude
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be served from its own file when it is of a package that the optimizer excludes
+      Tests  1 failed | 29 passed (30)
+## the copy itself is read
+   ❯ a pre-bundled package with the default cacheDir (9)
+     × should serve a component over the package's base on the first start
+     × should serve a component with the package's trait on the first start
+     × should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts
+     × should merge a static that the package's .d.ts declares as an array over a call's result
+     × should place an error about a refused value in the package's own file
+     × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+     × should link a trait that the module of the package's tuple alias declares to the copy
+   ❯ a pre-bundled package with cacheDir outside node_modules (9)
+     × should serve a component over the package's base on the first start
+     × should serve a component with the package's trait on the first start
+     × should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts
+     × should merge a static that the package's .d.ts declares as an array over a call's result
+     × should place an error about a refused value in the package's own file
+     × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+     × should link a trait that the module of the package's tuple alias declares to the copy
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be served on the first start and on the next when exports doesn't name its module
+     × should be served on the first start and on the next when exports names its module with nested conditions
+     × should be served on the first start and on the next when exports names its module with import and no default
+     × should be served on the first start and on the next when exports names its module with a wildcard onto another directory
+     × should be linked by the optimizer's own entry for its module
+     × should be served when it is a dependency's that the project can't resolve
+     × should be of the version that the package gets, not the project's
+     × should be served from its own file when the optimizer takes no new entry
+     × should be served from its own file when it is of a package that the optimizer excludes
+   ❯ a linked package that the optimizer includes (1)
+     × should register no dependency for its base over a class of another package
+   ❯ a null target in a package's exports (2)
+     × should not stop the dev server from serving a component
+      Tests  25 failed | 5 passed (30)
+## the path test in place of the optimizer's check
+   ❯ a pre-bundled package with cacheDir outside node_modules (9)
+     × should serve the optimizer's copy as the optimizer wrote it
+      Tests  1 failed | 29 passed (30)
+## no null guard
+   ❯ a null target in a package's exports (2)
+     × should not stop the dev server from serving a component
+     × should not stop a build of a component
+      Tests  2 failed | 28 passed (30)
+
+## the source of be900149d
+   ❯ a pre-bundled package with the default cacheDir (9)
+     × should serve a component over the package's base on the first start
+     × should serve a component with the package's trait on the first start
+     × should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts
+     × should merge a static that the package's .d.ts declares as an array over a call's result
+     × should place an error about a refused value in the package's own file
+     × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+     × should link a trait that the module of the package's tuple alias declares to the copy
+   ❯ a pre-bundled package with cacheDir outside node_modules (9)
+     × should serve a component over the package's base on the first start
+     × should serve a component with the package's trait on the first start
+     × should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts
+     × should merge a static that the package's .d.ts declares as an array over a call's result
+     × should place an error about a refused value in the package's own file
+     × should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+     × should link a trait that the module of the package's tuple alias declares to the copy
+     × should serve the optimizer's copy as the optimizer wrote it
+   ❯ a trait that a pre-bundled package's tuple alias lists (9)
+     × should be served on the first start and on the next when exports doesn't name its module
+     × should be served on the first start and on the next when exports names its module with nested conditions
+     × should be served on the first start and on the next when exports names its module with import and no default
+     × should be served on the first start and on the next when exports names its module with a wildcard onto another directory
+     × should be linked by the optimizer's own entry for its module
+     × should be served when it is a dependency's that the project can't resolve
+     × should be of the version that the package gets, not the project's
+     × should be served from its own file when the optimizer takes no new entry
+     × should be served from its own file when it is of a package that the optimizer excludes
+   ❯ a linked package that the optimizer includes (1)
+     × should register no dependency for its base over a class of another package
+   ❯ a null target in a package's exports (2)
+     × should not stop the dev server from serving a component
+     × should not stop a build of a component
+      Tests  27 failed | 3 passed (30)

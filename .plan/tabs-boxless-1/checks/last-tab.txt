@@ -1,0 +1,33 @@
+Read 2026-12-23 at 0618ffeea with probes/last-tab.browser.test.ts.txt, one engine at a time.
+b is selected, then c 4 frames later. In that task c is removed, a new tab is added after the last tab or not, and b is selected again.
+"from" is the distance in px from b's place in the selection's task.
+
+## chromium
+tabs | c is the last tab | removed | in place
+tabs | c is the last tab | removed, a new tab added last | MOVES 19 frames, from -53.1
+tabs | c is before the last tab | removed | in place
+tabs | c is before the last tab | removed, a new tab added last | in place
+link-tabs | c is the last tab | removed | in place
+link-tabs | c is the last tab | removed, a new tab added last | MOVES 18 frames, from -35.5
+link-tabs | c is before the last tab | removed | in place
+link-tabs | c is before the last tab | removed, a new tab added last | in place
+
+## firefox
+tabs | c is the last tab | removed | in place
+tabs | c is the last tab | removed, a new tab added last | MOVES 18 frames, from -33.2
+tabs | c is before the last tab | removed | in place
+tabs | c is before the last tab | removed, a new tab added last | in place
+link-tabs | c is the last tab | removed | in place
+link-tabs | c is the last tab | removed, a new tab added last | MOVES 18 frames, from -50.0
+link-tabs | c is before the last tab | removed | in place
+link-tabs | c is before the last tab | removed, a new tab added last | in place
+
+## webkit
+tabs | c is the last tab | removed | in place
+tabs | c is the last tab | removed, a new tab added last | MOVES 15 frames, from 6.9
+tabs | c is before the last tab | removed | in place
+tabs | c is before the last tab | removed, a new tab added last | in place
+link-tabs | c is the last tab | removed | in place
+link-tabs | c is the last tab | removed, a new tab added last | MOVES 9 frames, from 6.4
+link-tabs | c is before the last tab | removed | in place
+link-tabs | c is before the last tab | removed, a new tab added last | in place

@@ -1,0 +1,36 @@
+// Probe for #945's repair: what a slide across a split button's two buttons fires when the right button is pressed during it, and what it fires
+// in a page's <label>, with two native buttons in a <label> as the control. Readings: ../checks/implementation.txt.
+// Run: copy to packages/material-x/tests/chord-probe.browser.test.ts, build core, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/chord-probe.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import { centreOf, nextFrame } from './browser.ts';
+it('probe', async () => {
+  const out: string[] = [];
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  for (const kind of ['split', 'split in label', 'native in label']) for (const order of kind === 'split' ? ['none', 'right inside at end', 'right released last'] : ['none']) {
+    const inner = kind === 'native in label' ? '<span id="s"><button id="one">one</button> <button id="two">two</button></span>' : '<mx-split-button id="s">Save</mx-split-button>';
+    document.body.innerHTML = kind === 'split' ? '<div id="p">' + inner + '</div>' : '<label id="l">' + inner + '</label>';
+    await nextFrame(); await nextFrame();
+    const s = document.querySelector('#s')!;
+    const isNative = kind === 'native in label';
+    const a = centreOf(isNative ? document.querySelector('#two')! : s.shadowRoot!.querySelector('mx-icon-button')!.shadowRoot!.querySelector('.host')!);
+    const b = centreOf(isNative ? document.querySelector('#one')! : s.shadowRoot!.querySelector('mx-button')!.shadowRoot!.querySelector('.host')!);
+    const ev: string[] = [];
+    for (const t of ['mousedown', 'mouseup', 'click', 'auxclick']) document.body.addEventListener(t, (e) => ev.push(t + (e as MouseEvent).button + (e.isTrusted ? '' : 'u') + ':' + (e.target as Element).id), true);
+    s.addEventListener('click', () => ev.push('HOST'));
+    const P = commands.pointerPress, R = commands.pointerRelease;
+    await P(...a);
+    await commands.pointerMove(...b, 4);
+    if (order === 'right inside at end') { await P(...b, 'right'); await R('right'); }
+    if (order === 'right released last') { await P(...b, 'right'); }
+    await R();
+    if (order === 'right released last') { await R('right'); }
+    await nextFrame();
+    out.push(kind + ', ' + order + ': ' + ev.join(' '));
+    document.body.replaceWith(document.createElement('body'));
+  }
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+});

@@ -76,7 +76,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node .scripts/ci-scope.ts
+        run: node .scripts/checks/ci-scope.ts
       - run: .scripts/entry.sh --duplicates
       - run: .scripts/entry.sh --frozen
 
@@ -111,7 +111,7 @@ jobs:
       - run: aube exec just typecheck
       # Through the root `test` recipe, which builds what the Vitest config
       # loads, as in every other gate job.
-      - run: aube exec -- just test --project repo .scripts/entry.node.test.ts
+      - run: aube exec -- just test --project repo .scripts/records/entry.node.test.ts
 
   # Fetches each engine's system packages once per cache key, before any test
   # job starts, and installs nothing (`repo:RD-21` property 1). Playwright

@@ -1,8 +1,10 @@
 /**
  * The chips' behaviour outside a set (`repo:RD-154`): the filter chip's
  * `aria-pressed`, disabled chips, the press targets, activation, the input
- * chip's removal, its buttons' tab stops and arrows, a change of `selected`,
- * reduced motion and the remove-only input chip, and the assist chip's menu
+ * chip's removal, its presses from one button to the other (`repo:RD-227`),
+ * its buttons' tab stops and arrows, a change of `selected`,
+ * reduced motion and the remove-only input chip, the names and the descriptions
+ * that the page and a tooltip give a chip (#950), and the assist chip's menu
  * as its page opens it. The set's rows are in `chip-set.browser.test.ts`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -16,6 +18,7 @@ import type InputChip from '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
+import '../../src/tooltip/tooltip.ts';
 import {
   centreOf,
   clickCentre,
@@ -41,6 +44,12 @@ import {
   pressEnter,
 } from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+import {
+  type Point,
+  pressAcross,
+  putInSummary,
+  recordPresses,
+} from '../support/press-across.ts';
 
 const BUTTON_CHIPS = [
   'mx-assist-chip',
@@ -550,6 +559,266 @@ describe('mx-input-chip removal', () => {
   });
 });
 
+describe('mx-input-chip press across its buttons', () => {
+  type Place = 'primary' | 'remove' | 'edge';
+
+  // An edge wide enough for a press, which neither button takes.
+  const EDGE = 'style="border-width: 14px; block-size: 80px"';
+
+  const ACROSS = [
+    ['primary', 'remove'],
+    ['remove', 'primary'],
+  ] as const satisfies ReadonlyArray<readonly [Place, Place]>;
+
+  function pointAt(chip: HTMLElement, place: Place): Point {
+    if (place === 'remove') {
+      return centreOf(removeButtonOf(chip));
+    }
+
+    const { left } = (
+      place === 'edge' ? chip : buttonOf(chip)
+    ).getBoundingClientRect();
+    const [, y] = centreOf(chip);
+
+    return [left + (place === 'edge' ? 5 : 16), y];
+  }
+
+  async function slide(chip: HTMLElement, from: Place, to: Place) {
+    await pressAcross(pointAt(chip, from), pointAt(chip, to));
+  }
+
+  describe.each<
+    Readonly<{
+      name: string;
+      attributes: string;
+      presses: ReadonlyArray<readonly [Place, Place]>;
+    }>
+  >([
+    { name: 'with a primary action', attributes: '', presses: ACROSS },
+    { name: 'with removeonly', attributes: 'removeonly', presses: ACROSS },
+    {
+      name: 'at its edge',
+      attributes: EDGE,
+      presses: [
+        ['edge', 'remove'],
+        ['remove', 'edge'],
+      ],
+    },
+  ])('$name', ({ attributes, presses }) => {
+    it.each(presses)(
+      'should fire nothing on the chip for a press from %s to %s',
+      async (from, to) => {
+        const chip = await createChip('mx-input-chip', attributes);
+        const log = recordPresses(chip, EVENT_TYPES);
+
+        await slide(chip, from, to);
+
+        expect(log.host).toEqual([]);
+      },
+    );
+
+    it.each(presses)(
+      "should fire one click on the chip's parent for a press from %s to %s",
+      async (from, to) => {
+        const chip = await createChip('mx-input-chip', attributes);
+        const log = recordPresses(chip, EVENT_TYPES);
+
+        await slide(chip, from, to);
+
+        expect(log.above).toEqual([chip.parentElement]);
+      },
+    );
+  });
+
+  it.each([
+    ['edge', 'edge'],
+    ['edge', 'primary'],
+    ['primary', 'edge'],
+  ] as const)(
+    'should fire one click on the chip for a press from %s to %s',
+    async (from, to) => {
+      const chip = await createChip('mx-input-chip', EDGE);
+      const log = recordPresses(chip, EVENT_TYPES);
+
+      await slide(chip, from, to);
+
+      expect(log).toEqual({ host: ['click'], above: [chip] });
+    },
+  );
+
+  it.each([
+    ['open', 'the page lets the click be', false],
+    ['keep closed', 'a capture listener above cancels the clicks', true],
+  ] as const)(
+    'should %s the details whose summary holds the chip when %s',
+    async (_, __, isCancelled) => {
+      const chip = await createChip('mx-input-chip');
+      const details = await putInSummary(chip, isCancelled);
+
+      await slide(chip, 'remove', 'primary');
+
+      expect(details.open).toBe(!isCancelled);
+    },
+  );
+
+  it.each(ACROSS)(
+    'should fire nothing for a press from %s to %s on a chip disabled after such a press',
+    async (from, to) => {
+      const chip = await createChip<InputChip>('mx-input-chip');
+      await slide(chip, from, to);
+      chip.disabled = true;
+      await nextFrame();
+      const log = recordPresses(chip, EVENT_TYPES);
+
+      await slide(chip, from, to);
+
+      expect(log).toEqual({ host: [], above: [] });
+    },
+  );
+
+  // A press on a disabled button is hidden from the chip, and one on its edge
+  // isn't, so the chip sees where the second press ends and not its start.
+  it('should fire nothing for a press from primary to the edge on a chip disabled after a press from remove to a place outside it', async () => {
+    const chip = await createChip<InputChip>('mx-input-chip', EDGE);
+    const [x, y] = centreOf(chip);
+    await pressAcross(pointAt(chip, 'remove'), [x, y + 200]);
+    chip.disabled = true;
+    await nextFrame();
+    const log = recordPresses(chip, EVENT_TYPES);
+
+    await slide(chip, 'primary', 'edge');
+
+    expect(log).toEqual({ host: [], above: [] });
+  });
+
+  /** Stops the events of `types` above the chip, as a page's listener can. */
+  function hideFrom(chip: HTMLElement, types: readonly string[]): void {
+    for (const type of types) {
+      chip.parentElement!.addEventListener(
+        type,
+        (event) => {
+          event.stopPropagation();
+        },
+        { capture: true },
+      );
+    }
+  }
+
+  it('should fire one click at a press on primary whose mouse events the page stops, after such a press', async () => {
+    const chip = await createChip('mx-input-chip');
+    await slide(chip, 'remove', 'primary');
+    hideFrom(chip, ['mousedown', 'mouseup']);
+    const log = recordPresses(chip, EVENT_TYPES);
+
+    await slide(chip, 'primary', 'primary');
+
+    expect(log).toEqual({ host: ['click'], above: [chip] });
+  });
+
+  it('should fire one remove at a press on remove whose mousedown the page stops, after a press on primary', async () => {
+    const chip = await createChip('mx-input-chip');
+    await slide(chip, 'primary', 'primary');
+    hideFrom(chip, ['mousedown']);
+    const log = recordPresses(chip, EVENT_TYPES);
+
+    await slide(chip, 'remove', 'remove');
+
+    expect(log).toEqual({ host: ['remove'], above: [] });
+  });
+
+  it('should fire one click at click() after such a press', async () => {
+    const chip = await createChip('mx-input-chip');
+    await slide(chip, 'remove', 'primary');
+    const log = recordPresses(chip, EVENT_TYPES);
+
+    chip.click();
+
+    expect(log).toEqual({ host: ['click'], above: [chip] });
+  });
+
+  it.each([
+    ['click()', (chip: HTMLElement) => chip.click()],
+    [
+      'a dispatched click with the detail of a press',
+      (chip: HTMLElement) =>
+        chip.dispatchEvent(
+          new MouseEvent('click', { bubbles: true, detail: 1 }),
+        ),
+    ],
+  ] as const)(
+    'should fire one click at %s at the release of such a press',
+    async (_, activate) => {
+      const chip = await createChip('mx-input-chip');
+      const log = recordPresses(chip, EVENT_TYPES);
+      chip.addEventListener('mouseup', () => {
+        activate(chip);
+      });
+
+      await slide(chip, 'remove', 'primary');
+
+      expect(log).toEqual({
+        host: ['click'],
+        above: [chip, chip.parentElement],
+      });
+    },
+  );
+
+  // Neither press makes a `click` of the chip's, and the second one ends in
+  // another part than the first one's start.
+  it('should fire one click at Enter after a press that ends outside the chip and one that starts there', async () => {
+    const chip = await createChip('mx-input-chip');
+    const [x, y] = centreOf(chip);
+    const outside: Point = [x, y + 200];
+    await pressAcross(pointAt(chip, 'remove'), outside);
+    await pressAcross(outside, pointAt(chip, 'primary'));
+    const log = recordPresses(chip, EVENT_TYPES);
+
+    buttonOf(chip).focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(log).toEqual({ host: ['click'], above: [chip] });
+  });
+
+  it('should fire the event of each button at a press on it after such a press', async () => {
+    const chip = await createChip('mx-input-chip');
+    await slide(chip, 'remove', 'primary');
+    const log = recordPresses(chip, EVENT_TYPES);
+
+    await slide(chip, 'primary', 'primary');
+    await slide(chip, 'remove', 'remove');
+
+    expect(log.host).toEqual(['click', 'remove']);
+  });
+
+  it.each([
+    ['primary', 'remove', buttonOf],
+    ['remove', 'primary', removeButtonOf],
+  ] as const)(
+    'should leave the focus on %s after a press from it to %s',
+    async (from, to, find) => {
+      const chip = await createChip('mx-input-chip');
+
+      await slide(chip, from, to);
+
+      expect(focused()).toBe(find(chip));
+    },
+  );
+
+  it('should end its ripple after a press from primary to remove', async () => {
+    const chip = await createChip('mx-input-chip');
+    const ripple = chip.shadowRoot!.querySelector('.ripple')!;
+    const animations = () => ripple.getAnimations({ subtree: true }).length;
+
+    await commands.pointerPress(...pointAt(chip, 'primary'));
+    const pressed = animations();
+    await commands.pointerMove(...pointAt(chip, 'remove'), 4);
+    await commands.pointerRelease();
+
+    expect(pressed).toBeGreaterThan(0);
+    await expect.poll(animations, { timeout: 2000 }).toBe(0);
+  });
+});
+
 describe('chips outside a set', () => {
   it('should make each button a tab stop, and the input chip two', async () => {
     const fixture = mount(`
@@ -892,6 +1161,171 @@ describe('mx-input-chip removeonly', () => {
   });
 });
 
+describe('the aria-label of a chip', () => {
+  it.each(CHIPS)('should name the button of %s', async (tag) => {
+    const chip = await createChip(tag, 'aria-label="Own name"');
+
+    expect(buttonOf(chip).ariaLabel).toBe('Own name');
+  });
+
+  it('should name the primary button of a remove-only input chip, and not the remove button', async () => {
+    const chip = await createChip(
+      'mx-input-chip',
+      'removeonly aria-label="Own name"',
+    );
+
+    expect([buttonOf(chip).ariaLabel, removeButtonOf(chip).ariaLabel]).toEqual([
+      'Own name',
+      'Remove Ping Qiang',
+    ]);
+  });
+});
+
+describe('mx-input-chip references', () => {
+  const RELATIONS = [
+    ['aria-labelledby', 'ariaLabelledByElements'],
+    ['aria-describedby', 'ariaDescribedByElements'],
+  ] as const;
+
+  type Relation = (typeof RELATIONS)[number];
+
+  const [, DESCRIBED] = RELATIONS;
+
+  /** An input chip after two texts of the page, `first` and `second`. */
+  async function createBesideTexts(attributes = '') {
+    const texts = mount('<p id="first">First</p><p id="second">Second</p>');
+    const chip = await createChip<InputChip>('mx-input-chip', attributes);
+
+    return {
+      chip,
+      first: texts.querySelector('#first')!,
+      second: texts.querySelector('#second')!,
+    };
+  }
+
+  /** The elements that a button references, or `null` without the attribute. */
+  function referencesOf(
+    button: HTMLButtonElement,
+    name: Relation[0],
+    property: Relation[1],
+  ): readonly Element[] | null {
+    return button.hasAttribute(name) ? [...(button[property] ?? [])] : null;
+  }
+
+  /** The descriptions of the primary and the remove button, in this order. */
+  function descriptionsOf(chip: InputChip) {
+    return [
+      referencesOf(buttonOf(chip), ...DESCRIBED),
+      referencesOf(removeButtonOf(chip), ...DESCRIBED),
+    ];
+  }
+
+  it.each(RELATIONS)(
+    "should not give the remove button the elements that the host's %s names",
+    async (name, property) => {
+      const { chip } = await createBesideTexts(`${name}="first"`);
+
+      expect(referencesOf(removeButtonOf(chip), name, property)).toBeNull();
+    },
+  );
+
+  it.each(RELATIONS)(
+    "should not give the remove button the elements of the host's property for %s",
+    async (name, property) => {
+      const { chip, first } = await createBesideTexts();
+      chip[property] = [first];
+      await nextFrame();
+
+      expect(referencesOf(removeButtonOf(chip), name, property)).toBeNull();
+    },
+  );
+
+  describe('with removeonly', () => {
+    it("should describe the remove button alone by the elements that the host's aria-describedby names", async () => {
+      const { chip, first, second } = await createBesideTexts(
+        'removeonly aria-describedby="first second"',
+      );
+
+      expect(descriptionsOf(chip)).toEqual([null, [first, second]]);
+    });
+
+    it("should describe the remove button alone by the host's ariaDescribedByElements", async () => {
+      const { chip, first } = await createBesideTexts('removeonly');
+      chip.ariaDescribedByElements = [first];
+      await nextFrame();
+
+      expect(descriptionsOf(chip)).toEqual([null, [first]]);
+    });
+
+    it('should describe neither button once the host has no description', async () => {
+      const { chip, first } = await createBesideTexts('removeonly');
+      chip.ariaDescribedByElements = [first];
+      await nextFrame();
+      chip.ariaDescribedByElements = null;
+      await nextFrame();
+
+      expect(descriptionsOf(chip)).toEqual([null, null]);
+    });
+
+    it("should not name the remove button by the host's aria-labelledby", async () => {
+      const { chip } = await createBesideTexts(
+        'removeonly aria-labelledby="first"',
+      );
+
+      expect(referencesOf(removeButtonOf(chip), ...RELATIONS[0])).toBeNull();
+    });
+  });
+
+  describe('at a change of removeonly', () => {
+    it('should move the description to the remove button, and back', async () => {
+      const { chip, first } = await createBesideTexts(
+        'aria-describedby="first"',
+      );
+      const before = descriptionsOf(chip);
+      chip.removeonly = true;
+      await nextFrame();
+      const removeOnly = descriptionsOf(chip);
+      chip.removeonly = false;
+      await nextFrame();
+
+      expect([before, removeOnly, descriptionsOf(chip)]).toEqual([
+        [[first], null],
+        [null, [first]],
+        [[first], null],
+      ]);
+    });
+
+    it('should move the description while the chip is out of the document', async () => {
+      const { chip, first } = await createBesideTexts(
+        'aria-describedby="first"',
+      );
+      const parent = chip.parentElement!;
+      chip.remove();
+      chip.removeonly = true;
+      parent.append(chip);
+      await nextFrame();
+
+      expect(descriptionsOf(chip)).toEqual([null, [first]]);
+    });
+
+    it('should give the button that takes focus a description that the page sets after it', async () => {
+      const { chip, first, second } = await createBesideTexts();
+      chip.removeonly = true;
+      chip.ariaDescribedByElements = [first];
+      await nextFrame();
+      const removeOnly = descriptionsOf(chip);
+      chip.removeonly = false;
+      chip.ariaDescribedByElements = [second];
+      await nextFrame();
+
+      expect([removeOnly, descriptionsOf(chip)]).toEqual([
+        [null, [first]],
+        [[second], null],
+      ]);
+    });
+  });
+});
+
 describe('mx-assist-chip menu', () => {
   // The page's rule and listeners of the chip page's section "Opening a menu"
   // (#428): the chip's host has no box, so the anchor is its part `impl`.
@@ -1092,6 +1526,48 @@ describe.runIf(server.browser === 'chromium')(
         'Remove Ping Qiang',
       ]);
     });
+
+    it.each<
+      readonly [
+        state: string,
+        tag: ChipTag,
+        attributes: string,
+        names: string[],
+      ]
+    >([
+      ['mx-assist-chip', 'mx-assist-chip', '', ['Label']],
+      ['mx-suggestion-chip', 'mx-suggestion-chip', '', ['Label']],
+      ['mx-filter-chip', 'mx-filter-chip', '', ['Label']],
+      [
+        'mx-input-chip',
+        'mx-input-chip',
+        'removelabel="Remove"',
+        ['Label', 'Remove'],
+      ],
+      [
+        'a remove-only mx-input-chip',
+        'mx-input-chip',
+        'removelabel="Remove" removeonly',
+        ['Remove'],
+      ],
+    ])(
+      'should describe the first button of %s by the text of a tooltip around it',
+      async (_, tag, attributes, names) => {
+        const tree = await readTree(
+          `<mx-tooltip>
+            <${tag} ${attributes}>Label</${tag}>
+            <span slot="supporting-text">Tip text</span>
+          </mx-tooltip>`,
+        );
+
+        expect(
+          collect(tree, 'button').map(({ name, description }) => [
+            name,
+            description,
+          ]),
+        ).toEqual(names.map((name, index) => [name, index ? '' : 'Tip text']));
+      },
+    );
 
     it("should expose no text of a remove-only input chip's label", async () => {
       const tree = await readTree(

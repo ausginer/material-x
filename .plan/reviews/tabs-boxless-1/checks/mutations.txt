@@ -1,0 +1,90 @@
+Read 2026-12-23 at 1a92a4a6a, one engine at a time.
+tests/tabs/tabs-reduced-motion.browser.test.ts. Each mutation is alone, and was applied to the source as Vite loaded it.
+head: no mutation. noWidth: no from.width check. skipCall: the check in TabsCore.ts, as a skipped call.
+noCVA: checkVisibility() without contentVisibilityAuto. never: from.width < 0, so no motion starts.
+
+head-chromium: 31 passed, 0 failed, 0 skipped
+
+
+noWidth-chromium: 26 passed, 5 failed, 0 skipped
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was removed 0 frames before the selection
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was hidden 0 frames before the selection
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was hidden 3 frames before the selection
+   a former tab without a box should draw the indicator of mx-link-tabs in place when the former tab was removed 0 frames before the selection
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+skipCall-chromium: 30 passed, 1 failed, 0 skipped
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+noCVA-chromium: 30 passed, 1 failed, 0 skipped
+   should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs
+
+never-chromium: 22 passed, 9 failed, 0 skipped
+   should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   should move it again when the page selects another tab during the motion
+   should move it from the former tab when the page selects a tab again during its own motion
+   secondary tabs in a primary tab’s panel, after the motion should draw the indicator in place when the primary tab is selected again
+   secondary tabs in a primary tab’s panel, during the motion should draw the indicator in place when the primary tab is selected again
+   should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+   tabs in a <details> should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+
+head-firefox: 31 passed, 0 failed, 0 skipped
+
+
+noWidth-firefox: 26 passed, 5 failed, 0 skipped
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was removed 0 frames before the selection
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was hidden 0 frames before the selection
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was hidden 3 frames before the selection
+   a former tab without a box should draw the indicator of mx-link-tabs in place when the former tab was removed 0 frames before the selection
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+skipCall-firefox: 30 passed, 1 failed, 0 skipped
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+noCVA-firefox: 30 passed, 1 failed, 0 skipped
+   should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs
+
+never-firefox: 22 passed, 9 failed, 0 skipped
+   should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   should move it again when the page selects another tab during the motion
+   should move it from the former tab when the page selects a tab again during its own motion
+   secondary tabs in a primary tab’s panel, after the motion should draw the indicator in place when the primary tab is selected again
+   secondary tabs in a primary tab’s panel, during the motion should draw the indicator in place when the primary tab is selected again
+   should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+   tabs in a <details> should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+
+head-webkit: 26 passed, 0 failed, 5 skipped
+
+
+noWidth-webkit: 21 passed, 5 failed, 5 skipped
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was removed 0 frames before the selection
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was hidden 0 frames before the selection
+   a former tab without a box should draw the indicator of mx-tabs in place when the former tab was hidden 3 frames before the selection
+   a former tab without a box should draw the indicator of mx-link-tabs in place when the former tab was removed 0 frames before the selection
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+skipCall-webkit: 25 passed, 1 failed, 5 skipped
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+
+noCVA-webkit: 25 passed, 1 failed, 5 skipped
+   should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs
+
+never-webkit: 17 passed, 9 failed, 5 skipped
+   should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+   should move it again when the page selects another tab during the motion
+   should move it from the former tab when the page selects a tab again during its own motion
+   secondary tabs in a primary tab’s panel, after the motion should draw the indicator in place when the primary tab is selected again
+   secondary tabs in a primary tab’s panel, during the motion should draw the indicator in place when the primary tab is selected again
+   should draw the indicator of mx-tabs in place when its panel is hidden once the motion has started, and it returns 3 frames later
+   should draw the indicator of mx-tabs in place when its container is removed once the motion has started, and it returns 0 frames later
+   a former tab without a box should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+   tabs in a <details> should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+
+The six new rows, repeated six times at the head, as passed and failed:
+chromium: 6p 0f, 6p 0f, 6p 0f, 6p 0f, 6p 0f, 6p 0f
+firefox: 6p 0f, 6p 0f, 6p 0f, 6p 0f, 6p 0f, 6p 0f
+webkit: 6p 0f, 6p 0f, 6p 0f, 6p 0f, 6p 0f, 6p 0f

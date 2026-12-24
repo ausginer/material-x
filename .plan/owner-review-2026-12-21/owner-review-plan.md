@@ -183,6 +183,8 @@ The listbox depends on the selection, and the keyboard on both. `ActiveDescendan
 
 **A lint message** (added 2026-12-22): `ydin/no-alias`'s message for a parameter offers reading in place only when the function also uses the parameter whole. RD-206 property 4 allows it for any parameter that isn't an event, and the unit changes the message to say so.
 
+**The same rule's message for a private field** (added 2026-12-23) names one kept variable, the one that keeps its earlier state. RD-206 property 1 now also allows a read taken out of a hot loop, whose suppression names the loop. The unit changes the messages for a private field and for a parameter to say so.
+
 `accessibility.md` names `src/list/useSortable.ts`, whose path changes with the move.
 
 The implementer also reads the 24 variables that no rule reports, which the same file lists, and gives the kept ones their comments.
@@ -197,7 +199,7 @@ If the diff is too large for one review, the unit splits in two: the hooks, and 
 
 **What moves** (RD-207 property 4): `connected-button-group.ts:160` (`hidden`), `useSortable.ts:133` (`disabled`), and `useRovingTabindex.ts:347` for the tabs, the chip set, the connected group and the toolbars. The item of a sortable list already follows its own `disabled`, and a plain list's items carry no sortable code (RD-126 property 8), so the item reports the change and the list acts on it.
 
-**What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, and `useMutationObserver.ts:21`, which is the hook itself.
+**What stays with its reason:** `badge.ts:79`, `option.ts:88`, `useARIA.ts:104`, `useARIAReferences.ts:59`, `AttributeClaimer.ts:33`, `useRovingTabindex.ts` for nested items, `useTooltipBehavior.ts`'s observer of the anchor, which #991 added (RD-207's amendment of 2026-12-23), and `useMutationObserver.ts:21`, which is the hook itself.
 
 ## What a user of the package sees
 
@@ -218,7 +220,7 @@ The rest has no effect on a page.
 - **#682, bottom sheets, and #883, the FAB menu:** they wait for units 1 to 7, and their components follow the new rules. #682's [plan](https://github.com/ausginer/material-x/blob/material-x/bottom-sheets-1/.plan/bottom-sheets-1/bottom-sheets-plan.md) says what that changes in its code. #883's plan says it in [FM-D4](https://github.com/ausginer/material-x/blob/170ecc058/.plan/fab-menu-1/fab-menu-plan.md#fm-d4--what-the-owners-review-changes-in-the-prototypes-code). The FAB menu has one form, and its item is always a button ([`repo:RD-196`](https://github.com/ausginer/material-x/blob/170ecc058/.plan/decisions/RD-196.md) properties 1 and 9). The FAB menu gives its items no value, so the two need no `ChildContext`.
 - **#418, the select on a native input:** takes the select after unit 6.
 - **Issues whose text changes:** #257, the slider's press, is done by unit 7. #581, the documentation of the parts, has no subject after unit 2, and core's release then waits for nothing of #584. #567 lists `@withParts` in the macros' iteration 4, and it goes from there.
-- **The packages other than `core` and `material-x`, `@ydinjs/drag` among them:** the variables from before the rule stay ([`repo:RD-206`](../decisions/RD-206.md) property 6). That decision's Q1, whether a read taken out of a loop is a third case, is the owner's, and no unit here waits on it.
+- **The packages other than `core`, `material-x` and `@ydinjs/drag`:** the variables from before the rule stay ([`repo:RD-206`](../decisions/RD-206.md) property 6). The owner answered that decision's Q1 on 2026-12-22: a read taken out of a hot loop is a third case. `@ydinjs/drag` then gets [a unit of its own](../decisions/RD-206.md#what-the-unit-in-ydinjsdrag-changes), and no unit here waits on it. _(Amended 2026-12-23. This item said that drag's variables stay too, and that the question was the owner's.)_
 
 ## The owner's question
 
