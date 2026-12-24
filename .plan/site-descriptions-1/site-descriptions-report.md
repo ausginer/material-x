@@ -48,6 +48,15 @@ The two of a lead's Markdown ran before the line break was taken out of the fixt
 
 **The font,** by hand: a build without `roboto-flex-latin.woff2` exits with 1, on `ENOENT` in `site-link-preview`. A build whose file isn't a font exits with 1, on the error of `document.fonts.load`.
 
+## Answers to the feature proof
+
+On the [feature proof](../reviews/site-descriptions-1/feature-proof-claude.md) of `71c53a2c7`. All three are accepted and repaired. The runs above were from `packages/site` only, which is why they missed the first.
+
+- **reviewer-1:** the row gives `readContentEntries` the path of the entries, from the test file's own directory. In Chromium, `descriptions.node.test.ts` passes 13 of 13 from the repository's root (`--project rows/site`) and 13 of 13 from `packages/site`.
+- **reviewer-2:** Home imports the layout first, and a comment there says why. The build then has `main`'s order: the inline style with `chrome.styles.css`, then the file of `home.styles.css`. No row holds this order. With the repair, `descriptions`, `home`, `chrome` and `output` pass from `packages/site`, 155 of 155.
+- **reviewer-3:** the text says _on a rounded plate_, and names no colour. The picture's bytes are the same.
+- **reviewer-4** is with an architect, and nothing changed for it.
+
 ## Sizes
 
 - **The picture:** 64,873 bytes. It took 382 and 453 ms in two builds, with the browser's start.

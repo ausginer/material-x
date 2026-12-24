@@ -15,6 +15,8 @@ import { DIST, listPages } from '../support/site.ts';
 import { attribute, FIXTURE_DIST } from '../support/spec.ts';
 
 const ROOT = 'https://ausginer.github.io/material-x/';
+/** The content entries, wherever the run starts. */
+const CONTENT = resolve(import.meta.dirname, '../../src/components/content');
 const NOTICE =
   "Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.";
 
@@ -125,7 +127,7 @@ describe('SD2: pages that a link tells apart', () => {
 
 describe('SD3: where a description comes from', () => {
   it('should be the summary on each component’s page', async () => {
-    const entries = await readContentEntries();
+    const entries = await readContentEntries(CONTENT);
 
     expect(entries.size).toBeGreaterThan(0);
 

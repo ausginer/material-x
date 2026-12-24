@@ -3,6 +3,8 @@
  * Home (`repo:RD-173` properties 1 to 9). The build reads each figure, and no
  * figure is written here.
  */
+// The layout comes first, so that its styles come before the page's own.
+import Page from '../layouts/Page.astro';
 import CodeCard from '../code/CodeCard.astro';
 import { HERO_SNIPPETS } from '../code/snippets.ts';
 import ComponentTile from '../components/ComponentTile.astro';
@@ -12,7 +14,6 @@ import { readExcerpt } from '../home/excerpt.ts';
 import { HEADING } from '../home/heading.ts';
 import { readHomeSizes } from '../home/sizes.ts';
 import { readHomeTiles } from '../home/tiles.ts';
-import Page from '../layouts/Page.astro';
 import { readMaterialX, readPackages } from '../packages/packages.ts';
 import { readPreReleaseCopy } from '../packages/pre-release.ts';
 import { showPageSelection } from '../picker/show-page-selection.ts';

@@ -11,5 +11,5 @@ export const PICTURE: Readonly<{
   path: 'link-preview.png',
   width: 1200,
   height: 630,
-  alt: `The name ydinjs, the heading “${HEADING.join(' ')}” and the ydinjs mark, nested rounded squares around a dot, on a green plate`,
+  alt: `The name ydinjs, the heading “${HEADING.join(' ')}” and the ydinjs mark, nested rounded squares around a dot, on a rounded plate`,
 };
