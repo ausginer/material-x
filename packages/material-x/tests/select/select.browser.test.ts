@@ -1555,8 +1555,8 @@ describe('mx-select press on the whole field (#1020)', () => {
       expect(isOpen(select)).toBe(false);
     });
 
-    // The canceled `mousedown` keeps the focus on the select, so the select
-    // gets no event when a press begins on the label.
+    // The canceled `mousedown` moves no focus, so the select gets no event when
+    // a press begins on the label.
     it.each([
       [
         'two presses on the value’s text',
@@ -1569,6 +1569,32 @@ describe('mx-select press on the whole field (#1020)', () => {
         'a press that ended outside',
         async (select: Select) => {
           await pressAcross(select, textOf(select), OUTSIDE);
+        },
+      ],
+      [
+        'two presses on the value’s text, when the page takes the select out, the pointer moves away and the page puts the select back',
+        async (select: Select) => {
+          const label = select.parentElement!;
+          await pressAcross(select, textOf(select), textOf(select));
+          await pressAcross(select, textOf(select), textOf(select));
+
+          select.remove();
+          await nextPaint();
+          await commands.pointerMove(...OUTSIDE, 2);
+          label.append(select);
+          await nextPaint();
+        },
+      ],
+      [
+        'two presses on the value’s text, when the page moves the select in one task and the pointer rests',
+        async (select: Select) => {
+          const label = select.parentElement!;
+          await pressAcross(select, textOf(select), textOf(select));
+          await pressAcross(select, textOf(select), textOf(select));
+
+          select.remove();
+          label.append(select);
+          await nextPaint();
         },
       ],
     ])(

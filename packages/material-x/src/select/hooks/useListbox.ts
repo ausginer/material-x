@@ -1,5 +1,9 @@
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
-import { internals, type ControlledElement } from '@ydinjs/core/element.js';
+import {
+  internals,
+  use,
+  type ControlledElement,
+} from '@ydinjs/core/element.js';
 import type { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import Option from '../option.ts';
@@ -31,12 +35,17 @@ export function useListbox(
   // Whether the menu was open when the current press began. Light dismiss
   // closes it before the press's `click`, which then doesn't open it again.
   let wasOpen = false;
-  // Whether the current press began on a part of the select and hasn't left the
-  // select since, and whether such a press has just ended on a part. A press
-  // with its ends on two parts has its `click` at the host, as a label's
-  // activation does, and only its two ends tell them apart.
+  // Whether the current press began on a part of the select, the pointer hasn't
+  // left the select since and the select hasn't left the document, and whether
+  // such a press has just ended on a part. A press with its ends on two parts
+  // has its `click` at the host, as a label's activation does, and only its two
+  // ends tell them apart.
   let hasBegun = false;
   let hasEnded = false;
+
+  const forgetPress = () => {
+    hasBegun = false;
+  };
 
   const isOpen = () => menu.matches(':popover-open');
 
@@ -86,9 +95,10 @@ export function useListbox(
   // The host gets no `pointerup` of a press that ends outside, and no
   // `pointerdown` of one that begins there. So it can't tell a press that left
   // and comes back from one that began outside, and forgets both.
-  host.addEventListener('pointerleave', () => {
-    hasBegun = false;
-  });
+  host.addEventListener('pointerleave', forgetPress);
+  // A select that leaves the document gets no `pointerleave` there, and in
+  // WebKit one that is moved in one task gets none either.
+  use(host, { disconnected: forgetPress });
   host.addEventListener('pointerup', (event) => {
     hasEnded = hasBegun && event.composedPath()[0] !== host;
     // The `click` of such a press comes in the same task. A press may have
