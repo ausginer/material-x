@@ -19,7 +19,7 @@ Written on 2026-12-24, on `repo/site-api-list-1` from `a5ad17cef`, for #1080 and
 
 - **The site's rows:** `api`, `output`, `home`, `chrome` and `search`. The first run had 217 of 218, with AL2 failing as above. After the addition, `api`, `output` and `search` pass, 24 of 24. `home` and `chrome` weren't run again, because the addition is two attributes of `/api/`'s introduction.
 - **`docs-build` and `docs-smoke`:** 409 of 409 pages pass, with `api/core/` and `api/box-quad/` as the sections.
-- **The root's `typecheck`** passes, read before the addition.
+- **The root's `typecheck`** passes, read before the addition, and the site's own passes after it.
 
 ## Witnesses
 
