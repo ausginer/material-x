@@ -1,19 +1,12 @@
 # Local coordination and role sessions
 
-The owner works with one local coordinator: a Codex session, or a Claude session started as the `coordinator` role. Start from [coordinator.md](coordinator.md) and [agent-workflow.md](agent-workflow.md), then recover the authorized goal and current state from the repository and git.
-
-## Manual relay
-
-1. The coordinator prepares one compact English prompt naming the input revision, governing records and completion boundary, and names its recipient outside the prompt.
-2. The owner transfers it to the appropriate standalone Claude role session.
-3. The role records the substantive result in the repository, follows [handoff.md](handoff.md), and returns a short status, commit, record path and next action or blocker.
-4. The owner relays the closing message to the coordinator. The coordinator checks the records and git state before preparing the next handoff.
-
-Reuse a related architect or implementer session while its context is useful. Use fresh sessions for independent reviews and a fresh consolidator for a new sweep. A targeted follow-up is a recheck, not a fresh independent opinion. The consolidator manages only its own sweep's passes; it does not run the next development phase. No automated Claude router is required.
+The owner works with one local coordinator, a Claude session started as the `coordinator` role. Start from [coordinator.md](coordinator.md) and [agent-workflow.md](agent-workflow.md), then recover the authorized goal and current state from the repository and git.
 
 ## Direct send
 
-A Claude `coordinator` session sends prompts to live role sessions with `SendMessage`, and the roles send their closing messages back the same way. The owner still starts, names and ends every session and assigns its role; the coordinator starts none and spawns no role as a subagent. Its [role definition](../../.claude/agents/coordinator.md) owns the sending rules.
+The coordinator sends prompts to live role sessions with `SendMessage`, and the roles send their closing messages back the same way. The owner still starts, names and ends every session and assigns its role; the coordinator starts none and spawns no role as a subagent. Its [role definition](../../.claude/agents/coordinator.md) owns the sending rules.
+
+**The owner may also give a session a task himself.** Its closing message then goes to him, and so does [its question](../../AGENTS.md#questions).
 
 1. Start the coordinator from the main checkout root, as [Start a role session](#start-a-role-session) describes.
 2. Start each role session on this machine. Nothing reports a failed delivery to a Remote Control session. Start the coordinator and every role session in the same permission mode: a session in a different mode holds incoming cross-session messages for its user's approval. A role's `permissionMode` frontmatter does not set the mode of a main-thread session.
@@ -23,6 +16,13 @@ A Claude `coordinator` session sends prompts to live role sessions with `SendMes
 
 4. Tell the coordinator which session holds which role.
 5. The coordinator clears a session right before it sends the session a task, with `.scripts/coordinator.sh prepare` (`repo:RD-229`), which runs [`.scripts/clear-session.sh`](../../.scripts/clear-session.sh) and waits until the session is idle. The script types `/clear` and Enter into an idle session with an empty input, and nothing else. A task that continues the session's last one, in a session of at most 300,000 tokens, is sent without a clear. Tell the coordinator to keep a session when you want its context: your word holds for that session's next task. When a session can't be cleared, such as one with your unsent text or an open prompt, or one outside tmux, the coordinator tells you which and why, and holds the task until you clear the session or tell it to send. You can clear a session yourself at any time. The script never clears `Mx Coordinator` or `Mx Architect Explainer`. The coordinator's own session is compacted and never cleared, and its definition says how it resumes. A cleared session keeps its role definition, which says whose prompts it takes and how it returns a closing message.
+
+## Session reuse
+
+- **Reuse a related architect or implementer session** while its context is useful.
+- **Use a fresh session for an independent review,** and a fresh consolidator for a new sweep. A session that was cleared is fresh.
+- **A targeted follow-up is a recheck,** not a fresh independent opinion.
+- **The consolidator manages only its own sweep's passes.** It doesn't run the next development phase.
 
 ## Context readings
 
@@ -63,7 +63,7 @@ cl --init implementer b  # creates `Mx Implementer B` in slot b
 cl implementer b         # resumes it, or attaches to it when it runs
 ```
 
-`cl [--init] <profile> [<slot>]` maps the profile to an agent and a session name, and starts `claude --agent <agent> --effort <level>` in tmux, with `--name <name>` under `--init` and `--resume <name>` otherwise. It reads the level from the `effort:` field of the session root's `.claude/agents/<agent>.md`, because `--agent` alone applies the definition's model and not its effort. It refuses to start when that field is missing or empty, and when `CLAUDE_CODE_EFFORT_LEVEL` is set, which would override every subagent's declared level. Its profiles are reviewer, architect, challenger, explainer, implementer, consolidator, integrity, cleanup and coordinator. `challenger` and `explainer` are second main-slot sessions of the architect, `Mx Architect Challenger` and `Mx Architect Explainer`.
+`cl [--init] <profile> [<slot>]` maps the profile to an agent and a session name, and starts `claude --agent <agent> --effort <level>` in tmux, with `--name <name>` under `--init` and `--resume <name>` otherwise. It reads the level from the `effort:` field of the session root's `.claude/agents/<agent>.md`, because `--agent` alone applies the definition's model and not its effort. It refuses to start when that field is missing or empty, and when `CLAUDE_CODE_EFFORT_LEVEL` is set, which would override every subagent's declared level. The script lists the profiles and the session name of each. `challenger` and `explainer` are second main-slot sessions of the architect, `Mx Architect Challenger` and `Mx Architect Explainer`.
 
 ### tmux
 
@@ -86,7 +86,7 @@ A slot is a lowercase letter from `b` to `z`. No letter is the main slot, which 
 - **Slot _s_ is the worktree `/workspaces/worktrees/<s>`,** on the devcontainer's `<workspace>_worktrees` volume. When the slot is missing, `cl` creates it locked and detached at `origin/main`. When it exists, `cl` reuses it as it is. `cl` never removes, cleans, switches or unlocks a slot.
 - **`cl` refuses a slot when `/workspaces/worktrees` isn't a mount point,** and names the mount. Rebuild the container. The main slot doesn't need the volume.
 - **The session in a slot checks out its unit's branch and runs `aube install` there.** Each slot has its own `node_modules`. The coordinator runs in the main slot.
-- **Reuse the existing slots, `b` to `g`, and create no other.** Disk space is short. A unit takes a slot whose branch is merged or pushed and whose tree is clean, and switches it to the unit's branch. A new slot, or a scratch worktree beside the slots, needs the owner's word.
+- **Reuse a free slot.** Disk space is short. `git worktree list` shows the slots. A unit takes one whose branch is merged or pushed and whose tree is clean, and switches it to the unit's branch. A new slot, or a scratch worktree beside the slots, needs the owner's word.
 
 ### Session names
 
@@ -105,5 +105,3 @@ A slot is a lowercase letter from `b` to `z`. No letter is the main slot, which 
 An independent architecture challenge uses a fresh `architect` session with an explicit challenge prompt. `cl --init challenger` creates it as `Mx Architect Challenger`, and for a later challenge `cl challenger` resumes it and `/clear` gives it a fresh context. Limit the task to evidence probes and a review report; the authoring architect keeps decision authority. See [Architecture challenges](agent-workflow.md#architecture-challenges).
 
 Review lenses use the consolidator's unnamed subagent path, without model overrides, as its role definition requires. Nothing checks that rule at dispatch.
-
-This procedure describes local coordination. It does not install a Codex role.

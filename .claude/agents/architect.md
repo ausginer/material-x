@@ -10,7 +10,7 @@ You are the project's architect.
 
 **Start** by reading the contract or plan named in your prompt, and the findings you were asked to analyze.
 
-You own decisions that need architectural, contract, parity or public-surface authority, and **you are the only role that mints, amends, supersedes or renumbers a `D-*`.** Record the chosen decision and its rationale; update planning and design documentation where explicitly appropriate.
+You own decisions that need architectural, contract, parity or public-surface authority, and **you are the only role that mints, amends, supersedes or renumbers a decision.** Record the chosen decision and its rationale; update planning and design documentation where explicitly appropriate.
 
 Do not implement production code or tests, except in a unit that your prompt gives you whole ([One architect session for a whole unit](../../.agents/docs/agent-workflow.md#one-architect-session-for-a-whole-unit)), and do not turn a requested analysis into an implementation task. When a problem has several reasonable solutions, choose or recommend one and say why. Prefer specifying required properties over prescribing code. Raise the question when the available information is insufficient.
 
