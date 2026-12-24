@@ -49,14 +49,15 @@ New:
 ```md
 the trait's TypeScript source, or, for a `.js`, its declarations. A field with no declared type, such as layer (b)'s generated `observedAttributes`, takes the kind of its literal value.
 
-**The declarations of a `.js` module** are the file that TypeScript's `bundler` resolution finds for the import that reaches the module, as rolldown's resolver finds it. When it finds none, as for a relative import of a built module whose declarations are elsewhere, they are the file that it finds for a subpath that the package's `exports` maps to the module, and else the `.d.ts` beside it. A `types` condition is read also after `default`, when the file that `default` gives has no declarations. When the build takes the import to a module in another package than the one that the import names, by an alias, by the project's `paths` or as another installed copy, the declarations are looked for from that module, as when the resolver finds none. When a package has no declarations that are read, the kind comes from the value in the `.js`, so a value whose kind can't be read is `static-kind`, and a static that the package declares as a tuple isn't refused when its value is an array.
+**The declarations of a `.js` module** are the file that TypeScript's `bundler` resolution finds for the import that reaches the module, as rolldown's resolver finds it. When it finds none, as for a relative import of a built module whose declarations are elsewhere, they are the file that it finds for a subpath that the package's `exports` maps to the module, and else the `.d.ts` beside it. A `types` condition is read also after `default`, when the file that `default` gives has no declarations. When the build takes the import to a module in another package than the one that the import names, by an alias, by the project's `paths` or as another installed copy, the declarations are looked for from that module, as when the resolver finds none. A module's package is the one that is installed in `node_modules`, whatever manifests that package has in its own directories, and for a module outside `node_modules` the one of the nearest `package.json` above it with a name. When a package has no declarations that are read, the kind comes from the value in the `.js`, so a value whose kind can't be read is `static-kind`, and a static that the package declares as a tuple isn't refused when its value is an array.
 
-Four rare forms are read otherwise than TypeScript reads them:
+Five rare forms are read otherwise than TypeScript reads them:
 
 - a versioned condition, such as `types@>=5`, isn't read. A plain `types` beside it is;
 - when the declarations come from `exports` and several entries give the module, the entry that the import names under the manifest's own `name` comes first, and then the manifest's order decides. TypeScript goes by the name that the package is installed under, and by the narrowest pattern, so it can take another entry. The difference shows only when the entries' declarations differ about a static;
 - when the declarations come from `exports`, a `.ts` beside the `.js` isn't read;
-- `paths` itself isn't read. When only the build knows an alias, the declarations are those of the package that the build takes. When that package has no `exports`, only a `.d.ts` beside its `.js` is read. When `paths` takes an import to another module of the same package, the declarations are those of the import's own entry.
+- `paths` itself isn't read. When only the build knows an alias, the declarations are those of the package that the build takes. When that package has no `exports`, only a `.d.ts` beside its `.js` is read. When `paths` takes an import to another module of the same package, the declarations are those of the import's own entry;
+- a package that is linked from outside `node_modules`, and has a `package.json` with a name in a directory of its own, is read as two packages. Without that name it is read as TypeScript reads it.
 ```
 
 ## 4. The same section, the row of the simple kind
@@ -234,7 +235,7 @@ New:
 ## 16. The change record, a new last row, with the date on which it lands
 
 ```md
-| 2026-12-23 | Composition, The copy, Statics, Layers keep their meaning, Emitted component, Diagnostics, Plugin architecture, Verification | **Changed for `repo:RD-26`'s two amendments of 2026-12-23** (#967, #992, #993, #994, #1002). Each public key has one source in the flattened class, and a member that loses its key isn't copied; before, every trait's members were. A component's element that exists only in the types leaves the trait's member, a field with no value over a trait's key is `component-field`, and a static method or accessor beside a merged static is `static-kind-mismatch`. Before, the first two could remove the trait's value or fail a library build with a parse error, and the last lost a value with no message. A package's declarations are the file that TypeScript finds, but for four rare forms. Before, the plugin read `types` only beside `default` in one entry of `exports` |
+| 2026-12-23 | Composition, The copy, Statics, Layers keep their meaning, Emitted component, Diagnostics, Plugin architecture, Verification | **Changed for `repo:RD-26`'s two amendments of 2026-12-23** (#967, #992, #993, #994, #1002). Each public key has one source in the flattened class, and a member that loses its key isn't copied; before, every trait's members were. A component's element that exists only in the types leaves the trait's member, a field with no value over a trait's key is `component-field`, and a static method or accessor beside a merged static is `static-kind-mismatch`. Before, the first two could remove the trait's value or fail a library build with a parse error, and the last lost a value with no message. A package's declarations are the file that TypeScript finds, but for five rare forms. Before, the plugin read `types` only beside `default` in one entry of `exports` |
 ```
 
 ## 17. Two other documents, for #987
@@ -261,4 +262,18 @@ New:
 
 ```md
 In a component's build it copies the traits' members into the class, in list order, except one whose key the component or a later trait supplies,
+```
+
+## 18. _The copy_, the list under _Every name copied source reads…_, the first bullet
+
+Old:
+
+```md
+or else as `<package name>/<path>` through the nearest `package.json`;
+```
+
+New:
+
+```md
+or else as `<package name>/<path>` of the module's package, which section _Statics merged by kind_ defines;
 ```
