@@ -1,0 +1,20 @@
+/* `/api/` (`repo:RD-242`): the introduction above the cards. */
+
+.api-reference {
+  box-sizing: border-box;
+  max-inline-size: 1168px;
+  margin-inline: auto;
+}
+
+.api-intro {
+  max-inline-size: 72ch;
+  margin: 0;
+}
+
+/* At the display size, the title's longer word is wider than a 320px window. */
+@media (width < 600px) {
+  .api-reference > h1 {
+    font-size: var(--md-sys-typescale-display-medium-size);
+    line-height: var(--md-sys-typescale-display-medium-line-height);
+  }
+}
