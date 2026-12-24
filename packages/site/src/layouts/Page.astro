@@ -79,8 +79,8 @@ const preview = {
   'og:site_name': 'Material X',
   'og:url': new URL(Astro.url.pathname, Astro.site).href,
   'og:image': absoluteURL(Astro.site, PICTURE.path),
-  'og:image:width': PICTURE.width,
-  'og:image:height': PICTURE.height,
+  'og:image:width': String(PICTURE.width),
+  'og:image:height': String(PICTURE.height),
   'og:image:alt': PICTURE.alt,
 };
 
