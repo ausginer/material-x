@@ -1,0 +1,351 @@
+probes/recheck-type-only.ts.txt
+main is c0c661a77, branch is f90bc34fb. {} means that the class has none of the keys. W: is a trait-member-conflict warning. Node, 2026-12-23.
+The two failures "Unexpected identifier 'label'" and "Invalid or unexpected token" are Node's: it can't run an accessor field or a decorator that the build keeps.
+
+## static method, later simple static, own bodiless static
+  rolldown main   {"make":"fn:a"}
+            branch {}
+  tsdown   main   {"make":"fn:a"}
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}
+## static method, later simple static, own declare static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}
+## static method, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## static pair, later simple static, own declare static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"\"a\""}
+            branch {}
+## static pair, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## simple static, later static method, own bodiless static
+  rolldown same   {"make":"fn:b"}
+  tsdown   same   {"make":"fn:b"}
+  vite     same   {"make":"fn:b"}
+## simple static, later static pair, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"undefined"}
+## two simple statics, own static with no value
+  rolldown same   {"make":"undefined"}
+  tsdown   same   {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## simple static, own bodiless static
+  rolldown same   {}
+  tsdown   same   {}
+  vite     same   {}
+## two traits, own bodiless
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"fn:b"}
+  vite     same   {"describe":"fn:b"}
+## two traits, own field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"undefined"}
+## two traits pair, own field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"undefined"}
+## optional field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"undefined"}
+## readonly field with no value over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"undefined"}
+## quoted bodiless
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## computed literal bodiless
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## computed const bodiless
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## overload signatures alone, two of them
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## getter with no body, abstract
+  rolldown same   {"label":"\"a\""}
+  tsdown   same   {"label":"\"a\""}
+  vite     same   {"label":"\"a\""}
+## abstract accessor
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"\"a\""}
+## abstract field over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"\"a\""}
+## index signature
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## merged interface
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## parameter property
+  rolldown same   {"describe":"fn:own"}
+  tsdown   same   {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## accessor with no value over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  vite     same   FAIL Unexpected identifier 'label'
+## decorated field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   FAIL Invalid or unexpected token
+## field with undefined
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch {"describe":"undefined"}
+  vite     same   {"describe":"undefined"}
+## bodiless generator-like trait: later trait bodiless
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## later trait declare field
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## later trait abstract method
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## later trait static with no value
+  rolldown same   {"make":"fn:a"}
+  tsdown   same   {"make":"fn:a"}
+  vite     same   {"make":"fn:a"}
+
+#### useDefineForClassFields true
+## static method, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## static pair, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## simple static, later static pair, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"undefined"}
+## two simple statics, own static with no value
+  rolldown same   {"make":"undefined"}
+  tsdown   same   {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## two traits, own field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"undefined"}
+## two traits pair, own field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"undefined"}
+## optional field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"undefined"}
+## readonly field with no value over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"undefined"}
+## accessor with no value over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  vite     same   FAIL Unexpected identifier 'label'
+## decorated field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   FAIL Invalid or unexpected token
+## later trait static with no value
+  rolldown same   {"make":"fn:a"}
+  tsdown   same   {"make":"fn:a"}
+  vite     same   {"make":"fn:a"}
+
+#### useDefineForClassFields false
+## static method, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}
+## static pair, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"\"a\""}
+            branch {}
+## simple static, later static pair, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared
+  vite     same   {"make":"\"b\""}
+## two simple statics, own static with no value
+  rolldown same   {}
+  tsdown   same   {}
+  vite     same   {}
+## two traits, own field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"fn:b"}
+## two traits pair, own field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"\"b\""}
+## optional field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"fn:a"}
+## readonly field with no value over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared
+  vite     same   {"label":"\"a\""}
+## accessor with no value over pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared
+            branch FAIL Unexpected identifier 'label'
+  vite     same   FAIL Unexpected identifier 'label'
+## decorated field with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared
+  vite     same   {"describe":"fn:a"}
+## later trait static with no value
+  rolldown same   {"make":"fn:a"}
+  tsdown   same   {"make":"fn:a"}
+  vite     same   {"make":"fn:a"}
+
+#### The first two of these forms, and their variants, with 5d3a4c389's rules.ts as branch
+## static method, later simple static, own declare static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}
+## static method, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## static pair, later simple static, own declare static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"\"a\""}
+            branch {}
+## static pair, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+
+#### useDefineForClassFields true
+## static method, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## static pair, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+
+#### useDefineForClassFields false
+## static method, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}
+## static pair, later simple static, own static with no value
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared
+            branch {}
+  vite     main   {"make":"\"a\""}
+            branch {}

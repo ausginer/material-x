@@ -18,7 +18,7 @@ async function listFiles(
     .map((entry) => join(directory, entry));
 }
 
-describe('no context links a parent and its children', () => {
+describe('no child looks its parent up through a context', () => {
   it('should import neither useContext nor the emitter in any source module', async () => {
     const files = await listFiles('src', '.ts');
     const importers: string[] = [];

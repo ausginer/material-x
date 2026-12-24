@@ -133,6 +133,7 @@ Use the live example below to inspect interaction states:
 ## Accessibility
 
 - **Structure:** Exposes distinct leading/trailing controls through internal parts.
+- **Pointer:** A press that starts on one of the two buttons and ends on the other, or in the empty space between or beside them, activates neither, so sliding off a button before letting go takes the press back. The split button's parent gets a `click` for such a press.
 - **Keyboard:** Supports focus and activation using native button keyboard behavior.
 - **Keyboard focus:** While one of its two buttons has keyboard focus, that button is raised above the other, and the two are in a stacking context. An overlay that a page puts in or near the split button belongs in the top layer, such as a popover.
 - **Direction:** The split button's outer corners follow the `dir` attribute on the split button or an ancestor. A page that sets the CSS `direction` alone gets the corners of left-to-right text, so set `dir`.

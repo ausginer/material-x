@@ -146,8 +146,9 @@ export async function declaresClass(
 
 /**
  * The specifier the consumer imports module `originId` through: empty for the
- * consumer itself, a package specifier as it is, and otherwise a path from
- * the consumer.
+ * consumer itself, a package specifier as it is, the name of the host's bundled
+ * copy when it serves the module from one, and otherwise a path from the
+ * consumer.
  */
 export function consumerSpecifier(
   r: Resolver,
@@ -159,6 +160,10 @@ export function consumerSpecifier(
   }
   if (rawSpecifier && !rawSpecifier.startsWith('.')) {
     return rawSpecifier;
+  }
+  const bundled = r.loader.bundledSpecifier(originId);
+  if (bundled) {
+    return bundled;
   }
   const path = relative(dirname(r.consumerId), originId).replaceAll('\\', '/');
 

@@ -9,6 +9,7 @@
     "controllers/useFormActivation",
     "controllers/useFormDisabled",
     "controllers/useFormReset",
+    "controllers/useFormStateRestore",
     "controllers/useIntersectionObserver",
     "controllers/useMutationObserver",
     "controllers/useResizeObserver",

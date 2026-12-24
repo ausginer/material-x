@@ -1,0 +1,61 @@
+
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('probe', { timeout: 380_000 }, async () => {
+  const out: string[] = [];
+  const setup = async (box: string, kind: 'tabs' | 'link-tabs' = 'tabs') => {
+    document.body.replaceChildren(); window.scrollTo(0, 0);
+    const { tabs, items } = await createTabs({ kind, variant: 'secondary', width: 800, selected: 0 });
+    const d = document.createElement(box === 'details' ? 'details' : 'div');
+    document.body.append(d); d.append(tabs);
+    if (box === 'auto') { d.style.contentVisibility = 'auto'; const s = document.createElement('div'); s.style.blockSize = '20000px'; document.body.append(s); }
+    if (box === 'popover') { d.setAttribute('popover', 'manual'); }
+    const set = (open: boolean) => {
+      if (box === 'details') (d as HTMLDetailsElement).open = open;
+      else if (box === 'until-found') { if (open) d.removeAttribute('hidden'); else d.setAttribute('hidden', 'until-found'); }
+      else if (box === 'auto') window.scrollTo(0, open ? 0 : 15000);
+      else if (box === 'popover') { if (open) d.showPopover(); else d.hidePopover(); }
+      else d.style.contentVisibility = open ? '' : 'hidden';
+    };
+    set(true); await wait(100); await nextFrame();
+    const read = (i: number, rest: number) => Math.round(indicatorOf(items[i]!).getBoundingClientRect().left - rest) + (indicatorOf(items[i]!).getAnimations().length ? 'a' : '');
+    const rests = items.map((x) => indicatorOf(x).getBoundingClientRect().left);
+    const trace = async (i: number, frames = 7) => { const at = ['task ' + read(i, rests[i]!)]; for (let n = 0; n < frames; n++) { await nextFrame(); at.push(read(i, rests[i]!)); } return at; };
+    return { tabs, items, d, set, trace };
+  };
+  for (const box of ['details', 'until-found', 'hidden', 'auto', 'popover']) {
+    const line = async (name: string, i: number, run: (c: Awaited<ReturnType<typeof setup>>) => Promise<void>, kind?: 'link-tabs') => {
+      const runs: string[] = [];
+      for (let n = 0; n < 2; n++) { const c = await setup(box, kind); await run(c); runs.push((await c.trace(i)).join(' ')); }
+      out.push(box + ', ' + name + ': ' + runs.join(' | '));
+    };
+    await line('closed, select 4, open after 100ms', 3, async ({ items, set }) => { set(false); await wait(100); select(items, items[3]!); await wait(100); set(true); });
+    await line('link-tabs, closed, select 4, open after 100ms', 3, async ({ items, set }) => { set(false); await wait(100); select(items, items[3]!); await wait(100); set(true); }, 'link-tabs');
+    await line('select 4, close, 1 and 4 while closed, open after 150ms', 3, async ({ items, set }) => { select(items, items[3]!); set(false); await wait(100); select(items, items[0]!); select(items, items[3]!); await wait(50); set(true); });
+    await line('select 4, close, 2 while closed, open after 150ms', 1, async ({ items, set }) => { select(items, items[3]!); set(false); await wait(100); select(items, items[1]!); await wait(50); set(true); });
+    const stale: number[] = [];
+    for (let n = 0; n < 8; n++) {
+      const { items, set, trace } = await setup(box); select(items, items[3]!); if (n % 2) await nextFrame(); set(false); await wait(700); set(true);
+      const t = (await trace(3)).slice(1); let last = 0; t.forEach((x, i) => { if (x !== '0') last = i + 1; }); stale.push(last);
+    }
+    out.push(box + ', closed during the motion, open after 700ms: last frame out of place in 8 runs: ' + stale.join(' '));
+  }
+  // An indicator that is drawn but has no width.
+  {
+    document.body.replaceChildren();
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 0, selected: 0 });
+    for (const x of items) x.textContent = '';
+    tabs.style.overflow = 'hidden'; await nextFrame();
+    const i = indicatorOf(items[3]!); select(items, items[3]!);
+    out.push('no width: width ' + i.getBoundingClientRect().width + ', animations ' + i.getAnimations().length + ', style ' + JSON.stringify(i.getAttribute('style')));
+  }
+  {
+    document.body.replaceChildren();
+    const { items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const i = indicatorOf(items[3]!); select(items, items[3]!);
+    out.push('plain selection: animations ' + i.getAnimations().length + ', style ' + JSON.stringify(i.getAttribute('style')));
+  }
+  expect.fail('PROBE\n' + out.join('\n') + '\nEND');
+});

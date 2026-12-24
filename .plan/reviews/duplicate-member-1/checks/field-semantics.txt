@@ -1,0 +1,46 @@
+probes/field-semantics.ts.txt
+main is c0c661a77, branch is 5d3a4c389, each through viteTraitsPlugin of src/plugin.ts. W: is a trait-member-conflict warning.
+{} means that the class has none of the keys. Node, 2026-12-23.
+
+uninitialized field over method | useDefine true | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w1/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+uninitialized field over method | useDefine true | rolldown | branch | {"describe":"undefined"}
+uninitialized field over method | useDefine true | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w3/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+uninitialized field over method | useDefine true | tsdown | branch | {"describe":"undefined"}
+uninitialized field over method | useDefine true | vite | main | {"describe":"undefined"}
+uninitialized field over method | useDefine true | vite | branch | {"describe":"undefined"}
+uninitialized field over method | useDefine false | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w7/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+uninitialized field over method | useDefine false | rolldown | branch | {}
+uninitialized field over method | useDefine false | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w9/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+uninitialized field over method | useDefine false | tsdown | branch | {}
+uninitialized field over method | useDefine false | vite | main | {"describe":"fn:a"}
+uninitialized field over method | useDefine false | vite | branch | {}
+uninitialized field over trimmed pair | useDefine true | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w13/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+uninitialized field over trimmed pair | useDefine true | rolldown | branch | {"describe":"fn:b","label":"undefined"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine true | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w15/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+uninitialized field over trimmed pair | useDefine true | tsdown | branch | {"describe":"fn:b","label":"undefined"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine true | vite | main | {"describe":"fn:b","label":"undefined"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine true | vite | branch | {"describe":"fn:b","label":"undefined"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine false | rolldown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w19/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+uninitialized field over trimmed pair | useDefine false | rolldown | branch | {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine false | tsdown | main | FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-7sQvpr/w21/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+uninitialized field over trimmed pair | useDefine false | tsdown | branch | {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine false | vite | main | {"describe":"fn:b","label":"\"a\""} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over trimmed pair | useDefine false | vite | branch | {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+uninitialized field over static method | useDefine true | rolldown | main | FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-7sQvpr/w25/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+uninitialized field over static method | useDefine true | rolldown | branch | {"make":"undefined"}
+uninitialized field over static method | useDefine true | tsdown | main | FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-7sQvpr/w27/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+uninitialized field over static method | useDefine true | tsdown | branch | {"make":"undefined"}
+uninitialized field over static method | useDefine true | vite | main | {"make":"undefined"}
+uninitialized field over static method | useDefine true | vite | branch | {"make":"undefined"}
+uninitialized field over static method | useDefine false | rolldown | main | FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-7sQvpr/w31/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+uninitialized field over static method | useDefine false | rolldown | branch | {}
+uninitialized field over static method | useDefine false | tsdown | main | FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-7sQvpr/w33/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+uninitialized field over static method | useDefine false | tsdown | branch | {}
+uninitialized field over static method | useDefine false | vite | main | {"make":"fn:a"}
+uninitialized field over static method | useDefine false | vite | branch | {}
+left-out member reads a global that the component module binds | vite | main | FAIL [plugin trait-flattener] gen-7sQvpr/w37/foo.ts:5:6 RolldownError: trait-flattener (trait-binding-shadowed): a trait member reads the global performance, which the compone
+left-out member reads a global that the component module binds | vite | branch | FAIL [plugin trait-flattener] gen-7sQvpr/w38/foo.ts:5:6 RolldownError: trait-flattener (trait-binding-shadowed): a trait member reads the global performance, which the compone
+package.json,traits.d.ts,traits.js const __mxflat_PA_make_e1a525e1 = "pa"; ; 	static make = "pa"; ; export { $pA, PA, __mxflat_PA_make_e1a525e1 };
+built simple static | rolldown | main | FAIL [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' ╭─[ gen-7sQvpr/node_modules/pkg/traits.js:13:19 ] │ 13 │ export { $pA, PA, __mxflat_PA_make_e1a525e1 }; │ ────
+built simple static | tsdown | main | FAIL [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' ╭─[ gen-7sQvpr/node_modules/pkg/traits.js:13:19 ] │ 13 │ export { $pA, PA, __mxflat_PA_make_e1a525e1 }; │ ────
+built simple static | vite | main | FAIL [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1' ╭─[ gen-7sQvpr/node_modules/pkg/traits.js:13:19 ] │ 13 │ export { $pA, PA, __mxflat_PA_make_e1a525e1 }; │ ────
