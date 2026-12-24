@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { MessageChannel, Worker, type MessagePort } from 'node:worker_threads';
 
 type Pending = {
@@ -180,9 +179,9 @@ function create(): Generation {
   const worker = new Worker(new URL('css-worker.js', assets), {
     execArgv: [
       '--import',
-      fileURLToPath(new URL('deps-tracker.js', assets)),
+      new URL('deps-tracker.js', assets).href,
       '--import',
-      fileURLToPath(new URL('styles-import.js', assets)),
+      new URL('styles-import.js', assets).href,
     ],
     workerData: { monitorPort: port2 },
     transferList: [port2],

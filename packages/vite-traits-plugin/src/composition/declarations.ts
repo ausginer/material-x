@@ -45,20 +45,26 @@ type ExportTarget =
   | readonly ExportTarget[]
   | Readonly<{ [condition: string]: ExportTarget }>;
 
-type Manifest = Readonly<{ name: string; exports?: ExportTarget }>;
+/** A package's directory, and what its manifest gives. */
+type Package = Readonly<{
+  dir: string;
+  name: string;
+  exports?: ExportTarget;
+}>;
 
-/** The nearest manifest above module `id` that names a package. */
-async function manifestOf(
-  loader: ModuleLoader,
+/** The package of module `id`: the nearest manifest above it with a name. */
+export async function packageOf(
+  loader: Pick<ModuleLoader, 'loadDeclared'>,
   id: string,
-): Promise<Readonly<{ dir: string; manifest: Manifest }> | null> {
+): Promise<Package | null> {
   for (let dir = dirname(id); ; dir = dirname(dir)) {
     try {
+      // The nearest manifest is found by walking up, one read at a time.
       // oxlint-disable-next-line no-await-in-loop
       const text = await loader.loadDeclared(join(dir, 'package.json'));
-      const manifest = JSON.parse(text) as Partial<Manifest>;
-      if (manifest.name) {
-        return { dir, manifest: manifest as Manifest };
+      const { name, exports } = JSON.parse(text) as Partial<Package>;
+      if (name) {
+        return { dir, name, exports };
       }
     } catch {
       // The directory has no manifest that can be read.
@@ -160,16 +166,15 @@ async function declarationFile(
   if (imported) {
     return imported;
   }
-  const found = await manifestOf(loader, id);
+  const found = await packageOf(loader, id);
   if (found) {
     const subpaths = subpathsTo(
-      found.manifest.exports ?? null,
+      found.exports ?? null,
       `./${relative(found.dir, id).replaceAll('\\', '/')}`,
     );
     const files = [
       ...subpaths.filter(
-        ({ subpath }) =>
-          found.manifest.name + subpath.slice(1) === origin?.specifier,
+        ({ subpath }) => found.name + subpath.slice(1) === origin?.specifier,
       ),
       ...subpaths,
     ].flatMap(({ tried }) =>

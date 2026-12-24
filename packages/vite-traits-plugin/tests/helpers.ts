@@ -64,6 +64,8 @@ export function loader(
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
     resolveTypes: typesResolver(),
     bundledSpecifier: () => null,
+    isExternal: () => false,
+    externalSpecifier: () => Promise.resolve(null),
   };
 }
 

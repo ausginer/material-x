@@ -1,5 +1,4 @@
 import { Bool, setAttribute, Str } from '@ydinjs/core/attribute.js';
-import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import {
   transfer,
   useAttributes,
@@ -37,6 +36,7 @@ import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { usePressParts } from '../core/utils/usePressParts.ts';
 import { chipContext } from './ChipCore.ts';
+import { useButtonARIA } from './hooks/useButtonARIA.ts';
 import inputChipTemplate from './input-chip.tpl.html' with { type: 'html' };
 import inputStyles from './styles/input/main.css.ts' with { type: 'css' };
 
@@ -77,6 +77,10 @@ const InputChipConstructor: Composed<
  * The arrow keys move between the two buttons, mirrored in right-to-left
  * text.
  *
+ * An `aria-label` or `aria-labelledby` on the chip names the primary button.
+ * An `aria-describedby` on it, or the text of a tooltip around it, describes
+ * the primary button, or the remove button with `removeonly`.
+ *
  * @attr {boolean} disabled - Disables the chip.
  * @attr {string} removelabel - The accessible name of the remove button, such
  *   as "Remove Ping Qiang", in the page's language. Required.
@@ -116,7 +120,7 @@ export default class InputChip extends InputChipConstructor {
 
     // The chip's edge, which is its own box, is the primary button's part.
     usePressParts(this, [remove]);
-    useARIA(this, primary);
+    useButtonARIA(this, primary, remove);
     useFocusForwarding(this, primary);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, this, primary);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot[name]'));

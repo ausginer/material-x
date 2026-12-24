@@ -1,0 +1,72 @@
+# The copy of packages/site/tests/rows/components.node.test.ts at c0c661a77 that the readings call the copy.
+# It shows that the rows can pass with late frames. It is not a repair: it does not wait for `extended`.
+@@ -3720,6 +3720,24 @@
+       [ENTRY_FABS, index] as const,
+     );
+ 
++
++  /** Waits until the FAB at `index` has ended its motion and is drawn so. */
++  const settleFab = (page: Page, index: number) =>
++    page.evaluate(
++      async ([selector, at]) => {
++        const root = document.querySelectorAll(selector)[at]!.shadowRoot!;
++        const frame = () =>
++          new Promise((resolve) => {
++            requestAnimationFrame(resolve);
++          });
++        do {
++          await frame();
++          await frame();
++        } while (root.getAnimations().length > 0);
++      },
++      [ENTRY_FABS, index] as const,
++    );
++
+   /**
+    * Reads the FAB at `index` at each frame until `stop` is called: the
+    * farthest that its icon moves from where it was, and its box at each frame.
+@@ -3898,7 +3916,7 @@
+             // oxlint-disable-next-line no-await-in-loop -- one FAB at a time
+             await prepare?.(page, index);
+             // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-            await page.waitForTimeout(800);
++            await settleFab(page, index);
+             // oxlint-disable-next-line no-await-in-loop -- read in order
+             const before = await read(page, index);
+             // oxlint-disable-next-line no-await-in-loop -- read in order
+@@ -3906,7 +3924,7 @@
+             // oxlint-disable-next-line no-await-in-loop -- one press at a time
+             await open(page, target);
+             // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-            await page.waitForTimeout(800);
++            await settleFab(page, index);
+             // oxlint-disable-next-line no-await-in-loop -- read in order
+             const frames = await stop();
+             // oxlint-disable-next-line no-await-in-loop -- read in order
+@@ -3914,7 +3932,7 @@
+             // oxlint-disable-next-line no-await-in-loop -- one press at a time
+             await close(page, target);
+             // oxlint-disable-next-line no-await-in-loop -- read after it settles
+-            await page.waitForTimeout(800);
++            await settleFab(page, index);
+             // oxlint-disable-next-line no-await-in-loop -- read in order
+             const after = await read(page, index);
+             const staying = Object.values(STAYING[side]);
+@@ -4005,7 +4023,7 @@
+           page.mouse.move(point.x, point.y, { steps: 5 });
+         /** Waits for the FAB to settle, then reads it. */
+         const settle = async () => {
+-          await page.waitForTimeout(800);
++          await settleFab(page, index);
+           return await read(page, index);
+         };
+         const click = async () => {
+@@ -4056,7 +4074,7 @@
+           // oxlint-disable-next-line no-await-in-loop -- one move at a time
+           await holdOver(way);
+           // oxlint-disable-next-line no-await-in-loop -- let it settle, unread
+-          await page.waitForTimeout(800);
++          await settleFab(page, index);
+           // oxlint-disable-next-line no-await-in-loop -- read in order
+           const stop = await watch(page, index);
+           // oxlint-disable-next-line no-await-in-loop -- one move at a time

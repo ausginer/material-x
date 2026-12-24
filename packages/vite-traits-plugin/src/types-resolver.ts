@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { ResolverFactory } from 'rolldown/experimental';
 import type { ModuleLoader } from './syntax.ts';
 
@@ -15,7 +16,12 @@ export function typesResolver(): ModuleLoader['resolveTypes'] {
 
   return async (specifier, importer) => {
     resolver ??= new ResolverFactory({ conditionNames: ['types', 'import'] });
-    const { path } = await resolver.resolveDtsAsync(importer, specifier);
+    // The host can write `/` on Windows, and the resolver reads the system's
+    // separator.
+    const { path } = await resolver.resolveDtsAsync(
+      resolve(importer),
+      specifier,
+    );
 
     return path && TYPES.test(path) ? path : null;
   };

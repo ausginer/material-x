@@ -89,9 +89,14 @@ export function useTabBehavior(
         indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
-        // An indicator that isn't rendered, or is in a box that skips its
-        // content, such as a closed `<details>`, is drawn in its place next.
-        if (indicator.checkVisibility({ contentVisibilityAuto: true })) {
+        // Without a box, the former tab, such as a removed one, has no place to
+        // move from. An indicator that isn't rendered, or is in a box that
+        // skips its content, such as a closed `<details>`, is drawn in its
+        // place next.
+        if (
+          from.width > 0 &&
+          indicator.checkVisibility({ contentVisibilityAuto: true })
+        ) {
           // The shift of the inline start, and the ratio of the widths, from
           // the inline start, which is the box's left edge in either direction.
           indicator.style.transform = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;

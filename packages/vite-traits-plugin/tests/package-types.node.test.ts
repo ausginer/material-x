@@ -314,7 +314,7 @@ describe.each(Object.entries(BUILDS))(
             ...manifest({ exports: { '.': entry } }),
           }),
         ).rejects.toThrow(
-          /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*\/pkg\/types\/index\.d\.ts:2:3/u,
+          /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]pkg[\\/]types[\\/]index\.d\.ts:2:3/u,
         );
       },
     );

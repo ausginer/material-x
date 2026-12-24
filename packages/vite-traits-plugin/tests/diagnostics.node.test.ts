@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -1179,7 +1179,7 @@ import { trait } from '@ydinjs/core/traits/composition.js';
       const bundle = await rolldown({
         input: join(dir, file),
         plugins,
-        external: (id) => !id.startsWith('/') && !id.startsWith('.'),
+        external: (id) => !isAbsolute(id) && !id.startsWith('.'),
         logLevel: 'silent',
       });
       await bundle.generate({});
