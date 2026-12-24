@@ -1,0 +1,103 @@
+The rows named #1057 in packages/site/tests/rows/picker.node.test.ts, 2026-12-24, one engine at a time.
+Each mutation is made in both built copies of the styles: the style sheet of Home and the one in picker.js.
+The failing seeds and states are printed once for rows that fail in the same way.
+
+== chromium | repair
+      Tests  8 passed | 68 skipped (76)
+
+== chromium | layer in on-surface, as before the repair
+     × in Home's bar in the dark scheme with forced colours none
+     × in the popover in the dark scheme with forced colours none
+     × in Home's bar in the dark scheme with forced colours active
+     × in the popover in the dark scheme with forced colours active
++   "green, hover: 2.98",
++   "green, pressed: 2.94",
++   "green, focus: 2.94",
+      Tests  4 failed | 4 passed | 68 skipped (76)
+
+== chromium | no state layer
+     × in Home's bar in the light scheme with forced colours none
+     × in the popover in the light scheme with forced colours none
+     × in Home's bar in the dark scheme with forced colours none
+     × in the popover in the dark scheme with forced colours none
+     × in Home's bar in the light scheme with forced colours active
+     × in the popover in the light scheme with forced colours active
+     × in Home's bar in the dark scheme with forced colours active
+     × in the popover in the dark scheme with forced colours active
++   "green, hover",
++   "green, pressed",
++   "green, focus",
++   "blue, hover",
++   "blue, pressed",
++   "blue, focus",
++   "coral, hover",
++   "coral, pressed",
++   "coral, focus",
++   "violet, hover",
++   "violet, pressed",
++   "violet, focus",
+      Tests  8 failed | 68 skipped (76)
+
+== firefox | repair
+      Tests  8 passed | 68 skipped (76)
+
+== firefox | layer in on-surface, as before the repair
+     × in Home's bar in the dark scheme with forced colours none
+     × in the popover in the dark scheme with forced colours none
++   "green, hover: 2.98",
++   "green, pressed: 2.90",
++   "green, focus: 2.90",
+      Tests  2 failed | 6 passed | 68 skipped (76)
+
+== firefox | no state layer
+     × in Home's bar in the light scheme with forced colours none
+     × in the popover in the light scheme with forced colours none
+     × in Home's bar in the dark scheme with forced colours none
+     × in the popover in the dark scheme with forced colours none
+     × in Home's bar in the light scheme with forced colours active
+     × in the popover in the light scheme with forced colours active
+     × in Home's bar in the dark scheme with forced colours active
+     × in the popover in the dark scheme with forced colours active
++   "green, hover",
++   "green, pressed",
++   "green, focus",
++   "blue, hover",
++   "blue, pressed",
++   "blue, focus",
++   "coral, hover",
++   "coral, pressed",
++   "coral, focus",
++   "violet, hover",
++   "violet, pressed",
++   "violet, focus",
+      Tests  8 failed | 68 skipped (76)
+
+== webkit | repair
+      Tests  4 passed | 68 skipped (72)
+
+== webkit | layer in on-surface, as before the repair
+     × in Home's bar in the dark scheme with forced colours none
+     × in the popover in the dark scheme with forced colours none
++   "green, hover: 2.98",
++   "green, pressed: 2.90",
++   "green, focus: 2.90",
+      Tests  2 failed | 2 passed | 68 skipped (72)
+
+== webkit | no state layer
+     × in Home's bar in the light scheme with forced colours none
+     × in the popover in the light scheme with forced colours none
+     × in Home's bar in the dark scheme with forced colours none
+     × in the popover in the dark scheme with forced colours none
++   "green, hover",
++   "green, pressed",
++   "green, focus",
++   "blue, hover",
++   "blue, pressed",
++   "blue, focus",
++   "coral, hover",
++   "coral, pressed",
++   "coral, focus",
++   "violet, hover",
++   "violet, pressed",
++   "violet, focus",
+      Tests  4 failed | 68 skipped (72)
