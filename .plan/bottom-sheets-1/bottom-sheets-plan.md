@@ -328,6 +328,36 @@ Before this section, B4 said _"no handle is drawn and nothing in the shadow tree
 
 **Not read:** Safari itself, a screen reader, and forced colors on a real Windows theme.
 
+### After step 3, 2026-12-24: the wheel and the window's width
+
+The implementer asked for two rulings at `c6e8cfff6`.
+
+**1. B2's wheel row is skipped in Firefox: accepted.** Playwright's wheel can't show the property there, with or without `overscroll-behavior` ([probe](../dialog-1/probes/overscroll.ts), [output](../dialog-1/checks/overscroll.txt)). It is the limit of an instrument (`repo:RD-12` property 5), and `mx-dialog`'s row has the same condition. The row on the computed `overscroll-behavior` holds the mechanism in every engine. The stopping boundary now lists the condition. Before, its first item ended at _"a touch row where the driver gives no touch"_.
+
+**2. The window's width: work in progress, not ready to merge.** The session stopped here for a restart of the container. The [probe](probes/window-width.ts) and its [output](checks/window-width.txt) are complete in the three engines:
+
+- **WebKit** draws a new element, and one connected again, by the `@media` result from before the window crossed 640px, when none was connected at that moment. A new sheet in a window that went from 800px to 412px is 300px wide. A change of 1px corrects it.
+- **Firefox does the same to an element that is connected again,** and not to a new one. The implementer's report names WebKit alone.
+- **Chromium** is right in every case.
+- **Three forms without that `@media` in the shadow tree are right in every case in the three engines:** the margins from `100vw` with a step at 640px, a document sheet's property with a style query, and a size container query on the layer.
+
+**The ruling that the readings point to,** still to be written into `RD-197` property 11 with its witness here:
+
+- **The sheet needs a change.** Its width and margins are those of the window that it is connected in, in every engine. The form recommended is the one from `100vw`, because it changes the sheet's own styles alone. [The patch](probes/window-width.patch.txt) has it and two rows per variant. It is a trial, and not a required text.
+- **No finding of the project's own.** At `c6e8cfff6` the sheet has the package's one `@media` on the window's size, and it isn't on `main`.
+- **No new report to WebKit.** It is [WebKit bug 328087](https://bugs.webkit.org/show_bug.cgi?id=328087), of 2026-10-19, open on 2026-12-24 with an unmerged repair ([pull request 77596](https://github.com/WebKit/WebKit/pull/77596)). That repair's text names accessibility settings too, so it bears on #661, whose report the owner hasn't written. #661's body should name the bug. For Firefox, one search found no report.
+
+**The patch's readings,** on the sheet's spec file, one engine at a time:
+
+| Styles | WebKit | Firefox | Chromium |
+| --- | --- | --- | --- |
+| `c6e8cfff6`'s, with the patch's rows | 3 of the 4 rows fail on their values | 2 of the 4 fail, the sheet connected again | 1 fails after 76 s. Its cause isn't read, and the summary kept shows no wrong value |
+| the patch's | the file passes: 27 rows, 2 skipped | not read | not read |
+
+**One run is unexplained.** With the patch, the sheet's four files and `useDialogLayer`'s in WebKit ended with 61 of 149 rows reported and one failure: B3's _should be false after a removal, with no change_, which read no `close`. Its transcript is lost. Whether the patch, the load of the machine or something else causes it isn't known.
+
+**Left:** those five files with the patch in the three engines, the failure above first, and against `c6e8cfff6`'s styles if it comes back; the entry's size; then the amendment of `RD-197`, B1's or B2's row and witness, and the text for #661.
+
 ### What the plan said before 2026-12-23
 
 The status ended at _"which are for this sheet too."_ _What comes next_ said _"**It starts after the units of the owner's review of 2026-12-21 (#900),** units 1 to 7 of their plan, and doesn't wait for unit 8"_. B7 and B12 didn't have the page's `pointer-events` and the close during a drag, and neither did the witnesses. The rows by layer had no site row. The documentation's bullet on unsaved input ended at _"the page prevents `cancel`;"_, and the bullet on Safari, the package's other documentation and the site's page didn't exist. The section on the review read the decisions at `30932f692`, had both hooks in `bottom-sheet/hooks/`, and said of the lint only that it checks the rules. The paragraph after Work's list said that _"whether the sheet shares the dialog's initial-focus code and scrim literal with `mx-dialog` are the implementer's. A hook or a function that both elements use is in `core/utils/`."_ Work said:
@@ -350,7 +380,7 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 
 At P1, the implementer stops when P1 is pushed, as [Prototype P1](#prototype-p1) says. In the production unit, the implementer stops and returns to the architect if any of these happen:
 
-- a row needs an engine condition, other than the Chromium tree rows, the forced-colors row in WebKit, and a touch row where the driver gives no touch;
+- a row needs an engine condition, other than the Chromium tree rows, the forced-colors row in WebKit, a touch row where the driver gives no touch, and B2's wheel row in Firefox ([ruling](#after-step-3-2026-12-24-the-wheel-and-the-windows-width));
 - the standard sheet can't be drawn above the page's positioned content while it keeps `open`, `close` and the return of focus;
 - a drag scrolls the page, or a press on the handle without a move doesn't toggle `expanded` exactly once, in an engine;
 - the closing can't be drawn to its end in an engine, for one of the ways of closing, the sheet can't stay above the page while it closes, or what was opened above it can't stay above it;

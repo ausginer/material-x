@@ -1,0 +1,114 @@
+diff --git a/packages/material-x/src/bottom-sheet/styles/main.styles.css b/packages/material-x/src/bottom-sheet/styles/main.styles.css
+index ac7cec3e4..07a5b8953 100644
+--- a/packages/material-x/src/bottom-sheet/styles/main.styles.css
++++ b/packages/material-x/src/bottom-sheet/styles/main.styles.css
+@@ -11,9 +11,21 @@
+  * down, on the spatial spring, with the height that it had; a change of height
+  * moves the top edge on the same spring. While a pointer drags the handle, the
+  * height follows it, with no transition.
++ *
++ * A window wider than 640px leaves margins at the sheet's sides and another
++ * one above it. No media query of the window's width says so: WebKit can apply
++ * one's result from before a resize to an element that joins the page after it
++ * (#661). `--_wide` is 0 in a window up to 640px wide, and longer than every
++ * margin in a wider one.
+  */
+ :host {
+-  --_expanded-max-height: calc(100% - var(--_container-top-margin));
++  --_wide: max(0px, (100vw - 640px) * 9999);
++  --_side-margin: min(var(--_wide), var(--_container-wide-side-margin));
++  --_top-margin: calc(
++    max(0px, var(--_container-top-margin) - var(--_wide)) +
++      min(var(--_wide), var(--_container-wide-top-margin))
++  );
++  --_expanded-max-height: calc(100% - var(--_top-margin));
+ 
+   display: contents;
+ }
+@@ -28,7 +40,10 @@
+   border: 0;
+   padding: 0;
+   inline-size: auto;
+-  max-inline-size: none;
++  max-inline-size: min(
++    var(--_container-max-width),
++    100% - 2 * var(--_side-margin)
++  );
+   block-size: auto;
+   display: flex;
+   max-block-size: min(
+@@ -61,7 +76,7 @@
+     content: '';
+     position: absolute;
+     inset: 100% 0 auto;
+-    block-size: var(--_container-top-margin);
++    block-size: var(--_top-margin);
+     background-color: inherit;
+   }
+ }
+@@ -161,20 +176,6 @@
+   border-radius: 0;
+ }
+ 
+-/* A window wider than 640px leaves margins at the sheet's sides and top. */
+-@media (width > 640px) {
+-  :host {
+-    --_container-top-margin: var(--_container-wide-top-margin);
+-  }
+-
+-  .host {
+-    max-inline-size: min(
+-      var(--_container-max-width),
+-      100% - 2 * var(--_container-wide-side-margin)
+-    );
+-  }
+-}
+-
+ /* Forced colors replace the container's fill and its elevation, so the
+  * container keeps an edge, and the handle's visible part is drawn. The edge
+  * would hide the dialog's focus ring, so it gives way to it. */
+diff --git a/packages/material-x/tests/bottom-sheet/bottom-sheet.spec.browser.test.ts b/packages/material-x/tests/bottom-sheet/bottom-sheet.spec.browser.test.ts
+index 2ac60245f..2c32d6631 100644
+--- a/packages/material-x/tests/bottom-sheet/bottom-sheet.spec.browser.test.ts
++++ b/packages/material-x/tests/bottom-sheet/bottom-sheet.spec.browser.test.ts
+@@ -165,6 +165,40 @@ describe.each(VARIANTS)(
+   },
+ );
+ 
++describe('mx-bottom-sheet in a window that changed while no sheet was in the page (B1, B2)', () => {
++  it.each(VARIANTS)(
++    'should have the width and the top margin of a window that became narrower, a new %s sheet',
++    async (_variant, modal) => {
++      const { host } = await openSheet(modal, { width: 800 });
++      host.remove();
++      // `createSheet` sets the window before it connects the new sheet.
++      const box = boxOf(await openSheet(modal, { expanded: true }));
++
++      expect([box.width, box.top]).toEqual([
++        WINDOW.width,
++        LITERALS.topMargin.value,
++      ]);
++    },
++  );
++
++  it.each(VARIANTS)(
++    'should have the width and the top margin of a window that became wider, a %s sheet connected again',
++    async (_variant, modal) => {
++      const sheet = await openSheet(modal);
++      sheet.host.remove();
++      await page.viewport(800, WINDOW.height);
++      document.body.append(sheet.host);
++      await open(sheet, modal, true);
++      const box = boxOf(sheet);
++
++      expect([box.width, box.top]).toEqual([
++        LITERALS.width.value,
++        LITERALS.wideMargin.value,
++      ]);
++    },
++  );
++});
++
+ describe('mx-bottom-sheet heights (B2)', () => {
+   it.each([412, 800])(
+     'should be half the window’s height collapsed, in a %dpx window',
