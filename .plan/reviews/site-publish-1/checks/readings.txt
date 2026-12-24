@@ -36,3 +36,22 @@ Storybook's index has the same 292 ids as the one live on 2026-12-24
 docs-build, first try: failed in the site's snapshot, page.goto of /components/chips/ over 30 s, at a load of 85 to 100
 docs-build, second try: passed
 docs-smoke: 410 of 410 pages passed in 139.3 s
+
+# 6. The affected files, unmutated, in Chromium, at debd522d9
+# MX_TEST_ENGINES=chromium just test publish.node output.node roadmap.node home.node chrome.node components.node
+6 files, 392 of 392 rows passed, 1094 s
+
+# 7. The merge of debd522d9 with main at 29c2de1b7: tree 28c709cea, no conflict
+# Both sides change .github/workflows/verify.yml and Justfile. Merged, verify needs and checks windows and docs,
+# and docs has its two new steps and its limit of 10 minutes.
+# MX_TEST_ENGINES=chromium just test publish.node output.node roadmap.node home.node, on the merged tree
+4 files, 122 of 122 rows passed, 274 s
+
+# 8. The size chart at each width from 320px to 1920px, in steps of 4px, and Back (probes/chart-and-back.ts.txt)
+# The same in chromium, firefox and webkit, to 0.02px.
+as built: no label broken inside a word, none over another, no sideways scroll
+  the most that a label passes its column: 1.6px on each side, checkbox at 1200px
+without grid-template-columns: the same three
+  checkbox at 1200px passes its column by 3.2px, on the right alone, and its bar is 52.8px wide beside bars of 49.6px
+Back from the stand-in for Storybook, after a real press on a link and after a typed address:
+  /components/, the page before, with replace and with assign in the head
