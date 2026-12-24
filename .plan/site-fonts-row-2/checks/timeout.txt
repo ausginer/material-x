@@ -73,4 +73,4 @@ What they say
 The row's own time
   In the 33 runs that passed: 3.6 to 15.9 s from the page's context to the browser's close, with 0.9 to 3.8 s for the slowest screenshot.
   In CI, run 51391978027: 1707 ms in webkit, 777 ms in firefox, 672 ms in chromium. The limit is 30 s.
-  In 7 of the 35 runs the first read of the list wasn't complete, and the second was.
+  In 6 of the 35 runs the first read of the list wasn't complete, and the second was.
