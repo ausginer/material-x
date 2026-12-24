@@ -252,8 +252,9 @@
     color: var(--why-figure);
     font-family: var(--site-display-font);
     font-size: clamp(4rem, 3rem + 4vw, 6rem);
-    font-weight: 1000;
+    font-weight: var(--site-display-weight);
     line-height: 1;
+    letter-spacing: var(--site-display-tracking);
   }
 }
 

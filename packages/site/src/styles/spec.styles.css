@@ -223,7 +223,6 @@
   :is(.spec-page, .spec-index) > h1 {
     font-size: var(--md-sys-typescale-display-medium-size);
     line-height: var(--md-sys-typescale-display-medium-line-height);
-    letter-spacing: var(--md-sys-typescale-display-medium-tracking);
   }
 }
 
@@ -231,7 +230,6 @@
   :is(.spec-page, .spec-index) > h1 {
     font-size: var(--md-sys-typescale-headline-large-size);
     line-height: var(--md-sys-typescale-headline-large-line-height);
-    letter-spacing: var(--md-sys-typescale-headline-large-tracking);
   }
 }
 
