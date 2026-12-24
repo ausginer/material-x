@@ -11,7 +11,7 @@ build:
     cp src/default-theme.json default-theme.json
 
 clean-build:
-    node ../../.scripts/package-files.ts clean --package .
+    node ../../.scripts/build/package-files.ts clean --package .
 
 # Write the token store; see scripts/update-tokens.ts for the modes. It ends by
 # listing the spec copy's pages to refresh (repo:RD-94 property 7).

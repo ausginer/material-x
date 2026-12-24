@@ -272,6 +272,87 @@ describe('mx-tabs indicator motion', () => {
     },
   );
 
+  describe('a former tab without a box', () => {
+    // The tabs of a scrollable bar keep their widths, so the second tab stays
+    // in its place when the third one closes.
+    const OPTIONS = { layout: 'scrollable', width: 800 } as const;
+
+    const CLOSINGS = {
+      removed: (item) => {
+        item.remove();
+      },
+      hidden: (item) => {
+        item.style.display = 'none';
+      },
+    } satisfies Record<string, (item: HTMLElement) => void>;
+
+    it.each([
+      ['tabs', 'removed', 0],
+      ['tabs', 'hidden', 0],
+      ['tabs', 'hidden', 3],
+      ['link-tabs', 'removed', 0],
+    ] as const)(
+      'should draw the indicator of mx-%s in place when the former tab was %s %i frames before the selection',
+      async (kind, closing, frames) => {
+        const { items } = await createTabs({ ...OPTIONS, kind, selected: 2 });
+        const rest = indicatorOf(items[1]!).getBoundingClientRect().left;
+
+        CLOSINGS[closing](items[2]!);
+
+        for (let frame = 0; frame < frames; frame++) {
+          // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+          await nextFrame();
+        }
+
+        select(items, items[1]!);
+
+        expect(await readOutOfPlace(items[1]!, rest)).toEqual([]);
+      },
+    );
+
+    it('should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion', async () => {
+      const { items } = await createTabs({ ...OPTIONS, selected: 0 });
+      const rest = indicatorOf(items[1]!).getBoundingClientRect().left;
+      select(items, items[1]!);
+      holdMotion(items[1]!, DURATION / 2);
+      select(items, items[2]!);
+
+      items[2]!.remove();
+      select(items, items[1]!);
+
+      expect(await readOutOfPlace(items[1]!, rest)).toEqual([]);
+    });
+  });
+
+  it('should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs', async () => {
+    const { tabs, items } = await createTabs({ selected: 0, width: 800 });
+    const box = document.createElement('div');
+    box.style.contentVisibility = 'auto';
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '20000px';
+    document.body.append(box, spacer);
+    box.append(tabs);
+    // The browser skips the box until it has found it in view.
+    await nextFrame();
+    await nextFrame();
+    const rest = indicatorOf(items[2]!).getBoundingClientRect().left;
+    window.scrollTo(0, 15000);
+    await nextFrame();
+    await nextFrame();
+    const drawn = indicatorOf(items[2]!).checkVisibility({
+      contentVisibilityAuto: true,
+    });
+
+    select(items, items[2]!);
+    await nextFrame();
+    window.scrollTo(0, 0);
+
+    expect({
+      drawn,
+      outOfPlace: await readOutOfPlace(items[2]!, rest),
+    }).toEqual({ drawn: false, outOfPlace: [] });
+  });
+
   // A closed `<details>` keeps its content's boxes, and doesn't draw them.
   describe('tabs in a <details>', () => {
     async function createDetails() {

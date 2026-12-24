@@ -1,0 +1,154 @@
+// Spring's edges around a current time below 0, on main and on the head.
+// Copy it to packages/core/tests/utils/edges.browser.test.ts, and main's spring.ts to
+// packages/core/src/utils/zz-spring-main.ts, then run it with --silent=false. It prints, and asserts nothing.
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { Spring as Head } from '../../src/utils/spring.ts';
+import { Spring as Main } from '../../src/utils/zz-spring-main.ts';
+
+const P = '--rv-number';
+beforeAll(() => {
+  CSS.registerProperty({ name: P, syntax: '<number>', inherits: true, initialValue: '0' });
+  CSS.registerProperty({ name: '--rv-length', syntax: '<length>', inherits: false, initialValue: '7px' });
+  CSS.registerProperty({ name: '--rv-integer', syntax: '<integer>', inherits: false, initialValue: '7' });
+});
+const lines: string[] = [];
+const say = (name: string, label: string, value: unknown) => { console.log('READ ' + name + ' | ' + label + ' | ' + JSON.stringify(value)); };
+const make = (css = '') => {
+  const e = document.createElement('div');
+  e.style.cssText = '--k: 800; --z: 0.6;' + css;
+  e.append(document.createElement('span'));
+  document.body.append(e);
+  return e;
+};
+const read = (e: Element, p = P) => getComputedStyle(e).getPropertyValue(p);
+const last = (e: Element) => e.getAnimations().at(-1)!;
+const later = async (e: Element, a = last(e)) => { await a.ready; a.startTime = (a.timeline!.currentTime as number) + 1000; };
+const seek = (e: Element, ms: number, p = P) => { const a = last(e); a.pause(); a.currentTime = ms; return +parseFloat(read(e, p)).toFixed(4); };
+const curve = (e: Element, p = P) => [0, 5, 10, 20, 50, 100].map((ms) => seek(e, ms, p));
+const frame = () => new Promise(requestAnimationFrame);
+// mass 1, k 800, z 0.6
+const osc = (x0: number, v0: number, t: number) => {
+  const wn = Math.sqrt(800), d = 0.6 * wn, wd = wn * 0.8, b = (v0 + d * x0) / wd, E = Math.exp(-d * t), c = Math.cos(wd * t), s = Math.sin(wd * t);
+  return [E * (x0 * c + b * s), E * (v0 * c - (x0 * wd + d * b) * s)] as const;
+};
+
+for (const [name, Spring] of [['main', Main], ['head', Head]] as const) {
+  const mk = (e: Element, p = P) => new Spring(e, p, '--k', '--z');
+  describe(name, () => {
+    it('interrupted spring replaced before its start', async () => {
+      const e = make(); const s = mk(e);
+      s.set(1); s.to(0); seek(e, 60); s.to(1);
+      const [x, v] = osc(1, 0, 0.06);
+      await later(e);
+      const shown = +parseFloat(read(e)).toFixed(4);
+      s.to(0.3);
+      await later(e);
+      const shown2 = +parseFloat(read(e)).toFixed(4);
+      s.to(0.5);
+      const got = curve(e);
+      const want = [0, 5, 10, 20, 50, 100].map((ms) => +(0.5 + osc(x - 0.5, v, ms / 1000)[0]).toFixed(4));
+      say(name, 'interrupted: x,v / shown / shown after 2nd / got / want', [x, v, shown, shown2, got, want]);
+    });
+    it('velocity 0 given, over an interrupted one', async () => {
+      const e = make(); const s = mk(e);
+      s.set(1); s.to(0, 10); await later(e); s.to(0, 0);
+      say(name, 'explicit velocity 0', [curve(e), [0, 5, 10, 20, 50, 100].map((ms) => +osc(1, 0, ms / 1000)[0].toFixed(4))]);
+    });
+    it('set before start, then to', async () => {
+      const e = make(P + ': 0'); const s = mk(e);
+      s.set(1); s.to(0, 10); await later(e); s.set(0.4);
+      const a = read(e); await later(e); const b = read(e); s.to(1);
+      say(name, 'set over a pending one', [a, b, curve(e)]);
+    });
+    it('retarget in the same task as the start', async () => {
+      const e = make(P + ': 0'); const s = mk(e);
+      s.to(1); s.to(0.5); s.to(1); await frame();
+      say(name, 'same task', [curve(e)]);
+    });
+    it('second Spring on the same property, first not started', async () => {
+      const e = make(P + ': 0'); const a = mk(e); const b = mk(e);
+      a.set(1); a.to(0); await later(e); b.to(0.2);
+      const pre = read(e); await later(e);
+      say(name, 'second spring: at its call / before its start / curve', [pre, read(e), curve(e)]);
+    });
+    it('second Spring in the same task', async () => {
+      const e = make(P + ': 0'); const a = mk(e); const b = mk(e);
+      a.set(1); a.to(0); b.to(0.2); await later(e);
+      say(name, 'second spring same task: before start / after both', [read(e), curve(e), e.getAnimations().length]);
+    });
+    it('another animation of the page, older and newer', async () => {
+      const e = make(P + ': 0'); const s = mk(e);
+      e.animate({ [P]: [0.5, 0.6] }, { duration: 1e6, iterations: Infinity });
+      s.set(1); await later(e); const setOver = read(e);
+      s.to(0); await later(e); const toOver = read(e);
+      const n = e.animate({ [P]: [0.7, 0.7] }, { duration: 1e6 }); const newer = read(e);
+      n.cancel(); const back = read(e);
+      const add = e.animate({ [P]: [0.1, 0.1] }, { duration: 1e6, composite: 'add' });
+      say(name, 'older anim: set / to; newer / its cancel / add on top', [setOver, toOver, newer, back, read(e)]); add.cancel();
+    });
+    it('styles of the page', async () => {
+      const e = make(P + ': 0'); const s = mk(e);
+      s.set(1); s.to(0); await later(e);
+      e.style.setProperty(P, '0.3'); const changed = read(e);
+      e.style.setProperty(P, '0.3', 'important'); const imp = read(e);
+      s.to(1); const c = curve(e); e.style.setProperty(P, '0'); 
+      const child = getComputedStyle(e.firstElementChild!).getPropertyValue(P);
+      say(name, 'style changed / important / curve under important / child', [changed, imp, c, child]);
+    });
+    it('transition of the page on the same property', async () => {
+      const e = make('opacity: 0; transition: opacity 100ms linear'); const s = mk(e, 'opacity');
+      read(e, 'opacity'); s.set(1); await later(e); const a = read(e, 'opacity');
+      const ev: string[] = []; for (const t of ['transitionrun', 'transitionstart', 'transitionend']) e.addEventListener(t, () => ev.push(t));
+      s.to(0.2); await later(e, last(e)); read(e, 'opacity');
+      e.style.opacity = '0.9'; const b = read(e, 'opacity'); await frame(); await frame();
+      say(name, 'transition: set / to / events / count', [a, b, ev, e.getAnimations().length]);
+    });
+    it('reduced motion', async () => {
+      const real = window.matchMedia.bind(window);
+      const spy = vi.spyOn(window, 'matchMedia').mockImplementation((q) => Object.create(real(q), { matches: { value: true } }));
+      const e = make(P + ': 0'); const s = mk(e);
+      s.to(1); const a = read(e); await later(e); const b = read(e);
+      s.to(0.5); const c = read(e); await later(e); const d = read(e);
+      spy.mockRestore(); s.to(1);
+      say(name, 'reduced: now / before start, twice; then motion', [a, b, c, d, curve(e)]);
+    });
+    it('unregistered custom property', async () => {
+      const e = make('--rv-plain: 0'); const s = mk(e, '--rv-plain');
+      s.set(1); const a = read(e, '--rv-plain'); await later(e); const b = read(e, '--rv-plain');
+      s.to(0); await later(e); const c = read(e, '--rv-plain'); s.to(1); await later(e); const d = read(e, '--rv-plain');
+      say(name, 'unregistered: set, before start, to before start, again', [a, b, c, d]);
+    });
+    it.each(['opacity', 'flex-grow', 'line-height', 'z-index', 'order', '--rv-length', '--rv-integer', 'width', 'scale', 'fill-opacity', 'zoom'])('type of %s', async (p) => {
+      const e = make('position: relative;' + (p.startsWith('--') || p === 'width' ? '' : p + ': 0')); const s = mk(e, p);
+      const out: unknown[] = [];
+      try {
+        s.set(1); out.push(read(e, p)); await later(e); out.push(read(e, p));
+        s.set(0.5); out.push(read(e, p)); s.set(0); out.push(read(e, p)); s.set(1); s.to(0); await later(e); out.push(read(e, p)); out.push(seek(e, 400, p));
+        out.push((last(e).effect as KeyframeEffect).getKeyframes().length);
+      } catch (x) { out.push(String(x)); }
+      say(name, 'type ' + p + ': set 1 / before start / set .5 / set 0 / to before start / end', out);
+    });
+    it('a spring whose duration is 0', async () => {
+      const e = make(P + ': 0; --z: 400'); const s = mk(e);
+      s.set(1); s.to(1, 10);
+      const dur = last(e).effect!.getComputedTiming().duration; await later(e); const shown = read(e);
+      e.style.setProperty('--z', '0.6'); s.to(0); 
+      say(name, 'zero-length: duration / shown / next curve / from rest', [dur, shown, curve(e), [0, 5, 10, 20, 50, 100].map((ms) => +osc(1, 0, ms / 1000)[0].toFixed(4))]);
+    });
+    it('cancelled by the page, reconnected, hidden', async () => {
+      const e = make(P + ': 0'); const s = mk(e);
+      s.set(1); last(e).cancel(); s.to(0.5); const a = [e.getAnimations().length, curve(e)];
+      const f = make(P + ': 0'); const t = mk(f); t.to(1); f.remove(); t.set(0.3); document.body.append(f); const b = read(f);
+      const g = make('display: none;' + P + ': 0'); const u = mk(g); u.set(1); const c = read(g); g.style.display = 'block'; const d = read(g);
+      say(name, 'cancelled / reconnected / display none', [a, b, c, d]);
+    });
+    it('held value after its end, and how it ends', async () => {
+      const e = make(P + ': 0'); const s = mk(e);
+      s.to(1); const an = last(e); an.finish(); const ev = await an.finished.then(() => 'finished'); await frame(); await frame();
+      say(name, 'after finish: value / count / state / replaceState', [read(e), e.getAnimations().length, an.playState, an.replaceState, ev]);
+      const r = e.animate({ [P]: [0.2, 0.2] }, { duration: 0, fill: 'forwards' }); await r.finished; await frame(); await frame();
+      say(name, 'after a finished newer: value / count / replaceState', [read(e), e.getAnimations().length, an.replaceState]);
+    });
+  });
+}
+expect(lines).toEqual([]);

@@ -2,7 +2,6 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
 import type {
   FloatingToolbarLike,
@@ -63,7 +62,7 @@ function isVertical(host: Element): boolean {
  */
 export default class FloatingToolbar extends FloatingToolbarConstructor {
   constructor() {
-    super(template, [elevationStyles, floatingStyles], (host) =>
+    super(template, [floatingStyles], (host) =>
       isVertical(host) ? 'vertical' : 'horizontal',
     );
 
