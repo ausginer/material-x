@@ -222,7 +222,11 @@ describe('SP8: rendered or Markdown', () => {
           getComputedStyle(document.querySelector('.spec-article')!).display,
         ]),
       ).resolves.toEqual(['rendered', 'block']);
-      expect(server.requests.slice(before)).not.toContain(`spec/${RAIL}.md`);
+      expect(
+        server.requests
+          .slice(before)
+          .filter((path) => path.startsWith(`spec/${RAIL}.`)),
+      ).toEqual([]);
     } finally {
       await page.context().close();
     }
@@ -1422,7 +1426,7 @@ describe('#850: the message of a copy is in the window', () => {
     const page = await open(`spec/${RAIL}/`);
 
     try {
-      await page.route('**/*.md', (route) => route.abort());
+      await page.route('**/*.highlighted.txt', (route) => route.abort());
       await page.locator('mx-switch-button[value="markdown"]').click();
       await expect
         .poll(() => readStatus(page))
