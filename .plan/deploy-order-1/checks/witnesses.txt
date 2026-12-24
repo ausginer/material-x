@@ -1,0 +1,130 @@
+# Witnesses of #1060 r1, 2026-12-24, on main at d44576a9a with the unit's change.
+
+# 1. The rows, with the script changed in one place for each reading
+# aube exec -- vitest run --project repo .scripts/checks/deploy-order.node.test.ts --reporter=verbose
+
+# before: every commit is published, as the job does at d44576a9a
+× 100 > findNewerServed > should hold back only the five older commits of the recorded deployments 469ms
+× 132 > findNewerServed > should hold back an older commit after another one was held back 34ms
+× 146 > findNewerServed > should hold back a commit between the served one and one that was held back 30ms
+× 160 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 28ms
+× 227 > findNewerServed > should reject when the deployments can not be read 28ms
+× 235 > findNewerServed > should reject when the statuses of a newer deployment can not be read 27ms
+× 246 > findNewerServed > should reject when the checkout does not hold main 27ms
+Tests  7 failed | 6 passed (13)
+
+# M1: only the latest state of a deployment is read
+× 132 > findNewerServed > should hold back an older commit after another one was held back 36ms
+× 146 > findNewerServed > should hold back a commit between the served one and one that was held back 32ms
+× 160 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 29ms
+Tests  3 failed | 10 passed (13)
+
+# M2: only the latest deployment is compared
+× 132 > findNewerServed > should hold back an older commit after another one was held back 38ms
+× 146 > findNewerServed > should hold back a commit between the served one and one that was held back 30ms
+× 160 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 25ms
+Tests  3 failed | 10 passed (13)
+
+# M3: only the first page of deployments is read
+× 160 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 27ms
+Tests  1 failed | 12 passed (13)
+
+# M4: every newer deployment counts as served
+× 199 > findNewerServed > should publish an older commit whose newer deployment failed 27ms
+× 199 > findNewerServed > should publish an older commit whose newer deployment is still running 24ms
+Tests  2 failed | 11 passed (13)
+
+# M5: the commit itself counts as a newer one
+× 185 > findNewerServed > should publish the same commit twice 30ms
+Tests  1 failed | 12 passed (13)
+
+# M6: a refused read counts as nothing served
+× 227 > findNewerServed > should reject when the deployments can not be read 26ms
+Tests  1 failed | 12 passed (13)
+
+# after: the script as committed
+✓ 100 > findNewerServed > should hold back only the five older commits of the recorded deployments 808ms
+✓ 132 > findNewerServed > should hold back an older commit after another one was held back 30ms
+✓ 146 > findNewerServed > should hold back a commit between the served one and one that was held back 27ms
+✓ 160 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 25ms
+✓ 177 > findNewerServed > should publish a newer commit after an older one 26ms
+✓ 185 > findNewerServed > should publish the same commit twice 26ms
+✓ 199 > findNewerServed > should publish an older commit whose newer deployment failed 27ms
+✓ 199 > findNewerServed > should publish an older commit whose newer deployment is still running 27ms
+✓ 210 > findNewerServed > should publish an older commit whose newer one has no deployment 27ms
+✓ 216 > findNewerServed > should publish a commit after a deployment that is not in the history of main 22ms
+✓ 227 > findNewerServed > should reject when the deployments can not be read 22ms
+✓ 235 > findNewerServed > should reject when the statuses of a newer deployment can not be read 25ms
+✓ 246 > findNewerServed > should reject when the checkout does not hold main 25ms
+Tests  13 passed (13)
+
+# 2. The script against the repository's own deployments, read only
+# In a fresh clone of main at d44576a9a, with no node_modules, and the unit's two scripts copied in:
+# GITHUB_SHA=<commit> GITHUB_REPOSITORY=ausginer/material-x node .scripts/checks/deploy-order.ts
+
+# 55e55d362
+::notice title=Pages::55e55d3626337a03f01972472cfa860ef40db506 isn't published, because Pages has already served the newer commit d44576a9aeb5038043cd82371f0b0fa8a98f9692.
+exit 0
+publish=false
+(5778 ms)
+
+# 23c7d4e1b
+::notice title=Pages::23c7d4e1bed0cb33f453fde15798a61dba852435 isn't published, because Pages has already served the newer commit d44576a9aeb5038043cd82371f0b0fa8a98f9692.
+exit 0
+publish=false
+(5952 ms)
+
+# 4e34f649e
+::notice title=Pages::4e34f649e059a243d53909fd944fb71b778687e9 isn't published, because Pages has already served the newer commit d44576a9aeb5038043cd82371f0b0fa8a98f9692.
+exit 0
+publish=false
+(5586 ms)
+
+# origin/main
+d44576a9aeb5038043cd82371f0b0fa8a98f9692 is published, because Pages has served no newer commit.
+exit 0
+publish=true
+(5092 ms)
+
+# origin/main, with a token that GitHub refuses
+file://.scripts/checks/ci-scope.ts:277
+          reject(new Error(`gh api ${path} failed`, { cause: error }));
+                 ^
+
+Error: gh api repos/ausginer/material-x/deployments?environment=github-pages&per_page=100&page=1 failed
+    at file://.scripts/checks/ci-scope.ts:277:18
+    at ChildProcess.exithandler (node:child_process:427:5)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+  [cause]: Error: Command failed: gh api repos/ausginer/material-x/deployments?environment=github-pages&per_page=100&page=1
+  gh: Bad credentials (HTTP 401)
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at ChildProcess.exithandler (node:child_process:420:12)
+      at ChildProcess.emit (node:events:514:20)
+      at maybeClose (node:internal/child_process:1156:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: 'gh api repos/ausginer/material-x/deployments?environment=github-pages&per_page=100&page=1'
+  }
+}
+
+Node.js v26.13.1
+exit 1
+ls: cannot access 'out': No such file or directory
+[exit 2]
+
+# 3. The recorded deployments, read again with gh api
+# The 108 github-pages deployments from 3bac194da to d44576a9a, ordered by the time of their success status.
+# Each whose commit is older on main than one published before it, the newest commit published before it, and its success:
+55e55d362  94d4270e2  2026-12-17T15:42:39Z
+0069e561f  a6a375170  2026-12-22T09:58:05Z
+668916fca  9f9e94be3  2026-12-23T13:48:57Z
+46329d5ca  a260ad349  2026-12-23T19:45:07Z
+23c7d4e1b  2461bf4ea  2026-12-24T13:07:57Z
+# Seconds from one deployment's success to the next one's in_progress, the five smallest: 4, 4, 7, 10, 13
+# github-pages deployments in all: 612, of which 20 are of commits that main's history doesn't have.

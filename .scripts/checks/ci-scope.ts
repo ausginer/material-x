@@ -94,7 +94,7 @@ function git(cwd: string, args: readonly string[]): Promise<GitResult> {
 }
 
 /** Runs `git`, and resolves with its output, or rejects unless it exits 0. */
-async function gitOutput(
+export async function gitOutput(
   cwd: string,
   args: readonly string[],
 ): Promise<string> {
