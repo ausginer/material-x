@@ -1,0 +1,50 @@
+// The architect's probe for a clone of a tooltip's anchor. Readings, no expectation.
+// Run: copy to packages/material-x/tests/tooltip/zz-clone.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-clone.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { findRole } from '../search/search.a11y.ts';
+
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(() => { requestAnimationFrame(() => { setTimeout(resolve); }); }); }); });
+const own = (e: Element) => (e.hasAttribute('aria-describedby') ? JSON.stringify(e.getAttribute('aria-describedby')) + ' [' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none');
+const out: string[] = [];
+const TIP = (anchor: string, tag = 'mx-tooltip') => '<p id="p">Page</p><div id="w" role="group" aria-label="W"><' + tag + ' id="t">' + anchor + (tag === 'mx-rich-tooltip' ? '<span slot="subhead">Head</span>' : '') + '<span slot="supporting-text">Tip</span></' + tag + '></div>';
+const put = async (html: string) => { document.body.innerHTML = html; await settle(); };
+const copy = (e: Element) => e.cloneNode(true) as HTMLElement;
+/** Replaces the tooltip by its clone, and gives the clone's anchor. */
+const cloneTooltip = async () => { const c = copy($('#t')); $('#t').replaceWith(c); await settle(); return c.firstElementChild!; };
+
+it('probe', async () => {
+  for (const [name, html] of [['native', '<button id="a">Save</button>'], ['mx-button', '<mx-button id="a">Save</mx-button>'], ['split', '<mx-split-button id="a" secondarylabel="More">Save</mx-split-button>']] as const) {
+    const say = (what: string, ...v: string[]) => out.push(name + ', ' + what + ': ' + v.join(' -> '));
+    await put(TIP(html)); let before = own($('#a')); let c = await cloneTooltip(); say('the tooltip cloned', before, own(c));
+    if (server.browser === 'chromium') { const tree = await commands.readAccessibilityTree('#w'); say('its description in the tree', JSON.stringify(findRole(tree, 'button')?.description)); }
+    c.removeAttribute('aria-describedby'); await settle(); say('then the page removes the attribute', own(c));
+    await put(TIP(html, 'mx-rich-tooltip')); before = own($('#a')); c = await cloneTooltip(); say('the rich tooltip cloned', before, own(c));
+    await put(TIP(html)); c = await cloneTooltip(); c = await cloneTooltip(); say('the clone cloned', own(c));
+    await put(TIP(html)); { const b = copy(document.body); document.body.replaceWith(b); await settle(); say('the body replaced by its clone', own($('#a'))); }
+    await put(TIP(html)); $('#w').innerHTML = String($('#w').innerHTML); await settle(); say('the same markup through innerHTML', own($('#a')));
+    await put(TIP(html)); { const b = copy($('#a')); $('#a').replaceWith(b); await settle(); say('the anchor replaced by its clone', own(b)); }
+    await put(TIP(html)); { const b = copy($('#a')); $('#w').append(b); await settle(); say('a clone of the anchor outside', own(b)); }
+    await put(TIP(html)); { const t = copy($('#t')); t.firstElementChild!.setAttribute('aria-describedby', 'p'); $('#w').append(t); await settle(); say('the clone given the page id before its insertion', own(t.firstElementChild!)); }
+    await put(TIP(html)); { const t = copy($('#t')); t.firstElementChild!.ariaDescribedByElements = [$('#p')]; $('#w').append(t); await settle(); say('the clone given the page element before its insertion', own(t.firstElementChild!)); }
+    // The page's own descriptions, which a clone keeps.
+    await put(TIP(html.replace('id="a"', 'id="a" aria-describedby="p"'))); before = own($('#a')); c = await cloneTooltip(); say('with the page id, cloned', before, own(c));
+    await put(TIP(html.replace('id="a"', 'id="a" aria-describedby=""'))); before = own($('#a')); c = await cloneTooltip(); say('with an empty attribute of the page, cloned', before, own(c));
+    await put(TIP(html)); $('#a').ariaDescribedByElements = []; await settle(); before = own($('#a')); c = await cloneTooltip(); say('with an empty list of the page, cloned', before, own(c));
+    await put(TIP(html)); $('#a').ariaDescribedByElements = [$('#p')]; await settle(); before = own($('#a')); c = await cloneTooltip(); say('with an element of the page, cloned', before, own(c));
+  }
+  await put(TIP('<mx-text-field id="a" aria-label="L"></mx-text-field>')); { const c = await cloneTooltip(); out.push('mx-text-field, the tooltip cloned: host ' + own(c) + ', input ' + own(c.shadowRoot!.querySelector('.input')!)); }
+  // The roving group's tab stops, which are attributes on the page's buttons too.
+  await put('<div id="w"><mx-connected-button-group id="g"><mx-button>A</mx-button><mx-button id="b">B</mx-button></mx-connected-button-group></div>');
+  { const b = copy($('#b')); $('#w').append(b); await settle(); out.push('connected group, tabindex of the second button ' + $('#b').getAttribute('tabindex') + ', of its clone outside ' + b.getAttribute('tabindex') + ', tabIndex of its native button ' + b.shadowRoot!.querySelector('button')!.tabIndex); }
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 300000);

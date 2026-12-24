@@ -1,0 +1,48 @@
+// The architect's rows for #1025 r1, with the attribute that the owner named, and readings of a copy that the page describes itself.
+// Run: copy to packages/material-x/tests/tooltip/zz-copy-rows.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-copy-rows.browser.test.ts
+// Remove the copy afterwards.
+import { beforeEach, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/tooltip/tooltip.ts';
+
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(() => { requestAnimationFrame(() => { setTimeout(resolve); }); }); }); });
+const MARK = 'data-mx-described';
+const make = async (text: string) => { const t = document.createElement('mx-tooltip'); t.innerHTML = '<button>Save</button><span slot="supporting-text">' + text + '</span>'; document.body.append(t); await settle(); return t; };
+const anchorOf = (t: Element) => t.querySelector('button')!;
+const textOf = (t: Element) => t.querySelector('[slot]')!;
+const span = (text: string) => { const e = document.createElement('span'); e.slot = 'supporting-text'; e.textContent = text; return e; };
+const copy = <T extends Element>(e: T) => e.cloneNode(true) as T;
+const read = (a: Element) => (a.hasAttribute('aria-describedby') ? JSON.stringify(a.getAttribute('aria-describedby')) + ' [' + (a.ariaDescribedByElements ?? []).map((e) => e.textContent).join(' + ') + ']' : 'none') + (a.hasAttribute(MARK) ? ' marked' : '');
+beforeEach(() => { document.body.innerHTML = '<p id="own">Page</p>'; });
+
+it('1 the tooltip is cloned', async () => { const c = copy(await make('Tip')); document.body.append(c); await settle(); expect(anchorOf(c).ariaDescribedByElements).toEqual([textOf(c)]); });
+it('2 the button is cloned into a second tooltip', async () => { const b = copy(anchorOf(await make('Tip'))); const second = await make('Tip 2'); anchorOf(second).replaceWith(b); await settle(); expect(b.ariaDescribedByElements).toEqual([textOf(second)]); });
+it('3 the page gave an empty list, and the tooltip is cloned later', async () => { const t = await make('Tip'); anchorOf(t).ariaDescribedByElements = []; await settle(); const c = copy(t); document.body.append(c); await settle(); expect(anchorOf(c).ariaDescribedByElements ?? []).toEqual([]); });
+it('4 the page gives the copy an id before it inserts it', async () => { const c = copy(await make('Tip')); anchorOf(c).setAttribute('aria-describedby', 'own'); document.body.append(c); await settle(); expect([anchorOf(c).getAttribute('aria-describedby'), anchorOf(c).hasAttribute(MARK)]).toEqual(['own', false]); });
+it('5 the button leaves the tooltip', async () => { const t = await make('Tip'); const a = anchorOf(t); const had = a.hasAttribute(MARK); document.body.append(a); await settle(); expect([had, a.hasAttribute(MARK), a.hasAttribute('aria-describedby')]).toEqual([true, false, false]); });
+it("6 the page's element on the copy leaves the document, and the text is replaced", async () => {
+  const c = copy(await make('Tip')); const own = document.querySelector('#own')!; const a = anchorOf(c);
+  a.ariaDescribedByElements = [own]; document.body.append(c); await settle();
+  own.remove(); await settle(); textOf(c).replaceWith(span('New')); await settle(); document.body.append(own); await settle();
+  expect(a.ariaDescribedByElements).toEqual([own]);
+});
+it('readings', async () => {
+  const out: string[] = [];
+  const run = async (what: string, before: (a: HTMLElement, c: HTMLElement) => void, ...steps: ((a: HTMLElement, c: HTMLElement) => void)[]) => {
+    document.body.innerHTML = '<p id="own">Page</p>';
+    const c = copy(await make('Tip')); const a = anchorOf(c); before(a, c); const v = [read(a)];
+    document.body.append(c); await settle(); v.push(read(a));
+    for (const step of steps) { step(a, c); await settle(); v.push(read(a)); }
+    out.push(what + ': ' + v.join(' -> '));
+  };
+  const own = document.querySelector('#own')!;
+  await run('an id before, later an empty attribute, the text replaced', (a) => { a.setAttribute('aria-describedby', 'own'); }, (a) => { a.setAttribute('aria-describedby', ''); }, (_, c) => { textOf(c).replaceWith(span('New')); });
+  await run('an id before, later removed', (a) => { a.setAttribute('aria-describedby', 'own'); }, (a) => { a.removeAttribute('aria-describedby'); });
+  await run('an id before, the button moved out', (a) => { a.setAttribute('aria-describedby', 'own'); }, (a) => { document.body.append(a); });
+  await run('the element of the page that is not in the document yet, before', (a) => { own.remove(); a.ariaDescribedByElements = [own]; }, () => { document.body.append(own); });
+  await run('an empty list after the insertion, the text replaced', () => {}, (a) => { a.ariaDescribedByElements = []; }, (_, c) => { textOf(c).replaceWith(span('New')); });
+  await run('an empty attribute after the insertion, the text replaced', () => {}, (a) => { a.setAttribute('aria-describedby', ''); }, (_, c) => { textOf(c).replaceWith(span('New')); });
+  await run('the copy without its text element', (_, c) => { textOf(c).remove(); }, (_, c) => { c.append(span('New')); });
+  console.log('READ ' + server.browser + '\n' + out.join('\n') + '\nDONE');
+});
