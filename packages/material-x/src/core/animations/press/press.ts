@@ -1,5 +1,5 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
-import { Spring } from '@ydinjs/core/utils/spring.js';
+import { Spring, startTogether } from '@ydinjs/core/utils/spring.js';
 import { TOUCH_DELAY_MS } from '../ripple/ripple.ts';
 import './press.runtime.ts';
 
@@ -55,7 +55,8 @@ export type Press = Readonly<{
  * so that it is at rest when it connects again.
  *
  * `onChange` runs when the press starts and when it ends, in the same task as
- * the spring.
+ * the spring. The springs that it moves, such as those of a button's neighbours
+ * in a group, start together with the press's own.
  *
  * @param host - The host whose connection the press follows.
  * @param boxOwner - The element whose `--_press` moves: the host, or an
@@ -87,8 +88,10 @@ export function usePress(
 
   const start = (source: Source) => {
     if (sources.size === 0) {
-      spring.to(1);
-      onChange?.(true);
+      startTogether(() => {
+        spring.to(1);
+        onChange?.(true);
+      });
     }
 
     sources.add(source);
@@ -96,8 +99,10 @@ export function usePress(
 
   const stop = (source: Source) => {
     if (sources.delete(source) && sources.size === 0) {
-      spring.to(0);
-      onChange?.(false);
+      startTogether(() => {
+        spring.to(0);
+        onChange?.(false);
+      });
     }
   };
 
@@ -220,7 +225,9 @@ export function usePress(
 
       if (sources.size > 0) {
         sources.clear();
-        onChange?.(false);
+        startTogether(() => {
+          onChange?.(false);
+        });
       }
 
       spring.set(0);
