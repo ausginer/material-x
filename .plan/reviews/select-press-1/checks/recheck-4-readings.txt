@@ -1,0 +1,798 @@
+Readings of the fourth recheck of #1020 r4 at 8ed5947f2 (#1035), 2026-12-24. One engine at a time, one worker, beside other sessions.
+Playwright's engines, not Safari itself.
+
+################ 1. size, the affected files and the mutations ################
+The size is size-limit's rows select/select and complete, in Brotli bytes. useListbox.js is the built file, in bytes.
+source of f7033d263   the listener on the document, with this head's rows
+no-leave              the pointerleave listener forgets nothing
+left-never            a press that left the select never opens the list
+end-only              pointerup doesn't read where the press began
+begin-only            pointerup doesn't read where the press ended
+down-any              pointerdown doesn't read its target
+no-timer              a finished press isn't forgotten in a timer
+no-click-reset        the click doesn't forget a finished press
+no-two-ends           the click's innermost target alone decides
+every-click           every click counts as a press
+The mutations run the rows of select.browser.test.ts whose names match #1020, label or pointer.
+A probe's test passes whatever it reads. The affected files:
+  tests/axe.browser.test.ts
+  tests/closing-place.browser.test.ts
+  tests/default-keywords.browser.test.ts
+  tests/first-paint.browser.test.ts
+  tests/forced-colors/forced-colors.spec.browser.test.ts
+  tests/form-state-restore.browser.test.ts
+  tests/parent-child-sequences.browser.test.ts
+  tests/parent-child.browser.test.ts
+  tests/press-target.browser.test.ts
+  tests/reduced-motion.browser.test.ts
+  tests/select/option.browser.test.ts
+  tests/select/select-a11y.browser.test.ts
+  tests/select/select-motion.browser.test.ts
+  tests/select/select-option-order.browser.test.ts
+  tests/select/select.browser.test.ts
+  tests/select/select.spec.browser.test.ts
+  tests/text-field/field-rtl.spec.browser.test.ts
+  tests/text-field/text-field.browser.test.ts
+  tests/text-field/text-field.spec.browser.test.ts
+  tests/tooltip/rich-tooltip.browser.test.ts
+  tests/tooltip/rich-tooltip.spec.browser.test.ts
+  tests/tooltip/tooltip-description.browser.test.ts
+  tests/tooltip/tooltip-motion.browser.test.ts
+  tests/tooltip/tooltip.browser.test.ts
+  tests/tooltip/tooltip.spec.browser.test.ts
+  tests/traits-baseline.browser.test.ts
+
+size 8ed5947f2     "size": 10002    "size": 56761    useListbox.js 2495
+### chromium affected
+      Tests  2530 passed | 18 skipped (2548)
+ Test Files  26 passed (26)
+### chromium probes
+      Tests  5 passed (5)
+ Test Files  5 passed (5)
+### chromium source of f7033d263: probe stale and the rows
+      Tests  1 passed (1)
+ Test Files  1 passed (1)
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  2 failed | 124 passed | 132 skipped (258)
+ Test Files  1 failed (1)
+### chromium no-leave
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  6 failed | 120 passed | 132 skipped (258)
+ Test Files  1 failed (1)
+### chromium left-never
+       × should open on a touch that moves from the text to the room below it
+       × should open when it ends on the part where it began
+      Tests  3 failed | 123 passed | 132 skipped (258)
+     × should open on a touch on the arrow and close on a second one
+ Test Files  1 failed (1)
+### chromium end-only
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  7 failed | 119 passed | 132 skipped (258)
+     × should stay closed on a press from the gap above the supporting text to the text
+ Test Files  1 failed (1)
+### chromium begin-only
+      Tests  1 failed | 125 passed | 132 skipped (258)
+     × should stay closed on a press from the text to the gap above the supporting text
+ Test Files  1 failed (1)
+### chromium down-any
+      Tests  1 failed | 125 passed | 132 skipped (258)
+     × should stay closed on a press from the gap above the supporting text to the text
+ Test Files  1 failed (1)
+### chromium no-timer
+      Tests  6 failed | 120 passed | 132 skipped (258)
+     × should stay closed on a click() of its label after a press of the right button
+     × should stay closed on a click() of its label after a press whose click the page stops
+     × should stay closed on a label’s press after a press of the right button
+     × should stay closed on a label’s press after a press while its fieldset was disabled
+     × should stay closed on a label’s press after a press while the select was disabled
+     × should stay closed on a label’s press after a touch that slid off the select
+ Test Files  1 failed (1)
+### chromium no-click-reset
+      Tests  126 passed | 132 skipped (258)
+ Test Files  1 passed (1)
+### chromium no-two-ends
+       × should close and stay closed on a second press from the text to the arrow
+       × should close on a second press from the arrow to the text of a filled select and stay closed
+       × should close on a second press from the arrow to the text of an outlined select and stay closed
+       × should close on a second press from the text to the arrow of a filled select and stay closed
+       × should close on a second press from the text to the arrow of an outlined select and stay closed
+       × should open and stay open on a press from the text to the arrow
+       × should open on a pen’s press from the text to the arrow
+       × should open on a press from the arrow to the text of a filled select
+       × should open on a press from the arrow to the text of an outlined select
+       × should open on a press from the text to the arrow of a filled select
+       × should open on a press from the text to the arrow of an outlined select
+       × should open on a press from the text to the label of an outlined select
+      Tests  12 failed | 114 passed | 132 skipped (258)
+ Test Files  1 failed (1)
+### chromium every-click
+       × should focus the select and leave it closed on a press on the label’s text
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  20 failed | 106 passed | 132 skipped (258)
+     × should focus the select and leave it closed on a label’s activation
+     × should stay closed on a click() of its label after a press from the text to the arrow and Escape
+     × should stay closed on a click() of its label after a press of the right button
+     × should stay closed on a click() of its label after a press that ended outside
+     × should stay closed on a click() of its label after a press whose click the page stops
+     × should stay closed on a label’s press after a press of the right button
+     × should stay closed on a label’s press after a press that ended outside
+     × should stay closed on a label’s press after a press that ended outside and one that began there
+     × should stay closed on a label’s press after a press while its fieldset was disabled
+     × should stay closed on a label’s press after a press while the select was disabled
+     × should stay closed on a label’s press after a touch that slid off the select
+     × should stay closed on a press from the gap above the supporting text to the text
+     × should stay closed on a press from the text to the gap above the supporting text
+ Test Files  1 failed (1)
+### firefox unmutated, as a control
+      Tests  251 passed | 7 skipped (258)
+ Test Files  1 passed (1)
+### firefox probes
+      Tests  6 passed (6)
+ Test Files  6 passed (6)
+### firefox source of f7033d263: probe stale and the rows
+      Tests  2 passed (2)
+ Test Files  2 passed (2)
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  2 failed | 120 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### firefox no-leave
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  4 failed | 118 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### firefox left-never
+       × should open when it ends on the part where it began
+      Tests  1 failed | 121 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### firefox end-only
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  5 failed | 117 passed | 136 skipped (258)
+     × should stay closed on a press from the gap above the supporting text to the text
+ Test Files  1 failed (1)
+### firefox begin-only
+      Tests  1 failed | 121 passed | 136 skipped (258)
+     × should stay closed on a press from the text to the gap above the supporting text
+ Test Files  1 failed (1)
+### firefox down-any
+      Tests  1 failed | 121 passed | 136 skipped (258)
+     × should stay closed on a press from the gap above the supporting text to the text
+ Test Files  1 failed (1)
+### firefox no-timer
+      Tests  5 failed | 117 passed | 136 skipped (258)
+     × should stay closed on a click() of its label after a press of the right button
+     × should stay closed on a click() of its label after a press whose click the page stops
+     × should stay closed on a label’s press after a press of the right button
+     × should stay closed on a label’s press after a press while its fieldset was disabled
+     × should stay closed on a label’s press after a press while the select was disabled
+ Test Files  1 failed (1)
+### firefox no-click-reset
+       × should close and stay closed on a second press on the arrow
+      Tests  1 failed | 121 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### firefox no-two-ends
+       × should close and stay closed on a second press from the text to the arrow
+       × should close on a second press from the arrow to the text of a filled select and stay closed
+       × should close on a second press from the arrow to the text of an outlined select and stay closed
+       × should close on a second press from the text to the arrow of a filled select and stay closed
+       × should close on a second press from the text to the arrow of an outlined select and stay closed
+       × should open and stay open on a press from the text to the arrow
+       × should open on a press from the arrow to the text of a filled select
+       × should open on a press from the arrow to the text of an outlined select
+       × should open on a press from the text to the arrow of a filled select
+       × should open on a press from the text to the arrow of an outlined select
+       × should open on a press from the text to the label of an outlined select
+      Tests  11 failed | 111 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### firefox every-click
+       × should close and stay closed on a second press on the arrow
+       × should focus the select and leave it closed on a press on the label’s text
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  18 failed | 104 passed | 136 skipped (258)
+     × should focus the select and leave it closed on a label’s activation
+     × should stay closed on a click() of its label after a press from the text to the arrow and Escape
+     × should stay closed on a click() of its label after a press of the right button
+     × should stay closed on a click() of its label after a press that ended outside
+     × should stay closed on a click() of its label after a press whose click the page stops
+     × should stay closed on a label’s press after a press of the right button
+     × should stay closed on a label’s press after a press that ended outside
+     × should stay closed on a label’s press after a press that ended outside and one that began there
+     × should stay closed on a label’s press after a press while its fieldset was disabled
+     × should stay closed on a label’s press after a press while the select was disabled
+     × should stay closed on a press from the gap above the supporting text to the text
+     × should stay closed on a press from the text to the gap above the supporting text
+ Test Files  1 failed (1)
+### webkit unmutated, as a control
+      Tests  251 passed | 7 skipped (258)
+ Test Files  1 passed (1)
+### webkit probes
+      Tests  6 passed (6)
+ Test Files  6 passed (6)
+### webkit source of f7033d263: probe stale and the rows
+      Tests  2 passed (2)
+ Test Files  2 passed (2)
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  2 failed | 120 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### webkit no-leave
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  6 failed | 116 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### webkit left-never
+       × should open when it ends on the part where it began
+      Tests  1 failed | 121 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### webkit end-only
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  7 failed | 115 passed | 136 skipped (258)
+     × should stay closed on a press from the gap above the supporting text to the text
+ Test Files  1 failed (1)
+### webkit begin-only
+      Tests  1 failed | 121 passed | 136 skipped (258)
+     × should stay closed on a press from the text to the gap above the supporting text
+ Test Files  1 failed (1)
+### webkit down-any
+      Tests  1 failed | 121 passed | 136 skipped (258)
+     × should stay closed on a press from the gap above the supporting text to the text
+ Test Files  1 failed (1)
+### webkit no-timer
+      Tests  5 failed | 117 passed | 136 skipped (258)
+     × should stay closed on a click() of its label after a press of the right button
+     × should stay closed on a click() of its label after a press whose click the page stops
+     × should stay closed on a label’s press after a press of the right button
+     × should stay closed on a label’s press after a press while its fieldset was disabled
+     × should stay closed on a label’s press after a press while the select was disabled
+ Test Files  1 failed (1)
+### webkit no-click-reset
+      Tests  122 passed | 136 skipped (258)
+ Test Files  1 passed (1)
+### webkit no-two-ends
+       × should close and stay closed on a second press from the text to the arrow
+       × should close on a second press from the arrow to the text of a filled select and stay closed
+       × should close on a second press from the arrow to the text of an outlined select and stay closed
+       × should close on a second press from the text to the arrow of a filled select and stay closed
+       × should close on a second press from the text to the arrow of an outlined select and stay closed
+       × should open and stay open on a press from the text to the arrow
+       × should open on a press from the arrow to the text of a filled select
+       × should open on a press from the arrow to the text of an outlined select
+       × should open on a press from the text to the arrow of a filled select
+       × should open on a press from the text to the arrow of an outlined select
+       × should open on a press from the text to the label of an outlined select
+      Tests  11 failed | 111 passed | 136 skipped (258)
+ Test Files  1 failed (1)
+### webkit every-click
+       × should focus the select and leave it closed on a press on the label’s text
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose pointerdown the page stops at the window, to the field after a press that ended outside
+       × should stay closed when it ends on another part
+      Tests  19 failed | 103 passed | 136 skipped (258)
+     × should focus the select and leave it closed on a label’s activation
+     × should stay closed on a click() of its label after a press from the text to the arrow and Escape
+     × should stay closed on a click() of its label after a press of the right button
+     × should stay closed on a click() of its label after a press that ended outside
+     × should stay closed on a click() of its label after a press whose click the page stops
+     × should stay closed on a label’s press after a press of the right button
+     × should stay closed on a label’s press after a press that ended outside
+     × should stay closed on a label’s press after a press that ended outside and one that began there
+     × should stay closed on a label’s press after a press while its fieldset was disabled
+     × should stay closed on a label’s press after a press while the select was disabled
+     × should stay closed on a press from the gap above the supporting text to the text
+     × should stay closed on a press from the text to the gap above the supporting text
+ Test Files  1 failed (1)
+
+################ 2. a select that is taken out of the document, or moved in it: the probe moved ################
+At 8ed5947f2:
+===== chromium =====
+## nothing canceled, the select not moved | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerleave@HOST","focusout@HOST","pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## nothing canceled, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## nothing canceled, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## nothing canceled, moved by moveBefore() | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerleave@HOST","focusout@HOST","pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back, and the pointer then moves on the select and leaves it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back after a press that ended outside | before: ["pointerdown@span","pointerleave@HOST","focusout@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, the select not moved | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, moved by moveBefore() | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back, and the pointer then moves on the select and leaves it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back after a press that ended outside | before: ["pointerdown@span","pointerleave@HOST","focusout@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out and put back, then a press on the label text itself: closed
+
+===== firefox =====
+## nothing canceled, the select not moved | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","focusout@HOST","pointerup@span"]
+## nothing canceled, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span"]
+## nothing canceled, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span"]
+## nothing canceled, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span"]
+## nothing canceled, moved by moveBefore() | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","focusout@HOST","pointerup@span"]
+## nothing canceled, taken out and put back, and the pointer then moves on the select and leaves it | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span"]
+## nothing canceled, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span"]
+## nothing canceled, taken out and put back after a press that ended outside | before: ["pointerdown@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span"]
+## mousedown canceled on the label text, the select not moved | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, moved by moveBefore() | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back, and the pointer then moves on the select and leaves it | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back after a press that ended outside | before: ["pointerdown@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out and put back, then a press on the label text itself: closed
+
+===== webkit =====
+## nothing canceled, the select not moved | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerleave@HOST","focusout@HOST","pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## nothing canceled, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## nothing canceled, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## no moveBefore()
+## nothing canceled, taken out and put back, and the pointer then moves on the select and leaves it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back after a press that ended outside | before: ["pointerdown@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, the select not moved | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## no moveBefore()
+## mousedown canceled on the label text, taken out and put back, and the pointer then moves on the select and leaves it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back after a press that ended outside | before: ["pointerdown@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out and put back, then a press on the label text itself: closed
+
+With the source of f7033d263, the lines that differ (chromium and firefox: none):
+===== webkit =====
+## nothing canceled, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## nothing canceled, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## nothing canceled, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## nothing canceled, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back in one task after two presses | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, the same while its list is open, after one press | before: ["pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, its label is taken out and put back with it | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## mousedown canceled on the label text, taken out and put back, and the pointer then leaves without a move on the select | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+
+################ 3. when a pointerleave may not come, and presses on two parts: the probe stale ################
+At 8ed5947f2:
+===== chromium =====
+## disabled under a pointer that rests, which then leaves, then enabled | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the same with its fieldset | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, which then moves away, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## display none under a pointer that rests, then shown | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","pointerleave@HOST","focusout@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## pointer-events none under a pointer that rests, then auto | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## inert under a pointer that rests, then not | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","pointerleave@HOST","focusout@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## a modal dialog opens over a pointer that rests, then closes | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the list opened, and an option chosen | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@slot","pointerup@slot","click@slot","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## an option chosen, the page disables the select for 150ms, and the pointer leaves meanwhile | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@slot","pointerup@slot","focusout@HOST","click@slot","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page captures the press for the label text, which ends outside | before: ["pointerdown@span","pointerleave@HOST","click@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page captures the press for the select, which ends outside | before: ["pointerdown@span","pointerup@HOST","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops every pointerleave at the window, a press that ended outside | before: ["pointerdown@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## from the lead button over the text and the supporting text to the arrow: OPEN ["pointerdown@button","pointerup@div","click@HOST"]
+## from the text over the lead button to the arrow: OPEN ["pointerdown@span","focusout@button","pointerup@div","click@HOST"]
+## 30 presses on two parts, open and closed by turns as they should: 30
+## the select moves 3px at the pointerdown, the text to the arrow: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## the text, outside, the arrow: closed and the next press on two parts: OPEN
+## an open list: OPEN , then the text, outside, the text: closed
+## an open list: OPEN , then the text, outside, the arrow: closed
+## a touch: text, outside, text: closed ["pointerdown@span","pointerup@span","pointerleave@HOST"]
+## a touch: text, outside, arrow: closed ["pointerdown@span","pointerup@span","pointerleave@HOST"]
+## a touch: text, arrow: closed ["pointerdown@span","pointerup@span","pointerleave@HOST"]
+## a mouse press on two parts, with a tap on the select while it is held: closed ["pointerup@div"]
+
+===== firefox =====
+## disabled under a pointer that rests, which then leaves, then enabled | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the same with its fieldset | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, which then moves away, then put back | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, then put back | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## display none under a pointer that rests, then shown | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## pointer-events none under a pointer that rests, then auto | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## inert under a pointer that rests, then not | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## a modal dialog opens over a pointer that rests, then closes | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the list opened, and an option chosen | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@slot","pointerup@slot","click@slot","click@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## an option chosen, the page disables the select for 150ms, and the pointer leaves meanwhile | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@slot","pointerup@slot","click@slot","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span"]
+## the page captures the press for the label text, which ends outside | before: ["pointerdown@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page captures the press for the select, which ends outside | before: ["pointerdown@span","pointerup@HOST","pointerleave@HOST","click@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops every pointerleave at the window, a press that ended outside | before: ["pointerdown@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## from the lead button over the text and the supporting text to the arrow: OPEN ["pointerdown@button","pointerup@div","click@HOST"]
+## from the text over the lead button to the arrow: OPEN ["pointerdown@span","focusout@button","pointerup@div","click@HOST"]
+## 30 presses on two parts, open and closed by turns as they should: 30
+## the select moves 3px at the pointerdown, the text to the arrow: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## the text, outside, the arrow: closed and the next press on two parts: OPEN
+## an open list: OPEN , then the text, outside, the text: closed
+## an open list: OPEN , then the text, outside, the arrow: closed
+
+===== webkit =====
+## disabled under a pointer that rests, which then leaves, then enabled | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the same with its fieldset | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, which then moves away, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## display none under a pointer that rests, then shown | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## pointer-events none under a pointer that rests, then auto | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## inert under a pointer that rests, then not | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## a modal dialog opens over a pointer that rests, then closes | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the list opened, and an option chosen | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@slot","pointerup@slot","click@slot"] | the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## an option chosen, the page disables the select for 150ms, and the pointer leaves meanwhile | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@slot","pointerup@slot","click@slot","focusout@HOST","pointerleave@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page captures the press for the label text, which ends outside | before: ["pointerdown@span","pointerleave@HOST","click@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page captures the press for the select, which ends outside | before: ["pointerdown@span","pointerup@HOST","pointerleave@HOST","click@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops every pointerleave at the window, a press that ended outside | before: ["pointerdown@span"] | the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## from the lead button over the text and the supporting text to the arrow: OPEN ["pointerdown@button","pointerup@div","click@HOST"]
+## from the text over the lead button to the arrow: OPEN ["pointerdown@span","focusout@button","pointerup@div","click@HOST"]
+## 30 presses on two parts, open and closed by turns as they should: 30
+## the select moves 3px at the pointerdown, the text to the arrow: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## the text, outside, the arrow: closed and the next press on two parts: OPEN
+## an open list: OPEN , then the text, outside, the text: closed
+## an open list: OPEN , then the text, outside, the arrow: closed
+
+With the source of f7033d263, the lines that differ:
+===== chromium =====
+## taken out under a pointer that rests, which then moves away, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span","focusout@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops every pointerleave at the window, a press that ended outside | before: ["pointerdown@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the text, outside, the arrow: OPEN and the next press on two parts: closed
+===== firefox =====
+## taken out under a pointer that rests, which then moves away, then put back | before: ["pointerdown@span","pointerup@span","click@span","click@HOST","pointerdown@span","pointerup@span","click@span","click@HOST"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops every pointerleave at the window, a press that ended outside | before: ["pointerdown@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the text, outside, the arrow: OPEN and the next press on two parts: closed
+===== webkit =====
+## taken out under a pointer that rests, which then moves away, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## taken out under a pointer that rests, then put back | before: ["pointerdown@span","pointerup@span","click@span","pointerdown@span","pointerup@span","click@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops every pointerleave at the window, a press that ended outside | before: ["pointerdown@span"] | the label text to the text: closed ["pointerup@span","click@HOST"]
+## the text, outside, the arrow: OPEN and the next press on two parts: closed
+
+################ 4. leave: the architect's probe select-leave, from .plan/press-findings-1/probes/ on repo/press-findings-1 ################
+===== chromium =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+===== firefox =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span","click@HOST"]
+## in a label, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span","click@HOST"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+===== webkit =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+
+
+################ 5. document: the third recheck's probe ################
+===== chromium =====
+## two presses, then the label text to the field: closed ["pointerup@span","click@HOST"]
+## again, after a press on two parts and one that closes: closed ["pointerup@span","click@HOST"]
+## after a press of the right button: closed ["pointerup@span","click@HOST"]
+## after a press on the label itself: closed ["pointerup@span","click@HOST"]
+## after a press elsewhere on the page: closed ["pointerup@span","click@HOST"]
+## the label stops its pointerdown: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the document, in capture: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, in capture: closed ["pointerup@span","click@HOST"]
+## the select was disabled and enabled after a press: closed ["pointerup@span","click@HOST"]
+## the select left the document and came back after a press: closed ["pointerup@span","click@HOST"]
+## a press on two parts still opens: OPEN
+## and closes: closed
+## disabled and enabled while a press on two parts is held: OPEN ["pointerdown@span","focusout@HOST","pointerup@div","click@HOST"]
+## a press on one select, then a press from another to it: closed false
+## listeners on the document at once, at most (two selects): 0 left after a press elsewhere: 0
+## the select and its label in a shadow root, a press that ended outside, then the label text to the field: closed
+
+===== firefox =====
+## two presses, then the label text to the field: closed ["pointerup@span","click@HOST"]
+## again, after a press on two parts and one that closes: closed ["pointerup@span","click@HOST"]
+## after a press of the right button: closed ["pointerup@span","click@HOST"]
+## after a press on the label itself: closed ["pointerup@span","click@HOST"]
+## after a press elsewhere on the page: closed ["pointerup@span","click@HOST"]
+## the label stops its pointerdown: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the document, in capture: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, in capture: closed ["pointerup@span","click@HOST"]
+## the select was disabled and enabled after a press: closed ["pointerup@span","click@HOST"]
+## the select left the document and came back after a press: closed ["pointerup@span","click@HOST"]
+## a press on two parts still opens: OPEN
+## and closes: closed
+## disabled and enabled while a press on two parts is held: OPEN ["pointerdown@span","focusout@HOST","pointerup@div","click@HOST"]
+## a press on one select, then a press from another to it: closed false
+## listeners on the document at once, at most (two selects): 0 left after a press elsewhere: 0
+## the select and its label in a shadow root, a press that ended outside, then the label text to the field: closed
+
+===== webkit =====
+## two presses, then the label text to the field: closed ["pointerup@span","click@HOST"]
+## again, after a press on two parts and one that closes: closed ["pointerup@span","click@HOST"]
+## after a press of the right button: closed ["pointerup@span","click@HOST"]
+## after a press on the label itself: closed ["pointerup@span","click@HOST"]
+## after a press elsewhere on the page: closed ["pointerup@span","click@HOST"]
+## the label stops its pointerdown: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the document, in capture: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, in capture: closed ["pointerup@span","click@HOST"]
+## the select was disabled and enabled after a press: closed ["pointerup@span","click@HOST"]
+## the select left the document and came back after a press: closed ["pointerup@span","click@HOST"]
+## a press on two parts still opens: OPEN
+## and closes: closed
+## disabled and enabled while a press on two parts is held: OPEN ["pointerdown@span","focusout@HOST","pointerup@div","click@HOST"]
+## a press on one select, then a press from another to it: closed false
+## listeners on the document at once, at most (two selects): 0 left after a press elsewhere: 0
+## the select and its label in a shadow root, a press that ended outside, then the label text to the field: closed
+
+
+################ 6. begun: the second recheck's probe ################
+===== chromium =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+===== firefox =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+===== webkit =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+
+
+################ 7. state: the first recheck's probe ################
+===== chromium =====
+## nothing before | closed [] | then a press on the label: closed focused
+## nothing before | closed [] | then label.click(): closed focused
+## a press on the text while disabled, then enabled | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## a press on the text while disabled, then enabled | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## a press from the text to the arrow while disabled, then enabled | closed ["pointerdown@span","pointerup@div"] | then a press on the label: closed focused
+## a press from the text to the arrow while disabled, then enabled | closed ["pointerdown@span","pointerup@div"] | then label.click(): closed focused
+## a press on the arrow in a disabled fieldset, then enabled | closed ["pointerdown@div","pointerup@div"] | then a press on the label: closed focused
+## a press on the arrow in a disabled fieldset, then enabled | closed ["pointerdown@div","pointerup@div"] | then label.click(): closed focused
+## disabled while the press is held, then enabled | closed ["pointerdown@span","focusout@HOST","pointerup@div"] | then a press on the label: closed focused
+## disabled while the press is held, then enabled | closed ["pointerdown@span","focusout@HOST","pointerup@div"] | then label.click(): closed focused
+## enabled while the press is held | closed ["pointerdown@span","pointerup@div","click@HOST"] | then a press on the label: closed focused
+## enabled while the press is held | closed ["pointerdown@span","pointerup@div","click@HOST"] | then label.click(): closed focused
+## a press that ended outside | closed ["pointerdown@span"] | then a press on the label: closed focused
+## a press that ended outside | closed ["pointerdown@span"] | then label.click(): closed focused
+## a press that ended outside, while disabled, then enabled | closed ["pointerdown@span"] | then a press on the label: closed focused
+## a press that ended outside, while disabled, then enabled | closed ["pointerdown@span"] | then label.click(): closed focused
+   dragstart 1
+## a native drag of an image in lead | closed ["pointerdown@img","pointercancel@div"] | then a press on the label: closed focused
+   dragstart 1
+## a native drag of an image in lead | closed ["pointerdown@img","pointercancel@div"] | then label.click(): closed focused
+## the select left the document while the press was held | closed ["pointerdown@span","focusout@HOST","pointerup@span"] | then a press on the label: closed focused
+## the select left the document while the press was held | closed ["pointerdown@span","focusout@HOST","pointerup@span"] | then label.click(): closed focused
+## the page stops the click before the select | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## the page stops the click before the select | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## the pressed element is replaced at pointerdown | closed ["pointerdown@b","pointerup@b"] | then a press on the label: closed focused
+## the pressed element is replaced at pointerdown | closed ["pointerdown@b","pointerup@b"] | then label.click(): closed focused
+## around: a press on the text while disabled, enabled, then a press on the label text: closed
+## around: a press while disabled that ended outside, enabled, then a press from the label text to the field: closed
+## a label that keeps the focus, after a press that ended outside: closed
+## text to support: OPEN
+## support to text: OPEN
+## text to the button in lead: OPEN
+## the button in lead to the arrow: OPEN
+## the open field to an option: OPEN change 0
+   then the label: closed
+## an option to the open field: OPEN change 0
+   then the label: closed
+
+===== firefox =====
+## nothing before | closed [] | then a press on the label: closed focused
+## nothing before | closed [] | then label.click(): closed focused
+## a press on the text while disabled, then enabled | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## a press on the text while disabled, then enabled | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## a press from the text to the arrow while disabled, then enabled | closed ["pointerdown@span","pointerup@div"] | then a press on the label: closed focused
+## a press from the text to the arrow while disabled, then enabled | closed ["pointerdown@span","pointerup@div"] | then label.click(): closed focused
+## a press on the arrow in a disabled fieldset, then enabled | closed ["pointerdown@div","pointerup@div"] | then a press on the label: closed focused
+## a press on the arrow in a disabled fieldset, then enabled | closed ["pointerdown@div","pointerup@div"] | then label.click(): closed focused
+## disabled while the press is held, then enabled | closed ["pointerdown@span","focusout@HOST","pointerup@div"] | then a press on the label: closed focused
+## disabled while the press is held, then enabled | closed ["pointerdown@span","focusout@HOST","pointerup@div"] | then label.click(): closed focused
+## enabled while the press is held | closed ["pointerdown@span","pointerup@div","click@HOST"] | then a press on the label: closed focused
+## enabled while the press is held | closed ["pointerdown@span","pointerup@div","click@HOST"] | then label.click(): closed focused
+## a press that ended outside | closed ["pointerdown@span"] | then a press on the label: closed focused
+## a press that ended outside | closed ["pointerdown@span"] | then label.click(): closed focused
+## a press that ended outside, while disabled, then enabled | closed ["pointerdown@span"] | then a press on the label: closed focused
+## a press that ended outside, while disabled, then enabled | closed ["pointerdown@span"] | then label.click(): closed focused
+   dragstart 1
+## a native drag of an image in lead | closed ["pointerdown@img","pointercancel@img"] | then a press on the label: closed focused
+   dragstart 1
+## a native drag of an image in lead | closed ["pointerdown@img","pointercancel@img"] | then label.click(): closed focused
+## the select left the document while the press was held | OPEN ["pointerdown@span","pointerup@span","click@span"] | then a press on the label: closed focused
+## the select left the document while the press was held | OPEN ["pointerdown@span","pointerup@span","click@span"] | then label.click(): OPEN focused
+## the page stops the click before the select | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## the page stops the click before the select | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## the pressed element is replaced at pointerdown | OPEN ["pointerdown@b","pointerup@b","click@slot"] | then a press on the label: closed focused
+## the pressed element is replaced at pointerdown | OPEN ["pointerdown@b","pointerup@b","click@slot"] | then label.click(): OPEN focused
+## around: a press on the text while disabled, enabled, then a press on the label text: closed
+## around: a press while disabled that ended outside, enabled, then a press from the label text to the field: closed
+## a label that keeps the focus, after a press that ended outside: closed
+## text to support: OPEN
+## support to text: OPEN
+## text to the button in lead: OPEN
+## the button in lead to the arrow: OPEN
+## the open field to an option: OPEN change 0
+   then the label: closed
+## an option to the open field: OPEN change 0
+   then the label: closed
+
+===== webkit =====
+## nothing before | closed [] | then a press on the label: closed focused
+## nothing before | closed [] | then label.click(): closed focused
+## a press on the text while disabled, then enabled | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## a press on the text while disabled, then enabled | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## a press from the text to the arrow while disabled, then enabled | closed ["pointerdown@span","pointerup@div"] | then a press on the label: closed focused
+## a press from the text to the arrow while disabled, then enabled | closed ["pointerdown@span","pointerup@div"] | then label.click(): closed focused
+## a press on the arrow in a disabled fieldset, then enabled | closed ["pointerdown@div","pointerup@div"] | then a press on the label: closed focused
+## a press on the arrow in a disabled fieldset, then enabled | closed ["pointerdown@div","pointerup@div"] | then label.click(): closed focused
+## disabled while the press is held, then enabled | closed ["pointerdown@span","focusout@HOST","pointerup@div"] | then a press on the label: closed focused
+## disabled while the press is held, then enabled | closed ["pointerdown@span","focusout@HOST","pointerup@div"] | then label.click(): closed focused
+## enabled while the press is held | closed ["pointerdown@span","pointerup@div","click@HOST"] | then a press on the label: closed focused
+## enabled while the press is held | closed ["pointerdown@span","pointerup@div","click@HOST"] | then label.click(): closed focused
+## a press that ended outside | closed ["pointerdown@span"] | then a press on the label: closed focused
+## a press that ended outside | closed ["pointerdown@span"] | then label.click(): closed focused
+## a press that ended outside, while disabled, then enabled | closed ["pointerdown@span"] | then a press on the label: closed focused
+## a press that ended outside, while disabled, then enabled | closed ["pointerdown@span"] | then label.click(): closed focused
+## the select left the document while the press was held | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## the select left the document while the press was held | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## the page stops the click before the select | closed ["pointerdown@span","pointerup@span"] | then a press on the label: closed focused
+## the page stops the click before the select | closed ["pointerdown@span","pointerup@span"] | then label.click(): closed focused
+## the pressed element is replaced at pointerdown | closed ["pointerdown@b","pointerup@b"] | then a press on the label: closed focused
+## the pressed element is replaced at pointerdown | closed ["pointerdown@b","pointerup@b"] | then label.click(): closed focused
+## around: a press on the text while disabled, enabled, then a press on the label text: closed
+## around: a press while disabled that ended outside, enabled, then a press from the label text to the field: closed
+## a label that keeps the focus, after a press that ended outside: closed
+## text to support: OPEN
+## support to text: OPEN
+## text to the button in lead: OPEN
+## the button in lead to the arrow: OPEN
+## the open field to an option: OPEN change 0
+   then the label: closed
+## an option to the open field: OPEN change 0
+   then the label: closed
+
