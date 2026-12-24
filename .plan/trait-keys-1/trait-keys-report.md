@@ -36,6 +36,8 @@ _(Changed by the architect on 2026-12-23, on `fp-2` of the [feature proof](../re
 
 _(Added by the architect on 2026-12-23, on `fp-4` of the [recheck](../reviews/trait-keys-1/feature-proof-recheck-claude.md): two more forms are accepted as limits, which entry of `exports` counts when several give one `.js`, and a `.ts` beside the `.js`. #1002 r3 and `repo:RD-26` property 5 say so. The recheck's `fp-5`, a missing row, is #1032 and doesn't hold the merge.)_
 
+_(Added by the architect on 2026-12-24, on `fp-6` and `fp-7` of the [recheck of the merge](https://github.com/ausginer/material-x/pull/1024#issuecomment-8001055064): both are repaired in this unit. The [ruling](merge-recheck-ruling.md) has the work, and #1002 r4 the witnesses.)_
+
 **A versioned condition,** such as `types@>=5`, isn't read. It depends on the author's TypeScript version, which the build doesn't know. A component over such a package is as it was: `static-kind` when the kind can't be read from the value, unless a plain `types` or a `.d.ts` beside the `.js` gives it. `types` after `default` was a second such form until the repair below.
 
 ## The repair of the feature proof
