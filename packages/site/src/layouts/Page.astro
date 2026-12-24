@@ -11,10 +11,13 @@ import {
   DESTINATIONS,
   GET_STARTED,
   REPOSITORY_URL,
+  SECTION_LABELS,
   type Section,
   url,
 } from '../site.ts';
+import { absoluteURL } from '../spec/addresses.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
+import { PICTURE } from '../preview/picture.ts';
 import {
   MARK_DOT_RADIUS,
   MARK_SQUARES,
@@ -31,6 +34,17 @@ type Props = {
   /** The page's title, which is its `<h1>` unless the `heading` slot has one. */
   title: string;
   /**
+   * What the page is, as plain text, for a search engine and the preview of a
+   * link to the page (`repo:RD-240`). No other page has the same. A page with
+   * `null` has no preview.
+   */
+  description: string | null;
+  /**
+   * Whether the `<title>` also names the section, for a page whose title is
+   * that of another section's page.
+   */
+  isSectionInTitle?: boolean;
+  /**
    * The page's section, which selects its navigation item and tags its
    * search results. Pagefind indexes only a page that has one.
    */
@@ -45,7 +59,30 @@ type Props = {
   mainClass?: string;
 };
 
-const { title, section, indexMain = true, mainClass } = Astro.props;
+const {
+  title,
+  description,
+  isSectionInTitle = false,
+  section,
+  indexMain = true,
+  mainClass,
+} = Astro.props;
+const documentTitle = [
+  title,
+  ...(isSectionInTitle && section ? [SECTION_LABELS[section]] : []),
+  ...(section === 'home' ? [] : ['Material X']),
+].join(' · ');
+const preview = {
+  'og:title': documentTitle,
+  'og:description': description,
+  'og:type': 'website',
+  'og:site_name': 'Material X',
+  'og:url': new URL(Astro.url.pathname, Astro.site).href,
+  'og:image': absoluteURL(Astro.site, PICTURE.path),
+  'og:image:width': PICTURE.width,
+  'og:image:height': PICTURE.height,
+  'og:image:alt': PICTURE.alt,
+};
 
 /** The id of the style element with the text fonts' rules. */
 const TEXT_FONTS_ID = 'text-fonts';
@@ -75,7 +112,16 @@ const githubLabel =
     Chromium stops waiting at the named element's start tag. */}
     <link rel="expect" href={`#${FOOTER_ID}`} blocking="render" />
     <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
-    <title>{section === 'home' ? title : `${title} · Material X`}</title>
+    <title>{documentTitle}</title>
+    {description !== null && (
+      <>
+        <meta name="description" content={description} />
+        {Object.entries(preview).map(([property, content]) => (
+          <meta property={property} content={content} />
+        ))}
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     {PRELOADED_FONTS.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}

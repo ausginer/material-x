@@ -3,6 +3,7 @@ import type { AstroUserConfig } from 'astro';
 import { defineConfig } from 'astro/config';
 import { iconCheckIntegration } from './src/fonts/icon-check.ts';
 import { fontLicencesIntegration } from './src/fonts/licences.ts';
+import { previewIntegration } from './src/preview/integration.ts';
 import { snapshotIntegration } from './src/snapshot/integration.ts';
 import { specHastPlugins, specMdastPlugins } from './src/spec/markdown.ts';
 
@@ -23,6 +24,7 @@ const config: AstroUserConfig = defineConfig({
   integrations: [
     iconCheckIntegration(),
     fontLicencesIntegration(),
+    previewIntegration(),
     snapshotIntegration(),
   ],
   // The site's transforms of the spec copy's pages (`repo:RD-162` property 3).
