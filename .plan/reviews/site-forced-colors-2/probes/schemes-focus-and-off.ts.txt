@@ -1,0 +1,40 @@
+import { resolve } from 'node:path';
+import { chromium, firefox, type Page } from 'playwright';
+import { PNG } from 'pngjs';
+import { writeFileSync } from 'node:fs';
+import { serveSite } from './tests/support/serve.ts';
+const [engine = 'chromium', out = 'shots'] = process.argv.slice(2);
+const browser = await (engine === 'firefox' ? firefox.launch() : chromium.launch({ channel: 'chromium' }));
+const head = await serveSite(resolve('v/head')), base = await serveSite(resolve('v/base'));
+const open = async (url: string, o: object) => { const c = await browser.newContext({ reducedMotion: 'reduce', deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, ...o }); await c.route(({ hostname }) => hostname !== '127.0.0.1', (r) => r.abort()); const p = await c.newPage(); await p.goto(url); await p.waitForTimeout(1500); return p; };
+const hist = (i: PNG) => { const m = new Map<string, number>(); for (let a = 0; a < i.data.length; a += 4) { const k = [...i.data.subarray(a, a + 3)].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase(); m.set(k, (m.get(k) ?? 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => k + ':' + n).join(' '); };
+console.log('==', engine, browser.version());
+try {
+  for (const colorScheme of ['light', 'dark'] as const) for (const chosen of ['light', 'dark']) {
+    const p = await open(head.url + 'roadmap/', { colorScheme, forcedColors: 'active' });
+    await p.evaluate((s) => { document.documentElement.dataset['scheme'] = s; }, chosen); await p.waitForTimeout(300);
+    const v = await p.evaluate(() => { const g = getComputedStyle(document.querySelector('.coverage-legend .glyph')!); return { body: getComputedStyle(document.body).color, legend: getComputedStyle(document.querySelector('.coverage-legend li')!).color, canvas: getComputedStyle(document.body).backgroundColor, glyph: g.borderTopColor, fill: g.backgroundColor }; });
+    const l = p.locator('.coverage-legend .glyph').first(); await l.scrollIntoViewIfNeeded();
+    console.log('system', colorScheme, 'site', chosen, JSON.stringify(v), 'drawn', hist(PNG.sync.read(await l.screenshot())));
+    await p.context().close();
+  }
+  for (const colorScheme of ['light', 'dark'] as const) {
+    const p = await open(head.url, { colorScheme, forcedColors: 'active' });
+    const s = p.locator('.recolour .swatch');
+    await s.nth(1).scrollIntoViewIfNeeded(); await s.nth(1).hover(); await p.waitForTimeout(200);
+    console.log(colorScheme, 'hover', hist(PNG.sync.read(await s.nth(1).screenshot())));
+    await p.mouse.move(2, 2); await p.locator('.recolour .swatch input').nth(0).focus(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(500);
+    const b = (await s.nth(1).boundingBox())!; const img = PNG.sync.read(await p.screenshot({ clip: { x: b.x - 8, y: b.y - 8, width: 64, height: 64 } }));
+    writeFileSync(out + '/' + engine + '-' + colorScheme + '-focus.png', PNG.sync.write(img));
+    console.log(colorScheme, 'arrow key', hist(img), 'outline', await s.nth(1).evaluate((e) => getComputedStyle(e).outline), 'checked', await p.locator('.recolour .swatch input').nth(1).isChecked());
+    await p.context().close();
+  }
+  // Forced colours off: the same places on main's styles and on the head's.
+  for (const colorScheme of ['light', 'dark'] as const) {
+    for (const [path, sel] of [['', '.recolour'], ['', '.coverage-groups'], ['roadmap/', '.coverage-legend'], ['roadmap/', '.coverage-groups'], ['components/', '.tile-name']] as const) {
+      const [a, b] = await Promise.all([base, head].map(async ({ url }) => { const p = await open(url + path, { colorScheme }); const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const i = PNG.sync.read(await l.screenshot({ animations: 'disabled' })); await p.context().close(); return i; }));
+      let n = 0; for (let i = 0; i < a!.data.length; i++) if (a!.data[i] !== b!.data[i]) n++;
+      console.log('off', colorScheme, path || 'home', sel, a!.width + 'x' + a!.height, 'differing channels', a!.data.length === b!.data.length ? n : 'SIZE');
+    }
+  }
+} finally { await browser.close(); await head.close(); await base.close(); }
