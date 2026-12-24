@@ -3,11 +3,19 @@
  * request that meets them all. A reading that fails is a condition that isn't
  * met, so nothing is armed on what isn't known.
  */
-import { git, Refusal } from './coordinator-checkout.ts';
+import { git } from './coordinator-checkout.ts';
+import {
+  attempt,
+  isNumber,
+  isObject,
+  messageOf,
+  parseEntries,
+} from './coordinator-entries.ts';
 import {
   armPullRequest,
   comment,
   type OpenPullRequest,
+  PROPOSAL,
   readOpen,
   readRecordings,
 } from './coordinator-github.ts';
@@ -55,8 +63,6 @@ type Readings = Readonly<{
 const MAIN = 'refs/remotes/origin/main';
 const SHA = /^[0-9a-f]{40}$/u;
 const RECORD = /^(?:packages\/[^/]+\/)?\.plan\//u;
-/** What the branch of a baselines proposal starts with. */
-const PROPOSAL = 'baselines/';
 
 /** The paths whose change the owner merges himself. */
 const RESERVED = [
@@ -75,21 +81,6 @@ const PATHS = ['-r', '--no-renames', '--name-only', '-z'];
 /** Runs `git` in the repository that has this file. */
 async function read(...args: readonly string[]): Promise<string> {
   return await git(import.meta.dirname, args);
-}
-
-function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/** What `check` refuses, or its failure as a refusal. */
-async function attempt(
-  check: () => Promise<readonly string[]>,
-): Promise<readonly string[]> {
-  try {
-    return await check();
-  } catch (error) {
-    return [`a condition couldn't be read: ${messageOf(error)}`];
-  }
 }
 
 function notRecords(paths: readonly string[]): readonly string[] {
@@ -328,7 +319,7 @@ async function armOne(
   const verify = pullRequest.verify.verify.run!;
 
   try {
-    const url = await comment(pr, auditComment(arm, head, verify));
+    const url = await comment('pr', pr, auditComment(arm, head, verify));
 
     return { pr, armed: true, head, verify, comment: url };
   } catch {
@@ -338,14 +329,14 @@ async function armOne(
 
 /** What is wrong with the form of an entry, or `null`. */
 function readFault(value: unknown): string | null {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+  if (!isObject(value)) {
     return "it isn't an object";
   }
 
-  const { pr, ...rest } = value as Readonly<Record<string, unknown>>;
+  const { pr, ...rest } = value;
   const names = Object.keys(rest);
 
-  if (!Number.isSafeInteger(pr) || (pr as number) < 1) {
+  if (!isNumber(pr)) {
     return '"pr" is not a number of a pull request';
   }
 
@@ -366,43 +357,15 @@ function readFault(value: unknown): string | null {
     : '"review" is not a sentence';
 }
 
-function parseArms(json: string): readonly Arm[] {
-  let entries: unknown;
-
-  try {
-    entries = JSON.parse(json);
-  } catch (error) {
-    throw new Refusal(`the pull requests aren't JSON: ${String(error)}`);
-  }
-
-  if (!Array.isArray(entries)) {
-    throw new Refusal("the pull requests aren't a JSON array");
-  }
-
-  const faults = entries.flatMap((entry: unknown, index) => {
-    const fault = readFault(entry);
-    return fault === null ? [] : [`entry ${index + 1}: ${fault}`];
-  });
-
-  if (faults.length > 0) {
-    throw new Refusal(`nothing is armed\n${faults.join('\n')}`);
-  }
-
-  const arms = entries as readonly Arm[];
-  const twice = arms.find(
-    ({ pr }, index) => arms.findIndex((other) => other.pr === pr) !== index,
-  );
-
-  if (twice) {
-    throw new Refusal(`nothing is armed\n#${twice.pr} is given twice`);
-  }
-
-  return arms;
-}
-
 /** Arms each pull request that meets the conditions, in the order given. */
 export async function arm(json: string): Promise<Armed> {
-  const arms = parseArms(json);
+  const arms = parseEntries<Arm>(
+    json,
+    'the pull requests',
+    'nothing is armed',
+    readFault,
+    [({ pr }) => `#${pr}`],
+  );
   let readings: Readings;
 
   try {

@@ -199,8 +199,8 @@ A convention with no instrument is a convention that decays, and the classes abo
 | `CLAUDE.md` | Operation — Claude Code overlay, imports the root; also prepended |
 | `CONTRIBUTING.md` | Convention and Policy — source shape and the size and ownership policy. Referenced, not resident: read whole by the roles that apply the whole rulebook and retrieved by section otherwise. Part II's sections are permanently numbered |
 | `.agents/docs/documentation.md` | Convention — this document |
-| `.agents/docs/review-findings.md`, `handoff.md` | Convention and Operation — routed chunks; each carries a retrieval header naming its trigger |
-| `.agents/docs/agent-workflow.md` | Operation — how the roles are arranged, how a unit is accepted and how a sweep is run. Coordinator and human documentation; no role reads it at runtime |
+| `.agents/docs/review-findings.md`, `answering-findings.md`, `handoff.md` | Convention and Operation — routed chunks; each carries a retrieval header naming its trigger |
+| `.agents/docs/agent-workflow.md` | Operation — how the roles are arranged, how a unit is accepted and how a sweep is run. Coordinator and human documentation; a role reads only the sections that its definition names |
 | `.agents/docs/coordinator.md`, `coordinator-setup.md` | Operation — local Codex or Claude coordination, owner-relayed or directly sent handoffs and Claude role startup |
 | `.agents/docs/work-queue.md` | Operation — the rules for the work queue on GitHub |
 | `.agents/docs/findings.md` | Operation — how an issue that is a finding is written, read, amended and closed |
@@ -238,3 +238,4 @@ What this document used to say, and what changed it. Section numbers are permane
 | 2026-11-29 | §5.2 | **Changed:** the one bare pointer may be a finding's `(#228)`. It used to name only a record entry, `(D-74)`. Record: `repo:RD-56` |
 | 2026-11-29 | §6 | **Added:** _A finding is an issue_. Its body is current-state text, its amendments are append-only, and the record keeps decisions, plans, readings and evidence. No rule of §6 placed a finding outside the record before. Record: `repo:RD-56`, `repo:RD-63` |
 | 2026-11-29 | §8 | **Changed:** the `.plan/` and `packages/*/.plan/` rows say that the registers' findings are frozen and a new finding is an issue. The `.plan/` row used to say only that the findings and questions are in `.plan/00-index.md`. Record: `repo:RD-56` |
+| 2026-12-23 | §8 | **Added:** `answering-findings.md`, a routed chunk. **Corrected:** the `agent-workflow.md` row, which said that no role reads it at runtime, while role definitions name its sections. Record: `repo:RD-238` |

@@ -1,0 +1,46 @@
+// The reviewer's probe for the recheck of #1013 at 4fc86674f: an aria-describedby with a value, in one task with a move, a removal, a new text or another write. Readings, no expectation.
+// Run: copy to packages/material-x/tests/tooltip/zz-value-writes.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-value-writes.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const settle = async () => { for (let i = 0; i < 2; i += 1) await new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); }); };
+const own = (e: Element) => (e.hasAttribute('aria-describedby') ? JSON.stringify(e.getAttribute('aria-describedby')) + ' [' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none');
+const span = (text: string, id = '') => { const e = document.createElement('span'); e.slot = 'supporting-text'; e.textContent = text; if (id) e.id = id; return e; };
+const note = () => { const e = document.createElement('p'); e.id = 'note'; e.textContent = 'Note'; return e; };
+const text = () => $('#help');
+const ids = (a: Element, v: string) => { a.setAttribute('aria-describedby', v); };
+type Step = (a: HTMLElement) => void;
+const CASES: [string, Step[]][] = [
+  ['ids and moved out, one task', [(a) => { ids(a, 'help'); $('#w').append(a); }]],
+  ['ids and into the second tooltip, one task; then out', [(a) => { ids(a, 'help'); $('#t2').append(a); }, (a) => $('#w').append(a)]],
+  ['ids, later into the second tooltip; the attribute removed there; then out', [(a) => ids(a, 'help'), (a) => $('#t2').append(a), (a) => a.removeAttribute('aria-describedby'), (a) => $('#w').append(a)]],
+  ['ids of the text and of a note, moved out, the note later', [(a) => ids(a, 'help note'), (a) => $('#w').append(a), () => $('#w').append(note())]],
+  ['ids and the text replaced under its id, one task; the note later', [(a) => { ids(a, 'help note'); text().replaceWith(span('New', 'help')); }, () => $('#w').append(note())]],
+  ['ids and the text removed, one task; a new text later', [(a) => { ids(a, 'help'); text().remove(); }, () => $('#t').append(span('New'))]],
+  ['ids, later the same elements, then out', [(a) => ids(a, 'help'), (a) => { a.ariaDescribedByElements = [text()]; }, (a) => $('#w').append(a)]],
+  ['ids and the same elements in one task, then out', [(a) => { ids(a, 'help'); a.ariaDescribedByElements = [text()]; }, (a) => $('#w').append(a)]],
+  ['ids and null in one task, then out', [(a) => { ids(a, 'help'); a.ariaDescribedByElements = null; }, (a) => $('#w').append(a)]],
+  ['null and ids in one task, then out', [(a) => { a.ariaDescribedByElements = null; ids(a, 'help'); }, (a) => $('#w').append(a)]],
+  ['ids, the tooltip out, later back, then out', [(a) => ids(a, 'help'), () => { const t = $('#t'); t.remove(); setTimeout(() => $('#w').append(t)); }, (a) => $('#w').append(a)]],
+  ['no write, moved out', [(a) => $('#w').append(a)]],
+  ['no write, the text replaced, moved out', [() => text().replaceWith(span('New')), (a) => $('#w').append(a)]],
+];
+it('probe', async () => {
+  const out: string[] = [];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) for (const [name, html] of [['native', '<button id="a">Save</button>'], ['mx-button', '<mx-button id="a">Save</mx-button>']] as const) {
+    for (const [what, steps] of CASES) {
+      document.body.innerHTML = '<div id="w"><' + tag + ' id="t">' + html + '<span slot="supporting-text" id="help">Tip</span></' + tag + '><' + tag + ' id="t2"><span slot="supporting-text">Tip 2</span></' + tag + '></div>';
+      await settle();
+      const a = $('#a'); const v = [own(a)];
+      for (const step of steps) { step(a); await settle(); v.push(own(a)); }
+      out.push(tag + ' ' + name + ', ' + what + ': ' + v.join(' -> '));
+    }
+  }
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 300000);

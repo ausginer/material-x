@@ -74,7 +74,13 @@ async function tableOf(
   ) {
     return refuse(`${name} isn't a trait that declares @attribute accessors`);
   }
-  const specifier = consumerSpecifier(r, origin.id, rawSpecifier);
+  const specifier = await consumerSpecifier(
+    r,
+    origin.id,
+    rawSpecifier,
+    className,
+    pos,
+  );
 
   return specifier === ''
     ? { specifier: '', exportName, local: true }

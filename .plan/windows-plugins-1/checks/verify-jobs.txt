@@ -1,0 +1,42 @@
+The full runs of `verify` among its 60 latest runs that concluded success, read by the architect at
+2026-12-23T10:33Z, before a Windows job existed.
+
+The runs:   gh api 'repos/ausginer/material-x/actions/workflows/verify.yml/runs?per_page=60'
+Each run:   gh api 'repos/ausginer/material-x/actions/runs/<id>/jobs?per_page=100'
+
+Minutes. `run` is updated_at - created_at. A job is completed_at - started_at, without its time in the queue.
+`all jobs` is the sum of the run's successful jobs, `measurements` and `deploy` included.
+
+run          event         created               run  firefox  chromium  webkit  static  all jobs
+51300828943  pull_request  2026-12-23T09:43:03Z   41.4     33.9      27.6    23.4     2.8      95.8
+51298742719  pull_request  2026-12-23T09:32:06Z   38.8     35.3      30.6    25.8     3.9     104.3
+51297230567  merge_group   2026-12-23T09:24:07Z   46.5     39.3      27.4    21.9     3.5      95.6
+51132169616  push          2026-12-22T18:09:28Z   36.9     35.6      27.6    20.9     2.6      94.7
+51123891728  push          2026-12-22T17:31:30Z   40.4     39.8      28.9    22.9     4.0     103.0
+51123075790  merge_group   2026-12-22T17:27:48Z   41.2     40.5      31.1    26.1     3.2     104.5
+51123069592  push          2026-12-22T17:27:47Z   39.7     38.9      29.6    20.6     3.8     101.7
+51114835948  merge_group   2026-12-22T16:50:57Z   40.3     39.5      30.2    22.1     4.8      99.6
+51114828588  merge_group   2026-12-22T16:50:55Z   36.4     35.7      31.9    23.8     3.3      98.1
+51112257025  merge_group   2026-12-22T16:39:26Z   35.9     35.3      27.6    23.5     3.1      92.5
+51112246000  push          2026-12-22T16:39:23Z   37.3     36.5      26.8    22.0     2.8      95.6
+51105438168  push          2026-12-22T16:09:45Z   35.5     34.6      28.9    23.5     3.9      99.0
+51103669185  merge_group   2026-12-22T16:02:05Z   36.9     36.3      27.7    21.6     3.5      92.2
+51103652488  push          2026-12-22T16:02:02Z   39.4     38.5      27.4    21.6     2.9      98.9
+51101342196  pull_request  2026-12-22T15:51:46Z   74.8     39.4      33.0    22.6     3.5     106.5
+51097177144  merge_group   2026-12-22T15:33:27Z   35.8     34.8      27.5    25.7     4.0      95.7
+51096567895  pull_request  2026-12-22T15:30:51Z   37.9     36.6      27.8    26.4     3.9     102.9
+
+Least, median and greatest:
+scope         0.2 / 0.2 / 0.3
+system-deps   0.1 / 0.1 / 0.4
+static        2.6 / 3.5 / 4.8
+webkit        20.6 / 22.9 / 26.4
+chromium      26.8 / 27.8 / 33.0
+measurements  4.0 / 4.6 / 5.3
+firefox       33.9 / 36.5 / 40.5
+docs          2.1 / 2.7 / 3.0
+verify        0.0 / 0.1 / 0.1
+deploy        0.1 / 0.2 / 0.2
+all jobs      92.2 / 98.9 / 106.5
+
+Run 74.8 min long: its jobs were started again after an earlier attempt, so its `run` holds both attempts.
