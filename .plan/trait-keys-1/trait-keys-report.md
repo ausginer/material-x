@@ -71,6 +71,29 @@ _(Added by the architect on 2026-12-24, on `fp-6` and `fp-7` of the [recheck of 
 
 **Rows:** 869 in `vite-traits-plugin`, 304 in `macros` and 75 in `vite-custom-element-assets`, all passing on Linux through `just test-build-plugins`. The merge alone has 844. With the source of `71293140d`, 18 of the new rows fail, which are all those of `fp-7`. The [mutations](checks/mutations.txt) have the rest. The 772 built files of `core` and `material-x` are byte-identical with the plugin of `29c2de1b7` and with this one.
 
+## The package of a module, and the import of a trait
+
+**By the implementer, 2026-12-24,** from `881c2357f`, by the [ruling](manifest-recheck-ruling.md) on `fp-8` and `fp-9`. The contract is #1002 r6.
+
+**`fp-8`.** `packageOf` first reads the manifest of the module's directory in `node_modules`, the last one of its path, with its scope. When that directory has no manifest with a name, or the module isn't in `node_modules`, the nearest manifest above the module with a name decides, as before. No caller changes. The [probe](probes/named-manifest.ts.txt) gives the sketch's [readings](checks/named-manifest.txt), line for line.
+
+**Rows,** in `package-types.node.test.ts`, each in the three builds. The readings of `a3dd7cc40` are its source with these rows:
+
+| Row | `a3dd7cc40` | Now |
+| --- | --- | --- |
+| Property 1: `dist/package.json` has a name, with `types` and `default`, and with `types` after `default` | 6 fail | pass |
+| Property 2: the same with a tuple, `types` and `default` | 3 fail | pass |
+| Property 2: the tuple of `pkg/sub`, whose directory has a manifest | 1 fails, in `tsdown` | pass |
+| Property 5, `fp-9`: a trait with `main` and `types`, through a tuple alias and through the component's own import | pass | pass |
+| Property 6: a copied method that uses a module beside the trait's | 3 fail | pass |
+| The first of these in a scope, with `types` after `default` | 3 fail | pass |
+| A superclass in a package that is installed inside the package | pass | pass |
+| A copied method of a trait in a directory of `node_modules` that is no package | pass | pass |
+
+The last three aren't in #1002. The mutations need them: without them, no row of this file reads the last `node_modules`, the scope or the way back to the nearest manifest.
+
+**All rows:** 899 in `vite-traits-plugin`, 304 in `macros` and 75 in `vite-custom-element-assets`, all passing on Linux. The [mutations](checks/mutations.txt) have the rest. The 772 built files of `core` and `material-x` are byte-identical with the plugin of `29c2de1b7` and with this one.
+
 ## Limits
 
 - **Not read:** Vite's dev server, a page that runs the built application, and `customConditions`.

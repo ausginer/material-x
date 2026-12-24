@@ -52,27 +52,53 @@ type Package = Readonly<{
   exports?: ExportTarget;
 }>;
 
-/** The package of module `id`: the nearest manifest above it with a name. */
+/**
+ * The directory in `node_modules` that has the module, from the start of the
+ * module's path. The last `node_modules` counts, because a package can be
+ * installed inside another one. A host can write `/` on Windows.
+ */
+const INSTALLED =
+  /^.*[\\/]node_modules[\\/](?:@[^\\/]+[\\/])?[^\\/]+(?=[\\/])/u;
+
+/** The package whose manifest is in `dir`, when it has one with a name. */
+async function packageIn(
+  loader: Pick<ModuleLoader, 'loadDeclared'>,
+  dir: string,
+): Promise<Package | null> {
+  try {
+    const text = await loader.loadDeclared(join(dir, 'package.json'));
+    const { name, exports } = JSON.parse(text) as Partial<Package>;
+
+    return name ? { dir, name, exports } : null;
+  } catch {
+    // The directory has no manifest that can be read.
+    return null;
+  }
+}
+
+/**
+ * The package of module `id`. An installed package is the one in
+ * `node_modules`, because its own directories can have manifests with names
+ * too. Any other module is in the package of the nearest manifest above it with
+ * a name.
+ */
 export async function packageOf(
   loader: Pick<ModuleLoader, 'loadDeclared'>,
   id: string,
 ): Promise<Package | null> {
-  for (let dir = dirname(id); ; dir = dirname(dir)) {
-    try {
-      // The nearest manifest is found by walking up, one read at a time.
-      // oxlint-disable-next-line no-await-in-loop
-      const text = await loader.loadDeclared(join(dir, 'package.json'));
-      const { name, exports } = JSON.parse(text) as Partial<Package>;
-      if (name) {
-        return { dir, name, exports };
-      }
-    } catch {
-      // The directory has no manifest that can be read.
-    }
+  const [installed] = INSTALLED.exec(id) ?? [];
+  // A directory in `node_modules` can be no package, such as Vite's `.vite`.
+  let found = installed ? await packageIn(loader, installed) : null;
+  for (let dir = dirname(id); !found; dir = dirname(dir)) {
+    // The nearest manifest is found by walking up, one read at a time.
+    // oxlint-disable-next-line no-await-in-loop
+    found = await packageIn(loader, dir);
     if (dirname(dir) === dir) {
-      return null;
+      break;
     }
   }
+
+  return found;
 }
 
 /** Every path that `target` gives, under any condition. */

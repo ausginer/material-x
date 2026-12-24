@@ -46,3 +46,12 @@ no guard for null in triedPaths: Tests  3 failed | 134 passed (137), which are f
 
 71293140d's source with these rows:
 Tests  18 failed | 119 passed (137), the same as with fp-7's repair removed
+
+After the repair of fp-8 and the rows of fp-9, each with all 899 rows:
+the installed directory isn't read first: Tests  16 failed | 883 passed (899), the same as with packageOf of a3dd7cc40
+the first node_modules in place of the last: Tests  6 failed | 893 passed (899), 3 of package-types.node.test.ts and 3 of external.node.test.ts
+the scope left out: Tests  3 failed | 896 passed (899)
+a directory of node_modules without a named manifest gives no package: Tests  3 failed | 896 passed (899)
+a listed trait has no origin: Tests  6 failed | 893 passed (899)
+a trait that the alias's module declares doesn't take the alias's origin: Tests  3 failed | 896 passed (899)
+Not mutated: the two separators. On Linux no path has a \, so only the windows job can fail there.

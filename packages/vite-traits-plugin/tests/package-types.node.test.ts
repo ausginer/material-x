@@ -50,6 +50,9 @@ const manifest = (fields: object, name = 'pkg'): Files => ({
   }),
 });
 
+/** A manifest with a name of its own, for a directory of the package. */
+const INNER = '{"name":"pkg-esm","type":"module"}';
+
 /** What the package's manifest gives, its other files, and the import. */
 const FORMS: ReadonlyArray<
   readonly [name: string, fields: object, files?: Files, specifier?: string]
@@ -170,6 +173,47 @@ const FORMS: ReadonlyArray<
     'a manifest in dist',
     { exports: { '.': { types: TYPES, default: CODE } } },
     { 'dist/package.json': '{"type":"module"}' },
+  ],
+  ['a manifest with a name in dist', SPLIT, { 'dist/package.json': INNER }],
+  [
+    'types after default and a manifest with a name in dist',
+    { exports: { '.': { default: CODE, types: TYPES } } },
+    { 'dist/package.json': INNER },
+  ],
+  [
+    'types after default and a manifest with a name in dist, in a scope',
+    {},
+    {
+      '../@scope/pkg/package.json': JSON.stringify({
+        name: '@scope/pkg',
+        type: 'module',
+        exports: { '.': { default: CODE, types: TYPES } },
+      }),
+      '../@scope/pkg/dist/index.js': BASE_CODE,
+      '../@scope/pkg/dist/package.json': INNER,
+      '../@scope/pkg/types/index.d.ts': base('readonly string[]'),
+    },
+    '@scope/pkg',
+  ],
+  [
+    'types after default for a superclass in a package installed inside it',
+    {
+      exports: {
+        '.': { types: './types/child.d.ts', import: './dist/child.js' },
+      },
+    },
+    {
+      'dist/child.js':
+        "import { Base as Root } from 'dep';\n\nexport class Base extends Root {}\n",
+      'types/child.d.ts': 'export declare class Base {}\n',
+      'node_modules/dep/package.json': JSON.stringify({
+        name: 'dep',
+        type: 'module',
+        exports: { '.': { default: CODE, types: TYPES } },
+      }),
+      'node_modules/dep/dist/index.js': BASE_CODE,
+      'node_modules/dep/types/index.d.ts': base('readonly string[]'),
+    },
   ],
   [
     'one JavaScript file for two subpaths',
@@ -379,17 +423,23 @@ describe.each(Object.entries(BUILDS))(
       },
     );
 
-    it.each([
-      ['types and import', { types: TYPES, import: CODE }],
-      ['types after default', { default: CODE, types: TYPES }],
+    it.each<readonly [name: string, entry: object, files: Files]>([
+      ['types and import', { types: TYPES, import: CODE }, {}],
+      ['types after default', { default: CODE, types: TYPES }, {}],
+      [
+        'types and default, with a manifest with a name in dist,',
+        { types: TYPES, default: CODE },
+        { 'dist/package.json': INNER },
+      ],
     ])(
       "should refuse a base's static that the declarations of %s declare as a tuple",
-      async (name, entry) => {
+      async (name, entry, files) => {
         await expect(
           names(build, `${host}-tuple-${name}`, overBase('pkg'), {
             'dist/index.js':
               "export class Base {\n  static names = ['base'];\n}\n",
             'types/index.d.ts': base('readonly [string]'),
+            ...files,
             ...manifest({ exports: { '.': entry } }),
           }),
         ).rejects.toThrow(
@@ -398,21 +448,66 @@ describe.each(Object.entries(BUILDS))(
       },
     );
 
-    it("should give the kind of a trait's static, and the list of a tuple alias, with types and import", async () => {
+    // tsdown reads no `module` here, so the import's module is outside `sub` and
+    // the build's module is in it.
+    it("should refuse a base's static that the manifest of a subpath's directory declares as a tuple", async () => {
+      const code = "export class Base {\n  static names = ['base'];\n}\n";
+
       await expect(
-        names(
-          build,
-          `${host}-trait`,
-          `${HEADER}import type { List } from 'pkg';
+        names(build, `${host}-subpath-directory`, overBase('pkg/sub'), {
+          'dist/sub.js': code,
+          'sub/main.js': code,
+          'sub/index.d.ts': base('readonly [string]'),
+          'sub/package.json': JSON.stringify({
+            name: 'pkg-sub',
+            type: 'module',
+            main: './main.js',
+            module: '../dist/sub.js',
+            types: './index.d.ts',
+          }),
+          ...manifest({ main: CODE }),
+        }),
+      ).rejects.toThrow(
+        /trait-flattener \(static-kind\): Base\.names is declared as a tuple, which doesn't merge, at \S*[\\/]pkg[\\/]sub[\\/]index\.d\.ts:2:3/u,
+      );
+    });
+
+    it.each([
+      [
+        'a tuple alias lists, with types and import',
+        'List',
+        '...List',
+        { exports: { '.': { types: TYPES, import: CODE } } },
+      ],
+      [
+        'a tuple alias lists, with main and types',
+        'List',
+        '...List',
+        { main: CODE, types: TYPES },
+      ],
+      [
+        'the component imports, with main and types',
+        'Named',
+        'typeof Named',
+        { main: CODE, types: TYPES },
+      ],
+    ])(
+      "should give the kind of a trait's static that %s",
+      async (name, imported, list, fields) => {
+        await expect(
+          names(
+            build,
+            `${host}-trait-${name}`,
+            `${HEADER}import type { ${imported} } from 'pkg';
 
 class Base {}
 
-const FooBase: Composed<typeof Base, [...List]> = compose(Base);
+const FooBase: Composed<typeof Base, [${list}]> = compose(Base);
 
 export class Foo extends FooBase {}
 `,
-          {
-            'dist/index.js': `const $named = Symbol('Named');
+            {
+              'dist/index.js': `const $named = Symbol('Named');
 const __mxflat_Named_names_73428fba = (() => ['named'])();
 
 export class Named {
@@ -424,13 +519,70 @@ export class Named {
 
 export { $named, __mxflat_Named_names_73428fba };
 `,
-            'types/index.d.ts':
-              'export declare class Named {\n  static readonly names: readonly string[];\n}\n\nexport type List = readonly [typeof Named];\n',
-            ...manifest({ exports: { '.': { types: TYPES, import: CODE } } }),
-          },
-        ),
-      ).resolves.toEqual(['named']);
-    });
+              'types/index.d.ts':
+                'export declare class Named {\n  static readonly names: readonly string[];\n}\n\nexport type List = readonly [typeof Named];\n',
+              ...manifest(fields),
+            },
+          ),
+        ).resolves.toEqual(['named']);
+      },
+    );
+
+    it.each([
+      ['a package with a manifest with a name in dist', 'pkg', ''],
+      [
+        'a directory of node_modules that is no package',
+        './node_modules/.made/dist/index.js',
+        '../.made/',
+      ],
+    ])(
+      "should run a trait's method that uses a module beside the trait's, in %s",
+      async (name, specifier, at) => {
+        await expect(
+          names(
+            build,
+            `${host}-method-${name}`,
+            `${HEADER}import type { Named } from '${specifier}';
+
+class Base {}
+
+const FooBase: Composed<typeof Base, [typeof Named]> = compose(Base);
+
+export class Foo extends FooBase {
+  static readonly names: readonly string[] = [new Foo().text()];
+}
+`,
+            {
+              ...manifest({
+                exports: {
+                  '.': { types: TYPES, default: CODE },
+                  './dist/*': './dist/*',
+                },
+              }),
+              [`${at}dist/index.js`]: `import { text } from './text.js';
+
+const $named = Symbol('Named');
+
+export class Named {
+  static [Symbol.hasInstance](o) {
+    return o != null && o[$named] === true;
+  }
+  text() {
+    return text;
+  }
+}
+
+export { $named };
+`,
+              [`${at}dist/text.js`]: "export const text = 'text';\n",
+              [`${at}types/index.d.ts`]:
+                'export declare class Named {\n  text(): string;\n}\n',
+              ...(at === '' ? { 'dist/package.json': INNER } : {}),
+            },
+          ),
+        ).resolves.toEqual(['text']);
+      },
+    );
 
     it.each(
       ALIASES.map(
