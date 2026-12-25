@@ -2769,6 +2769,8 @@ describe('mx-select container height (#795)', () => {
     value?: string;
     hasIcon?: boolean;
     isFocused?: boolean;
+    isInError?: boolean;
+    isDisabled?: boolean;
   }>;
 
   async function renderSelect({
@@ -2778,9 +2780,13 @@ describe('mx-select container height (#795)', () => {
     value,
     hasIcon = false,
     isFocused = false,
+    isInError = false,
+    isDisabled = false,
   }: HeightInit): Promise<Select> {
     const select = createSelect({ label: hasLabel ? 'Fruit' : '', value });
     select.toggleAttribute('outlined', isOutlined);
+    select.toggleAttribute('error', isInError);
+    select.toggleAttribute('disabled', isDisabled);
 
     for (const [name, propertyValue] of Object.entries(properties)) {
       select.style.setProperty(name, propertyValue);
@@ -2979,6 +2985,82 @@ describe('mx-select container height (#795)', () => {
       );
     },
   );
+
+  describe('without a label (#1087)', () => {
+    /** The block offsets of the edges of the value's line from the top edge. */
+    function readLine(select: Select): readonly [number, number] {
+      const { top } = select.getBoundingClientRect();
+      const line = fieldOf(select).getBoundingClientRect();
+
+      return [line.top - top, line.bottom - top];
+    }
+
+    /** The states of a select that the rows read. */
+    const UNLABELLED_STATES = [
+      ['at rest', {}],
+      ['with a value', { value: 'Apple' }],
+      ['focused', { isFocused: true }],
+      ['focused with a value', { value: 'Apple', isFocused: true }],
+      ['in error', { isInError: true }],
+      ['in error with a value', { value: 'Apple', isInError: true }],
+      ['disabled', { isDisabled: true }],
+      ['disabled with a value', { value: 'Apple', isDisabled: true }],
+    ] as const;
+
+    it.each([['at 56px', {}, 56], ...PLACE_CASES] as const)(
+      "should place the value's line of a filled select where an outlined one has it, %s, in each state",
+      async (_, properties) => {
+        for (const [state, init] of UNLABELLED_STATES) {
+          const lines: Array<readonly [number, number]> = [];
+
+          for (const isOutlined of [false, true]) {
+            // oxlint-disable-next-line no-await-in-loop -- one select at a time keeps one focus
+            const select = await renderSelect({
+              ...init,
+              properties,
+              isOutlined,
+              hasLabel: false,
+            });
+
+            lines.push(readLine(select));
+            select.remove();
+          }
+
+          const [filled, outlined] = lines;
+
+          expect(filled![0], `${state}, start`).toBeCloseTo(outlined![0], 1);
+          expect(filled![1], `${state}, end`).toBeCloseTo(outlined![1], 1);
+        }
+      },
+    );
+
+    it("should move the value's line of a filled select when a label is added and removed", async () => {
+      const select = await renderSelect({
+        properties: {},
+        hasLabel: false,
+        value: 'Apple',
+      });
+      const expectLine = (state: string, start: number, end: number) => {
+        const [top, bottom] = readLine(select);
+
+        expect(top, `${state}, start`).toBeCloseTo(start, 1);
+        expect(bottom, `${state}, end`).toBeCloseTo(end, 1);
+      };
+
+      expectLine('without a label', 16, 40);
+
+      const label = document.createElement('span');
+      label.slot = 'label';
+      label.textContent = 'Fruit';
+      select.append(label);
+      await nextPaint();
+      expectLine('with a label', 24, 48);
+
+      label.remove();
+      await nextPaint();
+      expectLine('after the label is removed', 16, 40);
+    });
+  });
 });
 
 describe.each(['filled', 'outlined'])(

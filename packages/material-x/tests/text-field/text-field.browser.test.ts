@@ -1335,7 +1335,10 @@ type HeightInit = Readonly<{
   hasLabel?: boolean;
   value?: string;
   hasIcons?: boolean;
+  hasAffixes?: boolean;
   isFocused?: boolean;
+  isInError?: boolean;
+  isDisabled?: boolean;
 }>;
 
 /**
@@ -1358,11 +1361,16 @@ async function renderHeightField(
     hasLabel = true,
     value,
     hasIcons = false,
+    hasAffixes = false,
     isFocused = false,
+    isInError = false,
+    isDisabled = false,
   }: HeightInit,
 ): Promise<FieldElement> {
   const field = createField(tag);
   field.toggleAttribute('outlined', isOutlined);
+  field.toggleAttribute('error', isInError);
+  field.toggleAttribute('disabled', isDisabled);
 
   for (const [name, propertyValue] of Object.entries(properties)) {
     field.style.setProperty(name, propertyValue);
@@ -1375,6 +1383,11 @@ async function renderHeightField(
   if (hasIcons) {
     addSlottedIcon(field, 'lead');
     addSlottedIcon(field, 'trail');
+  }
+
+  if (hasAffixes) {
+    addSlottedContent(field, 'prefix', 'USD');
+    addSlottedContent(field, 'suffix', 'kg');
   }
 
   if (value != null) {
@@ -1391,6 +1404,17 @@ async function renderHeightField(
   await settleAnimations(field);
 
   return field;
+}
+
+/** The block offsets of an element's edges from the host's top edge. */
+function readBlockEdges(
+  field: HTMLElement,
+  element: Element,
+): readonly [number, number] {
+  const { top } = field.getBoundingClientRect();
+  const box = element.getBoundingClientRect();
+
+  return [box.top - top, box.bottom - top];
 }
 
 /** The states of a field that the container height rows read. */
@@ -1567,17 +1591,6 @@ describe('mx-multiline-text-field above 56px (#887)', () => {
     ['outlined', true],
   ] as const;
 
-  /** The block offsets of an element's edges from the host's top edge. */
-  function readBlockEdges(
-    field: HTMLElement,
-    element: Element,
-  ): readonly [number, number] {
-    const { top } = field.getBoundingClientRect();
-    const box = element.getBoundingClientRect();
-
-    return [box.top - top, box.bottom - top];
-  }
-
   /** The block offset of an element's middle from the host's top edge. */
   function readMiddle(field: HTMLElement, element: Element): number {
     const [top, bottom] = readBlockEdges(field, element);
@@ -1662,12 +1675,16 @@ describe('mx-multiline-text-field above 56px (#887)', () => {
   );
 
   it.each([
-    ['filled', 24, 48, false],
-    ['outlined', 16, 40, true],
+    ['filled field with a label', 24, 48, false, true],
+    ['filled field without a label', 16, 40, false, false],
+    ['outlined field with a label', 16, 40, true, true],
+    ['outlined field without a label', 16, 40, true, false],
   ] as const)(
-    "should run the value's line of the %s field from %ipx to %ipx below the top edge in each state, with and without icons",
-    async (_, start, end, isOutlined) => {
-      for (const [name, init] of CASES) {
+    "should run the value's line of the %s from %ipx to %ipx below the top edge in each state, with and without icons",
+    async (_, start, end, isOutlined, hasLabel) => {
+      for (const [name, init] of CASES.filter(
+        ([, { hasLabel: isLabelled = true }]) => isLabelled === hasLabel,
+      )) {
         // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
         const field = await renderHeightField('mx-multiline-text-field', {
           ...init,
@@ -1740,6 +1757,86 @@ describe('mx-multiline-text-field above 56px (#887)', () => {
       }
     },
   );
+});
+
+describe.each(FIELD_TAGS)('%s without a label (#1087)', (tag) => {
+  /** The states of a field that the rows read. */
+  const UNLABELLED_STATES = [
+    ['at rest', {}],
+    ['with a value', { value: 'Ann' }],
+    ['focused', { isFocused: true }],
+    ['focused with a value', { value: 'Ann', isFocused: true }],
+    ['in error', { isInError: true }],
+    ['in error with a value', { value: 'Ann', isInError: true }],
+    ['disabled', { isDisabled: true }],
+    ['disabled with a value', { value: 'Ann', isDisabled: true }],
+  ] as const;
+
+  it.each([
+    ['at 56px', {}, 56],
+    ...PLACE_CASES,
+    ['at 120px', { '--md-text-field-container-height': '120px' }, 120],
+  ] as const)(
+    "should place the value's line, the prefix and the suffix of a filled field where an outlined one has them, %s, in each state",
+    async (_, properties) => {
+      for (const [state, init] of UNLABELLED_STATES) {
+        const places: Array<ReadonlyArray<readonly [number, number]>> = [];
+
+        for (const isOutlined of [false, true]) {
+          // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+          const field = await renderHeightField(tag, {
+            ...init,
+            properties,
+            isOutlined,
+            hasLabel: false,
+            hasAffixes: true,
+          });
+
+          places.push(
+            ['.input', '[part=prefix]', '[part=suffix]'].map((selector) =>
+              readBlockEdges(field, getShadowElement(field, selector)),
+            ),
+          );
+          field.remove();
+        }
+
+        const [filled, outlined] = places;
+
+        for (const [index, part] of ['value', 'prefix', 'suffix'].entries()) {
+          for (const [edgeIndex, edge] of ['start', 'end'].entries()) {
+            expect(
+              filled![index]![edgeIndex],
+              `${state}, ${part} ${edge}`,
+            ).toBeCloseTo(outlined![index]![edgeIndex]!, 1);
+          }
+        }
+      }
+    },
+  );
+
+  it("should move the value's line of a filled field when a label is added and removed", async () => {
+    const field = await renderHeightField(tag, {
+      properties: {},
+      hasLabel: false,
+      value: 'Ann',
+    });
+    const expectLine = (state: string, start: number, end: number) => {
+      const [top, bottom] = readBlockEdges(field, getInput(field));
+
+      expect(top, `${state}, start`).toBeCloseTo(start, 1);
+      expect(bottom, `${state}, end`).toBeCloseTo(end, 1);
+    };
+
+    expectLine('without a label', 16, 40);
+
+    const label = addSlottedContent(field, 'label', 'Name');
+    await nextPaint();
+    expectLine('with a label', 24, 48);
+
+    label.remove();
+    await nextPaint();
+    expectLine('after the label is removed', 16, 40);
+  });
 });
 
 /** One word that has no break opportunity, so no column narrows it. */
